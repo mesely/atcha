@@ -8,15 +8,15 @@ import 'package:uuid/uuid.dart';
 import '../../../app/router.dart';
 import '../../../core/analytics/analytics.dart';
 import '../../../core/supabase/failure.dart';
-import '../../../core/text/tr_case.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
-import '../../session/presentation/avatar_providers.dart';
+import '../../question/presentation/widgets/session_faces.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/play_repository.dart';
 import '../domain/play_catalog.dart';
-import 'hub/explore_blocks.dart';
-import 'hub/play_visuals.dart';
+import 'hub/atolye_looks.dart';
+import 'hub/play_visuals.dart' show LockDot;
+import 'hub/topic_tiles.dart';
 import 'play_format.dart';
 import 'play_providers.dart';
 import 'widgets/rounds/round_look.dart';
@@ -97,9 +97,10 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     final data = catalog.value;
     final game = data?.game(widget.gameTypeId);
     final ourQuiz = widget.gameTypeId == 'bizim_quiz';
+    final at = context.at;
 
     if (data == null) {
-      return AtchaPage(
+      return AtPage(
         children: [
           if (catalog.hasError && !catalog.isLoading)
             ErrorState(
@@ -108,32 +109,41 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               onRetry: () => ref.invalidate(playCatalogProvider),
             )
           else
-            // The shape of the page: the two of you, the name, the promise,
+            // The shape of the page: the pair's place, the name, the promise,
             // the three steps of a round.
             Skeleton(
               child: Column(
                 children: [
-                  const SkeletonBox(
-                    width: 110,
-                    height: 190,
-                    radius: AtchaRadius.xlAll,
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 52),
+                    child: SkeletonBox(
+                      height: 230,
+                      radius: BorderRadius.vertical(
+                        top: Radius.circular(999),
+                        bottom: Radius.circular(22),
+                      ),
+                    ),
                   ),
-                  const SizedBox(height: AtchaSpace.lg),
-                  const SkeletonBox(width: 140, height: 12),
-                  const SizedBox(height: AtchaSpace.md),
-                  const SkeletonBox(width: 260, height: 32),
-                  const SizedBox(height: AtchaSpace.md),
+                  const SizedBox(height: 18),
+                  const SkeletonBox(width: 120, height: 12),
+                  const SizedBox(height: 12),
+                  const SkeletonBox(width: 250, height: 32),
+                  const SizedBox(height: 12),
                   const SkeletonBox(width: 220, height: 14),
-                  const SizedBox(height: AtchaSpace.x2l),
+                  const SizedBox(height: 32),
                   Row(
                     children: [
                       for (var i = 0; i < 3; i++) ...[
-                        if (i > 0) const SizedBox(width: AtchaSpace.lg),
+                        if (i > 0) const SizedBox(width: 18),
                         const Expanded(
                           child: Column(
                             children: [
-                              SkeletonBox(width: 64, height: 84),
-                              SizedBox(height: AtchaSpace.sm),
+                              SkeletonBox(
+                                width: 72,
+                                height: 88,
+                                radius: BorderRadius.all(Radius.circular(16)),
+                              ),
+                              SizedBox(height: 10),
                               SkeletonBox(width: 56, height: 12),
                             ],
                           ),
@@ -148,7 +158,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       );
     }
     if (game == null) {
-      return AtchaPage(
+      return AtPage(
         children: [
           EmptyState(
             title: l10n.gameNotFoundTitle,
@@ -163,10 +173,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
 
     final partner = session?.partner?.firstName ?? '';
     final partnerName = partner.isEmpty ? l10n.partnerFallbackName : partner;
-    final me = session?.me.firstName ?? '';
     final connected = session?.isConnected ?? false;
     final look = RoundLook.of(game.id, mode: game.mode);
-    final world = look.world(context);
+    final tone = at.hue(look.hue);
     final open = game.openPacks;
     final selected = _pack == null || open.any((p) => p.id == _pack)
         ? _pack
@@ -176,10 +185,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         : open.firstWhere((p) => p.id == selected);
     final failure = _failure;
     final blocked = failure == null ? null : _actionFor(failure);
-    final colors = context.colors;
-    final type = context.type;
+    final love = loveForGame(game.id);
 
-    return AtchaPage(
+    return AtPage(
       notice: failure?.message(l10n),
       bottom: Column(
         mainAxisSize: MainAxisSize.min,
@@ -189,36 +197,39 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           // partner is needed): that way is the action; starting again
           // could only be refused again.
           if (blocked != null)
-            AtchaButton.primary(label: blocked.$1, onPressed: blocked.$2)
+            AtButton(
+              label: blocked.$1,
+              kind: AtButtonKind.canvas,
+              onPressed: blocked.$2,
+            )
           else if (!connected)
-            AtchaButton.primary(
+            AtButton(
               label: l10n.gameInviteAction,
+              kind: AtButtonKind.canvas,
               onPressed: () => context.push(Routes.connect),
             )
           else ...[
-            AtchaButton.primary(
+            AtButton(
               label: ourQuiz
-                  ? (context.l10n.gameStartOurQuiz)
+                  ? l10n.gameStartOurQuiz
                   : chosen == null
                   ? l10n.gameStartMixed
                   : l10n.gameStartWithTheme(localized(context, chosen.title)),
-              loading: _starting,
-              onPressed: game.playable ? () => _start(game) : null,
+              kind: AtButtonKind.canvas,
+              onPressed: game.playable && !_starting
+                  ? () => _start(game)
+                  : null,
             ),
-            const SizedBox(height: AtchaSpace.md),
+            const SizedBox(height: 12),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                PairedAvatars(
-                  yourName: me.isEmpty ? l10n.you : me,
-                  partnerName: partnerName,
-                  size: 22,
-                ),
-                const SizedBox(width: AtchaSpace.sm),
+                const SessionAvPair(size: 22),
+                const SizedBox(width: 10),
                 Flexible(
                   child: Text(
                     l10n.introWithPartner(partnerName),
-                    style: type.caption.copyWith(color: colors.textSecondary),
+                    style: AtType.cap.copyWith(color: at.ivory2),
                   ),
                 ),
               ],
@@ -227,98 +238,131 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         ],
       ),
       children: [
-        // The hero: the two of you, playing this game; then its name and promise.
-        Center(
-          child: LoveFigure(
-            loveForGame(game.id),
-            height: loveForGame(game.id).rests ? 150 : 204,
-            settle: false,
+        // The pair, in the place this game plays them (the board's `konu`).
+        Padding(
+          padding: const EdgeInsets.fromLTRB(52, 2, 52, 0),
+          child: AtStage(
+            arch: true,
+            height: 204,
+            wall: tone.felt,
+            floor: const Color(0x38000000),
+            sceneHeightFactor: love.rests ? .66 : .85,
+            scene: SizedBox.expand(
+              child: Image.asset(
+                love.asset,
+                fit: BoxFit.contain,
+                gaplessPlayback: true,
+                excludeFromSemantics: true,
+              ),
+            ),
           ).atchaEntrance(),
         ),
-        const SizedBox(height: AtchaSpace.md),
-        Text(
-          localUpper(
-            context,
+        const SizedBox(height: 18),
+        Center(
+          child: AtEyebrow(
             [
               playModeLabel(l10n, game.mode),
               l10n.playRoundSize(game.roundSize),
             ].join('  ·  '),
+            color: tone.deep,
           ),
-          textAlign: TextAlign.center,
-          style: type.overline.copyWith(color: world.ink),
         ),
-        const SizedBox(height: AtchaSpace.sm),
+        const SizedBox(height: 6),
         Semantics(
           header: true,
           child: Text(
             localized(context, game.title),
             textAlign: TextAlign.center,
-            style: type.pageTitle.copyWith(color: colors.textPrimary),
+            style: AtType.h2.copyWith(color: at.ivory),
             textScaler: AtchaType.displayScaler(context),
           ),
         ),
-        const SizedBox(height: AtchaSpace.sm),
-        Text(
-          localized(context, game.subtitle),
-          textAlign: TextAlign.center,
-          style: type.callout.copyWith(color: colors.textSecondary),
+        const SizedBox(height: 8),
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 320),
+            child: Text(
+              localized(context, game.subtitle),
+              textAlign: TextAlign.center,
+              style: AtType.small.copyWith(color: at.ivory2),
+            ),
+          ),
         ),
-        const SizedBox(height: AtchaSpace.xl),
-        _HowItWorks(
-          look: look,
-          myName: me.isEmpty ? l10n.you : me,
-          partnerName: partnerName,
-        ),
+        const SizedBox(height: 28),
+        _HowItWorks(look: look, partnerName: partnerName),
         // Bizim Quizimiz is made of the couple's own answers: no topic.
         if (!ourQuiz) ...[
-          const SizedBox(height: AtchaSpace.xl),
-          AtchaListTile(
+          const SizedBox(height: 14),
+          AtRow(
             title: l10n.gameThemeOptional,
-            value: chosen == null
+            meta: chosen == null
                 ? l10n.gamePackMixed
                 : localized(context, chosen.title),
+            hue: AtHue.cini,
+            icon: AtIcons.shuffle,
+            divider: _themesOpen,
+            trailing: AnimatedRotation(
+              duration: context.motion.base,
+              turns: _themesOpen ? .5 : 0,
+              child: AtIcon(AtIcons.chevD, size: 22, color: at.ivory3),
+            ),
             onPressed: () => setState(() => _themesOpen = !_themesOpen),
           ),
           if (_themesOpen) ...[
-            const SizedBox(height: AtchaSpace.md),
+            const SizedBox(height: 22),
             LayoutBuilder(
-              builder: (context, c) => BalancedGrid(
-                columns: TopicMedalGrid.columnsFor(context, c.maxWidth),
-                minTileWidth: 72,
-                runSpacing: AtchaSpace.lg,
-                evenRows: true,
-                partialRow: PartialRow.center,
-                children: [
-                  if (open.length > 1)
-                    _PackTile(
-                      title: l10n.gamePackMixed,
-                      selected: selected == null,
-                      onPressed: () => setState(() => _pack = null),
-                    ),
-                  for (final pack in game.packs)
-                    _PackTile(
-                      title: localized(context, pack.title),
-                      topicId: pack.id,
-                      locked: pack.locked,
-                      selected:
-                          !pack.locked &&
-                          (selected == pack.id ||
-                              (open.length == 1 && selected == null)),
-                      onPressed: pack.locked
-                          ? () => context.push(Routes.premium(source: 'pack'))
-                          : () => setState(() => _pack = pack.id),
-                    ),
-                ],
-              ),
+              builder: (context, c) {
+                final columns = TopicGrid.columnsFor(context, c.maxWidth);
+                const gap = 14.0;
+                final cell = (c.maxWidth - gap * (columns - 1)) / columns;
+                final lines = topicNameLines(context, [
+                  l10n.gamePackMixed,
+                  for (final p in game.packs) localized(context, p.title),
+                ], cell);
+                return BalancedGrid(
+                  columns: columns,
+                  minTileWidth: 72,
+                  spacing: gap,
+                  runSpacing: 22,
+                  evenRows: true,
+                  partialRow: PartialRow.center,
+                  children: [
+                    if (open.length > 1)
+                      _PackTile(
+                        title: l10n.gamePackMixed,
+                        width: cell,
+                        lines: lines,
+                        selected: selected == null,
+                        onPressed: () => setState(() => _pack = null),
+                      ),
+                    for (final pack in game.packs)
+                      _PackTile(
+                        key: ValueKey('topic-${pack.id}'),
+                        title: localized(context, pack.title),
+                        topicId: pack.id,
+                        width: cell,
+                        lines: lines,
+                        locked: pack.locked,
+                        selected:
+                            !pack.locked &&
+                            (selected == pack.id ||
+                                (open.length == 1 && selected == null)),
+                        onPressed: pack.locked
+                            ? () => context.push(Routes.premium(source: 'pack'))
+                            : () => setState(() => _pack = pack.id),
+                      ),
+                  ],
+                );
+              },
             ),
           ],
         ],
         if (!data.isPremium && connected) ...[
-          const SizedBox(height: AtchaSpace.lg),
+          const SizedBox(height: 22),
           Text(
             l10n.playFreeNote(data.freeGamesPerDay),
             textAlign: TextAlign.center,
-            style: type.caption.copyWith(color: colors.textTertiary),
+            style: AtType.cap.copyWith(color: at.ivory3),
           ),
         ],
       ],
@@ -340,56 +384,42 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   };
 }
 
-/// How a round of this family goes, drawn rather than listed: your card
-/// (ivory), your partner's (rose), then the two circles meeting for the
-/// reveal. One line under it says what makes this family different.
+/// How a round of this family goes, drawn rather than listed (the board's
+/// `reveal` papers): your card, your partner's, then the letter the two of you
+/// open together. One line under it says what makes this family different.
 class _HowItWorks extends StatelessWidget {
-  const _HowItWorks({
-    required this.look,
-    required this.myName,
-    required this.partnerName,
-  });
+  const _HowItWorks({required this.look, required this.partnerName});
 
   final RoundLook look;
-  final String myName;
   final String partnerName;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
-    final ink = look.world(context).ink;
+    final at = context.at;
     final answers =
         look.grammar == RoundGrammar.predict ||
         look.grammar == RoundGrammar.scenario ||
         look.grammar == RoundGrammar.guess;
-    final you = _MiniStep(
-      card: _MiniCard(
-        role: AvatarRole.you,
-        name: myName,
-        glyph: _glyph(look.family),
-        ink: ink,
+    final tile = gameLook(look.gameTypeId);
+    final steps = [
+      _MiniStep(
+        card: _MiniCard(partner: false, tile: tile, tape: AtHue.rose),
+        caption: answers ? l10n.introStepYouAnswer : l10n.introStepYouPick,
       ),
-      caption: answers ? l10n.introStepYouAnswer : l10n.introStepYouPick,
-    );
-    final partner = _MiniStep(
-      card: _MiniCard(
-        role: AvatarRole.partner,
-        name: partnerName,
-        glyph: _glyph(look.family),
-        ink: ink,
+      _MiniStep(
+        card: _MiniCard(partner: true, tile: tile, tape: AtHue.cini),
+        caption: l10n.introStepThenPartner(partnerName),
       ),
-      caption: l10n.introStepThenPartner(partnerName),
-    );
-    final reveal = _MiniStep(
-      card: const SizedBox(
-        height: 84,
-        child: Center(child: AtchaMotif(size: 44)),
+      _MiniStep(
+        card: const SizedBox(
+          width: 72,
+          height: 88,
+          child: Center(child: AtObject('letter', AtHue.rose, size: 56)),
+        ),
+        caption: l10n.introStepReveal,
       ),
-      caption: l10n.introStepReveal,
-    );
-    final steps = [you, partner, reveal];
+    ];
     // How Alike Are We? already says it in its own line above.
     final tip = switch (look.grammar) {
       RoundGrammar.predict => null,
@@ -408,46 +438,33 @@ class _HowItWorks extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          AtEyebrow(l10n.introHowTitle),
+          const SizedBox(height: 16),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               for (final (i, step) in steps.indexed) ...[
                 if (i > 0)
                   Padding(
-                    padding: const EdgeInsets.only(top: 40),
-                    child: Icon(
-                      AtchaIcons.chevron,
-                      size: AtchaIcons.sizeSmall,
-                      color: ink.withValues(alpha: 0.7),
-                    ),
+                    padding: const EdgeInsets.only(top: 34),
+                    child: AtIcon(AtIcons.chevR, size: 20, color: at.ivory3),
                   ),
                 Expanded(child: step.atchaEntrance(index: i + 1)),
               ],
             ],
           ),
           if (tip != null) ...[
-            const SizedBox(height: AtchaSpace.lg),
+            const SizedBox(height: 18),
             Text(
               tip,
               textAlign: TextAlign.center,
-              style: type.subhead.copyWith(color: colors.textSecondary),
+              style: AtType.small.copyWith(color: at.ivory2),
             ),
           ],
         ],
       ),
     );
   }
-
-  static IconData _glyph(AtchaFamily family) => switch (family) {
-    AtchaFamily.predict => AtchaIcons.predict,
-    AtchaFamily.whoMore => AtchaIcons.whoMore,
-    AtchaFamily.wouldYouRather => AtchaIcons.wouldYouRather,
-    AtchaFamily.thisOrThat => AtchaIcons.thisOrThat,
-    AtchaFamily.whatWouldYouDo => AtchaIcons.whatWouldYouDo,
-    AtchaFamily.redGreen => AtchaIcons.redGreen,
-    AtchaFamily.guess => AtchaIcons.guess,
-    AtchaFamily.guides => AtchaIcons.guides,
-  };
 }
 
 class _MiniStep extends StatelessWidget {
@@ -460,69 +477,81 @@ class _MiniStep extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     children: [
       card,
-      const SizedBox(height: AtchaSpace.sm),
+      const SizedBox(height: 10),
       Text(
         caption,
         textAlign: TextAlign.center,
-        style: context.type.caption.copyWith(color: context.colors.textPrimary),
+        style: AtType.cap.copyWith(color: context.at.ivory),
       ),
     ],
   );
 }
 
-/// A tiny card in the round's grammar: ivory paper for you, rose for your
-/// partner, each with its owner's mark.
+/// A small taped card of paper with its owner's face and the family's mark.
 class _MiniCard extends StatelessWidget {
   const _MiniCard({
-    required this.role,
-    required this.name,
-    required this.glyph,
-    required this.ink,
+    required this.partner,
+    required this.tile,
+    required this.tape,
   });
 
-  final AvatarRole role;
-  final String name;
-  final IconData glyph;
-  final Color ink;
+  final bool partner;
+  final TileLook tile;
+  final AtHue tape;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final mine = role == AvatarRole.you;
-    return Container(
-      width: 64,
-      height: 84,
-      decoration: BoxDecoration(
-        borderRadius: AtchaRadius.smAll,
-        color: mine ? colors.paper : colors.roseFill,
-      ),
-      child: HeroScope(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SessionAvatar(initial: name, role: role, size: 30),
-            const SizedBox(height: AtchaSpace.sm),
-            Icon(
-              glyph,
-              size: AtchaIcons.sizeSmall,
-              color: mine ? colors.onPaperTertiary : colors.wine700,
-            ),
-          ],
+    final at = context.at;
+    final tone = at.hue(tile.hue);
+    return SizedBox(
+      width: 72,
+      height: 88,
+      child: AtPaper(
+        radius: 16,
+        stitched: false,
+        grain: false,
+        padding: EdgeInsets.zero,
+        tilt: partner ? 2.5 : -2.5,
+        tapes: [
+          AtTapeSpec.centre(
+            tape,
+            top: -7,
+            tilt: partner ? 4 : -4,
+            width: 34,
+            height: 14,
+          ),
+        ],
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SessionFace(partner: partner, size: 36, onPaper: true),
+              const SizedBox(height: 8),
+              if (tile.object != null)
+                AtObject(tile.object!, tile.hue, size: 24)
+              else
+                AtIcon(tile.icon!, size: 22, color: tone.deep),
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-/// A topic to play: the pair's medallion in the topic's hue and its name.
-/// Chosen it wears a solid ring and a check; a premium topic a free couple
-/// can see stays visible with a quiet lock and leads to the paywall, never
-/// to a dead end. "Karışık" is a plain disc with a shuffle mark.
+/// A topic to play, cut from paper as on Keşfet: the pair's medallion on a
+/// tile of the topic's tint and shape, its name in the serif under it. Chosen
+/// it wears a ring in the topic's hue and a tick; a premium topic a free
+/// couple can see stays visible with a quiet lock and leads to the paywall,
+/// never to a dead end. "Karışık" is a plain tile with a shuffle mark.
 class _PackTile extends StatelessWidget {
   const _PackTile({
+    super.key,
     required this.title,
     required this.selected,
     required this.onPressed,
+    required this.width,
+    required this.lines,
     this.topicId,
     this.locked = false,
   });
@@ -530,18 +559,25 @@ class _PackTile extends StatelessWidget {
   final String title;
   final bool selected;
   final VoidCallback onPressed;
+  final double width;
+  final int lines;
   final String? topicId;
   final bool locked;
 
-  static const _medal = 72.0;
-
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final motion = context.motion;
     final mixed = topicId == null;
-    final tone = colors.hue(AtchaHue.play);
+    final look = mixed ? null : topicLook(topicId!);
+    final hue = look?.hue ?? AtHue.cini;
+    final shape = look?.shape.radius ?? BorderRadius.circular(22);
+    final tone = at.hue(hue);
+    final nameStyle = AtType.lead.copyWith(
+      fontSize: 17,
+      height: 20 / 17,
+      color: locked ? at.ivory2 : at.ivory,
+    );
     return AtchaPressable(
       onPressed: onPressed,
       selected: locked ? null : selected,
@@ -551,77 +587,98 @@ class _PackTile extends StatelessWidget {
           ? '$title. ${context.l10n.gamePackLockedHint}'
           : title,
       excludeChildSemantics: true,
-      borderRadius: AtchaRadius.lgAll,
+      borderRadius: shape,
       pressScale: motion.pressScaleSubtle,
-      builder: (context, state) => Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              if (mixed)
+      builder: (context, state) => SizedBox(
+        width: width,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
                 AnimatedContainer(
                   duration: motion.fast,
                   curve: motion.curve,
-                  width: _medal,
-                  height: _medal,
+                  width: width,
+                  height: TopicTile.height,
+                  alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: tone.tint,
-                    border: Border.all(
-                      color: selected
-                          ? tone.ink
-                          : tone.ink.withValues(alpha: 0.6),
-                      width: selected ? 3 : 1.5,
-                    ),
-                  ),
-                  child: Icon(
-                    AtchaIcons.shuffle,
-                    size: AtchaIcons.sizeFeature,
-                    color: tone.ink,
-                  ),
-                )
-              else
-                TopicMedal(topicId!, size: _medal, selected: selected),
-              if (locked)
-                const Positioned(right: -2, top: -2, child: LockDot())
-              else
-                Positioned(
-                  right: -2,
-                  bottom: -2,
-                  child: AnimatedScale(
-                    duration: motion.slow,
-                    curve: motion.snapCurve,
-                    scale: selected ? 1 : 0,
-                    child: Container(
-                      width: 24,
-                      height: 24,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: colors.selectedFill,
+                    color: tone.paper,
+                    borderRadius: shape,
+                    border: selected
+                        ? Border.all(color: tone.deep, width: 3)
+                        : null,
+                    boxShadow: const [
+                      BoxShadow(color: Color(0x4714020A), offset: Offset(0, 2)),
+                      BoxShadow(
+                        color: Color(0x990A0005),
+                        offset: Offset(0, 12),
+                        blurRadius: 16,
+                        spreadRadius: -10,
                       ),
-                      child: Icon(
-                        AtchaIcons.checkFill,
-                        size: 14,
-                        color: colors.onSelected,
-                      ),
-                    ),
+                    ],
                   ),
+                  child: mixed
+                      ? Container(
+                          width: 72,
+                          height: 72,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: tone.ink.withValues(alpha: .28),
+                          ),
+                          child: AtIcon(
+                            AtIcons.shuffle,
+                            size: 32,
+                            color: at.ink,
+                          ),
+                        )
+                      : TopicMedal(topicId!),
                 ),
-            ],
-          ),
-          const SizedBox(height: AtchaSpace.sm),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: type.footnote.copyWith(
-              color: locked ? colors.textSecondary : colors.textPrimary,
-              fontWeight: FontWeight.w600,
+                if (locked)
+                  const Positioned(right: 4, top: 4, child: LockDot())
+                else
+                  Positioned(
+                    right: 6,
+                    bottom: 6,
+                    child: AnimatedScale(
+                      duration: motion.slow,
+                      curve: motion.snapCurve,
+                      scale: selected ? 1 : 0,
+                      child: Container(
+                        width: 26,
+                        height: 26,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: tone.ink,
+                        ),
+                        child: const AtIcon(
+                          AtIcons.check,
+                          size: 16,
+                          color: RoundLook.onHue,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
             ),
-          ),
-        ],
+            Padding(
+              padding: const EdgeInsets.fromLTRB(2, 10, 2, 0),
+              child: SizedBox(
+                height: nameStyle.height! * 17 * lines,
+                child: Text(
+                  title,
+                  maxLines: lines,
+                  overflow: TextOverflow.ellipsis,
+                  style: nameStyle,
+                  textScaler: AtchaType.displayScaler(context),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

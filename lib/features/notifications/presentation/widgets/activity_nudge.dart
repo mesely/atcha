@@ -58,29 +58,30 @@ class _ActivityNudgeState extends ConsumerState<ActivityNudge> {
         : (ref.watch(activityMinuteProvider).value ??
               ref.read(clockProvider)());
     final cooling = _availableAt?.isAfter(now) ?? false;
-    // One centered, filled pill, the same everywhere (after answering, on
+    // One centered, small pill, the same everywhere (after answering, on
     // the activity page, in the inbox).
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: AtchaSpace.sm),
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Center(
-            child: AtchaPillButton(
+            child: AtButton(
               key: const ValueKey('activity-nudge'),
               label: context.l10n.nudgeNudge,
-              icon: AtchaIcons.notifications,
+              icon: AtIcons.bell,
+              kind: AtButtonKind.canvas,
+              small: true,
+              expand: false,
               onPressed: _busy || cooling || _unavailable ? null : _send,
             ),
           ),
           if (_notice != null) ...[
-            const SizedBox(height: AtchaSpace.xs),
+            const SizedBox(height: 4),
             Text(
               _notice!,
               textAlign: TextAlign.center,
-              style: context.type.footnote.copyWith(
-                color: context.colors.textSecondary,
-              ),
+              style: AtType.cap.copyWith(color: context.at.ivory2),
             ),
           ],
         ],

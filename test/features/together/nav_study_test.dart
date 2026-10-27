@@ -5,6 +5,7 @@ import 'package:atcha/design/design.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/board_shot.dart';
 import '../../helpers/golden.dart';
 import '../../helpers/pump.dart';
 
@@ -52,22 +53,37 @@ void main() {
                   AtchaNavDestination(
                     icon: AtchaIcons.today,
                     label: context.l10n.navToday,
+                    iconName: AtIcons.today,
+                    atHue: AtHue.saffron,
+                    blob: 'a',
                   ),
                   AtchaNavDestination(
-                    icon: AtchaIcons.play,
-                    label: context.l10n.navPlay,
+                    icon: AtchaIcons.explore,
+                    label: context.l10n.navExplore,
+                    iconName: AtIcons.explore,
+                    atHue: AtHue.cini,
+                    blob: 'b',
                   ),
                   AtchaNavDestination(
                     icon: AtchaIcons.talk,
                     label: context.l10n.navDiscuss,
+                    iconName: AtIcons.talk,
+                    atHue: AtHue.rose,
+                    blob: 'c',
                   ),
                   AtchaNavDestination(
                     icon: AtchaIcons.timeline,
                     label: context.l10n.navTimeline,
+                    iconName: AtIcons.history,
+                    atHue: AtHue.kraft,
+                    blob: 'd',
                   ),
                   AtchaNavDestination(
                     icon: AtchaIcons.us,
                     label: context.l10n.navUs,
+                    iconName: AtIcons.us,
+                    atHue: AtHue.nar,
+                    blob: 'lens',
                   ),
                 ],
               ),
@@ -76,6 +92,7 @@ void main() {
           variant: variant,
           forGolden: true,
         );
+        await boardShot(tester, 'nav-${variant.name}-$index');
         await expectLater(
           find.byType(WidgetsApp).first,
           matchesGoldenFile('goldens/nav_${variant.name}_$index.png'),

@@ -5,12 +5,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
-import '../../../design/art/art.dart';
+import '../../../design/art/love.dart';
 import '../../../design/design.dart';
+import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../domain/review_entry_rules.dart';
 import '../domain/tr_month.dart';
 import 'monthly_review_providers.dart';
+import 'widgets/bab_frame.dart';
+import 'widgets/postcard_shelf.dart';
 import 'widgets/why_sheet.dart';
 
 /// Opens the review for [entry]'s month, then refreshes what the entry shows.
@@ -27,11 +30,12 @@ Future<void> _open(
 }
 
 /// The monthly review's entry for the top of Keşfet during the last five
-/// days of the month. Draws nothing outside the window, nothing once the
-/// month is done, and only a quiet row in the two days after.
+/// days of the month: the taped paper of the board's `bab_hero`, and under it
+/// the postcards of earlier months. Draws nothing outside the window, nothing
+/// once the month is done, and only a quiet row in the two days after.
 ///
 /// Calm by rule: an invitation, never a countdown ("son 2 gün" and friends
-/// are not said), and "Bu ay olmasın" hides it for the month without telling
+/// are not said), and "Bu ay değil" hides it for the month without telling
 /// anyone.
 class MonthlyReviewEntryCard extends ConsumerWidget {
   const MonthlyReviewEntryCard({super.key});
@@ -41,26 +45,45 @@ class MonthlyReviewEntryCard extends ConsumerWidget {
     final entry = ref.watch(reviewEntryProvider).value;
     if (entry == null || !entry.visible) return const SizedBox.shrink();
     final month = entry.state?.month ?? entry.window.month!;
+    final cards = ref.watch(monthlyCardsProvider).value ?? const [];
     return Padding(
-      padding: const EdgeInsets.only(bottom: AtchaSpace.xl),
-      child: switch (entry.kind) {
-        ReviewEntryKind.quiet => _QuietRow(
-          month: month,
-          onPressed: () => _open(context, ref, entry),
-        ),
-        ReviewEntryKind.waiting => _WaitingRow(
-          partner: ref.watch(sessionProvider).value?.partner?.firstName ?? '',
-          onPressed: () => _open(context, ref, entry),
-        ),
-        _ => _EntryHero(
-          kind: entry.kind,
-          month: month,
-          onPressed: () => _open(context, ref, entry),
-          onHide: () => unawaited(
-            ref.read(reviewHiddenProvider.notifier).hide(entry.window.monthKey),
-          ),
-        ),
-      },
+      padding: const EdgeInsets.only(bottom: 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          switch (entry.kind) {
+            ReviewEntryKind.quiet => _QuietRow(
+              month: month,
+              onPressed: () => _open(context, ref, entry),
+            ),
+            ReviewEntryKind.waiting => _WaitingRow(
+              partner:
+                  ref.watch(sessionProvider).value?.partner?.firstName ?? '',
+              onPressed: () => _open(context, ref, entry),
+            ),
+            _ => _EntryHero(
+              kind: entry.kind,
+              month: month,
+              left: ref.watch(myAvatarImageProvider),
+              right: ref.watch(partnerAvatarImageProvider),
+              onPressed: () => _open(context, ref, entry),
+              onHide: () => unawaited(
+                ref
+                    .read(reviewHiddenProvider.notifier)
+                    .hide(entry.window.monthKey),
+              ),
+            ),
+          },
+          if (cards.isNotEmpty)
+            PostcardShelf(
+              cards: cards,
+              title: context.l10n.monthlyPrevCards,
+              onAll: () => unawaited(context.push(Routes.postcards)),
+              onCard: (c) =>
+                  unawaited(context.push(Routes.monthlyCard(c.monthKey))),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -71,17 +94,21 @@ class _EntryHero extends StatelessWidget {
     required this.month,
     required this.onPressed,
     required this.onHide,
+    this.left,
+    this.right,
   });
 
   final ReviewEntryKind kind;
   final DateTime month;
   final VoidCallback onPressed;
   final VoidCallback onHide;
+  final ImageProvider? left;
+  final ImageProvider? right;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final type = context.type;
+    final at = context.at;
     final tr = TrMonth.of1(month.month);
     final (title, body, cta, love) = switch (kind) {
       ReviewEntryKind.resume => (
@@ -103,78 +130,150 @@ class _EntryHero extends StatelessWidget {
         AtchaLove.earwhisper,
       ),
       _ => (
-        l10n.monthlyEntryInviteTitle(tr.to),
+        l10n.monthlyIntroTitle(tr.name),
         l10n.monthlyEntryInviteBody,
         l10n.monthlyEntryStart,
         AtchaLove.gaze,
       ),
     };
-    return PaperCard(
-      key: const ValueKey('monthly-entry'),
-      padding: const EdgeInsets.fromLTRB(
-        AtchaSpace.xl,
-        AtchaSpace.xl,
-        AtchaSpace.lg,
-        AtchaSpace.md,
-      ),
-      onPressed: onPressed,
-      semanticLabel: '${l10n.monthlyEntryEyebrow}. $title',
-      child: Builder(
-        builder: (context) => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _TextAndArt(
-              art: LoveFigure(love, height: 150, settle: false),
-              text: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Eyebrow(
-                    l10n.monthlyEntryEyebrow,
-                    color: context.inkSecondary,
-                  ),
-                  const SizedBox(height: AtchaSpace.sm),
-                  Text(
-                    title,
-                    style: type.questionCompact.copyWith(color: context.ink),
-                    textScaler: AtchaType.displayScaler(context),
-                  ),
-                  const SizedBox(height: AtchaSpace.sm),
-                  Text(
-                    body,
-                    style: type.subhead.copyWith(color: context.inkSecondary),
-                  ),
-                ],
-              ),
-              cta: AtchaButton.primary(
-                key: const ValueKey('monthly-entry-cta'),
-                label: cta,
-                compact: true,
-                haptic: AtchaHaptic.light,
-                onPressed: onPressed,
-              ),
-            ),
-            const SizedBox(height: AtchaSpace.xs),
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                AtchaButton.tertiary(
-                  key: const ValueKey('monthly-entry-why'),
-                  label: l10n.monthlyIntroWhy,
-                  icon: AtchaIcons.info,
-                  compact: true,
-                  onPressed: () => unawaited(showReviewWhy(context)),
+    final invite = kind == ReviewEntryKind.invite;
+    // The pair stands over the paper's top-right corner; the words keep to
+    // the left of it, and at large text it steps out.
+    final large = MediaQuery.textScalerOf(context).scale(14) > 20;
+    const sceneHeight = 150.0;
+    return Padding(
+      // Room above the paper for the figure's head.
+      padding: EdgeInsets.only(top: large ? 24 : 80),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final sceneWidth = sceneHeight * love.aspect;
+          final textMax = large
+              ? double.infinity
+              : (box.maxWidth - 44 - sceneWidth).clamp(140.0, 230.0);
+          return AtPaper(
+            key: const ValueKey('monthly-entry'),
+            padding: EdgeInsets.zero,
+            tapes: const [AtTapeSpec(AtHue.nar, left: 24)],
+            over: [
+              if (!large)
+                Positioned(
+                  right: 14,
+                  top: -92,
+                  child: BabScene(love, height: sceneHeight),
                 ),
-                AtchaButton.tertiary(
-                  key: const ValueKey('monthly-entry-hide'),
-                  label: l10n.monthlyEntryNotNow,
-                  compact: true,
-                  onPressed: onHide,
+            ],
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(22, 26, 22, 0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AtEyebrow(l10n.monthlyEntryEyebrow, onPaper: true),
+                      const SizedBox(height: 8),
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: large ? double.infinity : textMax - 10,
+                        ),
+                        child: Semantics(
+                          header: true,
+                          child: Text.rich(
+                            atRich(
+                              title,
+                              AtType.h3.copyWith(
+                                color: at.ink,
+                                fontSize: 28,
+                                height: 33 / 28,
+                              ),
+                            ),
+                            textScaler: AtchaType.displayScaler(context),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: textMax),
+                        child: Text(
+                          body,
+                          style: AtType.small.copyWith(color: at.ink2),
+                        ),
+                      ),
+                      if (invite) ...[
+                        const SizedBox(height: 16),
+                        Row(
+                          children: [
+                            AtAvPair(
+                              size: 26,
+                              onPaper: true,
+                              first:
+                                  left ??
+                                  const AssetImage(
+                                    'assets/atcha/cast/avatar_hilo.webp',
+                                  ),
+                              second:
+                                  right ??
+                                  const AssetImage(
+                                    'assets/atcha/cast/avatar_selo.webp',
+                                  ),
+                            ),
+                            const SizedBox(width: 10),
+                            Flexible(
+                              child: Text(
+                                l10n.monthlyEntryMinutes,
+                                style: AtType.cap.copyWith(color: at.ink2),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                      const SizedBox(height: 16),
+                      AtButton(
+                        key: const ValueKey('monthly-entry-cta'),
+                        label: cta,
+                        onPressed: () {
+                          unawaited(AtchaHaptics.light());
+                          onPressed();
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(22, 0, 22, 8),
+                  // Side by side when they fit; one under the other when
+                  // the text is large.
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 12,
+                    children: [
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          AtIcon(AtIcons.info, size: 16, color: at.ink2),
+                          const SizedBox(width: 6),
+                          AtLink(
+                            l10n.monthlyIntroWhy,
+                            key: const ValueKey('monthly-entry-why'),
+                            onPaper: true,
+                            onPressed: () => unawaited(showReviewWhy(context)),
+                          ),
+                        ],
+                      ),
+                      AtLink(
+                        l10n.monthlyEntryNotNow,
+                        key: const ValueKey('monthly-entry-hide'),
+                        onPaper: true,
+                        onPressed: onHide,
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
@@ -190,45 +289,45 @@ class _WaitingRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
-    return AtchaPressable(
+    final at = context.at;
+    return AtFelt(
       key: const ValueKey('monthly-entry-waiting'),
+      flat: true,
+      radius: 18,
       onPressed: onPressed,
-      semanticLabel: l10n.monthlyEntryWaitingTitle,
-      excludeChildSemantics: true,
-      borderRadius: AtchaRadius.lgAll,
-      pressScale: context.motion.pressScaleSubtle,
-      builder: (context, state) => GlassSurface(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AtchaSpace.lg,
-          vertical: AtchaSpace.md,
-        ),
-        child: Row(
-          children: [
-            const TopicMedal('anilar', size: 44),
-            const SizedBox(width: AtchaSpace.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
+      semanticLabel: atPlain(l10n.monthlyEntryWaitingTitle),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      child: Row(
+        children: [
+          const AtTile(hue: AtHue.nar, object: 'letter', size: 46),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text.rich(
+                  atRich(
                     l10n.monthlyEntryWaitingTitle,
-                    style: type.bodyStrong.copyWith(color: colors.textPrimary),
-                  ),
-                  const SizedBox(height: AtchaSpace.xxs),
-                  Text(
-                    l10n.monthlyEntryWaitingBody(
-                      partner.isEmpty ? l10n.partnerFallbackName : partner,
+                    AtType.lead.copyWith(
+                      fontSize: 18,
+                      height: 22 / 18,
+                      color: at.ivory,
                     ),
-                    style: type.footnote.copyWith(color: colors.textSecondary),
                   ),
-                ],
-              ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  l10n.monthlyEntryWaitingBody(
+                    partner.isEmpty ? l10n.partnerFallbackName : partner,
+                  ),
+                  style: AtType.cap.copyWith(color: at.ivory2),
+                ),
+              ],
             ),
-            Icon(AtchaIcons.lock, size: 18, color: colors.textTertiary),
-          ],
-        ),
+          ),
+          const SizedBox(width: 12),
+          AtIcon(AtIcons.hourglass, size: 22, color: at.ivory3),
+        ],
       ),
     );
   }
@@ -243,37 +342,21 @@ class _QuietRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
-    return AtchaPressable(
+    final text = context.l10n.monthlyEntryQuiet(TrMonth.of1(month.month).to);
+    return AtRow(
       key: const ValueKey('monthly-entry-quiet'),
+      title: text,
+      hue: AtHue.nar,
+      icon: AtIcons.stamp,
       onPressed: onPressed,
-      semanticLabel: context.l10n.monthlyEntryQuiet(
-        TrMonth.of1(month.month).to,
-      ),
-      excludeChildSemantics: true,
-      builder: (context, state) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: AtchaSpace.sm),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                context.l10n.monthlyEntryQuiet(TrMonth.of1(month.month).to),
-                style: type.subhead.copyWith(color: colors.textSecondary),
-              ),
-            ),
-            Icon(AtchaIcons.forward, size: 16, color: colors.textTertiary),
-          ],
-        ),
-      ),
     );
   }
 }
 
-/// The thin "Bu Ay Biz hazır" line under Today's closure. Draws nothing
-/// outside the window, nothing while your answers wait in the envelope, and
-/// nothing once your part is done: it is there only when there is something
-/// for you to do.
+/// The thin "Bu Ay Biz hazır" row on Today (the board's `row('Bu Ay Biz
+/// hazır', '6 dk · ayrı ayrı', 'nar', stamp)`). Draws nothing outside the
+/// window, nothing while your answers wait in the envelope, and nothing once
+/// your part is done: it is there only when there is something for you to do.
 class MonthlyReviewTodayLine extends ConsumerWidget {
   const MonthlyReviewTodayLine({super.key});
 
@@ -284,97 +367,28 @@ class MonthlyReviewTodayLine extends ConsumerWidget {
       return const SizedBox.shrink();
     }
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
-    final text = switch (entry.kind) {
-      ReviewEntryKind.resume => l10n.monthlyTodayContinue,
-      ReviewEntryKind.opened => l10n.monthlyTodayOpened,
-      ReviewEntryKind.talk => l10n.monthlyTodayTalk,
-      _ => l10n.monthlyTodayReady,
-    };
-    return AtchaPressable(
-      key: const ValueKey('monthly-today-line'),
-      onPressed: () => _open(context, ref, entry),
-      semanticLabel: text,
-      excludeChildSemantics: true,
-      minSize: const Size(double.infinity, 56),
-      builder: (context, state) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: AtchaSpace.sm),
-        child: Row(
-          children: [
-            const TopicMedal('anilar', size: 40),
-            const SizedBox(width: AtchaSpace.md),
-            Expanded(
-              child: Text(
-                text,
-                style: type.subhead.copyWith(color: colors.textPrimary),
-              ),
-            ),
-            Icon(AtchaIcons.forward, size: 16, color: colors.textTertiary),
-          ],
-        ),
+    final (title, meta) = switch (entry.kind) {
+      ReviewEntryKind.resume => (
+        l10n.monthlyTodayTitle,
+        l10n.monthlyTodayMetaContinue,
       ),
+      ReviewEntryKind.opened => (
+        l10n.monthlyTodayTitle,
+        l10n.monthlyTodayMetaOpened,
+      ),
+      ReviewEntryKind.talk => (
+        l10n.monthlyTodayTitle,
+        l10n.monthlyTodayMetaTalk,
+      ),
+      _ => (l10n.monthlyTodayTitleReady, l10n.monthlyTodayMetaReady),
+    };
+    return AtRow(
+      key: const ValueKey('monthly-today-line'),
+      title: title,
+      meta: meta,
+      hue: AtHue.nar,
+      icon: AtIcons.stamp,
+      onPressed: () => _open(context, ref, entry),
     );
   }
-}
-
-/// Words on one side, the couple on the other, in the text-safe / art split
-/// of an illustrated panel: the art never enters the text's column and gives
-/// way (stacked small, above) when the width is too narrow for both. Built
-/// here because the card sits in a scrolling page, where the shared panel's
-/// stretched row has no height to stretch to.
-class _TextAndArt extends StatelessWidget {
-  const _TextAndArt({required this.art, required this.text, required this.cta});
-
-  final Widget art;
-  final Widget text;
-  final Widget cta;
-
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) {
-      // At large text the words come first: no art beside or above them.
-      final large = MediaQuery.textScalerOf(context).scale(14) > 20;
-      final artWidth = large
-          ? 0.0
-          : IllustratedPanel.artWidthFor(
-              box.maxWidth,
-              artFraction: 0.3,
-              minTextWidth: 170,
-            );
-      final column = Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          text,
-          const SizedBox(height: AtchaSpace.md),
-          cta,
-        ],
-      );
-      if (artWidth == 0) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (!large) ...[
-              SizedBox(height: 96, child: Center(child: art)),
-              const SizedBox(height: AtchaSpace.md),
-            ],
-            column,
-          ],
-        );
-      }
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Expanded(child: column),
-          const SizedBox(width: AtchaSpace.md),
-          SizedBox(
-            width: artWidth,
-            child: Align(alignment: Alignment.bottomRight, child: art),
-          ),
-        ],
-      );
-    },
-  );
 }

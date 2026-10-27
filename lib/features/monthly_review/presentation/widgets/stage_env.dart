@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../../../core/supabase/failure.dart';
 import '../../../../design/design.dart';
+import 'bab_frame.dart';
 
 /// Who is who on every screen of the review: your name and face, your
 /// partner's. Passed down so no stage reads providers for them.
@@ -30,12 +31,29 @@ class StageEnv {
   String partnerOr(String fallback) =>
       (partnerName?.trim().isNotEmpty ?? false) ? partnerName! : fallback;
 
-  Avatar avatar({required bool mine, double size = 28, Color? gap}) => Avatar(
-    initial: mine ? myName : partnerName,
-    role: mine ? AvatarRole.you : AvatarRole.partner,
-    image: mine ? myImage : partnerImage,
+  /// Your picture, or Hilo's until you have one.
+  ImageProvider get myPhoto =>
+      myImage ?? const AssetImage('assets/atcha/cast/avatar_hilo.webp');
+
+  /// Your partner's picture, or Selo's until they have one.
+  ImageProvider get partnerPhoto =>
+      partnerImage ?? const AssetImage('assets/atcha/cast/avatar_selo.webp');
+
+  /// One round photo of you or your partner.
+  Widget disc({required bool mine, double size = 30, bool onPaper = false}) =>
+      BabDisc(
+        image: mine ? myPhoto : partnerPhoto,
+        size: size,
+        onPaper: onPaper,
+        initial: mine ? myName : partnerName,
+      );
+
+  /// The two of you, overlapping.
+  Widget pair({double size = 26, bool onPaper = false}) => AtAvPair(
     size: size,
-    gapColor: gap,
+    onPaper: onPaper,
+    first: myPhoto,
+    second: partnerPhoto,
   );
 }
 

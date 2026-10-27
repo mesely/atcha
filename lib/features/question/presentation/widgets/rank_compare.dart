@@ -9,14 +9,14 @@ import 'hearts_rank.dart';
 
 /// The colour an option of a ranking wears in both columns, so the eye can
 /// follow one option from your list to your partner's.
-AtchaHue _optionHue(ActivityItem item, String id) {
+AtHue _optionHue(ActivityItem item, String id) {
   const cycle = [
-    AtchaHue.play,
-    AtchaHue.journey,
-    AtchaHue.deep,
-    AtchaHue.shared,
-    AtchaHue.talk,
-    AtchaHue.daily,
+    AtHue.coral,
+    AtHue.cini,
+    AtHue.lav,
+    AtHue.nar,
+    AtHue.sage,
+    AtHue.saffron,
   ];
   final i = item.options.indexWhere((o) => o.id == id);
   return cycle[(i < 0 ? 0 : i) % cycle.length];
@@ -86,7 +86,7 @@ class RankCompare extends StatelessWidget {
                 child: ResultVoiceHeader(
                   name: myName,
                   role: AvatarRole.you,
-                  nameColor: context.colors.textPrimary,
+                  nameColor: context.at.ivory,
                 ),
               ),
               const SizedBox(width: AtchaSpace.md),
@@ -94,7 +94,7 @@ class RankCompare extends StatelessWidget {
                 child: ResultVoiceHeader(
                   name: partnerName,
                   role: AvatarRole.partner,
-                  nameColor: context.colors.textPrimary,
+                  nameColor: context.at.ivory,
                 ),
               ),
             ],
@@ -150,8 +150,11 @@ class RankColumn extends StatelessWidget {
     required this.other,
     required this.name,
     required this.role,
+    this.showHeader = true,
   });
 
+  /// Without the face and name on top (inside a paper that has its own).
+  final bool showHeader;
   final ActivityItem item;
   final List<String> order;
 
@@ -162,13 +165,12 @@ class RankColumn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
     final lang = Localizations.localeOf(context).languageCode;
     final partner = role == AvatarRole.partner;
     final head = ResultVoiceHeader(
       name: name,
       role: role,
-      nameColor: colors.textPrimary,
+      nameColor: context.at.ivory,
     );
     return MergeSemantics(
       child: Semantics(
@@ -177,8 +179,7 @@ class RankColumn extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            head,
-            const SizedBox(height: AtchaSpace.sm),
+            if (showHeader) ...[head, const SizedBox(height: AtchaSpace.sm)],
             for (final (i, id) in order.indexed)
               Padding(
                 padding: const EdgeInsets.only(bottom: AtchaSpace.xs),
@@ -208,52 +209,52 @@ class _RankRow extends StatelessWidget {
 
   final int rank;
   final String label;
-  final AtchaHue hue;
+  final AtHue hue;
   final bool partner;
   final bool agree;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
-    final tone = colors.hue(hue);
+    final at = context.at;
+    final tone = at.hue(hue);
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 60),
       child: Container(
         decoration: BoxDecoration(
-          borderRadius: AtchaRadius.mdAll,
-          color: partner ? colors.blush : colors.paperHighlight,
+          borderRadius: BorderRadius.circular(14),
+          color: partner ? at.paper2 : at.paper,
+          boxShadow: const [
+            BoxShadow(color: Color(0x4714020A), offset: Offset(0, 2)),
+          ],
         ),
         clipBehavior: Clip.antiAlias,
         child: IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Container(width: 5, color: tone.deepInk.withValues(alpha: 0.85)),
-              const SizedBox(width: AtchaSpace.sm),
+              Container(width: 5, color: tone.ink),
+              const SizedBox(width: 10),
               Center(
                 child: Text(
                   '$rank',
-                  style: type
-                      .tabular(type.heroNumeral)
-                      .copyWith(
-                        fontSize: 24,
-                        height: 1,
-                        letterSpacing: 0,
-                        color: colors.onPaperSecondary,
-                      ),
+                  textScaler: AtchaType.heroNumeralScaler(context),
+                  style: AtType.lead.copyWith(
+                    fontSize: 24,
+                    height: 1,
+                    color: at.ink2,
+                  ),
                 ),
               ),
-              const SizedBox(width: AtchaSpace.sm),
+              const SizedBox(width: 10),
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: AtchaSpace.sm),
+                  padding: const EdgeInsets.symmetric(vertical: 8),
                   child: Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: Text(
                       label,
-                      style: type.footnote.copyWith(
-                        color: colors.onPaper,
+                      style: AtType.small.copyWith(
+                        color: at.ink,
                         fontWeight: FontWeight.w600,
                         height: 1.25,
                       ),
@@ -263,17 +264,17 @@ class _RankRow extends StatelessWidget {
               ),
               if (agree)
                 Padding(
-                  padding: const EdgeInsets.only(right: AtchaSpace.sm),
+                  padding: const EdgeInsets.only(right: 10),
                   child: Center(
-                    child: Icon(
-                      AtchaIcons.checkFill,
-                      size: AtchaIcons.sizeSmall,
-                      color: Color.lerp(colors.sage, colors.onPaper, 0.35),
+                    child: AtIcon(
+                      AtIcons.check,
+                      size: 20,
+                      color: const Color(0xFF3F7A4B),
                     ),
                   ),
                 )
               else
-                const SizedBox(width: AtchaSpace.sm),
+                const SizedBox(width: 10),
             ],
           ),
         ),

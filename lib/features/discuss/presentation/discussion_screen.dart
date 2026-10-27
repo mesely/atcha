@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart' show ScrollDirection;
+import 'package:flutter/rendering.dart' show RenderProxyBox, ScrollDirection;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -17,7 +17,6 @@ import '../../question/presentation/answer_text.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../../together/data/presence.dart';
-import '../../together/presentation/couple_faces.dart';
 import '../domain/discussion.dart';
 import 'discussion_labels.dart';
 import 'discussion_providers.dart';
@@ -26,12 +25,18 @@ import 'thread_live.dart';
 import 'widgets/contextual_conversation.dart' show TypingBubble;
 import 'widgets/conversation_header.dart';
 import 'widgets/discussion_result.dart';
+import 'widgets/konus_row.dart' show KonusMiniPair;
 import 'widgets/message_thread.dart';
-import 'widgets/reply_choice.dart';
+import 'widgets/result_reactions.dart';
 
 /// One thing you did together, its result, your reactions and the two of
 /// you talking about it. Opens from Konuş, from Today after a reveal and
 /// at the end of a round.
+///
+/// The page is the board's thread: a top bar with the two of you in the
+/// middle, cream and kraft bubbles, a felt input with a round send button,
+/// and, while the conversation is short, the pair sitting on a stool above
+/// the input.
 class DiscussionScreen extends ConsumerStatefulWidget {
   const DiscussionScreen({
     super.key,
@@ -69,6 +74,10 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
   bool _positioned = false;
   final _boundaryKey = GlobalKey();
   final _showJump = ValueNotifier<bool>(false);
+
+  /// How tall the page's content is: the pair sits above the composer only
+  /// while there is room for them.
+  final _contentHeight = ValueNotifier<double>(double.infinity);
 
   @override
   TextEditingController get threadInput => _input;
@@ -132,6 +141,7 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
   @override
   void dispose() {
     _showJump.dispose();
+    _contentHeight.dispose();
     _scroll.dispose();
     _input.dispose();
     _focus.dispose();
@@ -243,6 +253,7 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
     final l10n = context.l10n;
     final async = ref.watch(discussionProvider(widget.activityId));
     final detail = async.value;
+    final memory = widget.activityId.startsWith('memory:');
 
     if (detail == null) {
       Widget body;
@@ -262,7 +273,28 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
       } else {
         body = const _DiscussionSkeleton();
       }
-      return AtchaPage(children: [body]);
+      return Scaffold(
+        backgroundColor: Colors.transparent,
+        body: SafeArea(
+          bottom: false,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _ThreadBar(
+                summary: null,
+                activityId: widget.activityId,
+                memory: memory,
+              ),
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
+                  children: [body],
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
     }
 
     _followNewMessages(detail.messages.length);
@@ -304,16 +336,113 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
       );
     }
 
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (!memory) ...[
+          DiscussionResult(
+            detail: detail,
+            myName: myName,
+            partnerName: partnerName,
+          ),
+          if (detail.canDiscuss && detail.items.any((i) => i.revealed)) ...[
+            const SizedBox(height: 20),
+            _TogetherLine(
+              activityId: widget.activityId,
+              partnerName: partnerName,
+            ),
+          ],
+          // A round just opened: the next step is one tap away, in a kindred
+          // topic.
+          if (summary.gameTypeId != null &&
+              summary.packId != null &&
+              summary.revealed) ...[
+            const SizedBox(height: 20),
+            NextBondCard(after: summary.packId!),
+          ],
+        ],
+        // A memory's conversation shows its reactions once there are some
+        // (its name is already in the bar); a result always can be reacted
+        // to.
+        if (detail.canDiscuss && (!memory || summary.reactions.isNotEmpty)) ...[
+          const SizedBox(height: 20),
+          ResultReactions(
+            reactions: [
+              for (final r in summary.reactions)
+                AtchaEmojiReaction(
+                  emoji: r.emoji,
+                  count: r.count,
+                  mine: r.mine,
+                  partner: partnerId != null && r.userIds.contains(partnerId),
+                ),
+            ],
+            partnerName: partnerName,
+            onToggle: (emoji, on) => unawaited(_toggle(emoji, on)),
+          ),
+        ],
+        SizedBox(height: memory ? (summary.reactions.isEmpty ? 0 : 16) : 28),
+        if (detail.canDiscuss) ...[
+          if (!memory)
+            // The result's own conversation, with the quiet "Sonra
+            // konuşalım mı?".
+            ConversationHeader(activityId: widget.activityId),
+          if (summary.messageCount > detail.messages.length &&
+              _controller.hasOlder)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: AtLink(
+                l10n.discussOlderMessages,
+                onPressed: _loadingOlder ? null : _loadOlder,
+              ),
+            ),
+          if (detail.messages.isEmpty && !memory)
+            _Starters(
+              onPick: (text) {
+                _input.text = text;
+                _input.selection = TextSelection.collapsed(offset: text.length);
+                _focus.requestFocus();
+              },
+            ),
+          MessageThread(
+            onReply: reply,
+            onEdit: edit,
+            onDelete: (m) => unawaited(delete(m)),
+            onReact: (m, e) => unawaited(react(m, e)),
+            unreadBoundary: _unreadBoundary(detail.messages),
+            boundaryKey: _boundaryKey,
+            unreadLabel: l10n.discussNewMessages,
+            myUserId: ref.watch(sessionProvider).value?.userId,
+            messages: detail.messages,
+            myName: myName,
+            partnerName: partnerName,
+            myImage: ref.watch(myAvatarImageProvider),
+            partnerImage: ref.watch(partnerAvatarImageProvider),
+            onRetry: (clientId) => unawaited(_controller.retry(clientId)),
+          ),
+          AnimatedSize(
+            duration: context.motion.durationSmall,
+            curve: context.motion.curveFunctional,
+            alignment: Alignment.topLeft,
+            child: partnerTyping
+                ? TypingBubble(name: partnerName)
+                : const SizedBox(width: double.infinity),
+          ),
+        ] else
+          _AnswerFirst(onAnswer: () => _answer(detail)),
+      ],
+    );
+
     final thread = Scaffold(
       backgroundColor: Colors.transparent,
       body: SafeArea(
+        bottom: false,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _TopBar(
+            _ThreadBar(
               summary: summary,
               activityId: widget.activityId,
-              memory: widget.activityId.startsWith('memory:'),
+              memory: memory,
             ),
             Expanded(
               child: Stack(
@@ -323,141 +452,20 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
                     child: ListView(
                       controller: _scroll,
                       physics: const AlwaysScrollableScrollPhysics(),
-                      padding: const EdgeInsets.fromLTRB(
-                        AtchaSpace.gutter,
-                        AtchaSpace.sm,
-                        AtchaSpace.gutter,
-                        AtchaSpace.xl,
-                      ),
+                      padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
                       children: [
                         Center(
                           child: ConstrainedBox(
                             constraints: const BoxConstraints(
                               maxWidth: AtchaSpace.readable,
                             ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                if (!widget.activityId.startsWith(
-                                  'memory:',
-                                )) ...[
-                                  DiscussionResult(
-                                    detail: detail,
-                                    myName: myName,
-                                    partnerName: partnerName,
-                                  ),
-                                  if (detail.canDiscuss &&
-                                      detail.items.any((i) => i.revealed)) ...[
-                                    const SizedBox(height: AtchaSpace.lg),
-                                    _TogetherLine(
-                                      activityId: widget.activityId,
-                                      partnerName: partnerName,
-                                    ),
-                                  ],
-                                  // A round just opened: the next step is one
-                                  // tap away, in a kindred topic.
-                                  if (summary.gameTypeId != null &&
-                                      summary.packId != null &&
-                                      summary.revealed) ...[
-                                    const SizedBox(height: AtchaSpace.lg),
-                                    NextBondCard(after: summary.packId!),
-                                  ],
-                                ],
-                                const SizedBox(height: AtchaSpace.lg),
-                                if (detail.canDiscuss)
-                                  EmojiReactionBar(
-                                    reactions: [
-                                      for (final r in summary.reactions)
-                                        AtchaEmojiReaction(
-                                          emoji: r.emoji,
-                                          count: r.count,
-                                          mine: r.mine,
-                                          partner:
-                                              partnerId != null &&
-                                              r.userIds.contains(partnerId),
-                                        ),
-                                    ],
-                                    partnerName: partnerName,
-                                    onToggle: (emoji, on) =>
-                                        unawaited(_toggle(emoji, on)),
-                                  ),
-                                const SizedBox(height: AtchaSpace.x2l),
-                                if (detail.canDiscuss) ...[
-                                  if (widget.activityId.startsWith('memory:'))
-                                    Text(
-                                      summary.title?.resolve(
-                                            Localizations.localeOf(context)
-                                                .languageCode,
-                                          ) ??
-                                          '',
-                                      style: context.type.title3.copyWith(
-                                        color: context.colors.textPrimary,
-                                      ),
-                                    )
-                                  else
-                                    // The result's own conversation, with
-                                    // the quiet "Sonra konuşalım mı?".
-                                    ConversationHeader(
-                                      activityId: widget.activityId,
-                                    ),
-                                  if (summary.messageCount >
-                                          detail.messages.length &&
-                                      _controller.hasOlder)
-                                    AtchaButton.tertiary(
-                                      label: l10n.discussOlderMessages,
-                                      onPressed: _loadingOlder
-                                          ? null
-                                          : _loadOlder,
-                                    ),
-                                  if (detail.messages.isEmpty &&
-                                      !widget.activityId.startsWith('memory:'))
-                                    _Starters(
-                                      onPick: (text) {
-                                        _input.text = text;
-                                        _input.selection =
-                                            TextSelection.collapsed(
-                                              offset: text.length,
-                                            );
-                                        _focus.requestFocus();
-                                      },
-                                    ),
-                                  MessageThread(
-                                    onReply: reply,
-                                    onEdit: edit,
-                                    onDelete: (m) => unawaited(delete(m)),
-                                    onReact: (m, e) => unawaited(react(m, e)),
-                                    unreadBoundary: _unreadBoundary(
-                                      detail.messages,
-                                    ),
-                                    boundaryKey: _boundaryKey,
-                                    unreadLabel: l10n.discussNewMessages,
-                                    myUserId: ref
-                                        .watch(sessionProvider)
-                                        .value
-                                        ?.userId,
-                                    messages: detail.messages,
-                                    myName: myName,
-                                    partnerName: partnerName,
-                                    myImage: ref.watch(myAvatarImageProvider),
-                                    partnerImage: ref.watch(
-                                      partnerAvatarImageProvider,
-                                    ),
-                                    onRetry: (clientId) =>
-                                        unawaited(_controller.retry(clientId)),
-                                  ),
-                                  AnimatedSize(
-                                    duration: context.motion.durationSmall,
-                                    curve: context.motion.curveFunctional,
-                                    alignment: Alignment.topLeft,
-                                    child: partnerTyping
-                                        ? TypingBubble(name: partnerName)
-                                        : const SizedBox(
-                                            width: double.infinity,
-                                          ),
-                                  ),
-                                ] else
-                                  _AnswerFirst(onAnswer: () => _answer(detail)),
-                              ],
+                            child: _MeasureHeight(
+                              onChange: (h) {
+                                if (_contentHeight.value != h) {
+                                  _contentHeight.value = h;
+                                }
+                              },
+                              child: content,
                             ),
                           ),
                         ),
@@ -465,9 +473,11 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
                     ),
                   ),
                   if (detail.canDiscuss)
+                    _PairOnStool(contentHeight: _contentHeight),
+                  if (detail.canDiscuss)
                     PositionedDirectional(
-                      end: AtchaSpace.lg,
-                      bottom: AtchaSpace.md,
+                      end: 24,
+                      bottom: 12,
                       child: ValueListenableBuilder<bool>(
                         valueListenable: _showJump,
                         builder: (context, show, _) {
@@ -486,9 +496,9 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
                                   scale: show || motion.reduced ? 1 : 0.85,
                                   duration: motion.durationSmall,
                                   curve: motion.curveFunctional,
-                                  child: AtchaIconButton(
-                                    icon: AtchaIcons.chevronDown,
-                                    style: AtchaIconButtonStyle.glass,
+                                  child: AtIconButton(
+                                    AtIcons.chevD,
+                                    key: const ValueKey('thread-jump'),
                                     semanticLabel: l10n.discussJumpLatest,
                                     onPressed: show
                                         ? () => unawaited(
@@ -526,11 +536,96 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
         ),
       ),
     );
-    if (widget.activityId.startsWith('memory:')) return thread;
+    if (memory) return thread;
     // The thread is announced to your partner while it is open (presence).
     return PresenceScope(
       surface: PresenceSurface.activity(widget.activityId),
       child: thread,
+    );
+  }
+}
+
+/// Reports the height of its child after layout.
+class _MeasureHeight extends SingleChildRenderObjectWidget {
+  const _MeasureHeight({required this.onChange, required super.child});
+
+  final ValueChanged<double> onChange;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderMeasureHeight(onChange);
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    covariant _RenderMeasureHeight renderObject,
+  ) => renderObject.onChange = onChange;
+}
+
+class _RenderMeasureHeight extends RenderProxyBox {
+  _RenderMeasureHeight(this.onChange);
+
+  ValueChanged<double> onChange;
+  double? _last;
+
+  @override
+  void performLayout() {
+    super.performLayout();
+    final h = size.height;
+    if (h == _last) return;
+    _last = h;
+    WidgetsBinding.instance.addPostFrameCallback((_) => onChange(h));
+  }
+}
+
+/// The pair, sitting on a stool above the input: a small reward while the
+/// conversation is short. It leaves (fades and gives its place) as soon as
+/// the messages, or the keyboard, would reach it.
+class _PairOnStool extends StatelessWidget {
+  const _PairOnStool({required this.contentHeight});
+
+  final ValueNotifier<double> contentHeight;
+
+  static const _height = 118.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final motion = context.motion;
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: LayoutBuilder(
+          builder: (context, c) => ValueListenableBuilder<double>(
+            valueListenable: contentHeight,
+            builder: (context, content, _) {
+              // The figure needs its height, its 36 above the input and a
+              // breath above the last message.
+              final room = c.maxHeight - content - 36;
+              final show = room >= _height + 24;
+              return Align(
+                alignment: AlignmentDirectional.bottomEnd,
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                    end: 30,
+                    bottom: 36,
+                  ),
+                  child: ExcludeSemantics(
+                    child: AnimatedOpacity(
+                      opacity: show ? 1 : 0,
+                      duration: motion.durationSmall,
+                      curve: motion.curveFunctional,
+                      child: Image.asset(
+                        AtchaLove.lap.asset,
+                        height: _height,
+                        gaplessPlayback: true,
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
     );
   }
 }
@@ -548,14 +643,18 @@ class _TogetherLine extends ConsumerWidget {
     final presence = ref.watch(partnerPresenceProvider).value;
     if (presence == null || !presence.inApp) return const SizedBox.shrink();
     final here = presence.on(PresenceSurface.activity(activityId));
+    final at = context.at;
+    final mine = ref.watch(myAvatarImageProvider);
+    final theirs = ref.watch(partnerAvatarImageProvider);
     return Row(
       children: [
-        CoupleFaces(
+        KonusMiniPair(
           size: 22,
-          you: FaceState.done,
-          partner: here ? FaceState.here : FaceState.done,
+          me: mine ?? const AssetImage('assets/atcha/cast/avatar_hilo.webp'),
+          partner:
+              theirs ?? const AssetImage('assets/atcha/cast/avatar_selo.webp'),
         ),
-        const SizedBox(width: AtchaSpace.sm),
+        const SizedBox(width: 12),
         Expanded(
           child: Semantics(
             liveRegion: true,
@@ -563,10 +662,8 @@ class _TogetherLine extends ConsumerWidget {
               here
                   ? context.l10n.presenceOnThis
                   : context.l10n.presenceHere(partnerName),
-              style: context.type.footnote.copyWith(
-                color: here
-                    ? context.colors.rose
-                    : context.colors.textSecondary,
+              style: AtType.cap.copyWith(
+                color: here ? at.hue(AtHue.rose).deep : at.ivory2,
               ),
             ),
           ),
@@ -592,21 +689,13 @@ class _Starters extends StatelessWidget {
       l10n.konusStarterRemind,
     ];
     return Padding(
-      padding: const EdgeInsets.only(bottom: AtchaSpace.lg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 6,
         children: [
-          Text(
-            l10n.konusStartersTitle,
-            style: context.type.subhead.copyWith(
-              color: context.colors.textSecondary,
-            ),
-          ),
-          const SizedBox(height: AtchaSpace.sm),
-          ReplyChoice.grid([
-            for (final t in starters)
-              ReplyChoice(label: t, onPressed: () => onPick(t)),
-          ]),
+          for (final t in starters)
+            AtChip(t, hue: AtHue.rose, onPressed: () => onPick(t)),
         ],
       ),
     );
@@ -639,8 +728,7 @@ class _Recap extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final summary = detail.summary;
     final day = summary.day;
@@ -652,19 +740,15 @@ class _Recap extends ConsumerWidget {
       key: const ValueKey('discussion-recap'),
       backgroundColor: Colors.transparent,
       body: SafeArea(
+        bottom: false,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _TopBar(summary: summary, activityId: activityId),
+            _ThreadBar(summary: summary, activityId: activityId),
             Expanded(
               child: ListView(
                 controller: scroll,
-                padding: const EdgeInsets.fromLTRB(
-                  AtchaSpace.gutter,
-                  AtchaSpace.sm,
-                  AtchaSpace.gutter,
-                  AtchaSpace.x3l,
-                ),
+                padding: const EdgeInsets.fromLTRB(24, 12, 24, 48),
                 children: [
                   Center(
                     child: ConstrainedBox(
@@ -678,11 +762,9 @@ class _Recap extends ConsumerWidget {
                             Text(
                               DateFormat.yMMMMEEEEd(locale).format(day),
                               key: const ValueKey('recap-date'),
-                              style: type.footnote.copyWith(
-                                color: colors.textTertiary,
-                              ),
+                              style: AtType.cap.copyWith(color: at.ivory3),
                             ),
-                            const SizedBox(height: AtchaSpace.md),
+                            const SizedBox(height: 14),
                           ],
                           DiscussionResult(
                             detail: detail,
@@ -691,72 +773,70 @@ class _Recap extends ConsumerWidget {
                             recap: true,
                           ),
                           if (reactions.isNotEmpty) ...[
-                            const SizedBox(height: AtchaSpace.md),
+                            const SizedBox(height: 14),
                             Wrap(
-                              spacing: AtchaSpace.sm,
+                              spacing: 12,
                               children: [
                                 for (final r in reactions)
                                   Text(
                                     r.count > 1
                                         ? '${r.emoji} ${r.count}'
                                         : r.emoji,
-                                    style: type.title3,
+                                    style: AtType.lead.copyWith(
+                                      color: at.ivory,
+                                    ),
                                   ),
                               ],
                             ),
                           ],
                           if (detail.messages.isNotEmpty) ...[
-                            const SizedBox(height: AtchaSpace.x2l),
-                            GlassSurface(
+                            const SizedBox(height: 32),
+                            Column(
                               key: const ValueKey('recap-messages'),
-                              padding: const EdgeInsets.fromLTRB(
-                                AtchaSpace.md,
-                                AtchaSpace.lg,
-                                AtchaSpace.md,
-                                AtchaSpace.md,
-                              ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Icon(
-                                        AtchaIcons.quote,
-                                        size: 18,
-                                        color: colors.rose,
-                                      ),
-                                      const SizedBox(width: AtchaSpace.sm),
-                                      Expanded(
-                                        child: Text(
-                                          context.l10n.threadWhatSaidEachOther,
-                                          style: type.subhead.copyWith(
-                                            color: colors.textSecondary,
-                                            fontStyle: FontStyle.italic,
-                                          ),
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Row(
+                                  children: [
+                                    AtIcon(
+                                      AtIcons.quote,
+                                      size: 18,
+                                      color: at.hue(AtHue.rose).ink,
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: Text(
+                                        context.l10n.threadWhatSaidEachOther,
+                                        style: AtType.section.copyWith(
+                                          color: at.ivory,
+                                          fontSize: 20,
+                                          height: 26 / 20,
                                         ),
                                       ),
-                                    ],
-                                  ),
-                                  if (hasOlder)
-                                    AtchaButton.tertiary(
-                                      label: context.l10n.discussOlderMessages,
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 14),
+                                if (hasOlder)
+                                  Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: AtLink(
+                                      context.l10n.discussOlderMessages,
                                       onPressed: loadingOlder
                                           ? null
                                           : onLoadOlder,
                                     ),
-                                  const SizedBox(height: AtchaSpace.sm),
-                                  MessageThread(
-                                    messages: detail.messages,
-                                    myName: myName,
-                                    partnerName: partnerName,
-                                    myImage: ref.watch(myAvatarImageProvider),
-                                    partnerImage: ref.watch(
-                                      partnerAvatarImageProvider,
-                                    ),
-                                    onRetry: (_) {},
                                   ),
-                                ],
-                              ),
+                                MessageThread(
+                                  messages: detail.messages,
+                                  myName: myName,
+                                  partnerName: partnerName,
+                                  myImage: ref.watch(myAvatarImageProvider),
+                                  partnerImage: ref.watch(
+                                    partnerAvatarImageProvider,
+                                  ),
+                                  onRetry: (_) {},
+                                ),
+                              ],
                             ),
                           ],
                         ],
@@ -773,57 +853,122 @@ class _Recap extends ConsumerWidget {
   }
 }
 
-class _TopBar extends StatelessWidget {
-  const _TopBar({
+/// The board's top bar of a thread: back and more at the edges, the two of
+/// you in the middle and, under them, what the conversation is about.
+class _ThreadBar extends ConsumerWidget {
+  const _ThreadBar({
     required this.summary,
     required this.activityId,
     this.memory = false,
   });
 
-  final DiscussionSummary summary;
+  final DiscussionSummary? summary;
   final bool memory;
   final String activityId;
 
-  @override
-  Widget build(BuildContext context) {
-    final locale = Localizations.localeOf(context).toLanguageTag();
-    final day = summary.day;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AtchaSpace.md,
-        AtchaSpace.xs,
-        AtchaSpace.md,
-        0,
+  Future<void> _more(BuildContext context) async {
+    final l10n = context.l10n;
+    final report = await showAtchaBottomSheet<bool>(
+      context,
+      builder: (sheet) => AtRow(
+        title: l10n.reportTitle,
+        icon: AtIcons.flag,
+        hue: AtHue.nar,
+        divider: false,
+        trailing: const SizedBox(width: 4),
+        onPressed: () => Navigator.of(sheet).pop(true),
       ),
-      child: Row(
+    );
+    if (report == true && context.mounted) {
+      unawaited(
+        context.push(
+          Routes.report(
+            kind: memory ? 'memory' : 'activity',
+            target: memory ? activityId.substring(7) : activityId,
+          ),
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final s = summary;
+    final day = s?.day;
+    final parts = [
+      if (memory)
+        (s?.title?.resolve(Localizations.localeOf(context).languageCode) ??
+            l10n.memoryConversation)
+      else if (s != null)
+        discussionCategoryLabel(context, s),
+      if (!memory && day != null) DateFormat.MMMMd(locale).format(day),
+    ].join(' · ');
+    final mine = ref.watch(myAvatarImageProvider);
+    final theirs = ref.watch(partnerAvatarImageProvider);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: Column(
         children: [
-          const AtchaBackButton(),
-          IconButton(
-            tooltip: context.l10n.reportTitle,
-            icon: const Icon(AtchaIcons.privacy),
-            onPressed: () => context.push(
-              Routes.report(
-                kind: memory ? 'memory' : 'activity',
-                target: memory ? activityId.substring(7) : activityId,
-              ),
+          SizedBox(
+            height: 44,
+            child: Stack(
+              children: [
+                Positioned(
+                  left: 0,
+                  top: 0,
+                  child: AtIconButton(
+                    AtIcons.back,
+                    key: const ValueKey('thread-back'),
+                    semanticLabel: l10n.commonBack,
+                    onPressed: () =>
+                        unawaited(Navigator.of(context).maybePop()),
+                  ),
+                ),
+                Positioned(
+                  right: 0,
+                  top: 0,
+                  child: AtIconButton(
+                    AtIcons.more,
+                    key: const ValueKey('thread-more'),
+                    semanticLabel: l10n.konusThreadMore,
+                    onPressed: () => unawaited(_more(context)),
+                  ),
+                ),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: 2,
+                  child: Center(
+                    child: KonusMiniPair(
+                      size: 36,
+                      me:
+                          mine ??
+                          const AssetImage(
+                            'assets/atcha/cast/avatar_hilo.webp',
+                          ),
+                      partner:
+                          theirs ??
+                          const AssetImage(
+                            'assets/atcha/cast/avatar_selo.webp',
+                          ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
-          const SizedBox(width: AtchaSpace.sm),
-          Expanded(
-            // One line, even at large text: it shrinks rather than wraps
-            // into the thread beneath it.
+          const SizedBox(height: 6),
+          // One line even at large text: it eases back (to 1.3x at most)
+          // and shrinks rather than wrapping into the thread beneath it.
+          MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 1.3,
             child: FittedBox(
               fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              child: Eyebrow.parts([
-                memory
-                    ? context.l10n.memoryConversation
-                    : discussionCategoryLabel(context, summary),
-                if (day != null) DateFormat.MMMMd(locale).format(day),
-              ]),
+              child: Semantics(header: true, child: AtEyebrow(parts)),
             ),
           ),
-          const SizedBox(width: AtchaSpace.minTarget),
         ],
       ),
     );
@@ -838,18 +983,18 @@ class _AnswerFirst extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
           l10n.discussAnswerFirst,
           textAlign: TextAlign.center,
-          style: context.type.subhead.copyWith(color: colors.textSecondary),
+          style: AtType.small.copyWith(color: context.at.ivory2),
         ),
-        const SizedBox(height: AtchaSpace.lg),
-        AtchaButton.primary(
+        const SizedBox(height: 20),
+        AtButton(
           label: l10n.discussAnswerAction,
+          kind: AtButtonKind.canvas,
           onPressed: onAnswer,
         ),
       ],

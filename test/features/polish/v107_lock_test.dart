@@ -181,7 +181,7 @@ void main() {
   });
 
   group('Kaç Kalp? result', () {
-    testWidgets('glass hearts, no "3 kalp" on screen, the number for screen '
+    testWidgets('hearts, no "3 kalp" on screen, the number for screen '
         'readers; an old 0 renders', (tester) async {
       final semantics = tester.ensureSemantics();
       await pumpScreen(
@@ -195,7 +195,7 @@ void main() {
       expect(find.textContaining('kalp'), findsNothing);
       expect(find.bySemanticsLabel('3 kalp'), findsOneWidget);
       expect(find.bySemanticsLabel('Kalp yok'), findsOneWidget);
-      expect(find.byType(Image), findsNWidgets(10));
+      expect(find.byType(AtIcon), findsNWidgets(10));
       expect(tester.takeException(), isNull);
       semantics.dispose();
     });

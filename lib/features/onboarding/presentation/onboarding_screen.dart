@@ -6,13 +6,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/analytics/analytics.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
-import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../couple/domain/invite.dart';
 import '../../couple/presentation/connected_moment.dart';
 import '../../couple/presentation/widgets/enter_code_panel.dart';
 import '../../couple/presentation/widgets/invite_panel.dart';
-import '../../couple/presentation/widgets/pair_mark.dart';
 import '../../safety/legal_acceptance.dart';
 import '../../session/data/session_repository.dart';
 import '../../session/domain/session_snapshot.dart';
@@ -25,9 +23,12 @@ import 'widgets/flow_layout.dart';
 /// Three short steps, well under 90 seconds: your name, when you two began
 /// (optional), and connecting. Nothing else is asked up front.
 ///
-/// Someone who came to join a partner ("Davet kodum var", an invite link)
+/// Someone who came to join a partner (an invite link, "Davet kodum var")
 /// skips the date: it belongs to the couple they are joining, so they go
 /// from their name straight to the code.
+///
+/// Each step is the board's taped paper (the pair looking over its edge)
+/// with the one thing asked on it; the last is the board's invite screen.
 ///
 /// Finishing calls `complete_onboarding` and refreshes the session; the
 /// router then lands on Today, where the first question is waiting.
@@ -39,12 +40,6 @@ class OnboardingScreen extends ConsumerWidget {
   /// Steps: 0 name, 1 us (start date), 2 connect.
   static const connectStep = 2;
   static const nameMaxLength = 40;
-
-  /// The art object at the head of a step.
-  static const double artSize = AtchaSpace.x5l + AtchaSpace.xl;
-
-  /// The small object on the long-distance tile.
-  static const double tileArtSize = AtchaSpace.x3l + AtchaSpace.sm;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -330,6 +325,7 @@ class _OnboardingFlowState extends ConsumerState<_OnboardingFlow> {
           ? session.couple?.relationshipStart
           : null;
       return Scaffold(
+        backgroundColor: Colors.transparent,
         body: PartnerConnectedMoment(
           yourName: _draft.name,
           partnerName: linked.partnerName.isEmpty
@@ -359,54 +355,32 @@ class _OnboardingFlowState extends ConsumerState<_OnboardingFlow> {
       child: ConnectedMomentListener(
         onConnected: _partnerJoined,
         child: Scaffold(
-          body: SafeArea(
-            bottom: false,
-            child: Column(
-              children: [
-                _ProgressBar(
-                  current: step == 0
-                      ? 1
-                      : _joining
-                      ? 2
-                      : step + 1,
-                  total: _joining
-                      ? OnboardingScreen.stepCount - 1
-                      : OnboardingScreen.stepCount,
-                  onBack: step > 0 ? _back : null,
-                ),
-                Expanded(
-                  child: AnimatedSwitcher(
-                    duration: motion.base,
-                    switchInCurve: motion.curve,
-                    switchOutCurve: motion.curve,
-                    transitionBuilder: (child, animation) => FadeTransition(
-                      opacity: animation,
-                      child: SlideTransition(
-                        position: Tween(
-                          begin: Offset(
-                            motion.reduced ? 0 : 0.04 * _direction,
-                            0,
-                          ),
-                          end: Offset.zero,
-                        ).animate(animation),
-                        child: child,
-                      ),
-                    ),
-                    child: KeyedSubtree(
-                      key: ValueKey(
-                        step == OnboardingScreen.connectStep
-                            ? 'connect-${_mode.name}'
-                            : step,
-                      ),
-                      child: switch (step) {
-                        0 => _nameStep(context),
-                        1 => _usStep(context),
-                        _ => _connectStep(context),
-                      },
-                    ),
-                  ),
-                ),
-              ],
+          backgroundColor: Colors.transparent,
+          body: AnimatedSwitcher(
+            duration: motion.base,
+            switchInCurve: motion.curve,
+            switchOutCurve: motion.curve,
+            transitionBuilder: (child, animation) => FadeTransition(
+              opacity: animation,
+              child: SlideTransition(
+                position: Tween(
+                  begin: Offset(motion.reduced ? 0 : 0.04 * _direction, 0),
+                  end: Offset.zero,
+                ).animate(animation),
+                child: child,
+              ),
+            ),
+            child: KeyedSubtree(
+              key: ValueKey(
+                step == OnboardingScreen.connectStep
+                    ? 'connect-${_mode.name}'
+                    : step,
+              ),
+              child: switch (step) {
+                0 => _nameStep(context),
+                1 => _usStep(context),
+                _ => _connectStep(context),
+              },
             ),
           ),
         ),
@@ -414,100 +388,60 @@ class _OnboardingFlowState extends ConsumerState<_OnboardingFlow> {
     );
   }
 
+  /// The top row of a step: back (not on the first) and its place in the
+  /// short list of steps (two for a joiner).
+  Widget _topBar() {
+    final step = _draft.step;
+    return FlowTopBar(
+      onBack: step > 0 ? _back : null,
+      trailing: step == OnboardingScreen.connectStep
+          ? null
+          : FlowProgress(
+              current: step == 0 ? 1 : step + 1,
+              total: _joining
+                  ? OnboardingScreen.stepCount - 1
+                  : OnboardingScreen.stepCount,
+            ),
+    );
+  }
+
   Widget _nameStep(BuildContext context) {
     final l10n = context.l10n;
     final valid = _name.text.trim().isNotEmpty;
     return FlowLayout(
-      actions: [
-        AtchaButton.primary(
-          label: l10n.commonContinue,
-          loading: _savingName,
-          onPressed: valid ? _submitName : null,
-        ),
-      ],
+      topBar: _topBar(),
       children: [
         FlowHeader(
-          art: _NamePreview(name: _name.text.trim()),
           title: l10n.onboardingNameTitle,
           body: l10n.onboardingNameBody,
         ),
-        const SizedBox(height: AtchaSpace.x2l),
-        AutofillGroup(
-          child: AtchaTextField(
-            leading: AtchaIcons.profile,
-            controller: _name,
-            hint: l10n.onboardingNameHint,
-            autofillHints: const [AutofillHints.givenName],
-            textCapitalization: TextCapitalization.words,
-            textInputAction: TextInputAction.done,
-            maxLength: OnboardingScreen.nameMaxLength,
-            autofocus: _draft.name.isEmpty,
-            onChanged: (_) => setState(() {}),
-            onSubmitted: (_) => _submitName(),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _usStep(BuildContext context) {
-    final l10n = context.l10n;
-    return FlowLayout(
-      actions: [
-        AtchaButton.primary(
-          label: l10n.commonContinue,
-          loading: _savingCouple && _draft.relationshipStart != null,
-          onPressed: _draft.relationshipStart == null
-              ? null
-              : () => _leaveDateStep(skip: false),
-        ),
-        const SizedBox(height: AtchaSpace.sm),
-        AtchaButton.tertiary(
-          label: l10n.onboardingLater,
-          expand: true,
-          onPressed: _savingCouple ? null : () => _leaveDateStep(skip: true),
-        ),
-      ],
-      children: [
-        FlowHeader(
-          art: const ArtObject(
-            AtchaObject.spiralCalendar,
-            size: OnboardingScreen.artSize,
-          ),
-          title: l10n.onboardingUsTitle,
-          body: l10n.onboardingUsBody,
-        ),
-        const SizedBox(height: AtchaSpace.x2l),
-        StartDateField(
-          value: _draft.relationshipStart,
-          today: _today,
-          onPressed: _pickDate,
-        ),
-        const SizedBox(height: AtchaSpace.lg),
-        GlassSurface(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            AtchaSpace.md,
-            AtchaSpace.xs,
-            AtchaSpace.lg,
-            AtchaSpace.xs,
-          ),
-          child: Row(
+        SizedBox(height: flowCardGap(context)),
+        FlowCard(
+          eyebrow: l10n.onboardingNameLabel,
+          tape: AtHue.saffron,
+          peekAlt: false,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              ArtObject(
-                AtchaObject.airplane,
-                size: OnboardingScreen.tileArtSize,
-                shadow: false,
-                glowColor: context.colors.champagne,
-              ),
-              const SizedBox(width: AtchaSpace.xs),
-              Expanded(
-                child: AtchaSwitchTile(
-                  title: l10n.onboardingLongDistance,
-                  subtitle: l10n.onboardingLongDistanceDetail,
-                  value: _draft.longDistance,
-                  divider: false,
-                  onChanged: (v) => _update(_draft.copyWith(longDistance: v)),
+              AutofillGroup(
+                child: AtField(
+                  controller: _name,
+                  icon: AtIcons.user,
+                  hint: l10n.onboardingNameHint,
+                  semanticLabel: l10n.onboardingNameHint,
+                  autofillHints: const [AutofillHints.givenName],
+                  textCapitalization: TextCapitalization.words,
+                  textInputAction: TextInputAction.done,
+                  maxLength: OnboardingScreen.nameMaxLength,
+                  autofocus: _draft.name.isEmpty,
+                  onChanged: (_) => setState(() {}),
+                  onSubmitted: (_) => _submitName(),
                 ),
+              ),
+              const SizedBox(height: 18),
+              FlowButton(
+                label: l10n.commonContinue,
+                onPressed: valid && !_savingName ? _submitName : null,
               ),
             ],
           ),
@@ -516,46 +450,117 @@ class _OnboardingFlowState extends ConsumerState<_OnboardingFlow> {
     );
   }
 
+  Widget _usStep(BuildContext context) {
+    final l10n = context.l10n;
+    final at = context.at;
+    return FlowLayout(
+      topBar: _topBar(),
+      children: [
+        FlowHeader(title: l10n.onboardingUsTitle, body: l10n.onboardingUsBody),
+        SizedBox(height: flowCardGap(context)),
+        FlowCard(
+          eyebrow: l10n.onboardingDateLabel,
+          tape: AtHue.coral,
+          tapeLeft: null,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              StartDateField(
+                value: _draft.relationshipStart,
+                today: _today,
+                onPressed: _pickDate,
+              ),
+              const SizedBox(height: 18),
+              FlowButton(
+                label: l10n.commonContinue,
+                onPressed: _draft.relationshipStart == null || _savingCouple
+                    ? null
+                    : () => _leaveDateStep(skip: false),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+        AtFelt(
+          flat: true,
+          padding: const EdgeInsets.fromLTRB(14, 12, 6, 12),
+          child: Row(
+            children: [
+              const AtTile(hue: AtHue.lav, icon: AtIcons.globe),
+              const SizedBox(width: 12),
+              Expanded(
+                // The words toggle it too; the switch carries the semantics.
+                child: ExcludeSemantics(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => _update(
+                      _draft.copyWith(longDistance: !_draft.longDistance),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          l10n.onboardingLongDistance,
+                          style: AtType.rowTitle.copyWith(color: at.ivory),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          l10n.onboardingLongDistanceDetail,
+                          style: AtType.cap.copyWith(color: at.ivory3),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              AtSwitch(
+                value: _draft.longDistance,
+                hue: AtHue.lav,
+                semanticLabel: l10n.onboardingLongDistance,
+                onChanged: (v) => _update(_draft.copyWith(longDistance: v)),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        AtLink(
+          l10n.onboardingLater,
+          onPressed: _savingCouple ? null : () => _leaveDateStep(skip: true),
+        ),
+        AtLink(l10n.connectHaveCode, onPressed: _haveCode),
+      ],
+    );
+  }
+
+  /// "Davet kodum var": straight to the code, past the date that belongs to
+  /// the couple being joined.
+  void _haveCode() {
+    _setMode(ConnectMode.enter);
+    _goTo(OnboardingScreen.connectStep);
+  }
+
   Widget _connectStep(BuildContext context) {
     final l10n = context.l10n;
     final session = ref.watch(sessionProvider).value;
-    final header = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        FlowHeader(
-          title: l10n.onboardingConnectTitle,
-          body: _mode == ConnectMode.invite
-              ? l10n.connectInviteBody
-              : l10n.connectEnterBody,
-        ),
-        const SizedBox(height: AtchaSpace.xl),
-        SegmentedControl<ConnectMode>(
-          segments: [
-            Segment(
-              value: ConnectMode.invite,
-              label: l10n.connectSegmentInvite,
-            ),
-            Segment(value: ConnectMode.enter, label: l10n.connectSegmentEnter),
-          ],
-          selected: _mode,
-          onChanged: _setMode,
-        ),
-      ],
-    );
+    final topBar = _topBar();
     return switch (_mode) {
       ConnectMode.invite => InvitePanel(
-        header: header,
+        topBar: topBar,
+        title: l10n.onboardingConnectTitle,
+        body: l10n.onboardingInviteBody,
         source: 'onboarding',
         initialInvite: session?.pendingInvite,
         continueBusy: _finishing,
         notice: _finishError,
         onContinue: () => _finish('invited'),
         onSkip: () => _finish('skipped'),
+        onHaveCode: () => _setMode(ConnectMode.enter),
       ),
       ConnectMode.enter => EnterCodePanel(
-        header: header,
-        yourName: _draft.name,
+        topBar: topBar,
+        title: l10n.connectEnterTitle,
+        body: l10n.connectEnterBody,
         initialCode: _pendingCode,
         onJoined: _joined,
         notice: _finishError,
@@ -564,62 +569,4 @@ class _OnboardingFlowState extends ConsumerState<_OnboardingFlow> {
       ),
     };
   }
-}
-
-/// Your circle, set with the initial of the name as it is typed, beside
-/// the empty circle your partner will fill: the brand mark, half drawn.
-class _NamePreview extends StatelessWidget {
-  const _NamePreview({required this.name});
-
-  final String name;
-
-  static const double size = AtchaSpace.x4l + AtchaSpace.sm;
-
-  @override
-  Widget build(BuildContext context) => FlowGlow(
-    child: Padding(
-      padding: const EdgeInsets.all(AtchaSpace.sm),
-      child: PairMark(
-        size: size,
-        yourName: name.isEmpty ? null : name,
-        reserveTravel: false,
-        semanticLabel: name.isEmpty ? null : context.l10n.onboardingNamePreview,
-      ),
-    ),
-  );
-}
-
-/// Back arrow and the progress line (three steps, two for a joiner).
-class _ProgressBar extends StatelessWidget {
-  const _ProgressBar({
-    required this.current,
-    required this.total,
-    required this.onBack,
-  });
-
-  final int current;
-  final int total;
-  final VoidCallback? onBack;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(
-      AtchaSpace.md,
-      AtchaSpace.sm,
-      AtchaSpace.gutter,
-      0,
-    ),
-    child: Row(
-      children: [
-        SizedBox.square(
-          dimension: AtchaSpace.minTarget,
-          child: onBack == null ? null : FlowBackButton(onPressed: onBack!),
-        ),
-        const SizedBox(width: AtchaSpace.sm),
-        Expanded(
-          child: StepProgress(current: current, total: total),
-        ),
-      ],
-    ),
-  );
 }

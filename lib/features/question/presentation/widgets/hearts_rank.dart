@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -6,8 +7,10 @@ import 'package:flutter/services.dart';
 import '../../../../design/design.dart';
 import '../../domain/activity_item.dart';
 
-/// One to five glass hearts (1/5 … 5/5). "Kaç Kalp?" starts at one heart;
-/// only the monthly check-in keeps an explicit "Hiç" ([allowZero]).
+/// One to five hearts (1/5 … 5/5), drawn with the board's thread-line heart:
+/// the hearts you give are lit with a patch of the hue behind them, the rest
+/// stay a faint outline. "Kaç Kalp?" starts at one heart; only the monthly
+/// check-in keeps an explicit "Hiç" ([allowZero]).
 class HeartsComposer extends StatelessWidget {
   const HeartsComposer({
     super.key,
@@ -27,16 +30,17 @@ class HeartsComposer extends StatelessWidget {
   final bool allowZero;
   final String minLabel;
   final String maxLabel;
+
+  /// The hue of the lit hearts; the heart colour (nar) when null.
   final Color? accent;
   final bool onPaper;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
-    final ink = onPaper ? colors.onPaper : colors.textPrimary;
-    final soft = onPaper ? colors.onPaperSecondary : colors.textSecondary;
-    final heart = accent ?? colors.rose;
+    final at = context.at;
+    final ink = onPaper ? at.ink : at.ivory;
+    final soft = onPaper ? at.ink2 : at.ivory2;
+    final lit = accent ?? at.hue(AtHue.nar).ink;
     final v = value;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -44,14 +48,15 @@ class HeartsComposer extends StatelessWidget {
         Semantics(
           liveRegion: true,
           child: Text(
-            v == null
-                ? (context.l10n.heartsTapHearts)
-                : heartsLabel(context, v),
+            v == null ? context.l10n.heartsTapHearts : heartsLabel(context, v),
             textAlign: TextAlign.center,
-            style: type.headline.copyWith(color: v == null ? soft : ink),
+            style: AtType.lead.copyWith(
+              fontStyle: FontStyle.italic,
+              color: v == null ? soft : ink,
+            ),
           ),
         ),
-        const SizedBox(height: AtchaSpace.md),
+        const SizedBox(height: 14),
         FittedBox(
           fit: BoxFit.scaleDown,
           child: Row(
@@ -60,11 +65,11 @@ class HeartsComposer extends StatelessWidget {
               if (allowZero) ...[
                 _ZeroChip(
                   selected: v == 0,
-                  color: heart,
+                  color: lit,
                   ink: ink,
                   onPressed: () => onChanged(0),
                 ),
-                const SizedBox(width: AtchaSpace.xs),
+                const SizedBox(width: 6),
               ],
               for (var i = 1; i <= 5; i++)
                 AtchaPressable(
@@ -72,31 +77,19 @@ class HeartsComposer extends StatelessWidget {
                   semanticLabel: context.l10n.heartsHearts(i),
                   selected: v != null && v >= i,
                   haptic: AtchaHaptic.selection,
-                  borderRadius: AtchaRadius.pillAll,
+                  borderRadius: BorderRadius.circular(26),
                   onPressed: () => onChanged(i),
                   builder: (context, state) => SizedBox.square(
-                    dimension: 52,
+                    dimension: 56,
                     child: Center(
                       child: AnimatedScale(
                         duration: context.motion.fast,
                         scale: v == i ? 1.14 : 1,
-                        child: AnimatedOpacity(
-                          duration: context.motion.fast,
-                          // The chosen heart stands out; the rest of the
-                          // scale stays readable behind it.
-                          opacity: v == null || v == i ? 1 : 0.45,
-                          child: _GlassHeart(
-                            level: i,
-                            fallback: Icon(
-                              v != null && v >= i
-                                  ? AtchaIcons.heartFill
-                                  : AtchaIcons.heart,
-                              size: 34,
-                              color: v != null && v >= i
-                                  ? heart
-                                  : soft.withValues(alpha: 0.6),
-                            ),
-                          ),
+                        child: _Heart(
+                          lit: v != null && v >= i,
+                          size: 40,
+                          color: lit,
+                          onPaper: onPaper,
                         ),
                       ),
                     ),
@@ -106,21 +99,18 @@ class HeartsComposer extends StatelessWidget {
           ),
         ),
         if (minLabel.isNotEmpty || maxLabel.isNotEmpty) ...[
-          const SizedBox(height: AtchaSpace.sm),
+          const SizedBox(height: 8),
           Row(
             children: [
               Expanded(
-                child: Text(
-                  minLabel,
-                  style: type.caption.copyWith(color: soft),
-                ),
+                child: Text(minLabel, style: AtType.cap.copyWith(color: soft)),
               ),
-              const SizedBox(width: AtchaSpace.md),
+              const SizedBox(width: 16),
               Expanded(
                 child: Text(
                   maxLabel,
                   textAlign: TextAlign.end,
-                  style: type.caption.copyWith(color: soft),
+                  style: AtType.cap.copyWith(color: soft),
                 ),
               ),
             ],
@@ -131,10 +121,37 @@ class HeartsComposer extends StatelessWidget {
   }
 }
 
-/// A Kaç Kalp? answer as the scale it was given on: the five glass hearts,
-/// the chosen one clear and the rest faint behind it, no "3 kalp" on
-/// screen. Screen readers hear the number ([heartsLabel]). An old 0
-/// (before 1.0.6) shows every heart faint.
+/// One heart: lit (a patch of [color] behind the line) or a faint outline.
+class _Heart extends StatelessWidget {
+  const _Heart({
+    required this.lit,
+    required this.size,
+    required this.color,
+    required this.onPaper,
+  });
+
+  final bool lit;
+  final double size;
+  final Color color;
+  final bool onPaper;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final dark = onPaper ? at.ink : const Color(0xFF3A0F22);
+    return AtIcon(
+      AtIcons.heart,
+      size: size,
+      color: lit ? dark : (onPaper ? at.ink : at.ivory).withValues(alpha: .38),
+      blob: lit ? 'a' : null,
+      blobColor: color,
+    );
+  }
+}
+
+/// A Kaç Kalp? answer as the scale it was given on: the hearts it gave lit,
+/// the rest a faint outline, no "3 kalp" on screen. Screen readers hear the
+/// number ([heartsLabel]). An old 0 (before 1.0.6) shows every heart faint.
 class HeartsAnswer extends StatelessWidget {
   const HeartsAnswer({super.key, required this.value, this.size = 20});
 
@@ -145,7 +162,8 @@ class HeartsAnswer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final soft = context.colors.textTertiary;
+    final at = context.at;
+    final lit = at.hue(AtHue.nar).ink;
     return Semantics(
       label: heartsLabel(context, value),
       excludeSemantics: true,
@@ -157,54 +175,18 @@ class HeartsAnswer extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             for (var i = 1; i <= 5; i++)
-              Opacity(
-                opacity: i == value ? 1 : 0.28,
-                child: _GlassHeart(
-                  level: i,
-                  width: size,
-                  fallback: Icon(
-                    i == value ? AtchaIcons.heartFill : AtchaIcons.heart,
-                    size: size * 0.8,
-                    color: i == value ? context.colors.rose : soft,
-                  ),
+              Padding(
+                padding: EdgeInsets.only(right: size * .12),
+                child: _Heart(
+                  lit: i <= value,
+                  size: size,
+                  color: lit,
+                  onPaper: context.onPaper,
                 ),
               ),
           ],
         ),
       ),
-    );
-  }
-}
-
-/// One heart of the scale: a glass heart [level] fifths full, so each
-/// choice shows how much it means (1/5 … 5/5), in the theme's glass.
-class _GlassHeart extends StatelessWidget {
-  const _GlassHeart({
-    required this.level,
-    required this.fallback,
-    this.width = 44,
-  });
-
-  final int level;
-  final Widget fallback;
-  final double width;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = context.colors.variant == AtchaThemeVariant.red
-        ? 'red'
-        : 'sun';
-    final dpr = MediaQuery.devicePixelRatioOf(context);
-    return Image.asset(
-      'assets/hearts/heart_${level}_$theme.webp',
-      width: width,
-      // The asset's own proportion (240 × 228).
-      height: width * 228 / 240,
-      // Decoded at the drawn size (the composer's 44 → 132 at 3×).
-      cacheWidth: (width * dpr).ceil().clamp(32, 240),
-      gaplessPlayback: true,
-      excludeFromSemantics: true,
-      errorBuilder: (context, _, _) => fallback,
     );
   }
 }
@@ -229,27 +211,26 @@ class _ZeroChip extends StatelessWidget {
       semanticLabel: context.l10n.heartsNoHearts,
       selected: selected,
       haptic: AtchaHaptic.selection,
-      borderRadius: AtchaRadius.pillAll,
+      borderRadius: BorderRadius.circular(26),
       onPressed: onPressed,
       builder: (context, state) => SizedBox(
-        height: 52,
+        height: 56,
         child: Center(
           child: AnimatedContainer(
             duration: context.motion.fast,
-            padding: const EdgeInsets.symmetric(
-              horizontal: AtchaSpace.md,
-              vertical: AtchaSpace.xs + 2,
-            ),
-            decoration: BoxDecoration(
-              borderRadius: AtchaRadius.pillAll,
-              color: selected ? color.withValues(alpha: 0.18) : null,
-              border: Border.all(
-                color: selected ? color : ink.withValues(alpha: 0.25),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+            decoration: ShapeDecoration(
+              color: selected ? color.withValues(alpha: .22) : null,
+              shape: StadiumBorder(
+                side: BorderSide(
+                  color: selected ? color : ink.withValues(alpha: .25),
+                  width: 1.2,
+                ),
               ),
             ),
             child: Text(
               context.l10n.heartsNone,
-              style: context.type.footnote.copyWith(color: ink),
+              style: AtType.cap.copyWith(color: ink),
             ),
           ),
         ),
@@ -326,23 +307,21 @@ class _RankComposerState extends State<RankComposer> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final lang = Localizations.localeOf(context).languageCode;
-    final ink = widget.onPaper ? colors.onPaper : colors.textPrimary;
-    final soft = widget.onPaper
-        ? colors.onPaperSecondary
-        : colors.textSecondary;
-    final accent = widget.accent ?? colors.rose;
+    final onPaper = widget.onPaper;
+    final ink = onPaper ? at.ink : at.ivory;
+    final soft = onPaper ? at.ink2 : at.ivory2;
+    final accent = widget.accent ?? at.hue(AtHue.saffron).ink;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
           context.l10n.heartsMostImportantAtTop,
           textAlign: TextAlign.center,
-          style: type.footnote.copyWith(color: soft),
+          style: AtType.small.copyWith(color: soft),
         ),
-        const SizedBox(height: AtchaSpace.sm),
+        const SizedBox(height: 12),
         ReorderableListView(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -352,12 +331,12 @@ class _RankComposerState extends State<RankComposer> {
           proxyDecorator: (child, index, animation) => AnimatedBuilder(
             animation: animation,
             builder: (context, child) => Transform.scale(
-              scale: 1 + 0.03 * Curves.easeOut.transform(animation.value),
+              scale: 1 + .03 * Curves.easeOut.transform(animation.value),
               child: Material(
                 color: Colors.transparent,
                 elevation: 8 * animation.value,
-                shadowColor: Colors.black.withValues(alpha: 0.5),
-                borderRadius: AtchaRadius.mdAll,
+                shadowColor: Colors.black.withValues(alpha: .5),
+                borderRadius: BorderRadius.circular(16),
                 child: child,
               ),
             ),
@@ -367,79 +346,92 @@ class _RankComposerState extends State<RankComposer> {
             for (final (i, id) in _order.indexed)
               Padding(
                 key: ValueKey('rank-$id'),
-                padding: const EdgeInsets.only(bottom: AtchaSpace.sm),
+                padding: const EdgeInsets.only(bottom: 10),
                 child: ReorderableDelayedDragStartListener(
                   index: i,
-                  child: Container(
-                    constraints: const BoxConstraints(minHeight: 56),
-                    padding: const EdgeInsets.only(left: AtchaSpace.xs),
+                  child: DecoratedBox(
                     decoration: BoxDecoration(
-                      borderRadius: AtchaRadius.mdAll,
-                      color: (widget.onPaper ? colors.onPaper : ink).withValues(
-                        alpha: 0.06,
-                      ),
-                      border: Border.all(
-                        color: i == 0
-                            ? accent.withValues(alpha: 0.7)
-                            : ink.withValues(alpha: 0.14),
-                      ),
+                      borderRadius: BorderRadius.circular(16),
+                      color: onPaper ? at.ink.withValues(alpha: .06) : at.felt,
+                      border: onPaper
+                          ? Border.all(
+                              color: i == 0
+                                  ? accent
+                                  : at.ink.withValues(alpha: .16),
+                              width: 1.2,
+                            )
+                          : Border.all(
+                              color: i == 0
+                                  ? accent.withValues(alpha: .8)
+                                  : at.ivory.withValues(alpha: .12),
+                              width: 1.2,
+                            ),
                     ),
-                    child: Row(
-                      children: [
-                        // Grab here and drag: no waiting, no long press.
-                        ReorderableDragStartListener(
-                          index: i,
-                          child: Container(
-                            key: ValueKey('rank-handle-$id'),
-                            width: 36,
-                            height: 56,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 56),
+                      child: Row(
+                        children: [
+                          // Grab here and drag: no waiting, no long press.
+                          ReorderableDragStartListener(
+                            index: i,
+                            child: Container(
+                              key: ValueKey('rank-handle-$id'),
+                              width: 40,
+                              height: 56,
+                              alignment: Alignment.center,
+                              child: _Grip(color: soft),
+                            ),
+                          ),
+                          Container(
+                            width: 28,
+                            height: 28,
                             alignment: Alignment.center,
-                            child: Icon(
-                              AtchaIcons.dragHandle,
-                              size: 22,
-                              color: soft,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: i == 0
+                                  ? accent
+                                  : ink.withValues(alpha: .12),
+                            ),
+                            child: Text(
+                              '${i + 1}',
+                              textScaler: TextScaler.noScaling,
+                              style: AtType.cap.copyWith(
+                                fontWeight: FontWeight.w700,
+                                color: i == 0 ? const Color(0xFF2B0B17) : ink,
+                              ),
                             ),
                           ),
-                        ),
-                        const SizedBox(width: AtchaSpace.xs),
-                        Container(
-                          width: 28,
-                          height: 28,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: i == 0
-                                ? accent
-                                : ink.withValues(alpha: 0.12),
-                          ),
-                          child: Text(
-                            '${i + 1}',
-                            style: type.footnote.copyWith(
-                              color: i == 0 ? colors.onAction : ink,
-                              fontWeight: FontWeight.w700,
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 10),
+                              child: Text(
+                                widget.item.option(id)?.label.resolve(lang) ??
+                                    '',
+                                style: AtType.rowTitle.copyWith(
+                                  fontSize: 16,
+                                  height: 22 / 16,
+                                  color: ink,
+                                ),
+                              ),
                             ),
                           ),
-                        ),
-                        const SizedBox(width: AtchaSpace.md),
-                        Expanded(
-                          child: Text(
-                            widget.item.option(id)?.label.resolve(lang) ?? '',
-                            style: type.bodyStrong.copyWith(color: ink),
+                          _MoveButton(
+                            up: true,
+                            color: soft,
+                            label: context.l10n.heartsMoveUp,
+                            onPressed: i == 0 ? null : () => _move(i, i - 1),
                           ),
-                        ),
-                        AtchaIconButton(
-                          icon: AtchaIcons.chevronUp,
-                          semanticLabel: context.l10n.heartsMoveUp,
-                          onPressed: i == 0 ? null : () => _move(i, i - 1),
-                        ),
-                        AtchaIconButton(
-                          icon: AtchaIcons.chevronDown,
-                          semanticLabel: context.l10n.heartsMoveDown,
-                          onPressed: i == _order.length - 1
-                              ? null
-                              : () => _move(i, i + 1),
-                        ),
-                      ],
+                          _MoveButton(
+                            up: false,
+                            color: soft,
+                            label: context.l10n.heartsMoveDown,
+                            onPressed: i == _order.length - 1
+                                ? null
+                                : () => _move(i, i + 1),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -447,15 +439,82 @@ class _RankComposerState extends State<RankComposer> {
           ],
         ),
         if (widget.value == null) ...[
-          const SizedBox(height: AtchaSpace.sm),
-          AtchaButton.primary(
+          const SizedBox(height: 6),
+          AtButton(
             key: const ValueKey('rank-confirm'),
             label: context.l10n.heartsThisMyOrder,
-            icon: AtchaIcons.check,
+            kind: onPaper ? AtButtonKind.ink : AtButtonKind.canvas,
             onPressed: () => widget.onChanged(List.of(_order)),
           ),
         ],
       ],
     );
   }
+}
+
+/// The three short bars of a drag handle.
+class _Grip extends StatelessWidget {
+  const _Grip({required this.color});
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) =>
+      CustomPaint(size: const Size(18, 12), painter: _GripPainter(color));
+}
+
+class _GripPainter extends CustomPainter {
+  const _GripPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()
+      ..color = color
+      ..strokeWidth = 1.7
+      ..strokeCap = StrokeCap.round;
+    for (final y in [1.0, size.height / 2, size.height - 1]) {
+      canvas.drawLine(Offset(1, y), Offset(size.width - 1, y), p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_GripPainter old) => old.color != color;
+}
+
+class _MoveButton extends StatelessWidget {
+  const _MoveButton({
+    required this.up,
+    required this.color,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final bool up;
+  final Color color;
+  final String label;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) => AtchaPressable(
+    onPressed: onPressed,
+    semanticLabel: label,
+    excludeChildSemantics: true,
+    borderRadius: BorderRadius.circular(22),
+    minSize: const Size(40, 48),
+    builder: (context, state) => SizedBox(
+      width: 36,
+      height: 48,
+      child: Center(
+        child: Opacity(
+          opacity: onPressed == null ? .3 : 1,
+          child: Transform.rotate(
+            angle: up ? math.pi : 0,
+            child: AtIcon(AtIcons.chevD, size: 22, color: color),
+          ),
+        ),
+      ),
+    ),
+  );
 }

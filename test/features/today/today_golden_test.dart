@@ -17,10 +17,13 @@ import '../../fakes/daily_ritual_harness.dart';
 import '../../fakes/fake_outbox.dart';
 import '../../fakes/fake_session_repository.dart';
 import '../../fakes/fake_today_repository.dart';
+import '../../helpers/board_shot.dart';
 import '../../helpers/pump.dart';
+import 'today_frame.dart';
 import 'today_menu_test.dart' show rounds;
 
-/// Today, every state of the card machine, rendered with real fonts.
+/// Today, every state of the card machine, rendered with real fonts inside
+/// the shell's frame (the board's nav shelf).
 /// Output: test/features/today/goldens/today_*.png
 /// A day with the quiz and the game: [payload] plus [rounds].
 TodayPayload _day(TodayPayload payload, Map<String, Object?> rounds) {
@@ -210,6 +213,28 @@ void main() {
         ),
       ),
     ),
+    // The free plan: one step open, the others closed with Atcha+.
+    'today_day_free': () {
+      final raw = Fixtures.todayPayload(openCount: 2).toJson();
+      final today = (raw['today'] as Map).cast<String, Object?>();
+      return RitualEnv(
+        today: FakeTodayRepository(
+          payload: TodayPayload.fromJson({
+            ...raw,
+            'today': {
+              ...today,
+              'rounds': rounds(),
+              'access': const {
+                'state': 'free',
+                'order': ['game', 'question', 'quiz'],
+                'free_slot': 'game',
+                'locked': ['question', 'quiz'],
+              },
+            },
+          }),
+        ),
+      );
+    },
     'today_loading': () =>
         RitualEnv(today: FakeTodayRepository()..gate = Completer<void>()),
     'today_error': () =>
@@ -232,7 +257,7 @@ void main() {
     await env.init();
     await pumpScreen(
       tester,
-      env.scope(const ShellFrame(child: TodayScreen())),
+      env.scope(const TabFrame(child: TodayScreen())),
       device: device,
       brightness: brightness,
       textScale: textScale,
@@ -240,6 +265,7 @@ void main() {
       forGolden: true,
     );
     expect(tester.takeException(), isNull);
+    await boardShot(tester, 'g-${goldenName ?? name}_${device.name}');
     await expectRitualGolden(goldenName ?? name, device, tester: tester);
     // Let entrance and pop timers started by late state changes run out.
     await tester.pump(const Duration(seconds: 1));

@@ -1,6 +1,5 @@
 import 'package:atcha/design/art/art.dart';
 import 'package:atcha/features/couple/presentation/connected_moment.dart';
-import 'package:atcha/features/couple/presentation/widgets/pair_mark.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -55,14 +54,9 @@ void main() {
       );
     }
 
-    double together(WidgetTester tester) =>
-        tester.widget<PairMark>(find.byType(PairMark)).together;
-
-    testWidgets('the forms arrive, one haptic tap lands, the words follow', (
+    testWidgets('the pair arrives, one haptic tap lands, the words follow', (
       tester,
     ) async {
-      // The bespoke arrival (#1/2) scales in where the circles used to meet;
-      // the initials under it are already joined.
       double artOpacity() => tester
           .widget<Opacity>(
             find
@@ -75,7 +69,6 @@ void main() {
           .opacity;
       await pumpMoment(tester, reduceMotion: false);
       expect(artOpacity(), lessThan(0.2));
-      expect(together(tester), 1);
       expect(haptics, 0);
 
       await tester.pump(PartnerConnectedMoment.sequence * 0.6);
@@ -85,20 +78,17 @@ void main() {
 
       await tester.pump(PartnerConnectedMoment.sequence);
       expect(haptics, 1, reason: 'only once');
-      expect(find.text('Bağlandınız.'), findsOneWidget);
+      expect(find.text('Bağlandınız.', findRichText: true), findsOneWidget);
       expect(find.text('1.237 gündür birliktesiniz.'), findsOneWidget);
       expect(find.text('1 EKİM 2026'), findsOneWidget);
       expect(find.bySemanticsLabel('Selman ve Hilal'), findsOneWidget);
     });
 
-    testWidgets('reduced motion: already together, a short crossfade', (
-      tester,
-    ) async {
+    testWidgets('reduced motion: no travel, a short crossfade', (tester) async {
       await pumpMoment(tester, reduceMotion: true);
-      expect(together(tester), 1, reason: 'no travel');
       await tester.pump(const Duration(milliseconds: 150));
       expect(haptics, 1);
-      expect(find.text('Bağlandınız.'), findsOneWidget);
+      expect(find.text('Bağlandınız.', findRichText: true), findsOneWidget);
     });
   });
 }

@@ -21,15 +21,15 @@ class StrengthenLink extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final evidence = ref.watch(setEvidenceProvider(itemId)).value;
     if (evidence == null) return const SizedBox.shrink();
-    final colors = context.colors;
+    final at = context.at;
     final label = context.l10n.strengthenTitle;
     return Padding(
       key: ValueKey('strengthen-$itemId'),
-      padding: const EdgeInsets.symmetric(vertical: AtchaSpace.sm),
-      child: AtchaPressable(
-        semanticLabel: label,
-        borderRadius: AtchaRadius.lgAll,
-        pressScale: context.motion.pressScaleSubtle,
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: AtFelt(
+        flat: true,
+        radius: 18,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
         onPressed: () => unawaited(
           showAtchaBottomSheet<void>(
             context,
@@ -40,31 +40,21 @@ class StrengthenLink extends ConsumerWidget {
             ),
           ),
         ),
-        builder: (c, state) => GlassSurface(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AtchaSpace.md,
-            vertical: AtchaSpace.md - 2,
-          ),
+        semanticLabel: label,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 52),
           child: Row(
             children: [
-              Icon(
-                AtchaIcons.handHeart,
-                size: AtchaIcons.scaled(c, 20),
-                color: colors.rose,
-              ),
-              const SizedBox(width: AtchaSpace.sm + 2),
+              AtIcon(AtIcons.sprout, size: 22, color: at.hue(AtHue.sage).ink),
+              const SizedBox(width: 12),
               Expanded(
                 child: Text(
                   label,
-                  style: c.type.subhead.copyWith(color: colors.textPrimary),
+                  style: AtType.small.copyWith(color: at.ivory),
                 ),
               ),
-              const SizedBox(width: AtchaSpace.sm),
-              Icon(
-                AtchaIcons.chevron,
-                size: AtchaIcons.scaled(c, 16),
-                color: colors.textTertiary,
-              ),
+              const SizedBox(width: 8),
+              AtIcon(AtIcons.chevR, size: 20, color: at.ivory3),
             ],
           ),
         ),
@@ -81,10 +71,9 @@ class StrengthenSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final lang = Localizations.localeOf(context).languageCode;
-    final body = type.subhead.copyWith(color: colors.textSecondary);
+    final body = AtType.small.copyWith(color: at.ivory2);
     return ref
         .watch(setEvidenceProvider(itemId))
         .when(
@@ -99,11 +88,11 @@ class StrengthenSheet extends ConsumerWidget {
             final citation = Text(
               e.citation,
               key: const ValueKey('strengthen-citation'),
-              style: type.footnote.copyWith(
-                color: colors.textTertiary,
+              style: AtType.cap.copyWith(
+                color: at.ivory3,
                 fontStyle: FontStyle.italic,
                 decoration: url == null ? null : TextDecoration.underline,
-                decorationColor: colors.textTertiary.withValues(alpha: 0.5),
+                decorationColor: at.ivory3.withValues(alpha: 0.5),
               ),
             );
             // The explanation, how it helps, then the source as a quiet
@@ -115,7 +104,7 @@ class StrengthenSheet extends ConsumerWidget {
                 children: [
                   Text(
                     conciseEvidence(e.pick(e.summary, lang)),
-                    style: type.body.copyWith(color: colors.textPrimary),
+                    style: AtType.body.copyWith(color: at.ivory),
                   ),
                   const SizedBox(height: AtchaSpace.md),
                   Text(conciseEvidence(e.pick(e.applies, lang)), style: body),
@@ -134,9 +123,10 @@ class StrengthenSheet extends ConsumerWidget {
                       ),
                     ),
                   const SizedBox(height: AtchaSpace.xl),
-                  AtchaButton.primary(
+                  AtButton(
                     key: const ValueKey('strengthen-done'),
                     label: l10n.strengthenDone,
+                    kind: AtButtonKind.canvas,
                     onPressed: () => Navigator.of(context).maybePop(),
                   ),
                 ],

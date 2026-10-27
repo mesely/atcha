@@ -13,7 +13,6 @@ import '../../monthly_review/presentation/monthly_review_providers.dart';
 import '../../personalization/couple_context.dart';
 import '../../premium/data/entitlement_repository.dart';
 import '../../session/domain/session_snapshot.dart';
-import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../../year/year_data.dart';
 import '../weekly/weekly_data.dart';
@@ -23,20 +22,14 @@ import 'widgets/biz_month.dart';
 import 'widgets/biz_sections.dart';
 import 'widgets/biz_week.dart';
 
-/// Space between the calendar, the last thing on Biz's first screen, and
-/// the tab bar.
-const double _foldGap = AtchaSpace.x2l;
-
-/// The pair's medallion beside a link row.
-const double _linkMedal = 60;
-
 /// The widest Biz gets: a journal column, centered on wide screens.
 const double bizMaxWidth = 720;
 
-/// Biz: the relationship itself. The two of you and your day count on
-/// top; then what is coming up (important days); then a few quiet ways
-/// out: your memories (Anılar), notes about you, Premium and settings.
-/// History lives in Konuş, photos in Anılar: nothing is repeated here.
+/// Biz (the board's frame): "Biz" and the settings button, the two of you in
+/// the serif with the day count and the pair dancing in their arch, this
+/// month's paper, what is coming up; then, in the same language, the
+/// postcards, the week and a few quiet ways on (Geçmiş, the year, mementos,
+/// the capsule, the calendar, Atcha+).
 class UsScreen extends ConsumerWidget {
   const UsScreen({super.key});
 
@@ -54,10 +47,8 @@ class UsScreen extends ConsumerWidget {
 
 /// Horizontal inset: the screen gutter, or more on wide screens so the
 /// journal keeps its column.
-double _sideInset(BuildContext context) => math.max(
-  AtchaSpace.gutter,
-  (MediaQuery.sizeOf(context).width - bizMaxWidth) / 2,
-);
+double _sideInset(BuildContext context) =>
+    math.max(24, (MediaQuery.sizeOf(context).width - bizMaxWidth) / 2);
 
 class _BizSpace extends ConsumerWidget {
   const _BizSpace({required this.session});
@@ -70,8 +61,6 @@ class _BizSpace extends ConsumerWidget {
     final connected = session.isConnected;
     final clock = ref.watch(usCoupleClockProvider);
     final side = _sideInset(context);
-    final yourImage = ref.watch(myAvatarImageProvider);
-    final partnerImage = ref.watch(partnerAvatarImageProvider);
     final today = ref.watch(usTodayProvider);
     final partnerName = session.partner?.firstName;
     final premium = ref.watch(isPremiumProvider);
@@ -81,8 +70,6 @@ class _BizSpace extends ConsumerWidget {
       await context.push(Routes.importantDates);
       ref.invalidate(usUpcomingDatesProvider);
     }
-
-    void openSettings() => context.push(Routes.settings);
 
     Widget padded(Widget child) => Padding(
       padding: EdgeInsets.symmetric(horizontal: side),
@@ -96,165 +83,129 @@ class _BizSpace extends ConsumerWidget {
         : null;
     final links = <Widget>[
       // Geçmiş stays its own place; Biz points to it.
-      LinkEntry(
+      AtRow(
         key: const ValueKey('biz-history'),
         title: l10n.bizHistoryTitle,
-        detail: l10n.bizHistoryDetail,
-        leading: const TopicMedal('anilar', size: _linkMedal),
+        meta: l10n.bizHistoryDetail,
+        hue: AtHue.kraft,
+        icon: AtIcons.history,
         onPressed: () => context.go(Routes.timeline),
       ),
       if (connected) ...[
         if (yearReview != null && yearReview.visible)
-          LinkEntry(
+          AtRow(
             key: const ValueKey('biz-year'),
             title: l10n.bizYearTitle,
-            detail: l10n.bizYearDetail(yearReview.year),
-            leading: SizedBox(
-              width: 64,
-              height: 64,
-              child: AtchaArt(
-                AtchaArtwork.yearInReview,
-                maxHeight: 64,
-                fallback: Center(
-                  child: ObjectGlyph(
-                    AtchaObject.sparkles,
-                    size: 40,
-                    color: context.colors.rose,
-                  ),
-                ),
-              ),
-            ),
+            meta: l10n.bizYearDetail(yearReview.year),
+            hue: AtHue.nar,
+            icon: AtIcons.ribbon,
             onPressed: () => context.push(Routes.year),
           ),
-        LinkEntry(
+        AtRow(
           key: const ValueKey('biz-mementos'),
           title: l10n.monthlyBizMementosTitle,
-          detail: l10n.monthlyBizMementosDetail,
-          leading: const TopicMedal('anilar', size: _linkMedal),
+          meta: l10n.monthlyBizMementosDetail,
+          hue: AtHue.rose,
+          icon: AtIcons.stamp,
           onPressed: () => context.push(Routes.mementos),
         ),
-        LinkEntry(
+        AtRow(
           key: const ValueKey('biz-capsule'),
           title: l10n.bizCapsuleTitle,
-          detail: capsule?.anyReady == true
+          meta: capsule?.anyReady == true
               ? l10n.bizCapsuleReadyDetail
               : capsule?.mine?.sealed == true
               ? l10n.bizCapsuleSealedDetail(capsule!.mine!.daysLeft)
               : l10n.bizCapsuleDetail,
-          leading: const LinkMedal(AtchaLinkMedal.kapsul, size: _linkMedal),
+          hue: AtHue.lav,
+          icon: AtIcons.capsule,
           onPressed: () => context.push(Routes.capsule),
         ),
-      ],
-      if (connected)
-        LinkEntry(
+        AtRow(
           key: const ValueKey('biz-calendar'),
           title: l10n.usOurCalendar,
-          detail: l10n.usCalendarDetail,
-          leading: const LinkMedal(AtchaLinkMedal.takvim, size: _linkMedal),
+          meta: l10n.usCalendarDetail,
+          hue: AtHue.sage,
+          icon: AtIcons.calendar,
           onPressed: () => context.push('/us/calendar'),
         ),
-      LinkEntry(
+      ],
+      AtRow(
+        key: const ValueKey('biz-premium'),
         title: l10n.bizPremiumTitle,
-        detail: premium ? l10n.bizPremiumActive : l10n.bizPremiumUpsell,
-        last: true,
-        leading: const LinkMedal(AtchaLinkMedal.plus, size: _linkMedal),
+        meta: premium ? l10n.bizPremiumActive : l10n.bizPremiumUpsell,
+        icon: AtIcons.star,
         onPressed: () => context.push(Routes.premium(source: 'biz')),
       ),
     ];
 
+    final top = MediaQuery.paddingOf(context).top;
+    final bottom = MediaQuery.paddingOf(context).bottom;
     final slivers = <Widget>[
-      SliverLayoutBuilder(
-        builder: (context, bounds) => SliverToBoxAdapter(
-          child: SafeArea(
-            bottom: false,
-            child: Padding(
-              // The bottom keeps a clear band between the calendar and the
-              // tab bar; the next section still starts below the fold.
-              padding: EdgeInsets.fromLTRB(side, 16, side, _foldGap),
-              // 1.0.9: Biz flows (no first-screen geometry pinning the
-              // week card to the bottom, which left a tall empty band on
-              // big phones); the space carries the two of you right now.
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      BizTabHeader(
-                        nickname: identity?.nickname,
-                        yourName: session.me.firstName,
-                        partnerName: partnerName,
-                        yourImage: yourImage,
-                        partnerImage: partnerImage,
-                        onAvatarsPressed: openSettings,
-                      ),
-                      BizHero(
-                        compact: connected,
-                        namedAbove:
-                            identity?.nickname?.trim().isNotEmpty != true,
-                        yourName: session.me.firstName,
-                        partnerName: partnerName,
-                        yourImage: yourImage,
-                        partnerImage: partnerImage,
-                        clock: clock,
-                        onAvatarsPressed: openSettings,
-                      ),
-                    ],
-                  ),
-                  if (connected) ...[
-                    const SizedBox(height: AtchaSpace.xl),
-                    // What happened between the two of you this month: the
-                    // postcard's seal, or when the ritual comes round.
-                    const BizMonthCard(),
-                  ],
-                ],
+      SliverToBoxAdapter(
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(side, top, side, 0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const BizTabHeader(),
+              BizHero(
+                yourName: session.me.firstName,
+                partnerName: partnerName,
+                nickname: identity?.nickname,
+                clock: clock,
               ),
-            ),
+              if (connected) ...[
+                // What happened between the two of you this month: the
+                // postcard's paper, or when the ritual comes round. The
+                // paper carries its own 12 pt for the tape.
+                const SizedBox(height: 8),
+                const BizMonthCard(),
+              ],
+            ],
           ),
         ),
       ),
-      if (!connected) SliverToBoxAdapter(child: padded(const _SoloInvite())),
+      if (!connected)
+        SliverToBoxAdapter(
+          child: padded(
+            const Padding(
+              padding: EdgeInsets.only(top: 22),
+              child: _SoloInvite(),
+            ),
+          ),
+        ),
       SliverToBoxAdapter(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: atchaSectionGap),
             padded(
-              SectionHeader(
-                hue: AtchaHue.shared,
-                title: l10n.usUpcomingTitle,
-                actionLabel: l10n.usDatesLink,
-                onAction: openDates,
+              BizSectionHeader(
+                l10n.usUpcomingTitle,
+                top: 18,
+                meta: l10n.usDatesLink,
+                onMeta: openDates,
               ),
             ),
-            const SizedBox(height: AtchaSpace.md),
-            UpcomingDatesShelf(
-              dates: dates.value,
-              today: today,
-              side: side,
-              onOpenDates: openDates,
+            padded(
+              UpcomingDatesShelf(
+                dates: dates.value,
+                today: today,
+                onOpenDates: openDates,
+              ),
             ),
             if (connected) ...[
               // Kartpostallarımız: nothing at all until there is a first one.
               BizPostcards(side: side),
-              const SizedBox(height: atchaSectionGap),
               // The week carries the couple (beside its sentence).
               padded(const BizWeek()),
             ],
-            const SizedBox(height: atchaSectionGap),
+            const SizedBox(height: 18),
             padded(Column(children: links)),
           ],
         ),
       ),
-      SliverToBoxAdapter(
-        child: SizedBox(
-          height:
-              AtchaSpace.navBarHeight +
-              AtchaSpace.x3l +
-              MediaQuery.paddingOf(context).bottom,
-        ),
-      ),
+      SliverToBoxAdapter(child: SizedBox(height: bottom + 26)),
     ];
 
     return AtchaRefresh(
@@ -276,39 +227,41 @@ class _BizSpace extends ConsumerWidget {
   }
 }
 
-/// Before a partner joins: the space is introduced on paper, with one way
-/// in. Dates and memories below can already be started.
+/// Before a partner joins: the space is introduced on a taped paper, with one
+/// way in. Dates and memories below can already be started.
 class _SoloInvite extends StatelessWidget {
   const _SoloInvite();
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return PaperCard(
-      tilt: -0.006,
-      child: Builder(
-        builder: (context) => Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Center(child: LoveScene(LoveSpot.us, height: 190)),
-            const SizedBox(height: AtchaSpace.md),
-            Text(
-              l10n.usSoloTitle,
-              style: context.type.title2.copyWith(color: context.ink),
-            ),
-            const SizedBox(height: AtchaSpace.sm),
-            Text(
-              l10n.usSoloMessage,
-              style: context.type.callout.copyWith(color: context.inkSecondary),
-            ),
-            const SizedBox(height: AtchaSpace.xl),
-            AtchaButton.primary(
-              label: l10n.usSoloAction,
-              icon: AtchaIcons.send,
-              onPressed: () => context.push(Routes.connect),
-            ),
-          ],
-        ),
+    final at = context.at;
+    return AtPaper(
+      padding: const EdgeInsets.fromLTRB(22, 22, 22, 22),
+      tapes: const [AtTapeSpec(AtHue.nar, left: 24, tilt: -3)],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Center(child: LoveScene(LoveSpot.us, height: 170)),
+          const SizedBox(height: 14),
+          Text(
+            l10n.usSoloTitle,
+            textAlign: TextAlign.center,
+            style: AtType.h3.copyWith(color: at.ink),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            l10n.usSoloMessage,
+            textAlign: TextAlign.center,
+            style: AtType.small.copyWith(color: at.ink2),
+          ),
+          const SizedBox(height: 20),
+          AtButton(
+            label: l10n.usSoloAction,
+            icon: AtIcons.send,
+            onPressed: () => context.push(Routes.connect),
+          ),
+        ],
       ),
     );
   }

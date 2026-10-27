@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/text/tr_case.dart';
-import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../play/presentation/hub/paper_bits.dart' show DashedRuleBelow;
 import '../../domain/important_date.dart';
 
 String distanceText(AppLocalizations l10n, Distance d) => switch (d) {
@@ -21,10 +21,18 @@ String dateKindLabel(AppLocalizations l10n, DateKind k) => switch (k) {
   DateKind.custom => l10n.datesKindCustom,
 };
 
-IconData dateKindIcon(DateKind k) => switch (k) {
-  DateKind.anniversary => AtchaIcons.anniversary,
-  DateKind.birthday => AtchaIcons.birthday,
-  DateKind.custom => AtchaIcons.calendar,
+/// The thread-line icon ([AtIcons] name) of a kind of day.
+String dateKindIcon(DateKind k) => switch (k) {
+  DateKind.anniversary => AtIcons.heart,
+  DateKind.birthday => AtIcons.gift,
+  DateKind.custom => AtIcons.calendar,
+};
+
+/// The paper-cut object and hue of a kind of day.
+(String, AtHue) dateKindLook(DateKind k) => switch (k) {
+  DateKind.anniversary => ('ring', AtHue.rose),
+  DateKind.birthday => ('cake', AtHue.coral),
+  DateKind.custom => ('balloons', AtHue.saffron),
 };
 
 /// "3 Kasım, Salı": a day in words.
@@ -36,24 +44,25 @@ String dayInWords(BuildContext context, DateTime day, {bool year = false}) {
   return '$date, ${DateFormat.EEEE(locale).format(day)}';
 }
 
-/// A tear-off calendar leaf: the month on a wine band, the day below on
-/// paper. [muted] for days that have passed.
+/// A tear-off calendar leaf: the month on a band of the kind's hue, the day
+/// below on paper. [muted] for days that have passed.
 class CalendarTile extends StatelessWidget {
   const CalendarTile({
     super.key,
     required this.date,
+    this.hue = AtHue.nar,
     this.muted = false,
     this.width = 52,
   });
 
   final DateTime date;
+  final AtHue hue;
   final bool muted;
   final double width;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final month = localUpper(
       context,
@@ -63,9 +72,17 @@ class CalendarTile extends StatelessWidget {
       child: Container(
         width: width,
         decoration: BoxDecoration(
-          color: muted ? colors.paperShade : colors.paper,
-          borderRadius: AtchaRadius.smAll,
-          boxShadow: muted ? null : colors.paperShadow,
+          color: muted ? at.paper2 : at.paper,
+          borderRadius: BorderRadius.circular(14),
+          boxShadow: const [
+            BoxShadow(color: Color(0x4714020A), offset: Offset(0, 2)),
+            BoxShadow(
+              color: Color(0x800A0005),
+              offset: Offset(0, 8),
+              blurRadius: 12,
+              spreadRadius: -8,
+            ),
+          ],
         ),
         clipBehavior: Clip.antiAlias,
         child: Column(
@@ -73,24 +90,30 @@ class CalendarTile extends StatelessWidget {
           children: [
             Container(
               width: double.infinity,
-              color: muted ? colors.wine600 : colors.roseDeep,
-              padding: const EdgeInsets.symmetric(vertical: AtchaSpace.xxs),
+              color: muted ? at.hue(hue).felt : at.hue(hue).ink,
+              padding: const EdgeInsets.symmetric(vertical: 3),
               alignment: Alignment.center,
               child: Text(
                 month,
                 maxLines: 1,
-                style: type.overline.copyWith(color: colors.textPrimary),
+                style: AtType.eyebrow.copyWith(
+                  fontSize: 10,
+                  height: 12 / 10,
+                  color: muted ? at.ivory : const Color(0xFF2B0B17),
+                ),
                 textScaler: TextScaler.noScaling,
               ),
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: AtchaSpace.xs),
+              padding: const EdgeInsets.symmetric(vertical: 5),
               child: Text(
                 '${date.day}',
-                style: type
-                    .tabular(type.title2)
-                    .copyWith(color: colors.onPaper),
-                textScaler: TextScaler.noScaling,
+                style: AtType.lead.copyWith(
+                  fontSize: 24,
+                  height: 28 / 24,
+                  color: muted ? at.ink2 : at.ink,
+                ),
+                textScaler: AtchaType.displayScaler(context),
               ),
             ),
           ],
@@ -100,8 +123,9 @@ class CalendarTile extends StatelessWidget {
   }
 }
 
-/// The next day, made to matter: a big Fraunces count on paper, the kind's
-/// object leaning off the corner, the title and the day in words.
+/// The next day, made to matter: a paper held by tape, the count in the big
+/// serif numeral, the kind's object leaning off the corner, the title and
+/// the day in words.
 class CountdownHero extends StatelessWidget {
   const CountdownHero({super.key, required this.day, required this.onPressed});
 
@@ -111,6 +135,7 @@ class CountdownHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final at = context.at;
     final when = [
       dayInWords(context, day.next),
       if (day.years case final y?) l10n.datesYearCount(y),
@@ -126,101 +151,95 @@ class CountdownHero extends StatelessWidget {
       },
       when,
     ].join(', ');
-    final object = day.days == 0
-        ? AtchaObject.partyPopper
-        : AtchaObject.forDateKind(day.kind);
-    return LayoutBuilder(
-      builder: (context, box) {
-        final objectSize = (box.maxWidth * 0.38).clamp(112.0, 168.0);
-        return PaperCard(
-          tilt: -0.01,
-          padding: EdgeInsets.zero,
-          onPressed: onPressed,
-          semanticLabel: semantic,
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              PositionedDirectional(
-                top: -objectSize * 0.22,
-                end: -objectSize * 0.1,
-                child: ObjectGlyph(object, size: objectSize),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AtchaSpace.xl,
-                  AtchaSpace.xl,
-                  AtchaSpace.xl,
-                  AtchaSpace.xl,
-                ),
-                child: Builder(
-                  builder: (context) {
-                    final type = context.type;
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n.datesNextUp,
-                          style: type.caption.copyWith(
-                            color: context.inkTertiary,
-                          ),
-                        ),
-                        const SizedBox(height: AtchaSpace.sm),
-                        if (day.days <= 1)
-                          Padding(
-                            padding: EdgeInsetsDirectional.only(
-                              end: objectSize * 0.55,
-                            ),
-                            child: Text(
-                              day.days == 0
-                                  ? l10n.datesToday
-                                  : l10n.datesTomorrow,
-                              style: type.moment.copyWith(color: context.ink),
-                              textScaler: AtchaType.displayScaler(context),
-                            ),
-                          )
-                        else ...[
-                          Text(
-                            '${day.days}',
-                            style: type.heroNumeral.copyWith(
-                              color: context.ink,
-                            ),
-                            textScaler: AtchaType.heroNumeralScaler(context),
-                          ),
-                          Text(
-                            l10n.datesDaysLeft(day.days),
-                            style: type.headline.copyWith(
-                              color: context.inkSecondary,
-                            ),
-                          ),
-                        ],
-                        const SizedBox(height: AtchaSpace.xl),
-                        Text(
-                          day.title,
-                          style: type.title2.copyWith(color: context.ink),
-                          textScaler: AtchaType.displayScaler(context),
-                        ),
-                        const SizedBox(height: AtchaSpace.xs),
-                        Text(
-                          day.days == 0 ? l10n.datesTodayCheer : when,
-                          style: type.subhead.copyWith(
-                            color: context.inkSecondary,
-                          ),
-                        ),
-                      ],
-                    );
-                  },
-                ),
-              ),
-            ],
+    final (object, hue) = dateKindLook(day.kind);
+    // The object leans off the corner; the words keep clear of it.
+    const clear = 76.0;
+    return AtchaPressable(
+      onPressed: onPressed,
+      semanticLabel: semantic,
+      excludeChildSemantics: true,
+      borderRadius: BorderRadius.circular(22),
+      pressScale: context.motion.pressScaleSubtle,
+      builder: (context, state) => AtPaper(
+        color: state.pressed ? at.paper2 : null,
+        padding: const EdgeInsets.fromLTRB(24, 22, 24, 22),
+        tapes: const [
+          AtTapeSpec(
+            AtHue.nar,
+            left: 24,
+            top: -10,
+            tilt: -4,
+            width: 72,
+            height: 22,
           ),
-        );
-      },
+        ],
+        over: [
+          Positioned(
+            top: -26,
+            right: -6,
+            child: ExcludeSemantics(child: AtObject(object, hue, size: 84)),
+          ),
+        ],
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(right: clear),
+              child: AtEyebrow(l10n.datesNextUp, onPaper: true),
+            ),
+            const SizedBox(height: 6),
+            if (day.days <= 1)
+              Padding(
+                padding: const EdgeInsets.only(right: clear),
+                child: Text(
+                  day.days == 0 ? l10n.datesToday : l10n.datesTomorrow,
+                  style: AtType.display.copyWith(color: at.ink),
+                  textScaler: AtchaType.displayScaler(context),
+                ),
+              )
+            else
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  Text(
+                    '${day.days}',
+                    style: AtType.numXl.copyWith(color: at.ink),
+                    textScaler: AtchaType.heroNumeralScaler(context),
+                  ),
+                  const SizedBox(width: 10),
+                  Flexible(
+                    child: Text(
+                      l10n.datesDaysLeft(day.days),
+                      style: AtType.body.copyWith(
+                        color: at.ink2,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            const SizedBox(height: 14),
+            Text(
+              day.title,
+              style: AtType.h3.copyWith(color: at.ink),
+              textScaler: AtchaType.displayScaler(context),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              day.days == 0 ? l10n.datesTodayCheer : when,
+              style: AtType.small.copyWith(color: at.ink2),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
 
 /// One upcoming (or passed) day: a calendar leaf, the title, how far it is,
-/// and the kind's object. Rows sit on bare wine, never in boxes.
+/// and the kind's object. Rows sit on the canvas with the board's dashed rule
+/// under them.
 class DateRow extends StatelessWidget {
   const DateRow({
     super.key,
@@ -245,15 +264,15 @@ class DateRow extends StatelessWidget {
   final VoidCallback onPressed;
   final bool past;
 
-  /// Within a week: the distance warms to rose.
+  /// Within a week: the distance warms to the nar of Biz.
   final bool soon;
   final int? years;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
+    final (object, hue) = dateKindLook(kind);
     final tail = [
       if (years case final y?) l10n.datesYearCount(y),
       recurring ? l10n.datesEveryYear : l10n.datesOnce,
@@ -262,64 +281,62 @@ class DateRow extends StatelessWidget {
       onPressed: onPressed,
       semanticLabel: '$title, $distance, ${dayInWords(context, date)}, $tail',
       excludeChildSemantics: true,
-      pressScale: context.motion.pressScaleSubtle,
-      builder: (context, state) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: AtchaSpace.sm),
-        child: Row(
-          children: [
-            CalendarTile(date: date, muted: past),
-            const SizedBox(width: AtchaSpace.lg),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ConstrainedBox(
-                    constraints: BoxConstraints(
-                      minHeight:
-                          MediaQuery.textScalerOf(context)
-                              .scale(type.headline.fontSize!) *
-                          (type.headline.height ?? 1.2) *
-                          2,
-                    ),
-                    child: Text(
+      scaleOnPress: false,
+      borderRadius: BorderRadius.circular(14),
+      builder: (context, state) => DashedRuleBelow(
+        color: at.ivory.withValues(alpha: .12),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          child: Row(
+            children: [
+              CalendarTile(date: date, hue: hue, muted: past),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
                       title,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: type.headline.copyWith(color: colors.textPrimary),
+                      style: AtType.rowTitle.copyWith(color: at.ivory),
                     ),
-                  ),
-                  const SizedBox(height: AtchaSpace.xxs),
-                  Wrap(
-                    children: [
-                      Text(
-                        distance,
-                        style: type.subhead.copyWith(
-                          color: soon ? colors.rose : colors.textSecondary,
-                        ),
+                    const SizedBox(height: 2),
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                            text: distance,
+                            style: TextStyle(
+                              color: soon ? at.hue(AtHue.nar).deep : at.ivory2,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          TextSpan(
+                            text: '  ·  $tail',
+                            style: TextStyle(color: at.ivory3),
+                          ),
+                        ],
                       ),
-                      Text(
-                        '  ·  $tail',
-                        style: type.subhead.copyWith(
-                          color: colors.textTertiary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+                      style: AtType.small,
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(width: AtchaSpace.sm),
-            ObjectGlyph(AtchaObject.forDateKind(kind), size: 48),
-          ],
+              const SizedBox(width: 12),
+              ExcludeSemantics(child: AtObject(object, hue, size: 38)),
+            ],
+          ),
         ),
       ),
     );
-    return past ? Opacity(opacity: 0.55, child: row) : row;
+    return past ? Opacity(opacity: 0.6, child: row) : row;
   }
 }
 
-/// The couple's own anniversary: glass, the two circles, the year it will
-/// be. It lives in Settings, so the row says so and goes there.
+/// The couple's own anniversary: a felt row, the ring, the year it will be.
+/// It lives in Settings, so the row says so and goes there.
 class AnniversaryRow extends StatelessWidget {
   const AnniversaryRow({
     super.key,
@@ -335,8 +352,7 @@ class AnniversaryRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final distance = distanceText(l10n, Distance.of(day.days));
     final sinceText = l10n.datesStorySince(
@@ -352,55 +368,54 @@ class AnniversaryRow extends StatelessWidget {
         l10n.datesAnniversaryHint,
       ].join(', '),
       excludeChildSemantics: true,
-      borderRadius: AtchaRadius.lgAll,
+      borderRadius: BorderRadius.circular(18),
       pressScale: context.motion.pressScaleSubtle,
-      builder: (context, _) => GlassSurface(
-        tint: Color.alphaBlend(
-          colors.champagne.withValues(alpha: 0.07),
-          colors.glass,
-        ),
-        padding: const EdgeInsets.all(AtchaSpace.lg),
+      builder: (context, _) => AtFelt(
+        flat: true,
+        radius: 18,
+        padding: const EdgeInsets.all(14),
         child: Row(
           children: [
-            const ObjectGlyph(AtchaObject.heartWithRibbon, size: 64),
-            const SizedBox(width: AtchaSpace.md),
+            const AtTile(hue: AtHue.rose, object: 'ring', size: 52, radius: 16),
+            const SizedBox(width: 14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     day.title,
-                    style: type.headline.copyWith(color: colors.textPrimary),
+                    style: AtType.rowTitle.copyWith(
+                      fontSize: 16,
+                      color: at.ivory,
+                    ),
                   ),
-                  const SizedBox(height: AtchaSpace.xxs),
-                  Wrap(
-                    children: [
-                      Text(
-                        distance,
-                        style: type.subhead.copyWith(color: colors.champagne),
-                      ),
-                      if (day.years case final y?)
-                        Text(
-                          '  ·  ${l10n.datesYearCount(y)}',
-                          style: type.subhead.copyWith(
-                            color: colors.textSecondary,
+                  const SizedBox(height: 2),
+                  Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: distance,
+                          style: TextStyle(
+                            color: at.hue(AtHue.rose).deep,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
-                    ],
+                        if (day.years case final y?)
+                          TextSpan(
+                            text: '  ·  ${l10n.datesYearCount(y)}',
+                            style: TextStyle(color: at.ivory2),
+                          ),
+                      ],
+                    ),
+                    style: AtType.small,
                   ),
-                  const SizedBox(height: AtchaSpace.xxs),
-                  Text(
-                    sinceText,
-                    style: type.caption.copyWith(color: colors.textTertiary),
-                  ),
+                  const SizedBox(height: 2),
+                  Text(sinceText, style: AtType.cap.copyWith(color: at.ivory3)),
                 ],
               ),
             ),
-            Icon(
-              AtchaIcons.chevron,
-              size: AtchaIcons.sizeSmall,
-              color: colors.textTertiary,
-            ),
+            const SizedBox(width: 8),
+            AtIcon(AtIcons.chevR, size: 20, color: at.ivory3),
           ],
         ),
       ),
@@ -408,8 +423,8 @@ class AnniversaryRow extends StatelessWidget {
   }
 }
 
-/// A kind of day as an art tile: its object over its name. Selected turns
-/// to paper on a spring.
+/// A kind of day as a tile of a paper sheet: its object over its name. The
+/// chosen one is lit with its hue and outlined in ink.
 class KindTile extends StatelessWidget {
   const KindTile({
     super.key,
@@ -429,21 +444,22 @@ class KindTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final at = context.at;
     final label = dateKindLabel(context.l10n, kind);
+    final (name, hue) = dateKindLook(kind);
     Widget object(double size) => AnimatedScale(
       scale: selected ? 1.08 : 1,
       duration: context.motion.base,
       curve: context.motion.snapCurve,
-      child: ObjectGlyph(AtchaObject.forDateKind(kind), size: size),
+      child: ExcludeSemantics(child: AtObject(name, hue, size: size)),
     );
     Widget text(TextAlign align) => Text(
       label,
       textAlign: align,
       maxLines: 2,
-      style: context.type.subhead.copyWith(
-        color: selected ? colors.onPaper : colors.textSecondary,
-        fontWeight: selected ? context.type.bodyStrong.fontWeight : null,
+      style: AtType.small.copyWith(
+        color: at.ink,
+        fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
       ),
     );
     return AtchaPressable(
@@ -453,41 +469,34 @@ class KindTile extends StatelessWidget {
       inMutuallyExclusiveGroup: true,
       excludeChildSemantics: true,
       selectionHaptic: true,
+      borderRadius: BorderRadius.circular(18),
       builder: (context, state) => AnimatedContainer(
         duration: context.motion.base,
         curve: context.motion.curve,
         padding: horizontal
-            ? const EdgeInsets.symmetric(
-                horizontal: AtchaSpace.md,
-                vertical: AtchaSpace.sm,
-              )
-            : const EdgeInsets.fromLTRB(
-                AtchaSpace.xs,
-                AtchaSpace.sm,
-                AtchaSpace.xs,
-                AtchaSpace.md,
-              ),
+            ? const EdgeInsets.symmetric(horizontal: 14, vertical: 10)
+            : const EdgeInsets.fromLTRB(6, 12, 6, 10),
         decoration: BoxDecoration(
-          color: selected ? colors.paper : colors.glass,
-          borderRadius: AtchaRadius.mdAll,
+          color: selected ? at.hue(hue).paper : at.ink.withValues(alpha: .06),
+          borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: selected ? colors.paperHighlight : colors.borderSubtle,
+            color: selected ? at.ink : Colors.transparent,
+            width: 1.6,
           ),
-          boxShadow: selected ? colors.paperShadow : null,
         ),
         child: horizontal
             ? Row(
                 children: [
-                  object(44),
-                  const SizedBox(width: AtchaSpace.md),
+                  object(40),
+                  const SizedBox(width: 14),
                   Expanded(child: text(TextAlign.start)),
                 ],
               )
             : Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  object(64),
-                  const SizedBox(height: AtchaSpace.xs),
+                  object(52),
+                  const SizedBox(height: 8),
                   text(TextAlign.center),
                 ],
               ),

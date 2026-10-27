@@ -12,7 +12,8 @@ import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../discuss/presentation/widgets/contextual_conversation.dart';
-import '../../discuss/presentation/widgets/result_faces.dart' show ResultFace;
+import '../../play/presentation/hub/atolye_looks.dart';
+import '../../play/presentation/hub/paper_bits.dart';
 import '../../play/presentation/play_format.dart';
 import '../../question/domain/activity_item.dart';
 import '../../question/domain/answer_rules.dart';
@@ -24,16 +25,22 @@ import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../domain/guide.dart';
 import 'guide_providers.dart';
-import 'guide_screen.dart' show stepIcon;
+import 'journey_bits.dart';
+import 'journey_frame.dart';
 
 /// How often a waiting guide asks whether the partner has answered.
 const guideStatusPollInterval = Duration(seconds: 20);
 
-/// A started guide, one step at a time: read steps typeset on paper,
-/// together steps with an optional gentle timer, answer steps sent
-/// through the outbox, sealed until both answered, then revealed together
-/// with reactions and saving. Progress across steps, and a completion
-/// moment at the end.
+/// You and your partner in the journey's colours: warm saffron and cool çini,
+/// two tones that read apart without leaning on either's gender.
+const _meHue = AtHue.saffron;
+const _partnerHue = AtHue.cini;
+
+/// A started guide, one step at a time: read steps typeset on a taped paper,
+/// together steps with an optional gentle timer, answer steps sent through the
+/// outbox, sealed until both answered, then revealed together with saving and
+/// the journey's conversation under them. Thin segments of progress across
+/// the steps, and a completion moment at the end.
 class GuideSessionScreen extends ConsumerStatefulWidget {
   const GuideSessionScreen({super.key, required this.activityId});
 
@@ -110,32 +117,30 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
       if (async.hasError && !async.isLoading) {
         final failure = mapError(async.error!);
         final notFound = failure == const BackendFailure(BackendCode.notFound);
-        return AtchaPage(
-          exit: AtchaPageExit.close,
+        return JourneyFrame(
+          close: true,
           children: [
-            const SizedBox(height: AtchaSpace.x2l),
             if (notFound)
-              EmptyState(
+              JourneyNote(
                 title: l10n.guideNotFoundTitle,
-                motif: AtchaStateKind.missing,
                 message: l10n.sessionNotFoundBody,
                 actionLabel: l10n.guideBackToGuides,
                 onAction: () => context.go(Routes.guides),
               )
             else
-              ErrorState(
-                title: l10n.guideLoadErrorTitle,
-                message: failure.message(l10n),
-                onRetry: () =>
-                    ref.invalidate(guideRunProvider(widget.activityId)),
+              Padding(
+                padding: const EdgeInsets.only(top: 32),
+                child: ErrorState(
+                  title: l10n.guideLoadErrorTitle,
+                  message: failure.message(l10n),
+                  onRetry: () =>
+                      ref.invalidate(guideRunProvider(widget.activityId)),
+                ),
               ),
           ],
         );
       }
-      return const AtchaPage(
-        exit: AtchaPageExit.close,
-        children: [_SessionSkeleton()],
-      );
+      return const JourneyFrame(close: true, children: [_SessionSkeleton()]);
     }
 
     final steps = run.steps;
@@ -147,6 +152,7 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
     final myName = me.isEmpty ? l10n.you : me;
     final last = index >= steps.length - 1;
     final online = ref.watch(isOnlineProvider);
+    final hue = journeyLook(run.session.category).$2;
 
     // Waiting on your partner: poll gently.
     final step = index < steps.length ? steps[index] : null;
@@ -163,47 +169,52 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
     final Widget? bottom;
     void next() => _go(index + 1);
     final nextLabel = last ? l10n.guideFinish : l10n.guideNext;
+    Widget nextButton() =>
+        AtButton(label: nextLabel, kind: AtButtonKind.canvas, onPressed: next);
 
     switch (step) {
       case null:
-        body = _Completion(run: run, myName: myName, partnerName: partnerName);
+        body = _Completion(
+          run: run,
+          myName: myName,
+          partnerName: partnerName,
+          hue: hue,
+        );
         bottom = Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            AtchaButton.primary(
+            AtButton(
               label: l10n.guideBackToGuides,
+              kind: AtButtonKind.canvas,
               onPressed: () => context.go(Routes.guides),
             ),
-            const SizedBox(height: AtchaSpace.sm),
-            AtchaButton.tertiary(
-              label: l10n.guideBackToPlay,
-              expand: true,
+            const SizedBox(height: 4),
+            AtLink(
+              l10n.guideBackToPlay,
               onPressed: () => context.go(Routes.play),
             ),
           ],
         );
       case ReadStep():
-        body = _ReadView(step: step);
-        bottom = AtchaButton.primary(
-          label: nextLabel,
-          trailingIcon: AtchaIcons.forward,
-          onPressed: next,
-        );
+        body = _ReadView(step: step, hue: hue);
+        bottom = nextButton();
       case TogetherStep():
-        body = _TogetherView(step: step, key: ValueKey('together-$index'));
-        bottom = AtchaButton.primary(
-          label: nextLabel,
-          trailingIcon: AtchaIcons.forward,
-          onPressed: next,
+        body = _TogetherView(
+          step: step,
+          hue: hue,
+          love: journeyScene(run.session.category),
+          key: ValueKey('together-$index'),
         );
+        bottom = nextButton();
       case AnswerStep():
         final item = run.itemFor(step);
         if (item == null) {
           body = _ReadView(
             step: ReadStep(position: index, body: step.prompt),
+            hue: hue,
           );
-          bottom = AtchaButton.primary(label: nextLabel, onPressed: next);
+          bottom = nextButton();
         } else if (!run.answered(step)) {
           final current = _value;
           final valid = AnswerRules.isValid(
@@ -214,27 +225,23 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
             key: ValueKey('compose-${item.id}'),
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _StepEyebrow(
-                icon: AtchaIcons.lock,
-                label: l10n.guideAnswerEyebrow,
-                accent: true,
-              ),
-              const SizedBox(height: AtchaSpace.sm),
-              Text(
-                l10n.guideAnswerInstruction(partnerName),
-                style: context.type.subhead.copyWith(
-                  color: context.colors.textSecondary,
-                ),
-              ),
-              const SizedBox(height: AtchaSpace.lg),
+              AtEyebrow(l10n.guideAnswerEyebrow),
+              const SizedBox(height: 8),
               Text(
                 localized(context, step.prompt),
-                style: context.type.title2.copyWith(
-                  color: context.colors.textPrimary,
+                style: AtType.h3.copyWith(
+                  color: context.at.ivory,
+                  fontSize: 27,
+                  height: 33 / 27,
                 ),
                 textScaler: AtchaType.displayScaler(context),
               ),
-              const SizedBox(height: AtchaSpace.lg),
+              const SizedBox(height: 10),
+              Text(
+                l10n.guideAnswerInstruction(partnerName),
+                style: AtType.small.copyWith(color: context.at.ivory2),
+              ),
+              const SizedBox(height: 20),
               AnswerComposer(
                 item: item,
                 value: current,
@@ -245,9 +252,9 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
               ),
             ],
           );
-          bottom = AtchaButton.primary(
+          bottom = AtButton(
             label: l10n.sessionSend,
-            icon: AtchaIcons.send,
+            kind: AtButtonKind.canvas,
             onPressed: valid ? () => _submit(item) : null,
           );
         } else if (!item.status.bothAnswered && !item.status.revealed) {
@@ -256,14 +263,11 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
             prompt: localized(context, step.prompt),
             partnerName: partnerName,
             myName: myName,
+            hue: hue,
             pending: run.pending.contains(item.id),
             online: online,
           );
-          bottom = AtchaButton.primary(
-            label: nextLabel,
-            trailingIcon: AtchaIcons.forward,
-            onPressed: next,
-          );
+          bottom = nextButton();
         } else {
           body = _Reveal(
             key: ValueKey('reveal-${item.id}'),
@@ -272,78 +276,53 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
             prompt: localized(context, step.prompt),
             myName: myName,
             partnerName: partnerName,
+            hue: hue,
           );
-          bottom = AtchaButton.primary(
-            label: nextLabel,
-            trailingIcon: AtchaIcons.forward,
-            onPressed: next,
-          );
+          bottom = nextButton();
         }
     }
 
-    return AtchaPage(
-      exit: index > 0 ? AtchaPageExit.back : AtchaPageExit.close,
+    return JourneyFrame(
+      close: index == 0,
       onExit: index > 0
           ? () => _go(index - 1)
           : () => Navigator.of(context).maybePop(),
       onRefresh: _controller.refresh,
-      backdropTint: context.colors.rose,
-      actions: [
-        if (step != null)
-          Semantics(
-            label: l10n.guideSessionProgressSemantics(index + 1, steps.length),
-            excludeSemantics: true,
-            child: Padding(
-              padding: const EdgeInsets.only(right: AtchaSpace.sm),
-              child: Text(
-                l10n.guideSessionProgress(index + 1, steps.length),
-                style: context.type.footnote.copyWith(
-                  color: context.colors.textTertiary,
-                ),
-              ),
-            ),
-          ),
-      ],
+      title: localized(context, run.session.title),
+      steps: steps.length,
+      filled: step == null ? steps.length : index + 1,
+      hue: hue,
+      stepsLabel: step == null
+          ? null
+          : l10n.guideSessionProgressSemantics(index + 1, steps.length),
       bottom: bottom,
       children: [
-        _StepProgress(steps: steps, index: index, run: run),
-        const SizedBox(height: AtchaSpace.lg),
-        Text(
-          localized(context, run.session.title),
-          style: context.type.title3.copyWith(
-            color: context.colors.textPrimary,
-          ),
-        ),
         if (run.answerTotal > 0) ...[
-          const SizedBox(height: AtchaSpace.xxs),
-          _PartnerProgress(run: run, partnerName: partnerName),
-        ],
-        const SizedBox(height: AtchaSpace.xl),
-        // The step sits in the middle of the screen's attention: on a tall
-        // screen a short step is centred a little above the middle instead
-        // of floating at the top over an empty band.
-        ConstrainedBox(
-          constraints: BoxConstraints(
-            minHeight: math.max(0, MediaQuery.sizeOf(context).height - 420),
+          _PartnerProgress(run: run, partnerName: partnerName, hue: hue),
+          const SizedBox(height: 18),
+        ] else
+          const SizedBox(height: 4),
+        AnimatedSwitcher(
+          duration: context.motion.base,
+          switchInCurve: context.motion.curve,
+          switchOutCurve: context.motion.curve,
+          layoutBuilder: (current, previous) => Stack(
+            alignment: Alignment.topCenter,
+            children: [...previous, ?current],
           ),
-          child: Align(
-            alignment: const Alignment(0, -0.3),
-            child: AnimatedSwitcher(
-              duration: context.motion.base,
-              switchInCurve: context.motion.curve,
-              switchOutCurve: context.motion.curve,
-              transitionBuilder: (child, animation) => FadeTransition(
-                opacity: animation,
-                child: SlideTransition(
-                  position: Tween(
-                    begin: const Offset(0.04, 0),
-                    end: Offset.zero,
-                  ).animate(animation),
-                  child: child,
-                ),
-              ),
-              child: KeyedSubtree(key: ValueKey('step-$index'), child: body),
+          transitionBuilder: (child, animation) => FadeTransition(
+            opacity: animation,
+            child: SlideTransition(
+              position: Tween(
+                begin: const Offset(0.04, 0),
+                end: Offset.zero,
+              ).animate(animation),
+              child: child,
             ),
+          ),
+          child: KeyedSubtree(
+            key: ValueKey('step-$index'),
+            child: SizedBox(width: double.infinity, child: body),
           ),
         ),
       ],
@@ -351,17 +330,23 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
   }
 }
 
-/// Where your partner is, live (the couple pulse refreshes the run):
-/// not started, answering (x/y), or done.
+/// Where your partner is, live (the couple pulse refreshes the run): not
+/// started, answering (x/y), or done. One quiet line under the progress.
 class _PartnerProgress extends StatelessWidget {
-  const _PartnerProgress({required this.run, required this.partnerName});
+  const _PartnerProgress({
+    required this.run,
+    required this.partnerName,
+    required this.hue,
+  });
 
   final GuideRun run;
   final String partnerName;
+  final AtHue hue;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final at = context.at;
     final done = run.partnerAnswered;
     final total = run.answerTotal;
     final text = done == 0
@@ -369,130 +354,75 @@ class _PartnerProgress extends StatelessWidget {
         : done >= total
         ? l10n.guidePartnerDone(partnerName)
         : l10n.guidePartnerAnswering(partnerName, done, total);
+    final finished = done >= total;
     return Semantics(
       liveRegion: true,
-      child: Text(
-        text,
-        style: context.type.footnote.copyWith(
-          color: done >= total
-              ? context.colors.rose
-              : context.colors.textTertiary,
-        ),
-      ),
-    );
-  }
-}
-
-/// One segment per step: done steps filled, the current one bright,
-/// answer steps in rose.
-class _StepProgress extends StatelessWidget {
-  const _StepProgress({
-    required this.steps,
-    required this.index,
-    required this.run,
-  });
-
-  final List<GuideStep> steps;
-  final int index;
-  final GuideRun run;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return ExcludeSemantics(
       child: Row(
         children: [
-          for (final (i, s) in steps.indexed) ...[
-            if (i > 0) const SizedBox(width: AtchaSpace.xs),
-            Expanded(
-              child: AnimatedContainer(
-                duration: context.motion.base,
-                height: 4,
-                decoration: BoxDecoration(
-                  borderRadius: AtchaRadius.pillAll,
-                  color: i < index
-                      ? (s is AnswerStep ? colors.rose : colors.textSecondary)
-                      : i == index
-                      ? colors.textPrimary
-                      : colors.borderSubtle,
-                ),
+          Container(
+            width: 8,
+            height: 8,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: finished ? at.hue(_partnerHue).ink : null,
+              border: finished
+                  ? null
+                  : Border.all(color: at.ivory3, width: 1.4),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              text,
+              style: AtType.cap.copyWith(
+                color: finished ? at.hue(_partnerHue).deep : at.ivory3,
               ),
             ),
-          ],
+          ),
         ],
       ),
     );
   }
 }
 
-class _StepEyebrow extends StatelessWidget {
-  const _StepEyebrow({
-    required this.icon,
-    required this.label,
-    this.accent = false,
-  });
-
-  final IconData icon;
-  final String label;
-  final bool accent;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = accent ? context.colors.rose : context.colors.textSecondary;
-    return Row(
-      children: [
-        Icon(icon, size: AtchaIcons.scaled(context, 16), color: color),
-        const SizedBox(width: AtchaSpace.sm),
-        Flexible(child: Eyebrow(label, color: color)),
-      ],
-    );
-  }
-}
-
-/// A read step: the text on paper, set for reading.
+/// A read step: the text on a taped paper, set for reading.
 class _ReadView extends StatelessWidget {
-  const _ReadView({required this.step});
+  const _ReadView({required this.step, required this.hue});
 
   final ReadStep step;
+  final AtHue hue;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final at = context.at;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _StepEyebrow(icon: stepIcon(step), label: l10n.guideReadEyebrow),
-        const SizedBox(height: AtchaSpace.lg),
-        PaperCard(
-          padding: const EdgeInsets.fromLTRB(
-            AtchaSpace.xl,
-            AtchaSpace.x2l,
-            AtchaSpace.xl,
-            AtchaSpace.x2l,
-          ),
-          child: Builder(
-            builder: (context) => Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(
-                  AtchaIcons.quote,
-                  size: 28,
-                  color: context.colors.roseDeep.withValues(alpha: 0.5),
-                ),
-                const SizedBox(height: AtchaSpace.md),
-                if (step.title case final t?) ...[
-                  Text(
-                    localized(context, t),
-                    style: context.type.title2.copyWith(color: context.ink),
-                  ),
-                  const SizedBox(height: AtchaSpace.md),
-                ],
+        AtEyebrow(l10n.guideReadEyebrow),
+        const SizedBox(height: 18),
+        AtPaper(
+          padding: const EdgeInsets.fromLTRB(24, 26, 24, 30),
+          tapes: [AtTapeSpec(hue, left: 28, top: -11, tilt: -4, width: 76)],
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AtIcon(AtIcons.quote, size: 22, color: at.ink3),
+              const SizedBox(height: 12),
+              if (step.title case final t?) ...[
                 Text(
-                  localized(context, step.body),
-                  style: context.type.quote.copyWith(color: context.ink),
+                  localized(context, t),
+                  style: AtType.h3.copyWith(color: at.ink),
+                  textScaler: AtchaType.displayScaler(context),
                 ),
+                const SizedBox(height: 12),
               ],
-            ),
+              Text(
+                localized(context, step.body),
+                style: AtType.lead.copyWith(color: at.ink),
+                textScaler: AtchaType.displayScaler(context),
+              ),
+            ],
           ),
         ).atchaEntrance(),
       ],
@@ -502,57 +432,58 @@ class _ReadView extends StatelessWidget {
 
 /// A together step: what to do or say, and a gentle optional timer.
 class _TogetherView extends StatelessWidget {
-  const _TogetherView({super.key, required this.step});
+  const _TogetherView({
+    super.key,
+    required this.step,
+    required this.hue,
+    required this.love,
+  });
 
   final TogetherStep step;
+  final AtHue hue;
+  final AtchaLove love;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final type = context.type;
-    final colors = context.colors;
+    final at = context.at;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _StepEyebrow(icon: stepIcon(step), label: l10n.guideTogetherEyebrow),
-        const SizedBox(height: AtchaSpace.lg),
+        AtEyebrow(l10n.guideTogetherEyebrow),
+        const SizedBox(height: 8),
         if (step.title case final t?) ...[
           Text(
             localized(context, t),
-            style: type.title1.copyWith(color: colors.textPrimary),
+            style: AtType.h2.copyWith(color: at.ivory),
             textScaler: AtchaType.displayScaler(context),
           ),
-          const SizedBox(height: AtchaSpace.md),
+          const SizedBox(height: 12),
         ],
         Text(
           localized(context, step.body),
-          style: type.quote.copyWith(color: colors.textSecondary),
+          style: AtType.lead.copyWith(color: at.ivory2),
+          textScaler: AtchaType.displayScaler(context),
         ),
-        const SizedBox(height: AtchaSpace.x2l),
+        const SizedBox(height: 28),
         if (step.timer case final timer?)
-          Center(child: _GentleTimer(total: timer))
+          Center(
+            child: _GentleTimer(total: timer, hue: hue),
+          )
         else
-          const Center(
-            child: AtchaEmptyStateArt(
-              AtchaArtwork.conversation,
-              maxHeight: 140,
-              fallback: AtchaStateMotif(
-                AtchaStateKind.success,
-                size: AtchaStateMotifSize.state,
-              ),
-            ),
-          ),
+          Center(child: JourneyScene(love, height: 168)),
       ],
     );
   }
 }
 
-/// A suggested duration as an orbit that empties softly. Start, pause,
+/// A suggested duration as a ring that empties softly, on felt. Start, pause,
 /// resume; never an alarm.
 class _GentleTimer extends StatefulWidget {
-  const _GentleTimer({required this.total});
+  const _GentleTimer({required this.total, required this.hue});
 
   final Duration total;
+  final AtHue hue;
 
   @override
   State<_GentleTimer> createState() => _GentleTimerState();
@@ -599,73 +530,216 @@ class _GentleTimerState extends State<_GentleTimer> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
+    final at = context.at;
+    final tone = at.hue(widget.hue);
     final done = _left == Duration.zero;
     final started = _left != widget.total;
     final progress = widget.total.inSeconds == 0
         ? 0.0
         : _left.inSeconds / widget.total.inSeconds;
-    return Column(
-      children: [
-        Semantics(
-          label: l10n.guideTimerSemantics(_format(_left)),
-          excludeSemantics: true,
-          liveRegion: done,
-          child: ProgressOrbit(
-            progress: progress,
-            size: 188,
-            color: colors.rose,
-            center: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // The time is drawn inside the ring: it grows a little
-                // with text size (like the hero numeral) and never wraps.
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AtchaSpace.xl,
-                  ),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      done ? l10n.guideTimerDone : _format(_left),
-                      maxLines: 1,
-                      textScaler: AtchaType.heroNumeralScaler(context),
-                      style:
-                          (done ? context.type.headline : context.type.numeral)
-                              .copyWith(color: colors.textPrimary),
+    return AtFelt(
+      radius: 30,
+      padding: const EdgeInsets.fromLTRB(28, 28, 28, 24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Semantics(
+            label: l10n.guideTimerSemantics(_format(_left)),
+            excludeSemantics: true,
+            liveRegion: done,
+            child: SizedBox(
+              width: 184,
+              height: 184,
+              child: CustomPaint(
+                painter: _RingPainter(
+                  progress: progress,
+                  track: at.ivory.withValues(alpha: .12),
+                  color: tone.ink,
+                ),
+                child: Center(
+                  // The time is drawn inside the ring: it grows a little
+                  // with text size and never wraps.
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 26),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        done ? l10n.guideTimerDone : _format(_left),
+                        maxLines: 1,
+                        textScaler: AtchaType.heroNumeralScaler(context),
+                        style: (done ? AtType.h3 : AtType.display).copyWith(
+                          color: at.ivory,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              ],
+              ),
             ),
           ),
-        ),
-        const SizedBox(height: AtchaSpace.lg),
-        if (!done)
-          AtchaButton.secondary(
-            label: _running
-                ? l10n.guideTimerPause
-                : started
-                ? l10n.guideTimerResume
-                : l10n.guideTimerStart,
-            icon: _running ? AtchaIcons.pause : AtchaIcons.timer,
-            expand: false,
-            compact: true,
-            onPressed: _toggle,
-          ),
-      ],
+          if (!done) ...[
+            const SizedBox(height: 22),
+            AtButton(
+              label: _running
+                  ? l10n.guideTimerPause
+                  : started
+                  ? l10n.guideTimerResume
+                  : l10n.guideTimerStart,
+              kind: AtButtonKind.canvas,
+              expand: false,
+              small: true,
+              onPressed: _toggle,
+            ),
+          ],
+        ],
+      ),
     );
   }
 }
 
+class _RingPainter extends CustomPainter {
+  const _RingPainter({
+    required this.progress,
+    required this.track,
+    required this.color,
+  });
+
+  final double progress;
+  final Color track;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const stroke = 8.0;
+    final rect = (Offset.zero & size).deflate(stroke / 2);
+    canvas.drawArc(
+      rect,
+      0,
+      math.pi * 2,
+      false,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = stroke
+        ..color = track,
+    );
+    if (progress <= 0) return;
+    canvas.drawArc(
+      rect,
+      -math.pi / 2,
+      math.pi * 2 * progress.clamp(0.0, 1.0),
+      false,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = stroke
+        ..color = color,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_RingPainter old) =>
+      old.progress != progress || old.color != color || old.track != track;
+}
+
+/// The pair's own place for a pause: an arch with the two of them in it and a
+/// paper-cut object stuck on its shoulder (the board's `bab-wait`).
+class _PauseStage extends StatelessWidget {
+  const _PauseStage({
+    required this.love,
+    required this.hue,
+    this.object = 'letter',
+    this.height = 236,
+  });
+
+  final AtchaLove love;
+  final AtHue hue;
+  final String object;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final h = math.min(height, MediaQuery.sizeOf(context).height * .3);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 52),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          AtStage(
+            arch: true,
+            height: h,
+            wall: at.felt,
+            floor: const Color(0x33000000),
+            sceneHeightFactor: love.rests ? .6 : .84,
+            scene: SizedBox.expand(
+              child: Image.asset(
+                love.asset,
+                fit: BoxFit.contain,
+                gaplessPlayback: true,
+                excludeFromSemantics: true,
+              ),
+            ),
+          ),
+          Positioned(
+            right: 16,
+            top: 22,
+            child: AtSticker(tilt: 8, child: AtObject(object, hue, size: 62)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A title in the serif with its accent word in the italic (`<i>…</i>`).
+class _Title extends StatelessWidget {
+  const _Title(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    header: true,
+    child: Text.rich(
+      atRich(text, AtType.h2.copyWith(color: context.at.ivory)),
+      textAlign: TextAlign.center,
+      textScaler: AtchaType.displayScaler(context),
+    ),
+  );
+}
+
+/// A short line under a title, centred and narrow.
+class _Lead extends StatelessWidget {
+  const _Lead(this.text, {this.quiet = false});
+
+  final String text;
+  final bool quiet;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 300),
+      child: Text(
+        text,
+        textAlign: TextAlign.center,
+        style: AtType.small.copyWith(
+          color: quiet ? context.at.ivory3 : context.at.ivory2,
+        ),
+      ),
+    ),
+  );
+}
+
 /// You answered; your partner hasn't: the answer folded into a sealed
-/// paper, the two of you, and whose move it is.
+/// envelope, the two of you, and whose move it is.
 class _Sealed extends ConsumerWidget {
   const _Sealed({
     super.key,
     required this.prompt,
     required this.myName,
     required this.partnerName,
+    required this.hue,
     required this.pending,
     required this.online,
   });
@@ -673,84 +747,57 @@ class _Sealed extends ConsumerWidget {
   final String prompt;
   final String myName;
   final String partnerName;
+  final AtHue hue;
   final bool pending;
   final bool online;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final colors = context.colors;
+    final at = context.at;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        PaperCard(
-          stack: 2,
-          padding: const EdgeInsets.fromLTRB(
-            AtchaSpace.xl,
-            AtchaSpace.x2l,
-            AtchaSpace.xl,
-            AtchaSpace.xl,
-          ),
-          child: Builder(
-            builder: (context) => Column(
-              children: [
-                Container(
-                  width: 56,
-                  height: 56,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: colors.roseDeep.withValues(alpha: 0.1),
-                  ),
-                  child: Icon(
-                    AtchaIcons.lockFill,
-                    size: 24,
-                    color: colors.roseDeep,
-                  ),
-                ).atchaPop(),
-                const SizedBox(height: AtchaSpace.lg),
-                Text(
-                  l10n.guideSealedTitle,
-                  textAlign: TextAlign.center,
-                  style: context.type.title3.copyWith(color: context.ink),
-                ),
-                const SizedBox(height: AtchaSpace.sm),
-                Text(
+        _Title(l10n.guideSealedTitle).atchaEntrance(),
+        const SizedBox(height: 10),
+        _Lead(l10n.guideSealedBody(partnerName)),
+        const SizedBox(height: 24),
+        _PauseStage(love: AtchaLove.backrest, hue: hue),
+        const SizedBox(height: 22),
+        AtFelt(
+          flat: true,
+          radius: 18,
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+          child: Row(
+            children: [
+              JourneyFace(
+                name: partnerName,
+                hue: _partnerHue,
+                image: ref.watch(partnerAvatarImageProvider),
+                size: 38,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
                   prompt,
-                  textAlign: TextAlign.center,
-                  style: context.type.subhead.copyWith(
-                    color: context.inkTertiary,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ).atchaEntrance(),
-        const SizedBox(height: AtchaSpace.x2l),
-        Row(
-          children: [
-            PairedAvatars(
-              yourName: myName,
-              partnerName: partnerName,
-              yourImage: ref.watch(myAvatarImageProvider),
-              partnerImage: ref.watch(partnerAvatarImageProvider),
-              partnerWaiting: true,
-            ),
-            const SizedBox(width: AtchaSpace.md),
-            Expanded(
-              child: Text(
-                l10n.guideSealedBody(partnerName),
-                style: context.type.subhead.copyWith(
-                  color: colors.textSecondary,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: AtType.small.copyWith(color: at.ivory),
                 ),
               ),
-            ),
-          ],
+              const SizedBox(width: 12),
+              AtIcon(AtIcons.hourglass, size: 22, color: at.ivory3),
+            ],
+          ),
         ),
         if (pending) ...[
-          const SizedBox(height: AtchaSpace.lg),
-          StatusLine(
-            kind: online ? StatusKind.sending : StatusKind.offline,
-            label: online ? l10n.sessionSending : l10n.sessionQueued,
+          const SizedBox(height: 16),
+          Center(
+            child: Text(
+              online ? l10n.sessionSending : l10n.sessionQueued,
+              textAlign: TextAlign.center,
+              style: AtType.cap.copyWith(color: at.ivory3),
+            ),
           ),
         ],
       ],
@@ -758,8 +805,8 @@ class _Sealed extends ConsumerWidget {
   }
 }
 
-/// Both answered: open together, then both answers side by side, your
-/// reactions, and keeping it.
+/// Both answered: open together, then both answers side by side, keeping it,
+/// and the journey's conversation under them.
 class _Reveal extends ConsumerStatefulWidget {
   const _Reveal({
     super.key,
@@ -768,6 +815,7 @@ class _Reveal extends ConsumerStatefulWidget {
     required this.prompt,
     required this.myName,
     required this.partnerName,
+    required this.hue,
   });
 
   /// The journey's own conversation, which opens under every revealed step.
@@ -776,6 +824,7 @@ class _Reveal extends ConsumerStatefulWidget {
   final String prompt;
   final String myName;
   final String partnerName;
+  final AtHue hue;
 
   @override
   ConsumerState<_Reveal> createState() => _RevealState();
@@ -829,8 +878,7 @@ class _RevealState extends ConsumerState<_Reveal> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final type = context.type;
-    final colors = context.colors;
+    final at = context.at;
     final async = ref.watch(answerControllerProvider(widget.itemId));
     final data = async.value;
     final myImage = ref.watch(myAvatarImageProvider);
@@ -854,49 +902,31 @@ class _RevealState extends ConsumerState<_Reveal> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          _Title(l10n.guideReadyTitle).atchaEntrance(),
+          const SizedBox(height: 10),
+          _Lead(widget.prompt),
+          const SizedBox(height: 24),
+          _PauseStage(love: AtchaLove.cheers, hue: widget.hue),
+          const SizedBox(height: 20),
+          _Lead(l10n.guideReadyBody, quiet: true),
+          const SizedBox(height: 18),
           Center(
-            child: PairedAvatars(
-              yourName: widget.myName,
-              partnerName: widget.partnerName,
-              yourImage: myImage,
-              partnerImage: partnerImage,
-              size: 64,
-            ),
-          ).atchaBreathe(),
-          const SizedBox(height: AtchaSpace.xl),
-          Text(
-            l10n.guideReadyTitle,
-            textAlign: TextAlign.center,
-            style: type.title2.copyWith(color: colors.textPrimary),
-          ),
-          const SizedBox(height: AtchaSpace.sm),
-          Text(
-            widget.prompt,
-            textAlign: TextAlign.center,
-            style: type.callout.copyWith(color: colors.textSecondary),
-          ),
-          const SizedBox(height: AtchaSpace.sm),
-          Text(
-            l10n.guideReadyBody,
-            textAlign: TextAlign.center,
-            style: type.footnote.copyWith(color: colors.textTertiary),
-          ),
-          const SizedBox(height: AtchaSpace.xl),
-          Center(
-            child: AtchaButton.secondary(
+            child: AtButton(
               label: l10n.guideReveal,
-              icon: AtchaIcons.visible,
+              kind: AtButtonKind.hue,
+              hue: widget.hue,
+              icon: AtIcons.eye,
               expand: false,
-              loading: _busy || data.revealing,
-              onPressed: _open,
+              small: true,
+              onPressed: _busy || data.revealing ? null : _open,
             ),
           ),
           if (_notice != null) ...[
-            const SizedBox(height: AtchaSpace.md),
+            const SizedBox(height: 12),
             Text(
               _notice!,
               textAlign: TextAlign.center,
-              style: type.caption.copyWith(color: colors.textSecondary),
+              style: AtType.cap.copyWith(color: at.ivory2),
             ),
           ],
         ],
@@ -917,41 +947,65 @@ class _RevealState extends ConsumerState<_Reveal> {
       children: [
         Text(
           widget.prompt,
-          style: type.title3.copyWith(color: colors.textPrimary),
+          style: AtType.lead.copyWith(
+            color: at.ivory,
+            fontSize: 22,
+            height: 28 / 22,
+          ),
+          textScaler: AtchaType.displayScaler(context),
         ),
-        const SizedBox(height: AtchaSpace.xl),
-        _AnswerPaper(
-          name: widget.myName,
-          image: myImage,
-          role: AvatarRole.you,
-          text: quote(mine.value, me: true),
-        ).atchaEntrance(),
-        const SizedBox(height: AtchaSpace.md),
-        _AnswerPaper(
-          name: widget.partnerName,
-          image: partnerImage,
-          role: AvatarRole.partner,
-          text: quote(partner.value, me: false),
-        ).atchaEntrance(index: 1),
-        const SizedBox(height: AtchaSpace.xl),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: AtchaButton.tertiary(
-            label: saved ? l10n.guideSaved : l10n.guideSave,
-            icon: saved ? AtchaIcons.saved : AtchaIcons.save,
-            haptic: AtchaHaptic.selection,
+        const SizedBox(height: 26),
+        // Two slips, one over the other's foot: the first leaves a margin
+        // under its words for the second to rest on.
+        FractionallySizedBox(
+          alignment: Alignment.centerLeft,
+          widthFactor: .9,
+          child: _AnswerPaper(
+            name: widget.myName,
+            image: myImage,
+            hue: _meHue,
+            tilt: -1.4,
+            text: quote(mine.value, me: true),
+            bottomRoom: 18,
+          ).atchaEntrance(),
+        ),
+        Transform.translate(
+          offset: const Offset(0, -14),
+          child: FractionallySizedBox(
+            alignment: Alignment.centerRight,
+            widthFactor: .9,
+            child: _AnswerPaper(
+              name: widget.partnerName,
+              image: partnerImage,
+              hue: _partnerHue,
+              tilt: 1.2,
+              text: quote(partner.value, me: false),
+              tapeAtEnd: true,
+            ).atchaEntrance(index: 1),
+          ),
+        ),
+        const SizedBox(height: 4),
+        Center(
+          child: AtChip(
+            saved ? l10n.guideSaved : l10n.guideSave,
+            icon: AtIcons.bookmark,
+            on: saved,
+            hue: widget.hue,
             onPressed: _toggleSave,
           ),
         ),
-        if (_notice != null)
+        if (_notice != null) ...[
+          const SizedBox(height: 8),
           Text(
             _notice!,
-            style: type.caption.copyWith(color: colors.textSecondary),
+            textAlign: TextAlign.center,
+            style: AtType.cap.copyWith(color: at.ivory2),
           ),
+        ],
         // The result is also where you talk about it: the journey's
         // conversation, or (until you have answered every step) a quiet
         // line saying when it opens.
-        const SizedBox(height: AtchaSpace.xl),
+        const SizedBox(height: 24),
         ContextualConversation(
           activityId: widget.activityId,
           waitingNote: l10n.convoGuideLater,
@@ -961,204 +1015,264 @@ class _RevealState extends ConsumerState<_Reveal> {
   }
 }
 
-/// One answer on paper, its author's avatar at the corner.
+/// One answer on a taped slip, its author's face and name above the words.
 class _AnswerPaper extends StatelessWidget {
   const _AnswerPaper({
     required this.name,
     required this.image,
-    required this.role,
+    required this.hue,
+    required this.tilt,
     required this.text,
+    this.bottomRoom = 0,
+    this.tapeAtEnd = false,
   });
 
   final String name;
   final ImageProvider? image;
-  final AvatarRole role;
+  final AtHue hue;
+  final double tilt;
   final String text;
+
+  /// Empty paper under the words, for a slip that rests on this one.
+  final double bottomRoom;
+  final bool tapeAtEnd;
 
   @override
   Widget build(BuildContext context) {
-    return PaperCard(
-      padding: const EdgeInsets.all(AtchaSpace.lg + 2),
-      child: Builder(
-        builder: (context) => Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Avatar(
-              initial: name,
-              image: image,
-              role: role,
-              size: ResultFace.voice,
-            ),
-            const SizedBox(width: AtchaSpace.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    name,
-                    style: context.type.footnote.copyWith(
-                      color: role == AvatarRole.partner
-                          ? context.colors.roseDeep
-                          : context.inkTertiary,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: AtchaSpace.xxs),
-                  Text(
-                    text,
-                    style: context.type.quote.copyWith(color: context.ink),
-                  ),
-                ],
-              ),
-            ),
-          ],
+    final at = context.at;
+    return AtPaper(
+      tilt: tilt,
+      padding: EdgeInsets.fromLTRB(20, 18, 20, 20 + bottomRoom),
+      tapes: [
+        AtTapeSpec(
+          hue,
+          left: tapeAtEnd ? null : 20,
+          right: tapeAtEnd ? 20 : null,
+          top: -11,
+          tilt: tapeAtEnd ? 4 : -4,
+          width: 64,
         ),
+      ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              JourneyFace(
+                name: name,
+                hue: hue,
+                image: image,
+                size: 28,
+                onPaper: true,
+              ),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AtType.rowTitle.copyWith(color: at.ink, fontSize: 13),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            text,
+            style: AtType.lead.copyWith(color: at.ink),
+            textScaler: AtchaType.displayScaler(context),
+          ),
+        ],
       ),
     );
   }
 }
 
-/// The end: together, a short celebration; otherwise, your part is done
-/// and your partner's progress.
+/// The end: together, a short celebration; otherwise, your part is done and
+/// your partner's progress.
 class _Completion extends ConsumerWidget {
   const _Completion({
     required this.run,
     required this.myName,
     required this.partnerName,
+    required this.hue,
   });
 
   final GuideRun run;
   final String myName;
   final String partnerName;
+  final AtHue hue;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final type = context.type;
-    final colors = context.colors;
-    final avatars = PairedAvatars(
-      yourName: myName,
-      partnerName: partnerName,
-      yourImage: ref.watch(myAvatarImageProvider),
-      partnerImage: ref.watch(partnerAvatarImageProvider),
-      size: 56,
-      partnerWaiting: !run.completed,
-    );
+    final at = context.at;
     if (run.completed) {
       return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const SizedBox(height: AtchaSpace.lg),
-          const AtchaArt(AtchaArtwork.conversation, maxHeight: 88),
-          const SizedBox(height: AtchaSpace.lg),
-          avatars,
-          const SizedBox(height: AtchaSpace.xl),
-          Semantics(
-            header: true,
-            liveRegion: true,
-            child: Text(
-              l10n.guideDoneTitle,
-              textAlign: TextAlign.center,
-              style: type.momentSmall.copyWith(color: colors.textPrimary),
-            ),
-          ),
-          const SizedBox(height: AtchaSpace.md),
-          Text(
-            l10n.guideDoneBody(run.revealedCount),
-            textAlign: TextAlign.center,
-            style: type.callout.copyWith(color: colors.textSecondary),
-          ),
+          const SizedBox(height: 8),
+          _PauseStage(
+            love: AtchaLove.cheers,
+            hue: hue,
+            object: 'star',
+            height: 250,
+          ).atchaEntrance(),
+          const SizedBox(height: 26),
+          _Title(l10n.guideDoneTitle),
+          const SizedBox(height: 12),
+          _Lead(l10n.guideDoneBody(run.revealedCount)),
         ],
       );
     }
+    final answers = [
+      for (final step in run.steps.whereType<AnswerStep>())
+        if (run.itemFor(step) case final item?) (step, item),
+    ];
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: AtchaSpace.x2l),
-        avatars,
-        const SizedBox(height: AtchaSpace.xl),
-        Text(
-          l10n.guideWaitingTitle,
-          textAlign: TextAlign.center,
-          style: type.title1.copyWith(color: colors.textPrimary),
-        ),
-        const SizedBox(height: AtchaSpace.md),
-        Text(
-          l10n.guideWaitingBody(partnerName),
-          textAlign: TextAlign.center,
-          style: type.callout.copyWith(color: colors.textSecondary),
-        ),
-        const SizedBox(height: AtchaSpace.xl),
-        Text(
-          l10n.guidePartnerProgress(
-            partnerName,
-            run.partnerAnswered,
-            run.answerTotal,
-          ),
-          style: type.subhead.copyWith(color: colors.rose),
-        ),
-        const SizedBox(height: AtchaSpace.x2l),
-        GlassSurface(
-          padding: const EdgeInsets.all(AtchaSpace.lg),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+        _Title(l10n.guideWaitingTitle),
+        const SizedBox(height: 10),
+        _Lead(l10n.guideWaitingBody(partnerName)),
+        const SizedBox(height: 24),
+        _PauseStage(love: AtchaLove.backrest, hue: hue),
+        const SizedBox(height: 22),
+        AtFelt(
+          flat: true,
+          radius: 18,
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+          child: Row(
             children: [
-              Text(
-                l10n.guideAnswersTitle,
-                style: type.headline.copyWith(color: colors.textPrimary),
+              JourneyFace(
+                name: partnerName,
+                hue: _partnerHue,
+                image: ref.watch(partnerAvatarImageProvider),
+                size: 38,
               ),
-              for (final step in run.steps.whereType<AnswerStep>())
-                if (run.itemFor(step) case final item?) ...[
-                  const SizedBox(height: AtchaSpace.md),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          localized(context, step.prompt),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: type.subhead.copyWith(
-                            color: colors.textSecondary,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: AtchaSpace.md),
-                      _Dot(filled: run.answered(step), color: colors.you),
-                      const SizedBox(width: AtchaSpace.xs),
-                      _Dot(
-                        filled: item.status.partnerAnswered,
-                        color: colors.partner,
-                      ),
-                    ],
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  l10n.guidePartnerProgress(
+                    partnerName,
+                    run.partnerAnswered,
+                    run.answerTotal,
                   ),
-                ],
+                  style: AtType.rowTitle.copyWith(color: at.ivory),
+                ),
+              ),
+              AtIcon(AtIcons.hourglass, size: 22, color: at.ivory3),
             ],
           ),
         ),
+        if (answers.isNotEmpty) ...[
+          const SizedBox(height: 26),
+          Row(
+            children: [
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    l10n.guideAnswersTitle,
+                    style: AtType.section.copyWith(color: at.ivory),
+                    textScaler: AtchaType.displayScaler(context),
+                  ),
+                ),
+              ),
+              // Who the two dots of each row are: you, then your partner.
+              _DotSlot(
+                child: JourneyFace(
+                  name: myName,
+                  hue: _meHue,
+                  image: ref.watch(myAvatarImageProvider),
+                  size: 20,
+                ),
+              ),
+              const SizedBox(width: 8),
+              _DotSlot(
+                child: JourneyFace(
+                  name: partnerName,
+                  hue: _partnerHue,
+                  image: ref.watch(partnerAvatarImageProvider),
+                  size: 20,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          for (final (i, (step, item)) in answers.indexed)
+            DashedRuleBelow(
+              color: i == answers.length - 1
+                  ? Colors.transparent
+                  : at.ivory.withValues(alpha: .12),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        localized(context, step.prompt),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AtType.small.copyWith(color: at.ivory2),
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    _DotSlot(
+                      child: _Dot(filled: run.answered(step), hue: _meHue),
+                    ),
+                    const SizedBox(width: 8),
+                    _DotSlot(
+                      child: _Dot(
+                        filled: item.status.partnerAnswered,
+                        hue: _partnerHue,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+        ],
       ],
     );
   }
 }
 
-/// Answered (filled) or not yet (ring), in the person's color.
-class _Dot extends StatelessWidget {
-  const _Dot({required this.filled, required this.color});
+/// A 20 pt column the two dots (and the two faces over them) share.
+class _DotSlot extends StatelessWidget {
+  const _DotSlot({required this.child});
 
-  final bool filled;
-  final Color color;
+  final Widget child;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: AtchaSpace.xs),
-    child: Container(
-      width: 10,
-      height: 10,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: filled ? color : null,
-        border: Border.all(color: color, width: 1.5),
+  Widget build(BuildContext context) =>
+      SizedBox(width: 20, child: Center(child: child));
+}
+
+/// Answered (filled) or not yet (ring), in the person's tone.
+class _Dot extends StatelessWidget {
+  const _Dot({required this.filled, required this.hue});
+
+  final bool filled;
+  final AtHue hue;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = context.at.hue(hue).deep;
+    return Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: Container(
+        width: 12,
+        height: 12,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: filled ? color : null,
+          border: Border.all(color: color, width: 1.6),
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _SessionSkeleton extends StatelessWidget {
@@ -1166,17 +1280,21 @@ class _SessionSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Skeleton(
+    return const Skeleton(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const SkeletonBox(height: 4),
-          const SizedBox(height: AtchaSpace.x2l),
-          const SkeletonBox(width: 120, height: 12),
-          const SizedBox(height: AtchaSpace.lg),
-          const SkeletonBox(height: 220, radius: AtchaRadius.lgAll),
-          const SizedBox(height: AtchaSpace.xl),
-          SkeletonBox.lines(2),
+          SizedBox(height: 22),
+          SkeletonBox(width: 120, height: 12),
+          SizedBox(height: 18),
+          SkeletonBox(
+            height: 220,
+            radius: BorderRadius.all(Radius.circular(22)),
+          ),
+          SizedBox(height: 28),
+          SkeletonBox(height: 12),
+          SizedBox(height: 10),
+          SkeletonBox(width: 180, height: 12),
         ],
       ),
     );

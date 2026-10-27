@@ -1,7 +1,7 @@
 /// Turkish month names with the forms the monthly review needs, written out
 /// so no suffix is ever attached to a name by code (vowel harmony).
 class TrMonth {
-  const TrMonth(this.name, this.to, this.of);
+  const TrMonth(this.name, this.to, this.of, this.acc);
 
   /// `Ekim`.
   final String name;
@@ -12,19 +12,22 @@ class TrMonth {
   /// The genitive: `Ekim’in`.
   final String of;
 
+  /// The accusative: `Ekim’i` ("October" as an object).
+  final String acc;
+
   static const List<TrMonth> all = [
-    TrMonth('Ocak', 'Ocak’a', 'Ocak’ın'),
-    TrMonth('Şubat', 'Şubat’a', 'Şubat’ın'),
-    TrMonth('Mart', 'Mart’a', 'Mart’ın'),
-    TrMonth('Nisan', 'Nisan’a', 'Nisan’ın'),
-    TrMonth('Mayıs', 'Mayıs’a', 'Mayıs’ın'),
-    TrMonth('Haziran', 'Haziran’a', 'Haziran’ın'),
-    TrMonth('Temmuz', 'Temmuz’a', 'Temmuz’un'),
-    TrMonth('Ağustos', 'Ağustos’a', 'Ağustos’un'),
-    TrMonth('Eylül', 'Eylül’e', 'Eylül’ün'),
-    TrMonth('Ekim', 'Ekim’e', 'Ekim’in'),
-    TrMonth('Kasım', 'Kasım’a', 'Kasım’ın'),
-    TrMonth('Aralık', 'Aralık’a', 'Aralık’ın'),
+    TrMonth('Ocak', 'Ocak’a', 'Ocak’ın', 'Ocak’ı'),
+    TrMonth('Şubat', 'Şubat’a', 'Şubat’ın', 'Şubat’ı'),
+    TrMonth('Mart', 'Mart’a', 'Mart’ın', 'Mart’ı'),
+    TrMonth('Nisan', 'Nisan’a', 'Nisan’ın', 'Nisan’ı'),
+    TrMonth('Mayıs', 'Mayıs’a', 'Mayıs’ın', 'Mayıs’ı'),
+    TrMonth('Haziran', 'Haziran’a', 'Haziran’ın', 'Haziran’ı'),
+    TrMonth('Temmuz', 'Temmuz’a', 'Temmuz’un', 'Temmuz’u'),
+    TrMonth('Ağustos', 'Ağustos’a', 'Ağustos’un', 'Ağustos’u'),
+    TrMonth('Eylül', 'Eylül’e', 'Eylül’ün', 'Eylül’ü'),
+    TrMonth('Ekim', 'Ekim’e', 'Ekim’in', 'Ekim’i'),
+    TrMonth('Kasım', 'Kasım’a', 'Kasım’ın', 'Kasım’ı'),
+    TrMonth('Aralık', 'Aralık’a', 'Aralık’ın', 'Aralık’ı'),
   ];
 
   /// The month for a 1-based [month] number.

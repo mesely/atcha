@@ -6,6 +6,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/supabase/failure.dart';
+import '../../../core/text/tr_case.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../memories/data/photo_picker.dart';
@@ -21,9 +22,7 @@ import '../data/settings_repository.dart';
 /// included), then uploaded to your private folder; only your partner can
 /// read it.
 class ProfileScreen extends ConsumerStatefulWidget {
-  const ProfileScreen({super.key, this.compact = false});
-
-  final bool compact;
+  const ProfileScreen({super.key});
 
   @override
   ConsumerState<ProfileScreen> createState() => _ProfileScreenState();
@@ -57,51 +56,37 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             final image = url == null
                 ? ref.watch(myAvatarImageProvider)
                 : NetworkImage(url);
+            final name = ref.watch(sessionProvider).value?.me.firstName ?? '';
             return SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   ClipRRect(
-                    borderRadius: AtchaRadius.lgAll,
+                    borderRadius: BorderRadius.circular(22),
                     child: SizedBox(
                       width: double.infinity,
                       height: 260,
                       child: image == null
-                          ? Center(
-                              child: Avatar(
-                                initial: ref
-                                    .watch(sessionProvider)
-                                    .value
-                                    ?.me
-                                    .firstName,
-                                size: 180,
-                              ),
-                            )
+                          ? Center(child: _Portrait(name: name, size: 180))
                           : InteractiveViewer(
                               child: Image(
                                 image: image,
                                 fit: BoxFit.contain,
                                 errorBuilder: (c, error, stack) => Center(
-                                  child: Avatar(
-                                    initial: ref
-                                        .watch(sessionProvider)
-                                        .value
-                                        ?.me
-                                        .firstName,
-                                    size: 180,
-                                  ),
+                                  child: _Portrait(name: name, size: 180),
                                 ),
                               ),
                             ),
                     ),
                   ),
                   const SizedBox(height: 16),
-                  AtchaButton.secondary(
+                  AtButton(
                     label: context.l10n.profileChangePhoto,
-                    icon: AtchaIcons.edit,
+                    kind: AtButtonKind.ghost,
+                    icon: AtIcons.edit,
                     onPressed: () => Navigator.of(c).pop('photo'),
                   ),
-                  const SizedBox(height: AtchaSpace.lg),
+                  const SizedBox(height: 18),
                   // Hilo and Selo: the pair as profile pictures.
                   _CharacterRow(
                     onPicked: (character) =>
@@ -141,10 +126,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       if (!mounted) return;
       setState(() => _uploading = false);
       unawaited(AtchaHaptics.success());
-      if (widget.compact) {
-        setState(() => _notice = l10n.profilePhotoUpdated);
-        return;
-      }
       Toast.show(
         context,
         l10n.profilePhotoUpdated,
@@ -184,10 +165,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       if (!mounted) return;
       setState(() => _uploading = false);
       unawaited(AtchaHaptics.success());
-      if (widget.compact) {
-        setState(() => _notice = l10n.profilePhotoUpdated);
-        return;
-      }
       Toast.show(
         context,
         l10n.profilePhotoUpdated,
@@ -270,11 +247,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final session = ref.watch(sessionProvider).value;
     if (session == null) {
-      return const AtchaPage(children: [Center(child: AtchaSpinner())]);
+      return const AtPage(children: [Center(child: AtchaSpinner())]);
     }
     final stored = ref.watch(myAvatarImageProvider);
     final preview = _preview == null ? null : MemoryImage(_preview!);
@@ -282,166 +258,117 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final image = _uploading ? preview : (hasPhoto ? stored ?? preview : null);
     final busy = _uploading || _removing;
     final partner = session.isConnected ? session.partner?.firstName : null;
-    final largeText = MediaQuery.textScalerOf(context).scale(10) > 13;
 
-    if (widget.compact) {
-      return GlassSurface(
-        padding: const EdgeInsets.all(AtchaSpace.lg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                AtchaPressable(
-                  key: const ValueKey('settings-edit-photo'),
-                  semanticLabel: l10n.profileEditPhotoLabel,
-                  onPressed: busy ? null : _viewPhoto,
-                  builder: (context, state) => Avatar(
-                    initial: session.me.firstName,
-                    image: image,
-                    size: 64,
-                  ),
-                ),
-                const SizedBox(width: AtchaSpace.md),
-                Expanded(
-                  child: AtchaPressable(
-                    key: const ValueKey('settings-edit-name'),
-                    semanticLabel: l10n.settingsNameSheet,
-                    onPressed: busy ? null : () => _editName(session),
-                    builder: (context, state) => ConstrainedBox(
-                      constraints: const BoxConstraints(minHeight: 48),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              session.displayName,
-                              style: type.title2.copyWith(
-                                color: colors.textPrimary,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: AtchaSpace.sm),
-                          Icon(
-                            AtchaIcons.edit,
-                            size: 18,
-                            color: colors.textSecondary,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            if (busy)
-              const Padding(
-                padding: EdgeInsets.only(top: AtchaSpace.sm),
-                child: AtchaSpinner(),
-              ),
-            if (hasPhoto)
-              AtchaButton.tertiary(
-                label: l10n.profileRemovePhoto,
-                compact: true,
-                onPressed: busy ? null : _removePhoto,
-              ),
-            if (_error ?? _notice case final message?) ...[
-              const SizedBox(height: AtchaSpace.sm),
-              _ErrorNote(message: message),
-            ],
-          ],
-        ),
-      );
-    }
-
-    return AtchaPage(
+    return AtPage(
       notice: _notice,
       title: l10n.profileTitle,
       children: [
-        const SizedBox(height: AtchaSpace.xl),
-        Center(
-          child: _AvatarStage(
-            name: session.me.firstName,
-            image: image,
-            uploading: _uploading,
-            onEdit: busy ? null : _viewPhoto,
+        AtPaper(
+          padding: const EdgeInsets.fromLTRB(24, 26, 24, 24),
+          tapes: const [AtTapeSpec(AtHue.lav, right: 34, tilt: 3)],
+          child: Column(
+            children: [
+              _AvatarStage(
+                key: const ValueKey('settings-edit-photo'),
+                name: session.me.firstName,
+                image: image,
+                uploading: _uploading,
+                onEdit: busy ? null : _viewPhoto,
+              ),
+              const SizedBox(height: 16),
+              Semantics(
+                header: true,
+                child: Text(
+                  session.displayName,
+                  textAlign: TextAlign.center,
+                  style: AtType.h2.copyWith(
+                    fontSize: 28,
+                    height: 34 / 28,
+                    color: at.ink,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                _uploading
+                    ? l10n.profileUploading
+                    : partner == null || partner.isEmpty
+                    ? l10n.profilePhotoPrivacySolo
+                    : l10n.profilePhotoPrivacy(partner),
+                textAlign: TextAlign.center,
+                style: AtType.cap.copyWith(color: at.ink2),
+              ),
+            ],
           ),
         ),
-        const SizedBox(height: AtchaSpace.xl),
-        Text(
-          session.displayName,
-          textAlign: TextAlign.center,
-          style: type.title2.copyWith(color: colors.textPrimary),
-        ),
-        const SizedBox(height: AtchaSpace.xs),
-        Text(
-          _uploading
-              ? l10n.profileUploading
-              : partner == null || partner.isEmpty
-              ? l10n.profilePhotoPrivacySolo
-              : l10n.profilePhotoPrivacy(partner),
-          textAlign: TextAlign.center,
-          style: type.subhead.copyWith(color: colors.textSecondary),
-        ),
-        const SizedBox(height: AtchaSpace.xl),
         AnimatedSize(
           duration: context.motion.base,
           curve: context.motion.curve,
           child: _error == null
               ? const SizedBox(width: double.infinity)
               : Padding(
-                  padding: const EdgeInsets.only(bottom: AtchaSpace.lg),
+                  padding: const EdgeInsets.only(top: 16),
                   child: _ErrorNote(message: _error!),
                 ),
         ),
-        AtchaButton.secondary(
+        const SizedBox(height: 22),
+        AtButton(
           label: hasPhoto ? l10n.profileChangePhoto : l10n.profileAddPhoto,
-          icon: AtchaIcons.addPhoto,
-          compact: true,
+          kind: AtButtonKind.canvas,
+          icon: AtIcons.camera,
           onPressed: busy ? null : _pickPhoto,
         ),
-        const SizedBox(height: AtchaSpace.xl),
+        const SizedBox(height: 26),
         _CharacterRow(onPicked: busy ? null : _useCharacter),
         if (hasPhoto) ...[
-          const SizedBox(height: AtchaSpace.xs),
-          AtchaButton.tertiary(
-            label: l10n.profileRemovePhoto,
-            icon: AtchaIcons.delete,
-            compact: true,
-            expand: true,
-            loading: _removing,
-            onPressed: busy ? null : _removePhoto,
+          const SizedBox(height: 8),
+          Center(
+            child: AtLink(
+              l10n.profileRemovePhoto,
+              onPressed: busy ? null : _removePhoto,
+            ),
           ),
         ],
-        const SizedBox(height: AtchaSpace.x2l),
-        AtchaListGroup(
-          title: l10n.profileSectionAbout,
-          children: [
-            AtchaListTile(
-              leading: AtchaIcons.profile,
-              title: l10n.settingsName,
-              value: largeText ? null : session.displayName,
-              subtitle: largeText ? session.displayName : null,
-              onPressed: busy ? null : () => _editName(session),
-            ),
-          ],
+        const SizedBox(height: 28),
+        AtEyebrow(l10n.profileSectionAbout),
+        AtRow(
+          key: const ValueKey('settings-edit-name'),
+          hue: AtHue.lav,
+          icon: AtIcons.user,
+          title: l10n.settingsName,
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: MediaQuery.sizeOf(context).width * .4,
+                ),
+                child: Text(
+                  session.displayName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AtType.small.copyWith(color: at.ivory2),
+                ),
+              ),
+              const SizedBox(width: 4),
+              AtIcon(AtIcons.chevR, size: 20, color: at.ivory3),
+            ],
+          ),
+          onPressed: busy ? null : () => _editName(session),
         ),
-        const SizedBox(height: AtchaSpace.lg),
+        const SizedBox(height: 16),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.only(top: 1, left: AtchaSpace.xs),
-              child: Icon(
-                AtchaIcons.privacy,
-                size: AtchaIcons.scaled(context, 16),
-                color: colors.textTertiary,
-              ),
+              padding: const EdgeInsets.only(top: 1),
+              child: AtIcon(AtIcons.info, size: 16, color: at.ivory3),
             ),
-            const SizedBox(width: AtchaSpace.sm),
+            const SizedBox(width: 8),
             Expanded(
               child: Text(
                 l10n.profilePhotoClean,
-                style: type.footnote.copyWith(color: colors.textTertiary),
+                style: AtType.cap.copyWith(color: at.ivory3),
               ),
             ),
           ],
@@ -451,7 +378,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   }
 }
 
-/// The big avatar on a soft glow, with the camera badge.
 /// "Or pick a character": Hilo and Selo as round choices.
 class _CharacterRow extends StatelessWidget {
   const _CharacterRow({required this.onPicked});
@@ -461,16 +387,15 @@ class _CharacterRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final picked = onPicked;
+    final at = context.at;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
           context.l10n.profilePickCharacter,
-          style: context.type.footnote.copyWith(
-            color: context.colors.textSecondary,
-          ),
+          style: AtType.cap.copyWith(color: at.ivory2),
         ),
-        const SizedBox(height: AtchaSpace.sm),
+        const SizedBox(height: 12),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -480,7 +405,7 @@ class _CharacterRow extends StatelessWidget {
                 onPressed: picked == null ? null : () => picked(character),
               ),
               if (character != AtchaCharacter.values.last)
-                const SizedBox(width: AtchaSpace.x2l),
+                const SizedBox(width: 40),
             ],
           ],
         ),
@@ -489,7 +414,7 @@ class _CharacterRow extends StatelessWidget {
   }
 }
 
-/// One of the pair as a round choice in the photo sheet.
+/// One of the pair as a round choice.
 class _CharacterChoice extends StatelessWidget {
   const _CharacterChoice({required this.character, required this.onPressed});
 
@@ -498,7 +423,7 @@ class _CharacterChoice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final at = context.at;
     return AtchaPressable(
       key: ValueKey('profile-character-${character.name}'),
       onPressed: onPressed,
@@ -513,17 +438,25 @@ class _CharacterChoice extends StatelessWidget {
             padding: const EdgeInsets.all(3),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: colors.paperHighlight, width: 2),
+              border: Border.all(color: at.paper, width: 2),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x6614020A),
+                  offset: Offset(0, 6),
+                  blurRadius: 10,
+                  spreadRadius: -4,
+                ),
+              ],
             ),
             child: ClipOval(
               child: Image.asset(character.asset, fit: BoxFit.cover),
             ),
           ),
-          const SizedBox(height: AtchaSpace.xs),
+          const SizedBox(height: 6),
           Text(
             character.displayName,
-            style: context.type.footnote.copyWith(
-              color: colors.textPrimary,
+            style: AtType.cap.copyWith(
+              color: at.ivory,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -533,8 +466,80 @@ class _CharacterChoice extends StatelessWidget {
   }
 }
 
+/// A round portrait: the photo, or the first letter on felt when there is
+/// none, with a paper ring.
+class _Portrait extends StatelessWidget {
+  const _Portrait({
+    super.key,
+    required this.name,
+    required this.size,
+    this.image,
+  });
+
+  final String name;
+  final double size;
+  final ImageProvider? image;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final initial = name.trim().isEmpty ? '·' : trUpper(name.trim()[0]);
+    final letter = Text(
+      initial,
+      style: AtType.h2.copyWith(
+        fontSize: size * .42,
+        height: 1,
+        color: at.hue(AtHue.lav).ink,
+      ),
+      textScaler: TextScaler.noScaling,
+    );
+    return Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: at.hue(AtHue.lav).felt,
+        border: Border.all(color: at.paper, width: size >= 100 ? 4 : 2),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x6614020A),
+            offset: Offset(0, 6),
+            blurRadius: 10,
+            spreadRadius: -4,
+          ),
+        ],
+      ),
+      child: ClipOval(
+        child: SizedBox.expand(
+          child: Stack(
+            alignment: Alignment.center,
+            fit: StackFit.expand,
+            children: [
+              // The initial holds the place while a photo loads, and stays
+              // when it cannot.
+              Center(child: letter),
+              if (image case final photo?)
+                Image(
+                  image: photo,
+                  fit: BoxFit.cover,
+                  excludeFromSemantics: true,
+                  gaplessPlayback: true,
+                  errorBuilder: (context, error, stack) =>
+                      const SizedBox.shrink(),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The big portrait with its camera button.
 class _AvatarStage extends StatelessWidget {
   const _AvatarStage({
+    super.key,
     required this.name,
     required this.image,
     required this.uploading,
@@ -546,32 +551,19 @@ class _AvatarStage extends StatelessWidget {
   final bool uploading;
   final VoidCallback? onEdit;
 
-  static const double _size = 136;
+  static const double _size = 128;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
+    final at = context.at;
     return SizedBox(
-      width: _size + AtchaSpace.x3l,
-      height: _size + AtchaSpace.x3l,
+      width: _size + 12,
+      height: _size + 8,
       child: Stack(
         alignment: Alignment.center,
+        clipBehavior: Clip.none,
         children: [
-          // The glow the photo sits on.
-          Container(
-            width: _size + AtchaSpace.x3l,
-            height: _size + AtchaSpace.x3l,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: RadialGradient(
-                colors: [
-                  colors.rose.withValues(alpha: 0.28),
-                  colors.rose.withValues(alpha: 0),
-                ],
-              ),
-            ),
-          ),
           GestureDetector(
             onTap: onEdit,
             child: Semantics(
@@ -579,9 +571,9 @@ class _AvatarStage extends StatelessWidget {
               image: true,
               child: AnimatedSwitcher(
                 duration: context.motion.base,
-                child: Avatar(
+                child: _Portrait(
                   key: ValueKey(image),
-                  initial: name,
+                  name: name,
                   image: image,
                   size: _size,
                 ),
@@ -593,25 +585,34 @@ class _AvatarStage extends StatelessWidget {
               width: _size,
               height: _size,
               alignment: Alignment.center,
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 shape: BoxShape.circle,
-                color: colors.photoScrim(0.55),
+                color: Color(0x8C120408),
               ),
-              child: AtchaSpinner(color: colors.onPhoto, size: 28),
+              child: const AtchaSpinner(color: Color(0xFFFFEFE4), size: 28),
             ),
           Positioned(
-            right: AtchaSpace.lg,
-            bottom: AtchaSpace.lg,
-            child: Container(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: colors.backgroundPrimary, width: 3),
-              ),
-              child: AtchaIconButton(
-                icon: AtchaIcons.camera,
-                style: AtchaIconButtonStyle.filled,
-                semanticLabel: l10n.profileEditPhotoLabel,
-                onPressed: onEdit,
+            right: 0,
+            bottom: 0,
+            child: AtchaPressable(
+              onPressed: onEdit,
+              semanticLabel: l10n.profileEditPhotoLabel,
+              borderRadius: BorderRadius.circular(24),
+              builder: (context, state) => Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: at.ink,
+                  border: Border.all(color: at.paper, width: 3),
+                ),
+                child: const Center(
+                  child: AtIcon(
+                    AtIcons.camera,
+                    size: 20,
+                    color: Color(0xFFFFEFE4),
+                  ),
+                ),
               ),
             ),
           ),
@@ -628,26 +629,21 @@ class _ErrorNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     return Semantics(
       liveRegion: true,
-      child: GlassSurface(
-        tint: colors.terracotta.withValues(alpha: 0.10),
-        padding: const EdgeInsets.all(AtchaSpace.md + 2),
+      child: AtFelt(
+        flat: true,
+        padding: const EdgeInsets.all(14),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(
-              AtchaIcons.warning,
-              size: AtchaIcons.scaled(context, 18),
-              color: colors.terracotta,
-            ),
-            const SizedBox(width: AtchaSpace.sm + 2),
+            AtIcon(AtIcons.info, size: 18, color: at.hue(AtHue.nar).deep),
+            const SizedBox(width: 10),
             Expanded(
               child: Text(
                 message,
-                style: type.subhead.copyWith(color: colors.textPrimary),
+                style: AtType.small.copyWith(color: at.ivory),
               ),
             ),
           ],
@@ -686,9 +682,11 @@ class _NameSheetState extends State<_NameSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AtchaTextField(
+          AtField(
             controller: _controller,
-            label: l10n.settingsName,
+            hint: l10n.settingsName,
+            semanticLabel: l10n.settingsName,
+            onPaper: false,
             maxLength: 40,
             autofocus: true,
             textCapitalization: TextCapitalization.words,
@@ -699,7 +697,7 @@ class _NameSheetState extends State<_NameSheet> {
             onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: AtchaSpace.xl),
-          AtchaButton.primary(
+          AtButton(
             label: l10n.commonSave,
             onPressed: valid ? () => Navigator.of(context).pop(text) : null,
           ),

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../design/design.dart';
 import '../../../../question/domain/activity_item.dart';
-import '../../../../question/domain/answer_rules.dart';
 import '../../play_format.dart';
 import 'round_look.dart';
 
@@ -99,25 +97,3 @@ class RoundTurn {
 
 /// The letter of the [index]-th option (A, B, C…).
 String optionLetter(int index) => String.fromCharCode(0x41 + index);
-
-/// A text answer: the area, its hint and the counter. [onPaper] callers
-/// wrap it in paper themselves.
-class RoundTextInput extends StatelessWidget {
-  const RoundTextInput({super.key, required this.turn, this.minLines = 4});
-
-  final RoundTurn turn;
-  final int minLines;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return AtchaTextArea(
-      controller: turn.textController,
-      maxLength: AnswerRules.maxTextLength,
-      minLines: minLines,
-      hint: l10n.answerTextHint,
-      onChanged: (text) =>
-          turn.onChanged(text.trim().isEmpty ? null : TextAnswer(text)),
-    );
-  }
-}

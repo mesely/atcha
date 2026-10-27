@@ -18,7 +18,7 @@ String albumLabel(BuildContext c, MemoryAlbum album) {
   };
 }
 
-/// "Albümler": one row of pills over the archive. "Hepsi" shows everything,
+/// "Albümler": one row of chips over the archive. "Hepsi" shows everything,
 /// an album narrows the archive to its memories.
 class MemoryAlbumsShelf extends StatelessWidget {
   const MemoryAlbumsShelf({
@@ -37,21 +37,22 @@ class MemoryAlbumsShelf extends StatelessWidget {
   @override
   Widget build(BuildContext c) => SingleChildScrollView(
     scrollDirection: Axis.horizontal,
-    padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
+    clipBehavior: Clip.none,
     child: Row(
       children: [
         if (albums.isNotEmpty) ...[
-          AtchaChip(
-            label: c.l10n.albumAll,
-            selected: selected == null,
+          AtChip(
+            c.l10n.albumAll,
+            on: selected == null,
+            hue: AtHue.kraft,
             onPressed: () => onSelect(null),
           ),
           for (final album in albums) ...[
-            const SizedBox(width: AtchaSpace.sm),
-            AtchaChip(
-              label: albumLabel(c, album),
-              count: counts[album],
-              selected: selected == album,
+            const SizedBox(width: 8),
+            AtChip(
+              '${albumLabel(c, album)} · ${counts[album] ?? 0}',
+              on: selected == album,
+              hue: AtHue.kraft,
               onPressed: () => onSelect(selected == album ? null : album),
             ),
           ],
@@ -61,7 +62,8 @@ class MemoryAlbumsShelf extends StatelessWidget {
   );
 }
 
-/// The anniversary week: a quiet card that opens the year just completed.
+/// The anniversary week: a quiet taped paper that opens the year just
+/// completed.
 class AnniversaryRewindCard extends StatelessWidget {
   const AnniversaryRewindCard({
     super.key,
@@ -79,33 +81,32 @@ class AnniversaryRewindCard extends StatelessWidget {
   final VoidCallback onAdd;
 
   @override
-  Widget build(BuildContext c) => PaperCard(
-    padding: const EdgeInsets.all(AtchaSpace.lg),
-    child: Builder(
-      builder: (p) => Column(
+  Widget build(BuildContext c) {
+    final at = c.at;
+    return AtPaper(
+      padding: const EdgeInsets.fromLTRB(22, 20, 22, 20),
+      tapes: const [AtTapeSpec(AtHue.nar, left: 24, tilt: -4)],
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            p.l10n.rewindTitle(years),
-            style: p.type.title3.copyWith(color: p.ink),
+            c.l10n.rewindTitle(years),
+            style: AtType.lead.copyWith(color: at.ink),
           ),
-          const SizedBox(height: AtchaSpace.xs),
+          const SizedBox(height: 4),
           Text(
-            p.l10n.rewindBody(count),
-            style: p.type.body.copyWith(color: p.inkSecondary),
+            c.l10n.rewindBody(count),
+            style: AtType.small.copyWith(color: at.ink2),
           ),
-          const SizedBox(height: AtchaSpace.md),
-          count > 0
-              ? AtchaButton.secondary(
-                  label: p.l10n.rewindAction,
-                  onPressed: onRewind,
-                )
-              : AtchaButton.secondary(
-                  label: p.l10n.memoriesAdd,
-                  onPressed: onAdd,
-                ),
+          const SizedBox(height: 14),
+          AtButton(
+            label: count > 0 ? c.l10n.rewindAction : c.l10n.memoriesAdd,
+            small: true,
+            expand: false,
+            onPressed: count > 0 ? onRewind : onAdd,
+          ),
         ],
       ),
-    ),
-  );
+    );
+  }
 }

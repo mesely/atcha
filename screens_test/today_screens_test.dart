@@ -109,11 +109,7 @@ void main() {
       reactions: [
         if (reacted) ...[
           {'item_id': itemId, 'user_id': Showcase.me, 'kind': 'heart'},
-          {
-            'item_id': itemId,
-            'user_id': Showcase.partnerId,
-            'kind': 'me_too',
-          },
+          {'item_id': itemId, 'user_id': Showcase.partnerId, 'kind': 'me_too'},
         ],
       ],
     );
@@ -141,7 +137,8 @@ void main() {
 
     shot(
       'supporting_modules',
-      note: 'Under the hero, "Biraz daha biz": your turn in a game, a date, '
+      note:
+          'Under the hero, "Biraz daha biz": your turn in a game, a date, '
           'a guide, asking your own question, saved answers.',
       world: today,
       at: Routes.today,
@@ -163,7 +160,8 @@ void main() {
 
     shot(
       'supporting_modules_partner_asked',
-      note: 'Emre asked you his own question: it waits in "Biraz daha biz" '
+      note:
+          'Emre asked you his own question: it waits in "Biraz daha biz" '
           'with his circle, above the countdown and the guide.',
       world: () => today()
         ..premium()
@@ -174,7 +172,8 @@ void main() {
 
     shot(
       'ask_premium',
-      note: 'Kendi sorunu sor, premium: the question as a sheet passed to '
+      note:
+          'Kendi sorunu sor, premium: the question as a sheet passed to '
           'Emre, three ways to answer, the questions between you.',
       world: () => today()
         ..premium()
@@ -206,7 +205,8 @@ void main() {
 
     shot(
       'ask_locked_free',
-      note: 'Not premium: a sample question on the sheet, why, and the way '
+      note:
+          'Not premium: a sample question on the sheet, why, and the way '
           'to Premium.',
       world: today,
       at: Routes.ask,

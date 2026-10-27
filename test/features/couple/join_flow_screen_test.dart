@@ -49,7 +49,10 @@ void main() {
       coldStart: true,
     );
     expect(router.state.uri.path, link);
-    expect(find.text('Bir davetle geldin.'), findsOneWidget);
+    expect(
+      find.text('Bir davetle geldiniz', findRichText: true),
+      findsOneWidget,
+    );
     expect(find.text('H3LA LX9Q'), findsOneWidget);
     expect(fakes.prefs.getString('invite.pending_code'), 'H3LALX9Q');
     expect(fakes.couple.previewed, isEmpty, reason: 'needs a session');
@@ -66,7 +69,10 @@ void main() {
 
     // An onboarded account goes straight to the invite it came for.
     expect(router.state.uri.path, link);
-    expect(find.text('Hilal sana bir soru bıraktı.'), findsOneWidget);
+    expect(
+      find.text('Hilal size bir soru bıraktı.', findRichText: true),
+      findsOneWidget,
+    );
     expect(fakes.prefs.getString('invite.pending_code'), isNull);
   });
 
@@ -75,7 +81,10 @@ void main() {
   ) async {
     final fakes = FlowFakes(session: TestSessions.solo());
     final router = await pumpFlowApp(tester, fakes, initialLocation: link);
-    expect(find.text('Hilal sana bir soru bıraktı.'), findsOneWidget);
+    expect(
+      find.text('Hilal size bir soru bıraktı.', findRichText: true),
+      findsOneWidget,
+    );
     expect(fakes.couple.accepted, isEmpty, reason: 'nothing before consent');
 
     fakes.sessions.snapshot = joined();
@@ -83,7 +92,7 @@ void main() {
     await settle(tester);
     expect(fakes.couple.accepted, ['H3LALX9Q']);
     expect(router.state.uri.path, Routes.connected);
-    expect(find.text('Bağlandınız.'), findsOneWidget);
+    expect(find.text('Bağlandınız.', findRichText: true), findsOneWidget);
     expect(find.text('1.237 gündür birliktesiniz.'), findsOneWidget);
 
     await tester.tap(find.text('Devam et'));
@@ -105,7 +114,10 @@ void main() {
     await tester.tap(find.text('Katıl'));
     await settle(tester);
     expect(router.state.uri.queryParameters['restored'], '1');
-    expect(find.text('Eski alanınız geri geldi.'), findsOneWidget);
+    expect(
+      find.text('Eski alanınız geri geldi', findRichText: true),
+      findsOneWidget,
+    );
     expect(
       find.text('Birlikte biriktirdikleriniz kaldığı yerde duruyor.'),
       findsOneWidget,
@@ -122,7 +134,7 @@ void main() {
   testWidgets('already in a couple: blocked, with a way back', (tester) async {
     final fakes = FlowFakes(session: TestSessions.connected());
     final router = await pumpFlowApp(tester, fakes, initialLocation: link);
-    expect(find.text('Zaten bir partnerle bağlısın.'), findsOneWidget);
+    expect(find.text('Zaten bağlısınız.'), findsOneWidget);
     expect(fakes.couple.previewed, isEmpty);
     await tester.tap(find.text('Ayarlar'));
     await settle(tester);
@@ -148,12 +160,12 @@ void main() {
     testWidgets('invalid → enter another code', (tester) async {
       final probe = await open(tester, null, code: 'ZZZZ9999');
       expect(find.text('Bu davet artık geçerli değil.'), findsOneWidget);
-      expect(find.text('Yeni bir kod isteyebilirsin.'), findsOneWidget);
+      expect(find.text('Yeni bir kod isteyebilirsiniz.'), findsOneWidget);
       await tester.tap(find.text('Başka bir kod gir'));
       await settle(tester);
       expect(probe.router().state.uri.path, Routes.connect);
       expect(
-        find.text('Partnerinin gönderdiği 8 karakterlik kodu yaz.'),
+        find.text('Eşinizin gönderdiği 8 karakterlik kodu yazın.'),
         findsOneWidget,
       );
     });
@@ -169,7 +181,7 @@ void main() {
         tester,
         const BackendFailure(BackendCode.inviteOwn),
       );
-      expect(find.text('Bu senin davetin.'), findsOneWidget);
+      expect(find.text('Bu sizin davetiniz.'), findsOneWidget);
       await tester.tap(find.text('Davetimi göster'));
       await settle(tester);
       expect(probe.router().state.uri.path, Routes.connect);
@@ -190,7 +202,10 @@ void main() {
       probe.fakes.couple.previewFailure = null;
       await tester.tap(find.text('Tekrar dene'));
       await settle(tester);
-      expect(find.text('Hilal sana bir soru bıraktı.'), findsOneWidget);
+      expect(
+        find.text('Hilal size bir soru bıraktı.', findRichText: true),
+        findsOneWidget,
+      );
     });
 
     testWidgets('unavailable at the last moment', (tester) async {

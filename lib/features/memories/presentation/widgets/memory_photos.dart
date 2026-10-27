@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../design/design.dart';
 import '../memory_providers.dart';
+import 'memory_cover.dart';
 
-/// A stored photo, shown through a short-lived signed URL. While the URL is
-/// being signed, or when it fails, the tile shows the quiet placeholder.
-class StoredPhoto extends ConsumerWidget {
+/// A stored photo, shown through a short-lived signed URL as a print with
+/// rounded corners. While the URL is being signed, or when it fails, the
+/// print is a blank kraft sheet.
+class StoredPhoto extends StatelessWidget {
   const StoredPhoto({
     super.key,
     required this.path,
@@ -21,14 +22,35 @@ class StoredPhoto extends ConsumerWidget {
   final VoidCallback? onPressed;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return MediaTile(
-      semanticLabel: semanticLabel,
+  Widget build(BuildContext context) {
+    final radius = BorderRadius.circular(14);
+    final print = AspectRatio(
       aspectRatio: aspectRatio,
-      image: ref
-          .watch(storedPhotoProvider(path))
-          .sized(400, MediaQuery.devicePixelRatioOf(context)),
-      onPressed: onPressed,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          boxShadow: const [
+            BoxShadow(color: Color(0x4D14020A), offset: Offset(0, 2)),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: radius,
+          child: MemoryCoverImage(path: path),
+        ),
+      ),
+    );
+    return Semantics(
+      image: true,
+      label: semanticLabel,
+      child: onPressed == null
+          ? ExcludeSemantics(child: print)
+          : AtchaPressable(
+              onPressed: onPressed,
+              semanticLabel: semanticLabel,
+              excludeChildSemantics: true,
+              borderRadius: radius,
+              builder: (context, _) => print,
+            ),
     );
   }
 }
@@ -52,14 +74,36 @@ class EditorPhotoTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
+    final at = context.at;
     final label = l10n.memoryPhotoOf(index + 1);
-    final Widget image = photo.isLocal
-        ? MediaTile(
-            semanticLabel: label,
-            image: MemoryImage(photo.local!.bytes),
-          )
-        : StoredPhoto(path: photo.remote!.storagePath, semanticLabel: label);
+    final radius = BorderRadius.circular(14);
+    final Widget image = Semantics(
+      image: true,
+      label: label,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          boxShadow: const [
+            BoxShadow(color: Color(0x4D14020A), offset: Offset(0, 2)),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: radius,
+          child: SizedBox.expand(
+            child: photo.isLocal
+                ? Image.memory(
+                    photo.local!.bytes,
+                    fit: BoxFit.cover,
+                    gaplessPlayback: true,
+                    excludeFromSemantics: true,
+                    errorBuilder: (context, error, stack) =>
+                        ColoredBox(color: at.hue(AtHue.kraft).felt),
+                  )
+                : MemoryCoverImage(path: photo.remote!.storagePath),
+          ),
+        ),
+      ),
+    );
     final state = photo.state;
     return Stack(
       fit: StackFit.passthrough,
@@ -71,11 +115,7 @@ class EditorPhotoTile extends StatelessWidget {
               child: Semantics(
                 liveRegion: true,
                 label: l10n.memoryPhotoUploading,
-                child: Icon(
-                  AtchaIcons.sending,
-                  color: colors.textOnInverse,
-                  size: AtchaIcons.size,
-                ),
+                child: const AtchaSpinner(size: 22, color: Color(0xFFFFEFE4)),
               ),
             ),
           ),
@@ -86,21 +126,22 @@ class EditorPhotoTile extends StatelessWidget {
               semanticLabel:
                   '${l10n.memoryPhotoFailed}. ${l10n.memoryPhotoRetry}',
               excludeChildSemantics: true,
+              borderRadius: radius,
               builder: (context, _) => _Overlay(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      AtchaIcons.retry,
-                      color: colors.textOnInverse,
-                      size: AtchaIcons.size,
+                    const AtIcon(
+                      AtIcons.shuffle,
+                      size: 22,
+                      color: Color(0xFFFFEFE4),
                     ),
-                    const SizedBox(height: AtchaSpace.xs),
+                    const SizedBox(height: 4),
                     Text(
                       l10n.memoryPhotoRetry,
                       textAlign: TextAlign.center,
-                      style: context.type.caption.copyWith(
-                        color: colors.textOnInverse,
+                      style: AtType.cap.copyWith(
+                        color: const Color(0xFFFFEFE4),
                       ),
                     ),
                   ],
@@ -117,16 +158,18 @@ class EditorPhotoTile extends StatelessWidget {
               semanticLabel: l10n.memoryRemovePhoto,
               builder: (context, _) => Center(
                 child: Container(
-                  width: AtchaSpace.xl,
-                  height: AtchaSpace.xl,
+                  width: 28,
+                  height: 28,
                   decoration: BoxDecoration(
-                    color: colors.surfaceInverse.withValues(alpha: 0.72),
+                    color: at.ink.withValues(alpha: 0.78),
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(
-                    AtchaIcons.close,
-                    size: AtchaIcons.sizeSmall,
-                    color: colors.textOnInverse,
+                  child: const Center(
+                    child: AtIcon(
+                      AtIcons.close,
+                      size: 14,
+                      color: Color(0xFFFFEFE4),
+                    ),
                   ),
                 ),
               ),
@@ -144,15 +187,16 @@ class _Overlay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ClipRRect(
-    borderRadius: AtchaRadius.mdAll,
+    borderRadius: BorderRadius.circular(14),
     child: ColoredBox(
-      color: context.colors.surfaceInverse.withValues(alpha: 0.55),
+      color: const Color(0x8C14020A),
       child: Center(child: child),
     ),
   );
 }
 
-/// The empty tile that opens the picker.
+/// The empty tile that opens the picker: a stitched felt square with a
+/// camera.
 class AddPhotoTile extends StatelessWidget {
   const AddPhotoTile({super.key, required this.onPressed});
 
@@ -160,28 +204,32 @@ class AddPhotoTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final at = context.at;
     final l10n = context.l10n;
     return AtchaPressable(
       onPressed: onPressed,
       semanticLabel: l10n.memoryAddPhoto,
       excludeChildSemantics: true,
+      borderRadius: BorderRadius.circular(14),
       builder: (context, state) => AspectRatio(
         aspectRatio: 1,
-        child: AnimatedContainer(
-          duration: context.motion.fast,
-          decoration: BoxDecoration(
-            color: state.highlighted
-                ? Color.alphaBlend(colors.pressOverlay, colors.surfaceSecondary)
-                : colors.surfaceSecondary,
-            borderRadius: AtchaRadius.mdAll,
-            border: Border.all(color: colors.borderSubtle),
-          ),
-          child: Center(
-            child: Icon(
-              AtchaIcons.addPhoto,
-              size: AtchaIcons.size,
-              color: colors.textSecondary,
+        child: Opacity(
+          opacity: onPressed == null ? .5 : 1,
+          child: CustomPaint(
+            foregroundPainter: AtStitchPainter(
+              color: at.ivory.withValues(alpha: .32),
+              radius: 8,
+              inset: 5,
+            ),
+            child: AtFelt(
+              flat: true,
+              child: Center(
+                child: AtIcon(
+                  AtIcons.camera,
+                  size: 26,
+                  color: state.highlighted ? at.ivory : at.ivory2,
+                ),
+              ),
             ),
           ),
         ),

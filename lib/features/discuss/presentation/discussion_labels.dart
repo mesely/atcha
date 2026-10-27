@@ -35,15 +35,3 @@ String discussionCategoryLabel(BuildContext context, DiscussionSummary s) {
   }
   return (title: family ?? prompt ?? '', subtitle: topic);
 }
-
-/// Icon for an activity's category.
-IconData discussionIcon(DiscussionSummary s) => switch (s.kind) {
-  ActivityKind.guide => AtchaIcons.guides,
-  ActivityKind.custom => AtchaIcons.ask,
-  ActivityKind.daily => AtchaIcons.today,
-  _ => switch (s.category) {
-    DiscussionCategory.quiz => AtchaIcons.sparkle,
-    DiscussionCategory.game => AtchaIcons.play,
-    DiscussionCategory.question => AtchaIcons.chat,
-  },
-};

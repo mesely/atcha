@@ -7,7 +7,6 @@ import 'package:uuid/uuid.dart';
 
 import '../../../../app/router.dart';
 import '../../../../core/supabase/failure.dart';
-import '../../../../core/text/tr_case.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
@@ -16,8 +15,12 @@ import '../../domain/pack_catalog.dart';
 import '../../domain/suggestion_reasons.dart';
 import '../../domain/topic_bond.dart';
 import '../play_format.dart';
+import 'atolye_looks.dart';
+import 'explore_time_chips.dart';
 import 'game_start.dart';
+import 'paper_bits.dart';
 import 'theme_providers.dart';
+import 'topic_tiles.dart';
 
 /// The name of a bond stage, in the reader's language.
 String bondStageName(AppLocalizations l10n, BondStage stage) => switch (stage) {
@@ -33,56 +36,13 @@ String bondStageName(AppLocalizations l10n, BondStage stage) => switch (stage) {
 String bondNextText(AppLocalizations l10n, TopicBond bond) {
   final next = bond.nextStage;
   if (next == null) return l10n.bondDeepest;
-  return l10n.bondNextLine(bond.remaining, bondStageName(l10n, next));
+  return l10n.bondRemaining(bond.remaining);
 }
 
-/// Five stars, one per stage: the ones you have reached are lit (a topic you
-/// have only begun has one), and the next one fills as it gets closer.
-class BondStars extends StatelessWidget {
-  const BondStars({
-    super.key,
-    required this.bond,
-    required this.color,
-    this.size = 14,
-    this.onPaper = false,
-  });
-
-  final TopicBond bond;
-  final Color color;
-  final double size;
-  final bool onPaper;
-
-  @override
-  Widget build(BuildContext context) {
-    final off = (onPaper ? context.colors.onPaper : context.colors.textPrimary)
-        .withValues(alpha: 0.28);
-    final reached = bond.stage.index;
-    return ExcludeSemantics(
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (var i = 0; i < BondStage.values.length; i++)
-            Padding(
-              padding: EdgeInsets.only(left: i == 0 ? 0 : size * 0.12),
-              child: Icon(
-                i <= reached ? AtchaIcons.starFill : AtchaIcons.star,
-                size: size,
-                color: i <= reached
-                    ? color
-                    : i == reached + 1
-                    ? Color.lerp(off, color, bond.progress * 0.85)
-                    : off,
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Keşfet's first card: one topic to go on with, where you are in it, and one
-/// tap to play it. After a round the next suggestion is a kindred topic; the
-/// second button suggests another one at once.
+/// Keşfet's "Sıradaki adım" (the board's `kesfet-top`): a taped paper with
+/// the topic's stage on its left (the pair in its place, under an arch), the
+/// topic's name, the stars of the couple's bond and what is left to the next
+/// one, one tap to play it, and two quiet links: why this, and less of it.
 class BondHero extends ConsumerStatefulWidget {
   const BondHero({super.key, required this.locked, this.after});
 
@@ -101,6 +61,9 @@ class _BondHeroState extends ConsumerState<BondHero> {
   String? _after;
   bool _busy = false;
   String _clientId = const Uuid().v4();
+
+  /// Topics you asked to see less of, for as long as the page is open.
+  final _less = <String>{};
 
   Future<void> _play(BondSuggestion s) async {
     if (widget.locked) {
@@ -147,213 +110,182 @@ class _BondHeroState extends ConsumerState<BondHero> {
   Widget build(BuildContext context) {
     final packs = ref.watch(packCatalogProvider).value?.packs ?? const [];
     final together = ref.watch(topicBondsProvider).value ?? const {};
+    final time = ref.watch(exploreTimeProvider);
     final after = _after ?? widget.after;
+    final fresh = [
+      for (final p in packs)
+        if (!_less.contains(p.id)) p,
+    ];
     final suggestion = suggestBond(
-      packs: packs,
+      packs: fresh.isEmpty ? packs : fresh,
       together: together,
       now: ref.watch(clockProvider)(),
       after: after,
       nudge: _nudge,
+      time: time,
     );
     if (suggestion == null) return const SizedBox.shrink();
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
-    final tone = colors.hue(AtchaHue.talk);
+    final at = context.at;
     final topic = localized(context, suggestion.pack.title);
     final stage = bondStageName(l10n, suggestion.bond.stage);
     final game = localized(context, suggestion.game.title);
     final count = suggestion.game.roundSize;
+    final look = topicLook(suggestion.pack.id);
     final lead = after == null
         ? null
         : packs.where((p) => p.id == after).firstOrNull;
     void another() => setState(() {
+      _less.add(suggestion.pack.id);
       _nudge++;
       _after = null;
     });
-    return LovePerch(
-      love: pickLove(LoveSpot.explore, loveClock()),
-      card: Semantics(
-        container: true,
-        child: PaperCard(
-          hue: AtchaHue.talk,
-          borderRadius: AtchaRadius.xlAll,
-          padding: const EdgeInsets.fromLTRB(
-            AtchaSpace.xl,
-            AtchaSpace.xl,
-            AtchaSpace.xl,
-            AtchaSpace.sm,
-          ),
-          child: Builder(
-            builder: (context) => Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+
+    final card = LayoutBuilder(
+      builder: (context, c) {
+        // Large text or a narrow window: the words take the card, and the
+        // stage (art) yields.
+        final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
+        final staged = c.maxWidth >= 330 && scale <= 1.3;
+        final texts = Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              topic,
+              style: AtType.h3.copyWith(height: 29 / 25, color: at.ink),
+              textScaler: AtchaType.displayScaler(context),
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              runSpacing: 4,
               children: [
-                Text(
-                  localUpper(context, l10n.bondHeroEyebrow),
-                  style: type.overline.copyWith(color: tone.deepInk),
+                StarRow(
+                  suggestion.bond.stage.index + 1,
+                  size: 14,
+                  onPaper: true,
                 ),
-                const SizedBox(height: AtchaSpace.md),
-                Row(
-                  children: [
-                    TopicMedal(suggestion.pack.id, size: 60),
-                    const SizedBox(width: AtchaSpace.md),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            topic,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: type.moment.copyWith(
-                              fontSize: 24,
-                              height: 1.12,
-                              color: colors.onPaper,
+                Text(stage, style: AtType.cap.copyWith(color: at.ink2)),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(
+              bondNextText(l10n, suggestion.bond),
+              style: AtType.small.copyWith(color: at.ink2),
+            ),
+            const SizedBox(height: 16),
+            AtButton(
+              key: const ValueKey('bond-play'),
+              label: l10n.bondPlayNow,
+              semanticLabel:
+                  '${l10n.bondPlayNow}. ${l10n.bondPlaying(game, count)}',
+              small: true,
+              onPressed: _busy ? null : () => _play(suggestion),
+            ),
+          ],
+        );
+        final links = Padding(
+          padding: const EdgeInsets.fromLTRB(22, 0, 22, 2),
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  AtIcon(AtIcons.info, size: 16, color: at.ink2),
+                  const SizedBox(width: 6),
+                  AtLink(
+                    l10n.bondWhy,
+                    key: const ValueKey('bond-why'),
+                    onPaper: true,
+                    onPressed: () => showBondWhy(
+                      context,
+                      suggestion: suggestion,
+                      after: lead,
+                      onAnother: _busy ? null : another,
+                    ),
+                  ),
+                ],
+              ),
+              AtLink(
+                l10n.bondLess,
+                key: const ValueKey('bond-another'),
+                onPaper: true,
+                onPressed: _busy ? null : another,
+              ),
+            ],
+          ),
+        );
+        return Semantics(
+          container: true,
+          child: AtPaper(
+            padding: EdgeInsets.zero,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (staged)
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(18, 18, 0, 18),
+                        child: AtStage(
+                          arch: true,
+                          radius: 18,
+                          width: 128,
+                          height: 200,
+                          wall: at.hue(AtHue.cini).felt,
+                          floor: const Color(0x33000000),
+                          sceneHeightFactor: .92,
+                          sceneBottomFactor: .04,
+                          scene: SizedBox.expand(
+                            child: Image.asset(
+                              look.scene.asset,
+                              fit: BoxFit.contain,
+                              gaplessPlayback: true,
+                              excludeFromSemantics: true,
                             ),
                           ),
-                          const SizedBox(height: AtchaSpace.xs),
-                          // The stage's words go under the stars when they
-                          // do not fit beside them (a compact phone).
-                          Wrap(
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            spacing: AtchaSpace.sm,
-                            children: [
-                              BondStars(
-                                bond: suggestion.bond,
-                                color: tone.deepInk,
-                                onPaper: true,
-                              ),
-                              Text(
-                                l10n.bondStageLine(stage),
-                                style: type.footnote.copyWith(
-                                  color: colors.onPaperSecondary,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AtchaSpace.md),
-                Text(
-                  bondNextText(l10n, suggestion.bond),
-                  style: type.callout.copyWith(color: colors.onPaper),
-                ),
-                const SizedBox(height: AtchaSpace.xxs),
-                Text(
-                  l10n.bondInvite,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: type.footnote.copyWith(color: colors.onPaperSecondary),
-                ),
-                const SizedBox(height: AtchaSpace.md),
-                Text(
-                  l10n.bondPlaying(game, count),
-                  style: type.caption.copyWith(
-                    color: tone.deepInk,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: AtchaSpace.sm),
-                AtchaButton.primary(
-                  key: const ValueKey('bond-play'),
-                  label: l10n.bondPlayNow,
-                  trailingIcon: AtchaIcons.forward,
-                  loading: _busy,
-                  onPressed: () => _play(suggestion),
-                ),
-                const SizedBox(height: AtchaSpace.xs),
-                // Two quiet ways out, side by side (one under the other when
-                // the words do not fit): why this, and another.
-                SizedBox(
-                  width: double.infinity,
-                  child: Wrap(
-                    alignment: WrapAlignment.spaceBetween,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      _HeroLink(
-                        key: const ValueKey('bond-why'),
-                        icon: AtchaIcons.info,
-                        label: l10n.bondWhy,
-                        onPressed: () => showBondWhy(
-                          context,
-                          suggestion: suggestion,
-                          after: lead,
-                          onAnother: _busy ? null : another,
                         ),
                       ),
-                      _HeroLink(
-                        key: const ValueKey('bond-another'),
-                        icon: AtchaIcons.shuffle,
-                        label: l10n.bondAnother,
-                        onPressed: _busy ? null : another,
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(18, 22, 20, 6),
+                          child: texts,
+                        ),
                       ),
                     ],
+                  )
+                else
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(22, 22, 22, 6),
+                    child: texts,
                   ),
-                ),
+                links,
               ],
             ),
           ),
-        ),
-      ),
+        );
+      },
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AtEyebrow(l10n.bondHeroEyebrow),
+        const SizedBox(height: 12),
+        card,
+      ],
     );
   }
 }
 
-/// A quiet text link at the foot of the hero card: a small glyph and two
-/// words, a 48 pt target.
-class _HeroLink extends StatelessWidget {
-  const _HeroLink({
-    super.key,
-    required this.icon,
-    required this.label,
-    required this.onPressed,
-  });
-
-  final IconData icon;
-  final String label;
-  final VoidCallback? onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return AtchaPressable(
-      onPressed: onPressed,
-      semanticLabel: label,
-      excludeChildSemantics: true,
-      borderRadius: AtchaRadius.pillAll,
-      focusRingColor: colors.onPaper,
-      builder: (context, state) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            icon,
-            size: AtchaIcons.scaled(context, 16),
-            color: colors.onPaperSecondary,
-          ),
-          const SizedBox(width: AtchaSpace.xs + 2),
-          Text(
-            label,
-            style: context.type.subhead.copyWith(
-              color: state.highlighted
-                  ? colors.onPaper
-                  : colors.onPaperSecondary,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// "Neden bu?": a small sheet that says, in two or three short lines, what
-/// the suggestion rests on: only what you did in Atcha (see
-/// [explainSuggestion]). [after] is the topic just played, when there is
-/// one; [onAnother] (null: not offered) asks for another topic and closes.
+/// "Neden bu?" (the board's `neden`): a paper sheet that says, in two or
+/// three short lines, what the suggestion rests on: only what you did in
+/// Atcha (see [explainSuggestion]). [after] is the topic just played, when
+/// there is one; [onAnother] (null: not offered) asks for less of this topic
+/// and closes.
 Future<void> showBondWhy(
   BuildContext context, {
   required BondSuggestion suggestion,
@@ -361,10 +293,10 @@ Future<void> showBondWhy(
   ThemePack? after,
 }) {
   final reasons = explainSuggestion(suggestion, after: after);
-  return showAtchaBottomSheet<void>(
+  return showPaperSheet<void>(
     context,
-    title: context.l10n.bondWhyTitle,
-    builder: (sheet) => BondWhySheet(
+    sheetKey: const ValueKey('bond-why-sheet'),
+    builder: (sheet) => BondWhyBody(
       reasons: reasons,
       onAnother: onAnother == null
           ? null
@@ -376,9 +308,11 @@ Future<void> showBondWhy(
   );
 }
 
-/// The body of the "Neden bu?" sheet.
-class BondWhySheet extends StatelessWidget {
-  const BondWhySheet({super.key, required this.reasons, this.onAnother});
+/// The content of the "Neden bu?" sheet: the title with its
+/// italic word and the pair beside it, the sentence, the reasons as icon-tile
+/// rows, "Anladım" and "Daha az göster".
+class BondWhyBody extends StatelessWidget {
+  const BondWhyBody({super.key, required this.reasons, this.onAnother});
 
   final List<SuggestionReason> reasons;
   final VoidCallback? onAnother;
@@ -394,7 +328,7 @@ class BondWhySheet extends StatelessWidget {
       ),
       SuggestionSignal.nearNext => (
         l10n.bondWhyNearTitle,
-        l10n.bondNextLine(r.remaining, bondStageName(l10n, r.stage!)),
+        l10n.bondRemaining(r.remaining),
       ),
       SuggestionSignal.started => (
         l10n.bondWhyStartedTitle,
@@ -412,94 +346,138 @@ class BondWhySheet extends StatelessWidget {
         l10n.bondWhyVarietyTitle,
         l10n.bondWhyVarietyDetail,
       ),
+      SuggestionSignal.fitsTime => (
+        l10n.bondWhyTimeTitle,
+        l10n.bondWhyTimeDetail(r.minutes),
+      ),
     };
   }
 
-  static IconData _icon(SuggestionSignal s) => switch (s) {
-    SuggestionSignal.kin => AtchaIcons.link,
-    SuggestionSignal.nearNext => AtchaIcons.star,
-    SuggestionSignal.started => AtchaIcons.steps,
-    SuggestionSignal.fresh => AtchaIcons.sparkle,
-    SuggestionSignal.deepest => AtchaIcons.starFill,
-    SuggestionSignal.variety => AtchaIcons.shuffle,
+  static (String, AtHue) _tile(SuggestionSignal s) => switch (s) {
+    SuggestionSignal.kin => (AtIcons.link, AtHue.cini),
+    SuggestionSignal.nearNext => (AtIcons.star, AtHue.saffron),
+    SuggestionSignal.started => (AtIcons.book, AtHue.kraft),
+    SuggestionSignal.fresh => (AtIcons.sprout, AtHue.sage),
+    SuggestionSignal.deepest => (AtIcons.heart, AtHue.nar),
+    SuggestionSignal.variety => (AtIcons.shuffle, AtHue.lav),
+    SuggestionSignal.fitsTime => (AtIcons.clock, AtHue.cini),
   };
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
-    final tone = colors.hue(AtchaHue.talk);
+    final at = context.at;
     return Column(
-      key: const ValueKey('bond-why-sheet'),
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          l10n.bondWhyLead,
-          style: type.callout.copyWith(color: colors.textSecondary),
-        ),
-        const SizedBox(height: AtchaSpace.lg),
-        for (final (i, r) in reasons.indexed) ...[
-          if (i > 0) const CanvasRule(),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: AtchaSpace.md),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                EditorialTile(
-                  hue: AtchaHue.talk,
-                  width: 40,
-                  height: 40,
-                  padding: EdgeInsets.zero,
-                  child: Icon(
-                    _icon(r.signal),
-                    size: AtchaIcons.scaled(context, 20),
-                    color: tone.ink,
-                  ),
-                ),
-                const SizedBox(width: AtchaSpace.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        _words(context, r).$1,
-                        style: type.headline.copyWith(
-                          color: colors.textPrimary,
+        Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AtEyebrow(l10n.bondWhy, onPaper: true),
+                  const SizedBox(height: 6),
+                  Semantics(
+                    header: true,
+                    child: Text.rich(
+                      atRich(
+                        l10n.bondWhySheetTitle,
+                        AtType.h3.copyWith(
+                          fontSize: 28,
+                          height: 33 / 28,
+                          color: at.ink,
                         ),
                       ),
-                      const SizedBox(height: AtchaSpace.xxs),
-                      Text(
-                        _words(context, r).$2,
-                        style: type.subhead.copyWith(
-                          color: colors.textSecondary,
-                        ),
-                      ),
-                    ],
+                      textScaler: AtchaType.displayScaler(context),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
+            const SizedBox(width: 14),
+            const LoveFigure(AtchaLove.point, height: 96, settle: false),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Text(l10n.bondWhyLead, style: AtType.small.copyWith(color: at.ink2)),
+        const SizedBox(height: 8),
+        for (final r in reasons)
+          _ReasonRow(
+            icon: _tile(r.signal).$1,
+            hue: _tile(r.signal).$2,
+            title: _words(context, r).$1,
+            detail: _words(context, r).$2,
           ),
-        ],
-        const SizedBox(height: AtchaSpace.lg),
-        AtchaButton.primary(
+        const SizedBox(height: 20),
+        AtButton(
           key: const ValueKey('bond-why-close'),
           label: l10n.bondWhyClose,
           onPressed: () => Navigator.of(context).pop(),
         ),
         if (onAnother != null) ...[
-          const SizedBox(height: AtchaSpace.xs),
+          const SizedBox(height: 4),
           Center(
-            child: AtchaButton.tertiary(
+            child: AtLink(
+              l10n.bondLess,
               key: const ValueKey('bond-why-another'),
-              label: l10n.bondAnother,
+              onPaper: true,
               onPressed: onAnother,
             ),
           ),
         ],
       ],
+    );
+  }
+}
+
+class _ReasonRow extends StatelessWidget {
+  const _ReasonRow({
+    required this.icon,
+    required this.hue,
+    required this.title,
+    required this.detail,
+  });
+
+  final String icon;
+  final AtHue hue;
+  final String title;
+  final String detail;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    return Semantics(
+      container: true,
+      child: DashedRuleBelow(
+        color: at.ink.withValues(alpha: .14),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          child: Row(
+            children: [
+              AtTile(hue: hue, icon: icon, size: 40, radius: 13),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: AtType.rowTitle.copyWith(
+                        fontSize: 14,
+                        color: at.ink,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(detail, style: AtType.cap.copyWith(color: at.ink2)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -561,50 +539,48 @@ class _NextBondCardState extends ConsumerState<NextBondCard> {
       now: ref.watch(clockProvider)(),
       after: widget.after,
       excluding: widget.after,
+      time: ref.watch(exploreTimeProvider),
     );
     if (s == null) return const SizedBox.shrink();
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final topic = localized(context, s.pack.title);
-    return GlassSurface(
+    return AtFelt(
       key: const ValueKey('next-bond'),
-      padding: const EdgeInsets.all(AtchaSpace.md),
+      flat: true,
+      radius: 18,
+      padding: const EdgeInsets.all(14),
       child: Row(
         children: [
-          TopicMedal(s.pack.id, size: 56),
-          const SizedBox(width: AtchaSpace.md),
+          TopicMedal(s.pack.id, size: 52),
+          const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  l10n.bondKeepGoing,
-                  style: type.overline.copyWith(color: colors.textTertiary),
-                ),
-                const SizedBox(height: AtchaSpace.xxs),
+                AtEyebrow(l10n.bondKeepGoing),
+                const SizedBox(height: 2),
                 Text(
                   l10n.bondNextTopic(topic),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: type.headline.copyWith(color: colors.textPrimary),
+                  style: AtType.rowTitle.copyWith(color: at.ivory),
                 ),
-                const SizedBox(height: AtchaSpace.xxs),
+                const SizedBox(height: 2),
                 Text(
                   bondNextText(l10n, s.bond),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: type.footnote.copyWith(color: colors.textSecondary),
+                  style: AtType.cap.copyWith(color: at.ivory3),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: AtchaSpace.sm),
-          AtchaIconButton(
+          const SizedBox(width: 8),
+          AtIconButton(
+            AtIcons.forward,
             key: const ValueKey('next-bond-play'),
-            icon: AtchaIcons.forward,
             semanticLabel: l10n.bondPlayNow,
-            style: AtchaIconButtonStyle.glass,
             onPressed: _busy ? null : () => _play(s),
           ),
         ],
@@ -613,11 +589,11 @@ class _NextBondCardState extends ConsumerState<NextBondCard> {
   }
 }
 
-/// A topic's bond on its own page: the five stages as five stars, each with
-/// its name (the one you are in is lit and bold), what is left to the next
-/// one, and a line that says the stars are not a grade. At large text the
-/// names would not fit five across, so the panel falls back to the stars and
-/// the stage you are in.
+/// A topic's bond on its own page (the board's `konu` panel): the five stages
+/// as five stars, each with its name (the one you are in is lit and bright),
+/// and a line that says the stars are not a grade. At large text the names
+/// would not fit five across, so the panel falls back to the stars and the
+/// stage you are in.
 class BondSummary extends ConsumerWidget {
   const BondSummary({super.key, required this.pack});
 
@@ -628,97 +604,73 @@ class BondSummary extends ConsumerWidget {
     final together = ref.watch(topicBondsProvider).value?[pack.id] ?? 0;
     final bond = TopicBond(together: together, total: pack.questionCount);
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
-    final ink = colors.hue(AtchaHue.talk).ink;
-    final off = colors.textPrimary.withValues(alpha: 0.28);
-    final reached = bond.stage.index;
+    final at = context.at;
+    final lit = litStars(bond);
     final spelled = MediaQuery.textScalerOf(context).scale(11) <= 14;
-    Widget star(int i) => Icon(
-      i <= reached ? AtchaIcons.starFill : AtchaIcons.star,
-      size: AtchaIcons.scaled(context, 22),
-      color: i <= reached
-          ? ink
-          : i == reached + 1
-          ? Color.lerp(off, ink, bond.progress * 0.85)
-          : off,
+    final saffron = at.hue(AtHue.saffron).deep;
+    Widget star(int i) => AtIcon(
+      AtIcons.star,
+      size: 22,
+      color: i < lit ? saffron : at.ivory.withValues(alpha: .3),
     );
-    return Container(
-      key: const ValueKey('bond-summary'),
-      padding: const EdgeInsets.fromLTRB(
-        AtchaSpace.sm,
-        AtchaSpace.lg,
-        AtchaSpace.sm,
-        AtchaSpace.md,
-      ),
-      decoration: BoxDecoration(
-        borderRadius: AtchaRadius.mdAll,
-        color: context.veil(0.06),
-      ),
-      child: Column(
-        children: [
-          if (spelled)
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                for (final stage in BondStage.values)
-                  Expanded(
-                    child: Column(
-                      children: [
-                        ExcludeSemantics(child: star(stage.index)),
-                        const SizedBox(height: AtchaSpace.xs + 2),
-                        Text(
-                          bondStageName(l10n, stage),
-                          textAlign: TextAlign.center,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: type.caption.copyWith(
-                            color: stage == bond.stage
-                                ? colors.textPrimary
-                                : stage.index < reached
-                                ? colors.textSecondary
-                                : colors.textTertiary,
-                            fontWeight: stage == bond.stage
-                                ? FontWeight.w700
-                                : FontWeight.w500,
+    final stages = [for (final s in BondStage.values) bondStageName(l10n, s)];
+    return Semantics(
+      container: true,
+      label:
+          '${l10n.bondStageLine(bondStageName(l10n, bond.stage))}. '
+          '${bondNextText(l10n, bond)}',
+      excludeSemantics: true,
+      child: AtFelt(
+        key: const ValueKey('bond-summary'),
+        flat: true,
+        radius: 20,
+        padding: const EdgeInsets.fromLTRB(8, 14, 8, 12),
+        child: Column(
+          children: [
+            if (spelled)
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final stage in BondStage.values)
+                    Expanded(
+                      child: Column(
+                        children: [
+                          star(stage.index),
+                          const SizedBox(height: 6),
+                          Text(
+                            stages[stage.index],
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: AtType.cap.copyWith(
+                              color: stage == bond.stage ? at.ivory : at.ivory3,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-              ],
-            )
-          else ...[
-            BondStars(bond: bond, color: ink, size: 20),
-            const SizedBox(height: AtchaSpace.sm),
-            Text(
-              l10n.bondStageLine(bondStageName(l10n, bond.stage)),
-              textAlign: TextAlign.center,
-              style: type.subhead.copyWith(
-                color: colors.textPrimary,
-                fontWeight: FontWeight.w600,
+                ],
+              )
+            else ...[
+              StarRow(lit, size: 20),
+              const SizedBox(height: 8),
+              Text(
+                l10n.bondStageLine(bondStageName(l10n, bond.stage)),
+                textAlign: TextAlign.center,
+                style: AtType.small.copyWith(
+                  color: at.ivory,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
+            ],
+            const SizedBox(height: 10),
+            Text(
+              l10n.bondStarsCaption,
+              textAlign: TextAlign.center,
+              style: AtType.cap.copyWith(color: at.ivory2),
             ),
           ],
-          const SizedBox(height: AtchaSpace.md),
-          Text(
-            bondNextText(l10n, bond),
-            textAlign: TextAlign.center,
-            style: type.subhead.copyWith(
-              color: colors.textPrimary,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          const SizedBox(height: AtchaSpace.xs),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.sm),
-            child: Text(
-              l10n.bondStarsNote,
-              textAlign: TextAlign.center,
-              style: type.caption.copyWith(color: colors.textTertiary),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

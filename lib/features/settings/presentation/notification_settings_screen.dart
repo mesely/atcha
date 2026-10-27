@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../notifications/data/ios_local_notifications.dart';
 import '../../notifications/data/push_service.dart';
@@ -56,8 +55,7 @@ class _NotificationSettingsScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final permission = ref.watch(pushPermissionProvider).value;
     final prefs = ref.watch(notificationPrefsProvider);
     final p = prefs.value;
@@ -65,68 +63,43 @@ class _NotificationSettingsScreenState
         permission == PushPermission.denied ||
         permission == PushPermission.unavailable;
 
-    final ritual = AtchaArtwork.dailyRitual.isBuilt(colors.variant);
-    return AtchaPage(
+    return AtPage(
+      title: l10n.settingsSectionNotifications,
       children: [
-        // The daily ritual (#39/40) leads; the small object steps aside.
-        if (ritual) ...[
-          const AtchaHeroArt(
-            AtchaArtwork.dailyRitual,
-            heightFraction: 0.22,
-            maxHeight: 170,
-          ),
-          const SizedBox(height: AtchaSpace.md),
-        ],
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Expanded(
-              child: AtchaPageTitle(
-                title: l10n.settingsSectionNotifications,
-                lead: l10n.notifLead,
-              ),
-            ),
-            if (!ritual) ...[
-              const SizedBox(width: AtchaSpace.md),
-              ArtObject(
-                off ? AtchaObject.crescentMoon : AtchaObject.loveLetter,
-                size: 84,
-                tilt: 8,
-              ).atchaPop(),
-            ],
-          ],
-        ),
-        const SizedBox(height: AtchaSpace.xl),
+        Text(l10n.notifLead, style: AtType.small.copyWith(color: at.ivory2)),
+        const SizedBox(height: 22),
         AnimatedSwitcher(
           duration: context.motion.base,
           child: KeyedSubtree(
             key: ValueKey(permission),
             child: switch (permission) {
-              PushPermission.notDetermined => _PermissionCard(
-                icon: AtchaIcons.notifications,
+              PushPermission.notDetermined => _PermissionPaper(
+                object: 'bell',
+                hue: AtHue.saffron,
                 title: l10n.pushPromptTitle,
                 body: l10n.settingsPushAllowDetail,
-                action: AtchaButton.primary(
+                action: AtButton(
                   label: l10n.settingsPushAllow,
-                  icon: AtchaIcons.notifications,
-                  compact: true,
-                  loading: _asking,
+                  small: true,
+                  expand: false,
                   onPressed: _asking ? null : _ask,
                 ),
               ),
-              PushPermission.granted => _PermissionCard(
-                icon: AtchaIcons.successFill,
-                iconColor: colors.sage,
+              PushPermission.granted => _PermissionPaper(
+                object: 'bell',
+                hue: AtHue.sage,
                 title: l10n.notifGrantedTitle,
                 body: l10n.notifGrantedDetail,
               ),
-              PushPermission.denied => _PermissionCard(
-                icon: AtchaIcons.notificationsOff,
-                iconColor: colors.terracotta,
+              PushPermission.denied => _PermissionPaper(
+                object: 'moon',
+                hue: AtHue.lav,
                 title: l10n.settingsPushDenied,
                 body: l10n.settingsPushDeniedDetail,
-                action: AtchaButton.secondary(
+                action: AtButton(
                   label: l10n.settingsOpenSystemSettings,
+                  small: true,
+                  expand: false,
                   onPressed: () async {
                     final service = ref.read(pushServiceProvider);
                     if (service is IosLocalNotifications) {
@@ -140,8 +113,9 @@ class _NotificationSettingsScreenState
                   },
                 ),
               ),
-              PushPermission.unavailable => _PermissionCard(
-                icon: AtchaIcons.notificationsOff,
+              PushPermission.unavailable => _PermissionPaper(
+                object: 'moon',
+                hue: AtHue.kraft,
                 title: l10n.settingsPushUnavailable,
                 body: l10n.settingsPushUnavailableDetail,
               ),
@@ -149,16 +123,13 @@ class _NotificationSettingsScreenState
             },
           ),
         ),
-        const SizedBox(height: AtchaSpace.x2l),
+        const SizedBox(height: 28),
         const NotificationPreferencesPanel(showPermission: false),
         if (p != null && off) ...[
-          const SizedBox(height: AtchaSpace.md),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
-            child: Text(
-              l10n.notifDeniedNote,
-              style: type.footnote.copyWith(color: colors.textTertiary),
-            ),
+          const SizedBox(height: 14),
+          Text(
+            l10n.notifDeniedNote,
+            style: AtType.cap.copyWith(color: at.ivory3),
           ),
         ],
       ],
@@ -166,68 +137,58 @@ class _NotificationSettingsScreenState
   }
 }
 
-/// This phone's permission, in one glass card.
-class _PermissionCard extends StatelessWidget {
-  const _PermissionCard({
-    required this.icon,
+/// This phone's permission, on one taped paper with its paper-cut object.
+class _PermissionPaper extends StatelessWidget {
+  const _PermissionPaper({
+    required this.object,
+    required this.hue,
     required this.title,
     required this.body,
-    this.iconColor,
     this.action,
   });
 
-  final IconData icon;
-  final Color? iconColor;
+  final String object;
+  final AtHue hue;
   final String title;
   final String body;
   final Widget? action;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     return Semantics(
       liveRegion: true,
-      child: GlassSurface(
-        padding: const EdgeInsets.all(AtchaSpace.lg),
+      child: AtPaper(
+        padding: const EdgeInsets.fromLTRB(22, 20, 18, 20),
+        tapes: [AtTapeSpec(hue, right: 28, tilt: 3)],
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(
-                  icon,
-                  size: AtchaIcons.scaled(context, 22),
-                  color: iconColor ?? colors.textPrimary,
-                ),
-                const SizedBox(width: AtchaSpace.md),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         title,
-                        style: type.headline.copyWith(
-                          color: colors.textPrimary,
+                        style: AtType.lead.copyWith(
+                          fontSize: 21,
+                          height: 25 / 21,
+                          color: at.ink,
                         ),
                       ),
-                      const SizedBox(height: AtchaSpace.xxs),
-                      Text(
-                        body,
-                        style: type.subhead.copyWith(
-                          color: colors.textSecondary,
-                        ),
-                      ),
+                      const SizedBox(height: 6),
+                      Text(body, style: AtType.small.copyWith(color: at.ink2)),
                     ],
                   ),
                 ),
+                const SizedBox(width: 12),
+                AtObject(object, hue, size: 48),
               ],
             ),
-            if (action != null) ...[
-              const SizedBox(height: AtchaSpace.lg),
-              action!,
-            ],
+            if (action != null) ...[const SizedBox(height: 16), action!],
           ],
         ),
       ),

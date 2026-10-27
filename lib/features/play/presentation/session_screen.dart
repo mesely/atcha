@@ -8,9 +8,8 @@ import '../../../app/router.dart';
 import '../../../core/analytics/analytics.dart';
 import '../../../core/offline/connectivity.dart';
 import '../../../core/supabase/failure.dart';
-import '../../../design/art/art.dart';
+import '../../../design/art/art.dart' show AtchaStateKind;
 import '../../../design/design.dart';
-import '../../discuss/presentation/discussion_screen.dart';
 import '../../question/data/answer_draft_store.dart';
 import '../../question/domain/activity_item.dart';
 import '../../question/domain/answer_rules.dart';
@@ -19,8 +18,10 @@ import '../../together/data/presence.dart';
 import '../../together/presentation/notes.dart';
 import '../data/play_repository.dart';
 import '../domain/game_session.dart';
+import 'game_result_screen.dart';
 import 'play_format.dart';
 import 'play_providers.dart';
+import 'widgets/rounds/round_choices.dart' show RoundPrivacy;
 import 'widgets/rounds/round_composer.dart';
 import 'widgets/rounds/round_look.dart';
 import 'widgets/rounds/round_stage.dart';
@@ -278,7 +279,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       if (round.hasError && !round.isLoading) {
         final failure = mapError(round.error!);
         final notFound = failure == const BackendFailure(BackendCode.notFound);
-        return AtchaPage(
+        return AtPage(
           exit: AtchaPageExit.close,
           children: [
             if (notFound)
@@ -299,7 +300,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
           ],
         );
       }
-      return const AtchaPage(
+      return const AtPage(
         exit: AtchaPageExit.close,
         children: [_RoundSkeleton()],
       );
@@ -366,13 +367,14 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
         pending: true,
         offline: !online,
         onExit: () => unawaited(Navigator.of(context).maybePop()),
-        bottom: AtchaButton.secondary(
+        bottom: AtButton(
           label: l10n.commonDone,
+          kind: AtButtonKind.ghost,
           onPressed: () => unawaited(Navigator.of(context).maybePop()),
         ),
       );
     } else {
-      body = DiscussionScreen(activityId: widget.activityId);
+      body = GameResultScreen(activityId: widget.activityId);
     }
     // The hand-off from the last card to the result: a short cross-fade.
     // The round is announced to your partner while it is open (presence).
@@ -404,8 +406,6 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
     required String partnerName,
   }) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
     final total = data.session.items.length;
     final answered = data.session.items.where((i) => _answered(data, i)).length;
     final index = (_position ?? 0) + 1;
@@ -415,6 +415,9 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
     // Quick picks move on by themselves; text, and the last card, have a
     // button (and so does a card with a note: it no longer moves on alone).
     final button = item.format == AnswerFormat.text || last;
+    // With the keyboard up the button rides above it alone; the two quiet
+    // ways around it come back with the room.
+    final typing = MediaQuery.viewInsetsOf(context).bottom > 0;
 
     final turn = RoundTurn(
       look: look,
@@ -428,29 +431,8 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       total: total,
     );
 
-    final privacy = Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Icon(
-          AtchaIcons.lock,
-          size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-          color: colors.textTertiary,
-        ),
-        const SizedBox(width: AtchaSpace.sm),
-        Flexible(
-          child: Text(
-            l10n.sessionPrivacy,
-            textAlign: TextAlign.center,
-            style: type.caption.copyWith(color: colors.textTertiary),
-          ),
-        ),
-      ],
-    );
-
     return RoundStage(
       look: look,
-      // A ranking is the densest card: its couple is small.
-      artHeight: item.format == AnswerFormat.rank ? 56 : 112,
       title: gameTitle,
       onExit: () => unawaited(Navigator.of(context).maybePop()),
       presence: PartnerPresence(
@@ -459,6 +441,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
         total: total,
       ),
       trailing: RoundOrbit(
+        look: look,
         index: index,
         total: total,
         mine: answered,
@@ -468,37 +451,40 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (button || (_notes[item.id] ?? '').isNotEmpty) ...[
-            AtchaButton.primary(
-              label: last ? l10n.sessionSend : l10n.sessionNext,
-              loading: last && _finishing,
+          if (button || (_notes[item.id] ?? '').isNotEmpty)
+            AtButton(
+              label: last && _finishing
+                  ? l10n.sessionSending
+                  : last
+                  ? l10n.sessionSend
+                  : l10n.sessionNext,
+              kind: AtButtonKind.canvas,
               onPressed: valid && !_finishing ? _next : null,
             ),
-            const SizedBox(height: AtchaSpace.md),
+          if (!typing) ...[
+            const SizedBox(height: 4),
+            // Side by side while both fit; stacked (long words, large text)
+            // instead of running off the screen.
+            OverflowBar(
+              alignment: MainAxisAlignment.spaceBetween,
+              overflowAlignment: OverflowBarAlignment.center,
+              children: [
+                _RoundLink(
+                  label: l10n.roundPrevious,
+                  onPressed: index > 1 && !_finishing
+                      ? () {
+                          _advance?.cancel();
+                          setState(() => _position = index - 2);
+                        }
+                      : null,
+                ),
+                _RoundLink(
+                  label: last ? l10n.roundFinish : l10n.roundSkip,
+                  onPressed: _finishing ? null : () => _next(skipped: true),
+                ),
+              ],
+            ),
           ],
-          // Side by side while both fit; stacked (long words, large text)
-          // instead of running off the screen.
-          OverflowBar(
-            alignment: MainAxisAlignment.spaceBetween,
-            overflowAlignment: OverflowBarAlignment.center,
-            children: [
-              AtchaButton.tertiary(
-                label: l10n.roundPrevious,
-                onPressed: index > 1 && !_finishing
-                    ? () {
-                        _advance?.cancel();
-                        setState(() => _position = index - 2);
-                      }
-                    : null,
-              ),
-              AtchaButton.tertiary(
-                label: last ? l10n.roundFinish : l10n.roundSkip,
-                loading: _finishing && !last,
-                onPressed: _finishing ? null : () => _next(skipped: true),
-              ),
-            ],
-          ),
-          privacy,
         ],
       ),
       child: RoundSwitcher(
@@ -513,7 +499,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
               // in the fixed bar where it would crowd the main action.
               if (item.format != AnswerFormat.text && !item.status.revealed)
                 Padding(
-                  padding: const EdgeInsets.only(top: AtchaSpace.sm),
+                  padding: const EdgeInsets.only(top: 16),
                   child: Align(
                     alignment: AlignmentDirectional.center,
                     child: NoteBox(
@@ -531,12 +517,28 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
                     ),
                   ),
                 ),
+              const RoundPrivacy(),
             ],
           ),
         ),
       ),
     );
   }
+}
+
+/// A quiet way around the round ("Önceki", "Atla"): the board's dashed link,
+/// dimmed while there is nowhere to go.
+class _RoundLink extends StatelessWidget {
+  const _RoundLink({required this.label, required this.onPressed});
+
+  final String label;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) => Opacity(
+    opacity: onPressed == null ? .38 : 1,
+    child: AtLink(label, onPressed: onPressed),
+  );
 }
 
 class _RoundSkeleton extends StatelessWidget {
@@ -548,15 +550,18 @@ class _RoundSkeleton extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SkeletonBox(width: 160, height: 12),
-          const SizedBox(height: AtchaSpace.xl),
-          const SkeletonBox(height: 26),
-          const SizedBox(height: AtchaSpace.sm),
-          const SkeletonBox(width: 220, height: 26),
-          const SizedBox(height: AtchaSpace.x2l),
+          const SkeletonBox(width: 120, height: 12),
+          const SizedBox(height: 14),
+          const SkeletonBox(height: 28),
+          const SizedBox(height: 8),
+          const SkeletonBox(width: 220, height: 28),
+          const SizedBox(height: 32),
           for (var i = 0; i < 3; i++) ...[
-            const SkeletonBox(height: 56, radius: AtchaRadius.mdAll),
-            const SizedBox(height: AtchaSpace.sm),
+            const SkeletonBox(
+              height: 60,
+              radius: BorderRadius.all(Radius.circular(18)),
+            ),
+            const SizedBox(height: 10),
           ],
         ],
       ),

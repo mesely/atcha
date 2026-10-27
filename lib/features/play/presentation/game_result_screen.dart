@@ -1,0 +1,550 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../app/router.dart';
+import '../../../core/supabase/failure.dart';
+import '../../../design/art/art.dart';
+import '../../../design/design.dart';
+import '../../discuss/domain/discussion.dart';
+import '../../discuss/presentation/discussion_labels.dart';
+import '../../discuss/presentation/discussion_providers.dart';
+import '../../discuss/presentation/discussion_screen.dart'
+    show discussionAnswerText;
+import '../../discuss/presentation/widgets/conversation_scope.dart';
+import '../../discuss/presentation/widgets/discussion_result.dart'
+    show resultInsight;
+import '../../notifications/presentation/widgets/activity_nudge.dart';
+import '../../question/domain/activity_item.dart';
+import '../../question/presentation/widgets/strengthen_link.dart';
+import '../../session/presentation/avatar_providers.dart';
+import '../../session/presentation/session_controller.dart';
+import '../domain/tr_numbers.dart';
+import 'hub/atolye_looks.dart';
+import 'hub/bond_blocks.dart';
+import 'hub/paper_bits.dart';
+import 'play_format.dart' show personalizePrompt;
+
+/// A round's result (the board's `sonuc`): the two of you standing, the
+/// sentence that says where you met ("Beş sorunun dördünde aynı yerdeydiniz":
+/// a place, never a score), the answers on a taped paper, question by
+/// question with both faces and a tick or a wave. Under it the conversation
+/// about it: its message field is on the page (not behind a button), so you
+/// can write the moment you have read it. "Sonra" leaves.
+class GameResultScreen extends ConsumerStatefulWidget {
+  const GameResultScreen({super.key, required this.activityId});
+
+  final String activityId;
+
+  @override
+  ConsumerState<GameResultScreen> createState() => _GameResultScreenState();
+}
+
+class _GameResultScreenState extends ConsumerState<GameResultScreen> {
+  Future<void> _toggle(String emoji, {required bool on}) async {
+    try {
+      await ref
+          .read(discussionProvider(widget.activityId).notifier)
+          .toggleReaction(emoji, on: on);
+    } on Object catch (e) {
+      if (mounted) {
+        Toast.show(
+          context,
+          mapError(e).message(context.l10n),
+          kind: ToastKind.error,
+        );
+      }
+    }
+  }
+
+  void _leave() {
+    final nav = Navigator.of(context);
+    if (nav.canPop()) {
+      nav.pop();
+    } else {
+      context.go(Routes.play);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final async = ref.watch(discussionProvider(widget.activityId));
+    final detail = async.value;
+    if (detail == null) {
+      return AtPage(
+        exit: AtchaPageExit.close,
+        children: [
+          if (async.hasError && !async.isLoading)
+            mapError(async.error!) == const BackendFailure(BackendCode.notFound)
+                ? EmptyState(
+                    title: l10n.discussNotFoundTitle,
+                    motif: AtchaStateKind.missing,
+                    message: l10n.discussNotFoundBody,
+                  )
+                : ErrorState(
+                    message: mapError(async.error!).message(l10n),
+                    onRetry: () =>
+                        ref.invalidate(discussionProvider(widget.activityId)),
+                  )
+          else
+            const _ResultSkeleton(),
+        ],
+      );
+    }
+    final session = ref.watch(sessionProvider).value;
+    final myName = (session?.me.firstName.isNotEmpty ?? false)
+        ? session!.me.firstName
+        : l10n.you;
+    final partnerName = (session?.partner?.firstName.isNotEmpty ?? false)
+        ? session!.partner!.firstName
+        : l10n.partnerFallbackName;
+    final partnerId = session?.partner?.id;
+    final summary = detail.summary;
+    final title = discussionTitle(context, summary).title;
+
+    return ConversationScope(
+      activityId: widget.activityId,
+      builder: (context, parts) => AtPage(
+        exit: AtchaPageExit.close,
+        title: title,
+        actions: [
+          AtIconButton(
+            AtIcons.flag,
+            key: const ValueKey('result-report'),
+            semanticLabel: l10n.reportTitle,
+            onPressed: () => unawaited(
+              context.push(
+                Routes.report(kind: 'activity', target: widget.activityId),
+              ),
+            ),
+          ),
+        ],
+        bottom: parts.composer,
+        children: [
+          _Hero(detail: detail, partnerName: partnerName),
+          const SizedBox(height: 22),
+          _AnswerPaper(
+            detail: detail,
+            myName: myName,
+            partnerName: partnerName,
+          ),
+          if (detail.items.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            StrengthenLink(itemId: detail.items.first.item.id),
+          ],
+          if (summary.myAnswered > 0 &&
+              !summary.partnerDone &&
+              !summary.revealed)
+            ActivityNudge(activityId: summary.id),
+          if (detail.canDiscuss) ...[
+            const SizedBox(height: 20),
+            EmojiReactionBar(
+              reactions: [
+                for (final r in summary.reactions)
+                  AtchaEmojiReaction(
+                    emoji: r.emoji,
+                    count: r.count,
+                    mine: r.mine,
+                    partner: partnerId != null && r.userIds.contains(partnerId),
+                  ),
+              ],
+              partnerName: partnerName,
+              onToggle: (emoji, on) => unawaited(_toggle(emoji, on: on)),
+            ),
+            const SizedBox(height: 28),
+            parts.thread,
+          ] else
+            _AnswerFirst(
+              onAnswer: () => context.push(Routes.session(widget.activityId)),
+            ),
+          // A round just opened: the next step is one tap away, in a kindred
+          // topic.
+          if (summary.gameTypeId != null &&
+              summary.packId != null &&
+              summary.revealed) ...[
+            const SizedBox(height: 24),
+            NextBondCard(after: summary.packId!),
+          ],
+          const SizedBox(height: 12),
+          Center(
+            child: AtLink(
+              l10n.resultLater,
+              key: const ValueKey('result-later'),
+              onPressed: _leave,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The couple over the result and the sentence that says where you met.
+class _Hero extends StatelessWidget {
+  const _Hero({required this.detail, required this.partnerName});
+
+  final DiscussionDetail detail;
+  final String partnerName;
+
+  /// The sentence, its italic word marked: "Beş sorunun <i>dördünde</i> aynı
+  /// yerdeydiniz". Never a score; when your partner has not answered yet, only
+  /// that your answers are ready.
+  String _headline(BuildContext context) {
+    final l10n = context.l10n;
+    final s = detail.summary;
+    final same = s.same;
+    if (!s.revealed) return l10n.resultHeadlineWaiting;
+    if (same == null) return l10n.resultHeadlineOpen;
+    final turkish = Localizations.localeOf(context).languageCode == 'tr';
+    if (same.total == 1) {
+      return same.same == 1
+          ? l10n.resultHeadlineOneSame
+          : l10n.resultHeadlineOneDiff;
+    }
+    if (same.same == 0) return l10n.resultHeadlineNone;
+    final total = turkish
+        ? TrNumbers.word(same.total, capital: true)
+        : '${same.total}';
+    if (same.same == same.total) return l10n.resultHeadlineAll(total);
+    return l10n.resultHeadlineSome(
+      total,
+      turkish ? TrNumbers.shareIn(same.same) : '${same.same}',
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final at = context.at;
+    final s = detail.summary;
+    final lead = s.revealed
+        ? l10n.resultLead
+        : l10n.sessionWaitingBody(partnerName);
+    final love = s.gameTypeId == 'red_green'
+        ? AtchaLove.flags
+        : (s.same != null && s.same!.total > 0 && s.same!.same == s.same!.total)
+        ? pickLove(LoveSpot.result, loveClock())
+        : loveForGame(s.gameTypeId);
+    return Column(
+      children: [
+        // The pair stands at one height whatever the words under it.
+        SizedBox(
+          height: 152,
+          child: Center(
+            child: LoveFigure(
+              love,
+              height: love.rests ? 120 : 152,
+              settle: false,
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        Semantics(
+          header: true,
+          child: Text.rich(
+            atRich(_headline(context), AtType.h2.copyWith(color: at.ivory)),
+            textAlign: TextAlign.center,
+            textScaler: AtchaType.displayScaler(context),
+          ),
+        ),
+        const SizedBox(height: 8),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 300),
+          child: Text(
+            lead,
+            textAlign: TextAlign.center,
+            style: AtType.small.copyWith(color: at.ivory2),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The answers on one taped paper: a slip per question, with both faces and
+/// what each picked, and a tick when you met or a wave when you did not.
+class _AnswerPaper extends ConsumerWidget {
+  const _AnswerPaper({
+    required this.detail,
+    required this.myName,
+    required this.partnerName,
+  });
+
+  final DiscussionDetail detail;
+  final String myName;
+  final String partnerName;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final mine =
+        ref.watch(myAvatarImageProvider) ??
+        const AssetImage('assets/atcha/cast/avatar_hilo.webp');
+    final theirs =
+        ref.watch(partnerAvatarImageProvider) ??
+        const AssetImage('assets/atcha/cast/avatar_selo.webp');
+    final look = gameLook(detail.summary.gameTypeId ?? '');
+    return AtPaper(
+      padding: const EdgeInsets.fromLTRB(22, 8, 22, 8),
+      tapes: [AtTapeSpec(look.hue, left: 30)],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final (i, entry) in detail.items.indexed)
+            _Slip(
+              entry: entry,
+              myName: myName,
+              partnerName: partnerName,
+              myFace: mine,
+              partnerFace: theirs,
+              last: i == detail.items.length - 1,
+              redGreen: detail.summary.gameTypeId == 'red_green',
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Slip extends StatelessWidget {
+  const _Slip({
+    required this.entry,
+    required this.myName,
+    required this.partnerName,
+    required this.myFace,
+    required this.partnerFace,
+    required this.last,
+    required this.redGreen,
+  });
+
+  final DiscussionItem entry;
+  final String myName;
+  final String partnerName;
+  final ImageProvider myFace;
+  final ImageProvider partnerFace;
+  final bool last;
+  final bool redGreen;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final at = context.at;
+    final item = entry.item;
+    final lang = Localizations.localeOf(context).languageCode;
+    final prompt = item.target == ItemTarget.partner
+        ? personalizePrompt(item.promptForMe.resolve(lang), partnerName, lang)
+        : item.promptForMe.resolve(lang);
+    String? say(AnswerValue? v, {required bool mine}) => v == null
+        ? null
+        : discussionAnswerText(
+            context,
+            item,
+            v,
+            mine: mine,
+            myName: myName,
+            partnerName: partnerName,
+          );
+    final same = entry.same;
+    final insight = resultInsight(context, entry, partnerName);
+    final sage = Color.lerp(at.hue(AtHue.sage).ink, at.ink, .38)!;
+    final saffron = Color.lerp(at.hue(AtHue.saffron).ink, at.ink, .38)!;
+    final notes = [
+      if ((entry.mineNote ?? '').isNotEmpty)
+        l10n.resultNoteFrom(myName, entry.mineNote!),
+      if ((entry.partnerNote ?? '').isNotEmpty)
+        l10n.resultNoteFrom(partnerName, entry.partnerNote!),
+    ];
+    return DashedRuleBelow(
+      color: last ? const Color(0x00000000) : at.ink.withValues(alpha: .14),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 11),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    prompt,
+                    style: AtType.body.copyWith(
+                      fontSize: 13.5,
+                      height: 18 / 13.5,
+                      fontWeight: FontWeight.w500,
+                      color: at.ink,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  _Voices(
+                    myFace: myFace,
+                    partnerFace: partnerFace,
+                    mine: say(entry.mine, mine: true),
+                    theirs: say(entry.partner, mine: false),
+                    pending: l10n.discussPartnerPendingShort,
+                    myName: myName,
+                    partnerName: partnerName,
+                  ),
+                  for (final n in notes)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Text(
+                        n,
+                        style: AtType.cap.copyWith(
+                          color: at.ink2,
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
+                    ),
+                  if (insight != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Text(
+                        insight,
+                        key: ValueKey('insight-${item.id}'),
+                        style: AtType.cap.copyWith(color: at.ink2),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            if (same != null && item.key == null) ...[
+              const SizedBox(width: 10),
+              Semantics(
+                label: same ? l10n.resultMarkSame : l10n.resultMarkDifferent,
+                child: AtIcon(
+                  same ? AtIcons.check : AtIcons.wave,
+                  size: 18,
+                  color: same ? sage : saffron,
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "[face] Sabah [face] Sabah": the two picks, each with its owner's face. On
+/// a narrow line or at large text they go one under the other.
+class _Voices extends StatelessWidget {
+  const _Voices({
+    required this.myFace,
+    required this.partnerFace,
+    required this.mine,
+    required this.theirs,
+    required this.pending,
+    required this.myName,
+    required this.partnerName,
+  });
+
+  final ImageProvider myFace;
+  final ImageProvider partnerFace;
+  final String? mine;
+  final String? theirs;
+  final String pending;
+  final String myName;
+  final String partnerName;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    Widget voice(ImageProvider face, String name, String? text) {
+      final waiting = text == null;
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 24,
+            height: 24,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: at.felt,
+              border: Border.all(color: at.paper, width: 2),
+              image: DecorationImage(image: face, fit: BoxFit.cover),
+            ),
+          ),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
+              text ?? pending,
+              style: AtType.cap.copyWith(color: waiting ? at.ink3 : at.ink2),
+            ),
+          ),
+        ],
+      );
+    }
+
+    return LayoutBuilder(
+      builder: (context, c) => Wrap(
+        spacing: 10,
+        runSpacing: 6,
+        children: [
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: c.maxWidth),
+            child: voice(myFace, myName, mine),
+          ),
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: c.maxWidth),
+            child: voice(partnerFace, partnerName, theirs),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Your answers are not all in: the way back to them.
+class _AnswerFirst extends StatelessWidget {
+  const _AnswerFirst({required this.onAnswer});
+
+  final VoidCallback onAnswer;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.only(top: 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l10n.discussAnswerFirst,
+            textAlign: TextAlign.center,
+            style: AtType.small.copyWith(color: context.at.ivory2),
+          ),
+          const SizedBox(height: 16),
+          AtButton(
+            label: l10n.discussAnswerAction,
+            kind: AtButtonKind.canvas,
+            onPressed: onAnswer,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ResultSkeleton extends StatelessWidget {
+  const _ResultSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Skeleton(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Center(child: SkeletonBox(width: 90, height: 152)),
+          SizedBox(height: 24),
+          Center(child: SkeletonBox(width: 260, height: 32)),
+          SizedBox(height: 22),
+          SkeletonBox(
+            height: 220,
+            radius: BorderRadius.all(Radius.circular(22)),
+          ),
+        ],
+      ),
+    );
+  }
+}

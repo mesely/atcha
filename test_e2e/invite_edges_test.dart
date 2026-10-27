@@ -30,8 +30,8 @@ void main() {
         () => (ownCode = inviteCodeOnScreen(d)) != null,
         reason: 'own invite code on the connect screen',
       );
-      await d.tapText('Kodu gir');
-      await d.untilText('Partnerinin gönderdiği 8 karakterlik kodu yaz.');
+      await d.tapText('Davet kodum var');
+      await d.untilText('Eşinizin gönderdiği 8 karakterlik kodu yazın.');
 
       // A well-formed code nobody issued.
       await d.type('ZZZZ2222');
@@ -48,7 +48,7 @@ void main() {
 
       // Your own code.
       await d.type(ownCode!);
-      await d.untilShows('Bu senin davetin.');
+      await d.untilShows('Bu sizin davetiniz.');
       expect(d.showsText('Davetimi göster'), isTrue);
       d.expectCleanFrame();
       await d.screenshot('d03_code_own');

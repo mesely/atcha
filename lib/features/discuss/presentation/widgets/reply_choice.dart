@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../../../design/design.dart';
 
-/// A few ready words to begin a conversation with, set as equal-width
-/// options: a pill whose label may take two lines, centred, never cut off
-/// with an ellipsis. Meant for a [BalancedGrid] (three become 2 + 1 across,
-/// four become 2 + 2) or a single column on a narrow phone.
+/// A few ready words to begin a conversation with, or one of a few ways to
+/// choose, set as equal-width options: a pill whose label may take two
+/// lines, centred, never cut off with an ellipsis. Meant for a
+/// [BalancedGrid] (three become 2 + 1 across, four become 2 + 2) or a
+/// single column on a narrow phone.
 class ReplyChoice extends StatelessWidget {
   const ReplyChoice({
     super.key,
@@ -20,8 +21,8 @@ class ReplyChoice extends StatelessWidget {
   final VoidCallback? onPressed;
   final bool selected;
 
-  /// A small glyph before the words.
-  final IconData? icon;
+  /// A small thread-line glyph (an [AtIcons] name) before the words.
+  final String? icon;
 
   /// Hug the words instead of filling the width it is given (a lone pill
   /// beside a title; options in a grid fill their cell).
@@ -31,53 +32,57 @@ class ReplyChoice extends StatelessWidget {
   static Widget grid(List<Widget> choices, {double minTileWidth = 148}) =>
       BalancedGrid(
         minTileWidth: minTileWidth,
-        spacing: AtchaSpace.sm,
-        runSpacing: AtchaSpace.sm,
+        spacing: 8,
+        runSpacing: 8,
         children: choices,
       );
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final motion = context.motion;
+    final rose = at.hue(AtHue.rose);
     return AtchaPressable(
       onPressed: onPressed,
       selected: selected,
       selectionHaptic: true,
-      borderRadius: AtchaRadius.pillAll,
+      borderRadius: BorderRadius.circular(24),
       semanticLabel: label,
       excludeChildSemantics: true,
       builder: (context, state) {
         final fg = !state.enabled
-            ? colors.textPrimary.withValues(alpha: 0.38)
+            ? at.ivory.withValues(alpha: 0.38)
             : selected
-            ? colors.onSelected
-            : colors.textSecondary;
+            ? const Color(0xFF2B0B17)
+            : at.ivory;
         final pill = AnimatedContainer(
           duration: motion.durationSmall,
           curve: motion.curveFunctional,
           // A container with an alignment fills what it is given; a hugging
           // pill takes its words' width.
           alignment: hug ? null : Alignment.center,
-          constraints: const BoxConstraints(minHeight: AtchaSpace.minTarget),
-          padding: const EdgeInsets.symmetric(
-            horizontal: AtchaSpace.lg,
-            vertical: AtchaSpace.sm,
-          ),
-          decoration: BoxDecoration(
+          constraints: const BoxConstraints(minHeight: 48),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+          decoration: ShapeDecoration(
             color: selected
-                ? colors.selectedFill
-                : context.veil(state.highlighted ? 0.15 : 0.085),
-            borderRadius: AtchaRadius.pillAll,
+                ? rose.ink
+                : at.ivory.withValues(alpha: state.highlighted ? 0.14 : 0.08),
+            shape: StadiumBorder(
+              side: selected
+                  ? BorderSide.none
+                  : BorderSide(
+                      color: at.ivory.withValues(alpha: 0.2),
+                      width: 1.2,
+                    ),
+            ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (icon != null) ...[
-                Icon(icon, size: AtchaIcons.scaled(context, 16), color: fg),
-                const SizedBox(width: AtchaSpace.xs + 2),
+                AtIcon(icon!, size: 16, color: fg),
+                const SizedBox(width: 6),
               ],
               Flexible(
                 child: Text(
@@ -85,7 +90,7 @@ class ReplyChoice extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
-                  style: type.subhead.copyWith(
+                  style: AtType.small.copyWith(
                     color: fg,
                     fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                   ),

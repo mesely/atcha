@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 
 /// Something Premium opens, as the paywall previews it and the active
@@ -10,12 +9,15 @@ import '../../../../design/design.dart';
 class PremiumFeature {
   const PremiumFeature({
     required this.object,
+    required this.hue,
     required this.title,
     required this.detail,
     this.route,
   });
 
-  final AtchaObject object;
+  /// The paper-cut object ([AtObjects.names]) that stands for it.
+  final String object;
+  final AtHue hue;
   final String title;
   final String detail;
 
@@ -23,32 +25,37 @@ class PremiumFeature {
   final String? route;
 }
 
-/// The six things Premium opens, in the order a couple meets them. Only
-/// what the server actually gates is listed here.
+/// The four things Premium opens, in the order a couple meets them. Only
+/// what the server actually gates is listed here. [routes] names, per
+/// object, where the active state takes you.
 List<PremiumFeature> premiumFeatures(
   BuildContext context, {
-  Map<AtchaObject, String> routes = const {},
+  Map<String, String> routes = const {},
 }) {
   final l10n = context.l10n;
-  PremiumFeature f(AtchaObject o, String title, String detail) =>
-      PremiumFeature(object: o, title: title, detail: detail, route: routes[o]);
+  PremiumFeature f(String o, AtHue hue, String title, String detail) =>
+      PremiumFeature(
+        object: o,
+        hue: hue,
+        title: title,
+        detail: detail,
+        route: routes[o],
+      );
   return [
     f(
-      AtchaObject.speechBalloon,
+      'sunset',
+      AtHue.saffron,
       l10n.premiumFeatToday,
       l10n.premiumFeatTodayDetail,
     ),
     f(
-      AtchaObject.gameDie,
+      'cards',
+      AtHue.cini,
       l10n.premiumFeatExplore,
       l10n.premiumFeatExploreDetail,
     ),
-    f(
-      AtchaObject.hotBeverage,
-      l10n.premiumFeatIdeas,
-      l10n.premiumFeatIdeasDetail,
-    ),
-    f(AtchaObject.sparkles, l10n.premiumFeatNew, l10n.premiumFeatNewDetail),
+    f('mug', AtHue.kraft, l10n.premiumFeatIdeas, l10n.premiumFeatIdeasDetail),
+    f('star', AtHue.lav, l10n.premiumFeatNew, l10n.premiumFeatNewDetail),
   ];
 }
 
@@ -62,174 +69,36 @@ class PreviewNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final ends = endsAt;
     final locale = Localizations.localeOf(context).toLanguageTag();
-    return Container(
-      padding: const EdgeInsets.all(AtchaSpace.lg),
-      decoration: BoxDecoration(
-        borderRadius: AtchaRadius.lgAll,
-        color: colors.champagne.withValues(alpha: 0.10),
-        border: Border.all(color: colors.champagne.withValues(alpha: 0.35)),
-      ),
-      child: Column(
+    return AtFelt(
+      padding: const EdgeInsets.all(16),
+      radius: 18,
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            l10n.previewTitle,
-            style: type.headline.copyWith(color: colors.textPrimary),
-          ),
-          if (ends != null) ...[
-            const SizedBox(height: AtchaSpace.xs),
-            Text(
-              l10n.previewPaywallNote(
-                DateFormat.MMMMEEEEd(locale).add_Hm().format(ends.toLocal()),
-              ),
-              style: type.subhead.copyWith(color: colors.textSecondary),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-/// The paywall's opening: the champagne two-circle scene, an eyebrow, the
-/// headline and one line of lead.
-class PaywallHero extends StatelessWidget {
-  const PaywallHero({
-    super.key,
-    required this.eyebrow,
-    required this.title,
-    this.lead,
-    this.overlay,
-    this.sceneHeight = 156,
-  });
-
-  final String eyebrow;
-  final String title;
-  final String? lead;
-
-  /// Drawn over the scene's top-right (a celebration).
-  final Widget? overlay;
-  final double sceneHeight;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
-    // The bespoke Atcha Plus hero (#55/56) stands a little taller than the
-    // drawn scene it replaces.
-    final bespoke = AtchaArtwork.premiumHero.isBuilt(colors.variant);
-    final height = bespoke ? sceneHeight + AtchaSpace.x2l : sceneHeight;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SizedBox(
-          height: height,
-          child: Stack(
-            alignment: Alignment.center,
-            clipBehavior: Clip.none,
-            children: [
-              AtchaArt(
-                AtchaArtwork.premiumHero,
-                maxHeight: height,
-                fallback: AtchaScene(
-                  AtchaIllustration.paywallHero,
-                  height: sceneHeight,
-                ),
-              ).atchaEntrance(),
-              ?overlay,
-            ],
-          ),
-        ),
-        const SizedBox(height: AtchaSpace.md),
-        Center(child: Eyebrow(eyebrow, color: colors.champagne)),
-        const SizedBox(height: AtchaSpace.sm),
-        Semantics(
-          header: true,
-          child: Text(
-            title,
-            textAlign: TextAlign.center,
-            style: type.title1.copyWith(color: colors.textPrimary),
-          ),
-        ),
-        if (lead != null) ...[
-          const SizedBox(height: AtchaSpace.md),
-          Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: Text(
-                lead!,
-                textAlign: TextAlign.center,
-                style: type.callout.copyWith(color: colors.textSecondary),
-              ),
-            ),
-          ),
-        ],
-      ],
-    );
-  }
-}
-
-/// "One purchase opens it for both of you", with the two of you.
-class ForBothNote extends StatelessWidget {
-  const ForBothNote({
-    super.key,
-    required this.yourName,
-    required this.partnerName,
-    required this.title,
-    required this.detail,
-    this.yourImage,
-    this.partnerImage,
-  });
-
-  final String yourName;
-  final String? partnerName;
-  final ImageProvider? yourImage;
-  final ImageProvider? partnerImage;
-  final String title;
-  final String detail;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
-    return GlassSurface(
-      tint: colors.champagne.withValues(alpha: 0.07),
-      padding: const EdgeInsets.symmetric(
-        horizontal: AtchaSpace.lg,
-        vertical: AtchaSpace.md + 2,
-      ),
-      child: Row(
-        children: [
-          PairedAvatars(
-            yourName: yourName,
-            partnerName: partnerName,
-            yourImage: yourImage,
-            partnerImage: partnerImage,
-            size: 38,
-            partnerWaiting: partnerName == null,
-          ),
-          const SizedBox(width: AtchaSpace.md + 2),
+          const AtTile(hue: AtHue.saffron, icon: AtIcons.gift, size: 40),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  title,
-                  style: type.subhead.copyWith(
-                    color: colors.textPrimary,
-                    fontWeight: FontWeight.w600,
+                  l10n.previewTitle,
+                  style: AtType.rowTitle.copyWith(color: at.ivory),
+                ),
+                if (ends != null) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    l10n.previewPaywallNote(
+                      DateFormat.MMMMEEEEd(locale)
+                          .add_Hm()
+                          .format(ends.toLocal()),
+                    ),
+                    style: AtType.small.copyWith(color: at.ivory2),
                   ),
-                ),
-                const SizedBox(height: AtchaSpace.xxs),
-                Text(
-                  detail,
-                  style: type.footnote.copyWith(color: colors.textSecondary),
-                ),
+                ],
               ],
             ),
           ),
@@ -239,221 +108,164 @@ class ForBothNote extends StatelessWidget {
   }
 }
 
-/// Feature tiles in two columns (three on wide screens): a 3D object on
-/// a champagne glow, a title and one line.
-class PremiumFeatureGrid extends StatelessWidget {
-  const PremiumFeatureGrid({
+/// The paywall's opening: a taped paper with Atcha+ and its headline, the
+/// pair looking over its top edge. [title] carries its accent word as
+/// `<i>…</i>`.
+class PaywallHero extends StatelessWidget {
+  const PaywallHero({
     super.key,
-    required this.features,
-    this.unlocked = false,
-    this.onOpen,
+    required this.eyebrow,
+    required this.title,
+    this.lead,
+    this.overlay,
   });
 
-  final List<PremiumFeature> features;
+  final String eyebrow;
+  final String title;
+  final String? lead;
 
-  /// The active state: a check on each tile, and tiles open their screen.
-  final bool unlocked;
-  final void Function(PremiumFeature feature)? onOpen;
+  /// Laid over the paper's top-right corner (a celebration).
+  final Widget? overlay;
 
   @override
   Widget build(BuildContext context) {
-    // Two columns (three on a wide window); a short last row spans the row,
-    // never a half-empty one.
-    return LayoutBuilder(
-      builder: (context, constraints) => BalancedGrid(
-        columns: constraints.maxWidth >= 520 ? 3 : 2,
+    final at = context.at;
+    // The pair needs air above the paper; at large text they step aside so
+    // nothing sits on the words.
+    final largeText = MediaQuery.textScalerOf(context).scale(10) > 14;
+    return Padding(
+      padding: EdgeInsets.only(top: largeText ? 14 : 66),
+      child: AtPaper(
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
+        tapes: const [AtTapeSpec.centre(AtHue.saffron, tilt: -3)],
+        under: [if (!largeText) const AtPeek(top: -66, left: 36)],
+        over: [?overlay],
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            AtEyebrow(eyebrow, onPaper: true),
+            const SizedBox(height: 8),
+            Semantics(
+              header: true,
+              child: Text.rich(
+                atRich(title, AtType.h2.copyWith(color: at.ink)),
+              ),
+            ),
+            if (lead != null) ...[
+              const SizedBox(height: 10),
+              Text(lead!, style: AtType.small.copyWith(color: at.ink2)),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "One purchase opens it for both of you", with the two of you.
+class ForBothNote extends StatelessWidget {
+  const ForBothNote({
+    super.key,
+    required this.title,
+    required this.detail,
+    this.yourImage,
+    this.partnerImage,
+  });
+
+  final ImageProvider? yourImage;
+  final ImageProvider? partnerImage;
+  final String title;
+  final String detail;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    return AtFelt(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      radius: 18,
+      child: Row(
         children: [
-          for (var i = 0; i < features.length; i++)
-            _FeatureTile(
-              feature: features[i],
-              unlocked: unlocked,
-              tilt: i.isEven ? -8 : 6,
-              onPressed: onOpen == null || features[i].route == null
-                  ? null
-                  : () => onOpen!(features[i]),
-            ).atchaEntrance(index: i),
+          AtAvPair(
+            size: 38,
+            first:
+                yourImage ??
+                const AssetImage('assets/atcha/cast/avatar_hilo.webp'),
+            second:
+                partnerImage ??
+                const AssetImage('assets/atcha/cast/avatar_selo.webp'),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(title, style: AtType.rowTitle.copyWith(color: at.ivory)),
+                const SizedBox(height: 2),
+                Text(detail, style: AtType.cap.copyWith(color: at.ivory2)),
+              ],
+            ),
+          ),
         ],
       ),
     );
   }
 }
 
-/// The paywall's preview: the same tiles as a snapping shelf, so the
-/// plans stay close to the top.
-class PremiumFeatureShelf extends StatelessWidget {
-  const PremiumFeatureShelf({super.key, required this.features});
+/// The active state's list: what is open to the two of you now. A tick in
+/// each row's hue; rows with a route open their screen.
+class PremiumFeatureList extends StatelessWidget {
+  const PremiumFeatureList({super.key, required this.features, this.onOpen});
 
   final List<PremiumFeature> features;
-
-  /// Tile height for the current text size (two lines of title and two of
-  /// detail at most).
-  static double heightFor(BuildContext context) =>
-      100 + MediaQuery.textScalerOf(context).scale(78);
+  final void Function(PremiumFeature feature)? onOpen;
 
   @override
-  Widget build(BuildContext context) => AtchaShelf.children(
-    itemWidth: 152,
-    height: heightFor(context),
-    padding: EdgeInsets.zero,
+  Widget build(BuildContext context) => Column(
     children: [
-      for (var i = 0; i < features.length; i++)
-        _FeatureTile(
-          feature: features[i],
-          unlocked: false,
-          compact: true,
-          tilt: i.isEven ? -8 : 6,
+      for (final (i, f) in features.indexed)
+        AtRow(
+          title: f.title,
+          sub: f.detail,
+          hue: f.hue,
+          object: f.object,
+          done: true,
+          divider: i < features.length - 1,
+          onPressed: onOpen == null || f.route == null
+              ? null
+              : () => onOpen!(f),
         ).atchaEntrance(index: i),
     ],
   );
 }
 
-class _FeatureTile extends StatelessWidget {
-  const _FeatureTile({
-    required this.feature,
-    required this.unlocked,
-    required this.tilt,
-    this.onPressed,
-    this.compact = false,
-  });
-
-  final PremiumFeature feature;
-  final bool unlocked;
-  final double tilt;
-
-  /// Fills a fixed-height shelf slot; text keeps to two lines each.
-  final bool compact;
-  final VoidCallback? onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
-    Widget tile(AtchaPressState? state) => GlassSurface(
-      tint: state?.highlighted ?? false
-          ? colors.champagne.withValues(alpha: 0.10)
-          : null,
-      padding: const EdgeInsets.fromLTRB(
-        AtchaSpace.md,
-        AtchaSpace.md,
-        AtchaSpace.md,
-        AtchaSpace.lg,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ObjectGlyph(feature.object, color: colors.champagne),
-              const Spacer(),
-              if (unlocked)
-                Icon(
-                  AtchaIcons.successFill,
-                  size: AtchaIcons.scaled(context, 20),
-                  color: colors.champagne,
-                )
-              else if (onPressed != null)
-                Icon(
-                  AtchaIcons.chevron,
-                  size: AtchaIcons.scaled(context, 16),
-                  color: colors.textTertiary,
-                ),
-            ],
-          ),
-          const SizedBox(height: AtchaSpace.sm),
-          Text(
-            feature.title,
-            maxLines: compact ? 2 : null,
-            overflow: compact ? TextOverflow.ellipsis : null,
-            style: type.subhead.copyWith(
-              color: colors.textPrimary,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: AtchaSpace.xxs),
-          Text(
-            feature.detail,
-            maxLines: compact ? 2 : null,
-            overflow: compact ? TextOverflow.ellipsis : null,
-            style: type.footnote.copyWith(color: colors.textTertiary),
-          ),
-        ],
-      ),
-    );
-    if (onPressed == null) return MergeSemantics(child: tile(null));
-    return AtchaPressable(
-      onPressed: onPressed,
-      semanticLabel: feature.title,
-      semanticHint: feature.detail,
-      excludeChildSemantics: true,
-      borderRadius: AtchaRadius.lgAll,
-      pressScale: context.motion.pressScaleSubtle,
-      builder: (context, state) => tile(state),
-    );
-  }
-}
-
-/// What Atcha+ opens, as rows on one champagne card: the object, the name and
-/// one honest line each (only what the server actually gates).
+/// What Atcha+ opens, as rows: the paper-cut object, the name and one honest
+/// line each (only what the server actually gates).
 class PremiumPlusList extends StatelessWidget {
   const PremiumPlusList({super.key, required this.features});
 
   final List<PremiumFeature> features;
 
   @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
-    return GlassSurface(
-      key: const ValueKey('premium_plus_list'),
-      tint: colors.champagne.withValues(alpha: 0.07),
-      padding: const EdgeInsets.symmetric(
-        horizontal: AtchaSpace.lg,
-        vertical: AtchaSpace.sm,
-      ),
-      child: Column(
-        children: [
-          for (final (i, f) in features.indexed) ...[
-            if (i > 0) Divider(height: 1, color: colors.glassBorder),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: AtchaSpace.md),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ObjectGlyph(f.object, color: colors.champagne),
-                  const SizedBox(width: AtchaSpace.md),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          f.title,
-                          style: type.subhead.copyWith(
-                            color: colors.textPrimary,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        const SizedBox(height: AtchaSpace.xxs),
-                        Text(
-                          f.detail,
-                          style: type.footnote.copyWith(
-                            color: colors.textSecondary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ).atchaEntrance(index: i),
-          ],
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Column(
+    key: const ValueKey('premium_plus_list'),
+    children: [
+      for (final (i, f) in features.indexed)
+        MergeSemantics(
+          child: AtRow(
+            title: f.title,
+            sub: f.detail,
+            hue: f.hue,
+            object: f.object,
+            trailing: const SizedBox.shrink(),
+            divider: i < features.length - 1,
+          ),
+        ).atchaEntrance(index: i),
+    ],
+  );
 }
 
-/// What stays free for ever, with the support art beside the title: said
+/// What stays free for ever, with a small sprout beside the title: said
 /// plainly, nothing in it is a teaser.
 class PremiumFreeCard extends StatelessWidget {
   const PremiumFreeCard({super.key, required this.title, required this.items});
@@ -463,11 +275,11 @@ class PremiumFreeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
-    return GlassSurface(
+    final at = context.at;
+    return AtFelt(
       key: const ValueKey('premium_always_free'),
-      padding: const EdgeInsets.all(AtchaSpace.lg),
+      padding: const EdgeInsets.fromLTRB(18, 16, 14, 14),
+      radius: 20,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -478,45 +290,38 @@ class PremiumFreeCard extends StatelessWidget {
                   header: true,
                   child: Text(
                     title,
-                    style: type.headline.copyWith(color: colors.textPrimary),
+                    style: AtType.lead.copyWith(
+                      fontSize: 19,
+                      height: 24 / 19,
+                      color: at.ivory,
+                    ),
                   ),
                 ),
               ),
-              SizedBox(
-                width: 96,
-                height: 80,
-                child: AtchaArt(
-                  AtchaArtwork.premiumSupport,
-                  maxHeight: 80,
-                  fallback: ObjectGlyph(
-                    AtchaObject.sparkles,
-                    size: 48,
-                    color: colors.champagne,
-                  ),
-                ),
-              ),
+              const SizedBox(width: 8),
+              const AtObject('sprout', AtHue.sage, size: 40),
             ],
           ),
-          const SizedBox(height: AtchaSpace.sm),
+          const SizedBox(height: 8),
           for (final item in items)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: AtchaSpace.xs),
+              padding: const EdgeInsets.symmetric(vertical: 5),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.only(top: 2),
-                    child: Icon(
-                      AtchaIcons.successFill,
-                      size: AtchaIcons.scaled(context, 16),
-                      color: colors.champagne,
+                    padding: const EdgeInsets.only(top: 1),
+                    child: AtIcon(
+                      AtIcons.check,
+                      size: 18,
+                      color: at.hue(AtHue.sage).deep,
                     ),
                   ),
-                  const SizedBox(width: AtchaSpace.sm),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       item,
-                      style: type.subhead.copyWith(color: colors.textSecondary),
+                      style: AtType.small.copyWith(color: at.ivory2),
                     ),
                   ),
                 ],
@@ -528,7 +333,9 @@ class PremiumFreeCard extends StatelessWidget {
   }
 }
 
-/// One subscription plan. The price is the store's own localized string.
+/// One subscription plan: a plate you choose. The chosen one is paper with
+/// stitching; the other rests on the felt. The price is the store's own
+/// localized string.
 class PlanCard extends StatelessWidget {
   const PlanCard({
     super.key,
@@ -547,9 +354,43 @@ class PlanCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final stacked = MediaQuery.textScalerOf(context).scale(15) > 22.5;
+    final ink = selected ? at.ink : at.ivory;
+    final inkSoft = selected ? at.ink2 : at.ivory2;
+    final priceLabel = Text(
+      price,
+      style: AtType.rowTitle.copyWith(
+        fontSize: 16,
+        color: ink,
+        fontFeatures: const [FontFeature.tabularFigures()],
+      ),
+    );
+    final content = Row(
+      children: [
+        _PlanRadio(selected: selected),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                title,
+                style: AtType.lead.copyWith(
+                  fontSize: 19,
+                  height: 24 / 19,
+                  color: ink,
+                ),
+              ),
+              Text(detail, style: AtType.cap.copyWith(color: inkSoft)),
+              if (stacked) ...[const SizedBox(height: 8), priceLabel],
+            ],
+          ),
+        ),
+        if (!stacked) ...[const SizedBox(width: 12), priceLabel],
+      ],
+    );
     return AtchaPressable(
       onPressed: onPressed,
       selected: selected,
@@ -557,80 +398,21 @@ class PlanCard extends StatelessWidget {
       selectionHaptic: true,
       semanticLabel: '$title, $price. $detail',
       excludeChildSemantics: true,
-      borderRadius: AtchaRadius.lgAll,
+      borderRadius: BorderRadius.circular(22),
       pressScale: context.motion.pressScaleSubtle,
-      builder: (context, state) {
-        final ink = selected ? colors.onPaper : colors.textPrimary;
-        final inkSoft = selected
-            ? colors.onPaperSecondary
-            : colors.textTertiary;
-        final priceLabel = Text(
-          price,
-          style: type.headline.copyWith(
-            color: ink,
-            fontFeatures: const [FontFeature.tabularFigures()],
-          ),
-        );
-        return AnimatedContainer(
-          duration: context.motion.base,
-          curve: context.motion.curve,
-          constraints: const BoxConstraints(minHeight: 76),
-          padding: const EdgeInsets.symmetric(
-            horizontal: AtchaSpace.lg,
-            vertical: AtchaSpace.md + 2,
-          ),
-          decoration: BoxDecoration(
-            borderRadius: AtchaRadius.lgAll,
-            color: selected
-                ? colors.paper
-                : colors.textPrimary.withValues(alpha: 0.05),
-            border: Border.all(
-              color: selected ? colors.champagne : colors.glassBorder,
-              width: selected ? 2 : 1,
-            ),
-            boxShadow: selected
-                ? [
-                    BoxShadow(
-                      color: colors.champagne.withValues(alpha: 0.22),
-                      blurRadius: 24,
-                      offset: const Offset(0, 8),
-                    ),
-                  ]
-                : null,
-          ),
-          child: Opacity(
-            opacity: state.enabled || selected ? 1 : 0.55,
-            child: Row(
-              children: [
-                _PlanRadio(selected: selected),
-                const SizedBox(width: AtchaSpace.md + 2),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(title, style: type.headline.copyWith(color: ink)),
-                      const SizedBox(height: AtchaSpace.xxs),
-                      Text(
-                        detail,
-                        style: type.footnote.copyWith(color: inkSoft),
-                      ),
-                      if (stacked) ...[
-                        const SizedBox(height: AtchaSpace.sm),
-                        priceLabel,
-                      ],
-                    ],
-                  ),
-                ),
-                if (!stacked) ...[
-                  const SizedBox(width: AtchaSpace.md),
-                  priceLabel,
-                ],
-              ],
-            ),
-          ),
-        );
-      },
+      builder: (context, state) => Opacity(
+        opacity: state.enabled || selected ? 1 : .55,
+        child: selected
+            ? AtPaper(
+                padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+                child: content,
+              )
+            : AtFelt(
+                padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+                radius: 22,
+                child: content,
+              ),
+      ),
     );
   }
 }
@@ -642,26 +424,22 @@ class _PlanRadio extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final at = context.at;
     return AnimatedContainer(
       duration: context.motion.fast,
       width: 24,
       height: 24,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: selected ? colors.paperSelection : Colors.transparent,
+        color: selected ? at.ink : Colors.transparent,
         border: Border.all(
-          color: selected
-              ? colors.ink
-              : colors.textPrimary.withValues(alpha: 0.4),
+          color: selected ? at.ink : at.ivory.withValues(alpha: .4),
           width: 1.5,
         ),
       ),
       child: selected
-          ? Icon(
-              AtchaIcons.check,
-              size: 14,
-              color: colors.onPaperSelection,
+          ? const Center(
+              child: AtIcon(AtIcons.check, size: 16, color: Color(0xFFFFEFE4)),
             ).atchaPop()
           : null,
     );
@@ -675,28 +453,26 @@ class PurchaseStatusPanel extends StatelessWidget {
     super.key,
     required this.object,
     required this.message,
+    this.hue = AtHue.saffron,
     this.title,
     this.action,
   });
 
-  final AtchaObject object;
+  /// A paper-cut object ([AtObjects.names]).
+  final String object;
+  final AtHue hue;
   final String? title;
   final String message;
   final Widget? action;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     return Semantics(
       liveRegion: true,
-      child: GlassSurface(
-        padding: const EdgeInsets.fromLTRB(
-          AtchaSpace.md,
-          AtchaSpace.md,
-          AtchaSpace.lg,
-          AtchaSpace.md,
-        ),
+      child: AtFelt(
+        padding: const EdgeInsets.fromLTRB(14, 12, 16, 14),
+        radius: 18,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
@@ -704,11 +480,11 @@ class PurchaseStatusPanel extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ObjectGlyph(object, size: 40, color: colors.champagne),
-                const SizedBox(width: AtchaSpace.md),
+                AtObject(object, hue, size: 38),
+                const SizedBox(width: 14),
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.only(top: AtchaSpace.xs),
+                    padding: const EdgeInsets.only(top: 2),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
@@ -716,18 +492,13 @@ class PurchaseStatusPanel extends StatelessWidget {
                         if (title != null) ...[
                           Text(
                             title!,
-                            style: type.subhead.copyWith(
-                              color: colors.textPrimary,
-                              fontWeight: FontWeight.w600,
-                            ),
+                            style: AtType.rowTitle.copyWith(color: at.ivory),
                           ),
-                          const SizedBox(height: AtchaSpace.xxs),
+                          const SizedBox(height: 2),
                         ],
                         Text(
                           message,
-                          style: type.footnote.copyWith(
-                            color: colors.textSecondary,
-                          ),
+                          style: AtType.cap.copyWith(color: at.ivory2),
                         ),
                       ],
                     ),
@@ -735,10 +506,7 @@ class PurchaseStatusPanel extends StatelessWidget {
                 ),
               ],
             ),
-            if (action != null) ...[
-              const SizedBox(height: AtchaSpace.md),
-              action!,
-            ],
+            if (action != null) ...[const SizedBox(height: 12), action!],
           ],
         ),
       ),

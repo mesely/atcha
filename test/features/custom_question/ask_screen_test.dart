@@ -91,8 +91,8 @@ void main() {
     tester,
   ) async {
     final repo = await pumpAsk(tester);
-    final send = find.widgetWithText(AtchaButton, 'Soruyu gönder');
-    expect(tester.widget<AtchaButton>(send).onPressed, isNull);
+    final send = find.widgetWithText(AtButton, 'Soruyu gönder');
+    expect(tester.widget<AtButton>(send).onPressed, isNull);
 
     await tester.enterText(
       find.byType(EditableText).first,
@@ -149,7 +149,7 @@ void main() {
       await tester.enterText(find.byType(EditableText).at(i + 1), text);
     }
     await tester.pump();
-    await tester.tap(find.widgetWithText(AtchaButton, 'Soruyu gönder'));
+    await tester.tap(find.widgetWithText(AtButton, 'Soruyu gönder'));
     await tester.pumpAndSettle();
     expect(repo.drafts.single.format, AskFormat.choice);
     expect(repo.drafts.single.options, ['Kaş', 'Kapadokya', 'Ayvalık']);
@@ -190,7 +190,7 @@ void main() {
         await tester.pump();
       }
       expect(find.byType(EditableText), findsNWidgets(5));
-      final send = find.widgetWithText(AtchaButton, 'Soruyu gönder');
+      final send = find.widgetWithText(AtButton, 'Soruyu gönder');
       for (var i = 1; i <= 4; i++) {
         final field = find.byType(EditableText).at(i);
         await tester.ensureVisible(field);
@@ -284,7 +284,12 @@ void main() {
       tester,
       asked: [q('1', byMe: false), q('2', byMe: true, revealed: true)],
     );
-    await tester.ensureVisible(find.text('Soru 2'));
+    // The page builds its parts as they come into view.
+    await tester.scrollUntilVisible(
+      find.text('Soru 2'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pump();
     expect(find.text('Sıra sende'), findsOneWidget);
     expect(find.text('Birlikte açıldı'), findsOneWidget);

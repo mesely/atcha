@@ -89,7 +89,6 @@ void main() {
           find.byKey(const ValueKey('completed-2026-10-11')),
           findsOneWidget,
         );
-        expect(find.byIcon(AtchaIcons.checkFill), findsNothing);
         await preview(
           t,
           'docs/previews/v104-build18-calendar-${theme.name}.png',
@@ -98,7 +97,7 @@ void main() {
         await t.pump();
         await t.pump(const Duration(milliseconds: 200));
         expect(find.text('Bu gün henüz bir etkinlik yok.'), findsOneWidget);
-        await t.tap(find.byTooltip('Önceki ay'));
+        await t.tap(find.bySemanticsLabel('Önceki ay'));
         await t.pump();
         await t.pump(const Duration(milliseconds: 200));
         expect(find.text('Eylül 2026'), findsOneWidget);

@@ -15,12 +15,13 @@ import 'widgets/enter_code_panel.dart';
 import 'widgets/invite_panel.dart';
 
 /// `/connect`: for an onboarded user who is still on their own. Manage the
-/// pending invite (share, copy, replace, cancel) or enter a partner's code.
+/// pending invite (share, copy, replace, cancel) or enter a partner's code,
+/// each on the taped paper of the board's invite screen.
 class ConnectScreen extends ConsumerStatefulWidget {
   const ConnectScreen({super.key, this.initialMode});
 
   /// Which half opens first. Null: "Kodu gir" if a code is waiting from a
-  /// link or the welcome screen's "Davet kodum var", else "Davet et".
+  /// link or the connect step's "Davet kodum var", else "Davet et".
   final ConnectMode? initialMode;
 
   @override
@@ -81,52 +82,28 @@ class _ConnectScreenState extends ConsumerState<ConnectScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final session = ref.watch(sessionProvider).value;
-    final topBar = Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: FlowBackButton(onPressed: _back),
-    );
-    final header = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        FlowHeader(
-          title: l10n.connectTitle,
-          body: _mode == ConnectMode.invite
-              ? l10n.connectInviteBody
-              : l10n.connectEnterBody,
-        ),
-        const SizedBox(height: AtchaSpace.xl),
-        SegmentedControl<ConnectMode>(
-          segments: [
-            Segment(
-              value: ConnectMode.invite,
-              label: l10n.connectSegmentInvite,
-            ),
-            Segment(value: ConnectMode.enter, label: l10n.connectSegmentEnter),
-          ],
-          selected: _mode,
-          onChanged: (mode) => setState(() => _mode = mode),
-        ),
-      ],
-    );
+    final topBar = FlowTopBar(onBack: _back);
 
     return ConnectedMomentListener(
       onConnected: (_) => context.pushReplacement(Routes.connected),
       child: Scaffold(
+        backgroundColor: Colors.transparent,
         body: switch (_mode) {
           ConnectMode.invite => InvitePanel(
             key: const ValueKey(ConnectMode.invite),
             topBar: topBar,
-            header: header,
+            title: l10n.connectTitle,
+            body: l10n.connectInviteBody,
             source: 'connect',
             manage: true,
             initialInvite: session?.pendingInvite,
+            onHaveCode: () => setState(() => _mode = ConnectMode.enter),
           ),
           ConnectMode.enter => EnterCodePanel(
             key: const ValueKey(ConnectMode.enter),
             topBar: topBar,
-            header: header,
-            yourName: session?.me.firstName ?? '',
+            title: l10n.connectEnterTitle,
+            body: l10n.connectEnterBody,
             initialCode: _pendingCode,
             onJoined: _joined,
             onShowOwnInvite: () => setState(() => _mode = ConnectMode.invite),

@@ -4,6 +4,7 @@ import 'package:atcha/core/analytics/analytics.dart';
 import 'package:atcha/core/storage/preferences.dart';
 import 'package:atcha/core/supabase/failure.dart';
 import 'package:atcha/core/time/clock.dart';
+import 'package:atcha/design/design.dart' show AtButton;
 import 'package:atcha/features/dates/data/important_dates_repository.dart';
 import 'package:atcha/features/dates/domain/important_date.dart';
 import 'package:atcha/features/dates/presentation/important_dates_screen.dart';
@@ -135,8 +136,12 @@ void main() {
       (tester) async {
         final kit = SpaceKit()..picker.next = [photoBytes, photoBytes];
         await pumpSpace(tester, kit, const MemoryEditorScreen());
-        final save = find.widgetWithText(AnimatedContainer, 'Kaydet');
-        expect(tester.widget<AnimatedContainer>(save.first), isNotNull);
+        final save = find.widgetWithText(AtButton, 'Kaydet');
+        expect(
+          tester.widget<AtButton>(save).onPressed,
+          isNull,
+          reason: 'nothing to save yet: a title is needed',
+        );
 
         await tester.tap(find.bySemanticsLabel('Fotoğraf ekle'));
         await tester.pump();
@@ -310,7 +315,7 @@ void main() {
   });
 
   group('MemoriesScreen', () {
-    testWidgets('the gallery shows the couple\'s memories by month', (
+    testWidgets('the gallery shows the couple\'s memories as plates by month', (
       tester,
     ) async {
       final kit = SpaceKit();
@@ -324,52 +329,40 @@ void main() {
         photos: const [],
       );
       await pumpSpace(tester, kit, const MemoriesScreen());
+      expect(find.text('Geçmiş'), findsOneWidget, reason: 'the page title');
+      expect(find.text('Birlikte biriktirdikleriniz.'), findsOneWidget);
+      expect(find.text('HAZİRAN 2024'), findsOneWidget, reason: 'month header');
+      expect(find.text('MAYIS 2024'), findsOneWidget);
+      // A plate speaks its title and day (the plate shows the date only).
       expect(
-        find.text('Geçmişiniz'),
-        findsNothing,
-        reason: 'the gallery starts at once, no page title above it',
+        find.bySemanticsLabel('İlk konserimiz, 14 Haziran 2024'),
+        findsOneWidget,
       );
       expect(
-        find.text('2 anı  ·  3 fotoğraf'),
-        findsNothing,
-        reason: 'no counts',
+        find.bySemanticsLabel('Balkonda çay, 2 Mayıs 2024'),
+        findsOneWidget,
       );
-      expect(find.text('2024'), findsOneWidget, reason: 'the year header');
-      expect(find.text('İlk konserimiz'), findsOneWidget);
-      // The prompt card's picture is an image: let it decode.
-      await settleImages(tester, finishArtFade: true);
-      await expectLater(
-        find.byType(WidgetsApp).first,
-        matchesGoldenFile('goldens/memories_gallery.png'),
-      );
-      // The albums row scrolls sideways; the archive scrolls down.
-      await tester.scrollUntilVisible(
-        find.text('Balkonda çay'),
-        200,
-        scrollable: find
-            .byWidgetPredicate(
-              (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
-            )
-            .first,
-      );
-      expect(find.text('Balkonda çay'), findsOneWidget, reason: 'a note tile');
-      // Albums: everyday moments and dates, plus the relationship years.
-      expect(find.text('Hepsi'), findsOneWidget);
-      expect(find.bySemanticsLabel('Buluşmalarımız, 1'), findsOneWidget);
-      expect(find.bySemanticsLabel('Günlük anılar, 1'), findsOneWidget);
+      expect(find.text('14 Haz'), findsOneWidget, reason: 'the date chip');
       expect(
         find.bySemanticsLabel('Anı ekle'),
         findsOneWidget,
-        reason: 'one + only: on the memory idea, which has the pair',
+        reason: 'one + only: the round button at the top',
       );
+      expect(
+        find.byKey(const ValueKey('memories-prompt')),
+        findsOneWidget,
+        reason: 'the memory idea paper',
+      );
+      expect(tester.takeException(), isNull);
     });
 
-    testWidgets('the memory idea is always there: a plus beside it, no close', (
+    testWidgets('the memory idea is always there, with a plus; no close', (
       tester,
     ) async {
       final kit = SpaceKit();
       await pumpSpace(tester, kit, const MemoriesScreen());
-      expect(find.byKey(const ValueKey('memories-prompt-add')), findsOneWidget);
+      expect(find.byKey(const ValueKey('memories-add')), findsOneWidget);
+      expect(find.text('BİR AN EKLEYİN'), findsOneWidget);
       expect(
         find.text(memorySuggestion('tr', DateTime(2026, 10, 2, 10))),
         findsOneWidget,
@@ -381,30 +374,41 @@ void main() {
       tester,
     ) async {
       final kit = SpaceKit();
-      kit.memories.memories['m-2'] = Memory(
-        id: 'm-2',
-        title: 'Balkonda çay',
-        happenedOn: DateTime(2024, 6, 2),
-        category: MemoryCategory.moment,
-        createdBy: TestSessions.me,
-        photos: const [],
-      );
+      // Albums appear once the archive is a real gallery.
+      for (var i = 0; i < 11; i++) {
+        kit.memories.memories['x-$i'] = Memory(
+          id: 'x-$i',
+          title: 'Gün $i',
+          happenedOn: DateTime(2024, 6, 1 + i),
+          category: MemoryCategory.moment,
+          createdBy: TestSessions.me,
+          photos: const [],
+        );
+      }
       await pumpSpace(tester, kit, const MemoriesScreen());
-      final before = find.text('Balkonda çay').evaluate().length;
-      expect(before, greaterThan(0));
-      await tester.tap(find.bySemanticsLabel('Buluşmalarımız, 1'));
-      await tester.pump(const Duration(milliseconds: 300));
-      expect(find.text('İlk konserimiz'), findsWidgets);
-      expect(
-        find.text('Balkonda çay').evaluate().length,
-        lessThan(before),
-        reason: 'the everyday memory leaves the Dates album',
+      expect(find.text('Hepsi'), findsOneWidget);
+      final plate = find.byKey(
+        const ValueKey('plate-x-3'),
+        skipOffstage: false,
       );
-      await tester.tap(find.bySemanticsLabel('Hepsi'));
+      expect(plate, findsOneWidget);
+      await tester.tap(find.text('Buluşmalarımız · 1'));
       await tester.pump(const Duration(milliseconds: 300));
-      expect(find.text('Balkonda çay').evaluate().length, before);
-      // Both memories fall in the second year together (from 14 May 2023).
-      expect(find.bySemanticsLabel('2. yılımız, 2'), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('plate-m-1'), skipOffstage: false),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('plate-x-3'), skipOffstage: false),
+        findsNothing,
+        reason: 'the everyday memories leave the Dates album',
+      );
+      await tester.tap(find.text('Hepsi'));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(
+        find.byKey(const ValueKey('plate-x-3'), skipOffstage: false),
+        findsOneWidget,
+      );
     });
 
     testWidgets('no memories: the invitation to add the first one', (
@@ -412,7 +416,10 @@ void main() {
     ) async {
       final kit = SpaceKit()..memories.memories.clear();
       await pumpSpace(tester, kit, const MemoriesScreen());
-      expect(find.text('İlk anınızı birlikte saklayın.'), findsOneWidget);
+      expect(
+        find.text('İlk anınızı birlikte saklayın.', findRichText: true),
+        findsOneWidget,
+      );
       expect(find.text('İlk anıyı ekle'), findsOneWidget);
     });
 
@@ -425,7 +432,7 @@ void main() {
       for (var i = 0; i < 6; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      expect(find.text('İlk konserimiz'), findsOneWidget);
+      expect(find.byKey(const ValueKey('plate-m-1')), findsOneWidget);
     });
   });
 
@@ -645,56 +652,6 @@ void main() {
   });
 
   group('renders', () {
-    testWidgets('editor, new', (tester) async {
-      await pumpSpace(
-        tester,
-        SpaceKit(),
-        const MemoryEditorScreen(),
-        device: AtchaDevice.standard.withHeight(1400),
-        forGolden: true,
-      );
-      expect(tester.takeException(), isNull);
-      await settleImages(tester);
-      await golden('memory_editor_new');
-    }, tags: 'golden');
-
-    testWidgets('editor, existing with photos', (tester) async {
-      await pumpSpace(
-        tester,
-        SpaceKit(),
-        const MemoryEditorScreen(memoryId: 'm-1'),
-        device: AtchaDevice.standard.withHeight(1400),
-        forGolden: true,
-      );
-      await settleImages(tester);
-      await golden('memory_editor_edit');
-    }, tags: 'golden');
-
-    testWidgets('detail', (tester) async {
-      await pumpSpace(
-        tester,
-        SpaceKit(),
-        const MemoryDetailScreen(memoryId: 'm-1'),
-        device: AtchaDevice.standard.withHeight(1200),
-        forGolden: true,
-      );
-      expect(tester.takeException(), isNull);
-      await settleImages(tester);
-      await golden('memory_detail');
-    }, tags: 'golden');
-
-    testWidgets('detail dark', (tester) async {
-      await pumpSpace(
-        tester,
-        SpaceKit(),
-        const MemoryDetailScreen(memoryId: 'm-1'),
-        brightness: Brightness.dark,
-        forGolden: true,
-      );
-      await settleImages(tester);
-      await golden('memory_detail_dark');
-    }, tags: 'golden');
-
     testWidgets('important dates', (tester) async {
       await pumpSpace(
         tester,

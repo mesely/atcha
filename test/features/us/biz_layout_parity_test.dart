@@ -77,15 +77,18 @@ Future<Map<String, Rect>> _measure(
 }
 
 void _expectSame(Rect a, Rect b, String what) {
-  // The count is set flush right: its block's width follows the label, its
-  // trailing edge does not. The month card grows with its sentence, so its
-  // height may follow the words; its place and width may not.
-  final trailing = what.endsWith('count');
+  // The count is centred: its block's width follows the label, its centre
+  // does not. The month card grows with its sentence, so its height may
+  // follow the words; its place and width may not.
+  final centred = what.endsWith('count');
   final week = what.endsWith('month');
   for (final (name, x, y) in [
-    if (trailing) ('right', a.right, b.right) else ('left', a.left, b.left),
+    if (centred)
+      ('centre', a.center.dx, b.center.dx)
+    else
+      ('left', a.left, b.left),
     ('top', a.top, b.top),
-    if (!trailing) ('width', a.width, b.width),
+    if (!centred) ('width', a.width, b.width),
     if (!week) ('height', a.height, b.height),
   ]) {
     expect(

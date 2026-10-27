@@ -1,8 +1,8 @@
 // Regression tests for the joining partner's way in (MVP P0s):
 //
-//  1. "Davet kodum var" always lands on code entry (EnterCodePanel), never on
-//     the share-my-code half, whether the user is new, resuming, or already
-//     onboarded.
+//  1. "Davet kodum var" (on the date step, on the connect step) always lands
+//     on code entry (EnterCodePanel), never on the share-my-code half, whether
+//     the user is new, resuming, or already onboarded.
 //  2. A joiner is not asked when the couple began: that date belongs to the
 //     couple they join.
 //  3. The connected moment shows the shared couple's date as the server has
@@ -24,7 +24,7 @@ void main() {
   }
 
   Future<void> signInFromWelcome(WidgetTester tester) async {
-    await tester.tap(find.text('Davet kodum var'));
+    await tester.tap(find.text('Zaten hesabım var'));
     await settle(tester);
     await tester.enterText(find.byType(TextField), 'hilal@ornek.com');
     await tester.pump();
@@ -45,13 +45,13 @@ void main() {
     expect(find.byType(EnterCodePanel), findsOneWidget);
     expect(find.byType(InvitePanel), findsNothing);
     expect(
-      find.text('Partnerinin gönderdiği 8 karakterlik kodu yaz.'),
+      find.text('Eşinizin gönderdiği 8 karakterlik kodu yazın.'),
       findsOneWidget,
     );
   }
 
-  testWidgets('welcome → "Davet kodum var" → auth → name → code entry, '
-      'no date step, join keeps the inviter\'s date', (tester) async {
+  testWidgets('welcome → auth → name → "Davet kodum var" → code entry, '
+      'no date asked, join keeps the inviter\'s date', (tester) async {
     final fakes = FlowFakes();
     fakes.auth.onVerified = () => fakes.sessions.emit(FlowSessions.fresh());
     // The server links Selman into Hilal's couple, which began 14 May 2023.
@@ -66,8 +66,10 @@ void main() {
     expect(router.state.uri.path, Routes.onboarding);
     await nameStep(tester);
 
-    // Straight from the name to the code: the date is the couple's.
-    expect(find.text('Ne zamandır birliktesiniz?'), findsNothing);
+    // The date step offers the way past itself: the date is the couple's.
+    await tester.ensureVisible(find.text('Davet kodum var'));
+    await tester.tap(find.text('Davet kodum var'));
+    await settle(tester);
     expectCodeEntryFirst();
     expect(fakes.couple.created, 0, reason: 'no invite made for a joiner');
     expect(fakes.onboarding.savedCouples, isEmpty);
@@ -81,11 +83,14 @@ void main() {
 
     await tester.enterText(find.byType(TextField), 'h3lalx9q');
     await settle(tester);
-    expect(find.text('Hilal sana bir soru bıraktı.'), findsOneWidget);
+    expect(
+      find.text('Hilal size bir soru bıraktı.', findRichText: true),
+      findsOneWidget,
+    );
     await tester.tap(find.text('Katıl'));
     await settle(tester);
     expect(fakes.couple.accepted, ['H3LALX9Q']);
-    expect(find.text('Bağlandınız.'), findsOneWidget);
+    expect(find.text('Bağlandınız.', findRichText: true), findsOneWidget);
     expect(find.text('1.237 gündür birliktesiniz.'), findsOneWidget);
 
     await tester.tap(find.text('Devam et'));
@@ -114,7 +119,7 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('Katıl'));
     await settle(tester);
-    expect(find.text('Bağlandınız.'), findsOneWidget);
+    expect(find.text('Bağlandınız.', findRichText: true), findsOneWidget);
     expect(find.text('Artık aynı alandasınız.'), findsOneWidget);
     expect(find.textContaining('gündür'), findsNothing);
     expect(find.text('Hikâyeniz bugün başlıyor.'), findsNothing);
@@ -164,7 +169,10 @@ void main() {
             '"name_saved":true}}',
       },
     );
-    expect(find.text('Ne zamandır birliktesiniz?'), findsNothing);
+    expect(
+      find.text('Ne zamandır birliktesiniz?', findRichText: true),
+      findsNothing,
+    );
     expectCodeEntryFirst();
   });
 
@@ -176,31 +184,35 @@ void main() {
       prefs: {'onboarding.connect_intent': 'enter'},
     );
     await nameStep(tester);
-    await tester.tap(find.text('Davet et'));
+    await tester.tap(find.text('Eşimi ben davet edeyim'));
     await settle(tester);
     expect(find.byType(InvitePanel), findsOneWidget);
     expect(fakes.prefs.getString('onboarding.connect_intent'), isNull);
-    await tester.tap(find.text('Kodu gir'));
+    await tester.tap(find.text('Davet kodum var'));
     await settle(tester);
     expectCodeEntryFirst();
     expect(fakes.prefs.getString('onboarding.connect_intent'), 'enter');
   });
 
-  testWidgets('already onboarded and on their own: "Davet kodum var" → '
-      'sign in → code entry, not the share screen', (tester) async {
-    final fakes = FlowFakes();
-    fakes.auth.onVerified = () => fakes.sessions.emit(TestSessions.solo());
-    final router = await pumpFlowApp(tester, fakes);
-
-    await signInFromWelcome(tester);
-    expect(router.state.uri.toString(), Routes.connectEnter);
+  testWidgets('already onboarded and on their own, with the code intent '
+      'saved: /connect opens on code entry, not the share screen', (
+    tester,
+  ) async {
+    final fakes = FlowFakes(session: TestSessions.solo());
+    final router = await pumpFlowApp(
+      tester,
+      fakes,
+      initialLocation: Routes.connect,
+      prefs: {'onboarding.connect_intent': 'enter'},
+    );
+    expect(router.state.uri.path, Routes.connect);
     expectCodeEntryFirst();
     expect(fakes.couple.created, 0);
-    // Used up: a later "Partnerini davet et" opens the invite half.
+    // Used up: a later "Eşinizi davet edin" opens the invite half.
     expect(fakes.prefs.getString('onboarding.connect_intent'), isNull);
   });
 
-  testWidgets('signed in: /connect?mode=enter opens "Kodu gir"', (
+  testWidgets('signed in: /connect?mode=enter opens code entry', (
     tester,
   ) async {
     final fakes = FlowFakes(session: TestSessions.solo());
@@ -218,8 +230,11 @@ void main() {
     final fakes = FlowFakes(session: FlowSessions.fresh());
     await pumpFlowApp(tester, fakes);
     await nameStep(tester);
-    expect(find.text('Ne zamandır birliktesiniz?'), findsOneWidget);
-    await tester.tap(find.text('Sonra'));
+    expect(
+      find.text('Ne zamandır birliktesiniz?', findRichText: true),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Tarihi sonra eklerim'));
     await settle(tester);
     expect(fakes.onboarding.savedCouples, [(null, false)]);
     expect(find.byType(InvitePanel), findsOneWidget);
@@ -229,8 +244,14 @@ void main() {
     final fakes = FlowFakes(session: FlowSessions.fresh());
     await pumpFlowApp(tester, fakes, initialLocation: '/join/h3la-lx9q');
     await nameStep(tester);
-    expect(find.text('Ne zamandır birliktesiniz?'), findsNothing);
-    expect(find.text('Hilal sana bir soru bıraktı.'), findsOneWidget);
+    expect(
+      find.text('Ne zamandır birliktesiniz?', findRichText: true),
+      findsNothing,
+    );
+    expect(
+      find.text('Hilal size bir soru bıraktı.', findRichText: true),
+      findsOneWidget,
+    );
   });
 
   test('joinedHilal keeps the couple\'s own date', () {

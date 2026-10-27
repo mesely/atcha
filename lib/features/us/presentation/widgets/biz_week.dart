@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/text/tr_case.dart';
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../weekly/week_rhythm.dart';
 import '../../weekly/weekly_data.dart';
 import '../../weekly/weekly_screen.dart' show weekRange;
+import 'biz_sections.dart' show BizSectionHeader;
 
 /// "Bu hafta biz", as a sentence and not as a dashboard: what the two of you
 /// actually did this week, said once, with the week's rhythm under it.
@@ -43,8 +43,7 @@ class BizWeek extends ConsumerWidget {
       }
       return const Skeleton(child: SkeletonBox(height: 120));
     }
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final line = sentence(context, week);
     return AtchaPressable(
       key: const ValueKey('biz-week'),
@@ -55,30 +54,14 @@ class BizWeek extends ConsumerWidget {
         ?line,
       ].join('. '),
       excludeChildSemantics: true,
+      scaleOnPress: false,
       builder: (context, state) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const CanvasRule(),
-          const SizedBox(height: AtchaSpace.lg),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  localUpper(context, context.l10n.weeklyOurWeek),
-                  style: type.overline.copyWith(
-                    color: colors.hue(AtchaHue.shared).ink,
-                  ),
-                ),
-              ),
-              Text(
-                weekRange(context, week.start),
-                style: type.footnote.copyWith(color: colors.textTertiary),
-              ),
-              const SizedBox(width: AtchaSpace.xs),
-              Icon(AtchaIcons.forward, size: 16, color: colors.textTertiary),
-            ],
+          BizSectionHeader(
+            context.l10n.weeklyOurWeek,
+            meta: weekRange(context, week.start),
           ),
-          const SizedBox(height: AtchaSpace.sm),
           // What the two of you did, said once, with the couple of this
           // week standing beside it.
           LoveBand(
@@ -87,20 +70,18 @@ class BizWeek extends ConsumerWidget {
             child: line == null
                 ? null
                 : Padding(
-                    padding: const EdgeInsets.only(bottom: AtchaSpace.sm),
+                    padding: const EdgeInsets.only(bottom: 8),
                     child: Text(
                       line,
-                      style: type.question.copyWith(
-                        fontSize: 21,
-                        height: 1.25,
-                        color: colors.textPrimary,
+                      style: AtType.lead.copyWith(
+                        height: 26 / 20,
+                        color: at.ivory,
                       ),
                     ),
                   ),
           ),
-          const SizedBox(height: AtchaSpace.sm),
-          WeekRhythm(week, compact: true),
-          const SizedBox(height: AtchaSpace.lg),
+          const SizedBox(height: 8),
+          WeekRhythm(week, compact: true, onPaper: false),
         ],
       ),
     );

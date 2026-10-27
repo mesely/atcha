@@ -13,8 +13,8 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
   }
 
-  AtchaButton button(WidgetTester tester, String label) =>
-      tester.widget<AtchaButton>(find.widgetWithText(AtchaButton, label));
+  AtButton button(WidgetTester tester, String label) =>
+      tester.widget<AtButton>(find.widgetWithText(AtButton, label));
 
   testWidgets('welcome → email → code → onboarding', (tester) async {
     final fakes = FlowFakes();
@@ -22,7 +22,7 @@ void main() {
     final router = await pumpFlowApp(tester, fakes);
     expect(router.state.uri.path, Routes.welcome);
 
-    await tester.tap(find.text('Başla'));
+    await tester.tap(find.text('Başlayalım'));
     await settle(tester);
     expect(router.state.uri.path, Routes.auth);
 
@@ -49,7 +49,7 @@ void main() {
     await settle(tester);
     expect(
       find.text(
-        'Bu kod tutmadı ya da süresi doldu. Yeni bir kod isteyebilirsin.',
+        'Bu kod tutmadı ya da süresi doldu. Yeni bir kod isteyebilirsiniz.',
       ),
       findsOneWidget,
     );
@@ -63,7 +63,10 @@ void main() {
     await settle(tester);
     expect(fakes.auth.verifyAttempts, ['000000', '123456']);
     expect(router.state.uri.path, Routes.onboarding);
-    expect(find.text('Sana nasıl seslenelim?'), findsOneWidget);
+    expect(
+      find.text('Size nasıl seslenelim?', findRichText: true),
+      findsOneWidget,
+    );
   });
 
   testWidgets('store review sign-in: a passphrase, never an email code', (
@@ -75,7 +78,7 @@ void main() {
     final fakes = FlowFakes();
     fakes.auth.onVerified = () => fakes.sessions.emit(FlowSessions.fresh());
     final router = await pumpFlowApp(tester, fakes);
-    await tester.tap(find.text('Başla'));
+    await tester.tap(find.text('Başlayalım'));
     await settle(tester);
     expect(router.state.uri.path, Routes.auth);
     await tester.enterText(find.byType(TextField), 'inceleme@ornek.com');
@@ -136,16 +139,17 @@ void main() {
     expect(router.state.uri.path, Routes.auth);
   });
 
-  testWidgets('"Davet kodum var" opens the connect step on "Kodu gir"', (
+  testWidgets('"Davet kodum var" on the date step goes straight to the code', (
     tester,
   ) async {
     final fakes = FlowFakes();
     fakes.auth.onVerified = () => fakes.sessions.emit(FlowSessions.fresh());
     final router = await pumpFlowApp(tester, fakes);
 
-    await tester.tap(find.text('Davet kodum var'));
+    // Both ways in of the welcome lead to the email.
+    await tester.tap(find.text('Zaten hesabım var'));
     await settle(tester);
-    expect(fakes.prefs.getString('onboarding.connect_intent'), 'enter');
+    expect(router.state.uri.path, Routes.auth);
 
     await tester.enterText(find.byType(TextField), 'selman@ornek.com');
     await tester.pump();
@@ -159,10 +163,22 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('Devam et'));
     await settle(tester);
-    // A joiner is not asked when the couple began: straight to the code.
-    expect(find.text('Ne zamandır birliktesiniz?'), findsNothing);
     expect(
-      find.text('Partnerinin gönderdiği 8 karakterlik kodu yaz.'),
+      find.text('Ne zamandır birliktesiniz?', findRichText: true),
+      findsOneWidget,
+    );
+
+    // A joiner is not asked when the couple began: straight to the code.
+    await tester.ensureVisible(find.text('Davet kodum var'));
+    await tester.tap(find.text('Davet kodum var'));
+    await settle(tester);
+    expect(fakes.prefs.getString('onboarding.connect_intent'), 'enter');
+    expect(
+      find.text('Davet kodunuzu girin', findRichText: true),
+      findsOneWidget,
+    );
+    expect(
+      find.text('Eşinizin gönderdiği 8 karakterlik kodu yazın.'),
       findsOneWidget,
     );
     expect(fakes.couple.created, 0, reason: 'no invite made for a joiner');
@@ -185,7 +201,7 @@ void main() {
     expect(router.state.uri.path, Routes.auth);
     expect(
       find.text(
-        'Kısa sürede birkaç kez kod istendi. Bir dakika sonra yeniden dene.',
+        'Kısa sürede birkaç kez kod istendi. Bir dakika sonra yeniden deneyebilirsiniz.',
       ),
       findsOneWidget,
     );

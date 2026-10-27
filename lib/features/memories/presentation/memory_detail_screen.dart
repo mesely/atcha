@@ -7,7 +7,6 @@ import 'package:intl/intl.dart';
 
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
-import '../../../core/text/tr_case.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../discuss/presentation/widgets/contextual_conversation.dart';
@@ -16,17 +15,17 @@ import '../../session/presentation/session_controller.dart';
 import '../../us/presentation/us_providers.dart';
 import '../data/memory_repository.dart';
 import '../domain/memory.dart';
-
 import 'memory_providers.dart';
+import 'widgets/history_plates.dart' show plateObjectFor;
 import 'widgets/memory_category.dart';
 import 'widgets/memory_cover.dart';
 import 'widgets/memory_mosaic.dart' show MemoryPeople;
 
-/// One memory, set like a page of a journal: the first photo full bleed
-/// under a gentle scrim with the title on it, who added it and where, the
-/// story on ivory paper, then the whole photo set as a strip of prints.
-/// Every photo opens the full-screen viewer. Edit and delete sit in glass
-/// over the photo; delete always asks first.
+/// One memory, set like a page of a journal: the first photo as a taped print
+/// (or, without photos, the memory's paper-cut keepsake), the title with who
+/// added it and where, the story on a paper, then the whole photo set as a
+/// strip of small prints. Every photo opens the full-screen viewer. Edit and
+/// delete sit in the top bar; delete always asks first.
 class MemoryDetailScreen extends ConsumerStatefulWidget {
   const MemoryDetailScreen({super.key, required this.memoryId});
 
@@ -88,7 +87,7 @@ class _MemoryDetailScreenState extends ConsumerState<MemoryDetailScreen> {
 
     if (memory == null) {
       final failure = async.hasError ? mapError(async.error!) : null;
-      return AtchaPage(
+      return AtPage(
         children: [
           if (failure == const BackendFailure(BackendCode.notFound))
             EmptyState(
@@ -118,341 +117,162 @@ class _MemoryDetailScreenState extends ConsumerState<MemoryDetailScreen> {
       myImage: ref.watch(myAvatarImageProvider),
       partnerImage: ref.watch(partnerAvatarImageProvider),
     );
-    final actions = [
-      AtchaIconButton(
-        icon: AtchaIcons.edit,
-        style: AtchaIconButtonStyle.glass,
-        size: 40,
-        semanticLabel: l10n.memoryEditAction,
-        onPressed: _deleting ? null : _edit,
-      ),
-      const SizedBox(width: AtchaSpace.xs),
-      AtchaIconButton(
-        icon: AtchaIcons.delete,
-        style: AtchaIconButtonStyle.glass,
-        size: 40,
-        semanticLabel: l10n.memoryDeleteAction,
-        onPressed: _deleting ? null : _delete,
-      ),
-    ];
-
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final width = constraints.maxWidth;
-          final media = MediaQuery.of(context);
-          final wide = width > AtchaSpace.readable + AtchaSpace.gutter * 2;
-          final hasPhotos = memory.photos.isNotEmpty;
-          return Stack(
-            children: [
-              ListView(
-                padding: EdgeInsets.only(
-                  top: hasPhotos && !wide
-                      ? 0
-                      : media.padding.top + AtchaSpace.x4l,
-                  bottom: media.padding.bottom + AtchaSpace.x3l,
-                ),
-                children: [
-                  if (hasPhotos)
-                    _Hero(
-                      memory: memory,
-                      people: people,
-                      width: wide ? AtchaSpace.readable : width,
-                      height: wide
-                          ? AtchaSpace.readable * 0.72
-                          : math.min(constraints.maxHeight * 0.62, width * 1.3),
-                      topInset: wide ? 0 : media.padding.top,
-                      rounded: wide,
-                      onOpen: () => _openPhoto(0),
-                    )
-                  else
-                    _Center(
-                      child: _Masthead(memory: memory, people: people),
-                    ),
-                  _Center(
-                    child: _Body(
-                      memory: memory,
-                      people: people,
-                      onOpenPhoto: _openPhoto,
-                    ),
-                  ),
-                  const SizedBox(height: AtchaSpace.x2l),
-                  _Center(
-                    child: ContextualConversation(
-                      activityId: 'memory:${widget.memoryId}',
-                    ),
-                  ),
-                ],
-              ),
-              // The bar floats over the photo, in glass.
-              Positioned(
-                left: 0,
-                right: 0,
-                top: 0,
-                child: SafeArea(
-                  bottom: false,
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AtchaSpace.md,
-                      AtchaSpace.xs,
-                      AtchaSpace.md,
-                      0,
-                    ),
-                    child: _OverPhoto(
-                      over: hasPhotos && !wide,
-                      child: Row(
-                        children: [
-                          const AtchaBackButton(),
-                          const SizedBox(width: AtchaSpace.sm),
-                          Expanded(child: _Notice(text: _notice)),
-                          ...actions,
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          );
-        },
-      ),
-    );
-  }
-}
-
-class _Center extends StatelessWidget {
-  const _Center({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => Center(
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: AtchaSpace.readable),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.gutter),
-        child: child,
-      ),
-    ),
-  );
-}
-
-class _Notice extends StatelessWidget {
-  const _Notice({this.text});
-
-  final String? text;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = text;
-    return AnimatedSwitcher(
-      duration: context.motion.base,
-      child: t == null
-          ? const SizedBox.shrink()
-          : Align(
-              key: ValueKey(t),
-              alignment: AlignmentDirectional.centerStart,
-              child: Semantics(
-                liveRegion: true,
-                child: GlassSurface(
-                  floating: true,
-                  borderRadius: AtchaRadius.pillAll,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AtchaSpace.md,
-                    vertical: AtchaSpace.sm,
-                  ),
-                  child: Text(
-                    t,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: context.type.caption.copyWith(
-                      color: context.colors.textPrimary,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-    );
-  }
-}
-
-/// The first photo, full bleed on a phone (a rounded print on wide
-/// screens), with the title set on its scrim.
-class _Hero extends StatelessWidget {
-  const _Hero({
-    required this.memory,
-    required this.people,
-    required this.width,
-    required this.height,
-    required this.topInset,
-    required this.rounded,
-    required this.onOpen,
-  });
-
-  final Memory memory;
-  final MemoryPeople people;
-  final double width;
-  final double height;
-  final double topInset;
-  final bool rounded;
-  final VoidCallback onOpen;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final l10n = context.l10n;
-    final cover = memory.photos.first;
-    final radius = rounded ? AtchaRadius.lgAll : BorderRadius.zero;
-    // The photo melts into the page itself (an alpha fade, so the page's
-    // glow and grain show through), and darkens a little under the title.
-    final photo = ClipRRect(
-      borderRadius: radius,
-      child: SizedBox(
-        width: width,
-        height: height,
-        child: ShaderMask(
-          blendMode: BlendMode.dstIn,
-          shaderCallback: (rect) => LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            stops: rounded ? const [0, 1] : const [0.62, 1],
-            colors: [
-              const Color(0xFFFFFFFF),
-              Color(rounded ? 0xFFFFFFFF : 0x00FFFFFF),
-            ],
-          ).createShader(rect),
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              Hero(
-                tag: memoryPhotoHeroTag(cover.id),
-                child: MemoryCoverImage(path: cover.storagePath),
-              ),
-              // Glass buttons stay legible over a bright sky.
-              Align(
-                alignment: Alignment.topCenter,
-                child: Container(
-                  height: topInset + 96,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [colors.photoScrim(0.55), colors.photoScrim(0)],
-                    ),
-                  ),
-                ),
-              ),
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    stops: const [0.4, 1],
-                    // The photo dissolves into the page.
-                    colors: [
-                      colors.backgroundPrimary.withValues(alpha: 0),
-                      colors.backgroundPrimary.withValues(alpha: 0.78),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
+    final hasPhotos = memory.photos.isNotEmpty;
+    return AtPage(
+      title: memoryCategoryName(l10n, memory.category),
+      notice: _notice,
+      actions: [
+        AtIconButton(
+          AtIcons.edit,
+          semanticLabel: l10n.memoryEditAction,
+          onPressed: _deleting ? null : _edit,
         ),
-      ),
-    );
-    return Center(
-      child: SizedBox(
-        width: width,
-        height: height,
-        child: Stack(
-          children: [
-            Positioned.fill(
-              child: AtchaPressable(
-                onPressed: onOpen,
-                semanticLabel: l10n.memoryOpenPhotos,
-                excludeChildSemantics: true,
-                borderRadius: radius,
-                scaleOnPress: false,
-                builder: (context, _) => photo,
-              ),
-            ),
-            PositionedDirectional(
-              start: AtchaSpace.gutter,
-              end: AtchaSpace.gutter,
-              bottom: AtchaSpace.lg,
-              child: IgnorePointer(
-                child: _TitleBlock(memory: memory, people: people),
-              ),
-            ),
-            if (memory.photos.length > 1)
-              PositionedDirectional(
-                end: AtchaSpace.lg,
-                top: topInset + AtchaSpace.x4l + AtchaSpace.xs,
-                child: IgnorePointer(
-                  child: GlassSurface(
-                    floating: true,
-                    borderRadius: AtchaRadius.pillAll,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AtchaSpace.md,
-                      vertical: AtchaSpace.xs + 2,
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          AtchaIcons.gallery,
-                          size: 14,
-                          color: colors.textPrimary,
-                        ),
-                        const SizedBox(width: AtchaSpace.xs + 2),
-                        Text(
-                          l10n.memoriesPhotoCount(memory.photos.length),
-                          style: context.type.caption.copyWith(
-                            color: colors.textPrimary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-          ],
+        const SizedBox(width: 8),
+        AtIconButton(
+          AtIcons.trash,
+          semanticLabel: l10n.memoryDeleteAction,
+          onPressed: _deleting ? null : _delete,
         ),
-      ),
-    );
-  }
-}
-
-/// A memory without photos: its keepsake object on a glow, then the title.
-class _Masthead extends StatelessWidget {
-  const _Masthead({required this.memory, required this.people});
-
-  final Memory memory;
-  final MemoryPeople people;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      ],
       children: [
-        Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: ArtObject(
-            memoryCategoryObject(memory.category),
-            size: 150,
-            tilt: 8,
-            glowColor: context.colors.rose,
-          ),
-        ).atchaEntrance(),
+        if (hasPhotos)
+          _Print(memory: memory, onOpen: () => _openPhoto(0)).atchaEntrance()
+        else
+          _Keepsake(memory: memory).atchaEntrance(),
+        const SizedBox(height: 24),
         _TitleBlock(memory: memory, people: people),
+        if (memory.body != null || memory.photos.length > 1)
+          _Body(memory: memory, people: people, onOpenPhoto: _openPhoto),
+        const SizedBox(height: 32),
+        ContextualConversation(activityId: 'memory:${widget.memoryId}'),
       ],
     );
   }
 }
 
-/// Category and day, the title in large type, who added it and where.
+/// The first photo as a taped print on paper, tilted a little. Opens the
+/// viewer.
+class _Print extends StatelessWidget {
+  const _Print({required this.memory, required this.onOpen});
+
+  final Memory memory;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final cover = memory.photos.first;
+    final ratio = cover.aspectRatio.clamp(0.8, 1.45);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        return Padding(
+          padding: const EdgeInsets.only(top: 10),
+          child: AtPaper(
+            width: width,
+            padding: const EdgeInsets.all(10),
+            radius: 18,
+            stitched: false,
+            tilt: -1.2,
+            tapes: [AtTapeSpec(AtHue.kraft, left: (width - 84) / 2, tilt: -3)],
+            onPressed: onOpen,
+            semanticLabel: l10n.memoryOpenPhotos,
+            child: AspectRatio(
+              aspectRatio: ratio.toDouble(),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Hero(
+                      tag: memoryPhotoHeroTag(cover.id),
+                      child: MemoryCoverImage(path: cover.storagePath),
+                    ),
+                    if (memory.photos.length > 1)
+                      PositionedDirectional(
+                        end: 8,
+                        bottom: 8,
+                        child: IgnorePointer(
+                          child: _CountPill(count: memory.photos.length),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _CountPill extends StatelessWidget {
+  const _CountPill({required this.count});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.fromLTRB(8, 4, 10, 4),
+    decoration: BoxDecoration(
+      color: const Color(0x99120408),
+      borderRadius: BorderRadius.circular(999),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const AtIcon(AtIcons.image, size: 14, color: Color(0xFFFFEFE4)),
+        const SizedBox(width: 6),
+        Text(
+          context.l10n.memoriesPhotoCount(count),
+          style: AtType.cap.copyWith(color: const Color(0xFFFFEFE4)),
+          textScaler: MediaQuery.textScalerOf(context)
+              .clamp(maxScaleFactor: 1.3),
+        ),
+      ],
+    ),
+  );
+}
+
+/// A memory without photos: its paper-cut keepsake, set on the right like a
+/// sticker (the same object and colour as its plate in Geçmiş).
+class _Keepsake extends StatelessWidget {
+  const _Keepsake({required this.memory});
+
+  final Memory memory;
+
+  @override
+  Widget build(BuildContext context) {
+    final (object, hue) = plateObjectFor(memory);
+    final at = context.at;
+    return Align(
+      alignment: AlignmentDirectional.centerEnd,
+      child: Container(
+        width: 156,
+        height: 128,
+        decoration: BoxDecoration(
+          color: at.hue(hue).paper,
+          borderRadius: BorderRadius.circular(18),
+          boxShadow: const [
+            BoxShadow(color: Color(0x4D14020A), offset: Offset(0, 2)),
+            BoxShadow(
+              color: Color(0x99000000),
+              offset: Offset(0, 12),
+              blurRadius: 14,
+              spreadRadius: -10,
+            ),
+          ],
+        ),
+        transform: Matrix4.rotationZ(2.4 * math.pi / 180),
+        transformAlignment: Alignment.center,
+        child: Center(child: AtObject(object, hue, size: 84)),
+      ),
+    );
+  }
+}
+
+/// Day and kind, the title in large type, who added it and where.
 class _TitleBlock extends StatelessWidget {
   const _TitleBlock({required this.memory, required this.people});
 
@@ -462,8 +282,7 @@ class _TitleBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final mine = people.isMine(memory);
     String nameOf(String? id) => id != null && id == people.myId
@@ -476,40 +295,47 @@ class _TitleBlock extends StatelessWidget {
       if (editor != null && editor != memory.createdBy)
         l10n.memoryEditedBy(nameOf(editor)),
     ].join(' · ');
-    final meta = type.subhead.copyWith(color: colors.textSecondary);
+    final meta = AtType.small.copyWith(color: at.ivory2);
+    final face =
+        (mine ? people.myImage : people.partnerImage) ??
+        AssetImage(
+          mine
+              ? 'assets/atcha/cast/avatar_hilo.webp'
+              : 'assets/atcha/cast/avatar_selo.webp',
+        );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Eyebrow.parts([
-          memoryCategoryName(l10n, memory.category),
-          DateFormat.yMMMMd(locale).format(memory.happenedOn),
-        ], color: colors.textSecondary),
-        const SizedBox(height: AtchaSpace.sm + 2),
+        AtEyebrow(DateFormat.yMMMMd(locale).format(memory.happenedOn)),
+        const SizedBox(height: 8),
         Semantics(
           header: true,
           child: Text(
             memory.title,
-            style: type.display.copyWith(color: colors.textPrimary),
+            style: AtType.h2.copyWith(color: at.ivory),
             textScaler: AtchaType.displayScaler(context),
           ),
         ),
-        const SizedBox(height: AtchaSpace.md),
+        const SizedBox(height: 14),
         Wrap(
-          spacing: AtchaSpace.lg,
-          runSpacing: AtchaSpace.sm,
+          spacing: 18,
+          runSpacing: 8,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Avatar(
-                  initial: mine ? people.myName : people.partnerName,
-                  role: mine ? AvatarRole.you : AvatarRole.partner,
-                  image: mine ? people.myImage : people.partnerImage,
-                  size: 24,
+                Container(
+                  width: 24,
+                  height: 24,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: at.felt,
+                    image: DecorationImage(image: face, fit: BoxFit.cover),
+                  ),
                 ),
-                const SizedBox(width: AtchaSpace.sm),
+                const SizedBox(width: 8),
                 Flexible(
                   child: Text(
                     author,
@@ -523,12 +349,8 @@ class _TitleBlock extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(
-                    AtchaIcons.location,
-                    size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-                    color: colors.textSecondary,
-                  ),
-                  const SizedBox(width: AtchaSpace.xs),
+                  AtIcon(AtIcons.map, size: 18, color: at.ivory2),
+                  const SizedBox(width: 6),
                   Flexible(child: Text(place, style: meta)),
                 ],
               ),
@@ -554,59 +376,47 @@ class _Body extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final mine = people.isMine(memory);
     final signer = mine
         ? people.myName
         : (people.partnerName ?? l10n.partnerFallbackName);
     final photos = memory.photos;
+    final (_, hue) = plateObjectFor(memory);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (memory.body case final body?) ...[
-          const SizedBox(height: AtchaSpace.x2l),
-          PaperCard(
-            tilt: -0.012,
-            padding: const EdgeInsets.fromLTRB(
-              AtchaSpace.xl,
-              AtchaSpace.xl,
-              AtchaSpace.xl,
-              AtchaSpace.lg,
-            ),
+          const SizedBox(height: 28),
+          AtPaper(
+            tilt: -0.6,
+            padding: const EdgeInsets.fromLTRB(24, 24, 24, 20),
+            tapes: [AtTapeSpec(hue, left: 24, tilt: -4)],
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   children: [
-                    Icon(
-                      AtchaIcons.quote,
-                      size: 22,
-                      color: colors.accentOnInverse,
-                    ),
+                    AtIcon(AtIcons.quote, size: 22, color: at.ink2),
                     const Spacer(),
-                    Text(
-                      localUpper(
-                        context,
-                        DateFormat.MMMMEEEEd(locale).format(memory.happenedOn),
-                      ),
-                      style: type.overline.copyWith(
-                        color: colors.onPaperTertiary,
-                      ),
+                    AtEyebrow(
+                      DateFormat.MMMMEEEEd(locale).format(memory.happenedOn),
+                      onPaper: true,
                     ),
                   ],
                 ),
-                const SizedBox(height: AtchaSpace.md),
-                Text(body, style: type.quote.copyWith(color: colors.onPaper)),
+                const SizedBox(height: 14),
+                Text(body, style: AtType.lead.copyWith(color: at.ink)),
                 if (signer.isNotEmpty) ...[
-                  const SizedBox(height: AtchaSpace.lg),
+                  const SizedBox(height: 16),
                   Align(
                     alignment: AlignmentDirectional.centerEnd,
                     child: Text(
                       l10n.memoryStorySignature(signer),
-                      style: type.subhead.copyWith(
-                        color: colors.onPaperSecondary,
+                      style: AtType.small.copyWith(
+                        color: at.ink2,
+                        fontFamily: 'Fraunces',
                         fontStyle: FontStyle.italic,
                       ),
                     ),
@@ -617,24 +427,12 @@ class _Body extends StatelessWidget {
           ).atchaEntrance(index: 1),
         ],
         if (photos.length > 1) ...[
-          const SizedBox(height: AtchaSpace.x2l + AtchaSpace.sm),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Expanded(
-                child: Text(
-                  l10n.memoryPhotosTitle,
-                  style: type.title3.copyWith(color: colors.textPrimary),
-                ),
-              ),
-              Text(
-                l10n.memoriesPhotoCount(photos.length),
-                style: type.caption.copyWith(color: colors.textTertiary),
-              ),
-            ],
+          AtSectionHeader(
+            l10n.memoryPhotosTitle,
+            meta: l10n.memoriesPhotoCount(photos.length),
+            top: 36,
+            bottom: 14,
           ),
-          const SizedBox(height: AtchaSpace.md),
           _PhotoStrip(photos: photos, onOpen: onOpenPhoto),
         ],
       ],
@@ -642,56 +440,68 @@ class _Body extends StatelessWidget {
   }
 }
 
-/// The whole set as prints of their natural shape, swiped sideways. The
-/// first print has no Hero (the page's photo carries it).
+/// The whole set as small prints of their natural shape, swiped sideways.
+/// The first print has no Hero (the page's photo carries it).
 class _PhotoStrip extends StatelessWidget {
   const _PhotoStrip({required this.photos, required this.onOpen});
 
   final List<MemoryPhoto> photos;
   final void Function(int index) onOpen;
 
+  static const _tilts = [-1.4, 1.1, -0.8, 1.5];
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    const height = 176.0;
-    // Aligned with the reading column's text, bleeding to the screen edge.
+    final at = context.at;
+    const height = 150.0;
+    // Aligned with the page's gutter, bleeding to the screen edge.
     final screen = MediaQuery.sizeOf(context).width;
-    final gutter =
-        math.max(0.0, (screen - AtchaSpace.readable) / 2) + AtchaSpace.gutter;
+    final gutter = math.max(0.0, (screen - 560) / 2) + 24;
     return SizedBox(
-      height: height,
+      height: height + 12,
       child: OverflowBox(
         maxWidth: screen,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
-          padding: EdgeInsets.symmetric(horizontal: gutter),
+          clipBehavior: Clip.none,
+          padding: EdgeInsets.fromLTRB(gutter, 6, gutter, 6),
           itemCount: photos.length,
-          separatorBuilder: (_, _) => const SizedBox(width: AtchaSpace.sm + 2),
+          separatorBuilder: (_, _) => const SizedBox(width: 12),
           itemBuilder: (context, i) {
             final p = photos[i];
             final w = height * p.aspectRatio.clamp(0.72, 1.5);
             final image = MemoryCoverImage(path: p.storagePath);
-            return AtchaPressable(
-              onPressed: () => onOpen(i),
-              semanticLabel: l10n.memoryPhotoOf(i + 1),
-              excludeChildSemantics: true,
-              builder: (context, _) => Container(
-                width: w,
-                decoration: BoxDecoration(
-                  borderRadius: AtchaRadius.mdAll,
-                  boxShadow: [
-                    BoxShadow(
-                      color: context.colors.shade(0.4),
-                      blurRadius: 14,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
-                ),
-                child: ClipRRect(
-                  borderRadius: AtchaRadius.mdAll,
-                  child: i == 0
-                      ? image
-                      : Hero(tag: memoryPhotoHeroTag(p.id), child: image),
+            return Transform.rotate(
+              angle: _tilts[i % _tilts.length] * math.pi / 180,
+              child: AtchaPressable(
+                onPressed: () => onOpen(i),
+                semanticLabel: l10n.memoryPhotoOf(i + 1),
+                excludeChildSemantics: true,
+                borderRadius: BorderRadius.circular(14),
+                minSize: Size.zero,
+                builder: (context, _) => Container(
+                  width: w,
+                  padding: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    color: at.paper,
+                    borderRadius: BorderRadius.circular(14),
+                    boxShadow: const [
+                      BoxShadow(color: Color(0x4D14020A), offset: Offset(0, 2)),
+                      BoxShadow(
+                        color: Color(0x99000000),
+                        offset: Offset(0, 12),
+                        blurRadius: 14,
+                        spreadRadius: -10,
+                      ),
+                    ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: i == 0
+                        ? image
+                        : Hero(tag: memoryPhotoHeroTag(p.id), child: image),
+                  ),
                 ),
               ),
             );
@@ -714,27 +524,16 @@ class _DetailSkeleton extends StatelessWidget {
           aspectRatio: 4 / 5,
           child: SkeletonBox(
             height: double.infinity,
-            radius: AtchaRadius.lgAll,
+            radius: BorderRadius.all(Radius.circular(18)),
           ),
         ),
-        const SizedBox(height: AtchaSpace.xl),
+        const SizedBox(height: 24),
         const SkeletonBox(width: 140, height: 12),
-        const SizedBox(height: AtchaSpace.md),
+        const SizedBox(height: 12),
         const SkeletonBox(height: 36),
-        const SizedBox(height: AtchaSpace.xl),
+        const SizedBox(height: 24),
         SkeletonBox.lines(3),
       ],
     ),
   );
-}
-
-/// The top bar's controls over the cover photo read light in every theme.
-class _OverPhoto extends StatelessWidget {
-  const _OverPhoto({required this.over, required this.child});
-
-  final bool over;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => over ? PhotoScope(child: child) : child;
 }

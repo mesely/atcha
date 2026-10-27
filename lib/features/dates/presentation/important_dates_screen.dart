@@ -7,13 +7,15 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
-import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../play/presentation/hub/explore_header.dart';
+import '../../play/presentation/hub/paper_bits.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/important_dates_repository.dart';
 import '../domain/important_date.dart';
 import 'important_dates/date_widgets.dart';
 import 'important_dates/important_date_sheet.dart';
+import 'widgets/date_bits.dart';
 
 export 'important_dates/date_widgets.dart'
     show dateKindIcon, dateKindLabel, distanceText;
@@ -28,7 +30,7 @@ final importantDatesProvider = FutureProvider.autoDispose<List<ImportantDate>>((
 });
 
 /// Days that matter, made to feel like it: the next one as a countdown on
-/// paper, your own anniversary on glass, then this month, later and the
+/// taped paper, your own anniversary on felt, then this month, later and the
 /// one-off days that have passed (quieter). Distances are a horizon
 /// ("3 hafta sonra"), never a countdown to the hour.
 class ImportantDatesScreen extends ConsumerStatefulWidget {
@@ -55,11 +57,8 @@ class _ImportantDatesScreenState extends ConsumerState<ImportantDatesScreen> {
           in ref.read(importantDatesProvider).value ?? const <ImportantDate>[])
         d.id,
     };
-    final changed = await showAtchaBottomSheet<bool>(
+    final changed = await showPaperSheet<bool>(
       context,
-      title: existing == null
-          ? context.l10n.datesSheetNew
-          : context.l10n.datesSheetEdit,
       // The sheet's route sits above wherever the scope was placed.
       builder: (_) => UncontrolledProviderScope(
         container: container,
@@ -124,23 +123,20 @@ class _ImportantDatesScreenState extends ConsumerState<ImportantDatesScreen> {
       content = _sections(context, plan, dates.isEmpty, start);
     }
 
-    return AtchaPage(
+    return AtPage(
+      title: l10n.datesTitle,
       onRefresh: () async {
         ref.invalidate(importantDatesProvider);
         await ref
             .read(importantDatesProvider.future)
             .catchError((Object _) => <ImportantDate>[]);
       },
-      bottom: AtchaButton.primary(
+      bottom: AtButton(
         label: l10n.datesAdd,
-        icon: AtchaIcons.addDate,
+        icon: AtIcons.plus,
         onPressed: _openEditor,
       ),
-      children: [
-        AtchaPageTitle(title: l10n.datesTitle),
-        const SizedBox(height: AtchaSpace.xl),
-        ...content,
-      ],
+      children: content,
     );
   }
 
@@ -168,55 +164,46 @@ class _ImportantDatesScreenState extends ConsumerState<ImportantDatesScreen> {
     final hero = plan.hero;
     return [
       if (hero != null) ...[
-        Padding(
-          // Room for the object leaning off the paper.
-          padding: const EdgeInsets.only(top: AtchaSpace.lg),
-          child: _welcome(
-            hero.date?.id,
-            CountdownHero(
-              day: hero,
-              onPressed: hero.isRelationship
-                  ? _openSettings
-                  : () => _openEditor(hero.date),
-            ),
+        // Room for the tape and the object leaning off the paper.
+        const SizedBox(height: 22),
+        _welcome(
+          hero.date?.id,
+          CountdownHero(
+            day: hero,
+            onPressed: hero.isRelationship
+                ? _openSettings
+                : () => _openEditor(hero.date),
           ),
         ).atchaEntrance(),
-        const SizedBox(height: AtchaSpace.x2l),
+        const SizedBox(height: 14),
       ],
       if (plan.anniversary case final a?) ...[
+        const SizedBox(height: 12),
         AnniversaryRow(
           day: a,
           since: start!,
           onPressed: _openSettings,
         ).atchaEntrance(index: 1),
-        const SizedBox(height: AtchaSpace.x2l),
+        const SizedBox(height: 6),
       ],
+      if (empty) const SizedBox(height: 12),
       if (empty)
-        EmptyState(
-          art: const AtchaEmptyStateArt(
-            AtchaArtwork.datesEmpty,
-            maxHeight: 160,
-            fallback: AtchaScene(AtchaIllustration.emptyDates, width: 240),
-          ),
+        DateEmptyNote(
+          object: 'balloons',
+          hue: AtHue.nar,
           title: l10n.datesEmptyTitle,
           message: l10n.datesEmptyMessage,
-          centered: true,
         ).atchaEntrance(index: 1),
       if (plan.thisMonth.isNotEmpty) ...[
-        SectionHeader(title: l10n.datesThisMonth),
-        const SizedBox(height: AtchaSpace.sm),
+        ExploreSectionHeader(l10n.datesThisMonth),
         ...plan.thisMonth.map(row),
-        const SizedBox(height: AtchaSpace.xl),
       ],
       if (plan.later.isNotEmpty) ...[
-        SectionHeader(title: l10n.datesLater),
-        const SizedBox(height: AtchaSpace.sm),
+        ExploreSectionHeader(l10n.datesLater),
         ...plan.later.map(row),
-        const SizedBox(height: AtchaSpace.xl),
       ],
       if (plan.past.isNotEmpty) ...[
-        SectionHeader(title: l10n.datesPastSection),
-        const SizedBox(height: AtchaSpace.sm),
+        ExploreSectionHeader(l10n.datesPastSection),
         for (final d in plan.past)
           DateRow(
             key: ValueKey(d.id),
@@ -228,7 +215,6 @@ class _ImportantDatesScreenState extends ConsumerState<ImportantDatesScreen> {
             past: true,
             onPressed: () => _openEditor(d),
           ),
-        const SizedBox(height: AtchaSpace.xl),
       ],
     ];
   }
@@ -242,18 +228,25 @@ class _DatesSkeleton extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: AtchaSpace.lg),
-        const SkeletonBox(height: 300, radius: AtchaRadius.lgAll),
-        const SizedBox(height: AtchaSpace.x2l),
+        const SizedBox(height: 22),
+        const SkeletonBox(
+          height: 250,
+          radius: BorderRadius.all(Radius.circular(22)),
+        ),
+        const SizedBox(height: 28),
         for (var i = 0; i < 3; i++) ...[
           const Row(
             children: [
-              SkeletonBox(width: 52, height: 60),
-              SizedBox(width: AtchaSpace.lg),
+              SkeletonBox(
+                width: 52,
+                height: 58,
+                radius: BorderRadius.all(Radius.circular(14)),
+              ),
+              SizedBox(width: 14),
               Expanded(child: SkeletonBox(height: 18)),
             ],
           ),
-          const SizedBox(height: AtchaSpace.lg),
+          const SizedBox(height: 18),
         ],
       ],
     ),

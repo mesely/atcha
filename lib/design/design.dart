@@ -4,6 +4,7 @@
 /// components, motion and haptics.
 library;
 
+export 'atolye/atolye.dart';
 export 'components/answers.dart';
 export 'components/atcha_button.dart';
 export 'components/avatars.dart';

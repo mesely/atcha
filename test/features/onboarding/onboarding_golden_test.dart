@@ -3,7 +3,9 @@ library;
 
 import 'dart:convert';
 
+import 'package:atcha/design/tokens.dart' show AtchaThemeVariant;
 import 'package:atcha/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:atcha/features/onboarding/presentation/widgets/date_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -38,7 +40,7 @@ void main() {
     WidgetTester tester, {
     Map<String, Object> prefs = const {},
     AtchaDevice device = AtchaDevice.standard,
-    Brightness brightness = Brightness.light,
+    AtchaThemeVariant variant = AtchaThemeVariant.red,
     double textScale = 1,
   }) async {
     final fakes = FlowFakes(session: FlowSessions.fresh());
@@ -48,7 +50,7 @@ void main() {
       fakes,
       prefs: prefs,
       device: device,
-      brightness: brightness,
+      variant: variant,
       textScale: textScale,
       forGolden: true,
     );
@@ -66,13 +68,13 @@ void main() {
         await expectFlowGolden(tester, 'onboarding_name', device);
       });
     }
-    testWidgets('typed, dark', (tester) async {
-      await pumpOnboarding(tester, brightness: Brightness.dark);
+    testWidgets('typed, sun', (tester) async {
+      await pumpOnboarding(tester, variant: AtchaThemeVariant.yellow);
       await tester.enterText(find.byType(TextField), 'Selman');
       await tester.pump(const Duration(milliseconds: 300));
       await expectFlowGolden(
         tester,
-        'onboarding_name_typed_dark',
+        'onboarding_name_typed_sun',
         AtchaDevice.standard,
       );
     });
@@ -95,11 +97,14 @@ void main() {
         AtchaDevice.standard,
       );
     });
-    for (final brightness in Brightness.values) {
-      testWidgets('date chosen ${brightness.name}', (tester) async {
+    for (final (look, variant) in [
+      ('wine', AtchaThemeVariant.red),
+      ('sun', AtchaThemeVariant.yellow),
+    ]) {
+      testWidgets('date chosen $look', (tester) async {
         await pumpOnboarding(
           tester,
-          brightness: brightness,
+          variant: variant,
           prefs: draft(
             step: 1,
             start: DateTime(2023, 5, 14),
@@ -108,7 +113,7 @@ void main() {
         );
         await expectFlowGolden(
           tester,
-          'onboarding_us_date_${brightness.name}',
+          'onboarding_us_date_$look',
           AtchaDevice.standard,
         );
       });
@@ -126,7 +131,7 @@ void main() {
         tester,
         prefs: draft(step: 1, start: DateTime(2023, 5, 14)),
       );
-      await tester.tap(find.text('Başlangıç tarihi'));
+      await tester.tap(find.byType(StartDateField));
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
       await expectFlowGolden(
@@ -148,15 +153,15 @@ void main() {
         await expectFlowGolden(tester, 'onboarding_connect_invite', device);
       });
     }
-    testWidgets('invite dark', (tester) async {
+    testWidgets('invite sun', (tester) async {
       await pumpOnboarding(
         tester,
-        brightness: Brightness.dark,
+        variant: AtchaThemeVariant.yellow,
         prefs: draft(step: 2),
       );
       await expectFlowGolden(
         tester,
-        'onboarding_connect_invite_dark',
+        'onboarding_connect_invite_sun',
         AtchaDevice.standard,
       );
     });
@@ -180,7 +185,7 @@ void main() {
     });
     testWidgets('enter code, empty', (tester) async {
       await pumpOnboarding(tester, prefs: draft(step: 2));
-      await tester.tap(find.text('Kodu gir'));
+      await tester.tap(find.text('Davet kodum var'));
       await tester.pump(const Duration(seconds: 1));
       await expectFlowGolden(
         tester,
@@ -190,7 +195,7 @@ void main() {
     });
     testWidgets('enter code, typing', (tester) async {
       await pumpOnboarding(tester, prefs: draft(step: 2));
-      await tester.tap(find.text('Kodu gir'));
+      await tester.tap(find.text('Davet kodum var'));
       await tester.pump(const Duration(seconds: 1));
       await tester.enterText(find.byType(TextField), 'h3l-a');
       await tester.pump(const Duration(milliseconds: 300));
@@ -202,7 +207,7 @@ void main() {
     });
     testWidgets('enter code, invalid', (tester) async {
       await pumpOnboarding(tester, prefs: draft(step: 2));
-      await tester.tap(find.text('Kodu gir'));
+      await tester.tap(find.text('Davet kodum var'));
       await tester.pump(const Duration(seconds: 1));
       await tester.enterText(find.byType(TextField), 'ZZZZ9999');
       await tester.pump(const Duration(seconds: 1));
@@ -241,6 +246,39 @@ void main() {
       await expectFlowGolden(
         tester,
         'onboarding_connected',
+        AtchaDevice.standard,
+      );
+    });
+  });
+
+  group('before finishing', () {
+    testWidgets('adult and terms, asked once (sheet)', (tester) async {
+      final fakes = await pumpOnboarding(tester, prefs: draft(step: 2));
+      fakes.legal.accepted = false;
+      await tester.tap(find.text('Önce tek başıma bakayım'));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.tap(find.text('18 yaşındayım veya daha büyüğüm.'));
+      await tester.pump(const Duration(milliseconds: 300));
+      await expectFlowGolden(
+        tester,
+        'onboarding_legal_sheet',
+        AtchaDevice.standard,
+      );
+    });
+    testWidgets('adult and terms, sun', (tester) async {
+      final fakes = await pumpOnboarding(
+        tester,
+        variant: AtchaThemeVariant.yellow,
+        prefs: draft(step: 2),
+      );
+      fakes.legal.accepted = false;
+      await tester.tap(find.text('Önce tek başıma bakayım'));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await expectFlowGolden(
+        tester,
+        'onboarding_legal_sheet_sun',
         AtchaDevice.standard,
       );
     });

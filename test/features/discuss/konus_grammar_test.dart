@@ -1,6 +1,7 @@
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/discuss/domain/discussion.dart';
 import 'package:atcha/features/discuss/presentation/widgets/konus_row.dart';
+import 'package:atcha/l10n/generated/app_localizations.dart';
 import 'package:atcha/features/inbox/presentation/widgets/together_row.dart';
 import 'package:atcha/features/play/domain/together.dart';
 import 'package:atcha/features/question/domain/activity_item.dart';
@@ -67,46 +68,27 @@ void main() {
       await t.pumpAndSettle();
     }
 
-    /// The time sits in the first line of the row, at its right edge,
-    /// level with the row's small label, and is not under anything.
+    /// The time sits at the row's right edge, in its upper half, level with
+    /// (or above) the row's second line and never under anything.
     void expectTopRight(
       WidgetTester t, {
       required Finder time,
       required Finder row,
-      required Finder label,
+      required Finder title,
     }) {
       final rowRect = t.getRect(row);
       final at = t.getRect(time);
-      expect(at.right, greaterThan(rowRect.right - 40), reason: 'right edge');
-      expect(at.top - rowRect.top, lessThan(32), reason: 'first line');
+      expect(at.right, greaterThan(rowRect.right - 8), reason: 'right edge');
+      expect(at.top - rowRect.top, lessThan(26), reason: 'upper part');
       expect(
-        (at.center.dy - t.getRect(label).center.dy).abs(),
-        lessThan(8),
-        reason: 'level with the label, not under it',
+        at.center.dy,
+        lessThan(rowRect.center.dy),
+        reason: 'above the middle of the row',
       );
-      expect(at.left, greaterThan(t.getRect(label).right - 1));
+      expect(at.left, greaterThan(t.getRect(title).right - 1));
     }
 
-    testWidgets('the newest conversation: time right, label left', (t) async {
-      await pump(
-        t,
-        KonusLatest(
-          summary: _row(
-            partnerActed: const Duration(minutes: 25),
-            messageAgo: const Duration(minutes: 5),
-          ),
-          onOpen: () {},
-        ),
-      );
-      expectTopRight(
-        t,
-        time: find.byKey(const ValueKey('konus-latest-time')),
-        row: find.byKey(const ValueKey('konus-latest')),
-        label: find.text('Günün sorusu'),
-      );
-    });
-
-    testWidgets('a conversation row: the same', (t) async {
+    testWidgets('a conversation row: time right, title left', (t) async {
       await pump(
         t,
         KonusRow(
@@ -119,9 +101,9 @@ void main() {
       );
       expectTopRight(
         t,
-        time: find.textContaining('dk önce'),
-        row: find.byType(InboxRow),
-        label: find.text('Günün sorusu'),
+        time: find.byKey(const ValueKey('konus-time')),
+        row: find.byType(KonusRow),
+        title: find.text('Birlikte en çok güldüğümüz an?'),
       );
     });
 
@@ -144,15 +126,41 @@ void main() {
       expectTopRight(
         t,
         time: find.byKey(const ValueKey('together-time')),
-        row: find.byType(InboxRow),
-        label: find.text('Oyun'),
+        row: find.byType(AtRow),
+        title: find.text('Kim daha çok?'),
       );
-      expect(find.text('4 dk önce'), findsOneWidget);
-      // What it says about whose move it is sits below, not beside the time.
+      // What it says about whose move it is sits under the title, not beside
+      // the time.
       expect(
         t.getRect(find.textContaining('Hilal')).top,
-        greaterThan(t.getRect(find.text('4 dk önce')).bottom),
+        greaterThan(t.getRect(find.text('Kim daha çok?')).bottom - 1),
       );
+    });
+  });
+
+  group('the time is written as a chat list writes it', () {
+    testWidgets('the clock today, "Dün", the weekday, then the date', (
+      t,
+    ) async {
+      final env = RitualEnv();
+      await env.init();
+      late AppLocalizations l10n;
+      await pumpScreen(
+        t,
+        env.scope(
+          Builder(
+            builder: (context) {
+              l10n = context.l10n;
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+      final now = DateTime(2026, 10, 24, 21, 30);
+      expect(konusTime(DateTime(2026, 10, 24, 21, 8), now, l10n), '21:08');
+      expect(konusTime(DateTime(2026, 10, 23, 19, 30), now, l10n), 'Dün');
+      expect(konusTime(DateTime(2026, 10, 18, 12), now, l10n), 'Paz');
+      expect(konusTime(DateTime(2026, 10, 2, 12), now, l10n), '2 Eki');
     });
   });
 
@@ -195,13 +203,16 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
-      expect(find.text('5 dk önce'), findsOneWidget);
-      expect(find.text('25 dk önce'), findsNothing);
+      // 09:25 (the message) and not 09:05 (your partner's action).
+      expect(find.text('09:25'), findsOneWidget);
+      expect(find.text('09:05'), findsNothing);
     });
   });
 
   group('unread to read', () {
-    testWidgets('the dot shrinks away and gives its room back', (t) async {
+    testWidgets('the dot shrinks away and the two of you take its place', (
+      t,
+    ) async {
       final env = RitualEnv();
       await env.init();
       final unread = ValueNotifier<bool>(true);
@@ -227,16 +238,26 @@ void main() {
       );
       await t.pumpAndSettle();
       final dot = find.byKey(const ValueKey('konus-unread-dot'));
-      expect(t.getSize(dot).width, greaterThan(8));
+      expect(dot, findsOneWidget);
+      expect(t.getSize(dot).width, 9);
+      expect(find.byKey(const ValueKey('konus-pair')), findsNothing);
       // Read: the very same row, nothing new.
       unread.value = false;
       await t.pump();
       await t.pump(const Duration(milliseconds: 60));
-      final mid = t.getSize(dot).width;
-      expect(mid, lessThan(16), reason: 'shrinking');
-      expect(mid, greaterThan(0), reason: 'not gone at once');
+      final scale = t
+          .widget<ScaleTransition>(
+            find
+                .ancestor(of: dot, matching: find.byType(ScaleTransition))
+                .first,
+          )
+          .scale
+          .value;
+      expect(scale, lessThan(1), reason: 'shrinking');
+      expect(scale, greaterThan(0), reason: 'not gone at once');
       await t.pumpAndSettle();
-      expect(t.getSize(dot).width, 0, reason: 'its room is given back');
+      expect(dot, findsNothing, reason: 'gone');
+      expect(find.byKey(const ValueKey('konus-pair')), findsOneWidget);
     });
   });
 }

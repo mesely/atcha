@@ -24,9 +24,10 @@ void main() {
         'urgency', (tester) async {
       await pumpEntry(tester, repo: FakeMonthlyReviewRepository());
       expect(
-        find.text('Ekim’e birlikte dönüp bakmak ister misiniz?'),
+        find.text('Ekim nasıl geçti?', findRichText: true),
         findsOneWidget,
       );
+      expect(find.text('Yaklaşık 6 dakika'), findsOneWidget);
       expect(find.text('Başlayalım'), findsOneWidget);
       for (final shout in ['SON', 'KAÇIRMA', 'gün kaldı', 'Son ', '!']) {
         expect(find.textContaining(shout), findsNothing, reason: shout);
@@ -44,7 +45,7 @@ void main() {
       expect(find.text('review 2026-10'), findsOneWidget);
     });
 
-    testWidgets('"Bu ay olmasın" hides it for the month and tells no one', (
+    testWidgets('"Bu ay değil" hides it for the month and tells no one', (
       tester,
     ) async {
       final repo = FakeMonthlyReviewRepository();
@@ -53,8 +54,11 @@ void main() {
       await settle(tester);
       expect(key('monthly-entry'), findsNothing);
       expect(key('monthly-today-line'), findsNothing);
-      // Only a local note; the server heard nothing new.
-      expect(repo.calls.where((c) => c != 'state'), isEmpty);
+      // Only a local note; the server heard nothing new (reads only).
+      expect(
+        repo.calls.where((c) => c != 'state' && c != 'cards'),
+        isEmpty,
+      );
     });
 
     testWidgets('a hidden month stays hidden after a restart', (tester) async {
@@ -73,7 +77,7 @@ void main() {
         ..meStarted = true;
       await pumpEntry(tester, repo: begun);
       expect(
-        find.text('Kaldığınız yerden devam edebilirsiniz'),
+        find.text('Kaldığınız yerden devam edebilirsiniz', findRichText: true),
         findsOneWidget,
       );
 
@@ -83,7 +87,10 @@ void main() {
         ..meSubmitted = true;
       await pumpEntry(tester, repo: waiting);
       expect(key('monthly-entry-waiting'), findsOneWidget);
-      expect(find.text('Cevaplarınız kapalı zarfta'), findsOneWidget);
+      expect(
+        find.text('Cevaplarınız kapalı zarfta', findRichText: true),
+        findsOneWidget,
+      );
       // Nothing is asked of you while you wait: not on Today either.
       expect(key('monthly-today-line'), findsNothing);
 
@@ -94,7 +101,7 @@ void main() {
         ..partnerSubmitted = true
         ..revealed = true;
       await pumpEntry(tester, repo: opened);
-      expect(find.text('Cevaplar açıldı'), findsOneWidget);
+      expect(find.text('Cevaplar açıldı', findRichText: true), findsOneWidget);
       expect(key('monthly-today-line'), findsOneWidget);
 
       final talk = FakeMonthlyReviewRepository()
@@ -105,7 +112,10 @@ void main() {
         ..revealed = true
         ..topic = 'none';
       await pumpEntry(tester, repo: talk);
-      expect(find.text('Birlikte konuşmak ister misiniz?'), findsOneWidget);
+      expect(
+        find.text('Birlikte konuşmak ister misiniz?', findRichText: true),
+        findsOneWidget,
+      );
     });
 
     testWidgets('a month that is finished for you is not promoted again', (

@@ -101,7 +101,8 @@ void main() {
     await pumpScreen(tester, env.scope(const TodayScreen()));
     await tester.pump(const Duration(seconds: 1));
     expect(find.byKey(const ValueKey('today-focus-game')), findsOne);
-    expect(find.text('Hilal cevapladı, sıra sende'), findsOneWidget);
+    // The card says where you are, after the topic.
+    expect(find.text('Romantik · Hilal cevapladı, sıra sende'), findsOneWidget);
     expect(find.byKey(const ValueKey('today-row-question')), findsOne);
   });
 

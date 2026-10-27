@@ -1,20 +1,87 @@
-import 'dart:ui' as ui;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/realtime/couple_pulse.dart';
 import '../../../../core/supabase/supabase_providers.dart';
-import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
-import '../../../play/presentation/hub/play_visuals.dart';
+import '../../../play/presentation/hub/atolye_looks.dart';
+import '../../../play/presentation/hub/hub_sections.dart';
 import '../../../play/presentation/play_format.dart';
+import '../../../premium/presentation/widgets/atcha_plus_pill.dart';
 import '../../../session/presentation/session_controller.dart';
 import '../../domain/date_idea.dart';
 import 'date_ideas_controller.dart';
 
-/// The bookmark on an idea: a glass disc whose glyph fills and pops when
-/// the idea is kept. 48 dp target.
+/// The short line under an idea: how long it takes (or where, when the
+/// catalogue does not say how long), what it costs and, on the big cards,
+/// where. "45 dk · Ücretsiz".
+String ideaMetaLine(BuildContext context, DateIdea idea, {bool place = false}) {
+  final l10n = context.l10n;
+  final when = ideaWhen(context, idea);
+  final where = ideaPlace(idea);
+  final whereText = where == null ? null : ideaTagLabel(l10n, where);
+  return [
+    if (when.isNotEmpty) when,
+    ideaBudgetLabel(l10n, idea),
+    if (place && whereText != null && whereText != when) whereText,
+  ].join(' · ');
+}
+
+const _plateShadow = [
+  BoxShadow(color: Color(0x4714020A), offset: Offset(0, 2)),
+  BoxShadow(
+    color: Color(0x990A0005),
+    offset: Offset(0, 12),
+    blurRadius: 16,
+    spreadRadius: -10,
+  ),
+];
+
+/// The plate of a date idea (the board's `kesfet-dates` plate): a big
+/// paper-cut object on a tint of its hue. [children] are laid on it
+/// (positioned: the save button).
+class IdeaPlate extends StatelessWidget {
+  const IdeaPlate({
+    super.key,
+    required this.idea,
+    this.height = 130,
+    this.objectSize = 84,
+    this.radius = 22,
+    this.children = const [],
+  });
+
+  final DateIdea idea;
+  final double height;
+  final double objectSize;
+  final double radius;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final (object, hue) = ideaLook(idea.id, idea.art);
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Container(
+          height: height,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: context.at.hue(hue).paper,
+            borderRadius: BorderRadius.circular(radius),
+            boxShadow: _plateShadow,
+          ),
+          child: ExcludeSemantics(
+            child: AtObject(object, hue, size: objectSize),
+          ),
+        ),
+        ...children,
+      ],
+    );
+  }
+}
+
+/// The bookmark on an idea's plate: a disc that fills with ink when the idea
+/// is kept. 48 pt to touch, 34 to see.
 class IdeaSaveButton extends StatelessWidget {
   const IdeaSaveButton({
     super.key,
@@ -30,7 +97,7 @@ class IdeaSaveButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
+    final at = context.at;
     return AtchaPressable(
       onPressed: onPressed,
       semanticLabel: saved
@@ -38,20 +105,21 @@ class IdeaSaveButton extends StatelessWidget {
           : l10n.ideasSaveSemantics(title),
       toggled: saved,
       excludeChildSemantics: true,
-      borderRadius: AtchaRadius.pillAll,
+      borderRadius: BorderRadius.circular(24),
       haptic: AtchaHaptic.selection,
       builder: (context, state) => SizedBox.square(
-        dimension: AtchaSpace.minTarget,
+        dimension: 48,
         child: Center(
           child: AnimatedContainer(
             duration: context.motion.fast,
-            width: 36,
-            height: 36,
+            width: 34,
+            height: 34,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: saved ? colors.selectedFill : colors.photoScrim(0.55),
+              color: saved ? at.ink : at.paper.withValues(alpha: .78),
               border: Border.all(
-                color: saved ? colors.selectedFill : colors.glassBorder,
+                color: saved ? at.ink : at.ink.withValues(alpha: .24),
+                width: 1.2,
               ),
             ),
             child: AnimatedSwitcher(
@@ -65,11 +133,13 @@ class IdeaSaveButton extends StatelessWidget {
                 ),
                 child: child,
               ),
-              child: Icon(
-                saved ? AtchaIcons.saved : AtchaIcons.save,
+              child: Center(
                 key: ValueKey(saved),
-                size: 18,
-                color: saved ? colors.onSelected : colors.onPhoto,
+                child: AtIcon(
+                  AtIcons.bookmark,
+                  size: 18,
+                  color: saved ? const Color(0xFFFFEFE4) : at.ink,
+                ),
               ),
             ),
           ),
@@ -79,8 +149,8 @@ class IdeaSaveButton extends StatelessWidget {
   }
 }
 
-/// An idea as an image-led tile: its object on a tinted panel, the title
-/// and compact metadata underneath, the bookmark on the panel.
+/// An idea as a plate: its object on a tint of its hue, the title in the
+/// serif and one quiet line underneath; the bookmark sits on the plate.
 class IdeaTile extends StatelessWidget {
   const IdeaTile({
     super.key,
@@ -88,7 +158,7 @@ class IdeaTile extends StatelessWidget {
     required this.saved,
     required this.onToggle,
     required this.onOpen,
-    this.panelHeight = 148,
+    this.panelHeight = 130,
   });
 
   final DateIdea idea;
@@ -99,58 +169,60 @@ class IdeaTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final type = context.type;
-    final colors = context.colors;
+    final at = context.at;
     final title = localized(context, idea.title);
-    final meta = ideaMeta(l10n, idea, place: false);
-    return Stack(
-      children: [
-        AtchaPressable(
-          onPressed: onOpen,
-          semanticLabel: [title, for (final m in meta) m.$2].join(', '),
-          excludeChildSemantics: true,
-          borderRadius: AtchaRadius.lgAll,
-          pressScale: context.motion.pressScaleSubtle,
-          builder: (context, state) => Column(
+    final meta = ideaMetaLine(context, idea);
+    return AtchaPressable(
+      onPressed: onOpen,
+      semanticLabel: [title, meta].join(', '),
+      excludeChildSemantics: true,
+      borderRadius: BorderRadius.circular(22),
+      pressScale: context.motion.pressScaleSubtle,
+      builder: (context, state) => Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              SizedBox(
-                height: panelHeight,
-                child: ClipRRect(
-                  borderRadius: AtchaRadius.lgAll,
-                  child: DateIdeaArt(idea, maxHeight: panelHeight),
+              IdeaPlate(idea: idea, height: panelHeight),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(2, 10, 2, 0),
+                child: Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AtType.lead.copyWith(
+                    fontSize: 18,
+                    height: 22 / 18,
+                    color: at.ivory,
+                  ),
+                  textScaler: AtchaType.displayScaler(context),
                 ),
               ),
-              const SizedBox(height: AtchaSpace.sm + 2),
-              Text(
-                title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: type.headline.copyWith(color: colors.textPrimary),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(2, 3, 2, 0),
+                child: Text(meta, style: AtType.cap.copyWith(color: at.ivory3)),
               ),
-              const SizedBox(height: AtchaSpace.xxs),
-              MetaRow(items: meta),
             ],
           ),
-        ),
-        Positioned(
-          top: AtchaSpace.xxs,
-          right: AtchaSpace.xxs,
-          child: IdeaSaveButton(
-            saved: saved,
-            title: title,
-            onPressed: onToggle,
+          // The save button is its own target on top of the plate.
+          Positioned(
+            top: 0,
+            right: 0,
+            child: IdeaSaveButton(
+              saved: saved,
+              title: title,
+              onPressed: onToggle,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
 
-/// The featured idea as one glass card: eyebrow and title beside the art,
-/// then the idea and its meta, all on the card's own inset.
+/// The featured idea: its plate across the page, then the idea in words.
 class IdeaFeatureCard extends StatelessWidget {
   const IdeaFeatureCard({
     super.key,
@@ -168,81 +240,72 @@ class IdeaFeatureCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final type = context.type;
-    final colors = context.colors;
+    final at = context.at;
     final title = localized(context, idea.title);
-    final world = panelWorld(context, idea.art ?? idea.id);
-    return Stack(
-      children: [
-        AtchaPressable(
-          onPressed: onOpen,
-          semanticLabel: '${l10n.ideasFeaturedEyebrow}. $title',
-          excludeChildSemantics: true,
-          borderRadius: AtchaRadius.xlAll,
-          pressScale: context.motion.pressScaleSubtle,
-          builder: (context, state) => GlassSurface(
-            borderRadius: AtchaRadius.xlAll,
-            padding: const EdgeInsets.all(AtchaSpace.lg),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
+    final (_, hue) = ideaLook(idea.id, idea.art);
+    return AtchaPressable(
+      onPressed: onOpen,
+      semanticLabel: '${l10n.ideasFeaturedEyebrow}. $title',
+      excludeChildSemantics: true,
+      borderRadius: BorderRadius.circular(22),
+      pressScale: context.motion.pressScaleSubtle,
+      builder: (context, state) => Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              IdeaPlate(idea: idea, height: 176, objectSize: 116),
+              const SizedBox(height: 16),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Eyebrow(l10n.ideasFeaturedEyebrow, color: world.ink),
-                          const SizedBox(height: AtchaSpace.sm),
-                          Text(
-                            title,
-                            style: type.title2.copyWith(
-                              color: colors.textPrimary,
-                            ),
-                            textScaler: AtchaType.displayScaler(context),
-                          ),
-                        ],
-                      ),
+                    AtEyebrow(
+                      l10n.ideasFeaturedEyebrow,
+                      color: at.hue(hue).deep,
                     ),
-                    const SizedBox(width: AtchaSpace.md),
-                    ClipRRect(
-                      borderRadius: AtchaRadius.lgAll,
-                      child: DateIdeaArt(idea, width: 112, maxHeight: 96),
+                    const SizedBox(height: 6),
+                    Text(
+                      title,
+                      style: AtType.h3.copyWith(color: at.ivory),
+                      textScaler: AtchaType.displayScaler(context),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      localized(context, idea.body),
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: AtType.small.copyWith(color: at.ivory2),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      ideaMetaLine(context, idea, place: true),
+                      style: AtType.cap.copyWith(color: at.ivory3),
                     ),
                   ],
                 ),
-                const SizedBox(height: AtchaSpace.md),
-                Text(
-                  localized(context, idea.body),
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: type.callout.copyWith(color: colors.textSecondary),
-                ),
-                const SizedBox(height: AtchaSpace.md),
-                MetaRow(
-                  items: ideaMeta(l10n, idea),
-                  color: colors.textSecondary,
-                ),
-              ],
+              ),
+            ],
+          ),
+          Positioned(
+            top: 2,
+            right: 2,
+            child: IdeaSaveButton(
+              saved: saved,
+              title: title,
+              onPressed: onToggle,
             ),
           ),
-        ),
-        Positioned(
-          top: AtchaSpace.xs,
-          right: AtchaSpace.xs,
-          child: IdeaSaveButton(
-            saved: saved,
-            title: title,
-            onPressed: onToggle,
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
 
-/// Premium ideas a free couple can't read: shown as one quiet champagne
-/// invitation, never as a wall of locked cards.
+/// Premium ideas a free couple can't read: one quiet paper invitation, never
+/// a wall of locked cards.
 class LockedIdeasCard extends StatelessWidget {
   const LockedIdeasCard({
     super.key,
@@ -256,67 +319,58 @@ class LockedIdeasCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final type = context.type;
-    final colors = context.colors;
+    final at = context.at;
     final title = l10n.ideasLockedTitle(count);
     return AtchaPressable(
       onPressed: onPressed,
       semanticLabel: title,
       excludeChildSemantics: true,
-      borderRadius: AtchaRadius.lgAll,
+      borderRadius: BorderRadius.circular(22),
       pressScale: context.motion.pressScaleSubtle,
-      builder: (context, state) => AnimatedContainer(
-        duration: context.motion.fast,
-        padding: const EdgeInsets.fromLTRB(
-          AtchaSpace.md,
-          AtchaSpace.md,
-          AtchaSpace.lg,
-          AtchaSpace.md,
-        ),
-        decoration: BoxDecoration(
-          borderRadius: AtchaRadius.lgAll,
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              colors.champagne.withValues(
-                alpha: state.highlighted ? 0.2 : 0.13,
-              ),
-              colors.surfacePrimary.withValues(alpha: 0.6),
-            ],
+      builder: (context, state) => AtPaper(
+        color: state.pressed ? at.paper2 : null,
+        padding: const EdgeInsets.fromLTRB(22, 20, 18, 20),
+        tapes: const [
+          AtTapeSpec(
+            AtHue.saffron,
+            right: 28,
+            top: -9,
+            tilt: 3,
+            width: 60,
+            height: 20,
           ),
-          border: Border.all(color: colors.champagne.withValues(alpha: 0.3)),
-        ),
+        ],
         child: Row(
           children: [
-            ObjectGlyph(
-              AtchaObject.forArtKey('gift'),
-              size: 48,
-              color: colors.champagne,
+            const ExcludeSemantics(
+              child: AtObject('key', AtHue.saffron, size: 52),
             ),
-            const SizedBox(width: AtchaSpace.md),
+            const SizedBox(width: 16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  const AtchaPlusPill(onPaper: true, dense: true),
+                  const SizedBox(height: 6),
                   Text(
                     title,
-                    style: type.headline.copyWith(color: colors.textPrimary),
+                    style: AtType.lead.copyWith(
+                      fontSize: 19,
+                      height: 24 / 19,
+                      color: at.ink,
+                    ),
+                    textScaler: AtchaType.displayScaler(context),
                   ),
-                  const SizedBox(height: AtchaSpace.xxs),
+                  const SizedBox(height: 4),
                   Text(
                     l10n.ideasLockedBody,
-                    style: type.footnote.copyWith(color: colors.textSecondary),
+                    style: AtType.small.copyWith(color: at.ink2),
                   ),
                 ],
               ),
             ),
-            const SizedBox(width: AtchaSpace.sm),
-            Icon(
-              AtchaIcons.sparkleFill,
-              size: AtchaIcons.scaled(context, 18),
-              color: colors.champagne,
-            ),
+            const SizedBox(width: 6),
+            AtIcon(AtIcons.chevR, size: 20, color: at.ink3),
           ],
         ),
       ),
@@ -324,8 +378,9 @@ class LockedIdeasCard extends StatelessWidget {
   }
 }
 
-/// Premium ideas a free couple can't open yet: their covers, blurred, with
-/// the title readable, so it is clear what Atcha+ adds. Never the body.
+/// Premium ideas a free couple can't open yet: their plates with the key
+/// mark and the title readable, so it is clear what Atcha+ adds. Never the
+/// body.
 final lockedIdeasProvider = FutureProvider<List<DateIdea>>((ref) async {
   ref.watch(sessionProvider.select((s) => s.value?.couple?.id));
   ref.watch(pulseProvider(PulseTopic.access));
@@ -344,79 +399,40 @@ final lockedIdeasProvider = FutureProvider<List<DateIdea>>((ref) async {
 }, retry: (_, _) => null);
 
 class LockedIdeasShelf extends ConsumerWidget {
-  const LockedIdeasShelf({super.key, required this.onPressed});
+  const LockedIdeasShelf({super.key, required this.onPressed, this.side = 24});
 
   final VoidCallback onPressed;
+
+  /// The page's gutter: the first plate starts on it, the last runs off.
+  final double side;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ideas = ref.watch(lockedIdeasProvider).value ?? const [];
     if (ideas.isEmpty) return const SizedBox.shrink();
-    final colors = context.colors;
-    final type = context.type;
-    return SizedBox(
-      height: 150 + 40 * textGrowth(context),
-      child: ListView.separated(
+    return Padding(
+      padding: const EdgeInsets.only(top: 18),
+      child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.only(top: AtchaSpace.md),
-        itemCount: ideas.length,
-        separatorBuilder: (_, _) => const SizedBox(width: AtchaSpace.md),
-        itemBuilder: (context, i) {
-          final idea = ideas[i];
-          final title = localized(context, idea.title);
-          return AtchaPressable(
-            key: ValueKey('locked-idea-${idea.id}'),
-            semanticLabel: '$title · ${context.l10n.playLockedPremium}',
-            excludeChildSemantics: true,
-            borderRadius: AtchaRadius.lgAll,
-            onPressed: onPressed,
-            builder: (context, state) => SizedBox(
-              width: 132,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ClipRRect(
-                    borderRadius: AtchaRadius.lgAll,
-                    child: Stack(
-                      children: [
-                        ImageFiltered(
-                          imageFilter: ui.ImageFilter.blur(
-                            sigmaX: 5,
-                            sigmaY: 5,
-                          ),
-                          child: DateIdeaArt(idea, width: 132, maxHeight: 92),
-                        ),
-                        Positioned.fill(
-                          child: ColoredBox(
-                            color: colors.backgroundPrimary.withValues(
-                              alpha: 0.18,
-                            ),
-                          ),
-                        ),
-                        Positioned(
-                          top: AtchaSpace.xs,
-                          right: AtchaSpace.xs,
-                          child: Icon(
-                            AtchaIcons.lockFill,
-                            size: 16,
-                            color: colors.champagne,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: AtchaSpace.xs),
-                  Text(
-                    title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: type.footnote.copyWith(color: colors.textSecondary),
-                  ),
-                ],
+        clipBehavior: Clip.none,
+        padding: EdgeInsets.symmetric(horizontal: side),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final (i, idea) in ideas.indexed) ...[
+              if (i > 0) const SizedBox(width: 12),
+              SizedBox(
+                width: 170,
+                child: IdeaTeaserCard(
+                  key: ValueKey('locked-idea-${idea.id}'),
+                  idea: idea,
+                  locked: true,
+                  onPressed: onPressed,
+                ),
               ),
-            ),
-          );
-        },
+            ],
+          ],
+        ),
       ),
     );
   }

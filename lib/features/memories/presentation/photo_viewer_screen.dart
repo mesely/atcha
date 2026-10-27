@@ -15,6 +15,10 @@ import 'widgets/memory_cover.dart';
 /// them, pinch or double-tap to zoom. A counter and the memory's title sit
 /// in glass; tapping the photo hides and shows them. Photos load through
 /// short-lived signed URLs, like everywhere else.
+/// The viewer is a dark room for the photo in every look: the wine tokens,
+/// whatever look the rest of the app wears.
+final ThemeData _darkRoom = buildAtchaTheme();
+
 class PhotoViewerScreen extends ConsumerStatefulWidget {
   const PhotoViewerScreen({
     super.key,
@@ -119,27 +123,30 @@ class _PhotoViewerScreenState extends ConsumerState<PhotoViewerScreen> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       // The viewer is a dark room for the photo in every theme.
-      child: PhotoScope(
-        child: Scaffold(
-          backgroundColor: colors.photoScrim(1),
-          body: memory == null
-              ? Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    body,
-                    const Positioned(
-                      left: 0,
-                      top: 0,
-                      child: SafeArea(
-                        child: Padding(
-                          padding: EdgeInsets.all(AtchaSpace.md),
-                          child: AtchaBackButton(close: true),
+      child: Theme(
+        data: _darkRoom,
+        child: PhotoScope(
+          child: Scaffold(
+            backgroundColor: colors.photoScrim(1),
+            body: memory == null
+                ? Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      body,
+                      const Positioned(
+                        left: 0,
+                        top: 0,
+                        child: SafeArea(
+                          child: Padding(
+                            padding: EdgeInsets.all(24),
+                            child: _CloseButton(),
+                          ),
                         ),
                       ),
-                    ),
-                  ],
-                )
-              : body,
+                    ],
+                  )
+                : body,
+          ),
         ),
       ),
     );
@@ -217,7 +224,6 @@ class _Chrome extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final type = context.type;
     final l10n = context.l10n;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final meta = [
@@ -254,7 +260,7 @@ class _Chrome extends StatelessWidget {
                     ),
                     child: Row(
                       children: [
-                        const AtchaBackButton(close: true),
+                        const _CloseButton(),
                         const Spacer(),
                         if (total > 1)
                           Semantics(
@@ -264,18 +270,23 @@ class _Chrome extends StatelessWidget {
                               total,
                             ),
                             excludeSemantics: true,
-                            child: GlassSurface(
-                              floating: true,
-                              borderRadius: AtchaRadius.pillAll,
+                            child: Container(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: AtchaSpace.md,
-                                vertical: AtchaSpace.xs + 2,
+                                horizontal: 14,
+                                vertical: 7,
+                              ),
+                              decoration: BoxDecoration(
+                                color: const Color(0x38FFEFE4),
+                                borderRadius: BorderRadius.circular(999),
                               ),
                               child: Text(
                                 l10n.memoryViewerCounter(index + 1, total),
-                                style: type
-                                    .tabular(type.buttonSmall)
-                                    .copyWith(color: colors.onPhoto),
+                                style: AtType.cap.copyWith(
+                                  color: const Color(0xFFFFEFE4),
+                                  fontFeatures: const [
+                                    FontFeature.tabularFigures(),
+                                  ],
+                                ),
                               ),
                             ),
                           ),
@@ -316,13 +327,15 @@ class _Chrome extends StatelessWidget {
                           memory.title,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: type.headline.copyWith(color: colors.onPhoto),
+                          style: AtType.lead.copyWith(
+                            color: const Color(0xFFFFEFE4),
+                          ),
                         ),
                         const SizedBox(height: AtchaSpace.xs),
                         Text(
                           meta,
-                          style: type.caption.copyWith(
-                            color: colors.onPhoto.withValues(alpha: 0.85),
+                          style: AtType.small.copyWith(
+                            color: const Color(0xD9FFEFE4),
                           ),
                         ),
                         if (total > 1) ...[
@@ -351,7 +364,6 @@ class _Dots extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
     return ExcludeSemantics(
       child: Row(
         children: [
@@ -364,8 +376,8 @@ class _Dots extends StatelessWidget {
               height: 6,
               decoration: BoxDecoration(
                 color: i == index
-                    ? colors.onPhoto
-                    : colors.onPhoto.withValues(alpha: 0.28),
+                    ? const Color(0xFFFFEFE4)
+                    : const Color(0x47FFEFE4),
                 borderRadius: AtchaRadius.pillAll,
               ),
             ),
@@ -374,4 +386,16 @@ class _Dots extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The viewer's way out: the board's round close button.
+class _CloseButton extends StatelessWidget {
+  const _CloseButton();
+
+  @override
+  Widget build(BuildContext context) => AtIconButton(
+    AtIcons.close,
+    semanticLabel: context.l10n.commonClose,
+    onPressed: () => Navigator.of(context).maybePop(),
+  );
 }

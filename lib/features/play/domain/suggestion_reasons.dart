@@ -29,6 +29,9 @@ enum SuggestionSignal {
 
   /// The suggestion moves through the day, and can be asked again.
   variety,
+
+  /// The round fits the time the couple said they have.
+  fitsTime,
 }
 
 /// One line of the explanation.
@@ -39,6 +42,7 @@ class SuggestionReason {
     this.topic,
     this.stage,
     this.remaining = 0,
+    this.minutes = 0,
   });
 
   final SuggestionSignal signal;
@@ -52,6 +56,9 @@ class SuggestionReason {
 
   /// Questions to the next stage ([SuggestionSignal.nearNext]).
   final int remaining;
+
+  /// How long the round takes ([SuggestionSignal.fitsTime]).
+  final int minutes;
 }
 
 /// How close to the next stage counts as "close": the same six questions
@@ -78,6 +85,11 @@ List<SuggestionReason> explainSuggestion(BondSuggestion s, {ThemePack? after}) {
       )
     else
       SuggestionReason(SuggestionSignal.started, stage: bond.stage),
-    const SuggestionReason(SuggestionSignal.variety),
+    // A chosen time is the stronger thing to say; without one, that the
+    // suggestion moves through the day.
+    if (s.fitsTime)
+      SuggestionReason(SuggestionSignal.fitsTime, minutes: s.minutes)
+    else
+      const SuggestionReason(SuggestionSignal.variety),
   ];
 }

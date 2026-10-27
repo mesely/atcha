@@ -40,14 +40,15 @@ void main() {
     tester,
   ) async {
     final (fakes, _) = await open(tester);
-    expect(find.text('K7QM 2XAB'), findsOneWidget);
-    expect(find.text('8 Ekim tarihine kadar geçerli'), findsOneWidget);
+    expect(find.text('atcha.app/i/K7QM2XAB'), findsOneWidget);
+    expect(find.text('Son gün: 8 Ekim'), findsOneWidget);
     expect(
-      find.text('Davetin hazır. Partnerin katıldığında burada göreceksin.'),
+      find.text('Bağlantıyı paylaşın; eşiniz katılınca burada göreceksiniz.'),
       findsOneWidget,
     );
+    expect(find.text('Eşinizi davet edin', findRichText: true), findsOneWidget);
     expect(fakes.couple.created, 0);
-    expect(find.bySemanticsLabel('Davet kodu K 7 Q M 2 X A B'), findsOneWidget);
+    expect(find.bySemanticsLabel('Bağlantıyı kopyala'), findsOneWidget);
   });
 
   testWidgets('share sends the link and the code, warmly', (tester) async {
@@ -69,22 +70,22 @@ void main() {
 
   testWidgets('copy confirms in place, then resets', (tester) async {
     final (fakes, _) = await open(tester);
-    await tester.tap(find.text('Kodu kopyala'));
+    await tester.tap(find.text('atcha.app/i/K7QM2XAB'));
     await tester.pump();
-    expect(fakes.sharer.copied, ['K7QM2XAB']);
+    expect(fakes.sharer.copied, ['https://atcha.app/i/K7QM2XAB']);
     expect(find.text('Kopyalandı'), findsOneWidget);
     await tester.pump(const Duration(seconds: 3));
-    expect(find.text('Kodu kopyala'), findsOneWidget);
+    expect(find.text('atcha.app/i/K7QM2XAB'), findsOneWidget);
   });
 
   testWidgets('a new code replaces the old one, and says so', (tester) async {
     final (fakes, _) = await open(tester);
     fakes.couple.codes[0] = 'R4TW9HNC';
-    await tapRow(tester, 'Yeni kod oluştur');
+    await tapRow(tester, 'Yeni bağlantı oluştur');
     expect(fakes.couple.created, 1);
-    expect(find.text('R4TW 9HNC'), findsOneWidget);
+    expect(find.text('atcha.app/i/R4TW9HNC'), findsOneWidget);
     expect(
-      find.text('Yeni kodun hazır. Öncekiyle artık katılınamaz.'),
+      find.text('Yeni bağlantınız hazır. Öncekiyle artık katılınamaz.'),
       findsOneWidget,
     );
   });
@@ -96,14 +97,14 @@ void main() {
     await tester.tap(find.text('Kalsın'));
     await settle(tester);
     expect(fakes.couple.cancelled, 0);
-    expect(find.text('K7QM 2XAB'), findsOneWidget);
+    expect(find.text('atcha.app/i/K7QM2XAB'), findsOneWidget);
 
     await tapRow(tester, 'Daveti iptal et');
     await tester.tap(find.text('Daveti iptal et').last);
     await settle(tester);
     expect(fakes.couple.cancelled, 1);
     expect(find.text('Davet iptal edildi.'), findsOneWidget);
-    await tester.tap(find.text('Davet kodu oluştur'));
+    await tester.tap(find.text('Davet bağlantısı oluştur'));
     await settle(tester);
     expect(fakes.couple.created, 1);
   });
@@ -121,7 +122,7 @@ void main() {
     await tester.pump(const Duration(seconds: 15));
     await settle(tester);
     expect(router.state.uri.path, Routes.connected);
-    expect(find.text('Bağlandınız.'), findsOneWidget);
+    expect(find.text('Bağlandınız.', findRichText: true), findsOneWidget);
     expect(find.text('1.237 gündür birliktesiniz.'), findsOneWidget);
     expect(
       fakes.analytics.names.where((e) => e == AnalyticsEvent.partnerConnected),
@@ -132,7 +133,7 @@ void main() {
     await tester.tap(find.text('Devam et'));
     await settle(tester);
     expect(router.state.uri.path, Routes.today);
-    expect(find.text('Bağlandınız.'), findsNothing);
+    expect(find.text('Bağlandınız.', findRichText: true), findsNothing);
   });
 
   testWidgets('coming back to the app refreshes right away', (tester) async {
@@ -151,11 +152,11 @@ void main() {
   // Found by the real-backend E2E run (test_e2e/invite_edges_test.dart):
   // on the "Kodu gir" half nothing refreshed the session, so a partner who
   // joined with this user's code went unnoticed after a resume.
-  testWidgets('on "Kodu gir", a resume still notices the partner joined', (
+  testWidgets('on the code half, a resume still notices the partner joined', (
     tester,
   ) async {
     final (fakes, router) = await open(tester);
-    await tester.tap(find.text('Kodu gir'));
+    await tester.tap(find.text('Davet kodum var'));
     await settle(tester);
     fakes.sessions.snapshot = FlowSessions.justConnected();
     final before = fakes.sessions.fetchCount;
@@ -172,7 +173,7 @@ void main() {
     await settle(tester);
     await settle(tester);
     expect(fakes.sessions.fetchCount, greaterThan(before));
-    expect(find.text('Bağlandınız.'), findsOneWidget);
+    expect(find.text('Bağlandınız.', findRichText: true), findsOneWidget);
     expect(router.state.uri.path, Routes.connected);
   });
 
@@ -180,7 +181,7 @@ void main() {
     tester,
   ) async {
     final (fakes, _) = await open(tester);
-    await tester.tap(find.text('Kodu gir'));
+    await tester.tap(find.text('Davet kodum var'));
     await settle(tester);
     await tester.enterText(find.byType(TextField), 'h3l0');
     await settle(tester);
@@ -188,8 +189,8 @@ void main() {
     await tester.enterText(find.byType(TextField), 'h3l0lx9q');
     await settle(tester);
     expect(find.textContaining('Bu bir davet kodu değil.'), findsOneWidget);
-    final view = tester.widget<AtchaButton>(
-      find.widgetWithText(AtchaButton, 'Daveti gör').first,
+    final view = tester.widget<AtButton>(
+      find.widgetWithText(AtButton, 'Daveti gör').first,
     );
     expect(view.onPressed, isNull);
     expect(fakes.couple.previewed, isEmpty);
@@ -202,11 +203,14 @@ void main() {
 
   testWidgets('entering a code works from here too', (tester) async {
     final (fakes, router) = await open(tester);
-    await tester.tap(find.text('Kodu gir'));
+    await tester.tap(find.text('Davet kodum var'));
     await settle(tester);
     await tester.enterText(find.byType(TextField), 'h3la lx9q');
     await settle(tester);
-    expect(find.text('Hilal sana bir soru bıraktı.'), findsOneWidget);
+    expect(
+      find.text('Hilal size bir soru bıraktı.', findRichText: true),
+      findsOneWidget,
+    );
     await tester.tap(find.text('Katıl'));
     await settle(tester);
     expect(fakes.couple.accepted, ['H3LALX9Q']);

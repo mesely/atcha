@@ -58,23 +58,12 @@ class _Placeholder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: colors.raisedGradient.colors,
-        ),
-      ),
+    final at = context.at;
+    // A blank sheet of kraft paper: the print has not come yet.
+    return ColoredBox(
+      color: at.hue(AtHue.kraft).paper,
       child: icon
-          ? Center(
-              child: Icon(
-                AtchaIcons.gallery,
-                size: AtchaIcons.size,
-                color: colors.textTertiary,
-              ),
-            )
+          ? Center(child: AtIcon(AtIcons.image, size: 26, color: at.ink3))
           : const SizedBox.expand(),
     );
   }

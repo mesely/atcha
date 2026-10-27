@@ -1,18 +1,21 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../design/design.dart';
-import '../../../session/presentation/avatar_providers.dart';
 import '../../domain/activity_item.dart';
 import '../../domain/answer_rules.dart';
 import 'hearts_rank.dart';
+import 'session_faces.dart';
 
-/// The input for one answer, chosen by the item's format.
+/// The input for one answer, chosen by the item's format, in the Atölye
+/// language: the answer is something you put on paper.
 ///
-/// * text: a sheet of ruled letter paper, focused on open
-/// * choice: lettered options that turn to paper when chosen
+/// * text: a sheet of ruled writing paper, focused on open
+/// * choice: lettered options; the chosen one turns to paper
 /// * binary: the split, two opposed halves with "ya da" between
-/// * scale: five coins on a track, the chosen one read out large
+/// * scale: five round felt buttons on a stitched line, the chosen one paper
 /// * who: two people, you and your partner
 ///
 /// Each selection springs, plays a selection haptic and stays honest under
@@ -48,7 +51,6 @@ class AnswerComposer extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final lang = Localizations.localeOf(context).languageCode;
-    final tint = accent;
     switch (item.format) {
       case AnswerFormat.text:
         return LetterComposer(
@@ -68,7 +70,7 @@ class AnswerComposer extends StatelessWidget {
           selected: selected == null
               ? null
               : item.options.indexWhere((o) => o.id == selected),
-          accent: tint,
+          accent: accent,
           onSelected: (i) => onChanged(ChoiceAnswer(item.options[i].id)),
         );
       case AnswerFormat.choice:
@@ -81,11 +83,11 @@ class AnswerComposer extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (final (i, option) in item.options.indexed) ...[
-              if (i > 0) const SizedBox(height: AtchaSpace.sm),
-              AnswerOptionTile(
+              if (i > 0) const SizedBox(height: 10),
+              _PickTile(
                 label: option.label.resolve(lang),
                 selected: option.id == selected,
-                accent: tint,
+                dimmed: selected != null && option.id != selected,
                 leading: _Letter(index: i, selected: option.id == selected),
                 onPressed: () => onChanged(ChoiceAnswer(option.id)),
               ).atchaEntrance(index: i),
@@ -101,7 +103,7 @@ class AnswerComposer extends StatelessWidget {
           onChanged: (v) => onChanged(ScaleAnswer(v)),
           minLabel: item.scaleMin?.resolve(lang) ?? '',
           maxLabel: item.scaleMax?.resolve(lang) ?? '',
-          accent: tint,
+          accent: accent,
         );
       case AnswerFormat.rank:
         return RankComposer(
@@ -111,7 +113,7 @@ class AnswerComposer extends StatelessWidget {
             _ => null,
           },
           onChanged: (order) => onChanged(RankAnswer(order)),
-          accent: tint,
+          accent: accent,
         );
       case AnswerFormat.scale:
         return ScaleComposer(
@@ -122,7 +124,7 @@ class AnswerComposer extends StatelessWidget {
           onChanged: (v) => onChanged(ScaleAnswer(v)),
           minLabel: item.scaleMin?.resolve(lang) ?? '',
           maxLabel: item.scaleMax?.resolve(lang) ?? '',
-          accent: tint,
+          accent: accent,
         );
       case AnswerFormat.who:
         final pick = switch (value) {
@@ -135,18 +137,16 @@ class AnswerComposer extends StatelessWidget {
             Expanded(
               child: _WhoTile(
                 label: l10n.answerWhoMe,
-                avatarName: yourName,
-                role: AvatarRole.you,
+                partner: false,
                 selected: pick == WhoPick.me,
                 onPressed: () => onChanged(const WhoAnswer(WhoPick.me)),
               ),
             ),
-            const SizedBox(width: AtchaSpace.md),
+            const SizedBox(width: 12),
             Expanded(
               child: _WhoTile(
                 label: partnerName,
-                avatarName: partnerName,
-                role: AvatarRole.partner,
+                partner: true,
                 selected: pick == WhoPick.partner,
                 onPressed: () => onChanged(const WhoAnswer(WhoPick.partner)),
               ),
@@ -154,6 +154,89 @@ class AnswerComposer extends StatelessWidget {
           ],
         );
     }
+  }
+}
+
+// ───────────────────────────── shared tile ─────────────────────────────
+
+/// An option you can pick: felt while it is one of several, paper once it is
+/// the one you chose (lifted, a little aslant, ink text).
+class _PickTile extends StatelessWidget {
+  const _PickTile({
+    required this.label,
+    required this.selected,
+    required this.onPressed,
+    this.dimmed = false,
+    this.leading,
+  });
+
+  final String label;
+  final bool selected;
+  final bool dimmed;
+  final VoidCallback onPressed;
+  final Widget? leading;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final motion = context.motion;
+    final text = Text(
+      label,
+      style: AtType.lead.copyWith(
+        fontSize: 19,
+        height: 26 / 19,
+        color: selected ? at.ink : at.ivory,
+      ),
+    );
+    final row = Row(
+      children: [
+        if (leading != null) ...[leading!, const SizedBox(width: 14)],
+        Expanded(child: text),
+        if (selected) ...[
+          const SizedBox(width: 10),
+          AtIcon(AtIcons.check, size: 22, color: at.ink),
+        ],
+      ],
+    );
+    return AtchaPressable(
+      onPressed: onPressed,
+      selected: selected,
+      inMutuallyExclusiveGroup: true,
+      selectionHaptic: true,
+      semanticLabel: label,
+      excludeChildSemantics: true,
+      borderRadius: BorderRadius.circular(18),
+      builder: (context, state) => AnimatedScale(
+        duration: motion.slow,
+        curve: motion.snapCurve,
+        scale: selected ? 1.015 : (dimmed ? 0.985 : 1),
+        child: AnimatedOpacity(
+          duration: motion.base,
+          opacity: dimmed ? .62 : 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 60),
+            child: selected
+                ? AtPaper(
+                    radius: 18,
+                    stitched: false,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 14,
+                    ),
+                    child: row,
+                  )
+                : AtFelt(
+                    radius: 18,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 14,
+                    ),
+                    child: row,
+                  ),
+          ),
+        ),
+      ),
+    );
   }
 }
 
@@ -166,23 +249,23 @@ class _Letter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final at = context.at;
+    final tone = at.hue(AtHue.saffron);
     return AnimatedContainer(
       duration: context.motion.base,
-      width: AtchaSpace.x2l - AtchaSpace.xs,
-      height: AtchaSpace.x2l - AtchaSpace.xs,
+      width: 30,
+      height: 30,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: selected
-            ? colors.paperSelection
-            : colors.textPrimary.withValues(alpha: 0.08),
+        color: selected ? tone.ink : at.ivory.withValues(alpha: .08),
       ),
       child: Text(
         String.fromCharCode(0x41 + index),
         textScaler: TextScaler.noScaling,
-        style: context.type.caption.copyWith(
-          color: selected ? colors.onPaperSelection : colors.textSecondary,
+        style: AtType.cap.copyWith(
+          fontWeight: FontWeight.w600,
+          color: selected ? const Color(0xFF2B0B17) : at.ivory2,
         ),
       ),
     );
@@ -191,8 +274,8 @@ class _Letter extends StatelessWidget {
 
 // ───────────────────────────── text ─────────────────────────────
 
-/// Ruled letter paper: you write on the ivory sheet, in wine ink, on its
-/// lines.
+/// Ruled writing paper: you write on the paper card in wine ink, on its
+/// lines (the board's `.ruled`: a rule every 34 px, the first 41 px down).
 class LetterComposer extends StatelessWidget {
   const LetterComposer({
     super.key,
@@ -209,20 +292,21 @@ class LetterComposer extends StatelessWidget {
   final bool autofocus;
   final int minLines;
 
+  static const double _line = 34;
+
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
-    final style = type.quote.copyWith(color: colors.onPaper);
+    final at = context.at;
     final scaler = MediaQuery.textScalerOf(context);
-    final line = scaler.scale(style.fontSize!) * style.height!;
-    return PaperCard(
-      padding: const EdgeInsets.fromLTRB(
-        AtchaSpace.xl + AtchaSpace.md,
-        AtchaSpace.lg,
-        AtchaSpace.xl,
-        AtchaSpace.md,
-      ),
+    final style = AtType.lead.copyWith(
+      fontSize: 22,
+      height: _line / 22,
+      color: at.ink,
+    );
+    final line = scaler.scale(_line);
+    const padding = EdgeInsets.fromLTRB(24, 22, 24, 22);
+    return AtPaper(
+      padding: EdgeInsets.zero,
       child: Stack(
         children: [
           Positioned.fill(
@@ -230,17 +314,18 @@ class LetterComposer extends StatelessWidget {
               child: CustomPaint(
                 painter: _RulesPainter(
                   line: line,
-                  color: colors.onPaper.withValues(alpha: 0.09),
-                  margin: colors.roseDeep.withValues(alpha: 0.22),
+                  offset: scaler.scale(8),
+                  color: const Color(0x387A5560),
                 ),
               ),
             ),
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Builder(
-                builder: (context) => TextField(
+          Padding(
+            padding: padding,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                TextField(
                   controller: controller,
                   autofocus: autofocus,
                   minLines: minLines,
@@ -250,37 +335,47 @@ class LetterComposer extends StatelessWidget {
                   keyboardType: TextInputType.multiline,
                   textCapitalization: TextCapitalization.sentences,
                   style: style,
-                  cursorColor: colors.wine700,
-                  decoration: atchaBareInputDecoration(context, hint: hint)
-                      .copyWith(
-                        hintStyle: style.copyWith(
-                          color: colors.onPaperTertiary,
-                        ),
-                      ),
+                  cursorColor: at.ink,
+                  cursorWidth: 2,
+                  cursorHeight: 26,
+                  cursorRadius: const Radius.circular(1),
+                  scrollPadding: const EdgeInsets.only(bottom: 140),
+                  decoration: InputDecoration(
+                    isCollapsed: true,
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    filled: false,
+                    counterText: '',
+                    contentPadding: EdgeInsets.zero,
+                    hintText: hint,
+                    hintStyle: style.copyWith(color: at.ink3),
+                  ),
                   onChanged: onChanged,
                 ),
-              ),
-              const SizedBox(height: AtchaSpace.sm),
-              ListenableBuilder(
-                listenable: controller,
-                builder: (context, _) {
-                  final used = controller.text.characters.length;
-                  return Semantics(
-                    label: context.l10n.charactersRemaining(
-                      AnswerRules.maxTextLength - used,
-                    ),
-                    excludeSemantics: true,
-                    child: Text(
-                      '$used / ${AnswerRules.maxTextLength}',
-                      textAlign: TextAlign.end,
-                      style: type
-                          .tabular(type.caption)
-                          .copyWith(color: colors.onPaperTertiary),
-                    ),
-                  );
-                },
-              ),
-            ],
+                // The count says nothing until it matters.
+                ListenableBuilder(
+                  listenable: controller,
+                  builder: (context, _) {
+                    final used = controller.text.characters.length;
+                    final left = AnswerRules.maxTextLength - used;
+                    if (left > 120) return const SizedBox.shrink();
+                    return Semantics(
+                      label: context.l10n.charactersRemaining(left),
+                      excludeSemantics: true,
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text(
+                          '$used / ${AnswerRules.maxTextLength}',
+                          textAlign: TextAlign.end,
+                          style: AtType.cap.copyWith(color: at.ink3),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -291,36 +386,29 @@ class LetterComposer extends StatelessWidget {
 class _RulesPainter extends CustomPainter {
   const _RulesPainter({
     required this.line,
+    required this.offset,
     required this.color,
-    required this.margin,
   });
 
   final double line;
+  final double offset;
   final Color color;
-  final Color margin;
 
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
       ..color = color
       ..strokeWidth = 1;
-    // Under each line of text, a little below the baseline.
-    for (var y = line - 3; y < size.height - AtchaSpace.lg; y += line) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
+    // `repeating-linear-gradient(transparent 0 33px, rule 33px 34px)`, moved
+    // 8 px down: a one-pixel rule at the end of every line.
+    for (var y = offset + line - 1; y < size.height; y += line) {
+      canvas.drawLine(Offset(0, y + .5), Offset(size.width, y + .5), paint);
     }
-    // The red margin of a school notebook, softened to rose.
-    canvas.drawLine(
-      const Offset(-AtchaSpace.md, -AtchaSpace.lg),
-      Offset(-AtchaSpace.md, size.height + AtchaSpace.md),
-      Paint()
-        ..color = margin
-        ..strokeWidth = 1.2,
-    );
   }
 
   @override
   bool shouldRepaint(_RulesPainter old) =>
-      old.line != line || old.color != color || old.margin != margin;
+      old.line != line || old.offset != offset || old.color != color;
 }
 
 // ───────────────────────────── binary ─────────────────────────────
@@ -343,19 +431,37 @@ class SplitComposer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    const disc = AtchaSpace.x3l;
+    final at = context.at;
     Widget half(int i) => _SplitHalf(
       label: labels[i],
       side: i,
       selected: selected == i,
       dimmed: selected != null && selected != i,
-      accent: accent,
       onPressed: () => onSelected(i),
     );
     // Large text: the halves stack (each option gets the full width, so a
     // word never breaks inside itself); "ya da" sits between them.
     final stacked = MediaQuery.textScalerOf(context).scale(13) > 19.5;
+    final or = IgnorePointer(
+      child: Container(
+        width: 46,
+        height: 46,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: at.hue(AtHue.saffron).ink,
+          border: Border.all(color: at.sun ? at.wine2 : at.wine1, width: 4),
+        ),
+        child: Text(
+          context.l10n.faceOr,
+          textScaler: TextScaler.noScaling,
+          style: AtType.cap.copyWith(
+            fontWeight: FontWeight.w600,
+            color: const Color(0xFF2B0B17),
+          ),
+        ),
+      ),
+    );
     return Stack(
       alignment: Alignment.center,
       children: [
@@ -365,7 +471,7 @@ class SplitComposer extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               IntrinsicHeight(child: half(0)),
-              const SizedBox(height: AtchaSpace.md),
+              const SizedBox(height: 14),
               IntrinsicHeight(child: half(1)),
             ],
           )
@@ -375,36 +481,12 @@ class SplitComposer extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(child: half(0)),
-                const SizedBox(width: AtchaSpace.md),
+                const SizedBox(width: 12),
                 Expanded(child: half(1)),
               ],
             ),
           ),
-        IgnorePointer(
-          child: Container(
-            width: disc,
-            height: disc,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: colors.stageActionGradient.colors,
-              ),
-              border: Border.all(
-                color: colors.backgroundPrimary,
-                width: AtchaSpace.xs,
-              ),
-              boxShadow: colors.floatingShadow,
-            ),
-            child: Text(
-              context.l10n.faceOr,
-              textScaler: TextScaler.noScaling,
-              style: context.type.caption.copyWith(color: colors.onStageAction),
-            ),
-          ),
-        ),
+        or,
       ],
     );
   }
@@ -417,22 +499,70 @@ class _SplitHalf extends StatelessWidget {
     required this.selected,
     required this.dimmed,
     required this.onPressed,
-    this.accent,
   });
 
   final String label;
   final int side;
   final bool selected;
   final bool dimmed;
-  final Color? accent;
   final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final at = context.at;
     final motion = context.motion;
     final first = side == 0;
-    final ink = selected ? colors.onPaper : colors.textPrimary;
+    final text = Text(
+      label,
+      textAlign: first ? TextAlign.start : TextAlign.end,
+      style: AtType.h3.copyWith(
+        fontSize: 24,
+        height: 30 / 24,
+        color: selected ? at.ink : at.ivory,
+      ),
+    );
+    final body = Column(
+      crossAxisAlignment: first
+          ? CrossAxisAlignment.start
+          : CrossAxisAlignment.end,
+      children: [
+        Text(
+          first ? 'A' : 'B',
+          style: AtType.eyebrow.copyWith(color: selected ? at.ink2 : at.ivory3),
+        ),
+        const Spacer(),
+        text,
+        const SizedBox(height: 14),
+        AnimatedSwitcher(
+          duration: motion.base,
+          child: selected
+              ? AtIcon(
+                  AtIcons.check,
+                  key: const ValueKey('on'),
+                  size: 24,
+                  color: at.ink,
+                ).atchaPop()
+              : Container(
+                  key: const ValueKey('off'),
+                  width: 24,
+                  height: 24,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: at.ivory.withValues(alpha: .3),
+                      width: 1.5,
+                    ),
+                  ),
+                ),
+        ),
+      ],
+    );
+    final pad = EdgeInsetsDirectional.fromSTEB(
+      first ? 18 : 30,
+      18,
+      first ? 30 : 18,
+      18,
+    );
     return AtchaPressable(
       onPressed: onPressed,
       selected: selected,
@@ -440,106 +570,28 @@ class _SplitHalf extends StatelessWidget {
       selectionHaptic: true,
       semanticLabel: label,
       excludeChildSemantics: true,
-      borderRadius: AtchaRadius.lgAll,
+      borderRadius: BorderRadius.circular(22),
       builder: (context, state) => AnimatedScale(
         duration: motion.slow,
         curve: motion.snapCurve,
-        scale: selected ? 1.03 : (dimmed ? 0.95 : 1),
+        scale: selected ? 1.03 : (dimmed ? .96 : 1),
         child: AnimatedOpacity(
           duration: motion.base,
-          opacity: dimmed ? 0.55 : 1,
-          child: AnimatedContainer(
-            duration: motion.slow,
-            curve: motion.snapCurve,
-            constraints: const BoxConstraints(
-              minHeight: AtchaSpace.x5l * 2 + AtchaSpace.xl,
-            ),
-            padding: EdgeInsetsDirectional.fromSTEB(
-              first ? AtchaSpace.lg : AtchaSpace.x2l,
-              AtchaSpace.lg,
-              first ? AtchaSpace.x2l : AtchaSpace.lg,
-              AtchaSpace.lg,
-            ),
-            decoration: BoxDecoration(
-              borderRadius: AtchaRadius.lgAll,
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: selected
-                    ? [colors.paperHighlight, colors.paper]
-                    : [
-                        colors.textPrimary.withValues(
-                          alpha: state.highlighted ? 0.12 : 0.08,
-                        ),
-                        colors.textPrimary.withValues(alpha: 0.03),
-                      ],
-              ),
-              border: Border.all(
-                color: selected
-                    ? colors.paperBorder
-                    : (accent ?? colors.textPrimary).withValues(alpha: 0.16),
-              ),
-              boxShadow: selected
-                  ? [
-                      ...colors.paperShadow,
-                      ...colors.glowShadow(
-                        accent ?? colors.rose,
-                        strength: 0.5,
-                      ),
-                    ]
-                  : null,
-            ),
-            child: Column(
-              crossAxisAlignment: first
-                  ? CrossAxisAlignment.start
-                  : CrossAxisAlignment.end,
-              children: [
-                Row(
-                  mainAxisAlignment: first
-                      ? MainAxisAlignment.start
-                      : MainAxisAlignment.end,
-                  children: [
-                    Text(
-                      first ? 'A' : 'B',
-                      style: context.type.overline.copyWith(
-                        color: selected
-                            ? colors.onPaperTertiary
-                            : colors.textTertiary,
-                      ),
-                    ),
-                  ],
-                ),
-                const Spacer(),
-                Text(
-                  label,
-                  textAlign: first ? TextAlign.start : TextAlign.end,
-                  style: context.type.title3.copyWith(color: ink),
-                ),
-                const SizedBox(height: AtchaSpace.md),
-                AnimatedSwitcher(
-                  duration: motion.base,
-                  child: selected
-                      ? Icon(
-                          AtchaIcons.checkFill,
-                          key: const ValueKey('on'),
-                          size: AtchaIcons.sizeLarge,
-                          color: colors.wine700,
-                        ).atchaPop()
-                      : Container(
-                          key: const ValueKey('off'),
-                          width: AtchaIcons.sizeLarge,
-                          height: AtchaIcons.sizeLarge,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: colors.textPrimary.withValues(alpha: 0.3),
-                              width: 1.5,
-                            ),
-                          ),
-                        ),
-                ),
-              ],
-            ),
+          opacity: dimmed ? .6 : 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 188),
+            child: selected
+                ? AtPaper(
+                    tilt: first ? -1.2 : 1.2,
+                    stitched: false,
+                    padding: pad,
+                    child: SizedBox(height: 152, child: body),
+                  )
+                : AtFelt(
+                    radius: 22,
+                    padding: pad,
+                    child: SizedBox(height: 152, child: body),
+                  ),
           ),
         ),
       ),
@@ -549,8 +601,9 @@ class _SplitHalf extends StatelessWidget {
 
 // ───────────────────────────── scale ─────────────────────────────
 
-/// Five coins on a track. The chosen coin turns ivory and grows, and the
-/// choice is read out large above, with the nearer end's feeling.
+/// Five round buttons on a stitched line. The chosen one turns to paper and
+/// grows, and the choice is read out large above, with the nearer end's
+/// feeling.
 class ScaleComposer extends StatelessWidget {
   const ScaleComposer({
     super.key,
@@ -569,8 +622,7 @@ class ScaleComposer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final v = value;
     final label = v == null
         ? context.l10n.scalePickHint
@@ -589,47 +641,45 @@ class ScaleComposer extends StatelessWidget {
               AnimatedSwitcher(
                 duration: context.motion.base,
                 transitionBuilder: (child, a) => ScaleTransition(
-                  scale: Tween(begin: 0.8, end: 1.0).animate(a),
+                  scale: Tween(begin: .8, end: 1.0).animate(a),
                   child: FadeTransition(opacity: a, child: child),
                 ),
                 child: Text(
                   v == null ? '·' : '$v',
                   key: ValueKey(v),
-                  style: type.numeral.copyWith(
-                    color: v == null ? colors.textTertiary : colors.textPrimary,
+                  textScaler: AtchaType.heroNumeralScaler(context),
+                  style: AtType.numXl.copyWith(
+                    fontSize: 64,
+                    height: 1.05,
+                    color: v == null ? at.ivory3 : at.ivory,
                   ),
                 ),
               ),
-              const SizedBox(height: AtchaSpace.xs),
+              const SizedBox(height: 4),
               Text(
                 label,
                 textAlign: TextAlign.center,
-                style: type.callout.copyWith(
-                  color: v == null ? colors.textTertiary : colors.textSecondary,
+                style: AtType.lead.copyWith(
+                  fontSize: 19,
+                  height: 26 / 19,
+                  fontStyle: FontStyle.italic,
+                  color: v == null ? at.ivory3 : at.ivory2,
                 ),
               ),
             ],
           ),
         ),
-        const SizedBox(height: AtchaSpace.xl),
+        const SizedBox(height: 28),
         SizedBox(
-          height: AtchaSpace.x4l,
+          height: 64,
           child: Stack(
             alignment: Alignment.center,
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xl),
-                child: Container(
-                  height: AtchaSpace.xxs,
-                  decoration: BoxDecoration(
-                    borderRadius: AtchaRadius.pillAll,
-                    gradient: LinearGradient(
-                      colors: [
-                        colors.textPrimary.withValues(alpha: 0.1),
-                        (accent ?? colors.rose).withValues(alpha: 0.5),
-                      ],
-                    ),
-                  ),
+                padding: const EdgeInsets.symmetric(horizontal: 26),
+                child: CustomPaint(
+                  painter: _DashedLine(at.rule),
+                  size: const Size.fromHeight(2),
                 ),
               ),
               Row(
@@ -639,7 +689,6 @@ class ScaleComposer extends StatelessWidget {
                     _Coin(
                       value: i,
                       selected: v == i,
-                      accent: accent,
                       onPressed: () => onChanged(i),
                     ),
                 ],
@@ -647,22 +696,22 @@ class ScaleComposer extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: AtchaSpace.sm),
+        const SizedBox(height: 10),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
               child: Text(
                 minLabel,
-                style: type.caption.copyWith(color: colors.textSecondary),
+                style: AtType.cap.copyWith(color: at.ivory2),
               ),
             ),
-            const SizedBox(width: AtchaSpace.lg),
+            const SizedBox(width: 16),
             Expanded(
               child: Text(
                 maxLabel,
                 textAlign: TextAlign.end,
-                style: type.caption.copyWith(color: colors.textSecondary),
+                style: AtType.cap.copyWith(color: at.ivory2),
               ),
             ),
           ],
@@ -672,26 +721,45 @@ class ScaleComposer extends StatelessWidget {
   }
 }
 
+class _DashedLine extends CustomPainter {
+  const _DashedLine(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 1.6;
+    for (var x = 0.0; x < size.width; x += 8) {
+      canvas.drawLine(
+        Offset(x, 1),
+        Offset(math.min(x + 5, size.width), 1),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashedLine old) => old.color != color;
+}
+
 class _Coin extends StatelessWidget {
   const _Coin({
     required this.value,
     required this.selected,
     required this.onPressed,
-    this.accent,
   });
 
   final int value;
   final bool selected;
   final VoidCallback onPressed;
-  final Color? accent;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final at = context.at;
     final motion = context.motion;
-    final size = selected
-        ? AtchaSpace.x3l + AtchaSpace.sm
-        : AtchaSpace.x2l + AtchaSpace.xs;
+    final size = selected ? 60.0 : 48.0;
     return AtchaPressable(
       onPressed: onPressed,
       selected: selected,
@@ -699,9 +767,9 @@ class _Coin extends StatelessWidget {
       selectionHaptic: true,
       semanticLabel: '$value',
       excludeChildSemantics: true,
-      borderRadius: AtchaRadius.pillAll,
+      borderRadius: BorderRadius.circular(32),
       builder: (context, state) => SizedBox.square(
-        dimension: AtchaSpace.x4l - AtchaSpace.xs,
+        dimension: 60,
         child: Center(
           child: AnimatedContainer(
             duration: motion.slow,
@@ -711,40 +779,33 @@ class _Coin extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              gradient: selected
-                  ? LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [colors.paperHighlight, colors.paperShade],
-                    )
-                  : null,
-              color: selected
+              color: selected ? at.paper : at.felt,
+              border: selected
                   ? null
-                  : Color.alphaBlend(
-                      colors.textPrimary.withValues(
-                        alpha: state.highlighted ? 0.14 : 0.08,
-                      ),
-                      colors.backgroundPrimary,
+                  : Border.all(
+                      color: at.ivory.withValues(alpha: .12),
+                      width: 1.2,
                     ),
-              border: Border.all(
-                color: selected
-                    ? colors.paperBorder
-                    : colors.textPrimary.withValues(alpha: 0.2),
-              ),
               boxShadow: selected
-                  ? colors.glowShadow(accent ?? colors.rose, strength: 0.7)
+                  ? const [
+                      BoxShadow(color: Color(0x4714020A), offset: Offset(0, 2)),
+                      BoxShadow(
+                        color: Color(0xB30A0005),
+                        offset: Offset(0, 12),
+                        blurRadius: 18,
+                        spreadRadius: -10,
+                      ),
+                    ]
                   : null,
             ),
             child: Text(
               '$value',
               textScaler: TextScaler.noScaling,
-              style: context.type
-                  .tabular(
-                    selected ? context.type.headline : context.type.buttonSmall,
-                  )
-                  .copyWith(
-                    color: selected ? colors.onPaper : colors.textSecondary,
-                  ),
+              style: AtType.lead.copyWith(
+                fontSize: selected ? 26 : 21,
+                height: 1,
+                color: selected ? at.ink : at.ivory,
+              ),
             ),
           ),
         ),
@@ -756,26 +817,45 @@ class _Coin extends StatelessWidget {
 // ───────────────────────────── who ─────────────────────────────
 
 /// One of the two people in a "who" question: a tall tile with the
-/// person's mark and name. The chosen one becomes paper.
+/// person's face and name. The chosen one becomes paper.
 class _WhoTile extends StatelessWidget {
   const _WhoTile({
     required this.label,
-    required this.avatarName,
-    required this.role,
+    required this.partner,
     required this.selected,
     required this.onPressed,
   });
 
   final String label;
-  final String avatarName;
-  final AvatarRole role;
+  final bool partner;
   final bool selected;
   final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final at = context.at;
     final motion = context.motion;
+    final body = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SessionFace(
+          partner: partner,
+          size: 64,
+          onPaper: selected,
+          ringWidth: 3,
+        ),
+        const SizedBox(height: 14),
+        Text(
+          label,
+          textAlign: TextAlign.center,
+          style: AtType.rowTitle.copyWith(
+            fontSize: 16,
+            color: selected ? at.ink : at.ivory,
+          ),
+        ),
+      ],
+    );
+    const pad = EdgeInsets.symmetric(horizontal: 12, vertical: 22);
     return AtchaPressable(
       onPressed: onPressed,
       selected: selected,
@@ -783,55 +863,24 @@ class _WhoTile extends StatelessWidget {
       selectionHaptic: true,
       semanticLabel: label,
       excludeChildSemantics: true,
-      minSize: const Size(double.infinity, AtchaSpace.buttonHeight),
-      builder: (context, state) => AnimatedContainer(
+      borderRadius: BorderRadius.circular(22),
+      minSize: const Size(double.infinity, 56),
+      builder: (context, state) => AnimatedScale(
         duration: motion.slow,
         curve: motion.snapCurve,
-        padding: const EdgeInsets.symmetric(
-          horizontal: AtchaSpace.lg,
-          vertical: AtchaSpace.xl,
-        ),
-        decoration: BoxDecoration(
-          gradient: selected
-              ? LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [colors.paperHighlight, colors.paper],
-                )
-              : null,
-          color: selected
-              ? null
-              : colors.textPrimary.withValues(
-                  alpha: state.highlighted ? 0.12 : 0.06,
-                ),
-          borderRadius: AtchaRadius.lgAll,
-          border: Border.all(
-            color: selected ? colors.paperBorder : colors.borderSubtle,
-          ),
-          boxShadow: selected ? colors.paperShadow : null,
-        ),
-        child: HeroScope(
-          inverse: selected,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SessionAvatar(
-                initial: avatarName,
-                role: role,
-                size: AtchaSpace.x4l,
+        scale: selected ? 1.03 : 1,
+        child: selected
+            ? AtPaper(
+                tilt: partner ? 1.2 : -1.2,
+                stitched: false,
+                padding: pad,
+                child: SizedBox(width: double.infinity, child: body),
+              )
+            : AtFelt(
+                radius: 22,
+                padding: pad,
+                child: SizedBox(width: double.infinity, child: body),
               ),
-              const SizedBox(height: AtchaSpace.md),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: (selected ? context.type.bodyStrong : context.type.body)
-                    .copyWith(
-                      color: selected ? colors.onPaper : colors.textPrimary,
-                    ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

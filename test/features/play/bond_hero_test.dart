@@ -1,10 +1,9 @@
 // ignore_for_file: prefer_const_literals_to_create_immutables
-import 'package:atcha/design/design.dart';
 import 'package:atcha/features/play/data/pack_catalog_repository.dart';
 import 'package:atcha/features/play/domain/pack_catalog.dart';
 import 'package:atcha/features/play/domain/topic_bond.dart';
 import 'package:atcha/features/play/presentation/hub/bond_blocks.dart';
-import 'package:atcha/features/play/presentation/hub/hub_cards.dart';
+import 'package:atcha/features/play/presentation/hub/topic_tiles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -30,9 +29,14 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
     }
     expect(find.text('Eğlenceli'), findsOneWidget);
-    expect(find.text('Yakınlık aşaması'), findsOneWidget);
-    expect(find.text('Güven aşamasına 3 soru kaldı'), findsOneWidget);
-    expect(find.textContaining('Hangisini Seçerdin?'), findsOneWidget);
+    // The stage it is in, what is left to the next one, in the board's words.
+    expect(find.text('Aşinalık'), findsOneWidget);
+    expect(
+      find.text('Birbirinizi bu konuda tanımak için 3 soru kaldı.'),
+      findsOneWidget,
+    );
+    // The game it will play is in the button's words for a screen reader.
+    expect(find.bySemanticsLabel(RegExp('Hangisini Seçerdin')), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('bond-play')));
     await tester.pump(const Duration(milliseconds: 100));
@@ -64,7 +68,7 @@ void main() {
     expect(kit.play.started, isEmpty);
   });
 
-  testWidgets('a topic card shows its stars and its stage', (tester) async {
+  testWidgets('a topic tile shows its stars and its stage', (tester) async {
     final pack = ThemePack.fromJson({
       'id': 'romantik',
       'title': {'tr': 'Romantik'},
@@ -76,22 +80,24 @@ void main() {
       'guide_count': 0,
       'games': <Object?>[],
     });
+    const bond = TopicBond(together: 17, total: 146);
     await pumpScreen(
       tester,
       Scaffold(
         body: Center(
-          child: ThemeCard(
-            pack: pack,
-            bond: const TopicBond(together: 17, total: 146),
-            onPressed: () {},
-          ),
+          child: TopicTile(pack: pack, bond: bond, onPressed: () {}),
         ),
       ),
     );
-    // Trust: three stars lit, two outlined.
-    expect(find.byIcon(AtchaIcons.starFill), findsNWidgets(3));
-    expect(find.byIcon(AtchaIcons.star), findsNWidgets(2));
-    expect(find.text('Güven'), findsOneWidget);
+    // Understanding is the third stage: three stars lit, two outlined.
+    expect(litStars(bond), 3);
+    expect(find.byType(StarRow), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp(r'Romantik[\s\S]*Anlayış')),
+      findsOneWidget,
+    );
+    // A topic you have not begun together has no star lit.
+    expect(litStars(const TopicBond(together: 0, total: 146)), 0);
   });
 
   testWidgets('"Neden bu?" opens a sheet that names the signals, and an '
@@ -114,20 +120,21 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('bond-why')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('bond-why-sheet')), findsOneWidget);
-    expect(find.text('Bu konuyu neden önerdik?'), findsOneWidget);
+    expect(find.textContaining('önerdik', findRichText: true), findsOneWidget);
     // Begun (5 together, 6 to the next stage): close to the next stage.
     expect(find.text('Bir sonraki aşamaya yakınsınız'), findsOneWidget);
-    expect(find.text('Öneri gün içinde değişir'), findsOneWidget);
+    // The round was chosen to fit the time asked about (10 dk by default).
+    expect(find.text('Seçtiğiniz süreye uygun'), findsOneWidget);
     // Not a grade, said in the first lines.
     expect(find.textContaining('Bir not ya da puan değil'), findsOneWidget);
 
-    // "Başka bir konu" closes the sheet and asks for another suggestion.
+    // "Daha az göster" closes the sheet and asks for another suggestion.
     await tester.tap(find.byKey(const ValueKey('bond-why-another')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('bond-why-sheet')), findsNothing);
   });
 
-  testWidgets('"Başka bir konu" on the card is an invitation, not an icon', (
+  testWidgets('"Daha az göster" on the card is an invitation, not an icon', (
     tester,
   ) async {
     final kit = PlayKit();
@@ -146,7 +153,7 @@ void main() {
     for (var i = 0; i < 6; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }
-    expect(find.text('Başka bir konu'), findsOneWidget);
+    expect(find.text('Daha az göster'), findsOneWidget);
     expect(find.text('Neden bu?'), findsOneWidget);
     expect(find.text('Hemen oyna'), findsOneWidget);
   });

@@ -3,9 +3,10 @@ import 'package:flutter/material.dart';
 import '../../../../design/design.dart';
 import '../../../couple/domain/connected_moment_rule.dart';
 
-/// The relationship start date as an ivory paper card: label, the chosen
-/// date and, once there is one, how many days that makes in a large
-/// numeral, the first small reward of onboarding.
+/// The relationship start date as a recessed field on the paper: the chosen
+/// date (or an invitation to choose) and a calendar at its end; once there is
+/// one, how many days that makes in the serif under it, the first small
+/// reward of onboarding.
 class StartDateField extends StatelessWidget {
   const StartDateField({
     super.key,
@@ -21,6 +22,7 @@ class StartDateField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final at = context.at;
     final date = value;
     final valueText = date == null
         ? l10n.onboardingDatePlaceholder
@@ -28,80 +30,62 @@ class StartDateField extends StatelessWidget {
     final count = date == null ? null : daysTogether(date, today);
     final days = count == null ? null : l10n.onboardingDaysTogether(count);
 
-    return PaperCard(
-      onPressed: onPressed,
-      tilt: -0.008,
-      semanticLabel: [l10n.onboardingDateLabel, valueText, ?days].join(', '),
-      padding: const EdgeInsets.fromLTRB(
-        AtchaSpace.xl,
-        AtchaSpace.lg,
-        AtchaSpace.lg,
-        AtchaSpace.lg,
-      ),
-      child: ExcludeSemantics(
-        child: Builder(
-          builder: (context) {
-            final type = context.type;
-            final ink = context.ink;
-            return Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        AtchaPressable(
+          onPressed: onPressed,
+          borderRadius: BorderRadius.circular(14),
+          semanticLabel: [
+            l10n.onboardingDateLabel,
+            valueText,
+            ?days,
+          ].join(', '),
+          excludeChildSemantics: true,
+          pressScale: 0.99,
+          focusRingColor: at.ink,
+          builder: (context, state) => Container(
+            constraints: const BoxConstraints(minHeight: 48),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            decoration: BoxDecoration(
+              color: at.ink.withValues(alpha: .06),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Row(
               children: [
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        l10n.onboardingDateLabel,
-                        style: type.caption.copyWith(
-                          color: context.inkTertiary,
-                        ),
-                      ),
-                      const SizedBox(height: AtchaSpace.xs),
-                      Text(
-                        valueText,
-                        style: type.headline.copyWith(
-                          color: date == null ? context.inkSecondary : ink,
-                        ),
-                      ),
-                      if (date == null) ...[
-                        const SizedBox(height: AtchaSpace.xs),
-                        Text(
-                          l10n.onboardingDateEmpty,
-                          style: type.footnote.copyWith(
-                            color: context.inkTertiary,
-                          ),
-                        ),
-                      ],
-                    ],
+                  child: Text(
+                    valueText,
+                    style: AtType.body.copyWith(
+                      color: date == null ? at.ink3 : at.ink,
+                      fontWeight: date == null
+                          ? FontWeight.w400
+                          : FontWeight.w500,
+                    ),
                   ),
                 ),
-                const SizedBox(width: AtchaSpace.md),
-                if (days != null)
-                  Text(
-                    days,
-                    style: type
-                        .tabular(type.title2)
-                        .copyWith(color: context.colors.roseDeep),
-                  )
-                else
-                  Container(
-                    width: AtchaSpace.minTarget,
-                    height: AtchaSpace.minTarget,
-                    decoration: BoxDecoration(
-                      color: ink.withValues(alpha: 0.06),
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      AtchaIcons.anniversary,
-                      size: AtchaIcons.scaled(context, AtchaIcons.size),
-                      color: ink,
-                    ),
-                  ),
+                const SizedBox(width: 10),
+                AtIcon(AtIcons.calendar, size: 20, color: at.ink2),
               ],
-            );
-          },
+            ),
+          ),
         ),
-      ),
+        AnimatedSize(
+          duration: context.motion.base,
+          curve: context.motion.curve,
+          alignment: Alignment.topCenter,
+          child: Padding(
+            padding: EdgeInsets.only(top: count == null ? 0 : 16),
+            child: count == null
+                ? const SizedBox(width: double.infinity)
+                : Text(
+                    l10n.connectedDaysTogether(count),
+                    style: AtType.h3.copyWith(color: at.ink),
+                  ),
+          ),
+        ),
+      ],
     );
   }
 }

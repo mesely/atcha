@@ -1,6 +1,7 @@
-// Bugün 1.1: the day's three on one progress rail, a topic on every round
-// before it opens, no checkmark or arrow feel, a light tick only when a step
-// completes in front of you.
+// Bugün 1.1: the day's steps on one accumulating rail (the open step is the
+// card, the others are rows with a node at their trailing edge), a topic on
+// every round before it opens, no checkmark or arrow feel, a light tick only
+// when a step completes in front of you.
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/monthly_review/presentation/review_entry.dart';
 import 'package:atcha/features/today/domain/today_payload.dart';
@@ -8,6 +9,7 @@ import 'package:atcha/features/today/presentation/today_controller.dart';
 import 'package:atcha/features/today/presentation/today_screen.dart';
 import 'package:atcha/features/today/presentation/widgets/today_loop.dart';
 import 'package:atcha/features/today/presentation/widgets/today_progress.dart';
+import 'package:atcha/features/today/presentation/widgets/today_rail.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -26,10 +28,9 @@ TodayPayload _day(TodayPayload payload, Map<String, Object?> rounds) {
   return TodayPayload.fromJson({...json, 'today': today});
 }
 
+/// The nodes of the rows, top to bottom.
 List<RailState> _rail(WidgetTester tester) => [
-  for (final c in tester.widgetList<ProgressRailCell>(
-    find.byType(ProgressRailCell),
-  ))
+  for (final c in tester.widgetList<TodayRailCell>(find.byType(TodayRailCell)))
     c.state,
 ];
 
@@ -100,17 +101,13 @@ void main() {
   });
 
   group('the day on the rail', () {
-    testWidgets('a fresh day: empty line, the question is current', (
+    testWidgets('a fresh day: the question is the card, the line is empty', (
       tester,
     ) async {
       final env = await _env(_day(Fixtures.todayPayload(), rounds()));
       await pumpScreen(tester, env.scope(const TodayScreen()));
       await tester.pump(const Duration(seconds: 1));
-      expect(_rail(tester), [
-        RailState.current,
-        RailState.upcoming,
-        RailState.upcoming,
-      ]);
+      expect(_rail(tester), [RailState.upcoming, RailState.upcoming]);
       // The day keeps its order on the rail: question, quiz, game.
       final y = [
         for (final k in ['focus-question', 'row-quiz', 'row-game'])
@@ -125,11 +122,8 @@ void main() {
       final env = await _env(_day(_questionDone(), rounds()));
       await pumpScreen(tester, env.scope(const TodayScreen()));
       await tester.pump(const Duration(seconds: 1));
-      expect(_rail(tester), [
-        RailState.mine,
-        RailState.current,
-        RailState.upcoming,
-      ]);
+      // The question's node is half full; the game waits.
+      expect(_rail(tester), [RailState.mine, RailState.upcoming]);
       // The quiz is the open card now; the question is a quiet row.
       expect(find.byKey(const ValueKey('today-focus-quiz')), findsOne);
       expect(find.byKey(const ValueKey('today-row-question')), findsOne);
@@ -178,6 +172,14 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       expect(find.byIcon(AtchaIcons.forward), findsNothing);
       expect(find.byIcon(AtchaIcons.successFill), findsNothing);
+      expect(
+        find.byWidgetPredicate(
+          (w) =>
+              w is AtIcon &&
+              (w.name == AtIcons.check || w.name == AtIcons.chevR),
+        ),
+        findsNothing,
+      );
       expect(find.textContaining('ahmin'), findsNothing);
     });
 
@@ -193,7 +195,13 @@ void main() {
         find.byKey(const ValueKey('today-focus-cta-question')),
         findsNothing,
       );
-      expect(find.text('Hilal bekleniyor'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('today-row-question')),
+          matching: find.text('Hilal bekleniyor'),
+        ),
+        findsOneWidget,
+      );
     });
   });
 
@@ -218,11 +226,7 @@ void main() {
       final env = await _env(payload);
       await pumpScreen(tester, env.scope(const TodayScreen()));
       await tester.pump(const Duration(seconds: 1));
-      expect(_rail(tester), [
-        RailState.current,
-        RailState.upcoming,
-        RailState.upcoming,
-      ]);
+      expect(_rail(tester), [RailState.upcoming, RailState.upcoming]);
       final y = [
         for (final k in ['focus-game', 'row-question', 'row-quiz'])
           tester.getTopLeft(find.byKey(ValueKey('today-$k'))).dy,
@@ -244,8 +248,7 @@ void main() {
       await pumpScreen(tester, env.scope(const TodayScreen()));
       await tester.pump(const Duration(seconds: 1));
       // The fixture's topic is Romantik; the family names are the titles.
-      expect(find.byType(TodayTopicLine), findsNWidgets(2));
-      expect(find.textContaining('Romantik'), findsNWidgets(2));
+      expect(find.text('Romantik · 5 soru'), findsNWidgets(2));
       expect(find.text('Birbirimizi tanıyalım'), findsOneWidget);
       expect(find.text('Bu mu, o mu?'), findsOneWidget);
       // Never the question itself, and the effort in a fixed slot.
@@ -261,7 +264,7 @@ void main() {
       final focus = find.byKey(const ValueKey('today-focus-game'));
       expect(focus, findsOne);
       expect(
-        find.descendant(of: focus, matching: find.byType(TodayTopicLine)),
+        find.descendant(of: focus, matching: find.textContaining('Romantik')),
         findsOne,
       );
     });
@@ -276,13 +279,13 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       final quiz = find.byKey(const ValueKey('today-row-quiz'));
       expect(
-        find.descendant(of: quiz, matching: find.byType(TodayTopicLine)),
-        findsNothing,
+        find.descendant(of: quiz, matching: find.text('5 soru')),
+        findsOne,
       );
       expect(
         find.descendant(
           of: find.byKey(const ValueKey('today-row-game')),
-          matching: find.byType(TodayTopicLine),
+          matching: find.text('Romantik · 5 soru'),
         ),
         findsOne,
       );

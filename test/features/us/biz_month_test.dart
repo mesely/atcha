@@ -48,7 +48,10 @@ void main() {
       await pumpBiz(tester);
       expect(key('biz-month'), findsOneWidget);
       expect(
-        find.text('Her ayın son günlerinde birlikte dönüp bakabilirsiniz'),
+        find.text(
+          'Her ayın son günlerinde birlikte dönüp bakabilirsiniz',
+          findRichText: true,
+        ),
         findsOneWidget,
       );
       expect(find.text('0'), findsNothing);
@@ -78,7 +81,10 @@ void main() {
           card(9),
         ];
       await pumpBiz(tester, reviews: repo);
-      expect(find.text('Ekim kartpostalınız hazır'), findsOneWidget);
+      expect(
+        find.text('Ekim kartpostalınız hazır', findRichText: true),
+        findsOneWidget,
+      );
       expect(find.text('Yoğun & Tatlı'), findsWidgets);
       await tester.scrollUntilVisible(
         key('biz-postcards'),
@@ -102,7 +108,10 @@ void main() {
         ..cardList = [card(10, seal: SealLevel.none)];
       await pumpBiz(tester, reviews: open);
       await tester.pump(const Duration(milliseconds: 300));
-      expect(find.text('Ekim kartpostalınız açıldı'), findsOneWidget);
+      expect(
+        find.text('Ekim kartpostalınız açıldı', findRichText: true),
+        findsOneWidget,
+      );
     });
 
     testWidgets('an old postcard is in the shelf, not on the month card', (
@@ -111,9 +120,15 @@ void main() {
       final repo = FakeMonthlyReviewRepository(windowOpen: false)
         ..cardList = [card(7)];
       await pumpBiz(tester, reviews: repo);
-      expect(find.text('Temmuz kartpostalınız hazır'), findsNothing);
       expect(
-        find.text('Her ayın son günlerinde birlikte dönüp bakabilirsiniz'),
+        find.text('Temmuz kartpostalınız hazır', findRichText: true),
+        findsNothing,
+      );
+      expect(
+        find.text(
+          'Her ayın son günlerinde birlikte dönüp bakabilirsiniz',
+          findRichText: true,
+        ),
         findsOneWidget,
       );
     });
@@ -140,10 +155,11 @@ void main() {
         child: Router.withConfig(config: router),
       );
       expect(
-        find.text('Ekim’e birlikte dönüp bakmak ister misiniz?'),
+        find.text('Ekim nasıl geçti?', findRichText: true),
         findsOneWidget,
       );
-      await tester.tap(find.text('Başlayalım'));
+      // The paper itself is the way in (one tap, no button to look for).
+      await tester.tap(key('biz-month'));
       await tester.pumpAndSettle();
       expect(find.text('review 2026-10'), findsOneWidget);
     });
@@ -158,7 +174,10 @@ void main() {
         repo.mine[k] = ReviewAnswer.skip(k);
       }
       await pumpBiz(tester, reviews: repo, now: windowNow);
-      expect(find.text('Cevaplarınız kapalı zarfta'), findsOneWidget);
+      expect(
+        find.text('Cevaplarınız kapalı zarfta', findRichText: true),
+        findsOneWidget,
+      );
       expect(
         find.text('Hilal de bitirince birlikte açarsınız.'),
         findsOneWidget,

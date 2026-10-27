@@ -5,12 +5,13 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:atcha/core/offline/outbox.dart';
+import 'package:atcha/design/tokens.dart' show AtchaThemeVariant;
+import 'package:atcha/features/discuss/domain/discussion.dart';
 import 'package:atcha/features/question/data/answer_draft_store.dart';
 import 'package:atcha/features/question/domain/activity_item.dart';
 import 'package:atcha/features/question/domain/item_outcome.dart';
 import 'package:atcha/features/question/presentation/answer_screen.dart';
 import 'package:atcha/features/question/presentation/open_items_screen.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../fakes/activity_fixtures.dart';
@@ -183,25 +184,63 @@ void main() {
           const {},
         ),
         'reacted': (
-          () => RitualEnv(
-            answers: repo(
-              Fixtures.text(status: revealedOpened),
-              answers: [Fixtures.myText1(), Fixtures.partnerText1()],
-              reactions: const [
-                ReactionRecord(
-                  itemId: 'item-1',
-                  userId: me,
-                  kind: ReactionKind.didntKnow,
-                ),
-                ReactionRecord(
-                  itemId: 'item-1',
-                  userId: partnerId,
-                  kind: ReactionKind.meToo,
-                  note: 'O kitapçıya bu hafta yine gidelim mi?',
-                ),
-              ],
-            ),
-          ),
+          () {
+            final env = RitualEnv(
+              answers: repo(
+                Fixtures.text(status: revealedOpened),
+                answers: [Fixtures.myText1(), Fixtures.partnerText1()],
+              ),
+            );
+            env.discussion.reactions = const [
+              ReactionSummary(
+                emoji: '❤️',
+                count: 2,
+                mine: true,
+                userIds: [me, partnerId],
+              ),
+              ReactionSummary(
+                emoji: '💡',
+                count: 1,
+                mine: false,
+                userIds: [partnerId],
+              ),
+              ReactionSummary(emoji: '😂', count: 1, mine: true, userIds: [me]),
+            ];
+            return env;
+          },
+          'item-1',
+          const {},
+        ),
+        'revealed_thread': (
+          () {
+            final env = RitualEnv(
+              answers: repo(
+                Fixtures.text(status: revealedOpened),
+                answers: [Fixtures.myText1(), Fixtures.partnerText1()],
+              ),
+            );
+            env.discussion.messages.addAll([
+              DiscussionMessage(
+                id: 'm1',
+                activityId: 'act-item-1',
+                userId: partnerId,
+                body: 'O akşam çok güzeldi, değil mi?',
+                clientId: 'c1',
+                createdAt: DateTime(2026, 10, 1, 9, 12),
+                mine: false,
+              ),
+              DiscussionMessage(
+                id: 'm2',
+                activityId: 'act-item-1',
+                userId: me,
+                body: 'Hâlâ aklımda. Bu hafta yine yapalım mı?',
+                clientId: 'c2',
+                createdAt: DateTime(2026, 10, 1, 9, 14),
+                mine: true,
+              ),
+            ]);
+            return env;
+          },
           'item-1',
           const {},
         ),
@@ -211,7 +250,7 @@ void main() {
     WidgetTester tester,
     String name, {
     AtchaDevice device = AtchaDevice.standard,
-    Brightness brightness = Brightness.light,
+    AtchaThemeVariant variant = AtchaThemeVariant.red,
     double textScale = 1,
     String? goldenName,
     Future<void> Function()? act,
@@ -223,7 +262,7 @@ void main() {
       tester,
       env.scope(AnswerScreen(itemId: itemId)),
       device: device,
-      brightness: brightness,
+      variant: variant,
       textScale: textScale,
       forGolden: true,
     );
@@ -269,18 +308,31 @@ void main() {
     });
   }
 
-  for (final name in ['compose_text_filled', 'reveal_ready', 'reacted']) {
-    testWidgets('Answer $name dark', (tester) async {
+  // The second theme, golden hour.
+  for (final name in [
+    'compose_text_filled',
+    'compose_choice',
+    'compose_scale',
+    'locked_sent',
+    'reveal_ready',
+    'revealed_text',
+    'reacted',
+  ]) {
+    testWidgets('Answer $name yellow', (tester) async {
       await render(
         tester,
         name,
-        brightness: Brightness.dark,
-        goldenName: '${name}_dark',
+        variant: AtchaThemeVariant.yellow,
+        goldenName: '${name}_yellow',
       );
     });
   }
 
-  for (final name in ['revealed_scale_surprise', 'reacted']) {
+  for (final name in [
+    'revealed_scale_surprise',
+    'reacted',
+    'revealed_thread',
+  ]) {
     testWidgets('Answer $name, full length', (tester) async {
       await render(
         tester,

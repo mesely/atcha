@@ -1,7 +1,7 @@
-import 'package:atcha/design/art/art.dart';
 import 'package:atcha/features/monthly_review/domain/review_items.dart';
 import 'package:atcha/features/monthly_review/domain/review_models.dart';
 import 'package:atcha/features/monthly_review/domain/review_stage.dart';
+import 'package:atcha/features/monthly_review/presentation/widgets/bab_frame.dart';
 import 'package:atcha/features/monthly_review/presentation/widgets/postcard.dart';
 import 'package:atcha/features/monthly_review/presentation/widgets/review_path.dart';
 import 'package:atcha/features/monthly_review/presentation/widgets/review_seal.dart';
@@ -15,9 +15,10 @@ import '../../helpers/pump.dart';
 Finder key(String k) => find.byKey(ValueKey(k));
 
 void main() {
-  testWidgets('five hearts, said as words: tapping one says its word and '
-      'never shows a number', (tester) async {
+  testWidgets('five places to stand, ends said in words: tapping one lifts it '
+      'and the screen reader hears its word', (tester) async {
     int? chosen;
+    final semantics = tester.ensureSemantics();
     await pumpScreen(
       tester,
       StatefulBuilder(
@@ -35,42 +36,42 @@ void main() {
     for (var i = 1; i <= 5; i++) {
       expect(key('monthly-heart-$i'), findsOneWidget);
     }
-    for (final w in heartWords) {
-      expect(
-        find.text(w),
-        findsNothing,
-        reason: 'nothing said before a choice',
-      );
-    }
+    // The two ends are said in words under the tiles.
+    expect(find.text('Hiç'), findsOneWidget);
+    expect(find.text('Hemen hep'), findsOneWidget);
+    expect(chosen, isNull);
     await tester.tap(key('monthly-heart-1'));
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('Hiç'), findsOneWidget);
+    expect(chosen, 1);
     await tester.tap(key('monthly-heart-5'));
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('Hemen hep'), findsOneWidget);
     expect(chosen, 5);
-    for (var d = 0; d <= 5; d++) {
-      expect(find.text('$d'), findsNothing);
-    }
-    // Each heart is announced by its word.
+    // Each tile is announced by its word, never by its number.
     expect(find.bySemanticsLabel('Nadiren'), findsOneWidget);
+    expect(find.bySemanticsLabel('Ara sıra'), findsOneWidget);
+    expect(find.bySemanticsLabel('Sık sık'), findsOneWidget);
+    semantics.dispose();
   });
 
-  testWidgets('the path carries a word for where you are, and its chapters', (
+  testWidgets('the bar carries a word for where you are, and its chapters', (
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
     await pumpScreen(
       tester,
-      const Scaffold(
-        body: Padding(
-          padding: EdgeInsets.all(24),
-          child: ReviewPath(stage: ReviewStage.answering, step: 2),
+      Builder(
+        builder: (context) => Scaffold(
+          body: Padding(
+            padding: const EdgeInsets.all(24),
+            child: BabSegments(
+              fill: barFill(ReviewStage.answering, step: 2) ?? 0,
+              label: pathCaption(context, ReviewStage.answering, step: 2),
+            ),
+          ),
         ),
       ),
     );
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.text('Cevaplar · 3 / 8'), findsOneWidget);
     expect(
       find.bySemanticsLabel('Bu Ay Biz yolu: Cevaplar · 3 / 8'),
       findsOneWidget,
@@ -78,14 +79,38 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('reduced motion: the path and the seal show their end state '
+  test('six segments: the introduction, the private steps a step at a time, '
+      'the envelope and the opening; nothing after', () {
+    expect(barFill(ReviewStage.intro), 1);
+    expect(barFill(ReviewStage.answering), closeTo(1.375, 1e-9));
+    expect(barFill(ReviewStage.answering, step: 7), 4);
+    expect(barFill(ReviewStage.waiting), 5);
+    expect(barFill(ReviewStage.reveal), 6);
+    for (final s in [
+      ReviewStage.topic,
+      ReviewStage.pause,
+      ReviewStage.afterTalk,
+      ReviewStage.summary,
+    ]) {
+      expect(barFill(s), isNull, reason: '$s');
+    }
+    // It only ever moves forward through the steps.
+    var last = 0.0;
+    for (var i = 0; i < 8; i++) {
+      final v = barFill(ReviewStage.answering, step: i)!;
+      expect(v, greaterThan(last));
+      last = v;
+    }
+  });
+
+  testWidgets('reduced motion: the bar and the seal show their end state '
       'at once', (tester) async {
     await pumpScreen(
       tester,
       const Scaffold(
         body: Column(
           children: [
-            ReviewPath(stage: ReviewStage.summary),
+            BabSegments(fill: 6),
             ReviewSeal(
               level: SealLevel.full,
               month: 'Ekim',
@@ -99,7 +124,7 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 130));
     expect(tester.takeException(), isNull);
-    expect(find.text('Ekim'), findsOneWidget);
+    expect(find.textContaining('EKİM'), findsOneWidget);
   });
 
   testWidgets('the seal lands with the success haptic, once, and not when '
@@ -162,12 +187,14 @@ void main() {
     Future<void> pump(
       WidgetTester tester,
       MonthlyCard c, {
-      bool compact = false,
+      bool brief = false,
     }) => pumpScreen(
       tester,
       Scaffold(
-        body: Center(
-          child: Postcard(card: c, width: 300, compact: compact),
+        body: SingleChildScrollView(
+          child: Center(
+            child: Postcard(card: c, width: 300, brief: brief),
+          ),
         ),
       ),
     );
@@ -209,10 +236,10 @@ void main() {
         'month\'s own', (tester) async {
       await pump(tester, card(scene: 'a_future_scene'));
       expect(tester.takeException(), isNull);
-      expect(find.byType(LoveFigure), findsOneWidget);
+      expect(find.byType(BabScene), findsOneWidget);
     });
 
-    testWidgets('compact: scene, month and words only', (tester) async {
+    testWidgets('brief: scene, month and words only', (tester) async {
       await pump(
         tester,
         card(
@@ -221,7 +248,7 @@ void main() {
             CardPromise(mine: true, key: 'opn_12', text: 'Pazar akşamı plan'),
           ],
         ),
-        compact: true,
+        brief: true,
       );
       expect(find.text('Pazar akşamı plan'), findsNothing);
       expect(find.textContaining('Konuştuğunuz'), findsNothing);

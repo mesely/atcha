@@ -80,7 +80,8 @@ void main() {
     ]);
     expect(
       find.text(
-        'Yanıtlamak için mesajı sağa kaydır; daha fazlası için basılı tut.',
+        'Bir mesajı sağa çekerek yanıtlayabilir, basılı tutarak daha '
+        'fazlasını görebilirsiniz.',
       ),
       findsOneWidget,
     );

@@ -1,4 +1,4 @@
-import 'package:atcha/design/art/art.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../fakes/fake_us_repository.dart';
@@ -19,7 +19,13 @@ void main() {
       expect(find.bySemanticsLabel('1078 gündür birlikte'), findsOneWidget);
       expect(find.text('Yaklaşan'), findsOneWidget);
       expect(find.text('3. yılınıza 3 hafta'), findsNothing);
-      expect(find.byType(LinkMedal), findsWidgets);
+      expect(find.byKey(const ValueKey('biz-history')), findsOneWidget);
+      expect(find.byKey(const ValueKey('biz-capsule')), findsOneWidget);
+      expect(find.byKey(const ValueKey('biz-premium')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('top-actions-settings')),
+        findsOneWidget,
+      );
       expect(tester.takeException(), isNull);
     },
   );

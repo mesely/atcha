@@ -15,7 +15,7 @@ void main() {
       await env.init();
       await pumpRitualApp(tester, env, initialLocation: '/settings/safety');
 
-      expect(find.text('Destek ve güvenlik'), findsOneWidget);
+      expect(find.text('DESTEK VE GÜVENLİK'), findsOneWidget);
       expect(
         find.textContaining('terapi ya da danışmanlık hizmeti değildir'),
         findsOneWidget,

@@ -12,6 +12,10 @@ import '../../../../design/design.dart';
 /// report 6 "bekleme odası"): the user's own side of the first question,
 /// then three small things to do instead of an empty page. No guilt copy:
 /// nothing here says the partner is late.
+///
+/// Drawn as the board's rows: a tile, a title, a chevron. When the user has
+/// not answered yet, one quiet line leads in; once they have, the headline
+/// above says what is happening and the rows follow it.
 class WaitingRoomCard extends ConsumerStatefulWidget {
   const WaitingRoomCard({super.key, required this.answered, this.partnerName});
 
@@ -44,99 +48,65 @@ class _WaitingRoomCardState extends ConsumerState<WaitingRoomCard> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
-    final name = widget.partnerName;
-    return Container(
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 8),
-      decoration: BoxDecoration(
-        borderRadius: const BorderRadius.all(Radius.circular(24)),
-        color: context.veil(0.06),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (widget.answered) ...[
-            Row(
-              children: [
-                Icon(AtchaIcons.mail, size: 18, color: colors.textSecondary),
-                const SizedBox(width: AtchaSpace.sm),
-                Expanded(
-                  child: Text(
-                    l10n.waitingRoomTitle,
-                    style: type.headline.copyWith(color: colors.textPrimary),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: AtchaSpace.xs),
-            Text(
-              name == null || name.isEmpty
-                  ? l10n.waitingRoomBodyAnonymous
-                  : l10n.waitingRoomBody(name),
-              style: type.subhead.copyWith(color: colors.textSecondary),
-            ),
-          ] else
-            Text(
-              l10n.waitingRoomAnswerFirst,
-              style: type.subhead.copyWith(color: colors.textSecondary),
-            ),
-          const SizedBox(height: AtchaSpace.sm),
-          _Action(
-            icon: AtchaIcons.share,
-            label: l10n.waitingRoomShare,
-            onPressed: () => context.push(Routes.connect),
+    final at = context.at;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: 28),
+        if (!widget.answered) ...[
+          Text(
+            l10n.waitingRoomAnswerFirst,
+            style: AtType.small.copyWith(color: at.ivory2),
           ),
-          _Action(
-            icon: AtchaIcons.dateIdeas,
-            label: l10n.waitingRoomIdea,
-            onPressed: () => context.push(Routes.dateIdeas),
-          ),
-          _Action(
-            icon: AtchaIcons.anniversary,
-            label: l10n.waitingRoomDate,
-            onPressed: () => context.push(Routes.importantDates),
-          ),
+          const SizedBox(height: 6),
         ],
-      ),
+        _Action(
+          icon: AtIcons.share,
+          hue: AtHue.coral,
+          label: l10n.waitingRoomShare,
+          onPressed: () => context.push(Routes.connect),
+        ),
+        _Action(
+          object: 'mug',
+          hue: AtHue.kraft,
+          label: l10n.waitingRoomIdea,
+          onPressed: () => context.push(Routes.dateIdeas),
+        ),
+        _Action(
+          icon: AtIcons.calendar,
+          hue: AtHue.lav,
+          label: l10n.waitingRoomDate,
+          onPressed: () => context.push(Routes.importantDates),
+        ),
+      ],
     );
   }
 }
 
 class _Action extends StatelessWidget {
   const _Action({
-    required this.icon,
+    this.icon,
+    this.object,
+    required this.hue,
     required this.label,
     required this.onPressed,
   });
 
-  final IconData icon;
+  final String? icon;
+  final String? object;
+  final AtHue hue;
   final String label;
   final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
     return AtchaPressable(
       onPressed: onPressed,
       semanticLabel: label,
       excludeChildSemantics: true,
-      builder: (context, state) => ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: AtchaSpace.minTarget),
-        child: Row(
-          children: [
-            Icon(icon, size: 20, color: colors.rose),
-            const SizedBox(width: AtchaSpace.md),
-            Expanded(
-              child: Text(
-                label,
-                style: context.type.subhead.copyWith(color: colors.textPrimary),
-              ),
-            ),
-            Icon(AtchaIcons.forward, size: 16, color: colors.textTertiary),
-          ],
-        ),
-      ),
+      scaleOnPress: false,
+      builder: (context, state) =>
+          AtRow(title: label, hue: hue, icon: icon, object: object),
     );
   }
 }

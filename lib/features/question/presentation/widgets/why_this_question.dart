@@ -7,8 +7,8 @@ import '../../../../core/analytics/analytics.dart';
 import '../../../../core/supabase/failure.dart';
 import '../../../../design/design.dart';
 import '../../../discuss/presentation/discussion_providers.dart';
-import '../../../discuss/presentation/widgets/reply_choice.dart';
 import '../../data/question_trust_repository.dart';
+import 'answer_frame.dart';
 
 /// The small ⓘ on a revealed question: why it is here, what research it
 /// leans on and what that research does not show (report 2, "Bu soru neden
@@ -21,10 +21,9 @@ class WhyThisQuestionButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    return AtchaIconButton(
-      icon: AtchaIcons.info,
+    return AnswerBarButton(
+      AtIcons.info,
       semanticLabel: l10n.whyTitle,
-      size: 40,
       onPressed: () {
         unawaited(
           ref
@@ -51,10 +50,9 @@ class WhyThisQuestionSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final ctx = ref.watch(questionContextProvider(itemId));
-    final body = type.subhead.copyWith(color: colors.textSecondary);
+    final body = AtType.small.copyWith(color: at.ivory2);
 
     return ctx.when(
       loading: () => const Padding(
@@ -73,10 +71,7 @@ class WhyThisQuestionSheet extends ConsumerWidget {
             const SizedBox(height: AtchaSpace.md),
             if (evidence.isEmpty) Text(l10n.whyNoEvidence, style: body),
             for (final e in evidence.take(1))
-              Text(
-                e.citation,
-                style: type.footnote.copyWith(color: colors.textTertiary),
-              ),
+              Text(e.citation, style: AtType.cap.copyWith(color: at.ivory3)),
             const SizedBox(height: AtchaSpace.lg),
           ],
         );
@@ -85,9 +80,10 @@ class WhyThisQuestionSheet extends ConsumerWidget {
   }
 }
 
-/// Under a reveal: one line that turns the answers into a conversation,
-/// chosen by the question's follow-up kind, and four one-tap text
-/// replies that go into the item's conversation as messages.
+/// Under a reveal: a few one-tap starters that turn the answers into a
+/// conversation ("Neden bunu seçtin?"), as chips; each goes into the item's
+/// conversation as a message. When the question has a follow-up kind, one
+/// quiet line above them says what is worth asking.
 class RevealBridge extends ConsumerStatefulWidget {
   const RevealBridge({
     super.key,
@@ -115,41 +111,48 @@ class _RevealBridgeState extends ConsumerState<RevealBridge> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final followup = ref
         .watch(questionContextProvider(widget.itemId))
         .value
         ?.followupType;
     final bridge = followup == null ? '' : l10n.revealBridge(followup);
-    final micro = [
-      l10n.microUnderstood,
+    final starters = [
+      l10n.revealStarterWhy,
       l10n.microDidntKnow,
-      l10n.microCurious,
-      l10n.microFeelsGood,
+      l10n.revealStarterRemind,
     ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (bridge.isNotEmpty) ...[
-          Text(bridge, style: type.subhead.copyWith(color: colors.textPrimary)),
-          const SizedBox(height: AtchaSpace.sm),
+          Text(
+            bridge,
+            textAlign: TextAlign.center,
+            style: AtType.small.copyWith(color: at.ivory2),
+          ),
+          const SizedBox(height: 10),
         ],
-        // Four equal options: two by two, never three and an orphan.
-        ReplyChoice.grid([
-          for (final m in micro)
-            ReplyChoice(
-              label: m,
-              selected: _sent == m,
-              onPressed: _sent != null ? null : () => _send(m),
-            ),
-        ]),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 6,
+          runSpacing: 8,
+          children: [
+            for (final m in starters)
+              AtChip(
+                m,
+                on: _sent == m,
+                onPressed: _sent != null ? null : () => _send(m),
+              ),
+          ],
+        ),
         if (_sent != null) ...[
-          const SizedBox(height: AtchaSpace.xs),
+          const SizedBox(height: 6),
           Text(
             l10n.microSent,
-            style: type.footnote.copyWith(color: colors.textTertiary),
+            textAlign: TextAlign.center,
+            style: AtType.cap.copyWith(color: at.ivory3),
           ),
         ],
       ],

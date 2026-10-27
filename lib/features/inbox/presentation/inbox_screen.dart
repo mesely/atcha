@@ -6,10 +6,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
-import '../../../core/time/relative_activity_time.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../discuss/presentation/widgets/konus_row.dart' show KonusTime;
 import '../../guides/presentation/guide_providers.dart';
 import '../../play/domain/together.dart';
 import '../../play/presentation/play_providers.dart';
@@ -120,6 +120,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final at = context.at;
     final inbox = ref.watch(inboxProvider);
     final together = ref.watch(togetherProvider);
     final partner = ref.watch(
@@ -150,7 +151,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
     final List<Widget> body;
     if (first == null && inbox.hasError) {
       body = [
-        const SizedBox(height: AtchaSpace.xl),
+        const SizedBox(height: 24),
         ErrorState(
           title: l10n.inboxLoadError,
           message: mapError(inbox.error!).message(l10n),
@@ -158,62 +159,153 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
         ),
       ];
     } else if (first == null) {
-      body = const [SizedBox(height: AtchaSpace.xl), _InboxSkeleton()];
+      body = const [SizedBox(height: 12), _InboxSkeleton()];
     } else if (entries.isEmpty && yourTurn.isEmpty) {
       body = [
-        const SizedBox(height: AtchaSpace.x2l),
-        EmptyState(
-          art: const LoveScene(LoveSpot.empty, height: 150, settle: false),
-          title: l10n.inboxEmptyTitle,
-          message: l10n.inboxEmptyBody,
-          centered: true,
+        const SizedBox(height: 40),
+        Center(
+          child: AtStage(
+            arch: true,
+            wall: at.hue(AtHue.rose).felt,
+            floor: const Color(0x33000000),
+            width: 168,
+            height: 200,
+            sceneHeightFactor: .72,
+            sceneBottomFactor: .07,
+            scene: ExcludeSemantics(
+              child: Image.asset(
+                AtchaLove.phones.asset,
+                height: 144,
+                gaplessPlayback: true,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 22),
+        Semantics(
+          header: true,
+          child: Text(
+            l10n.inboxEmptyTitle,
+            textAlign: TextAlign.center,
+            style: AtType.h3.copyWith(color: at.ivory),
+          ),
+        ),
+        const SizedBox(height: 10),
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 290),
+            child: Text(
+              l10n.inboxEmptyBody,
+              textAlign: TextAlign.center,
+              style: AtType.small.copyWith(color: at.ivory2),
+            ),
+          ),
         ),
       ];
     } else {
       body = [
         if (yourTurn.isNotEmpty) ...[
-          for (final (i, a) in yourTurn.take(5).indexed) ...[
-            if (i > 0) const SizedBox(height: AtchaSpace.sm),
+          for (final a in yourTurn.take(5))
             TogetherRow(
               activity: a,
               partnerName: name,
               onPressed: () => unawaited(_openTogether(a)),
             ),
-          ],
-          if (entries.isNotEmpty) const SizedBox(height: AtchaSpace.md),
+          const SizedBox(height: 6),
         ],
         for (final e in entries)
           _InboxRow(entry: e, partnerName: name, onPressed: () => _open(e)),
         if (_hasMore && entries.length >= 30) ...[
-          const SizedBox(height: AtchaSpace.lg),
-          AtchaButton.secondary(
-            label: l10n.inboxMore,
-            loading: _loadingOlder,
-            onPressed: _loadingOlder ? null : () => _loadOlder(entries),
+          const SizedBox(height: 20),
+          Center(
+            child: _loadingOlder
+                ? const AtchaPairLoader()
+                : AtButton(
+                    label: l10n.inboxMore,
+                    kind: AtButtonKind.ghost,
+                    small: true,
+                    expand: false,
+                    onPressed: () => unawaited(_loadOlder(entries)),
+                  ),
           ),
         ],
       ];
     }
 
-    return AtchaPage(
-      onRefresh: refresh,
-      children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: AtchaPageTitle(
-                title: l10n.inboxTitle,
-                lead: l10n.inboxLead,
-              ),
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: SafeArea(
+        bottom: false,
+        child: AtchaRefresh(
+          onRefresh: refresh,
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: EdgeInsets.fromLTRB(
+              24,
+              0,
+              24,
+              MediaQuery.paddingOf(context).bottom + 26,
             ),
-            const SizedBox(width: AtchaSpace.lg),
-            const LinkMedal(AtchaLinkMedal.bildirim, size: 72),
-          ],
+            children: [
+              Align(
+                alignment: Alignment.centerLeft,
+                child: AtIconButton(
+                  AtIcons.back,
+                  key: const ValueKey('inbox-back'),
+                  semanticLabel: l10n.commonBack,
+                  onPressed: () => unawaited(Navigator.of(context).maybePop()),
+                ),
+              ),
+              const SizedBox(height: 14),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Large text grows the title, never so far that a
+                        // word breaks in the middle.
+                        LayoutBuilder(
+                          builder: (context, c) {
+                            final style = AtType.h1.copyWith(
+                              fontSize: 38,
+                              height: 44 / 38,
+                              color: at.ivory,
+                            );
+                            return Semantics(
+                              header: true,
+                              child: Text(
+                                l10n.inboxTitle,
+                                style: style,
+                                textScaler: AtchaType.wordSafeDisplayScaler(
+                                  context,
+                                  text: l10n.inboxTitle,
+                                  style: style,
+                                  maxWidth: c.maxWidth,
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          l10n.inboxLead,
+                          style: AtType.small.copyWith(color: at.ivory2),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  const LinkMedal(AtchaLinkMedal.bildirim, size: 64),
+                ],
+              ),
+              const SizedBox(height: 14),
+              ...body,
+            ],
+          ),
         ),
-        const SizedBox(height: AtchaSpace.xl),
-        ...body,
-      ],
+      ),
     );
   }
 }
@@ -254,30 +346,28 @@ String inboxSentence(AppLocalizations l10n, InboxEntry e, String partnerName) {
   };
 }
 
-/// What a row is about, as a glyph and the hue of its section.
-(IconData, AtchaHue) _markFor(InboxEntry e) => switch (e.kind) {
-  'weekly_report' => (AtchaIcons.insights, AtchaHue.shared),
-  'discussion_message' || 'talk_topic' => (AtchaIcons.discuss, AtchaHue.talk),
-  'memory_message' || 'memory_added' => (AtchaIcons.gallery, AtchaHue.memories),
+/// What a row is about, as a thread-line glyph and the hue of its section.
+(String, AtHue) _markFor(InboxEntry e) => switch (e.kind) {
+  'weekly_report' => (AtIcons.star, AtHue.nar),
+  'discussion_message' || 'talk_topic' => (AtIcons.talk, AtHue.rose),
+  'memory_message' || 'memory_added' => (AtIcons.image, AtHue.kraft),
   'game_started' ||
   'game_turn' ||
-  'game_results' => (AtchaIcons.games, AtchaHue.play),
+  'game_results' => (AtIcons.puzzle, AtHue.lav),
   'guide_started' ||
   'guide_turn' ||
-  'guide_results' => (AtchaIcons.guides, AtchaHue.journey),
+  'guide_results' => (AtIcons.map, AtHue.cini),
   'game_nudge' ||
   'guide_nudge' ||
-  'question_nudge' => (AtchaIcons.handHeart, AtchaHue.daily),
-  'duel_invite' => (AtchaIcons.trophy, AtchaHue.play),
-  'capsule_ready' => (AtchaIcons.letter, AtchaHue.memories),
-  'partner_reacted' => (AtchaIcons.reactions, AtchaHue.talk),
-  'date_plan_reminder' => (AtchaIcons.dateIdeas, AtchaHue.shared),
-  'important_date' ||
-  'anniversary' ||
-  'milestone' => (AtchaIcons.anniversary, AtchaHue.shared),
-  'partner_joined' => (AtchaIcons.heart, AtchaHue.shared),
-  'premium_shared' => (AtchaIcons.crown, AtchaHue.shared),
-  _ => (AtchaIcons.today, AtchaHue.daily),
+  'question_nudge' => (AtIcons.hand, AtHue.saffron),
+  'duel_invite' => (AtIcons.flag, AtHue.coral),
+  'capsule_ready' => (AtIcons.envelope, AtHue.kraft),
+  'partner_reacted' => (AtIcons.heart, AtHue.nar),
+  'date_plan_reminder' => (AtIcons.calendar, AtHue.coral),
+  'important_date' || 'anniversary' || 'milestone' => (AtIcons.gift, AtHue.nar),
+  'partner_joined' => (AtIcons.us, AtHue.nar),
+  'premium_shared' => (AtIcons.star, AtHue.saffron),
+  _ => (AtIcons.today, AtHue.saffron),
 };
 
 class _InboxRow extends StatelessWidget {
@@ -293,55 +383,36 @@ class _InboxRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
     final sentence = inboxSentence(context.l10n, entry, partnerName);
+    final (icon, hue) = _markFor(entry);
     // The shared list grammar: the source on the left, the sentence in the
     // middle, the time at the top right, the unread dot below it.
-    return InboxRow(
-      onPressed: onPressed,
-      semanticLabel: sentence,
+    return AtRow(
       title: sentence,
-      titleLines: 3,
-      emphasis: entry.unread,
-      time: RelativeActivityLabel(at: entry.createdAt),
-      leading: _KindMark(entry),
-      status: entry.unread
-          ? Container(
+      hue: hue,
+      leading: ExcludeSemantics(
+        child: AtTile(hue: hue, icon: icon, size: 46),
+      ),
+      trailing: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          KonusTime(key: const ValueKey('inbox-time'), at: entry.createdAt),
+          if (entry.unread) ...[
+            const SizedBox(height: 8),
+            Container(
               key: const ValueKey('inbox-unread-dot'),
-              width: 8,
-              height: 8,
+              width: 9,
+              height: 9,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: colors.rose,
+                color: context.at.hue(AtHue.rose).deep,
               ),
-            )
-          : null,
-    );
-  }
-}
-
-/// The source of a row: a round tint in the hue of its section with the
-/// glyph of what happened.
-class _KindMark extends StatelessWidget {
-  const _KindMark(this.entry);
-
-  final InboxEntry entry;
-
-  @override
-  Widget build(BuildContext context) {
-    final (icon, hue) = _markFor(entry);
-    final tone = context.colors.hue(hue);
-    return ExcludeSemantics(
-      child: Container(
-        width: 48,
-        height: 48,
-        decoration: BoxDecoration(shape: BoxShape.circle, color: tone.tint),
-        child: Icon(
-          icon,
-          size: AtchaIcons.scaled(context, 22),
-          color: tone.ink,
-        ),
+            ),
+          ],
+        ],
       ),
+      onPressed: onPressed,
     );
   }
 }
@@ -350,19 +421,21 @@ class _InboxSkeleton extends StatelessWidget {
   const _InboxSkeleton();
 
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      for (var i = 0; i < 5; i++)
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: AtchaSpace.sm),
-          child: Container(
-            height: 52,
-            decoration: BoxDecoration(
-              color: context.colors.textPrimary.withValues(alpha: 0.05),
-              borderRadius: AtchaRadius.mdAll,
+  Widget build(BuildContext context) => Skeleton(
+    child: Column(
+      children: [
+        for (var i = 0; i < 5; i++)
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 12),
+            child: Row(
+              children: [
+                SkeletonBox(width: 46, height: 46),
+                SizedBox(width: 12),
+                Expanded(child: SkeletonBox(height: 14)),
+              ],
             ),
           ),
-        ),
-    ],
+      ],
+    ),
   );
 }

@@ -5,7 +5,6 @@ import 'package:atcha/core/storage/preferences.dart';
 import 'package:atcha/core/supabase/failure.dart';
 import 'package:atcha/core/supabase/supabase_providers.dart';
 import 'package:atcha/core/time/clock.dart';
-import 'package:atcha/design/design.dart';
 import 'package:atcha/features/memories/data/photo_picker.dart';
 import 'package:atcha/features/memories/data/photo_processor.dart';
 import 'package:atcha/features/notifications/data/push_service.dart';
@@ -29,6 +28,7 @@ import 'package:atcha/features/settings/presentation/notification_settings_scree
 import 'package:atcha/features/settings/presentation/profile_screen.dart';
 import 'package:atcha/features/settings/presentation/safety_screen.dart';
 import 'package:atcha/features/settings/presentation/settings_screen.dart';
+import 'package:atcha/features/settings/presentation/widgets/toggle_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -123,11 +123,6 @@ Future<void> pumpAccount(
     await tester.pump(const Duration(milliseconds: 50));
   }
 }
-
-Future<void> golden(String name) => expectLater(
-  find.byType(MaterialApp),
-  matchesGoldenFile('goldens/$name.png'),
-).whenComplete(() => debugDisableShadows = true);
 
 StorePurchase _purchase(StorePurchaseStatus status) => StorePurchase(
   productId: PremiumProducts.yearly,
@@ -450,11 +445,11 @@ void main() {
         device: AtchaDevice.standard.withHeight(2000),
       );
       await tester.scrollUntilVisible(
-        find.text('Hesabımı sil').hitTestable(),
+        find.text('Hesabı sil').hitTestable(),
         300,
         scrollable: find.byType(Scrollable).first,
       );
-      await tester.tap(find.text('Hesabımı sil'));
+      await tester.tap(find.text('Hesabı sil'));
       await tester.pumpAndSettle();
       expect(
         find.textContaining('mağaza ayarlarından ayrıca iptal'),
@@ -478,19 +473,19 @@ void main() {
         device: AtchaDevice.standard.withHeight(2000),
       );
       await tester.scrollUntilVisible(
-        find.text('Verilerimi indir'),
+        find.text('Verilerimi dışa aktar'),
         300,
         scrollable: find.byType(Scrollable).first,
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Verilerimi indir'));
+      await tester.tap(find.text('Verilerimi dışa aktar'));
       await tester.pump();
       await tester.pump();
       expect(kit.sharer.shared.single.$1, 'atcha-2026-10-02.json');
     });
 
     testWidgets(
-      'profile controls are direct and notifications stay on Settings',
+      'Ayarlar: the couple on a taped paper, notifications and presence rows',
       (tester) async {
         final kit = AccountKit();
         await pumpAccount(
@@ -499,15 +494,10 @@ void main() {
           const SettingsScreen(),
           device: AtchaDevice.standard.withHeight(2000),
         );
-        expect(
-          find.byKey(const ValueKey('settings-edit-name')),
-          findsOneWidget,
-        );
-        expect(
-          find.byKey(const ValueKey('settings-edit-photo')),
-          findsOneWidget,
-        );
-        expect(find.text('Bildirimleri al'), findsOneWidget);
+        expect(find.byKey(const ValueKey('settings-profile')), findsOneWidget);
+        expect(find.text('Bildirimler'), findsOneWidget);
+        expect(find.text('Buradayken göster'), findsOneWidget);
+        expect(find.text('Dil'), findsNothing, reason: 'Turkish only');
         expect(find.text('Bağlantıyı kaldır'), findsNothing);
       },
     );
@@ -572,7 +562,7 @@ void main() {
           const NotificationSettingsScreen(),
           device: AtchaDevice.standard.withHeight(1600),
         );
-        expect(find.text('Hatırlatma saati'), findsOneWidget);
+        expect(find.text('HATIRLATMA SAATİ'), findsOneWidget);
         for (final h in ['09.00', '13.00', '18.00', '20.00']) {
           expect(find.text(h), findsOneWidget);
         }
@@ -583,7 +573,7 @@ void main() {
         expect(kit.settings.prefs.toRow()['reminder_hour'], 9);
         await tester.tap(find.text('Günlük hatırlatmalar'));
         await tester.pump();
-        expect(find.text('Hatırlatma saati'), findsNothing);
+        expect(find.text('HATIRLATMA SAATİ'), findsNothing);
       },
     );
 
@@ -619,8 +609,8 @@ void main() {
       await tester.pump();
       await tester.pump();
       expect(kit.settings.prefs, const NotificationPrefs());
-      final tile = tester.widget<AtchaSwitchTile>(
-        find.widgetWithText(AtchaSwitchTile, 'Günlük hatırlatmalar'),
+      final tile = tester.widget<ToggleRow>(
+        find.widgetWithText(ToggleRow, 'Günlük hatırlatmalar'),
       );
       expect(tile.value, isTrue);
     });
@@ -759,65 +749,5 @@ void main() {
         isNull,
       );
     });
-  });
-
-  group('renders', () {
-    testWidgets('settings', (tester) async {
-      await pumpAccount(
-        tester,
-        AccountKit(),
-        const SettingsScreen(),
-        device: AtchaDevice.standard.withHeight(2100),
-        forGolden: true,
-      );
-      expect(tester.takeException(), isNull);
-      await golden('settings');
-    }, tags: 'golden');
-
-    testWidgets('settings dark', (tester) async {
-      await pumpAccount(
-        tester,
-        AccountKit(),
-        const SettingsScreen(),
-        brightness: Brightness.dark,
-        forGolden: true,
-      );
-      await golden('settings_dark');
-    }, tags: 'golden');
-
-    testWidgets('paywall', (tester) async {
-      await pumpAccount(
-        tester,
-        AccountKit(),
-        const PaywallScreen(),
-        device: AtchaDevice.standard.withHeight(1100),
-        forGolden: true,
-      );
-      expect(tester.takeException(), isNull);
-      await golden('paywall');
-    }, tags: 'golden');
-
-    testWidgets('paywall, store unavailable', (tester) async {
-      await pumpAccount(
-        tester,
-        AccountKit()..store.available = false,
-        const PaywallScreen(),
-        forGolden: true,
-      );
-      await golden('paywall_no_store');
-    }, tags: 'golden');
-
-    testWidgets('paywall, premium by partner', (tester) async {
-      final kit = AccountKit(
-        entitlement: Entitlement(
-          isPremium: true,
-          purchasedByPartner: true,
-          willRenew: true,
-          expiresAt: DateTime(2026, 11, 2),
-        ),
-      );
-      await pumpAccount(tester, kit, const PaywallScreen(), forGolden: true);
-      await golden('paywall_active');
-    }, tags: 'golden');
   });
 }

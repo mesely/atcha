@@ -58,25 +58,27 @@ Future<String> answerInUi(
 
 /// Signs up through the email-code screens, reading the code from the mail
 /// catcher. Ends on the first onboarding step. [entry] is the welcome
-/// button ("Başla", or "Davet kodum var" for a joiner).
+/// button ("Başlayalım").
 Future<void> signInWithEmailUi(
   Driver d,
   String email, {
   String? shotPrefix,
-  String entry = 'Başla',
+  String entry = 'Başlayalım',
 }) async {
-  await d.untilText('Her gün biraz daha yakın.');
+  await d.untilText(
+    'Her gün küçük bir soru. Cevaplarınız ikiniz de bitirince açılır.',
+  );
   await d.settle(rounds: 30);
   if (shotPrefix != null) await d.screenshot('${shotPrefix}01_welcome');
   await d.tapText(entry);
 
-  await d.untilText('E-postanla başlayalım.');
+  await d.untilText('E-posta ile başlayalım');
   await d.type(email);
   await d.settle(rounds: 2);
   if (shotPrefix != null) await d.screenshot('${shotPrefix}02_email');
   await d.tapText('Kodu gönder');
 
-  await d.untilText('E-postanı kontrol et.');
+  await d.untilText('Kodunuz yolda');
   String? code;
   await d.until(
     () => (code = latestMailCode(d.env, email)) != null,
@@ -87,7 +89,7 @@ Future<void> signInWithEmailUi(
   await d.settle(rounds: 10);
   if (shotPrefix != null) await d.screenshot('${shotPrefix}03_code');
   await d.type(code!);
-  await d.untilText('Sana nasıl seslenelim?');
+  await d.untilText('Size nasıl seslenelim?');
 }
 
 /// A fast path for scenarios that are not about sign-up: a password user
@@ -114,11 +116,12 @@ Future<String> signUpAndOnboardApi(Driver d, String name) async {
   return userId;
 }
 
-/// The invite code on screen (`K7QM 2XAB`), without the space.
+/// The invite code in the link on screen (`atcha.app/i/K7QM2XAB`).
 String? inviteCodeOnScreen(Driver d) {
-  final pattern = RegExp(r'^[A-Z0-9]{4} [A-Z0-9]{4}$');
+  final pattern = RegExp(r'^atcha\.app/i/([A-Z0-9]{8})$');
   for (final t in d.visibleTexts()) {
-    if (pattern.hasMatch(t)) return t.replaceAll(' ', '');
+    final match = pattern.firstMatch(t);
+    if (match != null) return match.group(1);
   }
   return null;
 }

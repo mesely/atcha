@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
 
-import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../onboarding/presentation/widgets/flow_layout.dart';
 import '../../domain/invite.dart';
-import 'pair_mark.dart';
 
 /// Normalizes as the user types or pastes (see [normalizeInviteCode]).
 class InviteCodeInputFormatter extends TextInputFormatter {
@@ -25,11 +24,11 @@ class InviteCodeInputFormatter extends TextInputFormatter {
   }
 }
 
-/// The user's own code as a share card: the pairing scene leaning over an
-/// ivory paper ticket, the code set large in wine ink so it can be read
-/// aloud, its expiry and a copy action.
-class InviteCodeCard extends StatelessWidget {
-  const InviteCodeCard({
+/// The user's own link as the board draws it on the invite paper: a recessed
+/// veil with the link in medium ink and a copy icon at its end. The whole row
+/// copies; once copied it says so in place for a moment.
+class InviteLinkField extends StatelessWidget {
+  const InviteLinkField({
     super.key,
     required this.invite,
     required this.onCopy,
@@ -39,226 +38,195 @@ class InviteCodeCard extends StatelessWidget {
   final InviteCode invite;
   final VoidCallback onCopy;
 
-  /// Just copied: the action confirms itself in place.
+  /// Just copied: the row confirms itself in place.
   final bool copied;
 
-  /// How far the scene overlaps the top of the paper.
-  static const double sceneOverlap = AtchaSpace.x2l;
+  /// `atcha.app/i/K7QM2XAB`: the link without its scheme.
+  static String display(String code) {
+    final link = inviteLink(code);
+    return '${link.host}${link.path}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final l10n = context.l10n;
+    return AtchaPressable(
+      onPressed: onCopy,
+      borderRadius: BorderRadius.circular(14),
+      semanticLabel: copied ? l10n.connectCopied : l10n.connectCopyLink,
+      excludeChildSemantics: true,
+      pressScale: 0.99,
+      minSize: const Size(44, 44),
+      focusRingColor: at.ink,
+      builder: (context, state) => Container(
+        constraints: const BoxConstraints(minHeight: 44),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(
+          color: at.ink.withValues(alpha: .06),
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              // The whole link, always: large text shrinks it to fit (a link
+              // has nowhere to break).
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  copied ? l10n.connectCopied : display(invite.code),
+                  maxLines: 1,
+                  textScaler: MediaQuery.textScalerOf(context)
+                      .clamp(maxScaleFactor: 1.4),
+                  style: AtType.small.copyWith(
+                    color: at.ink,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            AtIcon(
+              copied ? AtIcons.check : AtIcons.copy,
+              size: 20,
+              color: at.ink2,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The small right-hand line of the invite paper's head: the last day the
+/// link works.
+class InviteExpiry extends StatelessWidget {
+  const InviteExpiry({super.key, required this.expiresAt});
+
+  final DateTime expiresAt;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final height = MediaQuery.sizeOf(context).height;
-    // The scene gives way on short screens; the code never does.
-    final sceneWidth = (height * 0.3).clamp(
-      AtchaSpace.x5l * 2,
-      AtchaSpace.x5l * 3 + AtchaSpace.xl,
+    final day = DateFormat.MMMMd(Localizations.localeOf(context).toString())
+        .format(expiresAt);
+    return Text(
+      l10n.connectValidUntilShort(day),
+      style: AtType.cap.copyWith(color: context.at.ink3),
     );
+  }
+}
+
+/// "Hilal size bir soru bıraktı.": recognition before commitment. The
+/// inviter's name in the serif, the invite on its taped paper with the pair
+/// looking over its edge, "Katıl" and the way out under it.
+class InvitePreviewView extends StatelessWidget {
+  const InvitePreviewView({
+    super.key,
+    required this.preview,
+    required this.onJoin,
+    required this.otherLabel,
+    required this.onOther,
+    this.joining = false,
+    this.joinEnabled = true,
+    this.problem,
+  });
+
+  final InvitePreview preview;
+  final VoidCallback onJoin;
+  final bool joining;
+  final bool joinEnabled;
+
+  /// The way out: another code, or the day's page.
+  final String otherLabel;
+  final VoidCallback? onOther;
+
+  /// Why joining did not work, in words, under the button.
+  final JoinProblem? problem;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final l10n = context.l10n;
+    final inviter = preview.inviterFirstName;
+    final failure = problem == null ? null : joinProblemCopy(problem!, l10n);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Center(
-          child: LoveFigure(
-            AtchaLove.forehead,
-            height: sceneWidth * 0.9,
-            settle: false,
-          ),
+        FlowHeader(
+          title: inviter.isEmpty
+              ? l10n.connectInvitedYouAnonymous
+              : l10n.connectInvitedYou(inviter),
+          body: l10n.connectJoinBody,
+          bodyMaxWidth: 320,
         ),
-        Transform.translate(
-          offset: const Offset(0, -sceneOverlap),
-          child: PaperCard(
-            stack: 1,
-            padding: const EdgeInsets.fromLTRB(
-              AtchaSpace.xl,
-              AtchaSpace.lg,
-              AtchaSpace.lg,
-              AtchaSpace.sm,
-            ),
-            child: Builder(
-              builder: (context) {
-                final type = context.type;
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+        SizedBox(height: flowCardGap(context)),
+        FlowCard(
+          eyebrow: l10n.connectInviterEyebrow,
+          peekAlt: false,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Container(
+                constraints: const BoxConstraints(minHeight: 44),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 10,
+                ),
+                decoration: BoxDecoration(
+                  color: at.ink.withValues(alpha: .06),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Row(
                   children: [
-                    Row(
-                      children: [
-                        Expanded(child: Eyebrow(l10n.connectCodeEyebrow)),
-                        const AtchaScene(
-                          AtchaIllustration.markWine,
-                          width: AtchaSpace.x2l,
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: AtchaSpace.md),
-                    Semantics(
-                      label: l10n.connectCodeSemantics(
-                        spellInviteCode(invite.code),
-                      ),
-                      excludeSemantics: true,
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: AlignmentDirectional.centerStart,
-                        child: Text(
-                          formatInviteCode(invite.code),
-                          maxLines: 1,
-                          textScaler: AtchaType.displayScaler(context),
-                          style: type
-                              .tabular(type.display)
-                              .copyWith(
-                                color: context.ink,
-                                letterSpacing: AtchaSpace.xs,
-                              ),
+                    AtIcon(AtIcons.heart, size: 20, color: at.ink2),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        inviter.isEmpty ? l10n.appName : inviter,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AtType.body.copyWith(
+                          color: at.ink,
+                          fontWeight: FontWeight.w500,
+                          fontSize: 15,
                         ),
                       ),
-                    ),
-                    const SizedBox(height: AtchaSpace.md),
-                    Container(
-                      height: AtchaSpace.hairline,
-                      color: context.hairline,
-                    ),
-                    const SizedBox(height: AtchaSpace.xs),
-                    LayoutBuilder(
-                      builder: (context, constraints) {
-                        final validity = Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 1),
-                              child: Icon(
-                                AtchaIcons.waiting,
-                                size: AtchaIcons.scaled(
-                                  context,
-                                  AtchaIcons.sizeSmall,
-                                ),
-                                color: context.inkTertiary,
-                              ),
-                            ),
-                            const SizedBox(width: AtchaSpace.xs),
-                            Expanded(
-                              child: Text(
-                                l10n.connectValidUntil(invite.expiresAt),
-                                style: type.caption.copyWith(
-                                  color: context.inkTertiary,
-                                ),
-                              ),
-                            ),
-                          ],
-                        );
-                        final copy = Semantics(
-                          liveRegion: copied,
-                          child: AtchaButton.tertiary(
-                            label: copied
-                                ? l10n.connectCopied
-                                : l10n.connectCopy,
-                            icon: copied ? AtchaIcons.check : AtchaIcons.copy,
-                            compact: true,
-                            haptic: AtchaHaptic.selection,
-                            onPressed: onCopy,
-                          ),
-                        );
-                        // Large text or a narrow ticket: the expiry gets
-                        // the full line and the action sits under it,
-                        // instead of both squeezing into one row.
-                        final stacked =
-                            MediaQuery.textScalerOf(context).scale(13) > 19.5 ||
-                            constraints.maxWidth < 220;
-                        if (stacked) {
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const SizedBox(height: AtchaSpace.xs),
-                              validity,
-                              const SizedBox(height: AtchaSpace.xs),
-                              Align(
-                                alignment: AlignmentDirectional.centerEnd,
-                                child: copy,
-                              ),
-                            ],
-                          );
-                        }
-                        return Row(
-                          children: [
-                            Expanded(child: validity),
-                            const SizedBox(width: AtchaSpace.sm),
-                            copy,
-                          ],
-                        );
-                      },
                     ),
                   ],
-                );
-              },
-            ),
+                ),
+              ),
+              const SizedBox(height: 18),
+              if (failure != null) ...[
+                PaperNote('${failure.title} ${failure.body}', problem: true),
+                const SizedBox(height: 14),
+              ],
+              FlowButton(
+                label: l10n.connectJoin,
+                onPressed: joinEnabled && !joining ? onJoin : null,
+              ),
+            ],
           ),
         ),
+        const SizedBox(height: 8),
+        Center(child: AtLink(otherLabel, onPressed: joining ? null : onOther)),
       ],
     );
   }
 }
 
-/// "Hilal seni davet etti.": recognition before commitment. The two of you
-/// already overlap in the mark, lit from behind, and the line is set in
-/// the serif: an invitation is one of the story's moments.
-class InvitePreviewView extends StatelessWidget {
-  const InvitePreviewView({
-    super.key,
-    required this.yourName,
-    required this.preview,
-  });
+/// A join problem under a field on paper.
+class PaperProblem extends StatelessWidget {
+  const PaperProblem({super.key, required this.problem});
 
-  final String yourName;
-  final InvitePreview preview;
-
-  static const double markSize = AtchaSpace.x5l + AtchaSpace.sm;
+  final JoinProblem problem;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
-    final l10n = context.l10n;
-    final inviter = preview.inviterFirstName;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        FlowGlow(
-          color: colors.champagne,
-          strength: 0.22,
-          child: Padding(
-            padding: const EdgeInsets.all(AtchaSpace.xl),
-            child: PairMark(
-              size: markSize,
-              yourName: yourName,
-              partnerName: inviter.isEmpty ? null : inviter,
-              lens: 1,
-              reserveTravel: false,
-            ),
-          ),
-        ),
-        const SizedBox(height: AtchaSpace.lg),
-        Semantics(
-          header: true,
-          liveRegion: true,
-          child: Text(
-            inviter.isEmpty
-                ? l10n.connectInvitedYouAnonymous
-                : l10n.connectInvitedYou(inviter),
-            textAlign: TextAlign.center,
-            textScaler: AtchaType.displayScaler(context),
-            style: type.moment.copyWith(color: colors.textPrimary),
-          ),
-        ),
-        const SizedBox(height: AtchaSpace.md),
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AtchaSpace.x5l * 4),
-          child: Text(
-            l10n.connectJoinBody,
-            textAlign: TextAlign.center,
-            style: type.body.copyWith(color: colors.textSecondary),
-          ),
-        ),
-      ],
-    );
+    final copy = joinProblemCopy(problem, context.l10n);
+    return PaperNote('${copy.title} ${copy.body}', problem: true);
   }
 }
 
@@ -302,76 +270,88 @@ class InvitePreviewView extends StatelessWidget {
   JoinProblem.unknown => (title: l10n.errorTitle, body: l10n.failureUnknown),
 };
 
-/// A full-screen explanation of why joining didn't work: one piece of art
-/// that sets the tone (an hourglass for an expired code, the two circles
-/// for states of the couple, never an alarm), a title and one sentence.
-/// The screen adds the single way forward as its primary action.
+/// A full-screen explanation of why joining did not work: one paper-cut
+/// object that sets the tone (a moon for "a little later", a key that does
+/// not fit; never an alarm), a title and one sentence, on the taped paper, and
+/// the single way forward as the paper's button ([action]) with the others
+/// under it ([links]).
 class JoinProblemView extends StatelessWidget {
-  const JoinProblemView({super.key, required this.problem});
+  const JoinProblemView({
+    super.key,
+    required this.problem,
+    required this.action,
+    this.links = const [],
+  });
 
   final JoinProblem problem;
+  final Widget action;
+  final List<Widget> links;
 
-  static const double artSize = AtchaSpace.x5l + AtchaSpace.x2l;
-  static const double sceneWidth = AtchaSpace.x5l * 3;
+  static const double objectSize = 72;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final copy = joinProblemCopy(problem, context.l10n);
-    final Widget art = switch (problem) {
-      JoinProblem.expired || JoinProblem.rateLimited => ArtObject(
-        AtchaObject.hourglass,
-        size: artSize,
-        glowColor: colors.champagne,
-      ),
-      JoinProblem.invalid || JoinProblem.malformed || JoinProblem.unavailable =>
-        const ArtObject(AtchaObject.magnifyingGlass, size: artSize),
-      JoinProblem.own => const AtchaScene(
-        AtchaIllustration.connect,
-        width: sceneWidth,
-      ),
-      JoinProblem.alreadyConnected => const AtchaScene(
-        AtchaIllustration.connected,
-        width: sceneWidth,
-      ),
-      JoinProblem.offline => const AtchaScene(
-        AtchaIllustration.offline,
-        width: sceneWidth,
-      ),
-      JoinProblem.unknown => const AtchaScene(
-        AtchaIllustration.error,
-        width: sceneWidth,
-      ),
+    final (String object, AtHue hue) = switch (problem) {
+      JoinProblem.expired || JoinProblem.rateLimited => ('moon', AtHue.lav),
+      JoinProblem.invalid ||
+      JoinProblem.malformed ||
+      JoinProblem.unavailable => ('key', AtHue.kraft),
+      JoinProblem.own => ('letter', AtHue.saffron),
+      JoinProblem.alreadyConnected => ('ring', AtHue.nar),
+      JoinProblem.offline => ('mend', AtHue.sage),
+      JoinProblem.unknown => ('bell', AtHue.coral),
     };
-    return Semantics(
-      liveRegion: true,
-      container: true,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          art,
-          const SizedBox(height: AtchaSpace.xl),
-          Semantics(
-            header: true,
-            child: Text(
-              copy.title,
-              textAlign: TextAlign.center,
-              textScaler: AtchaType.displayScaler(context),
-              style: type.title1.copyWith(color: colors.textPrimary),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SizedBox(height: 24),
+        FlowCard(
+          peek: false,
+          tape: hue,
+          tapeLeft: null,
+          tapeTilt: -4,
+          padding: const EdgeInsets.fromLTRB(22, 28, 22, 20),
+          child: Semantics(
+            liveRegion: true,
+            container: true,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Center(
+                  child: AtSticker(
+                    tilt: -6,
+                    child: AtObject(object, hue, size: objectSize),
+                  ),
+                ),
+                const SizedBox(height: 18),
+                Semantics(
+                  header: true,
+                  child: Text(
+                    copy.title,
+                    textAlign: TextAlign.center,
+                    textScaler: AtchaType.displayScaler(context),
+                    style: AtType.h3.copyWith(color: at.ink),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  copy.body,
+                  textAlign: TextAlign.center,
+                  style: AtType.small.copyWith(color: at.ink2),
+                ),
+                const SizedBox(height: 20),
+                action,
+              ],
             ),
           ),
-          const SizedBox(height: AtchaSpace.md),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: AtchaSpace.x5l * 4),
-            child: Text(
-              copy.body,
-              textAlign: TextAlign.center,
-              style: type.body.copyWith(color: colors.textSecondary),
-            ),
-          ),
-        ],
-      ),
+        ),
+        if (links.isNotEmpty) const SizedBox(height: 8),
+        ...links,
+      ],
     );
   }
 }

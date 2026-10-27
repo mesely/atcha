@@ -9,23 +9,31 @@ import '../../../../design/design.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../memories/data/photo_picker.dart';
 import '../../../memories/presentation/widgets/memory_photos.dart';
+import '../../../play/presentation/hub/paper_bits.dart';
 import '../../../play/presentation/play_format.dart';
 import '../../domain/date_idea.dart';
 import '../ideas/date_ideas_controller.dart';
+import '../widgets/date_bits.dart';
 
-/// Opens the plan editor for [idea] (saving it on the way). Returns the
-/// saved plan, or null when closed without saving.
+/// Opens the plan editor for [idea] (saving it on the way) on a paper sheet.
+/// Returns the saved plan, or null when closed without saving.
 Future<DatePlan?> showPlanEditor(
   BuildContext context, {
   required DateIdea idea,
   DatePlan? plan,
-}) => showAtchaBottomSheet<DatePlan>(
-  context,
-  title: context.l10n.planEditTitle,
-  builder: (context) => PlanEditor(idea: idea, plan: plan),
-);
+}) {
+  // The sheet's route sits above wherever the scope was placed.
+  final container = ProviderScope.containerOf(context);
+  return showPaperSheet<DatePlan>(
+    context,
+    builder: (_) => UncontrolledProviderScope(
+      container: container,
+      child: PlanEditor(idea: idea, plan: plan),
+    ),
+  );
+}
 
-/// "Our plan" in three optional parts — when, where, a photo — and one save.
+/// "Our plan" in three optional parts (when, where, a photo) and one save.
 /// Never a form you must finish: every part can stay empty.
 class PlanEditor extends ConsumerStatefulWidget {
   const PlanEditor({super.key, required this.idea, this.plan});
@@ -131,164 +139,156 @@ class _PlanEditorState extends ConsumerState<PlanEditor> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final type = context.type;
-    final colors = context.colors;
+    final at = context.at;
     final when = _draft.when;
     final hasPhoto = _newPhoto != null || _draft.photoPath != null;
-    return SingleChildScrollView(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            localized(context, widget.idea.title),
-            style: type.headline.copyWith(color: colors.textPrimary),
-          ),
-          const SizedBox(height: AtchaSpace.xs),
-          Text(
-            l10n.planEditLead,
-            style: type.subhead.copyWith(color: colors.textSecondary),
-          ),
-          const SizedBox(height: AtchaSpace.xl),
-          _Label(l10n.planWhenLabel),
-          const SizedBox(height: AtchaSpace.sm),
-          Wrap(
-            spacing: AtchaSpace.sm,
-            runSpacing: AtchaSpace.sm,
-            children: [
-              AtchaChip(
-                label: when == PlanWhen.date && _draft.date != null
-                    ? planDayLabel(context, _draft.date!)
-                    : l10n.planWhenDate,
-                icon: AtchaIcons.calendar,
-                selected: when == PlanWhen.date,
-                onPressed: () => _choose(PlanWhen.date),
-              ),
-              for (final w in const [
-                PlanWhen.thisWeek,
-                PlanWhen.thisWeekend,
-                PlanWhen.nextWeek,
-              ])
-                AtchaChip(
-                  label: planWhenName(l10n, w),
-                  selected: when == w,
-                  onPressed: () => _choose(when == w ? null : w),
-                ),
-            ],
-          ),
-          const SizedBox(height: AtchaSpace.sm),
-          if (when == PlanWhen.date)
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l10n.planRemindLabel,
-                    style: type.subhead.copyWith(color: colors.textPrimary),
-                  ),
-                ),
-                AtchaSwitch(
-                  value: _draft.remind,
-                  semanticLabel: l10n.planRemindLabel,
-                  onChanged: (v) =>
-                      setState(() => _draft = _draft.copyWith(remind: v)),
-                ),
-              ],
-            )
-          else if (when != null)
-            Text(
-              l10n.planBroadNote,
-              style: type.footnote.copyWith(color: colors.textTertiary),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          atEyebrow(localized(context, widget.idea.title)),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: AtType.eyebrow.copyWith(color: at.ink2),
+        ),
+        const SizedBox(height: 6),
+        Semantics(
+          header: true,
+          child: Text(
+            l10n.planEditTitle,
+            style: AtType.lead.copyWith(
+              fontSize: 28,
+              height: 33 / 28,
+              color: at.ink,
             ),
-          const SizedBox(height: AtchaSpace.xl),
-          _Label(l10n.planVenueLabel),
-          const SizedBox(height: AtchaSpace.sm),
-          AtchaTextField(
-            controller: _venue,
-            hint: l10n.planVenueHint,
-            leading: AtchaIcons.location,
-            maxLength: 80,
-            textCapitalization: TextCapitalization.sentences,
-            textInputAction: TextInputAction.done,
+            textScaler: AtchaType.displayScaler(context),
           ),
-          const SizedBox(height: AtchaSpace.xl),
-          _Label(l10n.planPhotoLabel),
-          const SizedBox(height: AtchaSpace.sm),
-          if (hasPhoto)
-            Row(
-              children: [
-                SizedBox(
-                  width: 96,
-                  child: _newPhoto != null
-                      ? MediaTile(
-                          semanticLabel: l10n.planPhotoSemantics,
-                          image: ResizeImage(
-                            MemoryImage(_newPhoto!),
-                            width: 320,
-                            policy: ResizeImagePolicy.fit,
-                          ),
-                        )
-                      : StoredPhoto(
-                          path: _draft.photoPath!,
-                          semanticLabel: l10n.planPhotoSemantics,
-                        ),
-                ),
-                const SizedBox(width: AtchaSpace.lg),
-                AtchaButton.tertiary(
-                  label: l10n.planPhotoReplace,
-                  compact: true,
-                  onPressed: _saving ? null : _pickPhoto,
-                ),
-                AtchaButton.tertiary(
-                  label: l10n.planPhotoRemove,
-                  compact: true,
-                  onPressed: _saving ? null : _removePhoto,
-                ),
-              ],
-            )
-          else
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: AtchaButton.secondary(
-                label: l10n.planPhotoAdd,
-                icon: AtchaIcons.addPhoto,
-                compact: true,
-                expand: false,
-                onPressed: _saving ? null : _pickPhoto,
-              ),
+        ),
+        const SizedBox(height: 8),
+        Text(l10n.planEditLead, style: AtType.small.copyWith(color: at.ink2)),
+        const SizedBox(height: 18),
+        PaperLabel(l10n.planWhenLabel),
+        // The chips are 48 pt to touch and 30 to see: the air around them is
+        // part of the gap.
+        const SizedBox(height: 2),
+        Wrap(
+          spacing: 8,
+          children: [
+            AtChip(
+              when == PlanWhen.date && _draft.date != null
+                  ? planDayLabel(context, _draft.date!)
+                  : l10n.planWhenDate,
+              icon: AtIcons.calendar,
+              hue: AtHue.cini,
+              onPaper: true,
+              on: when == PlanWhen.date,
+              onPressed: () => _choose(PlanWhen.date),
             ),
-          if (_error != null) ...[
-            const SizedBox(height: AtchaSpace.lg),
-            ErrorState(compact: true, message: _error!, onRetry: null),
+            for (final w in const [
+              PlanWhen.thisWeek,
+              PlanWhen.thisWeekend,
+              PlanWhen.nextWeek,
+            ])
+              AtChip(
+                planWhenName(l10n, w),
+                hue: AtHue.cini,
+                onPaper: true,
+                on: when == w,
+                onPressed: () => _choose(when == w ? null : w),
+              ),
           ],
-          const SizedBox(height: AtchaSpace.x2l),
-          AtchaButton.primary(
-            label: l10n.planSave,
-            icon: AtchaIcons.check,
-            loading: _saving,
-            onPressed: _saving ? null : _save,
+        ),
+        if (when == PlanWhen.date)
+          PaperSwitchRow(
+            title: l10n.planRemindLabel,
+            value: _draft.remind,
+            onChanged: (v) =>
+                setState(() => _draft = _draft.copyWith(remind: v)),
+          )
+        else if (when != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Text(
+              l10n.planBroadNote,
+              style: AtType.cap.copyWith(color: at.ink2),
+            ),
           ),
+        const SizedBox(height: 18),
+        PaperLabel(l10n.planVenueLabel),
+        const SizedBox(height: 8),
+        AtField(
+          controller: _venue,
+          hint: l10n.planVenueHint,
+          icon: AtIcons.map,
+          maxLength: 80,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.done,
+        ),
+        const SizedBox(height: 18),
+        PaperLabel(l10n.planPhotoLabel),
+        const SizedBox(height: 8),
+        if (hasPhoto)
+          Row(
+            children: [
+              SizedBox(
+                width: 96,
+                child: _newPhoto != null
+                    ? MediaTile(
+                        semanticLabel: l10n.planPhotoSemantics,
+                        image: ResizeImage(
+                          MemoryImage(_newPhoto!),
+                          width: 320,
+                          policy: ResizeImagePolicy.fit,
+                        ),
+                      )
+                    : StoredPhoto(
+                        path: _draft.photoPath!,
+                        semanticLabel: l10n.planPhotoSemantics,
+                      ),
+              ),
+              const SizedBox(width: 20),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AtLink(
+                    l10n.planPhotoReplace,
+                    onPaper: true,
+                    onPressed: _saving ? null : _pickPhoto,
+                  ),
+                  AtLink(
+                    l10n.planPhotoRemove,
+                    onPaper: true,
+                    onPressed: _saving ? null : _removePhoto,
+                  ),
+                ],
+              ),
+            ],
+          )
+        else
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: AtButton(
+              label: l10n.planPhotoAdd,
+              icon: AtIcons.image,
+              small: true,
+              expand: false,
+              onPressed: _saving ? null : _pickPhoto,
+            ),
+          ),
+        if (_error != null) ...[
+          const SizedBox(height: 16),
+          PaperProblem(_error!),
         ],
-      ),
+        const SizedBox(height: 22),
+        AtButton(
+          label: l10n.planSave,
+          icon: AtIcons.check,
+          onPressed: _saving ? null : _save,
+        ),
+      ],
     );
   }
-}
-
-class _Label extends StatelessWidget {
-  const _Label(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    header: true,
-    child: Text(
-      text,
-      style: context.type.footnote.copyWith(
-        color: context.colors.textTertiary,
-        fontWeight: FontWeight.w600,
-      ),
-    ),
-  );
 }
 
 String planWhenName(AppLocalizations l10n, PlanWhen when) => switch (when) {

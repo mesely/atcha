@@ -253,22 +253,17 @@ class _BackdropPainter extends CustomPainter {
 
     switch (variant) {
       case AtchaBackdropVariant.calm:
-        // A flat canvas: the deep world with one soft, low light in the
-        // upper corner. No second glow, no bloom, no window.
-        final main = _tinted(tint) ?? tones.glowMain;
-        final c = _at(focus ?? const Alignment(0.9, -1.1), size);
-        _glow(
-          canvas,
-          bounds,
-          c,
-          reach * 0.9,
-          [
-            main.withValues(alpha: tones.isLight ? 0.5 : 0.3),
-            main.withValues(alpha: 0.08),
-            main.withValues(alpha: 0),
-          ],
-          const [0, 0.5, 1],
-        );
+        // The board's canvas: the deep world with one soft light in the upper
+        // right (`radial-gradient(120% 55% at 88% -6%, …, transparent 62%)`):
+        // a warm salmon at 16 % on wine, white at 80 % in daylight.
+        final main =
+            _tinted(tint) ??
+            (tones.isLight ? const Color(0xFFFFFFFF) : const Color(0xFFFFAA96));
+        final c = _at(focus ?? const Alignment(0.76, -1.12), size);
+        _glow(canvas, bounds, c, w * 0.744, [
+          main.withValues(alpha: tones.isLight ? 0.8 : 0.16),
+          main.withValues(alpha: 0),
+        ]);
       case AtchaBackdropVariant.stage:
         // Corners fall to the deep world in red, to warm gold in yellow.
         final vignette = tones.isLight ? tones.glowMain : tones.w950;

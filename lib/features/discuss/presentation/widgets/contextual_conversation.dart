@@ -13,6 +13,7 @@ import '../thread_actions.dart';
 import '../thread_live.dart';
 
 import 'message_thread.dart';
+import 'result_reactions.dart';
 
 /// The existing conversation lives directly below the content that started it.
 /// Uses the same provider, message IDs, pagination, send and retry behavior as
@@ -163,9 +164,7 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
           : Text(
               note,
               key: const ValueKey('conversation-waiting'),
-              style: context.type.footnote.copyWith(
-                color: context.colors.textSecondary,
-              ),
+              style: AtType.small.copyWith(color: context.at.ivory2),
             );
     }
     final myName = session?.me.firstName.isNotEmpty == true
@@ -179,7 +178,7 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (widget.activityId.startsWith('memory:')) ...[
-          EmojiReactionBar(
+          ResultReactions(
             reactions: [
               for (final r in detail.summary.reactions)
                 AtchaEmojiReaction(
@@ -192,22 +191,26 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
             partnerName: partnerName,
             onToggle: (emoji, on) => unawaited(_toggle(emoji, on)),
           ),
-          const SizedBox(height: AtchaSpace.lg),
+          const SizedBox(height: 20),
         ],
-        Semantics(
-          header: true,
-          child: Text(
-            l10n.discussThreadLabel,
-            style: context.type.title3.copyWith(
-              color: context.colors.textPrimary,
+        Padding(
+          padding: const EdgeInsets.only(bottom: 14),
+          child: Semantics(
+            header: true,
+            child: Text(
+              l10n.discussThreadLabel,
+              style: AtType.section.copyWith(color: context.at.ivory),
             ),
           ),
         ),
         if (detail.summary.messageCount > detail.messages.length &&
             _controller.hasOlder)
-          AtchaButton.tertiary(
-            label: l10n.discussOlderMessages,
-            onPressed: _older ? null : _loadOlder,
+          Align(
+            alignment: Alignment.centerLeft,
+            child: AtLink(
+              l10n.discussOlderMessages,
+              onPressed: _older ? null : _loadOlder,
+            ),
           ),
         MessageThread(
           onReply: reply,
@@ -282,7 +285,7 @@ class _TypingBubbleState extends State<TypingBubble>
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final tones = KonusBubbleTones.of(context.at);
     return Semantics(
       liveRegion: true,
       label: context.l10n.convoTyping(widget.name),
@@ -293,16 +296,13 @@ class _TypingBubbleState extends State<TypingBubble>
           child: Align(
             alignment: Alignment.centerLeft,
             child: Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AtchaSpace.md,
-                vertical: AtchaSpace.sm + 2,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               decoration: BoxDecoration(
-                color: colors.glassBorder.withValues(alpha: 0.3),
+                color: tones.theirs,
                 borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(18),
-                  topRight: Radius.circular(18),
-                  bottomRight: Radius.circular(18),
+                  topLeft: Radius.circular(20),
+                  topRight: Radius.circular(20),
+                  bottomRight: Radius.circular(20),
                   bottomLeft: Radius.circular(6),
                 ),
               ),
@@ -325,7 +325,7 @@ class _TypingBubbleState extends State<TypingBubble>
                             width: 7,
                             height: 7,
                             decoration: BoxDecoration(
-                              color: colors.textSecondary,
+                              color: tones.onTheirs.withValues(alpha: .55),
                               shape: BoxShape.circle,
                             ),
                           ),

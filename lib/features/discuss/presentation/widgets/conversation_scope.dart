@@ -167,9 +167,12 @@ class _ConversationScopeState extends ConsumerState<ConversationScope>
         ConversationHeader(activityId: widget.activityId),
         if (detail.summary.messageCount > detail.messages.length &&
             _controller.hasOlder)
-          AtchaButton.tertiary(
-            label: l10n.discussOlderMessages,
-            onPressed: _older ? null : _loadOlder,
+          Align(
+            alignment: Alignment.centerLeft,
+            child: AtLink(
+              l10n.discussOlderMessages,
+              onPressed: _older ? null : _loadOlder,
+            ),
           ),
         MessageThread(
           onReply: reply,

@@ -9,34 +9,43 @@ import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../dates/domain/date_idea.dart';
 import '../../dates/presentation/ideas/date_ideas_controller.dart';
 import '../../duel/duel_data.dart';
+import '../../guides/domain/guide.dart';
 import '../../guides/presentation/guide_providers.dart';
 import '../../monthly_review/presentation/review_entry.dart';
 import '../../premium/data/entitlement_repository.dart';
 import '../../session/presentation/session_controller.dart';
 import '../../weekly_game/weekly_game_screen.dart';
+import '../domain/explore_time.dart';
 import '../domain/play_catalog.dart';
 import '../domain/topic_bond.dart';
 import 'hub/bond_blocks.dart';
 import 'hub/explore_blocks.dart';
+import 'hub/explore_header.dart';
+import 'hub/explore_search.dart';
+import 'hub/explore_time_chips.dart';
 import 'hub/hub_cards.dart';
 import 'hub/hub_sections.dart';
 import 'hub/play_visuals.dart';
 import 'hub/theme_providers.dart';
+import 'hub/topic_tiles.dart';
 import 'play_providers.dart';
 import 'solo_round_screen.dart';
 
-/// Keşfet: optional depth, layered. First something quick (the quiz and
-/// game families, four at a glance, the rest one tap away), then topics to
-/// talk about, then a band for when you have real time together (the
-/// week's game, journeys, date ideas, the capsule, your own question).
-/// Nothing here competes with Today; locked things read as locked and lead
-/// to the paywall only from themselves.
+/// Keşfet (the board's `kesfet-top`, `kesfet-konular`, `kesfet-dates`):
+/// the question "how much time do you have tonight?" with its four chips,
+/// the next step (a topic, where you are in it, one tap to play it), the
+/// topics, something quick, and then a band of its own for when you have
+/// real time together (journeys, date ideas, the capsule, the week's game,
+/// your own question). The chosen time orders what the shelves show. Nothing
+/// here competes with Today; locked things read as locked and lead to the
+/// paywall only from themselves.
 class PlayScreen extends ConsumerStatefulWidget {
   const PlayScreen({super.key, this.section});
 
-  /// `deep` opens at "Birlikte vaktiniz varsa" (from Today's Layer 3 entry).
+  /// `deep` opens at "Birlikte" (from Today's Layer 3 entry).
   final String? section;
 
   @override
@@ -48,7 +57,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
   bool _allFamilies = false;
   String? _scrolledFor;
 
-  /// The quick families shown before "Tümü".
+  /// The quick families shown before "Tüm oyunlar".
   static const _glance = 3;
 
   @override
@@ -71,27 +80,32 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
     );
   }
 
+  /// "Kısa bir şey": the quick families as rows, what fits the evening first.
   Widget _quick(
     BuildContext context, {
     required List<GameFamily> games,
     required double side,
     required bool locked,
+    required ExploreTime time,
   }) {
     final l10n = context.l10n;
-    final rest = [...games];
-    final shown = _allFamilies ? rest : rest.take(_glance).toList();
+    final ordered = orderForTime(
+      games,
+      time,
+      gameFamilyMinutes,
+      fill: games.length,
+    );
+    final shown = _allFamilies ? ordered : ordered.take(_glance).toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
           padding: EdgeInsets.symmetric(horizontal: side),
-          child: SectionHeader(
-            hue: AtchaHue.play,
-            title: l10n.exploreQuickTitle,
-            subtitle: l10n.exploreQuickSubtitle,
+          child: ExploreSectionHeader(
+            l10n.exploreQuickTitle,
+            meta: l10n.exploreQuickMeta,
           ),
         ),
-        const SizedBox(height: AtchaSpace.sm),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: side),
           child: Column(
@@ -100,7 +114,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
                 FamilyRow(
                   game: shown[i],
                   locked: locked,
-                  last: i == shown.length - 1,
+                  last: i == shown.length - 1 && ordered.length <= _glance,
                   onPressed: () => context.push(
                     locked
                         ? Routes.premium(source: 'explore_family')
@@ -110,21 +124,14 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
             ],
           ),
         ),
-        if (rest.length > _glance) ...[
-          const SizedBox(height: AtchaSpace.sm),
+        if (ordered.length > _glance)
           Center(
-            child: AtchaButton.tertiary(
+            child: AtLink(
+              _allFamilies ? l10n.exploreFewerGames : l10n.exploreQuickMore,
               key: const ValueKey('explore-all-families'),
-              label: _allFamilies
-                  ? l10n.exploreFewerGames
-                  : l10n.exploreAllGames(games.length),
-              trailingIcon: _allFamilies
-                  ? AtchaIcons.chevronUp
-                  : AtchaIcons.chevronDown,
               onPressed: () => setState(() => _allFamilies = !_allFamilies),
             ),
           ),
-        ],
       ],
     );
   }
@@ -134,7 +141,9 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
     final session = ref.watch(sessionProvider).value;
     final catalog = ref.watch(playCatalogProvider);
     final l10n = context.l10n;
+    final at = context.at;
     final side = hubSide(context);
+    final time = ref.watch(exploreTimeProvider);
 
     Future<void> refresh() async {
       ref
@@ -161,34 +170,22 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
     final now = ref.watch(clockProvider)();
     final yearSeason =
         (now.month == 12 && now.day >= 20) || (now.month == 1 && now.day <= 15);
-    final header = padded(
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Semantics(
-            header: true,
-            child: Text(
-              l10n.navExplore,
-              style: context.type.pageTitle.copyWith(
-                color: context.colors.textPrimary,
-              ),
-              textScaler: AtchaType.displayScaler(context),
-            ),
-          ),
-          const SizedBox(height: AtchaSpace.xs),
-          Text(
-            l10n.exploreLead,
-            style: context.type.subhead.copyWith(
-              color: context.colors.textSecondary,
-            ),
-          ),
-        ],
+    // The top row: the serif title and the round search button.
+    final title = padded(
+      ExploreTitleRow(
+        title: l10n.navExplore,
+        trailing: AtIconButton(
+          AtIcons.search,
+          key: const ValueKey('explore-search'),
+          semanticLabel: l10n.exploreSearchLabel,
+          onPressed: () => unawaited(showExploreSearch(context)),
+        ),
       ),
     );
     final List<Widget> body;
     if (data == null) {
       body = [
-        header,
+        title,
         if (catalog.hasError && !catalog.isLoading)
           padded(
             Padding(
@@ -204,8 +201,9 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
           padded(const _HubSkeleton()),
       ];
     } else {
+      final games = [...data.quizzes, ...data.rounds];
       body = [
-        header,
+        title,
         if (!connected) ...[
           const SizedBox(height: AtchaSpace.xl),
           padded(const _SoloInvite()),
@@ -213,7 +211,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
           padded(
             SoloGamesShelf(
               games: [
-                for (final g in [...data.quizzes, ...data.rounds])
+                for (final g in games)
                   if (soloFamilies.contains(g.id)) (g.id, g.title),
               ],
             ),
@@ -221,118 +219,52 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
           _TopicsShelf(side: side),
         ] else ...[
           if (locked) ...[
-            const SizedBox(height: AtchaSpace.xl),
+            const SizedBox(height: AtchaSpace.lg),
             padded(
-              PaperCard(
-                child: Builder(
-                  builder: (context) => Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.exploreLockedTitle,
-                        style: context.type.headline,
+              AtPaper(
+                padding: const EdgeInsets.fromLTRB(22, 20, 22, 18),
+                tapes: const [AtTapeSpec(AtHue.cini, right: 28, tilt: 4)],
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.exploreLockedTitle,
+                      style: AtType.lead.copyWith(
+                        color: at.ink,
+                        fontSize: 22,
+                        height: 27 / 22,
                       ),
-                      const SizedBox(height: 8),
-                      Text(l10n.exploreLockedBody, style: context.type.subhead),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      l10n.exploreLockedBody,
+                      style: AtType.small.copyWith(color: at.ink2),
+                    ),
+                  ],
                 ),
               ),
             ),
           ],
           // The month's review (it draws nothing outside its last five days
-          // and carries its own margins), then the next step: a topic, where
-          // you are in it, one tap to play. Then the topics themselves, each
-          // with its bond stage; the quick games come after.
+          // and carries its own margins), then the question of time and the
+          // next step: a topic, where you are in it, one tap to play.
           padded(const MonthlyReviewEntryCard()),
-          const SizedBox(height: AtchaSpace.lg),
+          const SizedBox(height: 12),
+          padded(const ExploreTimeChips()),
+          const SizedBox(height: 21),
           padded(BondHero(locked: locked)),
           _TopicsShelf(side: side),
-          const SizedBox(height: atchaSectionGap),
-          _quick(
-            context,
-            games: [...data.quizzes, ...data.rounds],
-            side: side,
-            locked: locked,
-          ),
+          _quick(context, games: games, side: side, locked: locked, time: time),
         ],
-        if (connected) ...[
-          const SizedBox(height: AtchaSpace.x3l),
-          // Layer 3: a band of its own, for an evening or a weekend.
-          padded(
-            KeyedSubtree(
-              key: _deepKey,
-              child: SectionHeader(
-                hue: AtchaHue.deep,
-                title: l10n.exploreDeepTitle,
-                subtitle: l10n.exploreDeepSubtitle,
-              ),
-            ),
-          ),
-          const SizedBox(height: AtchaSpace.lg),
-          padded(const WeeklyGameEntry()),
-        ],
-        _GuidesShelf(side: side),
-        _IdeasShelf(side: side, catalog: data),
-        if (connected) ...[
-          const SizedBox(height: atchaSectionGap),
-          padded(
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                LinkEntry(
-                  key: const ValueKey('explore-capsule'),
-                  title: l10n.exploreCapsuleTitle,
-                  detail: l10n.exploreCapsuleBody,
-                  leading: const _LinkArt(
-                    AtchaArtwork.capsuleSealed,
-                    hue: AtchaHue.memories,
-                  ),
-                  onPressed: () => context.push(Routes.capsule),
-                ),
-                if (yearSeason)
-                  LinkEntry(
-                    key: const ValueKey('explore-year'),
-                    title: l10n.deepYearTitle,
-                    detail: l10n.deepYearBody,
-                    leading: const _LinkArt(
-                      AtchaArtwork.yearInReview,
-                      hue: AtchaHue.shared,
-                    ),
-                    onPressed: () => context.push(Routes.year),
-                  ),
-                LinkEntry(
-                  key: const ValueKey('explore-ask'),
-                  title: l10n.exploreAskTitle,
-                  detail: l10n.exploreAskBody,
-                  leading: const _LinkArt(
-                    AtchaArtwork.customQuestion,
-                    hue: AtchaHue.talk,
-                  ),
-                  badge: locked || !data.isPremium ? l10n.atchaPlus : null,
-                  onPressed: () => context.push(
-                    locked || !data.isPremium
-                        ? Routes.premium(source: 'explore_ask')
-                        : Routes.ask,
-                  ),
-                  last: true,
-                ),
-              ],
-            ),
-          ),
-        ],
-        if (connected && !data.isPremium && !locked) ...[
-          const SizedBox(height: AtchaSpace.xl),
-          padded(
-            Text(
-              l10n.playFreeNote(data.freeGamesPerDay),
-              textAlign: TextAlign.center,
-              style: context.type.caption.copyWith(
-                color: context.colors.textTertiary,
-              ),
-            ),
-          ),
-        ],
+        _Together(
+          connected: connected,
+          side: side,
+          deepKey: _deepKey,
+          catalog: data,
+          time: time,
+          locked: locked,
+          yearSeason: yearSeason,
+        ),
         // The page ends with the two of you lying on a blanket.
         const LoveInterlude(LoveSpot.exploreEnd),
       ];
@@ -342,39 +274,198 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
     }
 
     return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: AtchaRefresh(
-          onRefresh: refresh,
-          child: ListView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: EdgeInsets.fromLTRB(
-              0,
-              AtchaSpace.lg,
-              0,
-              AtchaSpace.navBarHeight +
-                  AtchaSpace.x3l +
-                  MediaQuery.paddingOf(context).bottom,
-            ),
-            children: body,
+      backgroundColor: Colors.transparent,
+      body: AtchaRefresh(
+        onRefresh: refresh,
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: EdgeInsets.fromLTRB(
+            0,
+            MediaQuery.paddingOf(context).top,
+            0,
+            MediaQuery.paddingOf(context).bottom + 26,
           ),
+          children: body,
         ),
       ),
     );
   }
 }
 
-/// The picture beside a link row in Keşfet: a rounded rectangle, the same
-/// size as a game row's, never a medallion (a medallion is a topic).
-class _LinkArt extends StatelessWidget {
-  const _LinkArt(this.art, {required this.hue});
+/// "Birlikte": the band for an evening or a weekend (the board's
+/// `kesfet-dates`): journeys, date ideas, the time capsule; after them the
+/// week's game and the page's last links.
+class _Together extends ConsumerWidget {
+  const _Together({
+    required this.connected,
+    required this.side,
+    required this.deepKey,
+    required this.catalog,
+    required this.time,
+    required this.locked,
+    required this.yearSeason,
+  });
 
-  final AtchaArtwork art;
-  final AtchaHue hue;
+  final bool connected;
+  final double side;
+  final GlobalKey deepKey;
+  final PlayCatalog catalog;
+  final ExploreTime time;
+  final bool locked;
+  final bool yearSeason;
 
   @override
-  Widget build(BuildContext context) =>
-      EditorialTile(hue: hue, paper: true, child: AtchaArt(art, maxHeight: 48));
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final at = context.at;
+    Widget inset(Widget child) => Padding(
+      padding: EdgeInsets.symmetric(horizontal: side),
+      child: child,
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: 36),
+        inset(
+          KeyedSubtree(
+            key: deepKey,
+            child: ExploreTitleRow(title: l10n.exploreTogetherTitle),
+          ),
+        ),
+        const SizedBox(height: 4),
+        inset(
+          Text(
+            l10n.exploreTogetherLead,
+            style: AtType.small.copyWith(color: at.ivory2),
+          ),
+        ),
+        _GuidesShelf(side: side, time: time),
+        _IdeasShelf(side: side, catalog: catalog, time: time),
+        if (connected) ...[
+          const SizedBox(height: 28),
+          inset(const WeeklyGameEntry()),
+          const SizedBox(height: 28),
+          inset(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _FeltLink(
+                  key: const ValueKey('explore-capsule'),
+                  title: l10n.exploreCapsuleTitle,
+                  detail: l10n.exploreCapsuleBody,
+                  object: 'letter',
+                  hue: AtHue.kraft,
+                  onPressed: () => context.push(Routes.capsule),
+                ),
+                if (yearSeason) ...[
+                  const SizedBox(height: 12),
+                  _FeltLink(
+                    key: const ValueKey('explore-year'),
+                    title: l10n.deepYearTitle,
+                    detail: l10n.deepYearBody,
+                    object: 'star',
+                    hue: AtHue.nar,
+                    onPressed: () => context.push(Routes.year),
+                  ),
+                ],
+                const SizedBox(height: 12),
+                _FeltLink(
+                  key: const ValueKey('explore-ask'),
+                  title: l10n.exploreAskTitle,
+                  detail: l10n.exploreAskBody,
+                  object: 'bell',
+                  hue: AtHue.rose,
+                  badge: locked || !catalog.isPremium ? l10n.atchaPlus : null,
+                  onPressed: () => context.push(
+                    locked || !catalog.isPremium
+                        ? Routes.premium(source: 'explore_ask')
+                        : Routes.ask,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+        if (connected && !catalog.isPremium && !locked) ...[
+          const SizedBox(height: 20),
+          inset(
+            Text(
+              l10n.playFreeNote(catalog.freeGamesPerDay),
+              textAlign: TextAlign.center,
+              style: AtType.cap.copyWith(color: at.ivory3),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// A felt row that leads somewhere (the board's "Zaman kapsülü"): a paper-cut
+/// object on a tile, a name, a quiet line, a chevron.
+class _FeltLink extends StatelessWidget {
+  const _FeltLink({
+    super.key,
+    required this.title,
+    required this.detail,
+    required this.object,
+    required this.hue,
+    required this.onPressed,
+    this.badge,
+  });
+
+  final String title;
+  final String detail;
+  final String object;
+  final AtHue hue;
+  final String? badge;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    return Semantics(
+      button: true,
+      container: true,
+      label: [title, detail, ?badge].join('. '),
+      onTap: onPressed,
+      child: ExcludeSemantics(
+        child: AtFelt(
+          flat: true,
+          radius: 18,
+          padding: const EdgeInsets.all(14),
+          onPressed: onPressed,
+          child: Row(
+            children: [
+              AtTile(hue: hue, object: object, size: 50),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: AtType.rowTitle.copyWith(
+                        color: at.ivory,
+                        height: 1.25,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(detail, style: AtType.cap.copyWith(color: at.ivory3)),
+                  ],
+                ),
+              ),
+              if (badge != null) ...[
+                const SizedBox(width: 8),
+                AtChip(badge!, on: true),
+              ] else
+                AtIcon(AtIcons.chevR, size: 20, color: at.ivory3),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// Without a partner, games wait; the invitation takes their place.
@@ -384,34 +475,27 @@ class _SoloInvite extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return PaperCard(
-      padding: const EdgeInsets.fromLTRB(
-        AtchaSpace.xl,
-        AtchaSpace.lg,
-        AtchaSpace.xl,
-        AtchaSpace.xl,
-      ),
-      child: Builder(
-        builder: (context) => Column(
+    final at = context.at;
+    return Padding(
+      padding: const EdgeInsets.only(top: 76),
+      child: AtPaper(
+        padding: const EdgeInsets.fromLTRB(22, 28, 22, 20),
+        tapes: const [AtTapeSpec(AtHue.cini, left: 24, tilt: -4)],
+        under: const [AtPeek(top: -66)],
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Center(child: LoveScene(LoveSpot.us, height: 180)),
-            const SizedBox(height: AtchaSpace.md),
-            Eyebrow(l10n.playHubSoloEyebrow),
-            const SizedBox(height: AtchaSpace.sm),
-            Text(
-              l10n.playSoloTitle,
-              style: context.type.title2.copyWith(color: context.ink),
-            ),
-            const SizedBox(height: AtchaSpace.sm),
+            AtEyebrow(l10n.playHubSoloEyebrow, onPaper: true),
+            const SizedBox(height: 10),
+            Text(l10n.playSoloTitle, style: AtType.h3.copyWith(color: at.ink)),
+            const SizedBox(height: 8),
             Text(
               l10n.playSoloMessage,
-              style: context.type.callout.copyWith(color: context.inkSecondary),
+              style: AtType.small.copyWith(color: at.ink2),
             ),
-            const SizedBox(height: AtchaSpace.xl),
-            AtchaButton.primary(
+            const SizedBox(height: 20),
+            AtButton(
               label: l10n.playSoloAction,
-              icon: AtchaIcons.send,
               onPressed: () => context.push(Routes.connect),
             ),
           ],
@@ -421,12 +505,13 @@ class _SoloInvite extends StatelessWidget {
   }
 }
 
-/// "Sıra sende": rounds and guides waiting for you (or with results to
-/// open). Nothing at all when nothing waits.
+/// "Yolculuklar": the journeys as taped papers in a row to scroll sideways
+/// (the board's `kesfet-dates`). Open ones first, then what fits the time.
 class _GuidesShelf extends ConsumerWidget {
-  const _GuidesShelf({required this.side});
+  const _GuidesShelf({required this.side, required this.time});
 
   final double side;
+  final ExploreTime time;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -435,40 +520,47 @@ class _GuidesShelf extends ConsumerWidget {
     final guides = ref.watch(guideCatalogProvider).value?.guides ?? const [];
     final progress = ref.watch(guideProgressProvider);
     if (guides.isEmpty) return const SizedBox.shrink();
-    // Open ones first, so the shelf leads with something you can start.
-    final ordered = [
-      ...guides.where((g) => !g.locked),
-      ...guides.where((g) => g.locked),
+    final started = [
+      for (final g in guides)
+        if (g.activeSessionId != null) g,
     ];
-    final wide = context.breakpoint.isWide;
+    final open = [
+      for (final g in guides)
+        if (g.activeSessionId == null && !g.locked) g,
+    ];
+    final closed = [
+      for (final g in guides)
+        if (g.activeSessionId == null && g.locked) g,
+    ];
+    final ordered = [
+      ...started,
+      ...orderForTime<GuideSummary>(open, time, (g) => g.minutes, fill: 4),
+      ...closed,
+    ].take(8).toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: atchaSectionGap),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: side),
-          child: SectionHeader(
-            title: l10n.playHubGuidesTitle,
-            subtitle: l10n.playHubGuidesSubtitle,
-            actionLabel: l10n.commonSeeAll,
-            onAction: () => context.push(Routes.guides),
+          child: ExploreSectionHeader(
+            l10n.playHubGuidesTitle,
+            meta: l10n.commonSeeAll,
+            onMeta: () => context.push(Routes.guides),
           ),
         ),
-        const SizedBox(height: AtchaSpace.lg),
+        // The stickers on the cards' corners reach above them.
+        const SizedBox(height: 18),
         ShelfOrGrid(
           side: side,
-          itemWidth: atchaShelfItemWidth(context, fraction: 0.62, max: 250),
+          itemWidth: 230,
           minTileWidth: 240,
           maxGridItems: 6,
-          // The cards' words set the shelf's height (2x text grows it).
-          runSpacing: AtchaSpace.lg,
+          equalHeight: true,
           children: [
             for (final g in ordered)
               GuideCard(
                 guide: g,
                 progress: progress[g.id],
-                compact: true,
-                expand: !wide,
                 onPressed: () => context.push(
                   g.activeSessionId != null
                       ? Routes.guideSession(g.activeSessionId!)
@@ -486,12 +578,17 @@ class _GuidesShelf extends ConsumerWidget {
 
 /// "Buluşma fikirleri": the header always comes with something under it —
 /// a skeleton while loading, the error with a retry, an honest empty line,
-/// or the ideas. Never a header over nothing.
+/// or the ideas (what fits the time first). Never a header over nothing.
 class _IdeasShelf extends ConsumerWidget {
-  const _IdeasShelf({required this.side, required this.catalog});
+  const _IdeasShelf({
+    required this.side,
+    required this.catalog,
+    required this.time,
+  });
 
   final double side;
   final PlayCatalog catalog;
+  final ExploreTime time;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -504,8 +601,6 @@ class _IdeasShelf extends ConsumerWidget {
           ? Routes.premium(source: 'explore_ideas')
           : Routes.dateIdeas,
     );
-    final growth = textGrowth(context);
-    final height = 116 + 52 * growth;
     Widget inset(Widget child) => Padding(
       padding: EdgeInsets.symmetric(horizontal: side),
       child: child,
@@ -521,45 +616,32 @@ class _IdeasShelf extends ConsumerWidget {
         ),
       );
     } else if (ideas == null) {
-      body = _IdeasShelfSkeleton(side: side, height: height);
+      body = _IdeasShelfSkeleton(side: side);
     } else if (ideas.isEmpty) {
       body = inset(
         Text(
           l10n.ideasShelfEmpty,
-          style: context.type.subhead.copyWith(color: context.inkTertiary),
+          style: AtType.small.copyWith(color: context.at.ivory3),
         ),
       );
     } else {
       final more = ideas.length - shown;
-      // Only this featured shelf: two picks swapped for ones that suit the
-      // first glance better (the full list keeps its own order).
-      const swap = {
-        'di_kacis_oyunu': 'di_gece_yuruyusu',
-        'di_matine_sohbeti': 'di_evde_bakim_gunu',
-      };
-      final featured = [
-        for (final i in ideas.take(shown))
-          switch (swap[i.id]) {
-            final to?
-                when ideas.take(shown).every((x) => x.id != to) &&
-                    ideas.any((x) => x.id == to) =>
-              ideas.firstWhere((x) => x.id == to),
-            _ => i,
-          },
-      ];
+      final featured = orderForTime<DateIdea>(
+        ideas,
+        time,
+        (i) => i.minutes,
+        fill: shown,
+        limit: shown,
+      );
+      final locked = ref.watch(exploreLockedProvider);
       body = ShelfOrGrid(
         side: side,
-        itemWidth: 132,
-        minTileWidth: 140,
+        itemWidth: 170,
+        minTileWidth: 170,
         maxGridItems: shown + 1,
-        height: height,
         children: [
           for (final i in featured)
-            IdeaTeaserCard(
-              idea: i,
-              onPressed: open,
-              locked: ref.watch(exploreLockedProvider),
-            ),
+            IdeaTeaserCard(idea: i, onPressed: open, locked: locked),
           if (more > 0)
             MoreIdeasCard(label: l10n.playHubIdeasMore(more), onPressed: open),
         ],
@@ -568,47 +650,44 @@ class _IdeasShelf extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: atchaSectionGap),
         inset(
-          SectionHeader(
-            title: l10n.ideasTitle,
-            subtitle: l10n.playHubIdeasSubtitle,
-            actionLabel: l10n.commonSeeAll,
-            onAction: open,
+          ExploreSectionHeader(
+            l10n.ideasTitle,
+            meta: l10n.commonSeeAll,
+            onMeta: open,
+            top: 34,
           ),
         ),
-        const SizedBox(height: AtchaSpace.lg),
         body,
       ],
     );
   }
 }
 
-/// Three teaser-sized placeholders in the shelf's own footprint, so the
+/// Three plate-sized placeholders in the shelf's own footprint, so the
 /// section keeps its shape while the ideas load.
 class _IdeasShelfSkeleton extends StatelessWidget {
-  const _IdeasShelfSkeleton({required this.side, required this.height});
+  const _IdeasShelfSkeleton({required this.side});
 
   final double side;
-  final double height;
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
       label: context.l10n.commonLoading,
       child: SizedBox(
-        height: height,
+        height: 162,
         child: Skeleton(
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             physics: const NeverScrollableScrollPhysics(),
             padding: EdgeInsets.symmetric(horizontal: side),
             itemCount: 3,
-            separatorBuilder: (_, _) => const SizedBox(width: AtchaSpace.md),
+            separatorBuilder: (_, _) => const SizedBox(width: 12),
             itemBuilder: (_, _) => const SkeletonBox(
-              width: 132,
-              height: double.infinity,
-              radius: AtchaRadius.lgAll,
+              width: 170,
+              height: 130,
+              radius: BorderRadius.all(Radius.circular(22)),
             ),
           ),
         ),
@@ -618,34 +697,44 @@ class _IdeasShelfSkeleton extends StatelessWidget {
 }
 
 /// Keşfet while its catalog loads: the shape of what is coming, in the shapes
-/// it will have (a scene card, round medallions, rounded game rows), so the
-/// page does not jump when the content arrives.
+/// it will have (a paper card, topic tiles, game rows), so the page does not
+/// jump when the content arrives.
 class _HubSkeleton extends StatelessWidget {
   const _HubSkeleton();
 
   @override
   Widget build(BuildContext context) {
-    Widget medallion() => const Column(
-      children: [
-        SkeletonBox(width: 88, height: 88, radius: AtchaRadius.pillAll),
-        SizedBox(height: AtchaSpace.sm),
-        SkeletonBox(width: 64, height: 12),
-        SizedBox(height: AtchaSpace.xs),
-        SkeletonBox(width: 44, height: 10),
-      ],
+    Widget tile() => const Padding(
+      padding: EdgeInsets.only(right: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SkeletonBox(
+            width: 104,
+            height: 112,
+            radius: BorderRadius.all(Radius.circular(22)),
+          ),
+          SizedBox(height: 10),
+          SkeletonBox(width: 64, height: 14),
+        ],
+      ),
     );
     Widget gameRow() => const Padding(
-      padding: EdgeInsets.symmetric(vertical: AtchaSpace.md),
+      padding: EdgeInsets.symmetric(vertical: 12),
       child: Row(
         children: [
-          SkeletonBox(width: 80, height: 60, radius: AtchaRadius.mdAll),
-          SizedBox(width: AtchaSpace.md),
+          SkeletonBox(
+            width: 46,
+            height: 46,
+            radius: BorderRadius.all(Radius.circular(15)),
+          ),
+          SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SkeletonBox(width: 150, height: 16),
-                SizedBox(height: AtchaSpace.sm),
+                SizedBox(height: 8),
                 SkeletonBox(width: 110, height: 12),
               ],
             ),
@@ -654,29 +743,28 @@ class _HubSkeleton extends StatelessWidget {
       ),
     );
     return Padding(
-      padding: const EdgeInsets.only(top: AtchaSpace.xl),
+      padding: const EdgeInsets.only(top: 18),
       child: Skeleton(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SkeletonBox(height: 300, radius: AtchaRadius.xlAll),
-            const SizedBox(height: atchaSectionGap),
-            const SkeletonBox(width: 120, height: 20),
-            const SizedBox(height: AtchaSpace.lg),
-            for (var r = 0; r < 2; r++) ...[
-              Row(
-                children: [
-                  for (var c = 0; c < 3; c++) ...[
-                    if (c > 0) const SizedBox(width: AtchaSpace.md),
-                    Expanded(child: medallion()),
-                  ],
-                ],
-              ),
-              const SizedBox(height: AtchaSpace.xl),
-            ],
-            const SizedBox(height: AtchaSpace.md),
-            const SkeletonBox(width: 140, height: 20),
-            const SizedBox(height: AtchaSpace.sm),
+            const SkeletonBox(width: 220, height: 16),
+            const SizedBox(height: 14),
+            const SkeletonBox(
+              height: 252,
+              radius: BorderRadius.all(Radius.circular(22)),
+            ),
+            const SizedBox(height: 26),
+            const SkeletonBox(width: 120, height: 22),
+            const SizedBox(height: 14),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              physics: const NeverScrollableScrollPhysics(),
+              child: Row(children: [tile(), tile(), tile()]),
+            ),
+            const SizedBox(height: 26),
+            const SkeletonBox(width: 140, height: 22),
+            const SizedBox(height: 6),
             for (var r = 0; r < 3; r++) gameRow(),
           ],
         ),
@@ -685,8 +773,8 @@ class _HubSkeleton extends StatelessWidget {
   }
 }
 
-/// "Konular": the first two rows of round medallions with the stars of the
-/// couple's stage in each; "Tümü" opens every topic.
+/// "Konular": a row of topic tiles with the stars of the couple's stage in
+/// each; "Tümü" opens every topic.
 class _TopicsShelf extends ConsumerWidget {
   const _TopicsShelf({required this.side});
   final double side;
@@ -699,29 +787,23 @@ class _TopicsShelf extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: atchaSectionGap),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: side),
-          child: SectionHeader(
-            hue: AtchaHue.talk,
-            title: context.l10n.themesTitle,
-            actionLabel: context.l10n.commonSeeAll,
-            onAction: () => context.push(Routes.themes),
+          child: ExploreSectionHeader(
+            context.l10n.themesTitle,
+            meta: context.l10n.commonSeeAll,
+            onMeta: () => context.push(Routes.themes),
           ),
         ),
-        const SizedBox(height: AtchaSpace.lg),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: side),
-          child: TopicMedalGrid(
-            packs: packs,
-            glance: 6,
-            bondOf: (p) =>
-                TopicBond(together: bonds[p.id] ?? 0, total: p.questionCount),
-            onSelected: (p) => context.push(
-              p.locked
-                  ? Routes.premium(source: 'explore_topic')
-                  : Routes.theme(p.id),
-            ),
+        TopicShelf(
+          side: side,
+          packs: packs,
+          bondOf: (p) =>
+              TopicBond(together: bonds[p.id] ?? 0, total: p.questionCount),
+          onSelected: (p) => context.push(
+            p.locked
+                ? Routes.premium(source: 'explore_topic')
+                : Routes.theme(p.id),
           ),
         ),
       ],

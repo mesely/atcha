@@ -11,12 +11,14 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../app/router.dart';
 import '../../core/supabase/failure.dart';
-import '../../design/art/art.dart';
+import '../../design/art/love.dart';
 import '../../design/design.dart';
 import '../monthly_review/domain/review_models.dart';
 import '../monthly_review/domain/tr_month.dart';
 import '../monthly_review/presentation/monthly_review_providers.dart';
-import '../monthly_review/presentation/widgets/postcard.dart';
+import '../monthly_review/presentation/widgets/bab_frame.dart';
+import '../monthly_review/presentation/widgets/month_style.dart';
+import '../us/presentation/us_providers.dart';
 import 'year_data.dart';
 
 /// Hands one card's picture to the share sheet. Behind a seam so tests can
@@ -128,8 +130,19 @@ List<_CardData> _cards(BuildContext context, YearInReview y) {
   ];
 }
 
-/// Bizim yılımız: the year as a few cards you can swipe. Sharing sends one
-/// card as a picture: figures only, no names, answers or photos.
+/// The postcards of [year] in calendar order: the pages of the year's book.
+List<MonthlyCard> yearCards(List<MonthlyCard> all, int year) => [
+  for (final c in all)
+    if (c.month.year == year) c,
+]..sort((a, b) => a.month.compareTo(b.month));
+
+/// Bizim yılımız (the board's `yearbook`): the year's postcards as the small
+/// book they will fill, a paper-cut object for every month you looked back
+/// on, and "Önizleyin" to turn its pages. Under it, for the season of the
+/// year in review, its few figures as cards you can swipe (counts and days
+/// only; sharing sends one card as a picture, never names or answers).
+///
+/// Nothing here prints or exports the book; the preview stays in the app.
 class YearScreen extends ConsumerStatefulWidget {
   const YearScreen({super.key, this.preview = false});
 
@@ -178,55 +191,65 @@ class _YearScreenState extends ConsumerState<YearScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final async = ref.watch(yearInReviewProvider(widget.preview));
     final y = async.value;
+    final today = ref.watch(usTodayProvider);
+    final year = y != null && y.visible ? y.year : today.year;
+    final all = ref.watch(monthlyCardsProvider).value ?? const <MonthlyCard>[];
+    final postcards = yearCards(all, year);
     final cards = y != null && y.visible
         ? _cards(context, y)
         : const <_CardData>[];
-    return AtchaPage(
+    return BabFrame(
+      onExit: () => context.pop(),
       notice:
           _notice ??
           (async.hasError ? mapError(async.error!).message(l10n) : null),
+      bottom: postcards.isEmpty
+          ? null
+          : AtButton(
+              key: const ValueKey('year-book-preview'),
+              label: l10n.yearBookPreview,
+              kind: AtButtonKind.canvas,
+              onPressed: () => unawaited(context.push(Routes.yearBookOf(year))),
+            ),
       children: [
         Center(
-          child: AtchaArt(
-            AtchaArtwork.yearInReview,
-            maxHeight: 148,
-            fallback: SizedBox(
-              height: 104,
-              child: Center(
-                child: ObjectGlyph(
-                  AtchaObject.sparkles,
-                  size: 64,
-                  color: colors.rose,
-                ),
-              ),
+          child: Text(
+            '$year',
+            style: AtType.eyebrow.copyWith(color: at.ivory2),
+          ),
+        ),
+        const SizedBox(height: 6),
+        Semantics(
+          header: true,
+          child: Text.rich(
+            atRich(l10n.yearBookTitle, AtType.h2.copyWith(color: at.ivory)),
+            textAlign: TextAlign.center,
+            textScaler: AtchaType.displayScaler(context),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 280),
+            child: Text(
+              l10n.yearBookLead,
+              textAlign: TextAlign.center,
+              style: AtType.small.copyWith(color: at.ivory2),
             ),
           ),
         ),
-        const SizedBox(height: AtchaSpace.lg),
-        Eyebrow(
-          y?.preview == true ? '${l10n.yearTitle} · preview' : l10n.yearEyebrow,
+        YearBookPaper(
+          key: const ValueKey('year-book'),
+          cards: postcards,
+          closed: year < today.year,
         ),
-        const SizedBox(height: AtchaSpace.xxs),
-        Semantics(
-          header: true,
-          child: Text(
-            y != null && y.visible ? l10n.yearHeading(y.year) : l10n.yearTitle,
-            style: type.title1.copyWith(color: colors.textPrimary),
-          ),
-        ),
-        const SizedBox(height: AtchaSpace.lg),
-        if (y == null)
-          const SkeletonBox(height: 360, radius: AtchaRadius.lgAll)
-        else if (cards.isEmpty)
-          Text(
-            l10n.yearEmpty,
-            style: type.callout.copyWith(color: colors.textSecondary),
-          )
-        else ...[
+        if (cards.isNotEmpty) ...[
+          const SizedBox(height: 40),
+          AtEyebrow(l10n.yearBookFigures),
+          const SizedBox(height: 14),
           SizedBox(
             height: 400,
             child: PageView.builder(
@@ -235,15 +258,15 @@ class _YearScreenState extends ConsumerState<YearScreen> {
               itemCount: cards.length,
               onPageChanged: (i) => setState(() => _page = i),
               itemBuilder: (context, i) => Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
+                padding: const EdgeInsets.fromLTRB(4, 14, 4, 8),
                 child: RepaintBoundary(
                   key: _keys.putIfAbsent(i, GlobalKey.new),
-                  child: _YearCard(data: cards[i]),
+                  child: _YearCard(data: cards[i], hue: _hueOf(i)),
                 ),
               ),
             ),
           ),
-          const SizedBox(height: AtchaSpace.md),
+          const SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -254,161 +277,225 @@ class _YearScreenState extends ConsumerState<YearScreen> {
                   height: 6,
                   margin: const EdgeInsets.symmetric(horizontal: 3),
                   decoration: BoxDecoration(
-                    borderRadius: AtchaRadius.pillAll,
+                    borderRadius: BorderRadius.circular(3),
                     color: i == _page
-                        ? colors.rose
-                        : colors.textPrimary.withValues(alpha: 0.2),
+                        ? at.hue(AtHue.nar).ink
+                        : at.ivory.withValues(alpha: 0.2),
                   ),
                 ),
             ],
           ),
-          const SizedBox(height: AtchaSpace.lg),
-          AtchaButton.secondary(
+          const SizedBox(height: 20),
+          AtButton(
             key: const ValueKey('year-share'),
             label: l10n.yearShare,
-            icon: AtchaIcons.share,
-            loading: _sharing,
+            kind: AtButtonKind.ghost,
             onPressed: _sharing
                 ? null
-                : () => _share(_page, l10n.yearShareText),
+                : () => unawaited(_share(_page, l10n.yearShareText)),
           ),
-          const SizedBox(height: AtchaSpace.sm),
+          const SizedBox(height: 10),
           Text(
             l10n.yearSharePrivacy,
             textAlign: TextAlign.center,
-            style: type.caption.copyWith(color: colors.textTertiary),
+            style: AtType.cap.copyWith(color: at.ivory3),
           ),
-          const SizedBox(height: AtchaSpace.xl),
-          AtchaButton.tertiary(
+          const SizedBox(height: 12),
+          AtLink(
+            l10n.yearToCapsule,
             key: const ValueKey('year-capsule'),
-            label: l10n.yearToCapsule,
             onPressed: () => unawaited(context.push(Routes.capsule)),
           ),
-        ],
-        if (y != null && y.visible) _YearPostcards(year: y.year),
-      ],
-    );
-  }
-}
-
-/// The year's postcards (one per month you looked back on), small, under the
-/// figures: the year as the two of you wrote it. Nothing when there are none.
-class _YearPostcards extends ConsumerWidget {
-  const _YearPostcards({required this.year});
-
-  final int year;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final cards = [
-      for (final c
-          in ref.watch(monthlyCardsProvider).value ?? const <MonthlyCard>[])
-        if (c.month.year == year) c,
-    ]..sort((a, b) => a.month.compareTo(b.month));
-    if (cards.isEmpty) return const SizedBox.shrink();
-    final l10n = context.l10n;
-    return Column(
-      key: const ValueKey('year-postcards'),
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const SizedBox(height: AtchaSpace.x2l),
-        const CanvasRule(),
-        const SizedBox(height: AtchaSpace.lg),
-        Text(
-          l10n.monthlyYearCards,
-          style: context.type.sectionTitle.copyWith(
-            color: context.colors.textPrimary,
+        ] else if (y != null && !y.visible && postcards.isEmpty) ...[
+          const SizedBox(height: 28),
+          Text(
+            l10n.yearEmpty,
+            textAlign: TextAlign.center,
+            style: AtType.small.copyWith(color: at.ivory2),
           ),
-        ),
-        const SizedBox(height: AtchaSpace.lg),
-        LayoutBuilder(
-          builder: (context, box) {
-            final tile = (box.maxWidth - AtchaSpace.md) / 2;
-            return BalancedGrid(
-              minTileWidth: 150,
-              children: [
-                for (final c in cards)
-                  AtchaPressable(
-                    onPressed: () =>
-                        context.push(Routes.monthlyCard(c.monthKey)),
-                    semanticLabel: l10n.monthlyCardMonth(
-                      TrMonth.of1(c.month.month).name,
-                    ),
-                    excludeChildSemantics: true,
-                    pressScale: context.motion.pressScaleSubtle,
-                    builder: (context, state) =>
-                        Postcard(card: c, width: tile, compact: true),
-                  ),
-              ],
-            );
-          },
-        ),
+        ],
       ],
     );
   }
+
+  static AtHue _hueOf(int i) => const [
+    AtHue.nar,
+    AtHue.cini,
+    AtHue.saffron,
+    AtHue.lav,
+    AtHue.sage,
+  ][i % 5];
 }
 
-class _YearCard extends StatelessWidget {
-  const _YearCard({required this.data});
+/// The book as a paper: the pair holding a heart over its top edge, a tile of
+/// the month's own paper-cut object for every postcard, and two quiet lines
+/// under them. No empty slots: a month you did not look back on leaves no
+/// hole.
+class YearBookPaper extends StatelessWidget {
+  const YearBookPaper({super.key, required this.cards, this.closed = false});
 
-  final _CardData data;
+  /// The year's postcards, January first.
+  final List<MonthlyCard> cards;
+
+  /// The year is over: the book says it is complete.
+  final bool closed;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
-    return Container(
-      padding: const EdgeInsets.all(AtchaSpace.xl),
-      decoration: BoxDecoration(
-        borderRadius: AtchaRadius.lgAll,
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            colors.champagne.withValues(alpha: 0.22),
-            colors.surfacePrimary,
+    final l10n = context.l10n;
+    final at = context.at;
+    final large = !babRoomForArt(context);
+    return Padding(
+      padding: EdgeInsets.only(top: large ? 40 : 132),
+      child: LayoutBuilder(
+        // The centred tape needs the paper's width.
+        builder: (context, paperBox) => AtPaper(
+          width: paperBox.maxWidth,
+          padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
+          tapes: const [AtTapeSpec.centre(AtHue.kraft)],
+          over: [
+            if (!large)
+              const Positioned(
+                top: -104,
+                left: 0,
+                right: 0,
+                child: Center(child: BabScene(AtchaLove.heart, height: 150)),
+              ),
           ],
-        ),
-        border: Border.all(color: colors.champagne.withValues(alpha: 0.45)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Eyebrow(data.eyebrow, color: colors.champagne),
-          const Spacer(),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Text(
-              data.big,
-              maxLines: 1,
-              style: type.display.copyWith(color: colors.textPrimary),
-            ),
-          ),
-          const SizedBox(height: AtchaSpace.sm),
-          Text(
-            data.line,
-            style: type.title3.copyWith(color: colors.textPrimary),
-          ),
-          if (data.sub != null) ...[
-            const SizedBox(height: AtchaSpace.sm),
-            Text(
-              data.sub!,
-              style: type.callout.copyWith(color: colors.textSecondary),
-            ),
-          ],
-          const Spacer(),
-          Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Icon(AtchaIcons.sparkleFill, size: 14, color: colors.champagne),
-              const SizedBox(width: AtchaSpace.xs),
-              Text(
-                'Atcha HS',
-                style: type.caption.copyWith(color: colors.textTertiary),
+              SizedBox(height: large ? 0 : 34),
+              if (cards.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: Text(
+                    l10n.yearBookEmpty,
+                    textAlign: TextAlign.center,
+                    style: AtType.small.copyWith(color: at.ink2),
+                  ),
+                )
+              else
+                LayoutBuilder(
+                  builder: (context, box) {
+                    final tile = (box.maxWidth - 30) / 4;
+                    return Wrap(
+                      spacing: 10,
+                      runSpacing: 10,
+                      children: [
+                        for (final c in cards) _MonthTile(card: c, size: tile),
+                      ],
+                    );
+                  },
+                ),
+              const SizedBox(height: 16),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Flexible(
+                    child: Text(
+                      // Never a zero: with no postcard yet, only the other line.
+                      cards.isEmpty ? '' : l10n.yearBookCount(cards.length),
+                      style: AtType.cap.copyWith(color: at.ink2),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Flexible(
+                    child: Text(
+                      closed ? l10n.yearBookClosed : l10n.yearBookOpen,
+                      textAlign: TextAlign.end,
+                      style: AtType.cap.copyWith(color: at.ink2),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
-        ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One month of the book: the month's paper-cut object on a pale square of
+/// its hue, a hard shadow under it.
+class _MonthTile extends StatelessWidget {
+  const _MonthTile({required this.card, required this.size});
+
+  final MonthlyCard card;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final l10n = context.l10n;
+    final style = monthStyle(card.month.month);
+    return AtchaPressable(
+      onPressed: () => context.push(Routes.monthlyCard(card.monthKey)),
+      semanticLabel: l10n.monthlyCardMonth(TrMonth.of1(card.month.month).name),
+      excludeChildSemantics: true,
+      pressScale: context.motion.pressScaleSubtle,
+      borderRadius: BorderRadius.circular(14),
+      minSize: Size.square(size),
+      builder: (context, state) => Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          color: at.hue(style.hue).paper,
+          borderRadius: BorderRadius.circular(14),
+          boxShadow: const [
+            BoxShadow(color: Color(0x4014020A), offset: Offset(0, 2)),
+          ],
+        ),
+        alignment: Alignment.center,
+        child: AtObject(style.object, style.hue, size: size * 0.55),
+      ),
+    );
+  }
+}
+
+/// One card of the year: an eyebrow, a big figure, a line under it.
+class _YearCard extends StatelessWidget {
+  const _YearCard({required this.data, required this.hue});
+
+  final _CardData data;
+  final AtHue hue;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    return AtPaper(
+      padding: const EdgeInsets.all(24),
+      tapes: [AtTapeSpec(hue, left: 24)],
+      child: SizedBox(
+        width: double.infinity,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            AtEyebrow(data.eyebrow, onPaper: true),
+            const Spacer(),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                data.big,
+                maxLines: 1,
+                style: AtType.display.copyWith(color: at.ink),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text.rich(
+              TextSpan(text: data.line),
+              style: AtType.lead.copyWith(color: at.ink),
+            ),
+            if (data.sub != null) ...[
+              const SizedBox(height: 8),
+              Text(data.sub!, style: AtType.small.copyWith(color: at.ink2)),
+            ],
+            const Spacer(),
+            Text('Atcha HS', style: AtType.cap.copyWith(color: at.ink2)),
+          ],
+        ),
       ),
     );
   }

@@ -173,7 +173,7 @@ void main() {
       userIds: [mine ? 'user-me' : 'u-hilal'],
     );
 
-    /// How big an emoji is drawn (the pip's glyph is 0.58 of its circle).
+    /// How big an emoji is drawn (the chip's glyph is half its height).
     double glyph(WidgetTester t, String emoji) =>
         t.widget<Text>(find.text(emoji)).style!.fontSize!;
 
@@ -184,50 +184,56 @@ void main() {
     );
 
     testWidgets('one reaction is one emoji, drawn larger', (t) async {
-      await show(t, [one('❤️')]);
-      expect(find.text('❤️'), findsOneWidget);
-      final single = glyph(t, '❤️');
+      await show(t, [one('🥹')]);
+      expect(find.text('🥹'), findsOneWidget);
+      final single = glyph(t, '🥹');
       await show(t, [one('😂'), one('🔥', mine: true)]);
       // Two grouped are each a little smaller than a lone one.
       expect(glyph(t, '😂'), lessThan(single));
       expect(glyph(t, '🔥'), lessThan(single));
     });
 
-    testWidgets('two and three sit grouped, overlapping, one emoji each', (
+    testWidgets('the heart is the board\'s own line heart, not an emoji', (
       t,
     ) async {
+      await show(t, [one('❤️')]);
+      expect(find.text('❤️'), findsNothing);
+      expect(find.byType(AtIcon), findsOneWidget);
+    });
+
+    testWidgets('two and three sit grouped, close, one emoji each', (t) async {
       await show(t, [one('😂'), one('🔥', mine: true)]);
       expect(find.text('😂'), findsOneWidget);
       expect(find.text('🔥'), findsOneWidget);
       var gap =
           (t.getCenter(find.text('🔥')).dx - t.getCenter(find.text('😂')).dx)
               .abs();
-      final size = glyph(t, '😂') / 0.58;
-      expect(gap, lessThan(size), reason: 'they overlap, not side by side');
-      expect(gap, greaterThan(size / 2), reason: 'both stay readable');
+      final size = glyph(t, '😂') * 2;
+      expect(gap, lessThan(size * 1.6), reason: 'together, not spread out');
+      expect(gap, greaterThan(size), reason: 'both stay readable');
 
-      await show(t, [one('😂'), one('🔥', mine: true), one('❤️', mine: true)]);
+      await show(t, [one('😂'), one('🔥', mine: true), one('🥹', mine: true)]);
       expect(find.text('😂'), findsOneWidget);
       expect(find.text('🔥'), findsOneWidget);
-      expect(find.text('❤️'), findsOneWidget);
-      gap = (t.getCenter(find.text('❤️')).dx - t.getCenter(find.text('🔥')).dx)
+      expect(find.text('🥹'), findsOneWidget);
+      gap = (t.getCenter(find.text('🥹')).dx - t.getCenter(find.text('🔥')).dx)
           .abs();
-      expect(gap, lessThan(size));
+      expect(gap, lessThan(size * 1.6));
     });
 
-    testWidgets('two people on one emoji are two emoji, never "❤️ 2"', (
+    testWidgets('two people on one emoji are two emoji, never "🔥 2"', (
       t,
     ) async {
       await show(t, const [
         ReactionSummary(
-          emoji: '❤️',
+          emoji: '🔥',
           count: 2,
           mine: true,
           userIds: ['user-me', 'u-hilal'],
         ),
       ]);
-      expect(find.text('❤️'), findsNWidgets(2));
-      expect(find.text('❤️ 2'), findsNothing);
+      expect(find.text('🔥'), findsNWidgets(2));
+      expect(find.text('🔥 2'), findsNothing);
     });
 
     testWidgets('more than three fold into counts and do not overflow', (
@@ -268,10 +274,9 @@ void main() {
           final reacted = bubble(t);
           expect(reacted.width, plain.width, reason: 'same width');
           expect(reacted.height, plain.height, reason: 'same bubble');
-          // The reactions hang on its lower edge, touching only padding.
+          // The reactions sit under it, never over its words.
           final top = t.getRect(find.text('😂')).top;
-          final words = t.getRect(find.text('Merhaba')).bottom;
-          expect(top, greaterThanOrEqualTo(words - 1));
+          expect(top, greaterThanOrEqualTo(reacted.bottom));
         },
       );
     }
@@ -293,33 +298,30 @@ void main() {
 
     for (final variant in AtchaThemeVariant.values) {
       testWidgets('${variant.name}: AA text and a clear difference', (t) async {
-        late AtchaColors colors;
+        late KonusBubbleTones tones;
         await pumpScreen(
           t,
           Builder(
             builder: (context) {
-              colors = context.colors;
+              tones = KonusBubbleTones.of(context.at);
               return const SizedBox();
             },
           ),
           variant: variant,
         );
         expect(
-          contrast(colors.onBubbleMine, colors.bubbleMine),
+          contrast(tones.onMine, tones.mine),
           greaterThanOrEqualTo(4.5),
           reason: 'your words',
         );
         expect(
-          contrast(colors.onBubblePartner, colors.bubblePartner),
+          contrast(tones.onTheirs, tones.theirs),
           greaterThanOrEqualTo(4.5),
           reason: 'your partner\'s words',
         );
         // You and your partner are told apart by tone alone (not hue-coded
-        // by gender): a deep rose against warm paper.
-        expect(
-          contrast(colors.bubbleMine, colors.bubblePartner),
-          greaterThanOrEqualTo(2),
-        );
+        // by gender): cream paper against a warm kraft.
+        expect(contrast(tones.mine, tones.theirs), greaterThanOrEqualTo(1.2));
       });
     }
   });
@@ -431,8 +433,13 @@ void main() {
       expect(_onScreen(t, 'Yeni mesajlar'), isTrue);
       // The three newest of your partner's (odd indexes) are 33, 35, 37.
       expect(_onScreen(t, 'Mesaj numara 33'), isTrue);
-      // The line sits near the top, with the newest messages below it.
-      expect(t.getTopLeft(find.text('Yeni mesajlar')).dy, lessThan(320));
+      // The line sits above the newest messages (as far up as the end of
+      // the thread lets it), with the unread ones below it.
+      expect(
+        t.getTopLeft(find.text('Yeni mesajlar')).dy,
+        lessThan(t.getTopLeft(find.text('Mesaj numara 33')).dy),
+      );
+      expect(_onScreen(t, 'Mesaj numara 37'), isTrue);
     });
 
     testWidgets('jump to the latest appears when you are far above it', (

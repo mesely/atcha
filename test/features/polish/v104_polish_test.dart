@@ -76,8 +76,11 @@ void main() {
         find.byType(MaterialApp),
         matchesGoldenFile('goldens/topics_${variant.name}.png'),
       );
+      // The filter button opens a sheet; "Oyunlar" narrows the topics.
+      await tester.tap(find.byKey(const ValueKey('themes-filter')));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Oyunlar'));
-      await tester.pump();
+      await tester.pumpAndSettle();
       await settleImages(tester, finishArtFade: true);
       expect(find.text('Günlük'), findsNothing);
       expect(tester.takeException(), isNull);
@@ -129,9 +132,11 @@ void main() {
           sessionProvider.overrideWith(_Session.new),
           inboxUnreadProvider.overrideWith((ref) async => 3),
         ],
-        child: PinnedTopActions(
-          actions: TopActions(onBiz: () {}, onBizTab: false),
-          child: const Scaffold(body: SizedBox.expand()),
+        child: const Scaffold(
+          body: Padding(
+            padding: EdgeInsets.fromLTRB(24, 56, 24, 0),
+            child: TodayTopRow(),
+          ),
         ),
       ),
     );

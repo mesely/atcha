@@ -29,8 +29,10 @@ import '../features/memories/presentation/memory_detail_screen.dart';
 import '../features/memories/presentation/memory_editor_screen.dart';
 import '../features/memories/presentation/photo_viewer_screen.dart';
 import '../features/monthly_review/presentation/card_view.dart';
+import '../features/monthly_review/presentation/deck_screen.dart';
 import '../features/monthly_review/presentation/mementos_screen.dart';
 import '../features/monthly_review/presentation/review_screen.dart';
+import '../features/monthly_review/presentation/small_gesture_screen.dart';
 import '../features/onboarding/data/onboarding_draft.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/personalization/personalization_screen.dart';
@@ -57,11 +59,11 @@ import '../features/us/presentation/us_screen.dart';
 import '../features/us/weekly/weekly_screen.dart';
 import '../features/weekly_game/weekly_game_screen.dart';
 import '../features/year/year_screen.dart';
+import '../features/year/yearbook_preview_screen.dart';
 import 'app_tab.dart';
 import 'deep_links.dart';
 import 'splash_screen.dart';
 import 'tab_stack.dart';
-import 'top_actions.dart';
 
 /// Route paths. Features navigate with these, never with string literals.
 abstract final class Routes {
@@ -108,6 +110,9 @@ abstract final class Routes {
   static const capsule = '/us/capsule';
   static const year = '/us/year';
 
+  /// The year's book, page by page (a preview; it stays in the app).
+  static String yearBookOf(int year) => '/us/year/book/$year';
+
   /// "Bu Ay Biz": the monthly review of the window's month.
   static const monthlyReview = '/monthly';
 
@@ -119,6 +124,12 @@ abstract final class Routes {
 
   /// Hatıralarımız: the collection of postcards, journeys and special days.
   static const mementos = '/us/mementos';
+
+  /// Kartpostallarımız: the postcards of every month, as a fanned stack.
+  static const postcards = '/us/postcards';
+
+  /// Küçük jest: a small thing the partner asked for, if you like.
+  static const jest = '/jest';
   static String soloRound(String gameTypeId) => '/play/solo/$gameTypeId';
   static const guides = '/guides';
   static const ask = '/ask';
@@ -407,6 +418,15 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(
+        path: '/us/year/book/:year',
+        pageBuilder: (context, state) => _page(
+          state,
+          YearbookPreviewScreen(
+            year: int.tryParse(state.pathParameters['year'] ?? ''),
+          ),
+        ),
+      ),
+      GoRoute(
         path: Routes.capsule,
         pageBuilder: (context, state) => _page(state, const CapsuleScreen()),
       ),
@@ -432,6 +452,16 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.mementos,
         pageBuilder: (context, state) => _page(state, const MementosScreen()),
+      ),
+      GoRoute(
+        path: Routes.jest,
+        pageBuilder: (context, state) =>
+            _page(state, const SmallGestureScreen()),
+      ),
+      GoRoute(
+        path: Routes.postcards,
+        pageBuilder: (context, state) =>
+            _page(state, const PostcardDeckScreen()),
       ),
       GoRoute(
         path: Routes.weeklyGame,
@@ -650,23 +680,8 @@ class AppShell extends ConsumerWidget {
       body: ConnectedMomentListener(
         onConnected: (_) => context.push(Routes.connected),
         child: _ArtPrecache(
-          child: PinnedTopActions(
-            title: switch (tab) {
-              AppTab.today => l10n.navToday,
-              AppTab.explore => l10n.navExplore,
-              AppTab.discuss => l10n.navDiscuss,
-              AppTab.timeline => l10n.navTimeline,
-              AppTab.us => l10n.navUs,
-            },
-            actions: TopActions(
-              onBizTab: tab == AppTab.us,
-              onBiz: () {
-                ref.read(appTabProvider.notifier).show(AppTab.us);
-                shell.goBranch(AppTab.us.index);
-              },
-            ),
-            child: shell,
-          ),
+          // Every tab draws its own top row (the board's `topbar`).
+          child: shell,
         ),
       ),
       bottomNavigationBar: AtchaNavBar(
@@ -680,26 +695,44 @@ class AppShell extends ConsumerWidget {
           );
         },
         destinations: [
-          AtchaNavDestination(icon: AtchaIcons.today, label: l10n.navToday),
+          AtchaNavDestination(
+            icon: AtchaIcons.today,
+            label: l10n.navToday,
+            iconName: AtIcons.today,
+            atHue: AtHue.saffron,
+            blob: 'a',
+          ),
           AtchaNavDestination(
             icon: AtchaIcons.explore,
             label: l10n.navExplore,
             hue: AtchaHue.play,
+            iconName: AtIcons.explore,
+            atHue: AtHue.cini,
+            blob: 'b',
           ),
           AtchaNavDestination(
             icon: AtchaIcons.discuss,
             label: l10n.navDiscuss,
             hue: AtchaHue.talk,
+            iconName: AtIcons.talk,
+            atHue: AtHue.rose,
+            blob: 'c',
           ),
           AtchaNavDestination(
             icon: AtchaIcons.timeline,
             label: l10n.navTimeline,
             hue: AtchaHue.memories,
+            iconName: AtIcons.history,
+            atHue: AtHue.kraft,
+            blob: 'd',
           ),
           AtchaNavDestination(
             icon: AtchaIcons.us,
             label: l10n.navUs,
             hue: AtchaHue.shared,
+            iconName: AtIcons.us,
+            atHue: AtHue.nar,
+            blob: 'lens',
           ),
         ],
       ),

@@ -38,7 +38,7 @@ class TalkLaterChip extends ConsumerWidget {
       return ReplyChoice(
         key: const ValueKey('talk-later'),
         label: l10n.talkLaterChip,
-        icon: AtchaIcons.timer,
+        icon: AtIcons.clock,
         hug: true,
         onPressed: () => unawaited(
           showTalkTopicSheet(
@@ -88,32 +88,25 @@ class _Kept extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
+    final at = context.at;
     return Wrap(
       crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: AtchaSpace.sm,
+      spacing: 12,
       children: [
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              AtchaIcons.check,
-              size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-              color: colors.sage,
-            ),
-            const SizedBox(width: AtchaSpace.xs),
+            AtIcon(AtIcons.check, size: 18, color: at.hue(AtHue.sage).ink),
+            const SizedBox(width: 6),
             Text(
               l10n.talkLaterSaved,
-              style: context.type.footnote.copyWith(
-                color: colors.textSecondary,
-              ),
+              style: AtType.cap.copyWith(color: at.ivory2),
             ),
           ],
         ),
-        AtchaButton.tertiary(
+        AtLink(
+          l10n.talkDone,
           key: const ValueKey('talk-later-done'),
-          label: l10n.talkDone,
-          compact: true,
           onPressed: () => unawaited(onDone()),
         ),
       ],

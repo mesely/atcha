@@ -46,7 +46,8 @@ void main() {
           ScreenWorld.fresh()
             ..onboardingAt(1, start: Showcase.relationshipStart),
       at: Routes.onboarding,
-      act: (s) => s.tapText(s.t.onboardingDateLabel),
+      act: (s) =>
+          s.tapText(s.t.onboardingDateValue(Showcase.relationshipStart)),
     );
 
     shot(
@@ -69,7 +70,7 @@ void main() {
       note: 'Step 3: entering a code from your partner.',
       world: () => ScreenWorld.fresh()..onboardingAt(2),
       at: Routes.onboarding,
-      act: (s) => s.tapText(s.t.connectSegmentEnter),
+      act: (s) => s.tapText(s.t.connectHaveCode),
     );
 
     shot(
@@ -78,7 +79,7 @@ void main() {
       world: () => ScreenWorld.fresh()..onboardingAt(2),
       at: Routes.onboarding,
       act: (s) async {
-        await s.tapText(s.t.connectSegmentEnter);
+        await s.tapText(s.t.connectHaveCode);
         await s.type('e7m-r');
       },
     );
@@ -89,7 +90,7 @@ void main() {
       world: () => ScreenWorld.fresh()..onboardingAt(2),
       at: Routes.onboarding,
       act: (s) async {
-        await s.tapText(s.t.connectSegmentEnter);
+        await s.tapText(s.t.connectHaveCode);
         await s.type('ZZZZ9999');
         await s.settle();
       },
@@ -103,7 +104,7 @@ void main() {
         ..couple.previewFailure = const BackendFailure(BackendCode.inviteOwn),
       at: Routes.onboarding,
       act: (s) async {
-        await s.tapText(s.t.connectSegmentEnter);
+        await s.tapText(s.t.connectHaveCode);
         await s.type('K7QM2XAB');
         await s.settle();
       },

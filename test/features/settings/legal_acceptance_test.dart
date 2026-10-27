@@ -22,18 +22,22 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.text('Kullanım Koşulları'), findsOneWidget);
       expect(find.text('Gizlilik Politikası'), findsOneWidget);
-      final checkboxes = find.byType(CheckboxListTile);
-      expect(checkboxes, findsNWidgets(2));
-      expect(tester.widget<CheckboxListTile>(checkboxes.at(0)).value, false);
-      expect(tester.widget<CheckboxListTile>(checkboxes.at(1)).value, false);
-      final confirm = find.widgetWithText(AtchaButton, 'Onayla ve devam et');
-      expect(tester.widget<AtchaButton>(confirm).onPressed, isNull);
-      await tester.tap(checkboxes.at(0));
+      final adult = find.text('18 yaşındayım veya daha büyüğüm.');
+      final terms = find.text('Kullanım Koşullarını kabul ediyorum.');
+      expect(adult, findsOneWidget);
+      expect(terms, findsOneWidget);
+      final confirm = find.widgetWithText(AtButton, 'Onayla ve devam et');
+      expect(tester.widget<AtButton>(confirm).onPressed, isNull);
+      await tester.tap(adult);
       await tester.pump();
-      expect(tester.widget<AtchaButton>(confirm).onPressed, isNull);
-      await tester.tap(checkboxes.at(1));
+      expect(tester.widget<AtButton>(confirm).onPressed, isNull);
+      await tester.tap(terms);
       await tester.pump();
-      expect(tester.widget<AtchaButton>(confirm).onPressed, isNotNull);
+      expect(tester.widget<AtButton>(confirm).onPressed, isNotNull);
+      // Each is a toggle again: taking one back disables the button.
+      await tester.tap(adult);
+      await tester.pump();
+      expect(tester.widget<AtButton>(confirm).onPressed, isNull);
       expect(tester.takeException(), isNull);
     });
   }

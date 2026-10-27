@@ -221,7 +221,7 @@ class Driver {
   Future<void> untilText(
     String text, {
     Duration timeout = const Duration(seconds: 25),
-  }) => untilFound(find.text(text), timeout: timeout);
+  }) => untilFound(find.text(text, findRichText: true), timeout: timeout);
 
   /// Polls the backend (outside the fake clock) until [check] holds,
   /// pumping frames in between so the app keeps running.
@@ -302,7 +302,7 @@ class Driver {
       visibleTexts().any((t) => t.contains(needle));
 
   /// Taps the widget showing [text] (the last match: overlays sit on top).
-  Future<void> tapText(String text) => tap(find.text(text));
+  Future<void> tapText(String text) => tap(find.text(text, findRichText: true));
 
   /// Drags the screen up until [finder] is on screen.
   Future<void> scrollUntil(Finder finder, {int maxDrags = 12}) async {

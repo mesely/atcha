@@ -1,20 +1,16 @@
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/discuss/domain/discussion.dart';
-import 'package:atcha/features/today/presentation/today_screen.dart';
-import 'package:atcha/features/today/presentation/widgets/today_loop.dart';
+import 'package:atcha/features/today/presentation/widgets/today_closure.dart';
 import 'package:atcha/features/together/data/presence.dart';
 import 'package:atcha/features/together/data/together_repository.dart';
 import 'package:atcha/features/together/domain/together.dart';
 import 'package:atcha/features/together/presentation/notes.dart';
 import 'package:atcha/features/together/presentation/us_strip.dart';
-import 'package:atcha/features/us/weekly/weekly_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../fakes/activity_fixtures.dart';
 import '../../fakes/daily_ritual_harness.dart';
-import '../../fakes/fake_today_repository.dart';
 import '../../helpers/pump.dart';
 
 class FakeTogether implements TogetherRepository {
@@ -227,90 +223,33 @@ void main() {
   });
 
   group('the day closes warmly', () {
-    testWidgets('closure: conversation first, the week as a gentle rhythm, '
-        'and a reason to return tomorrow', (t) async {
-      final env = RitualEnv();
-      await env.init();
+    testWidgets('closure: the conversation first, three ways to begin it, and '
+        'no count of what was missed', (t) async {
+      final tapped = <String>[];
+      var opened = 0;
       await pumpScreen(
         t,
-        ProviderScope(
-          retry: (_, _) => null,
-          overrides: [
-            ...env.overrides,
-            weeklyOverviewProvider.overrideWith(
-              (ref) async => WeeklyOverview({
-                'current': {
-                  'week_start': '2026-09-28',
-                  'days': [
-                    {'count': 2},
-                    {'count': 0},
-                    {'count': 1},
-                    {'count': 0},
-                    {'count': 0},
-                    {'count': 0},
-                    {'count': 0},
-                  ],
-                },
-                'history': <Object>[],
-              }),
-            ),
-          ],
-          child: Scaffold(
-            body: SingleChildScrollView(
-              child: TodayClosureCard(onOpenConversation: () {}),
+        Scaffold(
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: TodayClosurePaper(
+              prompt: 'Bizim bir şarkımız olsa hangisi olurdu?',
+              onOpen: () => opened++,
+              onStarter: tapped.add,
             ),
           ),
         ),
       );
       await t.pump(const Duration(milliseconds: 300));
-      expect(find.byKey(const ValueKey('today-closure-open')), findsOneWidget);
-      // Positive framing only: how many days you were together, never a
-      // count of what was missed.
-      expect(find.text('Bu hafta 2 gün birlikte cevapladınız'), findsOneWidget);
-      expect(find.text('Yarın sizi yeni bir soru bekliyor.'), findsOneWidget);
-    });
-
-    testWidgets('before the day is done the week shows quietly, after the '
-        'first paint (never at start)', (t) async {
-      final env = RitualEnv(
-        today: FakeTodayRepository(payload: Fixtures.todayPayload()),
-      );
-      await env.init();
-      await pumpScreen(
-        t,
-        ProviderScope(
-          retry: (_, _) => null,
-          overrides: [
-            ...env.overrides,
-            weeklyOverviewProvider.overrideWith(
-              (ref) async => WeeklyOverview({
-                'current': {
-                  'week_start': '2026-09-28',
-                  'days': [
-                    {'count': 1},
-                    {'count': 0},
-                    {'count': 0},
-                    {'count': 0},
-                    {'count': 0},
-                    {'count': 0},
-                    {'count': 0},
-                  ],
-                },
-                'history': <Object>[],
-              }),
-            ),
-          ],
-          child: const TodayScreen(),
-        ),
-      );
-      await t.pump(const Duration(milliseconds: 600));
-      expect(find.byKey(const ValueKey('today-rhythm')), findsNothing);
-      await t.pump(const Duration(seconds: 2));
-      await t.pump(const Duration(milliseconds: 600));
-      expect(find.byType(TodayRhythmFooter), findsOneWidget);
-      expect(find.byKey(const ValueKey('today-rhythm')), findsOneWidget);
-      await t.pumpWidget(const SizedBox());
-      await t.pump(const Duration(seconds: 2));
+      expect(find.byKey(const ValueKey('today-closure')), findsOneWidget);
+      expect(find.text('Neden bunu seçtin?'), findsOneWidget);
+      await t.tap(find.text('Bunu bilmiyordum'));
+      expect(tapped, ['Bunu bilmiyordum']);
+      expect(opened, 0, reason: 'a chip is not a tap on the paper');
+      await t.tap(find.text('Bizim bir şarkımız olsa hangisi olurdu?'));
+      expect(opened, 1);
+      // Positive framing only: nothing here counts what was missed.
+      expect(find.textContaining('kaçırd'), findsNothing);
     });
   });
 }

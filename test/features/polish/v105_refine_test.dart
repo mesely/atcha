@@ -11,9 +11,7 @@ import 'package:atcha/features/discuss/domain/discussion.dart';
 import 'package:atcha/features/discuss/presentation/discussion_screen.dart';
 import 'package:atcha/features/duel/duel_data.dart';
 import 'package:atcha/features/duel/duel_screen.dart';
-import 'package:atcha/features/memories/data/history_repository.dart';
 import 'package:atcha/features/memories/data/stored_photo_image.dart';
-import 'package:atcha/features/memories/presentation/widgets/history_widgets.dart';
 import 'package:atcha/features/notifications/domain/push_route.dart';
 import 'package:atcha/features/play/presentation/play_format.dart';
 import 'package:atcha/features/play/presentation/play_screen.dart';
@@ -327,60 +325,6 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('duel-invite')));
         await settle(tester);
         expect(repo.invites, 1);
-        expect(tester.takeException(), isNull);
-      },
-    );
-
-    testWidgets(
-      'Geçmiş card: question, then the answer, inside ${theme.name}',
-      (tester) async {
-        final learned = HistoryDay.fromJson(const {
-          'day': '2026-10-11',
-          'learned': {
-            'prompt': {'tr': 'Seni en çok ne güldürür?'},
-            'text': 'Kedinin bize bakışı her seferinde',
-            'activity_id': 'a1',
-          },
-          'activities': [],
-          'questions': [],
-          'solo': [],
-        }).learned!;
-        await pumpScreen(
-          tester,
-          Scaffold(
-            body: Padding(
-              padding: const EdgeInsets.all(20),
-              child: Align(
-                alignment: Alignment.topLeft,
-                child: SizedBox(
-                  width: 170,
-                  child: LearnedTile(
-                    learned: learned,
-                    day: DateTime(2026, 10, 11),
-                    partnerName: 'Hilal',
-                  ),
-                ),
-              ),
-            ),
-          ),
-          variant: theme,
-          captureBoundary: true,
-        );
-        final card = tester.getRect(find.byType(LearnedTile));
-        final q = tester.getRect(
-          find.byKey(const ValueKey('learned-question')),
-        );
-        final a = tester.getRect(find.byKey(const ValueKey('learned-answer')));
-        expect(q.top, lessThan(a.top));
-        expect(find.text('CEVAP'), findsOneWidget);
-        for (final r in [q, a]) {
-          expect(
-            card.contains(r.topLeft) &&
-                card.contains(r.bottomRight.translate(-1, -1)),
-            isTrue,
-          );
-        }
-        await preview(tester, 'learned-${theme.name}');
         expect(tester.takeException(), isNull);
       },
     );

@@ -7,10 +7,12 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
-import '../../../design/art/art.dart';
+import '../../../design/art/art.dart' show dateSeasonRank;
 import '../../../design/design.dart';
 import '../../personalization/couple_context.dart';
-import '../../play/presentation/hub/play_visuals.dart';
+import '../../play/presentation/hub/atolye_looks.dart';
+import '../../play/presentation/hub/explore_header.dart';
+import '../../play/presentation/hub/hub_sections.dart';
 import '../../play/presentation/play_format.dart';
 import '../../play/presentation/play_providers.dart';
 import '../../premium/data/entitlement_repository.dart';
@@ -19,14 +21,18 @@ import 'ideas/date_ideas_controller.dart';
 import 'ideas/idea_cards.dart';
 import 'ideas/idea_sheet.dart';
 import 'plans/plan_editor.dart';
+import 'widgets/date_bits.dart';
 
 export 'ideas/date_ideas_controller.dart'
     show DateIdeasController, dateIdeasProvider, ideaTagLabel;
 
-/// Date discovery that makes you want to browse: one featured idea, the
-/// ones you kept, a "kısa ve tatlı" shelf and the whole catalog as an
-/// image-led mosaic. Facet chips narrow it; tapping an idea opens it
-/// close up. Ideas are activities, never venues.
+/// The page's side gutter (the board's 24 pt).
+const _side = 24.0;
+
+/// Date discovery in the board's language: one featured idea, the ones you
+/// kept, a "kısa ve keyifli" shelf and the whole catalogue as plates. Facet
+/// chips narrow it; tapping an idea opens it on a paper sheet. Ideas are
+/// activities, never venues.
 class DateIdeasScreen extends ConsumerStatefulWidget {
   const DateIdeasScreen({super.key});
 
@@ -75,37 +81,39 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final at = context.at;
     final async = ref.watch(dateIdeasProvider);
     final locked = ref.watch(playCatalogProvider).value?.dateIdeasLocked ?? 0;
     final data = async.value;
 
     // Every state is explicit: a skeleton while loading, the error with a
-    // way back, the catalog, or an honest empty state. Never a blank page.
+    // way back, the catalogue, or an honest empty state. Never a blank page.
     final List<Widget> content;
     if (data == null) {
       content = [
         SliverToBoxAdapter(
-          child: async.hasError && !async.isLoading
-              ? Padding(
-                  padding: const EdgeInsets.only(top: AtchaSpace.x2l),
-                  child: ErrorState(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(_side, 24, _side, 0),
+            child: async.hasError && !async.isLoading
+                ? ErrorState(
                     title: l10n.ideasLoadErrorTitle,
                     message: mapError(async.error!).message(l10n),
                     onRetry: () => ref.invalidate(dateIdeasProvider),
-                  ),
-                )
-              : const _IdeasSkeleton(),
+                  )
+                : const _IdeasSkeleton(),
+          ),
         ),
       ];
     } else if (data.ideas.isEmpty) {
       content = [
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.only(top: AtchaSpace.x2l),
-            child: EmptyState(
+            padding: const EdgeInsets.fromLTRB(_side, 24, _side, 0),
+            child: DateEmptyNote(
+              object: 'sunset',
+              hue: AtHue.cini,
               title: l10n.ideasNoneTitle,
               message: l10n.ideasNoneMessage,
-              motif: AtchaStateKind.missing,
               actionLabel: l10n.commonRetry,
               onAction: _refresh,
             ),
@@ -117,53 +125,59 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
     }
 
     final savedCount = data?.saved.length ?? 0;
-    return AtchaPage(
+    return AtPage(
       notice: _notice,
       maxWidth: AtchaSpace.hub,
+      // The shelves run to the edges of the screen: each block pads itself.
+      padding: const EdgeInsets.only(bottom: 40),
       onRefresh: _refresh,
       slivers: [
         SliverList.list(
           children: [
-            // Title left, a small scene right: the Anılar / Konuş header.
-            Row(
-              children: [
-                Expanded(
-                  child: AtchaPageTitle(
-                    title: l10n.ideasTitle,
-                    lead: l10n.ideasLead,
+            _pad(
+              Semantics(
+                header: true,
+                child: Text(
+                  l10n.ideasTitle,
+                  style: AtType.h1.copyWith(
+                    fontSize: 38,
+                    height: 44 / 38,
+                    color: at.ivory,
                   ),
-                ),
-                if (MediaQuery.textScalerOf(context).scale(13) <= 19.5) ...[
-                  const SizedBox(width: AtchaSpace.md),
-                  const ExcludeSemantics(
-                    child: SizedBox(
-                      width: 88,
-                      height: 80,
-                      child: AtchaArt(AtchaArtwork.ideasHero, maxHeight: 80),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-            const SizedBox(height: AtchaSpace.xl),
-            Align(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minWidth: double.infinity),
-                child: SegmentedControl<_View>(
-                  segments: [
-                    Segment(value: _View.all, label: l10n.ideasPlaceAll),
-                    Segment(
-                      value: _View.saved,
-                      label: l10n.ideasSavedFilter,
-                      icon: savedCount > 0 ? AtchaIcons.saved : AtchaIcons.save,
-                    ),
-                  ],
-                  selected: _view,
-                  onChanged: (v) => setState(() => _view = v),
+                  textScaler: AtchaType.displayScaler(context),
                 ),
               ),
             ),
-            const SizedBox(height: AtchaSpace.lg),
+            const SizedBox(height: 4),
+            _pad(
+              Text(
+                l10n.ideasLead,
+                style: AtType.small.copyWith(color: at.ivory2),
+              ),
+            ),
+            // The chips are 48 pt to touch and 30 to see: the 9 pt of air
+            // above and below each row stands for the board's gaps.
+            const SizedBox(height: 9),
+            _pad(
+              Wrap(
+                spacing: 8,
+                children: [
+                  AtChip(
+                    l10n.ideasPlaceAll,
+                    hue: AtHue.cini,
+                    on: _view == _View.all,
+                    onPressed: () => setState(() => _view = _View.all),
+                  ),
+                  AtChip(
+                    l10n.ideasSavedFilter,
+                    hue: AtHue.cini,
+                    icon: savedCount > 0 ? AtIcons.bookmark : null,
+                    on: _view == _View.saved,
+                    onPressed: () => setState(() => _view = _View.saved),
+                  ),
+                ],
+              ),
+            ),
             _FacetBar(
               selected: _filters,
               onToggle: (t) => setState(() {
@@ -180,12 +194,18 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
     );
   }
 
-  /// The page below the filters, as slivers: the long catalog is built
+  /// The page's content column on the gutter.
+  static Widget _pad(Widget child) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: _side),
+    child: child,
+  );
+
+  /// The page below the filters, as slivers: the long catalogue is built
   /// row by row as it scrolls in.
   List<Widget> _content(BuildContext context, DateIdeasData raw, int locked) {
     final l10n = context.l10n;
     // In season first (GMT+3, Mediterranean); a long-distance couple sees
-    // their "at the same time" ideas first. Stable: otherwise catalog order.
+    // their "at the same time" ideas first. Stable: otherwise catalogue order.
     final today = ref.read(clockProvider)();
     final far = ref.watch(coupleContextProvider).value?.longDistance ?? false;
     int rank(DateIdea i) =>
@@ -211,38 +231,29 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
         if (ideaMatches(idea, _filters)) idea,
     ];
 
-    Widget mosaic(
-      List<DateIdea> ideas, {
-      int lockedAt = -1,
-      int heavyFirst = 0,
-    }) => _IdeaMosaic(
+    Widget mosaic(List<DateIdea> ideas, {int lockedAt = -1}) => _IdeaMosaic(
       ideas: ideas,
       saved: data.saved,
       onToggle: _toggle,
       onOpen: _open,
       locked: lockedAt >= 0 ? locked : 0,
       lockedAt: lockedAt,
-      heavyFirst: heavyFirst,
     );
 
     if (_view == _View.saved && data.saved.isEmpty) {
       return [
         SliverList.list(
           children: [
-            const SizedBox(height: AtchaSpace.x2l),
-            EmptyState(
-              title: l10n.ideasSavedEmptyTitle,
-              message: l10n.ideasSavedEmptyMessage,
-              art: const AtchaEmptyStateArt(
-                AtchaArtwork.savedEmpty,
-                maxHeight: 120,
-                fallback: AtchaStateMotif(
-                  AtchaStateKind.saved,
-                  size: AtchaStateMotifSize.state,
-                ),
+            const SizedBox(height: 24),
+            _pad(
+              DateEmptyNote(
+                object: 'star',
+                hue: AtHue.saffron,
+                title: l10n.ideasSavedEmptyTitle,
+                message: l10n.ideasSavedEmptyMessage,
+                actionLabel: l10n.ideasPlaceAll,
+                onAction: () => setState(() => _view = _View.all),
               ),
-              actionLabel: l10n.ideasPlaceAll,
-              onAction: () => setState(() => _view = _View.all),
             ),
           ],
         ),
@@ -253,41 +264,34 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
       return [
         SliverList.list(
           children: [
-            const SizedBox(height: AtchaSpace.lg),
-            _ResultLine(
-              count: shown.length,
-              onClear: filtering ? () => setState(_filters.clear) : null,
+            const SizedBox(height: 6),
+            _pad(
+              _ResultLine(
+                count: shown.length,
+                onClear: filtering ? () => setState(_filters.clear) : null,
+              ),
             ),
-            const SizedBox(height: AtchaSpace.lg),
+            const SizedBox(height: 14),
             if (shown.isEmpty)
-              EmptyState(
-                title: l10n.ideasEmptyTitle,
-                message: l10n.ideasEmptyMessage,
-                icon: AtchaIcons.filter,
-                actionLabel: l10n.ideasClearFilters,
-                onAction: _clear,
+              _pad(
+                DateEmptyNote(
+                  object: 'mug',
+                  hue: AtHue.saffron,
+                  title: l10n.ideasEmptyTitle,
+                  message: l10n.ideasEmptyMessage,
+                  actionLabel: l10n.ideasClearFilters,
+                  onAction: _clear,
+                ),
               ),
           ],
         ),
-        if (shown.isNotEmpty) mosaic(shown, heavyFirst: 4),
+        if (shown.isNotEmpty) mosaic(shown),
       ];
     }
 
-    // The browsing view: a featured idea, your saved shelf, short ones,
-    // then everything.
-    // The featured idea opens the page: coloured art, never a white card.
-    final variant = context.colors.variant;
-    final tones = [for (final i in data.ideas) dateIdeaTone(i, variant)];
-    final mid =
-        (tones.reduce((a, b) => a < b ? a : b) +
-            tones.reduce((a, b) => a > b ? a : b)) /
-        2;
-    final featured =
-        [
-          for (final i in data.ideas)
-            if (dateIdeaTone(i, variant) >= mid) i,
-        ].firstOrNull ??
-        data.ideas.first;
+    // The browsing view: a featured idea, your plans, the ones you kept,
+    // short ones, then everything.
+    final featured = data.ideas.first;
     final rest = [
       for (final i in data.ideas)
         if (i.id != featured.id) i,
@@ -304,86 +308,91 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
       for (final i in data.ideas)
         if (data.plans[i.id] case final p? when !p.isBare) (i, p),
     ];
-    final growth = textGrowth(context);
-    Widget shelf(List<DateIdea> ideas, {required bool allSaved}) => _BleedShelf(
-      height: 140 + 84 * growth,
-      itemWidth: 168,
-      itemCount: ideas.length,
-      itemBuilder: (context, n) {
-        final i = ideas[n];
-        return IdeaTile(
-          idea: i,
-          saved: allSaved || data.saved.contains(i.id),
-          panelHeight: 120,
-          onToggle: () => _toggle(i.id),
-          onOpen: () => _open(i),
-        );
-      },
+    Widget shelf(List<DateIdea> ideas, {required bool allSaved}) => ShelfOrGrid(
+      side: _side,
+      itemWidth: 170,
+      minTileWidth: 170,
+      children: [
+        for (final i in ideas.take(_shelfMax))
+          IdeaTile(
+            idea: i,
+            saved: allSaved || data.saved.contains(i.id),
+            onToggle: () => _toggle(i.id),
+            onOpen: () => _open(i),
+          ),
+      ],
     );
     return [
       SliverList.list(
         children: [
           if (planned.isNotEmpty) ...[
-            const SizedBox(height: AtchaSpace.xl),
-            SectionHeader(hue: AtchaHue.shared, title: l10n.planShelfTitle),
-            const SizedBox(height: AtchaSpace.md),
-            _BleedShelf(
-              height: 112 + 60 * growth,
+            _pad(ExploreSectionHeader(l10n.planShelfTitle, top: 18)),
+            // The stickers on the cards' corners reach above them.
+            const SizedBox(height: 16),
+            ShelfOrGrid(
+              side: _side,
               itemWidth: 236,
-              itemCount: planned.length,
-              itemBuilder: (context, n) {
-                final (idea, plan) = planned[n];
-                return _PlanCard(
-                  idea: idea,
-                  plan: plan,
-                  onPressed: () => context.push(Routes.plan(plan.planId)),
-                );
-              },
+              minTileWidth: 240,
+              maxGridItems: 6,
+              equalHeight: true,
+              children: [
+                for (final (idea, plan) in planned)
+                  _PlanCard(
+                    idea: idea,
+                    plan: plan,
+                    onPressed: () => context.push(Routes.plan(plan.planId)),
+                  ),
+              ],
             ),
-          ],
-          const SizedBox(height: AtchaSpace.xl),
-          IdeaFeatureCard(
-            idea: featured,
-            saved: data.saved.contains(featured.id),
-            onToggle: () => _toggle(featured.id),
-            onOpen: () => _open(featured),
+            const SizedBox(height: 26),
+          ] else
+            const SizedBox(height: 14),
+          _pad(
+            IdeaFeatureCard(
+              idea: featured,
+              saved: data.saved.contains(featured.id),
+              onToggle: () => _toggle(featured.id),
+              onOpen: () => _open(featured),
+            ),
           ),
           if (savedIdeas.isNotEmpty) ...[
-            const SizedBox(height: atchaSectionGap),
-            SectionHeader(
-              hue: AtchaHue.shared,
-              title: l10n.ideasSavedShelf,
-              actionLabel: l10n.commonSeeAll,
-              onAction: () => setState(() => _view = _View.saved),
+            _pad(
+              ExploreSectionHeader(
+                l10n.ideasSavedShelf,
+                meta: l10n.commonSeeAll,
+                onMeta: () => setState(() => _view = _View.saved),
+              ),
             ),
-            const SizedBox(height: AtchaSpace.md),
             shelf(savedIdeas, allSaved: true),
           ],
           if (short.length >= 3) ...[
-            const SizedBox(height: atchaSectionGap),
-            SectionHeader(
-              hue: AtchaHue.shared,
-              title: l10n.ideasShortShelf,
-              subtitle: l10n.ideasShortShelfSubtitle,
+            _pad(
+              ExploreSectionHeader(
+                l10n.ideasShortShelf,
+                meta: l10n.ideasShortShelfSubtitle,
+              ),
             ),
-            const SizedBox(height: AtchaSpace.md),
             shelf(short, allSaved: false),
           ],
-          const SizedBox(height: atchaSectionGap),
-          SectionHeader(
-            hue: AtchaHue.shared,
-            title: l10n.ideasAllTitle,
-            subtitle: l10n.ideasResultCount(data.ideas.length),
+          _pad(
+            ExploreSectionHeader(
+              l10n.ideasAllTitle,
+              meta: l10n.ideasResultCount(data.ideas.length),
+              bottom: 16,
+            ),
           ),
-          const SizedBox(height: AtchaSpace.lg),
         ],
       ),
-      mosaic(rest, lockedAt: 4, heavyFirst: 4),
+      mosaic(rest, lockedAt: 4),
     ];
   }
 }
 
-/// One of your plans: when (or "Planınız"), the idea, the place.
+/// A shelf shows at most this many plates; "Tümü" opens the rest.
+const _shelfMax = 12;
+
+/// One of your plans: a paper with the idea's object on its corner, when (or
+/// "Planınız"), the idea and the place.
 class _PlanCard extends StatelessWidget {
   const _PlanCard({
     required this.idea,
@@ -397,54 +406,65 @@ class _PlanCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final at = context.at;
     final title = localized(context, idea.title);
     final when = planWhenLine(context, plan);
+    final (object, hue) = ideaLook(idea.id, idea.art);
     return AtchaPressable(
       onPressed: onPressed,
       semanticLabel: [title, ?when, ?plan.venue].join(', '),
       excludeChildSemantics: true,
-      borderRadius: AtchaRadius.lgAll,
-      builder: (context, state) => PaperCard(
-        padding: const EdgeInsets.all(AtchaSpace.lg),
+      borderRadius: BorderRadius.circular(22),
+      pressScale: context.motion.pressScaleSubtle,
+      builder: (context, state) => AtPaper(
+        color: state.pressed ? at.paper2 : null,
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+        over: [
+          Positioned(
+            right: -6,
+            top: -18,
+            child: ExcludeSemantics(child: AtObject(object, hue, size: 54)),
+          ),
+        ],
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Icon(
-                  AtchaIcons.calendar,
-                  size: AtchaIcons.scaled(context, 14),
-                  color: context.inkSecondary,
-                ),
-                const SizedBox(width: AtchaSpace.xs),
-                Expanded(
-                  child: Text(
-                    when ?? context.l10n.planEyebrow,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: context.type.footnote.copyWith(
-                      color: context.inkSecondary,
-                    ),
-                  ),
-                ),
-              ],
+            Padding(
+              padding: const EdgeInsets.only(right: 44),
+              child: Text(
+                atEyebrow(when ?? context.l10n.planEyebrow),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AtType.eyebrow.copyWith(color: at.ink2),
+              ),
             ),
-            const SizedBox(height: AtchaSpace.sm),
+            const SizedBox(height: 8),
             Text(
               title,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: context.type.headline.copyWith(color: context.ink),
+              style: AtType.lead.copyWith(
+                fontSize: 21,
+                height: 26 / 21,
+                color: at.ink,
+              ),
+              textScaler: AtchaType.displayScaler(context),
             ),
             if (plan.venue != null) ...[
-              const Spacer(),
-              Text(
-                plan.venue!,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: context.type.subhead.copyWith(
-                  color: context.inkSecondary,
-                ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  AtIcon(AtIcons.map, size: 16, color: at.ink2),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      plan.venue!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AtType.cap.copyWith(color: at.ink2),
+                    ),
+                  ),
+                ],
               ),
             ],
           ],
@@ -454,7 +474,9 @@ class _PlanCard extends StatelessWidget {
   }
 }
 
-/// The facet chips: a scrolling row on phones, a wrap on wide screens.
+/// The facet chips: a row you scroll sideways on a phone (the first chip
+/// starts on the gutter and the last runs off the page), a wrap on wide
+/// screens.
 class _FacetBar extends StatelessWidget {
   const _FacetBar({required this.selected, required this.onToggle});
 
@@ -466,10 +488,10 @@ class _FacetBar extends StatelessWidget {
     final l10n = context.l10n;
     final chips = [
       for (final t in ideaFacets)
-        AtchaChip(
-          label: ideaTagLabel(l10n, t),
-          icon: ideaTagIcon(t),
-          selected: selected.contains(t),
+        AtChip(
+          ideaTagLabel(l10n, t),
+          hue: AtHue.cini,
+          on: selected.contains(t),
           onPressed: () => onToggle(t),
         ),
     ];
@@ -477,12 +499,22 @@ class _FacetBar extends StatelessWidget {
       container: true,
       label: l10n.ideasFiltersLabel,
       child: context.breakpoint.isWide
-          ? Wrap(
-              spacing: AtchaSpace.sm,
-              runSpacing: AtchaSpace.sm,
-              children: chips,
+          ? Padding(
+              padding: const EdgeInsets.symmetric(horizontal: _side),
+              child: Wrap(spacing: 8, children: chips),
             )
-          : _BleedShelf.wrapRow(children: chips),
+          : SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: _side),
+              child: Row(
+                children: [
+                  for (final (i, c) in chips.indexed) ...[
+                    if (i > 0) const SizedBox(width: 8),
+                    c,
+                  ],
+                ],
+              ),
+            ),
     );
   }
 }
@@ -496,6 +528,7 @@ class _ResultLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final at = context.at;
     return Row(
       children: [
         Expanded(
@@ -503,80 +536,13 @@ class _ResultLine extends StatelessWidget {
             liveRegion: true,
             child: Text(
               l10n.ideasResultCount(count),
-              style: context.type.headline.copyWith(
-                color: context.colors.textPrimary,
-              ),
+              style: AtType.lead.copyWith(color: at.ivory),
+              textScaler: AtchaType.displayScaler(context),
             ),
           ),
         ),
-        if (onClear != null)
-          AtchaButton.tertiary(
-            label: l10n.ideasClearFilters,
-            icon: AtchaIcons.close,
-            compact: true,
-            onPressed: onClear,
-          ),
+        if (onClear != null) AtLink(l10n.ideasClearFilters, onPressed: onClear),
       ],
-    );
-  }
-}
-
-/// A horizontal shelf that bleeds past the page's side padding to the
-/// screen edges. Item shelves build their cards as they scroll in.
-class _BleedShelf extends StatelessWidget {
-  const _BleedShelf({
-    required this.itemCount,
-    required this.itemBuilder,
-    required this.height,
-    required this.itemWidth,
-  }) : children = const [],
-       row = false;
-
-  const _BleedShelf.wrapRow({required this.children})
-    : height = 0,
-      itemWidth = 0,
-      itemCount = 0,
-      itemBuilder = null,
-      row = true;
-
-  final List<Widget> children;
-  final int itemCount;
-  final IndexedWidgetBuilder? itemBuilder;
-  final double height;
-  final double itemWidth;
-  final bool row;
-
-  @override
-  Widget build(BuildContext context) {
-    // The page column is inset by the gutter; reach back to the edges.
-    const inset = AtchaSpace.gutter;
-    final Widget list = row
-        ? SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: inset),
-            child: Row(
-              children: [
-                for (final (i, c) in children.indexed) ...[
-                  if (i > 0) const SizedBox(width: AtchaSpace.sm),
-                  c,
-                ],
-              ],
-            ),
-          )
-        : AtchaShelf(
-            itemWidth: itemWidth,
-            height: height,
-            itemCount: itemCount,
-            itemBuilder: itemBuilder!,
-          );
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final width = constraints.maxWidth + 2 * inset;
-        return SizedBox(
-          height: row ? AtchaSpace.minTarget * textGrowth(context) : height,
-          child: OverflowBox(minWidth: width, maxWidth: width, child: list),
-        );
-      },
     );
   }
 }
@@ -671,10 +637,10 @@ List<_MosaicRow<T>> _plan<T>(
   return rows;
 }
 
-/// The catalog as a mosaic, built lazily row by row: on phones, two-up rows
-/// broken every few rows by one wide card; on wide screens a growing grid.
+/// The catalogue as plates, built lazily row by row: on phones, two-up rows
+/// broken every few rows by one wide plate; on wide screens a growing grid.
 /// [locked] premium ideas appear once, as an invitation after [lockedAt]
-/// tiles.
+/// plates.
 class _IdeaMosaic extends StatelessWidget {
   const _IdeaMosaic({
     required this.ideas,
@@ -683,14 +649,10 @@ class _IdeaMosaic extends StatelessWidget {
     required this.onOpen,
     this.locked = 0,
     this.lockedAt = -1,
-    this.heavyFirst = 0,
   });
 
   final List<DateIdea> ideas;
   final Set<String> saved;
-
-  /// Leading cells that should show coloured (not white) art.
-  final int heavyFirst;
   final ValueChanged<String> onToggle;
   final ValueChanged<DateIdea> onOpen;
   final int locked;
@@ -703,28 +665,19 @@ class _IdeaMosaic extends StatelessWidget {
       builder: (context, constraints) {
         final columns = wide
             ? AtchaLayout.columnsFor(
-                constraints.crossAxisExtent,
+                constraints.crossAxisExtent - 2 * _side,
                 minTileWidth: 200,
               )
             : 2;
-        final variant = context.colors.variant;
-        // Dark and light art diagonal from each other, the rarer tone
-        // spread over the whole list; the first rows (the first screen)
-        // keep white-background art further down.
         final rows = _plan<DateIdea>(
-          balancedOrder(
-            ideas,
-            (i) => dateIdeaTone(i, variant),
-            columns: wide ? columns : 2,
-            heavyFirst: heavyFirst,
-          ),
+          ideas,
           columns: columns,
           phone: !wide,
           lockedAt: locked > 0 ? lockedAt : -1,
         );
         return SliverList.separated(
           itemCount: rows.length,
-          separatorBuilder: (_, _) => const SizedBox(height: AtchaSpace.xl),
+          separatorBuilder: (_, _) => const SizedBox(height: 24),
           itemBuilder: (context, n) => _row(context, rows[n]),
         );
       },
@@ -739,43 +692,53 @@ class _IdeaMosaic extends StatelessWidget {
   );
 
   Widget _row(BuildContext context, _MosaicRow<DateIdea> row) => switch (row) {
+    // The invitation and its plates run to the edges like a shelf.
     _LockedRow() => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        LockedIdeasCard(
-          count: locked,
-          onPressed: () => context.push(Routes.premium(source: 'ideas')),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: _side),
+          child: LockedIdeasCard(
+            count: locked,
+            onPressed: () => context.push(Routes.premium(source: 'ideas')),
+          ),
         ),
         LockedIdeasShelf(
           onPressed: () => context.push(Routes.premium(source: 'ideas')),
         ),
       ],
     ),
-    _WideRow(item: final idea, :final mirrored) => _WideIdea(
-      idea: idea,
-      mirrored: mirrored,
-      saved: saved.contains(idea.id),
-      onToggle: () => onToggle(idea.id),
-      onOpen: () => onOpen(idea),
+    _WideRow(item: final idea, :final mirrored) => Padding(
+      padding: const EdgeInsets.symmetric(horizontal: _side),
+      child: _WideIdea(
+        idea: idea,
+        mirrored: mirrored,
+        saved: saved.contains(idea.id),
+        onToggle: () => onToggle(idea.id),
+        onOpen: () => onOpen(idea),
+      ),
     ),
-    _TilesRow(items: final ideas, :final columns) => IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (var c = 0; c < columns; c++) ...[
-            if (c > 0) const SizedBox(width: AtchaSpace.md),
-            Expanded(
-              child: c < ideas.length ? _tile(ideas[c]) : const SizedBox(),
-            ),
+    _TilesRow(items: final ideas, :final columns) => Padding(
+      padding: const EdgeInsets.symmetric(horizontal: _side),
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (var c = 0; c < columns; c++) ...[
+              if (c > 0) const SizedBox(width: 12),
+              Expanded(
+                child: c < ideas.length ? _tile(ideas[c]) : const SizedBox(),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     ),
   };
 }
 
-/// A wide idea for the phone mosaic: the panel on the left, the idea and
-/// its first lines on the right.
+/// A wide idea for the phone mosaic: its plate on one side, the idea and its
+/// first lines on the other.
 class _WideIdea extends StatelessWidget {
   const _WideIdea({
     required this.idea,
@@ -793,79 +756,82 @@ class _WideIdea extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final type = context.type;
-    final colors = context.colors;
+    final at = context.at;
     final title = localized(context, idea.title);
+    final meta = ideaMetaLine(context, idea, place: true);
     return Stack(
+      clipBehavior: Clip.none,
       children: [
         AtchaPressable(
           onPressed: onOpen,
-          semanticLabel: title,
+          semanticLabel: [title, meta].join(', '),
           excludeChildSemantics: true,
-          borderRadius: AtchaRadius.lgAll,
+          borderRadius: BorderRadius.circular(22),
           pressScale: context.motion.pressScaleSubtle,
-          builder: (context, state) => IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              textDirection: mirrored
-                  ? (Directionality.of(context) == TextDirection.ltr
-                        ? TextDirection.rtl
-                        : TextDirection.ltr)
-                  : null,
-              children: [
-                SizedBox(
-                  width: 128,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 128),
-                    child: DateIdeaArt(idea, maxHeight: 128),
-                  ),
-                ),
-                const SizedBox(width: AtchaSpace.lg),
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.only(
-                      top: AtchaSpace.xs,
-                      right: mirrored ? 0 : AtchaSpace.x2l,
+          builder: (context, state) => Row(
+            textDirection: mirrored
+                ? (Directionality.of(context) == TextDirection.ltr
+                      ? TextDirection.rtl
+                      : TextDirection.ltr)
+                : null,
+            children: [
+              SizedBox(
+                width: 128,
+                child: IdeaPlate(idea: idea, height: 128, objectSize: 80),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AtType.lead.copyWith(
+                        fontSize: 19,
+                        height: 24 / 19,
+                        color: at.ivory,
+                      ),
+                      textScaler: AtchaType.displayScaler(context),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          title,
-                          style: type.headline.copyWith(
-                            color: colors.textPrimary,
-                          ),
-                        ),
-                        const SizedBox(height: AtchaSpace.xs),
-                        Text(
-                          localized(context, idea.body),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: type.footnote.copyWith(
-                            color: colors.textSecondary,
-                          ),
-                        ),
-                        const SizedBox(height: AtchaSpace.sm),
-                        MetaRow(items: ideaMeta(l10n, idea)),
-                      ],
+                    const SizedBox(height: 4),
+                    Text(
+                      localized(context, idea.body),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AtType.small.copyWith(color: at.ivory2),
                     ),
-                  ),
+                    const SizedBox(height: 6),
+                    Text(meta, style: AtType.cap.copyWith(color: at.ivory3)),
+                  ],
                 ),
-              ],
+              ),
+            ],
+          ),
+        ),
+        // On the plate's upper outer corner, whichever side the plate is on.
+        if (mirrored)
+          PositionedDirectional(
+            end: 0,
+            top: 0,
+            child: IdeaSaveButton(
+              saved: saved,
+              title: title,
+              onPressed: onToggle,
+            ),
+          )
+        else
+          PositionedDirectional(
+            start: 128 - 48,
+            top: 0,
+            child: IdeaSaveButton(
+              saved: saved,
+              title: title,
+              onPressed: onToggle,
             ),
           ),
-        ),
-        Positioned(
-          top: -AtchaSpace.sm,
-          right: -AtchaSpace.sm,
-          child: IdeaSaveButton(
-            saved: saved,
-            title: title,
-            onPressed: onToggle,
-          ),
-        ),
       ],
     );
   }
@@ -876,30 +842,36 @@ class _IdeasSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: AtchaSpace.xl),
-      child: Skeleton(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const SkeletonBox(height: 300, radius: AtchaRadius.xlAll),
-            const SizedBox(height: AtchaSpace.x2l),
-            for (var r = 0; r < 2; r++) ...[
-              const Row(
-                children: [
-                  Expanded(
-                    child: SkeletonBox(height: 148, radius: AtchaRadius.lgAll),
+    return Skeleton(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SkeletonBox(
+            height: 176,
+            radius: BorderRadius.all(Radius.circular(22)),
+          ),
+          const SizedBox(height: 24),
+          for (var r = 0; r < 2; r++) ...[
+            const Row(
+              children: [
+                Expanded(
+                  child: SkeletonBox(
+                    height: 130,
+                    radius: BorderRadius.all(Radius.circular(22)),
                   ),
-                  SizedBox(width: AtchaSpace.md),
-                  Expanded(
-                    child: SkeletonBox(height: 148, radius: AtchaRadius.lgAll),
+                ),
+                SizedBox(width: 12),
+                Expanded(
+                  child: SkeletonBox(
+                    height: 130,
+                    radius: BorderRadius.all(Radius.circular(22)),
                   ),
-                ],
-              ),
-              const SizedBox(height: AtchaSpace.xl),
-            ],
+                ),
+              ],
+            ),
+            const SizedBox(height: 24),
           ],
-        ),
+        ],
       ),
     );
   }

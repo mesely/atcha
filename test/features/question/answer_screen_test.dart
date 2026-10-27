@@ -5,8 +5,8 @@ import 'package:atcha/design/design.dart';
 import 'package:atcha/features/discuss/presentation/widgets/message_thread.dart';
 import 'package:atcha/features/question/data/answer_draft_store.dart';
 import 'package:atcha/features/question/domain/activity_item.dart';
-import 'package:atcha/features/question/presentation/widgets/envelope.dart';
 import 'package:atcha/features/question/presentation/widgets/reveal_ceremony.dart';
+import 'package:atcha/features/question/presentation/widgets/reveal_reactions.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -44,8 +44,8 @@ void main() {
     ),
   );
 
-  AtchaButton button(WidgetTester tester, String label) =>
-      tester.widget<AtchaButton>(find.widgetWithText(AtchaButton, label).first);
+  AtButton button(WidgetTester tester, String label) =>
+      tester.widget<AtButton>(find.widgetWithText(AtButton, label).first);
 
   testWidgets('send is disabled until valid; submit is instant and '
       'idempotent', (tester) async {
@@ -53,18 +53,14 @@ void main() {
     await env.init();
     await pumpRitualApp(tester, env, initialLocation: answerPath);
 
-    expect(button(tester, 'Mühürle ve gönder').onPressed, isNull);
+    expect(button(tester, 'Gönder').onPressed, isNull);
     await tester.enterText(find.byType(EditableText), '   ');
     await tester.pump();
-    expect(
-      button(tester, 'Mühürle ve gönder').onPressed,
-      isNull,
-      reason: 'blank',
-    );
+    expect(button(tester, 'Gönder').onPressed, isNull, reason: 'blank');
 
     await tester.enterText(find.byType(EditableText), '  ${Fixtures.myText} ');
     await tester.pump();
-    await tester.tap(find.text('Mühürle ve gönder'));
+    await tester.tap(find.text('Gönder'));
     await tester.pump(); // one frame: the locked state is already up
     expect(find.text('Düzenle'), findsOneWidget);
     expect(find.text(Fixtures.myText), findsOneWidget);
@@ -92,15 +88,12 @@ void main() {
     await tester.enterText(find.byType(EditableText), Fixtures.myText);
     await tester.pump();
 
-    await tester.tap(find.text('Mühürle ve gönder'));
-    await tester.tap(find.text('Mühürle ve gönder'), warnIfMissed: false);
+    await tester.tap(find.text('Gönder'));
+    await tester.tap(find.text('Gönder'), warnIfMissed: false);
     await tester.pump();
     // The composer is still fading out; its button must be inert.
-    if (find.text('Mühürle ve gönder').evaluate().isNotEmpty) {
-      await tester.tap(
-        find.text('Mühürle ve gönder').first,
-        warnIfMissed: false,
-      );
+    if (find.text('Gönder').evaluate().isNotEmpty) {
+      await tester.tap(find.text('Gönder').first, warnIfMissed: false);
     }
     await tester.pump(const Duration(milliseconds: 300));
 
@@ -124,7 +117,7 @@ void main() {
     await pumpRitualApp(tester, env, initialLocation: answerPath);
     await tester.enterText(find.byType(EditableText), Fixtures.myText);
     await tester.pump();
-    await tester.tap(find.text('Mühürle ve gönder'));
+    await tester.tap(find.text('Gönder'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
@@ -147,7 +140,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await pumpRitualApp(tester, env, initialLocation: answerPath);
     expect(find.text('Yarım kalan'), findsOneWidget);
-    expect(button(tester, 'Mühürle ve gönder').onPressed, isNotNull);
+    expect(button(tester, 'Gönder').onPressed, isNotNull);
   });
 
   testWidgets('choice: an option label is the answer; one tap selects', (
@@ -158,7 +151,7 @@ void main() {
     await pumpRitualApp(tester, env, initialLocation: '/answer/item-choice');
     await tester.tap(find.text('Erken bir yürüyüş'));
     await tester.pump();
-    await tester.tap(find.text('Mühürle ve gönder'));
+    await tester.tap(find.text('Gönder'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     expect(env.server.calls.single.$2['p_value'], {'choice': 'b'});
@@ -233,7 +226,10 @@ void main() {
     await pumpRitualApp(tester, env, initialLocation: answerPath);
     expect(find.text(Fixtures.myText), findsOneWidget);
     expect(find.text(Fixtures.partnerText), findsNothing);
-    expect(find.byType(EnvelopeSlot), findsOneWidget);
+    // Closed in its envelope: the sealed panel says so, and no word of
+    // theirs is anywhere.
+    expect(find.text('Senin cevabın mühürlendi'), findsOneWidget);
+    expect(find.text('Yalnızca ikiniz açabilirsiniz'), findsOneWidget);
   });
 
   testWidgets('locked: while waiting, a game or a memory is one tap away; '
@@ -291,16 +287,15 @@ void main() {
     expect(env.analytics.names, contains(AnalyticsEvent.revealCompleted));
     expect(find.byType(VoiceCard), findsNWidgets(2));
 
-    // React: optimistic, and the reaction takes over the accent.
-    await tester.ensureVisible(find.bySemanticsLabel('Tepki ekle'));
-    await tester.tap(find.bySemanticsLabel('Tepki ekle'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('❤️').first);
+    // React: the round heart is a reaction, optimistic.
+    final heart = find.byKey(const ValueKey('react-❤️'));
+    await tester.ensureVisible(heart);
+    await tester.tap(heart);
     await tester.pump();
     await settle(tester);
     expect(env.discussion.reactions.single.emoji, '❤️');
     expect(env.analytics.names, contains(AnalyticsEvent.reactionAdded));
-    expect(find.byType(EmojiReactionBar), findsOneWidget);
+    expect(find.byType(RevealReactions), findsOneWidget);
   });
 
   testWidgets('reduced motion: the reveal still lands', (tester) async {
@@ -364,10 +359,10 @@ void main() {
       find.text('İyi haberi büyüt: en güzel kısmı neydi?'),
       findsOneWidget,
     );
-    await tester.ensureVisible(find.text('Seni anladım'));
-    await tester.tap(find.text('Seni anladım'));
+    await tester.ensureVisible(find.text('Neden bunu seçtin?'));
+    await tester.tap(find.text('Neden bunu seçtin?'));
     await settle(tester);
-    expect(env.discussion.messages.map((m) => m.body), ['Seni anladım']);
+    expect(env.discussion.messages.map((m) => m.body), ['Neden bunu seçtin?']);
     expect(find.text('Sohbete gönderildi'), findsOneWidget);
 
     await tester.tap(find.bySemanticsLabel('Bu soru neden burada?'));
@@ -423,18 +418,20 @@ void main() {
     env.discussion.failReaction = true;
     await env.init();
     await pumpRitualApp(tester, env, initialLocation: answerPath);
-    final add = find.descendant(
-      of: find.byType(EmojiReactionBar),
-      matching: find.byIcon(AtchaIcons.reactions),
-    );
-    await tester.ensureVisible(add);
+    final heart = find.byKey(const ValueKey('react-❤️'));
+    await tester.ensureVisible(heart);
     await tester.pumpAndSettle();
-    await tester.tap(add);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('❤️').first);
+    await tester.tap(heart);
     await settle(tester);
     expect(find.text('Beklenmedik bir şey oldu. Tekrar dene.'), findsOne);
-    expect(find.text('❤️'), findsNothing, reason: 'rolled back');
+    final reaction = tester.widget<RevealReactions>(
+      find.byType(RevealReactions),
+    );
+    expect(
+      reaction.reactions.where((r) => r.mine),
+      isEmpty,
+      reason: 'rolled back',
+    );
   });
 
   testWidgets('a rejected edit (already revealed) gives way to the reveal', (
@@ -467,7 +464,7 @@ void main() {
     env.answers.error = null;
     await tester.tap(find.text('Tekrar dene'));
     await settle(tester);
-    expect(find.text('Mühürle ve gönder'), findsOneWidget);
+    expect(find.text('Gönder'), findsOneWidget);
   });
 
   // Found by the real-backend E2E run (test_e2e/adversary_test.dart): a
@@ -523,7 +520,7 @@ void main() {
     await pumpRitualApp(tester, env, initialLocation: answerPath);
     await tester.enterText(find.byType(EditableText), Fixtures.myText);
     await tester.pump();
-    await tester.tap(find.text('Mühürle ve gönder'));
+    await tester.tap(find.text('Gönder'));
     await tester.pump();
     expect(tester.takeException(), isNull);
     await tester.pump(const Duration(milliseconds: 300));

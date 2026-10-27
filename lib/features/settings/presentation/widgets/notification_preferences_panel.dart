@@ -8,6 +8,7 @@ import '../../../notifications/data/push_service.dart';
 import '../../../notifications/presentation/push_coordinator.dart';
 import '../../domain/notification_prefs.dart';
 import '../settings_providers.dart';
+import 'toggle_row.dart';
 
 /// The same account preferences in Settings and the permission detail page.
 /// Reading this panel never writes defaults over an existing opt-out.
@@ -58,30 +59,41 @@ class _PanelState extends ConsumerState<NotificationPreferencesPanel> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final prefs = ref.watch(notificationPrefsProvider);
     final p = prefs.value;
+    final permission = ref.watch(pushPermissionProvider).value;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (widget.showPermission &&
-            ref.watch(pushPermissionProvider).value ==
-                PushPermission.notDetermined)
+        if (widget.showPermission && permission == PushPermission.notDetermined)
           Padding(
             // Breathing room before the group heading below.
-            padding: const EdgeInsets.only(bottom: AtchaSpace.lg),
-            child: AtchaButton.secondary(
+            padding: const EdgeInsets.only(bottom: 18),
+            child: AtButton(
               label: l10n.settingsPushAllow,
-              loading: _authorizing,
-              onPressed: _allow,
+              kind: AtButtonKind.canvas,
+              small: true,
+              expand: false,
+              onPressed: _authorizing ? null : _allow,
             ),
           ),
-        if (widget.showPermission &&
-            ref.watch(pushPermissionProvider).value == PushPermission.denied)
-          AtchaListTile(
+        if (widget.showPermission && permission == PushPermission.denied)
+          AtRow(
+            hue: AtHue.lav,
+            icon: AtIcons.bell,
             title: l10n.settingsPushDenied,
-            value: l10n.settingsOpenSystemSettings,
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  l10n.settingsOpenSystemSettings,
+                  style: AtType.small.copyWith(color: at.ivory2),
+                ),
+                const SizedBox(width: 4),
+                AtIcon(AtIcons.chevR, size: 20, color: at.ivory3),
+              ],
+            ),
             onPressed: () async {
               final service = ref.read(pushServiceProvider);
               if (service is IosLocalNotifications) {
@@ -91,57 +103,61 @@ class _PanelState extends ConsumerState<NotificationPreferencesPanel> {
               }
             },
           ),
-        if (p != null)
-          AtchaListGroup(
-            title: l10n.settingsSectionNotifications,
-            children: [
-              AtchaSwitchTile(
-                leading: AtchaIcons.notifications,
-                title: l10n.settingsNotifEnabled,
-                value: p.enabled,
-                onChanged: (v) => _save(p.copyWith(enabled: v)),
-              ),
-              AtchaSwitchTile(
-                leading: AtchaIcons.heart,
-                title: l10n.settingsNotifActivities,
-                value: p.partnerActivity,
-                onChanged: (v) => _save(p.copyWith(partnerActivity: v)),
-              ),
-              AtchaSwitchTile(
-                leading: AtchaIcons.chat,
-                title: l10n.settingsNotifMessages,
-                value: p.messages,
-                onChanged: (v) => _save(p.copyWith(messages: v)),
-              ),
-              AtchaSwitchTile(
-                leading: AtchaIcons.timeline,
-                title: l10n.settingsNotifMemories,
-                value: p.memories,
-                onChanged: (v) => _save(p.copyWith(memories: v)),
-              ),
-              AtchaSwitchTile(
-                leading: AtchaIcons.heart,
-                title: l10n.settingsNotifReactions,
-                value: p.reactions,
-                onChanged: (v) => _save(p.copyWith(reactions: v)),
-              ),
-              AtchaSwitchTile(
-                leading: AtchaIcons.anniversary,
-                title: l10n.settingsNotifPlans,
-                value: p.milestones && p.datePlans,
-                onChanged: (v) =>
-                    _save(p.copyWith(milestones: v, datePlans: v)),
-              ),
-              AtchaSwitchTile(
-                leading: AtchaIcons.moon,
-                title: l10n.settingsNotifReminder,
-                value: p.dailyQuestion && p.gentleReminder,
-                onChanged: (v) =>
-                    _save(p.copyWith(dailyQuestion: v, gentleReminder: v)),
-              ),
-            ],
-          )
-        else if (prefs.hasError)
+        if (p != null) ...[
+          Padding(
+            padding: const EdgeInsets.only(bottom: 2),
+            child: AtEyebrow(l10n.settingsSectionNotifications),
+          ),
+          ToggleRow(
+            icon: AtIcons.bell,
+            title: l10n.settingsNotifEnabled,
+            value: p.enabled,
+            onChanged: (v) => _save(p.copyWith(enabled: v)),
+          ),
+          ToggleRow(
+            icon: AtIcons.heart,
+            hue: AtHue.nar,
+            title: l10n.settingsNotifActivities,
+            value: p.partnerActivity,
+            onChanged: (v) => _save(p.copyWith(partnerActivity: v)),
+          ),
+          ToggleRow(
+            icon: AtIcons.talk,
+            hue: AtHue.rose,
+            title: l10n.settingsNotifMessages,
+            value: p.messages,
+            onChanged: (v) => _save(p.copyWith(messages: v)),
+          ),
+          ToggleRow(
+            icon: AtIcons.image,
+            hue: AtHue.kraft,
+            title: l10n.settingsNotifMemories,
+            value: p.memories,
+            onChanged: (v) => _save(p.copyWith(memories: v)),
+          ),
+          ToggleRow(
+            icon: AtIcons.smile,
+            hue: AtHue.coral,
+            title: l10n.settingsNotifReactions,
+            value: p.reactions,
+            onChanged: (v) => _save(p.copyWith(reactions: v)),
+          ),
+          ToggleRow(
+            icon: AtIcons.calendar,
+            hue: AtHue.cini,
+            title: l10n.settingsNotifPlans,
+            value: p.milestones && p.datePlans,
+            onChanged: (v) => _save(p.copyWith(milestones: v, datePlans: v)),
+          ),
+          ToggleRow(
+            icon: AtIcons.moon,
+            hue: AtHue.lav,
+            title: l10n.settingsNotifReminder,
+            value: p.dailyQuestion && p.gentleReminder,
+            onChanged: (v) =>
+                _save(p.copyWith(dailyQuestion: v, gentleReminder: v)),
+          ),
+        ] else if (prefs.hasError)
           ErrorState(
             compact: true,
             message: mapError(prefs.error!).message(l10n),
@@ -150,56 +166,48 @@ class _PanelState extends ConsumerState<NotificationPreferencesPanel> {
         else
           Skeleton(child: SkeletonBox.lines(4, height: 18)),
         if (p != null && p.dailyQuestion && p.gentleReminder) ...[
-          const SizedBox(height: AtchaSpace.lg),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
-            child: Text(
-              l10n.settingsNotifReminderHour,
-              style: type.subhead.copyWith(
-                color: colors.textPrimary,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
+          const SizedBox(height: 22),
+          Semantics(
+            header: true,
+            child: AtEyebrow(l10n.settingsNotifReminderHour),
           ),
-          const SizedBox(height: AtchaSpace.sm),
+          const SizedBox(height: 12),
           Wrap(
-            spacing: AtchaSpace.sm,
-            runSpacing: AtchaSpace.sm,
+            spacing: 8,
+            runSpacing: 8,
             children: [
-              AtchaChip(
+              AtChip(
+                l10n.settingsReminderAuto,
                 key: const ValueKey('reminder-auto'),
-                label: l10n.settingsReminderAuto,
-                selected: p.reminderAuto,
+                on: p.reminderAuto,
+                hue: AtHue.lav,
                 onPressed: () => _save(p.copyWith(reminderAuto: true)),
               ),
               for (final h in NotificationPrefs.reminderHours)
-                AtchaChip(
-                  label: l10n.settingsNotifReminderAt(
-                    h.toString().padLeft(2, '0'),
-                  ),
-                  selected: !p.reminderAuto && p.reminderHour == h,
+                AtChip(
+                  l10n.settingsNotifReminderAt(h.toString().padLeft(2, '0')),
+                  on: !p.reminderAuto && p.reminderHour == h,
+                  hue: AtHue.lav,
                   onPressed: () =>
                       _save(p.copyWith(reminderHour: h, reminderAuto: false)),
                 ),
             ],
           ),
           if (p.reminderAuto) ...[
-            const SizedBox(height: AtchaSpace.sm),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
-              child: Text(
-                l10n.settingsReminderAutoHint,
-                style: type.footnote.copyWith(color: colors.textSecondary),
-              ),
+            const SizedBox(height: 10),
+            Text(
+              l10n.settingsReminderAutoHint,
+              style: AtType.cap.copyWith(color: at.ivory2),
             ),
           ],
         ],
-
-        if (_notice case final notice?)
-          Text(
-            notice,
-            style: type.footnote.copyWith(color: colors.textSecondary),
+        if (_notice case final notice?) ...[
+          const SizedBox(height: 12),
+          Semantics(
+            liveRegion: true,
+            child: Text(notice, style: AtType.cap.copyWith(color: at.ivory2)),
           ),
+        ],
       ],
     );
   }

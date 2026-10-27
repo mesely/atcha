@@ -81,37 +81,39 @@ class _WeeklyArt extends StatelessWidget {
   }
 }
 
-/// The week's three counts as three equal tiles. A tile is the same size
-/// in every language: the label block is measured against the labels of
-/// all seven languages (two lines at least), so "Ortak cevap" on one line
-/// and "Gemeinsame Antworten" on two leave the icons, the numbers and the
-/// tiles in the same place on any phone. At large text the tiles stack,
-/// each a full row.
+/// The week's three counts as three equal plates (the board's plate: a
+/// rounded paper in the count's own colour, a hand-cut icon on a blob, the
+/// number in the serif). A plate is the same size in every language: the
+/// label block is measured against the labels of all seven languages (two
+/// lines at least), so "Ortak cevap" on one line and "Gemeinsame Antworten"
+/// on two leave the icons, the numbers and the plates in the same place on
+/// any phone. At large text the plates stack, each a full row.
 class _Moments extends StatelessWidget {
   const _Moments(this.week);
   final WeekSummary week;
 
-  static const double _gap = AtchaSpace.sm;
+  static const double _gap = 10;
   static const EdgeInsets _padding = EdgeInsets.symmetric(
-    horizontal: AtchaSpace.sm,
-    vertical: AtchaSpace.sm + AtchaSpace.xxs,
+    horizontal: 8,
+    vertical: 12,
   );
 
   @override
   Widget build(BuildContext c) {
     // Only what happened: a zero is not a count worth showing, and one or
-    // two tiles share the row equally (never a lone tile and two gaps).
+    // two plates share the row equally (never a lone plate and two gaps).
     final items = [
       for (final item in [
-        (week.answers, c.l10n.weeklySharedAnswers, AtchaIcons.quote),
-        (week.games, c.l10n.weeklyGames, AtchaIcons.play),
-        (week.journeys, c.l10n.weeklyJourneys, AtchaIcons.forward),
+        (week.answers, c.l10n.weeklySharedAnswers, AtIcons.quote, AtHue.rose),
+        (week.games, c.l10n.weeklyGames, AtIcons.puzzle, AtHue.coral),
+        (week.journeys, c.l10n.weeklyJourneys, AtIcons.map, AtHue.cini),
       ])
         if (item.$1 > 0) item,
     ];
     if (items.isEmpty) return const SizedBox.shrink();
-    final number = c.type.tabular(c.type.title2).copyWith(color: c.ink);
-    final label = c.type.caption.copyWith(color: c.inkSecondary);
+    final at = c.at;
+    final number = AtType.h3.copyWith(color: at.ink);
+    final label = AtType.cap.copyWith(color: at.ink2);
     return LayoutBuilder(
       builder: (c, bounds) {
         final stacked = MediaQuery.textScalerOf(c).scale(14) > 21;
@@ -133,52 +135,62 @@ class _Moments extends StatelessWidget {
           minLines: stacked ? 1 : 2,
           textAlign: TextAlign.center,
         );
-        Widget tile(int index, (int, String, IconData) item) => MergeSemantics(
-          key: ValueKey('week-stat-$index'),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: c.ink.withValues(alpha: .045),
-              borderRadius: AtchaRadius.mdAll,
-            ),
-            child: Padding(
-              padding: _padding,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  ExcludeSemantics(
-                    child: Icon(item.$3, color: c.inkSecondary, size: 16),
+        Widget plate(int index, (int, String, String, AtHue) item) =>
+            MergeSemantics(
+              key: ValueKey('week-stat-$index'),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: at.hue(item.$4).paper,
+                  borderRadius: BorderRadius.circular(14),
+                  boxShadow: const [
+                    BoxShadow(color: Color(0x2614020A), offset: Offset(0, 2)),
+                  ],
+                ),
+                child: Padding(
+                  padding: _padding,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      ExcludeSemantics(
+                        child: AtIcon(
+                          item.$3,
+                          size: 20,
+                          color: at.ink,
+                          blob: 'a',
+                          blobColor: at.hue(item.$4).ink,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        '${item.$1}',
+                        maxLines: 1,
+                        textAlign: TextAlign.center,
+                        style: number,
+                        strutStyle: ReservedText.strut(number),
+                      ),
+                      SizedBox(
+                        key: ValueKey('week-stat-label-$index'),
+                        width: double.infinity,
+                        height: labelHeight,
+                        child: Text(
+                          item.$2,
+                          textAlign: TextAlign.center,
+                          style: label,
+                          strutStyle: ReservedText.strut(label),
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: AtchaSpace.xs),
-                  Text(
-                    '${item.$1}',
-                    maxLines: 1,
-                    textAlign: TextAlign.center,
-                    style: number,
-                    strutStyle: ReservedText.strut(number),
-                  ),
-                  SizedBox(
-                    key: ValueKey('week-stat-label-$index'),
-                    width: double.infinity,
-                    height: labelHeight,
-                    child: Text(
-                      item.$2,
-                      textAlign: TextAlign.center,
-                      style: label,
-                      strutStyle: ReservedText.strut(label),
-                    ),
-                  ),
-                ],
+                ),
               ),
-            ),
-          ),
-        );
+            );
         if (stacked) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (final (i, item) in items.indexed) ...[
                 if (i > 0) const SizedBox(height: _gap),
-                tile(i, item),
+                plate(i, item),
               ],
             ],
           );
@@ -188,7 +200,7 @@ class _Moments extends StatelessWidget {
           children: [
             for (final (i, item) in items.indexed) ...[
               if (i > 0) const SizedBox(width: _gap),
-              Expanded(child: tile(i, item)),
+              Expanded(child: plate(i, item)),
             ],
           ],
         );
@@ -197,7 +209,9 @@ class _Moments extends StatelessWidget {
   }
 }
 
-/// A count-based distribution, including unassessed open answers. No relationship score.
+/// A count-based distribution, including unassessed open answers. No
+/// relationship score, and no colour of "good" or "bad": the same answers
+/// and the different ones are two calm hues side by side.
 class WeeklyAlignment extends StatelessWidget {
   const WeeklyAlignment({
     super.key,
@@ -206,23 +220,31 @@ class WeeklyAlignment extends StatelessWidget {
     required this.openText,
     this.compact = false,
     this.unavailable = false,
+    this.onPaper,
   });
   final int same, different, openText;
   final bool compact, unavailable;
+
+  /// On paper (ink) or on the canvas (ivory); null reads the surrounding
+  /// old-style paper scope.
+  final bool? onPaper;
   @override
   Widget build(BuildContext c) {
     final total = same + different + openText;
-    final colors = c.colors;
-    final green = colors.roseDeep;
-    final red = colors.blush;
-    final neutral = colors.onPaperSecondary.withValues(alpha: .25);
+    final at = c.at;
+    final paper = onPaper ?? c.onPaper;
+    final fg = paper ? at.ink : at.ivory;
+    final fg2 = paper ? at.ink2 : at.ivory2;
+    final sameColor = at.hue(AtHue.nar).ink;
+    final differentColor = at.hue(AtHue.cini).ink;
+    final neutral = (paper ? at.ink3 : at.ivory3).withValues(alpha: .45);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (!compact && total > 0) ...[
           Text(
             c.l10n.weeklyColorsOurAnswers,
-            style: c.type.title3.copyWith(color: c.ink),
+            style: AtType.lead.copyWith(color: fg),
           ),
           const SizedBox(height: 14),
         ],
@@ -245,12 +267,12 @@ class WeeklyAlignment extends StatelessWidget {
                           if (same > 0)
                             Expanded(
                               flex: same,
-                              child: ColoredBox(color: green),
+                              child: ColoredBox(color: sameColor),
                             ),
                           if (different > 0)
                             Expanded(
                               flex: different,
-                              child: ColoredBox(color: red),
+                              child: ColoredBox(color: differentColor),
                             ),
                           if (openText > 0)
                             Expanded(
@@ -269,7 +291,7 @@ class WeeklyAlignment extends StatelessWidget {
             unavailable
                 ? c.l10n.weeklyNoDistributionSaved
                 : c.l10n.weeklyNoSharedAnswersYet,
-            style: c.type.caption.copyWith(color: c.inkSecondary),
+            style: AtType.cap.copyWith(color: fg2),
           )
         else
           Wrap(
@@ -277,26 +299,26 @@ class WeeklyAlignment extends StatelessWidget {
             runSpacing: 8,
             children: [
               for (final item in [
-                if (same > 0) (same, c.l10n.weeklySame, green),
-                if (different > 0) (different, c.l10n.weeklyDifferent, red),
-                if (openText > 0)
-                  (openText, c.l10n.weeklyOpenAnswers, c.inkSecondary),
+                if (same > 0) (same, c.l10n.weeklySame, sameColor),
+                if (different > 0)
+                  (different, c.l10n.weeklyDifferent, differentColor),
+                if (openText > 0) (openText, c.l10n.weeklyOpenAnswers, neutral),
               ])
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Container(
-                      width: 7,
-                      height: 7,
+                      width: 8,
+                      height: 8,
                       decoration: BoxDecoration(
                         color: item.$3,
                         shape: BoxShape.circle,
                       ),
                     ),
-                    const SizedBox(width: 5),
+                    const SizedBox(width: 6),
                     Text(
                       '${item.$1} ${item.$2}',
-                      style: c.type.caption.copyWith(color: c.ink),
+                      style: AtType.cap.copyWith(color: fg),
                     ),
                   ],
                 ),
@@ -376,23 +398,28 @@ class WeeklyCardFace extends StatelessWidget {
         ),
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: HeroScope(inverse: false, child: _content()),
+          child: HeroScope(inverse: false, child: _content(onPaper: false)),
         ),
       );
     }
-    return PaperCard(
-      padding: const EdgeInsets.all(16),
+    return AtPaper(
+      padding: const EdgeInsets.all(18),
+      tapes: const [AtTapeSpec(AtHue.nar, left: 22, tilt: -4)],
       onPressed: onPressed,
-      child: _content(),
+      semanticLabel: context.l10n.weeklyOurWeek,
+      child: _content(onPaper: true),
     );
   }
 
-  Widget _content() {
+  Widget _content({required bool onPaper}) {
     return Builder(
       builder: (c) {
+        final at = c.at;
+        final fg = onPaper ? at.ink : at.ivory;
+        final fg2 = onPaper ? at.ink2 : at.ivory2;
         final art = ClipRRect(
           key: const ValueKey('weekly-card-art'),
-          borderRadius: AtchaRadius.mdAll,
+          borderRadius: BorderRadius.circular(14),
           child: SizedBox(
             width: double.infinity,
             // The art gives way on shorter phones so the calendar under
@@ -415,20 +442,24 @@ class WeeklyCardFace extends StatelessWidget {
                     children: [
                       Text(
                         c.l10n.weeklyOurWeek,
-                        style: c.type.title3.copyWith(color: c.ink),
+                        style: AtType.lead.copyWith(color: fg),
                       ),
-                      const SizedBox(height: AtchaSpace.xs),
+                      const SizedBox(height: 2),
                       Text(
                         weekRange(c, week.start),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: c.type.footnote.copyWith(color: c.inkSecondary),
+                        style: AtType.cap.copyWith(color: fg2),
                       ),
                     ],
                   ),
                 ),
                 trailing ??
-                    Icon(AtchaIcons.forward, color: c.inkSecondary, size: 20),
+                    AtIcon(
+                      AtIcons.chevR,
+                      color: onPaper ? at.ink3 : at.ivory3,
+                      size: 20,
+                    ),
               ],
             ),
             const SizedBox(height: 12),
@@ -436,7 +467,7 @@ class WeeklyCardFace extends StatelessWidget {
             const SizedBox(height: 12),
             _Moments(week),
             const SizedBox(height: 12),
-            WeekRhythm(week, compact: true),
+            WeekRhythm(week, compact: true, onPaper: onPaper),
           ],
         );
       },
@@ -446,6 +477,9 @@ class WeeklyCardFace extends StatelessWidget {
 
 enum _WeekTab { overview, topics, learned }
 
+/// "Bu hafta biz" (and an archived past week): the dates in the serif, the
+/// pair looking over the paper that holds the week's counts, its rhythm and
+/// how your answers fell; topics and what you learned a chip away.
 class WeeklyScreen extends ConsumerStatefulWidget {
   const WeeklyScreen({super.key, this.reportId});
   final String? reportId;
@@ -458,6 +492,7 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
   String? get reportId => widget.reportId;
   @override
   Widget build(BuildContext c) {
+    final at = c.at;
     final overview = ref.watch(weeklyOverviewProvider);
     final archived = reportId == null
         ? null
@@ -473,31 +508,51 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
       }
     }
 
-    return AtchaPage(
+    final showsPaper =
+        week != null &&
+        !(reportId == null && tab != _WeekTab.overview) &&
+        !(tab == _WeekTab.learned && reportId == null);
+    return AtPage(
+      title: reportId == null
+          ? c.l10n.weeklyTitleThisWeek
+          : c.l10n.weeklyTitlePastWeek,
       onRefresh: () async => refresh(),
       children: [
-        // The week's page: the title and the dates, with the couple of this
-        // week standing beside them.
-        LoveBand(
-          love: pickLove(LoveSpot.week, loveClock()),
-          height: 140,
-          child: AtchaPageTitle(
-            title: reportId == null
-                ? c.l10n.weeklyTitleThisWeek
-                : c.l10n.weeklyTitlePastWeek,
-            lead: week == null ? null : weekRange(c, week.start),
+        if (week != null)
+          Semantics(
+            header: true,
+            child: Text(
+              weekRange(c, week.start),
+              style: AtType.h2.copyWith(color: at.ivory),
+              textScaler: AtchaType.displayScaler(c),
+            ),
           ),
-        ),
-        const SizedBox(height: 16),
+        // The pair looks over the paper's top edge: the gap is theirs.
+        SizedBox(height: showsPaper ? 74 : 16),
         if (reportId == null) ...[
-          SegmentedControl<_WeekTab>(
-            segments: [
-              Segment(value: _WeekTab.overview, label: c.l10n.weeklyOurWeek),
-              Segment(value: _WeekTab.topics, label: c.l10n.weeklyTopics),
-              Segment(value: _WeekTab.learned, label: c.l10n.weeklyDiscoveries),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              AtChip(
+                c.l10n.weeklyOurWeek,
+                on: tab == _WeekTab.overview,
+                hue: AtHue.nar,
+                onPressed: () => setState(() => tab = _WeekTab.overview),
+              ),
+              AtChip(
+                c.l10n.weeklyTopics,
+                on: tab == _WeekTab.topics,
+                hue: AtHue.nar,
+                onPressed: () => setState(() => tab = _WeekTab.topics),
+              ),
+              AtChip(
+                c.l10n.weeklyDiscoveries,
+                on: tab == _WeekTab.learned,
+                hue: AtHue.nar,
+                onPressed: () => setState(() => tab = _WeekTab.learned),
+              ),
             ],
-            selected: tab,
-            onChanged: (v) => setState(() => tab = v),
           ),
           const SizedBox(height: 20),
         ],
@@ -512,75 +567,37 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
           else if (reportId == null && overview.hasValue)
             Text(
               c.l10n.weeklyWeekTakesShapeHere,
-              style: c.type.body.copyWith(color: c.ink),
+              style: AtType.body.copyWith(color: at.ivory),
             )
           else
             const SkeletonBox(height: 260, radius: AtchaRadius.lgAll)
         else if (tab == _WeekTab.topics && reportId == null)
           _WeekTopics(week)
-        else ...[
-          PaperCard(
-            child: Builder(
-              builder: (p) => Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: week.hasActivity
-                    ? [
-                        _Moments(week),
-                        const SizedBox(height: AtchaSpace.lg),
-                        WeekRhythm(week),
-                        const SizedBox(height: AtchaSpace.xl),
-                        WeeklyAlignment(
-                          same: week.same,
-                          different: week.different,
-                          openText: week.openText,
-                        ),
-                      ]
-                    // A week that has not started says so in words: no
-                    // zeros, no empty bar.
-                    : [
-                        Text(
-                          p.l10n.weeklyQuietWeek,
-                          key: const ValueKey('week-quiet'),
-                          style: p.type.question.copyWith(
-                            color: p.ink,
-                            fontSize: 21,
-                            height: 1.3,
-                          ),
-                        ),
-                        const SizedBox(height: AtchaSpace.lg),
-                        WeekRhythm(week),
-                      ],
-              ),
-            ),
-          ),
-        ],
+        else
+          _WeekPaper(week),
         if (tab == _WeekTab.overview &&
             reportId == null &&
             overview.value != null) ...[
-          const SizedBox(height: 20),
+          const SizedBox(height: 22),
           if (overview.value!.history.isNotEmpty)
             _QuietDisclosure(
               title: c.l10n.weeklyOurPastWeeks,
               children: [
-                for (final report in overview.value!.history)
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(
-                      weekRange(
-                        c,
-                        DateTime.parse(report['week_start'] as String),
-                      ),
-                      style: c.type.subhead,
+                for (final (i, report) in overview.value!.history.indexed)
+                  AtRow(
+                    title: weekRange(
+                      c,
+                      DateTime.parse(report['week_start'] as String),
                     ),
-                    trailing: const Icon(AtchaIcons.forward),
-                    onTap: () => c.push('/us/weeks/${report['id']}'),
+                    divider: i < overview.value!.history.length - 1,
+                    onPressed: () => c.push('/us/weeks/${report['id']}'),
                   ),
               ],
             )
           else
             Text(
               c.l10n.weeklyWhenWeekEndsThis,
-              style: c.type.caption.copyWith(color: c.inkSecondary),
+              style: AtType.cap.copyWith(color: at.ivory2),
             ),
         ],
       ],
@@ -588,14 +605,66 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
   }
 }
 
+/// The week on paper: the counts, the rhythm and how the answers fell, or
+/// (a week that has not started) one line in words: no zeros, no empty bar.
+class _WeekPaper extends StatelessWidget {
+  const _WeekPaper(this.week);
+  final WeekSummary week;
+
+  @override
+  Widget build(BuildContext c) {
+    final at = c.at;
+    return LayoutBuilder(
+      builder: (c, bounds) => AtPaper(
+        padding: const EdgeInsets.fromLTRB(20, 22, 20, 22),
+        tapes: const [AtTapeSpec(AtHue.nar, left: 22, tilt: -4)],
+        under: [
+          if (bounds.maxWidth >= 300)
+            AtPeek(left: bounds.maxWidth - 190, top: -64, size: 92, tilt: 4),
+        ],
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: week.hasActivity
+              ? [
+                  _Moments(week),
+                  const SizedBox(height: 20),
+                  WeekRhythm(week, onPaper: true),
+                  const SizedBox(height: 22),
+                  WeeklyAlignment(
+                    same: week.same,
+                    different: week.different,
+                    openText: week.openText,
+                    onPaper: true,
+                  ),
+                ]
+              : [
+                  Text(
+                    c.l10n.weeklyQuietWeek,
+                    key: const ValueKey('week-quiet'),
+                    style: AtType.lead.copyWith(
+                      color: at.ink,
+                      fontSize: 21,
+                      height: 28 / 21,
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  WeekRhythm(week, onPaper: true),
+                ],
+        ),
+      ),
+    );
+  }
+}
+
 /// This week's topics only (what you both answered since Monday), shown
-/// for reading: each with its art and the week's same/different split.
+/// for reading: each with its medal and the week's same/different split.
 /// Deliberately not tappable; the original game lives in Keşfet.
 class _WeekTopics extends StatelessWidget {
   const _WeekTopics(this.week);
   final WeekSummary week;
   @override
   Widget build(BuildContext c) {
+    final at = c.at;
     final rows = [
       for (final row in week.topics)
         if (weekInt(row, 'count') > 0) row,
@@ -605,18 +674,18 @@ class _WeekTopics extends StatelessWidget {
       children: [
         Text(
           c.l10n.weeklyTopicsFromThisWeek,
-          style: c.type.title3.copyWith(color: c.ink),
+          style: AtType.section.copyWith(color: at.ivory),
         ),
         const SizedBox(height: 4),
         Text(
           weekRange(c, week.start),
-          style: c.type.caption.copyWith(color: c.inkSecondary),
+          style: AtType.cap.copyWith(color: at.ivory2),
         ),
         const SizedBox(height: 16),
         if (rows.isEmpty)
           Text(
             c.l10n.weeklyNoTopicAnsweredBy,
-            style: c.type.body.copyWith(color: c.inkSecondary),
+            style: AtType.body.copyWith(color: at.ivory2),
           ),
         for (final (i, row) in rows.indexed) ...[
           if (i > 0) const SizedBox(height: 12),
@@ -632,25 +701,27 @@ class _WeekTopicRow extends StatelessWidget {
   final Map<String, dynamic> row;
   @override
   Widget build(BuildContext c) {
+    final at = c.at;
     final id = row['id'] as String?;
     final same = weekInt(row, 'same'), different = weekInt(row, 'different');
     final count = weekInt(row, 'count');
     final open = row.containsKey('open_text')
         ? weekInt(row, 'open_text')
         : (count - same - different).clamp(0, count);
-    return GlassSurface(
+    return AtFelt(
       key: ValueKey('week-topic-${id ?? 'custom'}'),
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(14),
+      radius: 18,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ExcludeSemantics(
             child: SizedBox(
-              width: 76,
-              height: 60,
+              width: 56,
+              height: 56,
               child: id == null
-                  ? const CatalogArt(CatalogVisual.conversation, maxHeight: 60)
-                  : TopicArt(id, width: 76, maxHeight: 60),
+                  ? const Center(child: AtObject('cards', AtHue.lav, size: 44))
+                  : TopicMedal(id, size: 56),
             ),
           ),
           const SizedBox(width: 14),
@@ -660,14 +731,15 @@ class _WeekTopicRow extends StatelessWidget {
               children: [
                 Text(
                   weekTitle(c, row['title'], c.l10n.weeklyQuestions),
-                  style: c.type.headline.copyWith(color: c.ink),
+                  style: AtType.rowTitle.copyWith(color: at.ivory),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 10),
                 WeeklyAlignment(
                   same: same,
                   different: different,
                   openText: open,
                   compact: true,
+                  onPaper: false,
                 ),
               ],
             ),
@@ -678,24 +750,66 @@ class _WeekTopicRow extends StatelessWidget {
   }
 }
 
-class _QuietDisclosure extends StatelessWidget {
+/// A felt that opens on a small list (the past weeks).
+class _QuietDisclosure extends StatefulWidget {
   const _QuietDisclosure({required this.title, required this.children});
   final String title;
   final List<Widget> children;
+
   @override
-  Widget build(BuildContext c) => GlassSurface(
-    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
-    child: Material(
-      type: MaterialType.transparency,
-      child: ExpansionTile(
-        tilePadding: EdgeInsets.zero,
-        childrenPadding: const EdgeInsets.only(bottom: 16),
-        shape: const Border(),
-        collapsedShape: const Border(),
-        trailing: Icon(AtchaIcons.expand, color: c.inkSecondary),
-        title: Text(title, style: c.type.headline.copyWith(color: c.ink)),
-        children: children,
+  State<_QuietDisclosure> createState() => _QuietDisclosureState();
+}
+
+class _QuietDisclosureState extends State<_QuietDisclosure> {
+  var _open = false;
+
+  @override
+  Widget build(BuildContext c) {
+    final at = c.at;
+    return AtFelt(
+      radius: 18,
+      padding: const EdgeInsets.symmetric(horizontal: 18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AtchaPressable(
+            onPressed: () => setState(() => _open = !_open),
+            semanticLabel: widget.title,
+            excludeChildSemantics: true,
+            borderRadius: BorderRadius.circular(18),
+            scaleOnPress: false,
+            builder: (context, state) => Padding(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      widget.title,
+                      style: AtType.rowTitle.copyWith(color: at.ivory),
+                    ),
+                  ),
+                  AnimatedRotation(
+                    turns: _open ? .5 : 0,
+                    duration: c.motion.fast,
+                    child: AtIcon(AtIcons.chevD, color: at.ivory3, size: 20),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          AnimatedSize(
+            duration: c.motion.base,
+            curve: c.motion.curve,
+            alignment: Alignment.topCenter,
+            child: _open
+                ? Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: Column(children: widget.children),
+                  )
+                : const SizedBox(width: double.infinity),
+          ),
+        ],
       ),
-    ),
-  );
+    );
+  }
 }

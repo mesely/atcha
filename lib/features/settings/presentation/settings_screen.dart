@@ -19,15 +19,16 @@ import '../../onboarding/presentation/widgets/date_field.dart'
 import '../../premium/data/entitlement_repository.dart';
 import '../../session/data/session_repository.dart';
 import '../../session/domain/session_snapshot.dart';
+import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../../together/data/presence.dart';
 import '../data/export_sharer.dart';
 import '../data/intimate_repository.dart';
 import '../data/settings_repository.dart';
-import 'profile_screen.dart';
+import '../domain/notification_prefs.dart';
 import 'settings_providers.dart';
-import 'widgets/notification_preferences_panel.dart';
 import 'widgets/settings_parts.dart';
+import 'widgets/toggle_row.dart';
 
 /// Profile, partner link, question tone, notifications, premium and the
 /// privacy controls, grouped from most to least used. Every destructive
@@ -209,6 +210,68 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     );
   }
 
+  /// The row's value for the reminders: what the phone will do tonight.
+  String _reminderValue(NotificationPrefs? p) {
+    final l10n = context.l10n;
+    if (p == null) return '';
+    if (!p.enabled) return l10n.settingsStateOff;
+    if (!(p.dailyQuestion && p.gentleReminder)) return l10n.settingsStateOn;
+    if (p.reminderAuto) return l10n.settingsReminderAuto;
+    final h = p.reminderHour;
+    final part = h < 12
+        ? l10n.settingsDayMorning
+        : h < 18
+        ? l10n.settingsDayAfternoon
+        : l10n.settingsDayEvening;
+    return l10n.settingsReminderValue(
+      part,
+      l10n.settingsNotifReminderAt(h.toString().padLeft(2, '0')),
+    );
+  }
+
+  /// "Buradayken göster": a sheet with the switch and what it does.
+  Future<void> _presenceSheet() {
+    final l10n = context.l10n;
+    return showAtchaBottomSheet<void>(
+      context,
+      title: l10n.settingsPresenceTitle,
+      builder: (sheet) => UncontrolledProviderScope(
+        container: ProviderScope.containerOf(context),
+        child: Consumer(
+          builder: (context, ref, _) => Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                l10n.settingsPresenceBody,
+                style: AtType.body.copyWith(color: sheet.at.ink2),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.settingsPresenceTitle,
+                      style: AtType.rowTitle.copyWith(color: sheet.at.ink),
+                    ),
+                  ),
+                  AtSwitch(
+                    key: const ValueKey('settings-presence-switch'),
+                    value: ref.watch(presenceSharingProvider),
+                    semanticLabel: l10n.settingsPresenceTitle,
+                    onChanged: (v) => unawaited(
+                      ref.read(presenceSharingProvider.notifier).set(v),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -217,10 +280,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final locale = Localizations.localeOf(context).toLanguageTag();
 
     if (session == null) {
-      return AtchaPage(
+      return AtPage(
+        title: l10n.settingsTitle,
         children: [
-          AtchaPageTitle(title: l10n.settingsTitle),
-          const SizedBox(height: AtchaSpace.x2l),
+          const SizedBox(height: 6),
           Skeleton(child: SkeletonBox.lines(6, height: 18)),
         ],
       );
@@ -233,220 +296,248 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         : partnerFirst;
     final start = couple?.relationshipStart;
     final today = ref.read(clockProvider)();
-
-    Widget gap() => const SizedBox(height: AtchaSpace.xl);
-    final largeText = MediaQuery.textScalerOf(context).scale(10) > 13;
-    final startText = couple?.relationshipStart == null
+    final prefs = ref.watch(notificationPrefsProvider).value;
+    final presence = ref.watch(presenceSharingProvider);
+    final startText = start == null
         ? l10n.settingsStartDateEmpty
-        : DateFormat.yMMMd(locale).format(couple!.relationshipStart!);
+        : DateFormat.yMMMd(locale).format(start);
+    final mine = ref.watch(myAvatarImageProvider);
+    final theirs = connected ? ref.watch(partnerAvatarImageProvider) : null;
 
-    return AtchaPage(
+    return AtPage(
+      title: l10n.settingsTitle,
       notice: _notice,
       children: [
-        // The couple the settings are for, beside the title.
-        LoveBand(
-          love: pickLove(LoveSpot.settings, loveClock()),
-          height: 124,
-          child: AtchaPageTitle(title: l10n.settingsTitle),
+        const SizedBox(height: 6),
+        // The two of you on a taped paper; it opens your profile.
+        _ProfilePaper(
+          yourName: session.me.firstName,
+          partnerName: connected ? partner : null,
+          line: !connected
+              ? l10n.settingsHeaderEdit
+              : start == null
+              ? l10n.settingsConnectedWith(partner)
+              : l10n.usDaysTogetherSemantics(daysTogether(start, today)),
+          mine: mine,
+          theirs: theirs,
+          onPressed: () => context.push(Routes.profile),
         ),
-        const SizedBox(height: AtchaSpace.lg),
-        const ProfileScreen(compact: true),
-        if (connected) ...[
-          const SizedBox(height: AtchaSpace.sm),
-          Text(
-            start == null
-                ? l10n.settingsConnectedWith(partner)
-                : l10n.settingsTogetherDays(
-                    partner,
-                    daysTogether(start, today),
-                  ),
-            style: context.type.footnote.copyWith(
-              color: context.colors.textSecondary,
-            ),
-          ),
-        ],
-        gap(),
-        const ThemeChoice(),
-        // The language choice is shelved with the other languages (1.1 is
-        // Turkish only); LanguageTile stays for when they return.
-        gap(),
-        AtchaListGroup(
-          title: l10n.settingsSectionQuestions,
+        SettingsGroup(
+          title: l10n.settingsGroupForYou,
+          top: 24,
           children: [
-            AtchaListTile(
-              leading: AtchaIcons.sparkle,
-              title: context.l10n.settingsTopicsPreferences,
+            SettingsRow(
+              key: const ValueKey('settings-notifications'),
+              title: l10n.settingsSectionNotifications,
+              icon: AtIcons.bell,
+              hue: AtHue.saffron,
+              value: _reminderValue(prefs),
+              onPressed: () => context.push(Routes.notificationSettings),
+            ),
+            if (couple != null)
+              SettingsRow(
+                key: const ValueKey('settings-presence'),
+                title: l10n.settingsPresenceTitle,
+                icon: AtIcons.eye,
+                hue: AtHue.sage,
+                value: presence ? l10n.settingsStateOn : l10n.settingsStateOff,
+                onPressed: _presenceSheet,
+              ),
+            SettingsRow(
+              key: const ValueKey('settings-topics'),
+              title: l10n.settingsTopicsPreferences,
+              icon: AtIcons.bulb,
+              hue: AtHue.lav,
               onPressed: () => context.push(Routes.personalization),
             ),
-            AtchaSwitchTile(
-              leading: AtchaIcons.flirty,
-              title: l10n.settingsFlirty,
-              value: session.allowFlirty,
-              onChanged: _flirtyBusy ? null : _setFlirty,
-            ),
-            if (ref.watch(intimateStateProvider).value case final st?)
-              AtchaSwitchTile(
-                key: const ValueKey('settings-intimate'),
-                leading: AtchaIcons.heart,
-                title: l10n.settingsIntimate,
-                subtitle: st.mutual
-                    ? l10n.settingsIntimateMutual
-                    : st.mine
-                    ? l10n.settingsIntimateWaiting
-                    : l10n.settingsIntimateDetail,
-                value: st.mine,
-                onChanged: _intimateBusy ? null : _setIntimate,
-              ),
           ],
         ),
-        gap(),
-        const NotificationPreferencesPanel(),
-        gap(),
-        if (couple != null) ...[
-          gap(),
-          AtchaListGroup(
-            title: l10n.settingsSectionRelationship,
-            children: [
-              AtchaListTile(
-                leading: AtchaIcons.anniversary,
-                title: l10n.settingsStartDate,
-                // Large text: the value moves under the title, where it
-                // has the row's full width.
-                value: largeText ? null : startText,
-                subtitle: largeText ? startText : null,
-                onPressed: _busy ? null : () => _editStart(couple),
-              ),
-              AtchaSwitchTile(
-                leading: AtchaIcons.longDistance,
-                title: l10n.settingsLongDistance,
-                subtitle: l10n.settingsLongDistanceDetail,
-                value: couple.longDistance,
-                onChanged: _busy ? null : (v) => _setLongDistance(couple, v),
-              ),
-              // Şu an buradayız: on this phone only, both ways.
-              AtchaSwitchTile(
-                key: const ValueKey('settings-presence'),
-                leading: AtchaIcons.visible,
-                title: l10n.settingsPresenceTitle,
-                subtitle: l10n.settingsPresenceBody,
-                value: ref.watch(presenceSharingProvider),
-                onChanged: (v) => unawaited(
-                  ref.read(presenceSharingProvider.notifier).set(v),
-                ),
-              ),
-            ],
-          ),
-        ],
-        const LoveInterlude(LoveSpot.settingsEnd),
-        PremiumEntry(
-          title: l10n.settingsPremium,
-          subtitle: premium
-              ? l10n.settingsPremiumActiveDetail
-              : l10n.settingsPremiumTeaser,
-          value: premium ? l10n.settingsPremiumOn : null,
-          onPressed: () => context.push(Routes.premium(source: 'settings')),
-        ),
-        gap(),
-        AtchaListGroup(
-          title: l10n.settingsSectionData,
+        SettingsGroup(
+          title: l10n.settingsGroupData,
           children: [
-            AtchaListTile(
-              leading: AtchaIcons.export,
+            SettingsRow(
+              key: const ValueKey('settings-export'),
               title: l10n.settingsExport,
-              trailing: _exporting ? const AtchaSpinner(size: 16) : null,
+              icon: AtIcons.share,
+              hue: AtHue.kraft,
+              trailing: _exporting
+                  ? const AtchaSpinner(size: 16)
+                  : AtIcon(AtIcons.chevR, size: 18, color: context.at.ivory3),
               onPressed: _busy ? null : _export,
             ),
-            AtchaListTile(
-              leading: AtchaIcons.chat,
-              title: context.l10n.settingsSupport,
+            SettingsRow(
+              key: const ValueKey('settings-delete'),
+              title: l10n.settingsDeleteAccount,
+              icon: AtIcons.trash,
+              hue: AtHue.nar,
+              onPressed: _busy ? null : _deleteAccount,
+            ),
+          ],
+        ),
+        SettingsGroup(
+          title: l10n.settingsGroupHelp,
+          children: [
+            SettingsRow(
+              key: const ValueKey('settings-support'),
+              title: l10n.settingsHelpRow,
+              icon: AtIcons.talk,
+              hue: AtHue.rose,
               onPressed: () => showAtchaBottomSheet<void>(
                 context,
-                title: context.l10n.settingsSupport,
+                title: l10n.settingsHelpRow,
                 builder: (c) => Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
                       c.l10n.settingsSupportReveal,
-                      style: c.type.body.copyWith(color: c.inkSecondary),
+                      style: AtType.body.copyWith(color: c.at.ink2),
                     ),
                     const SizedBox(height: 16),
                     Text(
                       c.l10n.settingsSupportControls,
-                      style: c.type.body.copyWith(color: c.inkSecondary),
+                      style: AtType.body.copyWith(color: c.at.ink2),
                     ),
                   ],
                 ),
               ),
             ),
-            AtchaListTile(
-              leading: AtchaIcons.handHeart,
-              title: l10n.settingsSafety,
+            SettingsRow(
+              key: const ValueKey('settings-safety'),
+              title: l10n.settingsSafetyRow,
+              icon: AtIcons.hand,
+              hue: AtHue.coral,
               onPressed: () => context.push(Routes.safety),
             ),
           ],
         ),
-        gap(),
-        AtchaListGroup(
+        // What the board's frame does not show follows, in the same style.
+        SettingsGroup(
+          title: l10n.settingsGroupPrefs,
+          children: [
+            const ThemeChoice(),
+            const SizedBox(height: 4),
+            ToggleRow(
+              key: const ValueKey('settings-flirty'),
+              title: l10n.settingsFlirty,
+              sub: l10n.settingsFlirtyExplain,
+              icon: AtIcons.heart,
+              hue: AtHue.nar,
+              value: session.allowFlirty,
+              onChanged: _flirtyBusy ? null : _setFlirty,
+            ),
+            if (ref.watch(intimateStateProvider).value case final st?)
+              ToggleRow(
+                key: const ValueKey('settings-intimate'),
+                title: l10n.settingsIntimate,
+                sub: st.mutual
+                    ? l10n.settingsIntimateMutual
+                    : st.mine
+                    ? l10n.settingsIntimateWaiting
+                    : l10n.settingsIntimateDetail,
+                icon: AtIcons.moon,
+                hue: AtHue.lav,
+                value: st.mine,
+                onChanged: _intimateBusy ? null : _setIntimate,
+              ),
+          ],
+        ),
+        if (couple != null)
+          SettingsGroup(
+            title: l10n.settingsSectionRelationship,
+            children: [
+              SettingsRow(
+                key: const ValueKey('settings-start'),
+                title: l10n.settingsStartDate,
+                icon: AtIcons.calendar,
+                hue: AtHue.cini,
+                value: startText,
+                onPressed: _busy ? null : () => _editStart(couple),
+              ),
+              ToggleRow(
+                key: const ValueKey('settings-long-distance'),
+                title: l10n.settingsLongDistance,
+                sub: l10n.settingsLongDistanceDetail,
+                icon: AtIcons.map,
+                hue: AtHue.sage,
+                value: couple.longDistance,
+                onChanged: _busy ? null : (v) => _setLongDistance(couple, v),
+              ),
+            ],
+          ),
+        Padding(
+          padding: const EdgeInsets.only(top: 20),
+          child: SettingsRow(
+            key: const ValueKey('settings-premium'),
+            title: l10n.settingsPremium,
+            icon: AtIcons.star,
+            hue: AtHue.saffron,
+            sub: premium
+                ? l10n.settingsPremiumActiveDetail
+                : l10n.settingsPremiumTeaser,
+            value: premium ? l10n.settingsPremiumOn : null,
+            onPressed: () => context.push(Routes.premium(source: 'settings')),
+          ),
+        ),
+        SettingsGroup(
           title: l10n.settingsSectionLegal,
           children: [
-            AtchaListTile(
-              leading: AtchaIcons.privacy,
+            SettingsRow(
               title: l10n.legalPrivacy,
-              trailing: Icon(
-                AtchaIcons.external,
-                size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-                color: context.colors.textTertiary,
+              icon: AtIcons.key,
+              hue: AtHue.cini,
+              trailing: AtIcon(
+                AtIcons.link,
+                size: 18,
+                color: context.at.ivory3,
               ),
               onPressed: LegalPage.privacy.open,
             ),
-            AtchaListTile(
-              leading: AtchaIcons.info,
+            SettingsRow(
               title: l10n.legalTerms,
-              trailing: Icon(
-                AtchaIcons.external,
-                size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-                color: context.colors.textTertiary,
+              icon: AtIcons.book,
+              hue: AtHue.kraft,
+              trailing: AtIcon(
+                AtIcons.link,
+                size: 18,
+                color: context.at.ivory3,
               ),
               onPressed: LegalPage.terms.open,
             ),
-            AtchaListTile(
-              leading: AtchaIcons.info,
+            SettingsRow(
               title: l10n.settingsLicenses,
+              icon: AtIcons.info,
+              hue: AtHue.lav,
               onPressed: _openLicenses,
             ),
-            AtchaListTile(
-              leading: AtchaIcons.heart,
-              title: context.l10n.settingsThanks,
+            SettingsRow(
+              title: l10n.settingsThanks,
+              icon: AtIcons.heart,
+              hue: AtHue.rose,
               onPressed: () => showAtchaBottomSheet<void>(
                 context,
-                title: context.l10n.settingsThanks,
+                title: l10n.settingsThanks,
                 builder: (c) => Text(
                   c.l10n.settingsThanksBody,
-                  style: c.type.body.copyWith(color: c.ink),
+                  style: AtType.body.copyWith(color: c.at.ink),
                 ),
               ),
             ),
           ],
         ),
-        gap(),
-        AtchaListGroup(
+        SettingsGroup(
           title: l10n.settingsSectionAccount,
           children: [
-            AtchaListTile(
-              leading: AtchaIcons.signOut,
+            SettingsRow(
+              key: const ValueKey('settings-sign-out'),
               title: l10n.settingsSignOut,
+              icon: AtIcons.user,
+              hue: AtHue.coral,
               onPressed: _busy ? null : _signOut,
-            ),
-            AtchaListTile(
-              leading: AtchaIcons.deleteAccount,
-              title: l10n.settingsDeleteAccount,
-              destructive: true,
-              onPressed: _busy ? null : _deleteAccount,
             ),
           ],
         ),
-        gap(),
+        const SizedBox(height: 8),
         _VersionFooter(
           text: l10n.settingsVersion(appVersionName),
           // Seven taps open the hidden preview of "Bizim yılımız" (for
@@ -458,6 +549,98 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       ],
     );
   }
+}
+
+/// The couple on the taped paper at the top of Ayarlar: the two round
+/// photos, the names in the serif and the day count. It opens the profile.
+class _ProfilePaper extends StatelessWidget {
+  const _ProfilePaper({
+    required this.yourName,
+    required this.partnerName,
+    required this.line,
+    required this.mine,
+    required this.theirs,
+    required this.onPressed,
+  });
+
+  final String yourName;
+
+  /// Null while solo: the partner's place stays out.
+  final String? partnerName;
+  final String line;
+  final ImageProvider? mine;
+  final ImageProvider? theirs;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final at = context.at;
+    final partner = partnerName;
+    final title = AtType.h3.copyWith(
+      fontSize: 21,
+      height: 25 / 21,
+      color: at.ink,
+    );
+    return AtPaper(
+      key: const ValueKey('settings-profile'),
+      padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+      tapes: const [AtTapeSpec(AtHue.lav, right: 30, tilt: 3)],
+      onPressed: onPressed,
+      semanticLabel: partner == null
+          ? '$yourName. $line'
+          : '${l10n.usCoupleNames(yourName, partner)}. $line',
+      child: Row(
+        children: [
+          if (partner == null)
+            _Disc(image: mine ?? const AssetImage(_hilo))
+          else
+            AtAvPair(
+              size: 48,
+              onPaper: true,
+              first: mine ?? const AssetImage(_hilo),
+              second: theirs ?? const AssetImage(_selo),
+            ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                partner == null
+                    ? Text(yourName, style: title)
+                    : Text.rich(
+                        atRich(l10n.bizCoupleNames(yourName, partner), title),
+                      ),
+                const SizedBox(height: 2),
+                Text(line, style: AtType.cap.copyWith(color: at.ink2)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+const _hilo = 'assets/atcha/cast/avatar_hilo.webp';
+const _selo = 'assets/atcha/cast/avatar_selo.webp';
+
+class _Disc extends StatelessWidget {
+  const _Disc({required this.image});
+
+  final ImageProvider image;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 48,
+    height: 48,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      color: context.at.felt,
+      border: Border.all(color: context.at.paper, width: 2),
+      image: DecorationImage(image: image, fit: BoxFit.cover),
+    ),
+  );
 }
 
 /// "Atcha HS 1.0.8": and, seven quick taps in, the year preview.

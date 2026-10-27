@@ -459,21 +459,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String get welcomeHaveCode => 'Davet kodum var';
 
   @override
-  String get authEmailTitle => 'E-postanla başlayalım.';
+  String get authEmailTitle => 'E-posta ile <i>başlayalım</i>';
 
   @override
   String get authEmailBody =>
-      'Sana 6 haneli bir giriş kodu göndereceğiz. Şifre yok, hatırlaman gereken bir şey yok.';
+      'Size 6 haneli bir giriş kodu göndereceğiz. Şifre yok, hatırlamanız gereken bir şey yok.';
 
   @override
-  String get authEmailLabel => 'E-posta adresin';
+  String get authEmailLabel => 'E-posta adresiniz';
 
   @override
   String get authEmailHint => 'ad@ornek.com';
 
   @override
   String get authEmailInvalid =>
-      'Bu adres eksik görünüyor. Bir kez daha bakar mısın?';
+      'Bu adres eksik görünüyor. Bir kez daha bakar mısınız?';
 
   @override
   String get authSendCode => 'Kodu gönder';
@@ -489,18 +489,18 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authPrivacyNote =>
-      'Adresini yalnızca giriş için kullanırız. Cevaplarınız ikinizin arasında kalır.';
+      'Adresinizi yalnızca giriş için kullanırız. Cevaplarınız ikinizin arasında kalır.';
 
   @override
   String get authRateLimited =>
-      'Kısa sürede birkaç kez kod istendi. Bir dakika sonra yeniden dene.';
+      'Kısa sürede birkaç kez kod istendi. Bir dakika sonra yeniden deneyebilirsiniz.';
 
   @override
   String get authProviderFailed =>
-      'Giriş tamamlanamadı. Tekrar deneyebilir ya da e-postanla devam edebilirsin.';
+      'Giriş tamamlanamadı. Tekrar deneyebilir ya da e-postanızla devam edebilirsiniz.';
 
   @override
-  String get authCodeTitle => 'E-postanı kontrol et.';
+  String get authCodeTitle => 'Kodunuz <i>yolda</i>';
 
   @override
   String get authCodeSentTo => '6 haneli kodu bu adrese gönderdik:';
@@ -510,7 +510,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authCodeWrong =>
-      'Bu kod tutmadı ya da süresi doldu. Yeni bir kod isteyebilirsin.';
+      'Bu kod tutmadı ya da süresi doldu. Yeni bir kod isteyebilirsiniz.';
 
   @override
   String get authVerify => 'Doğrula';
@@ -530,33 +530,34 @@ class AppLocalizationsTr extends AppLocalizations {
   String get authChangeEmail => 'E-postayı değiştir';
 
   @override
-  String get authCodeSpamHint => 'Gelmediyse gereksiz klasörüne de bir bak.';
+  String get authCodeSpamHint =>
+      'Gelmediyse gereksiz klasörüne de bakabilirsiniz.';
 
   @override
   String get onboardingBack => 'Geri';
 
   @override
-  String get onboardingNameTitle => 'Sana nasıl seslenelim?';
+  String get onboardingNameTitle => 'Size nasıl <i>seslenelim</i>?';
 
   @override
   String get onboardingNameBody =>
-      'Adın yeterli. Partnerin seni bu adla görecek.';
+      'Adınız yeterli. Eşiniz sizi bu adla görecek.';
 
   @override
-  String get onboardingNameHint => 'Adın';
+  String get onboardingNameHint => 'Adınız';
 
   @override
-  String get onboardingUsTitle => 'Ne zamandır birliktesiniz?';
+  String get onboardingUsTitle => 'Ne zamandır <i>birliktesiniz</i>?';
 
   @override
   String get onboardingUsBody =>
-      'İstersen başlangıç tarihinizi ekle, özel günlerinizi biz hatırlayalım. Bu tarihi yalnızca ikiniz görürsünüz.';
+      'İsterseniz başlangıç tarihinizi ekleyin, özel günlerinizi biz hatırlayalım. Bu tarihi yalnızca ikiniz görürsünüz.';
 
   @override
-  String get onboardingDateLabel => 'Başlangıç tarihi';
+  String get onboardingDateLabel => 'Başlangıç tarihiniz';
 
   @override
-  String get onboardingDatePlaceholder => 'Bir tarih seç';
+  String get onboardingDatePlaceholder => 'Bir tarih seçin';
 
   @override
   String onboardingDateValue(DateTime date) {
@@ -592,50 +593,26 @@ class AppLocalizationsTr extends AppLocalizations {
       'Farklı şehirlerde ya da ülkelerde yaşıyorsanız.';
 
   @override
-  String get onboardingLater => 'Sonra';
+  String get onboardingLater => 'Tarihi sonra eklerim';
 
   @override
-  String get onboardingConnectTitle => 'Şimdi ikinizi bağlayalım.';
+  String get onboardingConnectTitle => 'Eşinizi <i>davet</i> edin';
 
   @override
-  String get connectTitle => 'Partnerinle bağlan';
-
-  @override
-  String get connectSegmentInvite => 'Davet et';
-
-  @override
-  String get connectSegmentEnter => 'Kodu gir';
+  String get connectTitle => 'Eşinizi <i>davet</i> edin';
 
   @override
   String get connectInviteBody =>
-      'Bağlantıyı partnerine gönder ya da kodu ona söyle.';
+      'Bağlantıyı paylaşın; eşiniz katılınca burada göreceksiniz.';
 
   @override
   String get connectEnterBody =>
-      'Partnerinin gönderdiği 8 karakterlik kodu yaz.';
-
-  @override
-  String get connectCodeEyebrow => 'Davet kodun';
+      'Eşinizin gönderdiği 8 karakterlik kodu yazın.';
 
   @override
   String connectCodeSemantics(String code) {
     return 'Davet kodu $code';
   }
-
-  @override
-  String connectValidUntil(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$dateString tarihine kadar geçerli';
-  }
-
-  @override
-  String get connectPending =>
-      'Davetin hazır. Partnerin katıldığında burada göreceksin.';
-
-  @override
-  String get connectCopy => 'Kodu kopyala';
 
   @override
   String get connectCopied => 'Kopyalandı';
@@ -655,11 +632,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get connectRegenerate => 'Yeni kod oluştur';
+  String get connectRegenerate => 'Yeni bağlantı oluştur';
 
   @override
   String get connectRegenerated =>
-      'Yeni kodun hazır. Öncekiyle artık katılınamaz.';
+      'Yeni bağlantınız hazır. Öncekiyle artık katılınamaz.';
 
   @override
   String get connectCancelInvite => 'Daveti iptal et';
@@ -669,7 +646,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get connectCancelBody =>
-      'Bu kodla artık kimse katılamaz. İstediğin zaman yeni bir kod oluşturabilirsin.';
+      'Bu bağlantıyla artık kimse katılamaz. İstediğiniz zaman yenisini oluşturabilirsiniz.';
 
   @override
   String get connectCancelKeep => 'Kalsın';
@@ -678,10 +655,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get connectCancelled => 'Davet iptal edildi.';
 
   @override
-  String get connectNoInvite => 'Şu an açık bir davetin yok.';
+  String get connectNoInvite => 'Şu an açık bir davetiniz yok.';
 
   @override
-  String get connectCreate => 'Davet kodu oluştur';
+  String get connectCreate => 'Davet bağlantısı oluştur';
 
   @override
   String get connectViewInvite => 'Daveti gör';
@@ -691,15 +668,15 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String connectInvitedYou(String name) {
-    return '$name sana bir soru bıraktı.';
+    return '<i>$name</i> size bir soru bıraktı.';
   }
 
   @override
-  String get connectInvitedYouAnonymous => 'Sana bir soru bırakıldı.';
+  String get connectInvitedYouAnonymous => 'Size bir soru bırakıldı.';
 
   @override
   String get connectJoinBody =>
-      'Sen de cevaplayınca ikinizin cevabı birlikte açılacak. Sonra her gün yeni bir soru sizi bekler.';
+      'Siz de cevaplayınca ikinizin cevabı birlikte açılacak. Sonra her gün yeni bir soru sizi bekler.';
 
   @override
   String get connectJoin => 'Katıl';
@@ -711,37 +688,37 @@ class AppLocalizationsTr extends AppLocalizations {
   String get joinProblemInvalidTitle => 'Bu davet artık geçerli değil.';
 
   @override
-  String get joinProblemInvalidBody => 'Yeni bir kod isteyebilirsin.';
+  String get joinProblemInvalidBody => 'Yeni bir kod isteyebilirsiniz.';
 
   @override
   String get joinProblemMalformedTitle => 'Bu bir davet kodu değil.';
 
   @override
   String get joinProblemMalformedBody =>
-      'Kodlar 8 karakterdir; 0, O, 1 ve I harflerini içermez. Kodu bir kez daha kontrol eder misin?';
+      'Kodlar 8 karakterdir; 0, O, 1 ve I harflerini içermez. Kodu bir kez daha kontrol eder misiniz?';
 
   @override
   String get joinProblemExpiredTitle => 'Bu davetin süresi dolmuş.';
 
   @override
-  String get joinAskNewCode => 'Partnerinden yeni bir kod isteyebilirsin.';
+  String get joinAskNewCode => 'Eşinizden yeni bir kod isteyebilirsiniz.';
 
   @override
-  String get joinProblemOwnTitle => 'Bu senin davetin.';
+  String get joinProblemOwnTitle => 'Bu sizin davetiniz.';
 
   @override
   String get joinProblemOwnBody =>
-      'Bu kodu partnerine gönder, o katıldığında bağlanacaksınız.';
+      'Bu bağlantıyı eşinize gönderin; katıldığında bağlanacaksınız.';
 
   @override
   String get joinProblemOwnAction => 'Davetimi göster';
 
   @override
-  String get joinProblemConnectedTitle => 'Zaten bir partnerle bağlısın.';
+  String get joinProblemConnectedTitle => 'Zaten bağlısınız.';
 
   @override
   String get joinProblemConnectedBody =>
-      'Yeni bir davete katılmak için önce Ayarlar\'dan mevcut bağlantını sonlandırman gerekir.';
+      'Yeni bir davete katılmak için önce Ayarlar\'dan mevcut bağlantıyı sonlandırmanız gerekir.';
 
   @override
   String get joinProblemUnavailableTitle => 'Bu kod başka bir çifte ait.';
@@ -751,23 +728,24 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get joinProblemRateLimitedBody =>
-      'Kısa sürede çok sayıda kod denendi. Biraz sonra yeniden deneyebilirsin.';
+      'Kısa sürede çok sayıda kod denendi. Biraz sonra yeniden deneyebilirsiniz.';
 
   @override
   String get joinProblemOfflineTitle => 'Bağlantı yok.';
 
   @override
-  String get joinProblemOfflineBody => 'İnternete bağlanınca tekrar dene.';
+  String get joinProblemOfflineBody =>
+      'İnternete bağlanınca tekrar deneyebilirsiniz.';
 
   @override
   String get joinBackToToday => 'Bugün\'e dön';
 
   @override
-  String get joinSignedOutTitle => 'Bir davetle geldin.';
+  String get joinSignedOutTitle => 'Bir davetle <i>geldiniz</i>';
 
   @override
   String get joinSignedOutBody =>
-      'Önce giriş yap. Ardından kimin davet ettiğini görüp tek dokunuşla katılabilirsin.';
+      'Önce giriş yapın. Ardından kimin davet ettiğini görüp tek dokunuşla katılabilirsiniz.';
 
   @override
   String get joinSignIn => 'Giriş yap';
@@ -776,7 +754,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get joinChecking => 'Davet kontrol ediliyor';
 
   @override
-  String get connectedTitle => 'Bağlandınız.';
+  String get connectedTitle => '<i>Bağlandınız</i>.';
 
   @override
   String connectedOn(DateTime date) {
@@ -802,7 +780,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get connectedRestoredTitle => 'Eski alanınız geri geldi.';
+  String get connectedRestoredTitle => 'Eski alanınız <i>geri geldi</i>';
 
   @override
   String get connectedRestoredBody =>
@@ -1581,7 +1559,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsSectionData => 'Gizlilik ve veriler';
 
   @override
-  String get settingsExport => 'Verilerimi indir';
+  String get settingsExport => 'Verilerimi dışa aktar';
 
   @override
   String get settingsExportReady => 'Verilerin hazır.';
@@ -1597,7 +1575,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Hiçbir şey silinmez; tekrar giriş yaptığında her şey burada.';
 
   @override
-  String get settingsDeleteAccount => 'Hesabımı sil';
+  String get settingsDeleteAccount => 'Hesabı sil';
 
   @override
   String get settingsDeleteTitle => 'Hesabın silinsin mi?';
@@ -1801,7 +1779,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get scaleMiddle => 'Tam ortada';
 
   @override
-  String get answerSeal => 'Mühürle ve gönder';
+  String get answerSeal => 'Gönder';
 
   @override
   String get lockedYourCopy => 'Senin cevabın';
@@ -1854,8 +1832,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get introStepReveal => 'Birlikte açın';
 
   @override
-  String get askLead =>
-      'Aklındaki soruyu yaz. İkiniz de cevapladıktan sonra birlikte açın.';
+  String get askLead => 'İkiniz de cevaplayınca birlikte açılır.';
 
   @override
   String get askText => 'Yazılı cevap';
@@ -2110,7 +2087,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get guideSealedTitle => 'Cevabın mühürlendi.';
+  String get guideSealedTitle => 'Cevabın <i>mühürlendi.</i>';
 
   @override
   String guideSealedBody(String name) {
@@ -2118,10 +2095,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get guideReadyTitle => 'İkiniz de cevapladınız.';
+  String get guideReadyTitle => 'İkiniz de <i>cevapladınız.</i>';
 
   @override
-  String get guideReadyBody => 'Hazır olunca cevapları birlikte açın.';
+  String get guideReadyBody =>
+      'Hazır olduğunuzda cevapları birlikte açabilirsiniz.';
 
   @override
   String get guideReveal => 'Cevapları aç';
@@ -2133,7 +2111,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get guideSaved => 'Kaydedildi';
 
   @override
-  String get guideDoneTitle => 'Birlikte tamamladınız.';
+  String get guideDoneTitle => 'Birlikte <i>tamamladınız.</i>';
 
   @override
   String guideDoneBody(int count) {
@@ -2147,7 +2125,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get guideWaitingTitle => 'Senin kısmın tamam.';
+  String get guideWaitingTitle => 'Senin kısmın <i>tamam.</i>';
 
   @override
   String guideWaitingBody(String name) {
@@ -2160,7 +2138,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get guideBackToPlay => 'Oyna\'ya dön';
+  String get guideBackToPlay => 'Keşfet\'e dön';
 
   @override
   String get guideAnswersTitle => 'Cevaplarınız';
@@ -2520,40 +2498,9 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get welcomeStoryBody1 => 'Günde tek bir soru, yalnızca ikiniz için.';
-
-  @override
-  String get welcomeStoryTitle2 => 'Önce kendin cevapla.';
-
-  @override
-  String get welcomeStoryBody2 =>
-      'Cevabın mühürlenir. Partnerin de yazana kadar kimse göremez.';
-
-  @override
-  String get welcomeStoryTitle3 => 'Sonra birlikte açın.';
-
-  @override
-  String get welcomeStoryBody3 =>
-      'İkiniz de yazınca cevaplar aynı anda açılır. Gülün, şaşırın, konuşun.';
-
-  @override
-  String get welcomeStoryTitle4 => 'Hikâyeniz büyüsün.';
-
-  @override
-  String get welcomeStoryBody4 =>
-      'Cevaplar, anılar ve önemli günler ikinize ait tek bir yerde birikir.';
-
-  @override
   String welcomePage(int page, int total) {
     return 'Hikâye $page/$total';
   }
-
-  @override
-  String get onboardingNamePreview => 'Partnerin seni böyle görecek.';
-
-  @override
-  String get onboardingDateEmpty =>
-      'Seçtiğinde kaç gündür birlikte olduğunuzu göstereceğiz.';
 
   @override
   String get lockedWaitEyebrow => 'Beklerken';
@@ -2788,7 +2735,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authServerFailed =>
-      'Kodu şu anda gönderemedik. Birkaç dakika sonra tekrar dene.';
+      'Kodu şu anda gönderemedik. Birkaç dakika sonra tekrar deneyebilirsiniz.';
 
   @override
   String get gameStartMixed => 'Karışık başla';
@@ -2892,7 +2839,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get discussDifferent => 'Farklı seçtiniz';
 
   @override
-  String get discussThreadEmpty => 'Henüz kimse yazmadı. İlk sözü sen söyle.';
+  String get discussThreadEmpty =>
+      'Henüz kimse yazmadı. İlk sözü siz söylemek ister misiniz?';
 
   @override
   String get discussToday => 'Bugün';
@@ -3041,7 +2989,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get memoriesOlder => 'Önceki anılar';
 
   @override
-  String get messageComposerHint => 'Mesaj yaz…';
+  String get messageComposerHint => 'Bir şey yaz…';
 
   @override
   String todayQuizInvitation(String topic) {
@@ -3388,7 +3336,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String guideAnswerInstruction(String name) {
-    return 'Kendi cevabını yaz. $name şimdilik göremez; ikiniz de cevaplayınca birlikte açılır.';
+    return 'Cevabını $name şimdilik göremez; ikiniz de cevaplayınca birlikte açılır.';
   }
 
   @override
@@ -3505,10 +3453,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get reportLead =>
-      'Bu bildirim partnerine gösterilmez ve ona bildirim gönderilmez. Acil yardım hattı değildir.';
+      'Bu bildirim eşinize gösterilmez ve ona bildirim gönderilmez. Acil yardım hattı değildir.';
 
   @override
-  String get reportReason => 'Neden bildiriyorsun?';
+  String get reportReason => 'Neden bildiriyorsunuz?';
 
   @override
   String get reportHarassment => 'Hakaret veya taciz';
@@ -3526,13 +3474,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get reportOther => 'Başka bir neden';
 
   @override
-  String get reportDetail => 'Eklemek istediğin bir şey var mı? (İsteğe bağlı)';
+  String get reportDetail =>
+      'Eklemek istediğiniz bir şey var mı? (İsteğe bağlı)';
 
   @override
   String get reportSubmit => 'Bildirimi gönder';
 
   @override
-  String get reportSent => 'Bildirimin alındı. Partnerine gösterilmeyecek.';
+  String get reportSent => 'Bildiriminiz alındı. Eşinize gösterilmeyecek.';
 
   @override
   String get legalAcceptanceTitle => 'Başlamadan önce';
@@ -3545,7 +3494,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get legalAcceptancePrivacy =>
-      'Gizlilik Politikasını okuyabilirsin. Bu onay pazarlama izni değildir.';
+      'Gizlilik Politikasını okuyabilirsiniz. Bu onay pazarlama izni değildir.';
 
   @override
   String get legalAcceptanceContinue => 'Onayla ve devam et';
@@ -4579,7 +4528,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get discussReplyHint =>
-      'Yanıtlamak için mesajı sağa kaydır; daha fazlası için basılı tut.';
+      'Bir mesajı sağa çekerek yanıtlayabilir, basılı tutarak daha fazlasını görebilirsiniz.';
 
   @override
   String todayUnreadMessages(int count) {
@@ -4710,7 +4659,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String weeklyAuctionWinner(String name) {
-    return 'Kazanan kadro: $name';
+    return 'Kazanan kadro: <i>$name</i>';
   }
 
   @override
@@ -5154,11 +5103,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get todayOpenConversation => 'Konuşmayı aç';
 
   @override
-  String get todayClosureTitle => 'Bugünün sohbeti';
+  String get todayClosureTitle => 'Bugünün <i>sohbeti</i>';
 
   @override
   String get todayClosureBody =>
-      'Üçünü de bitirdiniz. Asıl güzel kısım şimdi: cevaplarınız üzerine konuşmak.';
+      'Üçünü de bitirdiniz. Asıl güzel kısım, cevaplarınız üzerine konuşmak.';
 
   @override
   String get deepAnniversaryTitle => 'Yıldönümünüz yaklaşıyor';
@@ -5336,16 +5285,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bondStageCuriosity => 'Merak';
 
   @override
-  String get bondStageCloseness => 'Yakınlık';
+  String get bondStageCloseness => 'Aşinalık';
 
   @override
-  String get bondStageTrust => 'Güven';
+  String get bondStageTrust => 'Anlayış';
 
   @override
-  String get bondStageSecureBase => 'Güvenli üs';
+  String get bondStageSecureBase => 'Güven';
 
   @override
-  String get bondStageDeepBond => 'Derin bağ';
+  String get bondStageDeepBond => 'Derinlik';
 
   @override
   String bondStageLine(String stage) {
@@ -5576,19 +5525,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get monthlyEntryEyebrow => 'Bu Ay Biz';
 
   @override
-  String monthlyEntryInviteTitle(String monthTo) {
-    return '$monthTo birlikte dönüp bakmak ister misiniz?';
-  }
-
-  @override
   String get monthlyEntryInviteBody =>
-      'Önce ayrı ayrı, sonra birlikte. Yaklaşık 6 dakika; isterseniz bir soruyu atlayabilirsiniz.';
+      'Sekiz kısa adım; önce ayrı ayrı, sonra birlikte. İsterseniz bir adımı atlayabilirsiniz.';
 
   @override
   String get monthlyEntryStart => 'Başlayalım';
 
   @override
-  String get monthlyEntryResumeTitle => 'Kaldığınız yerden devam edebilirsiniz';
+  String get monthlyEntryResumeTitle =>
+      'Kaldığınız yerden <i>devam</i> edebilirsiniz';
 
   @override
   String get monthlyEntryResumeBody => 'Cevaplarınız kaydedildi; acele yok.';
@@ -5597,7 +5542,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get monthlyEntryResume => 'Devam edelim';
 
   @override
-  String get monthlyEntryWaitingTitle => 'Cevaplarınız kapalı zarfta';
+  String get monthlyEntryWaitingTitle => 'Cevaplarınız <i>kapalı zarfta</i>';
 
   @override
   String monthlyEntryWaitingBody(String partner) {
@@ -5605,7 +5550,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get monthlyEntryOpenedTitle => 'Cevaplar açıldı';
+  String get monthlyEntryOpenedTitle => 'Cevaplar <i>açıldı</i>';
 
   @override
   String get monthlyEntryOpenedBody => 'Aynı ayı iki bakıştan gördünüz.';
@@ -5614,7 +5559,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get monthlyEntryOpened => 'Cevaplara bakalım';
 
   @override
-  String get monthlyEntryTalkTitle => 'Birlikte konuşmak ister misiniz?';
+  String get monthlyEntryTalkTitle => 'Birlikte <i>konuşmak</i> ister misiniz?';
 
   @override
   String get monthlyEntryTalkBody =>
@@ -5626,29 +5571,16 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get monthlyEntryNotNow => 'Bu ay olmasın';
-
-  @override
-  String get monthlyTodayReady => 'Bu Ay Biz hazır · yaklaşık 6 dakika';
-
-  @override
-  String get monthlyTodayContinue =>
-      'Bu Ay Biz için kaldığınız yerden devam edebilirsiniz';
-
-  @override
-  String get monthlyTodayOpened => 'Bu Ay Biz\'de cevaplar açıldı';
-
-  @override
-  String get monthlyTodayTalk => 'Bu Ay Biz\'de konuşma sizi bekliyor';
+  String get monthlyEntryNotNow => 'Bu ay değil';
 
   @override
   String monthlyIntroTitle(String month) {
-    return '$month nasıl geçti?';
+    return '$month nasıl <i>geçti?</i>';
   }
 
   @override
   String get monthlyIntroBody =>
-      'Her soruyu önce kendi başınıza yanıtlarsınız. İkiniz de bitirince cevaplar yan yana açılır; sonra isterseniz birlikte konuşursunuz.';
+      'Her soruyu önce kendi başınıza yanıtlarsınız. Sonunda ikiniz birlikte açarsınız.';
 
   @override
   String monthlyIntroOpenUntil(String dateTo) {
@@ -5748,7 +5680,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get monthlyStarter4 => 'Bir şey fark etti';
 
   @override
-  String get monthlyWaitTitle => 'Cevaplarınız kapalı zarfta';
+  String get monthlyWaitTitle => 'Cevaplarınız <i>kapalı zarfta</i>';
 
   @override
   String monthlyWaitBody(String partner) {
@@ -5772,10 +5704,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get monthlyRevealTitle => 'Cevaplar açıldı';
 
   @override
-  String get monthlyRevealLead => 'Aynı ayı iki bakıştan gördünüz.';
-
-  @override
-  String get monthlyGroupWord => 'Ayın kelimesi';
+  String get monthlyGroupWord => 'Tek kelime';
 
   @override
   String get monthlyGroupAppreciation => 'Takdir';
@@ -5824,7 +5753,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get monthlyTopicEyebrow => 'Birlikte';
 
   @override
-  String get monthlyTopicTitle => 'Bu ay üzerine konuşmak ister misiniz?';
+  String get monthlyTopicTitle =>
+      'Bu ay üzerine <i>konuşmak</i> ister misiniz?';
 
   @override
   String get monthlyTopicLead =>
@@ -5859,11 +5789,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get monthlyPauseEyebrow => 'Birlikte zaman';
 
   @override
-  String get monthlyPauseTitle => 'Burada biraz size bırakalım.';
+  String get monthlyPauseTitle =>
+      'Bir yere <i>oturup</i> konuşmak ister misiniz?';
 
   @override
   String get monthlyPauseLead =>
-      'Bir yere oturup konuşmak ister misiniz? Çözmek zorunda değilsiniz. Sadece birbirinizi duyun.';
+      'Çözmek zorunda değilsiniz. Sadece birbirinizi duyun.';
 
   @override
   String monthlyPauseTopic(String topic) {
@@ -5878,24 +5809,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get monthlyPauseStarters => 'Buradan başlayabilirsiniz';
 
   @override
-  String get monthlyStarterPraise =>
-      'İsterseniz önce birbirinize “Bu ay sende en çok … beğendim” diyebilirsiniz.';
-
-  @override
-  String get monthlyStarterWish =>
-      'Bir dilek bırakmak ister misiniz? “Eğer … olursa, … yaparız.”';
-
-  @override
   String get monthlyPauseDone => 'Konuştuk';
 
   @override
   String get monthlyPauseLater => 'Sonra';
 
   @override
-  String get monthlyPauseHint => 'Ne kadar sürdüyse.';
-
-  @override
-  String get monthlyAfterTitle => 'Konuştuktan sonra';
+  String get monthlyAfterTitle => 'Konuştuktan <i>sonra</i>';
 
   @override
   String get monthlyAfterLead =>
@@ -5928,7 +5848,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String monthlyCardTitle(String month) {
-    return '$month sizinle geçti';
+    return '$month <i>sizinle</i> geçti';
   }
 
   @override
@@ -6007,7 +5927,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String monthlyBizSealedTitle(String month) {
-    return '$month kartpostalınız hazır';
+    return '$month kartpostalınız <i>hazır</i>';
   }
 
   @override
@@ -6015,7 +5935,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String monthlyBizHalfTitle(String month) {
-    return '$month kartpostalınız hazır';
+    return '$month kartpostalınız <i>hazır</i>';
   }
 
   @override
@@ -6024,7 +5944,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String monthlyBizOpenTitle(String month) {
-    return '$month kartpostalınız açıldı';
+    return '$month kartpostalınız <i>açıldı</i>';
   }
 
   @override
@@ -6100,12 +6020,587 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get monthlyBizIdleTitle =>
-      'Her ayın son günlerinde birlikte dönüp bakabilirsiniz';
+      'Her ayın son günlerinde birlikte <i>dönüp bakabilirsiniz</i>';
 
   @override
   String get monthlyBizIdleBody =>
       'Cevaplarınızdan ve iki kelimenizden bir kartpostal çıkar.';
 
   @override
-  String get monthlyYearCards => 'Yılın kartpostalları';
+  String get memoriesSubtitle => 'Birlikte biriktirdikleriniz.';
+
+  @override
+  String get memoriesPromptEyebrow => 'Bir an ekleyin';
+
+  @override
+  String get memoriesEmptyHeadline => 'İlk anınızı birlikte <i>saklayın</i>.';
+
+  @override
+  String get konusLead => 'Cevaplarınızın üzerine, kendi hızınızda.';
+
+  @override
+  String get konusEmptyTitle => 'Henüz konuşmadınız';
+
+  @override
+  String get konusEmptyBody =>
+      'Bir cevabı açtığınızda, üzerine konuşmak için burada bir yer olur.';
+
+  @override
+  String get konusEmptyAction => 'Günün sorusuna git';
+
+  @override
+  String konusPickedByPartner(String name) {
+    return '$name bu saati seçti';
+  }
+
+  @override
+  String get konusPickedByMe => 'Bu saati siz seçtiniz';
+
+  @override
+  String get konusThreadMore => 'Seçenekler';
+
+  @override
+  String get konusThreadBack => 'Geri';
+
+  @override
+  String get konusSendSemantics => 'Gönder';
+
+  @override
+  String get konusSavedLink => 'Kaydettiğiniz cevaplar';
+
+  @override
+  String get konusFilterEmpty => 'Bu türden bir konuşmanız henüz yok.';
+
+  @override
+  String get welcomeAtTitle1 => 'İkiniz için,\n<i>sakin</i> bir yer';
+
+  @override
+  String get welcomeAtBody1 =>
+      'Her gün küçük bir soru. Cevaplarınız ikiniz de bitirince açılır.';
+
+  @override
+  String get welcomeAtTitle2 => 'Önce <i>kendi</i>\ncevabınız';
+
+  @override
+  String get welcomeAtBody2 =>
+      'Siz yazarken eşiniz göremez. Cevabınız mühürlü kalır.';
+
+  @override
+  String get welcomeAtTitle3 => 'Sonra <i>birlikte</i>\naçılır';
+
+  @override
+  String get welcomeAtBody3 =>
+      'İkiniz de yazınca cevaplar aynı anda açılır. Gülmek, şaşırmak, konuşmak size kalmış.';
+
+  @override
+  String get welcomeAtTitle4 => 'Hikâyeniz\n<i>birikir</i>';
+
+  @override
+  String get welcomeAtBody4 =>
+      'Cevaplar, anılar ve önemli günler ikinize ait tek bir yerde toplanır.';
+
+  @override
+  String get welcomeAtStart => 'Başlayalım';
+
+  @override
+  String get welcomeAtHaveAccount => 'Zaten hesabım var';
+
+  @override
+  String get authCodeEyebrow => 'Giriş kodunuz';
+
+  @override
+  String get onboardingNameLabel => 'Adınız';
+
+  @override
+  String get onboardingInviteBody =>
+      'Bir bağlantı paylaşın; o da katılınca sorular başlar. Beklerken tek başınıza da başlayabilirsiniz.';
+
+  @override
+  String get connectEnterTitle => 'Davet <i>kodunuzu</i> girin';
+
+  @override
+  String get connectLinkEyebrow => 'Davet bağlantınız';
+
+  @override
+  String get connectCopyLink => 'Bağlantıyı kopyala';
+
+  @override
+  String connectValidUntilShort(String date) {
+    return 'Son gün: $date';
+  }
+
+  @override
+  String get connectSkipAlone => 'Önce tek başıma bakayım';
+
+  @override
+  String get connectHaveCode => 'Davet kodum var';
+
+  @override
+  String get connectShowInvite => 'Eşimi ben davet edeyim';
+
+  @override
+  String get connectInviterEyebrow => 'Davet eden';
+
+  @override
+  String get exploreSearchLabel => 'Ara';
+
+  @override
+  String get exploreSearchHint => 'Konu, oyun, yolculuk ya da buluşma fikri';
+
+  @override
+  String get exploreSearchEmpty => 'Buna uyan bir şey bulamadık.';
+
+  @override
+  String get exploreSearchTopics => 'Konular';
+
+  @override
+  String get exploreSearchGames => 'Oyunlar';
+
+  @override
+  String get exploreSearchJourneys => 'Yolculuklar';
+
+  @override
+  String get exploreSearchIdeas => 'Buluşma fikirleri';
+
+  @override
+  String get exploreTimeQuestion => 'Bu akşam ne kadar vaktiniz var?';
+
+  @override
+  String get exploreTimeEvening => 'Bir akşam';
+
+  @override
+  String exploreTimeSemantics(String label) {
+    return 'Süre: $label';
+  }
+
+  @override
+  String get exploreQuickMeta => 'Beş soru, birkaç dakika';
+
+  @override
+  String get exploreQuickMore => 'Tüm oyunlar';
+
+  @override
+  String get exploreTogetherTitle => 'Birlikte';
+
+  @override
+  String get exploreTogetherLead => 'Yolculuklar: acele etmeden, adım adım.';
+
+  @override
+  String exploreIdeaHours(String hours) {
+    return '$hours saat';
+  }
+
+  @override
+  String exploreIdeaMinutes(int count) {
+    return '$count dk';
+  }
+
+  @override
+  String bondRemaining(int n) {
+    return 'Birbirinizi bu konuda tanımak için $n soru kaldı.';
+  }
+
+  @override
+  String get bondLess => 'Daha az göster';
+
+  @override
+  String get bondWhySheetTitle => 'Size bunu <i>önerdik</i>';
+
+  @override
+  String get bondWhyTimeTitle => 'Seçtiğiniz süreye uygun';
+
+  @override
+  String bondWhyTimeDetail(int n) {
+    return 'Bu tur yaklaşık $n dakika sürer.';
+  }
+
+  @override
+  String get bondStarsCaption =>
+      'Birlikte ne kadar yol aldığınızı gösterir; bir not değildir.';
+
+  @override
+  String bondStagesSemantics(String stages) {
+    return 'Aşamalar: $stages';
+  }
+
+  @override
+  String get themeEyebrow => 'Konu';
+
+  @override
+  String get themeMoreLabel => 'Diğer';
+
+  @override
+  String get themesFilterTitle => 'Neye bakmak istersiniz?';
+
+  @override
+  String get themesFilterLabel => 'Filtre';
+
+  @override
+  String resultHeadlineSome(String total, String same) {
+    return '$total sorunun <i>$same</i>\naynı yerdeydiniz';
+  }
+
+  @override
+  String resultHeadlineAll(String total) {
+    return '$total sorunun <i>hepsinde</i>\naynı yerdeydiniz';
+  }
+
+  @override
+  String get resultHeadlineNone => 'Bu turda <i>farklı yerlerdeydiniz</i>';
+
+  @override
+  String get resultHeadlineOneSame => 'Bu soruda <i>aynı yerdeydiniz</i>';
+
+  @override
+  String get resultHeadlineOneDiff => 'Bu soruda <i>farklı yerlerdeydiniz</i>';
+
+  @override
+  String get resultHeadlineWaiting => 'Senin cevapların <i>hazır</i>';
+
+  @override
+  String get resultHeadlineOpen => 'İkinizin cevapları <i>yan yana</i>';
+
+  @override
+  String get resultLead =>
+      'Bu bir uyum puanı değil; sadece bugün nerede buluştuğunuzun fotoğrafı.';
+
+  @override
+  String get resultLater => 'Sonra';
+
+  @override
+  String get resultMarkSame => 'Aynı yerdeydiniz';
+
+  @override
+  String get resultMarkDifferent => 'Farklı yerdeydiniz';
+
+  @override
+  String resultNoteFrom(String name, String note) {
+    return '$name: $note';
+  }
+
+  @override
+  String get answerHint =>
+      'Birkaç cümle yeter; istersen tek bir kelime de olur.';
+
+  @override
+  String get answerLater => 'Sonra devam ederim';
+
+  @override
+  String get answerMoreWhy => 'Bu soru neden burada?';
+
+  @override
+  String get answerSealedTitle => 'Cevabınız <i>kapalı zarfta</i>';
+
+  @override
+  String answerSealedBody(String name) {
+    return '$name cevaplayınca ikiniz birlikte açarsınız. Acele yok.';
+  }
+
+  @override
+  String get answerSealedPanelTitle => 'Senin cevabın mühürlendi';
+
+  @override
+  String get answerSealedPanelBody => 'Yalnızca ikiniz açabilirsiniz';
+
+  @override
+  String get answerReadyTitle => 'İki zarf da <i>hazır</i>';
+
+  @override
+  String get revealStarterWhy => 'Neden bunu seçtin?';
+
+  @override
+  String get revealStarterRemind => 'Bana bir şey hatırlattı';
+
+  @override
+  String get revealReactHeart => 'Kalp bırak';
+
+  @override
+  String get revealReactHand => 'Eller havada';
+
+  @override
+  String get revealReactBulb => 'Aklımda kaldı';
+
+  @override
+  String get revealReactTalk => 'Konuşalım';
+
+  @override
+  String get revealReactMore => 'Başka bir tepki';
+
+  @override
+  String revealReactPartner(String name) {
+    return '$name bu tepkiyi bıraktı';
+  }
+
+  @override
+  String get monthlyEntryMinutes => 'Yaklaşık 6 dakika';
+
+  @override
+  String get monthlyTodayTitleReady => 'Bu Ay Biz hazır';
+
+  @override
+  String get monthlyTodayTitle => 'Bu Ay Biz';
+
+  @override
+  String get monthlyTodayMetaReady => '6 dk · ayrı ayrı';
+
+  @override
+  String get monthlyTodayMetaContinue => 'Kaldığınız yerden';
+
+  @override
+  String get monthlyTodayMetaOpened => 'Birlikte bakabilirsiniz';
+
+  @override
+  String get monthlyTodayMetaTalk => 'Konuşma sizi bekliyor';
+
+  @override
+  String get monthlyEyebrowWord => 'Tek kelime';
+
+  @override
+  String monthlyWordTitle(String month) {
+    return '$month tek kelimeyle <i>anlatsan?</i>';
+  }
+
+  @override
+  String get monthlyWordNote => 'Sonra kartpostalınıza birlikte yazılır.';
+
+  @override
+  String get monthlyScaleNone => 'Cevabınız';
+
+  @override
+  String get monthlySealedNote =>
+      'Bu cevap yalnızca ikiniz de bitirince açılır.';
+
+  @override
+  String get monthlyWhyShort => 'Neden bunu soruyoruz?';
+
+  @override
+  String get monthlyRevealStar => 'Aynı ayı iki <i>bakıştan</i> gördünüz';
+
+  @override
+  String get monthlyRevealSame => 'İkiniz de aynı <i>kelimeyi</i> seçtiniz';
+
+  @override
+  String get monthlyPrevCards => 'Önceki kartpostallar';
+
+  @override
+  String get monthlyDeckLead =>
+      'Her ayın bir sahnesi ve iki kelime. Yukarı kaydırarak eskilere dönebilirsiniz.';
+
+  @override
+  String get monthlyDeckEmpty =>
+      'Kartpostallarınız burada üst üste birikecek. İlkini bir ayı birlikte değerlendirdiğinizde alırsınız.';
+
+  @override
+  String get yearBookTitle => 'Bizim <i>yılımız</i>';
+
+  @override
+  String get yearBookLead =>
+      'Yılın sonunda kartpostallarınız küçük bir kitapta toplanır.';
+
+  @override
+  String yearBookCount(int n) {
+    return '$n kartpostal';
+  }
+
+  @override
+  String get yearBookOpen => 'Aralık’ta tamamlanır';
+
+  @override
+  String get yearBookClosed => 'Yıl tamamlandı';
+
+  @override
+  String get yearBookPreview => 'Önizleyin';
+
+  @override
+  String get yearBookEmpty =>
+      'Kartpostallarınız burada toplanacak. İlkini bir ayı birlikte değerlendirdiğinizde alırsınız.';
+
+  @override
+  String get yearBookFigures => 'Yılın rakamları';
+
+  @override
+  String get yearBookPreviewEyebrow => 'Kitap önizlemesi';
+
+  @override
+  String yearBookPage(int n, int total) {
+    return 'Sayfa $n / $total';
+  }
+
+  @override
+  String get yearBookPreviewNote =>
+      'Yalnızca uygulamada, ikinizin görebileceği bir yerde durur.';
+
+  @override
+  String get yearBookCover => 'Kapak';
+
+  @override
+  String get jestEyebrow => 'Küçük bir jest';
+
+  @override
+  String get jestTitle => 'Bugün <i>küçük</i> bir şey?';
+
+  @override
+  String get jestPaperEyebrow => 'İsterseniz';
+
+  @override
+  String jestFromWish(String name) {
+    return '$name bunu kartpostalınıza yazmıştı.';
+  }
+
+  @override
+  String jestFromOffer(String name) {
+    return '$name bunu sizin için yapmak istemişti.';
+  }
+
+  @override
+  String get jestDone => 'Yaptım';
+
+  @override
+  String get jestOther => 'Başka bir fikir';
+
+  @override
+  String get jestNotToday => 'Bugün olmasın';
+
+  @override
+  String get jestDoneTitle => 'Bugünlük <i>bu kadar</i> yeter';
+
+  @override
+  String get jestDoneBody => 'Bunu yalnızca siz bilirsiniz.';
+
+  @override
+  String get jestEmptyTitle => 'Bugün için bir <i>istek</i> yok';
+
+  @override
+  String get jestEmptyBody =>
+      'Bir ayı birlikte değerlendirdiğinizde, yazdığınız küçük istekler burada görünür.';
+
+  @override
+  String get jestTodayTitle => 'Küçük bir jest';
+
+  @override
+  String get jestTodayMeta => 'İsterseniz · bir dakika';
+
+  @override
+  String get jestClose => 'Tamam';
+
+  @override
+  String calBoardStreak(int streak) {
+    return 'Ritminiz: <i>$streak</i> gün';
+  }
+
+  @override
+  String get paywallBoardTitle => 'Birlikte <i>daha fazlası</i>.';
+
+  @override
+  String get paywallBoardActiveTitle => 'Atcha+ <i>açık</i>.';
+
+  @override
+  String get capsuleBoardTitle => 'Zaman <i>kapsülü</i>';
+
+  @override
+  String get monthlyTalkStarter1 => 'Bu ay en çok hangi anımız aklında kaldı?';
+
+  @override
+  String get monthlyTalkStarter2 =>
+      'Birbirimize daha çok vakit ayırmak için küçük bir şey ne olur?';
+
+  @override
+  String get monthlyTalkStarter3 => 'Seni en çok hangi anda yakın hissettim?';
+
+  @override
+  String get monthlyWhySheetTitle => 'Bunu <i>neden</i> soruyoruz?';
+
+  @override
+  String bizCoupleNames(String me, String partner) {
+    return '$me <i>&</i> $partner';
+  }
+
+  @override
+  String todayGreetingName(String greeting, String name) {
+    return '$greeting, <i>$name</i>';
+  }
+
+  @override
+  String get todayHeadWaiting => 'Cevabınız <i>kapalı zarfta</i>';
+
+  @override
+  String todayHeadWaitingBody(String name) {
+    return '$name de cevaplayınca ikiniz birlikte açarsınız. Acele yok.';
+  }
+
+  @override
+  String todayHeadPartner(String name) {
+    return '<i>$name</i> cevapladı';
+  }
+
+  @override
+  String get todayHeadPartnerBody => 'Sıra sende. İstediğin zaman.';
+
+  @override
+  String get todayHeadReady => 'İkiniz de <i>cevapladınız</i>';
+
+  @override
+  String get todayHeadReadyBody => 'Birlikte açmaya hazır. Acele yok.';
+
+  @override
+  String get todayInviteCaption => 'Cevaplarınız ikiniz de bitirince açılır';
+
+  @override
+  String get todayNext => 'Sıradakiler';
+
+  @override
+  String get todayDoneList => 'Bugün tamamladıklarınız';
+
+  @override
+  String get todaySealedTitle => 'Senin cevabın mühürlendi';
+
+  @override
+  String get todaySealedBody => 'Yalnızca ikiniz açabilirsiniz';
+
+  @override
+  String get todayStartersEyebrow => 'Konuşmaya bir yerden başlayın';
+
+  @override
+  String get todayStarterRemind => 'Bu bana bir şey hatırlattı';
+
+  @override
+  String get settingsGroupForYou => 'Sizin için';
+
+  @override
+  String get settingsGroupData => 'Verileriniz';
+
+  @override
+  String get settingsGroupHelp => 'Yardım';
+
+  @override
+  String get settingsGroupPrefs => 'Tercihleriniz';
+
+  @override
+  String get settingsHelpRow => 'Destek ve geri bildirim';
+
+  @override
+  String get settingsSafetyRow => 'Güvenlik ve bildirme';
+
+  @override
+  String get settingsStateOn => 'Açık';
+
+  @override
+  String get settingsStateOff => 'Kapalı';
+
+  @override
+  String settingsReminderValue(String part, String time) {
+    return '$part $time';
+  }
+
+  @override
+  String get settingsDayMorning => 'Sabah';
+
+  @override
+  String get settingsDayAfternoon => 'Öğleden sonra';
+
+  @override
+  String get settingsDayEvening => 'Akşam';
+
+  @override
+  String get askHeadline => 'Hangi <i>soruyu</i> sormak istersiniz?';
 }

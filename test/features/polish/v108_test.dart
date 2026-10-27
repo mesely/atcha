@@ -8,6 +8,7 @@ import 'package:atcha/design/design.dart';
 import 'package:atcha/features/capsule/capsule_data.dart';
 import 'package:atcha/features/capsule/capsule_screen.dart';
 import 'package:atcha/features/memories/data/photo_processor.dart';
+import 'package:atcha/features/memories/presentation/widgets/busy_button.dart';
 import 'package:atcha/features/year/year_data.dart';
 import 'package:atcha/features/year/year_screen.dart';
 import 'package:flutter/material.dart';
@@ -86,7 +87,7 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('capsule-write')));
         await tester.pump(const Duration(milliseconds: 100));
         // Nothing can be sealed without words and a date.
-        AtchaButton sealButton() => tester.widget<AtchaButton>(
+        BusyAtButton sealButton() => tester.widget<BusyAtButton>(
           find.byKey(const ValueKey('capsule-seal')),
         );
         await reveal(tester, find.byKey(const ValueKey('capsule-seal')));

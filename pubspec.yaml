@@ -62,6 +62,8 @@ flutter:
     - assets/art/backdrops/
     # Bespoke Atcha art (tool/assets/build_assets.py; docs/asset-integration.md).
     - assets/atcha/cast/
+    - assets/atcha/icons/
+    - assets/atcha/objects/
     - assets/atcha/avatars/
     - assets/atcha/connected/
     - assets/atcha/dates/

@@ -1,6 +1,7 @@
 import 'package:atcha/core/offline/connectivity.dart';
 import 'package:atcha/core/storage/preferences.dart';
 import 'package:atcha/core/time/clock.dart';
+import 'package:atcha/design/tokens.dart' show AtchaThemeVariant;
 import 'package:atcha/features/dates/data/important_dates_repository.dart';
 import 'package:atcha/features/dates/domain/important_date.dart';
 import 'package:atcha/features/insights/data/insights_repository.dart';
@@ -108,6 +109,7 @@ Future<void> pumpUs(
   double textScale = 1,
   Brightness brightness = Brightness.light,
   Locale locale = const Locale('tr'),
+  AtchaThemeVariant variant = AtchaThemeVariant.red,
   bool forGolden = false,
 }) async {
   await pumpScreen(
@@ -117,6 +119,7 @@ Future<void> pumpUs(
     textScale: textScale,
     brightness: brightness,
     locale: locale,
+    variant: variant,
     forGolden: forGolden,
   );
   // Session → timeline → insights resolve one after another; give each a

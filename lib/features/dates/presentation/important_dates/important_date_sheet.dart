@@ -8,10 +8,12 @@ import '../../../../design/design.dart';
 import '../../../session/presentation/session_controller.dart';
 import '../../data/important_dates_repository.dart';
 import '../../domain/important_date.dart';
+import '../widgets/date_bits.dart';
 import 'date_widgets.dart';
 
-/// Add or edit one date: the kind as art tiles, its name, the day, whether
-/// it comes back every year. Pops `true` when something changed.
+/// Add or edit one date on a paper sheet: its name, the kind as object tiles,
+/// the day, whether it comes back every year. Pops `true` when something
+/// changed.
 class ImportantDateSheet extends ConsumerStatefulWidget {
   const ImportantDateSheet({super.key, this.existing});
 
@@ -105,108 +107,166 @@ class _ImportantDateSheetState extends ConsumerState<ImportantDateSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
+    final at = context.at;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final today = ref.read(clockProvider)();
-    return SingleChildScrollView(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          AtchaTextField(
-            controller: _title,
-            label: l10n.datesFieldTitle,
-            hint: l10n.datesTitleHint,
-            maxLength: ImportantDateRules.titleMax,
-            textCapitalization: TextCapitalization.sentences,
-            error: _error,
-            onChanged: (v) =>
-                setState(() => _draft = _draft.copyWith(title: v)),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            widget.existing == null ? l10n.datesSheetNew : l10n.datesSheetEdit,
+            style: AtType.lead.copyWith(
+              fontSize: 28,
+              height: 33 / 28,
+              color: at.ink,
+            ),
+            textScaler: AtchaType.displayScaler(context),
           ),
-          const SizedBox(height: AtchaSpace.xl),
-          Text(
-            l10n.datesFieldKind,
-            style: context.type.caption.copyWith(color: colors.textTertiary),
-          ),
-          const SizedBox(height: AtchaSpace.sm),
-          // Large text: one kind per row, object beside the word.
-          if (MediaQuery.textScalerOf(context).scale(13) > 19.5)
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final (i, k) in DateKind.values.indexed) ...[
-                  if (i > 0) const SizedBox(height: AtchaSpace.sm),
-                  KindTile(
+        ),
+        const SizedBox(height: 18),
+        PaperLabel(l10n.datesFieldTitle),
+        const SizedBox(height: 8),
+        AtField(
+          controller: _title,
+          hint: l10n.datesTitleHint,
+          maxLength: ImportantDateRules.titleMax,
+          textCapitalization: TextCapitalization.sentences,
+          error: _error,
+          semanticLabel: l10n.datesFieldTitle,
+          onChanged: (v) => setState(() => _draft = _draft.copyWith(title: v)),
+        ),
+        const SizedBox(height: 18),
+        PaperLabel(l10n.datesFieldKind),
+        const SizedBox(height: 8),
+        // Large text: one kind per row, object beside the word.
+        if (MediaQuery.textScalerOf(context).scale(13) > 19.5)
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (i, k) in DateKind.values.indexed) ...[
+                if (i > 0) const SizedBox(height: 8),
+                KindTile(
+                  kind: k,
+                  horizontal: true,
+                  selected: _draft.kind == k,
+                  onPressed: _busy ? null : () => _kind(k),
+                ),
+              ],
+            ],
+          )
+        else
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final (i, k) in DateKind.values.indexed) ...[
+                if (i > 0) const SizedBox(width: 8),
+                Expanded(
+                  child: KindTile(
                     kind: k,
-                    horizontal: true,
                     selected: _draft.kind == k,
                     onPressed: _busy ? null : () => _kind(k),
                   ),
-                ],
+                ),
               ],
-            )
-          else
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                for (final (i, k) in DateKind.values.indexed) ...[
-                  if (i > 0) const SizedBox(width: AtchaSpace.sm),
-                  Expanded(
-                    child: KindTile(
-                      kind: k,
-                      selected: _draft.kind == k,
-                      onPressed: _busy ? null : () => _kind(k),
-                    ),
+            ],
+          ),
+        const SizedBox(height: 18),
+        PaperLabel(l10n.datesFieldDate),
+        const SizedBox(height: 8),
+        _DateField(
+          label: l10n.datesFieldDate,
+          value: DateFormat.yMMMMd(locale).format(_draft.date),
+          onPressed: _busy
+              ? null
+              : () async {
+                  final picked = await showAtchaDatePicker(
+                    context,
+                    title: l10n.datesFieldDate,
+                    initial: _draft.date,
+                    first: ImportantDateRules.earliest,
+                    last: DateTime(today.year + 5, 12, 31),
+                  );
+                  if (picked != null) {
+                    setState(() => _draft = _draft.copyWith(date: picked));
+                  }
+                },
+        ),
+        const SizedBox(height: 6),
+        PaperSwitchRow(
+          title: l10n.datesRecurring,
+          subtitle: l10n.datesRecurringHint,
+          value: _draft.recurring,
+          hue: AtHue.nar,
+          onChanged: _busy
+              ? null
+              : (v) => setState(() => _draft = _draft.copyWith(recurring: v)),
+        ),
+        const SizedBox(height: 16),
+        AtButton(
+          label: l10n.commonSave,
+          onPressed: _draft.isValid && !_busy ? _save : null,
+        ),
+        if (widget.existing != null)
+          AtLink(
+            l10n.datesDeleteConfirm,
+            onPaper: true,
+            onPressed: _busy ? null : _delete,
+          ),
+      ],
+    );
+  }
+}
+
+/// The day of the sheet: a recessed field that opens the date picker.
+class _DateField extends StatelessWidget {
+  const _DateField({
+    required this.label,
+    required this.value,
+    required this.onPressed,
+  });
+
+  final String label;
+  final String value;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    return AtchaPressable(
+      onPressed: onPressed,
+      semanticLabel: '$label, $value',
+      excludeChildSemantics: true,
+      borderRadius: BorderRadius.circular(14),
+      focusRingColor: at.ink,
+      scaleOnPress: false,
+      builder: (context, state) => Opacity(
+        opacity: onPressed == null ? .5 : 1,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 48),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          decoration: BoxDecoration(
+            color: at.ink.withValues(alpha: state.pressed ? .1 : .06),
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Row(
+            children: [
+              AtIcon(AtIcons.calendar, size: 20, color: at.ink2),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  value,
+                  style: AtType.body.copyWith(
+                    color: at.ink,
+                    fontWeight: FontWeight.w500,
                   ),
-                ],
-              ],
-            ),
-          const SizedBox(height: AtchaSpace.xl),
-          AtchaDateField(
-            label: l10n.datesFieldDate,
-            value: DateFormat.yMMMMd(locale).format(_draft.date),
-            onPressed: _busy
-                ? null
-                : () async {
-                    final picked = await showAtchaDatePicker(
-                      context,
-                      title: l10n.datesFieldDate,
-                      initial: _draft.date,
-                      first: ImportantDateRules.earliest,
-                      last: DateTime(today.year + 5, 12, 31),
-                    );
-                    if (picked != null) {
-                      setState(() => _draft = _draft.copyWith(date: picked));
-                    }
-                  },
+                ),
+              ),
+              AtIcon(AtIcons.chevD, size: 18, color: at.ink3),
+            ],
           ),
-          const SizedBox(height: AtchaSpace.sm),
-          AtchaSwitchTile(
-            title: l10n.datesRecurring,
-            subtitle: l10n.datesRecurringHint,
-            value: _draft.recurring,
-            divider: false,
-            onChanged: _busy
-                ? null
-                : (v) => setState(() => _draft = _draft.copyWith(recurring: v)),
-          ),
-          const SizedBox(height: AtchaSpace.xl),
-          AtchaButton.primary(
-            label: l10n.commonSave,
-            loading: _busy,
-            haptic: AtchaHaptic.light,
-            onPressed: _draft.isValid && !_busy ? _save : null,
-          ),
-          if (widget.existing != null) ...[
-            const SizedBox(height: AtchaSpace.sm),
-            AtchaButton.tertiary(
-              label: l10n.datesDeleteConfirm,
-              icon: AtchaIcons.delete,
-              expand: true,
-              onPressed: _busy ? null : _delete,
-            ),
-          ],
-        ],
+        ),
       ),
     );
   }

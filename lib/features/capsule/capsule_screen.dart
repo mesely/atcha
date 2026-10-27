@@ -9,10 +9,10 @@ import 'package:intl/intl.dart';
 import '../../app/router.dart';
 import '../../core/supabase/failure.dart';
 import '../../core/time/clock.dart';
-import '../../design/art/art.dart';
 import '../../design/design.dart';
 import '../memories/data/photo_picker.dart';
 import '../memories/data/photo_processor.dart';
+import '../memories/presentation/widgets/busy_button.dart';
 import '../session/presentation/session_controller.dart';
 import 'capsule_data.dart';
 
@@ -139,8 +139,6 @@ class _CapsuleScreenState extends ConsumerState<CapsuleScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
     final async = ref.watch(capsuleStateProvider);
     final session = ref.watch(sessionProvider).value;
     final partnerName = session?.partner?.firstName.isNotEmpty == true
@@ -150,45 +148,19 @@ class _CapsuleScreenState extends ConsumerState<CapsuleScreen> {
     String date(DateTime d) => DateFormat.yMMMMd(locale).format(d);
     final state = async.value;
     final ready = state?.anyReady ?? false;
-    return AtchaPage(
+    return AtPage(
+      title: l10n.capsuleEyebrow,
       notice:
           _notice ??
           (async.hasError ? mapError(async.error!).message(l10n) : null),
       children: [
-        Center(
-          child: AtchaArt(
-            ready ? AtchaArtwork.capsuleOpened : AtchaArtwork.capsuleSealed,
-            maxHeight: 156,
-            fallback: SizedBox(
-              height: 112,
-              child: Center(
-                child: ObjectGlyph(
-                  ready ? AtchaObject.sparkles : AtchaObject.hourglass,
-                  size: 72,
-                  color: colors.rose,
-                ),
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: AtchaSpace.lg),
-        Eyebrow(l10n.capsuleEyebrow),
-        const SizedBox(height: AtchaSpace.xxs),
-        Semantics(
-          header: true,
-          child: Text(
-            l10n.capsuleTitle,
-            style: type.title1.copyWith(color: colors.textPrimary),
-          ),
-        ),
-        const SizedBox(height: AtchaSpace.sm),
-        Text(
-          l10n.capsuleLead,
-          style: type.callout.copyWith(color: colors.textSecondary),
-        ),
-        const SizedBox(height: AtchaSpace.xl),
+        _Intro(ready: ready),
+        const SizedBox(height: 24),
         if (state == null)
-          const SkeletonBox(height: 160, radius: AtchaRadius.lgAll)
+          const SkeletonBox(
+            height: 160,
+            radius: BorderRadius.all(Radius.circular(22)),
+          )
         else ...[
           if (state.partner case final p?) ...[
             _Card(
@@ -201,15 +173,16 @@ class _CapsuleScreenState extends ConsumerState<CapsuleScreen> {
                       p.opensOn == null ? '' : date(p.opensOn!),
                     ),
               action: p.ready
-                  ? AtchaButton.primary(
+                  ? BusyAtButton(
                       key: const ValueKey('capsule-open-partner'),
                       label: l10n.capsuleOpenPartner(partnerName),
-                      loading: _busy,
+                      kind: AtButtonKind.canvas,
+                      busy: _busy,
                       onPressed: _busy ? null : () => _open(p),
                     )
                   : null,
             ),
-            const SizedBox(height: AtchaSpace.md),
+            const SizedBox(height: 14),
           ],
           if (state.mine case final m? when m.sealed)
             _Card(
@@ -220,17 +193,20 @@ class _CapsuleScreenState extends ConsumerState<CapsuleScreen> {
                   : '${l10n.capsuleOpensOn(date(m.opensOn!))} · ${l10n.capsuleDaysLeft(m.daysLeft)}'
                         '${m.hasPhoto ? ' · ${l10n.capsuleHasPhoto}' : ''}',
               action: m.ready
-                  ? AtchaButton.primary(
+                  ? BusyAtButton(
                       key: const ValueKey('capsule-open-mine'),
                       label: l10n.capsuleOpenMine,
-                      loading: _busy,
+                      kind: AtButtonKind.canvas,
+                      busy: _busy,
                       onPressed: _busy ? null : () => _open(m),
                     )
-                  : AtchaButton.tertiary(
-                      key: const ValueKey('capsule-delete'),
-                      label: l10n.capsuleDelete,
-                      compact: true,
-                      onPressed: _busy ? null : () => _delete(m),
+                  : Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: AtLink(
+                        l10n.capsuleDelete,
+                        key: const ValueKey('capsule-delete'),
+                        onPressed: _busy ? null : () => _delete(m),
+                      ),
                     ),
             )
           else if (_writing)
@@ -251,43 +227,87 @@ class _CapsuleScreenState extends ConsumerState<CapsuleScreen> {
               onSeal: _seal,
             )
           else
-            AtchaButton.primary(
+            AtButton(
               key: const ValueKey('capsule-write'),
               label: l10n.capsuleWrite,
-              icon: AtchaIcons.edit,
+              kind: AtButtonKind.canvas,
+              icon: AtIcons.edit,
               onPressed: () => setState(() => _writing = true),
             ),
           if (state.opened.isNotEmpty) ...[
-            const SizedBox(height: AtchaSpace.x2l),
-            SectionHeader(title: l10n.capsuleOpenedTitle),
-            const SizedBox(height: AtchaSpace.sm),
+            AtSectionHeader(l10n.capsuleOpenedTitle, top: 36, bottom: 4),
             for (final o in state.opened)
-              Padding(
-                padding: const EdgeInsets.only(bottom: AtchaSpace.sm),
-                child: LinkEntry(
-                  key: ValueKey('capsule-opened-${o.id}'),
-                  title: o.mine
-                      ? l10n.capsuleOpenedMine
-                      : l10n.capsuleOpenedPartner(partnerName),
-                  detail: l10n.capsuleOpenedDetail,
-                  last: true,
-                  leading: SizedBox(
-                    width: 52,
-                    height: 52,
-                    child: Center(
-                      child: ObjectGlyph(
-                        AtchaObject.sparkles,
-                        size: 36,
-                        color: colors.rose,
-                      ),
-                    ),
-                  ),
-                  onPressed: () => context.push(Routes.memory(o.id)),
-                ),
+              AtRow(
+                key: ValueKey('capsule-opened-${o.id}'),
+                hue: AtHue.lav,
+                object: 'letter',
+                title: o.mine
+                    ? l10n.capsuleOpenedMine
+                    : l10n.capsuleOpenedPartner(partnerName),
+                meta: l10n.capsuleOpenedDetail,
+                onPressed: () => context.push(Routes.memory(o.id)),
               ),
           ],
         ],
       ],
+    );
+  }
+}
+
+/// The page's own paper: what a capsule is, with its letter stuck on the
+/// corner (open once the day has come).
+class _Intro extends StatelessWidget {
+  const _Intro({required this.ready});
+
+  final bool ready;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final at = context.at;
+    return LayoutBuilder(
+      builder: (context, c) => Padding(
+        padding: const EdgeInsets.only(top: 14),
+        child: AtPaper(
+          width: c.maxWidth,
+          padding: const EdgeInsets.fromLTRB(24, 22, 24, 22),
+          tapes: const [AtTapeSpec(AtHue.lav, left: 28, tilt: -4)],
+          over: [
+            Positioned(
+              right: -6,
+              top: -30,
+              child: AtSticker(
+                tilt: 8,
+                child: AtObject(
+                  ready ? 'star' : 'letter',
+                  ready ? AtHue.saffron : AtHue.lav,
+                ),
+              ),
+            ),
+          ],
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AtEyebrow(l10n.capsuleEyebrow, onPaper: true),
+              const SizedBox(height: 6),
+              Semantics(
+                header: true,
+                child: Text.rich(
+                  atRich(
+                    l10n.capsuleBoardTitle,
+                    AtType.h2.copyWith(color: at.ink),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                l10n.capsuleLead,
+                style: AtType.small.copyWith(color: at.ink2),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -306,22 +326,17 @@ class _Card extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    return GlassSurface(
-      padding: const EdgeInsets.all(AtchaSpace.lg),
+    final at = context.at;
+    return AtFelt(
+      padding: const EdgeInsets.all(20),
+      radius: 20,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Eyebrow(eyebrow, color: colors.rose),
-          const SizedBox(height: AtchaSpace.sm),
-          Text(
-            body,
-            style: context.type.callout.copyWith(color: colors.textPrimary),
-          ),
-          if (action != null) ...[
-            const SizedBox(height: AtchaSpace.lg),
-            action!,
-          ],
+          AtEyebrow(eyebrow, color: at.hue(AtHue.rose).deep),
+          const SizedBox(height: 8),
+          Text(body, style: AtType.body.copyWith(color: at.ivory)),
+          if (action != null) ...[const SizedBox(height: 16), action!],
         ],
       ),
     );
@@ -363,8 +378,7 @@ class _Composer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final anniversary = nextAnniversary(relationshipStart, today);
     final presets = <(String, DateTime)>[
@@ -378,23 +392,41 @@ class _Composer extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AtchaTextArea(
+        Padding(
+          padding: const EdgeInsets.only(bottom: 6),
+          child: Text(
+            l10n.capsuleBodyLabel,
+            style: AtType.cap.copyWith(color: at.ivory2),
+          ),
+        ),
+        AtField(
           key: const ValueKey('capsule-body'),
           controller: body,
+          onPaper: false,
           maxLength: CapsuleRules.maxChars,
-          label: l10n.capsuleBodyLabel,
+          semanticLabel: l10n.capsuleBodyLabel,
           hint: l10n.capsuleBodyHint,
           minLines: 6,
+          maxLines: 14,
+          textCapitalization: TextCapitalization.sentences,
           enabled: !busy,
           onChanged: (_) => onChanged(),
         ),
-        const SizedBox(height: AtchaSpace.lg),
+        const SizedBox(height: 6),
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: Text(
+            '${body.text.characters.length} / ${CapsuleRules.maxChars}',
+            style: AtType.cap.copyWith(color: at.ivory3),
+          ),
+        ),
+        const SizedBox(height: 14),
         if (photo != null)
           Stack(
             alignment: Alignment.topRight,
             children: [
               ClipRRect(
-                borderRadius: AtchaRadius.mdAll,
+                borderRadius: BorderRadius.circular(14),
                 child: Image.memory(
                   photo!,
                   height: 180,
@@ -404,9 +436,9 @@ class _Composer extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.all(AtchaSpace.xs),
-                child: AtchaIconButton(
-                  icon: AtchaIcons.close,
+                padding: const EdgeInsets.all(8),
+                child: AtIconButton(
+                  AtIcons.close,
                   semanticLabel: l10n.capsulePhotoRemove,
                   onPressed: busy ? null : onRemovePhoto,
                 ),
@@ -414,30 +446,38 @@ class _Composer extends StatelessWidget {
             ],
           )
         else
-          AtchaButton.secondary(
-            key: const ValueKey('capsule-photo'),
-            label: l10n.capsulePhotoAdd,
-            icon: AtchaIcons.image,
-            onPressed: busy ? null : onPhoto,
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: AtButton(
+              key: const ValueKey('capsule-photo'),
+              label: l10n.capsulePhotoAdd,
+              kind: AtButtonKind.ghost,
+              small: true,
+              expand: false,
+              icon: AtIcons.camera,
+              onPressed: busy ? null : onPhoto,
+            ),
           ),
-        const SizedBox(height: AtchaSpace.xl),
-        Eyebrow(l10n.capsuleOpensLabel),
-        const SizedBox(height: AtchaSpace.sm),
+        const SizedBox(height: 28),
+        AtEyebrow(l10n.capsuleOpensLabel),
+        const SizedBox(height: 10),
         Wrap(
-          spacing: AtchaSpace.sm,
-          runSpacing: AtchaSpace.sm,
+          spacing: 8,
+          runSpacing: 8,
           children: [
             for (final (label, d) in presets)
-              AtchaChip(
+              AtChip(
+                label,
                 key: ValueKey('capsule-preset-${d.toIso8601String()}'),
-                label: label,
-                selected: opensOn == d,
+                hue: AtHue.lav,
+                on: opensOn == d,
                 onPressed: busy ? null : () => onDate(d),
               ),
-            AtchaChip(
+            AtChip(
+              l10n.capsulePresetPick,
               key: const ValueKey('capsule-preset-pick'),
-              label: l10n.capsulePresetPick,
-              selected: opensOn != null && !presets.any((p) => p.$2 == opensOn),
+              hue: AtHue.lav,
+              on: opensOn != null && !presets.any((p) => p.$2 == opensOn),
               onPressed: busy
                   ? null
                   : () async {
@@ -454,19 +494,20 @@ class _Composer extends StatelessWidget {
           ],
         ),
         if (opensOn != null) ...[
-          const SizedBox(height: AtchaSpace.sm),
+          const SizedBox(height: 10),
           Text(
             l10n.capsuleOpensOn(DateFormat.yMMMMd(locale).format(opensOn!)),
             key: const ValueKey('capsule-chosen-date'),
-            style: type.footnote.copyWith(color: colors.textSecondary),
+            style: AtType.small.copyWith(color: at.ivory2),
           ),
         ],
-        const SizedBox(height: AtchaSpace.xl),
-        AtchaButton.primary(
+        const SizedBox(height: 28),
+        BusyAtButton(
           key: const ValueKey('capsule-seal'),
           label: l10n.capsuleSealButton,
-          icon: AtchaIcons.lock,
-          loading: busy,
+          kind: AtButtonKind.canvas,
+          icon: AtIcons.stamp,
+          busy: busy,
           onPressed: busy || !ready ? null : onSeal,
         ),
       ],

@@ -1,7 +1,8 @@
 import 'dart:typed_data';
 
 import 'package:atcha/core/supabase/failure.dart';
-import 'package:atcha/design/design.dart' show AtchaIcons;
+import 'package:atcha/core/text/tr_case.dart';
+import 'package:atcha/design/design.dart' show AtIconButton, AtchaPressable;
 import 'package:atcha/features/monthly_review/domain/review_items.dart';
 import 'package:atcha/features/monthly_review/domain/review_models.dart';
 import 'package:atcha/features/year/year_screen.dart' show YearSharer;
@@ -38,17 +39,24 @@ void main() {
   testWidgets('intro, then the first private step', (tester) async {
     final repo = FakeMonthlyReviewRepository();
     await pumpReview(tester, repo: repo);
-    expect(find.text('Ekim nasıl geçti?'), findsOneWidget);
+    expect(find.text('Ekim nasıl geçti?', findRichText: true), findsOneWidget);
     expect(key('monthly-start'), findsOneWidget);
     await tester.tap(key('monthly-start'));
     await settle(tester);
     expect(repo.calls, contains('start'));
-    expect(find.text('Bu ay anlaşıldığımı hissettim.'), findsOneWidget);
-    // Hearts say a word, never a number.
+    expect(
+      find.text('Bu ay anlaşıldığımı hissettim.', findRichText: true),
+      findsOneWidget,
+    );
+    // The tile you pick is said as a word (on the paper below it and to a
+    // screen reader), never as a number.
     await tester.tap(key('monthly-heart-4'));
     await settle(tester, 3);
-    expect(find.text('Sık sık'), findsOneWidget);
-    expect(find.text('4'), findsNothing);
+    expect(find.text('SIK SIK'), findsOneWidget);
+    expect(
+      tester.widget<AtchaPressable>(key('monthly-heart-4')).semanticLabel,
+      'Sık sık',
+    );
   });
 
   testWidgets('answers are sent as you go, sealed on the last step, and the '
@@ -62,7 +70,10 @@ void main() {
     await answerAll(tester);
     expect(repo.meSubmitted, isTrue);
     expect(repo.mine.keys.toSet(), testPlan.toSet());
-    expect(find.text('Cevaplarınız kapalı zarfta'), findsOneWidget);
+    expect(
+      find.text('Cevaplarınız kapalı zarfta', findRichText: true),
+      findsOneWidget,
+    );
     // No nudge, no "waiting for you" language, no countdown.
     expect(find.textContaining('bekliyor'), findsNothing);
     expect(find.textContaining('kaldı'), findsNothing);
@@ -87,8 +98,11 @@ void main() {
       ..partnerSubmit();
     await tester.pump(const Duration(seconds: 21)); // the quiet re-read
     await settle(tester);
-    expect(find.text('Cevaplar açıldı'), findsOneWidget);
-    expect(find.text('Aynı ayı iki bakıştan gördünüz.'), findsOneWidget);
+    expect(find.text('CEVAPLAR AÇILDI'), findsOneWidget);
+    expect(
+      find.text('Aynı ayı iki bakıştan gördünüz', findRichText: true),
+      findsOneWidget,
+    );
     // Words, then the hearts as places to stand.
     expect(find.text('Tatlı'), findsOneWidget);
     expect(find.text('Burada yakın duruyorsunuz.'), findsWidgets);
@@ -104,7 +118,10 @@ void main() {
     await tester.tap(key('monthly-reveal-next'));
     await settle(tester);
     // Suggestions by a visible rule; the starred one is among them.
-    expect(find.text('Bu ay üzerine konuşmak ister misiniz?'), findsOneWidget);
+    expect(
+      find.text('Bu ay üzerine konuşmak ister misiniz?', findRichText: true),
+      findsOneWidget,
+    );
     expect(key('monthly-topic-lod_01'), findsOneWidget);
     await tester.tap(key('monthly-topic-lod_01'));
     await settle(tester, 3);
@@ -113,14 +130,17 @@ void main() {
     expect(repo.topic, 'lod_01');
 
     // The app steps back.
-    expect(find.text('Burada biraz size bırakalım.'), findsOneWidget);
+    expect(
+      find.text('Bir yere oturup konuşmak ister misiniz?', findRichText: true),
+      findsOneWidget,
+    );
     expect(find.textContaining('Telefon'), findsNothing);
     await tester.tap(key('monthly-talked'));
     await settle(tester);
     expect(repo.meDone, isTrue);
 
     // A wish and an intention, both optional.
-    expect(find.text('Konuştuktan sonra'), findsOneWidget);
+    expect(find.text('Konuştuktan sonra', findRichText: true), findsOneWidget);
     await tester.enterText(key('monthly-wish'), 'Pazar akşamı plan yapalım.');
     await tester.tap(key('monthly-after-continue'));
     await settle(tester, 12);
@@ -128,7 +148,7 @@ void main() {
     expect(repo.mine['opn_13'], isNull);
 
     // The card, half sealed: the partner has not tapped yet.
-    expect(find.text('Ekim sizinle geçti'), findsOneWidget);
+    expect(find.text('Ekim sizinle geçti', findRichText: true), findsOneWidget);
     expect(key('monthly-seal-caption'), findsOneWidget);
     final caption = tester.widget<Text>(key('monthly-seal-caption')).data;
     expect(caption, startsWith('Mührünüzün yarısı hazır'));
@@ -140,11 +160,11 @@ void main() {
       'Yeniden dönmek istediğiniz',
     ]) {
       await tester.scrollUntilVisible(
-        find.text(label),
+        find.text(trUpper(label)),
         300,
         scrollable: find.byType(Scrollable).first,
       );
-      expect(find.text(label), findsOneWidget);
+      expect(find.text(trUpper(label)), findsOneWidget);
     }
   });
 
@@ -188,12 +208,18 @@ void main() {
       final repo = FakeMonthlyReviewRepository()
         ..failure = const OfflineFailure();
       await pumpReview(tester, repo: repo);
-      expect(find.text('Bu Ay Biz açılamadı'), findsOneWidget);
+      expect(
+        find.text('Bu Ay Biz açılamadı', findRichText: true),
+        findsOneWidget,
+      );
       expect(find.textContaining('Bağlantı yok'), findsOneWidget);
       repo.failure = null;
       await tester.tap(find.text('Tekrar dene'));
       await settle(tester);
-      expect(find.text('Ekim nasıl geçti?'), findsOneWidget);
+      expect(
+        find.text('Ekim nasıl geçti?', findRichText: true),
+        findsOneWidget,
+      );
     });
 
     testWidgets('sending fails: the step stays, the answer stays, it can be '
@@ -217,7 +243,10 @@ void main() {
       await tester.tap(key('monthly-next'));
       await settle(tester);
       expect(repo.meSubmitted, isTrue);
-      expect(find.text('Cevaplarınız kapalı zarfta'), findsOneWidget);
+      expect(
+        find.text('Cevaplarınız kapalı zarfta', findRichText: true),
+        findsOneWidget,
+      );
     });
 
     testWidgets('the window is closed and nothing was begun: a quiet note, '
@@ -254,7 +283,10 @@ void main() {
         repo: FakeMonthlyReviewRepository(),
         session: UsSolo.session,
       );
-      expect(find.text('Bu Ay Biz ikiniz için'), findsOneWidget);
+      expect(
+        find.text('Bu Ay Biz ikiniz için', findRichText: true),
+        findsOneWidget,
+      );
     });
 
     testWidgets('the grace days: an unfinished month can still be finished', (
@@ -266,7 +298,10 @@ void main() {
       repo.mine['rsp_02'] = heart('rsp_02', 3);
       await pumpReview(tester, repo: repo, now: DateTime.utc(2026, 11, 2, 9));
       // It resumes at the first step without an answer.
-      expect(find.text('Cevaplar · 2 / 8'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel('Bu Ay Biz yolu: Cevaplar · 2 / 8'),
+        findsOneWidget,
+      );
       expect(find.text('2 Kasım’a kadar açık.'), findsNothing);
     });
 
@@ -284,7 +319,13 @@ void main() {
         repo.theirs[k] = ReviewAnswer.skip(k);
       }
       await pumpReview(tester, repo: repo, now: DateTime.utc(2026, 12, 20, 9));
-      expect(find.text('Burada biraz size bırakalım.'), findsOneWidget);
+      expect(
+        find.text(
+          'Bir yere oturup konuşmak ister misiniz?',
+          findRichText: true,
+        ),
+        findsOneWidget,
+      );
       await tester.tap(key('monthly-talked'));
       await settle(tester);
       expect(repo.meDone, isTrue);
@@ -306,7 +347,10 @@ void main() {
         repo.theirs[k] = ReviewAnswer.skip(k);
       }
       await pumpReview(tester, repo: repo);
-      expect(find.text('Ekim sizinle geçti'), findsOneWidget);
+      expect(
+        find.text('Ekim sizinle geçti', findRichText: true),
+        findsOneWidget,
+      );
       expect(
         tester.widget<Text>(key('monthly-seal-caption')).data,
         'Mühürlendi.',
@@ -361,11 +405,19 @@ void main() {
       expect(repo.mine['rsp_02']!.starred, isTrue);
       expect(repo.mine['rsp_02']!.shared, isFalse);
       // Back to step 1: the heart, the star and the privacy are still there.
-      await tester.tap(find.byIcon(AtchaIcons.back));
-      await tester.tap(find.byIcon(AtchaIcons.back).first, warnIfMissed: false);
-      await settle(tester);
-      expect(find.text('Hiç'), findsNothing);
-      expect(find.text('Nadiren'), findsOneWidget);
+      for (var i = 0; i < 2; i++) {
+        await tester.tap(find.byType(AtIconButton).first);
+        await settle(tester);
+      }
+      expect(
+        tester.widget<AtchaPressable>(key('monthly-heart-2')).selected,
+        isTrue,
+      );
+      expect(find.text('NADİREN'), findsOneWidget);
+      expect(
+        tester.widget<AtchaPressable>(key('monthly-heart-1')).selected,
+        isFalse,
+      );
     });
 
     testWidgets('a step the server does not know is skipped, never shown', (
@@ -375,8 +427,14 @@ void main() {
         ..partnerStart(['zzz_99', 'rsp_02', 'tme_01'])
         ..meStarted = true;
       await pumpReview(tester, repo: repo);
-      expect(find.text('Cevaplar · 1 / 2'), findsOneWidget);
-      expect(find.text('Bu ay anlaşıldığımı hissettim.'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel('Bu Ay Biz yolu: Cevaplar · 1 / 2'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Bu ay anlaşıldığımı hissettim.', findRichText: true),
+        findsOneWidget,
+      );
     });
   });
 
@@ -425,9 +483,13 @@ void main() {
       }
       expect(
         find.text(
-          'Bir yere oturup konuşmak ister misiniz? Çözmek zorunda değilsiniz. '
-          'Sadece birbirinizi duyun.',
+          'Bir yere oturup konuşmak ister misiniz?',
+          findRichText: true,
         ),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Çözmek zorunda değilsiniz. Sadece birbirinizi duyun.'),
         findsOneWidget,
       );
     });

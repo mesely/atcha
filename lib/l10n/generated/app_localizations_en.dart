@@ -469,11 +469,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeHaveCode => 'I have an invite code';
 
   @override
-  String get authEmailTitle => 'Let\'s start with your email.';
+  String get authEmailTitle => 'Let\'s begin with your <i>email</i>';
 
   @override
   String get authEmailBody =>
-      'We\'ll send you a 6-digit sign-in code. No password, nothing to remember.';
+      'We will send you a 6-digit sign-in code. No password, nothing to remember.';
 
   @override
   String get authEmailLabel => 'Your email address';
@@ -483,7 +483,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authEmailInvalid =>
-      'This address looks incomplete. Could you take another look?';
+      'This address looks incomplete. Would you take another look?';
 
   @override
   String get authSendCode => 'Send code';
@@ -499,18 +499,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authPrivacyNote =>
-      'We use your address only to sign you in. Your answers stay between the two of you.';
+      'We only use your address to sign you in. Your answers stay between the two of you.';
 
   @override
   String get authRateLimited =>
-      'A few codes were requested in a short time. Try again in a minute.';
+      'A code was requested a few times in a short while. You can try again in a minute.';
 
   @override
   String get authProviderFailed =>
-      'Sign-in didn\'t finish. You can try again or continue with your email.';
+      'Sign-in did not complete. You can try again or continue with your email.';
 
   @override
-  String get authCodeTitle => 'Check your email.';
+  String get authCodeTitle => 'Your code is <i>on its way</i>';
 
   @override
   String get authCodeSentTo => 'We sent a 6-digit code to:';
@@ -520,7 +520,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authCodeWrong =>
-      'That code didn\'t work or has expired. You can request a new one.';
+      'That code did not match or has expired. You can ask for a new one.';
 
   @override
   String get authVerify => 'Verify';
@@ -541,30 +541,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authCodeSpamHint =>
-      'Can\'t find it? Take a look in your spam folder.';
+      'If it has not arrived, the spam folder is worth a look.';
 
   @override
   String get onboardingBack => 'Back';
 
   @override
-  String get onboardingNameTitle => 'What should we call you?';
+  String get onboardingNameTitle => 'What should we <i>call</i> you?';
 
   @override
   String get onboardingNameBody =>
-      'Your first name is enough. It\'s how your partner will see you.';
+      'Your first name is enough. Your partner will see you by it.';
 
   @override
-  String get onboardingNameHint => 'Your first name';
+  String get onboardingNameHint => 'Your name';
 
   @override
-  String get onboardingUsTitle => 'How long have you been together?';
+  String get onboardingUsTitle => 'How long have you been <i>together</i>?';
 
   @override
   String get onboardingUsBody =>
-      'Add the day it all began and we\'ll remember your milestones. Only the two of you can see it.';
+      'If you like, add the day you began and we will remember your special days. Only the two of you see this date.';
 
   @override
-  String get onboardingDateLabel => 'Start date';
+  String get onboardingDateLabel => 'The day you began';
 
   @override
   String get onboardingDatePlaceholder => 'Choose a date';
@@ -604,50 +604,25 @@ class AppLocalizationsEn extends AppLocalizations {
       'If you live in different cities or countries.';
 
   @override
-  String get onboardingLater => 'Later';
+  String get onboardingLater => 'I will add it later';
 
   @override
-  String get onboardingConnectTitle => 'Now let\'s connect the two of you.';
+  String get onboardingConnectTitle => '<i>Invite</i> your partner';
 
   @override
-  String get connectTitle => 'Connect with your partner';
-
-  @override
-  String get connectSegmentInvite => 'Invite';
-
-  @override
-  String get connectSegmentEnter => 'Enter a code';
+  String get connectTitle => '<i>Invite</i> your partner';
 
   @override
   String get connectInviteBody =>
-      'Send your partner the link, or just read them the code.';
+      'Share the link; you will see it here as soon as your partner joins.';
 
   @override
-  String get connectEnterBody =>
-      'Type the 8-character code your partner sent you.';
-
-  @override
-  String get connectCodeEyebrow => 'Your invite code';
+  String get connectEnterBody => 'Type the 8-character code your partner sent.';
 
   @override
   String connectCodeSemantics(String code) {
     return 'Invite code $code';
   }
-
-  @override
-  String connectValidUntil(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return 'Valid until $dateString';
-  }
-
-  @override
-  String get connectPending =>
-      'Your invite is ready. You\'ll see it here when your partner joins.';
-
-  @override
-  String get connectCopy => 'Copy code';
 
   @override
   String get connectCopied => 'Copied';
@@ -667,11 +642,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get connectRegenerate => 'Create a new code';
+  String get connectRegenerate => 'Create a new link';
 
   @override
   String get connectRegenerated =>
-      'Your new code is ready. The old one no longer works.';
+      'Your new link is ready. The old one no longer works.';
 
   @override
   String get connectCancelInvite => 'Cancel invite';
@@ -681,7 +656,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get connectCancelBody =>
-      'Nobody will be able to join with this code. You can create a new one any time.';
+      'No one can join with this link any more. You can create a new one whenever you like.';
 
   @override
   String get connectCancelKeep => 'Keep it';
@@ -690,10 +665,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get connectCancelled => 'Invite cancelled.';
 
   @override
-  String get connectNoInvite => 'You don\'t have an open invite right now.';
+  String get connectNoInvite => 'You have no open invite right now.';
 
   @override
-  String get connectCreate => 'Create an invite code';
+  String get connectCreate => 'Create an invite link';
 
   @override
   String get connectViewInvite => 'View invite';
@@ -703,15 +678,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String connectInvitedYou(String name) {
-    return '$name left you a question.';
+    return '<i>$name</i> left you a question.';
   }
 
   @override
-  String get connectInvitedYouAnonymous => 'Someone left you a question.';
+  String get connectInvitedYouAnonymous => 'A question was left for you.';
 
   @override
   String get connectJoinBody =>
-      'Answer it too and both answers open together. Then a new question waits for you every day.';
+      'Once you answer too, both of your answers open together. After that a new question waits for you every day.';
 
   @override
   String get connectJoin => 'Join';
@@ -730,7 +705,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get joinProblemMalformedBody =>
-      'Codes have 8 characters and never contain 0, O, 1 or I. Could you check it once more?';
+      'Codes have 8 characters and never contain 0, O, 1 or I. Would you check the code once more?';
 
   @override
   String get joinProblemExpiredTitle => 'This invite has expired.';
@@ -743,17 +718,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get joinProblemOwnBody =>
-      'Send this code to your partner. You\'ll be connected as soon as they join.';
+      'Send this link to your partner; you will be connected once they join.';
 
   @override
   String get joinProblemOwnAction => 'Show my invite';
 
   @override
-  String get joinProblemConnectedTitle => 'You\'re already part of a couple.';
+  String get joinProblemConnectedTitle => 'You are already connected.';
 
   @override
   String get joinProblemConnectedBody =>
-      'To accept a new invite, first end your current connection in Settings.';
+      'To join a new invite, first end the current connection in Settings.';
 
   @override
   String get joinProblemUnavailableTitle =>
@@ -764,23 +739,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get joinProblemRateLimitedBody =>
-      'Quite a few codes were tried in a short time. You can try again a little later.';
+      'Many codes were tried in a short while. You can try again in a little while.';
 
   @override
   String get joinProblemOfflineTitle => 'You\'re offline.';
 
   @override
-  String get joinProblemOfflineBody => 'Try again once you\'re connected.';
+  String get joinProblemOfflineBody => 'You can try again once you are online.';
 
   @override
   String get joinBackToToday => 'Back to Today';
 
   @override
-  String get joinSignedOutTitle => 'You\'ve been invited.';
+  String get joinSignedOutTitle => 'You came with an <i>invitation</i>';
 
   @override
   String get joinSignedOutBody =>
-      'Sign in first. Then you\'ll see who invited you and join with a single tap.';
+      'Sign in first. Then you can see who invited you and join with one tap.';
 
   @override
   String get joinSignIn => 'Sign in';
@@ -789,7 +764,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get joinChecking => 'Checking the invite';
 
   @override
-  String get connectedTitle => 'You\'re connected.';
+  String get connectedTitle => 'You are <i>connected</i>.';
 
   @override
   String connectedOn(DateTime date) {
@@ -816,7 +791,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get connectedRestoredTitle => 'Your old space is back.';
+  String get connectedRestoredTitle => 'Your old space is <i>back</i>';
 
   @override
   String get connectedRestoredBody =>
@@ -1600,7 +1575,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsSectionData => 'Privacy and data';
 
   @override
-  String get settingsExport => 'Download my data';
+  String get settingsExport => 'Export my data';
 
   @override
   String get settingsExportReady => 'Your data is ready.';
@@ -1616,7 +1591,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Nothing is deleted; everything is here when you sign back in.';
 
   @override
-  String get settingsDeleteAccount => 'Delete my account';
+  String get settingsDeleteAccount => 'Delete account';
 
   @override
   String get settingsDeleteTitle => 'Delete your account?';
@@ -1820,7 +1795,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scaleMiddle => 'Right in the middle';
 
   @override
-  String get answerSeal => 'Seal and send';
+  String get answerSeal => 'Send';
 
   @override
   String get lockedYourCopy => 'Your answer';
@@ -1874,8 +1849,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get introStepReveal => 'Open together';
 
   @override
-  String get askLead =>
-      'Write what you are curious about. Open your answers after you both reply.';
+  String get askLead => 'It opens once you have both answered.';
 
   @override
   String get askText => 'Written answer';
@@ -2132,7 +2106,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get guideSealedTitle => 'Your answer is sealed.';
+  String get guideSealedTitle => 'Your answer is <i>sealed.</i>';
 
   @override
   String guideSealedBody(String name) {
@@ -2140,10 +2114,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get guideReadyTitle => 'You\'ve both answered.';
+  String get guideReadyTitle => 'You\'ve both <i>answered.</i>';
 
   @override
-  String get guideReadyBody => 'Open the answers together when you\'re ready.';
+  String get guideReadyBody =>
+      'When you\'re ready, you can open the answers together.';
 
   @override
   String get guideReveal => 'Open the answers';
@@ -2155,7 +2130,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guideSaved => 'Saved';
 
   @override
-  String get guideDoneTitle => 'You finished it together.';
+  String get guideDoneTitle => 'You finished it <i>together.</i>';
 
   @override
   String guideDoneBody(int count) {
@@ -2170,7 +2145,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get guideWaitingTitle => 'Your part is done.';
+  String get guideWaitingTitle => 'Your part is <i>done.</i>';
 
   @override
   String guideWaitingBody(String name) {
@@ -2183,7 +2158,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get guideBackToPlay => 'Back to Play';
+  String get guideBackToPlay => 'Back to Explore';
 
   @override
   String get guideAnswersTitle => 'Your answers';
@@ -2554,41 +2529,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get welcomeStoryBody1 =>
-      'One question a day, just for the two of you.';
-
-  @override
-  String get welcomeStoryTitle2 => 'Answer on your own first.';
-
-  @override
-  String get welcomeStoryBody2 =>
-      'Your answer is sealed. No one sees it until your partner has written theirs too.';
-
-  @override
-  String get welcomeStoryTitle3 => 'Then open them together.';
-
-  @override
-  String get welcomeStoryBody3 =>
-      'Once you\'ve both written, the answers open at the same moment. Laugh, be surprised, talk.';
-
-  @override
-  String get welcomeStoryTitle4 => 'Watch your story grow.';
-
-  @override
-  String get welcomeStoryBody4 =>
-      'Answers, memories and the days that matter gather in one place that\'s yours.';
-
-  @override
   String welcomePage(int page, int total) {
     return 'Story $page of $total';
   }
-
-  @override
-  String get onboardingNamePreview => 'This is how your partner will see you.';
-
-  @override
-  String get onboardingDateEmpty =>
-      'Pick one and we\'ll show how many days you\'ve been together.';
 
   @override
   String get lockedWaitEyebrow => 'While you wait';
@@ -2821,7 +2764,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authServerFailed =>
-      'We couldn\'t send the code just now. Try again in a few minutes.';
+      'We could not send the code right now. You can try again in a few minutes.';
 
   @override
   String get gameStartMixed => 'Start mixed';
@@ -2926,7 +2869,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get discussThreadEmpty =>
-      'Nobody has written yet. Say the first word.';
+      'Nobody has written yet. Would you like to say the first word?';
 
   @override
   String get discussToday => 'Today';
@@ -3080,7 +3023,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memoriesOlder => 'Older memories';
 
   @override
-  String get messageComposerHint => 'Write a message…';
+  String get messageComposerHint => 'Write something…';
 
   @override
   String todayQuizInvitation(String topic) {
@@ -3424,7 +3367,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String guideAnswerInstruction(String name) {
-    return 'Write your own answer. $name can\'t see it yet; it opens once you\'ve both answered.';
+    return '$name can\'t see your answer yet; it opens for both of you once you\'ve both answered.';
   }
 
   @override
@@ -3541,7 +3484,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportLead =>
-      'This report stays private and sends no notification to your partner. This is not an emergency service.';
+      'This report is not shown to your partner and no notification is sent to them. It is not an emergency line.';
 
   @override
   String get reportReason => 'Why are you reporting?';
@@ -3562,13 +3505,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportOther => 'Other';
 
   @override
-  String get reportDetail => 'Anything to add? (Optional)';
+  String get reportDetail =>
+      'Is there anything you would like to add? (Optional)';
 
   @override
   String get reportSubmit => 'Send report';
 
   @override
-  String get reportSent => 'Report received. It will stay private.';
+  String get reportSent =>
+      'Your report was received. It will not be shown to your partner.';
 
   @override
   String get legalAcceptanceTitle => 'Before you begin';
@@ -3581,7 +3526,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalAcceptancePrivacy =>
-      'You can read our Privacy Policy. This is not marketing consent.';
+      'You can read the Privacy Policy. This confirmation is not marketing consent.';
 
   @override
   String get legalAcceptanceContinue => 'Confirm and continue';
@@ -4708,7 +4653,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get discussReplyHint =>
-      'Swipe a message right to reply; press and hold for more.';
+      'Swipe a message right to reply, or press and hold for more.';
 
   @override
   String todayUnreadMessages(int count) {
@@ -4848,7 +4793,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String weeklyAuctionWinner(String name) {
-    return 'Winning lineup: $name';
+    return 'Winning lineup: <i>$name</i>';
   }
 
   @override
@@ -5293,11 +5238,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayOpenConversation => 'Open the conversation';
 
   @override
-  String get todayClosureTitle => 'Today’s conversation';
+  String get todayClosureTitle => 'Today\'s <i>conversation</i>';
 
   @override
   String get todayClosureBody =>
-      'All three done. Now the good part: talking about your answers.';
+      'You finished all three. The best part is talking about your answers.';
 
   @override
   String get deepAnniversaryTitle => 'Your anniversary is close';
@@ -5478,16 +5423,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bondStageCuriosity => 'Curiosity';
 
   @override
-  String get bondStageCloseness => 'Closeness';
+  String get bondStageCloseness => 'Familiarity';
 
   @override
-  String get bondStageTrust => 'Trust';
+  String get bondStageTrust => 'Understanding';
 
   @override
-  String get bondStageSecureBase => 'Secure base';
+  String get bondStageSecureBase => 'Trust';
 
   @override
-  String get bondStageDeepBond => 'Deep bond';
+  String get bondStageDeepBond => 'Depth';
 
   @override
   String bondStageLine(String stage) {
@@ -5717,19 +5662,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get monthlyEntryEyebrow => 'This Month, Us';
 
   @override
-  String monthlyEntryInviteTitle(String monthTo) {
-    return 'Would you like to look back on the month together?';
-  }
-
-  @override
   String get monthlyEntryInviteBody =>
-      'First on your own, then together. About 6 minutes; you can skip a question.';
+      'Eight short steps; first apart, then together. You can skip a step if you like.';
 
   @override
   String get monthlyEntryStart => 'Let\'s begin';
 
   @override
-  String get monthlyEntryResumeTitle => 'You can pick up where you left off';
+  String get monthlyEntryResumeTitle =>
+      'You can <i>continue</i> where you left off';
 
   @override
   String get monthlyEntryResumeBody =>
@@ -5739,7 +5680,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get monthlyEntryResume => 'Continue';
 
   @override
-  String get monthlyEntryWaitingTitle => 'Your answers are in the envelope';
+  String get monthlyEntryWaitingTitle =>
+      'Your answers are in a <i>sealed envelope</i>';
 
   @override
   String monthlyEntryWaitingBody(String partner) {
@@ -5747,7 +5689,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get monthlyEntryOpenedTitle => 'The answers are open';
+  String get monthlyEntryOpenedTitle => 'The answers are <i>open</i>';
 
   @override
   String get monthlyEntryOpenedBody =>
@@ -5757,7 +5699,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get monthlyEntryOpened => 'Take a look';
 
   @override
-  String get monthlyEntryTalkTitle => 'Would you like to talk together?';
+  String get monthlyEntryTalkTitle => 'Would you like to <i>talk</i> together?';
 
   @override
   String get monthlyEntryTalkBody =>
@@ -5772,27 +5714,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get monthlyEntryNotNow => 'Not this month';
 
   @override
-  String get monthlyTodayReady => 'This Month, Us is ready · about 6 minutes';
-
-  @override
-  String get monthlyTodayContinue =>
-      'You can continue This Month, Us where you left off';
-
-  @override
-  String get monthlyTodayOpened => 'In This Month, Us the answers are open';
-
-  @override
-  String get monthlyTodayTalk =>
-      'In This Month, Us the conversation is ready when you are';
-
-  @override
   String monthlyIntroTitle(String month) {
-    return 'How was the month?';
+    return 'How was <i>$month?</i>';
   }
 
   @override
   String get monthlyIntroBody =>
-      'You answer each question on your own first. When you have both finished, the answers open side by side; then, if you like, you talk.';
+      'You answer each question on your own first. At the end you open them together.';
 
   @override
   String monthlyIntroOpenUntil(String dateTo) {
@@ -5892,7 +5820,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get monthlyStarter4 => 'Noticed something';
 
   @override
-  String get monthlyWaitTitle => 'Your answers are in the envelope';
+  String get monthlyWaitTitle => 'Your answers are in a <i>sealed envelope</i>';
 
   @override
   String monthlyWaitBody(String partner) {
@@ -5916,11 +5844,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get monthlyRevealTitle => 'The answers are open';
 
   @override
-  String get monthlyRevealLead =>
-      'You saw the same month from two vantage points.';
-
-  @override
-  String get monthlyGroupWord => 'The word of the month';
+  String get monthlyGroupWord => 'One word';
 
   @override
   String get monthlyGroupAppreciation => 'Appreciation';
@@ -5968,7 +5892,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get monthlyTopicEyebrow => 'Together';
 
   @override
-  String get monthlyTopicTitle => 'Would you like to talk about the month?';
+  String get monthlyTopicTitle =>
+      'Would you like to <i>talk</i> about this month?';
 
   @override
   String get monthlyTopicLead =>
@@ -6003,11 +5928,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get monthlyPauseEyebrow => 'Time together';
 
   @override
-  String get monthlyPauseTitle => 'We\'ll leave you to it for a while.';
+  String get monthlyPauseTitle => 'Would you like to <i>sit down</i> and talk?';
 
   @override
   String get monthlyPauseLead =>
-      'Would you like to sit down and talk? You don\'t have to solve anything. Just hear each other.';
+      'You do not have to solve anything. Just hear each other.';
 
   @override
   String monthlyPauseTopic(String topic) {
@@ -6022,24 +5947,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get monthlyPauseStarters => 'You could start here';
 
   @override
-  String get monthlyStarterPraise =>
-      'If you like, you could first tell each other: “This month, what I liked most about you was …”';
-
-  @override
-  String get monthlyStarterWish =>
-      'Would you like to leave a wish? “If … happens, we will …”';
-
-  @override
   String get monthlyPauseDone => 'We talked';
 
   @override
   String get monthlyPauseLater => 'Later';
 
   @override
-  String get monthlyPauseHint => 'However long it took.';
-
-  @override
-  String get monthlyAfterTitle => 'After talking';
+  String get monthlyAfterTitle => 'After you <i>talked</i>';
 
   @override
   String get monthlyAfterLead =>
@@ -6072,7 +5986,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String monthlyCardTitle(String month) {
-    return 'The month passed with you';
+    return '$month passed <i>with you</i>';
   }
 
   @override
@@ -6151,7 +6065,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String monthlyBizSealedTitle(String month) {
-    return 'Your postcard of the month is ready';
+    return 'Your $month postcard is <i>ready</i>';
   }
 
   @override
@@ -6159,7 +6073,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String monthlyBizHalfTitle(String month) {
-    return 'Your postcard of the month is ready';
+    return 'Your $month postcard is <i>ready</i>';
   }
 
   @override
@@ -6168,7 +6082,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String monthlyBizOpenTitle(String month) {
-    return 'Your postcard of the month has opened';
+    return 'Your $month postcard is <i>open</i>';
   }
 
   @override
@@ -6246,12 +6160,593 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get monthlyBizIdleTitle =>
-      'In the last days of every month you can look back together';
+      'In the last days of every month you can <i>look back</i> together';
 
   @override
   String get monthlyBizIdleBody =>
       'A postcard comes out of your answers and your two words.';
 
   @override
-  String get monthlyYearCards => 'Postcards of the year';
+  String get memoriesSubtitle => 'What you have gathered together.';
+
+  @override
+  String get memoriesPromptEyebrow => 'Add a moment';
+
+  @override
+  String get memoriesEmptyHeadline => 'Keep your first memory <i>together</i>.';
+
+  @override
+  String get konusLead => 'On top of your answers, at your own pace.';
+
+  @override
+  String get konusEmptyTitle => 'You haven\'t talked yet';
+
+  @override
+  String get konusEmptyBody =>
+      'When you open an answer, there will be a place here to talk about it.';
+
+  @override
+  String get konusEmptyAction => 'Go to today\'s question';
+
+  @override
+  String konusPickedByPartner(String name) {
+    return '$name picked this time';
+  }
+
+  @override
+  String get konusPickedByMe => 'You picked this time';
+
+  @override
+  String get konusThreadMore => 'Options';
+
+  @override
+  String get konusThreadBack => 'Back';
+
+  @override
+  String get konusSendSemantics => 'Send';
+
+  @override
+  String get konusSavedLink => 'Your saved answers';
+
+  @override
+  String get konusFilterEmpty => 'No conversations of this kind yet.';
+
+  @override
+  String get welcomeAtTitle1 => 'A calm place,\n<i>for the two of you</i>';
+
+  @override
+  String get welcomeAtBody1 =>
+      'One small question a day. Your answers open once you have both finished.';
+
+  @override
+  String get welcomeAtTitle2 => 'First, <i>your own</i>\nanswer';
+
+  @override
+  String get welcomeAtBody2 =>
+      'While you write, your partner cannot see it. Your answer stays sealed.';
+
+  @override
+  String get welcomeAtTitle3 => 'Then it opens\n<i>together</i>';
+
+  @override
+  String get welcomeAtBody3 =>
+      'Once you have both written, the answers open at the same time. Laughing, being surprised and talking is up to you.';
+
+  @override
+  String get welcomeAtTitle4 => 'Your story\n<i>adds up</i>';
+
+  @override
+  String get welcomeAtBody4 =>
+      'Answers, memories and special days gather in one place that belongs to the two of you.';
+
+  @override
+  String get welcomeAtStart => 'Let\'s begin';
+
+  @override
+  String get welcomeAtHaveAccount => 'I already have an account';
+
+  @override
+  String get authCodeEyebrow => 'Your sign-in code';
+
+  @override
+  String get onboardingNameLabel => 'Your name';
+
+  @override
+  String get onboardingInviteBody =>
+      'Share a link; once your partner joins, the questions begin. You can also start on your own while you wait.';
+
+  @override
+  String get connectEnterTitle => 'Enter your <i>invite code</i>';
+
+  @override
+  String get connectLinkEyebrow => 'Your invite link';
+
+  @override
+  String get connectCopyLink => 'Copy the link';
+
+  @override
+  String connectValidUntilShort(String date) {
+    return 'Until $date';
+  }
+
+  @override
+  String get connectSkipAlone => 'Let me look around on my own first';
+
+  @override
+  String get connectHaveCode => 'I have an invite code';
+
+  @override
+  String get connectShowInvite => 'I will invite my partner instead';
+
+  @override
+  String get connectInviterEyebrow => 'Invited by';
+
+  @override
+  String get exploreSearchLabel => 'Search';
+
+  @override
+  String get exploreSearchHint => 'A topic, game, journey or date idea';
+
+  @override
+  String get exploreSearchEmpty => 'Nothing matches that.';
+
+  @override
+  String get exploreSearchTopics => 'Topics';
+
+  @override
+  String get exploreSearchGames => 'Games';
+
+  @override
+  String get exploreSearchJourneys => 'Journeys';
+
+  @override
+  String get exploreSearchIdeas => 'Date ideas';
+
+  @override
+  String get exploreTimeQuestion => 'How much time do you have tonight?';
+
+  @override
+  String get exploreTimeEvening => 'An evening';
+
+  @override
+  String exploreTimeSemantics(String label) {
+    return 'Time: $label';
+  }
+
+  @override
+  String get exploreQuickMeta => 'Five questions, a few minutes';
+
+  @override
+  String get exploreQuickMore => 'All games';
+
+  @override
+  String get exploreTogetherTitle => 'Together';
+
+  @override
+  String get exploreTogetherLead => 'Journeys: step by step, no rush.';
+
+  @override
+  String exploreIdeaHours(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String exploreIdeaMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String bondRemaining(int n) {
+    return '$n questions left to know each other in this topic.';
+  }
+
+  @override
+  String get bondLess => 'Show less of this';
+
+  @override
+  String get bondWhySheetTitle => 'We suggested this <i>for you</i>';
+
+  @override
+  String get bondWhyTimeTitle => 'It fits the time you have';
+
+  @override
+  String bondWhyTimeDetail(int n) {
+    return 'This round takes about $n minutes.';
+  }
+
+  @override
+  String get bondStarsCaption =>
+      'Shows how far you have come together; it is not a grade.';
+
+  @override
+  String bondStagesSemantics(String stages) {
+    return 'Stages: $stages';
+  }
+
+  @override
+  String get themeEyebrow => 'Topic';
+
+  @override
+  String get themeMoreLabel => 'More';
+
+  @override
+  String get themesFilterTitle => 'What would you like to see?';
+
+  @override
+  String get themesFilterLabel => 'Filter';
+
+  @override
+  String resultHeadlineSome(String total, String same) {
+    return 'On <i>$same</i> of $total questions you were in the same place';
+  }
+
+  @override
+  String resultHeadlineAll(String total) {
+    return 'On <i>all</i> of $total questions you were in the same place';
+  }
+
+  @override
+  String get resultHeadlineNone =>
+      'This round you were in <i>different places</i>';
+
+  @override
+  String get resultHeadlineOneSame =>
+      'On this question you were in <i>the same place</i>';
+
+  @override
+  String get resultHeadlineOneDiff =>
+      'On this question you were in <i>different places</i>';
+
+  @override
+  String get resultHeadlineWaiting => 'Your answers are <i>ready</i>';
+
+  @override
+  String get resultHeadlineOpen => 'Your answers, <i>side by side</i>';
+
+  @override
+  String get resultLead =>
+      'This is not a match score; only a photo of where you met today.';
+
+  @override
+  String get resultLater => 'Later';
+
+  @override
+  String get resultMarkSame => 'Same place';
+
+  @override
+  String get resultMarkDifferent => 'Different places';
+
+  @override
+  String resultNoteFrom(String name, String note) {
+    return '$name: $note';
+  }
+
+  @override
+  String get answerHint =>
+      'A few sentences are enough; a single word is fine too.';
+
+  @override
+  String get answerLater => 'I\'ll finish later';
+
+  @override
+  String get answerMoreWhy => 'Why is this question here?';
+
+  @override
+  String get answerSealedTitle => 'Your answer is <i>in a sealed envelope</i>';
+
+  @override
+  String answerSealedBody(String name) {
+    return 'When $name answers, you open it together. No rush.';
+  }
+
+  @override
+  String get answerSealedPanelTitle => 'Your answer is sealed';
+
+  @override
+  String get answerSealedPanelBody => 'Only the two of you can open it';
+
+  @override
+  String get answerReadyTitle => 'Both envelopes are <i>ready</i>';
+
+  @override
+  String get revealStarterWhy => 'Why did you choose this?';
+
+  @override
+  String get revealStarterRemind => 'It reminded me of something';
+
+  @override
+  String get revealReactHeart => 'Leave a heart';
+
+  @override
+  String get revealReactHand => 'Hands up';
+
+  @override
+  String get revealReactBulb => 'It stayed with me';
+
+  @override
+  String get revealReactTalk => 'Let\'s talk';
+
+  @override
+  String get revealReactMore => 'Another reaction';
+
+  @override
+  String revealReactPartner(String name) {
+    return '$name left this reaction';
+  }
+
+  @override
+  String get monthlyEntryMinutes => 'About 6 minutes';
+
+  @override
+  String get monthlyTodayTitleReady => 'Bu Ay Biz is ready';
+
+  @override
+  String get monthlyTodayTitle => 'Bu Ay Biz';
+
+  @override
+  String get monthlyTodayMetaReady => '6 min · apart first';
+
+  @override
+  String get monthlyTodayMetaContinue => 'Where you left off';
+
+  @override
+  String get monthlyTodayMetaOpened => 'You can look together';
+
+  @override
+  String get monthlyTodayMetaTalk => 'The talk is waiting for you';
+
+  @override
+  String get monthlyEyebrowWord => 'One word';
+
+  @override
+  String monthlyWordTitle(String month) {
+    return 'Describe $month in <i>one word</i>?';
+  }
+
+  @override
+  String get monthlyWordNote =>
+      'Later it is written on your postcard together.';
+
+  @override
+  String get monthlyScaleNone => 'Your answer';
+
+  @override
+  String get monthlySealedNote =>
+      'This answer opens only when you have both finished.';
+
+  @override
+  String get monthlyWhyShort => 'Why do we ask this?';
+
+  @override
+  String get monthlyRevealStar =>
+      'You saw the same month from two <i>sides</i>';
+
+  @override
+  String get monthlyRevealSame => 'You both chose the same <i>word</i>';
+
+  @override
+  String get monthlyPrevCards => 'Earlier postcards';
+
+  @override
+  String get monthlyDeckLead =>
+      'One scene and two words for every month. Scroll up to go back to older ones.';
+
+  @override
+  String get monthlyDeckEmpty =>
+      'Your postcards will stack up here. You get the first one after you look back on a month together.';
+
+  @override
+  String get yearBookTitle => 'Our <i>year</i>';
+
+  @override
+  String get yearBookLead =>
+      'At the end of the year your postcards are gathered in a small book.';
+
+  @override
+  String yearBookCount(int n) {
+    return '$n postcards';
+  }
+
+  @override
+  String get yearBookOpen => 'Completed in December';
+
+  @override
+  String get yearBookClosed => 'The year is complete';
+
+  @override
+  String get yearBookPreview => 'Preview';
+
+  @override
+  String get yearBookEmpty =>
+      'Your postcards will be gathered here. You get the first one after you look back on a month together.';
+
+  @override
+  String get yearBookFigures => 'The year in figures';
+
+  @override
+  String get yearBookPreviewEyebrow => 'Book preview';
+
+  @override
+  String yearBookPage(int n, int total) {
+    return 'Page $n of $total';
+  }
+
+  @override
+  String get yearBookPreviewNote =>
+      'It stays in the app, where only the two of you can see it.';
+
+  @override
+  String get yearBookCover => 'Cover';
+
+  @override
+  String get jestEyebrow => 'A small gesture';
+
+  @override
+  String get jestTitle => 'Something <i>small</i> today?';
+
+  @override
+  String get jestPaperEyebrow => 'If you like';
+
+  @override
+  String jestFromWish(String name) {
+    return '$name wrote this on your postcard.';
+  }
+
+  @override
+  String jestFromOffer(String name) {
+    return '$name wanted to do this for you.';
+  }
+
+  @override
+  String get jestDone => 'Done';
+
+  @override
+  String get jestOther => 'Another idea';
+
+  @override
+  String get jestNotToday => 'Not today';
+
+  @override
+  String get jestDoneTitle => 'That is <i>enough</i> for today';
+
+  @override
+  String get jestDoneBody => 'Only you know about this.';
+
+  @override
+  String get jestEmptyTitle => 'There is no <i>request</i> for today';
+
+  @override
+  String get jestEmptyBody =>
+      'When you look back on a month together, the small requests you write appear here.';
+
+  @override
+  String get jestTodayTitle => 'A small gesture';
+
+  @override
+  String get jestTodayMeta => 'If you like · a minute';
+
+  @override
+  String get jestClose => 'OK';
+
+  @override
+  String calBoardStreak(int streak) {
+    return 'Your rhythm: <i>$streak</i> days';
+  }
+
+  @override
+  String get paywallBoardTitle => 'Together, <i>so much more</i>.';
+
+  @override
+  String get paywallBoardActiveTitle => 'Atcha+ is <i>on</i>.';
+
+  @override
+  String get capsuleBoardTitle => 'Time <i>capsule</i>';
+
+  @override
+  String get monthlyTalkStarter1 =>
+      'Which moment of this month stays with you most?';
+
+  @override
+  String get monthlyTalkStarter2 =>
+      'What small thing would help us make more time for each other?';
+
+  @override
+  String get monthlyTalkStarter3 => 'When did I feel closest to you?';
+
+  @override
+  String get monthlyWhySheetTitle => 'Why do we <i>ask</i> this?';
+
+  @override
+  String bizCoupleNames(String me, String partner) {
+    return '$me <i>&</i> $partner';
+  }
+
+  @override
+  String todayGreetingName(String greeting, String name) {
+    return '$greeting, <i>$name</i>';
+  }
+
+  @override
+  String get todayHeadWaiting => 'Your answer is <i>in a sealed envelope</i>';
+
+  @override
+  String todayHeadWaitingBody(String name) {
+    return 'When $name answers too, you open it together. No rush.';
+  }
+
+  @override
+  String todayHeadPartner(String name) {
+    return '<i>$name</i> has answered';
+  }
+
+  @override
+  String get todayHeadPartnerBody => 'Your turn, whenever you like.';
+
+  @override
+  String get todayHeadReady => 'You both <i>answered</i>';
+
+  @override
+  String get todayHeadReadyBody => 'Ready to open together. No rush.';
+
+  @override
+  String get todayInviteCaption => 'Your answers open once you both finish';
+
+  @override
+  String get todayNext => 'Up next';
+
+  @override
+  String get todayDoneList => 'Done today';
+
+  @override
+  String get todaySealedTitle => 'Your answer is sealed';
+
+  @override
+  String get todaySealedBody => 'Only the two of you can open it';
+
+  @override
+  String get todayStartersEyebrow => 'A place to start talking';
+
+  @override
+  String get todayStarterRemind => 'This reminded me of something';
+
+  @override
+  String get settingsGroupForYou => 'For you';
+
+  @override
+  String get settingsGroupData => 'Your data';
+
+  @override
+  String get settingsGroupHelp => 'Help';
+
+  @override
+  String get settingsGroupPrefs => 'Your preferences';
+
+  @override
+  String get settingsHelpRow => 'Support and feedback';
+
+  @override
+  String get settingsSafetyRow => 'Safety and reporting';
+
+  @override
+  String get settingsStateOn => 'On';
+
+  @override
+  String get settingsStateOff => 'Off';
+
+  @override
+  String settingsReminderValue(String part, String time) {
+    return '$part $time';
+  }
+
+  @override
+  String get settingsDayMorning => 'Morning';
+
+  @override
+  String get settingsDayAfternoon => 'Afternoon';
+
+  @override
+  String get settingsDayEvening => 'Evening';
+
+  @override
+  String get askHeadline => 'Which <i>question</i> would you like to ask?';
 }

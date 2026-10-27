@@ -178,8 +178,8 @@ void main() {
       await t.pumpAndSettle();
     }
 
-    AtchaButton save(WidgetTester t) =>
-        t.widget<AtchaButton>(find.byKey(const ValueKey('talk-save')));
+    AtButton save(WidgetTester t) =>
+        t.widget<AtButton>(find.byKey(const ValueKey('talk-save')));
 
     setUp(() => together = FakeTogetherRepository());
 
@@ -311,15 +311,18 @@ void main() {
       ]);
       expect(find.text('BU AKŞAM'), findsOneWidget);
       expect(find.text('Hafta sonunu konuşalım'), findsOneWidget);
-      expect(find.text("21.00'de konuşalım mı?"), findsOneWidget);
-      expect(find.text('Sen ayırdın'), findsOneWidget);
+      // The question particle stays with the word before it (a no-break
+      // space), the clock in the serif italic.
+      expect(find.text("21.00'de konuşalım\u00A0mı?"), findsOneWidget);
+      expect(find.text('Bu saati siz seçtiniz'), findsOneWidget);
       // A time alone asks the question itself.
       expect(find.text('YARIN'), findsOneWidget);
-      expect(find.text("18.00'de konuşalım mı?"), findsOneWidget);
+      expect(find.text("18.00'de konuşalım\u00A0mı?"), findsOneWidget);
+      expect(find.text('Hilal bu saati seçti'), findsOneWidget);
       // Only the result: the way back to it, not a task.
       expect(find.text('SONRA DÖNELİM DEDİĞİNİZ'), findsOneWidget);
       expect(find.text('Birlikte en çok güldüğümüz an?'), findsOneWidget);
-      expect(find.text('Hilal ayırdı'), findsNWidgets(2));
+      expect(find.text('Hilal ayırdı'), findsOneWidget);
       // Nothing red, nothing late: no overdue state exists.
       expect(find.textContaining('gecik'), findsNothing);
     });

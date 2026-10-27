@@ -28,21 +28,22 @@ class MemoryResurfacing extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final rows = ref.watch(memoryResurfacingProvider).value ?? [];
     if (rows.isEmpty) return const SizedBox.shrink();
+    final at = context.at;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: AtchaSpace.xl),
-        SectionHeader(
-          hue: AtchaHue.memories,
-          title: context.l10n.memoryResurfacingTitle,
-          subtitle: context.l10n.memoryResurfacingLead,
+        AtSectionHeader(context.l10n.memoryResurfacingTitle, bottom: 2),
+        Text(
+          context.l10n.memoryResurfacingLead,
+          style: AtType.small.copyWith(color: at.ivory2),
         ),
-        const SizedBox(height: AtchaSpace.md),
+        const SizedBox(height: 6),
         for (final row in rows)
-          AtchaListTile(
-            leading: AtchaIcons.timeline,
+          AtRow(
+            hue: AtHue.kraft,
+            icon: AtIcons.history,
             title: row['title'] as String,
-            subtitle: DateFormat.yMMMMd(
+            meta: DateFormat.yMMMMd(
               Localizations.localeOf(context).toLanguageTag(),
             ).format(DateTime.parse(row['happened_on'] as String)),
             onPressed: () => context.push(Routes.memory(row['id'] as String)),

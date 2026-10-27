@@ -1,19 +1,14 @@
-import 'dart:io';
-import 'dart:ui' as ui;
-
 import 'package:atcha/core/realtime/couple_pulse.dart';
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/discuss/data/discussion_repository.dart';
 import 'package:atcha/features/discuss/domain/discussion.dart';
 import 'package:atcha/features/discuss/presentation/discuss_screen.dart';
 import 'package:atcha/features/discuss/presentation/discussion_providers.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../fakes/fake_discussion_repository.dart';
-import '../../helpers/golden.dart';
 import '../../helpers/pump.dart';
 import '../play/play_test_harness.dart';
 
@@ -81,30 +76,13 @@ void main() {
               },
             ),
           ]);
-        await _pump(
-          tester,
-          repo,
-          const RepaintBoundary(child: DiscussScreen()),
-          variant: theme,
-        );
+        await _pump(tester, repo, const DiscussScreen(), variant: theme);
         expect(find.text('Birlikte en çok güldüğümüz an?'), findsNWidgets(2));
         // 1.0.9: the last line said is part of the context (one line, line
         // breaks folded), yours marked "Sen".
         expect(find.textContaining('Bunu çok sevdim'), findsOneWidget);
         expect(find.text('Sen: Haftaya yine'), findsOneWidget);
         expect(find.bySemanticsLabel(RegExp('Yeni mesaj var')), findsOneWidget);
-        await settleImages(tester);
-        await tester.runAsync(() async {
-          final image = await tester
-              .renderObject<RenderRepaintBoundary>(
-                find.byType(RepaintBoundary).first,
-              )
-              .toImage(pixelRatio: 2);
-          final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-          File('docs/previews/v104-build19-discuss-${theme.name}.png')
-              .writeAsBytesSync(bytes!.buffer.asUint8List());
-          image.dispose();
-        });
         expect(tester.takeException(), isNull);
       },
     );

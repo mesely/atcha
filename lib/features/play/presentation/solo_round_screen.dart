@@ -15,8 +15,14 @@ import '../../discuss/presentation/widgets/discussion_result.dart'
 import '../../question/domain/activity_item.dart';
 import '../../question/domain/answer_rules.dart';
 import '../../question/presentation/widgets/answer_composer.dart';
+import '../../question/presentation/widgets/answer_frame.dart'
+    show QuestionText;
 import '../../session/presentation/session_controller.dart';
+import 'hub/atolye_looks.dart';
+import 'hub/explore_header.dart';
+import 'hub/paper_bits.dart';
 import 'play_format.dart';
+import 'widgets/rounds/round_choices.dart' show roundLargeText;
 
 /// Families that work on one phone: both answer for themselves.
 const soloFamilies = [
@@ -166,7 +172,7 @@ class _SoloRoundScreenState extends ConsumerState<SoloRoundScreen> {
     final items = _items;
     final title = _title?.resolve(Localizations.localeOf(context).languageCode);
     if (items == null) {
-      return AtchaPage(
+      return AtPage(
         children: [
           if (_error != null)
             ErrorState(message: _error!, onRetry: () => unawaited(_load()))
@@ -176,7 +182,7 @@ class _SoloRoundScreenState extends ConsumerState<SoloRoundScreen> {
       );
     }
     if (items.isEmpty) {
-      return AtchaPage(
+      return AtPage(
         children: [
           EmptyState(
             title: context.l10n.soloNoQuestionsYet,
@@ -194,113 +200,169 @@ class _SoloRoundScreenState extends ConsumerState<SoloRoundScreen> {
     };
   }
 
+  /// Who is playing: the two names on one taped paper, Hilo and Selo looking
+  /// over it.
   Widget _names(BuildContext context, String? title) {
+    final l10n = context.l10n;
+    final at = context.at;
     final me = ref.read(sessionProvider).value?.me.firstName ?? '';
     if (_nameA.text.isEmpty && me.isNotEmpty) _nameA.text = me;
-    return AtchaPage(
-      bottom: AtchaButton.primary(
-        label: context.l10n.soloStart,
+    final bust = !roundLargeText(context);
+    return AtPage(
+      title: l10n.soloOnOnePhone,
+      bottom: AtButton(
+        label: l10n.soloStart,
+        kind: AtButtonKind.canvas,
         onPressed: () => setState(() => _step = _Step.first),
       ),
       children: [
-        Eyebrow(context.l10n.soloOnOnePhone),
-        const SizedBox(height: AtchaSpace.xs),
-        Text(
-          title ?? '',
-          style: context.type.title1.copyWith(
-            color: context.colors.textPrimary,
+        Semantics(
+          header: true,
+          child: Text(
+            title ?? '',
+            style: AtType.h2.copyWith(color: at.ivory),
+            textScaler: AtchaType.displayScaler(context),
           ),
         ),
-        const SizedBox(height: AtchaSpace.sm),
-        Text(
-          context.l10n.soloOneAnswersThenHands,
-          style: context.type.callout.copyWith(
-            color: context.colors.textSecondary,
+        const SizedBox(height: 10),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 320),
+          child: Text(
+            l10n.soloOneAnswersThenHands,
+            style: AtType.small.copyWith(color: at.ivory2),
           ),
         ),
-        const SizedBox(height: AtchaSpace.xl),
-        AtchaTextField(
-          controller: _nameA,
-          label: context.l10n.soloFirstPlayer,
-          maxLength: 24,
-        ),
-        const SizedBox(height: AtchaSpace.md),
-        AtchaTextField(
-          controller: _nameB,
-          label: context.l10n.soloSecondPlayer,
-          maxLength: 24,
+        SizedBox(height: bust ? 84 : 28),
+        AtPaper(
+          padding: const EdgeInsets.fromLTRB(22, 24, 22, 24),
+          tapes: const [AtTapeSpec(AtHue.cini, right: 30, tilt: 4)],
+          under: [
+            if (bust) const AtPeek(size: 96, tilt: 4, left: 36, alt: true),
+          ],
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              AtEyebrow(l10n.soloFirstPlayer, onPaper: true),
+              const SizedBox(height: 10),
+              AtField(
+                controller: _nameA,
+                hint: l10n.soloText,
+                maxLength: 24,
+                semanticLabel: l10n.soloFirstPlayer,
+                textCapitalization: TextCapitalization.words,
+              ),
+              const SizedBox(height: 20),
+              AtEyebrow(l10n.soloSecondPlayer, onPaper: true),
+              const SizedBox(height: 10),
+              AtField(
+                controller: _nameB,
+                hint: l10n.soloPartner,
+                maxLength: 24,
+                semanticLabel: l10n.soloSecondPlayer,
+                textCapitalization: TextCapitalization.words,
+              ),
+            ],
+          ),
         ),
       ],
     );
   }
 
-  Widget _handoff(BuildContext context) => AtchaPage(
-    bottom: AtchaButton.primary(
-      label: context.l10n.soloIAmReady(_second),
-      onPressed: () => setState(() => _step = _Step.second),
-    ),
-    children: [
-      const SizedBox(height: AtchaSpace.x2l),
-      // Pass the phone: a secret, whispered.
-      const Center(child: LoveFigure(AtchaLove.whisper, height: 170)),
-      const SizedBox(height: AtchaSpace.xl),
-      Text(
-        context.l10n.soloHandPhone(
-          _second,
-          turkishCase(_second, TurkishCase.dative),
-        ),
-        textAlign: TextAlign.center,
-        style: context.type.title2.copyWith(color: context.colors.textPrimary),
+  /// Pass the phone: a secret, whispered.
+  Widget _handoff(BuildContext context) {
+    final l10n = context.l10n;
+    final at = context.at;
+    return AtPage(
+      bottom: AtButton(
+        label: l10n.soloIAmReady(_second),
+        kind: AtButtonKind.canvas,
+        onPressed: () => setState(() => _step = _Step.second),
       ),
-      const SizedBox(height: AtchaSpace.sm),
-      Text(
-        context.l10n.soloSAnswersStayClosed(
-          _first,
-          turkishCase(_first, TurkishCase.genitive),
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(52, 2, 52, 0),
+          child: AtStage(
+            arch: true,
+            height: 204,
+            wall: at.hue(AtHue.cini).felt,
+            floor: const Color(0x38000000),
+            sceneHeightFactor: .85,
+            scene: SizedBox.expand(
+              child: Image.asset(
+                AtchaLove.whisper.asset,
+                fit: BoxFit.contain,
+                gaplessPlayback: true,
+                excludeFromSemantics: true,
+              ),
+            ),
+          ),
         ),
-        textAlign: TextAlign.center,
-        style: context.type.callout.copyWith(
-          color: context.colors.textSecondary,
+        const SizedBox(height: 24),
+        Semantics(
+          header: true,
+          child: Text(
+            l10n.soloHandPhone(
+              _second,
+              turkishCase(_second, TurkishCase.dative),
+            ),
+            textAlign: TextAlign.center,
+            style: AtType.h2.copyWith(color: at.ivory),
+            textScaler: AtchaType.displayScaler(context),
+          ),
         ),
-      ),
-    ],
-  );
+        const SizedBox(height: 10),
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 320),
+            child: Text(
+              l10n.soloSAnswersStayClosed(
+                _first,
+                turkishCase(_first, TurkishCase.genitive),
+              ),
+              textAlign: TextAlign.center,
+              style: AtType.small.copyWith(color: at.ivory2),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 
   Widget _answer(BuildContext context, List<ActivityItem> items) {
+    final at = context.at;
     final item = items[_index];
     final player = _step == _Step.first ? _first : _second;
     final other = _step == _Step.first ? _second : _first;
     final valid =
         _value != null &&
         AnswerRules.isValid(item, AnswerRules.normalize(_value!));
-    return AtchaPage(
-      bottom: AtchaButton.primary(
+    return AtPage(
+      title: context.l10n.soloSTurn(player),
+      actions: [
+        SizedBox(
+          width: 52,
+          child: Center(
+            child: Text(
+              '${_index + 1} / ${items.length}',
+              style: AtType.cap.copyWith(
+                color: at.ivory2,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+          ),
+        ),
+      ],
+      bottom: AtButton(
         label: _index < items.length - 1
             ? context.l10n.soloNext
             : context.l10n.soloFinish,
+        kind: AtButtonKind.canvas,
         onPressed: valid ? _next : null,
       ),
       children: [
-        Row(
-          children: [
-            Expanded(child: Eyebrow(context.l10n.soloSTurn(player))),
-            Text(
-              '${_index + 1} / ${items.length}',
-              style: context.type.footnote.copyWith(
-                color: context.colors.textSecondary,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: AtchaSpace.md),
-        Text(
-          localized(context, item.prompt),
-          style: context.type.title2.copyWith(
-            color: context.colors.textPrimary,
-          ),
-          textScaler: AtchaType.displayScaler(context),
-        ),
-        const SizedBox(height: AtchaSpace.xl),
+        const SizedBox(height: 8),
+        QuestionText(localized(context, item.prompt)),
+        const SizedBox(height: 26),
         AnswerComposer(
           key: ValueKey('solo-${_step.name}-${item.id}'),
           item: item,
@@ -314,73 +376,64 @@ class _SoloRoundScreenState extends ConsumerState<SoloRoundScreen> {
     );
   }
 
+  /// Both rounds in, opened together: the questions and the two answers on
+  /// one taped paper, then the way to play with the real partner.
   Widget _reveal(
     BuildContext context,
     List<ActivityItem> items,
     String? title,
   ) {
-    final colors = context.colors;
-    final type = context.type;
-    return AtchaPage(
-      bottom: AtchaButton.secondary(
-        label: context.l10n.soloDone,
+    final l10n = context.l10n;
+    final at = context.at;
+    final players = [(_first, false), (_second, true)];
+    return AtPage(
+      title: l10n.soloAnswers,
+      bottom: AtButton(
+        label: l10n.soloDone,
+        kind: AtButtonKind.canvas,
         onPressed: () => context.pop(),
       ),
       children: [
-        Eyebrow(context.l10n.soloAnswers),
-        const SizedBox(height: AtchaSpace.xs),
-        Text(
-          title ?? '',
-          style: type.title1.copyWith(color: colors.textPrimary),
-        ),
-        const SizedBox(height: AtchaSpace.lg),
-        for (final item in items) ...[
-          Text(
-            localized(context, item.prompt),
-            style: type.bodyStrong.copyWith(color: colors.textPrimary),
+        Semantics(
+          header: true,
+          child: Text(
+            title ?? '',
+            style: AtType.h2.copyWith(color: at.ivory),
+            textScaler: AtchaType.displayScaler(context),
           ),
-          const SizedBox(height: AtchaSpace.xs),
-          for (final (name, v) in [
-            (_first, _a[item.id]),
-            (_second, _b[item.id]),
-          ])
-            if (v != null)
-              Text(
-                '$name: ${roundAnswerText(context, item, v, answererName: name, otherName: name == _first ? _second : _first)}',
-                style: type.footnote.copyWith(color: colors.textSecondary),
-              ),
-          if (resultInsight(
-                context,
-                DiscussionItem(
-                  item: item,
-                  mine: _a[item.id],
-                  partner: _b[item.id],
-                ),
-                _second,
-              )
-              case final note?)
-            Padding(
-              padding: const EdgeInsets.only(top: AtchaSpace.xxs),
-              child: Text(
-                note,
-                style: type.footnote.copyWith(color: colors.rose),
-              ),
-            ),
-          const SizedBox(height: AtchaSpace.lg),
-        ],
-        // Here the partner's own phone matters: say so, once.
-        GlassSurface(
-          padding: const EdgeInsets.all(AtchaSpace.lg),
+        ),
+        const SizedBox(height: 26),
+        AtPaper(
+          padding: const EdgeInsets.fromLTRB(22, 22, 22, 8),
+          tapes: const [AtTapeSpec(AtHue.coral, left: 26, tilt: -3)],
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              for (final (i, item) in items.indexed)
+                _revealRow(context, item, players, last: i == items.length - 1),
+            ],
+          ),
+        ),
+        const SizedBox(height: 22),
+        // Here the partner's own phone matters: say so, once.
+        AtFelt(
+          flat: true,
+          radius: 20,
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
               Text(
-                context.l10n.soloOncePartnerLinksFrom,
-                style: type.subhead.copyWith(color: colors.textPrimary),
+                l10n.soloOncePartnerLinksFrom,
+                style: AtType.small.copyWith(color: at.ivory2),
               ),
-              const SizedBox(height: AtchaSpace.md),
-              AtchaButton.secondary(
-                label: context.l10n.soloInvitePartner,
+              const SizedBox(height: 16),
+              AtButton(
+                label: l10n.soloInvitePartner,
+                kind: AtButtonKind.hue,
+                hue: AtHue.cini,
+                small: true,
+                expand: false,
                 onPressed: () => unawaited(context.push(Routes.connect)),
               ),
             ],
@@ -389,10 +442,122 @@ class _SoloRoundScreenState extends ConsumerState<SoloRoundScreen> {
       ],
     );
   }
+
+  Widget _revealRow(
+    BuildContext context,
+    ActivityItem item,
+    List<(String, bool)> players, {
+    required bool last,
+  }) {
+    final at = context.at;
+    final note = resultInsight(
+      context,
+      DiscussionItem(item: item, mine: _a[item.id], partner: _b[item.id]),
+      _second,
+    );
+    final column = Padding(
+      padding: const EdgeInsets.symmetric(vertical: 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            localized(context, item.prompt),
+            style: AtType.lead.copyWith(
+              fontSize: 18,
+              height: 24 / 18,
+              color: at.ink,
+            ),
+          ),
+          for (final (name, partner) in players)
+            if ((partner ? _b : _a)[item.id] case final v?)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _PlayerFace(partner: partner),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 3),
+                        child: Text.rich(
+                          TextSpan(
+                            children: [
+                              TextSpan(
+                                text: '$name: ',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              TextSpan(
+                                text: roundAnswerText(
+                                  context,
+                                  item,
+                                  v,
+                                  answererName: name,
+                                  otherName: partner ? _first : _second,
+                                ),
+                              ),
+                            ],
+                          ),
+                          style: AtType.small.copyWith(color: at.ink),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          if (note != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                note,
+                style: AtType.cap.copyWith(
+                  fontStyle: FontStyle.italic,
+                  color: at.ink2,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+    if (last) return column;
+    return DashedRuleBelow(color: at.ink.withValues(alpha: .16), child: column);
+  }
 }
 
-/// Keşfet before you link: the families you can play on one phone, as rounded
-/// tiles in a balanced grid (two across; an odd last one spans the row).
+/// One of the two players as a round photo: Hilo for the first, Selo for the
+/// second (a round on one phone has no profile photos to show).
+class _PlayerFace extends StatelessWidget {
+  const _PlayerFace({required this.partner});
+
+  final bool partner;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    return Container(
+      width: 28,
+      height: 28,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: at.felt,
+        border: Border.all(color: at.ink, width: 2),
+      ),
+      child: ClipOval(
+        child: Image.asset(
+          'assets/atcha/cast/avatar_${partner ? 'selo' : 'hilo'}.webp',
+          fit: BoxFit.cover,
+          gaplessPlayback: true,
+          excludeFromSemantics: true,
+        ),
+      ),
+    );
+  }
+}
+
+/// Keşfet before you link: the families you can play on one phone, as the
+/// board's rows (a paper-cut object on a felt tile, the name, a dashed rule).
 class SoloGamesShelf extends StatelessWidget {
   const SoloGamesShelf({super.key, required this.games});
 
@@ -402,64 +567,35 @@ class SoloGamesShelf extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (games.isEmpty) return const SizedBox.shrink();
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SectionHeader(
-          title: context.l10n.soloPlayOnOnePhone,
-          subtitle: context.l10n.soloSideBySideTake,
+        ExploreSectionHeader(
+          context.l10n.soloPlayOnOnePhone,
+          top: 0,
+          bottom: 6,
         ),
-        const SizedBox(height: AtchaSpace.md),
-        BalancedGrid(
-          minTileWidth: 148,
-          spacing: AtchaSpace.sm,
-          runSpacing: AtchaSpace.sm,
-          children: [
-            for (final (id, title) in games)
-              AtchaPressable(
+        Text(
+          context.l10n.soloSideBySideTake,
+          style: AtType.small.copyWith(color: at.ivory2),
+        ),
+        const SizedBox(height: 8),
+        for (final (i, (id, title)) in games.indexed)
+          Builder(
+            builder: (context) {
+              final look = gameLook(id);
+              return AtRow(
                 key: ValueKey('solo-game-$id'),
-                semanticLabel: localized(context, title),
-                excludeChildSemantics: true,
+                title: localized(context, title),
+                hue: look.hue,
+                object: look.object,
+                icon: look.icon,
+                divider: i < games.length - 1,
                 onPressed: () => unawaited(context.push(Routes.soloRound(id))),
-                builder: (context, state) => Container(
-                  constraints: const BoxConstraints(minHeight: 56),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AtchaSpace.md,
-                    vertical: AtchaSpace.sm,
-                  ),
-                  decoration: BoxDecoration(
-                    borderRadius: EditorialTile.radius,
-                    color: state.highlighted
-                        ? colors.pressOverlay
-                        : context.veil(0.06),
-                  ),
-                  child: Row(
-                    children: [
-                      ObjectGlyph(
-                        AtchaObject.forGameType(id),
-                        size: 28,
-                        color: colors.rose,
-                      ),
-                      const SizedBox(width: AtchaSpace.sm),
-                      Expanded(
-                        child: Text(
-                          localized(context, title),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: type.subhead.copyWith(
-                            color: colors.textPrimary,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-          ],
-        ),
+              );
+            },
+          ),
       ],
     );
   }

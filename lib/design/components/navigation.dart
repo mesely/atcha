@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../art/pigments.dart';
+import '../atolye/atolye.dart';
 import '../icons.dart';
 import '../theme.dart';
 import '../tokens.dart';
@@ -21,7 +22,19 @@ class AtchaNavDestination {
     this.selectedIcon,
     this.hasNews = false,
     this.hue = AtchaHue.daily,
+    this.iconName,
+    this.atHue,
+    this.blob,
   });
+
+  /// The board's own icon (`AtIcons`), drawn instead of [icon] when set.
+  final String? iconName;
+
+  /// The board's hue of this section (the blob behind the chosen glyph).
+  final AtHue? atHue;
+
+  /// The blob shape behind the chosen glyph (`a`, `b`, `c`, `d`, `lens`).
+  final String? blob;
 
   /// The section's colour: the active tab takes it in a soft blob behind its
   /// glyph (Bugün daily, Keşfet play, Konuş talk, Geçmiş memories, Biz shared).
@@ -77,27 +90,46 @@ class AtchaNavBar extends StatelessWidget {
       horizontal: wide,
     );
     if (!wide) {
-      return SafeArea(
-        top: false,
-        minimum: const EdgeInsets.only(bottom: AtchaSpace.sm),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AtchaSpace.md,
-            0,
-            AtchaSpace.md,
-            AtchaSpace.xs,
-          ),
-          child: _GildedCapsule(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                minHeight: AtchaSpace.navBarHeight,
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
-                child: items,
+      // The board's geometry: a 62 pt shelf, 12 pt from the sides and 22 pt
+      // from the bottom, over a fade of the canvas.
+      final inset = MediaQuery.paddingOf(context).bottom;
+      final bottom = math.max(22.0, inset - 12);
+      final at = context.at;
+      return SizedBox(
+        height: bottom + 62,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: bottom + 62 + 8,
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        at.wine0.withValues(alpha: 0),
+                        at.wine0.withValues(alpha: .94),
+                        at.wine0,
+                      ],
+                      stops: const [0, .38, 1],
+                    ),
+                  ),
+                ),
               ),
             ),
-          ),
+            Positioned(
+              left: 12,
+              right: 12,
+              bottom: bottom,
+              height: 62,
+              child: _BoardShelf(child: items),
+            ),
+          ],
         ),
       );
     }
@@ -220,7 +252,7 @@ class _NavItemsState extends State<_NavItems>
         final itemWidth = constraints.maxWidth / n;
         final lampWidth = horizontal
             ? itemWidth - AtchaSpace.xs
-            : math.max(itemWidth - 8, 40.0);
+            : math.max(itemWidth - 8, 40);
         double leftOf(double pos) =>
             itemWidth * pos + (itemWidth - lampWidth) / 2;
         return GestureDetector(
@@ -264,9 +296,9 @@ class _NavItemsState extends State<_NavItems>
                   return Positioned(
                     left: left,
                     width: right - left,
-                    // On a phone the paper tab rises 10 pt above the shelf.
-                    top: horizontal ? 0 : -10,
-                    bottom: horizontal ? 0 : 4,
+                    // On a phone the paper tab rises 12 pt above the shelf.
+                    top: horizontal ? 0 : -12,
+                    bottom: horizontal ? 0 : 3,
                     child: AnimatedScale(
                       duration: context.motion.fast,
                       scale: scrub == null ? 1 : 1.1,
@@ -313,50 +345,75 @@ class _NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final at = context.at;
     final motion = context.motion;
+    final board = destination.iconName != null;
     // The chosen tab is ink on paper; the others recede into the shelf.
-    final color = active ? colors.onPaper : colors.textTertiary;
+    final color = board
+        ? (active ? at.ink : at.ivory3)
+        : (active ? colors.onPaper : colors.textTertiary);
     final tone = colors.hue(destination.hue);
     final glyph = active
         ? (destination.selectedIcon ?? AtchaIcons.fillOf(destination.icon))
         : destination.icon;
 
+    final Widget mark;
+    if (board) {
+      mark = AtIcon(
+        destination.iconName!,
+        size: 26,
+        color: color,
+        blob: active ? destination.blob : null,
+        blobColor: at.hue(destination.atHue ?? AtHue.saffron).ink,
+      );
+    } else {
+      mark = Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.center,
+        children: [
+          // The section's colour as a soft blob behind the chosen glyph.
+          Positioned(
+            left: -10,
+            right: -10,
+            top: -3,
+            bottom: -3,
+            child: AnimatedOpacity(
+              duration: motion.fast,
+              opacity: active ? 1 : 0,
+              child: DecoratedBox(
+                decoration: ShapeDecoration(
+                  shape: const StadiumBorder(),
+                  color: tone.deepInk.withValues(alpha: 0.13),
+                ),
+              ),
+            ),
+          ),
+          AnimatedSwitcher(
+            duration: motion.fast,
+            child: Icon(glyph, key: ValueKey(active), size: 25, color: color),
+          ),
+        ],
+      );
+    }
     final icon = Stack(
       clipBehavior: Clip.none,
       alignment: Alignment.center,
       children: [
-        // The section's colour as a soft blob behind the chosen glyph.
-        Positioned(
-          left: -10,
-          right: -10,
-          top: -3,
-          bottom: -3,
-          child: AnimatedOpacity(
-            duration: motion.fast,
-            opacity: active ? 1 : 0,
-            child: DecoratedBox(
-              decoration: ShapeDecoration(
-                shape: const StadiumBorder(),
-                color: tone.deepInk.withValues(alpha: 0.13),
-              ),
-            ),
-          ),
-        ),
-        AnimatedSwitcher(
-          duration: motion.fast,
-          child: Icon(glyph, key: ValueKey(active), size: 25, color: color),
-        ),
+        mark,
         if (destination.hasNews)
           Positioned(
-            right: -2,
+            right: board ? -3 : -2,
             top: -1,
             child: Container(
               width: 8,
               height: 8,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: colors.rose,
-                border: Border.all(color: colors.backgroundPrimary, width: 1.5),
+                color: board ? at.hue(AtHue.nar).ink : colors.rose,
+                border: Border.all(
+                  color: board ? at.wine1 : colors.backgroundPrimary,
+                  width: 1.5,
+                ),
               ),
             ),
           ),
@@ -364,10 +421,19 @@ class _NavItem extends StatelessWidget {
     );
     final label = AnimatedDefaultTextStyle(
       duration: motion.fast,
-      style: context.type.caption.copyWith(
-        color: color,
-        fontWeight: active ? FontWeight.w600 : FontWeight.w500,
-      ),
+      style: board
+          ? TextStyle(
+              fontFamily: 'Inter',
+              fontSize: 10.5,
+              height: 13 / 10.5,
+              letterSpacing: .21,
+              color: color,
+              fontWeight: active ? FontWeight.w600 : FontWeight.w500,
+            )
+          : context.type.caption.copyWith(
+              color: color,
+              fontWeight: active ? FontWeight.w600 : FontWeight.w500,
+            ),
       child: Text(
         destination.label,
         maxLines: 1,
@@ -399,17 +465,59 @@ class _NavItem extends StatelessWidget {
                 Flexible(child: label),
               ],
             )
-          : Padding(
-              padding: const EdgeInsets.only(top: AtchaSpace.md + 2),
+          : Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
-                children: [
-                  icon,
-                  const SizedBox(height: AtchaSpace.xs),
-                  label,
-                ],
+                children: [icon, const SizedBox(height: 3), label],
               ),
             ),
+    );
+  }
+}
+
+/// The phone's shelf, as the board draws it (`.tabbar .strip`): wine felt,
+/// lit on its top edge, a dashed stitch 5 pt inside. No blur; the chosen tab
+/// is a piece of paper that rises above it ([_Lamp]).
+class _BoardShelf extends StatelessWidget {
+  const _BoardShelf({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final radius = BorderRadius.circular(24);
+    return DecoratedBox(
+      key: const ValueKey('nav-shelf'),
+      decoration: BoxDecoration(
+        color: at.wine1,
+        borderRadius: radius,
+        boxShadow: const [
+          BoxShadow(color: Color(0x4D000000), offset: Offset(0, -1)),
+          BoxShadow(
+            color: Color(0xB3000000),
+            offset: Offset(0, 12),
+            blurRadius: 20,
+            spreadRadius: -10,
+          ),
+        ],
+      ),
+      child: CustomPaint(
+        foregroundPainter: AtEdgeLightPainter(
+          24,
+          at.ivory.withValues(alpha: at.sun ? .0 : .12),
+        ),
+        painter: AtStitchPainter(
+          color: at.ivory.withValues(alpha: at.sun ? .14 : .12),
+          radius: 19,
+          inset: 5,
+          width: 1.4,
+          dash: 4.2,
+          gap: 3.6,
+        ),
+        // The indicator moves inside; it must not repaint the strip.
+        child: RepaintBoundary(child: child),
+      ),
     );
   }
 }
@@ -504,15 +612,42 @@ class _Lamp extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final dark = !colors.tones.isLight;
+    if (!bar) {
+      // The phone's paper tab, as the board draws it: raised 12 pt, a white
+      // edge light, a hard 2 pt shadow under it and a soft one.
+      final at = context.at;
+      const shape = BorderRadius.only(
+        topLeft: Radius.circular(18),
+        topRight: Radius.circular(18),
+        bottomLeft: Radius.circular(15),
+        bottomRight: Radius.circular(15),
+      );
+      return DecoratedBox(
+        decoration: BoxDecoration(
+          color: at.paper,
+          borderRadius: shape,
+          boxShadow: const [
+            BoxShadow(color: Color(0x5914020A), offset: Offset(0, 2)),
+            BoxShadow(
+              color: Color(0x99000000),
+              offset: Offset(0, 8),
+              blurRadius: 12,
+              spreadRadius: -6,
+            ),
+          ],
+        ),
+        child: const CustomPaint(
+          foregroundPainter: AtEdgeLightPainter(18, Color(0xFFFFFFFF)),
+        ),
+      );
+    }
     return DecoratedBox(
       decoration: BoxDecoration(
         color: colors.surfaceInverse,
-        borderRadius: bar
-            ? const BorderRadius.vertical(
-                top: Radius.circular(AtchaRadius.md),
-                bottom: Radius.circular(AtchaRadius.sm),
-              )
-            : AtchaRadius.pillAll,
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(AtchaRadius.md),
+          bottom: Radius.circular(AtchaRadius.sm),
+        ),
         boxShadow: [
           BoxShadow(
             color: (dark ? const Color(0xFF14030A) : AtchaPigments.umber)

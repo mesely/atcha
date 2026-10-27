@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:atcha/app/router.dart';
 import 'package:atcha/core/supabase/failure.dart';
 import 'package:atcha/design/design.dart';
+import 'package:atcha/features/memories/presentation/widgets/busy_button.dart';
 import 'package:atcha/features/saved/domain/saved_item.dart';
 import 'package:atcha/features/saved/presentation/saved_providers.dart';
 import 'package:atcha/features/saved/presentation/saved_screen.dart';
@@ -59,11 +60,7 @@ Future<void> _pumpSaved(
 Finder get _firstCard => find.byKey(const ValueKey('s1'));
 Finder get _removeFirst => find.descendant(
   of: _firstCard,
-  matching: find.byWidgetPredicate(
-    (widget) =>
-        widget is AtchaIconButton &&
-        widget.semanticLabel == 'Kaydedilenlerden çıkar',
-  ),
+  matching: find.bySemanticsLabel('Kaydedilenlerden çıkar'),
 );
 
 void main() {
@@ -220,10 +217,7 @@ void main() {
     await _pumpSaved(tester, repo);
     expect(find.text('30 cevap'), findsOneWidget);
     final more = find.text('Daha fazlasını göster');
-    final moreButton = find.ancestor(
-      of: more,
-      matching: find.byType(AtchaButton),
-    );
+    final moreButton = find.byType(BusyAtButton);
     await tester.scrollUntilVisible(more, 500, maxScrolls: 100);
     await tester.pump();
     final gate = Completer<void>();

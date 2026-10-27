@@ -83,3 +83,27 @@ ReviewChapter chapterOf(ReviewStage stage) => switch (stage) {
   ReviewStage.pause || ReviewStage.afterTalk => ReviewChapter.talk,
   ReviewStage.summary => ReviewChapter.seal,
 };
+
+/// How many of the six segments at the top of the flow are filled (0…6).
+/// The first is the introduction, the three after it the private steps (a
+/// step at a time inside them), then the envelope and the opening. Null
+/// where the page shows no bar (the talk and the card). Not a score: it only
+/// says where you are.
+double? barFill(ReviewStage stage, {int step = 0, int steps = 8}) {
+  switch (stage) {
+    case ReviewStage.intro:
+      return 1;
+    case ReviewStage.answering:
+      if (steps <= 0) return 1;
+      return 1 + 3 * ((step + 1).clamp(1, steps) / steps);
+    case ReviewStage.waiting:
+      return 5;
+    case ReviewStage.reveal:
+      return 6;
+    case ReviewStage.topic:
+    case ReviewStage.pause:
+    case ReviewStage.afterTalk:
+    case ReviewStage.summary:
+      return null;
+  }
+}

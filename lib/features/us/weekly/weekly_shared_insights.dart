@@ -37,23 +37,26 @@ class WeeklySharedInsights extends ConsumerWidget {
             )
           : const SkeletonBox(height: 120);
     }
+    final at = c.at;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
           c.l10n.weeklyRecentOpenEndedAnswers,
-          style: c.type.title3.copyWith(color: c.ink),
+          style: AtType.section.copyWith(color: at.ivory),
         ),
         const SizedBox(height: 12),
         if (rows.isEmpty)
           Text(
             c.l10n.weeklyOpenQuestionsBothAnswer,
-            style: c.type.body.copyWith(color: c.inkSecondary),
+            style: AtType.body.copyWith(color: at.ivory2),
           ),
-        for (final row in rows)
-          AtchaListTile(
+        for (final (i, row) in rows.indexed)
+          AtRow(
+            hue: AtHue.nar,
+            icon: AtIcons.quote,
             title: discussionTitle(c, row).title,
-            subtitle: [row.item?.mine, row.item?.partner]
+            sub: [row.item?.mine, row.item?.partner]
                 .whereType<TextAnswer>()
                 .map((answer) => answer.text.trim())
                 .where((text) => text.isNotEmpty)
@@ -62,6 +65,7 @@ class WeeklySharedInsights extends ConsumerWidget {
                       text.length > 90 ? '${text.substring(0, 90)}…' : text,
                 )
                 .join(' · '),
+            divider: i < rows.length - 1,
             onPressed: () => c.push(Routes.discussion(row.id)),
           ),
       ],

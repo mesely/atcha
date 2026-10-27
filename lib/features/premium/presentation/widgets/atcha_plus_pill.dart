@@ -2,20 +2,22 @@ import 'package:flutter/material.dart';
 
 import '../../../../design/design.dart';
 
-/// The quiet mark of something that opens with Atcha+: a small lock and the
-/// name, in the theme's warm champagne/honey. Never a padlock poster, never
-/// grey: a locked thing still looks like itself.
+/// The quiet mark of something that opens with Atcha+: a small key and the
+/// name, in the section's saffron (or the ink of the paper it sits on).
+/// Never a padlock poster, never grey: a locked thing still looks like
+/// itself.
 class AtchaPlusPill extends StatelessWidget {
   const AtchaPlusPill({super.key, this.onPaper = false, this.dense = false});
 
-  /// On a paper/ivory card (BORDO's question card, GÜNEŞ surfaces).
+  /// On a paper card (the question card, a light surface).
   final bool onPaper;
   final bool dense;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final ink = onPaper ? colors.roseDeep : colors.champagne;
+    final at = context.at;
+    final ink = onPaper ? at.ink2 : at.hue(AtHue.saffron).deep;
+    final line = onPaper ? at.ink : at.hue(AtHue.saffron).deep;
     return ExcludeSemantics(
       child: Container(
         padding: EdgeInsets.symmetric(
@@ -23,25 +25,23 @@ class AtchaPlusPill extends StatelessWidget {
           vertical: dense ? 2 : 3,
         ),
         decoration: BoxDecoration(
-          borderRadius: AtchaRadius.pillAll,
-          color: ink.withValues(alpha: 0.12),
-          border: Border.all(color: ink.withValues(alpha: 0.38)),
+          borderRadius: BorderRadius.circular(999),
+          color: line.withValues(alpha: onPaper ? .06 : .12),
+          border: Border.all(color: line.withValues(alpha: onPaper ? .2 : .38)),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              AtchaIcons.lockFill,
-              size: AtchaIcons.scaled(context, dense ? 10 : 11),
-              color: ink,
-            ),
+            AtIcon(AtIcons.key, size: dense ? 11 : 12, color: ink),
             const SizedBox(width: 4),
             Text(
               context.l10n.atchaPlus,
-              style: context.type.caption.copyWith(
+              style: AtType.cap.copyWith(
                 color: ink,
+                fontSize: dense ? 11 : 12,
+                height: 14 / 12,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 0.2,
+                letterSpacing: .2,
               ),
             ),
           ],

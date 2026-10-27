@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/storage/preferences.dart';
-import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../data/push_service.dart';
 import 'push_coordinator.dart';
@@ -65,44 +64,48 @@ class _PushAsk extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     return SingleChildScrollView(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Center(child: AtchaLottie(AtchaAnimation.loveLetter, size: 84))
-              .atchaPop(),
-          const SizedBox(height: AtchaSpace.lg),
-          Center(child: Eyebrow(l10n.pushPromptEyebrow, color: colors.rose)),
-          const SizedBox(height: AtchaSpace.sm),
+          const Center(child: AtObject('letter', AtHue.rose)).atchaPop(),
+          const SizedBox(height: 20),
+          Center(
+            child: AtEyebrow(
+              l10n.pushPromptEyebrow,
+              color: at.hue(AtHue.rose).deep,
+            ),
+          ),
+          const SizedBox(height: 8),
           Semantics(
             header: true,
             child: Text(
               l10n.pushPromptTitle,
               textAlign: TextAlign.center,
-              style: type.title2.copyWith(color: colors.textPrimary),
+              style: AtType.h3.copyWith(color: at.ivory),
             ),
           ),
-          const SizedBox(height: AtchaSpace.md),
+          const SizedBox(height: 12),
           Text(
             l10n.pushPromptBody,
             textAlign: TextAlign.center,
-            style: type.body.copyWith(color: colors.textSecondary),
+            style: AtType.small.copyWith(color: at.ivory2),
           ),
-          const SizedBox(height: AtchaSpace.xl),
-          AtchaButton.primary(
+          const SizedBox(height: 24),
+          AtButton(
             label: l10n.pushPromptAllow,
-            icon: AtchaIcons.notifications,
-            haptic: AtchaHaptic.light,
+            icon: AtIcons.bell,
+            kind: AtButtonKind.canvas,
             onPressed: () => Navigator.of(context).pop(true),
           ),
-          const SizedBox(height: AtchaSpace.xs),
-          AtchaButton.tertiary(
-            label: l10n.pushPromptLater,
-            expand: true,
-            onPressed: () => Navigator.of(context).pop(false),
+          const SizedBox(height: 4),
+          Center(
+            child: AtLink(
+              l10n.pushPromptLater,
+              onPressed: () => Navigator.of(context).pop(false),
+            ),
           ),
         ],
       ),

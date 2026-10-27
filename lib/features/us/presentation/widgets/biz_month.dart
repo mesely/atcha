@@ -11,16 +11,16 @@ import '../../../monthly_review/domain/review_entry_rules.dart';
 import '../../../monthly_review/domain/review_models.dart';
 import '../../../monthly_review/domain/tr_month.dart';
 import '../../../monthly_review/presentation/monthly_review_providers.dart';
-import '../../../monthly_review/presentation/widgets/postcard.dart';
-import '../../../monthly_review/presentation/widgets/review_seal.dart';
+import '../../../monthly_review/presentation/widgets/postcard_shelf.dart';
+import '../../../session/presentation/avatar_providers.dart';
 import '../../../session/presentation/session_controller.dart';
 import '../us_providers.dart';
-import 'biz_sections.dart' show scaledShelfHeight;
 
-/// Biz's "Bu ay" card: what happened between the two of you this month. The
-/// postcard's seal (empty, half, full) leads; a review in reach is offered
-/// with one button; and when there is nothing yet it says, in words, when
-/// the ritual comes round: never a zero.
+/// Biz's "Bu ay" card (the board's `biz`): a taped, stitched paper saying
+/// what happened between the two of you this month: "Ekim kartpostalınız
+/// hazır", the two faces and a line. A review in reach is offered by the
+/// same paper (one tap); and when there is nothing yet it says, in words,
+/// when the ritual comes round: never a zero.
 class BizMonthCard extends ConsumerWidget {
   const BizMonthCard({super.key});
 
@@ -34,7 +34,7 @@ class BizMonthCard extends ConsumerWidget {
     // jump; a failed read simply leaves it out.
     if ((entry.isLoading && !entry.hasValue) ||
         (cards.isLoading && !cards.hasValue)) {
-      return const Skeleton(child: SkeletonBox(height: 132));
+      return const Skeleton(child: SkeletonBox(height: 112));
     }
     final month = bizMonth(
       entry: entry.value?.kind ?? ReviewEntryKind.none,
@@ -52,70 +52,72 @@ class BizMonthCard extends ConsumerWidget {
         monthKey: entry.value?.window.monthKey ?? window.monthKey,
       ),
       BizMonthKind.card => _CardRow(card: month.card!),
-      BizMonthKind.idle => _IdleRow(
-        month: DateTime.utc(today.year, today.month),
-      ),
+      BizMonthKind.idle => const _IdleRow(),
     };
   }
 }
 
-class _Frame extends StatelessWidget {
+class _Frame extends ConsumerWidget {
   const _Frame({
     super.key,
-    required this.seal,
     required this.title,
     required this.body,
     this.onPressed,
-    this.cta,
   });
 
-  final Widget seal;
+  /// The title with its accent word between `<i>` marks.
   final String title;
   final String body;
   final VoidCallback? onPressed;
-  final Widget? cta;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    return PaperCard(
-      onPressed: onPressed,
-      semanticLabel: onPressed == null
-          ? null
-          : '${l10n.monthlyBizEyebrow}. $title',
-      padding: const EdgeInsets.all(AtchaSpace.lg + 2),
-      child: Builder(
-        builder: (context) => Row(
+    final at = context.at;
+    return Padding(
+      // Room for the tape above the paper.
+      padding: const EdgeInsets.only(top: 12),
+      child: AtPaper(
+        onPressed: onPressed,
+        semanticLabel: onPressed == null
+            ? null
+            : '${l10n.monthlyBizEyebrow}. ${atPlain(title)}',
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+        tapes: const [AtTapeSpec(AtHue.nar, left: 24)],
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            seal,
-            const SizedBox(width: AtchaSpace.lg),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Eyebrow(l10n.monthlyBizEyebrow, color: context.inkSecondary),
-                  const SizedBox(height: AtchaSpace.xs),
-                  Text(
-                    title,
-                    style: context.type.questionCompact.copyWith(
-                      color: context.ink,
-                      fontSize: 19,
-                      height: 1.25,
-                    ),
-                  ),
-                  const SizedBox(height: AtchaSpace.xs),
-                  Text(
-                    body,
-                    style: context.type.footnote.copyWith(
-                      color: context.inkSecondary,
-                    ),
-                  ),
-                  if (cta != null) ...[
-                    const SizedBox(height: AtchaSpace.md),
-                    cta!,
-                  ],
-                ],
+            AtEyebrow(l10n.monthlyBizEyebrow, onPaper: true),
+            const SizedBox(height: 6),
+            Text.rich(
+              atRich(
+                title,
+                AtType.h3.copyWith(
+                  color: at.ink,
+                  fontSize: 22,
+                  height: 27 / 22,
+                ),
               ),
+              textScaler: AtchaType.displayScaler(context),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                AtAvPair(
+                  size: 24,
+                  onPaper: true,
+                  first:
+                      ref.watch(myAvatarImageProvider) ??
+                      const AssetImage('assets/atcha/cast/avatar_hilo.webp'),
+                  second:
+                      ref.watch(partnerAvatarImageProvider) ??
+                      const AssetImage('assets/atcha/cast/avatar_selo.webp'),
+                ),
+                const SizedBox(width: 10),
+                Flexible(
+                  child: Text(body, style: AtType.cap.copyWith(color: at.ink2)),
+                ),
+              ],
             ),
           ],
         ),
@@ -139,11 +141,10 @@ class _ReviewRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final tr = TrMonth.of1(month.month);
-    final (title, body, cta) = switch (kind) {
+    final (title, body) = switch (kind) {
       ReviewEntryKind.resume => (
         l10n.monthlyEntryResumeTitle,
         l10n.monthlyEntryResumeBody,
-        l10n.monthlyEntryResume,
       ),
       ReviewEntryKind.waiting => (
         l10n.monthlyEntryWaitingTitle,
@@ -151,28 +152,20 @@ class _ReviewRow extends ConsumerWidget {
           ref.watch(sessionProvider).value?.partner?.firstName ??
               l10n.partnerFallbackName,
         ),
-        null,
       ),
       ReviewEntryKind.opened => (
         l10n.monthlyEntryOpenedTitle,
         l10n.monthlyEntryOpenedBody,
-        l10n.monthlyEntryOpened,
       ),
       ReviewEntryKind.talk => (
         l10n.monthlyEntryTalkTitle,
         l10n.monthlyEntryTalkBody,
-        l10n.monthlyEntryResume,
       ),
       ReviewEntryKind.quiet => (
         l10n.monthlyEntryQuiet(tr.to),
-        l10n.monthlyEntryInviteBody,
-        l10n.monthlyEntryStart,
+        l10n.monthlyEntryMinutes,
       ),
-      _ => (
-        l10n.monthlyEntryInviteTitle(tr.to),
-        l10n.monthlyEntryInviteBody,
-        l10n.monthlyEntryStart,
-      ),
+      _ => (l10n.monthlyIntroTitle(tr.name), l10n.monthlyEntryMinutes),
     };
     Future<void> open() async {
       await context.push(Routes.monthlyReviewOf(monthKey));
@@ -184,18 +177,9 @@ class _ReviewRow extends ConsumerWidget {
 
     return _Frame(
       key: const ValueKey('biz-month'),
-      seal: ReviewSeal(level: SealLevel.none, month: tr.name, size: 64),
       title: title,
       body: body,
       onPressed: open,
-      cta: cta == null
-          ? null
-          : AtchaButton.primary(
-              label: cta,
-              compact: true,
-              expand: false,
-              onPressed: open,
-            ),
     );
   }
 }
@@ -227,12 +211,6 @@ class _CardRow extends StatelessWidget {
     };
     return _Frame(
       key: const ValueKey('biz-month'),
-      seal: ReviewSeal(
-        level: card.seal,
-        month: tr.name,
-        year: '${card.month.year}',
-        size: 64,
-      ),
       title: title,
       body: body,
       onPressed: () => context.push(Routes.monthlyCard(card.monthKey)),
@@ -241,20 +219,13 @@ class _CardRow extends StatelessWidget {
 }
 
 class _IdleRow extends StatelessWidget {
-  const _IdleRow({required this.month});
-
-  final DateTime month;
+  const _IdleRow();
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return _Frame(
       key: const ValueKey('biz-month'),
-      seal: ReviewSeal(
-        level: SealLevel.none,
-        month: TrMonth.of1(month.month).name,
-        size: 64,
-      ),
       title: l10n.monthlyBizIdleTitle,
       body: l10n.monthlyBizIdleBody,
     );
@@ -274,54 +245,12 @@ class BizPostcards extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final cards = ref.watch(monthlyCardsProvider).value;
     if (cards == null || cards.isEmpty) return const SizedBox.shrink();
-    final l10n = context.l10n;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const SizedBox(height: atchaSectionGap),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: side),
-          child: SectionHeader(
-            hue: AtchaHue.shared,
-            title: l10n.monthlyBizDeck,
-            actionLabel: l10n.monthlyBizDeckAll,
-            onAction: () => unawaited(context.push(Routes.mementos)),
-          ),
-        ),
-        const SizedBox(height: AtchaSpace.md),
-        SizedBox(
-          height: scaledShelfHeight(context, 172),
-          child: ListView.separated(
-            key: const ValueKey('biz-postcards'),
-            scrollDirection: Axis.horizontal,
-            padding: EdgeInsets.symmetric(horizontal: side),
-            clipBehavior: Clip.none,
-            itemCount: cards.length.clamp(0, 8),
-            separatorBuilder: (_, _) => const SizedBox(width: AtchaSpace.lg),
-            itemBuilder: (context, i) {
-              final card = cards[i];
-              return AtchaPressable(
-                onPressed: () =>
-                    context.push(Routes.monthlyCard(card.monthKey)),
-                semanticLabel: l10n.monthlyCardMonth(
-                  TrMonth.of1(card.month.month).name,
-                ),
-                excludeChildSemantics: true,
-                pressScale: context.motion.pressScaleSubtle,
-                builder: (context, state) => Align(
-                  alignment: Alignment.topCenter,
-                  child: Postcard(
-                    card: card,
-                    width: 172,
-                    tilt: i.isEven ? -0.02 : 0.02,
-                    compact: true,
-                  ),
-                ),
-              );
-            },
-          ),
-        ),
-      ],
+    return PostcardShelf(
+      cards: cards,
+      title: context.l10n.monthlyBizDeck,
+      side: side,
+      onAll: () => unawaited(context.push(Routes.postcards)),
+      onCard: (c) => unawaited(context.push(Routes.monthlyCard(c.monthKey))),
     );
   }
 }

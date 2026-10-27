@@ -319,22 +319,22 @@
   "welcomeTitle": "Her gün biraz daha yakın.",
   "welcomeStart": "Başla",
   "welcomeHaveCode": "Davet kodum var",
-  "authEmailTitle": "E-postanla başlayalım.",
-  "authEmailBody": "Sana 6 haneli bir giriş kodu göndereceğiz. Şifre yok, hatırlaman gereken bir şey yok.",
-  "authEmailLabel": "E-posta adresin",
+  "authEmailTitle": "E-posta ile <i>başlayalım</i>",
+  "authEmailBody": "Size 6 haneli bir giriş kodu göndereceğiz. Şifre yok, hatırlamanız gereken bir şey yok.",
+  "authEmailLabel": "E-posta adresiniz",
   "authEmailHint": "ad@ornek.com",
-  "authEmailInvalid": "Bu adres eksik görünüyor. Bir kez daha bakar mısın?",
+  "authEmailInvalid": "Bu adres eksik görünüyor. Bir kez daha bakar mısınız?",
   "authSendCode": "Kodu gönder",
   "authOrDivider": "ya da",
   "authContinueApple": "Apple ile devam et",
   "authContinueGoogle": "Google ile devam et",
-  "authPrivacyNote": "Adresini yalnızca giriş için kullanırız. Cevaplarınız ikinizin arasında kalır.",
-  "authRateLimited": "Kısa sürede birkaç kez kod istendi. Bir dakika sonra yeniden dene.",
-  "authProviderFailed": "Giriş tamamlanamadı. Tekrar deneyebilir ya da e-postanla devam edebilirsin.",
-  "authCodeTitle": "E-postanı kontrol et.",
+  "authPrivacyNote": "Adresinizi yalnızca giriş için kullanırız. Cevaplarınız ikinizin arasında kalır.",
+  "authRateLimited": "Kısa sürede birkaç kez kod istendi. Bir dakika sonra yeniden deneyebilirsiniz.",
+  "authProviderFailed": "Giriş tamamlanamadı. Tekrar deneyebilir ya da e-postanızla devam edebilirsiniz.",
+  "authCodeTitle": "Kodunuz <i>yolda</i>",
   "authCodeSentTo": "6 haneli kodu bu adrese gönderdik:",
   "authCodeFieldLabel": "6 haneli giriş kodu",
-  "authCodeWrong": "Bu kod tutmadı ya da süresi doldu. Yeni bir kod isteyebilirsin.",
+  "authCodeWrong": "Bu kod tutmadı ya da süresi doldu. Yeni bir kod isteyebilirsiniz.",
   "authVerify": "Doğrula",
   "authResend": "Yeni kod gönder",
   "authResendIn": "Yeni kod {seconds} sn sonra",
@@ -347,15 +347,15 @@
   },
   "authCodeResent": "Yeni kodu gönderdik.",
   "authChangeEmail": "E-postayı değiştir",
-  "authCodeSpamHint": "Gelmediyse gereksiz klasörüne de bir bak.",
+  "authCodeSpamHint": "Gelmediyse gereksiz klasörüne de bakabilirsiniz.",
   "onboardingBack": "Geri",
-  "onboardingNameTitle": "Sana nasıl seslenelim?",
-  "onboardingNameBody": "Adın yeterli. Partnerin seni bu adla görecek.",
-  "onboardingNameHint": "Adın",
-  "onboardingUsTitle": "Ne zamandır birliktesiniz?",
-  "onboardingUsBody": "İstersen başlangıç tarihinizi ekle, özel günlerinizi biz hatırlayalım. Bu tarihi yalnızca ikiniz görürsünüz.",
-  "onboardingDateLabel": "Başlangıç tarihi",
-  "onboardingDatePlaceholder": "Bir tarih seç",
+  "onboardingNameTitle": "Size nasıl <i>seslenelim</i>?",
+  "onboardingNameBody": "Adınız yeterli. Eşiniz sizi bu adla görecek.",
+  "onboardingNameHint": "Adınız",
+  "onboardingUsTitle": "Ne zamandır <i>birliktesiniz</i>?",
+  "onboardingUsBody": "İsterseniz başlangıç tarihinizi ekleyin, özel günlerinizi biz hatırlayalım. Bu tarihi yalnızca ikiniz görürsünüz.",
+  "onboardingDateLabel": "Başlangıç tarihiniz",
+  "onboardingDatePlaceholder": "Bir tarih seçin",
   "onboardingDateValue": "{date}",
   "@onboardingDateValue": {
     "placeholders": {
@@ -377,14 +377,11 @@
   "onboardingDateSheetTitle": "Ne zaman başladı?",
   "onboardingLongDistance": "Uzak mesafe ilişkisi",
   "onboardingLongDistanceDetail": "Farklı şehirlerde ya da ülkelerde yaşıyorsanız.",
-  "onboardingLater": "Sonra",
-  "onboardingConnectTitle": "Şimdi ikinizi bağlayalım.",
-  "connectTitle": "Partnerinle bağlan",
-  "connectSegmentInvite": "Davet et",
-  "connectSegmentEnter": "Kodu gir",
-  "connectInviteBody": "Bağlantıyı partnerine gönder ya da kodu ona söyle.",
-  "connectEnterBody": "Partnerinin gönderdiği 8 karakterlik kodu yaz.",
-  "connectCodeEyebrow": "Davet kodun",
+  "onboardingLater": "Tarihi sonra eklerim",
+  "onboardingConnectTitle": "Eşinizi <i>davet</i> edin",
+  "connectTitle": "Eşinizi <i>davet</i> edin",
+  "connectInviteBody": "Bağlantıyı paylaşın; eşiniz katılınca burada göreceksiniz.",
+  "connectEnterBody": "Eşinizin gönderdiği 8 karakterlik kodu yazın.",
   "connectCodeSemantics": "Davet kodu {code}",
   "@connectCodeSemantics": {
     "placeholders": {
@@ -393,17 +390,6 @@
       }
     }
   },
-  "connectValidUntil": "{date} tarihine kadar geçerli",
-  "@connectValidUntil": {
-    "placeholders": {
-      "date": {
-        "type": "DateTime",
-        "format": "MMMMd"
-      }
-    }
-  },
-  "connectPending": "Davetin hazır. Partnerin katıldığında burada göreceksin.",
-  "connectCopy": "Kodu kopyala",
   "connectCopied": "Kopyalandı",
   "connectShare": "Bağlantıyı paylaş",
   "connectShareAgain": "Yeniden paylaş",
@@ -419,18 +405,18 @@
       }
     }
   },
-  "connectRegenerate": "Yeni kod oluştur",
-  "connectRegenerated": "Yeni kodun hazır. Öncekiyle artık katılınamaz.",
+  "connectRegenerate": "Yeni bağlantı oluştur",
+  "connectRegenerated": "Yeni bağlantınız hazır. Öncekiyle artık katılınamaz.",
   "connectCancelInvite": "Daveti iptal et",
   "connectCancelTitle": "Davet iptal edilsin mi?",
-  "connectCancelBody": "Bu kodla artık kimse katılamaz. İstediğin zaman yeni bir kod oluşturabilirsin.",
+  "connectCancelBody": "Bu bağlantıyla artık kimse katılamaz. İstediğiniz zaman yenisini oluşturabilirsiniz.",
   "connectCancelKeep": "Kalsın",
   "connectCancelled": "Davet iptal edildi.",
-  "connectNoInvite": "Şu an açık bir davetin yok.",
-  "connectCreate": "Davet kodu oluştur",
+  "connectNoInvite": "Şu an açık bir davetiniz yok.",
+  "connectCreate": "Davet bağlantısı oluştur",
   "connectViewInvite": "Daveti gör",
   "connectCodeFieldLabel": "Davet kodu",
-  "connectInvitedYou": "{name} sana bir soru bıraktı.",
+  "connectInvitedYou": "<i>{name}</i> size bir soru bıraktı.",
   "@connectInvitedYou": {
     "placeholders": {
       "name": {
@@ -438,32 +424,32 @@
       }
     }
   },
-  "connectInvitedYouAnonymous": "Sana bir soru bırakıldı.",
-  "connectJoinBody": "Sen de cevaplayınca ikinizin cevabı birlikte açılacak. Sonra her gün yeni bir soru sizi bekler.",
+  "connectInvitedYouAnonymous": "Size bir soru bırakıldı.",
+  "connectJoinBody": "Siz de cevaplayınca ikinizin cevabı birlikte açılacak. Sonra her gün yeni bir soru sizi bekler.",
   "connectJoin": "Katıl",
   "connectOtherCode": "Başka bir kod gir",
   "joinProblemInvalidTitle": "Bu davet artık geçerli değil.",
-  "joinProblemInvalidBody": "Yeni bir kod isteyebilirsin.",
+  "joinProblemInvalidBody": "Yeni bir kod isteyebilirsiniz.",
   "joinProblemMalformedTitle": "Bu bir davet kodu değil.",
-  "joinProblemMalformedBody": "Kodlar 8 karakterdir; 0, O, 1 ve I harflerini içermez. Kodu bir kez daha kontrol eder misin?",
+  "joinProblemMalformedBody": "Kodlar 8 karakterdir; 0, O, 1 ve I harflerini içermez. Kodu bir kez daha kontrol eder misiniz?",
   "joinProblemExpiredTitle": "Bu davetin süresi dolmuş.",
-  "joinAskNewCode": "Partnerinden yeni bir kod isteyebilirsin.",
-  "joinProblemOwnTitle": "Bu senin davetin.",
-  "joinProblemOwnBody": "Bu kodu partnerine gönder, o katıldığında bağlanacaksınız.",
+  "joinAskNewCode": "Eşinizden yeni bir kod isteyebilirsiniz.",
+  "joinProblemOwnTitle": "Bu sizin davetiniz.",
+  "joinProblemOwnBody": "Bu bağlantıyı eşinize gönderin; katıldığında bağlanacaksınız.",
   "joinProblemOwnAction": "Davetimi göster",
-  "joinProblemConnectedTitle": "Zaten bir partnerle bağlısın.",
-  "joinProblemConnectedBody": "Yeni bir davete katılmak için önce Ayarlar'dan mevcut bağlantını sonlandırman gerekir.",
+  "joinProblemConnectedTitle": "Zaten bağlısınız.",
+  "joinProblemConnectedBody": "Yeni bir davete katılmak için önce Ayarlar'dan mevcut bağlantıyı sonlandırmanız gerekir.",
   "joinProblemUnavailableTitle": "Bu kod başka bir çifte ait.",
   "joinProblemRateLimitedTitle": "Biraz ara verelim.",
-  "joinProblemRateLimitedBody": "Kısa sürede çok sayıda kod denendi. Biraz sonra yeniden deneyebilirsin.",
+  "joinProblemRateLimitedBody": "Kısa sürede çok sayıda kod denendi. Biraz sonra yeniden deneyebilirsiniz.",
   "joinProblemOfflineTitle": "Bağlantı yok.",
-  "joinProblemOfflineBody": "İnternete bağlanınca tekrar dene.",
+  "joinProblemOfflineBody": "İnternete bağlanınca tekrar deneyebilirsiniz.",
   "joinBackToToday": "Bugün'e dön",
-  "joinSignedOutTitle": "Bir davetle geldin.",
-  "joinSignedOutBody": "Önce giriş yap. Ardından kimin davet ettiğini görüp tek dokunuşla katılabilirsin.",
+  "joinSignedOutTitle": "Bir davetle <i>geldiniz</i>",
+  "joinSignedOutBody": "Önce giriş yapın. Ardından kimin davet ettiğini görüp tek dokunuşla katılabilirsiniz.",
   "joinSignIn": "Giriş yap",
   "joinChecking": "Davet kontrol ediliyor",
-  "connectedTitle": "Bağlandınız.",
+  "connectedTitle": "<i>Bağlandınız</i>.",
   "connectedOn": "{date}",
   "@connectedOn": {
     "description": "The day the couple connected, shown as a small uppercase eyebrow.",
@@ -483,7 +469,7 @@
       }
     }
   },
-  "connectedRestoredTitle": "Eski alanınız geri geldi.",
+  "connectedRestoredTitle": "Eski alanınız <i>geri geldi</i>",
   "connectedRestoredBody": "Birlikte biriktirdikleriniz kaldığı yerde duruyor.",
   "connectedPairLabel": "{you} ve {partner}",
   "@connectedPairLabel": {
@@ -916,12 +902,12 @@
   "settingsPremium": "Atcha+",
   "settingsPremiumOn": "Açık",
   "settingsSectionData": "Gizlilik ve veriler",
-  "settingsExport": "Verilerimi indir",
+  "settingsExport": "Verilerimi dışa aktar",
   "settingsExportReady": "Verilerin hazır.",
   "settingsSignOut": "Çıkış yap",
   "settingsSignOutTitle": "Çıkış yapılsın mı?",
   "settingsSignOutBody": "Hiçbir şey silinmez; tekrar giriş yaptığında her şey burada.",
-  "settingsDeleteAccount": "Hesabımı sil",
+  "settingsDeleteAccount": "Hesabı sil",
   "settingsDeleteTitle": "Hesabın silinsin mi?",
   "settingsDeleteBody": "Hesabın ve ortak alanınız kalıcı olarak silinir: cevaplar, oyunlar, anılar ve fotoğraflar. Partnerin alanın kapatıldığını görür. Aboneliğin varsa mağaza ayarlarından ayrıca iptal etmelisin. Bu işlem geri alınamaz.",
   "settingsDeleteWord": "sil",
@@ -1052,7 +1038,7 @@
   "deckToSummary": "Neler keşfettik?",
   "scalePickHint": "Kendine en yakın yeri seç",
   "scaleMiddle": "Tam ortada",
-  "answerSeal": "Mühürle ve gönder",
+  "answerSeal": "Gönder",
   "lockedYourCopy": "Senin cevabın",
   "readyMoment": "İki zarf da hazır.",
   "readyLead": "İkiniz de cevapladınız. Birlikte açın; yan yanaysanız aynı anda.",
@@ -1082,7 +1068,7 @@
     }
   },
   "introStepReveal": "Birlikte açın",
-  "askLead": "Aklındaki soruyu yaz. İkiniz de cevapladıktan sonra birlikte açın.",
+  "askLead": "İkiniz de cevaplayınca birlikte açılır.",
   "askText": "Yazılı cevap",
   "askChoice": "Seçenekler",
   "askBinary": "İkisinden biri",
@@ -1211,7 +1197,7 @@
       }
     }
   },
-  "guideSealedTitle": "Cevabın mühürlendi.",
+  "guideSealedTitle": "Cevabın <i>mühürlendi.</i>",
   "guideSealedBody": "{name} cevaplayınca ikiniz de görürsünüz. Bu arada devam edebilirsin.",
   "@guideSealedBody": {
     "placeholders": {
@@ -1220,12 +1206,12 @@
       }
     }
   },
-  "guideReadyTitle": "İkiniz de cevapladınız.",
-  "guideReadyBody": "Hazır olunca cevapları birlikte açın.",
+  "guideReadyTitle": "İkiniz de <i>cevapladınız.</i>",
+  "guideReadyBody": "Hazır olduğunuzda cevapları birlikte açabilirsiniz.",
   "guideReveal": "Cevapları aç",
   "guideSave": "Kaydet",
   "guideSaved": "Kaydedildi",
-  "guideDoneTitle": "Birlikte tamamladınız.",
+  "guideDoneTitle": "Birlikte <i>tamamladınız.</i>",
   "guideDoneBody": "{count, plural, other{{count} cevap birlikte açıldı. Kaydettikleriniz Biz'de sizi bekliyor.}}",
   "@guideDoneBody": {
     "placeholders": {
@@ -1234,7 +1220,7 @@
       }
     }
   },
-  "guideWaitingTitle": "Senin kısmın tamam.",
+  "guideWaitingTitle": "Senin kısmın <i>tamam.</i>",
   "guideWaitingBody": "{name} bitirince cevaplar ikiniz için açılır.",
   "@guideWaitingBody": {
     "placeholders": {
@@ -1257,7 +1243,7 @@
       }
     }
   },
-  "guideBackToPlay": "Oyna'ya dön",
+  "guideBackToPlay": "Keşfet'e dön",
   "guideAnswersTitle": "Cevaplarınız",
   "themesTitle": "Konular",
   "themesLead": "İsterseniz bir konu seçip oyunlarla ve yolculuklarla yakından bakabilirsiniz. Yıldızlar, birlikte ne kadar yol aldığınızı gösterir; bir not değildir.",
@@ -1529,13 +1515,6 @@
       }
     }
   },
-  "welcomeStoryBody1": "Günde tek bir soru, yalnızca ikiniz için.",
-  "welcomeStoryTitle2": "Önce kendin cevapla.",
-  "welcomeStoryBody2": "Cevabın mühürlenir. Partnerin de yazana kadar kimse göremez.",
-  "welcomeStoryTitle3": "Sonra birlikte açın.",
-  "welcomeStoryBody3": "İkiniz de yazınca cevaplar aynı anda açılır. Gülün, şaşırın, konuşun.",
-  "welcomeStoryTitle4": "Hikâyeniz büyüsün.",
-  "welcomeStoryBody4": "Cevaplar, anılar ve önemli günler ikinize ait tek bir yerde birikir.",
   "welcomePage": "Hikâye {page}/{total}",
   "@welcomePage": {
     "placeholders": {
@@ -1547,8 +1526,6 @@
       }
     }
   },
-  "onboardingNamePreview": "Partnerin seni böyle görecek.",
-  "onboardingDateEmpty": "Seçtiğinde kaç gündür birlikte olduğunuzu göstereceğiz.",
   "lockedWaitEyebrow": "Beklerken",
   "lockedWaitPlayTitle": "Birlikte bir oyun",
   "lockedWaitPlayBody": "Kısa bir tur başlat; sırası gelince o da oynar.",
@@ -1650,7 +1627,7 @@
   "legalPrivacy": "Gizlilik Politikası",
   "legalTerms": "Kullanım Koşulları",
   "connectedSharedSpace": "Artık aynı alandasınız.",
-  "authServerFailed": "Kodu şu anda gönderemedik. Birkaç dakika sonra tekrar dene.",
+  "authServerFailed": "Kodu şu anda gönderemedik. Birkaç dakika sonra tekrar deneyebilirsiniz.",
   "gameStartMixed": "Karışık başla",
   "gameStartWithTheme": "Başla · {theme}",
   "@gameStartWithTheme": {
@@ -1709,7 +1686,7 @@
   "discussPartnerPendingShort": "bekleniyor",
   "discussSame": "Aynı şeyi seçtiniz",
   "discussDifferent": "Farklı seçtiniz",
-  "discussThreadEmpty": "Henüz kimse yazmadı. İlk sözü sen söyle.",
+  "discussThreadEmpty": "Henüz kimse yazmadı. İlk sözü siz söylemek ister misiniz?",
   "discussToday": "Bugün",
   "discussYesterday": "Dün",
   "discussThreadLabel": "Konuşma",
@@ -1775,7 +1752,7 @@
   },
   "discussOlderMessages": "Önceki mesajlar",
   "memoriesOlder": "Önceki anılar",
-  "messageComposerHint": "Mesaj yaz…",
+  "messageComposerHint": "Bir şey yaz…",
   "todayQuizInvitation": "{topic} · Küçük keşifler",
   "@todayQuizInvitation": {
     "placeholders": {
@@ -1974,7 +1951,7 @@
   "@guideHowDone": {
     "description": "Konuş is the conversations tab name"
   },
-  "guideAnswerInstruction": "Kendi cevabını yaz. {name} şimdilik göremez; ikiniz de cevaplayınca birlikte açılır.",
+  "guideAnswerInstruction": "Cevabını {name} şimdilik göremez; ikiniz de cevaplayınca birlikte açılır.",
   "@guideAnswerInstruction": {
     "placeholders": {
       "name": {
@@ -2055,20 +2032,20 @@
   "memoryResurfacingTitle": "Geçen yıl bugün",
   "memoryResurfacingLead": "Önceki yıllardan, bugününüze denk gelen anılar.",
   "reportTitle": "Bildir",
-  "reportLead": "Bu bildirim partnerine gösterilmez ve ona bildirim gönderilmez. Acil yardım hattı değildir.",
-  "reportReason": "Neden bildiriyorsun?",
+  "reportLead": "Bu bildirim eşinize gösterilmez ve ona bildirim gönderilmez. Acil yardım hattı değildir.",
+  "reportReason": "Neden bildiriyorsunuz?",
   "reportHarassment": "Hakaret veya taciz",
   "reportCoercion": "Baskı veya tehdit",
   "reportSexual": "İstenmeyen cinsel içerik",
   "reportSpam": "Spam",
   "reportOther": "Başka bir neden",
-  "reportDetail": "Eklemek istediğin bir şey var mı? (İsteğe bağlı)",
+  "reportDetail": "Eklemek istediğiniz bir şey var mı? (İsteğe bağlı)",
   "reportSubmit": "Bildirimi gönder",
-  "reportSent": "Bildirimin alındı. Partnerine gösterilmeyecek.",
+  "reportSent": "Bildiriminiz alındı. Eşinize gösterilmeyecek.",
   "legalAcceptanceTitle": "Başlamadan önce",
   "legalAcceptanceAdult": "18 yaşındayım veya daha büyüğüm.",
   "legalAcceptanceTerms": "Kullanım Koşullarını kabul ediyorum.",
-  "legalAcceptancePrivacy": "Gizlilik Politikasını okuyabilirsin. Bu onay pazarlama izni değildir.",
+  "legalAcceptancePrivacy": "Gizlilik Politikasını okuyabilirsiniz. Bu onay pazarlama izni değildir.",
   "legalAcceptanceContinue": "Onayla ve devam et",
   "inboxTitle": "Bildirimler",
   "inboxLead": "Partnerinin son hareketleri ve sırası sende olanlar.",
@@ -2883,7 +2860,7 @@
       }
     }
   },
-  "discussReplyHint": "Yanıtlamak için mesajı sağa kaydır; daha fazlası için basılı tut.",
+  "discussReplyHint": "Bir mesajı sağa çekerek yanıtlayabilir, basılı tutarak daha fazlasını görebilirsiniz.",
   "todayUnreadMessages": "{count, plural, =1{1 yeni mesaj} other{{count} yeni mesaj}}",
   "@todayUnreadMessages": {
     "placeholders": {
@@ -2993,7 +2970,7 @@
       }
     }
   },
-  "weeklyAuctionWinner": "Kazanan kadro: {name}",
+  "weeklyAuctionWinner": "Kazanan kadro: <i>{name}</i>",
   "@weeklyAuctionWinner": {
     "placeholders": {
       "name": {
@@ -3312,8 +3289,8 @@
     }
   },
   "todayOpenConversation": "Konuşmayı aç",
-  "todayClosureTitle": "Bugünün sohbeti",
-  "todayClosureBody": "Üçünü de bitirdiniz. Asıl güzel kısım şimdi: cevaplarınız üzerine konuşmak.",
+  "todayClosureTitle": "Bugünün <i>sohbeti</i>",
+  "todayClosureBody": "Üçünü de bitirdiniz. Asıl güzel kısım, cevaplarınız üzerine konuşmak.",
   "deepAnniversaryTitle": "Yıldönümünüz yaklaşıyor",
   "deepAnniversaryBody": "Geleceğinize bir zaman kapsülü yazın; gün gelince birlikte açın.",
   "deepYearTitle": "Bizim yılımız",
@@ -3395,10 +3372,10 @@
   "reactionGroupSpicy": "Ateşli",
   "reactionMore": "Tüm emojiler",
   "bondStageCuriosity": "Merak",
-  "bondStageCloseness": "Yakınlık",
-  "bondStageTrust": "Güven",
-  "bondStageSecureBase": "Güvenli üs",
-  "bondStageDeepBond": "Derin bağ",
+  "bondStageCloseness": "Aşinalık",
+  "bondStageTrust": "Anlayış",
+  "bondStageSecureBase": "Güven",
+  "bondStageDeepBond": "Derinlik",
   "bondStageLine": "{stage} aşaması",
   "@bondStageLine": {
     "placeholders": {
@@ -3582,20 +3559,12 @@
   "bondInvite": "Birbirinizi bu konuda biraz daha tanımak ister misiniz?",
   "monthlyTitle": "Bu Ay Biz",
   "monthlyEntryEyebrow": "Bu Ay Biz",
-  "monthlyEntryInviteTitle": "{monthTo} birlikte dönüp bakmak ister misiniz?",
-  "@monthlyEntryInviteTitle": {
-    "placeholders": {
-      "monthTo": {
-        "type": "String"
-      }
-    }
-  },
-  "monthlyEntryInviteBody": "Önce ayrı ayrı, sonra birlikte. Yaklaşık 6 dakika; isterseniz bir soruyu atlayabilirsiniz.",
+  "monthlyEntryInviteBody": "Sekiz kısa adım; önce ayrı ayrı, sonra birlikte. İsterseniz bir adımı atlayabilirsiniz.",
   "monthlyEntryStart": "Başlayalım",
-  "monthlyEntryResumeTitle": "Kaldığınız yerden devam edebilirsiniz",
+  "monthlyEntryResumeTitle": "Kaldığınız yerden <i>devam</i> edebilirsiniz",
   "monthlyEntryResumeBody": "Cevaplarınız kaydedildi; acele yok.",
   "monthlyEntryResume": "Devam edelim",
-  "monthlyEntryWaitingTitle": "Cevaplarınız kapalı zarfta",
+  "monthlyEntryWaitingTitle": "Cevaplarınız <i>kapalı zarfta</i>",
   "monthlyEntryWaitingBody": "{partner} de bitirince birlikte açarsınız.",
   "@monthlyEntryWaitingBody": {
     "placeholders": {
@@ -3604,10 +3573,10 @@
       }
     }
   },
-  "monthlyEntryOpenedTitle": "Cevaplar açıldı",
+  "monthlyEntryOpenedTitle": "Cevaplar <i>açıldı</i>",
   "monthlyEntryOpenedBody": "Aynı ayı iki bakıştan gördünüz.",
   "monthlyEntryOpened": "Cevaplara bakalım",
-  "monthlyEntryTalkTitle": "Birlikte konuşmak ister misiniz?",
+  "monthlyEntryTalkTitle": "Birlikte <i>konuşmak</i> ister misiniz?",
   "monthlyEntryTalkBody": "Hazır olduğunuzda buradan devam edebilirsiniz.",
   "monthlyEntryQuiet": "{monthTo} dönüp bakmak için biraz daha vaktiniz var",
   "@monthlyEntryQuiet": {
@@ -3617,12 +3586,8 @@
       }
     }
   },
-  "monthlyEntryNotNow": "Bu ay olmasın",
-  "monthlyTodayReady": "Bu Ay Biz hazır · yaklaşık 6 dakika",
-  "monthlyTodayContinue": "Bu Ay Biz için kaldığınız yerden devam edebilirsiniz",
-  "monthlyTodayOpened": "Bu Ay Biz'de cevaplar açıldı",
-  "monthlyTodayTalk": "Bu Ay Biz'de konuşma sizi bekliyor",
-  "monthlyIntroTitle": "{month} nasıl geçti?",
+  "monthlyEntryNotNow": "Bu ay değil",
+  "monthlyIntroTitle": "{month} nasıl <i>geçti?</i>",
   "@monthlyIntroTitle": {
     "placeholders": {
       "month": {
@@ -3630,7 +3595,7 @@
       }
     }
   },
-  "monthlyIntroBody": "Her soruyu önce kendi başınıza yanıtlarsınız. İkiniz de bitirince cevaplar yan yana açılır; sonra isterseniz birlikte konuşursunuz.",
+  "monthlyIntroBody": "Her soruyu önce kendi başınıza yanıtlarsınız. Sonunda ikiniz birlikte açarsınız.",
   "monthlyIntroOpenUntil": "{dateTo} kadar açık.",
   "@monthlyIntroOpenUntil": {
     "placeholders": {
@@ -3687,7 +3652,7 @@
   "monthlyStarter2": "Beni güldürdü",
   "monthlyStarter3": "Beni dinledi",
   "monthlyStarter4": "Bir şey fark etti",
-  "monthlyWaitTitle": "Cevaplarınız kapalı zarfta",
+  "monthlyWaitTitle": "Cevaplarınız <i>kapalı zarfta</i>",
   "monthlyWaitBody": "{partner} de bitirince ikiniz birlikte açarsınız. Acele yok.",
   "@monthlyWaitBody": {
     "placeholders": {
@@ -3717,8 +3682,7 @@
   },
   "monthlyWaitLater": "Sonra bakarım",
   "monthlyRevealTitle": "Cevaplar açıldı",
-  "monthlyRevealLead": "Aynı ayı iki bakıştan gördünüz.",
-  "monthlyGroupWord": "Ayın kelimesi",
+  "monthlyGroupWord": "Tek kelime",
   "monthlyGroupAppreciation": "Takdir",
   "monthlyGroupMoment": "En güzel an",
   "monthlyGroupPositions": "İki bakış",
@@ -3740,7 +3704,7 @@
   "monthlyRevealEmpty": "Bu ay yan yana açılan cevap yok. İsterseniz yine de birlikte bir şey konuşabilirsiniz.",
   "monthlyYou": "Sen",
   "monthlyTopicEyebrow": "Birlikte",
-  "monthlyTopicTitle": "Bu ay üzerine konuşmak ister misiniz?",
+  "monthlyTopicTitle": "Bu ay üzerine <i>konuşmak</i> ister misiniz?",
   "monthlyTopicLead": "Cevaplarınızdan birkaç öneri; hiçbirini seçmeyebilirsiniz.",
   "monthlyReasonStarred": "İşaretlediğiniz bir şey",
   "monthlyReasonApart": "Burada farklı yerlerde duruyorsunuz",
@@ -3751,8 +3715,8 @@
   "monthlyTopicEmpty": "Bu ay için önerilecek bir konu yok. İsterseniz yine de oturup sohbet edebilirsiniz.",
   "monthlyTopicContinue": "Devam",
   "monthlyPauseEyebrow": "Birlikte zaman",
-  "monthlyPauseTitle": "Burada biraz size bırakalım.",
-  "monthlyPauseLead": "Bir yere oturup konuşmak ister misiniz? Çözmek zorunda değilsiniz. Sadece birbirinizi duyun.",
+  "monthlyPauseTitle": "Bir yere <i>oturup</i> konuşmak ister misiniz?",
+  "monthlyPauseLead": "Çözmek zorunda değilsiniz. Sadece birbirinizi duyun.",
   "monthlyPauseTopic": "Konu: {topic}",
   "@monthlyPauseTopic": {
     "placeholders": {
@@ -3763,12 +3727,9 @@
   },
   "monthlyPauseNoTopic": "Bu ay bir konu seçmediniz. İsterseniz serbestçe sohbet edebilirsiniz.",
   "monthlyPauseStarters": "Buradan başlayabilirsiniz",
-  "monthlyStarterPraise": "İsterseniz önce birbirinize “Bu ay sende en çok … beğendim” diyebilirsiniz.",
-  "monthlyStarterWish": "Bir dilek bırakmak ister misiniz? “Eğer … olursa, … yaparız.”",
   "monthlyPauseDone": "Konuştuk",
   "monthlyPauseLater": "Sonra",
-  "monthlyPauseHint": "Ne kadar sürdüyse.",
-  "monthlyAfterTitle": "Konuştuktan sonra",
+  "monthlyAfterTitle": "Konuştuktan <i>sonra</i>",
   "monthlyAfterLead": "İsterseniz küçük bir dilek ve küçük bir niyet bırakabilirsiniz. İkisi de boş kalabilir.",
   "monthlyAfterWish": "Küçük bir dilek",
   "monthlyAfterWishHint": "Eğer … olursa, … yaparız.",
@@ -3778,7 +3739,7 @@
   "monthlyAfterShareHint": "Kapatırsanız yalnızca sizde kalır.",
   "monthlyAfterContinue": "Kartpostala geç",
   "monthlyCardEyebrow": "Bu ayın kartpostalı",
-  "monthlyCardTitle": "{month} sizinle geçti",
+  "monthlyCardTitle": "{month} <i>sizinle</i> geçti",
   "@monthlyCardTitle": {
     "placeholders": {
       "month": {
@@ -3835,7 +3796,7 @@
   "monthlySumContinue": "Devam etmek istediğiniz",
   "monthlySumReturn": "Yeniden dönmek istediğiniz",
   "monthlyBizEyebrow": "Bu ay",
-  "monthlyBizSealedTitle": "{month} kartpostalınız hazır",
+  "monthlyBizSealedTitle": "{month} kartpostalınız <i>hazır</i>",
   "@monthlyBizSealedTitle": {
     "placeholders": {
       "month": {
@@ -3844,7 +3805,7 @@
     }
   },
   "monthlyBizSealedBody": "Birlikte baktığınız bir ay daha.",
-  "monthlyBizHalfTitle": "{month} kartpostalınız hazır",
+  "monthlyBizHalfTitle": "{month} kartpostalınız <i>hazır</i>",
   "@monthlyBizHalfTitle": {
     "placeholders": {
       "month": {
@@ -3853,7 +3814,7 @@
     }
   },
   "monthlyBizHalfBody": "Mühür, ikiniz de konuştuğunuzda tamamlanır.",
-  "monthlyBizOpenTitle": "{month} kartpostalınız açıldı",
+  "monthlyBizOpenTitle": "{month} kartpostalınız <i>açıldı</i>",
   "@monthlyBizOpenTitle": {
     "placeholders": {
       "month": {
@@ -3883,7 +3844,363 @@
   "talkMoreSemantics": "Seçenekler",
   "monthlyWaitPrivate": "Cevaplarınız yalnızca ikiniz de bitirince açılır",
   "weeklyQuietWeek": "Bu haftanın ilk ortak anı burada görünecek.",
-  "monthlyBizIdleTitle": "Her ayın son günlerinde birlikte dönüp bakabilirsiniz",
+  "monthlyBizIdleTitle": "Her ayın son günlerinde birlikte <i>dönüp bakabilirsiniz</i>",
   "monthlyBizIdleBody": "Cevaplarınızdan ve iki kelimenizden bir kartpostal çıkar.",
-  "monthlyYearCards": "Yılın kartpostalları"
+  "memoriesSubtitle": "Birlikte biriktirdikleriniz.",
+  "memoriesPromptEyebrow": "Bir an ekleyin",
+  "memoriesEmptyHeadline": "İlk anınızı birlikte <i>saklayın</i>.",
+  "konusLead": "Cevaplarınızın üzerine, kendi hızınızda.",
+  "konusEmptyTitle": "Henüz konuşmadınız",
+  "konusEmptyBody": "Bir cevabı açtığınızda, üzerine konuşmak için burada bir yer olur.",
+  "konusEmptyAction": "Günün sorusuna git",
+  "konusPickedByPartner": "{name} bu saati seçti",
+  "@konusPickedByPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "konusPickedByMe": "Bu saati siz seçtiniz",
+  "konusThreadMore": "Seçenekler",
+  "konusThreadBack": "Geri",
+  "konusSendSemantics": "Gönder",
+  "konusSavedLink": "Kaydettiğiniz cevaplar",
+  "konusFilterEmpty": "Bu türden bir konuşmanız henüz yok.",
+  "welcomeAtTitle1": "İkiniz için,\n<i>sakin</i> bir yer",
+  "welcomeAtBody1": "Her gün küçük bir soru. Cevaplarınız ikiniz de bitirince açılır.",
+  "welcomeAtTitle2": "Önce <i>kendi</i>\ncevabınız",
+  "welcomeAtBody2": "Siz yazarken eşiniz göremez. Cevabınız mühürlü kalır.",
+  "welcomeAtTitle3": "Sonra <i>birlikte</i>\naçılır",
+  "welcomeAtBody3": "İkiniz de yazınca cevaplar aynı anda açılır. Gülmek, şaşırmak, konuşmak size kalmış.",
+  "welcomeAtTitle4": "Hikâyeniz\n<i>birikir</i>",
+  "welcomeAtBody4": "Cevaplar, anılar ve önemli günler ikinize ait tek bir yerde toplanır.",
+  "welcomeAtStart": "Başlayalım",
+  "welcomeAtHaveAccount": "Zaten hesabım var",
+  "authCodeEyebrow": "Giriş kodunuz",
+  "onboardingNameLabel": "Adınız",
+  "onboardingInviteBody": "Bir bağlantı paylaşın; o da katılınca sorular başlar. Beklerken tek başınıza da başlayabilirsiniz.",
+  "connectEnterTitle": "Davet <i>kodunuzu</i> girin",
+  "connectLinkEyebrow": "Davet bağlantınız",
+  "connectCopyLink": "Bağlantıyı kopyala",
+  "connectValidUntilShort": "Son gün: {date}",
+  "@connectValidUntilShort": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "connectSkipAlone": "Önce tek başıma bakayım",
+  "connectHaveCode": "Davet kodum var",
+  "connectShowInvite": "Eşimi ben davet edeyim",
+  "connectInviterEyebrow": "Davet eden",
+  "exploreSearchLabel": "Ara",
+  "exploreSearchHint": "Konu, oyun, yolculuk ya da buluşma fikri",
+  "exploreSearchEmpty": "Buna uyan bir şey bulamadık.",
+  "exploreSearchTopics": "Konular",
+  "exploreSearchGames": "Oyunlar",
+  "exploreSearchJourneys": "Yolculuklar",
+  "exploreSearchIdeas": "Buluşma fikirleri",
+  "exploreTimeQuestion": "Bu akşam ne kadar vaktiniz var?",
+  "exploreTimeEvening": "Bir akşam",
+  "exploreTimeSemantics": "Süre: {label}",
+  "@exploreTimeSemantics": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "exploreQuickMeta": "Beş soru, birkaç dakika",
+  "exploreQuickMore": "Tüm oyunlar",
+  "exploreTogetherTitle": "Birlikte",
+  "exploreTogetherLead": "Yolculuklar: acele etmeden, adım adım.",
+  "exploreIdeaHours": "{hours} saat",
+  "@exploreIdeaHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "exploreIdeaMinutes": "{count} dk",
+  "@exploreIdeaMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bondRemaining": "Birbirinizi bu konuda tanımak için {n} soru kaldı.",
+  "@bondRemaining": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "bondLess": "Daha az göster",
+  "bondWhySheetTitle": "Size bunu <i>önerdik</i>",
+  "bondWhyTimeTitle": "Seçtiğiniz süreye uygun",
+  "bondWhyTimeDetail": "Bu tur yaklaşık {n} dakika sürer.",
+  "@bondWhyTimeDetail": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "bondStarsCaption": "Birlikte ne kadar yol aldığınızı gösterir; bir not değildir.",
+  "bondStagesSemantics": "Aşamalar: {stages}",
+  "@bondStagesSemantics": {
+    "placeholders": {
+      "stages": {
+        "type": "String"
+      }
+    }
+  },
+  "themeEyebrow": "Konu",
+  "themeMoreLabel": "Diğer",
+  "themesFilterTitle": "Neye bakmak istersiniz?",
+  "themesFilterLabel": "Filtre",
+  "resultHeadlineSome": "{total} sorunun <i>{same}</i>\naynı yerdeydiniz",
+  "@resultHeadlineSome": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "same": {
+        "type": "String"
+      }
+    }
+  },
+  "resultHeadlineAll": "{total} sorunun <i>hepsinde</i>\naynı yerdeydiniz",
+  "@resultHeadlineAll": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "resultHeadlineNone": "Bu turda <i>farklı yerlerdeydiniz</i>",
+  "resultHeadlineOneSame": "Bu soruda <i>aynı yerdeydiniz</i>",
+  "resultHeadlineOneDiff": "Bu soruda <i>farklı yerlerdeydiniz</i>",
+  "resultHeadlineWaiting": "Senin cevapların <i>hazır</i>",
+  "resultHeadlineOpen": "İkinizin cevapları <i>yan yana</i>",
+  "resultLead": "Bu bir uyum puanı değil; sadece bugün nerede buluştuğunuzun fotoğrafı.",
+  "resultLater": "Sonra",
+  "resultMarkSame": "Aynı yerdeydiniz",
+  "resultMarkDifferent": "Farklı yerdeydiniz",
+  "resultNoteFrom": "{name}: {note}",
+  "@resultNoteFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "answerHint": "Birkaç cümle yeter; istersen tek bir kelime de olur.",
+  "answerLater": "Sonra devam ederim",
+  "answerMoreWhy": "Bu soru neden burada?",
+  "answerSealedTitle": "Cevabınız <i>kapalı zarfta</i>",
+  "answerSealedBody": "{name} cevaplayınca ikiniz birlikte açarsınız. Acele yok.",
+  "@answerSealedBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "answerSealedPanelTitle": "Senin cevabın mühürlendi",
+  "answerSealedPanelBody": "Yalnızca ikiniz açabilirsiniz",
+  "answerReadyTitle": "İki zarf da <i>hazır</i>",
+  "revealStarterWhy": "Neden bunu seçtin?",
+  "revealStarterRemind": "Bana bir şey hatırlattı",
+  "revealReactHeart": "Kalp bırak",
+  "revealReactHand": "Eller havada",
+  "revealReactBulb": "Aklımda kaldı",
+  "revealReactTalk": "Konuşalım",
+  "revealReactMore": "Başka bir tepki",
+  "revealReactPartner": "{name} bu tepkiyi bıraktı",
+  "@revealReactPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "monthlyEntryMinutes": "Yaklaşık 6 dakika",
+  "monthlyTodayTitleReady": "Bu Ay Biz hazır",
+  "monthlyTodayTitle": "Bu Ay Biz",
+  "monthlyTodayMetaReady": "6 dk · ayrı ayrı",
+  "monthlyTodayMetaContinue": "Kaldığınız yerden",
+  "monthlyTodayMetaOpened": "Birlikte bakabilirsiniz",
+  "monthlyTodayMetaTalk": "Konuşma sizi bekliyor",
+  "monthlyEyebrowWord": "Tek kelime",
+  "monthlyWordTitle": "{month} tek kelimeyle <i>anlatsan?</i>",
+  "@monthlyWordTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "monthlyWordNote": "Sonra kartpostalınıza birlikte yazılır.",
+  "monthlyScaleNone": "Cevabınız",
+  "monthlySealedNote": "Bu cevap yalnızca ikiniz de bitirince açılır.",
+  "monthlyWhyShort": "Neden bunu soruyoruz?",
+  "monthlyRevealStar": "Aynı ayı iki <i>bakıştan</i> gördünüz",
+  "monthlyRevealSame": "İkiniz de aynı <i>kelimeyi</i> seçtiniz",
+  "monthlyPrevCards": "Önceki kartpostallar",
+  "monthlyDeckLead": "Her ayın bir sahnesi ve iki kelime. Yukarı kaydırarak eskilere dönebilirsiniz.",
+  "monthlyDeckEmpty": "Kartpostallarınız burada üst üste birikecek. İlkini bir ayı birlikte değerlendirdiğinizde alırsınız.",
+  "yearBookTitle": "Bizim <i>yılımız</i>",
+  "yearBookLead": "Yılın sonunda kartpostallarınız küçük bir kitapta toplanır.",
+  "yearBookCount": "{n} kartpostal",
+  "@yearBookCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "yearBookOpen": "Aralık’ta tamamlanır",
+  "yearBookClosed": "Yıl tamamlandı",
+  "yearBookPreview": "Önizleyin",
+  "yearBookEmpty": "Kartpostallarınız burada toplanacak. İlkini bir ayı birlikte değerlendirdiğinizde alırsınız.",
+  "yearBookFigures": "Yılın rakamları",
+  "yearBookPreviewEyebrow": "Kitap önizlemesi",
+  "yearBookPage": "Sayfa {n} / {total}",
+  "@yearBookPage": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "yearBookPreviewNote": "Yalnızca uygulamada, ikinizin görebileceği bir yerde durur.",
+  "yearBookCover": "Kapak",
+  "jestEyebrow": "Küçük bir jest",
+  "jestTitle": "Bugün <i>küçük</i> bir şey?",
+  "jestPaperEyebrow": "İsterseniz",
+  "jestFromWish": "{name} bunu kartpostalınıza yazmıştı.",
+  "@jestFromWish": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "jestFromOffer": "{name} bunu sizin için yapmak istemişti.",
+  "@jestFromOffer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "jestDone": "Yaptım",
+  "jestOther": "Başka bir fikir",
+  "jestNotToday": "Bugün olmasın",
+  "jestDoneTitle": "Bugünlük <i>bu kadar</i> yeter",
+  "jestDoneBody": "Bunu yalnızca siz bilirsiniz.",
+  "jestEmptyTitle": "Bugün için bir <i>istek</i> yok",
+  "jestEmptyBody": "Bir ayı birlikte değerlendirdiğinizde, yazdığınız küçük istekler burada görünür.",
+  "jestTodayTitle": "Küçük bir jest",
+  "jestTodayMeta": "İsterseniz · bir dakika",
+  "jestClose": "Tamam",
+  "calBoardStreak": "Ritminiz: <i>{streak}</i> gün",
+  "@calBoardStreak": {
+    "placeholders": {
+      "streak": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallBoardTitle": "Birlikte <i>daha fazlası</i>.",
+  "paywallBoardActiveTitle": "Atcha+ <i>açık</i>.",
+  "capsuleBoardTitle": "Zaman <i>kapsülü</i>",
+  "monthlyTalkStarter1": "Bu ay en çok hangi anımız aklında kaldı?",
+  "monthlyTalkStarter2": "Birbirimize daha çok vakit ayırmak için küçük bir şey ne olur?",
+  "monthlyTalkStarter3": "Seni en çok hangi anda yakın hissettim?",
+  "monthlyWhySheetTitle": "Bunu <i>neden</i> soruyoruz?",
+  "bizCoupleNames": "{me} <i>&</i> {partner}",
+  "@bizCoupleNames": {
+    "placeholders": {
+      "me": {
+        "type": "String"
+      },
+      "partner": {
+        "type": "String"
+      }
+    }
+  },
+  "todayGreetingName": "{greeting}, <i>{name}</i>",
+  "@todayGreetingName": {
+    "placeholders": {
+      "greeting": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayHeadWaiting": "Cevabınız <i>kapalı zarfta</i>",
+  "todayHeadWaitingBody": "{name} de cevaplayınca ikiniz birlikte açarsınız. Acele yok.",
+  "@todayHeadWaitingBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayHeadPartner": "<i>{name}</i> cevapladı",
+  "@todayHeadPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayHeadPartnerBody": "Sıra sende. İstediğin zaman.",
+  "todayHeadReady": "İkiniz de <i>cevapladınız</i>",
+  "todayHeadReadyBody": "Birlikte açmaya hazır. Acele yok.",
+  "todayInviteCaption": "Cevaplarınız ikiniz de bitirince açılır",
+  "todayNext": "Sıradakiler",
+  "todayDoneList": "Bugün tamamladıklarınız",
+  "todaySealedTitle": "Senin cevabın mühürlendi",
+  "todaySealedBody": "Yalnızca ikiniz açabilirsiniz",
+  "todayStartersEyebrow": "Konuşmaya bir yerden başlayın",
+  "todayStarterRemind": "Bu bana bir şey hatırlattı",
+  "settingsGroupForYou": "Sizin için",
+  "settingsGroupData": "Verileriniz",
+  "settingsGroupHelp": "Yardım",
+  "settingsGroupPrefs": "Tercihleriniz",
+  "settingsHelpRow": "Destek ve geri bildirim",
+  "settingsSafetyRow": "Güvenlik ve bildirme",
+  "settingsStateOn": "Açık",
+  "settingsStateOff": "Kapalı",
+  "settingsReminderValue": "{part} {time}",
+  "@settingsReminderValue": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDayMorning": "Sabah",
+  "settingsDayAfternoon": "Öğleden sonra",
+  "settingsDayEvening": "Akşam",
+  "askHeadline": "Hangi <i>soruyu</i> sormak istersiniz?"
 }

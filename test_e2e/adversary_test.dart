@@ -193,7 +193,7 @@ void main() {
       await d.screenshot('x03_welcome_after_remote_signout');
 
       // Nothing of the old session lingers on the way back in.
-      await d.tapText('Başla');
+      await d.tapText('Başlayalım');
       await d.untilText('E-postanla başlayalım.');
       expect(d.showsText('Oya'), isFalse);
       d.expectCleanFrame();

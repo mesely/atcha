@@ -10,12 +10,14 @@ import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../guides/domain/guide.dart';
+import '../../session/presentation/avatar_providers.dart';
 import '../../us/domain/milestones.dart';
 import '../../us/presentation/us_format.dart';
 import '../domain/memento.dart';
 import '../domain/review_models.dart';
 import '../domain/tr_month.dart';
 import 'monthly_review_providers.dart';
+import 'widgets/bab_frame.dart';
 import 'widgets/postcard.dart';
 
 /// Hatıralarımız: what the two of you have kept, as a chronology. Postcards
@@ -31,7 +33,8 @@ class MementosScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final async = ref.watch(mementosProvider);
     final mementos = async.value;
-    return AtchaPage(
+    return BabFrame(
+      title: l10n.monthlyMementosTitle,
       onRefresh: () async {
         ref
           ..invalidate(monthlyCardsProvider)
@@ -41,33 +44,35 @@ class MementosScreen extends ConsumerWidget {
             .catchError((Object _) => const <Memento>[]);
       },
       children: [
-        LoveBand(
-          love: AtchaLove.album,
-          height: 140,
-          child: AtchaPageTitle(
-            title: l10n.monthlyMementosTitle,
-            lead: l10n.monthlyMementosLead,
-          ),
-        ),
-        const SizedBox(height: AtchaSpace.xl),
         if (mementos == null)
           if (async.hasError)
-            ErrorState(
+            BabNote(
               title: l10n.monthlyErrorTitle,
               message: mapError(async.error!).message(l10n),
-              onRetry: () => ref.invalidate(mementosProvider),
+              actionLabel: l10n.commonRetry,
+              onAction: () => ref.invalidate(mementosProvider),
             )
           else
-            const Skeleton(child: SkeletonBox(height: 280))
+            const Padding(
+              padding: EdgeInsets.only(top: 24),
+              child: Skeleton(child: SkeletonBox(height: 280)),
+            )
         else if (mementos.isEmpty)
-          EmptyState(
+          BabNote(
             title: l10n.monthlyMementosEmptyTitle,
             message: l10n.monthlyMementosEmptyBody,
-            art: const LoveFigure(AtchaLove.blanket, height: 130),
-            centered: true,
           )
-        else
-          MementoTimeline(mementos: mementos),
+        else ...[
+          Text(
+            l10n.monthlyMementosLead,
+            style: AtType.small.copyWith(color: context.at.ivory2),
+          ),
+          MementoTimeline(
+            mementos: mementos,
+            left: ref.watch(myAvatarImageProvider),
+            right: ref.watch(partnerAvatarImageProvider),
+          ),
+        ],
       ],
     );
   }
@@ -75,35 +80,40 @@ class MementosScreen extends ConsumerWidget {
 
 /// The chronology: month-and-year headings, each with its keepsakes.
 class MementoTimeline extends StatelessWidget {
-  const MementoTimeline({super.key, required this.mementos});
+  const MementoTimeline({
+    super.key,
+    required this.mementos,
+    this.left,
+    this.right,
+  });
 
   final List<Memento> mementos;
+  final ImageProvider? left;
+  final ImageProvider? right;
 
   @override
   Widget build(BuildContext context) {
     final groups = groupMementos(mementos);
     final width = MediaQuery.sizeOf(context).width;
-    final cardWidth = (width - 2 * AtchaSpace.gutter - AtchaSpace.lg).clamp(
-      240.0,
-      340.0,
-    );
+    final cardWidth = (width - 48 - 24).clamp(240.0, 330.0);
     var index = 0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final g in groups) ...[
           _MonthHeader(year: g.year, month: g.month),
-          const SizedBox(height: AtchaSpace.lg),
+          const SizedBox(height: 22),
           for (final m in g.items) ...[
             _MementoView(
               memento: m,
               cardWidth: cardWidth,
+              left: left,
+              right: right,
               // A hand-placed look: neighbours lean opposite ways.
-              tilt: (index++).isEven ? -0.012 : 0.012,
+              tilt: (index++).isEven ? -1.5 : 1.5,
             ),
-            const SizedBox(height: AtchaSpace.xl),
+            const SizedBox(height: 28),
           ],
-          const SizedBox(height: AtchaSpace.md),
         ],
       ],
     );
@@ -117,35 +127,13 @@ class _MonthHeader extends StatelessWidget {
   final int month;
 
   @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
-    return Semantics(
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 28),
+    child: Semantics(
       header: true,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const CanvasRule(),
-          const SizedBox(height: AtchaSpace.lg),
-          Text.rich(
-            TextSpan(
-              children: [
-                TextSpan(text: TrMonth.of1(month).name),
-                TextSpan(
-                  text: '  $year',
-                  style: type.sectionTitle.copyWith(
-                    color: colors.textTertiary,
-                    fontSize: 16,
-                  ),
-                ),
-              ],
-            ),
-            style: type.sectionTitle.copyWith(color: colors.textPrimary),
-          ),
-        ],
-      ),
-    );
-  }
+      child: AtEyebrow('${TrMonth.of1(month).name} $year'),
+    ),
+  );
 }
 
 class _MementoView extends StatelessWidget {
@@ -153,11 +141,15 @@ class _MementoView extends StatelessWidget {
     required this.memento,
     required this.cardWidth,
     required this.tilt,
+    this.left,
+    this.right,
   });
 
   final Memento memento;
   final double cardWidth;
   final double tilt;
+  final ImageProvider? left;
+  final ImageProvider? right;
 
   @override
   Widget build(BuildContext context) => switch (memento.kind) {
@@ -165,11 +157,13 @@ class _MementoView extends StatelessWidget {
       card: memento.card!,
       width: cardWidth,
       tilt: tilt,
+      left: left,
+      right: right,
     ),
     MementoKind.journeyCompleted => _JourneyMemento(
       key: ValueKey(memento.id),
       session: memento.journey!,
-      tilt: tilt,
+      tilt: tilt / 2,
     ),
     MementoKind.milestone => _MilestoneMemento(
       key: ValueKey(memento.id),
@@ -184,17 +178,20 @@ class _CardMemento extends StatelessWidget {
     required this.card,
     required this.width,
     required this.tilt,
+    this.left,
+    this.right,
   });
 
   final MonthlyCard card;
   final double width;
   final double tilt;
+  final ImageProvider? left;
+  final ImageProvider? right;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final note = switch (card.seal) {
       SealLevel.full => null,
       SealLevel.half => l10n.monthlyMementoSealHalf,
@@ -203,6 +200,7 @@ class _CardMemento extends StatelessWidget {
     return Column(
       key: ValueKey('memento-card-${card.monthKey}'),
       children: [
+        const SizedBox(height: 8),
         AtchaPressable(
           onPressed: () => context.push(Routes.monthlyCard(card.monthKey)),
           semanticLabel: l10n.monthlyCardMonth(
@@ -210,23 +208,25 @@ class _CardMemento extends StatelessWidget {
           ),
           excludeChildSemantics: true,
           pressScale: context.motion.pressScaleSubtle,
-          borderRadius: AtchaRadius.lgAll,
-          builder: (context, state) =>
-              Postcard(card: card, width: width, tilt: tilt),
+          borderRadius: BorderRadius.circular(22),
+          builder: (context, state) => Postcard(
+            card: card,
+            width: width,
+            tilt: tilt,
+            leftImage: left,
+            rightImage: right,
+          ),
         ),
         if (note != null) ...[
-          const SizedBox(height: AtchaSpace.md),
-          Text(
-            note,
-            style: type.footnote.copyWith(color: colors.textSecondary),
-          ),
+          const SizedBox(height: 12),
+          Text(note, style: AtType.cap.copyWith(color: at.ivory2)),
         ],
       ],
     );
   }
 }
 
-/// A journey finished together: a paper strip with its art.
+/// A journey finished together: a paper with its art.
 class _JourneyMemento extends StatelessWidget {
   const _JourneyMemento({super.key, required this.session, required this.tilt});
 
@@ -236,64 +236,59 @@ class _JourneyMemento extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final at = context.at;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final title = session.title.resolve(
       Localizations.localeOf(context).languageCode,
     );
     final when = session.completedAt!.toLocal();
-    return PaperCard(
-      tilt: tilt / 2,
-      padding: const EdgeInsets.all(AtchaSpace.lg),
-      child: Builder(
-        builder: (context) => Row(
-          children: [
-            SizedBox(
-              width: 76,
-              height: 76,
-              child: GuideArt(
-                session.guideId,
-                session.category,
-                session.art,
-                maxHeight: 76,
-              ),
+    return AtPaper(
+      tilt: tilt,
+      padding: const EdgeInsets.all(16),
+      tapes: const [AtTapeSpec(AtHue.lav, left: 22, width: 64)],
+      child: Row(
+        children: [
+          SizedBox(
+            width: 76,
+            height: 76,
+            child: GuideArt(
+              session.guideId,
+              session.category,
+              session.art,
+              maxHeight: 76,
             ),
-            const SizedBox(width: AtchaSpace.lg),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Eyebrow(
-                    l10n.monthlyMementoJourney,
-                    color: context.inkSecondary,
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AtEyebrow(l10n.monthlyMementoJourney, onPaper: true),
+                const SizedBox(height: 4),
+                Text(
+                  title,
+                  style: AtType.lead.copyWith(
+                    fontSize: 19,
+                    height: 24 / 19,
+                    color: at.ink,
                   ),
-                  const SizedBox(height: AtchaSpace.xs),
-                  Text(
-                    title,
-                    style: context.type.sectionTitle.copyWith(
-                      color: context.ink,
-                      fontSize: 19,
-                      height: 1.25,
-                    ),
-                  ),
-                  const SizedBox(height: AtchaSpace.xs),
-                  Text(
-                    '${l10n.monthlyMementoJourneyBody}  ·  ${dayMonth(locale, when)}',
-                    style: context.type.footnote.copyWith(
-                      color: context.inkSecondary,
-                    ),
-                  ),
-                ],
-              ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '${l10n.monthlyMementoJourneyBody}  ·  ${dayMonth(locale, when)}',
+                  style: AtType.cap.copyWith(color: at.ink2),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 }
 
-/// A day that marks your story, as a stamp: a numeral in a scalloped seal
-/// and what it marks.
+/// A day that marks your story, as a stamp: a numeral in a dashed seal and
+/// what it marks.
 class _MilestoneMemento extends StatelessWidget {
   const _MilestoneMemento({super.key, required this.milestone});
 
@@ -302,10 +297,9 @@ class _MilestoneMemento extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final locale = Localizations.localeOf(context).toLanguageTag();
-    final ink = colors.hue(AtchaHue.memories).ink;
+    final ink = at.hue(AtHue.kraft).deep;
     return Semantics(
       container: true,
       label:
@@ -322,11 +316,11 @@ class _MilestoneMemento extends StatelessWidget {
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Padding(
-                      padding: const EdgeInsets.all(AtchaSpace.sm),
+                      padding: const EdgeInsets.all(8),
                       child: Text(
                         milestoneNumeral(l10n, milestone),
                         textScaler: TextScaler.noScaling,
-                        style: type.sectionTitle.copyWith(
+                        style: AtType.lead.copyWith(
                           color: ink,
                           fontStyle: FontStyle.italic,
                         ),
@@ -336,19 +330,19 @@ class _MilestoneMemento extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: AtchaSpace.lg),
+            const SizedBox(width: 16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     milestoneLabel(l10n, milestone),
-                    style: type.bodyStrong.copyWith(color: colors.textPrimary),
+                    style: AtType.rowTitle.copyWith(color: at.ivory),
                   ),
-                  const SizedBox(height: AtchaSpace.xxs),
+                  const SizedBox(height: 2),
                   Text(
                     DateFormat.yMMMMd(locale).format(milestone.date),
-                    style: type.footnote.copyWith(color: colors.textSecondary),
+                    style: AtType.cap.copyWith(color: at.ivory2),
                   ),
                 ],
               ),
@@ -360,6 +354,7 @@ class _MilestoneMemento extends StatelessWidget {
   }
 }
 
+/// A dashed circle, as the board's stamp.
 class _StampPainter extends CustomPainter {
   _StampPainter(this.ink);
 
@@ -368,30 +363,23 @@ class _StampPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final c = size.center(Offset.zero);
-    final r = size.width / 2 - 2;
-    const teeth = 14;
-    final path = Path();
-    for (var i = 0; i < teeth * 2; i++) {
-      final a = math.pi * i / teeth;
-      final rr = i.isEven ? r : r - 3.2;
-      final p = Offset(c.dx + rr * math.cos(a), c.dy + rr * math.sin(a));
-      if (i == 0) {
-        path.moveTo(p.dx, p.dy);
-      } else {
-        path.lineTo(p.dx, p.dy);
+    final r = size.width / 2 - 1;
+    canvas.drawCircle(c, r, Paint()..color = ink.withValues(alpha: 0.12));
+    final ring = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2
+      ..color = ink.withValues(alpha: 0.85);
+    final path = Path()..addOval(Rect.fromCircle(center: c, radius: r));
+    for (final metric in path.computeMetrics()) {
+      var d = 0.0;
+      while (d < metric.length) {
+        canvas.drawPath(
+          metric.extractPath(d, math.min(d + 5, metric.length)),
+          ring,
+        );
+        d += 8.2;
       }
     }
-    path.close();
-    canvas
-      ..drawPath(path, Paint()..color = ink.withValues(alpha: 0.12))
-      ..drawPath(
-        path,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.5
-          ..strokeJoin = StrokeJoin.round
-          ..color = ink.withValues(alpha: 0.85),
-      );
   }
 
   @override

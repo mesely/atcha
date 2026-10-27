@@ -12,16 +12,18 @@ import '../../../design/design.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../couple/presentation/widgets/fade_up.dart';
 import '../../onboarding/data/onboarding_draft.dart';
+import '../../onboarding/presentation/widgets/flow_layout.dart';
 
-/// The opening: four short story pages, each an original two-circle scene
-/// and one serif line, with both ways in always within reach.
+/// The opening: four short story pages, each the pair in its own arch on the
+/// felt wall, one serif line with its italic word, one quiet sentence; both
+/// ways in always within reach (`onb-welcome` of the board).
 ///
-///   1  one question a day, just for the two of you
+///   1  a calm place for the two of you, one small question a day
 ///   2  answer on your own: it stays sealed
 ///   3  open them together
-///   4  your story grows
+///   4  your story adds up
 ///
-/// Swiping is optional: "Başla" and "Davet kodum var" never move.
+/// Swiping is optional: "Başlayalım" and "Zaten hesabım var" never move.
 class WelcomeScreen extends ConsumerStatefulWidget {
   const WelcomeScreen({super.key});
 
@@ -54,15 +56,9 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
     } else if (_entrance.isDismissed) {
       _entrance.forward();
     }
-    for (final scene in AtchaIllustration.onboarding) {
-      AtchaScene.precache(scene);
+    for (final story in _stories(context.l10n)) {
+      unawaited(precacheImage(AssetImage(story.love.asset), context));
     }
-    // The bespoke story art, once built: decoded before the first swipe.
-    unawaited(
-      precacheAtchaArtwork(context, [
-        for (final s in _stories(context.l10n)) s.artwork,
-      ], logicalWidth: _StoryPage.maxArtWidth),
-    );
   }
 
   @override
@@ -72,10 +68,8 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
     super.dispose();
   }
 
-  Future<void> _start({required bool haveCode}) async {
-    await ref
-        .read(onboardingStoreProvider)
-        .setConnectIntent(haveCode ? ConnectMode.enter : null);
+  Future<void> _start() async {
+    await ref.read(onboardingStoreProvider).setConnectIntent(null);
     if (mounted) await context.push(Routes.auth);
   }
 
@@ -92,8 +86,11 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
+    final at = context.at;
     final stories = _stories(l10n);
+    // Read outside the SafeArea, which takes the insets away from its child.
+    final insets = MediaQuery.paddingOf(context);
+    final bottomInset = insets.bottom;
 
     final rise = CurvedAnimation(
       parent: _entrance,
@@ -105,18 +102,13 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
     );
 
     return Scaffold(
+      backgroundColor: Colors.transparent,
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: WelcomeScreen.maxWidth),
             child: Column(
               children: [
-                const SizedBox(height: AtchaSpace.md),
-                FadeUp(
-                  animation: actions,
-                  distance: 0,
-                  child: const _Wordmark(),
-                ),
                 Expanded(
                   child: PageView.builder(
                     controller: _pages,
@@ -125,6 +117,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
                     itemBuilder: (context, i) => _StoryPage(
                       index: i,
                       story: stories[i],
+                      topInset: insets.top,
                       pages: _pages,
                       entrance: i == 0 ? rise : null,
                     ),
@@ -134,11 +127,11 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
                   animation: actions,
                   distance: context.motion.fadeUpDistance,
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AtchaSpace.gutter,
-                      AtchaSpace.sm,
-                      AtchaSpace.gutter,
-                      AtchaSpace.lg,
+                    padding: EdgeInsets.fromLTRB(
+                      24,
+                      0,
+                      24,
+                      math.max(0, 36 - bottomInset),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -151,40 +144,32 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
                             ),
                             excludeSemantics: true,
                             child: SizedBox(
-                              height: AtchaSpace.x2l,
+                              height: 36,
                               child: Center(
                                 child: SmoothPageIndicator(
                                   controller: _pages,
                                   count: WelcomeScreen.pageCount,
                                   onDotClicked: _goTo,
                                   effect: ExpandingDotsEffect(
-                                    dotHeight: AtchaSpace.sm - 2,
-                                    dotWidth: AtchaSpace.sm - 2,
+                                    dotHeight: 6,
+                                    dotWidth: 6,
                                     expansionFactor: 4,
-                                    activeDotColor: colors.textPrimary,
-                                    dotColor: colors.textPrimary.withValues(
-                                      alpha: 0.24,
-                                    ),
+                                    activeDotColor: at.ivory,
+                                    dotColor: at.ivory.withValues(alpha: .26),
                                   ),
                                 ),
                               ),
                             ),
                           ),
                         ),
-                        const SizedBox(height: AtchaSpace.lg),
-                        AtchaButton.primary(
-                          label: l10n.welcomeStart,
-                          trailingIcon: AtchaIcons.forward,
-                          haptic: AtchaHaptic.light,
-                          onPressed: () => _start(haveCode: false),
+                        FlowButton(
+                          kind: AtButtonKind.canvas,
+                          label: l10n.welcomeAtStart,
+                          onPressed: _start,
                         ),
-                        const SizedBox(height: AtchaSpace.xs),
-                        AtchaButton.tertiary(
-                          label: l10n.welcomeHaveCode,
-                          icon: AtchaIcons.link,
-                          expand: true,
-                          onPressed: () => _start(haveCode: true),
-                        ),
+                        // The link's target is 48 high; the board sets its
+                        // 20 px of text 14 px under the button.
+                        AtLink(l10n.welcomeAtHaveAccount, onPressed: _start),
                       ],
                     ),
                   ),
@@ -198,165 +183,160 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
   }
 }
 
-/// A story page: its bespoke art ([artwork]) and the original scene that
-/// stands in until that art is built.
-typedef _Story = ({
-  AtchaArtwork artwork,
-  AtchaIllustration scene,
-  String title,
-  String body,
-});
+/// One story page: the pair's scene, the line, the sentence.
+typedef _Story = ({AtchaLove love, String title, String body});
 
 List<_Story> _stories(AppLocalizations l10n) => [
   (
-    artwork: AtchaArtwork.welcome,
-    scene: AtchaIllustration.onboardingDaily,
-    title: l10n.welcomeTitle,
-    body: l10n.welcomeStoryBody1,
+    love: AtchaLove.embrace,
+    title: l10n.welcomeAtTitle1,
+    body: l10n.welcomeAtBody1,
   ),
   (
-    artwork: AtchaArtwork.answerSeparately,
-    scene: AtchaIllustration.onboardingSealed,
-    title: l10n.welcomeStoryTitle2,
-    body: l10n.welcomeStoryBody2,
+    love: AtchaLove.think,
+    title: l10n.welcomeAtTitle2,
+    body: l10n.welcomeAtBody2,
   ),
   (
-    artwork: AtchaArtwork.reveal,
-    scene: AtchaIllustration.onboardingReveal,
-    title: l10n.welcomeStoryTitle3,
-    body: l10n.welcomeStoryBody3,
+    love: AtchaLove.cheers,
+    title: l10n.welcomeAtTitle3,
+    body: l10n.welcomeAtBody3,
   ),
   (
-    artwork: AtchaArtwork.sharedHistory,
-    scene: AtchaIllustration.onboardingStory,
-    title: l10n.welcomeStoryTitle4,
-    body: l10n.welcomeStoryBody4,
+    love: AtchaLove.album,
+    title: l10n.welcomeAtTitle4,
+    body: l10n.welcomeAtBody4,
   ),
 ];
 
-/// The brand mark and the name, small and quiet, at the top.
-class _Wordmark extends StatelessWidget {
-  const _Wordmark();
-
-  static const markWidth = 30.0;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Semantics(
-      header: true,
-      label: context.l10n.appName,
-      excludeSemantics: true,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          AtchaScene(
-            context.colors.isLight
-                ? AtchaIllustration.markWine
-                : AtchaIllustration.markIvory,
-            width: markWidth,
-          ),
-          const SizedBox(width: AtchaSpace.sm),
-          Text(
-            context.l10n.appName,
-            style: context.type.overline.copyWith(
-              color: colors.textPrimary,
-              letterSpacing: 3,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// One story: the scene, the line, the sentence. While the page moves, the
-/// scene drifts a little slower than the words (parallax) and both fade, so
-/// a swipe feels like turning a page rather than sliding a panel.
+/// One story in the board's arrangement: the arch stage (330 x 302 on the
+/// board), the headline 28 under it (46 / 50 serif), the line 14 under that.
+/// While the page moves, the scene drifts a little slower than the words
+/// (parallax) and both fade, so a swipe turns a page instead of sliding a
+/// panel.
 class _StoryPage extends StatelessWidget {
   const _StoryPage({
     required this.index,
     required this.story,
+    required this.topInset,
     required this.pages,
     this.entrance,
   });
 
   final int index;
   final _Story story;
+
+  /// The status bar's height, which the page sits under.
+  final double topInset;
   final PageController pages;
 
   /// The first page also plays the opening entrance.
   final Animation<double>? entrance;
 
-  /// Scene on its own canvas (360×320); never wider than this.
-  static const maxArtWidth = 360.0;
+  /// The board's stage: 330 high, 20 px in from the gutter on each side.
+  static const double stageHeight = 330;
+  static const double minStageHeight = 150;
 
-  /// Space the words need under the scene before it starts to shrink.
-  static const textReserve = 216.0;
+  /// Where the stage's top sits on the board, from the screen's top.
+  static const double boardStageTop = 98;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final reduced = context.motion.reduced;
-    final compact = MediaQuery.sizeOf(context).height < 720;
+    final inset = topInset;
+    final scaler = MediaQuery.textScalerOf(context);
+    final headStyle = AtType.display.copyWith(
+      fontSize: 46,
+      height: 50 / 46,
+      color: at.ivory,
+    );
+    final bodyStyle = AtType.small.copyWith(color: at.ivory2);
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final variant = colors.variant;
-        final bespoke = story.artwork.isBuilt(variant);
-        final ratio = bespoke
-            ? story.artwork.aspectFor(variant)
-            : story.scene.aspectRatio;
-        final artWidth = math.max(
-          0.0,
-          math.min(
-            math.min(constraints.maxWidth, maxArtWidth),
-            // Larger text needs more room for the words: the scene gives
-            // way first, so the lines never slide under the page dots.
+        final width = constraints.maxWidth;
+        final textWidth = math.min(280.0, width - 48);
+        final headScaler = AtchaType.wordSafeDisplayScaler(
+          context,
+          text: atPlain(story.title),
+          style: headStyle,
+          maxWidth: width - 48,
+        );
+        final headPainter = TextPainter(
+          text: atRich(story.title, headStyle),
+          textAlign: TextAlign.center,
+          textDirection: TextDirection.ltr,
+          textScaler: headScaler,
+        )..layout(maxWidth: width - 48);
+        final bodyPainter = TextPainter(
+          text: TextSpan(text: story.body, style: bodyStyle),
+          textAlign: TextAlign.center,
+          textDirection: TextDirection.ltr,
+          textScaler: scaler,
+        )..layout(maxWidth: textWidth);
+        final headHeight = headPainter.height;
+        final bodyHeight = bodyPainter.height;
+        headPainter.dispose();
+        bodyPainter.dispose();
+
+        // The stage starts where the board's does (98 from the top) on a
+        // tall screen, and closer to the top on a short one.
+        final topGap = math.max(12.0, boardStageTop - inset);
+        final stageH =
             (constraints.maxHeight -
-                    textReserve *
-                        MediaQuery.textScalerOf(context)
-                            .clamp(maxScaleFactor: 2.2)
-                            .scale(1)) *
-                ratio,
+                    topGap -
+                    28 -
+                    headHeight -
+                    14 -
+                    bodyHeight -
+                    8)
+                .clamp(minStageHeight, stageHeight);
+        // The board's arch is 302 wide on 330: it keeps its proportion when
+        // large text takes its height.
+        final stageW = math.min(math.min(width - 88, 330.0), stageH * 0.915);
+
+        final art = SizedBox(
+          width: stageW,
+          height: stageH,
+          child: AtStage(
+            arch: true,
+            wall: at.felt,
+            floor: at.sun ? const Color(0x1F3A0F22) : const Color(0x38000000),
+            // The board's figure is 290 high on a 330 stage, 5 % off the
+            // floor; the shipped cut-outs keep 18 px of air around it.
+            sceneHeightFactor: 0.918,
+            sceneBottomFactor: 0.035,
+            scene: LayoutBuilder(
+              builder: (context, c) =>
+                  LoveFigure(story.love, height: c.maxHeight, settle: false),
+            ),
           ),
         );
 
-        final scene = AtchaScene(story.scene, width: artWidth);
-        // The first page is the pair: Atcha's face, from the first second.
-        final art = index == 0
-            ? LoveFigure(
-                AtchaLove.embrace,
-                height: artWidth * 0.95,
-                settle: false,
-              )
-            : bespoke
-            ? AtchaArt(story.artwork, width: artWidth, fallback: scene)
-            : scene;
-        final words = Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.gutter),
-          child: Column(
-            children: [
-              Semantics(
-                header: true,
-                child: Text(
-                  story.title,
-                  textAlign: TextAlign.center,
-                  textScaler: AtchaType.displayScaler(context),
-                  style: (compact ? type.momentSmall : type.moment).copyWith(
-                    color: colors.textPrimary,
-                  ),
-                ),
+        final words = Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Semantics(
+              header: true,
+              label: atPlain(story.title).replaceAll('\n', ' '),
+              excludeSemantics: true,
+              child: Text.rich(
+                atRich(story.title, headStyle),
+                textAlign: TextAlign.center,
+                textScaler: headScaler,
               ),
-              const SizedBox(height: AtchaSpace.md),
-              Text(
+            ),
+            const SizedBox(height: 14),
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: textWidth),
+              child: Text(
                 story.body,
                 textAlign: TextAlign.center,
-                style: type.body.copyWith(color: colors.textSecondary),
+                style: bodyStyle,
               ),
-            ],
-          ),
+            ),
+          ],
         );
 
         return SingleChildScrollView(
@@ -364,8 +344,8 @@ class _StoryPage extends StatelessWidget {
           child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: constraints.maxHeight),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
               children: [
+                SizedBox(height: topGap),
                 _Parallax(
                   pages: pages,
                   index: index,
@@ -384,7 +364,7 @@ class _StoryPage extends StatelessWidget {
                           child: art,
                         ),
                 ),
-                SizedBox(height: compact ? AtchaSpace.md : AtchaSpace.xl),
+                const SizedBox(height: 28),
                 _Parallax(
                   pages: pages,
                   index: index,

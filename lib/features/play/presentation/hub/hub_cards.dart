@@ -1,131 +1,31 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
-import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../guides/domain/guide.dart';
 import '../../../guides/presentation/journey_meta.dart';
-import '../../domain/pack_catalog.dart';
-import '../../domain/topic_bond.dart';
+import '../../../premium/presentation/widgets/atcha_plus_pill.dart';
 import '../play_format.dart';
-import 'bond_blocks.dart';
+import 'atolye_looks.dart';
 import 'play_visuals.dart';
 
-/// A topic as the pair does it: its round medallion in the topic's hue and
-/// the title underneath (bare type, no box), and, once there is a [bond], the
-/// five stars of the couple's stage in it.
-class ThemeCard extends StatelessWidget {
-  const ThemeCard({
-    super.key,
-    required this.pack,
-    required this.onPressed,
-    this.medalSize = 88,
-    this.bond,
-  });
-
-  final ThemePack pack;
-  final VoidCallback onPressed;
-  final double medalSize;
-
-  /// The couple's bond in this topic: its stars and stage show under the name.
-  final TopicBond? bond;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final type = context.type;
-    final colors = context.colors;
-    final title = localized(context, pack.title);
-    final nameStyle = type.footnote.copyWith(
-      color: colors.textPrimary,
-      fontWeight: FontWeight.w600,
-    );
-    final nameHeight = MediaQuery.textScalerOf(context)
-        .scale(nameStyle.fontSize! * nameStyle.height! * 2);
-    return AtchaPressable(
-      onPressed: onPressed,
-      semanticLabel: [
-        if (bond != null && !pack.locked)
-          l10n.bondCoverSemantics(title, bondStageName(l10n, bond!.stage))
-        else
-          title,
-        if (pack.locked) l10n.playLockedPremium,
-      ].join(', '),
-      excludeChildSemantics: true,
-      borderRadius: AtchaRadius.lgAll,
-      pressScale: context.motion.pressScaleSubtle,
-      builder: (context, state) => Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              TopicMedal(pack.id, size: medalSize),
-              if (pack.locked)
-                const Positioned(right: 0, top: 0, child: LockDot()),
-            ],
-          ),
-          const SizedBox(height: AtchaSpace.sm),
-          // Two lines are reserved, so the stars of a row sit on one line
-          // whatever the names.
-          SizedBox(
-            height: nameHeight,
-            child: Center(
-              child: Text(
-                title,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: nameStyle,
-              ),
-            ),
-          ),
-          if (bond != null && !pack.locked) ...[
-            const SizedBox(height: AtchaSpace.xs),
-            BondStars(
-              bond: bond!,
-              color: colors.hue(AtchaHue.talk).ink,
-              size: 13,
-            ),
-            const SizedBox(height: 2),
-            Text(
-              bondStageName(l10n, bond!.stage),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: type.caption.copyWith(
-                color: colors.textTertiary,
-                fontSize: 11,
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-/// A journey as calm, editorial paper. The hierarchy is fixed: what it is
-/// about (the cover, the title), why you might do it (the line under it), how
-/// long, how many steps, where you are: the last three are [JourneyMeta], in
-/// the same slots on every card whatever the words.
+/// A journey as a paper of the board (`kesfet-dates`): what it is about as
+/// the eyebrow (TEŞEKKÜR, RİTÜEL), its name in the serif, a paper-cut object
+/// stuck on its corner, and its two facts in the same two slots on every card
+/// whatever the words: how long (a chip with a clock) and how many steps.
+/// Where the couple is stays apart, under them, and only when there is
+/// something to say.
 class GuideCard extends StatelessWidget {
   const GuideCard({
     super.key,
     required this.guide,
     required this.onPressed,
-    this.expand = false,
-    this.compact = false,
     this.progress,
   });
 
   final GuideSummary guide;
   final VoidCallback onPressed;
-
-  /// Fill the height the parent gives (shelves); otherwise wrap.
-  final bool expand;
-
-  /// Keşfet's shelf: a wider, lower cover and fewer words, so journeys sit
-  /// under the main content instead of competing with it.
-  final bool compact;
 
   /// Where the couple is while a session of this journey is open.
   final JourneyProgress? progress;
@@ -133,6 +33,7 @@ class GuideCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final at = context.at;
     final title = localized(context, guide.title);
     final category = guideCategoryLabel(l10n, guide.category);
     final active = guide.activeSessionId != null;
@@ -145,8 +46,8 @@ class GuideCard extends StatelessWidget {
       done: done,
       locked: locked,
     );
-    return PaperCard(
-      hue: AtchaHue.journey,
+    final (object, hue) = journeyLook(guide.category);
+    return AtPaper(
       onPressed: onPressed,
       semanticLabel: [
         category,
@@ -155,80 +56,192 @@ class GuideCard extends StatelessWidget {
         l10n.guideStepCount(guide.stepCount),
         ?state,
       ].join(', '),
-      padding: compact
-          ? const EdgeInsets.all(AtchaSpace.md)
-          : const EdgeInsets.fromLTRB(
-              AtchaSpace.lg + 2,
-              AtchaSpace.lg + 2,
-              AtchaSpace.lg + 2,
-              AtchaSpace.lg,
+      padding: const EdgeInsets.all(18),
+      over: [
+        Positioned(
+          right: -6,
+          top: -18,
+          child: AtSticker(tilt: 4, child: AtObject(object, hue, size: 62)),
+        ),
+      ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(right: 44),
+            child: AtEyebrow(category, onPaper: true),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            title,
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+            style: AtType.lead.copyWith(
+              fontSize: 21,
+              height: 26 / 21,
+              color: at.ink,
             ),
-      child: Builder(
-        builder: (context) {
-          final type = context.type;
-          final colors = context.colors;
-          final titleStyle = (compact ? type.headline : type.title3).copyWith(
-            color: context.ink,
-          );
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
-            children: [
-              ClipRRect(
-                borderRadius: AtchaRadius.smAll,
-                child: AspectRatio(
-                  aspectRatio: compact ? 2.2 : 1.5,
-                  child: GuideArt(guide.id, guide.category, guide.art),
-                ),
-              ),
-              SizedBox(height: compact ? AtchaSpace.sm : AtchaSpace.md),
-              // What it is (left) and where you are (right) share the first
-              // line; the facts sit at the foot, at the same height on every
-              // card.
-              Padding(
-                padding: const EdgeInsets.only(top: AtchaSpace.xs),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        category.toUpperCase(),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: type.overline.copyWith(color: colors.roseDeep),
-                      ),
-                    ),
-                    JourneyStateBadge(
-                      progress: active ? open : null,
-                      done: done,
-                      locked: locked,
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: AtchaSpace.xxs),
-              Text(
-                title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: titleStyle,
-              ),
-              const SizedBox(height: AtchaSpace.xs),
-              Text(
-                localized(context, guide.subtitle),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: type.subhead.copyWith(color: context.inkSecondary),
-              ),
-              if (expand)
-                const Spacer()
-              else
-                const SizedBox(height: AtchaSpace.md),
-              if (expand) const SizedBox(height: AtchaSpace.md),
-              JourneyFacts(minutes: guide.minutes, steps: guide.stepCount),
-            ],
-          );
-        },
+            textScaler: AtchaType.displayScaler(context),
+          ),
+          const SizedBox(height: 12),
+          JourneyChips(minutes: guide.minutes, steps: guide.stepCount),
+          if (locked || active || done) ...[
+            const SizedBox(height: 10),
+            _JourneyState(
+              progress: active ? open : null,
+              done: done,
+              locked: locked,
+              hue: hue,
+            ),
+          ],
+        ],
       ),
+    );
+  }
+}
+
+/// Two facts of a journey as chips in fixed slots: how long (with the clock)
+/// and how many steps. Each slot is as wide as its widest plausible words
+/// ("88 dk", "88 adım"), so the second begins at the same place on every card;
+/// when large text leaves too little room the slots go under one another.
+class JourneyChips extends StatelessWidget {
+  const JourneyChips({super.key, required this.minutes, required this.steps});
+
+  final int minutes;
+  final int steps;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Wrap(
+      spacing: 10,
+      runSpacing: 8,
+      children: [
+        _FactChip(
+          icon: AtIcons.clock,
+          text: l10n.guideMinutes(minutes),
+          sample: l10n.guideMinutes(88),
+        ),
+        _FactChip(
+          text: l10n.guideStepCount(steps),
+          sample: l10n.guideStepCount(88),
+        ),
+      ],
+    );
+  }
+}
+
+class _FactChip extends StatelessWidget {
+  const _FactChip({required this.text, required this.sample, this.icon});
+
+  final String text;
+  final String sample;
+  final String? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final style = AtType.cap.copyWith(
+      color: at.ink,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
+    double measure(String s) {
+      final p = TextPainter(
+        text: TextSpan(text: s, style: style),
+        textDirection: TextDirection.ltr,
+        textScaler: MediaQuery.textScalerOf(context),
+        maxLines: 1,
+      )..layout();
+      final w = p.width;
+      p.dispose();
+      return w;
+    }
+
+    final inner =
+        (icon == null ? 0 : 22) + math.max(measure(sample), measure(text));
+    return Semantics(
+      label: text,
+      excludeSemantics: true,
+      child: Container(
+        height: 30,
+        width: inner + (icon == null ? 28 : 24),
+        alignment: Alignment.center,
+        decoration: ShapeDecoration(
+          color: at.ink.withValues(alpha: .06),
+          shape: StadiumBorder(
+            side: BorderSide(color: at.ink.withValues(alpha: .2), width: 1.2),
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (icon != null) ...[
+              AtIcon(icon!, size: 16, color: at.ink2),
+              const SizedBox(width: 6),
+            ],
+            Text(text, maxLines: 1, softWrap: false, style: style),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Where the couple is in a journey: a dot in its hue and the words, a check
+/// when it was finished, the Atcha+ pill when it is locked.
+class _JourneyState extends StatelessWidget {
+  const _JourneyState({
+    required this.done,
+    required this.locked,
+    required this.hue,
+    this.progress,
+  });
+
+  final JourneyProgress? progress;
+  final bool done;
+  final bool locked;
+  final AtHue hue;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final at = context.at;
+    if (locked) return const AtchaPlusPill(dense: true, onPaper: true);
+    final style = AtType.cap.copyWith(color: at.ink2);
+    final p = progress;
+    if (p != null) {
+      final counts = p.known ? l10n.journeyProgress(p.done, p.total) : null;
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 8,
+            height: 8,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: at.hue(hue).deep,
+            ),
+          ),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              [l10n.guideInProgressBadge, ?counts].join(' '),
+              style: style.copyWith(
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        AtIcon(AtIcons.check, size: 16, color: at.ink2),
+        const SizedBox(width: 6),
+        Text(l10n.guideCompletedBadge, style: style),
+      ],
     );
   }
 }

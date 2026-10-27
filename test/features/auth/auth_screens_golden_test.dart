@@ -3,7 +3,9 @@ library;
 
 import 'dart:async';
 
+import 'package:atcha/app/splash_screen.dart';
 import 'package:atcha/core/supabase/failure.dart';
+import 'package:atcha/design/tokens.dart' show AtchaThemeVariant;
 import 'package:atcha/features/auth/data/auth_repository.dart';
 import 'package:atcha/features/auth/presentation/sign_in_screen.dart';
 import 'package:atcha/features/auth/presentation/verify_code_screen.dart';
@@ -21,7 +23,7 @@ void main() {
 
   group('welcome', () {
     for (final device in devices) {
-      testWidgets('light ${device.name}', (tester) async {
+      testWidgets('wine ${device.name}', (tester) async {
         await pumpFlow(
           tester,
           const WelcomeScreen(),
@@ -29,18 +31,18 @@ void main() {
           device: device,
           forGolden: true,
         );
-        await expectFlowGolden(tester, 'welcome_light', device);
+        await expectFlowGolden(tester, 'welcome_wine', device);
       });
     }
-    testWidgets('dark', (tester) async {
+    testWidgets('sun', (tester) async {
       await pumpFlow(
         tester,
         const WelcomeScreen(),
         FlowFakes(),
-        brightness: Brightness.dark,
+        variant: AtchaThemeVariant.yellow,
         forGolden: true,
       );
-      await expectFlowGolden(tester, 'welcome_dark', AtchaDevice.standard);
+      await expectFlowGolden(tester, 'welcome_sun', AtchaDevice.standard);
     });
     testWidgets('text 2.0', (tester) async {
       await pumpFlow(
@@ -52,7 +54,7 @@ void main() {
       );
       await expectFlowGolden(tester, 'welcome_text2x', AtchaDevice.standard);
     });
-    testWidgets('mid-sequence (circles meeting)', (tester) async {
+    testWidgets('mid-sequence', (tester) async {
       await pumpFlow(
         tester,
         const WelcomeScreen(),
@@ -82,15 +84,15 @@ void main() {
         await expectFlowGolden(tester, 'signin_idle', device);
       });
     }
-    testWidgets('idle dark', (tester) async {
+    testWidgets('idle sun', (tester) async {
       await pumpFlow(
         tester,
         const SignInScreen(),
         FlowFakes(),
-        brightness: Brightness.dark,
+        variant: AtchaThemeVariant.yellow,
         forGolden: true,
       );
-      await expectFlowGolden(tester, 'signin_idle_dark', AtchaDevice.standard);
+      await expectFlowGolden(tester, 'signin_idle_sun', AtchaDevice.standard);
     });
     testWidgets('text 2.0', (tester) async {
       await pumpFlow(
@@ -161,21 +163,17 @@ void main() {
         await expectFlowGolden(tester, 'verify_cooldown', device);
       });
     }
-    testWidgets('dark, partly typed', (tester) async {
+    testWidgets('sun, partly typed', (tester) async {
       await pumpFlow(
         tester,
         const VerifyCodeScreen(email: email),
         FlowFakes(),
-        brightness: Brightness.dark,
+        variant: AtchaThemeVariant.yellow,
         forGolden: true,
       );
       await tester.enterText(find.byType(TextField), '482');
       await tester.pump(const Duration(milliseconds: 300));
-      await expectFlowGolden(
-        tester,
-        'verify_typing_dark',
-        AtchaDevice.standard,
-      );
+      await expectFlowGolden(tester, 'verify_typing_sun', AtchaDevice.standard);
     });
     testWidgets('wrong code', (tester) async {
       await pumpFlow(
@@ -209,6 +207,37 @@ void main() {
         forGolden: true,
       );
       await expectFlowGolden(tester, 'verify_text2x', AtchaDevice.standard);
+    });
+  });
+
+  group('splash', () {
+    for (final (look, variant) in [
+      ('wine', AtchaThemeVariant.red),
+      ('sun', AtchaThemeVariant.yellow),
+    ]) {
+      testWidgets('loading · $look', (tester) async {
+        final fakes = FlowFakes(session: FlowSessions.fresh());
+        fakes.sessions.fetchGate = Completer<void>();
+        await pumpFlow(
+          tester,
+          const SplashScreen(),
+          fakes,
+          variant: variant,
+          forGolden: true,
+        );
+        await expectFlowGolden(tester, 'splash_$look', AtchaDevice.standard);
+      });
+    }
+    testWidgets('the first load failed', (tester) async {
+      // No cached session and a fetch that throws: say so, offer retry.
+      final fakes = FlowFakes(session: FlowSessions.fresh());
+      fakes.sessions.onFetch = (_) => throw const OfflineFailure();
+      await pumpFlow(tester, const SplashScreen(), fakes, forGolden: true);
+      await expectFlowGolden(
+        tester,
+        'splash_failed_wine',
+        AtchaDevice.standard,
+      );
     });
   });
 }

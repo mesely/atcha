@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../core/realtime/couple_pulse.dart';
+import '../../../../core/time/clock.dart';
 import '../../../../core/time/relative_activity_time.dart';
+import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../question/domain/activity_item.dart';
 import '../../../session/presentation/avatar_providers.dart';
 import '../../../session/presentation/session_controller.dart';
 import '../../../together/data/together_repository.dart';
 import '../../../together/domain/together.dart';
-import '../../../together/presentation/couple_faces.dart';
 import '../../domain/discussion.dart';
 import '../discussion_labels.dart';
 
@@ -58,147 +61,89 @@ String konusPreview(
   };
 }
 
-/// The newest conversation, as a card beside the couple at the top of Konuş:
-/// who spoke last, what it is about, the last words. One tap opens it.
-class KonusLatest extends ConsumerWidget {
-  const KonusLatest({super.key, required this.summary, required this.onOpen});
+/// The time at a conversation's top right, as a chat list writes it: the
+/// clock for today ("21:08"), "Dün", the weekday for this week ("Paz"), the
+/// date after that.
+String konusTime(DateTime at, DateTime now, AppLocalizations l10n) {
+  final tag = l10n.localeName;
+  final local = at.toLocal();
+  final today = DateTime(now.year, now.month, now.day);
+  final day = DateTime(local.year, local.month, local.day);
+  final days = today.difference(day).inDays;
+  if (days <= 0) return DateFormat.Hm(tag).format(local);
+  if (days == 1) return l10n.timeYesterday;
+  if (days < 7) return DateFormat.E(tag).format(local);
+  return DateFormat.MMMd(tag).format(local);
+}
 
-  final DiscussionSummary summary;
-  final VoidCallback onOpen;
+/// [konusTime], kept right as the day turns.
+class KonusTime extends ConsumerWidget {
+  const KonusTime({super.key, required this.at});
+
+  final DateTime at;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
-    final s = summary;
-    final session = ref.watch(sessionProvider).value;
-    final partnerName = session?.partner?.firstName ?? l10n.partnerFallbackName;
-    final title = discussionTitle(context, s).title;
-    final preview = konusPreview(l10n, s, partnerName);
-    final at = s.lastActivityAt;
-    final family = AtchaFamily.fromKey(s.gameTypeId);
-    final accent = family == null ? colors.rose : colors.family(family).ink;
-    final waitingOnYou = s.partnerAnswered > s.myAnswered;
-    final alert = s.unreadCount > 0 || s.unread || waitingOnYou;
-    return AtchaPressable(
-      key: const ValueKey('konus-latest'),
-      onPressed: onOpen,
-      semanticLabel: [
-        discussionCategoryLabel(context, s),
-        title,
-        preview,
-        if (s.unreadCount > 0)
-          l10n.todayUnreadMessages(s.unreadCount)
-        else if (s.unread)
-          l10n.discussUnreadSemantics,
-      ].join(', '),
-      excludeChildSemantics: true,
-      borderRadius: AtchaRadius.lgAll,
-      builder: (context, state) => Container(
-        padding: const EdgeInsets.all(AtchaSpace.md),
-        decoration: BoxDecoration(
-          borderRadius: AtchaRadius.lgAll,
-          color: context.veil(alert ? 0.12 : 0.08),
-          border: Border.all(
-            color: alert ? accent.withValues(alpha: 0.55) : context.veil(0.1),
-          ),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _ConversationMark(
-              byMe: s.lastMessage?.mine ?? false,
-              name: s.lastMessage?.mine ?? false
-                  ? (session?.me.firstName ?? '')
-                  : partnerName,
-              family: family,
-              alert: alert,
-            ),
-            const SizedBox(width: AtchaSpace.sm),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // The list grammar: the kind on the left, the time at the
-                  // true top right.
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          discussionCategoryLabel(context, s),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: type.caption.copyWith(color: accent),
-                        ),
-                      ),
-                      if (at != null) ...[
-                        const SizedBox(width: AtchaSpace.sm),
-                        RelativeActivityLabel(
-                          key: const ValueKey('konus-latest-time'),
-                          at: at,
-                        ),
-                      ],
-                    ],
-                  ),
-                  const SizedBox(height: AtchaSpace.xxs),
-                  Text(
-                    title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: type.subhead.copyWith(
-                      color: colors.textPrimary,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: AtchaSpace.xxs),
-                  Text(
-                    preview,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: type.footnote.copyWith(color: colors.textSecondary),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
+    final now =
+        ref.watch(activityMinuteProvider).value ?? ref.read(clockProvider)();
+    return Text(
+      konusTime(at, now, context.l10n),
+      maxLines: 1,
+      style: AtType.cap.copyWith(color: context.at.ivory3),
     );
   }
 }
 
-/// One conversation in Konuş: what started it (the family's look, its
-/// type and its words), the last thing said, the two of you, and what is
-/// new. The context is the point: a chat app does not know any of it.
+/// The topic medallion a conversation wears: its pack's, or the one of its
+/// kind (a daily question, a round, a journey).
+String konusMedalKey(DiscussionSummary s) {
+  final pack = s.packId;
+  if (pack != null && pack.isNotEmpty) return pack;
+  return switch (s.kind) {
+    ActivityKind.daily => 'gunluk',
+    ActivityKind.custom => 'iletisim',
+    ActivityKind.guide => 'gelecek',
+    _ => switch (s.category) {
+      DiscussionCategory.game => 'oyun',
+      DiscussionCategory.quiz => 'eglenceli',
+      DiscussionCategory.question => 'gunluk',
+    },
+  };
+}
+
+/// One conversation in Konuş, as the board draws it: the topic's round
+/// medallion, the title and the last thing said, the time at the top right
+/// and under it either a dot (something new) or the two of you.
 class KonusRow extends ConsumerWidget {
-  const KonusRow({super.key, required this.summary, required this.onOpen});
+  const KonusRow({
+    super.key,
+    required this.summary,
+    required this.onOpen,
+    this.divider = true,
+  });
 
   final DiscussionSummary summary;
   final VoidCallback onOpen;
+  final bool divider;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final colors = context.colors;
+    final at = context.at;
     final s = summary;
     final partnerName =
         ref.watch(sessionProvider).value?.partner?.firstName ??
         l10n.partnerFallbackName;
     final title = discussionTitle(context, s).title;
-    final at = s.lastActivityAt;
-    final family = AtchaFamily.fromKey(s.gameTypeId);
-    final world = family == null ? null : colors.family(family);
-    final accent = world?.ink ?? colors.rose;
-    final youDone = s.total > 0 && s.myAnswered >= s.total;
-    final partnerDone = s.total > 0 && s.partnerAnswered >= s.total;
+    final stamp = s.lastActivityAt;
     final waitingOnYou = s.partnerAnswered > s.myAnswered;
     final preview = konusPreview(l10n, s, partnerName);
     final unread = s.unreadCount;
     final hasUnread = unread > 0 || s.unread;
-    return InboxRow(
+    final alert = hasUnread || waitingOnYou;
+    final mine = ref.watch(myAvatarImageProvider);
+    final theirs = ref.watch(partnerAvatarImageProvider);
+    return AtchaPressable(
       onPressed: onOpen,
       semanticLabel: [
         discussionCategoryLabel(context, s),
@@ -209,120 +154,190 @@ class KonusRow extends ConsumerWidget {
         else if (s.unread)
           l10n.discussUnreadSemantics,
       ].join(', '),
-      highlighted: hasUnread || waitingOnYou,
-      emphasis: hasUnread || waitingOnYou,
-      overline: discussionCategoryLabel(context, s),
-      overlineColor: accent,
-      time: at == null ? null : RelativeActivityLabel(at: at),
-      title: title,
-      preview: preview,
-      // Who spoke last, as a face; what it is about, as the small badge on
-      // the ring (the family's glyph in its hue).
-      leading: _ConversationMark(
-        byMe: s.lastMessage?.mine ?? false,
-        name: s.lastMessage?.mine ?? false
-            ? (ref.watch(sessionProvider).value?.me.firstName ?? '')
-            : partnerName,
-        family: family,
-        alert: hasUnread || waitingOnYou,
-      ),
-      status: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Checks only while one of you is still to answer; a finished
-          // thread shows just the two of you.
-          CoupleFaces(
-            size: 20,
-            you: youDone && !partnerDone ? FaceState.done : FaceState.open,
-            partner: partnerDone && !youDone ? FaceState.done : FaceState.open,
-            waitingForPartner: youDone && !partnerDone,
+      excludeChildSemantics: true,
+      scaleOnPress: false,
+      minSize: const Size(0, 48),
+      borderRadius: BorderRadius.circular(14),
+      builder: (context, state) => CustomPaint(
+        painter: divider ? _DashedRule(at.ivory.withValues(alpha: .12)) : null,
+        child: Padding(
+          // 13 above and below, and the 1.6 rule under it.
+          padding: const EdgeInsets.only(top: 13, bottom: 14.6),
+          child: Row(
+            children: [
+              ExcludeSemantics(child: KonusMedal(konusMedalKey(s))),
+              const SizedBox(width: 13),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AtType.rowTitle.copyWith(color: at.ivory),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 1),
+                      child: Text(
+                        preview,
+                        // One line, as the board has it; two when the
+                        // text is large.
+                        maxLines:
+                            MediaQuery.textScalerOf(context).scale(14) > 18
+                            ? 2
+                            : 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AtType.small.copyWith(
+                          color: alert ? at.ivory : at.ivory2,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 13),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  if (stamp != null)
+                    KonusTime(key: const ValueKey('konus-time'), at: stamp)
+                  else
+                    const SizedBox(height: 16),
+                  const SizedBox(height: 8),
+                  _Under(
+                    alert: alert,
+                    me: mine ?? const AssetImage(_mineFallback),
+                    partner: theirs ?? const AssetImage(_partnerFallback),
+                  ),
+                ],
+              ),
+            ],
           ),
-          if (unread > 0) ...[
-            const SizedBox(width: AtchaSpace.sm),
-            _Count(unread),
-          ] else
-            _UnreadDot(visible: s.unread),
+        ),
+      ),
+    );
+  }
+
+  static const _mineFallback = 'assets/atcha/cast/avatar_hilo.webp';
+  static const _partnerFallback = 'assets/atcha/cast/avatar_selo.webp';
+}
+
+/// The round medallion of a topic with its soft shadow (the board's
+/// `.medal`).
+class KonusMedal extends StatelessWidget {
+  const KonusMedal(this.packId, {super.key, this.size = 50});
+
+  final String packId;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        shape: BoxShape.circle,
+        boxShadow: [
+          BoxShadow(
+            color: Color(0x66100208),
+            offset: Offset(0, 4),
+            blurRadius: 5,
+            spreadRadius: -1,
+          ),
         ],
+      ),
+      child: TopicMedal(packId, size: size),
+    );
+  }
+}
+
+/// A dot while something is new, the two of you once it is read; the dot
+/// shrinks away and gives its room to the pair.
+class _Under extends StatelessWidget {
+  const _Under({required this.alert, required this.me, required this.partner});
+
+  final bool alert;
+  final ImageProvider me;
+  final ImageProvider partner;
+
+  @override
+  Widget build(BuildContext context) {
+    final motion = context.motion;
+    final tone = context.at.hue(AtHue.rose);
+    return AnimatedSize(
+      duration: motion.durationSmall,
+      curve: motion.curveFunctional,
+      alignment: Alignment.topRight,
+      child: AnimatedSwitcher(
+        duration: motion.durationSmall,
+        switchInCurve: motion.curveFunctional,
+        switchOutCurve: motion.curveFunctional,
+        layoutBuilder: (current, previous) => Stack(
+          alignment: Alignment.topRight,
+          children: [...previous, ?current],
+        ),
+        transitionBuilder: (child, animation) => ScaleTransition(
+          scale: animation,
+          alignment: Alignment.centerRight,
+          child: FadeTransition(opacity: animation, child: child),
+        ),
+        child: alert
+            ? Container(
+                key: const ValueKey('konus-unread-dot'),
+                width: 9,
+                height: 9,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: tone.deep,
+                ),
+              )
+            : KonusMiniPair(
+                key: const ValueKey('konus-pair'),
+                me: me,
+                partner: partner,
+              ),
       ),
     );
   }
 }
 
-/// The face on a conversation: whoever spoke last (your partner when nothing
-/// was said yet), on a ring in the conversation's hue, with a small badge for
-/// what the conversation is about.
-class _ConversationMark extends StatelessWidget {
-  const _ConversationMark({
-    required this.byMe,
-    required this.name,
-    required this.family,
-    required this.alert,
+/// The two photos at 18, overlapping by 10, each with a ring in the canvas
+/// colour (outside its circle, as the board draws it).
+class KonusMiniPair extends StatelessWidget {
+  const KonusMiniPair({
+    super.key,
+    required this.me,
+    required this.partner,
+    this.size = 18,
   });
 
-  final bool byMe;
-  final String name;
-  final AtchaFamily? family;
-  final bool alert;
-
-  static IconData _glyph(AtchaFamily? f) => switch (f) {
-    AtchaFamily.predict => AtchaIcons.predict,
-    AtchaFamily.whoMore => AtchaIcons.whoMore,
-    AtchaFamily.wouldYouRather => AtchaIcons.wouldYouRather,
-    AtchaFamily.thisOrThat => AtchaIcons.thisOrThat,
-    AtchaFamily.whatWouldYouDo => AtchaIcons.whatWouldYouDo,
-    AtchaFamily.redGreen => AtchaIcons.redGreen,
-    AtchaFamily.guess => AtchaIcons.guess,
-    AtchaFamily.guides => AtchaIcons.guides,
-    null => AtchaIcons.today,
-  };
+  final ImageProvider me;
+  final ImageProvider partner;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final hue = switch (family) {
-      null => AtchaHue.daily,
-      AtchaFamily.guides => AtchaHue.journey,
-      _ => AtchaHue.play,
-    };
-    final tone = colors.hue(hue);
+    final at = context.at;
+    Widget disc(ImageProvider image) => Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: at.felt,
+        image: DecorationImage(image: image, fit: BoxFit.cover),
+        boxShadow: [BoxShadow(color: at.wine1, spreadRadius: 2)],
+      ),
+    );
     return ExcludeSemantics(
       child: SizedBox(
-        width: 56,
-        height: 56,
+        width: size * 2 - 10,
+        height: size,
         child: Stack(
           clipBehavior: Clip.none,
           children: [
-            Container(
-              width: 56,
-              height: 56,
-              padding: const EdgeInsets.all(3),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: alert ? colors.rose : tone.ink.withValues(alpha: 0.55),
-                  width: alert ? 2.5 : 1.5,
-                ),
-              ),
-              child: SessionAvatar(
-                initial: name,
-                role: byMe ? AvatarRole.you : AvatarRole.partner,
-                size: 50,
-              ),
-            ),
-            Positioned(
-              right: -3,
-              bottom: -3,
-              child: Container(
-                width: 24,
-                height: 24,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: tone.tint,
-                  border: Border.all(color: colors.backgroundPrimary, width: 2),
-                ),
-                child: Icon(_glyph(family), size: 12, color: tone.ink),
-              ),
-            ),
+            Positioned(left: 0, child: disc(me)),
+            Positioned(left: size - 10, child: disc(partner)),
           ],
         ),
       ),
@@ -330,109 +345,27 @@ class _ConversationMark extends StatelessWidget {
   }
 }
 
-/// The unread dot. Read, it shrinks away (small, functional) and gives its
-/// room back; unread, it is there without a flourish.
-class _UnreadDot extends StatelessWidget {
-  const _UnreadDot({required this.visible});
+/// The dashed 1.6 px rule under a row.
+class _DashedRule extends CustomPainter {
+  const _DashedRule(this.color);
 
-  final bool visible;
-
-  @override
-  Widget build(BuildContext context) {
-    final motion = context.motion;
-    return AnimatedContainer(
-      key: const ValueKey('konus-unread-dot'),
-      duration: motion.durationSmall,
-      curve: motion.curveFunctional,
-      width: visible ? 8 + AtchaSpace.sm : 0,
-      height: 8,
-      alignment: AlignmentDirectional.centerEnd,
-      child: AnimatedScale(
-        scale: visible ? 1 : 0,
-        duration: motion.durationSmall,
-        curve: motion.curveFunctional,
-        child: Container(
-          width: 8,
-          height: 8,
-          decoration: BoxDecoration(
-            color: context.colors.rose,
-            shape: BoxShape.circle,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Count extends StatelessWidget {
-  const _Count(this.n);
-
-  final int n;
+  final Color color;
 
   @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Container(
-      constraints: const BoxConstraints(minWidth: 20),
-      height: 20,
-      padding: const EdgeInsets.symmetric(horizontal: 6),
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: colors.rose,
-        borderRadius: AtchaRadius.pillAll,
-      ),
-      child: Text(
-        n > 99 ? '99+' : '$n',
-        style: context.type.caption.copyWith(color: colors.onRose),
-      ),
-    );
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 1.6;
+    final y = size.height - .8;
+    for (var x = 0.0; x < size.width; x += 8) {
+      canvas.drawLine(
+        Offset(x, y),
+        Offset((x + 5).clamp(0, size.width), y),
+        paint,
+      );
+    }
   }
-}
-
-/// "Sıra sende", above the history (only on Tümü): what waits for you.
-class KonusPinsSection extends ConsumerWidget {
-  const KonusPinsSection({super.key, required this.onOpen});
-
-  final void Function(String activityId, String source) onOpen;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final pins = ref.watch(konusPinsProvider).value;
-    if (pins == null || pins.turn.isEmpty) return const SizedBox.shrink();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _PinHeader(title: l10n.konusTurnTitle, hue: AtchaHue.talk),
-        for (final r in pins.turn)
-          KonusRow(summary: r, onOpen: () => onOpen(r.id, 'turn')),
-        const SizedBox(height: AtchaSpace.md),
-        _PinHeader(title: l10n.konusAllTitle),
-      ],
-    );
-  }
-}
-
-/// A section label over the list: a small hue overline, the same grammar as
-/// the labels of Keşfet and Biz.
-class _PinHeader extends StatelessWidget {
-  const _PinHeader({required this.title, this.hue});
-
-  final String title;
-  final AtchaHue? hue;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Padding(
-      padding: const EdgeInsets.only(top: AtchaSpace.sm, bottom: AtchaSpace.xs),
-      child: Semantics(
-        header: true,
-        child: Eyebrow(
-          title,
-          color: hue == null ? colors.textTertiary : colors.hue(hue!).ink,
-        ),
-      ),
-    );
-  }
+  bool shouldRepaint(_DashedRule old) => old.color != color;
 }

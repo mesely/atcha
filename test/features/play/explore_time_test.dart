@@ -1,0 +1,215 @@
+import 'package:atcha/features/play/domain/explore_time.dart';
+import 'package:atcha/features/play/domain/pack_catalog.dart';
+import 'package:atcha/features/play/domain/suggestion_reasons.dart';
+import 'package:atcha/features/play/domain/tr_numbers.dart';
+import 'package:atcha/features/play/domain/topic_bond.dart';
+import 'package:atcha/features/play/presentation/hub/explore_blocks.dart';
+import 'package:atcha/features/play/presentation/play_screen.dart';
+import 'package:atcha/features/question/domain/activity_item.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/pump.dart';
+import 'play_test_harness.dart';
+
+ThemePack _pack(String id, List<(String, CompareMode, int)> games) =>
+    ThemePack.fromJson({
+      'id': id,
+      'title': {'tr': id},
+      'description': {'tr': id},
+      'tone': 'light',
+      'is_premium': false,
+      'locked': false,
+      'question_count': 60,
+      'guide_count': 0,
+      'games': [
+        for (final (g, mode, size) in games)
+          {
+            'id': g,
+            'title': {'tr': g},
+            'mode': mode.name,
+            'round_size': size,
+            'question_count': 20,
+            'full_round': true,
+          },
+      ],
+    });
+
+void main() {
+  group('the minutes of a round', () {
+    test('five questions read "3 dk" or "2 dk", by the family', () {
+      expect(roundMinutes(CompareMode.match, 5), 3);
+      expect(roundMinutes(CompareMode.who, 5), 2);
+      expect(roundMinutes(CompareMode.who, 1), 1);
+    });
+  });
+
+  group('what fits the time', () {
+    test('a chip takes what is within it; the evening takes everything', () {
+      expect(ExploreTime.quick.fits(2), isTrue);
+      expect(ExploreTime.quick.fits(3), isFalse);
+      expect(ExploreTime.short.fits(10), isTrue);
+      expect(ExploreTime.short.fits(11), isFalse);
+      expect(ExploreTime.evening.fits(240), isTrue);
+      // An item that does not say how long it is: only the half hour and the
+      // evening can hold it.
+      expect(ExploreTime.short.fits(null), isFalse);
+      expect(ExploreTime.half.fits(null), isTrue);
+    });
+
+    test('what fits comes first, the longest of it; then the nearest', () {
+      final minutes = {'a': 5, 'b': 12, 'c': 9, 'd': 30, 'e': 2};
+      final shown = orderForTime<String>(
+        minutes.keys.toList(),
+        ExploreTime.short,
+        (k) => minutes[k],
+        fill: 3,
+      );
+      // 9, 5 and 2 fit ten minutes (the longest first, so the time is well
+      // used); three fit, so the ones that do not are left out.
+      expect(shown.take(3), ['c', 'a', 'e']);
+      expect(shown, hasLength(3));
+    });
+
+    test('too little fits: the nearest ones fill the shelf', () {
+      final minutes = {'a': 30, 'b': 45, 'c': 90};
+      final shown = orderForTime<String>(
+        minutes.keys.toList(),
+        ExploreTime.quick,
+        (k) => minutes[k],
+      );
+      expect(shown, ['a', 'b', 'c']);
+    });
+
+    test('a limit cuts the list; unknown minutes go last', () {
+      final minutes = <String, int?>{'a': null, 'b': 20, 'c': 25};
+      final shown = orderForTime<String>(
+        minutes.keys.toList(),
+        ExploreTime.half,
+        (k) => minutes[k],
+        limit: 2,
+      );
+      expect(shown, ['c', 'b']);
+    });
+  });
+
+  group('the next step follows the time', () {
+    final packs = [
+      _pack('a', [('predict', CompareMode.match, 5)]),
+      _pack('b', [
+        ('predict', CompareMode.match, 5),
+        ('who_more', CompareMode.who, 5),
+      ]),
+    ];
+
+    test('with 2 dk only the two-minute round is played', () {
+      for (var nudge = 0; nudge < 6; nudge++) {
+        final s = suggestBond(
+          packs: packs,
+          together: const {},
+          now: DateTime(2026, 10, 24, 20),
+          nudge: nudge,
+          time: ExploreTime.quick,
+        )!;
+        expect(s.game.id, 'who_more');
+        expect(s.pack.id, 'b');
+        expect(s.fitsTime, isTrue);
+        expect(s.minutes, 2);
+      }
+    });
+
+    test(
+      'when nothing fits, the suggestion is made as if no time was said',
+      () {
+        final only = [
+          _pack('a', [('predict', CompareMode.match, 5)]),
+        ];
+        final s = suggestBond(
+          packs: only,
+          together: const {},
+          now: DateTime(2026, 10, 24, 20),
+          time: ExploreTime.quick,
+        )!;
+        expect(s.game.id, 'predict');
+        expect(s.fitsTime, isFalse);
+      },
+    );
+
+    test('"Neden bu?" says so when the time decided', () {
+      final s = suggestBond(
+        packs: packs,
+        together: const {},
+        now: DateTime(2026, 10, 24, 20),
+        time: ExploreTime.short,
+      )!;
+      final reasons = explainSuggestion(s);
+      expect(reasons.map((r) => r.signal), contains(SuggestionSignal.fitsTime));
+      expect(
+        reasons.map((r) => r.signal),
+        isNot(contains(SuggestionSignal.variety)),
+      );
+    });
+  });
+
+  group('Turkish counts', () {
+    test('"Beş sorunun dördünde": the number words and their endings', () {
+      expect(TrNumbers.word(5, capital: true), 'Beş');
+      expect(TrNumbers.shareIn(4), 'dördünde');
+      expect(TrNumbers.shareIn(3), 'üçünde');
+      expect(TrNumbers.shareIn(1), 'birinde');
+      expect(TrNumbers.shareIn(12), '12 tanesinde');
+      expect(TrNumbers.word(12), '12');
+    });
+  });
+
+  group('the chips on Keşfet', () {
+    Future<void> pump(WidgetTester tester) async {
+      await pumpPlay(
+        tester,
+        PlayKit.showcase(),
+        const PlayScreen(),
+        device: AtchaDevice.standard.withHeight(3200),
+      );
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+    }
+
+    List<String> rows(WidgetTester tester) => [
+      for (final e in find.byType(FamilyRow).evaluate())
+        (e.widget as FamilyRow).game.id,
+    ];
+
+    testWidgets('ten minutes is the default, and a chip reorders the games', (
+      tester,
+    ) async {
+      await pump(tester);
+      final ten = rows(tester);
+      expect(ten, isNotEmpty);
+
+      await tester.tap(find.byKey(const ValueKey('explore-time-quick')));
+      await tester.pump(const Duration(milliseconds: 300));
+      final two = rows(tester);
+      expect(two, isNotEmpty);
+      // Two minutes is not ten: the shortest round leads.
+      expect(two.first, isNot(ten.first));
+      expect(
+        minutesOf(tester, two.first),
+        lessThanOrEqualTo(minutesOf(tester, ten.first)),
+      );
+
+      // The choice is kept while the app is open.
+      await tester.tap(find.byKey(const ValueKey('explore-time-evening')));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(rows(tester), isNotEmpty);
+    });
+  });
+}
+
+/// The minutes of the row of [gameId] on screen.
+int minutesOf(WidgetTester tester, String gameId) {
+  final row = tester
+      .widgetList<FamilyRow>(find.byType(FamilyRow))
+      .firstWhere((r) => r.game.id == gameId);
+  return gameFamilyMinutes(row.game);
+}

@@ -1,38 +1,24 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/text/tr_case.dart';
-import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../domain/month_scene.dart';
 import '../../domain/review_items.dart';
 import '../../domain/review_models.dart';
 import '../../domain/tr_month.dart';
+import 'bab_frame.dart';
+import 'month_style.dart';
 import 'review_seal.dart';
 
-/// Each month's postcard sits on a pale ground of its own hue, so a deck of
-/// them has variety without ever looking graded.
-AtchaHue monthHue(int month) => const [
-  AtchaHue.deep, // Ocak
-  AtchaHue.talk, // Şubat
-  AtchaHue.journey, // Mart
-  AtchaHue.play, // Nisan
-  AtchaHue.daily, // Mayıs
-  AtchaHue.play, // Haziran
-  AtchaHue.shared, // Temmuz
-  AtchaHue.daily, // Ağustos
-  AtchaHue.memories, // Eylül
-  AtchaHue.shared, // Ekim
-  AtchaHue.deep, // Kasım
-  AtchaHue.talk, // Aralık
-][(month - 1) % 12];
-
-/// The Kartpostal: a postcard from the two of you to the two of you. A scene
-/// of the pair for the month, the two words, the topic you talked about, the
-/// small promises, and the seal. Made only of your own words; no score, no
-/// count, no streak.
+/// The Kartpostal: a postcard from the two of you to the two of you, taped
+/// to the page and a little off true. A scene of the pair on a wash of the
+/// month's hue, the stamp in its corner, the month's name and the two words,
+/// the two faces. Made only of your own words; no score, no count, no
+/// streak. The topic you talked about and the small promises come under the
+/// words when there are any.
 ///
 /// The scene has its own ground so no text is ever set over the pair; the
-/// seal sits in the corner of that ground, clear of the figure.
+/// stamp sits in the corner of that ground, clear of the figure.
 class Postcard extends StatelessWidget {
   const Postcard({
     super.key,
@@ -41,39 +27,47 @@ class Postcard extends StatelessWidget {
     this.tilt = 0,
     this.sealPressIn = false,
     this.forShare = false,
-    this.compact = false,
+    this.brief = false,
+    this.leftImage,
+    this.rightImage,
   });
 
   final MonthlyCard card;
   final double width;
 
-  /// Radians; a hand-placed card sits a little off true.
+  /// Degrees; a hand-placed card sits a little off true.
   final double tilt;
 
-  /// The seal lands on the card (once).
+  /// The stamp lands on the card (once).
   final bool sealPressIn;
 
   /// Drawn for sharing as a picture: carries the Atcha mark.
   final bool forShare;
 
-  /// A thumbnail: scene, month and words only.
-  final bool compact;
+  /// Only the scene and the words (a card in a stack, where the next one
+  /// covers its lower part).
+  final bool brief;
+
+  /// The two faces in the corner (Hilo and Selo until the couple's own).
+  final ImageProvider? leftImage;
+  final ImageProvider? rightImage;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final l10n = context.l10n;
     final month = TrMonth.of1(card.month.month);
-    final tone = colors.hue(monthHue(card.month.month));
+    final style = monthStyle(card.month.month);
+    final tone = at.hue(style.hue);
     final love = sceneFor(card.scene, card.month);
-    final sceneHeight = width * (compact ? 0.5 : 0.52);
+    final washHeight = width * 0.56;
     final words = card.words;
     final topic = card.topic == null || card.topic == 'none'
         ? null
+        : brief
+        ? null
         : reviewItemOf(card.topic!)?.topic;
-    final promises = compact ? const <CardPromise>[] : card.promises;
-    final ink = colors.onPaper;
+    final promises = brief ? const <CardPromise>[] : card.promises;
 
     final wordsText = words.isEmpty
         ? null
@@ -91,36 +85,27 @@ class Postcard extends StatelessWidget {
             ),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: type.sectionTitle.copyWith(
-              color: ink,
-              fontSize: compact ? 18 : 22,
-              height: compact ? 1.2 : 1.25,
+            style: AtType.h3.copyWith(
+              color: at.ink,
+              fontSize: 22,
+              height: 26 / 22,
             ),
           );
 
-    final face = Container(
+    final paper = AtPaper(
       width: width,
-      padding: EdgeInsets.all(compact ? 10 : 14),
-      decoration: BoxDecoration(
-        color: colors.paper,
-        borderRadius: BorderRadius.circular(compact ? 14 : 18),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x33000000),
-            blurRadius: 14,
-            offset: Offset(0, 8),
-            spreadRadius: -8,
-          ),
-        ],
-      ),
+      stitched: false,
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
+      tilt: tilt,
+      tapes: [AtTapeSpec.centre(style.hue)],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
           ClipRRect(
-            borderRadius: BorderRadius.circular(compact ? 10 : 14),
+            borderRadius: BorderRadius.circular(14),
             child: SizedBox(
-              height: sceneHeight,
+              height: washHeight,
               width: double.infinity,
               child: ColoredBox(
                 color: tone.paper,
@@ -129,23 +114,19 @@ class Postcard extends StatelessWidget {
                     Align(
                       alignment: Alignment.bottomCenter,
                       child: Padding(
-                        padding: EdgeInsets.only(top: compact ? 8 : 14),
-                        child: LoveFigure(
-                          love,
-                          height: sceneHeight * (love.rests ? 0.78 : 0.9),
-                          settle: false,
-                        ),
+                        padding: const EdgeInsets.only(bottom: 4),
+                        child: BabScene(love, height: width * 0.5),
                       ),
                     ),
                     Positioned(
-                      top: compact ? 6 : 10,
-                      right: compact ? 6 : 10,
+                      top: 10,
+                      right: 12,
                       child: ReviewSeal(
                         level: card.seal,
                         month: month.name,
                         year: '${card.month.year}',
-                        size: compact ? 44 : 58,
                         pressIn: sealPressIn,
+                        hue: style.hue,
                       ),
                     ),
                   ],
@@ -153,7 +134,7 @@ class Postcard extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(height: compact ? 8 : 12),
+          const SizedBox(height: 12),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
@@ -162,59 +143,69 @@ class Postcard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      localUpper(context, l10n.monthlyCardMonth(month.name)),
+                      trUpper(l10n.monthlyCardMonth(month.name)),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: type.overline.copyWith(
-                        color: colors.onPaperSecondary,
-                      ),
+                      style: AtType.eyebrow.copyWith(color: at.ink2),
                     ),
                     if (wordsText != null) ...[
-                      const SizedBox(height: AtchaSpace.xs),
+                      const SizedBox(height: 4),
                       wordsText,
                     ],
                   ],
                 ),
               ),
-              if (!compact) ...[
-                const SizedBox(width: AtchaSpace.sm),
-                const _PairMark(),
-              ],
+              const SizedBox(width: 8),
+              AtAvPair(
+                onPaper: true,
+                first:
+                    leftImage ??
+                    const AssetImage('assets/atcha/cast/avatar_hilo.webp'),
+                second:
+                    rightImage ??
+                    const AssetImage('assets/atcha/cast/avatar_selo.webp'),
+              ),
             ],
           ),
-          if (topic != null && !compact) ...[
-            const SizedBox(height: AtchaSpace.md),
+          if (topic != null) ...[
+            const SizedBox(height: 12),
             Text(
               l10n.monthlyCardTopic(topic),
-              style: type.footnote.copyWith(color: colors.onPaperSecondary),
+              style: AtType.small.copyWith(color: at.ink2),
             ),
           ],
           if (promises.isNotEmpty) ...[
-            const SizedBox(height: AtchaSpace.md),
-            _DashedRule(color: ink.withValues(alpha: 0.18)),
-            const SizedBox(height: AtchaSpace.md),
-            Text(
-              localUpper(context, l10n.monthlyCardPromise),
-              style: type.overline.copyWith(color: colors.onPaperSecondary),
+            const SizedBox(height: 12),
+            Container(
+              height: 1.6,
+              decoration: BoxDecoration(
+                border: BabDashedBorder(at.ink.withValues(alpha: .14)),
+              ),
             ),
+            const SizedBox(height: 12),
+            AtEyebrow(l10n.monthlyCardPromise, onPaper: true),
             for (final p in promises.take(3)) ...[
-              const SizedBox(height: AtchaSpace.xs),
+              const SizedBox(height: 6),
               Text(
                 p.text,
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
-                style: type.callout.copyWith(color: ink),
+                style: AtType.lead.copyWith(
+                  fontSize: 16,
+                  height: 22 / 16,
+                  color: at.ink,
+                ),
               ),
             ],
           ],
           if (forShare) ...[
-            const SizedBox(height: AtchaSpace.md),
+            const SizedBox(height: 12),
             Align(
               alignment: Alignment.centerRight,
               child: Text(
                 'Atcha',
-                style: type.caption.copyWith(
-                  color: colors.onPaperSecondary,
+                style: AtType.cap.copyWith(
+                  color: at.ink2,
                   fontStyle: FontStyle.italic,
                 ),
               ),
@@ -223,9 +214,6 @@ class Postcard extends StatelessWidget {
         ],
       ),
     );
-    final rendered = tilt == 0
-        ? face
-        : Transform.rotate(angle: tilt, child: face);
     return Semantics(
       container: true,
       label: [
@@ -233,56 +221,65 @@ class Postcard extends StatelessWidget {
         if (words.isNotEmpty) words.map((w) => w.text).join(', '),
         ?topic == null ? null : l10n.monthlyCardTopic(topic),
       ].join('. '),
-      child: ExcludeSemantics(child: RepaintBoundary(child: rendered)),
+      child: ExcludeSemantics(child: RepaintBoundary(child: paper)),
     );
   }
 }
 
-/// The pair's two faces, small, in the corner of the card.
-class _PairMark extends StatelessWidget {
-  const _PairMark();
+/// A postcard as a small thumbnail (the board's "Önceki kartpostallar"): a
+/// pale wash of the month's hue with its paper-cut object, and its name
+/// under it, on a paper a little off true.
+class PostcardTile extends StatelessWidget {
+  const PostcardTile({
+    super.key,
+    required this.card,
+    this.width = 150,
+    this.tilt = 0,
+  });
+
+  final MonthlyCard card;
+  final double width;
+
+  /// Degrees.
+  final double tilt;
 
   @override
-  Widget build(BuildContext context) => const SizedBox(
-    width: 52,
-    height: 30,
-    child: Stack(
-      children: [
-        Positioned(left: 0, child: PairChip(AtchaCharacter.hilo, size: 30)),
-        Positioned(left: 22, child: PairChip(AtchaCharacter.selo, size: 30)),
-      ],
-    ),
-  );
-}
-
-class _DashedRule extends StatelessWidget {
-  const _DashedRule({required this.color});
-
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) => SizedBox(
-    height: 1,
-    width: double.infinity,
-    child: CustomPaint(painter: _DashPainter(color)),
-  );
-}
-
-class _DashPainter extends CustomPainter {
-  _DashPainter(this.color);
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final p = Paint()
-      ..color = color
-      ..strokeWidth = 1.2;
-    for (var x = 0.0; x < size.width; x += 8) {
-      canvas.drawLine(Offset(x, 0), Offset(x + 4, 0), p);
-    }
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final month = TrMonth.of1(card.month.month);
+    final style = monthStyle(card.month.month);
+    return AtPaper(
+      width: width,
+      stitched: false,
+      tilt: tilt,
+      padding: const EdgeInsets.fromLTRB(10, 10, 10, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            height: 84,
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: at.hue(style.hue).paper,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            alignment: Alignment.center,
+            child: AtObject(style.object, style.hue, size: 56),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            month.name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AtType.lead.copyWith(
+              fontSize: 15,
+              height: 18 / 15,
+              color: at.ink,
+            ),
+          ),
+        ],
+      ),
+    );
   }
-
-  @override
-  bool shouldRepaint(_DashPainter old) => old.color != color;
 }

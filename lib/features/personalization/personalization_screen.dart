@@ -68,6 +68,7 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final at = context.at;
     final prefs = ref.watch(relationshipPreferencesProvider);
     final packs = ref.watch(packCatalogProvider);
     if (prefs.value case final saved? when !_initialized) {
@@ -75,87 +76,97 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
       _stage = saved['stage'] as String?;
       _interests.addAll(((saved['interests'] as List?) ?? []).cast<String>());
     }
-    return AtchaPage(
+    // The pair beside the lead steps aside at large text.
+    final largeText = MediaQuery.textScalerOf(context).scale(10) > 14;
+    final stages = <(String, String, String, AtHue)>[
+      ('discovering', l.stageDiscovering, AtIcons.sprout, AtHue.sage),
+      ('established', l.stageEstablished, AtIcons.home, AtHue.kraft),
+      ('committed', l.stageCommitted, AtIcons.heart, AtHue.nar),
+      ('long_distance', l.stageLongDistance, AtIcons.map, AtHue.cini),
+    ];
+    return AtPage(
       notice: _notice,
-      bottom: AtchaButton.primary(
+      title: l.personalizationTitle,
+      bottom: AtButton(
         label: l.commonSave,
         onPressed: _busy || !_initialized ? null : _save,
       ),
       children: [
-        AtchaPageTitle(
-          title: l.personalizationTitle,
-          lead: l.personalizationLead,
+        AtPaper(
+          padding: const EdgeInsets.fromLTRB(22, 18, 18, 18),
+          tapes: const [AtTapeSpec(AtHue.kraft, right: 30, tilt: 4)],
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l.personalizationLead,
+                  style: AtType.lead.copyWith(
+                    fontSize: 17,
+                    height: 23 / 17,
+                    color: at.ink,
+                  ),
+                ),
+              ),
+              if (!largeText) ...[
+                const SizedBox(width: 10),
+                Image.asset(
+                  AtchaLove.gaze.asset,
+                  height: 96,
+                  excludeFromSemantics: true,
+                ),
+              ],
+            ],
+          ),
         ),
-        const SizedBox(height: AtchaSpace.xl),
-        const Center(child: LoveScene(LoveSpot.empty, height: 150)),
-        const SizedBox(height: AtchaSpace.xl),
+        const SizedBox(height: 28),
         if (prefs.hasError)
           ErrorState(
             message: mapError(prefs.error!).message(l),
             onRetry: () => ref.invalidate(relationshipPreferencesProvider),
           )
         else if (!_initialized)
-          const AtchaSpinner()
+          const Center(child: AtchaSpinner())
         else ...[
-          SectionHeader(
-            title: l.personalizationStage,
-            subtitle: l.personalizationOptional,
+          Semantics(header: true, child: AtEyebrow(l.personalizationStage)),
+          const SizedBox(height: 4),
+          Text(
+            l.personalizationOptional,
+            style: AtType.cap.copyWith(color: at.ivory2),
           ),
-          const SizedBox(height: AtchaSpace.md),
-          for (final choice in {
-            'discovering': l.stageDiscovering,
-            'established': l.stageEstablished,
-            'committed': l.stageCommitted,
-            'long_distance': l.stageLongDistance,
-          }.entries)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Material(
-                color: Colors.transparent,
-                borderRadius: AtchaRadius.lgAll,
-                clipBehavior: Clip.antiAlias,
-                child: CheckboxListTile(
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 8,
-                  ),
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: AtchaRadius.lgAll,
-                  ),
-                  tileColor: context.colors.glassBorder.withValues(alpha: 0.25),
-                  selected: _stage == choice.key,
-                  title: Text(choice.value, style: context.type.body),
-                  value: _stage == choice.key,
-                  onChanged: _busy
-                      ? null
-                      : (v) => setState(
-                          () => _stage = v == true ? choice.key : null,
-                        ),
-                ),
-              ),
+          const SizedBox(height: 4),
+          for (final (key, label, icon, hue) in stages)
+            _ChoiceRow(
+              title: label,
+              icon: icon,
+              hue: hue,
+              selected: _stage == key,
+              onChanged: _busy
+                  ? null
+                  : () => setState(() => _stage = _stage == key ? null : key),
             ),
-          const SizedBox(height: AtchaSpace.xl),
-          SectionHeader(
-            title: l.personalizationTopics,
-            subtitle:
-                '${l.personalizationTopicsNote} '
-                '${l.personalizationTopicCount(_interests.length)}',
+          const SizedBox(height: 28),
+          Semantics(header: true, child: AtEyebrow(l.personalizationTopics)),
+          const SizedBox(height: 4),
+          Text(
+            '${l.personalizationTopicsNote} '
+            '${l.personalizationTopicCount(_interests.length)}',
+            style: AtType.cap.copyWith(color: at.ivory2),
           ),
-          const SizedBox(height: AtchaSpace.md),
+          const SizedBox(height: 14),
           if (packs.hasError)
             ErrorState(
               message: mapError(packs.error!).message(l),
               onRetry: () => ref.invalidate(packCatalogProvider),
             )
           else if (!packs.hasValue)
-            const AtchaSpinner()
+            const Center(child: AtchaSpinner())
           else
             // Equal tiles, two across: an odd last one spans the row, so the
             // list never ends on half a row.
             BalancedGrid(
               minTileWidth: 150,
-              spacing: AtchaSpace.sm,
-              runSpacing: AtchaSpace.sm,
+              spacing: 10,
+              runSpacing: 10,
               children: [
                 for (final p in packs.value!.packs)
                   _InterestTile(
@@ -177,31 +188,86 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
                   ),
               ],
             ),
-          const SizedBox(height: AtchaSpace.lg),
+          const SizedBox(height: 18),
           // Say plainly what these choices do (and do not do).
           Text(
             l.personalizationEffect,
-            style: context.type.footnote.copyWith(color: context.inkSecondary),
+            style: AtType.cap.copyWith(color: at.ivory3),
           ),
           if (ref.watch(sessionProvider).value?.isConnected ?? false) ...[
-            const SizedBox(height: AtchaSpace.xl),
+            const SizedBox(height: 28),
             const CoupleIdentitySection(),
           ],
           if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) ...[
-            const SizedBox(height: AtchaSpace.xl),
-            SectionHeader(title: context.l10n.personalHomeScreenWidget),
-            const SizedBox(height: AtchaSpace.md),
-            SegmentedControl<String>(
-              segments: [
-                Segment(value: 'week', label: context.l10n.personalThisWeek),
-                Segment(value: 'days', label: context.l10n.personalOurDays),
+            const SizedBox(height: 28),
+            Semantics(
+              header: true,
+              child: AtEyebrow(context.l10n.personalHomeScreenWidget),
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final (value, label) in [
+                  ('week', context.l10n.personalThisWeek),
+                  ('days', context.l10n.personalOurDays),
+                ])
+                  AtChip(
+                    label,
+                    on: ref.watch(widgetFocusProvider) == value,
+                    hue: AtHue.kraft,
+                    onPressed: () =>
+                        ref.read(widgetFocusProvider.notifier).set(value),
+                  ),
               ],
-              selected: ref.watch(widgetFocusProvider),
-              onChanged: ref.read(widgetFocusProvider.notifier).set,
             ),
           ],
         ],
       ],
+    );
+  }
+}
+
+/// A stage you can choose: the board's row with its round tile, and a check
+/// in the section's hue when it is yours. Choosing it again lets it go.
+class _ChoiceRow extends StatelessWidget {
+  const _ChoiceRow({
+    required this.title,
+    required this.icon,
+    required this.hue,
+    required this.selected,
+    required this.onChanged,
+  });
+
+  final String title;
+  final String icon;
+  final AtHue hue;
+  final bool selected;
+  final VoidCallback? onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    return AtchaPressable(
+      onPressed: onChanged,
+      selected: selected,
+      inMutuallyExclusiveGroup: true,
+      selectionHaptic: true,
+      semanticLabel: title,
+      excludeChildSemantics: true,
+      scaleOnPress: false,
+      builder: (context, state) => AtRow(
+        title: title,
+        icon: icon,
+        hue: hue,
+        trailing: SizedBox(
+          width: 22,
+          child: selected
+              ? AtIcon(AtIcons.check, size: 22, color: at.hue(hue).deep)
+              : null,
+        ),
+      ),
     );
   }
 }
@@ -260,36 +326,44 @@ class _CoupleIdentitySectionState extends ConsumerState<CoupleIdentitySection> {
       _name.text = ctx.nickname ?? '';
       _cover = ctx.coverMedia;
     }
-    final colors = context.colors;
+    final at = context.at;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SectionHeader(
-          title: context.l10n.personalForTwoUs,
-          subtitle: context.l10n.personalNameForTwoOn,
+        Semantics(
+          header: true,
+          child: AtEyebrow(context.l10n.personalForTwoUs),
         ),
-        const SizedBox(height: AtchaSpace.md),
-        AtchaTextField(
+        const SizedBox(height: 4),
+        Text(
+          context.l10n.personalNameForTwoOn,
+          style: AtType.cap.copyWith(color: at.ivory2),
+        ),
+        const SizedBox(height: 14),
+        AtField(
           controller: _name,
-          label: context.l10n.personalOurNickname,
           hint: context.l10n.personalEGTwoUs,
+          semanticLabel: context.l10n.personalOurNickname,
+          onPaper: false,
           maxLength: 40,
+          textCapitalization: TextCapitalization.sentences,
         ),
-        const SizedBox(height: AtchaSpace.md),
+        const SizedBox(height: 14),
         Align(
           alignment: Alignment.centerLeft,
-          child: AtchaButton.secondary(
+          child: AtButton(
             label: context.l10n.personalSaveForTwoUs,
-            compact: true,
-            loading: _busy,
+            kind: AtButtonKind.canvas,
+            small: true,
+            expand: false,
             onPressed: _busy || ctx == null ? null : _save,
           ),
         ),
         if (_notice case final n?) ...[
-          const SizedBox(height: AtchaSpace.xs),
-          Text(
-            n,
-            style: context.type.footnote.copyWith(color: colors.textSecondary),
+          const SizedBox(height: 8),
+          Semantics(
+            liveRegion: true,
+            child: Text(n, style: AtType.cap.copyWith(color: at.ivory2)),
           ),
         ],
       ],
@@ -315,54 +389,50 @@ class _InterestTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final at = context.at;
+    final tone = at.hue(AtHue.rose);
     return AtchaPressable(
       onPressed: onChanged == null ? null : () => onChanged!(!selected),
       selected: selected,
       selectionHaptic: true,
       semanticLabel: title,
       excludeChildSemantics: true,
+      borderRadius: BorderRadius.circular(16),
       builder: (context, state) => AnimatedContainer(
         duration: context.motion.fast,
         constraints: const BoxConstraints(minHeight: 56),
-        padding: const EdgeInsets.symmetric(
-          horizontal: AtchaSpace.sm,
-          vertical: AtchaSpace.sm,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
         decoration: BoxDecoration(
-          borderRadius: AtchaRadius.mdAll,
+          borderRadius: BorderRadius.circular(16),
           color: selected
-              ? colors.rose.withValues(alpha: 0.22)
-              : context.veil(state.highlighted ? 0.1 : 0.05),
+              ? tone.felt
+              : at.ivory.withValues(alpha: state.highlighted ? .1 : .06),
           border: Border.all(
-            color: selected ? colors.rose : colors.glassBorder,
+            color: selected ? tone.deep : at.ivory.withValues(alpha: .14),
+            width: selected ? 1.6 : 1.2,
           ),
         ),
         child: Row(
           children: [
             ClipRRect(
-              borderRadius: AtchaRadius.smAll,
+              borderRadius: BorderRadius.circular(10),
               child: SizedBox(width: 36, height: 36, child: TopicArt(packId)),
             ),
-            const SizedBox(width: AtchaSpace.sm),
+            const SizedBox(width: 10),
             Expanded(
               child: Text(
                 title,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: context.type.subhead.copyWith(
-                  color: colors.textPrimary,
+                style: AtType.small.copyWith(
+                  color: at.ivory,
                   fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                 ),
               ),
             ),
             if (selected) ...[
-              const SizedBox(width: AtchaSpace.xs),
-              Icon(
-                AtchaIcons.checkFill,
-                size: AtchaIcons.scaled(context, 18),
-                color: colors.rose,
-              ),
+              const SizedBox(width: 6),
+              AtIcon(AtIcons.check, size: 20, color: tone.deep),
             ],
           ],
         ),

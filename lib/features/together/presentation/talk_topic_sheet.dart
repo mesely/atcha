@@ -168,8 +168,7 @@ class _TalkTopicSheetState extends ConsumerState<TalkTopicSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final partner = ref.watch(
       sessionProvider.select((s) => s.value?.partner?.firstName),
     );
@@ -211,37 +210,54 @@ class _TalkTopicSheetState extends ConsumerState<TalkTopicSheet> {
         children: [
           Text(
             l10n.talkSheetLead(partnerName),
-            style: type.subhead.copyWith(color: colors.textSecondary),
+            style: AtType.small.copyWith(color: at.ivory2),
           ),
-          const SizedBox(height: AtchaSpace.lg),
+          const SizedBox(height: 18),
           if (widget.contextTitle != null) ...[
             _ContextRow(title: widget.contextTitle!),
-            const SizedBox(height: AtchaSpace.lg),
+            const SizedBox(height: 18),
           ],
-          AtchaTextField(
-            key: const ValueKey('talk-topic-field'),
-            controller: _topic,
-            label: l10n.talkFieldTopic,
-            hint: l10n.talkTopicHint,
-            maxLength: talkTopicMaxLength,
-            textCapitalization: TextCapitalization.sentences,
-            textInputAction: TextInputAction.done,
-            onChanged: (_) => setState(() => _error = null),
-            onSubmitted: (_) => unawaited(_save()),
-          ),
-          const SizedBox(height: AtchaSpace.lg),
-          // The same label as the field above it.
-          Semantics(
-            header: true,
-            child: Text(
-              l10n.talkFieldTime,
-              style: type.subhead.copyWith(
-                color: context.inkSecondary,
-                fontWeight: FontWeight.w500,
+          _FieldLabel(l10n.talkFieldTopic),
+          const SizedBox(height: 8),
+          AtFelt(
+            radius: 20,
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+            child: TextField(
+              key: const ValueKey('talk-topic-field'),
+              controller: _topic,
+              maxLength: talkTopicMaxLength,
+              minLines: 1,
+              maxLines: 3,
+              textCapitalization: TextCapitalization.sentences,
+              textInputAction: TextInputAction.done,
+              style: AtType.body.copyWith(
+                fontSize: 15,
+                height: 20 / 15,
+                color: at.ivory,
               ),
+              cursorColor: at.hue(AtHue.rose).ink,
+              decoration:
+                  InputDecoration.collapsed(
+                    hintText: l10n.talkTopicHint,
+                    hintStyle: AtType.body.copyWith(
+                      fontSize: 15,
+                      height: 20 / 15,
+                      color: at.ivory2,
+                    ),
+                  ).copyWith(
+                    counterText: '',
+                    filled: false,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                  ),
+              onChanged: (_) => setState(() => _error = null),
+              onSubmitted: (_) => unawaited(_save()),
             ),
           ),
-          const SizedBox(height: AtchaSpace.sm),
+          const SizedBox(height: 18),
+          // The same label as the field above it.
+          _FieldLabel(l10n.talkFieldTime),
+          const SizedBox(height: 8),
           ReplyChoice.grid(options, minTileWidth: 100),
           // What will be saved, said once in full.
           AnimatedSize(
@@ -251,39 +267,57 @@ class _TalkTopicSheetState extends ConsumerState<TalkTopicSheet> {
             child: _at == null
                 ? const SizedBox(width: double.infinity)
                 : Padding(
-                    padding: const EdgeInsets.only(top: AtchaSpace.md),
+                    padding: const EdgeInsets.only(top: 16),
                     child: Text(
                       talkInvitation(context, _at!, now),
                       key: const ValueKey('talk-preview'),
-                      style: type.subhead.copyWith(color: colors.textPrimary),
+                      style: AtType.lead.copyWith(color: at.ivory),
                     ),
                   ),
           ),
           if (_error != null) ...[
-            const SizedBox(height: AtchaSpace.md),
+            const SizedBox(height: 14),
             Semantics(
               liveRegion: true,
               child: Text(
                 _error!,
-                style: type.footnote.copyWith(color: colors.error),
+                style: AtType.small.copyWith(color: at.hue(AtHue.nar).deep),
               ),
             ),
           ],
-          const SizedBox(height: AtchaSpace.xl),
-          AtchaButton.primary(
+          const SizedBox(height: 24),
+          AtButton(
             key: const ValueKey('talk-save'),
             label: l10n.talkSave,
-            loading: _busy,
+            kind: AtButtonKind.canvas,
             onPressed: _canSave ? () => unawaited(_save()) : null,
           ),
-          const SizedBox(height: AtchaSpace.sm),
+          const SizedBox(height: 8),
         ],
       ),
     );
   }
 }
 
-/// The result a topic starts from: its icon and name, one line.
+class _FieldLabel extends StatelessWidget {
+  const _FieldLabel(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    header: true,
+    child: Text(
+      text,
+      style: AtType.small.copyWith(
+        color: context.at.ivory2,
+        fontWeight: FontWeight.w500,
+      ),
+    ),
+  );
+}
+
+/// The result a topic starts from: its mark and name, one line.
 class _ContextRow extends StatelessWidget {
   const _ContextRow({required this.title});
 
@@ -291,31 +325,20 @@ class _ContextRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final tone = colors.hue(AtchaHue.talk);
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AtchaSpace.md,
-        vertical: AtchaSpace.sm,
-      ),
-      decoration: BoxDecoration(
-        color: tone.tint.withValues(alpha: 0.5),
-        borderRadius: AtchaRadius.mdAll,
-      ),
+    final at = context.at;
+    return AtFelt(
+      flat: true,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       child: Row(
         children: [
-          Icon(
-            AtchaIcons.quote,
-            size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-            color: tone.ink,
-          ),
-          const SizedBox(width: AtchaSpace.sm),
+          AtIcon(AtIcons.quote, size: 18, color: at.hue(AtHue.rose).ink),
+          const SizedBox(width: 10),
           Expanded(
             child: Text(
               title,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: context.type.footnote.copyWith(color: tone.ink),
+              style: AtType.small.copyWith(color: at.ivory),
             ),
           ),
         ],
@@ -340,8 +363,7 @@ class _TimeWheelState extends State<_TimeWheel> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -351,24 +373,19 @@ class _TimeWheelState extends State<_TimeWheel> {
           child: Stack(
             alignment: Alignment.center,
             children: [
-              Container(
-                height: 40,
-                decoration: BoxDecoration(
-                  color: context.veil(0.07),
-                  borderRadius: AtchaRadius.smAll,
-                  border: Border.all(color: colors.glassBorder),
-                ),
+              const AtFelt(
+                flat: true,
+                radius: 12,
+                child: SizedBox(height: 40, width: double.infinity),
               ),
               CupertinoTheme(
                 data: CupertinoThemeData(
-                  brightness: colors.isLight
-                      ? Brightness.light
-                      : Brightness.dark,
-                  primaryColor: colors.rose,
+                  brightness: at.sun ? Brightness.light : Brightness.dark,
+                  primaryColor: at.hue(AtHue.rose).ink,
                   textTheme: CupertinoTextThemeData(
-                    dateTimePickerTextStyle: type.title3.copyWith(
-                      color: colors.textPrimary,
-                      fontWeight: FontWeight.w500,
+                    dateTimePickerTextStyle: AtType.lead.copyWith(
+                      color: at.ivory,
+                      fontSize: 22,
                     ),
                   ),
                 ),
@@ -391,9 +408,10 @@ class _TimeWheelState extends State<_TimeWheel> {
             ],
           ),
         ),
-        const SizedBox(height: AtchaSpace.xl),
-        AtchaButton.primary(
+        const SizedBox(height: 24),
+        AtButton(
           label: context.l10n.commonDone,
+          kind: AtButtonKind.canvas,
           onPressed: () => Navigator.of(context).pop(_selected),
         ),
       ],

@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
-import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
@@ -16,6 +15,7 @@ import '../domain/review_reveal.dart';
 import '../domain/review_stage.dart';
 import 'card_view.dart';
 import 'monthly_review_providers.dart';
+import 'widgets/bab_frame.dart';
 import 'widgets/reveal_view.dart';
 import 'widgets/review_path.dart';
 import 'widgets/review_stages.dart';
@@ -154,22 +154,28 @@ class _MonthlyReviewScreenState extends ConsumerState<MonthlyReviewScreen> {
     final flow = async.value;
     if (flow == null) {
       if (async.hasError) {
-        return AtchaPage(
-          exit: AtchaPageExit.close,
+        return BabFrame(
+          close: true,
           onExit: _exit,
+          title: l10n.monthlyTitle,
           children: [
-            ErrorState(
+            BabNote(
               title: l10n.monthlyErrorTitle,
               message: mapError(async.error!).message(l10n),
-              onRetry: () => ref.invalidate(reviewFlowProvider(key)),
+              actionLabel: l10n.commonRetry,
+              onAction: () => ref.invalidate(reviewFlowProvider(key)),
             ),
           ],
         );
       }
-      return AtchaPage(
-        exit: AtchaPageExit.close,
+      return BabFrame(
+        close: true,
         onExit: _exit,
-        children: const [Skeleton(child: SkeletonBox(height: 360))],
+        title: l10n.monthlyTitle,
+        children: const [
+          SizedBox(height: 24),
+          Skeleton(child: SkeletonBox(height: 360)),
+        ],
       );
     }
     final server = flow.server;
@@ -216,6 +222,7 @@ class _MonthlyReviewScreenState extends ConsumerState<MonthlyReviewScreen> {
         items: plan,
         draft: flow.draft,
         startIndex: flow.resumeStep,
+        month: month,
         env: env,
         onCommit: controller.answer,
         onFinish: () async {
@@ -239,6 +246,7 @@ class _MonthlyReviewScreenState extends ConsumerState<MonthlyReviewScreen> {
       ),
       ReviewStage.reveal => _RevealStage(
         server: server,
+        month: month,
         env: env,
         fresh: _freshReveal,
         onNext: () => _go(ReviewStage.topic),
@@ -318,20 +326,16 @@ class _Note extends StatelessWidget {
   final VoidCallback onExit;
 
   @override
-  Widget build(BuildContext context) => AtchaPage(
-    exit: AtchaPageExit.close,
+  Widget build(BuildContext context) => BabFrame(
+    close: true,
     onExit: onExit,
+    title: context.l10n.monthlyTitle,
     children: [
-      const SizedBox(height: AtchaSpace.x2l),
-      Center(
-        child: EmptyState(
-          title: title,
-          message: message,
-          actionLabel: actionLabel,
-          onAction: onAction,
-          art: const LoveFigure(AtchaLove.blanket, height: 130),
-          centered: true,
-        ),
+      BabNote(
+        title: title,
+        message: message,
+        actionLabel: actionLabel,
+        onAction: onAction,
       ),
     ],
   );
@@ -341,6 +345,7 @@ class _Note extends StatelessWidget {
 class _RevealStage extends StatelessWidget {
   const _RevealStage({
     required this.server,
+    required this.month,
     required this.env,
     required this.fresh,
     required this.onNext,
@@ -348,6 +353,7 @@ class _RevealStage extends StatelessWidget {
   });
 
   final ReviewState server;
+  final DateTime month;
   final StageEnv env;
   final bool fresh;
   final VoidCallback onNext;
@@ -356,52 +362,40 @@ class _RevealStage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final sections = buildReveal(server);
-    return AtchaPage(
-      exit: AtchaPageExit.close,
+    return BabFrame(
+      close: true,
       onExit: env.onExit,
+      title: l10n.monthlyRevealTitle,
+      fill: barFill(ReviewStage.reveal),
+      fillLabel: pathCaption(context, ReviewStage.reveal),
       onRefresh: onRefresh,
-      bottom: AtchaButton.primary(
+      bottom: AtButton(
         key: const ValueKey('monthly-reveal-next'),
         label: l10n.monthlyRevealNext,
-        haptic: AtchaHaptic.light,
-        onPressed: onNext,
+        kind: AtButtonKind.canvas,
+        onPressed: () {
+          unawaited(AtchaHaptics.light());
+          onNext();
+        },
       ),
       children: [
-        const ReviewPath(stage: ReviewStage.reveal),
-        const SizedBox(height: AtchaSpace.xl),
-        LoveBand(
-          love: AtchaLove.cheers,
-          height: 150,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Semantics(
-                header: true,
-                child: Text(
-                  l10n.monthlyRevealTitle,
-                  style: type.pageTitle.copyWith(color: colors.textPrimary),
-                  textScaler: AtchaType.displayScaler(context),
-                ),
-              ),
-              const SizedBox(height: AtchaSpace.sm),
-              Text(
-                l10n.monthlyRevealLead,
-                style: type.subhead.copyWith(color: colors.textSecondary),
-              ),
-            ],
+        if (sections.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 24),
+            child: Text(
+              l10n.monthlyRevealEmpty,
+              style: AtType.body.copyWith(color: at.ivory2),
+            ),
+          )
+        else
+          RevealSections(
+            sections: sections,
+            env: env,
+            month: month,
+            entrance: fresh,
           ),
-        ),
-        if (sections.isEmpty) ...[
-          const SizedBox(height: AtchaSpace.x2l),
-          Text(
-            l10n.monthlyRevealEmpty,
-            style: type.body.copyWith(color: colors.textSecondary),
-          ),
-        ] else
-          RevealSections(sections: sections, env: env, entrance: fresh),
       ],
     );
   }

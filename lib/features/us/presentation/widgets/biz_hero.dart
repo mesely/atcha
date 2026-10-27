@@ -1,273 +1,185 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/top_actions.dart';
+import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../domain/milestones.dart';
-import '../us_format.dart';
 
-/// The tab header every tab shares: the title on the leading edge, the
-/// paired avatars (profile and settings) on the trailing edge. Biz adds
-/// the one action it owns: a new memory.
+/// The top row of Biz (the board's `spread`): "Biz" as an eyebrow on the
+/// left, the round settings button on the right.
 class BizTabHeader extends StatelessWidget {
-  const BizTabHeader({
+  const BizTabHeader({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 44,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Semantics(header: true, child: AtEyebrow(context.l10n.navUs)),
+          const SettingsTopButton(),
+        ],
+      ),
+    );
+  }
+}
+
+/// The top of Biz: the two of you in the serif ("Defne & Kerem", the "&" in
+/// italic), how long your story is as the page's one big numeral, and the
+/// pair dancing in their arch. Without a partner it is your name alone, no
+/// count and no pair: the invitation below stands in for them.
+class BizHero extends StatelessWidget {
+  const BizHero({
     super.key,
     required this.yourName,
-    required this.onAvatarsPressed,
+    required this.clock,
     this.partnerName,
-    this.yourImage,
-    this.partnerImage,
-    this.onAddMemory,
     this.nickname,
   });
 
   final String yourName;
   final String? partnerName;
-  final ImageProvider? yourImage;
-  final ImageProvider? partnerImage;
-  final VoidCallback onAvatarsPressed;
-  final VoidCallback? onAddMemory;
 
-  /// The couple's own name for themselves ("Bizim için").
+  /// The couple's own name for themselves ("Bizim için"), when they chose
+  /// one: it takes the place of the two names.
   final String? nickname;
+  final CoupleClock clock;
 
   @override
   Widget build(BuildContext context) {
+    final at = context.at;
     final l10n = context.l10n;
-    // The pinned bar already says "Biz": this line is yours.
-    final name = nickname?.trim().isNotEmpty == true
-        ? nickname!.trim()
-        : partnerName?.isNotEmpty == true && yourName.isNotEmpty
-        ? '$yourName & $partnerName'
-        : l10n.navUs;
-    return Row(
+    final partner = partnerName;
+    final dayNumber = clock.dayNumber;
+    final title = AtType.h2.copyWith(color: at.ivory);
+    final nick = nickname?.trim();
+    final Widget names;
+    if (nick != null && nick.isNotEmpty) {
+      names = Text(nick, textAlign: TextAlign.center, style: title);
+    } else if (partner != null && partner.isNotEmpty && yourName.isNotEmpty) {
+      names = Text.rich(
+        atRich(l10n.bizCoupleNames(yourName, partner), title),
+        textAlign: TextAlign.center,
+        semanticsLabel: l10n.usCoupleNames(yourName, partner),
+      );
+    } else {
+      names = Text(
+        yourName.isEmpty ? l10n.navUs : yourName,
+        textAlign: TextAlign.center,
+        style: title,
+      );
+    }
+    return Column(
       children: [
-        Expanded(
-          child: Semantics(
-            header: true,
-            child: Text(
-              name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: context.type.pageTitle.copyWith(
-                color: context.colors.textPrimary,
-              ),
-              textScaler: AtchaType.displayScaler(context),
-            ),
-          ),
-        ),
-        if (onAddMemory != null) ...[
-          AtchaIconButton(
-            icon: AtchaIcons.add,
-            style: AtchaIconButtonStyle.glass,
-            semanticLabel: l10n.usAddMemory,
-            onPressed: onAddMemory,
-          ),
+        const SizedBox(height: 4),
+        Semantics(header: true, child: names),
+        if (dayNumber != null) ...[
+          const SizedBox(height: 6),
+          _DayCount(days: dayNumber),
+        ],
+        if (partner != null) ...[
+          const SizedBox(height: 12),
+          const _DanceStage(),
         ],
       ],
     );
   }
 }
 
-/// Size of the hero's faces.
-const double _heroAvatarSize = 64;
+/// "412  gündür birlikte": the numeral and its two quiet lines.
+class _DayCount extends StatelessWidget {
+  const _DayCount({required this.days});
 
-/// Size of the faces in the connected (compact) row, set against the
-/// compact serif count.
-const double _compactAvatarSize = 48;
-
-/// The serif count in the connected row: a step under the hero's 64 so the
-/// week and the calendar keep the first screen.
-const double _compactNumeralSize = 52;
-
-/// How far the hero's glow reaches past its box.
-const double _glowBleed = 120;
-
-/// The top of Biz: the two of you, and how long your story is. The day
-/// count is the screen's one serif numeral; everything around it is quiet.
-class BizHero extends StatelessWidget {
-  const BizHero({
-    super.key,
-    required this.yourName,
-    required this.clock,
-    required this.onAvatarsPressed,
-    this.partnerName,
-    this.yourImage,
-    this.partnerImage,
-    this.compact = false,
-    this.namedAbove = true,
-  });
-
-  final bool compact;
-
-  /// The page title above already shows your two names (no couple name
-  /// replaces them), so the compact row does not repeat them.
-  final bool namedAbove;
-  final String yourName;
-  final String? partnerName;
-  final ImageProvider? yourImage;
-  final ImageProvider? partnerImage;
-  final CoupleClock clock;
-  final VoidCallback onAvatarsPressed;
+  final int days;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final l10n = context.l10n;
-    final partner = partnerName;
-    final names = partner == null
-        ? yourName
-        : l10n.usCoupleNames(yourName, partner);
-    final dayNumber = clock.dayNumber;
-    final origin = clock.origin;
-    final locale = Localizations.localeOf(context).toLanguageTag();
-
-    if (compact) {
-      // The page title above already says who you are, so this row is the
-      // faces and the count: faces on the leading edge, the serif numeral
-      // on the trailing edge, both on one centre line. The names come back
-      // beside the faces only when a couple name has taken the title.
-      return Padding(
-        padding: const EdgeInsets.only(top: AtchaSpace.sm),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            PairedAvatars(
-              yourName: yourName,
-              partnerName: partner,
-              yourImage: yourImage,
-              partnerImage: partnerImage,
-              size: _compactAvatarSize,
-              onPressed: onAvatarsPressed,
-            ),
-            if (!namedAbove) ...[
-              const SizedBox(width: AtchaSpace.md),
-              Expanded(
-                child: Text(
-                  names,
-                  style: type.subhead.copyWith(color: colors.textSecondary),
-                ),
-              ),
-            ],
-            if (dayNumber != null) ...[
-              const SizedBox(width: AtchaSpace.md),
-              // Loose, so the count keeps its natural width on the
-              // trailing edge and still yields room before it could
-              // overflow at large text.
-              Flexible(
-                key: const ValueKey('biz-day-count'),
-                child: Semantics(
-                  label: l10n.usDaysTogetherSemantics(dayNumber),
-                  excludeSemantics: true,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          '$dayNumber',
-                          style: type.heroNumeral.copyWith(
-                            color: colors.textPrimary,
-                            fontSize: _compactNumeralSize,
-                          ),
-                          textScaler: AtchaType.heroNumeralScaler(context),
-                        ),
-                      ),
-                      Text(
-                        l10n.usDaysTogetherLabel(dayNumber),
-                        textAlign: TextAlign.center,
-                        style: type.footnote.copyWith(
-                          color: colors.textSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ],
-        ),
-      );
-    }
-    return Stack(
-      alignment: Alignment.topCenter,
-      clipBehavior: Clip.none,
-      children: [
-        // A soft rose glow behind the numeral: depth, not decoration. It
-        // reaches past the hero so it fades out before any edge.
-        Positioned(
-          left: -_glowBleed,
-          right: -_glowBleed,
-          top: -_glowBleed / 2,
-          bottom: -_glowBleed / 2,
-          child: IgnorePointer(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: RadialGradient(
-                  center: const Alignment(0, 0.15),
-                  colors: [
-                    colors.glowRose.withValues(alpha: 0.14),
-                    colors.glowRose.withValues(alpha: 0),
-                  ],
-                ),
-              ),
-            ),
+    // At large text the two lines would break inside a word beside the
+    // numeral: the label goes under it instead.
+    final stacked = MediaQuery.textScalerOf(context).scale(14) / 14 > 1.35;
+    final numeral = Flexible(
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          '$days',
+          style: AtType.numXl.copyWith(
+            fontSize: 64,
+            height: 60 / 64,
+            letterSpacing: -1.28,
+            color: at.ivory,
           ),
+          textScaler: AtchaType.heroNumeralScaler(context),
         ),
-        Padding(
-          padding: const EdgeInsets.only(top: AtchaSpace.lg),
-          child: Column(
-            children: [
-              PairedAvatars(
-                yourName: yourName,
-                partnerName: partner,
-                yourImage: yourImage,
-                partnerImage: partnerImage,
-                size: _heroAvatarSize,
-                onPressed: onAvatarsPressed,
-              ),
-              const SizedBox(height: AtchaSpace.md),
-              Text(
-                names,
-                textAlign: TextAlign.center,
-                style: type.title3.copyWith(color: colors.textPrimary),
-              ),
-              if (dayNumber != null) ...[
-                const SizedBox(height: AtchaSpace.xs),
-                Semantics(
-                  label: l10n.usDaysTogetherSemantics(dayNumber),
-                  excludeSemantics: true,
-                  child: Column(
-                    children: [
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          '$dayNumber',
-                          style: type.heroNumeral.copyWith(
-                            color: colors.textPrimary,
-                          ),
-                          textScaler: AtchaType.heroNumeralScaler(context),
-                        ),
-                      ),
-                      Eyebrow(
-                        l10n.usDaysTogetherLabel(dayNumber),
-                        color: colors.textSecondary,
-                      ),
-                    ],
-                  ),
+      ),
+    );
+    final label = Text(
+      l10n.usDaysTogetherLabel(days),
+      textAlign: stacked ? TextAlign.center : TextAlign.start,
+      style: AtType.small.copyWith(color: at.ivory2),
+    );
+    return Semantics(
+      label: l10n.usDaysTogetherSemantics(days),
+      excludeSemantics: true,
+      child: stacked
+          ? Column(
+              key: const ValueKey('biz-day-count'),
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [numeral],
                 ),
-                if (origin != null) ...[
-                  const SizedBox(height: AtchaSpace.sm),
-                  Text(
-                    l10n.usSinceDate(longDate(locale, origin)),
-                    textAlign: TextAlign.center,
-                    style: type.footnote.copyWith(color: colors.textTertiary),
-                  ),
-                ],
+                const SizedBox(height: 4),
+                label,
               ],
-            ],
+            )
+          : Row(
+              key: const ValueKey('biz-day-count'),
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                numeral,
+                const SizedBox(width: 10),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 90),
+                  child: label,
+                ),
+              ],
+            ),
+    );
+  }
+}
+
+/// The pair's own arch: a nar wall, a floor and Hilo & Selo dancing in it.
+class _DanceStage extends StatelessWidget {
+  const _DanceStage();
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final wide = MediaQuery.sizeOf(context).width;
+    // 70 pt of air each side on a phone (the board); never wider than the
+    // board's 202 pt arch.
+    final width = (wide - 48 - 140).clamp(150.0, 202.0);
+    return Center(
+      child: ExcludeSemantics(
+        child: RepaintBoundary(
+          child: AtStage(
+            arch: true,
+            wall: at.hue(AtHue.nar).felt,
+            floor: const Color(0x33000000),
+            width: width,
+            height: 190,
+            sceneHeightFactor: 160 / 190,
+            scene: Image.asset(
+              AtchaLove.dance.asset,
+              height: 160,
+              excludeFromSemantics: true,
+            ),
           ),
         ),
-      ],
+      ),
     );
   }
 }

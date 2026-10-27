@@ -1,8 +1,8 @@
-import 'package:atcha/design/design.dart';
 import 'package:atcha/features/guides/domain/guide.dart';
 import 'package:atcha/features/guides/presentation/guides_screen.dart';
 import 'package:atcha/features/guides/presentation/journey_meta.dart';
 import 'package:atcha/features/play/presentation/hub/hub_cards.dart';
+import 'package:atcha/features/play/presentation/hub/hub_sections.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -41,7 +41,7 @@ void main() {
     steps: 12,
   );
 
-  Rect minutesOf(WidgetTester t, String text) => t.getRect(find.text(text));
+  Rect rectOf(WidgetTester t, String text) => t.getRect(find.text(text));
 
   for (final scale in [1.0, 1.5, 2.0]) {
     testWidgets('shelf cards keep duration and steps in the same slots '
@@ -50,22 +50,13 @@ void main() {
         tester,
         Align(
           alignment: Alignment.topLeft,
-          child: AtchaShelf.children(
+          child: ShelfOrGrid(
+            side: 0,
             itemWidth: 230,
-            height: null,
+            equalHeight: true,
             children: [
-              GuideCard(
-                guide: shortGuide,
-                compact: true,
-                expand: true,
-                onPressed: () {},
-              ),
-              GuideCard(
-                guide: longGuide,
-                compact: true,
-                expand: true,
-                onPressed: () {},
-              ),
+              GuideCard(guide: shortGuide, onPressed: () {}),
+              GuideCard(guide: longGuide, onPressed: () {}),
             ],
           ),
         ),
@@ -73,16 +64,18 @@ void main() {
         device: AtchaDevice.small,
       );
       expect(tester.takeException(), isNull);
-      final shortDur = minutesOf(tester, '5 dk');
-      final longDur = minutesOf(tester, '15 dk');
-      final shortSteps = minutesOf(tester, '4 adım');
-      final longSteps = minutesOf(tester, '12 adım');
-      // Same baseline on a card, same x inside the card, same height across
-      // the two cards of the shelf.
-      expect(shortDur.top, longDur.top);
-      expect(shortSteps.top, longSteps.top);
-      expect(shortDur.top, shortSteps.top);
-      // The steps slot starts at one offset from the card's left edge.
+      // A fact is a chip as wide as its widest plausible words: it begins at
+      // one offset from its card's left edge and is one width on every card
+      // (the words sit centred in it).
+      Rect chip(String text) => tester.getRect(
+        find
+            .ancestor(of: find.text(text), matching: find.byType(Container))
+            .first,
+      );
+      final shortDur = chip('5 dk');
+      final longDur = chip('15 dk');
+      final shortSteps = chip('4 adım');
+      final longSteps = chip('12 adım');
       final card = find.byType(GuideCard);
       final shortLeft = tester.getRect(card.at(0)).left;
       final longLeft = tester.getRect(card.at(1)).left;
@@ -90,6 +83,21 @@ void main() {
       expect(
         shortSteps.left - shortLeft,
         closeTo(longSteps.left - longLeft, 0.01),
+      );
+      expect(shortDur.width, closeTo(longDur.width, 0.01));
+      expect(shortSteps.width, closeTo(longSteps.width, 0.01));
+      // Within a card the two share a baseline (until large text puts the
+      // second under the first).
+      if (scale == 1) {
+        expect(shortDur.top, shortSteps.top);
+        expect(longDur.top, longSteps.top);
+      } else {
+        expect(shortSteps.top, greaterThanOrEqualTo(shortDur.top));
+      }
+      // Cards of one shelf are as tall as the tallest.
+      expect(
+        tester.getSize(card.at(0)).height,
+        tester.getSize(card.at(1)).height,
       );
     });
   }
@@ -117,8 +125,8 @@ void main() {
         reason: label,
       );
     }
-    expect(minutesOf(tester, '5 dk').left, minutesOf(tester, '15 dk').left);
-    expect(minutesOf(tester, '4 adım').left, minutesOf(tester, '12 adım').left);
+    expect(rectOf(tester, '5 dk').left, rectOf(tester, '15 dk').left);
+    expect(rectOf(tester, '4 adım').left, rectOf(tester, '12 adım').left);
   });
 
   group('the state, kept apart from the facts', () {
@@ -170,7 +178,7 @@ void main() {
       );
       expect(find.text('Devam ediyor 2/6'), findsOneWidget);
       expect(find.text('Tamamladınız'), findsOneWidget);
-      expect(find.byType(AtchaProgressBar), findsOneWidget);
+      expect(find.byType(JourneyBar), findsOneWidget);
     });
 
     testWidgets('at large text the state takes its own line, the facts keep '

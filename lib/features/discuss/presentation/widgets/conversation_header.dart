@@ -14,23 +14,24 @@ class ConversationHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Wrap(
-      alignment: WrapAlignment.spaceBetween,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: AtchaSpace.md,
-      runSpacing: AtchaSpace.sm,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(
-            context.l10n.discussThreadLabel,
-            style: context.type.title3.copyWith(
-              color: context.colors.textPrimary,
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 12,
+        runSpacing: 8,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(
+              context.l10n.discussThreadLabel,
+              style: AtType.section.copyWith(color: context.at.ivory),
             ),
           ),
-        ),
-        TalkLaterChip(activityId: activityId),
-      ],
+          TalkLaterChip(activityId: activityId),
+        ],
+      ),
     );
   }
 }

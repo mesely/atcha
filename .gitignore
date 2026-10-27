@@ -83,3 +83,5 @@ android/.kotlin/
 # 1.0.7 content export (production dump, regenerate with tool/v107/export_content.py)
 tool/v107/content/src/content_rows.json
 tool/v107/content/src/guides_rows.json
+
+assets/models/

@@ -14,8 +14,8 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
   }
 
-  AtchaButton button(WidgetTester tester, String label) =>
-      tester.widget<AtchaButton>(find.widgetWithText(AtchaButton, label));
+  AtButton button(WidgetTester tester, String label) =>
+      tester.widget<AtButton>(find.widgetWithText(AtButton, label));
 
   Future<void> nameStep(WidgetTester tester, [String name = 'Selman']) async {
     await tester.enterText(find.byType(TextField), name);
@@ -36,36 +36,42 @@ void main() {
     expect(button(tester, 'Devam et').onPressed, isNull);
     await nameStep(tester, '  Selman ');
     expect(fakes.onboarding.savedNames, ['Selman'], reason: 'saved at once');
-    expect(find.text('Ne zamandır birliktesiniz?'), findsOneWidget);
+    expect(
+      find.text('Ne zamandır birliktesiniz?', findRichText: true),
+      findsOneWidget,
+    );
 
     // Back keeps what was typed; continuing again doesn't re-save.
     await tester.tap(find.bySemanticsLabel('Geri'));
     await settle(tester);
-    expect(find.text('Sana nasıl seslenelim?'), findsOneWidget);
+    expect(
+      find.text('Size nasıl seslenelim?', findRichText: true),
+      findsOneWidget,
+    );
     expect(find.text('Selman'), findsOneWidget);
     await tester.tap(find.text('Devam et'));
     await settle(tester);
     expect(fakes.onboarding.savedNames, hasLength(1));
 
-    // Step 2: the date is optional; "Devam et" waits for one, "Sonra" skips.
+    // Step 2: the date is optional; "Devam et" waits for one, "Tarihi sonra eklerim" skips.
     expect(button(tester, 'Devam et').onPressed, isNull);
     await tester.ensureVisible(find.text('Uzak mesafe ilişkisi'));
     await tester.pump();
     await tester.tap(find.text('Uzak mesafe ilişkisi'));
     await tester.pump();
-    await tester.tap(find.text('Sonra'));
+    await tester.tap(find.text('Tarihi sonra eklerim'));
     await settle(tester);
 
     // Step 3: an invite is ready right away.
-    expect(find.text('Şimdi ikinizi bağlayalım.'), findsOneWidget);
-    expect(find.text('K7QM 2XAB'), findsOneWidget);
+    expect(find.text('Eşinizi davet edin', findRichText: true), findsOneWidget);
+    expect(find.text('atcha.app/i/K7QM2XAB'), findsOneWidget);
     expect(fakes.couple.created, 1);
     expect(
       fakes.analytics.names,
       contains(AnalyticsEvent.partnerInviteCreated),
     );
 
-    await tester.tap(find.text('Şimdilik geç'));
+    await tester.tap(find.text('Önce tek başıma bakayım'));
     await settle(tester);
     final done = fakes.sessions.completedWith!;
     expect(done.displayName, 'Selman');
@@ -88,7 +94,7 @@ void main() {
     await pumpFlowApp(tester, fakes);
     await nameStep(tester);
 
-    await tester.tap(find.text('Başlangıç tarihi'));
+    await tester.tap(find.text('Bir tarih seçin'));
     await settle(tester);
     expect(find.text('Ne zaman başladı?'), findsOneWidget);
     // The wheel opens on today; take one year back.
@@ -102,11 +108,11 @@ void main() {
     await settle(tester);
     expect(find.text('1 Ekim 2025'), findsOneWidget);
     // Inclusive since 1.0.4: the first day counts as day 1.
-    expect(find.text('366 gün'), findsOneWidget);
+    expect(find.text('366 gündür birliktesiniz.'), findsOneWidget);
 
     await tester.tap(find.text('Devam et'));
     await settle(tester);
-    await tester.tap(find.text('Şimdilik geç'));
+    await tester.tap(find.text('Önce tek başıma bakayım'));
     await settle(tester);
     expect(fakes.sessions.completedWith!.relationshipStart, DateTime(2025, 10));
   });
@@ -122,7 +128,10 @@ void main() {
     // A fresh process with the same storage.
     final again = FlowFakes(session: FlowSessions.fresh());
     await pumpFlowApp(tester, again, prefs: {'onboarding.draft.v1': draft});
-    expect(find.text('Ne zamandır birliktesiniz?'), findsOneWidget);
+    expect(
+      find.text('Ne zamandır birliktesiniz?', findRichText: true),
+      findsOneWidget,
+    );
     await tester.tap(find.bySemanticsLabel('Geri'));
     await settle(tester);
     expect(find.text('Hilal'), findsOneWidget);
@@ -149,13 +158,16 @@ void main() {
 
     // Straight to whose invite it is: no typing, no extra tap.
     expect(fakes.couple.previewed, ['H3LALX9Q']);
-    expect(find.text('Hilal sana bir soru bıraktı.'), findsOneWidget);
+    expect(
+      find.text('Hilal size bir soru bıraktı.', findRichText: true),
+      findsOneWidget,
+    );
     expect(fakes.couple.created, 0);
 
     await tester.tap(find.text('Katıl'));
     await settle(tester);
     expect(fakes.couple.accepted, ['H3LALX9Q']);
-    expect(find.text('Bağlandınız.'), findsOneWidget);
+    expect(find.text('Bağlandınız.', findRichText: true), findsOneWidget);
     expect(find.text('1.237 gündür birliktesiniz.'), findsOneWidget);
     expect(fakes.prefs.getString('invite.pending_code'), isNull);
     final connected = fakes.analytics.events.where(
@@ -175,7 +187,7 @@ void main() {
     final fakes = FlowFakes(session: FlowSessions.fresh());
     await pumpFlowApp(tester, fakes);
     await nameStep(tester);
-    await tester.tap(find.text('Sonra'));
+    await tester.tap(find.text('Tarihi sonra eklerim'));
     await settle(tester);
     await tester.tap(find.text('Bağlantıyı paylaş'));
     await settle(tester);
@@ -198,7 +210,7 @@ void main() {
     );
     await tester.pump(const Duration(seconds: 15));
     await settle(tester);
-    expect(find.text('Bağlandınız.'), findsOneWidget);
+    expect(find.text('Bağlandınız.', findRichText: true), findsOneWidget);
     expect(find.text('1.237 gündür birliktesiniz.'), findsOneWidget);
     expect(
       fakes.analytics.events
@@ -215,17 +227,17 @@ void main() {
     final fakes = FlowFakes(session: FlowSessions.fresh());
     final router = await pumpFlowApp(tester, fakes);
     await nameStep(tester);
-    await tester.tap(find.text('Sonra'));
+    await tester.tap(find.text('Tarihi sonra eklerim'));
     await settle(tester);
     fakes.sessions.onboardingError = const OfflineFailure();
-    await tester.tap(find.text('Şimdilik geç'));
+    await tester.tap(find.text('Önce tek başıma bakayım'));
     await settle(tester);
     expect(router.state.uri.path, Routes.onboarding);
     expect(
       find.text('Bağlantı yok. İnternete bağlanınca tekrar dene.'),
       findsOneWidget,
     );
-    await tester.tap(find.text('Şimdilik geç'));
+    await tester.tap(find.text('Önce tek başıma bakayım'));
     await settle(tester);
     expect(router.state.uri.path, Routes.today);
   });
@@ -237,17 +249,17 @@ void main() {
       fakes.legal.accepted = false;
       final router = await pumpFlowApp(tester, fakes);
       await nameStep(tester);
-      await tester.tap(find.text('Sonra'));
+      await tester.tap(find.text('Tarihi sonra eklerim'));
       await settle(tester);
-      await tester.tap(find.text('Şimdilik geç'));
+      await tester.tap(find.text('Önce tek başıma bakayım'));
       await settle(tester);
       expect(find.text('Başlamadan önce'), findsOneWidget);
       expect(fakes.sessions.completedWith, isNull);
-      final confirm = find.widgetWithText(AtchaButton, 'Onayla ve devam et');
-      expect(tester.widget<AtchaButton>(confirm).onPressed, isNull);
+      final confirm = find.widgetWithText(AtButton, 'Onayla ve devam et');
+      expect(tester.widget<AtButton>(confirm).onPressed, isNull);
       await tester.tap(find.text('18 yaşındayım veya daha büyüğüm.'));
       await tester.pump();
-      expect(tester.widget<AtchaButton>(confirm).onPressed, isNull);
+      expect(tester.widget<AtButton>(confirm).onPressed, isNull);
       await tester.tap(find.text('Kullanım Koşullarını kabul ediyorum.'));
       await tester.pump();
       await tester.tap(confirm);

@@ -19,8 +19,8 @@ import 'invite_views.dart';
 class EnterCodePanel extends ConsumerStatefulWidget {
   const EnterCodePanel({
     super.key,
-    required this.header,
-    required this.yourName,
+    required this.title,
+    required this.body,
     required this.onJoined,
     this.topBar,
     this.initialCode,
@@ -29,11 +29,10 @@ class EnterCodePanel extends ConsumerStatefulWidget {
     this.notice,
   });
 
-  final Widget header;
+  /// The head of the page (the title may carry `<i>accent</i>`).
+  final String title;
+  final String body;
   final Widget? topBar;
-
-  /// Your first name, for the pair mark on the confirmation.
-  final String yourName;
 
   /// A code from a deep link: prefilled and previewed straight away.
   final String? initialCode;
@@ -42,9 +41,12 @@ class EnterCodePanel extends ConsumerStatefulWidget {
   /// until it completes.
   final Future<void> Function(JoinResult result, InvitePreview preview)
   onJoined;
+
+  /// "Önce tek başıma bakayım".
   final VoidCallback? onSkip;
 
-  /// For `invite_own`: switch to the user's own invite instead.
+  /// Switch to the user's own invite ("Eşimi ben davet edeyim"; for
+  /// `invite_own` it reads "Davetimi göster").
   final VoidCallback? onShowOwnInvite;
 
   /// A problem from the surrounding flow, shown just above the actions.
@@ -143,32 +145,19 @@ class _EnterCodePanelState extends ConsumerState<EnterCodePanel> {
 
     if (preview != null) {
       final failed = state is JoinFailed ? state : null;
+      final busy = state is JoinAccepting || state is JoinJoined || _finishing;
       return FlowLayout(
         topBar: widget.topBar,
-        actions: [
-          AtchaButton.primary(
-            label: l10n.connectJoin,
-            loading:
-                state is JoinAccepting || state is JoinJoined || _finishing,
-            onPressed: failed != null && !failed.problem.isRetryable
-                ? null
-                : _accept,
-          ),
-          const SizedBox(height: AtchaSpace.sm),
-          AtchaButton.tertiary(
-            label: l10n.connectOtherCode,
-            expand: true,
-            onPressed: state is JoinAccepting || state is JoinJoined
-                ? null
-                : _otherCode,
-          ),
-        ],
         children: [
-          InvitePreviewView(yourName: widget.yourName, preview: preview),
-          if (failed != null) ...[
-            const SizedBox(height: AtchaSpace.xl),
-            _ProblemMessage(problem: failed.problem),
-          ],
+          InvitePreviewView(
+            preview: preview,
+            joining: busy,
+            joinEnabled: failed == null || failed.problem.isRetryable,
+            problem: failed?.problem,
+            onJoin: _accept,
+            otherLabel: l10n.connectOtherCode,
+            onOther: _otherCode,
+          ),
         ],
       );
     }
@@ -181,81 +170,70 @@ class _EnterCodePanelState extends ConsumerState<EnterCodePanel> {
             ? JoinProblem.malformed
             : null);
     final complete = isWellFormedInviteCode(_code.text);
+    final previewing = state is JoinPreviewing;
     return FlowLayout(
       topBar: widget.topBar,
-      actions: [
-        if (widget.notice != null) ...[
-          FieldMessage(widget.notice!),
-          const SizedBox(height: AtchaSpace.lg),
-        ],
-        AtchaButton.primary(
-          label: l10n.connectViewInvite,
-          loading: state is JoinPreviewing,
-          onPressed: complete && failure != JoinProblem.rateLimited
-              ? _preview
-              : null,
-        ),
-        if (widget.onSkip != null) ...[
-          const SizedBox(height: AtchaSpace.sm),
-          AtchaButton.tertiary(
-            label: l10n.commonSkipForNow,
-            expand: true,
-            onPressed: widget.onSkip,
-          ),
-        ],
-      ],
       children: [
-        widget.header,
-        const SizedBox(height: AtchaSpace.x2l),
-        SlotCodeField(
-          controller: _code,
-          focusNode: _focus,
-          length: inviteCodeLength,
-          groupSize: inviteCodeLength ~/ 2,
-          semanticLabel: l10n.connectCodeFieldLabel,
-          keyboardType: TextInputType.visiblePassword,
-          textCapitalization: TextCapitalization.characters,
-          inputFormatters: const [InviteCodeInputFormatter()],
-          enabled: state is! JoinPreviewing,
-          onChanged: (_) {
-            if (_flow.value is JoinFailed) {
-              _flow.reset();
-            } else {
-              setState(() {});
-            }
-          },
-          onCompleted: (_) => _preview(),
-        ),
-        if (failure != null) ...[
-          const SizedBox(height: AtchaSpace.lg),
-          _ProblemMessage(problem: failure),
-          if (failure == JoinProblem.own && widget.onShowOwnInvite != null)
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: Transform.translate(
-                offset: const Offset(-AtchaSpace.md, 0),
-                child: AtchaButton.tertiary(
-                  label: l10n.joinProblemOwnAction,
-                  compact: true,
-                  onPressed: widget.onShowOwnInvite,
-                ),
+        FlowHeader(title: widget.title, body: widget.body),
+        SizedBox(height: flowCardGap(context)),
+        FlowCard(
+          eyebrow: l10n.connectCodeFieldLabel,
+          peekAlt: false,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SlotCodeField(
+                controller: _code,
+                focusNode: _focus,
+                length: inviteCodeLength,
+                groupSize: inviteCodeLength ~/ 2,
+                semanticLabel: l10n.connectCodeFieldLabel,
+                keyboardType: TextInputType.visiblePassword,
+                textCapitalization: TextCapitalization.characters,
+                inputFormatters: const [InviteCodeInputFormatter()],
+                enabled: !previewing,
+                onChanged: (_) {
+                  if (_flow.value is JoinFailed) {
+                    _flow.reset();
+                  } else {
+                    setState(() {});
+                  }
+                },
+                onCompleted: (_) => _preview(),
               ),
-            ),
-        ],
+              if (failure != null) ...[
+                const SizedBox(height: 14),
+                PaperProblem(problem: failure),
+              ],
+              const SizedBox(height: 18),
+              FlowButton(
+                label: l10n.connectViewInvite,
+                onPressed:
+                    complete &&
+                        failure != JoinProblem.rateLimited &&
+                        !previewing
+                    ? _preview
+                    : null,
+              ),
+              if (widget.notice != null) ...[
+                const SizedBox(height: 12),
+                PaperNote(widget.notice!, problem: true),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        if (widget.onSkip != null)
+          AtLink(l10n.connectSkipAlone, onPressed: widget.onSkip),
+        if (widget.onShowOwnInvite != null)
+          AtLink(
+            failure == JoinProblem.own
+                ? l10n.joinProblemOwnAction
+                : l10n.connectShowInvite,
+            onPressed: widget.onShowOwnInvite,
+          ),
       ],
     );
-  }
-}
-
-/// A join problem as one message under the field: icon, title, sentence.
-class _ProblemMessage extends StatelessWidget {
-  const _ProblemMessage({required this.problem});
-
-  final JoinProblem problem;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = joinProblemCopy(problem, context.l10n);
-    return FieldMessage('${copy.title} ${copy.body}');
   }
 }

@@ -12,17 +12,21 @@ import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../guides/presentation/guide_providers.dart';
 import '../../session/presentation/session_controller.dart';
+import '../domain/explore_time.dart';
 import '../domain/pack_catalog.dart';
+import 'hub/atolye_looks.dart';
 import 'hub/bond_blocks.dart';
+import 'hub/explore_header.dart';
 import 'hub/game_start.dart';
 import 'hub/hub_cards.dart';
-import 'hub/play_visuals.dart';
 import 'hub/theme_providers.dart';
 import 'play_format.dart';
 
-/// One theme: its object and promise, then "play this theme as…" every
-/// family that has questions in it (a tap starts the round, through the
-/// same flow as a game's page), and the theme's guides.
+/// One topic (the board's `konu`): the pair in its place under an arch, the
+/// topic's name with its italic "&", what it is about, where you are in it
+/// (five stars, Merak to Derinlik), and then "Oyunlar": every family that has
+/// questions in it (a tap starts the round, through the same flow as a game's
+/// page), and the topic's journeys.
 class ThemeScreen extends ConsumerStatefulWidget {
   const ThemeScreen({super.key, required this.packId});
 
@@ -76,15 +80,35 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
     }
   }
 
+  /// The title with its "&" in the serif italic (the board's "Aileler &
+  /// Kayınlar").
+  TextSpan _titleSpan(String title, TextStyle style) {
+    final parts = title.split('&');
+    return TextSpan(
+      style: style,
+      children: [
+        for (final (i, p) in parts.indexed) ...[
+          if (i > 0)
+            TextSpan(
+              text: '&',
+              style: style.copyWith(fontStyle: FontStyle.italic),
+            ),
+          TextSpan(text: p),
+        ],
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final at = context.at;
     final async = ref.watch(packCatalogProvider);
     final data = async.value;
     final pack = data?.pack(widget.packId);
 
     if (data == null) {
-      return AtchaPage(
+      return AtPage(
         children: [
           if (async.hasError && !async.isLoading)
             ErrorState(
@@ -95,14 +119,13 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
           else
             Skeleton(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const SkeletonBox(
-                    width: 140,
-                    height: 140,
-                    radius: AtchaRadius.pillAll,
+                    height: 230,
+                    radius: BorderRadius.all(Radius.circular(120)),
                   ),
-                  const SizedBox(height: AtchaSpace.xl),
+                  const SizedBox(height: 24),
                   const SkeletonBox(height: 34),
                   const SizedBox(height: AtchaSpace.lg),
                   SkeletonBox.lines(3),
@@ -113,7 +136,7 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
       );
     }
     if (pack == null) {
-      return AtchaPage(
+      return AtPage(
         children: [
           EmptyState(
             title: l10n.themeNotFoundTitle,
@@ -126,8 +149,6 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
       );
     }
 
-    final colors = context.colors;
-    final type = context.type;
     final connected = ref.watch(sessionProvider).value?.isConnected ?? false;
     final guides =
         ref.watch(guideCatalogProvider).value?.forPack(pack.id) ?? const [];
@@ -140,75 +161,98 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
 
     Widget? bottom;
     if (pack.locked) {
-      bottom = AtchaButton.premium(
+      bottom = AtButton(
         label: l10n.guideUnlock,
-        icon: AtchaIcons.sparkle,
         onPressed: () => context.push(Routes.premium(source: 'theme')),
       );
     } else if (failure != null && planRefusal) {
       bottom = FreeLimitCard(failure: failure).atchaEntrance();
     } else if (action != null) {
-      bottom = AtchaButton.secondary(label: action.$1, onPressed: action.$2);
+      bottom = AtButton(
+        label: action.$1,
+        kind: AtButtonKind.canvas,
+        onPressed: action.$2,
+      );
     } else if (!connected) {
-      bottom = AtchaButton.primary(
+      bottom = AtButton(
         label: l10n.gameInviteAction,
-        icon: AtchaIcons.send,
         onPressed: () => context.push(Routes.connect),
       );
     }
 
-    final (_, hue) = topicMedal(pack.id);
-    return AtchaPage(
+    final look = topicLook(pack.id);
+    final cini = at.hue(AtHue.cini);
+    final title = localized(context, pack.title);
+    final titleStyle = AtType.h2.copyWith(color: at.ivory);
+    return AtPage(
       notice: planRefusal ? null : failure?.message(l10n),
       bottom: bottom,
       children: [
-        Center(child: TopicMedal(pack.id, size: 132)).atchaEntrance(),
-        const SizedBox(height: AtchaSpace.xl),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(52, 2, 52, 0),
+          child: AtStage(
+            arch: true,
+            height: 230,
+            wall: cini.felt,
+            floor: const Color(0x38000000),
+            sceneHeightFactor: .85,
+            scene: SizedBox.expand(
+              child: Image.asset(
+                look.scene.asset,
+                fit: BoxFit.contain,
+                gaplessPlayback: true,
+                excludeFromSemantics: true,
+              ),
+            ),
+          ).atchaEntrance(),
+        ),
+        const SizedBox(height: 18),
+        Center(child: AtEyebrow(l10n.themeEyebrow, color: cini.deep)),
+        const SizedBox(height: 6),
         Semantics(
           header: true,
-          child: Text(
-            localized(context, pack.title),
+          child: Text.rich(
+            _titleSpan(title, titleStyle),
             textAlign: TextAlign.center,
-            style: type.pageTitle.copyWith(color: colors.textPrimary),
             textScaler: AtchaType.displayScaler(context),
           ),
         ),
-        const SizedBox(height: AtchaSpace.sm),
-        Text(
-          localized(context, pack.description),
-          textAlign: TextAlign.center,
-          style: type.callout.copyWith(color: colors.textSecondary),
+        const SizedBox(height: 8),
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 300),
+            child: Text(
+              localized(context, pack.description),
+              textAlign: TextAlign.center,
+              style: AtType.small.copyWith(color: at.ivory2),
+            ),
+          ),
         ),
         if (!pack.locked && connected) ...[
-          const SizedBox(height: AtchaSpace.lg),
+          const SizedBox(height: 22),
           BondSummary(pack: pack),
         ],
         if (pack.locked) ...[
-          const SizedBox(height: AtchaSpace.x2l),
-          GlassSurface(
-            tint: colors.champagne.withValues(alpha: 0.08),
-            padding: const EdgeInsets.all(AtchaSpace.lg),
+          const SizedBox(height: 22),
+          AtPaper(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const LockBadge(size: 36),
-                const SizedBox(width: AtchaSpace.md),
+                const AtTile(hue: AtHue.saffron, icon: AtIcons.key, size: 40),
+                const SizedBox(width: 14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         l10n.themeLockedTitle,
-                        style: type.headline.copyWith(
-                          color: colors.textPrimary,
-                        ),
+                        style: AtType.rowTitle.copyWith(color: at.ink),
                       ),
-                      const SizedBox(height: AtchaSpace.xxs),
+                      const SizedBox(height: 4),
                       Text(
                         l10n.themeLockedBody,
-                        style: type.footnote.copyWith(
-                          color: colors.textSecondary,
-                        ),
+                        style: AtType.cap.copyWith(color: at.ink2),
                       ),
                     ],
                   ),
@@ -218,11 +262,13 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
           ),
         ],
         if (pack.games.isNotEmpty) ...[
-          const SizedBox(height: atchaSectionGap),
-          SectionHeader(hue: hue, title: l10n.themePlayAsTitle),
-          const SizedBox(height: AtchaSpace.sm),
+          ExploreSectionHeader(
+            l10n.exploreGamesTitle,
+            meta: '${pack.games.length}',
+            top: 20,
+          ),
           for (final (i, g) in pack.games.indexed)
-            _FamilyRow(
+            _GameRow(
               game: g,
               starting: _starting == g.id,
               last: i == pack.games.length - 1,
@@ -234,16 +280,14 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
             ),
         ],
         if (guides.isNotEmpty) ...[
-          const SizedBox(height: atchaSectionGap),
-          SectionHeader(hue: AtchaHue.journey, title: l10n.themeGuidesTitle),
-          const SizedBox(height: AtchaSpace.lg),
+          ExploreSectionHeader(l10n.themeGuidesTitle, top: 30, bottom: 18),
           for (final g in guides) ...[
             GuideCard(
               guide: g,
               progress: progress[g.id],
               onPressed: () => context.push(Routes.guide(g.id)),
             ),
-            const SizedBox(height: AtchaSpace.lg),
+            const SizedBox(height: 22),
           ],
         ],
         const LoveInterlude(LoveSpot.play),
@@ -252,10 +296,10 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
   }
 }
 
-/// A family to play the theme with, as a row on the canvas: its art, the
-/// title, how long it is, a hairline under it. No box.
-class _FamilyRow extends StatelessWidget {
-  const _FamilyRow({
+/// A family to play the topic with, as a row on the canvas: its object or
+/// icon on a felt tile, the title, "Eşleşme · 5 soru · 3 dk", a dashed rule.
+class _GameRow extends StatelessWidget {
+  const _GameRow({
     required this.game,
     required this.starting,
     required this.onPressed,
@@ -270,70 +314,33 @@ class _FamilyRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final type = context.type;
-    final colors = context.colors;
     final title = localized(context, game.title);
-    final detail = game.fullRound ? l10n.themeFullRound : l10n.themeShortRound;
-    return AtchaPressable(
-      onPressed: onPressed,
-      semanticLabel: '$title. $detail',
-      excludeChildSemantics: true,
-      builder: (context, state) => Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: AtchaSpace.md),
-            child: Row(
-              children: [
-                // The family's bespoke art, as on Keşfet, in the same rounded
-                // rectangle; its object until built.
-                EditorialTile(
-                  paper: true,
-                  child: switch (AtchaArtwork.forGameType(game.id)) {
-                    final a? => AtchaArt(a, maxHeight: 48),
-                    null => ObjectGlyph(
-                      AtchaObject.forGameType(game.id),
-                      color: context.colors.roseDeep,
-                    ),
-                  },
-                ),
-                const SizedBox(width: AtchaSpace.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style: type.headline.copyWith(
-                          color: colors.textPrimary,
-                        ),
-                      ),
-                      const SizedBox(height: AtchaSpace.xxs),
-                      Text(
-                        detail,
-                        style: type.footnote.copyWith(
-                          color: colors.textSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: AtchaSpace.sm),
-                if (starting)
-                  const AtchaSpinner()
-                else
-                  Icon(
-                    AtchaIcons.chevron,
-                    size: AtchaIcons.scaled(context, 18),
-                    color: onPressed == null
-                        ? colors.textTertiary.withValues(alpha: 0.5)
-                        : colors.textTertiary,
-                  ),
-              ],
-            ),
-          ),
-          if (!last) const CanvasRule(),
-        ],
+    final questions = game.fullRound
+        ? game.roundSize
+        : game.questionCount.clamp(1, game.roundSize);
+    final meta = [
+      playModeLabel(l10n, game.mode),
+      l10n.playRoundSize(questions),
+      l10n.guideMinutes(roundMinutes(game.mode, questions)),
+    ].join(' · ');
+    final look = gameLook(game.id);
+    return Semantics(
+      button: true,
+      container: true,
+      enabled: onPressed != null,
+      label: '$title. $meta',
+      onTap: onPressed,
+      child: ExcludeSemantics(
+        child: AtRow(
+          title: title,
+          meta: meta,
+          hue: look.hue,
+          object: look.object,
+          icon: look.icon,
+          divider: !last,
+          trailing: starting ? const AtchaSpinner() : null,
+          onPressed: onPressed,
+        ),
       ),
     );
   }

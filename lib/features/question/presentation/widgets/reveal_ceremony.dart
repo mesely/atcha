@@ -1,17 +1,17 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../../../../design/art/art.dart';
-import '../../../../design/art/pigments.dart';
 import '../../../../design/design.dart';
-import '../../../discuss/presentation/widgets/result_faces.dart';
+import 'session_faces.dart';
+import 'stacked_pair.dart';
 
 /// The reveal: the two of you meet, your answer comes first, then your
 /// partner's a beat later, then whatever sits with them (notes, reactions).
 /// Calm and short (about a second), never a prize: the motion says "we are
-/// finding out together". Reduced motion renders the final state and reports
+/// finding out together". The answers are two taped papers, yours a little
+/// aslant to the left, your partner's to the right, the second tucked under
+/// the first's lower edge. Reduced motion renders the final state and reports
 /// the reveal once.
 class RevealCeremony extends StatefulWidget {
   const RevealCeremony({
@@ -39,10 +39,13 @@ class RevealCeremony extends StatefulWidget {
   /// Shown once both answers are open.
   final Widget? after;
 
-  /// Short picks sit side by side; written answers stack.
+  /// Two equal cards in a row instead of the stacked pair (a surface that has
+  /// no room for the tilt).
   final bool sideBySide;
   final bool animate;
   final VoidCallback? onRevealed;
+
+  /// Said once to a screen reader when the answers open.
   final String? motifLabel;
 
   /// Short enough to never block; long enough to be felt.
@@ -128,61 +131,20 @@ class _RevealCeremonyState extends State<RevealCeremony>
       animation: _t,
       builder: (context, _) {
         final t = _t.value;
-        final meet = AtchaMotion.emphasizedDecelerate.transform(
-          _span(t, 0, 0.35),
-        );
         final first = _span(t, 0.12, 0.5);
         final second = _span(t, 0.42, 0.82);
         final rest = AtchaMotion.emphasizedDecelerate.transform(
           _span(t, 0.78, 1),
         );
-
-        // When the two circles meet, a bloom of soft light opens behind
-        // them and settles: the one moment of ceremony.
-        final bloom = math.sin(math.pi * _span(t, 0.05, 0.75));
-        final motif = Center(
-          child: AtchaRevealMotif(
-            progress: meet,
-            size: const Size(
-              AtchaSpace.x5l * 2 + AtchaSpace.x2l,
-              AtchaSpace.x5l + AtchaSpace.lg,
-            ),
-            semanticLabel: widget.motifLabel,
-          ),
-        );
-        final glow = IgnorePointer(
-          child: Opacity(
-            opacity: bloom.clamp(0.0, 1.0),
-            child: Container(
-              height: 170,
-              decoration: BoxDecoration(
-                gradient: RadialGradient(
-                  radius: 0.62,
-                  colors: [
-                    AtchaPigments.pearlRose.withValues(alpha: 0.36),
-                    AtchaPigments.pearlRose.withValues(alpha: 0),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        );
-
         final yours = _Unveil(progress: first, child: widget.yours);
         final theirs = _Unveil(progress: second, child: widget.theirs);
+        final large = MediaQuery.textScalerOf(context).scale(13) > 19.5;
 
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Stack(
-              alignment: Alignment.center,
-              children: [if (widget.animate) glow, motif],
-            ),
-            const SizedBox(height: AtchaSpace.lg),
-            // Short picks face each other; at large text they stack like
-            // written answers, so no word breaks inside itself.
-            if (widget.sideBySide &&
-                MediaQuery.textScalerOf(context).scale(13) <= 19.5) ...[
+        final Widget pair;
+        if (widget.sideBySide && !large) {
+          pair = Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
               IntrinsicHeight(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -212,15 +174,50 @@ class _RevealCeremonyState extends State<RevealCeremony>
                     ),
                   ],
                 ),
-            ] else ...[
-              yours,
-              if (widget.yoursNote != null)
-                _Unveil(progress: first, child: widget.yoursNote!),
-              const SizedBox(height: AtchaSpace.lg),
-              theirs,
-              if (widget.theirsNote != null)
-                _Unveil(progress: second, child: widget.theirsNote!),
             ],
+          );
+        } else {
+          // The board's papers are 262 px on a 342 px column; at large text
+          // they take the width, so no word breaks inside itself.
+          pair = LayoutBuilder(
+            builder: (context, c) {
+              final w = large
+                  ? c.maxWidth - 24
+                  : (c.maxWidth * 0.766).clamp(220.0, 300.0);
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  StackedPair(
+                    overlap: 12,
+                    first: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: SizedBox(width: w, child: yours),
+                    ),
+                    second: Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: SizedBox(width: w, child: theirs),
+                    ),
+                  ),
+                  if (widget.yoursNote != null)
+                    _Unveil(progress: first, child: widget.yoursNote!),
+                  if (widget.theirsNote != null)
+                    _Unveil(progress: second, child: widget.theirsNote!),
+                ],
+              );
+            },
+          );
+        }
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (widget.motifLabel != null && widget.animate)
+              Semantics(
+                liveRegion: true,
+                label: widget.motifLabel,
+                child: const SizedBox(height: 0),
+              ),
+            pair,
             if (widget.after != null)
               Opacity(opacity: 0.12 + 0.88 * rest, child: widget.after),
           ],
@@ -249,9 +246,10 @@ class _Unveil extends StatelessWidget {
   }
 }
 
-/// One revealed answer, as a voice: a sheet of paper with its owner's
-/// circle. Yours is ivory and leans left; your partner's is warmed with
-/// rose and leans right, the partner columns in paper.
+/// One revealed answer, as a voice: a sheet of paper held by a strip of tape,
+/// with its owner's round face and name over what they said. Yours leans a
+/// little to the left under a rose tape, your partner's to the right under a
+/// çini one.
 class VoiceCard extends StatelessWidget {
   const VoiceCard({
     super.key,
@@ -261,6 +259,8 @@ class VoiceCard extends StatelessWidget {
     required this.text,
     this.short = false,
     this.visual,
+    this.note,
+    this.tilt,
   });
 
   final String name;
@@ -275,74 +275,81 @@ class VoiceCard extends StatelessWidget {
   /// A pick (option, scale, person): set large; text reads as a quote.
   final bool short;
 
+  /// The note its writer left under the answer, inside the paper.
+  final Widget? note;
+
+  /// Degrees; the paper's own lean when null (−2 for you, +1.6 for them).
+  final double? tilt;
+
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final partner = role == AvatarRole.partner;
-    final card = Container(
-      padding: const EdgeInsets.fromLTRB(
-        AtchaSpace.lg,
-        AtchaSpace.lg,
-        AtchaSpace.lg,
-        AtchaSpace.xl,
-      ),
-      decoration: BoxDecoration(
-        borderRadius: AtchaRadius.lgAll,
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: partner
-              ? [colors.blush, Color.lerp(colors.paper, colors.blush, 0.5)!]
-              : [colors.paperHighlight, colors.paper],
-        ),
-        border: Border.all(
-          color: partner
-              ? colors.roseDeep.withValues(alpha: 0.25)
-              : colors.paperBorder,
-        ),
-        boxShadow: colors.paperShadow,
-      ),
+    return AtPaper(
+      tilt: tilt ?? (partner ? 1.6 : -2),
+      padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
+      tapes: [
+        if (partner)
+          const AtTapeSpec(AtHue.cini, right: 22, top: -11, tilt: 5, width: 64)
+        else
+          const AtTapeSpec(AtHue.rose, left: 20, top: -11, tilt: -4, width: 64),
+      ],
       child: HeroScope(
         child: MergeSemantics(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // You read from the left, your partner mirrors to the right. The
-              // face sits in a header of fixed height, so it is at the same
-              // place whatever the answer below says.
-              ResultVoiceHeader(
-                name: name,
-                label: label,
-                role: role,
-                nameColor: partner ? colors.roseDeep : colors.onPaperSecondary,
+              // The face sits in a header of fixed height, so it is at the
+              // same place whatever the answer below says.
+              SizedBox(
+                height: 28,
+                child: Row(
+                  children: [
+                    SessionFace(partner: partner, size: 28, onPaper: true),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AtType.rowTitle.copyWith(
+                          fontSize: 13,
+                          height: 18 / 13,
+                          color: at.ink,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              SizedBox(height: short ? AtchaSpace.lg : AtchaSpace.md),
+              SizedBox(height: short ? 14 : 10),
               visual ??
                   Text(
                     text,
-                    style: (short ? type.title3 : type.quote).copyWith(
-                      color: colors.onPaper,
-                    ),
+                    style: short
+                        ? AtType.h3.copyWith(
+                            fontSize: 24,
+                            height: 30 / 24,
+                            color: at.ink,
+                          )
+                        : AtType.lead.copyWith(
+                            fontSize: 19,
+                            height: 26 / 19,
+                            color: at.ink,
+                          ),
                   ),
+              if (note != null) ...[const SizedBox(height: 10), note!],
             ],
           ),
         ),
       ),
     );
-    if (short) return card;
-    return Padding(
-      padding: EdgeInsetsDirectional.only(
-        start: partner ? AtchaSpace.xl : 0,
-        end: partner ? 0 : AtchaSpace.xl,
-      ),
-      child: Transform.rotate(angle: partner ? 0.008 : -0.008, child: card),
-    );
   }
 }
 
-/// Agree / differ, said once and gently: sage when you landed on the same
-/// thing, terracotta when you didn't. Ink-darkened so it reads on paper.
+/// Agree / differ, said once and gently, in a quiet chip: a check when you
+/// landed on the same thing, a smile when you didn't (a difference is
+/// something to talk about).
 class AgreeLine extends StatelessWidget {
   const AgreeLine({super.key, required this.same});
 
@@ -350,44 +357,11 @@ class AgreeLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
     final l10n = context.l10n;
-    final base = same ? colors.sage : colors.terracotta;
-    final ink = context.onPaper
-        ? Color.lerp(base, colors.onPaper, 0.55)!
-        : base;
-    // A soft tinted pill, not a control: a check when you landed together,
-    // a sparkle when you didn't (a difference is something to talk about).
     return Center(
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AtchaSpace.md,
-          vertical: AtchaSpace.xs + 2,
-        ),
-        decoration: BoxDecoration(
-          color: base.withValues(alpha: context.onPaper ? 0.16 : 0.14),
-          borderRadius: AtchaRadius.pillAll,
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              same ? AtchaIcons.checkFill : AtchaIcons.sparkleFill,
-              size: AtchaIcons.sizeSmall,
-              color: ink,
-            ),
-            const SizedBox(width: AtchaSpace.xs + 2),
-            Flexible(
-              child: Text(
-                same ? l10n.voicesSame : l10n.voicesDiffer,
-                style: context.type.footnote.copyWith(
-                  color: ink,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          ],
-        ),
+      child: AtChip(
+        same ? l10n.voicesSame : l10n.voicesDiffer,
+        icon: same ? AtIcons.check : AtIcons.smile,
       ),
     );
   }

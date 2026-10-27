@@ -14,7 +14,6 @@ import '../domain/invite.dart';
 import 'connected_moment.dart';
 import 'join_flow.dart';
 import 'widgets/invite_views.dart';
-import 'widgets/pair_mark.dart';
 
 /// `/join/<code>`, where invite links land.
 ///
@@ -110,21 +109,11 @@ class _JoinScreenState extends ConsumerState<JoinScreen> {
   Widget build(BuildContext context) {
     final sessionState = ref.watch(sessionProvider);
     final session = sessionState.value;
-    final topBar = Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: AtchaIconButton(
-        icon: AtchaIcons.close,
-        semanticLabel: context.l10n.commonClose,
-        onPressed: _close,
-      ),
-    );
+    final topBar = FlowTopBar(onClose: _close);
     final Widget body;
     if (!sessionState.hasValue) {
       // Opened from a cold start: the session is still loading.
-      body = FlowLayout(
-        topBar: topBar,
-        children: [_PreviewSkeleton(label: context.l10n.joinChecking)],
-      );
+      body = FlowLayout(topBar: topBar, children: const [_PreviewSkeleton()]);
     } else if (session == null) {
       body = _SignedOutJoin(
         topBar: topBar,
@@ -140,7 +129,6 @@ class _JoinScreenState extends ConsumerState<JoinScreen> {
       body = _OnboardedJoin(
         topBar: topBar,
         state: _flow.value,
-        yourName: session.me.firstName,
         finishing: _finishing,
         onJoin: _accept,
         onRetry: _flow.retry,
@@ -150,10 +138,12 @@ class _JoinScreenState extends ConsumerState<JoinScreen> {
         onSettings: () => context.go(Routes.settings),
       );
     }
-    return Scaffold(body: body);
+    return Scaffold(backgroundColor: Colors.transparent, body: body);
   }
 }
 
+/// Signed out: the code that came with the link on the taped paper, and the
+/// way in.
 class _SignedOutJoin extends StatelessWidget {
   const _SignedOutJoin({
     required this.topBar,
@@ -168,39 +158,52 @@ class _SignedOutJoin extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     return FlowLayout(
       topBar: topBar,
-      actions: [
-        AtchaButton.primary(label: l10n.joinSignIn, onPressed: onSignIn),
-      ],
       children: [
-        const Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: PairMark(
-            size: AtchaSpace.x3l + AtchaSpace.sm,
-            reserveTravel: false,
-          ),
-        ),
-        const SizedBox(height: AtchaSpace.x2l),
         FlowHeader(
           title: l10n.joinSignedOutTitle,
           body: l10n.joinSignedOutBody,
         ),
-        const SizedBox(height: AtchaSpace.x2l),
-        Container(height: AtchaSpace.hairline, color: colors.borderSubtle),
-        const SizedBox(height: AtchaSpace.lg),
-        Eyebrow(l10n.connectCodeFieldLabel),
-        const SizedBox(height: AtchaSpace.sm),
-        Semantics(
-          label: l10n.connectCodeSemantics(spellInviteCode(code)),
-          excludeSemantics: true,
-          child: Text(
-            formatInviteCode(code),
-            style: type
-                .tabular(type.quote)
-                .copyWith(color: colors.textPrimary, letterSpacing: 1),
+        SizedBox(height: flowCardGap(context)),
+        FlowCard(
+          eyebrow: l10n.connectCodeFieldLabel,
+          peekAlt: false,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Semantics(
+                label: l10n.connectCodeSemantics(spellInviteCode(code)),
+                excludeSemantics: true,
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 44),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 10,
+                  ),
+                  decoration: BoxDecoration(
+                    color: at.ink.withValues(alpha: .06),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      formatInviteCode(code),
+                      maxLines: 1,
+                      style: AtType.h3.copyWith(
+                        color: at.ink,
+                        letterSpacing: 1,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 18),
+              FlowButton(label: l10n.joinSignIn, onPressed: onSignIn),
+            ],
           ),
         ),
       ],
@@ -212,7 +215,6 @@ class _OnboardedJoin extends StatelessWidget {
   const _OnboardedJoin({
     required this.topBar,
     required this.state,
-    required this.yourName,
     required this.finishing,
     required this.onJoin,
     required this.onRetry,
@@ -224,7 +226,6 @@ class _OnboardedJoin extends StatelessWidget {
 
   final Widget topBar;
   final JoinState state;
-  final String yourName;
   final bool finishing;
   final VoidCallback onJoin;
   final VoidCallback onRetry;
@@ -238,37 +239,22 @@ class _OnboardedJoin extends StatelessWidget {
     final l10n = context.l10n;
     switch (state) {
       case JoinIdle() || JoinPreviewing():
-        return FlowLayout(
-          topBar: topBar,
-          actions: [
-            AtchaButton.primary(
-              label: l10n.connectJoin,
-              loading: true,
-              onPressed: null,
-            ),
-          ],
-          children: [_PreviewSkeleton(label: l10n.joinChecking)],
-        );
+        return FlowLayout(topBar: topBar, children: const [_PreviewSkeleton()]);
       case JoinReady(:final preview) ||
           JoinAccepting(:final preview) ||
           JoinJoined(:final preview):
         final busy = state is! JoinReady || finishing;
         return FlowLayout(
           topBar: topBar,
-          actions: [
-            AtchaButton.primary(
-              label: l10n.connectJoin,
-              loading: busy,
-              onPressed: onJoin,
-            ),
-            const SizedBox(height: AtchaSpace.sm),
-            AtchaButton.tertiary(
-              label: l10n.commonCancel,
-              expand: true,
-              onPressed: busy ? null : onToday,
+          children: [
+            InvitePreviewView(
+              preview: preview,
+              joining: busy,
+              onJoin: onJoin,
+              otherLabel: l10n.commonCancel,
+              onOther: onToday,
             ),
           ],
-          children: [InvitePreviewView(yourName: yourName, preview: preview)],
         );
       case JoinFailed(:final problem):
         final (String label, VoidCallback action) = switch (problem) {
@@ -284,47 +270,70 @@ class _OnboardedJoin extends StatelessWidget {
         };
         return FlowLayout(
           topBar: topBar,
-          actions: [
-            AtchaButton.primary(label: label, onPressed: action),
-            if (problem == JoinProblem.alreadyConnected) ...[
-              const SizedBox(height: AtchaSpace.sm),
-              AtchaButton.tertiary(
-                label: l10n.settingsTitle,
-                expand: true,
-                onPressed: onSettings,
-              ),
-            ],
+          children: [
+            JoinProblemView(
+              problem: problem,
+              action: FlowButton(label: label, onPressed: action),
+              links: [
+                if (problem == JoinProblem.alreadyConnected)
+                  AtLink(l10n.settingsTitle, onPressed: onSettings),
+              ],
+            ),
           ],
-          children: [JoinProblemView(problem: problem)],
         );
     }
   }
 }
 
+/// While the invite is being looked up: the paper and its button, quiet.
 class _PreviewSkeleton extends StatelessWidget {
-  const _PreviewSkeleton({required this.label});
-
-  final String label;
+  const _PreviewSkeleton();
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    label: label,
-    liveRegion: true,
-    child: Skeleton(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const SkeletonBox(
-            width: (AtchaSpace.x3l + AtchaSpace.sm) * 2,
-            height: AtchaSpace.x3l + AtchaSpace.sm,
-            radius: AtchaRadius.pillAll,
-          ),
-          const SizedBox(height: AtchaSpace.x2l),
-          const SkeletonBox(width: AtchaSpace.x4l * 4, height: AtchaSpace.xl),
-          const SizedBox(height: AtchaSpace.lg),
-          SkeletonBox.lines(2),
-        ],
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final l10n = context.l10n;
+    Widget bar(double width, double height) => Container(
+      width: width,
+      height: height,
+      decoration: BoxDecoration(
+        color: at.ivory.withValues(alpha: .1),
+        borderRadius: BorderRadius.circular(height / 2),
       ),
-    ),
-  );
+    );
+    return Semantics(
+      label: l10n.joinChecking,
+      liveRegion: true,
+      child: Skeleton(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Align(alignment: Alignment.centerLeft, child: bar(220, 26)),
+            const SizedBox(height: 14),
+            Align(alignment: Alignment.centerLeft, child: bar(280, 12)),
+            const SizedBox(height: 8),
+            Align(alignment: Alignment.centerLeft, child: bar(200, 12)),
+            SizedBox(height: flowCardGap(context)),
+            FlowCard(
+              eyebrow: l10n.connectInviterEyebrow,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Container(
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: at.ink.withValues(alpha: .06),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  FlowButton(label: l10n.connectJoin, onPressed: null),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

@@ -7,23 +7,29 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
-import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../play/presentation/hub/atolye_looks.dart';
+import '../../play/presentation/hub/explore_header.dart'
+    show ExploreSectionHeader;
+import '../../play/presentation/hub/paper_bits.dart';
 import '../../play/presentation/hub/play_visuals.dart';
 import '../../play/presentation/play_format.dart';
 import '../domain/guide.dart';
 import 'guide_providers.dart';
+import 'journey_bits.dart';
 import 'journey_meta.dart';
 
-/// Every guide, editorial and calm: one featured (or the one you're in
-/// the middle of) on paper, then the rest by category as quiet rows.
-/// Thoughtful content, not worksheets.
+/// Yolculuklar: every journey, calm and in the board's language. The title and
+/// a plain line on what a journey is, then one featured (or the one you are in
+/// the middle of) on a taped paper, then the rest by category as rows on the
+/// canvas. Thoughtful content, not worksheets.
 class GuidesScreen extends ConsumerWidget {
   const GuidesScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final at = context.at;
     final async = ref.watch(guideCatalogProvider);
     final data = async.value;
     final progress = ref.watch(guideProgressProvider);
@@ -32,7 +38,7 @@ class GuidesScreen extends ConsumerWidget {
     var sections = <(GuideCategory, List<GuideSummary>)>[];
     if (data == null) {
       content = [
-        const SizedBox(height: AtchaSpace.xl),
+        const SizedBox(height: 28),
         if (async.hasError && !async.isLoading)
           ErrorState(
             title: l10n.guidesLoadErrorTitle,
@@ -40,35 +46,38 @@ class GuidesScreen extends ConsumerWidget {
             onRetry: () => ref.invalidate(guideCatalogProvider),
           )
         else
-          // The shape of what is coming: a featured card, then rows with a
+          // The shape of what is coming: a featured paper, then rows with a
           // rounded cover and two lines.
           Skeleton(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SkeletonBox(height: 420, radius: AtchaRadius.lgAll),
-                const SizedBox(height: atchaSectionGap),
-                const SkeletonBox(width: 120, height: 20),
-                const SizedBox(height: AtchaSpace.lg),
+                const SkeletonBox(
+                  height: 380,
+                  radius: BorderRadius.all(Radius.circular(22)),
+                ),
+                const SizedBox(height: 32),
+                const SkeletonBox(width: 120, height: 22),
+                const SizedBox(height: 14),
                 for (var i = 0; i < 3; i++)
                   const Padding(
-                    padding: EdgeInsets.symmetric(vertical: AtchaSpace.sm),
+                    padding: EdgeInsets.symmetric(vertical: 10),
                     child: Row(
                       children: [
                         SkeletonBox(
-                          width: 96,
+                          width: 64,
                           height: 64,
-                          radius: AtchaRadius.mdAll,
+                          radius: BorderRadius.all(Radius.circular(16)),
                         ),
-                        SizedBox(width: AtchaSpace.md),
+                        SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               SkeletonBox(width: 150, height: 16),
-                              SizedBox(height: AtchaSpace.sm),
+                              SizedBox(height: 8),
                               SkeletonBox(width: 190, height: 12),
-                              SizedBox(height: AtchaSpace.sm),
+                              SizedBox(height: 8),
                               SkeletonBox(width: 110, height: 12),
                             ],
                           ),
@@ -82,26 +91,24 @@ class GuidesScreen extends ConsumerWidget {
       ];
     } else if (data.guides.isEmpty) {
       content = [
-        const SizedBox(height: AtchaSpace.xl),
-        EmptyState(
+        JourneyNote(
           title: l10n.guidesEmptyTitle,
           message: l10n.guidesEmptyMessage,
-          icon: AtchaIcons.guides,
         ),
       ];
     } else {
       final featured = _featured(data);
       content = [
-        const SizedBox(height: AtchaSpace.xl),
-        _FeaturedGuide(
-          guide: featured,
-          progress: progress[featured.id],
-          onPressed: () => context.push(
-            featured.locked && featured.activeSessionId == null
-                ? Routes.premium(source: 'guides')
-                : featured.activeSessionId != null
-                ? Routes.guideSession(featured.activeSessionId!)
-                : Routes.guide(featured.id),
+        // The sticker on the paper's corner reaches above it.
+        const SizedBox(height: 30),
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: _FeaturedGuide(
+              guide: featured,
+              progress: progress[featured.id],
+              onPressed: () => _open(context, featured),
+            ),
           ),
         ),
       ];
@@ -109,21 +116,12 @@ class GuidesScreen extends ConsumerWidget {
         for (final category in GuideCategory.values)
           if (_inCategory(data, category, featured) case final guides
               when guides.isNotEmpty)
-            (
-              category,
-              // White and coloured covers alternate down the list.
-              balancedOrder(
-                guides,
-                (g) => guideTone(g.id, context.colors.variant),
-                columns: 1,
-              ),
-            ),
+            (category, guides),
       ];
     }
 
-    return AtchaPage(
+    return AtPage(
       maxWidth: AtchaSpace.hub,
-      backdropTint: guidesWorld(context).ink,
       onRefresh: () async {
         ref.invalidate(guideCatalogProvider);
         await ref
@@ -135,7 +133,31 @@ class GuidesScreen extends ConsumerWidget {
       slivers: [
         SliverList.list(
           children: [
-            AtchaPageTitle(title: l10n.guidesTitle, lead: l10n.guidesLead),
+            // The title may grow with large text (a fixed-height row would
+            // cut it).
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 44),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    l10n.guidesTitle,
+                    style: AtType.h1.copyWith(
+                      fontSize: 38,
+                      height: 44 / 38,
+                      color: at.ivory,
+                    ),
+                    textScaler: AtchaType.displayScaler(context),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              l10n.guidesLead,
+              style: AtType.small.copyWith(color: at.ivory2),
+            ),
             ...content,
           ],
         ),
@@ -145,48 +167,44 @@ class GuidesScreen extends ConsumerWidget {
               final columns = AtchaLayout.columnsFor(
                 constraints.crossAxisExtent,
                 minTileWidth: 340,
-                spacing: AtchaSpace.xl,
+                spacing: 32,
                 maxColumns: 2,
               );
               final rows = <Object>[
                 for (final (category, guides) in sections) ...[
                   category,
                   for (var i = 0; i < guides.length; i += columns)
-                    guides.sublist(i, math.min(i + columns, guides.length)),
+                    (
+                      guides.sublist(i, math.min(i + columns, guides.length)),
+                      i + columns >= guides.length,
+                    ),
                 ],
               ];
               return SliverList.builder(
                 itemCount: rows.length,
                 itemBuilder: (context, i) => switch (rows[i]) {
-                  final GuideCategory c => Padding(
-                    padding: const EdgeInsets.only(
-                      top: atchaSectionGap,
-                      bottom: AtchaSpace.sm,
-                    ),
-                    child: SectionHeader(
-                      hue: AtchaHue.journey,
-                      title: guideCategoryLabel(l10n, c),
-                    ),
+                  final GuideCategory c => ExploreSectionHeader(
+                    guideCategoryLabel(l10n, c),
+                    top: 30,
+                    bottom: 4,
                   ),
-                  final List<GuideSummary> row => Padding(
-                    padding: const EdgeInsets.only(bottom: AtchaSpace.xs),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        for (var c = 0; c < columns; c++) ...[
-                          if (c > 0) const SizedBox(width: AtchaSpace.xl),
-                          Expanded(
-                            child: c < row.length
-                                ? GuideRow(
-                                    guide: row[c],
-                                    progress: progress[row[c].id],
-                                    onPressed: () => _open(context, row[c]),
-                                  )
-                                : const SizedBox.shrink(),
-                          ),
-                        ],
+                  (final List<GuideSummary> row, final bool last) => Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (var c = 0; c < columns; c++) ...[
+                        if (c > 0) const SizedBox(width: 32),
+                        Expanded(
+                          child: c < row.length
+                              ? GuideRow(
+                                  guide: row[c],
+                                  progress: progress[row[c].id],
+                                  last: last,
+                                  onPressed: () => _open(context, row[c]),
+                                )
+                              : const SizedBox.shrink(),
+                        ),
                       ],
-                    ),
+                    ],
                   ),
                   _ => const SizedBox.shrink(),
                 },
@@ -229,9 +247,9 @@ class GuidesScreen extends ConsumerWidget {
   ];
 }
 
-/// The featured journey on paper: the cover, the title and the intro, set
-/// like the first page of a short essay; under it the facts ([JourneyMeta])
-/// and the way in.
+/// The featured journey on a taped paper: its cover, the title and the intro,
+/// set like the first page of a short essay; under it the facts
+/// ([JourneyMeta]) and the way in. A paper-cut object is stuck on its corner.
 class _FeaturedGuide extends StatelessWidget {
   const _FeaturedGuide({
     required this.guide,
@@ -246,169 +264,151 @@ class _FeaturedGuide extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final at = context.at;
     final continuing = guide.activeSessionId != null;
     final title = localized(context, guide.title);
+    final (object, hue) = journeyLook(guide.category);
     final meta = JourneyMeta.of(
       guide,
       progress: progress,
       wide: true,
       showBar: true,
+      onPaper: true,
     );
-    return PaperCard(
-      stack: 1,
-      hue: AtchaHue.journey,
+    final action = continuing ? l10n.guideContinue : l10n.guideStart;
+    return AtPaper(
       onPressed: onPressed,
-      semanticLabel: [title, meta.semanticLabel(l10n)].join(', '),
-      padding: const EdgeInsets.fromLTRB(
-        AtchaSpace.xl,
-        AtchaSpace.lg,
-        AtchaSpace.xl,
-        AtchaSpace.xl,
-      ),
-      child: Builder(
-        builder: (context) {
-          final type = context.type;
-          final colors = context.colors;
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top: AtchaSpace.sm),
-                child: Eyebrow(
-                  continuing
-                      ? l10n.guidesContinueEyebrow
-                      : l10n.guidesFeaturedEyebrow,
-                  color: colors.roseDeep,
-                ),
-              ),
-              const SizedBox(height: AtchaSpace.sm),
-              ClipRRect(
-                borderRadius: AtchaRadius.lgAll,
-                child: GuideArt(
-                  guide.id,
-                  guide.category,
-                  guide.art,
-                  maxHeight: 176,
-                ),
-              ),
-              const SizedBox(height: AtchaSpace.md),
-              Text(
-                title,
-                style: type.title1.copyWith(color: context.ink),
-                textScaler: AtchaType.displayScaler(context),
-              ),
-              const SizedBox(height: AtchaSpace.sm),
-              Text(
-                localized(context, guide.intro),
-                maxLines: 4,
-                overflow: TextOverflow.ellipsis,
-                style: type.body.copyWith(color: context.inkSecondary),
-              ),
-              const SizedBox(height: AtchaSpace.lg),
-              meta,
-              const SizedBox(height: AtchaSpace.md),
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      continuing ? l10n.guideContinue : l10n.guideStart,
-                      style: type.subhead.copyWith(
-                        color: colors.roseDeep,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(width: AtchaSpace.xs),
-                    Icon(
-                      AtchaIcons.forward,
-                      size: AtchaIcons.scaled(context, 16),
-                      color: colors.roseDeep,
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          );
-        },
+      semanticLabel: [title, meta.semanticLabel(l10n), action].join(', '),
+      padding: const EdgeInsets.fromLTRB(18, 18, 18, 20),
+      tapes: [AtTapeSpec(hue, left: 28, top: -11, tilt: -4, width: 76)],
+      over: [
+        Positioned(
+          right: -8,
+          top: -22,
+          child: AtSticker(tilt: 5, child: AtObject(object, hue, size: 68)),
+        ),
+      ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          JourneyCover(
+            guideId: guide.id,
+            category: guide.category,
+            art: guide.art,
+            height: 152,
+          ),
+          const SizedBox(height: 16),
+          AtEyebrow(
+            continuing
+                ? l10n.guidesContinueEyebrow
+                : l10n.guidesFeaturedEyebrow,
+            onPaper: true,
+          ),
+          const SizedBox(height: 6),
+          Text(
+            title,
+            style: AtType.h3.copyWith(color: at.ink),
+            textScaler: AtchaType.displayScaler(context),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            localized(context, guide.intro),
+            maxLines: 4,
+            overflow: TextOverflow.ellipsis,
+            style: AtType.small.copyWith(color: at.ink2),
+          ),
+          const SizedBox(height: 16),
+          meta,
+          const SizedBox(height: 18),
+          // The whole paper is the button; this is how it says so.
+          ExcludeSemantics(
+            child: IgnorePointer(
+              child: AtButton(label: action, onPressed: () {}),
+            ),
+          ),
+        ],
       ),
     );
   }
 }
 
-/// A journey as a quiet editorial row on the wine canvas: its cover (a
-/// rounded rectangle, the same size in every row), the title, why, and the
-/// facts in their fixed slots. No box.
+/// A journey as a row on the canvas (the board's `row()`): its cover, the
+/// title, why, and the facts in their fixed slots, a dashed rule under it.
 class GuideRow extends StatelessWidget {
   const GuideRow({
     super.key,
     required this.guide,
     required this.onPressed,
     this.progress,
+    this.last = false,
   });
 
   final GuideSummary guide;
   final VoidCallback onPressed;
   final JourneyProgress? progress;
 
+  /// The last row of its group has no rule under it.
+  final bool last;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final type = context.type;
-    final colors = context.colors;
+    final at = context.at;
     final title = localized(context, guide.title);
-    final meta = JourneyMeta.of(guide, progress: progress);
+    final meta = JourneyMeta.of(guide, progress: progress, dense: true);
+    final body = Padding(
+      padding: const EdgeInsets.symmetric(vertical: 14),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 64,
+            height: 64,
+            child: JourneyCover(
+              guideId: guide.id,
+              category: guide.category,
+              art: guide.art,
+              height: 64,
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: AtType.rowTitle.copyWith(color: at.ivory)),
+                const SizedBox(height: 2),
+                Text(
+                  localized(context, guide.subtitle),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AtType.small.copyWith(color: at.ivory2),
+                ),
+                const SizedBox(height: 10),
+                meta,
+              ],
+            ),
+          ),
+          const SizedBox(width: 6),
+          Padding(
+            padding: const EdgeInsets.only(top: 22),
+            child: AtIcon(AtIcons.chevR, size: 20, color: at.ivory3),
+          ),
+        ],
+      ),
+    );
     return AtchaPressable(
       onPressed: onPressed,
       semanticLabel: [title, meta.semanticLabel(l10n)].join(', '),
       excludeChildSemantics: true,
-      borderRadius: AtchaRadius.lgAll,
-      builder: (context, state) => AnimatedContainer(
-        duration: context.motion.fast,
-        padding: const EdgeInsets.symmetric(vertical: AtchaSpace.sm),
-        decoration: BoxDecoration(
-          color: state.highlighted ? colors.pressOverlay : null,
-          borderRadius: AtchaRadius.lgAll,
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(top: AtchaSpace.xs),
-              child: ClipRRect(
-                borderRadius: EditorialTile.radius,
-                child: SizedBox(
-                  width: 96,
-                  height: 64,
-                  child: GuideArt(guide.id, guide.category, guide.art),
-                ),
-              ),
+      scaleOnPress: false,
+      builder: (context, state) => last
+          ? body
+          : DashedRuleBelow(
+              color: at.ivory.withValues(alpha: .12),
+              child: body,
             ),
-            const SizedBox(width: AtchaSpace.md),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.only(top: AtchaSpace.sm),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: type.headline.copyWith(color: colors.textPrimary),
-                    ),
-                    const SizedBox(height: AtchaSpace.xxs),
-                    Text(
-                      localized(context, guide.subtitle),
-                      style: type.subhead.copyWith(color: colors.textSecondary),
-                    ),
-                    const SizedBox(height: AtchaSpace.sm),
-                    meta,
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

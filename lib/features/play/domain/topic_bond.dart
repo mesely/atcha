@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 
+import 'explore_time.dart';
 import 'pack_catalog.dart';
 
 /// How far a couple has come in one topic: the stages of a bond, named for
@@ -81,11 +82,19 @@ class BondSuggestion {
     required this.pack,
     required this.game,
     required this.bond,
+    this.fitsTime = false,
   });
 
   final ThemePack pack;
   final ThemeGame game;
   final TopicBond bond;
+
+  /// The round was chosen to fit the time the couple said they have (it
+  /// would not have been picked otherwise): "Neden bu?" says so.
+  final bool fitsTime;
+
+  /// How long the round takes, about.
+  int get minutes => roundMinutes(game.mode, game.roundSize);
 }
 
 /// Topics that lead naturally to each other: after a round in one, these
@@ -135,6 +144,10 @@ double _spread(String seed) {
 /// their next stage; never a locked topic, never [excluding]. With [after]
 /// (the topic just played) its kin come first, so one round leads to the
 /// next. Null when nothing is playable.
+///
+/// With a [time] only rounds that fit it are played; when no topic has one
+/// the suggestion is made as if no time was said (a suggestion never goes
+/// missing for lack of a fitting round).
 BondSuggestion? suggestBond({
   required List<ThemePack> packs,
   required Map<String, int> together,
@@ -142,10 +155,45 @@ BondSuggestion? suggestBond({
   String? after,
   String? excluding,
   int nudge = 0,
+  ExploreTime? time,
 }) {
+  final timed = time == null
+      ? null
+      : _suggest(
+          packs: packs,
+          together: together,
+          now: now,
+          after: after,
+          excluding: excluding,
+          nudge: nudge,
+          time: time,
+        );
+  return timed ??
+      _suggest(
+        packs: packs,
+        together: together,
+        now: now,
+        after: after,
+        excluding: excluding,
+        nudge: nudge,
+      );
+}
+
+BondSuggestion? _suggest({
+  required List<ThemePack> packs,
+  required Map<String, int> together,
+  required DateTime now,
+  required String? after,
+  required String? excluding,
+  required int nudge,
+  ExploreTime? time,
+}) {
+  bool playable(ThemeGame g) =>
+      g.fullRound &&
+      (time == null || time.fits(roundMinutes(g.mode, g.roundSize)));
   final open = [
     for (final p in packs)
-      if (!p.locked && p.id != excluding && p.games.any((g) => g.fullRound)) p,
+      if (!p.locked && p.id != excluding && p.games.any(playable)) p,
   ];
   if (open.isEmpty) return null;
   final kin = after == null ? const <String>[] : (bondKin[after] ?? const []);
@@ -175,7 +223,7 @@ BondSuggestion? suggestBond({
   final pack = best!;
   final games = [
     for (final g in pack.games)
-      if (g.fullRound) g,
+      if (playable(g)) g,
   ];
   final game =
       games[(_spread('g:$block:$nudge:${pack.id}') * games.length).floor() %
@@ -187,5 +235,6 @@ BondSuggestion? suggestBond({
       together: together[pack.id] ?? 0,
       total: pack.questionCount,
     ),
+    fitsTime: time != null,
   );
 }

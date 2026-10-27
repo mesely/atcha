@@ -23,26 +23,46 @@ class SafetyScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
-    final body = type.subhead.copyWith(color: colors.textSecondary);
+    final at = context.at;
 
-    return AtchaPage(
+    return AtPage(
+      title: l10n.settingsSafety,
       children: [
-        AtchaPageTitle(title: l10n.settingsSafety, lead: l10n.safetyLead),
-        const SizedBox(height: AtchaSpace.xl),
-        AtchaListTile(
-          leading: AtchaIcons.privacy,
+        Text(l10n.safetyLead, style: AtType.small.copyWith(color: at.ivory2)),
+        const SizedBox(height: 22),
+        AtRow(
+          hue: AtHue.rose,
+          icon: AtIcons.flag,
           title: l10n.reportTitle,
-          subtitle: l10n.reportLead,
+          sub: l10n.reportLead,
           onPressed: () => context.push(Routes.report()),
         ),
-        const SizedBox(height: AtchaSpace.xl),
-        Text(l10n.safetyProfessional, style: body),
+        const SizedBox(height: 26),
+        AtPaper(
+          padding: const EdgeInsets.fromLTRB(22, 20, 18, 20),
+          tapes: const [AtTapeSpec(AtHue.sage, left: 26, tilt: -3)],
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.safetyProfessional,
+                  style: AtType.lead.copyWith(
+                    fontSize: 18,
+                    height: 24 / 18,
+                    color: at.ink,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              const AtObject('mend', AtHue.sage, size: 48),
+            ],
+          ),
+        ),
         if (ref.watch(sessionProvider).value?.isConnected == true) ...[
-          const SizedBox(height: AtchaSpace.xl),
-          AtchaListTile(
-            leading: AtchaIcons.unlink,
+          const SizedBox(height: 26),
+          AtRow(
+            hue: AtHue.nar,
+            icon: AtIcons.link,
             title: l10n.settingsUnlinkPartner,
             onPressed: () =>
                 _unlink(context, ref, ref.read(sessionProvider).value!),
@@ -69,22 +89,23 @@ class SafetyScreen extends ConsumerWidget {
           children: [
             Text(
               l10n.settingsUnlinkBody,
-              style: sheet.type.body.copyWith(
-                color: sheet.colors.textSecondary,
-              ),
+              style: AtType.small.copyWith(color: sheet.at.ivory2),
             ),
             const SizedBox(height: AtchaSpace.xl),
-            AtchaButton.secondary(
+            AtButton(
               label: l10n.settingsUnlinkExportFirst,
-              icon: AtchaIcons.export,
+              kind: AtButtonKind.ghost,
+              icon: AtIcons.share,
               onPressed: () {
                 Navigator.of(sheet).pop(false);
                 unawaited(_export(context, ref));
               },
             ),
-            const SizedBox(height: AtchaSpace.sm),
-            AtchaButton.destructive(
+            const SizedBox(height: 14),
+            AtButton(
               label: l10n.settingsUnlink,
+              kind: AtButtonKind.hue,
+              hue: AtHue.nar,
               onPressed: () => Navigator.of(sheet).pop(true),
             ),
           ],

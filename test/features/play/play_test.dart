@@ -256,24 +256,26 @@ void main() {
         await pumpPlay(tester, PlayKit(), const PlayScreen());
         expect(find.text('Sıra sende'), findsNothing);
         expect(find.text('Karışık'), findsNothing);
-        // 1.0.9 layers: something quick first, a band for real time
-        // together further down (the week's game, journeys, the capsule).
+        // The layers: the time question and the next step first, something
+        // quick, then a band for real time together further down (journeys,
+        // date ideas, the capsule).
+        expect(find.text('Bu akşam ne kadar vaktiniz var?'), findsOneWidget);
         expect(find.text('Kısa bir şey'), findsOneWidget);
         await tester.scrollUntilVisible(
-          find.text('Birlikte vaktiniz varsa'),
+          find.text('Birlikte'),
           300,
           scrollable: find.byType(Scrollable).first,
         );
-        expect(find.text('Birlikte vaktiniz varsa'), findsOneWidget);
+        expect(find.text('Birlikte'), findsOneWidget);
       },
     );
 
-    testWidgets('quick families show four, the rest one tap away', (
+    testWidgets('quick families show three, the rest one tap away', (
       tester,
     ) async {
       await pumpPlay(tester, PlayKit(), const PlayScreen());
       final shown = find.byType(FamilyRow).evaluate().length;
-      expect(shown, lessThanOrEqualTo(4));
+      expect(shown, lessThanOrEqualTo(3));
       final more = find.byKey(const ValueKey('explore-all-families'));
       if (more.evaluate().isNotEmpty) {
         await tester.ensureVisible(more);

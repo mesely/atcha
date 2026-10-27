@@ -1,7 +1,8 @@
 import 'dart:typed_data';
 
 import 'package:atcha/features/settings/domain/notification_prefs.dart';
-import 'package:atcha/features/settings/presentation/settings_screen.dart';
+import 'package:atcha/features/settings/presentation/notification_settings_screen.dart';
+import 'package:atcha/features/settings/presentation/profile_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -31,7 +32,8 @@ void main() {
   });
 
   testWidgets(
-    'Settings opening never saves defaults; master preserves category opt-outs',
+    'Notifications opening never saves defaults; master preserves category '
+    'opt-outs',
     (tester) async {
       final kit = AccountKit();
       kit.settings.prefs = const NotificationPrefs(
@@ -42,7 +44,7 @@ void main() {
       await pumpAccount(
         tester,
         kit,
-        const SettingsScreen(),
+        const NotificationSettingsScreen(),
         device: AtchaDevice.standard.withHeight(2000),
       );
       expect(kit.settings.prefs.messages, isFalse);
@@ -66,7 +68,7 @@ void main() {
       await pumpAccount(
         tester,
         kit,
-        const SettingsScreen(),
+        const ProfileScreen(),
         device: AtchaDevice.small,
         textScale: 2,
       );
@@ -76,6 +78,14 @@ void main() {
       await tester.tap(find.text('Fotoğrafı değiştir'));
       await tester.pumpAndSettle();
       expect(kit.avatars.uploaded, hasLength(1));
+      // The "photo updated" toast leaves before the next sheet opens.
+      await tester.pump(const Duration(seconds: 6));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('settings-edit-name')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.tap(find.byKey(const ValueKey('settings-edit-name')));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(EditableText), 'Yeni ad');
@@ -95,11 +105,10 @@ void main() {
       await pumpAccount(
         tester,
         kit,
-        const SettingsScreen(),
+        const ProfileScreen(),
         device: AtchaDevice.small,
       );
-      await tester.tap(find.byKey(const ValueKey('settings-edit-photo')));
-      await tester.pumpAndSettle();
+      // The pair are on the page itself, under the photo.
       expect(find.text('Ya da bir karakter seç'), findsOneWidget);
       expect(find.text('Hilo'), findsOneWidget);
       expect(find.text('Selo'), findsOneWidget);

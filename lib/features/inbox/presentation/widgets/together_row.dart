@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/time/relative_activity_time.dart';
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
+import '../../../discuss/presentation/widgets/konus_row.dart' show KonusTime;
 import '../../../notifications/presentation/widgets/activity_nudge.dart';
 import '../../../play/domain/together.dart';
 import '../../../play/presentation/play_format.dart';
 
 /// One open activity ("Sıra sende"), in the app's one list grammar: its art
 /// on the left, the title in the middle, the time at the top right and whose
-/// move it is below. Only a row that needs you takes the tonal ground.
+/// move it is below. Only a row that needs you carries the rose dot.
 class TogetherRow extends StatelessWidget {
   const TogetherRow({
     super.key,
@@ -25,7 +25,7 @@ class TogetherRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
+    final at = context.at;
     final kind = switch (activity.kind) {
       TogetherKind.quiz => l10n.togetherKindQuiz,
       TogetherKind.game => l10n.togetherKindGame,
@@ -38,41 +38,54 @@ class TogetherRow extends StatelessWidget {
       TogetherState.resultsReady => l10n.togetherResultsReady,
     };
     final title = localized(context, activity.title);
-    final family = AtchaFamily.fromKey(activity.gameTypeId);
-    final accent = activity.kind == TogetherKind.guide
-        ? colors.hue(AtchaHue.journey).ink
-        : family == null
-        ? colors.hue(AtchaHue.play).ink
-        : colors.family(family).ink;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        InboxRow(
-          onPressed: onPressed,
-          semanticLabel: l10n.togetherSemantics(kind, title, status),
-          highlighted: activity.needsYou,
-          emphasis: activity.needsYou,
-          last: true,
-          overline: kind,
-          overlineColor: accent,
-          time: RelativeActivityLabel(
-            key: const ValueKey('together-time'),
-            at: activity.at,
-          ),
-          title: title,
-          preview: status,
-          // Bespoke family/guide art only (never the emoji-like objects);
-          // AtchaArt reserves the size while it decodes.
-          leading: SizedBox(
-            width: 56,
-            height: 56,
-            child: AtchaArt(
-              activity.kind == TogetherKind.guide
-                  ? AtchaArtwork.forGuideArt(activity.art)
-                  : AtchaArtwork.forGameType(activity.gameTypeId) ??
-                        AtchaArtwork.miniQuiz,
-              maxHeight: 56,
+        Semantics(
+          label: l10n.togetherSemantics(kind, title, status),
+          button: true,
+          excludeSemantics: true,
+          onTap: onPressed,
+          child: AtRow(
+            title: title,
+            meta: kind,
+            sub: status,
+            hue: activity.kind == TogetherKind.guide ? AtHue.cini : AtHue.lav,
+            // Bespoke family/guide art only (never the emoji-like objects);
+            // AtchaArt reserves the size while it decodes.
+            leading: SizedBox(
+              width: 56,
+              height: 56,
+              child: AtchaArt(
+                activity.kind == TogetherKind.guide
+                    ? AtchaArtwork.forGuideArt(activity.art)
+                    : AtchaArtwork.forGameType(activity.gameTypeId) ??
+                          AtchaArtwork.miniQuiz,
+                maxHeight: 56,
+              ),
             ),
+            trailing: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                KonusTime(
+                  key: const ValueKey('together-time'),
+                  at: activity.at,
+                ),
+                if (activity.needsYou) ...[
+                  const SizedBox(height: 8),
+                  Container(
+                    width: 9,
+                    height: 9,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: at.hue(AtHue.rose).deep,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+            onPressed: onPressed,
           ),
         ),
         if (activity.canNudge)

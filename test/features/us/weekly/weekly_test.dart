@@ -190,10 +190,7 @@ void main() {
         expect(size.width, greaterThan(0));
       }
       expect(find.text('Günlük'), findsNothing);
-      await expectLater(
-        find.byType(MaterialApp),
-        matchesGoldenFile('goldens/weekly_${variant.name}.png'),
-      );
+      // The pixels live in weekly_board_test.dart (goldens of both looks).
       // 1.0.7: the two compatibility breakdowns are gone, the tabs stay.
       expect(find.byType(ExpansionTile), findsNothing);
       expect(find.text('Konu bazlı uyum'), findsNothing);

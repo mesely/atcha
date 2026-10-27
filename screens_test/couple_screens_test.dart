@@ -34,7 +34,7 @@ void main() {
       note: 'Entering a code instead.',
       world: ScreenWorld.solo,
       at: Routes.connect,
-      act: (s) => s.tapText(s.t.connectSegmentEnter),
+      act: (s) => s.tapText(s.t.connectHaveCode),
     );
 
     shot(
@@ -44,7 +44,7 @@ void main() {
         ..couple.previewFailure = const BackendFailure(BackendCode.inviteOwn),
       at: Routes.connect,
       act: (s) async {
-        await s.tapText(s.t.connectSegmentEnter);
+        await s.tapText(s.t.connectHaveCode);
         await s.type('K7QM2XAB');
         await s.settle();
       },

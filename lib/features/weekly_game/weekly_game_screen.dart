@@ -13,49 +13,28 @@ import '../../design/art/art.dart';
 import '../../design/design.dart';
 import '../duel/duel_data.dart';
 import '../duel/duel_screen.dart' show DuelEntry;
-import '../play/presentation/hub/hub_cards.dart';
+import '../play/presentation/hub/paper_bits.dart';
 import '../session/data/session_repository.dart';
 import '../session/presentation/avatar_providers.dart';
 import '../session/presentation/session_controller.dart';
+import 'deep_game_card.dart';
 import 'weekly_game_data.dart';
 
-/// The art of a weekly game that is not the duel: the scene when built,
-/// the glass object when not. The ranking game's podium is stored under the
-/// artwork id `weekly_predict`, a file name from before it was renamed.
-class WeeklyGameArt extends StatelessWidget {
-  const WeeklyGameArt({super.key, required this.kind, this.height = 112});
+/// What a weekly game that is not the duel wears: its hue, the paper-cut
+/// object that stands for it and the scene of the pair that fronts it.
+@immutable
+class _Look {
+  const _Look(this.hue, this.object, this.scene);
 
-  final WeeklyKind kind;
-  final double height;
-
-  AtchaArtwork get artwork => switch (kind) {
-    WeeklyKind.auction => AtchaArtwork.gameAuction,
-    _ => AtchaArtwork.gameWeeklyPredict,
-  };
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return SizedBox(
-      height: height,
-      child: Image.asset(
-        artwork.assetFor(colors.variant),
-        fit: BoxFit.contain,
-        gaplessPlayback: true,
-        excludeFromSemantics: true,
-        errorBuilder: (context, _, _) => Center(
-          child: ObjectGlyph(
-            kind == WeeklyKind.auction
-                ? AtchaObject.balanceScale
-                : AtchaObject.gameDie,
-            size: 72,
-            color: colors.rose,
-          ),
-        ),
-      ),
-    );
-  }
+  final AtHue hue;
+  final String object;
+  final AtchaLove scene;
 }
+
+_Look _lookOf(WeeklyKind kind) => switch (kind) {
+  WeeklyKind.auction => const _Look(AtHue.saffron, 'piggy', AtchaLove.point),
+  _ => const _Look(AtHue.kraft, 'star', AtchaLove.think),
+};
 
 String weeklyEyebrow(BuildContext context, WeeklyKind kind) => switch (kind) {
   WeeklyKind.duel => context.l10n.duelDuelWeek,
@@ -79,6 +58,15 @@ class _WeeklyGameScreenState extends ConsumerState<WeeklyGameScreen> {
   Timer? _poll;
   StreamSubscription<void>? _signal;
   String? _couple;
+
+  /// Your order of the ranking game and your picks of Açık Artırma. They live
+  /// here (not in the boards) so the button that sends them can stay at the
+  /// bottom of the page, and they survive a refresh of the week.
+  List<String>? _order;
+  DateTime? _orderWeek;
+  final _chosen = <String>[];
+
+  static const picks = 5;
 
   @override
   void initState() {
@@ -140,18 +128,40 @@ class _WeeklyGameScreenState extends ConsumerState<WeeklyGameScreen> {
     }
   }
 
+  void _move(int from, int to) {
+    final order = _order;
+    if (order == null || to < 0 || to >= order.length || from == to) return;
+    setState(() => order.insert(to, order.removeAt(from)));
+    unawaited(HapticFeedback.selectionClick());
+  }
+
+  void _toggle(String id) {
+    setState(() {
+      if (!_chosen.remove(id)) _chosen.add(id);
+    });
+    unawaited(HapticFeedback.selectionClick());
+  }
+
+  int _spent(WeeklyGame g) =>
+      _chosen.fold(0, (sum, id) => sum + (g.item(id)?.price ?? 0));
+
   @override
   Widget build(BuildContext context) {
     final session = ref.watch(sessionProvider).value;
     _listen(session?.couple?.id);
     final g = _game;
     final l10n = context.l10n;
+    final at = context.at;
     if (g == null) {
-      return AtchaPage(
+      return AtPage(
         notice: _notice,
         children: const [
-          SizedBox(height: AtchaSpace.x2l),
-          SkeletonBox(height: 280, radius: AtchaRadius.lgAll),
+          Skeleton(
+            child: SkeletonBox(
+              height: 280,
+              radius: BorderRadius.all(Radius.circular(22)),
+            ),
+          ),
         ],
       );
     }
@@ -162,95 +172,133 @@ class _WeeklyGameScreenState extends ConsumerState<WeeklyGameScreen> {
     final myId = ref.watch(sessionRepositoryProvider).currentUserId ?? '';
     final people = _People(
       meId: myId,
-      meName: session?.me.firstName ?? '',
+      meName: (session?.me.firstName.isNotEmpty ?? false)
+          ? session!.me.firstName
+          : l10n.you,
       partnerName: partnerName,
       myImage: ref.watch(myAvatarImageProvider),
       partnerImage: ref.watch(partnerAvatarImageProvider),
     );
     if (g.kind == WeeklyKind.duel || g.empty) {
-      return AtchaPage(
+      return AtPage(
+        title: weeklyEyebrow(context, g.kind),
         notice: _notice,
         children: [
-          AtchaPageTitle(title: weeklyEyebrow(context, g.kind)),
-          const SizedBox(height: AtchaSpace.lg),
-          Text(
-            g.empty ? l10n.weeklyEmpty : l10n.duelNewTopicEveryWeek,
-            style: context.type.callout.copyWith(
-              color: context.colors.textSecondary,
+          AtPaper(
+            padding: const EdgeInsets.fromLTRB(22, 28, 22, 24),
+            tapes: const [AtTapeSpec(AtHue.kraft, left: 28, tilt: -4)],
+            child: Text(
+              g.empty ? l10n.weeklyEmpty : l10n.duelNewTopicEveryWeek,
+              style: AtType.lead.copyWith(color: at.ink),
             ),
           ),
         ],
       );
     }
-    return AtchaPage(
-      notice: _notice,
-      children: [
-        WeeklyGameArt(kind: g.kind),
-        const SizedBox(height: AtchaSpace.lg),
-        Eyebrow(weeklyEyebrow(context, g.kind)),
-        const SizedBox(height: AtchaSpace.xxs),
-        Semantics(
-          header: true,
-          child: Text(
-            g.title.resolve(lang),
-            key: const ValueKey('weekly-title'),
-            style: context.type.title2.copyWith(
-              color: context.colors.textPrimary,
-            ),
-          ),
-        ),
-        const SizedBox(height: AtchaSpace.xs),
-        Text(
-          g.subtitle.resolve(lang),
-          style: context.type.subhead.copyWith(
-            color: context.colors.textSecondary,
-          ),
-        ),
-        const SizedBox(height: AtchaSpace.lg),
-        if (g.revealed)
-          (g.kind == WeeklyKind.ranking
-              ? _RankingResult(game: g, people: people)
-              : _AuctionResult(
-                  game: g,
-                  people: people,
-                  busy: _busy,
-                  onVote: (id) => _run(
-                    () => ref.read(weeklyGameRepositoryProvider).vote(id),
+
+    final look = _lookOf(g.kind);
+    final ranking = g.kind == WeeklyKind.ranking;
+    final playing = !g.revealed && !g.answered;
+    if (ranking && playing) {
+      // A new week starts from the list's own order.
+      if (_order == null || _orderWeek != g.week) {
+        _order = [for (final i in g.items) i.id];
+        _orderWeek = g.week;
+      }
+    }
+    final left = (g.budget ?? 100) - _spent(g);
+    final over = left < 0;
+
+    Widget? bottom;
+    if (playing && ranking) {
+      bottom = AtButton(
+        key: const ValueKey('rank-confirm'),
+        label: l10n.heartsThisMyOrder,
+        kind: AtButtonKind.canvas,
+        onPressed: _busy
+            ? null
+            : () {
+                final order = _order;
+                if (order == null) return;
+                unawaited(
+                  _run(
+                    () => ref
+                        .read(weeklyGameRepositoryProvider)
+                        .submit(WeeklyKind.ranking, List.of(order)),
                   ),
-                ))
-        else if (g.answered)
-          _Waiting(game: g, partner: partnerName)
-        else if (g.kind == WeeklyKind.ranking)
-          _RankingBoard(
-            game: g,
-            partner: partnerName,
-            busy: _busy,
-            onSubmit: (ids) => _run(
-              () => ref
-                  .read(weeklyGameRepositoryProvider)
-                  .submit(WeeklyKind.ranking, ids),
-            ),
-          )
-        else
-          _AuctionBoard(
-            game: g,
-            partner: partnerName,
-            busy: _busy,
-            onSubmit: (ids) => _run(
-              () => ref
-                  .read(weeklyGameRepositoryProvider)
-                  .submit(WeeklyKind.auction, ids),
-            ),
-          ),
-        const SizedBox(height: AtchaSpace.xl),
+                );
+              },
+      );
+    } else if (playing) {
+      bottom = AtButton(
+        key: const ValueKey('auction-confirm'),
+        label: l10n.weeklyAuctionConfirm,
+        kind: AtButtonKind.canvas,
+        onPressed: _busy || over || _chosen.length != picks
+            ? null
+            : () => unawaited(
+                _run(
+                  () => ref
+                      .read(weeklyGameRepositoryProvider)
+                      .submit(WeeklyKind.auction, List.of(_chosen)),
+                ),
+              ),
+      );
+    }
+
+    final Widget body;
+    if (g.revealed) {
+      body = ranking
+          ? _RankingResult(game: g, people: people, look: look)
+          : _AuctionResult(
+              game: g,
+              people: people,
+              look: look,
+              busy: _busy,
+              onVote: (id) =>
+                  _run(() => ref.read(weeklyGameRepositoryProvider).vote(id)),
+            );
+    } else if (g.answered) {
+      body = _Waiting(game: g, partner: partnerName, look: look);
+    } else if (ranking) {
+      body = _RankingBoard(
+        game: g,
+        people: people,
+        look: look,
+        order: _order!,
+        onMove: _move,
+      );
+    } else {
+      body = _AuctionBoard(
+        game: g,
+        people: people,
+        look: look,
+        chosen: _chosen,
+        left: left,
+        picks: picks,
+        onToggle: _toggle,
+      );
+    }
+    return AtPage(
+      title: weeklyEyebrow(context, g.kind),
+      notice: _notice,
+      bottom: bottom,
+      children: [
+        _GameHeader(
+          title: g.title.resolve(lang),
+          subtitle: g.subtitle.resolve(lang),
+          look: look,
+          stage: playing,
+        ),
+        const SizedBox(height: 24),
+        body,
+        const SizedBox(height: 28),
         _SourceLine(game: g),
-        const SizedBox(height: AtchaSpace.sm),
+        const SizedBox(height: 10),
         Text(
           l10n.weeklyNextWeek,
           textAlign: TextAlign.center,
-          style: context.type.caption.copyWith(
-            color: context.colors.textTertiary,
-          ),
+          style: AtType.cap.copyWith(color: at.ivory3),
         ),
       ],
     );
@@ -272,8 +320,99 @@ class _People {
   final String partnerName;
   final ImageProvider? myImage;
   final ImageProvider? partnerImage;
+
+  /// The round photo of [id]'s owner (the cast's avatar when there is none).
+  Widget face(
+    String id, {
+    double size = 24,
+    bool onPaper = true,
+    bool dim = false,
+  }) => AtFace(
+    image: id == meId ? myImage : partnerImage,
+    partner: id != meId,
+    size: size,
+    onPaper: onPaper,
+    dim: dim,
+  );
 }
 
+/// The week's list: its name in the serif, what to do with it, and, while you
+/// play, the pair in a small place of their own beside it. Where there is no
+/// room (large text, a narrow window) the words take the line and the scene
+/// yields: it never sits on them.
+class _GameHeader extends StatelessWidget {
+  const _GameHeader({
+    required this.title,
+    required this.subtitle,
+    required this.look,
+    required this.stage,
+  });
+
+  final String title;
+  final String subtitle;
+  final _Look look;
+  final bool stage;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    return LayoutBuilder(
+      builder: (context, c) {
+        final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
+        final staged = stage && c.maxWidth >= 330 && scale <= 1.3;
+        final texts = Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Semantics(
+              header: true,
+              child: Text(
+                title,
+                key: const ValueKey('weekly-title'),
+                style: AtType.h3.copyWith(
+                  fontSize: 28,
+                  height: 34 / 28,
+                  color: at.ivory,
+                ),
+                textScaler: AtchaType.displayScaler(context),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(subtitle, style: AtType.small.copyWith(color: at.ivory2)),
+          ],
+        );
+        if (!staged) return texts;
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: texts),
+            const SizedBox(width: 16),
+            AtStage(
+              arch: true,
+              radius: 18,
+              width: 88,
+              height: 116,
+              wall: at.hue(look.hue).felt,
+              floor: const Color(0x33000000),
+              sceneHeightFactor: .92,
+              sceneBottomFactor: .04,
+              scene: SizedBox.expand(
+                child: Image.asset(
+                  look.scene.asset,
+                  fit: BoxFit.contain,
+                  gaplessPlayback: true,
+                  excludeFromSemantics: true,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// "Kaynak: Wikidata · CC0 1.0": where the list comes from, a link when the
+/// source has a page.
 class _SourceLine extends StatelessWidget {
   const _SourceLine({required this.game});
 
@@ -283,6 +422,7 @@ class _SourceLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final name = game.sourceName;
     if (name == null) return const SizedBox.shrink();
+    final at = context.at;
     final lang = Localizations.localeOf(context).languageCode;
     final note = game.sourceNote?.resolve(lang);
     final url = game.sourceUrl;
@@ -290,62 +430,156 @@ class _SourceLine extends StatelessWidget {
       context.l10n.weeklySource(name, game.sourceLicense ?? ''),
       ?note,
     ].join(' · ');
-    return Semantics(
-      link: url != null,
-      child: GestureDetector(
-        onTap: url == null
-            ? null
-            : () => unawaited(
-                launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
+    if (url == null) {
+      return Text(
+        text,
+        key: const ValueKey('weekly-source'),
+        textAlign: TextAlign.center,
+        style: AtType.cap.copyWith(color: at.ivory3),
+      );
+    }
+    return AtLink(
+      text,
+      key: const ValueKey('weekly-source'),
+      onPressed: () => unawaited(
+        launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
+      ),
+    );
+  }
+}
+
+/// "Hilal cevapladı. Sıra sende.": a quiet line with their face.
+class _PartnerAnswered extends StatelessWidget {
+  const _PartnerAnswered({required this.people});
+
+  final _People people;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: AtFelt(
+        flat: true,
+        radius: 16,
+        padding: const EdgeInsets.fromLTRB(12, 10, 16, 10),
+        child: Row(
+          children: [
+            AtFace(image: people.partnerImage, partner: true),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                context.l10n.weeklyPartnerAnswered(people.partnerName),
+                key: const ValueKey('weekly-partner-answered'),
+                style: AtType.small.copyWith(color: at.ivory),
               ),
-        child: Text(
-          text,
-          key: const ValueKey('weekly-source'),
-          textAlign: TextAlign.center,
-          style: context.type.caption.copyWith(
-            color: context.colors.textTertiary,
-            decoration: url == null ? null : TextDecoration.underline,
-          ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
+/// Your answer is sealed: it opens when your partner has answered too. The
+/// pair peeks over the paper; your own order or roster stays readable on it.
 class _Waiting extends StatelessWidget {
-  const _Waiting({required this.game, required this.partner});
+  const _Waiting({
+    required this.game,
+    required this.partner,
+    required this.look,
+  });
 
   final WeeklyGame game;
   final String partner;
+  final _Look look;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final at = context.at;
     final l10n = context.l10n;
     final lang = Localizations.localeOf(context).languageCode;
     final mine = game.myAnswer ?? const [];
-    return GlassSurface(
-      key: const ValueKey('weekly-waiting'),
-      padding: const EdgeInsets.all(AtchaSpace.lg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Eyebrow(l10n.weeklyAnswerSealed, color: colors.rose),
-          const SizedBox(height: AtchaSpace.sm),
-          Text(
-            l10n.weeklyWaitingFor(partner),
-            style: context.type.callout.copyWith(color: colors.textSecondary),
-          ),
-          const SizedBox(height: AtchaSpace.lg),
-          for (final (i, id) in mine.indexed)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: AtchaSpace.xxs),
-              child: Text(
-                '${i + 1}. ${game.item(id)?.label.resolve(lang) ?? ''}',
-                style: context.type.subhead.copyWith(color: colors.textPrimary),
+    // The heads over the paper's top edge need their own room.
+    return Padding(
+      padding: const EdgeInsets.only(top: 56),
+      child: AtPaper(
+        key: const ValueKey('weekly-waiting'),
+        padding: const EdgeInsets.fromLTRB(22, 26, 22, 14),
+        tapes: [AtTapeSpec(look.hue, right: 28, tilt: 4, width: 72)],
+        under: const [AtPeek(top: -66)],
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              padding: const EdgeInsets.fromLTRB(14, 14, 16, 14),
+              decoration: BoxDecoration(
+                color: at.ink.withValues(alpha: .06),
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Row(
+                children: [
+                  const AtObject('letter', AtHue.rose, size: 44),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.weeklyAnswerSealed,
+                          style: AtType.rowTitle.copyWith(
+                            color: at.ink,
+                            height: 1.3,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          l10n.weeklyWaitingFor(partner),
+                          style: AtType.small.copyWith(color: at.ink2),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ),
-        ],
+            const SizedBox(height: 8),
+            for (final (i, id) in mine.indexed)
+              DashedRuleBelow(
+                color: i == mine.length - 1
+                    ? const Color(0x00000000)
+                    : at.ink.withValues(alpha: .14),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 11),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: 28,
+                        child: Text(
+                          '${i + 1}.',
+                          style: AtType.small.copyWith(
+                            color: at.ink3,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: Text(
+                          game.item(id)?.label.resolve(lang) ?? '',
+                          style: AtType.body.copyWith(
+                            color: at.ink,
+                            fontWeight: FontWeight.w500,
+                            height: 22 / 16,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -353,154 +587,217 @@ class _Waiting extends StatelessWidget {
 
 // ── Sıralama ────────────────────────────────────────────────────────────────
 
-class _RankingBoard extends StatefulWidget {
+/// The list on one taped paper, a numbered line each: hold a line to drag it,
+/// or use the two arrows. The one you think comes first is on top.
+class _RankingBoard extends StatelessWidget {
   const _RankingBoard({
     required this.game,
-    required this.partner,
-    required this.busy,
-    required this.onSubmit,
+    required this.people,
+    required this.look,
+    required this.order,
+    required this.onMove,
   });
 
   final WeeklyGame game;
-  final String partner;
-  final bool busy;
-  final ValueChanged<List<String>> onSubmit;
-
-  @override
-  State<_RankingBoard> createState() => _RankingBoardState();
-}
-
-class _RankingBoardState extends State<_RankingBoard> {
-  late final List<String> _order = [for (final i in widget.game.items) i.id];
-
-  void _move(int from, int to) {
-    if (to < 0 || to >= _order.length || from == to) return;
-    setState(() => _order.insert(to, _order.removeAt(from)));
-    unawaited(HapticFeedback.selectionClick());
-  }
+  final _People people;
+  final _Look look;
+  final List<String> order;
+  final void Function(int from, int to) onMove;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final l10n = context.l10n;
     final lang = Localizations.localeOf(context).languageCode;
+    final tone = at.hue(look.hue);
+    // Large text: the two arrows go under the name instead of squeezing it.
+    final compact = MediaQuery.textScalerOf(context).scale(14) / 14 > 1.3;
+    const gap = SizedBox(width: 14);
+    Widget coin(int i) => Container(
+      width: 30,
+      height: 30,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: i == 0 ? tone.ink : at.ink.withValues(alpha: .08),
+      ),
+      child: Text(
+        '${i + 1}',
+        textScaler: TextScaler.noScaling,
+        style: AtType.cap.copyWith(
+          fontWeight: FontWeight.w600,
+          fontFeatures: const [FontFeature.tabularFigures()],
+          color: i == 0 ? const Color(0xFF2B0B17) : at.ink2,
+        ),
+      ),
+    );
+    Widget label(String id) => Expanded(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Text(
+          game.item(id)?.label.resolve(lang) ?? '',
+          style: AtType.body.copyWith(
+            color: at.ink,
+            fontWeight: FontWeight.w500,
+            height: 22 / 16,
+          ),
+        ),
+      ),
+    );
+    List<Widget> nudges(int i) => [
+      _Nudge(
+        up: true,
+        label: l10n.heartsMoveUp,
+        onPressed: i == 0 ? null : () => onMove(i, i - 1),
+      ),
+      _Nudge(
+        up: false,
+        label: l10n.heartsMoveDown,
+        onPressed: i == order.length - 1 ? null : () => onMove(i, i + 1),
+      ),
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (widget.game.partnerAnswered)
-          Padding(
-            padding: const EdgeInsets.only(bottom: AtchaSpace.sm),
-            child: Text(
-              l10n.weeklyPartnerAnswered(widget.partner),
-              key: const ValueKey('weekly-partner-answered'),
-              style: type.footnote.copyWith(color: colors.rose),
-            ),
-          ),
+        if (game.partnerAnswered) _PartnerAnswered(people: people),
         Text(
           l10n.weeklyRankingHint,
-          style: type.footnote.copyWith(color: colors.textSecondary),
+          style: AtType.small.copyWith(color: at.ivory2),
         ),
-        const SizedBox(height: AtchaSpace.sm),
-        ReorderableListView(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          buildDefaultDragHandles: false,
-          onReorderItem: _move,
-          children: [
-            for (final (i, id) in _order.indexed)
-              Padding(
-                key: ValueKey('rank-$id'),
-                padding: const EdgeInsets.only(bottom: AtchaSpace.sm),
-                child: ReorderableDelayedDragStartListener(
-                  index: i,
-                  child: Container(
-                    constraints: const BoxConstraints(minHeight: 56),
-                    padding: const EdgeInsets.only(left: AtchaSpace.md),
+        const SizedBox(height: 22),
+        AtPaper(
+          tapes: [AtTapeSpec(look.hue, left: 28, tilt: -4, width: 72)],
+          padding: const EdgeInsets.fromLTRB(18, 14, 8, 8),
+          child: ReorderableListView(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            buildDefaultDragHandles: false,
+            onReorderItem: onMove,
+            proxyDecorator: (child, index, animation) => AnimatedBuilder(
+              animation: animation,
+              builder: (context, child) {
+                final t = Curves.easeOut.transform(animation.value);
+                return Transform.scale(
+                  scale: 1 + .02 * t,
+                  child: DecoratedBox(
                     decoration: BoxDecoration(
-                      borderRadius: AtchaRadius.mdAll,
-                      color: colors.textPrimary.withValues(alpha: 0.06),
-                      border: Border.all(
-                        color: i == 0
-                            ? colors.rose.withValues(alpha: 0.7)
-                            : colors.textPrimary.withValues(alpha: 0.14),
-                      ),
-                    ),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 28,
-                          height: 28,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: i == 0
-                                ? colors.rose
-                                : colors.textPrimary.withValues(alpha: 0.12),
-                          ),
-                          child: Text(
-                            '${i + 1}',
-                            style: type.footnote.copyWith(
-                              color: i == 0
-                                  ? colors.onAction
-                                  : colors.textPrimary,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: AtchaSpace.md),
-                        Expanded(
-                          child: Text(
-                            widget.game.item(id)?.label.resolve(lang) ?? '',
-                            style: type.bodyStrong.copyWith(
-                              color: colors.textPrimary,
-                            ),
-                          ),
-                        ),
-                        AtchaIconButton(
-                          icon: AtchaIcons.chevronUp,
-                          semanticLabel: l10n.heartsMoveUp,
-                          onPressed: i == 0 ? null : () => _move(i, i - 1),
-                        ),
-                        AtchaIconButton(
-                          icon: AtchaIcons.chevronDown,
-                          semanticLabel: l10n.heartsMoveDown,
-                          onPressed: i == _order.length - 1
-                              ? null
-                              : () => _move(i, i + 1),
+                      color: at.paper2,
+                      borderRadius: BorderRadius.circular(14),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Color.fromRGBO(10, 0, 5, .35 * t),
+                          offset: Offset(0, 8 * t),
+                          blurRadius: 16 * t,
                         ),
                       ],
                     ),
+                    child: child,
+                  ),
+                );
+              },
+              child: child,
+            ),
+            children: [
+              for (final (i, id) in order.indexed)
+                KeyedSubtree(
+                  key: ValueKey('rank-$id'),
+                  child: ReorderableDelayedDragStartListener(
+                    index: i,
+                    child: DashedRuleBelow(
+                      color: i == order.length - 1
+                          ? const Color(0x00000000)
+                          : at.ink.withValues(alpha: .14),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 60),
+                        child: compact
+                            ? Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  Row(children: [coin(i), gap, label(id)]),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    children: nudges(i),
+                                  ),
+                                ],
+                              )
+                            : Row(
+                                children: [
+                                  coin(i),
+                                  gap,
+                                  label(id),
+                                  ...nudges(i),
+                                ],
+                              ),
+                      ),
+                    ),
                   ),
                 ),
-              ),
-          ],
-        ),
-        const SizedBox(height: AtchaSpace.sm),
-        AtchaButton.primary(
-          key: const ValueKey('rank-confirm'),
-          label: l10n.heartsThisMyOrder,
-          icon: AtchaIcons.check,
-          loading: widget.busy,
-          onPressed: widget.busy
-              ? null
-              : () => widget.onSubmit(List.of(_order)),
+            ],
+          ),
         ),
       ],
     );
   }
 }
 
-class _RankingResult extends StatelessWidget {
-  const _RankingResult({required this.game, required this.people});
+/// One of the two arrows of a line of the list (on paper).
+class _Nudge extends StatelessWidget {
+  const _Nudge({
+    required this.up,
+    required this.label,
+    required this.onPressed,
+  });
 
-  final WeeklyGame game;
-  final _People people;
+  final bool up;
+  final String label;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
+    return AtchaPressable(
+      onPressed: onPressed,
+      semanticLabel: label,
+      excludeChildSemantics: true,
+      borderRadius: BorderRadius.circular(16),
+      focusRingColor: at.ink,
+      minSize: const Size(44, 48),
+      builder: (context, state) => SizedBox(
+        width: 44,
+        height: 48,
+        child: Center(
+          child: RotatedBox(
+            quarterTurns: up ? 2 : 0,
+            child: AtIcon(
+              AtIcons.chevD,
+              size: 22,
+              color: onPressed == null
+                  ? at.ink3.withValues(alpha: .5)
+                  : at.ink2,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Where the two of you stand on the list: points and how many were exactly
+/// in place, then the real order with who got each right.
+class _RankingResult extends StatelessWidget {
+  const _RankingResult({
+    required this.game,
+    required this.people,
+    required this.look,
+  });
+
+  final WeeklyGame game;
+  final _People people;
+  final _Look look;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
     final l10n = context.l10n;
     final lang = Localizations.localeOf(context).languageCode;
     final r = game.result!;
@@ -515,19 +812,26 @@ class _RankingResult extends StatelessWidget {
     Widget score(String name, String id) => Expanded(
       child: Column(
         children: [
+          people.face(id, size: 44),
+          const SizedBox(height: 8),
+          Text(
+            name,
+            textAlign: TextAlign.center,
+            style: AtType.cap.copyWith(color: at.ink2),
+          ),
+          const SizedBox(height: 2),
           Text(
             l10n.weeklyPoints(r.scores[id] ?? 0),
             key: ValueKey('weekly-score-$id'),
-            style: type.title2.copyWith(color: colors.textPrimary),
+            textAlign: TextAlign.center,
+            style: AtType.h2.copyWith(color: at.ink),
+            textScaler: AtchaType.displayScaler(context),
           ),
-          const SizedBox(height: AtchaSpace.xxs),
-          Text(
-            name,
-            style: type.footnote.copyWith(color: colors.textSecondary),
-          ),
+          const SizedBox(height: 4),
           Text(
             l10n.weeklyRankingExact(r.exact[id] ?? 0),
-            style: type.caption.copyWith(color: colors.textTertiary),
+            textAlign: TextAlign.center,
+            style: AtType.cap.copyWith(color: at.ink3),
           ),
         ],
       ),
@@ -540,54 +844,278 @@ class _RankingResult extends StatelessWidget {
           child: LoveFigure(
             pickLove(LoveSpot.result, loveClock()),
             height: 150,
+            settle: false,
           ),
         ),
-        const SizedBox(height: AtchaSpace.md),
-        GlassSurface(
+        const SizedBox(height: 16),
+        AtPaper(
           key: const ValueKey('weekly-ranking-result'),
-          padding: const EdgeInsets.all(AtchaSpace.lg),
-          child: Row(
+          tapes: [AtTapeSpec(look.hue, left: 28, tilt: -4, width: 72)],
+          padding: const EdgeInsets.fromLTRB(16, 28, 16, 20),
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                score(people.meName, people.meId),
+                VerticalDivider(
+                  width: 1,
+                  thickness: 1.2,
+                  color: at.ink.withValues(alpha: .14),
+                ),
+                score(people.partnerName, partnerId),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 28),
+        AtEyebrow(l10n.weeklyRankingTruth),
+        const SizedBox(height: 14),
+        AtPaper(
+          tapes: [AtTapeSpec(look.hue, right: 28, tilt: 4, width: 72)],
+          padding: const EdgeInsets.fromLTRB(18, 12, 14, 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              score(people.meName, people.meId),
-              score(people.partnerName, partnerId),
+              for (final (i, id) in r.truth.indexed)
+                DashedRuleBelow(
+                  color: i == r.truth.length - 1
+                      ? const Color(0x00000000)
+                      : at.ink.withValues(alpha: .14),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: Row(
+                      children: [
+                        SizedBox(
+                          width: 28,
+                          child: Text(
+                            '${i + 1}',
+                            style: AtType.small.copyWith(
+                              color: at.ink3,
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                game.item(id)?.label.resolve(lang) ?? '',
+                                style: AtType.body.copyWith(
+                                  color: at.ink,
+                                  fontWeight: FontWeight.w500,
+                                  height: 22 / 16,
+                                ),
+                              ),
+                              if (r.facts[id] case (final n, final u)?)
+                                Text(
+                                  u == 'year' ? '$n' : '${nf.format(n)} $u',
+                                  style: AtType.cap.copyWith(color: at.ink2),
+                                ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        _Mark(
+                          hit: i < mine.length && mine[i] == id,
+                          label: people.meName,
+                          face: people.face(
+                            people.meId,
+                            dim: !(i < mine.length && mine[i] == id),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        _Mark(
+                          hit: i < theirs.length && theirs[i] == id,
+                          label: people.partnerName,
+                          face: people.face(
+                            partnerId,
+                            dim: !(i < theirs.length && theirs[i] == id),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
             ],
           ),
         ),
-        const SizedBox(height: AtchaSpace.lg),
-        Eyebrow(l10n.weeklyRankingTruth, color: colors.rose),
-        const SizedBox(height: AtchaSpace.sm),
-        for (final (i, id) in r.truth.indexed)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: AtchaSpace.xs),
-            child: Row(
-              children: [
-                SizedBox(
-                  width: AtchaSpace.xl,
-                  child: Text(
-                    '${i + 1}',
-                    style: type
-                        .tabular(type.subhead)
-                        .copyWith(color: colors.textTertiary),
+      ],
+    );
+  }
+}
+
+/// Whose line it was: their face, full when they had it right, faint when
+/// not, a small tick on it for the right ones.
+class _Mark extends StatelessWidget {
+  const _Mark({required this.hit, required this.label, required this.face});
+
+  final bool hit;
+  final String label;
+  final Widget face;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    return Semantics(
+      label: '$label: ${hit ? '✓' : '–'}',
+      excludeSemantics: true,
+      child: SizedBox(
+        width: 28,
+        height: 28,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned(left: 0, top: 0, child: face),
+            if (hit)
+              Positioned(
+                right: -3,
+                bottom: -3,
+                child: Container(
+                  width: 14,
+                  height: 14,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: at.hue(AtHue.sage).ink,
+                    border: Border.all(color: at.paper, width: 1.4),
+                  ),
+                  child: const AtIcon(
+                    AtIcons.check,
+                    size: 9,
+                    color: Color(0xFF2B0B17),
                   ),
                 ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ── Açık Artırma ────────────────────────────────────────────────────────────
+
+/// The budget on a taped paper, and the list as felt tiles: the five you pick
+/// turn to paper. The button that sends the roster waits at the bottom.
+class _AuctionBoard extends StatelessWidget {
+  const _AuctionBoard({
+    required this.game,
+    required this.people,
+    required this.look,
+    required this.chosen,
+    required this.left,
+    required this.picks,
+    required this.onToggle,
+  });
+
+  final WeeklyGame game;
+  final _People people;
+  final _Look look;
+  final List<String> chosen;
+  final int left;
+  final int picks;
+  final ValueChanged<String> onToggle;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final l10n = context.l10n;
+    final lang = Localizations.localeOf(context).languageCode;
+    final tone = at.hue(look.hue);
+    final budget = game.budget ?? 100;
+    final over = left < 0;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (game.partnerAnswered) _PartnerAnswered(people: people),
+        AtPaper(
+          tapes: [AtTapeSpec(look.hue, left: 28, tilt: -4, width: 72)],
+          padding: const EdgeInsets.fromLTRB(20, 26, 20, 20),
+          child: Row(
+            children: [
+              AtObject(look.object, look.hue, size: 48),
+              const SizedBox(width: 18),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.weeklyAuctionBudget(left, budget),
+                      key: const ValueKey('auction-budget'),
+                      style: AtType.lead.copyWith(
+                        fontSize: 21,
+                        height: 26 / 21,
+                        color: over ? AtField.errorOnPaper : at.ink,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        for (var i = 0; i < picks; i++) ...[
+                          if (i > 0) const SizedBox(width: 6),
+                          Container(
+                            width: 10,
+                            height: 10,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: i < chosen.length
+                                  ? tone.ink
+                                  : at.ink.withValues(alpha: .14),
+                            ),
+                          ),
+                        ],
+                        const SizedBox(width: 10),
+                        Flexible(
+                          child: Text(
+                            l10n.weeklyAuctionPicked(chosen.length, picks),
+                            style: AtType.cap.copyWith(color: at.ink2),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 22),
+        for (final item in game.items)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: _AuctionTile(
+              key: ValueKey('auction-${item.id}'),
+              label: item.label.resolve(lang),
+              price: item.price ?? 0,
+              hue: look.hue,
+              selected: chosen.contains(item.id),
+              enabled: chosen.contains(item.id) || chosen.length < picks,
+              onTap: () => onToggle(item.id),
+            ),
+          ),
+        if (over)
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: AtIcon(
+                    AtIcons.info,
+                    size: 16,
+                    color: at.hue(AtHue.nar).deep,
+                  ),
+                ),
+                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    [
-                      game.item(id)?.label.resolve(lang) ?? '',
-                      if (r.facts[id] case (final n, final u)?)
-                        u == 'year' ? '$n' : '${nf.format(n)} $u',
-                    ].join(' · '),
-                    style: type.subhead.copyWith(color: colors.textPrimary),
+                    l10n.weeklyAuctionOverBudget,
+                    style: AtType.small.copyWith(color: at.hue(AtHue.nar).deep),
                   ),
-                ),
-                _Mark(
-                  hit: i < mine.length && mine[i] == id,
-                  label: people.meName,
-                ),
-                const SizedBox(width: AtchaSpace.xs),
-                _Mark(
-                  hit: i < theirs.length && theirs[i] == id,
-                  label: people.partnerName,
                 ),
               ],
             ),
@@ -597,149 +1125,13 @@ class _RankingResult extends StatelessWidget {
   }
 }
 
-class _Mark extends StatelessWidget {
-  const _Mark({required this.hit, required this.label});
-
-  final bool hit;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Semantics(
-      label: '$label: ${hit ? '✓' : '–'}',
-      excludeSemantics: true,
-      child: Container(
-        width: 22,
-        height: 22,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: hit
-              ? colors.rose.withValues(alpha: 0.9)
-              : colors.textPrimary.withValues(alpha: 0.08),
-        ),
-        child: hit
-            ? Icon(AtchaIcons.check, size: 14, color: colors.onAction)
-            : null,
-      ),
-    );
-  }
-}
-
-// ── Açık Artırma ────────────────────────────────────────────────────────────
-
-class _AuctionBoard extends StatefulWidget {
-  const _AuctionBoard({
-    required this.game,
-    required this.partner,
-    required this.busy,
-    required this.onSubmit,
-  });
-
-  final WeeklyGame game;
-  final String partner;
-  final bool busy;
-  final ValueChanged<List<String>> onSubmit;
-
-  @override
-  State<_AuctionBoard> createState() => _AuctionBoardState();
-}
-
-class _AuctionBoardState extends State<_AuctionBoard> {
-  static const picks = 5;
-  final _chosen = <String>[];
-
-  int get _spent =>
-      _chosen.fold(0, (sum, id) => sum + (widget.game.item(id)?.price ?? 0));
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
-    final l10n = context.l10n;
-    final lang = Localizations.localeOf(context).languageCode;
-    final budget = widget.game.budget ?? 100;
-    final left = budget - _spent;
-    final over = left < 0;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (widget.game.partnerAnswered)
-          Padding(
-            padding: const EdgeInsets.only(bottom: AtchaSpace.sm),
-            child: Text(
-              l10n.weeklyPartnerAnswered(widget.partner),
-              key: const ValueKey('weekly-partner-answered'),
-              style: type.footnote.copyWith(color: colors.rose),
-            ),
-          ),
-        GlassSurface(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AtchaSpace.lg,
-            vertical: AtchaSpace.md,
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  l10n.weeklyAuctionBudget(left, budget),
-                  key: const ValueKey('auction-budget'),
-                  style: type.headline.copyWith(
-                    color: over ? colors.error : colors.textPrimary,
-                  ),
-                ),
-              ),
-              Text(
-                l10n.weeklyAuctionPicked(_chosen.length, picks),
-                style: type.footnote.copyWith(color: colors.textSecondary),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: AtchaSpace.md),
-        for (final item in widget.game.items)
-          Padding(
-            padding: const EdgeInsets.only(bottom: AtchaSpace.sm),
-            child: _AuctionTile(
-              key: ValueKey('auction-${item.id}'),
-              label: item.label.resolve(lang),
-              price: item.price ?? 0,
-              selected: _chosen.contains(item.id),
-              enabled: _chosen.contains(item.id) || _chosen.length < picks,
-              onTap: () => setState(() {
-                if (!_chosen.remove(item.id)) _chosen.add(item.id);
-                unawaited(HapticFeedback.selectionClick());
-              }),
-            ),
-          ),
-        if (over)
-          Padding(
-            padding: const EdgeInsets.only(bottom: AtchaSpace.sm),
-            child: Text(
-              l10n.weeklyAuctionOverBudget,
-              style: type.footnote.copyWith(color: colors.error),
-            ),
-          ),
-        AtchaButton.primary(
-          key: const ValueKey('auction-confirm'),
-          label: l10n.weeklyAuctionConfirm,
-          icon: AtchaIcons.check,
-          loading: widget.busy,
-          onPressed: widget.busy || over || _chosen.length != picks
-              ? null
-              : () => widget.onSubmit(List.of(_chosen)),
-        ),
-      ],
-    );
-  }
-}
-
+/// One item of the auction: a felt tile with its price; paper once picked.
 class _AuctionTile extends StatelessWidget {
   const _AuctionTile({
     super.key,
     required this.label,
     required this.price,
+    required this.hue,
     required this.selected,
     required this.enabled,
     required this.onTap,
@@ -747,94 +1139,117 @@ class _AuctionTile extends StatelessWidget {
 
   final String label;
   final int price;
+  final AtHue hue;
   final bool selected;
   final bool enabled;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
+    final tone = at.hue(hue);
+    final motion = context.motion;
     return AtchaPressable(
       semanticLabel: '$label, ${context.l10n.weeklyPoints(price)}',
+      selected: selected,
       onPressed: enabled ? onTap : null,
-      builder: (context, state) => AnimatedContainer(
-        duration: context.motion.fast,
-        constraints: const BoxConstraints(minHeight: 56),
-        padding: const EdgeInsets.symmetric(
-          horizontal: AtchaSpace.md,
-          vertical: AtchaSpace.sm,
-        ),
-        decoration: BoxDecoration(
-          borderRadius: AtchaRadius.mdAll,
-          color: selected
-              ? colors.rose.withValues(alpha: 0.16)
-              : colors.textPrimary.withValues(alpha: enabled ? 0.06 : 0.03),
-          border: Border.all(
-            color: selected
-                ? colors.rose.withValues(alpha: 0.8)
-                : colors.textPrimary.withValues(alpha: 0.14),
+      borderRadius: BorderRadius.circular(16),
+      pressScale: motion.pressScaleSubtle,
+      builder: (context, state) => Opacity(
+        opacity: enabled ? 1 : .5,
+        child: AnimatedContainer(
+          duration: motion.fast,
+          constraints: const BoxConstraints(minHeight: 58),
+          padding: const EdgeInsets.fromLTRB(18, 10, 14, 10),
+          decoration: BoxDecoration(
+            color: selected ? at.paper : at.felt,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: selected
+                ? const [
+                    BoxShadow(color: Color(0xFFB99F90), offset: Offset(0, 3)),
+                    BoxShadow(
+                      color: Color(0x80000000),
+                      offset: Offset(0, 10),
+                      blurRadius: 14,
+                      spreadRadius: -8,
+                    ),
+                  ]
+                : const [
+                    BoxShadow(
+                      color: Color(0x99000000),
+                      offset: Offset(0, 8),
+                      blurRadius: 14,
+                      spreadRadius: -10,
+                    ),
+                  ],
           ),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                label,
-                style: type.bodyStrong.copyWith(
-                  color: enabled ? colors.textPrimary : colors.textTertiary,
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  label,
+                  style: AtType.body.copyWith(
+                    fontWeight: FontWeight.w600,
+                    height: 22 / 16,
+                    color: selected ? at.ink : at.ivory,
+                  ),
                 ),
               ),
-            ),
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AtchaSpace.sm,
-                vertical: AtchaSpace.xxs,
+              const SizedBox(width: 10),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 3,
+                ),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  color: selected ? tone.ink : at.ivory.withValues(alpha: .12),
+                ),
+                child: Text(
+                  '$price',
+                  style: AtType.cap.copyWith(
+                    fontWeight: FontWeight.w700,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                    color: selected ? const Color(0xFF2B0B17) : at.ivory,
+                  ),
+                ),
               ),
-              decoration: BoxDecoration(
-                borderRadius: AtchaRadius.smAll,
-                color: colors.textPrimary.withValues(alpha: 0.10),
+              const SizedBox(width: 10),
+              SizedBox(
+                width: 22,
+                child: selected
+                    ? AtIcon(AtIcons.check, size: 22, color: at.ink)
+                    : null,
               ),
-              child: Text(
-                '$price',
-                style: type
-                    .tabular(type.footnote)
-                    .copyWith(
-                      color: colors.textPrimary,
-                      fontWeight: FontWeight.w700,
-                    ),
-              ),
-            ),
-            const SizedBox(width: AtchaSpace.sm),
-            Icon(
-              selected ? AtchaIcons.check : null,
-              size: 18,
-              color: colors.rose,
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
+/// The two rosters as papers on the table (a little askew, each held by its
+/// own tape), then the vote: which of the two is better. The roster that won
+/// carries a star.
 class _AuctionResult extends StatelessWidget {
   const _AuctionResult({
     required this.game,
     required this.people,
+    required this.look,
     required this.busy,
     required this.onVote,
   });
 
   final WeeklyGame game;
   final _People people;
+  final _Look look;
   final bool busy;
   final ValueChanged<String> onVote;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final l10n = context.l10n;
     final lang = Localizations.localeOf(context).languageCode;
     final r = game.result!;
@@ -844,36 +1259,85 @@ class _AuctionResult extends StatelessWidget {
     );
     String nameOf(String id) =>
         id == people.meId ? people.meName : people.partnerName;
-    Widget roster(String id) => Expanded(
-      child: GlassSurface(
-        key: ValueKey('roster-$id'),
-        padding: const EdgeInsets.all(AtchaSpace.md),
-        tint: r.winner == id ? colors.rose.withValues(alpha: 0.12) : null,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.weeklyRosterOf(nameOf(id)),
-              style: type.footnote.copyWith(
-                color: colors.rose,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: AtchaSpace.sm),
-            for (final pick in r.answers[id] ?? const <String>[])
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: AtchaSpace.xxs),
-                child: Text(
-                  game.item(pick)?.label.resolve(lang) ?? '',
-                  style: type.subhead.copyWith(color: colors.textPrimary),
-                ),
-              ),
-            const SizedBox(height: AtchaSpace.xs),
-            Text(
-              l10n.weeklyPoints(r.totals[id] ?? 0),
-              style: type.caption.copyWith(color: colors.textTertiary),
+    Widget roster(String id, {required bool first}) => FractionallySizedBox(
+      alignment: first ? Alignment.centerLeft : Alignment.centerRight,
+      widthFactor: .92,
+      child: Padding(
+        padding: EdgeInsets.only(top: first ? 14 : 0, bottom: 18),
+        child: AtPaper(
+          key: ValueKey('roster-$id'),
+          tilt: first ? -1.4 : 1.2,
+          padding: const EdgeInsets.fromLTRB(18, 24, 18, 12),
+          tapes: [
+            AtTapeSpec(
+              first ? AtHue.rose : AtHue.cini,
+              left: first ? 20 : null,
+              right: first ? null : 22,
+              top: -11,
+              tilt: first ? -4 : 5,
+              width: 64,
             ),
           ],
+          over: [
+            if (r.winner == id)
+              Positioned(
+                right: first ? -6 : 98,
+                top: -20,
+                child: const AtSticker(
+                  tilt: 8,
+                  child: AtObject('star', AtHue.saffron, size: 50),
+                ),
+              ),
+          ],
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  people.face(id, size: 32),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        right: r.winner == id && first ? 36 : 0,
+                      ),
+                      child: Text(
+                        l10n.weeklyRosterOf(nameOf(id)),
+                        style: AtType.rowTitle.copyWith(
+                          color: at.ink,
+                          height: 1.25,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              for (final pick in r.answers[id] ?? const <String>[])
+                DashedRuleBelow(
+                  color: at.ink.withValues(alpha: .14),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: Text(
+                      game.item(pick)?.label.resolve(lang) ?? '',
+                      style: AtType.body.copyWith(
+                        color: at.ink,
+                        fontWeight: FontWeight.w500,
+                        height: 22 / 16,
+                      ),
+                    ),
+                  ),
+                ),
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Text(
+                  l10n.weeklyPoints(r.totals[id] ?? 0),
+                  textAlign: TextAlign.end,
+                  style: AtType.cap.copyWith(color: at.ink2),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -881,48 +1345,70 @@ class _AuctionResult extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            roster(people.meId),
-            const SizedBox(width: AtchaSpace.md),
-            roster(partnerId),
-          ],
-        ),
-        const SizedBox(height: AtchaSpace.xl),
+        roster(people.meId, first: true),
+        roster(partnerId, first: false),
+        const SizedBox(height: 10),
         if (r.allVoted)
-          GlassSurface(
+          AtPaper(
             key: const ValueKey('weekly-auction-verdict'),
-            padding: const EdgeInsets.all(AtchaSpace.lg),
-            child: Text(
-              r.winner == null
-                  ? l10n.weeklyAuctionSplit
-                  : l10n.weeklyAuctionWinner(nameOf(r.winner!)),
-              textAlign: TextAlign.center,
-              style: type.headline.copyWith(color: colors.textPrimary),
+            padding: const EdgeInsets.fromLTRB(18, 18, 20, 18),
+            child: Row(
+              children: [
+                if (r.winner == null)
+                  const AtObject('flags', AtHue.sage, size: 44)
+                else
+                  const AtObject('star', AtHue.saffron, size: 44),
+                const SizedBox(width: 18),
+                Expanded(
+                  child: Text.rich(
+                    atRich(
+                      r.winner == null
+                          ? l10n.weeklyAuctionSplit
+                          : l10n.weeklyAuctionWinner(nameOf(r.winner!)),
+                      AtType.lead.copyWith(color: at.ink),
+                    ),
+                  ),
+                ),
+              ],
             ),
           )
         else ...[
-          Eyebrow(l10n.weeklyAuctionVoteTitle, color: colors.rose),
-          const SizedBox(height: AtchaSpace.sm),
+          Semantics(
+            header: true,
+            child: Text(
+              l10n.weeklyAuctionVoteTitle,
+              style: AtType.h3.copyWith(color: at.ivory),
+              textScaler: AtchaType.displayScaler(context),
+            ),
+          ),
+          const SizedBox(height: 16),
           if (voted)
-            Text(
-              l10n.weeklyAuctionVoted(people.partnerName),
-              key: const ValueKey('weekly-voted'),
-              style: type.callout.copyWith(color: colors.textSecondary),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AtFace(image: people.partnerImage, partner: true),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    l10n.weeklyAuctionVoted(people.partnerName),
+                    key: const ValueKey('weekly-voted'),
+                    style: AtType.small.copyWith(color: at.ivory2),
+                  ),
+                ),
+              ],
             )
           else ...[
-            AtchaButton.secondary(
+            _VoteTile(
               key: const ValueKey('vote-mine'),
               label: l10n.weeklyRosterOf(people.meName),
-              loading: busy,
+              face: people.face(people.meId, size: 34, onPaper: false),
               onPressed: busy ? null : () => onVote(people.meId),
             ),
-            const SizedBox(height: AtchaSpace.sm),
-            AtchaButton.secondary(
+            const SizedBox(height: 10),
+            _VoteTile(
               key: const ValueKey('vote-theirs'),
               label: l10n.weeklyRosterOf(people.partnerName),
-              loading: busy,
+              face: people.face(partnerId, size: 34, onPaper: false),
               onPressed: busy ? null : () => onVote(partnerId),
             ),
           ],
@@ -932,8 +1418,60 @@ class _AuctionResult extends StatelessWidget {
   }
 }
 
-/// The card at the top of Keşfet: this week's game. The duel weeks keep the
-/// duel's own card; the other two get theirs, in the same glass.
+/// One roster you can vote for: a felt line with its owner's face.
+class _VoteTile extends StatelessWidget {
+  const _VoteTile({
+    super.key,
+    required this.label,
+    required this.face,
+    required this.onPressed,
+  });
+
+  final String label;
+  final Widget face;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    return Semantics(
+      button: true,
+      container: true,
+      label: label,
+      onTap: onPressed,
+      child: ExcludeSemantics(
+        child: AtFelt(
+          radius: 18,
+          padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+          onPressed: onPressed,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 40),
+            child: Row(
+              children: [
+                face,
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Text(
+                    label,
+                    style: AtType.rowTitle.copyWith(
+                      color: at.ivory,
+                      height: 1.3,
+                    ),
+                  ),
+                ),
+                AtIcon(AtIcons.chevR, size: 20, color: at.ivory3),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The card on Keşfet for this week's game: a taped paper in the game's hue,
+/// its name in the serif, one sentence, the pair beside it. The duel weeks
+/// keep the duel's own card.
 class WeeklyGameEntry extends ConsumerWidget {
   const WeeklyGameEntry({super.key});
 
@@ -943,63 +1481,19 @@ class WeeklyGameEntry extends ConsumerWidget {
     if (game == null || game.kind == WeeklyKind.duel) {
       return const DuelEntry();
     }
-    final colors = context.colors;
-    final type = context.type;
     final l10n = context.l10n;
-    final world = colors.family(AtchaFamily.thisOrThat);
-    final title = weeklyEyebrow(context, game.kind);
-    final line = game.kind == WeeklyKind.ranking
-        ? l10n.weeklyEntryRankingLine
-        : l10n.weeklyEntryAuctionLine;
-    return AtchaPressable(
+    final look = _lookOf(game.kind);
+    return DeepGameCard(
       key: const ValueKey('weekly-entry'),
-      semanticLabel: '$title. $line',
-      excludeChildSemantics: true,
-      borderRadius: AtchaRadius.lgAll,
-      pressScale: context.motion.pressScaleSubtle,
+      title: weeklyEyebrow(context, game.kind),
+      line: game.kind == WeeklyKind.ranking
+          ? l10n.weeklyEntryRankingLine
+          : l10n.weeklyEntryAuctionLine,
+      hue: look.hue,
+      scene: look.scene,
+      artKey: const ValueKey('weekly-entry-art'),
+      lineKey: const ValueKey('weekly-entry-line'),
       onPressed: () => unawaited(context.push(Routes.weeklyGame)),
-      builder: (context, state) => AnimatedContainer(
-        duration: context.motion.fast,
-        clipBehavior: Clip.antiAlias,
-        decoration: exploreTileDecoration(
-          world,
-          highlighted: state.highlighted,
-        ),
-        child: Stack(
-          children: [
-            ExploreTileSheen(world: world),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AtchaSpace.lg,
-                AtchaSpace.md,
-                AtchaSpace.lg,
-                AtchaSpace.lg,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  WeeklyGameArt(
-                    key: const ValueKey('weekly-entry-art'),
-                    kind: game.kind,
-                    height: 104,
-                  ),
-                  const SizedBox(height: AtchaSpace.sm),
-                  Text(
-                    title,
-                    style: type.headline.copyWith(color: colors.textPrimary),
-                  ),
-                  const SizedBox(height: AtchaSpace.xs),
-                  Text(
-                    line,
-                    key: const ValueKey('weekly-entry-line'),
-                    style: type.footnote.copyWith(color: colors.textSecondary),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

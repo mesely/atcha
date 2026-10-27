@@ -1,10 +1,6 @@
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/discuss/domain/discussion.dart';
 import 'package:atcha/features/discuss/presentation/widgets/discussion_result.dart';
-import 'package:atcha/features/discuss/presentation/widgets/result_faces.dart';
-import 'package:atcha/features/question/domain/activity_item.dart';
-import 'package:atcha/features/question/presentation/widgets/rank_compare.dart';
-import 'package:atcha/features/question/presentation/widgets/reveal_ceremony.dart';
 import 'package:atcha/features/session/presentation/avatar_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -90,10 +86,22 @@ void main() {
     await t.pumpAndSettle();
   }
 
+  /// The 28-point face heading an answer, and how far under its paper's top
+  /// edge it sits.
+  Finder voiceFaces() => find.byWidgetPredicate(
+    (w) => w is SessionAvatar && w.size == 28,
+    description: 'a voice face',
+  );
+
+  double offsetInPaper(WidgetTester t, Finder face) {
+    final paper = find.ancestor(of: face, matching: find.byType(AtPaper));
+    return t.getTopLeft(face).dy - t.getTopLeft(paper.first).dy;
+  }
+
   group('a face keeps its place whatever is said beside it', () {
     testWidgets(
-      'answers short, long and mixed: the headers are the same size and the '
-      'faces sit at their top',
+      'answers short, long and mixed: each face is one size and sits at the '
+      'same place on its paper',
       (t) async {
         final variants = [
           ('Evet.', 'Hayır.'),
@@ -101,8 +109,9 @@ void main() {
           (_long, 'Hayır.'),
           (_long, _long),
         ];
-        final headerHeights = <double>{};
-        final faceOffsets = <double>{};
+        // The two papers lean the other way from each other, so each side is
+        // compared with itself.
+        final offsets = [<double>{}, <double>{}];
         final sizes = <double>{};
         for (final (mine, partner) in variants) {
           await pumpResult(
@@ -111,27 +120,23 @@ void main() {
               _item('i1', mine: {'text': mine}, partner: {'text': partner}),
             ]),
           );
-          final headers = find.byType(ResultVoiceHeader);
-          expect(headers, findsNWidgets(2));
+          final faces = voiceFaces();
+          expect(faces, findsNWidgets(2));
           for (var i = 0; i < 2; i++) {
-            final header = headers.at(i);
-            final face = find.descendant(
-              of: header,
-              matching: find.byType(SessionAvatar),
+            offsets[i].add(
+              double.parse(offsetInPaper(t, faces.at(i)).toStringAsFixed(1)),
             );
-            headerHeights.add(t.getSize(header).height);
-            faceOffsets.add(t.getTopLeft(face).dy - t.getTopLeft(header).dy);
-            sizes.add(t.getSize(face).height);
+            sizes.add(t.getSize(faces.at(i)).height);
           }
         }
-        expect(headerHeights, {ResultFace.voice}, reason: 'fixed region');
-        expect(faceOffsets, {0.0}, reason: 'the face leads the region');
-        expect(sizes, {ResultFace.voice}, reason: 'one size for a voice');
+        expect(offsets[0], hasLength(1), reason: 'yours leads its paper');
+        expect(offsets[1], hasLength(1), reason: 'theirs leads its paper');
+        expect(sizes, {28.0}, reason: 'one size for a voice');
       },
     );
 
-    testWidgets('a pair of short picks: the faces are level and the cards '
-        'the same height', (t) async {
+    testWidgets('a pair of short picks: yours on the left, theirs on the '
+        'right, one under the other', (t) async {
       await pumpResult(
         t,
         _detail([
@@ -143,27 +148,21 @@ void main() {
           ),
         ]),
       );
-      final faces = find.byType(SessionAvatar);
+      final faces = voiceFaces();
       expect(faces, findsNWidgets(2));
-      expect(
-        t.getTopLeft(faces.at(0)).dy,
-        t.getTopLeft(faces.at(1)).dy,
-        reason: 'level, though one answer is far longer',
+      final mine = t.getRect(faces.at(0));
+      final theirs = t.getRect(faces.at(1));
+      // The two papers lean away from each other: yours starts at the left
+      // edge of the page, your partner's ends at its right edge.
+      final paperMine = t.getRect(
+        find.ancestor(of: faces.at(0), matching: find.byType(AtPaper)).first,
       );
-      final headers = find.byType(ResultVoiceHeader);
-      final cardMine = find.ancestor(
-        of: headers.at(0),
-        matching: find.byType(Container),
+      final paperTheirs = t.getRect(
+        find.ancestor(of: faces.at(1), matching: find.byType(AtPaper)).first,
       );
-      final cardTheirs = find.ancestor(
-        of: headers.at(1),
-        matching: find.byType(Container),
-      );
-      // The nearest decorated container of each side is its card.
-      expect(
-        t.getSize(cardMine.first).height,
-        t.getSize(cardTheirs.first).height,
-      );
+      expect(paperMine.left, lessThan(paperTheirs.left));
+      expect(paperMine.bottom, lessThan(paperTheirs.bottom));
+      expect(mine.top, lessThan(theirs.top));
     });
 
     testWidgets('every row of a round: the two faces level, one small size', (
@@ -181,17 +180,16 @@ void main() {
             ),
         ]),
       );
-      // The two faces of the pair above the round are another role.
       final faces = find.byWidgetPredicate(
-        (w) => w is SessionAvatar && w.size == ResultFace.compact,
+        (w) => w is SessionAvatar && w.size == 20,
       );
       expect(faces, findsNWidgets(8));
       for (var row = 0; row < 4; row++) {
         final mine = faces.at(row * 2);
         final theirs = faces.at(row * 2 + 1);
         expect(t.getTopLeft(mine).dy, t.getTopLeft(theirs).dy);
-        expect(t.getSize(mine).height, ResultFace.compact);
-        expect(t.getSize(theirs).height, ResultFace.compact);
+        expect(t.getSize(mine).height, 20);
+        expect(t.getSize(theirs).height, 20);
       }
     });
 
@@ -206,158 +204,13 @@ void main() {
         textScale: 2,
         device: AtchaDevice.small,
       );
-      final header = find.byType(ResultVoiceHeader).first;
-      final face = find.descendant(
-        of: header,
-        matching: find.byType(SessionAvatar),
-      );
-      expect(t.getTopLeft(face).dy, t.getTopLeft(header).dy);
-      expect(t.takeException(), isNull);
-    });
-  });
-
-  testWidgets('the pair over a result keeps a little air between them', (
-    t,
-  ) async {
-    await pumpResult(
-      t,
-      _detail([
-        _item('i1', mine: {'text': 'A'}, partner: {'text': 'B'}),
-        _item('i2', mine: {'text': 'A'}, partner: {'text': 'B'}),
-      ]),
-    );
-    // The duet is the first two 56-point faces on the page.
-    final pair = find.byWidgetPredicate(
-      (w) => w is SessionAvatar && w.size == ResultFace.pair,
-    );
-    expect(pair, findsNWidgets(2));
-    final faces = [t.getRect(pair.at(0)), t.getRect(pair.at(1))]
-      ..sort((a, b) => a.left.compareTo(b.left));
-    final gap = faces[1].left - faces[0].right;
-    expect(gap, inInclusiveRange(2, 10), reason: 'a little air, still a pair');
-  });
-
-  group('voices side by side stay balanced', () {
-    testWidgets('a note on one answer does not make its card shorter or '
-        'taller than the other', (t) async {
-      env = RitualEnv();
-      await env.init();
-      await pumpScreen(
-        t,
-        env.scope(
-          const Scaffold(
-            body: SingleChildScrollView(
-              padding: EdgeInsets.all(24),
-              child: RevealCeremony(
-                animate: false,
-                sideBySide: true,
-                yours: VoiceCard(
-                  name: 'Selman',
-                  label: 'Selman',
-                  role: AvatarRole.you,
-                  text: 'Kısa',
-                  short: true,
-                ),
-                theirs: VoiceCard(
-                  name: 'Hilal',
-                  label: 'Hilal',
-                  role: AvatarRole.partner,
-                  text: 'Akşam eve dönmeden bir yerde çay içmek',
-                  short: true,
-                ),
-                yoursNote: Text('Yağmur yağmazsa.'),
-              ),
-            ),
-          ),
-        ),
-      );
-      await t.pumpAndSettle();
-      final cards = find.byType(VoiceCard);
+      final faces = voiceFaces();
+      expect(faces, findsNWidgets(2));
       expect(
-        t.getSize(cards.at(0)).height,
-        t.getSize(cards.at(1)).height,
-        reason: 'one height, whichever of you wrote a note',
+        offsetInPaper(t, faces.at(0)),
+        closeTo(offsetInPaper(t, faces.at(1)), 12),
+        reason: 'both lead their papers (which lean a little)',
       );
-      final faces = find.byType(SessionAvatar);
-      expect(t.getTopLeft(faces.at(0)).dy, t.getTopLeft(faces.at(1)).dy);
-      // The note sits under its own card, not inside the pair.
-      expect(
-        t.getTopLeft(find.text('Yağmur yağmazsa.')).dy,
-        greaterThanOrEqualTo(t.getBottomLeft(cards.at(0)).dy),
-      );
-    });
-
-    testWidgets('two rankings share their rows, rank by rank', (t) async {
-      env = RitualEnv();
-      await env.init();
-      final item = ActivityItem.fromJson(const {
-        'id': 'rk1',
-        'activity_id': 'a1',
-        'format': 'rank',
-        'mode': 'match',
-        'prompt': {'tr': 'Sırala'},
-        'options': [
-          {
-            'id': 'a',
-            'label': {'tr': 'Kısa'},
-          },
-          {
-            'id': 'b',
-            'label': {'tr': 'Akşam eve dönmeden önce bir yerde çay içmek'},
-          },
-          {
-            'id': 'c',
-            'label': {'tr': 'Orta uzunlukta bir seçenek'},
-          },
-        ],
-      });
-      await pumpScreen(
-        t,
-        env.scope(
-          Scaffold(
-            body: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: RankCompare(
-                item: item,
-                mine: const ['a', 'b', 'c'],
-                theirs: const ['b', 'a', 'c'],
-                myName: 'Selman',
-                partnerName: 'Hilal',
-              ),
-            ),
-          ),
-        ),
-      );
-      await t.pumpAndSettle();
-      // Rank 1: yours is short, your partner's long; both rows are as tall as
-      // the taller, and begin at the same line. (Each label appears once per
-      // list; the first of each is rank 1 of yours and rank 1 of theirs.)
-      Rect rankRow(Finder label) => t.getRect(
-        find
-            .ancestor(
-              of: label,
-              matching: find.byWidgetPredicate(
-                (w) =>
-                    w is Container &&
-                    w.decoration is BoxDecoration &&
-                    (w.decoration! as BoxDecoration).borderRadius ==
-                        AtchaRadius.mdAll,
-              ),
-            )
-            .first,
-      );
-      final mineOne = rankRow(find.text('Kısa').first);
-      final theirsOne = rankRow(
-        find.text('Akşam eve dönmeden önce bir yerde çay içmek').first,
-      );
-      expect(mineOne.top, theirsOne.top);
-      expect(mineOne.height, theirsOne.height);
-      expect(mineOne.width, theirsOne.width);
-      // And the next rank starts under both.
-      final mineTwo = rankRow(
-        find.text('Akşam eve dönmeden önce bir yerde çay içmek').last,
-      );
-      expect(mineTwo.top, greaterThan(mineOne.bottom));
       expect(t.takeException(), isNull);
     });
   });

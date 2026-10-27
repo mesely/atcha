@@ -56,22 +56,27 @@ class _DailySkipLinkState extends ConsumerState<DailySkipLink> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final colors = context.colors;
+    final at = context.at;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.end,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        AtchaButton.tertiary(
-          label: l10n.dailySkip,
-          compact: true,
-          loading: _busy,
+        // On the paper of the question: its link is the second ink.
+        AtLink(
+          context.l10n.dailySkip,
+          onPaper: true,
           onPressed: _busy ? null : () => unawaited(_skip()),
         ),
         if (_notice != null)
-          Text(
-            _notice!,
-            textAlign: TextAlign.end,
-            style: context.type.footnote.copyWith(color: colors.terracotta),
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Semantics(
+              liveRegion: true,
+              child: Text(
+                _notice!,
+                textAlign: TextAlign.center,
+                style: AtType.cap.copyWith(color: at.ink2),
+              ),
+            ),
           ),
       ],
     );
@@ -85,34 +90,35 @@ class DailySkipSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
           l10n.dailySkipBody,
-          style: type.subhead.copyWith(color: colors.textSecondary),
+          style: AtType.small.copyWith(color: at.ivory2),
         ),
-        const SizedBox(height: AtchaSpace.lg),
-        AtchaButton.primary(
+        const SizedBox(height: 20),
+        AtButton(
           label: l10n.dailySkipAnother,
-          icon: AtchaIcons.shuffle,
+          kind: AtButtonKind.canvas,
+          icon: AtIcons.shuffle,
           onPressed: () => Navigator.of(context).pop(SkipReason.skip),
         ),
-        const SizedBox(height: AtchaSpace.sm),
-        AtchaButton.secondary(
+        const SizedBox(height: 10),
+        AtButton(
           label: l10n.dailySkipNotForUs,
+          kind: AtButtonKind.ghost,
           onPressed: () => Navigator.of(context).pop(SkipReason.notForUs),
         ),
-        const SizedBox(height: AtchaSpace.xs),
+        const SizedBox(height: 6),
         Text(
           l10n.dailySkipNotForUsDetail,
           textAlign: TextAlign.center,
-          style: type.footnote.copyWith(color: colors.textTertiary),
+          style: AtType.cap.copyWith(color: at.ivory3),
         ),
-        const SizedBox(height: AtchaSpace.lg),
+        const SizedBox(height: 20),
       ],
     );
   }

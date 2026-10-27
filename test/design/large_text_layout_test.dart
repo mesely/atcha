@@ -1,12 +1,14 @@
-import 'package:atcha/design/design.dart';
 import 'package:atcha/features/couple/domain/invite.dart';
 import 'package:atcha/features/couple/presentation/widgets/invite_views.dart';
 import 'package:atcha/features/guides/domain/guide.dart';
 import 'package:atcha/features/memories/domain/memory.dart';
 import 'package:atcha/features/memories/presentation/widgets/memory_mosaic.dart';
+import 'package:atcha/features/onboarding/presentation/widgets/flow_layout.dart';
 import 'package:atcha/features/play/presentation/hub/hub_cards.dart';
+import 'package:atcha/features/play/presentation/hub/hub_sections.dart';
 import 'package:atcha/features/question/presentation/widgets/answer_composer.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -46,12 +48,13 @@ void main() {
           ProviderScope(
             child: Scaffold(
               body: SingleChildScrollView(
-                child: AtchaShelf.children(
+                child: ShelfOrGrid(
+                  side: 24,
                   itemWidth: 300,
-                  height: null,
+                  equalHeight: true,
                   children: [
                     for (final g in guides)
-                      GuideCard(guide: g, expand: true, onPressed: () {}),
+                      GuideCard(guide: g, onPressed: () {}),
                   ],
                 ),
               ),
@@ -69,20 +72,29 @@ void main() {
         expect(heights, hasLength(1));
       });
 
-      testWidgets('invite ticket keeps expiry and copy readable', (
+      testWidgets('invite paper keeps link, expiry and share readable', (
         tester,
       ) async {
+        final invite = InviteCode(
+          code: 'K7QM2XAB',
+          expiresAt: DateTime(2026, 10, 8),
+        );
         await pumpScreen(
           tester,
           Scaffold(
             body: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: InviteCodeCard(
-                invite: InviteCode(
-                  code: 'K7QM2XAB',
-                  expiresAt: DateTime(2026, 10, 8),
+              padding: const EdgeInsets.fromLTRB(24, 80, 24, 24),
+              child: FlowCard(
+                eyebrow: 'Davet bağlantınız',
+                eyebrowTrailing: InviteExpiry(expiresAt: invite.expiresAt),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    InviteLinkField(invite: invite, onCopy: () {}),
+                    const SizedBox(height: 18),
+                    FlowButton(label: 'Bağlantıyı paylaş', onPressed: () {}),
+                  ],
                 ),
-                onCopy: () {},
               ),
             ),
           ),
@@ -90,16 +102,13 @@ void main() {
           textScale: scale,
         );
         expect(tester.takeException(), isNull);
-        final copy = find.text('Kodu kopyala');
-        expect(copy, findsOneWidget);
-        final expiry = find.textContaining('geçerli');
-        if (scale > 1.5) {
-          // Stacked: the action sits below the expiry line.
-          expect(
-            tester.getTopLeft(copy).dy,
-            greaterThan(tester.getBottomLeft(expiry).dy),
-          );
-        }
+        expect(find.textContaining('K7QM2XAB'), findsOneWidget);
+        expect(find.textContaining('Son gün'), findsOneWidget);
+        // The share label is never cut short with an ellipsis.
+        final share = tester.renderObject<RenderParagraph>(
+          find.text('Bağlantıyı paylaş'),
+        );
+        expect(share.didExceedMaxLines, isFalse);
       });
 
       testWidgets('memories month divider fits', (tester) async {

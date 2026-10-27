@@ -1,15 +1,12 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:atcha/app/top_actions.dart';
 import 'package:atcha/design/art/art.dart';
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/discuss/domain/discussion.dart';
 import 'package:atcha/features/discuss/presentation/widgets/discussion_result.dart';
 import 'package:atcha/features/duel/duel_data.dart';
 import 'package:atcha/features/duel/duel_screen.dart';
-import 'package:atcha/features/memories/data/history_repository.dart';
-import 'package:atcha/features/memories/presentation/widgets/history_widgets.dart';
 import 'package:atcha/features/play/presentation/play_format.dart';
 import 'package:atcha/features/question/domain/activity_item.dart';
 import 'package:atcha/features/question/domain/answer_rules.dart';
@@ -440,67 +437,5 @@ void main() {
         expect(tester.takeException(), isNull);
       },
     );
-
-    testWidgets('Geçmiş day card ${theme.name}', (tester) async {
-      final day = HistoryDay.fromJson(const {
-        'day': '2026-10-11',
-        'answered': 7,
-        'same': 4,
-        'different': 2,
-        'open': 1,
-        'learned': {
-          'prompt': {'tr': 'Seni en çok ne güldürür?'},
-          'text': 'Kedinin bize bakışı her seferinde',
-          'activity_id': 'a1',
-        },
-        'activities': [
-          {
-            'id': 'g1',
-            'kind': 'game',
-            'title': {'tr': 'Kaç Kalp?'},
-            'category': 'quiz',
-          },
-        ],
-        'questions': ['d1'],
-        'solo': [],
-      });
-      await pumpScreen(
-        tester,
-        Scaffold(
-          body: Padding(
-            padding: const EdgeInsets.all(20),
-            child: HistoryDayCard(day: day, partnerName: 'Bora'),
-          ),
-        ),
-        variant: theme,
-        captureBoundary: true,
-      );
-      expect(
-        find.text('6 sorudan 4 tanesinde aynı, 2 tanesinde farklı düşündünüz.'),
-        findsOneWidget,
-      );
-      expect(find.text('Seni en çok ne güldürür?'), findsOneWidget);
-      expect(find.text('CEVAP'), findsOneWidget);
-      expect(find.text('Kaç Kalp?'), findsOneWidget);
-      await preview(tester, 'history-day-${theme.name}');
-      expect(tester.takeException(), isNull);
-    });
-
-    testWidgets('tab title in the pinned bar ${theme.name}', (tester) async {
-      await pumpScreen(
-        tester,
-        const PinnedTopActions(
-          title: 'Geçmiş',
-          actions: SizedBox(height: 48),
-          child: Scaffold(body: SizedBox.expand()),
-        ),
-        variant: theme,
-      );
-      final title = find.byKey(const ValueKey('top-actions-title'));
-      expect(title, findsOneWidget);
-      final rect = tester.getRect(title);
-      final width = tester.getSize(find.byType(PinnedTopActions)).width;
-      expect(rect.center.dx, closeTo(width / 2, 1));
-    });
   }
 }

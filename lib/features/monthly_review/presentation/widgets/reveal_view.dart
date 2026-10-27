@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/text/tr_case.dart';
 import '../../../../design/design.dart';
+import '../../domain/review_accent.dart';
 import '../../domain/review_items.dart';
 import '../../domain/review_models.dart';
 import '../../domain/review_reveal.dart';
+import '../../domain/tr_month.dart';
 import 'stage_env.dart';
 
 String _groupLabel(BuildContext context, RevealGroup g) {
@@ -27,11 +30,15 @@ class RevealSections extends StatelessWidget {
     super.key,
     required this.sections,
     required this.env,
+    required this.month,
     this.entrance = false,
   });
 
   final List<RevealSection> sections;
   final StageEnv env;
+
+  /// The month that was looked back on (the word's question names it).
+  final DateTime month;
 
   /// Play the staggered entrance (the first time the answers open).
   final bool entrance;
@@ -40,21 +47,16 @@ class RevealSections extends StatelessWidget {
   Widget build(BuildContext context) {
     final children = <Widget>[];
     var index = 0;
-    for (final s in sections) {
+    for (final (s, section) in sections.indexed) {
+      if (s > 0) children.add(const SizedBox(height: 32));
       children
-        ..add(const SizedBox(height: AtchaSpace.x2l))
-        ..add(
-          Eyebrow(
-            _groupLabel(context, s.group),
-            color: context.colors.textSecondary,
-          ),
-        )
-        ..add(const SizedBox(height: AtchaSpace.md));
-      for (final (i, e) in s.entries.indexed) {
-        if (i > 0) children.add(const SizedBox(height: AtchaSpace.xl));
-        Widget w = switch (s.group) {
+        ..add(AtEyebrow(_groupLabel(context, section.group)))
+        ..add(const SizedBox(height: 6));
+      for (final (i, e) in section.entries.indexed) {
+        if (i > 0) children.add(const SizedBox(height: 28));
+        Widget w = switch (section.group) {
           RevealGroup.positions => PositionBlock(entry: e, env: env),
-          RevealGroup.word => AnswerPapers(entry: e, env: env, word: true),
+          RevealGroup.word => WordPapers(entry: e, env: env, month: month),
           _ => AnswerPapers(entry: e, env: env),
         };
         if (entrance) w = w.atchaEntrance(index: index);
@@ -69,99 +71,230 @@ class RevealSections extends StatelessWidget {
   }
 }
 
-/// Two answers as two papers, the same size, the same weight, a little
-/// off true like papers laid down by hand.
-class AnswerPapers extends StatelessWidget {
-  const AnswerPapers({
+/// One answer on a taped, slightly turned paper: a face and a name, then
+/// the words. Hand-placed, like a note laid on a table.
+class _Slip extends StatelessWidget {
+  const _Slip({
+    super.key,
+    required this.env,
+    required this.mine,
+    required this.text,
+    required this.tilt,
+    required this.tape,
+    required this.style,
+  });
+
+  final StageEnv env;
+  final bool mine;
+  final String text;
+  final double tilt;
+  final AtHue tape;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final l10n = context.l10n;
+    final name = mine
+        ? (env.myName.trim().isEmpty ? l10n.monthlyYou : env.myName)
+        : env.partnerOr(l10n.partnerFallbackName);
+    return AtPaper(
+      tilt: tilt,
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+      tapes: [AtTapeSpec(tape, left: 20, top: -11, width: 64)],
+      semanticLabel: '$name: $text',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              env.disc(mine: mine, size: 26),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AtType.rowTitle.copyWith(fontSize: 13, color: at.ink),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(text, style: style.copyWith(color: at.ink)),
+        ],
+      ),
+    );
+  }
+}
+
+/// The two single words: the board's opened envelope. Two taped papers, the
+/// first to the left, the second to the right, and a line under them.
+class WordPapers extends StatelessWidget {
+  const WordPapers({
     super.key,
     required this.entry,
     required this.env,
-    this.word = false,
+    required this.month,
   });
 
   final RevealEntry entry;
   final StageEnv env;
-  final bool word;
+  final DateTime month;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    Widget paper({required bool mine, required double tilt}) {
-      final a = mine ? entry.mine : entry.theirs;
-      final name = mine
-          ? l10n.monthlyYou
-          : env.partnerOr(l10n.partnerFallbackName);
-      return Padding(
-        padding: EdgeInsets.only(
-          left: mine ? 0 : AtchaSpace.x2l,
-          right: mine ? AtchaSpace.x2l : 0,
-        ),
-        child: PaperCard(
-          key: ValueKey('reveal-${entry.item.key}-${mine ? 'me' : 'they'}'),
-          tilt: tilt,
-          padding: const EdgeInsets.all(AtchaSpace.lg),
-          child: Builder(
-            builder: (context) => Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    env.avatar(mine: mine, size: 26),
-                    const SizedBox(width: AtchaSpace.sm),
-                    Expanded(
-                      child: Text(
-                        name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: context.type.subhead.copyWith(
-                          color: context.inkSecondary,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AtchaSpace.sm),
-                Text(
-                  a.body ?? '',
-                  style: word
-                      ? context.type.moment.copyWith(
-                          color: context.ink,
-                          fontStyle: FontStyle.italic,
-                        )
-                      : context.type.questionCompact.copyWith(
-                          color: context.ink,
-                        ),
-                ),
-              ],
+    final at = context.at;
+    final mine = entry.mine.body?.trim() ?? '';
+    final theirs = entry.theirs.body?.trim() ?? '';
+    final same = mine.isNotEmpty && trLowerEq(mine, theirs);
+    final word = AtType.h3.copyWith(
+      fontStyle: FontStyle.italic,
+      fontSize: 34,
+      height: 38 / 34,
+    );
+    return Column(
+      key: ValueKey('reveal-${entry.item.key}'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          header: true,
+          child: Text.rich(
+            atRich(
+              l10n.monthlyWordTitle(TrMonth.of1(month.month).acc),
+              AtType.h3.copyWith(
+                color: at.ivory,
+                fontSize: 22,
+                height: 28 / 22,
+              ),
             ),
+            textScaler: AtchaType.displayScaler(context),
           ),
         ),
-      );
-    }
+        const SizedBox(height: 26),
+        FractionallySizedBox(
+          alignment: Alignment.centerLeft,
+          widthFactor: .766,
+          child: _Slip(
+            key: ValueKey('reveal-${entry.item.key}-me'),
+            env: env,
+            mine: true,
+            text: mine,
+            tilt: -2,
+            tape: AtHue.rose,
+            style: word,
+          ),
+        ),
+        const SizedBox(height: 18),
+        FractionallySizedBox(
+          alignment: Alignment.centerRight,
+          widthFactor: .766,
+          child: _Slip(
+            key: ValueKey('reveal-${entry.item.key}-they'),
+            env: env,
+            mine: false,
+            text: theirs,
+            tilt: 1.6,
+            tape: AtHue.cini,
+            style: word,
+          ),
+        ),
+        const SizedBox(height: 24),
+        AtPaper(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+          child: Row(
+            children: [
+              const AtObject('star', AtHue.saffron, size: 46),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text.rich(
+                  atRich(
+                    same ? l10n.monthlyRevealSame : l10n.monthlyRevealStar,
+                    AtType.h3.copyWith(
+                      color: at.ink,
+                      fontSize: 18,
+                      height: 22 / 18,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
 
+  /// Two words the same, the Turkish way (İ and I are not the same letter
+  /// as i and ı).
+  static bool trLowerEq(String a, String b) =>
+      trLower(a.trim()) == trLower(b.trim());
+}
+
+/// Two answers as two papers, the same weight, a little off true like papers
+/// laid down by hand.
+class AnswerPapers extends StatelessWidget {
+  const AnswerPapers({super.key, required this.entry, required this.env});
+
+  final RevealEntry entry;
+  final StageEnv env;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final style = AtType.lead.copyWith(fontSize: 18, height: 25 / 18);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (!word)
-          Padding(
-            padding: const EdgeInsets.only(bottom: AtchaSpace.md),
-            child: Text(
-              entry.item.shortPrompt,
-              style: context.type.callout.copyWith(
-                color: context.colors.textSecondary,
+        Semantics(
+          header: true,
+          child: Text.rich(
+            atRich(
+              markedShortPrompt(entry.item),
+              AtType.h3.copyWith(
+                color: at.ivory,
+                fontSize: 22,
+                height: 28 / 22,
               ),
             ),
+            textScaler: AtchaType.displayScaler(context),
           ),
-        paper(mine: true, tilt: -0.008),
-        const SizedBox(height: AtchaSpace.md),
-        paper(mine: false, tilt: 0.008),
+        ),
+        const SizedBox(height: 26),
+        FractionallySizedBox(
+          alignment: Alignment.centerLeft,
+          widthFactor: .9,
+          child: _Slip(
+            key: ValueKey('reveal-${entry.item.key}-me'),
+            env: env,
+            mine: true,
+            text: entry.mine.body ?? '',
+            tilt: -1.2,
+            tape: AtHue.rose,
+            style: style,
+          ),
+        ),
+        const SizedBox(height: 18),
+        FractionallySizedBox(
+          alignment: Alignment.centerRight,
+          widthFactor: .9,
+          child: _Slip(
+            key: ValueKey('reveal-${entry.item.key}-they'),
+            env: env,
+            mine: false,
+            text: entry.theirs.body ?? '',
+            tilt: 1.2,
+            tape: AtHue.cini,
+            style: style,
+          ),
+        ),
       ],
     );
   }
 }
 
-/// A heart or a choice, with both of you on it.
+/// A heart or a choice, with both of you on it, on one paper.
 class PositionBlock extends StatelessWidget {
   const PositionBlock({super.key, required this.entry, required this.env});
 
@@ -171,65 +304,67 @@ class PositionBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final item = entry.item;
-    final myName = l10n.monthlyYou;
+    final myName = env.myName.trim().isEmpty ? l10n.monthlyYou : env.myName;
     final theirName = env.partnerOr(l10n.partnerFallbackName);
     final caption = switch (entry.vantage) {
       Vantage.near => l10n.monthlyVantageNear,
       Vantage.apart => l10n.monthlyVantageApart,
       null => entry.sameChoice ? l10n.monthlySameChoice : null,
     };
-    return Column(
+    return AtPaper(
       key: ValueKey('reveal-${item.key}'),
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          item.shortPrompt,
-          style: type.callout.copyWith(color: colors.textPrimary),
-        ),
-        const SizedBox(height: AtchaSpace.md),
-        if (item.isHeart)
-          HeartTrack(
-            mine: entry.mine.heart!,
-            theirs: entry.theirs.heart!,
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text.rich(
+            atRich(
+              markedShortPrompt(item),
+              AtType.h3.copyWith(color: at.ink, fontSize: 19, height: 25 / 19),
+            ),
+          ),
+          const SizedBox(height: 14),
+          if (item.isHeart) ...[
+            HeartTrack(
+              mine: entry.mine.heart!,
+              theirs: entry.theirs.heart!,
+              env: env,
+            ),
+            const SizedBox(height: 8),
+          ],
+          _Standing(
+            mine: true,
+            name: myName,
+            starred: entry.starredByMe,
             env: env,
+            text: _standingText(entry.mine, item),
           ),
-        if (item.isHeart) const SizedBox(height: AtchaSpace.sm),
-        _Standing(
-          mine: true,
-          name: myName,
-          starred: entry.starredByMe,
-          env: env,
-          text: _standingText(entry.mine, item),
-        ),
-        const SizedBox(height: AtchaSpace.sm),
-        _Standing(
-          mine: false,
-          name: theirName,
-          starred: entry.starredByThem,
-          env: env,
-          text: _standingText(entry.theirs, item),
-        ),
-        if (caption != null) ...[
-          const SizedBox(height: AtchaSpace.md),
-          Text(
-            caption,
-            style: type.subhead.copyWith(
-              color: colors.textPrimary,
-              fontWeight: FontWeight.w600,
-            ),
+          const SizedBox(height: 8),
+          _Standing(
+            mine: false,
+            name: theirName,
+            starred: entry.starredByThem,
+            env: env,
+            text: _standingText(entry.theirs, item),
           ),
-          if (entry.vantage == Vantage.apart) ...[
-            const SizedBox(height: AtchaSpace.xxs),
+          if (caption != null) ...[
+            const SizedBox(height: 14),
             Text(
-              l10n.monthlyVantageHint,
-              style: type.footnote.copyWith(color: colors.textSecondary),
+              caption,
+              style: AtType.rowTitle.copyWith(fontSize: 14, color: at.ink),
             ),
+            if (entry.vantage == Vantage.apart) ...[
+              const SizedBox(height: 2),
+              Text(
+                l10n.monthlyVantageHint,
+                style: AtType.cap.copyWith(color: at.ink2),
+              ),
+            ],
           ],
         ],
-      ],
+      ),
     );
   }
 
@@ -257,8 +392,7 @@ class _Standing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     return Semantics(
       container: true,
       label: [
@@ -268,22 +402,21 @@ class _Standing extends StatelessWidget {
       child: ExcludeSemantics(
         child: Row(
           children: [
-            env.avatar(mine: mine, gap: colors.backgroundPrimary),
-            const SizedBox(width: AtchaSpace.md),
+            env.disc(mine: mine, size: 28, onPaper: true),
+            const SizedBox(width: 12),
             Expanded(
               child: Text.rich(
                 TextSpan(
                   children: [
                     TextSpan(
                       text: '$name  ',
-                      style: type.footnote.copyWith(
-                        color: colors.textSecondary,
-                      ),
+                      style: AtType.cap.copyWith(color: at.ink2),
                     ),
                     TextSpan(
                       text: text,
-                      style: type.bodyStrong.copyWith(
-                        color: colors.textPrimary,
+                      style: AtType.rowTitle.copyWith(
+                        fontSize: 14,
+                        color: at.ink,
                       ),
                     ),
                   ],
@@ -291,12 +424,8 @@ class _Standing extends StatelessWidget {
               ),
             ),
             if (starred) ...[
-              const SizedBox(width: AtchaSpace.sm),
-              Icon(
-                AtchaIcons.starFill,
-                size: AtchaIcons.scaled(context, 16),
-                color: colors.rose,
-              ),
+              const SizedBox(width: 8),
+              AtIcon(AtIcons.star, size: 16, color: at.hue(AtHue.saffron).deep),
             ],
           ],
         ),
@@ -324,7 +453,7 @@ class HeartTrack extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final at = context.at;
     return SizedBox(
       height: _marker + 6,
       child: LayoutBuilder(
@@ -344,8 +473,8 @@ class HeartTrack extends StatelessWidget {
                   painter: _TrackPainter(
                     pad: pad,
                     y: y,
-                    line: colors.textTertiary.withValues(alpha: 0.4),
-                    bridge: colors.textSecondary,
+                    line: at.ink3.withValues(alpha: 0.6),
+                    bridge: at.ink2,
                     from: xOf(mine),
                     to: xOf(theirs),
                     apart: (mine - theirs).abs() >= 2,
@@ -355,20 +484,12 @@ class HeartTrack extends StatelessWidget {
               Positioned(
                 left: mineX - _marker / 2,
                 top: y - _marker / 2,
-                child: env.avatar(
-                  mine: true,
-                  size: _marker,
-                  gap: colors.backgroundPrimary,
-                ),
+                child: env.disc(mine: true, onPaper: true),
               ),
               Positioned(
                 left: theirX - _marker / 2,
                 top: y - _marker / 2,
-                child: env.avatar(
-                  mine: false,
-                  size: _marker,
-                  gap: colors.backgroundPrimary,
-                ),
+                child: env.disc(mine: false, onPaper: true),
               ),
             ],
           );

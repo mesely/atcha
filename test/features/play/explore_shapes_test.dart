@@ -2,6 +2,9 @@
 import 'package:atcha/design/art/art.dart';
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/play/presentation/game_screen.dart';
+import 'package:atcha/features/play/presentation/hub/atolye_looks.dart';
+import 'package:atcha/features/play/presentation/hub/explore_blocks.dart';
+import 'package:atcha/features/play/presentation/hub/topic_tiles.dart';
 import 'package:atcha/features/play/presentation/play_screen.dart';
 import 'package:atcha/features/play/presentation/solo_round_screen.dart';
 import 'package:atcha/features/play/presentation/themes_screen.dart';
@@ -33,57 +36,86 @@ void main() {
     }
   }
 
-  testWidgets('Keşfet: medallions are topics, rectangles are things to do', (
+  Future<void> pumpTopics(
+    WidgetTester tester, {
+    AtchaDevice device = AtchaDevice.standard,
+    double textScale = 1,
+  }) async {
+    await pumpPlay(
+      tester,
+      PlayKit.showcase(),
+      const ThemesScreen(),
+      device: device.withHeight(3200),
+      textScale: textScale,
+    );
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+  }
+
+  testWidgets('Keşfet: topics are paper tiles, things to do are rows', (
     tester,
   ) async {
     await pumpHub(tester);
-    // Round: the hero's topic and the six topics of the grid; nothing else
-    // (no medallion on a link, a game or a journey).
-    expect(find.byType(TopicMedal), findsNWidgets(7));
+    // Topics: the pair's medallion on a tile cut to the topic's shape; nothing
+    // else wears a medallion (no medallion on a link, a game or a journey).
+    expect(find.byType(TopicTile), findsWidgets);
+    expect(
+      find.byType(TopicMedal),
+      findsNWidgets(find.byType(TopicTile).evaluate().length),
+    );
     expect(find.byType(LinkMedal), findsNothing);
-    // Rectangles: every quick game row and the links to features wear the
-    // same editorial tile, the same size.
-    final tiles = find.byType(EditorialTile);
-    expect(tiles, findsWidgets);
-    for (final e in tiles.evaluate()) {
-      final tile = e.widget as EditorialTile;
-      expect(
-        Size(tile.width, tile.height),
-        EditorialTile.rowSize,
-        reason: 'a row tile is always the one row size',
-      );
-    }
+    // Games and the links to features are rows on the canvas, one size.
+    expect(find.byType(FamilyRow), findsWidgets);
+    // The shapes differ: a primary topic is one of four cuts.
+    final radii = {
+      for (final e in find.byType(TopicTile).evaluate())
+        topicLook((e.widget as TopicTile).pack.id).shape,
+    };
+    expect(radii.length, greaterThan(1));
   });
 
-  testWidgets('Keşfet: six topics are two full rows of three, centred', (
+  testWidgets('Keşfet: the topics sit in one row you scroll sideways', (
     tester,
   ) async {
     await pumpHub(tester, device: AtchaDevice.small);
-    final cards = [
-      for (final id in ['derin', 'eglenceli', 'romantik', 'iletisim', 'anilar'])
+    final tiles = [
+      for (final id in ['derin', 'eglenceli', 'romantik'])
         tester.getRect(find.byKey(ValueKey('topic-$id'))),
     ];
+    expect(tiles[0].top, tiles[1].top);
+    expect(tiles[1].top, tiles[2].top);
+    expect(tiles[0].width, closeTo(104, 0.01));
+    // The first starts on the gutter.
+    expect(tiles[0].left, 24);
+  });
+
+  List<Rect> tileRects(WidgetTester tester) => [
+    for (final e in find.byType(TopicTile).evaluate())
+      tester.getRect(find.byWidget(e.widget)),
+  ];
+
+  testWidgets('Konular: topics are three across, then the next row', (
+    tester,
+  ) async {
+    await pumpTopics(tester, device: AtchaDevice.small);
+    final cards = tileRects(tester);
+    expect(cards.length, greaterThanOrEqualTo(6));
     // Three across, then the next row begins; all cells one width.
     expect(cards[0].top, cards[1].top);
     expect(cards[1].top, cards[2].top);
     expect(cards[3].top, greaterThan(cards[0].top));
-    expect(cards[0].width, closeTo(cards[3].width, 0.01));
-    // Each row is centred on the page.
-    final page = tester.getRect(find.byType(PlayScreen));
-    final row1 = cards[0].left + cards[2].right;
-    expect(row1, closeTo(page.left + page.right, 1));
+    expect(cards[0].width, closeTo(cards[1].width, 0.01));
   });
 
-  testWidgets('Keşfet at 2x text: two topics across, names never broken', (
+  testWidgets('Konular at 2x text: two topics across, no overflow', (
     tester,
   ) async {
-    await pumpHub(tester, textScale: 2);
+    await pumpTopics(tester, textScale: 2);
     expect(tester.takeException(), isNull);
-    final a = tester.getRect(find.byKey(const ValueKey('topic-derin')));
-    final b = tester.getRect(find.byKey(const ValueKey('topic-eglenceli')));
-    final c = tester.getRect(find.byKey(const ValueKey('topic-romantik')));
-    expect(a.top, b.top);
-    expect(c.top, greaterThan(a.top));
+    final cards = tileRects(tester);
+    expect(cards[0].top, cards[1].top);
+    expect(cards[2].top, greaterThan(cards[0].top));
   });
 
   testWidgets('a game page: five topic tiles are 3 + 2, centred', (
@@ -110,7 +142,7 @@ void main() {
     expect(tops.length, lessThanOrEqualTo(2));
   });
 
-  testWidgets('before you link: three one-phone games are 2 + a full row', (
+  testWidgets('before you link: the one-phone games are rows of one width', (
     tester,
   ) async {
     await pumpScreen(
@@ -136,16 +168,20 @@ void main() {
     final third = tester.getRect(
       find.byKey(const ValueKey('solo-game-this_or_that')),
     );
-    expect(first.top, second.top);
+    // One under the other, none left over on a row of its own.
+    expect(second.top, greaterThan(first.top));
+    expect(third.top, greaterThan(second.top));
+    expect(first.left, second.left);
     expect(first.width, closeTo(second.width, 0.01));
-    expect(third.top, greaterThan(first.top));
-    expect(third.width, closeTo(first.width * 2 + 8, 0.5));
+    expect(third.width, closeTo(first.width, 0.01));
   });
 
-  testWidgets('Konular: the filter segment is translated, not hard-coded', (
+  testWidgets('Konular: the filter is translated, not hard-coded', (
     tester,
   ) async {
     await pumpPlay(tester, PlayKit.showcase(), const ThemesScreen());
+    await tester.tap(find.byKey(const ValueKey('themes-filter')));
+    await tester.pumpAndSettle();
     expect(find.text("Quiz'ler"), findsOneWidget);
     expect(find.text('Quiz'), findsNothing);
   });

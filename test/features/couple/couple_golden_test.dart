@@ -2,10 +2,10 @@
 library;
 
 import 'package:atcha/core/supabase/failure.dart';
+import 'package:atcha/design/tokens.dart' show AtchaThemeVariant;
 import 'package:atcha/features/couple/presentation/connect_screen.dart';
 import 'package:atcha/features/couple/presentation/connected_moment.dart';
 import 'package:atcha/features/couple/presentation/join_screen.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../fakes/fake_session_repository.dart';
@@ -19,7 +19,7 @@ void main() {
   const hilalsCode = 'H3LALX9Q';
 
   group('join', () {
-    testWidgets('signed out, light', (tester) async {
+    testWidgets('signed out, wine', (tester) async {
       await pumpFlow(
         tester,
         const JoinScreen(code: hilalsCode),
@@ -28,16 +28,16 @@ void main() {
       );
       await expectFlowGolden(tester, 'join_signed_out', AtchaDevice.standard);
     });
-    testWidgets('signed out, dark small', (tester) async {
+    testWidgets('signed out, sun small', (tester) async {
       await pumpFlow(
         tester,
         const JoinScreen(code: hilalsCode),
         FlowFakes(),
         device: AtchaDevice.small,
-        brightness: Brightness.dark,
+        variant: AtchaThemeVariant.yellow,
         forGolden: true,
       );
-      await expectFlowGolden(tester, 'join_signed_out_dark', AtchaDevice.small);
+      await expectFlowGolden(tester, 'join_signed_out_sun', AtchaDevice.small);
     });
 
     for (final device in devices) {
@@ -52,15 +52,15 @@ void main() {
         await expectFlowGolden(tester, 'join_preview', device);
       });
     }
-    testWidgets('preview dark', (tester) async {
+    testWidgets('preview sun', (tester) async {
       await pumpFlow(
         tester,
         const JoinScreen(code: hilalsCode),
         FlowFakes(session: TestSessions.solo()),
-        brightness: Brightness.dark,
+        variant: AtchaThemeVariant.yellow,
         forGolden: true,
       );
-      await expectFlowGolden(tester, 'join_preview_dark', AtchaDevice.standard);
+      await expectFlowGolden(tester, 'join_preview_sun', AtchaDevice.standard);
     });
     testWidgets('preview text 2.0', (tester) async {
       await pumpFlow(
@@ -148,17 +148,17 @@ void main() {
         await expectFlowGolden(tester, 'connect_pending', device);
       });
     }
-    testWidgets('pending dark', (tester) async {
+    testWidgets('pending sun', (tester) async {
       await pumpFlow(
         tester,
         const ConnectScreen(),
         FlowFakes(session: FlowSessions.soloWithInvite()),
-        brightness: Brightness.dark,
+        variant: AtchaThemeVariant.yellow,
         forGolden: true,
       );
       await expectFlowGolden(
         tester,
-        'connect_pending_dark',
+        'connect_pending_sun',
         AtchaDevice.standard,
       );
     });
@@ -216,7 +216,7 @@ void main() {
         FlowFakes(session: FlowSessions.soloWithInvite()),
         forGolden: true,
       );
-      await tester.tap(find.text('Kodu gir'));
+      await tester.tap(find.text('Davet kodum var'));
       await tester.pump(const Duration(seconds: 1));
       await expectFlowGolden(tester, 'connect_enter', AtchaDevice.standard);
     });
@@ -235,17 +235,17 @@ void main() {
         await expectFlowGolden(tester, 'connected_days', device);
       });
     }
-    testWidgets('final frame dark', (tester) async {
+    testWidgets('final frame sun', (tester) async {
       await pumpFlow(
         tester,
         const PartnerConnectedScreen(),
         FlowFakes(session: FlowSessions.justConnected()),
-        brightness: Brightness.dark,
+        variant: AtchaThemeVariant.yellow,
         forGolden: true,
       );
       await expectFlowGolden(
         tester,
-        'connected_days_dark',
+        'connected_days_sun',
         AtchaDevice.standard,
       );
     });
@@ -272,12 +272,12 @@ void main() {
         AtchaDevice.standard,
       );
     });
-    testWidgets('circles meeting (mid-sequence)', (tester) async {
+    testWidgets('the pair arriving (mid-sequence)', (tester) async {
       await pumpFlow(
         tester,
         const PartnerConnectedScreen(),
         FlowFakes(session: FlowSessions.justConnected()),
-        pumpFor: const Duration(milliseconds: 520),
+        pumpFor: const Duration(milliseconds: 1000),
         forGolden: true,
       );
       await expectFlowGolden(

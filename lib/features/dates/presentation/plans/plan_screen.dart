@@ -4,9 +4,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/router.dart';
 import '../../../../core/supabase/failure.dart';
-import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../memories/presentation/widgets/memory_photos.dart';
+import '../../../play/presentation/hub/atolye_looks.dart';
 import '../../../play/presentation/play_format.dart';
 import '../../domain/date_idea.dart';
 import '../ideas/date_ideas_controller.dart';
@@ -61,13 +61,15 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final at = context.at;
     final async = ref.watch(dateIdeasProvider);
     final data = async.value;
     final plan = data?.planById(widget.planId);
     final idea = plan == null ? null : data!.idea(plan.ideaId);
 
     if (data == null) {
-      return AtchaPage(
+      return AtPage(
+        title: l10n.planEyebrow,
         onRefresh: () async => ref.invalidate(dateIdeasProvider),
         children: [
           if (async.hasError && !async.isLoading)
@@ -80,11 +82,17 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  SkeletonBox(height: 220, radius: AtchaRadius.xlAll),
-                  SizedBox(height: AtchaSpace.xl),
+                  SkeletonBox(
+                    height: 240,
+                    radius: BorderRadius.all(Radius.circular(22)),
+                  ),
+                  SizedBox(height: 24),
                   SkeletonBox(width: 220, height: 28),
-                  SizedBox(height: AtchaSpace.lg),
-                  SkeletonBox(height: 64),
+                  SizedBox(height: 16),
+                  SkeletonBox(
+                    height: 64,
+                    radius: BorderRadius.all(Radius.circular(18)),
+                  ),
                 ],
               ),
             ),
@@ -93,124 +101,112 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
     }
     if (plan == null || idea == null) {
       _fallBack();
-      return const AtchaPage();
+      return const AtPage();
     }
 
-    final type = context.type;
-    final colors = context.colors;
     final whenLine = planWhenLine(context, plan);
-    final now = DateTime.now();
-    final past = plan.isPast(now);
-    return AtchaPage(
+    final past = plan.isPast(DateTime.now());
+    final (object, hue) = ideaLook(idea.id, idea.art);
+    return AtPage(
+      title: l10n.planEyebrow,
       notice: _notice,
       onRefresh: () async => ref.invalidate(dateIdeasProvider),
-      bottom: AtchaButton.primary(
+      bottom: AtButton(
         label: l10n.planEdit,
-        icon: AtchaIcons.edit,
+        icon: AtIcons.edit,
         onPressed: () => showPlanEditor(context, idea: idea, plan: plan),
       ),
       children: [
-        ClipRRect(
-          borderRadius: AtchaRadius.xlAll,
-          child: plan.photoPath != null
-              ? StoredPhoto(
-                  path: plan.photoPath!,
-                  semanticLabel: l10n.planPhotoSemantics,
-                  aspectRatio: 4 / 3,
-                )
-              : SizedBox(height: 180, child: DateIdeaArt(idea, maxHeight: 180)),
+        // Room for the tape that holds the print.
+        const SizedBox(height: 14),
+        AtPaper(
+          padding: const EdgeInsets.all(12),
+          stitched: false,
+          tilt: -1,
+          tapes: const [
+            AtTapeSpec.centre(AtHue.cini, top: -11, width: 78, height: 22),
+          ],
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(14),
+            child: plan.photoPath != null
+                ? StoredPhoto(
+                    path: plan.photoPath!,
+                    semanticLabel: l10n.planPhotoSemantics,
+                    aspectRatio: 4 / 3,
+                  )
+                : ColoredBox(
+                    color: at.hue(hue).paper,
+                    child: SizedBox(
+                      height: 190,
+                      child: Center(
+                        child: ExcludeSemantics(
+                          child: AtObject(object, hue, size: 120),
+                        ),
+                      ),
+                    ),
+                  ),
+          ),
         ),
-        const SizedBox(height: AtchaSpace.xl),
-        AtchaPageTitle(
-          eyebrow: Eyebrow(l10n.planEyebrow),
-          title: localized(context, idea.title),
+        const SizedBox(height: 26),
+        Semantics(
+          header: true,
+          child: Text(
+            localized(context, idea.title),
+            style: AtType.h2.copyWith(color: at.ivory),
+            textScaler: AtchaType.displayScaler(context),
+          ),
         ),
-        const SizedBox(height: AtchaSpace.lg),
+        const SizedBox(height: 14),
         if (plan.isBare)
           Text(
             l10n.planNoDetails,
-            style: type.callout.copyWith(color: colors.textSecondary),
+            style: AtType.small.copyWith(color: at.ivory2),
           )
         else
-          PaperCard(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AtchaSpace.lg,
-              vertical: AtchaSpace.md,
-            ),
+          AtFelt(
+            radius: 20,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (whenLine != null)
-                  _PlanLine(icon: AtchaIcons.calendar, text: whenLine),
+                  AtRow(
+                    title: whenLine,
+                    hue: AtHue.cini,
+                    icon: AtIcons.calendar,
+                    trailing: const SizedBox.shrink(),
+                    divider: plan.venue != null || plan.when == PlanWhen.date,
+                  ),
                 if (plan.venue != null)
-                  _PlanLine(icon: AtchaIcons.location, text: plan.venue!),
+                  AtRow(
+                    title: plan.venue!,
+                    hue: AtHue.kraft,
+                    icon: AtIcons.map,
+                    trailing: const SizedBox.shrink(),
+                    divider: plan.when == PlanWhen.date,
+                  ),
                 if (plan.when == PlanWhen.date)
-                  _PlanLine(
-                    icon: plan.remind
-                        ? AtchaIcons.notifications
-                        : AtchaIcons.notificationsOff,
-                    text: plan.remind ? l10n.planRemindOn : l10n.planRemindOff,
-                    quiet: true,
+                  AtRow(
+                    title: plan.remind ? l10n.planRemindOn : l10n.planRemindOff,
+                    hue: AtHue.lav,
+                    icon: AtIcons.bell,
+                    trailing: const SizedBox.shrink(),
+                    divider: false,
                   ),
               ],
             ),
           ),
         if (past) ...[
-          const SizedBox(height: AtchaSpace.md),
-          Text(
-            l10n.planPast,
-            style: type.footnote.copyWith(color: colors.textTertiary),
-          ),
+          const SizedBox(height: 12),
+          Text(l10n.planPast, style: AtType.cap.copyWith(color: at.ivory3)),
         ],
-        const SizedBox(height: AtchaSpace.xl),
+        const SizedBox(height: 24),
         Text(
           localized(context, idea.body),
-          style: type.body.copyWith(color: colors.textSecondary),
+          style: AtType.body.copyWith(color: at.ivory2),
         ),
-        const SizedBox(height: AtchaSpace.xl),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: AtchaButton.tertiary(
-            label: l10n.planForget,
-            icon: AtchaIcons.delete,
-            compact: true,
-            onPressed: () => _forget(plan),
-          ),
-        ),
+        const SizedBox(height: 14),
+        AtLink(l10n.planForget, onPressed: () => _forget(plan)),
       ],
-    );
-  }
-}
-
-class _PlanLine extends StatelessWidget {
-  const _PlanLine({required this.icon, required this.text, this.quiet = false});
-
-  final IconData icon;
-  final String text;
-  final bool quiet;
-
-  @override
-  Widget build(BuildContext context) {
-    final ink = context.ink;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: AtchaSpace.sm),
-      child: Row(
-        children: [
-          Icon(
-            icon,
-            size: AtchaIcons.scaled(context, 18),
-            color: context.inkSecondary,
-          ),
-          const SizedBox(width: AtchaSpace.md),
-          Expanded(
-            child: Text(
-              text,
-              style: (quiet ? context.type.subhead : context.type.callout)
-                  .copyWith(color: quiet ? context.inkSecondary : ink),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

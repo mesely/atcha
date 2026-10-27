@@ -89,6 +89,7 @@ Future<void> pumpFlow(
   Duration pumpFor = const Duration(seconds: 2),
   bool forGolden = false,
   Map<String, Object> prefs = const {},
+  AtchaThemeVariant variant = AtchaThemeVariant.red,
 }) async {
   final overrides = await fakes.overrides(prefs: prefs);
   await pumpScreen(
@@ -101,6 +102,7 @@ Future<void> pumpFlow(
     reduceMotion: reduceMotion,
     pumpFor: Duration.zero,
     forGolden: forGolden,
+    variant: variant,
   );
   // Screens that wait for the session build their content a frame later,
   // and that content may start its own requests: let those land too.

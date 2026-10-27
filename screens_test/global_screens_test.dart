@@ -214,10 +214,11 @@ void main() {
     );
     shot(
       'feedback_code_copied',
-      note: 'Invite code copied: the button confirms in place.',
+      note: 'Invite link copied: the field confirms in place.',
       world: () => ScreenWorld.fresh()..onboardingAt(2),
       at: Routes.onboarding,
-      act: (s) => s.tapText(s.t.connectCopy, settle: false),
+      act: (s) =>
+          s.tap(find.bySemanticsLabel(s.t.connectCopyLink), settle: false),
       devices: iphone,
     );
   });

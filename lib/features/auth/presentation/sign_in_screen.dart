@@ -4,12 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/env.dart';
-import '../../../app/legal_links.dart';
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
-import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../onboarding/presentation/widgets/flow_layout.dart';
+import '../../safety/legal_links_row.dart';
 import '../data/auth_repository.dart';
 import '../data/dev_sign_in.dart';
 import '../domain/email.dart';
@@ -22,9 +21,6 @@ class SignInScreen extends ConsumerStatefulWidget {
 
   /// Providers to offer. Null: whatever this build enables.
   final List<SocialProvider>? providers;
-
-  /// The key on its glow at the head of the screen.
-  static const double artSize = AtchaSpace.x5l + AtchaSpace.xl;
 
   static List<SocialProvider> get enabledProviders => [
     if (Env.appleSignInEnabled &&
@@ -150,50 +146,52 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final at = context.at;
     final providers = widget.providers ?? SignInScreen.enabledProviders;
     final showInvalid = _touched && _email.text.isNotEmpty && !_valid;
 
     return Scaffold(
+      backgroundColor: Colors.transparent,
       body: FlowLayout(
-        topBar: Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: FlowBackButton(onPressed: _back),
-        ),
-        actions: [
-          AtchaButton.primary(
-            label: l10n.authSendCode,
-            icon: AtchaIcons.send,
-            loading: _sending,
-            haptic: AtchaHaptic.light,
-            onPressed: _valid && _socialBusy == null ? _send : null,
-          ),
-        ],
+        topBar: FlowTopBar(onBack: _back),
         children: [
-          FlowHeader(
-            art: ArtObject(
-              AtchaObject.oldKey,
-              size: SignInScreen.artSize,
-              glowColor: context.colors.champagne,
-            ),
-            title: l10n.authEmailTitle,
-            body: l10n.authEmailBody,
-          ),
-          const SizedBox(height: AtchaSpace.x2l),
-          AutofillGroup(
-            child: AtchaTextField(
-              controller: _email,
-              focusNode: _focus,
-              label: l10n.authEmailLabel,
-              hint: l10n.authEmailHint,
-              leading: AtchaIcons.mail,
-              keyboardType: TextInputType.emailAddress,
-              textInputAction: TextInputAction.go,
-              autofillHints: const [AutofillHints.email],
-              enabled: !_busy,
-              error: showInvalid ? l10n.authEmailInvalid : null,
-              autofocus: true,
-              onChanged: (_) => setState(() => _error = null),
-              onSubmitted: (_) => _send(),
+          FlowHeader(title: l10n.authEmailTitle, body: l10n.authEmailBody),
+          SizedBox(height: flowCardGap(context)),
+          FlowCard(
+            eyebrow: l10n.authEmailLabel,
+            tape: AtHue.lav,
+            tapeLeft: null,
+            tapeTilt: 4,
+            peekAlt: false,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                AutofillGroup(
+                  child: AtField(
+                    controller: _email,
+                    focusNode: _focus,
+                    icon: AtIcons.envelope,
+                    hint: l10n.authEmailHint,
+                    semanticLabel: l10n.authEmailLabel,
+                    keyboardType: TextInputType.emailAddress,
+                    textInputAction: TextInputAction.go,
+                    autofillHints: const [AutofillHints.email],
+                    autocorrect: false,
+                    enabled: !_busy,
+                    error: showInvalid ? l10n.authEmailInvalid : null,
+                    autofocus: true,
+                    onChanged: (_) => setState(() => _error = null),
+                    onSubmitted: (_) => _send(),
+                  ),
+                ),
+                const SizedBox(height: 18),
+                FlowButton(
+                  label: l10n.authSendCode,
+                  onPressed: _valid && _socialBusy == null && !_sending
+                      ? _send
+                      : null,
+                ),
+              ],
             ),
           ),
           AnimatedSize(
@@ -203,72 +201,73 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
             child: _error == null
                 ? const SizedBox(width: double.infinity)
                 : Padding(
-                    padding: const EdgeInsets.only(top: AtchaSpace.lg),
+                    padding: const EdgeInsets.only(top: 16),
                     child: FlowNotice(message: _error!),
                   ),
           ),
-          const SizedBox(height: AtchaSpace.lg),
+          const SizedBox(height: 20),
           _PrivacyNote(text: l10n.authPrivacyNote),
           if (kDebugMode && ref.watch(devSignInEnabledProvider)) ...[
-            const SizedBox(height: AtchaSpace.xl),
+            const SizedBox(height: 20),
             _DevQuickSignIn(
               busy: _busy,
               onPressed: (account) => _devSignIn(account.email),
             ),
           ],
           if (providers.isNotEmpty) ...[
-            const SizedBox(height: AtchaSpace.x2l),
+            const SizedBox(height: 24),
             _OrDivider(label: l10n.authOrDivider),
-            const SizedBox(height: AtchaSpace.xl),
+            const SizedBox(height: 20),
             for (final (i, provider) in providers.indexed) ...[
-              if (i > 0) const SizedBox(height: AtchaSpace.md),
-              AtchaButton.secondary(
+              if (i > 0) const SizedBox(height: 12),
+              _ProviderButton(
                 label: switch (provider) {
                   SocialProvider.apple => l10n.authContinueApple,
                   SocialProvider.google => l10n.authContinueGoogle,
                 },
-                icon: switch (provider) {
+                glyph: switch (provider) {
                   SocialProvider.apple => AtchaIcons.apple,
                   SocialProvider.google => AtchaIcons.google,
                 },
-                loading: _socialBusy == provider,
-                onPressed: _sending ? null : () => _social(provider),
+                onPressed: _sending || _socialBusy != null
+                    ? null
+                    : () => _social(provider),
               ),
             ],
           ],
           // Last, so the form and the sign-in options keep the fold.
-          const SizedBox(height: AtchaSpace.md),
-          const LegalLinks(),
+          const SizedBox(height: 12),
+          const AtLegalLinks(),
           // For the store reviewers' demo accounts only (the server decides).
-          AtchaButton.tertiary(
+          AtLink(
+            l10n.authReviewSignIn,
             key: const ValueKey('review-signin'),
-            label: l10n.authReviewSignIn,
-            compact: true,
-            expand: true,
             onPressed: _busy
                 ? null
                 : () => setState(() => _reviewOpen = !_reviewOpen),
           ),
           if (_reviewOpen) ...[
-            const SizedBox(height: AtchaSpace.sm),
+            const SizedBox(height: 8),
             Text(
               l10n.authReviewBody(
                 _valid ? normalizeEmail(_email.text) : l10n.authEmailLabel,
               ),
-              style: context.type.footnote.copyWith(
-                color: context.colors.textSecondary,
-              ),
+              style: AtType.small.copyWith(color: at.ivory2),
             ),
-            const SizedBox(height: AtchaSpace.md),
-            AtchaTextField(
+            const SizedBox(height: 12),
+            AtField(
               key: const ValueKey('review-passphrase'),
               controller: _pass,
-              label: l10n.authReviewPassphrase,
+              onPaper: false,
+              hint: l10n.authReviewPassphrase,
+              semanticLabel: l10n.authReviewPassphrase,
               obscureText: true,
+              autocorrect: false,
             ),
-            const SizedBox(height: AtchaSpace.md),
-            AtchaButton.secondary(
+            const SizedBox(height: 12),
+            FlowButton(
               key: const ValueKey('review-continue'),
+              kind: AtButtonKind.ghost,
               label: l10n.authReviewContinue,
               onPressed: _busy || !_valid
                   ? null
@@ -309,28 +308,26 @@ class _DevQuickSignIn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Container(
-      padding: const EdgeInsets.all(AtchaSpace.md),
-      decoration: BoxDecoration(
-        borderRadius: AtchaRadius.mdAll,
-        border: Border.all(color: colors.champagne.withValues(alpha: 0.5)),
-      ),
+    final at = context.at;
+    return AtFelt(
+      flat: true,
+      padding: const EdgeInsets.all(12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
             'DEV · local test couple (no email code)',
-            style: context.type.caption.copyWith(color: colors.champagne),
+            style: AtType.cap.copyWith(color: at.hue(AtHue.saffron).deep),
           ),
-          const SizedBox(height: AtchaSpace.sm),
+          const SizedBox(height: 8),
           for (final account in DevSignIn.accounts) ...[
-            AtchaButton.secondary(
+            FlowButton(
+              kind: AtButtonKind.ghost,
+              small: true,
               label: '${account.name} olarak gir',
-              compact: true,
               onPressed: busy ? null : () => onPressed(account),
             ),
-            const SizedBox(height: AtchaSpace.xs),
+            const SizedBox(height: 4),
           ],
         ],
       ),
@@ -338,6 +335,7 @@ class _DevQuickSignIn extends StatelessWidget {
   }
 }
 
+/// One quiet line under the paper: what the address is for.
 class _PrivacyNote extends StatelessWidget {
   const _PrivacyNote({required this.text});
 
@@ -345,30 +343,24 @@ class _PrivacyNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final at = context.at;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: AtchaSpace.xxs),
-          child: Icon(
-            AtchaIcons.privacy,
-            size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-            color: colors.rose,
-          ),
+          padding: const EdgeInsets.only(top: 2),
+          child: AtIcon(AtIcons.key, size: 16, color: at.ivory3),
         ),
-        const SizedBox(width: AtchaSpace.sm),
+        const SizedBox(width: 8),
         Expanded(
-          child: Text(
-            text,
-            style: context.type.footnote.copyWith(color: colors.textTertiary),
-          ),
+          child: Text(text, style: AtType.cap.copyWith(color: at.ivory3)),
         ),
       ],
     );
   }
 }
 
+/// "ya da" between two dashed rules.
 class _OrDivider extends StatelessWidget {
   const _OrDivider({required this.label});
 
@@ -376,22 +368,94 @@ class _OrDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final rule = Expanded(
-      child: Container(height: AtchaSpace.hairline, color: colors.borderSubtle),
+    final at = context.at;
+    Widget rule() => Expanded(
+      child: SizedBox(
+        height: 2,
+        child: CustomPaint(painter: _DashRule(at.ivory.withValues(alpha: .2))),
+      ),
     );
     return Row(
       children: [
-        rule,
+        rule(),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.lg),
-          child: Text(
-            label,
-            style: context.type.caption.copyWith(color: colors.textTertiary),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Text(label, style: AtType.cap.copyWith(color: at.ivory3)),
+        ),
+        rule(),
+      ],
+    );
+  }
+}
+
+class _DashRule extends CustomPainter {
+  const _DashRule(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 1.6;
+    for (var x = 0.0; x < size.width; x += 8) {
+      canvas.drawLine(
+        Offset(x, size.height / 2),
+        Offset((x + 5).clamp(0, size.width), size.height / 2),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashRule old) => old.color != color;
+}
+
+/// Apple and Google keep their own marks (the providers require them); the
+/// rest is the board's outlined button.
+class _ProviderButton extends StatelessWidget {
+  const _ProviderButton({
+    required this.label,
+    required this.glyph,
+    required this.onPressed,
+  });
+
+  final String label;
+  final IconData glyph;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    return AtchaPressable(
+      onPressed: onPressed,
+      borderRadius: BorderRadius.circular(27),
+      semanticLabel: label,
+      excludeChildSemantics: true,
+      pressScale: 1,
+      minSize: const Size(54, 48),
+      builder: (context, state) => Opacity(
+        opacity: onPressed == null ? .5 : 1,
+        child: Container(
+          height: 54,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(27),
+            border: Border.all(
+              color: at.ivory.withValues(alpha: .34),
+              width: 1.6,
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(glyph, size: 20, color: at.ivory),
+              const SizedBox(width: 10),
+              Text(label, style: AtType.button.copyWith(color: at.ivory)),
+            ],
           ),
         ),
-        rule,
-      ],
+      ),
     );
   }
 }

@@ -38,9 +38,9 @@ void main() {
       await d.tapText('Devam et');
       await d.untilText('Ne zamandır birliktesiniz?');
       await d.screenshot('a05_date');
-      await d.tapText('Sonra');
+      await d.tapText('Tarihi sonra eklerim');
 
-      await d.untilText('Şimdi ikinizi bağlayalım.');
+      await d.untilText('Eşinizi davet edin');
       String? code;
       await d.until(
         () => (code = inviteCodeOnScreen(d)) != null,
@@ -54,7 +54,7 @@ void main() {
       expect((session['pending_invite']! as Map)['code'], code);
       expect(session['display_name'], 'Ayşe');
 
-      await d.tapText('Şimdilik geç');
+      await d.tapText('Önce tek başıma bakayım');
 
       // ── A: Today, state 0 (no partner yet) ────────────────────────────
       await d.untilLocation('/today');

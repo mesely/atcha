@@ -6,14 +6,20 @@ import 'package:uuid/uuid.dart';
 
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
-import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../play/presentation/hub/explore_header.dart';
+import '../../play/presentation/hub/paper_bits.dart';
 import '../../play/presentation/play_format.dart';
 import '../../premium/data/entitlement_repository.dart';
+import '../../premium/presentation/widgets/atcha_plus_pill.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/custom_question_repository.dart';
 import '../domain/custom_question.dart';
+
+/// The tape on the question's paper: the bell's rose of the Keşfet row that
+/// leads here.
+const AtHue _askHue = AtHue.rose;
 
 final askedQuestionsProvider = FutureProvider<List<AskedQuestion>>((ref) async {
   final couple = ref.watch(sessionProvider.select((s) => s.value?.couple?.id));
@@ -94,6 +100,7 @@ class _AskScreenState extends ConsumerState<AskScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final at = context.at;
     final session = ref.watch(sessionProvider).value;
     final entitlement = ref.watch(entitlementProvider);
     final questions = ref.watch(askedQuestionsProvider);
@@ -106,25 +113,23 @@ class _AskScreenState extends ConsumerState<AskScreen> {
     final partnerName = session?.partner?.firstName.isNotEmpty == true
         ? session!.partner!.firstName
         : l10n.partnerFallbackName;
-    // The two of you as everywhere else: database photos, initials only
-    // when there is no photo.
+    // The two of you as everywhere else: database photos, the cast's own
+    // avatars when there is no photo.
     final myImage = ref.watch(myAvatarImageProvider);
     final partnerImage = ref.watch(partnerAvatarImageProvider);
 
     final Widget sheet;
     if (!connected) {
       sheet = _QuestionSheet(
-        myName: myName,
-        partnerName: null,
         myImage: myImage,
-        tilt: -0.012,
+        partnerName: null,
         child: _SheetMessage(
           sample: l10n.askLockedSample,
           message: l10n.askPartnerRequired,
         ),
       );
     } else if (entitlement.isLoading) {
-      sheet = SkeletonBox.lines(3);
+      sheet = Skeleton(child: SkeletonBox.lines(3));
     } else if (entitlement.hasError) {
       sheet = ErrorState(
         message: mapError(entitlement.error!).message(l10n),
@@ -132,11 +137,9 @@ class _AskScreenState extends ConsumerState<AskScreen> {
       );
     } else if (!premium) {
       sheet = _QuestionSheet(
-        myName: myName,
-        partnerName: partnerName,
         myImage: myImage,
+        partnerName: partnerName,
         partnerImage: partnerImage,
-        tilt: -0.012,
         child: _SheetMessage(
           sample: l10n.askLockedSample,
           message: l10n.askPremium,
@@ -161,9 +164,8 @@ class _AskScreenState extends ConsumerState<AskScreen> {
         ),
       };
       sheet = _QuestionSheet(
-        myName: myName,
-        partnerName: partnerName,
         myImage: myImage,
+        partnerName: partnerName,
         partnerImage: partnerImage,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -209,22 +211,21 @@ class _AskScreenState extends ConsumerState<AskScreen> {
     }
 
     final Widget? action = !connected
-        ? AtchaButton.primary(
+        ? AtButton(
             label: l10n.todayInvite,
-            icon: AtchaIcons.link,
+            kind: AtButtonKind.canvas,
             onPressed: () => context.push(Routes.connect),
           )
         : canWrite
-        ? AtchaButton.primary(
+        ? AtButton(
             label: l10n.askSend,
-            icon: AtchaIcons.send,
-            loading: _sending,
+            kind: AtButtonKind.canvas,
             onPressed: _draft.isValid && !_sending ? _send : null,
           )
         : !premium && !entitlement.isLoading && !entitlement.hasError
-        ? AtchaButton.primary(
+        ? AtButton(
             label: l10n.askExplorePremium,
-            icon: AtchaIcons.premium,
+            kind: AtButtonKind.canvas,
             onPressed: () async {
               await context.push(Routes.premium(source: 'custom_question'));
               if (mounted) ref.invalidate(entitlementProvider);
@@ -232,7 +233,8 @@ class _AskScreenState extends ConsumerState<AskScreen> {
           )
         : null;
 
-    return AtchaPage(
+    return AtPage(
+      title: l10n.askTitle,
       notice: _error,
       bottom: action,
       onRefresh: () async {
@@ -240,21 +242,28 @@ class _AskScreenState extends ConsumerState<AskScreen> {
         await ref.read(askedQuestionsProvider.future);
       },
       children: [
-        AtchaPageTitle(
-          title: l10n.askTitle,
-          lead: connected ? l10n.askLead : l10n.askSoloLead,
+        Semantics(
+          header: true,
+          child: Text.rich(
+            atRich(
+              l10n.askHeadline,
+              AtType.h3.copyWith(
+                fontSize: 28,
+                height: 34 / 28,
+                color: at.ivory,
+              ),
+            ),
+            textScaler: AtchaType.displayScaler(context),
+          ),
         ),
-        const SizedBox(height: AtchaSpace.x2l),
+        const SizedBox(height: 8),
+        Text(
+          connected ? l10n.askLead : l10n.askSoloLead,
+          style: AtType.small.copyWith(color: at.ivory2),
+        ),
         sheet,
         if (canWrite) ...[
-          const SizedBox(height: AtchaSpace.x2l),
-          Text(
-            l10n.askFormatLabel,
-            style: context.type.headline.copyWith(
-              color: context.colors.textPrimary,
-            ),
-          ),
-          const SizedBox(height: AtchaSpace.md),
+          ExploreSectionHeader(l10n.askFormatLabel, top: 36, bottom: 14),
           _FormatPicker(
             selected: _format,
             onChanged: _sending
@@ -269,22 +278,19 @@ class _AskScreenState extends ConsumerState<AskScreen> {
                   },
           ),
           if (_draft.problem != null && _prompt.text.isNotEmpty) ...[
-            const SizedBox(height: AtchaSpace.md),
+            const SizedBox(height: 16),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(
-                  AtchaIcons.info,
-                  size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-                  color: context.colors.textSecondary,
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: AtIcon(AtIcons.info, size: 16, color: at.ivory2),
                 ),
-                const SizedBox(width: AtchaSpace.sm),
+                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     l10n.askInvalid,
-                    style: context.type.footnote.copyWith(
-                      color: context.colors.textSecondary,
-                    ),
+                    style: AtType.small.copyWith(color: at.ivory2),
                   ),
                 ),
               ],
@@ -292,19 +298,9 @@ class _AskScreenState extends ConsumerState<AskScreen> {
           ],
         ],
         if (connected) ...[
-          const SizedBox(height: AtchaSpace.x3l),
-          Semantics(
-            header: true,
-            child: Text(
-              l10n.askRecent,
-              style: context.type.title3.copyWith(
-                color: context.colors.textPrimary,
-              ),
-            ),
-          ),
-          const SizedBox(height: AtchaSpace.md),
+          ExploreSectionHeader(l10n.askRecent, top: 40, bottom: 10),
           ...questions.when(
-            loading: () => [SkeletonBox.lines(3)],
+            loading: () => [Skeleton(child: SkeletonBox.lines(3))],
             error: (e, _) => [
               ErrorState(
                 message: mapError(e).message(l10n),
@@ -316,18 +312,16 @@ class _AskScreenState extends ConsumerState<AskScreen> {
                 ? [
                     Text(
                       l10n.askEmpty,
-                      style: context.type.callout.copyWith(
-                        color: context.colors.textSecondary,
-                      ),
+                      style: AtType.small.copyWith(color: at.ivory2),
                     ),
                   ]
                 : [
                     for (final (i, row) in rows.indexed)
                       _AskedRow(
                         prompt: row.item.prompt.resolve(locale),
+                        askedByMe: row.askedByMe,
                         askerName: row.askedByMe ? myName : partnerName,
                         askerImage: row.askedByMe ? myImage : partnerImage,
-                        askedByMe: row.askedByMe,
                         status: row.revealed
                             ? _AskStatus.revealed
                             : row.yourTurn
@@ -348,107 +342,84 @@ class _AskScreenState extends ConsumerState<AskScreen> {
 }
 
 /// The question as a sheet of paper passed from you to your partner: your
-/// circle, an arrow, theirs ("Emre için"), and a speech balloon bleeding
-/// off the corner. Without a partner, their place is a waiting ring.
+/// face, an arrow, theirs ("Emre için"), the pair peeking over its top edge,
+/// the tape that holds it. Without a partner, their place is a faint face.
 class _QuestionSheet extends StatelessWidget {
   const _QuestionSheet({
-    required this.myName,
     required this.partnerName,
     required this.child,
-    this.tilt = 0,
     this.myImage,
     this.partnerImage,
   });
 
-  final String myName;
-  final String? partnerName;
   final ImageProvider? myImage;
   final ImageProvider? partnerImage;
+  final String? partnerName;
   final Widget child;
-  final double tilt;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final l10n = context.l10n;
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        PaperCard(
-          tilt: tilt,
-          stack: 1,
-          padding: const EdgeInsets.fromLTRB(
-            AtchaSpace.xl,
-            AtchaSpace.xl,
-            AtchaSpace.xl,
-            AtchaSpace.lg,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
+    return Padding(
+      // The heads over the paper's top edge need their own room.
+      padding: const EdgeInsets.only(top: 84),
+      child: AtPaper(
+        padding: EdgeInsets.zero,
+        tapes: const [AtTapeSpec(_askHue, right: 30, tilt: 4, width: 72)],
+        under: const [AtPeek(top: -66)],
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(22, 24, 22, 0),
+              child: Row(
                 children: [
-                  Avatar(
+                  AtFace(
                     key: const ValueKey('ask-avatar-me'),
-                    initial: myName,
                     image: myImage,
-                    size: AtchaSpace.x2l,
+                    size: 36,
+                    onPaper: true,
                   ),
                   Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AtchaSpace.xs,
-                    ),
-                    child: Icon(
-                      AtchaIcons.forward,
-                      size: AtchaIcons.sizeSmall,
-                      color: colors.onPaperTertiary,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: AtIcon(AtIcons.forward, size: 18, color: at.ink3),
                   ),
-                  Avatar(
+                  AtFace(
                     key: const ValueKey('ask-avatar-partner'),
-                    initial: partnerName,
                     image: partnerImage,
-                    role: AvatarRole.partner,
-                    waiting: partnerName == null,
-                    size: AtchaSpace.x2l,
+                    partner: true,
+                    size: 36,
+                    onPaper: true,
+                    dim: partnerName == null,
                   ),
-                  const SizedBox(width: AtchaSpace.sm),
+                  const SizedBox(width: 12),
                   if (partnerName != null)
                     Flexible(
                       child: Text(
                         l10n.askFor(partnerName!),
-                        style: type.subhead.copyWith(
-                          color: colors.roseDeep,
-                          fontWeight: FontWeight.w600,
+                        style: AtType.rowTitle.copyWith(
+                          color: at.ink2,
+                          height: 1.3,
                         ),
                       ),
                     ),
-                  // Room for the balloon in the corner.
-                  const SizedBox(width: AtchaSpace.x4l),
+                  // Room for the tape in the corner.
+                  const SizedBox(width: 40),
                 ],
               ),
-              const SizedBox(height: AtchaSpace.lg),
-              child,
-            ],
-          ),
+            ),
+            child,
+          ],
         ),
-        const Positioned(
-          right: AtchaSpace.lg,
-          top: AtchaSpace.lg,
-          child: SizedBox(
-            width: 48,
-            height: 48,
-            child: AtchaArt(AtchaArtwork.customQuestion, maxHeight: 48),
-          ),
-        ),
-      ],
+      ),
     );
   }
 }
 
-/// Where you write: bare ink on the paper, the question-sized type, the
-/// count in the corner.
+/// Where you write: wine ink on ruled paper (the board's `.ruled`: a rule
+/// every 34 pt, the first 41 pt down), the count in the corner once it
+/// matters.
 class _PromptField extends StatelessWidget {
   const _PromptField({
     required this.controller,
@@ -464,53 +435,122 @@ class _PromptField extends StatelessWidget {
   final ValueChanged<String> onChanged;
   final int minLines;
 
+  static const double _line = 34;
+
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final l10n = context.l10n;
-    final style = type.title3.copyWith(color: colors.onPaper);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    final scaler = MediaQuery.textScalerOf(context);
+    final style = AtType.lead.copyWith(
+      fontSize: 22,
+      height: _line / 22,
+      color: at.ink,
+    );
+    return Stack(
       children: [
-        TextField(
-          controller: controller,
-          enabled: enabled,
-          minLines: minLines,
-          maxLines: null,
-          maxLength: askPromptMax,
-          maxLengthEnforcement: MaxLengthEnforcement.enforced,
-          keyboardType: TextInputType.multiline,
-          textCapitalization: TextCapitalization.sentences,
-          style: style,
-          cursorColor: colors.wine700,
-          decoration: atchaBareInputDecoration(
-            context,
-            hint: hint,
-          ).copyWith(hintStyle: style.copyWith(color: colors.onPaperTertiary)),
-          onChanged: onChanged,
-        ),
-        const SizedBox(height: AtchaSpace.sm),
-        ListenableBuilder(
-          listenable: controller,
-          builder: (context, _) {
-            final used = controller.text.characters.length;
-            return Semantics(
-              label: l10n.charactersRemaining(askPromptMax - used),
-              excludeSemantics: true,
-              child: Text(
-                '$used / $askPromptMax',
-                textAlign: TextAlign.end,
-                style: type
-                    .tabular(type.caption)
-                    .copyWith(color: colors.onPaperTertiary),
+        Positioned.fill(
+          child: IgnorePointer(
+            child: CustomPaint(
+              painter: _RulesPainter(
+                line: scaler.scale(_line),
+                offset: scaler.scale(8),
+                color: const Color(0x387A5560),
               ),
-            );
-          },
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(24, 6, 24, 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TextField(
+                controller: controller,
+                enabled: enabled,
+                minLines: minLines,
+                maxLines: null,
+                maxLength: askPromptMax,
+                maxLengthEnforcement: MaxLengthEnforcement.enforced,
+                keyboardType: TextInputType.multiline,
+                textCapitalization: TextCapitalization.sentences,
+                style: style,
+                cursorColor: at.ink,
+                cursorHeight: 26,
+                cursorRadius: const Radius.circular(1),
+                scrollPadding: const EdgeInsets.only(bottom: 140),
+                decoration: InputDecoration(
+                  isCollapsed: true,
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  disabledBorder: InputBorder.none,
+                  filled: false,
+                  counterText: '',
+                  contentPadding: EdgeInsets.zero,
+                  hintText: hint,
+                  hintStyle: style.copyWith(color: at.ink3),
+                ),
+                onChanged: onChanged,
+              ),
+              // The count says nothing until it matters.
+              ListenableBuilder(
+                listenable: controller,
+                builder: (context, _) {
+                  final used = controller.text.characters.length;
+                  final left = askPromptMax - used;
+                  if (left > 60) return const SizedBox.shrink();
+                  return Semantics(
+                    label: l10n.charactersRemaining(left),
+                    excludeSemantics: true,
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Text(
+                        '$used / $askPromptMax',
+                        textAlign: TextAlign.end,
+                        style: AtType.cap.copyWith(
+                          color: at.ink3,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
         ),
       ],
     );
   }
+}
+
+class _RulesPainter extends CustomPainter {
+  const _RulesPainter({
+    required this.line,
+    required this.offset,
+    required this.color,
+  });
+
+  final double line;
+  final double offset;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 1;
+    // `repeating-linear-gradient(transparent 0 33px, rule 33px 34px)`, moved
+    // 8 px down: a one-pixel rule at the end of every line.
+    for (var y = offset + line - 1; y < size.height; y += line) {
+      canvas.drawLine(Offset(0, y + .5), Offset(size.width, y + .5), paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_RulesPainter old) =>
+      old.line != line || old.offset != offset || old.color != color;
 }
 
 /// A sheet you can't write on yet: a sample question, faded, and why.
@@ -527,52 +567,41 @@ class _SheetMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ExcludeSemantics(
-          child: Text(
-            sample,
-            style: type.title3.copyWith(
-              color: colors.onPaper.withValues(alpha: 0.38),
+    final at = context.at;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 18, 24, 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ExcludeSemantics(
+            child: Text(
+              sample,
+              style: AtType.lead.copyWith(
+                fontSize: 22,
+                height: 34 / 22,
+                color: at.ink.withValues(alpha: .34),
+              ),
             ),
           ),
-        ),
-        const SizedBox(height: AtchaSpace.lg),
-        Divider(height: 1, color: colors.paperBorder),
-        const SizedBox(height: AtchaSpace.md),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 2),
-              child: Icon(
-                premium ? AtchaIcons.sparkleFill : AtchaIcons.link,
-                size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-                color: premium
-                    ? Color.lerp(colors.champagne, colors.onPaper, 0.45)
-                    : colors.onPaperSecondary,
-              ),
-            ),
-            const SizedBox(width: AtchaSpace.sm),
-            Expanded(
-              child: Text(
-                message,
-                style: type.subhead.copyWith(color: colors.onPaperSecondary),
-              ),
-            ),
+          DashedRuleBelow(
+            color: at.ink.withValues(alpha: .18),
+            child: const SizedBox(height: 14, width: double.infinity),
+          ),
+          const SizedBox(height: 14),
+          Text(message, style: AtType.small.copyWith(color: at.ink2)),
+          if (premium) ...[
+            const SizedBox(height: 12),
+            const AtchaPlusPill(onPaper: true),
           ],
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
 
-/// Three kinds of question as three small cards: a question of your own
-/// (written, options or one of two, picked as small chips below), a
-/// Kaç Kalp? statement, or a Sırala list. The chosen one becomes paper.
+/// Three kinds of question as three small cards (the chosen one becomes
+/// paper): a question of your own (written, options or one of two, picked
+/// as small chips below), a Kaç Kalp? statement, or a Sırala list.
 class _FormatPicker extends StatelessWidget {
   const _FormatPicker({required this.selected, required this.onChanged});
 
@@ -589,9 +618,9 @@ class _FormatPicker extends StatelessWidget {
     final question = _isQuestion(selected);
     final tiles = [
       for (final (kind, label, icon) in [
-        (AskFormat.text, l10n.askKindQuestion, AtchaIcons.stepAnswer),
-        (AskFormat.hearts, l10n.askKindHearts, AtchaIcons.heart),
-        (AskFormat.rank, l10n.askKindRank, AtchaIcons.steps),
+        (AskFormat.text, l10n.askKindQuestion, AtIcons.edit),
+        (AskFormat.hearts, l10n.askKindHearts, AtIcons.heart),
+        (AskFormat.rank, l10n.askKindRank, AtIcons.ribbon),
       ])
         _FormatTile(
           key: ValueKey('ask-kind-${kind.name}'),
@@ -615,8 +644,8 @@ class _FormatPicker extends StatelessWidget {
         BalancedGrid(
           columns: 3,
           minTileWidth: stacked ? 10000 : 92,
-          spacing: AtchaSpace.sm,
-          runSpacing: AtchaSpace.sm,
+          spacing: 10,
+          runSpacing: 10,
           children: tiles,
         ),
         AnimatedSize(
@@ -626,12 +655,12 @@ class _FormatPicker extends StatelessWidget {
           child: !question
               ? const SizedBox(width: double.infinity)
               : Padding(
-                  padding: const EdgeInsets.only(top: AtchaSpace.md),
+                  padding: const EdgeInsets.only(top: 14),
                   child: BalancedGrid(
                     columns: 3,
-                    minTileWidth: 104,
-                    spacing: AtchaSpace.sm,
-                    runSpacing: AtchaSpace.sm,
+                    minTileWidth: stacked ? 10000 : 104,
+                    spacing: 8,
+                    runSpacing: 4,
                     children: [
                       for (final (format, label) in [
                         (AskFormat.text, l10n.askText),
@@ -655,7 +684,8 @@ class _FormatPicker extends StatelessWidget {
   }
 }
 
-/// How a question of your own is answered: a small pill.
+/// How a question of your own is answered: a chip in Keşfet's çini that fills
+/// its cell (48 pt to touch, 38 to see).
 class _AnswerChip extends StatelessWidget {
   const _AnswerChip({
     super.key,
@@ -670,37 +700,42 @@ class _AnswerChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final at = context.at;
+    final fg = selected ? const Color(0xFF2B0B17) : at.ivory;
     return AtchaPressable(
       onPressed: onPressed,
       selected: selected,
       inMutuallyExclusiveGroup: true,
       selectionHaptic: true,
+      borderRadius: BorderRadius.circular(24),
       semanticLabel: label,
       excludeChildSemantics: true,
-      builder: (context, state) => AnimatedContainer(
-        duration: context.motion.fast,
-        padding: const EdgeInsets.symmetric(
-          horizontal: AtchaSpace.md,
-          vertical: AtchaSpace.sm + 4,
-        ),
-        decoration: BoxDecoration(
-          borderRadius: AtchaRadius.pillAll,
-          color: selected
-              ? colors.rose.withValues(alpha: 0.22)
-              : colors.textPrimary.withValues(
-                  alpha: state.highlighted ? 0.1 : 0.05,
-                ),
-          border: Border.all(
-            color: selected ? colors.rose : colors.glassBorder,
+      builder: (context, state) => Center(
+        child: AnimatedContainer(
+          duration: context.motion.fast,
+          constraints: const BoxConstraints(minHeight: 38),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          alignment: Alignment.center,
+          decoration: ShapeDecoration(
+            color: selected
+                ? at.hue(AtHue.cini).ink
+                : at.ivory.withValues(alpha: state.highlighted ? .14 : .08),
+            shape: StadiumBorder(
+              side: selected
+                  ? BorderSide.none
+                  : BorderSide(
+                      color: at.ivory.withValues(alpha: .2),
+                      width: 1.2,
+                    ),
+            ),
           ),
-        ),
-        child: Text(
-          label,
-          textAlign: TextAlign.center,
-          style: context.type.footnote.copyWith(
-            color: colors.textPrimary,
-            fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+          child: Text(
+            label,
+            textAlign: TextAlign.center,
+            style: AtType.cap.copyWith(
+              color: fg,
+              fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+            ),
           ),
         ),
       ),
@@ -708,6 +743,8 @@ class _AnswerChip extends StatelessWidget {
   }
 }
 
+/// A kind of question: a felt tile with its icon; the chosen one is paper
+/// with the icon on its blob.
 class _FormatTile extends StatelessWidget {
   const _FormatTile({
     super.key,
@@ -719,85 +756,76 @@ class _FormatTile extends StatelessWidget {
   });
 
   final String label;
-  final IconData icon;
+  final String icon;
   final bool selected;
   final VoidCallback? onPressed;
   final bool horizontal;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final at = context.at;
     final motion = context.motion;
-    final ink = selected ? colors.onPaper : colors.textPrimary;
+    final glyph = AtIcon(
+      icon,
+      size: 26,
+      color: selected ? at.ink : at.ivory2,
+      blob: selected ? 'a' : null,
+      blobColor: selected ? at.hue(AtHue.cini).ink : null,
+    );
+    final name = Text(
+      label,
+      textAlign: horizontal ? TextAlign.start : TextAlign.center,
+      style: AtType.small.copyWith(
+        color: selected ? at.ink : at.ivory,
+        fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+      ),
+    );
     return AtchaPressable(
       onPressed: onPressed,
       selected: selected,
       inMutuallyExclusiveGroup: true,
       selectionHaptic: true,
+      borderRadius: BorderRadius.circular(18),
       semanticLabel: label,
       excludeChildSemantics: true,
       builder: (context, state) => AnimatedContainer(
         duration: motion.base,
         curve: motion.curve,
-        constraints: const BoxConstraints(
-          minHeight: AtchaSpace.x5l + AtchaSpace.sm,
-        ),
-        padding: const EdgeInsets.symmetric(
-          horizontal: AtchaSpace.sm,
-          vertical: AtchaSpace.md,
-        ),
+        constraints: const BoxConstraints(minHeight: 86),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
         decoration: BoxDecoration(
-          borderRadius: AtchaRadius.mdAll,
-          color: selected
-              ? colors.paper
-              : colors.textPrimary.withValues(
-                  alpha: state.highlighted ? 0.1 : 0.05,
-                ),
-          border: Border.all(
-            color: selected ? colors.paperBorder : colors.glassBorder,
-          ),
-          boxShadow: selected ? colors.paperShadow : null,
+          color: selected ? at.paper : at.felt,
+          borderRadius: BorderRadius.circular(18),
+          boxShadow: selected
+              ? const [
+                  BoxShadow(color: Color(0xFFB99F90), offset: Offset(0, 3)),
+                  BoxShadow(
+                    color: Color(0x80000000),
+                    offset: Offset(0, 10),
+                    blurRadius: 14,
+                    spreadRadius: -8,
+                  ),
+                ]
+              : const [
+                  BoxShadow(
+                    color: Color(0x99000000),
+                    offset: Offset(0, 8),
+                    blurRadius: 14,
+                    spreadRadius: -10,
+                  ),
+                ],
         ),
         child: horizontal
             ? Row(
                 children: [
-                  Icon(
-                    selected ? AtchaIcons.fillOf(icon) : icon,
-                    size: AtchaIcons.scaled(context, AtchaIcons.size),
-                    color: selected ? colors.roseDeep : colors.textSecondary,
-                  ),
-                  const SizedBox(width: AtchaSpace.md),
-                  Expanded(
-                    child: Text(
-                      label,
-                      style: context.type.footnote.copyWith(
-                        color: ink,
-                        fontWeight: selected
-                            ? FontWeight.w600
-                            : FontWeight.w500,
-                      ),
-                    ),
-                  ),
+                  glyph,
+                  const SizedBox(width: 14),
+                  Expanded(child: name),
                 ],
               )
             : Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    selected ? AtchaIcons.fillOf(icon) : icon,
-                    size: AtchaIcons.scaled(context, AtchaIcons.size),
-                    color: selected ? colors.roseDeep : colors.textSecondary,
-                  ),
-                  const SizedBox(height: AtchaSpace.sm),
-                  Text(
-                    label,
-                    textAlign: TextAlign.center,
-                    style: context.type.footnote.copyWith(
-                      color: ink,
-                      fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-                    ),
-                  ),
-                ],
+                children: [glyph, const SizedBox(height: 10), name],
               ),
       ),
     );
@@ -806,17 +834,17 @@ class _FormatTile extends StatelessWidget {
 
 enum _AskStatus { yourTurn, waiting, revealed }
 
-/// One question between you: who asked it (their circle), the question,
-/// and where it stands. No card; hairlines between.
+/// One question between you: who asked it (their face), the question, and
+/// where it stands. Rows on the canvas with a dashed rule between.
 class _AskedRow extends StatelessWidget {
   const _AskedRow({
     required this.prompt,
     required this.askerName,
     required this.askedByMe,
     required this.status,
-    this.askerImage,
     required this.last,
     required this.onPressed,
+    this.askerImage,
   });
 
   final String prompt;
@@ -829,24 +857,19 @@ class _AskedRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final l10n = context.l10n;
     final (statusLabel, statusColor, statusIcon) = switch (status) {
       _AskStatus.yourTurn => (
         l10n.askYourTurn,
-        colors.rose,
-        AtchaIcons.stepAnswer,
+        at.hue(AtHue.saffron).deep,
+        AtIcons.edit,
       ),
-      _AskStatus.waiting => (
-        l10n.askWaiting,
-        colors.textTertiary,
-        AtchaIcons.waiting,
-      ),
+      _AskStatus.waiting => (l10n.askWaiting, at.ivory3, AtIcons.hourglass),
       _AskStatus.revealed => (
         l10n.askRevealed,
-        colors.sage,
-        AtchaIcons.success,
+        at.hue(AtHue.sage).deep,
+        AtIcons.check,
       ),
     };
     final asker = askedByMe
@@ -856,82 +879,64 @@ class _AskedRow extends StatelessWidget {
       onPressed: onPressed,
       semanticLabel: '$asker. $prompt. $statusLabel',
       excludeChildSemantics: true,
-      pressScale: context.motion.pressScaleSubtle,
-      builder: (context, state) => Container(
-        padding: const EdgeInsets.symmetric(vertical: AtchaSpace.lg),
-        decoration: BoxDecoration(
-          border: Border(
-            top: BorderSide(color: colors.borderSubtle),
-            bottom: last
-                ? BorderSide(color: colors.borderSubtle)
-                : BorderSide.none,
-          ),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Avatar(
-              initial: askerName,
-              image: askerImage,
-              role: askedByMe ? AvatarRole.you : AvatarRole.partner,
-              size: AtchaSpace.x2l,
-            ),
-            const SizedBox(width: AtchaSpace.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    asker,
-                    style: type.caption.copyWith(color: colors.textTertiary),
-                  ),
-                  const SizedBox(height: AtchaSpace.xxs),
-                  Text(
-                    prompt,
-                    style: type.headline.copyWith(color: colors.textPrimary),
-                  ),
-                  const SizedBox(height: AtchaSpace.sm),
-                  Row(
-                    children: [
-                      Icon(
-                        statusIcon,
-                        size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-                        color: statusColor,
+      scaleOnPress: false,
+      builder: (context, state) => DashedRuleBelow(
+        color: last ? const Color(0x00000000) : at.ivory.withValues(alpha: .12),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 14),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AtFace(image: askerImage, partner: !askedByMe, size: 40),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(asker, style: AtType.cap.copyWith(color: at.ivory3)),
+                    const SizedBox(height: 2),
+                    Text(
+                      prompt,
+                      style: AtType.rowTitle.copyWith(
+                        color: at.ivory,
+                        height: 1.3,
                       ),
-                      const SizedBox(width: AtchaSpace.xs),
-                      Flexible(
-                        child: Text(
-                          statusLabel,
-                          style: type.footnote.copyWith(
-                            color: statusColor,
-                            fontWeight: FontWeight.w600,
+                    ),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        AtIcon(statusIcon, size: 16, color: statusColor),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            statusLabel,
+                            style: AtType.cap.copyWith(
+                              color: statusColor,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(width: AtchaSpace.sm),
-            Padding(
-              padding: const EdgeInsets.only(top: AtchaSpace.lg),
-              child: Icon(
-                AtchaIcons.chevron,
-                size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-                color: colors.textTertiary,
+              const SizedBox(width: 10),
+              Padding(
+                padding: const EdgeInsets.only(top: 18),
+                child: AtIcon(AtIcons.chevR, size: 20, color: at.ivory3),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-/// The options, written on the question's own paper below a hairline, the
-/// way your partner will read them: a letter coin and your words on each
-/// ruled line, the last one removable, a quiet "Seçenek ekle" under them.
+/// The options, written on the question's own paper the way your partner
+/// will read them: a letter coin and your words on a field each, the last
+/// one removable, a quiet "Seçenek ekle" under them.
 class _SheetOptions extends StatelessWidget {
   const _SheetOptions({
     required this.controllers,
@@ -949,106 +954,78 @@ class _SheetOptions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final l10n = context.l10n;
-    final rule = colors.onPaper.withValues(alpha: 0.1);
-    final style = type.bodyStrong.copyWith(color: colors.onPaper);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const SizedBox(height: AtchaSpace.sm),
-        for (final (i, controller) in controllers.indexed)
-          Container(
-            constraints: const BoxConstraints(minHeight: AtchaSpace.x3l),
-            decoration: BoxDecoration(
-              border: Border(top: BorderSide(color: rule)),
-            ),
-            child: Row(
-              children: [
-                _OptionLetter(index: i),
-                const SizedBox(width: AtchaSpace.md),
-                Expanded(
-                  child: TextField(
-                    controller: controller,
-                    enabled: enabled,
-                    maxLength: askOptionMax,
-                    maxLengthEnforcement: MaxLengthEnforcement.enforced,
-                    minLines: 1,
-                    maxLines: null,
-                    textCapitalization: TextCapitalization.sentences,
-                    textInputAction: i == controllers.length - 1
-                        ? TextInputAction.done
-                        : TextInputAction.next,
-                    style: style,
-                    cursorColor: colors.wine700,
-                    decoration:
-                        atchaBareInputDecoration(
-                          context,
-                          hint: l10n.askOption(i + 1),
-                        ).copyWith(
-                          hintStyle: type.body.copyWith(
-                            color: colors.onPaperTertiary,
-                          ),
-                        ),
-                    onChanged: (_) => onChanged(),
-                  ),
-                ),
-                if (i == controllers.length - 1 && onRemoveLast != null)
-                  AtchaIconButton(
-                    icon: AtchaIcons.close,
-                    semanticLabel: l10n.askRemoveOption,
-                    size: AtchaSpace.x2l,
-                    onPressed: enabled ? onRemoveLast : null,
-                  ),
-              ],
-            ),
-          ),
-        if (onAdd != null)
-          AtchaPressable(
-            onPressed: enabled ? onAdd : null,
-            semanticLabel: l10n.askAddOption,
-            excludeChildSemantics: true,
-            builder: (context, state) => Container(
-              constraints: const BoxConstraints(minHeight: AtchaSpace.x3l),
-              decoration: BoxDecoration(
-                border: Border(top: BorderSide(color: rule)),
-              ),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 0, 14, 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final (i, controller) in controllers.indexed)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
               child: Row(
                 children: [
-                  Container(
-                    width: AtchaSpace.xl + AtchaSpace.xs,
-                    height: AtchaSpace.xl + AtchaSpace.xs,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: colors.roseDeep.withValues(alpha: 0.45),
+                  _OptionLetter(index: i),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: AtField(
+                      controller: controller,
+                      enabled: enabled,
+                      hint: l10n.askOption(i + 1),
+                      maxLength: askOptionMax,
+                      minLines: 1,
+                      maxLines: 3,
+                      textCapitalization: TextCapitalization.sentences,
+                      textInputAction: i == controllers.length - 1
+                          ? TextInputAction.done
+                          : TextInputAction.next,
+                      onChanged: (_) => onChanged(),
+                    ),
+                  ),
+                  if (i == controllers.length - 1 && onRemoveLast != null)
+                    AtchaPressable(
+                      onPressed: enabled ? onRemoveLast : null,
+                      semanticLabel: l10n.askRemoveOption,
+                      excludeChildSemantics: true,
+                      borderRadius: BorderRadius.circular(22),
+                      focusRingColor: at.ink,
+                      builder: (context, state) => SizedBox(
+                        width: 44,
+                        height: 48,
+                        child: Center(
+                          child: AtIcon(
+                            AtIcons.close,
+                            size: 18,
+                            color: at.ink2,
+                          ),
+                        ),
                       ),
-                    ),
-                    child: Icon(
-                      AtchaIcons.add,
-                      size: AtchaIcons.sizeSmall,
-                      color: colors.roseDeep,
-                    ),
-                  ),
-                  const SizedBox(width: AtchaSpace.md),
-                  Text(
-                    l10n.askAddOption,
-                    style: type.subhead.copyWith(
-                      color: colors.roseDeep,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+                    )
+                  else
+                    const SizedBox(width: 6),
                 ],
               ),
             ),
-          ),
-      ],
+          if (onAdd != null)
+            Padding(
+              padding: const EdgeInsets.only(left: 40),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: AtLink(
+                  l10n.askAddOption,
+                  onPaper: true,
+                  onPressed: enabled ? onAdd : null,
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
 
-/// A, B, C, D in a small wine coin on the paper, the way the options will
+/// A, B, C, D in a small çini coin on the paper, the way the options will
 /// look when answered.
 class _OptionLetter extends StatelessWidget {
   const _OptionLetter({required this.index});
@@ -1057,22 +1034,19 @@ class _OptionLetter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final at = context.at;
     return Container(
-      width: AtchaSpace.xl + AtchaSpace.xs,
-      height: AtchaSpace.xl + AtchaSpace.xs,
+      width: 30,
+      height: 30,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: colors.onPaper.withValues(alpha: 0.08),
+        color: at.hue(AtHue.cini).paper,
       ),
       child: Text(
         String.fromCharCode(0x41 + index),
         textScaler: TextScaler.noScaling,
-        style: context.type.caption.copyWith(
-          color: colors.roseDeep,
-          fontWeight: FontWeight.w700,
-        ),
+        style: AtType.cap.copyWith(fontWeight: FontWeight.w600, color: at.ink),
       ),
     );
   }

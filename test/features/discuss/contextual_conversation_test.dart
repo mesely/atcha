@@ -36,21 +36,19 @@ void main() {
           );
           await tester.pumpAndSettle();
           expect(find.byType(MessageThread), findsOneWidget);
-          expect(find.text('Mesaj yaz…'), findsOneWidget);
+          expect(find.text('Bir şey yaz…'), findsOneWidget);
           final field = find.byType(TextField);
           await tester.ensureVisible(field);
           await tester.enterText(field, 'Bu anı hep bizimle.');
           await tester.pump();
           env.discussion.failSend = true;
-          final send = find.byWidgetPredicate(
-            (w) => w is AtchaIconButton && w.icon == AtchaIcons.send,
-          );
+          final send = find.byKey(const ValueKey('message-send'));
           await tester.ensureVisible(send);
           expect(tester.getSize(send).height, greaterThanOrEqualTo(48));
           await tester.tap(send);
           await tester.pumpAndSettle();
           expect(find.text('Bu anı hep bizimle.'), findsOneWidget);
-          expect(find.text('Mesaj yaz…'), findsOneWidget);
+          expect(find.text('Bir şey yaz…'), findsOneWidget);
           env.discussion.failSend = false;
           final retry = find.bySemanticsLabel('Yeniden gönder');
           // Retry remains the shared thread's affordance; assert its outcome

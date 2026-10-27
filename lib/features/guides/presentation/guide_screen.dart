@@ -11,18 +11,23 @@ import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../play/presentation/hub/atolye_looks.dart';
+import '../../play/presentation/hub/explore_header.dart';
+import '../../play/presentation/hub/paper_bits.dart';
 import '../../play/presentation/hub/play_visuals.dart';
 import '../../play/presentation/play_format.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/guides_repository.dart';
 import '../domain/guide.dart';
 import 'guide_providers.dart';
+import 'journey_bits.dart';
 import 'journey_meta.dart';
 
-/// A guide's intro: its object, title and promise, the intro text, how
-/// long it takes, a preview of the steps (read / together / answer) and
-/// one way in: start, continue, unlock or invite. The server decides what
-/// opens (`premium_required`, `tone_not_enabled`).
+/// A guide's intro: its cover on a taped plate with the pair looking over it,
+/// its title and promise, the intro text, how long it takes, how it works, a
+/// preview of the steps (read / together / answer) and one way in: start,
+/// continue, unlock or invite. The server decides what opens
+/// (`premium_required`, `tone_not_enabled`).
 class GuideScreen extends ConsumerStatefulWidget {
   const GuideScreen({super.key, required this.guideId});
 
@@ -73,6 +78,7 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final at = context.at;
     final catalog = ref.watch(guideCatalogProvider);
     final progressById = ref.watch(guideProgressProvider);
     final summary = catalog.value?.guide(widget.guideId);
@@ -90,7 +96,7 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
     }
     final full = guide?.value;
     if (summary == null && full == null) {
-      return const AtchaPage(children: [_IntroSkeleton()]);
+      return const AtPage(children: [_IntroSkeleton()]);
     }
     final refusal = error == null ? null : mapError(error);
     if (refusal == const BackendFailure(BackendCode.toneNotEnabled)) {
@@ -99,8 +105,6 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
     final isLocked =
         locked || refusal == const BackendFailure(BackendCode.premiumRequired);
 
-    final colors = context.colors;
-    final type = context.type;
     final connected = ref.watch(sessionProvider).value?.isConnected ?? false;
     final title = localized(context, full?.title ?? summary!.title);
     final subtitle = localized(context, full?.subtitle ?? summary!.subtitle);
@@ -111,77 +115,95 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
     final stepCount = full?.steps.length ?? summary!.stepCount;
     final active = summary?.activeSessionId;
     final failure = _failure;
+    final (object, hue) = journeyLook(category);
+    final tone = at.hue(hue);
 
     final Widget bottom;
     if (isLocked) {
-      bottom = AtchaButton.premium(
+      bottom = AtButton(
         label: l10n.guideUnlock,
-        icon: AtchaIcons.sparkle,
+        kind: AtButtonKind.hue,
+        icon: AtIcons.key,
         onPressed: () => context.push(Routes.premium(source: 'guide')),
       );
     } else if (active != null) {
-      bottom = AtchaButton.primary(
+      bottom = AtButton(
         label: l10n.guideContinue,
-        trailingIcon: AtchaIcons.forward,
+        kind: AtButtonKind.canvas,
         onPressed: () => context.push(Routes.guideSession(active)),
       );
     } else if (!connected) {
-      bottom = AtchaButton.primary(
+      bottom = AtButton(
         label: l10n.gameInviteAction,
-        icon: AtchaIcons.send,
+        kind: AtButtonKind.canvas,
+        icon: AtIcons.send,
         onPressed: () => context.push(Routes.connect),
       );
     } else {
-      bottom = AtchaButton.primary(
+      bottom = AtButton(
         label: l10n.guideStart,
-        trailingIcon: AtchaIcons.forward,
-        loading: _starting,
-        haptic: AtchaHaptic.light,
-        onPressed: full == null ? null : _start,
+        kind: AtButtonKind.canvas,
+        onPressed: full == null || _starting ? null : _start,
       );
     }
 
-    return AtchaPage(
-      backdropTint: colors.rose,
+    return AtPage(
       notice: failure?.message(l10n),
       bottom: bottom,
       children: [
-        ClipRRect(
-          borderRadius: AtchaRadius.xlAll,
-          child: GuideArt(widget.guideId, category, art, maxHeight: 168),
+        // The pair's heads rise over the plate's top edge; the room for
+        // them is kept clear of everything else.
+        const SizedBox(height: 50),
+        AtPaper(
+          padding: const EdgeInsets.all(10),
+          stitched: false,
+          tilt: -1.2,
+          tapes: [AtTapeSpec(hue, right: 36, top: -11, tilt: 4, width: 80)],
+          under: const [AtPeek(size: 84, left: 28, top: -52)],
+          over: [
+            Positioned(
+              right: -10,
+              bottom: -16,
+              child: AtSticker(tilt: 6, child: AtObject(object, hue)),
+            ),
+          ],
+          child: JourneyCover(
+            guideId: widget.guideId,
+            category: category,
+            art: art,
+            height: 170,
+            radius: 14,
+          ),
         ).atchaEntrance(),
-        const SizedBox(height: AtchaSpace.xl),
+        const SizedBox(height: 28),
         Center(
-          child: Eyebrow(
+          child: AtEyebrow(
             guideCategoryLabel(l10n, category),
-            color: colors.rose,
+            color: tone.deep,
           ),
         ),
-        const SizedBox(height: AtchaSpace.md),
+        const SizedBox(height: 6),
         Semantics(
           header: true,
           child: Text(
             title,
             textAlign: TextAlign.center,
-            style: type.display.copyWith(color: colors.textPrimary),
-            // Full column width; at large text it eases back so no word
-            // breaks inside itself.
-            textScaler: AtchaType.wordSafeDisplayScaler(
-              context,
-              text: title,
-              style: type.display,
-              maxWidth:
-                  MediaQuery.sizeOf(context).width - AtchaSpace.gutter * 2,
+            style: AtType.h2.copyWith(color: at.ivory),
+            textScaler: AtchaType.displayScaler(context),
+          ),
+        ),
+        const SizedBox(height: 10),
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 300),
+            child: Text(
+              subtitle,
+              textAlign: TextAlign.center,
+              style: AtType.small.copyWith(color: at.ivory2),
             ),
           ),
         ),
-        const SizedBox(height: AtchaSpace.sm),
-        Text(
-          subtitle,
-          textAlign: TextAlign.center,
-          style: type.callout.copyWith(color: colors.textSecondary),
-        ),
-        const SizedBox(height: AtchaSpace.lg),
+        const SizedBox(height: 18),
         // How long, how many steps, where you are: the same slots as on
         // every card.
         JourneyMeta(
@@ -196,45 +218,53 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
           center: true,
           wide: true,
           showBar: true,
+          hue: hue,
         ),
-        const SizedBox(height: AtchaSpace.xl),
-        PaperCard(
-          child: Builder(
-            builder: (context) => Text(
-              intro,
-              style: context.type.quote.copyWith(color: context.ink),
-            ),
+        const SizedBox(height: 28),
+        AtPaper(
+          padding: const EdgeInsets.fromLTRB(22, 22, 22, 24),
+          tapes: [AtTapeSpec(hue, left: 24, top: -11, tilt: -4, width: 72)],
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AtIcon(AtIcons.quote, size: 22, color: at.ink3),
+              const SizedBox(height: 10),
+              Text(
+                intro,
+                style: AtType.lead.copyWith(color: at.ink),
+                textScaler: AtchaType.displayScaler(context),
+              ),
+            ],
           ),
         ),
-        const SizedBox(height: AtchaSpace.xl),
+        const SizedBox(height: 30),
         GuideHowItWorks(
           answers: full == null
               ? (summary?.answerCount ?? 0)
               : full.steps.whereType<AnswerStep>().length,
           together: full?.steps.whereType<TogetherStep>().length ?? 0,
           minutes: minutes,
+          hue: hue,
         ),
         if (isLocked) ...[
-          const SizedBox(height: AtchaSpace.xl),
+          const SizedBox(height: 24),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const LockBadge(size: 32),
-              const SizedBox(width: AtchaSpace.md),
+              const AtTile(hue: AtHue.saffron, icon: AtIcons.key, size: 40),
+              const SizedBox(width: 14),
               Expanded(
                 child: Text(
                   l10n.guideLockedNote,
-                  style: type.subhead.copyWith(color: colors.textSecondary),
+                  style: AtType.small.copyWith(color: at.ivory2),
                 ),
               ),
             ],
           ),
         ],
         if (full != null && full.steps.isNotEmpty) ...[
-          const SizedBox(height: atchaSectionGap),
-          SectionHeader(title: l10n.guideStepsTitle),
-          const SizedBox(height: AtchaSpace.md),
-          _StepsPreview(steps: full.steps),
+          ExploreSectionHeader(l10n.guideStepsTitle, top: 34, bottom: 14),
+          _StepsPreview(steps: full.steps, hue: hue),
         ],
       ],
     );
@@ -243,99 +273,122 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
 
 /// "Nasıl yapılıyor?": who does what, how long, and what completes the
 /// guide — read off the steps themselves, so every guide (old and new)
-/// says it the same clear way.
+/// says it the same clear way. A line each, on felt, with a dashed rule
+/// between.
 class GuideHowItWorks extends StatelessWidget {
   const GuideHowItWorks({
     super.key,
     required this.answers,
     required this.together,
     required this.minutes,
+    this.hue = AtHue.cini,
   });
 
   final int answers;
   final int together;
   final int minutes;
+  final AtHue hue;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
-    Widget line(IconData icon, String text) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: AtchaSpace.xs + 2),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(top: 2),
-            child: Icon(
-              icon,
-              size: AtchaIcons.scaled(context, 18),
-              color: colors.rose,
-            ),
+    final at = context.at;
+    final tone = at.hue(hue);
+    final lines = <(String, String)>[
+      if (answers > 0) (AtIcons.edit, l10n.guideHowAnswers(answers)),
+      if (together > 0) (AtIcons.us, l10n.guideHowTogether(together)),
+      if (minutes > 0) (AtIcons.hourglass, l10n.guideHowTime(minutes)),
+      (AtIcons.check, l10n.guideHowDone),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            l10n.guideHowTitle,
+            style: AtType.section.copyWith(color: at.ivory),
+            textScaler: AtchaType.displayScaler(context),
           ),
-          const SizedBox(width: AtchaSpace.md),
-          Expanded(
-            child: Text(
-              text,
-              style: type.subhead.copyWith(color: colors.textPrimary),
-            ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          l10n.guideHowIntro,
+          style: AtType.small.copyWith(color: at.ivory2),
+        ),
+        const SizedBox(height: 14),
+        AtFelt(
+          radius: 22,
+          padding: const EdgeInsets.symmetric(horizontal: 18),
+          child: Column(
+            children: [
+              for (final (i, line) in lines.indexed)
+                _HowLine(
+                  icon: line.$1,
+                  text: line.$2,
+                  color: tone.deep,
+                  last: i == lines.length - 1,
+                ),
+            ],
           ),
-        ],
-      ),
-    );
-    return Container(
-      padding: const EdgeInsets.fromLTRB(
-        AtchaSpace.lg,
-        AtchaSpace.md,
-        AtchaSpace.lg,
-        AtchaSpace.md,
-      ),
-      decoration: BoxDecoration(
-        borderRadius: AtchaRadius.lgAll,
-        color: colors.surfaceElevated.withValues(alpha: 0.5),
-        border: Border.all(color: colors.borderSubtle),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Semantics(
-            header: true,
-            child: Text(
-              l10n.guideHowTitle,
-              style: type.headline.copyWith(color: colors.textPrimary),
-            ),
-          ),
-          const SizedBox(height: AtchaSpace.xs),
-          Text(
-            l10n.guideHowIntro,
-            style: type.subhead.copyWith(color: colors.textSecondary),
-          ),
-          const SizedBox(height: AtchaSpace.xs),
-          if (answers > 0)
-            line(AtchaIcons.stepAnswer, l10n.guideHowAnswers(answers)),
-          if (together > 0)
-            line(AtchaIcons.stepTogether, l10n.guideHowTogether(together)),
-          if (minutes > 0) line(AtchaIcons.timer, l10n.guideHowTime(minutes)),
-          line(AtchaIcons.success, l10n.guideHowDone),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
 
-/// The steps as a quiet timeline: one glyph per kind, its label and title.
-/// Answer prompts are not shown before you start.
+class _HowLine extends StatelessWidget {
+  const _HowLine({
+    required this.icon,
+    required this.text,
+    required this.color,
+    required this.last,
+  });
+
+  final String icon;
+  final String text;
+  final Color color;
+  final bool last;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final row = Padding(
+      padding: const EdgeInsets.symmetric(vertical: 14),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 1),
+            child: AtIcon(icon, size: 22, color: color),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Text(text, style: AtType.small.copyWith(color: at.ivory)),
+          ),
+        ],
+      ),
+    );
+    return last
+        ? row
+        : DashedRuleBelow(color: at.ivory.withValues(alpha: .12), child: row);
+  }
+}
+
+/// The steps as a quiet timeline: one round tile per kind, its label and
+/// title, a dashed thread between. Answer prompts are not shown before you
+/// start.
 class _StepsPreview extends StatelessWidget {
-  const _StepsPreview({required this.steps});
+  const _StepsPreview({required this.steps, required this.hue});
 
   final List<GuideStep> steps;
+  final AtHue hue;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final type = context.type;
-    final colors = context.colors;
+    final at = context.at;
+    final tone = at.hue(hue);
     return Column(
       children: [
         for (final (i, step) in steps.indexed)
@@ -350,70 +403,63 @@ class _StepsPreview extends StatelessWidget {
                       Container(
                         width: 40,
                         height: 40,
+                        alignment: Alignment.center,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: step is AnswerStep
-                              ? colors.rose.withValues(alpha: 0.16)
-                              : colors.glassHighlight,
-                          border: Border.all(
-                            color: step is AnswerStep
-                                ? colors.rose.withValues(alpha: 0.5)
-                                : colors.glassBorder,
-                          ),
+                          color: step is AnswerStep ? tone.ink : tone.felt,
                         ),
-                        child: Icon(
+                        child: AtIcon(
                           stepIcon(step),
-                          size: 18,
+                          size: 20,
                           color: step is AnswerStep
-                              ? colors.rose
-                              : colors.textSecondary,
+                              ? const Color(0xFF2B0B17)
+                              : tone.deep,
                         ),
                       ),
                       if (i < steps.length - 1)
                         Expanded(
-                          child: Container(
-                            width: 1,
-                            color: colors.borderSubtle,
+                          child: CustomPaint(
+                            size: const Size(2, double.infinity),
+                            painter: _ThreadPainter(
+                              at.ivory.withValues(alpha: .22),
+                            ),
                           ),
                         ),
                     ],
                   ),
                 ),
-                const SizedBox(width: AtchaSpace.md),
+                const SizedBox(width: 14),
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.only(
-                      top: AtchaSpace.sm,
-                      bottom: AtchaSpace.lg,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          stepKindLabel(l10n, step),
-                          style: type.subhead.copyWith(
-                            color: colors.textPrimary,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                        if (step.title case final t?) ...[
-                          const SizedBox(height: AtchaSpace.xxs),
+                    padding: const EdgeInsets.only(top: 2, bottom: 22),
+                    // A step with a single line still leaves room for the
+                    // thread to the next one.
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: i < steps.length - 1 ? 40 : 0,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
                           Text(
-                            localized(context, t),
-                            style: type.footnote.copyWith(
-                              color: colors.textTertiary,
-                            ),
+                            stepKindLabel(l10n, step),
+                            style: AtType.rowTitle.copyWith(color: at.ivory),
                           ),
-                        ] else if (step is AnswerStep) ...[
-                          const SizedBox(height: AtchaSpace.xxs),
-                          Text(
-                            l10n.guideStepAnswerHint,
-                            style: type.footnote.copyWith(
-                              color: colors.textTertiary,
+                          if (step.title case final t?) ...[
+                            const SizedBox(height: 2),
+                            Text(
+                              localized(context, t),
+                              style: AtType.cap.copyWith(color: at.ivory3),
                             ),
-                          ),
+                          ] else if (step is AnswerStep) ...[
+                            const SizedBox(height: 2),
+                            Text(
+                              l10n.guideStepAnswerHint,
+                              style: AtType.cap.copyWith(color: at.ivory3),
+                            ),
+                          ],
                         ],
-                      ],
+                      ),
                     ),
                   ),
                 ),
@@ -425,10 +471,36 @@ class _StepsPreview extends StatelessWidget {
   }
 }
 
-IconData stepIcon(GuideStep step) => switch (step) {
-  ReadStep() => AtchaIcons.stepRead,
-  TogetherStep() => AtchaIcons.stepTogether,
-  AnswerStep() => AtchaIcons.stepAnswer,
+/// A dashed vertical thread between two steps.
+class _ThreadPainter extends CustomPainter {
+  const _ThreadPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 1.6;
+    final x = size.width / 2;
+    for (var y = 6.0; y < size.height - 6; y += 8) {
+      canvas.drawLine(
+        Offset(x, y),
+        Offset(x, (y + 5).clamp(0, size.height)),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_ThreadPainter old) => old.color != color;
+}
+
+/// The board's icon of a step by its kind.
+String stepIcon(GuideStep step) => switch (step) {
+  ReadStep() => AtIcons.book,
+  TogetherStep() => AtIcons.us,
+  AnswerStep() => AtIcons.edit,
 };
 
 String stepKindLabel(AppLocalizations l10n, GuideStep step) => switch (step) {
@@ -447,30 +519,31 @@ class _ErrorPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    return AtchaPage(
+    return AtPage(
       children: [
-        const SizedBox(height: AtchaSpace.x2l),
         switch (failure) {
-          BackendFailure(code: BackendCode.toneNotEnabled) => EmptyState(
-            art: const AtchaArt(AtchaArtwork.conversation, width: 120),
+          BackendFailure(code: BackendCode.toneNotEnabled) => JourneyNote(
             title: l10n.guideToneTitle,
             message: l10n.guideToneMessage,
             actionLabel: l10n.guideToneAction,
+            love: AtchaLove.earwhisper,
             onAction: () => context.push(Routes.settings),
           ),
-          BackendFailure(code: BackendCode.notFound) => EmptyState(
+          BackendFailure(code: BackendCode.notFound) => JourneyNote(
             title: l10n.guideNotFoundTitle,
-            motif: AtchaStateKind.missing,
             message: l10n.sessionNotFoundBody,
             actionLabel: l10n.guideBackToGuides,
             onAction: () => context.go(Routes.guides),
           ),
-          _ => ErrorState(
-            title: l10n.guideLoadErrorTitle,
-            message: failure.message(l10n),
-            onRetry: () => ref
-              ..invalidate(guideCatalogProvider)
-              ..invalidate(guideProvider(guideId)),
+          _ => Padding(
+            padding: const EdgeInsets.only(top: 32),
+            child: ErrorState(
+              title: l10n.guideLoadErrorTitle,
+              message: failure.message(l10n),
+              onRetry: () => ref
+                ..invalidate(guideCatalogProvider)
+                ..invalidate(guideProvider(guideId)),
+            ),
           ),
         },
       ],
@@ -483,20 +556,27 @@ class _IntroSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Skeleton(
+    return const Skeleton(
       child: Column(
         children: [
-          const SkeletonBox(
-            width: 150,
-            height: 150,
-            radius: AtchaRadius.pillAll,
+          SizedBox(height: 40),
+          SkeletonBox(
+            height: 190,
+            radius: BorderRadius.all(Radius.circular(22)),
           ),
-          const SizedBox(height: AtchaSpace.xl),
-          const SkeletonBox(width: 220, height: 34),
-          const SizedBox(height: AtchaSpace.x2l),
-          const SkeletonBox(height: 160, radius: AtchaRadius.lgAll),
-          const SizedBox(height: AtchaSpace.x2l),
-          SkeletonBox.lines(4),
+          SizedBox(height: 28),
+          SkeletonBox(width: 220, height: 34),
+          SizedBox(height: 32),
+          SkeletonBox(
+            height: 160,
+            radius: BorderRadius.all(Radius.circular(22)),
+          ),
+          SizedBox(height: 32),
+          SkeletonBox(height: 12),
+          SizedBox(height: 10),
+          SkeletonBox(height: 12),
+          SizedBox(height: 10),
+          SkeletonBox(width: 180, height: 12),
         ],
       ),
     );

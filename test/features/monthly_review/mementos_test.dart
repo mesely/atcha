@@ -121,14 +121,14 @@ void main() {
         ),
       ],
     );
-    expect(find.text('Hatıralarımız'), findsOneWidget);
+    expect(find.text('HATIRALARIMIZ'), findsOneWidget);
     expect(key('memento-card-2026-10'), findsOneWidget);
     expect(key('memento-card-2026-09'), findsOneWidget);
     expect(find.text('Birbirinizi dinlemek'), findsOneWidget);
     expect(find.text('Yolculuğu tamamladınız'.toUpperCase()), findsOneWidget);
     // Headings group them: October holds the card and the journey.
-    expect(find.text('Ekim'), findsOneWidget);
-    expect(find.text('Eylül'), findsOneWidget);
+    expect(find.text('EKİM 2026'), findsOneWidget);
+    expect(find.text('EYLÜL 2026'), findsOneWidget);
     // Not an inventory: nothing counted, no levels, no progress to fill.
     expect(find.textContaining('%'), findsNothing);
     expect(find.textContaining('/'), findsNothing);
@@ -159,7 +159,10 @@ void main() {
     await tester.tap(key('memento-card-2026-10'));
     await tester.pumpAndSettle();
     await settle(tester);
-    expect(find.text('Ekim sizinle geçti'), findsOneWidget);
+    expect(
+      find.text('Ekim sizinle geçti', findRichText: true),
+      findsOneWidget,
+    );
   });
 
   testWidgets('a couple with no date and nothing kept yet: an empty state '
@@ -168,7 +171,10 @@ void main() {
       tester,
       session: UsFixtures.session(status: CoupleStatus.active),
     );
-    expect(find.text('Hatıralarınız burada birikecek'), findsOneWidget);
+    expect(
+      find.text('Hatıralarınız burada birikecek', findRichText: true),
+      findsOneWidget,
+    );
     expect(find.text('0'), findsNothing);
   });
 

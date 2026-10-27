@@ -33,7 +33,7 @@ void main() {
     t,
   ) async {
     await pump(t, week([3, 0, 2, 0, 0, 0, 0]), const Locale('tr'));
-    expect(find.text('Birlikte ritim'), findsOneWidget);
+    expect(find.text('BİRLİKTE RİTİM'), findsOneWidget);
     expect(find.text('Bu hafta 2 gün birlikte cevapladınız'), findsOneWidget);
     final all = t
         .widgetList<Text>(find.byType(Text))

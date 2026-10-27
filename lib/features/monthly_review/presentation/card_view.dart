@@ -7,26 +7,28 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/supabase/failure.dart';
-import '../../../design/art/art.dart';
+import '../../../design/art/love.dart';
 import '../../../design/design.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../../year/year_screen.dart' show yearSharerProvider;
 import '../domain/review_models.dart';
 import '../domain/review_reveal.dart';
-import '../domain/review_stage.dart';
 import '../domain/tr_month.dart';
 import 'monthly_review_providers.dart';
+import 'widgets/bab_frame.dart';
 import 'widgets/postcard.dart';
-import 'widgets/review_path.dart';
 import 'widgets/stage_env.dart';
 
-/// The month in a few lines and the postcard: what you wrote, where you
-/// stood in different places, the best moment, what you want to keep going
-/// and what you want to come back to. Descriptive only: no score, no verdict.
+/// The month's postcard and, under it, the month in a few lines: what you
+/// wrote, where you stood in different places, the best moment, what you
+/// want to keep going and what you want to come back to. Descriptive only:
+/// no score, no verdict.
 ///
-/// Used at the end of the review (with the path and the seal pressing into
-/// the card) and on its own, from Biz.
+/// The board's `kartpostal`: a close button, a share button, the title, the
+/// taped postcard a little off true, one line, "Saklayın" and "Paylaşın".
+/// Used at the end of the review (the seal lands on the card) and on its
+/// own, from Biz.
 class CardView extends ConsumerStatefulWidget {
   const CardView({
     super.key,
@@ -44,7 +46,7 @@ class CardView extends ConsumerStatefulWidget {
   /// Just finished: the seal lands on the card.
   final bool fresh;
 
-  /// Show the review's path at the top (inside the review).
+  /// Inside the review (a close button; the page was reached by finishing).
   final bool showPath;
 
   /// "Saklayın": the card is already kept; this just leaves.
@@ -95,61 +97,61 @@ class _CardViewState extends ConsumerState<CardView> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final state = widget.state;
     final card = cardOf(state);
     final month = TrMonth.of1(state.month.month);
     final summary = ReviewSummary.of(state, card);
     final width = MediaQuery.sizeOf(context).width;
-    final cardWidth = (width - 2 * AtchaSpace.gutter).clamp(240.0, 340.0);
+    final cardWidth = (width - 48).clamp(240.0, 330.0);
     final seal = card?.seal ?? SealLevel.none;
     final sealText = switch (seal) {
       SealLevel.none => l10n.monthlySealNone,
       SealLevel.half => l10n.monthlySealHalf,
       SealLevel.full => l10n.monthlySealFull,
     };
-    final myName = l10n.monthlyYou;
+    final myName = widget.env.myName.trim().isEmpty
+        ? l10n.monthlyYou
+        : widget.env.myName;
     final theirName = widget.env.partnerOr(l10n.partnerFallbackName);
     String who(bool mine) => mine ? myName : theirName;
 
     Widget section(String label, Widget content) => Padding(
-      padding: const EdgeInsets.only(top: AtchaSpace.xl),
+      padding: const EdgeInsets.only(top: 26),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const CanvasRule(),
-          const SizedBox(height: AtchaSpace.lg),
-          Text(
-            label,
-            style: type.subhead.copyWith(
-              color: colors.textSecondary,
-              fontWeight: FontWeight.w600,
+          Container(
+            height: 1.6,
+            decoration: BoxDecoration(
+              border: BabDashedBorder(at.ivory.withValues(alpha: .12)),
             ),
           ),
-          const SizedBox(height: AtchaSpace.sm),
+          const SizedBox(height: 18),
+          AtEyebrow(label),
+          const SizedBox(height: 8),
           content,
         ],
       ),
     );
-    TextStyle serif() => type.questionCompact.copyWith(
-      color: colors.textPrimary,
+    final serif = AtType.lead.copyWith(
+      color: at.ivory,
       fontSize: 19,
-      height: 1.35,
+      height: 26 / 19,
     );
     Widget lines(List<(bool, String)> rows) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final (i, r) in rows.indexed) ...[
-          if (i > 0) const SizedBox(height: AtchaSpace.sm),
+          if (i > 0) const SizedBox(height: 10),
           Text.rich(
             TextSpan(
               children: [
                 TextSpan(
                   text: '${who(r.$1)}  ',
-                  style: type.footnote.copyWith(color: colors.textSecondary),
+                  style: AtType.cap.copyWith(color: at.ivory2),
                 ),
-                TextSpan(text: r.$2, style: serif()),
+                TextSpan(text: r.$2, style: serif),
               ],
             ),
           ),
@@ -174,13 +176,13 @@ class _CardViewState extends ConsumerState<CardView> {
                 ],
               ],
             ),
-            style: type.moment.copyWith(color: colors.textPrimary),
+            style: AtType.h3.copyWith(color: at.ivory),
           ),
         ),
       if (summary.apart.isNotEmpty)
         section(
           l10n.monthlySumApart,
-          Text(summary.apart.map((i) => i.topic).join('  ·  '), style: serif()),
+          Text(summary.apart.map((i) => i.topic).join('  ·  '), style: serif),
         ),
       if (moment != null)
         section(
@@ -198,93 +200,112 @@ class _CardViewState extends ConsumerState<CardView> {
       if (summary.topic != null)
         section(
           l10n.monthlySumReturn,
-          Text(summary.topic!.topic, style: serif()),
+          Text(summary.topic!.topic, style: serif),
         ),
     ];
 
-    return AtchaPage(
-      exit: widget.showPath ? AtchaPageExit.close : AtchaPageExit.back,
+    return BabFrame(
+      close: widget.showPath,
       onExit: widget.showPath ? widget.env.onExit : null,
       notice: _notice,
       onRefresh: widget.onRefresh,
+      trailing: card == null
+          ? null
+          : AtIconButton(
+              AtIcons.share,
+              key: const ValueKey('monthly-card-share-top'),
+              semanticLabel: l10n.monthlyCardShare,
+              onPressed: _sharing ? null : () => unawaited(_share(card)),
+            ),
       bottom: card == null
           ? null
           : Row(
               children: [
                 Expanded(
-                  child: AtchaButton.secondary(
+                  child: AtButton(
                     key: const ValueKey('monthly-card-keep'),
                     label: l10n.monthlyCardKeep,
+                    kind: AtButtonKind.ghost,
                     onPressed: widget.onKeep ?? () => context.pop(),
                   ),
                 ),
-                const SizedBox(width: AtchaSpace.md),
+                const SizedBox(width: 12),
                 Expanded(
-                  child: AtchaButton.primary(
+                  child: AtButton(
                     key: const ValueKey('monthly-card-share'),
                     label: l10n.monthlyCardShare,
-                    icon: AtchaIcons.share,
-                    loading: _sharing,
-                    onPressed: _sharing ? null : () => _share(card),
+                    kind: AtButtonKind.canvas,
+                    onPressed: _sharing ? null : () => unawaited(_share(card)),
                   ),
                 ),
               ],
             ),
       children: [
-        if (widget.showPath) ...[
-          const ReviewPath(stage: ReviewStage.summary),
-          const SizedBox(height: AtchaSpace.lg),
-        ],
-        Center(
-          child: Eyebrow(l10n.monthlyCardEyebrow, color: colors.textSecondary),
-        ),
-        const SizedBox(height: AtchaSpace.sm),
+        Center(child: AtEyebrow(l10n.monthlyCardEyebrow)),
+        const SizedBox(height: 6),
         Semantics(
           header: true,
-          child: Text(
-            l10n.monthlyCardTitle(month.name),
+          child: Text.rich(
+            atRich(
+              l10n.monthlyCardTitle(month.name),
+              AtType.h2.copyWith(color: at.ivory),
+            ),
             textAlign: TextAlign.center,
-            style: type.pageTitle.copyWith(color: colors.textPrimary),
             textScaler: AtchaType.displayScaler(context),
           ),
         ),
-        const SizedBox(height: AtchaSpace.x2l),
+        const SizedBox(height: 24),
         if (card == null)
-          const Center(child: LoveFigure(AtchaLove.blanket, height: 120))
+          const Center(child: BabScene(AtchaLove.blanket, height: 120))
         else
           Center(
             child: RepaintBoundary(
               key: _boundary,
-              child: Postcard(
-                card: card,
-                width: cardWidth,
-                tilt: -0.02,
-                sealPressIn: widget.fresh,
-                forShare: _sharing,
+              // Room for the tape and the shadow in the shared picture.
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Postcard(
+                  card: card,
+                  width: cardWidth,
+                  tilt: -2,
+                  sealPressIn: widget.fresh,
+                  forShare: _sharing,
+                  leftImage: widget.env.myPhoto,
+                  rightImage: widget.env.partnerPhoto,
+                ),
               ),
             ),
           ),
-        const SizedBox(height: AtchaSpace.xl),
-        Text(
-          sealText,
-          key: const ValueKey('monthly-seal-caption'),
-          textAlign: TextAlign.center,
-          style: type.subhead.copyWith(
-            color: colors.textPrimary,
-            fontWeight: FontWeight.w600,
+        const SizedBox(height: 10),
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 290),
+            child: Column(
+              children: [
+                Text(
+                  l10n.monthlyCardPrivate,
+                  textAlign: TextAlign.center,
+                  style: AtType.small.copyWith(color: at.ivory2),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  sealText,
+                  key: const ValueKey('monthly-seal-caption'),
+                  textAlign: TextAlign.center,
+                  style: AtType.small.copyWith(
+                    color: at.ivory,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  l10n.monthlyCardShareNote,
+                  textAlign: TextAlign.center,
+                  style: AtType.cap.copyWith(color: at.ivory3),
+                ),
+              ],
+            ),
           ),
-        ),
-        const SizedBox(height: AtchaSpace.sm),
-        Text(
-          l10n.monthlyCardPrivate,
-          textAlign: TextAlign.center,
-          style: type.footnote.copyWith(color: colors.textSecondary),
-        ),
-        const SizedBox(height: AtchaSpace.xs),
-        Text(
-          l10n.monthlyCardShareNote,
-          textAlign: TextAlign.center,
-          style: type.footnote.copyWith(color: colors.textTertiary),
         ),
         ...sections,
       ],
@@ -300,6 +321,7 @@ class MonthlyCardScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final session = ref.watch(sessionProvider).value;
     final async = ref.watch(reviewStateProvider(monthKey));
     final env = StageEnv(
@@ -322,24 +344,23 @@ class MonthlyCardScreen extends ConsumerWidget {
         },
       );
     }
-    return AtchaPage(
-      title: context.l10n.monthlyTitle,
+    return BabFrame(
+      title: l10n.monthlyTitle,
       children: [
         if (async.hasError)
-          ErrorState(
-            title: context.l10n.monthlyErrorTitle,
-            message: mapError(async.error!).message(context.l10n),
-            onRetry: () => ref.invalidate(reviewStateProvider(monthKey)),
+          BabNote(
+            title: l10n.monthlyErrorTitle,
+            message: mapError(async.error!).message(l10n),
+            actionLabel: l10n.commonRetry,
+            onAction: () => ref.invalidate(reviewStateProvider(monthKey)),
           )
         else if (state != null)
-          EmptyState(
-            title: context.l10n.monthlyTitle,
-            message: context.l10n.monthlyClosedNote,
-            art: const LoveFigure(AtchaLove.blanket, height: 120),
-            centered: true,
-          )
+          BabNote(title: l10n.monthlyTitle, message: l10n.monthlyClosedNote)
         else
-          const Skeleton(child: SkeletonBox(height: 320)),
+          const Padding(
+            padding: EdgeInsets.only(top: 24),
+            child: Skeleton(child: SkeletonBox(height: 320)),
+          ),
       ],
     );
   }

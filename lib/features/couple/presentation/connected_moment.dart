@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -17,7 +18,6 @@ import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
 import '../domain/connected_moment_rule.dart';
 import 'widgets/fade_up.dart';
-import 'widgets/pair_mark.dart';
 
 /// Remembers, per couple, that the "Bağlandınız" moment was shown, so it
 /// happens exactly once even when several screens notice the link at the
@@ -118,9 +118,10 @@ class _ConnectedMomentListenerState
   Widget build(BuildContext context) => widget.child;
 }
 
-/// The signature peak (synthesis §8): the two initials slide together until
-/// they overlap, the overlap takes the one burgundy accent, one haptic tap,
-/// then "Bağlandınız." and the day count. Reduced motion: a crossfade.
+/// The signature peak (synthesis §8), on the board's arch: the pair arrives
+/// in its own place on the felt wall, two paper-cut keepsakes pop out of the
+/// meeting, one haptic tap, then "Bağlandınız." and the day count. Reduced
+/// motion: a crossfade.
 class PartnerConnectedMoment extends StatefulWidget {
   const PartnerConnectedMoment({
     super.key,
@@ -152,7 +153,7 @@ class PartnerConnectedMoment extends StatefulWidget {
   /// Full length of the sequence.
   static const sequence = Duration(milliseconds: 1500);
 
-  /// Share of [sequence] at which the circles meet (and the haptic lands).
+  /// Share of [sequence] at which the pair arrives (and the haptic lands).
   static const meetAt = 0.5;
 
   @override
@@ -161,7 +162,9 @@ class PartnerConnectedMoment extends StatefulWidget {
 
 class _PartnerConnectedMomentState extends State<PartnerConnectedMoment>
     with SingleTickerProviderStateMixin {
-  static const _markSize = AtchaSpace.x5l + AtchaSpace.md;
+  /// The arch on the board's welcome is 330 high; this one shares the page
+  /// with the words.
+  static const _stageHeight = 292.0;
 
   late final AnimationController _c = AnimationController(vsync: this)
     ..addListener(_maybeHaptic);
@@ -201,19 +204,16 @@ class _PartnerConnectedMomentState extends State<PartnerConnectedMoment>
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final l10n = context.l10n;
     final motion = context.motion;
     final reduced = motion.reduced;
 
-    final meet = _interval(0, PartnerConnectedMoment.meetAt);
-    final lens = _interval(PartnerConnectedMoment.meetAt - 0.05, 0.7);
+    final arrive = _interval(PartnerConnectedMoment.meetAt - 0.05, 0.7);
     final title = reduced ? _c : _interval(0.55, 0.85);
     final line = reduced ? _c : _interval(0.68, 1);
 
     final start = widget.relationshipStart;
-    final bespoke = AtchaArtwork.connectedMoment.isBuilt(colors.variant);
     final headline = widget.restored
         ? l10n.connectedRestoredTitle
         : l10n.connectedTitle;
@@ -223,225 +223,180 @@ class _PartnerConnectedMomentState extends State<PartnerConnectedMoment>
         : start == null
         ? l10n.connectedSharedSpace
         : l10n.connectedDaysTogether(daysTogether(start, widget.today));
+    final names = l10n.connectedPairLabel(widget.yourName, widget.partnerName);
+    final stageWidth = math.min(MediaQuery.sizeOf(context).width - 96, 300.0);
 
     return FlowLayout(
       centered: true,
       actions: [
         if (widget.notice != null) ...[
           FieldMessage(widget.notice!),
-          const SizedBox(height: AtchaSpace.lg),
+          const SizedBox(height: 16),
         ],
-        AtchaButton.primary(
+        FlowButton(
+          kind: AtButtonKind.canvas,
           label: l10n.commonContinue,
-          loading: widget.busy,
-          onPressed: widget.onContinue,
+          onPressed: widget.busy ? null : widget.onContinue,
         ),
       ],
       children: [
-        if (bespoke)
-          // The arrival (#1/2): the two forms meeting, scaling in as the
-          // circles used to; your initials stay underneath.
-          Center(
+        Center(
+          child: Semantics(
+            label: names,
+            image: true,
             child: AnimatedBuilder(
               animation: _c,
               builder: (context, child) {
-                final v = (reduced ? _c.value : lens.value).clamp(0.0, 1.0);
-                return Opacity(
-                  opacity: v,
-                  child: Transform.scale(scale: 0.9 + 0.1 * v, child: child),
+                final v = (reduced ? _c.value : arrive.value).clamp(0.0, 1.0);
+                return Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Opacity(
+                      opacity: v,
+                      child: Transform.scale(
+                        scale: 0.94 + 0.06 * v,
+                        child: child,
+                      ),
+                    ),
+                    // Two keepsakes pop out of the meeting.
+                    for (final (object, hue, dx, dy, tilt) in [
+                      ('balloons', AtHue.nar, -14.0, 22.0, -10.0),
+                      ('star', AtHue.saffron, stageWidth - 52, 6.0, 12.0),
+                    ])
+                      Positioned(
+                        left: dx,
+                        top: dy,
+                        child: Opacity(
+                          opacity: v,
+                          child: Transform.scale(
+                            scale: 0.4 + 0.6 * v,
+                            child: AtSticker(
+                              tilt: tilt,
+                              child: AtObject(object, hue, size: 48),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
                 );
               },
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const LoveFigure(
-                    AtchaLove.kiss,
-                    height: _markSize * 1.7,
-                    settle: false,
-                  ),
-                  const SizedBox(height: AtchaSpace.sm),
-                  PairMark(
-                    size: _markSize * 0.42,
-                    yourName: widget.yourName,
-                    partnerName: widget.partnerName,
-                    lens: 1,
-                    semanticLabel: l10n.connectedPairLabel(
-                      widget.yourName,
-                      widget.partnerName,
+              child: SizedBox(
+                width: stageWidth,
+                height: _stageHeight,
+                child: AtStage(
+                  arch: true,
+                  wall: at.felt,
+                  floor: at.sun
+                      ? const Color(0x1F3A0F22)
+                      : const Color(0x38000000),
+                  sceneHeightFactor: 0.918,
+                  sceneBottomFactor: 0.035,
+                  scene: LayoutBuilder(
+                    builder: (context, c) => LoveFigure(
+                      AtchaLove.kiss,
+                      height: c.maxHeight,
+                      settle: false,
                     ),
                   ),
-                ],
+                ),
               ),
             ),
-          )
-        else
-          Center(
-            child: AnimatedBuilder(
-              animation: _c,
-              builder: (context, _) {
-                final bloom = reduced ? _c.value : lens.value;
-                return SizedBox(
-                  height: _markSize * 1.9,
-                  child: Stack(
-                    alignment: Alignment.center,
-                    clipBehavior: Clip.none,
-                    children: [
-                      // The warm light the meeting circles give off.
-                      IgnorePointer(
-                        child: Opacity(
-                          opacity: bloom,
-                          child: Container(
-                            width: _markSize * 3.4,
-                            height: _markSize * 1.9,
-                            decoration: BoxDecoration(
-                              gradient: RadialGradient(
-                                colors: [
-                                  colors.rose.withValues(alpha: 0.4),
-                                  colors.rose.withValues(alpha: 0),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      Opacity(
-                        opacity: reduced ? _c.value : 1,
-                        child: PairMark(
-                          size: _markSize,
-                          yourName: widget.yourName,
-                          partnerName: widget.partnerName,
-                          together: reduced ? 1 : meet.value,
-                          lens: reduced ? 1 : lens.value,
-                          semanticLabel: l10n.connectedPairLabel(
-                            widget.yourName,
-                            widget.partnerName,
-                          ),
-                        ),
-                      ),
-                      // Two small objects pop out of the meeting point.
-                      for (final (object, dx, dy, tilt) in [
-                        (AtchaObject.partyPopper, -1.08, -0.5, -14.0),
-                        (AtchaObject.sparkles, 1.08, -0.58, 12.0),
-                      ])
-                        Transform.translate(
-                          offset: Offset(
-                            dx * _markSize * bloom,
-                            dy * _markSize * bloom,
-                          ),
-                          child: Opacity(
-                            opacity: bloom,
-                            child: Transform.scale(
-                              scale: 0.4 + 0.6 * bloom,
-                              child: ArtObject(
-                                object,
-                                size: AtchaSpace.x3l,
-                                tilt: tilt,
-                              ),
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                );
-              },
-            ),
           ),
-        const SizedBox(height: AtchaSpace.xl),
+        ),
+        const SizedBox(height: 24),
         FadeUp(
           animation: title,
           distance: 0,
-          child: Center(child: Eyebrow(l10n.connectedOn(widget.today))),
+          child: Center(
+            child: Text(
+              atEyebrow(l10n.connectedOn(widget.today)),
+              style: AtType.eyebrow.copyWith(color: at.ivory2),
+            ),
+          ),
         ),
-        const SizedBox(height: AtchaSpace.lg),
+        const SizedBox(height: 12),
         FadeUp(
           animation: title,
           distance: motion.fadeUpDistance,
           child: Semantics(
             header: true,
             liveRegion: true,
-            child: Text(
-              headline,
-              textAlign: TextAlign.center,
-              textScaler: AtchaType.displayScaler(context),
-              style: type.display.copyWith(color: colors.textPrimary),
+            label: atPlain(headline),
+            excludeSemantics: true,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final style = AtType.display.copyWith(color: at.ivory);
+                return Text.rich(
+                  atRich(headline, style),
+                  textAlign: TextAlign.center,
+                  textScaler: AtchaType.wordSafeDisplayScaler(
+                    context,
+                    text: atPlain(headline),
+                    style: style,
+                    maxWidth: constraints.maxWidth,
+                  ),
+                );
+              },
             ),
           ),
         ),
-        const SizedBox(height: AtchaSpace.md),
+        const SizedBox(height: 12),
         FadeUp(
           animation: line,
           distance: motion.fadeUpDistance,
           child: Text(
             detail,
             textAlign: TextAlign.center,
-            style: type.body.copyWith(color: colors.textSecondary),
+            style: AtType.body.copyWith(color: at.ivory2),
           ),
         ),
         // Supplementary: at large text the moment keeps its words and its
         // one action on screen instead.
         if (!widget.restored &&
             MediaQuery.textScalerOf(context).scale(10) <= 15) ...[
-          const SizedBox(height: AtchaSpace.x2l),
+          const SizedBox(height: 28),
           FadeUp(
             animation: line,
             distance: motion.fadeUpDistance,
             child: _WhatsNext(
               entries: [
-                (AtchaObject.loveLetter, l10n.connectedNextDaily),
-                (AtchaObject.gameDie, l10n.connectedNextPlay),
-                (AtchaObject.camera, l10n.connectedNextUs),
+                ('letter', AtHue.saffron, l10n.connectedNextDaily),
+                ('cards', AtHue.coral, l10n.connectedNextPlay),
+                ('camera', AtHue.kraft, l10n.connectedNextUs),
               ],
             ),
           ),
         ],
-        // Lifts the group to the optical centre, above the true middle.
-        const SizedBox(height: AtchaSpace.x3l),
       ],
     );
   }
 }
 
-/// What the link just opened, on a quiet veil under the headline: three
-/// short lines, each with its object. Not buttons; "Devam et" is the one
-/// way on.
+/// What the link just opened, under the headline: three short lines, each
+/// with its paper-cut object, on the board's dashed rows. Not buttons;
+/// "Devam et" is the one way on.
 class _WhatsNext extends StatelessWidget {
   const _WhatsNext({required this.entries});
 
-  final List<(AtchaObject, String)> entries;
+  final List<(String, AtHue, String)> entries;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
-    return GlassSurface(
-      padding: const EdgeInsets.fromLTRB(
-        AtchaSpace.lg,
-        AtchaSpace.md,
-        AtchaSpace.lg,
-        AtchaSpace.md,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Eyebrow(context.l10n.connectedNextEyebrow),
-          for (final (object, text) in entries)
-            Padding(
-              padding: const EdgeInsets.only(top: AtchaSpace.md),
-              child: Row(
-                children: [
-                  ArtObject(object, size: AtchaSpace.x2l + AtchaSpace.xs),
-                  const SizedBox(width: AtchaSpace.md),
-                  Expanded(
-                    child: Text(
-                      text,
-                      style: type.subhead.copyWith(color: colors.textPrimary),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        AtEyebrow(context.l10n.connectedNextEyebrow),
+        const SizedBox(height: 2),
+        for (final (i, (object, hue, text)) in entries.indexed)
+          AtRow(
+            title: text,
+            object: object,
+            hue: hue,
+            trailing: const SizedBox.shrink(),
+            divider: i < entries.length - 1,
+          ),
+      ],
     );
   }
 }

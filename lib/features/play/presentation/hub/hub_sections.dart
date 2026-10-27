@@ -1,18 +1,38 @@
 import 'package:flutter/material.dart';
 
-import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../dates/domain/date_idea.dart';
 import '../../../premium/presentation/widgets/atcha_plus_pill.dart';
 import '../play_format.dart';
+import 'atolye_looks.dart';
 
-/// A small image-led idea for the Play tab's teaser shelf.
+/// How long a date idea takes, as the board says it ("2 saat", "45 dk"); the
+/// place when the catalogue does not say ("Evde", "Dışarıda"); nothing else.
+String ideaWhen(BuildContext context, DateIdea idea) {
+  final l10n = context.l10n;
+  final m = idea.minutes;
+  if (m != null && m > 0) {
+    if (m < 60) return l10n.exploreIdeaMinutes(m);
+    final hours = m / 60;
+    final text = hours == hours.roundToDouble()
+        ? '${hours.round()}'
+        : hours.toStringAsFixed(1).replaceFirst('.', ',');
+    return l10n.exploreIdeaHours(text);
+  }
+  if (idea.tags.contains(IdeaTag.evde)) return l10n.ideasTagEvde;
+  if (idea.tags.contains(IdeaTag.disarida)) return l10n.ideasTagDisarida;
+  return '';
+}
+
+/// A date idea on Keşfet (the board's `kesfet-dates` plate): a big
+/// paper-cut object on a tinted plate, the idea's name in the serif, and how
+/// long it takes.
 class IdeaTeaserCard extends StatelessWidget {
   const IdeaTeaserCard({
     super.key,
     required this.idea,
     required this.onPressed,
-    this.panelHeight = 116,
+    this.panelHeight = 130,
     this.locked = false,
   });
 
@@ -23,60 +43,85 @@ class IdeaTeaserCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final at = context.at;
     final title = localized(context, idea.title);
+    final when = ideaWhen(context, idea);
+    final (object, hue) = ideaLook(idea.id, idea.art);
     return AtchaPressable(
       onPressed: onPressed,
-      semanticLabel: locked
-          ? '$title, ${context.l10n.playLockedPremium}'
-          : title,
+      semanticLabel: [
+        title,
+        if (when.isNotEmpty) when,
+        if (locked) context.l10n.playLockedPremium,
+      ].join(', '),
       excludeChildSemantics: true,
-      borderRadius: AtchaRadius.lgAll,
+      borderRadius: BorderRadius.circular(22),
       pressScale: context.motion.pressScaleSubtle,
       builder: (context, state) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          SizedBox(
-            height: panelHeight,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                ClipRRect(
-                  borderRadius: AtchaRadius.lgAll,
-                  child: DateIdeaArt(idea, maxHeight: panelHeight),
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Container(
+                height: panelHeight,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: at.hue(hue).paper,
+                  borderRadius: BorderRadius.circular(22),
+                  boxShadow: const [
+                    BoxShadow(color: Color(0x4714020A), offset: Offset(0, 2)),
+                    BoxShadow(
+                      color: Color(0x990A0005),
+                      offset: Offset(0, 12),
+                      blurRadius: 16,
+                      spreadRadius: -10,
+                    ),
+                  ],
                 ),
-                if (locked)
-                  const Positioned(
-                    top: AtchaSpace.sm,
-                    right: AtchaSpace.sm,
-                    child: AtchaPlusPill(dense: true, onPaper: true),
-                  ),
-              ],
+                child: AtObject(object, hue, size: 84),
+              ),
+              if (locked)
+                const Positioned(
+                  top: 8,
+                  right: 8,
+                  child: AtchaPlusPill(dense: true, onPaper: true),
+                ),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(2, 10, 2, 0),
+            child: Text(
+              title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: AtType.lead.copyWith(
+                fontSize: 18,
+                height: 22 / 18,
+                color: at.ivory,
+              ),
+              textScaler: AtchaType.displayScaler(context),
             ),
           ),
-          const SizedBox(height: AtchaSpace.sm),
-          Text(
-            title,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: context.type.subhead.copyWith(
-              color: context.colors.textPrimary,
-              fontWeight: FontWeight.w500,
+          if (when.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(2, 3, 2, 0),
+              child: Text(when, style: AtType.cap.copyWith(color: at.ivory3)),
             ),
-          ),
         ],
       ),
     );
   }
 }
 
-/// The last tile of the ideas teaser: how many more wait.
+/// The last plate of the ideas shelf: how many more wait.
 class MoreIdeasCard extends StatelessWidget {
   const MoreIdeasCard({
     super.key,
     required this.label,
     required this.onPressed,
-    this.panelHeight = 116,
+    this.panelHeight = 130,
   });
 
   final String label;
@@ -85,78 +130,63 @@ class MoreIdeasCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final at = context.at;
     return AtchaPressable(
       onPressed: onPressed,
       semanticLabel: label,
       excludeChildSemantics: true,
-      borderRadius: AtchaRadius.lgAll,
-      builder: (context, state) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            height: panelHeight,
-            decoration: BoxDecoration(
-              borderRadius: AtchaRadius.lgAll,
-              border: Border.all(color: colors.borderSubtle),
-              color: state.highlighted ? colors.pressOverlay : null,
-            ),
-            child: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    AtchaIcons.forward,
-                    color: colors.textSecondary,
-                    size: AtchaIcons.sizeLarge,
-                  ),
-                  const SizedBox(height: AtchaSpace.sm),
-                  Text(
-                    label,
-                    style: context.type.subhead.copyWith(
-                      color: colors.textSecondary,
-                    ),
-                  ),
-                ],
-              ),
+      borderRadius: BorderRadius.circular(22),
+      builder: (context, state) => SizedBox(
+        height: panelHeight,
+        child: AtFelt(
+          flat: true,
+          radius: 22,
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AtIcon(AtIcons.forward, size: 26, color: at.ivory2),
+                const SizedBox(height: 8),
+                Text(label, style: AtType.small.copyWith(color: at.ivory2)),
+              ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }
 }
 
-/// A shelf on phones, a grid on wide screens (at most [maxGridItems]).
+/// A row you scroll sideways on a phone (the first card starts on the gutter
+/// and the last runs off the page); a balanced grid of at most
+/// [maxGridItems] on a wide window.
 class ShelfOrGrid extends StatelessWidget {
   const ShelfOrGrid({
     super.key,
     required this.children,
     required this.itemWidth,
-    this.height,
     required this.side,
     this.minTileWidth,
     this.maxGridItems = 12,
-    this.spacing = AtchaSpace.md,
-    this.runSpacing = AtchaSpace.xl,
+    this.spacing = 12,
+    this.runSpacing = 24,
+    this.equalHeight = false,
   });
 
   final List<Widget> children;
   final double itemWidth;
-
-  /// Shelf height on phones; null sizes the shelf to its tallest card.
-  final double? height;
   final double side;
   final double? minTileWidth;
   final int maxGridItems;
   final double spacing;
   final double runSpacing;
 
+  /// Every card as tall as the tallest (journeys); otherwise each its own.
+  final bool equalHeight;
+
   @override
   Widget build(BuildContext context) {
     if (context.breakpoint.isWide) {
-      // Balanced: six journeys on a wide window are 3 + 3, not 4 + 2.
       return Padding(
         padding: EdgeInsets.symmetric(horizontal: side),
         child: BalancedGrid(
@@ -169,12 +199,23 @@ class ShelfOrGrid extends StatelessWidget {
         ),
       );
     }
-    return AtchaShelf.children(
-      itemWidth: itemWidth,
-      height: height,
-      spacing: spacing,
+    Widget row = Row(
+      crossAxisAlignment: equalHeight
+          ? CrossAxisAlignment.stretch
+          : CrossAxisAlignment.start,
+      children: [
+        for (final (i, c) in children.indexed) ...[
+          if (i > 0) SizedBox(width: spacing),
+          SizedBox(width: itemWidth, child: c),
+        ],
+      ],
+    );
+    if (equalHeight) row = IntrinsicHeight(child: row);
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      clipBehavior: Clip.none,
       padding: EdgeInsets.symmetric(horizontal: side),
-      children: children,
+      child: row,
     );
   }
 }

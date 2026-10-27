@@ -15,6 +15,7 @@ import '../data/photo_processor.dart';
 import '../domain/memory.dart';
 import 'memory_providers.dart';
 import 'plan_memory_import.dart';
+import 'widgets/busy_button.dart';
 import 'widgets/memory_category.dart';
 import 'widgets/memory_photos.dart';
 
@@ -277,6 +278,7 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final at = context.at;
     final async = ref.watch(memoryEditorProvider(widget.memoryId));
     // The memory is saved into the signed-in couple's space.
     ref.watch(sessionProvider);
@@ -286,11 +288,11 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
         : l10n.memoryEditTitle;
 
     if (s == null) {
-      return AtchaPage(
+      return AtPage(
+        title: title,
         exit: AtchaPageExit.close,
         children: [
-          AtchaPageTitle(title: title),
-          const SizedBox(height: AtchaSpace.x2l),
+          const SizedBox(height: 8),
           if (async.hasError && !async.isLoading)
             mapError(async.error!) == const BackendFailure(BackendCode.notFound)
                 ? EmptyState(
@@ -315,13 +317,15 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
     final locale = Localizations.localeOf(context).toLanguageTag();
     final failedOnly = s.saved && s.failedCount > 0;
     final notice = _notice ?? s.failure?.message(l10n);
+    final labelStyle = AtType.cap.copyWith(color: at.ivory2);
 
     return PopScope(
       canPop: _leaving || !s.dirty || s.saving,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) unawaited(_close());
       },
-      child: AtchaPage(
+      child: AtPage(
+        title: title,
         exit: AtchaPageExit.close,
         onExit: _close,
         notice: notice,
@@ -330,96 +334,93 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  AtchaButton.primary(
+                  BusyAtButton(
                     label: l10n.memoryPhotoRetry,
-                    loading: s.saving,
+                    kind: AtButtonKind.canvas,
+                    busy: s.saving,
                     onPressed: _controller.retryFailed,
                   ),
-                  const SizedBox(height: AtchaSpace.sm),
-                  AtchaButton.tertiary(
-                    label: l10n.memoryDone,
-                    expand: true,
+                  const SizedBox(height: 4),
+                  AtLink(
+                    l10n.memoryDone,
                     onPressed: () => Navigator.of(context).maybePop(),
                   ),
                 ],
               )
-            : AtchaButton.primary(
+            : BusyAtButton(
                 label: l10n.memorySave,
-                loading: s.saving,
+                kind: AtButtonKind.canvas,
+                busy: s.saving,
                 onPressed: draft.isValid && (s.dirty || s.memoryId == null)
                     ? _save
                     : null,
               ),
         children: [
-          AtchaPageTitle(title: title),
           if (widget.memoryId == null) ...[
-            const SizedBox(height: 12),
-            AtchaButton.secondary(
+            AtButton(
               key: const ValueKey('import-plan'),
               label: 'Planlardan aktar',
-              icon: AtchaIcons.anniversary,
-              loading: _picking,
+              kind: AtButtonKind.ghost,
+              small: true,
+              expand: false,
+              icon: AtIcons.calendar,
               onPressed: s.saving || _picking ? null : _importPlan,
             ),
+            const SizedBox(height: 20),
           ],
-          const SizedBox(height: AtchaSpace.x2l),
-          AtchaTextField(
-            controller: _title,
+          _Labelled(
             label: l10n.memoryFieldTitle,
-            hint: l10n.memoryTitleHint,
-            maxLength: MemoryRules.titleMax,
-            textCapitalization: TextCapitalization.sentences,
-            textInputAction: TextInputAction.next,
-            onChanged: (v) => _edit((d) => d.copyWith(title: v)),
-          ),
-          const SizedBox(height: AtchaSpace.lg),
-          AtchaDateField(
-            label: l10n.memoryFieldDate,
-            value: DateFormat.yMMMMd(locale).format(draft.happenedOn),
-            onPressed: s.saving ? null : () => _pickDate(draft),
-          ),
-          const SizedBox(height: AtchaSpace.xl),
-          Text(
-            l10n.memoryFieldCategory,
-            style: context.type.caption.copyWith(
-              color: context.colors.textTertiary,
+            child: AtField(
+              controller: _title,
+              onPaper: false,
+              hint: l10n.memoryTitleHint,
+              semanticLabel: l10n.memoryFieldTitle,
+              maxLength: MemoryRules.titleMax,
+              textCapitalization: TextCapitalization.sentences,
+              textInputAction: TextInputAction.next,
+              onChanged: (v) => _edit((d) => d.copyWith(title: v)),
             ),
           ),
-          const SizedBox(height: AtchaSpace.sm),
+          const SizedBox(height: 18),
+          _Labelled(
+            label: l10n.memoryFieldDate,
+            child: _DateRow(
+              label: l10n.memoryFieldDate,
+              value: DateFormat.yMMMMd(locale).format(draft.happenedOn),
+              onPressed: s.saving ? null : () => _pickDate(draft),
+            ),
+          ),
+          const SizedBox(height: 22),
+          Text(l10n.memoryFieldCategory, style: labelStyle),
+          const SizedBox(height: 8),
           Wrap(
-            spacing: AtchaSpace.sm,
-            runSpacing: AtchaSpace.sm,
+            spacing: 8,
+            runSpacing: 8,
             children: [
               for (final c in MemoryCategory.values)
-                AtchaChip(
-                  label: memoryCategoryName(l10n, c),
-                  selected: draft.category == c,
+                AtChip(
+                  memoryCategoryName(l10n, c),
+                  hue: AtHue.kraft,
+                  on: draft.category == c,
                   onPressed: () => _edit((d) => d.copyWith(category: c)),
                 ),
             ],
           ),
-          const SizedBox(height: AtchaSpace.x2l),
-          Row(
-            children: [
-              Expanded(child: SectionHeader(title: l10n.memoryPhotosTitle)),
-              Text(
-                l10n.memoryPhotosCount(
-                  s.photos.length,
-                  MemoryRules.photosPerMemory,
-                ),
-                style: context.type.caption.copyWith(
-                  color: context.colors.textTertiary,
-                ),
-              ),
-            ],
+          AtSectionHeader(
+            l10n.memoryPhotosTitle,
+            meta: l10n.memoryPhotosCount(
+              s.photos.length,
+              MemoryRules.photosPerMemory,
+            ),
+            top: 30,
+            bottom: 12,
           ),
-          const SizedBox(height: AtchaSpace.md),
           GridView.count(
             crossAxisCount: 3,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: AtchaSpace.sm,
-            crossAxisSpacing: AtchaSpace.sm,
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 12,
             children: [
               for (final (i, p) in s.photos.indexed)
                 EditorPhotoTile(
@@ -435,28 +436,112 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
                 ),
             ],
           ),
-          const SizedBox(height: AtchaSpace.md),
-          _Note(icon: AtchaIcons.lock, text: l10n.memoryPhotoPrivacy),
-          const SizedBox(height: AtchaSpace.x2l),
-          AtchaTextField(
-            controller: _location,
+          const SizedBox(height: 12),
+          _Note(icon: AtIcons.key, text: l10n.memoryPhotoPrivacy),
+          const SizedBox(height: 28),
+          _Labelled(
             label: l10n.memoryFieldLocation,
-            hint: l10n.memoryLocationHint,
-            maxLength: MemoryRules.locationMax,
-            textCapitalization: TextCapitalization.words,
-            onChanged: (v) => _edit((d) => d.copyWith(locationLabel: v)),
+            child: AtField(
+              controller: _location,
+              onPaper: false,
+              icon: AtIcons.map,
+              hint: l10n.memoryLocationHint,
+              semanticLabel: l10n.memoryFieldLocation,
+              maxLength: MemoryRules.locationMax,
+              textCapitalization: TextCapitalization.words,
+              onChanged: (v) => _edit((d) => d.copyWith(locationLabel: v)),
+            ),
           ),
-          const SizedBox(height: AtchaSpace.sm),
-          _Note(icon: AtchaIcons.location, text: l10n.memoryLocationNote),
-          const SizedBox(height: AtchaSpace.xl),
-          AtchaTextArea(
-            controller: _body,
+          const SizedBox(height: 8),
+          _Note(icon: AtIcons.info, text: l10n.memoryLocationNote),
+          const SizedBox(height: 22),
+          _Labelled(
             label: l10n.memoryFieldBody,
-            hint: l10n.memoryBodyHint,
-            maxLength: MemoryRules.bodyMax,
-            onChanged: (v) => _edit((d) => d.copyWith(body: v)),
+            child: AtField(
+              controller: _body,
+              onPaper: false,
+              hint: l10n.memoryBodyHint,
+              semanticLabel: l10n.memoryFieldBody,
+              maxLength: MemoryRules.bodyMax,
+              minLines: 5,
+              maxLines: 12,
+              textCapitalization: TextCapitalization.sentences,
+              onChanged: (v) => _edit((d) => d.copyWith(body: v)),
+            ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// A small label over a field, on the canvas.
+class _Labelled extends StatelessWidget {
+  const _Labelled({required this.label, required this.child});
+
+  final String label;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Padding(
+        padding: const EdgeInsets.only(bottom: 6),
+        child: Text(
+          label,
+          style: AtType.cap.copyWith(color: context.at.ivory2),
+        ),
+      ),
+      child,
+    ],
+  );
+}
+
+/// The day, as a field that opens the date picker.
+class _DateRow extends StatelessWidget {
+  const _DateRow({
+    required this.label,
+    required this.value,
+    required this.onPressed,
+  });
+
+  final String label;
+  final String value;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    return AtchaPressable(
+      onPressed: onPressed,
+      semanticLabel: '$label, $value',
+      excludeChildSemantics: true,
+      borderRadius: BorderRadius.circular(14),
+      scaleOnPress: false,
+      builder: (context, state) => Container(
+        constraints: const BoxConstraints(minHeight: 48),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
+          color: at.ivory.withValues(alpha: state.highlighted ? .12 : .08),
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Row(
+          children: [
+            AtIcon(AtIcons.calendar, size: 20, color: at.ivory2),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                value,
+                style: AtType.body.copyWith(
+                  color: at.ivory,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+            AtIcon(AtIcons.chevD, size: 18, color: at.ivory3),
+          ],
+        ),
       ),
     );
   }
@@ -465,26 +550,19 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
 class _Note extends StatelessWidget {
   const _Note({required this.icon, required this.text});
 
-  final IconData icon;
+  final String icon;
   final String text;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final at = context.at;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(
-          icon,
-          size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-          color: colors.textTertiary,
-        ),
-        const SizedBox(width: AtchaSpace.sm),
+        AtIcon(icon, size: 18, color: at.ivory3),
+        const SizedBox(width: 8),
         Expanded(
-          child: Text(
-            text,
-            style: context.type.caption.copyWith(color: colors.textTertiary),
-          ),
+          child: Text(text, style: AtType.cap.copyWith(color: at.ivory3)),
         ),
       ],
     );

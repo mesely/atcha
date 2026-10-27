@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,12 +6,14 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../app/router.dart';
+import '../../../app/top_actions.dart';
 import '../../../core/analytics/analytics.dart';
 import '../../../core/offline/connectivity.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
-import '../../../design/art/art.dart';
+import '../../../design/art/love.dart';
 import '../../../design/design.dart';
+import '../../discuss/presentation/discussion_providers.dart';
 import '../../monthly_review/presentation/review_entry.dart';
 import '../../notifications/presentation/push_prompt.dart';
 import '../../play/presentation/play_format.dart';
@@ -24,15 +25,18 @@ import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
 import '../../together/data/presence.dart';
 import '../../together/presentation/couple_faces.dart';
-import '../../together/presentation/us_strip.dart';
 import '../domain/daily_round.dart';
 import '../domain/today_card_state.dart';
 import '../domain/today_payload.dart';
 import 'today_controller.dart';
-import 'widgets/daily_question_invitation.dart';
 import 'widgets/daily_skip.dart';
+import 'widgets/today_closure.dart';
+import 'widgets/today_head.dart';
+import 'widgets/today_hero.dart';
 import 'widgets/today_loop.dart';
 import 'widgets/today_progress.dart';
+import 'widgets/today_rows.dart';
+import 'widgets/today_states.dart';
 import 'widgets/waiting_room.dart';
 
 /// How often Today re-checks while it is waiting on someone (states 2, 3),
@@ -40,9 +44,10 @@ import 'widgets/waiting_room.dart';
 const todayPollInterval = Duration(seconds: 60);
 
 /// "Bugün birlikte ne yapacağız?" — exactly three invitations: the day's
-/// question (the emotional anchor, dominant), today's quiz and today's
-/// game (five items each, one tap opens the whole round). Nothing else
-/// competes here: more lives in Keşfet, history in Konuş.
+/// question (the emotional anchor), today's quiz and today's game (five
+/// items each, one tap opens the whole round). The day's open step is one
+/// paper card (the board's hero); the others are rows on the day's rail.
+/// Nothing else competes here: more lives in Keşfet, history in Konuş.
 class TodayScreen extends ConsumerStatefulWidget {
   const TodayScreen({super.key});
 
@@ -53,8 +58,6 @@ class TodayScreen extends ConsumerStatefulWidget {
 class _TodayScreenState extends ConsumerState<TodayScreen> {
   late final AppLifecycleListener _lifecycle;
   Timer? _poll;
-  Timer? _rhythmTimer;
-  bool _showRhythm = false;
   bool _resumed = true;
   bool _sessionNudged = false;
 
@@ -68,10 +71,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   @override
   void initState() {
     super.initState();
-    // The week's rhythm is read once Today is on screen, never at start.
-    _rhythmTimer = Timer(const Duration(milliseconds: 1800), () {
-      if (mounted) setState(() => _showRhythm = true);
-    });
     _lifecycle = AppLifecycleListener(
       onResume: () {
         _resumed = true;
@@ -83,7 +82,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
 
   @override
   void dispose() {
-    _rhythmTimer?.cancel();
     _poll?.cancel();
     _lifecycle.dispose();
     super.dispose();
@@ -268,71 +266,53 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     });
 
     final offline = !online || (view?.offline ?? false);
-    final bottomInset = MediaQuery.paddingOf(context).bottom;
+    final inset = MediaQuery.paddingOf(context);
+    final content = _content(context, today, card, pending, session);
 
     return Scaffold(
       body: SafeArea(
         bottom: false,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        child: Stack(
           children: [
-            OfflineBanner(visible: offline && today.hasValue),
-            Expanded(
-              child: AtchaRefresh(
-                onRefresh: _refreshAll,
-                // The day fills the screen: on a tall phone the spare height
-                // goes between the sections (each gap grows up to a cap), not
-                // into one blank block under the game card. When the words
-                // outgrow the screen (2× text, short phones) it scrolls.
-                child: CustomScrollView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  slivers: [
-                    SliverFillRemaining(
-                      hasScrollBody: false,
-                      // Padding inside the fill, so the bottom inset
-                      // (which already clears the floating tab bar) is
-                      // part of the screen, not added after it.
-                      child: Padding(
-                        padding: EdgeInsets.fromLTRB(
-                          AtchaSpace.gutter,
-                          AtchaSpace.md,
-                          AtchaSpace.gutter,
-                          AtchaSpace.lg + bottomInset,
-                        ),
-                        child: Align(
-                          alignment: Alignment.topCenter,
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(
-                              maxWidth: AtchaSpace.readable,
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                _Header(
-                                  day: view?.payload.day,
-                                  session: session,
-                                ),
-                                const SizedBox(height: AtchaSpace.lg),
-                                ..._content(
-                                  context,
-                                  today,
-                                  card,
-                                  pending,
-                                  session,
-                                ),
-                                // Whatever the caps leave stays at the end,
-                                // under the last card.
-                                const Spacer(),
-                              ],
-                            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                OfflineBanner(visible: offline && today.hasValue),
+                Expanded(
+                  child: AtchaRefresh(
+                    onRefresh: _refreshAll,
+                    child: SingleChildScrollView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      // The body runs under the nav shelf: the bottom inset
+                      // already is its height.
+                      padding: EdgeInsets.fromLTRB(
+                        AtchaSpace.gutter,
+                        4,
+                        AtchaSpace.gutter,
+                        inset.bottom + 26,
+                      ),
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(
+                            maxWidth: AtchaSpace.readable,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: content.children,
                           ),
                         ),
                       ),
                     ),
-                  ],
+                  ),
                 ),
-              ),
+              ],
             ),
+            // The day is done: the two of you stand on the nav shelf.
+            if (content.standing)
+              const AtOnBar(
+                right: 10,
+                child: LoveFigure(AtchaLove.walk, height: 190, settle: false),
+              ),
           ],
         ),
       ),
@@ -349,7 +329,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     unawaited(Future.microtask(ref.read(sessionProvider.notifier).refresh));
   }
 
-  List<Widget> _content(
+  /// What the page is made of, and whether the pair stands on the shelf.
+  ({List<Widget> children, bool standing}) _content(
     BuildContext context,
     AsyncValue<TodayView> today,
     TodayCardState? card,
@@ -358,17 +339,33 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   ) {
     final l10n = context.l10n;
     final view = today.value;
+    const top = TodayTopRow();
+    ({List<Widget> children, bool standing}) page(List<Widget> c) =>
+        (children: c, standing: false);
+
     if (view == null) {
       if (today.hasError && !today.isLoading) {
-        return [
-          const SizedBox(height: AtchaSpace.x2l),
-          ErrorState(
+        return page([
+          top,
+          TodayNotice(
+            title: null,
             message: mapError(today.error!).message(l10n),
-            onRetry: () => ref.invalidate(todayControllerProvider),
+            actionLabel: l10n.commonRetry,
+            object: 'mend',
+            hue: AtHue.nar,
+            onAction: () => ref.invalidate(todayControllerProvider),
           ),
-        ];
+        ]);
       }
-      return const [TodayHeroSkeleton()];
+      return page([
+        top,
+        const SizedBox(height: 18),
+        TodayHead(
+          date: _dateLine(context, null),
+          headline: _greeting(context, session),
+        ),
+        const TodaySkeleton(),
+      ]);
     }
     final payload = view.payload;
     final item = payload.item;
@@ -377,77 +374,103 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         : (payload.partner?.firstName.isNotEmpty == true
               ? payload.partner!.firstName
               : l10n.partnerFallbackName);
-    final art = _art(payload);
     final presence = ref.watch(partnerPresenceProvider).value;
+    final date = _dateLine(context, payload.day);
+    final greeting = _greeting(context, session);
+    final lang = Localizations.localeOf(context).languageCode;
 
     // Before the partner joins: the user's own first answer, then a waiting
-    // room with three things to do; no rounds, no strip.
+    // room with three things to do; no rounds.
     if (item != null && card?.stage == TodayStage.partnerNotLinked) {
       final questionLocked = payload.locked('question') && !card!.myAnswered;
       final skip = !questionLocked && !card!.myAnswered
           ? DailySkipLink(itemId: item.id, onSkipped: _today.refresh)
           : null;
-      return [
-        DailyQuestionInvitation(
-          prompt: item.prompt.resolve(
-            Localizations.localeOf(context).languageCode,
-          ),
-          art: art[0],
-          status: card.myAnswered ? l10n.todayAnswerKept : l10n.todayAnswer,
-          waiting: card.myAnswered,
-          locked: questionLocked,
-          onPressed: () => questionLocked
-              ? unawaited(_openAtchaPlus('question', () => _openItem(item)))
-              : unawaited(_openItem(item)),
+      final entry = _questionEntry(
+        context,
+        payload,
+        item,
+        card,
+        partnerName,
+        presence,
+      );
+      final joining = payload.partner?.firstName;
+      final waitingBody = joining == null || joining.isEmpty
+          ? l10n.waitingRoomBodyAnonymous
+          : l10n.waitingRoomBody(joining);
+      return page([
+        top,
+        const SizedBox(height: 18),
+        TodayHead(
+          date: date,
+          headline: card.myAnswered ? l10n.todayHeadWaiting : greeting,
+          sub: card.myAnswered ? waitingBody : null,
         ),
-        ?skip,
-        const SizedBox(height: 14),
+        SizedBox(height: card.myAnswered ? 96 : 84),
+        TodayHero(
+          entry: entry,
+          kind: card.myAnswered ? TodayHeroKind.waiting : TodayHeroKind.invite,
+          caption: l10n.todayInviteCaption,
+          sealedTitle: l10n.todaySealedTitle,
+          sealedBody: l10n.todaySealedBody,
+          footer: skip,
+        ),
         WaitingRoomCard(
           answered: card.myAnswered,
           partnerName: payload.partner?.firstName,
         ),
-      ];
+      ]);
     }
 
     // The day keeps its order (the question, the quiz, the game) so the
-    // progress rail only ever fills; which of them is open as a card is
+    // progress rail only ever fills; which of them is the open card is
     // decided by what matters most right now.
     final entries = <TodayEntry>[
       if (item != null && card != null)
-        _questionEntry(
-          context,
-          payload,
-          item,
-          card,
-          partnerName,
-          art[0],
-          presence,
-        ),
-      for (final (slot, round, a) in [
-        (TodaySlot.quiz, payload.rounds?.quiz, art[1]),
-        (TodaySlot.game, payload.rounds?.game, art[2]),
+        _questionEntry(context, payload, item, card, partnerName, presence),
+      for (final (slot, round) in [
+        (TodaySlot.quiz, payload.rounds?.quiz),
+        (TodaySlot.game, payload.rounds?.game),
       ])
         if (round != null)
-          _roundEntry(context, payload, slot, round, partnerName, a, presence),
+          _roundEntry(context, payload, slot, round, partnerName, presence),
     ];
     final ordered = todayOrder(entries);
-    final focus = ordered.isNotEmpty && ordered.first.actionable
+    var focus = ordered.isNotEmpty && ordered.first.actionable
         ? ordered.first
         : null;
-    // What the free plan keeps closed follows what is open to you; both keep
-    // the day's own order.
-    final day = [
-      for (final e in entries)
-        if (!e.locked) e,
-      for (final e in entries)
-        if (e.locked) e,
-    ];
+    final question = entries
+        .where((e) => e.slot == TodaySlot.question)
+        .firstOrNull;
+    // Your answer waits for your partner and nothing else asks for you: the
+    // sealed envelope is the day's card (the board's "kapalı zarfta").
+    final sealed =
+        focus == null &&
+        question != null &&
+        card?.stage == TodayStage.youAnswered &&
+        !question.locked;
+    if (sealed) focus = question;
+
     final steps = card == null ? null : _steps(payload, card);
     final allDone =
         steps != null &&
         payload.rounds?.quiz != null &&
         payload.rounds?.game != null &&
         todayAllDone(steps);
+    // The day closes on a conversation once nothing is left to open: your
+    // answers waiting to be opened come first.
+    final closing = allDone && focus == null;
+    final rail = todayRailStates(
+      [for (final e in entries) e.step],
+      locked: {
+        for (final (i, e) in entries.indexed)
+          if (e.locked) i,
+      },
+    );
+    final railOf = {for (final (i, e) in entries.indexed) e.slot: rail[i]};
+
+    // The skip link, while nobody has answered; a line when your partner is
+    // on the open card right now.
     final questionFresh =
         item != null &&
         card != null &&
@@ -456,115 +479,214 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         card.stage != TodayStage.revealed &&
         card.stage != TodayStage.reacted &&
         !payload.locked('question');
-    final skip = questionFresh
-        ? DailySkipLink(itemId: item.id, onSkipped: _today.refresh)
-        : null;
-    final deep = _deepTime(context, session, allDone);
-    final status = steps == null
-        ? null
-        : todaySummary(
-            steps,
-            language: Localizations.localeOf(context).toLanguageTag(),
-            partnerName: partnerName,
-            complete:
-                payload.rounds?.quiz != null && payload.rounds?.game != null,
-          );
-
-    // Quiet extras under an entry: the skip link under the question, a line
-    // when your partner is on the focus right now.
-    Widget? footerFor(TodayEntry e) {
-      final isFocus = e.slot == focus?.slot;
-      if (e.slot == TodaySlot.question && skip != null) {
-        return isFocus
-            ? Padding(
-                padding: const EdgeInsets.only(top: AtchaSpace.sm),
-                child: Center(child: skip),
-              )
-            : Align(alignment: AlignmentDirectional.centerEnd, child: skip);
-      }
-      if (isFocus && e.partnerHere) {
-        return Padding(
-          padding: const EdgeInsets.only(top: AtchaSpace.sm),
+    Widget? footer;
+    if (focus != null) {
+      if (focus.slot == TodaySlot.question && questionFresh) {
+        footer = DailySkipLink(itemId: item.id, onSkipped: _today.refresh);
+      } else if (focus.partnerHere) {
+        footer = SizedBox(
+          height: 44,
           child: Center(
             child: Text(
               l10n.presenceOnThis,
-              style: context.type.footnote.copyWith(
-                color: context.colors.todayQuestionAccent,
-              ),
+              style: AtType.cap.copyWith(color: context.at.ink2),
             ),
           ),
         );
       }
-      return null;
     }
 
-    final footers = <TodaySlot, Widget>{
-      for (final e in entries) e.slot: ?footerFor(e),
-    };
+    // Which headline the day wears.
+    final TodayHeroKind? kind;
+    final String headline;
+    String? sub;
+    var subWidth = 300.0;
+    if (closing) {
+      kind = null;
+      headline = l10n.todayClosureTitle;
+      sub = l10n.todayClosureBody;
+    } else if (focus != null && focus.slot == TodaySlot.question) {
+      switch (card?.stage) {
+        case TodayStage.youAnswered:
+          kind = TodayHeroKind.waiting;
+          headline = l10n.todayHeadWaiting;
+          sub = l10n.todayHeadWaitingBody(partnerName);
+          subWidth = 290;
+        case TodayStage.partnerAnswered:
+          kind = TodayHeroKind.partner;
+          headline = l10n.todayHeadPartner(partnerName);
+          sub = l10n.todayHeadPartnerBody;
+        case TodayStage.bothAnswered:
+          kind = TodayHeroKind.ready;
+          headline = l10n.todayHeadReady;
+          sub = l10n.todayHeadReadyBody;
+        default:
+          kind = TodayHeroKind.invite;
+          headline = greeting;
+      }
+    } else {
+      kind = focus == null ? null : TodayHeroKind.invite;
+      headline = greeting;
+    }
+    final here = session?.isConnected == true && (presence?.inApp ?? false);
+    if (sub == null && here && !closing) {
+      sub = l10n.presenceHere(partnerName);
+    }
 
-    return [
-      UsStrip(statusLine: status),
-      if (item == null && entries.isEmpty)
-        EmptyState(
-          title: l10n.todayEmptyTitle,
-          message: l10n.todayEmptyBody,
-          art: const LoveScene(LoveSpot.empty, height: 140, settle: false),
-        ),
-      // All three done: the day closes on a conversation, and the rail below
-      // is full.
-      if (allDone) ...[
-        TodayClosureCard(
-          onOpenConversation: () => unawaited(_openBestThread(payload)),
-        ),
-        const SizedBox(height: AtchaSpace.lg),
-      ],
-      if (day.isNotEmpty)
-        TodayRailList(entries: day, focus: focus?.slot, footers: footers),
-      // The month's review, once its window opens (draws nothing before).
-      const Padding(
-        padding: EdgeInsets.only(top: AtchaSpace.sm),
-        child: MonthlyReviewTodayLine(),
+    final rest = [
+      for (final e in entries)
+        if (e.slot != focus?.slot && !e.done) e,
+    ];
+    final finished = [
+      for (final e in entries)
+        if (e.slot != focus?.slot && e.done) e,
+    ];
+    List<RailState> statesOf(List<TodayEntry> list) => [
+      for (final e in list) railOf[e.slot]!,
+    ];
+    final deep = _deepTime(context, session, allDone);
+    // At large text the pair steps off the shelf: the rows take the width.
+    // The pair also stays home on a short screen, where it would reach the
+    // paper above it.
+    final room =
+        MediaQuery.textScalerOf(context).scale(1) < 1.5 &&
+        MediaQuery.sizeOf(context).height >= 760;
+    final stand = closing && room ? 104.0 : 0.0;
+    final empty = item == null && entries.isEmpty;
+
+    final children = <Widget>[
+      top,
+      const SizedBox(height: 18),
+      TodayHead(
+        date: date,
+        headline: headline,
+        sub: sub,
+        subMaxWidth: subWidth,
       ),
-      // Not done yet: the week so far, quietly, so there is a reason to come
-      // back (the closure card carries it once the day is done).
-      if (_showRhythm && !allDone && session?.isConnected == true) ...[
-        const SizedBox(height: AtchaSpace.lg),
-        const TodayRhythmFooter(),
+      if (empty)
+        TodayNotice(title: l10n.todayEmptyTitle, message: l10n.todayEmptyBody),
+      if (closing && item != null) ...[
+        const SizedBox(height: 22),
+        TodayClosurePaper(
+          prompt: item.prompt.resolve(lang),
+          onOpen: () => unawaited(_openBestThread(payload)),
+          onStarter: (text) => unawaited(_startWith(item, text)),
+        ),
       ],
-      if (deep != null) ...[const SizedBox(height: AtchaSpace.lg), deep],
+      if (focus != null && kind != null) ...[
+        SizedBox(
+          height: switch (kind) {
+            TodayHeroKind.waiting => 96,
+            TodayHeroKind.partner => 88,
+            _ => 84,
+          },
+        ),
+        TodayHero(
+          entry: focus,
+          kind: kind,
+          caption: switch ((focus.slot, kind)) {
+            (TodaySlot.question, TodayHeroKind.invite) =>
+              l10n.todayInviteCaption,
+            (TodaySlot.question, _) => null,
+            _ => TodayRow.metaOf(context, focus),
+          },
+          sealedTitle: l10n.todaySealedTitle,
+          sealedBody: l10n.todaySealedBody,
+          footer: footer,
+        ),
+      ],
+      if (rest.isNotEmpty) ...[
+        SizedBox(height: closing ? 22 : 28),
+        AtEyebrow(l10n.todayNext),
+        TodayRows(entries: rest, states: statesOf(rest), endPadding: stand),
+      ],
+      if (finished.isNotEmpty) ...[
+        SizedBox(height: rest.isNotEmpty ? 28 : 22),
+        AtEyebrow(l10n.todayDoneList),
+        TodayRows(
+          entries: finished,
+          states: statesOf(finished),
+          endPadding: stand,
+        ),
+      ],
+      // The month's review, once its window opens (draws nothing before).
+      Padding(
+        padding: EdgeInsetsDirectional.only(top: 6, end: stand),
+        child: const MonthlyReviewTodayLine(),
+      ),
+      if (deep != null) ...[
+        const SizedBox(height: 22),
+        Padding(
+          padding: EdgeInsetsDirectional.only(end: stand),
+          child: deep,
+        ),
+      ],
       if (payload.access?.freePlan ?? false) ...[
-        const SizedBox(height: AtchaSpace.md),
+        const SizedBox(height: 18),
         Text(
           l10n.todayFreeNote,
           textAlign: TextAlign.center,
-          style: context.type.footnote.copyWith(
-            color: context.colors.textTertiary,
-          ),
+          style: AtType.cap.copyWith(color: context.at.ivory3),
         ),
       ],
       if (payload.access?.state == 'preview') ...[
-        const SizedBox(height: AtchaSpace.sm),
+        const SizedBox(height: 10),
         Center(
-          child: TextButton(
-            onPressed: () => context.push(Routes.premium(source: 'preview')),
-            child: Text(switch (payload.access?.previewExpiresAt) {
-              final end? when end.isAfter(DateTime.now()) =>
-                '${l10n.previewTitle} · ${context.l10n.todayHLeft(end.difference(DateTime.now()).inHours)}',
-              _ => l10n.previewTitle,
-            }, style: context.type.footnote),
-          ),
+          child: AtLink(switch (payload.access?.previewExpiresAt) {
+            final end? when end.isAfter(DateTime.now()) =>
+              '${l10n.previewTitle} · ${l10n.todayHLeft(end.difference(DateTime.now()).inHours)}',
+            _ => l10n.previewTitle,
+          }, onPressed: () => context.push(Routes.premium(source: 'preview'))),
         ),
       ],
-      // The page ends with the pair of the hour: a kitchen in the morning, a
-      // picnic by day, a blanket in the evening, asleep at night.
-      if (!(item == null && entries.isEmpty))
-        const LoveInterlude(LoveSpot.today, tallHeight: 180, wideHeight: 132),
       PushPromptOnFirstReveal(
         revealed:
             card?.stage == TodayStage.revealed ||
             card?.stage == TodayStage.reacted,
       ),
     ];
+    return (children: children, standing: closing && room);
+  }
+
+  /// "24 Ekim · Cumartesi", from the couple's day (or the clock).
+  String _dateLine(BuildContext context, DateTime? day) {
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final date = day ?? ref.read(clockProvider)();
+    return '${DateFormat.MMMMd(locale).format(date)} · '
+        '${DateFormat.EEEE(locale).format(date)}';
+  }
+
+  /// "İyi akşamlar, *Defne*": by the hour, with your name as the accent.
+  String _greeting(BuildContext context, SessionSnapshot? session) {
+    final l10n = context.l10n;
+    final now = ref.read(clockProvider)();
+    final greeting = switch (now.hour) {
+      >= 5 && < 12 => l10n.todayGreetingMorning,
+      >= 12 && < 18 => l10n.todayGreetingDay,
+      >= 18 && < 23 => l10n.todayGreetingEvening,
+      _ => l10n.todayGreetingNight,
+    };
+    final name = (session?.me.firstName ?? '').replaceAll(RegExp('[<>]'), '');
+    return name.isEmpty ? greeting : l10n.todayGreetingName(greeting, name);
+  }
+
+  /// A chip of the closure: that line goes into the question's conversation,
+  /// and the conversation opens with it.
+  Future<void> _startWith(ActivityItem item, String text) async {
+    final thread = discussionProvider(item.activityId);
+    // Kept alive until the conversation is on screen (it listens itself).
+    final hold = ref.listenManual(thread, (_, _) {});
+    try {
+      await ref.read(thread.future);
+      unawaited(ref.read(thread.notifier).send(text));
+    } on Object {
+      // Offline or not loaded: the conversation still opens, without the line.
+    }
+    try {
+      if (mounted) await _openTalk(item);
+    } finally {
+      hold.close();
+    }
   }
 
   TodayEntry _questionEntry(
@@ -573,7 +695,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     ActivityItem item,
     TodayCardState card,
     String partnerName,
-    AtchaArtwork? art,
     PartnerHere? presence,
   ) {
     final l10n = context.l10n;
@@ -585,7 +706,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final here = presence?.on(PresenceSurface.item(item.id)) ?? false;
     final status = switch (card.stage) {
       TodayStage.bothAnswered => l10n.todayFocusReady,
-      TodayStage.revealed || TodayStage.reacted => l10n.todayRoundDone,
+      TodayStage.revealed || TodayStage.reacted => l10n.todayFocusReady,
       _ when card.myAnswered => l10n.todayRoundWaiting(partnerName),
       _ when card.partnerAnswered => l10n.todayPartnerWaitingOnYou(partnerName),
       _ => l10n.todayFocusQuestionOpen,
@@ -618,7 +739,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       partnerHere: here,
       locked: locked,
       unread: payload.discussion?.unreadCount ?? 0,
-      art: art,
       onOpen: () => locked
           ? unawaited(_openAtchaPlus('question', () => _openItem(item)))
           : revealed
@@ -635,7 +755,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     TodaySlot slot,
     DailyRound round,
     String partnerName,
-    AtchaArtwork? art,
     PartnerHere? presence,
   ) {
     final l10n = context.l10n;
@@ -705,7 +824,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       partnerHere: here,
       locked: locked,
       unread: round.unreadCount,
-      art: art,
       gameTypeId: round.gameTypeId,
       onOpen: () => unawaited(
         locked
@@ -771,10 +889,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           .difference(DateTime(now.year, now.month, now.day))
           .inDays;
       if (days <= 7 && next.year > start.year) {
-        return DeepTimeEntry(
+        return TodayDeepRow(
           title: l10n.deepAnniversaryTitle,
           detail: l10n.deepAnniversaryBody,
-          art: AtchaArtwork.capsuleSealed,
+          object: 'letter',
+          hue: AtHue.kraft,
           onPressed: () => open(Routes.capsule, 'capsule'),
         );
       }
@@ -782,10 +901,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final yearSeason =
         (now.month == 12 && now.day >= 20) || (now.month == 1 && now.day <= 15);
     if (yearSeason && session?.isConnected == true) {
-      return DeepTimeEntry(
+      return TodayDeepRow(
         title: l10n.deepYearTitle,
         detail: l10n.deepYearBody,
-        art: AtchaArtwork.yearInReview,
+        object: 'star',
+        hue: AtHue.saffron,
         onPressed: () => open(Routes.year, 'year'),
       );
     }
@@ -794,25 +914,15 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         now.weekday == DateTime.saturday ||
         now.weekday == DateTime.sunday;
     if (allDone && (weekend || now.hour >= 19)) {
-      return DeepTimeEntry(
+      return TodayDeepRow(
         title: l10n.deepTimeTitle,
         detail: l10n.deepTimeBody,
-        art: AtchaArtwork.timeTogether,
+        object: 'sunset',
+        hue: AtHue.cini,
         onPressed: () => open(Routes.exploreDeep, 'explore', tab: true),
       );
     }
     return null;
-  }
-
-  /// The art of the day's question, quiz and game: three different looks,
-  /// even when all three come from one topic.
-  static List<AtchaArtwork?> _art(TodayPayload payload) {
-    final rounds = payload.rounds;
-    return AtchaArtwork.forToday([
-      (packId: payload.item?.packId, fallback: AtchaArtwork.dailyQuestion),
-      for (final r in [rounds?.quiz, rounds?.game])
-        (packId: r?.packId, fallback: AtchaArtwork.forGameType(r?.gameTypeId)),
-    ]);
   }
 
   /// Where each of you is with the question, the quiz and the game, from
@@ -840,82 +950,39 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   }
 }
 
-/// A gap in Today's vertical rhythm: at least [min] (short phones, large
-/// text), growing with the screen's spare height up to [max]. Gaps share
-/// the spare height in proportion to their minimums. (A flex factor equal
-/// to the minimum also keeps the column's intrinsic height exact, which
-/// the fill-the-screen sliver measures.)
-class TodayGap extends StatelessWidget {
-  const TodayGap({super.key, required this.min, required this.max});
+/// A deeper thing at the right moment (Layer 3), as a board row: never more
+/// than one, and only when the day's loop is not asking for anything.
+class TodayDeepRow extends StatelessWidget {
+  const TodayDeepRow({
+    super.key,
+    required this.title,
+    required this.detail,
+    required this.object,
+    required this.hue,
+    required this.onPressed,
+  });
 
-  final double min;
-  final double max;
-
-  @override
-  Widget build(BuildContext context) => Flexible(
-    flex: math.max(1, min.round()),
-    child: ConstrainedBox(
-      constraints: BoxConstraints(minHeight: min, maxHeight: max),
-      child: const SizedBox.expand(),
-    ),
-  );
-}
-
-/// The date as a quiet eyebrow and a warm greeting by name. The bell and
-/// the two of you sit in the shell's pinned top actions.
-class _Header extends ConsumerWidget {
-  const _Header({required this.day, required this.session});
-
-  final DateTime? day;
-  final SessionSnapshot? session;
+  final String title;
+  final String detail;
+  final String object;
+  final AtHue hue;
+  final VoidCallback onPressed;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final locale = Localizations.localeOf(context).toLanguageTag();
-    final now = ref.read(clockProvider)();
-    final date = day ?? now;
-    final name = session?.me.firstName ?? '';
-    final greeting = switch (now.hour) {
-      >= 5 && < 12 => l10n.todayGreetingMorning,
-      >= 12 && < 18 => l10n.todayGreetingDay,
-      >= 18 && < 23 => l10n.todayGreetingEvening,
-      _ => l10n.todayGreetingNight,
-    };
-    return Row(
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Semantics(
-                label: DateFormat.yMMMMEEEEd(locale).format(date),
-                excludeSemantics: true,
-                child: Eyebrow.parts([
-                  DateFormat.MMMMd(locale).format(date),
-                  DateFormat.EEEE(locale).format(date),
-                ]),
-              ),
-              const SizedBox(height: AtchaSpace.xs),
-              Semantics(
-                header: true,
-                child: Text(
-                  name.isEmpty ? greeting : l10n.todayGreeting(greeting, name),
-                  // The one personal line of the app, set in the serif.
-                  style: context.type.moment.copyWith(
-                    fontSize: 31,
-                    height: 1.12,
-                    fontWeight: FontWeight.w400,
-                    letterSpacing: -0.6,
-                    color: context.colors.textPrimary,
-                  ),
-                  textScaler: AtchaType.displayScaler(context),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
+  Widget build(BuildContext context) {
+    return AtchaPressable(
+      key: const ValueKey('today-deep-time'),
+      onPressed: onPressed,
+      semanticLabel: '$title. $detail',
+      excludeChildSemantics: true,
+      scaleOnPress: false,
+      builder: (context, state) => AtRow(
+        title: title,
+        meta: detail,
+        hue: hue,
+        object: object,
+        divider: false,
+      ),
     );
   }
 }

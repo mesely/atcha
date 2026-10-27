@@ -2,14 +2,15 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../../../../../design/art/art.dart';
 import '../../../../../design/design.dart';
 import '../../../../question/domain/activity_item.dart';
+import 'round_choices.dart';
+import 'round_look.dart';
 import 'round_turn.dart';
 
-/// Would You Rather: two opposed halves, ivory paper above and the family's
-/// deep champagne below, with a "ya da" medallion on the seam. Choosing
-/// lights the side you took and lets the other recede.
+/// Would You Rather: the question on the canvas, then two cards of paper, one
+/// above the other, "ya da" on the seam. The one you take is filled with the
+/// family's hue and straightens; the other steps back.
 class WouldYouRatherComposer extends StatelessWidget {
   const WouldYouRatherComposer({super.key, required this.turn});
 
@@ -17,50 +18,37 @@ class WouldYouRatherComposer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
     final options = turn.item.options;
     final picked = turn.choice;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          turn.prompt(context),
-          textAlign: TextAlign.center,
-          style: type.title2.copyWith(color: colors.textPrimary),
-          textScaler: AtchaType.displayScaler(context),
-        ),
-        const SizedBox(height: AtchaSpace.x2l),
-        Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final (i, option) in options.take(2).indexed) ...[
-                  if (i == 1) const SizedBox(height: AtchaSpace.md),
-                  _WyrHalf(
-                    turn: turn,
-                    option: option,
-                    index: i,
-                    light: i == 0,
-                    selected: picked == option.id,
-                    dimmed: picked != null && picked != option.id,
-                    medallion: i == 1,
-                  ),
-                ],
-              ],
-            ),
-            // The balance, weighing the two, perched on the first card.
-            Positioned(
-              top: -AtchaSpace.x2l,
-              right: -AtchaSpace.md,
-              child: IgnorePointer(
-                child: ObjectGlyph(turn.look.object, size: 80),
+        RoundHeading(prompt: turn.prompt(context)),
+        const SizedBox(height: 28),
+        for (final (i, option) in options.take(2).indexed) ...[
+          if (i == 1) const SizedBox(height: 16),
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              _WyrHalf(
+                turn: turn,
+                option: option,
+                first: i == 0,
+                selected: picked == option.id,
+                dimmed: picked != null && picked != option.id,
               ),
-            ),
-          ],
-        ),
+              // The seam belongs to neither side: it stays lit whichever
+              // recedes.
+              if (i == 1)
+                const Positioned(
+                  top: -34,
+                  left: 0,
+                  right: 0,
+                  child: Center(child: RoundOrCoin()),
+                ),
+            ],
+          ),
+        ],
       ],
     );
   }
@@ -70,189 +58,78 @@ class _WyrHalf extends StatelessWidget {
   const _WyrHalf({
     required this.turn,
     required this.option,
-    required this.index,
-    required this.light,
+    required this.first,
     required this.selected,
     required this.dimmed,
-    required this.medallion,
   });
 
   final RoundTurn turn;
   final ItemOption option;
-  final int index;
-  final bool light;
+  final bool first;
   final bool selected;
   final bool dimmed;
-  final bool medallion;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final motion = context.motion;
-    final world = turn.look.world(context);
-    final champagne = world.ink;
     final label = turn.optionLabel(context, option);
-
-    Widget face(AtchaPressState state) {
-      final card = AnimatedContainer(
-        duration: motion.fast,
+    final ink = at.hue(turn.look.hue);
+    return AtchaPressable(
+      onPressed: () => turn.onChanged(ChoiceAnswer(option.id)),
+      selected: selected,
+      inMutuallyExclusiveGroup: true,
+      selectionHaptic: true,
+      semanticLabel: label,
+      excludeChildSemantics: true,
+      borderRadius: BorderRadius.circular(22),
+      pressScale: motion.pressScaleSubtle,
+      builder: (context, state) => AnimatedScale(
+        duration: motion.slow,
         curve: motion.snapCurve,
-        width: double.infinity,
-        alignment: Alignment.center,
-        constraints: const BoxConstraints(minHeight: 184),
-        padding: const EdgeInsets.fromLTRB(
-          AtchaSpace.xl,
-          AtchaSpace.xl,
-          AtchaSpace.xl,
-          AtchaSpace.xl,
-        ),
-        decoration: BoxDecoration(
-          borderRadius: AtchaRadius.lgAll,
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: light
-                ? [colors.paperHighlight, colors.paper]
-                : [
-                    Color.lerp(world.deep, champagne, selected ? 0.22 : 0.08)!,
-                    colors.backgroundPrimary,
-                  ],
-          ),
-          border: Border.all(
-            color: selected
-                ? champagne
-                : light
-                ? colors.paperBorder
-                : champagne.withValues(alpha: 0.28),
-            width: selected ? 2 : 1,
-          ),
-          boxShadow: [
-            ...light ? colors.paperShadow : colors.floatingShadow,
-            if (selected) ...colors.glowShadow(champagne, strength: 1.2),
-          ],
-        ),
-        child: HeroScope(
-          inverse: light,
-          child: Builder(
-            builder: (context) => Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
+        scale: selected ? 1.02 : (dimmed ? .965 : 1),
+        child: AnimatedOpacity(
+          duration: motion.base,
+          opacity: dimmed ? .86 : 1,
+          child: AtPaper(
+            tilt: selected ? 0 : (first ? -1.1 : 1.1),
+            color: selected ? ink.ink : null,
+            padding: const EdgeInsets.fromLTRB(26, 26, 26, 26),
+            tapes: [
+              if (!selected)
+                AtTapeSpec(
+                  turn.look.hue,
+                  left: first ? 28 : null,
+                  right: first ? null : 28,
+                  tilt: first ? -4 : 4,
+                  width: 64,
+                  height: 22,
+                ),
+            ],
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 96),
+              child: Center(
+                child: Text(
                   label,
                   textAlign: TextAlign.center,
-                  style: type.title2.copyWith(color: context.ink),
                   textScaler: AtchaType.displayScaler(context),
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
-      return Stack(
-        clipBehavior: Clip.none,
-        children: [
-          card,
-          Positioned(
-            top: AtchaSpace.md,
-            right: AtchaSpace.md,
-            child: AnimatedScale(
-              duration: motion.fast,
-              curve: motion.snapCurve,
-              scale: selected ? 1 : 0,
-              child: Container(
-                width: 28,
-                height: 28,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: champagne,
-                ),
-                child: Icon(
-                  AtchaIcons.check,
-                  size: AtchaIcons.sizeSmall,
-                  color: colors.onFamilyInk,
+                  style: AtType.h3.copyWith(
+                    fontSize: 23,
+                    height: 29 / 23,
+                    color: selected ? RoundLook.onHue : at.ink,
+                  ),
                 ),
               ),
             ),
           ),
-        ],
-      );
-    }
-
-    final half = AnimatedOpacity(
-      duration: motion.fast,
-      opacity: dimmed ? 0.8 : 1,
-      child: AnimatedScale(
-        duration: motion.fast,
-        curve: motion.snapCurve,
-        scale: selected ? 1.03 : (dimmed ? 0.94 : 1),
-        child: Transform.rotate(
-          angle: light ? -0.012 : 0.012,
-          child: AtchaPressable(
-            onPressed: () => turn.onChanged(ChoiceAnswer(option.id)),
-            selected: selected,
-            inMutuallyExclusiveGroup: true,
-            selectionHaptic: true,
-            semanticLabel: label,
-            excludeChildSemantics: true,
-            borderRadius: AtchaRadius.lgAll,
-            pressScale: motion.pressScaleSubtle,
-            builder: (context, state) => face(state),
-          ),
-        ),
-      ),
-    );
-    if (!medallion) return half;
-    // The seam belongs to neither side: it stays lit whichever recedes.
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        half,
-        Positioned(
-          top: -AtchaSpace.md / 2 - 30,
-          left: 0,
-          right: 0,
-          child: Center(child: _OrMedallion(color: champagne)),
-        ),
-      ],
-    );
-  }
-}
-
-/// The seam between two halves: "ya da" in a medallion.
-class _OrMedallion extends StatelessWidget {
-  const _OrMedallion({required this.color});
-
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return ExcludeSemantics(
-      child: Container(
-        width: 60,
-        height: 60,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: colors.backgroundPrimary,
-          border: Border.all(color: color, width: 1.5),
-          boxShadow: colors.floatingShadow,
-        ),
-        child: Text(
-          context.l10n.roundOr,
-          style: context.type.subhead.copyWith(
-            color: color,
-            fontWeight: FontWeight.w600,
-          ),
         ),
       ),
     );
   }
 }
 
-/// This or That: quick-fire. The screen splits in two; tap a half (or
-/// swipe toward it) and the round moves on by itself a beat later. A
+/// This or That: quick-fire. The two sides sit next to each other; tap one
+/// (or swipe toward it) and the round moves on by itself a beat later. A
 /// second tap in that beat changes your mind. With a screen reader the
 /// beat waits for the send button instead ([RoundTurn.onCommit] null).
 class ThisOrThatComposer extends StatefulWidget {
@@ -289,27 +166,30 @@ class _ThisOrThatComposerState extends State<ThisOrThatComposer> {
   @override
   Widget build(BuildContext context) {
     final turn = widget.turn;
-    final colors = context.colors;
-    final type = context.type;
-    final world = turn.look.world(context);
+    final at = context.at;
     final options = turn.item.options.take(2).toList();
     final picked = turn.choice;
-    final height = (MediaQuery.sizeOf(context).height * 0.42).clamp(
-      260.0,
-      400.0,
+    final height = (MediaQuery.sizeOf(context).height * 0.36).clamp(
+      240.0,
+      340.0,
     );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _DeckPips(index: turn.index, total: turn.total, color: world.ink),
-        const SizedBox(height: AtchaSpace.xl),
-        Text(
-          turn.prompt(context),
-          textAlign: TextAlign.center,
-          style: type.headline.copyWith(color: colors.textSecondary),
+        _DeckPips(
+          index: turn.index,
+          total: turn.total,
+          color: at.hue(turn.look.hue).ink,
         ),
-        const SizedBox(height: AtchaSpace.lg),
+        const SizedBox(height: 22),
+        RoundHeading(
+          prompt: turn.prompt(context),
+          center: true,
+          size: 24,
+          line: 30,
+        ),
+        const SizedBox(height: 22),
         GestureDetector(
           onHorizontalDragEnd: options.length < 2
               ? null
@@ -327,7 +207,7 @@ class _ThisOrThatComposerState extends State<ThisOrThatComposer> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     for (final (i, option) in options.indexed) ...[
-                      if (i == 1) const SizedBox(width: AtchaSpace.sm),
+                      if (i == 1) const SizedBox(width: 10),
                       _TotHalf(
                         turn: turn,
                         option: option,
@@ -343,18 +223,18 @@ class _ThisOrThatComposerState extends State<ThisOrThatComposer> {
                   child: AnimatedOpacity(
                     duration: context.motion.base,
                     opacity: picked == null ? 1 : 0,
-                    child: const ObjectGlyph(AtchaObject.highVoltage, size: 76),
+                    child: const RoundOrCoin(),
                   ),
                 ),
               ],
             ),
           ),
         ),
-        const SizedBox(height: AtchaSpace.lg),
+        const SizedBox(height: 18),
         Text(
           context.l10n.roundTotHint,
           textAlign: TextAlign.center,
-          style: type.caption.copyWith(color: colors.textTertiary),
+          style: AtType.cap.copyWith(color: at.ivory3),
         ),
       ],
     );
@@ -380,22 +260,38 @@ class _TotHalf extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final motion = context.motion;
-    final world = turn.look.world(context);
-    final apricot = world.ink;
     final label = turn.optionLabel(context, option);
-    const big = Radius.circular(AtchaRadius.xl);
-    const small = Radius.circular(AtchaRadius.sm);
-    final radius = left
-        ? const BorderRadius.horizontal(left: big, right: small)
-        : const BorderRadius.horizontal(left: small, right: big);
-    final warm = left;
-    final style = label.characters.length > 12 ? type.title2 : type.title1;
-
+    final fill = selected ? at.hue(turn.look.hue).ink : null;
+    final style = (label.characters.length > 12 ? AtType.h3 : AtType.h2)
+        .copyWith(
+          color: selected ? RoundLook.onHue : (left ? at.ivory : at.ink),
+        );
+    final content = SizedBox.expand(
+      child: AnimatedOpacity(
+        duration: motion.base,
+        opacity: dimmed ? .6 : 1,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            AnimatedScale(
+              duration: motion.fast,
+              curve: motion.snapCurve,
+              scale: selected ? 1 : 0,
+              child: const Padding(
+                padding: EdgeInsets.only(bottom: 10),
+                child: AtIcon(AtIcons.check, size: 26, color: RoundLook.onHue),
+              ),
+            ),
+            _TotLabel(label: label, shrink: dimmed, style: style),
+          ],
+        ),
+      ),
+    );
+    const pad = EdgeInsets.all(14);
     return Expanded(
-      flex: selected ? 13 : (dimmed ? 7 : 10),
+      flex: selected ? 13 : (dimmed ? 8 : 10),
       child: AtchaPressable(
         onPressed: onPressed,
         selected: selected,
@@ -403,79 +299,22 @@ class _TotHalf extends StatelessWidget {
         selectionHaptic: true,
         semanticLabel: label,
         excludeChildSemantics: true,
-        borderRadius: radius,
-        builder: (context, state) => AnimatedContainer(
-          duration: motion.fast,
-          curve: motion.snapCurve,
-          padding: const EdgeInsets.all(AtchaSpace.lg),
-          decoration: BoxDecoration(
-            borderRadius: radius,
-            gradient: LinearGradient(
-              begin: left ? Alignment.topLeft : Alignment.topRight,
-              end: left ? Alignment.bottomRight : Alignment.bottomLeft,
-              colors: selected
-                  ? [colors.paperHighlight, colors.paper]
-                  : warm
-                  // The warm option in the family's hue: its ink as light
-                  // on a deep world, its pale tile on a light world.
-                  ? (colors.isLight
-                        ? [Color.lerp(world.deep, apricot, 0.16)!, world.deep]
-                        : [apricot, Color.lerp(apricot, colors.wine600, 0.45)!])
-                  : colors.raisedGradient.colors,
-            ),
-            border: warm || selected
-                ? null
-                : Border.all(color: apricot.withValues(alpha: 0.45)),
-            boxShadow: selected
-                ? colors.glowShadow(apricot, strength: 1.2)
-                : colors.floatingShadow,
-          ),
-          child: AnimatedOpacity(
-            duration: motion.base,
-            opacity: dimmed ? 0.5 : 1,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                AnimatedScale(
-                  duration: motion.fast,
-                  curve: motion.snapCurve,
-                  scale: selected ? 1 : 0,
-                  child: Container(
-                    width: 36,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: apricot,
-                    ),
-                    child: Icon(
-                      AtchaIcons.check,
-                      size: AtchaIcons.size,
-                      color: colors.onFamilyInk,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: AtchaSpace.sm),
-                _TotLabel(
-                  label: label,
-                  shrink: dimmed,
-                  style: style.copyWith(
-                    color: selected
-                        ? colors.onPaper
-                        : warm
-                        ? (colors.isLight ? apricot : colors.onFamilyInk)
-                        : colors.textPrimary,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
+        borderRadius: BorderRadius.circular(22),
+        builder: (context, state) => left
+            ? AtFelt(radius: 22, color: fill, padding: pad, child: content)
+            : AtPaper(
+                color: fill,
+                padding: pad,
+                shadow: !dimmed,
+                child: content,
+              ),
       ),
     );
   }
 }
 
-/// The quick-fire deck: one pip per card, played ones filled.
+/// The quick-fire deck: one pip per card, played ones filled in the family's
+/// hue.
 class _DeckPips extends StatelessWidget {
   const _DeckPips({
     required this.index,
@@ -489,7 +328,7 @@ class _DeckPips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
+    final at = context.at;
     final motion = context.motion;
     return ExcludeSemantics(
       child: Row(
@@ -503,12 +342,12 @@ class _DeckPips extends StatelessWidget {
               height: 6,
               margin: const EdgeInsets.symmetric(horizontal: 3),
               decoration: BoxDecoration(
-                borderRadius: AtchaRadius.pillAll,
+                borderRadius: BorderRadius.circular(3),
                 color: i < index
                     ? color
                     : i == index
-                    ? colors.textPrimary
-                    : colors.textPrimary.withValues(alpha: 0.16),
+                    ? at.ivory
+                    : at.ivory.withValues(alpha: .16),
               ),
             ),
         ],

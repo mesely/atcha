@@ -2,61 +2,62 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../../../../design/art/art.dart';
+import '../../../../design/art/love.dart';
 import '../../../../design/design.dart';
+import '../../domain/review_accent.dart';
 import '../../domain/review_items.dart';
 import '../../domain/review_models.dart';
 import '../../domain/review_reveal.dart';
 import '../../domain/review_stage.dart';
 import '../../domain/tr_month.dart';
+import 'bab_frame.dart';
+import 'construct_tile.dart';
 import 'review_path.dart';
 import 'stage_env.dart';
 import 'step_composers.dart';
 import 'why_sheet.dart';
 
-/// A bottom action area: a primary button and, under it, a quiet one.
-class _Actions extends StatelessWidget {
-  const _Actions({required this.primary, this.secondary, this.hint});
+/// A light tap, as the old buttons gave on submit.
+VoidCallback _lightly(VoidCallback? run) => () {
+  unawaited(AtchaHaptics.light());
+  run?.call();
+};
 
-  final Widget primary;
-  final Widget? secondary;
-  final String? hint;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    mainAxisSize: MainAxisSize.min,
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      primary,
-      if (hint != null) ...[
-        const SizedBox(height: AtchaSpace.sm),
-        Text(
-          hint!,
-          textAlign: TextAlign.center,
-          style: context.type.footnote.copyWith(
-            color: context.colors.textTertiary,
-          ),
+/// A page's headline in the board's serif, the accent word in italic.
+Widget _headline(
+  BuildContext context,
+  String marked, {
+  double size = 31,
+  double line = 36,
+  TextAlign? align,
+  Key? key,
+}) {
+  final at = context.at;
+  return Semantics(
+    header: true,
+    child: Text.rich(
+      key: key,
+      atRich(
+        marked,
+        AtType.h2.copyWith(
+          color: at.ivory,
+          fontSize: size,
+          height: line / size,
         ),
-      ],
-      if (secondary != null) ...[
-        const SizedBox(height: AtchaSpace.xs),
-        Center(child: secondary),
-      ],
-    ],
+      ),
+      textAlign: align,
+      textScaler: AtchaType.displayScaler(context),
+    ),
   );
 }
 
-Widget _serifTitle(BuildContext context, String text, {TextAlign? align}) =>
-    Semantics(
-      header: true,
-      child: Text(
-        text,
-        textAlign: align,
-        style: context.type.pageTitle.copyWith(
-          color: context.colors.textPrimary,
-        ),
-        textScaler: AtchaType.displayScaler(context),
-      ),
+/// The round "why" button of the top bar.
+Widget _whyButton(BuildContext context, {Key? key, ReviewItem? item}) =>
+    AtIconButton(
+      AtIcons.info,
+      key: key,
+      semanticLabel: context.l10n.monthlyWhyTitle,
+      onPressed: () => unawaited(showReviewWhy(context, item: item)),
     );
 
 /// What this is and the contract: your answers stay private until you have
@@ -82,72 +83,90 @@ class IntroStage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
-    return AtchaPage(
-      exit: AtchaPageExit.close,
+    final at = context.at;
+    final tr = TrMonth.of1(month.month);
+    return BabFrame(
+      close: true,
       onExit: env.onExit,
+      title: l10n.monthlyTitle,
+      linkBelow: true,
+      fill: barFill(ReviewStage.intro),
+      fillLabel: pathCaption(context, ReviewStage.intro),
+      trailing: _whyButton(context, key: const ValueKey('monthly-why')),
       notice: notice,
-      bottom: _Actions(
-        primary: AtchaButton.primary(
-          key: const ValueKey('monthly-start'),
-          label: l10n.monthlyIntroStart,
-          loading: busy,
-          haptic: AtchaHaptic.light,
-          onPressed: busy ? null : onStart,
-        ),
-        secondary: AtchaButton.tertiary(
-          key: const ValueKey('monthly-later'),
-          label: l10n.monthlyIntroLater,
-          onPressed: env.onExit,
-        ),
+      bottom: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AtButton(
+            key: const ValueKey('monthly-start'),
+            label: l10n.monthlyIntroStart,
+            kind: AtButtonKind.canvas,
+            onPressed: busy ? null : _lightly(onStart),
+          ),
+          AtLink(
+            l10n.monthlyIntroLater,
+            key: const ValueKey('monthly-later'),
+            onPressed: env.onExit,
+          ),
+        ],
       ),
       children: [
-        const ReviewPath(stage: ReviewStage.intro),
-        const SizedBox(height: AtchaSpace.xl),
-        const Center(child: LoveFigure(AtchaLove.forehead, height: 210)),
-        const SizedBox(height: AtchaSpace.xl),
-        _serifTitle(
+        LayoutBuilder(
+          builder: (context, box) {
+            final tall = MediaQuery.sizeOf(context).height >= 700;
+            return Padding(
+              padding: EdgeInsets.symmetric(horizontal: tall ? 70 : 90),
+              child: AtStage(
+                arch: true,
+                height: tall ? 250 : 200,
+                wall: at.hue(AtHue.nar).felt,
+                floor: const Color(0x33000000),
+                sceneHeightFactor: tall ? 218 / 250 : .88,
+                scene: BabScene(AtchaLove.forehead, height: tall ? 218 : 176),
+              ),
+            );
+          },
+        ),
+        const SizedBox(height: 24),
+        _headline(
           context,
-          l10n.monthlyIntroTitle(TrMonth.of1(month.month).name),
+          l10n.monthlyIntroTitle(tr.name),
           align: TextAlign.center,
         ),
-        const SizedBox(height: AtchaSpace.md),
-        Text(
-          l10n.monthlyIntroBody,
-          textAlign: TextAlign.center,
-          style: type.body.copyWith(color: colors.textSecondary),
+        const SizedBox(height: 12),
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 290),
+            child: Text(
+              l10n.monthlyIntroBody,
+              textAlign: TextAlign.center,
+              style: AtType.small.copyWith(color: at.ivory2),
+            ),
+          ),
         ),
         if (openUntil != null) ...[
-          const SizedBox(height: AtchaSpace.md),
+          const SizedBox(height: 14),
           Text(
             l10n.monthlyIntroOpenUntil(TrMonth.dayTo(openUntil!)),
             textAlign: TextAlign.center,
-            style: type.footnote.copyWith(color: colors.textTertiary),
+            style: AtType.cap.copyWith(color: at.ivory3),
           ),
         ],
-        const SizedBox(height: AtchaSpace.lg),
-        Center(
-          child: AtchaButton.tertiary(
-            key: const ValueKey('monthly-why'),
-            label: l10n.monthlyIntroWhy,
-            icon: AtchaIcons.info,
-            onPressed: () => unawaited(showReviewWhy(context)),
-          ),
-        ),
       ],
     );
   }
 }
 
-/// The private steps, one at a time. Owns the step it is on so the path
-/// above stays in place and only the question changes.
+/// The private steps, one at a time. Owns the step it is on so the bar above
+/// stays in place and only the question changes.
 class StepStage extends StatefulWidget {
   const StepStage({
     super.key,
     required this.items,
     required this.draft,
     required this.startIndex,
+    required this.month,
     required this.env,
     required this.onCommit,
     required this.onFinish,
@@ -156,6 +175,9 @@ class StepStage extends StatefulWidget {
   final List<ReviewItem> items;
   final Map<String, ReviewAnswer> draft;
   final int startIndex;
+
+  /// The month under review (the word question names it).
+  final DateTime month;
   final StageEnv env;
 
   /// Called with each step's answer as you leave it.
@@ -271,36 +293,51 @@ class _StepStageState extends State<StepStage> {
     final motion = context.motion;
     final item = _item;
     final controller = _controllerOf(item);
-    return AtchaPage(
-      exit: _index == 0 ? AtchaPageExit.close : AtchaPageExit.back,
+    return BabFrame(
+      close: _index == 0,
+      linkBelow: true,
       onExit: _back,
+      title: l10n.monthlyTitle,
+      fill: barFill(
+        ReviewStage.answering,
+        step: _index,
+        steps: widget.items.length,
+      ),
+      fillLabel: pathCaption(
+        context,
+        ReviewStage.answering,
+        step: _index,
+        steps: widget.items.length,
+      ),
+      trailing: _whyButton(
+        context,
+        key: const ValueKey('monthly-step-why'),
+        item: item,
+      ),
       notice: _notice,
       bottom: ListenableBuilder(
         listenable: controller,
-        builder: (context, _) => _Actions(
-          primary: AtchaButton.primary(
-            key: const ValueKey('monthly-next'),
-            label: _isLast ? l10n.monthlySend : l10n.monthlyNext,
-            loading: _busy,
-            haptic: AtchaHaptic.light,
-            onPressed: _answered(item) && !_busy
-                ? () => _advance(skip: false)
-                : null,
-          ),
-          secondary: AtchaButton.tertiary(
-            key: const ValueKey('monthly-skip'),
-            label: l10n.monthlySkip,
-            onPressed: _busy ? null : () => _advance(skip: true),
-          ),
+        builder: (context, _) => Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AtButton(
+              key: const ValueKey('monthly-next'),
+              label: _isLast ? l10n.monthlySend : l10n.monthlyNext,
+              kind: AtButtonKind.canvas,
+              onPressed: _answered(item) && !_busy
+                  ? _lightly(() => unawaited(_advance(skip: false)))
+                  : null,
+            ),
+            AtLink(
+              l10n.monthlySkip,
+              key: const ValueKey('monthly-skip'),
+              onPressed: _busy ? null : () => unawaited(_advance(skip: true)),
+            ),
+          ],
         ),
       ),
       children: [
-        ReviewPath(
-          stage: ReviewStage.answering,
-          step: _index,
-          steps: widget.items.length,
-        ),
-        const SizedBox(height: AtchaSpace.xl),
         AnimatedSwitcher(
           duration: motion.durationStandard,
           switchInCurve: motion.curveShared,
@@ -322,6 +359,7 @@ class _StepStageState extends State<StepStage> {
             // Keyed by the step so a new composer starts clean.
             key: ValueKey('monthly-step-${item.key}'),
             item: item,
+            month: widget.month,
             controller: controller,
             heart: _heart,
             choice: _choice,
@@ -346,6 +384,7 @@ class _StepBody extends StatelessWidget {
   const _StepBody({
     super.key,
     required this.item,
+    required this.month,
     required this.controller,
     required this.heart,
     required this.choice,
@@ -359,6 +398,7 @@ class _StepBody extends StatelessWidget {
   });
 
   final ReviewItem item;
+  final DateTime month;
   final TextEditingController controller;
   final int? heart;
   final int? choice;
@@ -373,35 +413,31 @@ class _StepBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
+    final isWord = item.modality == ReviewModality.word;
+    final marked = isWord
+        ? l10n.monthlyWordTitle(TrMonth.of1(month.month).acc)
+        : markedPrompt(item);
     final starters = [
       l10n.monthlyStarter1,
       l10n.monthlyStarter2,
       l10n.monthlyStarter3,
       l10n.monthlyStarter4,
     ];
+    final chosen = heart;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Eyebrow(item.construct.label, color: colors.textSecondary),
-        const SizedBox(height: AtchaSpace.sm),
-        Semantics(
-          header: true,
-          child: Text(
-            item.prompt,
-            style: type.question.copyWith(color: colors.textPrimary),
-            textScaler: AtchaType.displayScaler(context),
-          ),
-        ),
+        AtEyebrow(isWord ? l10n.monthlyEyebrowWord : item.construct.label),
+        const SizedBox(height: 10),
+        _headline(context, marked, size: 27, line: 33),
         if (item.isHeart) ...[
-          const SizedBox(height: AtchaSpace.sm),
+          const SizedBox(height: 10),
           Text(
             l10n.monthlyHeartHint,
-            style: type.subhead.copyWith(color: colors.textSecondary),
+            style: AtType.small.copyWith(color: at.ivory2),
           ),
         ],
-        const SizedBox(height: AtchaSpace.xl),
         switch (item.modality) {
           ReviewModality.heart => HeartWordScale(
             value: heart,
@@ -415,78 +451,97 @@ class _StepBody extends StatelessWidget {
           _ => TextComposer(
             item: item,
             controller: controller,
-            hint: item.modality == ReviewModality.word
-                ? l10n.monthlyWordHint
-                : l10n.monthlyTextHint,
+            hint: isWord ? l10n.monthlyWordHint : l10n.monthlyTextHint,
+            bust: isWord ? AtPeekWho.both : AtPeekWho.selo,
           ),
         },
-        if (item.key == 'apr_03') ...[
-          const SizedBox(height: AtchaSpace.lg),
-          Text(
-            l10n.monthlyStartersLabel,
-            style: type.footnote.copyWith(color: colors.textSecondary),
-          ),
-          const SizedBox(height: AtchaSpace.sm),
-          Wrap(
-            spacing: AtchaSpace.sm,
-            runSpacing: AtchaSpace.sm,
-            children: [
-              for (final s in starters)
-                AtchaChip(
-                  label: s,
-                  selected: false,
-                  onPressed: () => onStarter(s),
+        if (item.isHeart) ...[
+          const SizedBox(height: 34),
+          AtPaper(
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AtEyebrow(
+                  chosen == null
+                      ? l10n.monthlyScaleNone
+                      : heartWords[chosen - 1],
+                  onPaper: true,
                 ),
-            ],
+                const SizedBox(height: 4),
+                Text(
+                  l10n.monthlySealedNote,
+                  style: AtType.small.copyWith(color: at.ink),
+                ),
+              ],
+            ),
           ),
         ],
-        const SizedBox(height: AtchaSpace.xl),
+        if (isWord) ...[
+          const SizedBox(height: 18),
+          Text(
+            l10n.monthlyWordNote,
+            textAlign: TextAlign.center,
+            style: AtType.small.copyWith(color: at.ivory2),
+          ),
+        ],
+        const SizedBox(height: 16),
         Wrap(
-          spacing: AtchaSpace.sm,
-          runSpacing: AtchaSpace.sm,
+          spacing: 8,
           children: [
             if (item.isPosition)
-              AtchaChip(
+              AtChip(
+                l10n.monthlyStarLabel,
                 key: const ValueKey('monthly-star'),
-                label: l10n.monthlyStarLabel,
-                icon: AtchaIcons.star,
-                selected: starred,
+                icon: AtIcons.star,
+                on: starred,
+                hue: AtHue.nar,
                 onPressed: onStar,
               ),
-            AtchaChip(
+            AtChip(
+              l10n.monthlyPrivateLabel,
               key: const ValueKey('monthly-private'),
-              label: l10n.monthlyPrivateLabel,
-              icon: AtchaIcons.lock,
-              selected: private,
+              icon: AtIcons.key,
+              on: private,
+              hue: AtHue.nar,
               onPressed: onPrivate,
             ),
           ],
         ),
         if (private) ...[
-          const SizedBox(height: AtchaSpace.sm),
+          const SizedBox(height: 10),
           Text(
             l10n.monthlyPrivateHint,
-            style: type.footnote.copyWith(color: colors.textTertiary),
+            style: AtType.cap.copyWith(color: at.ivory3),
           ),
         ],
-        const SizedBox(height: AtchaSpace.md),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: AtchaButton.tertiary(
-            key: const ValueKey('monthly-step-why'),
-            label: l10n.monthlyWhyTitle,
-            icon: AtchaIcons.info,
-            onPressed: () => unawaited(showReviewWhy(context, item: item)),
+        if (item.key == 'apr_03') ...[
+          const SizedBox(height: 14),
+          Text(
+            l10n.monthlyStartersLabel,
+            style: AtType.small.copyWith(
+              fontSize: 13,
+              height: 18 / 13,
+              color: at.ivory3,
+            ),
           ),
-        ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 6,
+            children: [
+              for (final s in starters)
+                AtChip(s, onPressed: () => onStarter(s)),
+            ],
+          ),
+        ],
       ],
     );
   }
 }
 
 /// Sealed in an envelope until the partner has finished. Their progress is
-/// information, a quiet breathing ring and a count of steps passed, never a
-/// nudge: nothing here asks you to do anything.
+/// information, a count of steps passed, never a nudge: nothing here asks
+/// you to do anything.
 class WaitingStage extends StatelessWidget {
   const WaitingStage({
     super.key,
@@ -504,48 +559,62 @@ class WaitingStage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final partner = env.partnerOr(l10n.partnerFallbackName);
     final passed = partnerProgress ?? 0;
-    return AtchaPage(
-      exit: AtchaPageExit.close,
+    return BabFrame(
+      close: true,
       onExit: env.onExit,
+      title: l10n.monthlyTitle,
+      fill: barFill(ReviewStage.waiting),
+      fillLabel: pathCaption(context, ReviewStage.waiting),
       onRefresh: onRefresh,
-      bottom: AtchaButton.tertiary(
-        key: const ValueKey('monthly-wait-later'),
-        label: l10n.monthlyWaitLater,
-        onPressed: env.onExit,
-      ),
       children: [
-        const ReviewPath(stage: ReviewStage.waiting),
-        const SizedBox(height: AtchaSpace.x2l),
-        const Center(child: LoveFigure(AtchaLove.backrest, height: 150)),
-        const SizedBox(height: AtchaSpace.xl),
-        _serifTitle(context, l10n.monthlyWaitTitle, align: TextAlign.center),
-        const SizedBox(height: AtchaSpace.md),
-        Text(
-          l10n.monthlyWaitBody(partner),
-          textAlign: TextAlign.center,
-          style: type.body.copyWith(color: colors.textSecondary),
-        ),
-        const SizedBox(height: AtchaSpace.xl),
-        GlassSurface(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AtchaSpace.lg,
-            vertical: AtchaSpace.md,
+        _headline(context, l10n.monthlyWaitTitle, align: TextAlign.center),
+        const SizedBox(height: 10),
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 280),
+            child: Text(
+              l10n.monthlyWaitBody(partner),
+              textAlign: TextAlign.center,
+              style: AtType.small.copyWith(color: at.ivory2),
+            ),
           ),
+        ),
+        const SizedBox(height: 26),
+        const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 64),
+          child: Stack(
+            children: [
+              AtStage(
+                arch: true,
+                height: 260,
+                floor: Color(0x33000000),
+                sceneHeightFactor: 150 / 260,
+                sceneBottomFactor: .08,
+                scene: BabScene(AtchaLove.backrest, height: 150),
+              ),
+              Positioned(
+                right: 20,
+                top: 26,
+                child: AtSticker(
+                  tilt: 8,
+                  child: AtObject('letter', AtHue.nar, size: 66),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 22),
+        AtFelt(
+          flat: true,
+          radius: 18,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           child: Row(
             children: [
-              Avatar(
-                initial: env.partnerName,
-                role: AvatarRole.partner,
-                image: env.partnerImage,
-                size: 36,
-                waiting: passed == 0,
-                breathe: passed == 0,
-              ),
-              const SizedBox(width: AtchaSpace.md),
+              env.disc(mine: false, size: 34),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -554,30 +623,28 @@ class WaitingStage extends StatelessWidget {
                       passed > 0
                           ? l10n.monthlyWaitPartner(partner)
                           : l10n.monthlyWaitPrivate,
-                      style: type.bodyStrong.copyWith(
-                        color: colors.textPrimary,
+                      style: AtType.rowTitle.copyWith(
+                        fontSize: 14,
+                        color: at.ivory,
                       ),
                     ),
                     if (passed > 0) ...[
-                      const SizedBox(height: AtchaSpace.xxs),
+                      const SizedBox(height: 2),
                       Text(
                         l10n.monthlyWaitSteps(passed.clamp(0, total), total),
-                        style: type.footnote.copyWith(
-                          color: colors.textSecondary,
-                        ),
+                        style: AtType.cap.copyWith(color: at.ivory2),
                       ),
                     ],
                   ],
                 ),
               ),
-              Icon(
-                AtchaIcons.lock,
-                size: AtchaIcons.scaled(context, 18),
-                color: colors.textTertiary,
-              ),
+              const SizedBox(width: 12),
+              AtIcon(AtIcons.hourglass, size: 22, color: at.ivory3),
             ],
           ),
         ),
+        const SizedBox(height: 18),
+        BabLinkRow(label: l10n.monthlyWaitLater, onPressed: env.onExit),
       ],
     );
   }
@@ -648,58 +715,57 @@ class _TopicStageState extends State<TopicStage> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final empty = widget.suggestions.isEmpty;
-    return AtchaPage(
+    // The pair thinking fits when the page has the room; it yields first.
+    final roomForPair =
+        MediaQuery.sizeOf(context).height >= 780 &&
+        MediaQuery.textScalerOf(context).scale(14) <= 17;
+    return BabFrame(
       onExit: widget.onBack,
+      title: l10n.monthlyTitle,
+      linkBelow: !empty,
       notice: _notice,
-      bottom: _Actions(
-        primary: empty
-            ? AtchaButton.primary(
-                key: const ValueKey('monthly-topic-continue'),
-                label: l10n.monthlyTopicContinue,
-                loading: _busy,
-                onPressed: _busy ? null : () => _choose('none'),
-              )
-            : AtchaButton.primary(
-                key: const ValueKey('monthly-topic-confirm'),
-                label: l10n.monthlyTopicConfirm,
-                loading: _busy,
-                haptic: AtchaHaptic.light,
-                onPressed: _selected == null || _busy
-                    ? null
-                    : () => _choose(_selected!),
-              ),
-        secondary: empty
-            ? null
-            : AtchaButton.tertiary(
-                key: const ValueKey('monthly-topic-none'),
-                label: l10n.monthlyTopicNone,
-                onPressed: _busy ? null : () => _choose('none'),
-              ),
+      bottom: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (empty)
+            AtButton(
+              key: const ValueKey('monthly-topic-continue'),
+              label: l10n.monthlyTopicContinue,
+              kind: AtButtonKind.canvas,
+              onPressed: _busy ? null : () => unawaited(_choose('none')),
+            )
+          else ...[
+            AtButton(
+              key: const ValueKey('monthly-topic-confirm'),
+              label: l10n.monthlyTopicConfirm,
+              kind: AtButtonKind.canvas,
+              onPressed: _selected == null || _busy
+                  ? null
+                  : _lightly(() => unawaited(_choose(_selected!))),
+            ),
+            AtLink(
+              l10n.monthlyTopicNone,
+              key: const ValueKey('monthly-topic-none'),
+              onPressed: _busy ? null : () => unawaited(_choose('none')),
+            ),
+          ],
+        ],
       ),
       children: [
-        const ReviewPath(stage: ReviewStage.topic),
-        const SizedBox(height: AtchaSpace.xl),
-        Eyebrow(l10n.monthlyTopicEyebrow, color: colors.textSecondary),
-        const SizedBox(height: AtchaSpace.sm),
-        Semantics(
-          header: true,
-          child: Text(
-            l10n.monthlyTopicTitle,
-            style: type.question.copyWith(color: colors.textPrimary),
-            textScaler: AtchaType.displayScaler(context),
-          ),
-        ),
-        const SizedBox(height: AtchaSpace.sm),
+        AtEyebrow(l10n.monthlyTopicEyebrow),
+        const SizedBox(height: 10),
+        _headline(context, l10n.monthlyTopicTitle, size: 27, line: 33),
+        const SizedBox(height: 10),
         Text(
           empty ? l10n.monthlyTopicEmpty : l10n.monthlyTopicLead,
-          style: type.subhead.copyWith(color: colors.textSecondary),
+          style: AtType.small.copyWith(color: at.ivory2),
         ),
-        const SizedBox(height: AtchaSpace.xl),
+        const SizedBox(height: 18),
         for (final (i, s) in widget.suggestions.indexed) ...[
-          if (i > 0) const SizedBox(height: AtchaSpace.md),
+          if (i > 0) const SizedBox(height: 12),
           _TopicOption(
             key: ValueKey('monthly-topic-${s.key}'),
             suggestion: s,
@@ -708,6 +774,19 @@ class _TopicStageState extends State<TopicStage> {
             onPressed: () => setState(() => _selected = s.key),
           ),
         ],
+        if (roomForPair && !empty)
+          LayoutBuilder(
+            builder: (context, box) => Padding(
+              padding: EdgeInsets.only(
+                top: 10,
+                left: (box.maxWidth / 2 - 60).clamp(0, double.infinity),
+              ),
+              child: const Align(
+                alignment: Alignment.topLeft,
+                child: BabScene(AtchaLove.think, height: 140),
+              ),
+            ),
+          ),
       ],
     );
   }
@@ -729,65 +808,67 @@ class _TopicOption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final item = suggestion.item;
-    final (_, hue) = topicMedal(item.medal);
-    final tone = colors.hue(hue);
+    final style = constructTile(item.construct);
+    final tone = at.hue(style.hue);
     return Semantics(
       selected: selected,
-      child: PaperCard(
-        onPressed: onPressed,
-        semanticLabel: '${item.topic}. $reason',
-        padding: const EdgeInsets.all(AtchaSpace.lg),
-        child: Builder(
-          builder: (context) => Row(
-            children: [
-              TopicMedal(item.medal, size: 52),
-              const SizedBox(width: AtchaSpace.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      item.topic,
-                      style: type.sectionTitle.copyWith(
-                        color: context.ink,
-                        fontSize: 19,
-                        height: 1.25,
+      inMutuallyExclusiveGroup: true,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          AtPaper(
+            stitched: false,
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+            onPressed: onPressed,
+            semanticLabel: '${item.topic}. $reason',
+            child: Row(
+              children: [
+                AtTile(hue: style.hue, icon: style.icon, size: 50, radius: 16),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        item.topic,
+                        style: AtType.lead.copyWith(
+                          fontSize: 20,
+                          height: 24 / 20,
+                          color: at.ink,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: AtchaSpace.xxs),
-                    Text(
-                      reason,
-                      style: type.footnote.copyWith(
-                        color: context.inkSecondary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: AtchaSpace.sm),
-              AnimatedContainer(
-                duration: context.motion.durationSmall,
-                curve: context.motion.curveExpressive,
-                width: 28,
-                height: 28,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: selected ? tone.deepInk : Colors.transparent,
-                  border: Border.all(
-                    color: selected ? tone.deepInk : context.inkTertiary,
-                    width: 1.6,
+                      const SizedBox(height: 2),
+                      Text(reason, style: AtType.cap.copyWith(color: at.ink2)),
+                    ],
                   ),
                 ),
-                child: selected
-                    ? Icon(AtchaIcons.check, size: 16, color: colors.paper)
-                    : null,
-              ),
-            ],
+                const SizedBox(width: 14),
+                AtIcon(
+                  selected ? AtIcons.check : AtIcons.plus,
+                  size: selected ? 24 : 22,
+                  color: selected ? tone.deep : at.ink3,
+                ),
+              ],
+            ),
           ),
-        ),
+          if (selected)
+            Positioned(
+              left: -2.4,
+              top: -2.4,
+              right: -2.4,
+              bottom: -2.4,
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(24.4),
+                    border: Border.all(color: tone.ink, width: 2.4),
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -816,117 +897,137 @@ class PauseStage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
-    final motion = context.motion;
+    final at = context.at;
+    // What you might say first: the topic's own question when there is a
+    // topic, then questions that fit any month.
+    final generic = [
+      l10n.monthlyTalkStarter1,
+      l10n.monthlyTalkStarter2,
+      l10n.monthlyTalkStarter3,
+    ];
     final starters = [
       if (topic != null) topic!.followUp.text,
-      l10n.monthlyStarterPraise,
-      l10n.monthlyStarterWish,
+      ...generic.take(topic != null ? 2 : 3),
     ];
-    // The path fades away and the page settles: a transition out of the app.
+    final motion = context.motion;
+    // The page settles: a transition out of the app.
     return TweenAnimationBuilder<double>(
       tween: Tween<double>(begin: motion.reduced ? 1 : 0, end: 1),
       duration: motion.durationMajor,
       curve: motion.curveShared,
       builder: (context, t, child) => Opacity(opacity: t, child: child),
-      child: AtchaPage(
-        exit: AtchaPageExit.close,
+      child: BabFrame(
+        close: true,
+        linkBelow: true,
         onExit: env.onExit,
+        title: l10n.monthlyTitle,
         notice: notice,
-        backdrop: AtchaBackdropVariant.stage,
-        bottom: _Actions(
-          primary: AtchaButton.primary(
-            key: const ValueKey('monthly-talked'),
-            label: l10n.monthlyPauseDone,
-            loading: busy,
-            haptic: AtchaHaptic.light,
-            onPressed: busy ? null : onDone,
-          ),
-          hint: l10n.monthlyPauseHint,
-          secondary: AtchaButton.tertiary(
-            key: const ValueKey('monthly-pause-later'),
-            label: l10n.monthlyPauseLater,
-            onPressed: env.onExit,
-          ),
+        bottom: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AtButton(
+              key: const ValueKey('monthly-talked'),
+              label: l10n.monthlyPauseDone,
+              kind: AtButtonKind.canvas,
+              onPressed: busy ? null : _lightly(onDone),
+            ),
+            AtLink(
+              l10n.monthlyPauseLater,
+              key: const ValueKey('monthly-pause-later'),
+              onPressed: env.onExit,
+            ),
+          ],
         ),
         children: [
-          const SizedBox(height: AtchaSpace.md),
-          const Center(child: LoveFigure(AtchaLove.earwhisper, height: 132)),
-          const SizedBox(height: AtchaSpace.lg),
-          Eyebrow(l10n.monthlyPauseEyebrow, color: colors.textSecondary),
-          const SizedBox(height: AtchaSpace.sm),
-          _serifTitle(context, l10n.monthlyPauseTitle),
-          const SizedBox(height: AtchaSpace.md),
-          Text(
-            l10n.monthlyPauseLead,
-            style: type.body.copyWith(color: colors.textSecondary),
-          ),
-          const SizedBox(height: AtchaSpace.md),
-          Text(
-            topic == null
-                ? l10n.monthlyPauseNoTopic
-                : l10n.monthlyPauseTopic(topic!.topic),
-            style: type.bodyStrong.copyWith(color: colors.textPrimary),
-          ),
-          const SizedBox(height: AtchaSpace.xl),
-          PaperCard(
-            padding: const EdgeInsets.fromLTRB(
-              AtchaSpace.xl,
-              AtchaSpace.lg,
-              AtchaSpace.xl,
-              AtchaSpace.sm,
-            ),
-            child: Builder(
-              builder: (context) => Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Eyebrow(
-                    l10n.monthlyPauseStarters,
-                    color: context.inkSecondary,
-                  ),
-                  const SizedBox(height: AtchaSpace.sm),
-                  for (final (i, s) in starters.indexed)
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: AtchaSpace.md,
+          const SizedBox(height: 28),
+          AtPaper(
+            padding: const EdgeInsets.fromLTRB(22, 24, 22, 16),
+            tapes: const [AtTapeSpec(AtHue.nar, left: 24)],
+            over: [
+              // The pair stands over the paper's corner when the page has
+              // the room for it (it would be cut at the top of the page
+              // otherwise).
+              if (babRoomForArt(context, minHeight: 780))
+                const Positioned(
+                  right: 16,
+                  top: -110,
+                  child: BabScene(AtchaLove.earwhisper, height: 130),
+                ),
+            ],
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AtEyebrow(l10n.monthlyPauseEyebrow, onPaper: true),
+                const SizedBox(height: 8),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 230),
+                  child: Semantics(
+                    header: true,
+                    child: Text.rich(
+                      atRich(
+                        l10n.monthlyPauseTitle,
+                        AtType.h3.copyWith(
+                          color: at.ink,
+                          fontSize: 26,
+                          height: 31 / 26,
+                        ),
                       ),
-                      decoration: BoxDecoration(
-                        border: i == starters.length - 1
-                            ? null
-                            : Border(
-                                bottom: BorderSide(
-                                  color: context.ink.withValues(alpha: 0.12),
-                                ),
-                              ),
-                      ),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(top: 3),
-                            child: Icon(
-                              AtchaIcons.quote,
-                              size: AtchaIcons.scaled(context, 16),
-                              color: context.inkSecondary,
-                            ),
-                          ),
-                          const SizedBox(width: AtchaSpace.md),
-                          Expanded(
-                            child: Text(
-                              s,
-                              style: type.questionCompact.copyWith(
-                                color: context.ink,
-                                fontSize: 17,
-                                height: 1.35,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                      textScaler: AtchaType.displayScaler(context),
                     ),
-                ],
-              ),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  l10n.monthlyPauseLead,
+                  style: AtType.small.copyWith(color: at.ink2),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  topic == null
+                      ? l10n.monthlyPauseNoTopic
+                      : l10n.monthlyPauseTopic(topic!.topic),
+                  style: AtType.small.copyWith(
+                    color: topic == null ? at.ink2 : at.ink,
+                    fontWeight: topic == null
+                        ? FontWeight.w400
+                        : FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                AtEyebrow(l10n.monthlyPauseStarters, onPaper: true),
+                for (final s in starters)
+                  Container(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    decoration: BoxDecoration(
+                      border: BabDashedBorder(at.ink.withValues(alpha: .14)),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(top: 3),
+                          child: AtIcon(
+                            AtIcons.quote,
+                            size: 18,
+                            color: at.ink2,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            s,
+                            style: AtType.lead.copyWith(
+                              fontSize: 18,
+                              height: 23 / 18,
+                              color: at.ink,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
             ),
           ),
         ],
@@ -996,24 +1097,25 @@ class _AfterTalkStageState extends State<AfterTalkStage> {
     required String hint,
     required TextEditingController controller,
     required int maxChars,
-  }) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      Text(
-        label,
-        style: context.type.subhead.copyWith(
-          color: context.colors.textSecondary,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-      const SizedBox(height: AtchaSpace.sm),
-      PaperCard(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AtchaSpace.xl,
-          vertical: AtchaSpace.md,
-        ),
-        child: Builder(
-          builder: (context) => TextField(
+    required AtHue tape,
+  }) {
+    final at = context.at;
+    final style = TextStyle(
+      fontFamily: 'Fraunces',
+      fontWeight: FontWeight.w300,
+      fontSize: 19,
+      height: 28 / 19,
+      color: at.ink,
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AtEyebrow(label),
+        const SizedBox(height: 10),
+        AtPaper(
+          padding: const EdgeInsets.fromLTRB(22, 16, 22, 14),
+          tapes: [AtTapeSpec(tape, left: 22, width: 64)],
+          child: TextField(
             key: fieldKey,
             controller: controller,
             minLines: 2,
@@ -1021,53 +1123,53 @@ class _AfterTalkStageState extends State<AfterTalkStage> {
             maxLength: maxChars,
             keyboardType: TextInputType.multiline,
             textCapitalization: TextCapitalization.sentences,
-            cursorColor: context.colors.roseDeep,
-            style: context.type.questionCompact.copyWith(
-              color: context.ink,
-              fontSize: 18,
-              height: 1.4,
-            ),
-            decoration: atchaBareInputDecoration(context, hint: hint).copyWith(
-              hintStyle: context.type.questionCompact.copyWith(
-                color: context.inkTertiary,
-                fontSize: 17,
+            cursorColor: at.ink,
+            style: style,
+            decoration: InputDecoration(
+              isDense: true,
+              filled: false,
+              border: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              focusedBorder: InputBorder.none,
+              contentPadding: EdgeInsets.zero,
+              counterText: '',
+              hintText: hint,
+              hintStyle: style.copyWith(
+                color: at.ink3,
                 fontStyle: FontStyle.italic,
               ),
             ),
           ),
         ),
-      ),
-    ],
-  );
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
-    return AtchaPage(
-      exit: AtchaPageExit.close,
+    final at = context.at;
+    return BabFrame(
+      close: true,
       onExit: widget.env.onExit,
+      title: l10n.monthlyTitle,
       notice: _notice,
-      bottom: _Actions(
-        primary: AtchaButton.primary(
-          key: const ValueKey('monthly-after-continue'),
-          label: l10n.monthlyAfterContinue,
-          loading: _busy,
-          haptic: AtchaHaptic.light,
-          onPressed: _busy ? null : () => _continue(write: true),
-        ),
+      bottom: AtButton(
+        key: const ValueKey('monthly-after-continue'),
+        label: l10n.monthlyAfterContinue,
+        kind: AtButtonKind.canvas,
+        onPressed: _busy
+            ? null
+            : _lightly(() => unawaited(_continue(write: true))),
       ),
       children: [
-        const ReviewPath(stage: ReviewStage.afterTalk),
-        const SizedBox(height: AtchaSpace.xl),
-        _serifTitle(context, l10n.monthlyAfterTitle),
-        const SizedBox(height: AtchaSpace.sm),
+        _headline(context, l10n.monthlyAfterTitle, size: 27, line: 33),
+        const SizedBox(height: 10),
         Text(
           l10n.monthlyAfterLead,
-          style: type.body.copyWith(color: colors.textSecondary),
+          style: AtType.small.copyWith(color: at.ivory2),
         ),
-        const SizedBox(height: AtchaSpace.xl),
+        const SizedBox(height: 28),
         _field(
           context,
           fieldKey: const ValueKey('monthly-wish'),
@@ -1075,8 +1177,9 @@ class _AfterTalkStageState extends State<AfterTalkStage> {
           hint: l10n.monthlyAfterWishHint,
           controller: _wish,
           maxChars: 160,
+          tape: AtHue.rose,
         ),
-        const SizedBox(height: AtchaSpace.xl),
+        const SizedBox(height: 28),
         _field(
           context,
           fieldKey: const ValueKey('monthly-offer'),
@@ -1084,14 +1187,44 @@ class _AfterTalkStageState extends State<AfterTalkStage> {
           hint: l10n.monthlyAfterOfferHint,
           controller: _offer,
           maxChars: 160,
+          tape: AtHue.cini,
         ),
-        const SizedBox(height: AtchaSpace.xl),
-        AtchaSwitchTile(
-          key: const ValueKey('monthly-share'),
-          title: l10n.monthlyAfterShare,
-          subtitle: l10n.monthlyAfterShareHint,
-          value: _shared,
-          onChanged: (v) => setState(() => _shared = v),
+        const SizedBox(height: 24),
+        AtFelt(
+          flat: true,
+          radius: 18,
+          padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.monthlyAfterShare,
+                      style: AtType.rowTitle.copyWith(
+                        fontSize: 14,
+                        color: at.ivory,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      l10n.monthlyAfterShareHint,
+                      style: AtType.cap.copyWith(color: at.ivory2),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              AtSwitch(
+                key: const ValueKey('monthly-share'),
+                value: _shared,
+                hue: AtHue.nar,
+                semanticLabel: l10n.monthlyAfterShare,
+                onChanged: (v) => setState(() => _shared = v),
+              ),
+            ],
+          ),
         ),
       ],
     );

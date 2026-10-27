@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../app/legal_links.dart';
 import '../../core/supabase/failure.dart';
 import '../../core/supabase/supabase_providers.dart';
 import '../../design/design.dart';
+import '../onboarding/presentation/widgets/flow_layout.dart';
+import 'legal_links_row.dart';
 
 const legalVersion = '2026-10-09';
 
@@ -88,38 +89,111 @@ class LegalAcceptanceSheet extends StatefulWidget {
 
 class LegalAcceptanceSheetState extends State<LegalAcceptanceSheet> {
   bool adult = false, terms = false;
+
   @override
-  Widget build(BuildContext context) => Material(
-    type: MaterialType.transparency,
-    child: SingleChildScrollView(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          CheckboxListTile(
-            title: Text(context.l10n.legalAcceptanceAdult),
-            value: adult,
-            onChanged: (v) => setState(() => adult = v == true),
-          ),
-          CheckboxListTile(
-            title: Text(context.l10n.legalAcceptanceTerms),
-            value: terms,
-            onChanged: (v) => setState(() => terms = v == true),
-          ),
-          const LegalLinks(),
-          const SizedBox(height: AtchaSpace.md),
-          Text(
-            context.l10n.legalAcceptancePrivacy,
-            style: context.type.footnote,
-          ),
-          const SizedBox(height: AtchaSpace.lg),
-          AtchaButton.primary(
-            label: context.l10n.legalAcceptanceContinue,
-            onPressed: adult && terms
-                ? () => Navigator.of(context).pop(true)
-                : null,
-          ),
-        ],
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final l10n = context.l10n;
+    return Material(
+      type: MaterialType.transparency,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _CheckRow(
+              label: l10n.legalAcceptanceAdult,
+              value: adult,
+              onChanged: (v) => setState(() => adult = v),
+            ),
+            _CheckRow(
+              label: l10n.legalAcceptanceTerms,
+              value: terms,
+              onChanged: (v) => setState(() => terms = v),
+            ),
+            const AtLegalLinks(),
+            const SizedBox(height: 4),
+            Text(
+              l10n.legalAcceptancePrivacy,
+              textAlign: TextAlign.center,
+              style: AtType.cap.copyWith(color: at.ivory3),
+            ),
+            const SizedBox(height: 20),
+            FlowButton(
+              kind: AtButtonKind.canvas,
+              label: l10n.legalAcceptanceContinue,
+              onPressed: adult && terms
+                  ? () => Navigator.of(context).pop(true)
+                  : null,
+            ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
+}
+
+/// A line to agree with: the board's rounded tick box and the sentence, the
+/// whole row one 48 pt target.
+class _CheckRow extends StatelessWidget {
+  const _CheckRow({
+    required this.label,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final String label;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final motion = context.motion;
+    final fill = at.hue(AtHue.saffron).ink;
+    return AtchaPressable(
+      onPressed: () => onChanged(!value),
+      semanticLabel: label,
+      toggled: value,
+      excludeChildSemantics: true,
+      selectionHaptic: true,
+      scaleOnPress: false,
+      minSize: const Size(48, 56),
+      builder: (context, state) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Row(
+          children: [
+            AnimatedContainer(
+              duration: motion.fast,
+              curve: motion.curve,
+              width: 26,
+              height: 26,
+              decoration: BoxDecoration(
+                color: value ? fill : Colors.transparent,
+                borderRadius: BorderRadius.circular(9),
+                border: value
+                    ? null
+                    : Border.all(
+                        color: at.ivory.withValues(alpha: .5),
+                        width: 1.6,
+                      ),
+              ),
+              alignment: Alignment.center,
+              child: value
+                  ? const AtIcon(
+                      AtIcons.check,
+                      size: 18,
+                      color: Color(0xFF2B0B17),
+                    )
+                  : null,
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Text(label, style: AtType.body.copyWith(color: at.ivory)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

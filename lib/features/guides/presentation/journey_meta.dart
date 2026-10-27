@@ -4,32 +4,34 @@ import 'package:flutter/material.dart';
 
 import '../../../design/design.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../play/presentation/hub/atolye_looks.dart';
 import '../../premium/presentation/widgets/atcha_plus_pill.dart';
 import '../domain/guide.dart';
 
 /// The facts of a journey, in the same places on every card.
 ///
-/// [JourneyFacts] are two fixed slots, the same width whatever the words:
-/// **how long** first, **how many steps** second, on one baseline, never
-/// wrapping, with tabular figures so "5 dk" and "15 dk" keep their digits in
-/// one column. [JourneyStateBadge] is where the couple is, kept apart: nothing
-/// when they have not begun, a ring and "3/7" (or "Devam ediyor 3/7") while a
-/// session is open, a check when they finished, the Atcha+ pill when it is
-/// locked. The hierarchy of a card is title, why, how long, how many steps,
-/// where we are; these are its last three, quiet by design.
+/// [JourneyFacts] are two chips in fixed slots, the same width whatever the
+/// words: **how long** first (with the clock), **how many steps** second, on
+/// one baseline, never wrapping, with tabular figures so "5 dk" and "15 dk"
+/// keep their digits in one column. [JourneyStateBadge] is where the couple
+/// is, kept apart: nothing when they have not begun, a ring and "3/7" (or
+/// "Devam ediyor 3/7") while a session is open, a check when they finished,
+/// the Atcha+ pill when it is locked. The hierarchy of a card is title, why,
+/// how long, how many steps, where we are; these are its last three, quiet by
+/// design.
 ///
-/// [JourneyMeta] is the two together in one row (the featured card, the list
-/// row and the intro page). The shelf card draws the facts at its foot and the
-/// state in its eyebrow row, so the facts sit at the same height on every
-/// card. Nothing here reads the width it is given (so it lives inside
-/// intrinsic-height shelves): when large text leaves too little room, the
-/// facts shrink as one piece instead of wrapping.
+/// [JourneyMeta] is the two together in one place (a list row, the featured
+/// paper and the intro page). Nothing here reads the width it is given (so it
+/// lives inside intrinsic-height rows): when large text leaves too little
+/// room, the facts shrink as one piece instead of wrapping.
 class JourneyFacts extends StatelessWidget {
   const JourneyFacts({
     super.key,
     required this.minutes,
     required this.steps,
     this.center = false,
+    this.onPaper = false,
+    this.dense = false,
   });
 
   final int minutes;
@@ -38,78 +40,115 @@ class JourneyFacts extends StatelessWidget {
   /// Centred (the intro page) instead of leading.
   final bool center;
 
-  static const double _gap = AtchaSpace.md;
-  static const double _iconGap = AtchaSpace.xs;
+  /// On paper (ink on a light ground) instead of on the canvas.
+  final bool onPaper;
 
-  static double _textWidth(BuildContext context, String text, TextStyle style) {
-    final painter = TextPainter(
-      text: TextSpan(text: text, style: style),
-      textDirection: TextDirection.ltr,
-      textScaler: MediaQuery.textScalerOf(context),
-      maxLines: 1,
-    )..layout();
-    final w = painter.width;
-    painter.dispose();
-    return w;
-  }
+  /// Plain words in the same two slots, no chips: for a list row.
+  final bool dense;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final fg = context.inkTertiary;
-    final style = context.type.footnote.copyWith(
-      color: fg,
-      fontFeatures: const [FontFeature.tabularFigures()],
-    );
-    final icon = AtchaIcons.scaled(context, 14);
-
-    // A slot is as wide as its widest plausible words ("88 dk", "88 adım"),
-    // so the second slot starts at the same x on every card.
-    Widget slot(IconData glyph, String actual, String sample) {
-      final width =
-          icon +
-          _iconGap +
-          math.max(
-            _textWidth(context, sample, style),
-            _textWidth(context, actual, style),
-          );
-      return SizedBox(
-        width: width,
-        child: Row(
-          children: [
-            Icon(glyph, size: icon, color: fg),
-            const SizedBox(width: _iconGap),
-            Expanded(
-              child: Text(
-                actual,
-                maxLines: 1,
-                softWrap: false,
-                overflow: TextOverflow.clip,
-                style: style,
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-
     return FittedBox(
       fit: BoxFit.scaleDown,
       alignment: center ? Alignment.center : AlignmentDirectional.centerStart,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          slot(
-            AtchaIcons.waiting,
-            l10n.guideMinutes(minutes),
-            l10n.guideMinutes(88),
+          _FactChip(
+            icon: AtIcons.clock,
+            text: l10n.guideMinutes(minutes),
+            sample: l10n.guideMinutes(88),
+            onPaper: onPaper,
+            dense: dense,
           ),
-          const SizedBox(width: _gap),
-          slot(
-            AtchaIcons.steps,
-            l10n.guideStepCount(steps),
-            l10n.guideStepCount(88),
+          SizedBox(width: dense ? 14 : 10),
+          _FactChip(
+            text: l10n.guideStepCount(steps),
+            sample: l10n.guideStepCount(88),
+            onPaper: onPaper,
+            dense: dense,
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// One fact as a chip whose width is its widest plausible words ("88 dk",
+/// "88 adım"), so the second chip starts at the same x on every card.
+class _FactChip extends StatelessWidget {
+  const _FactChip({
+    required this.text,
+    required this.sample,
+    required this.onPaper,
+    required this.dense,
+    this.icon,
+  });
+
+  final String text;
+  final String sample;
+  final String? icon;
+  final bool onPaper;
+  final bool dense;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final fg = onPaper ? at.ink : at.ivory;
+    final style = AtType.cap.copyWith(
+      color: dense ? (onPaper ? at.ink2 : at.ivory3) : fg,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
+    double measure(String s) {
+      final p = TextPainter(
+        text: TextSpan(text: s, style: style),
+        textDirection: TextDirection.ltr,
+        textScaler: MediaQuery.textScalerOf(context),
+        maxLines: 1,
+      )..layout();
+      final w = p.width;
+      p.dispose();
+      return w;
+    }
+
+    final words = math.max(measure(sample), measure(text));
+    if (dense) {
+      // Plain words in a slot as wide as the widest plausible ones.
+      return SizedBox(
+        width: (icon == null ? 0 : 20) + words,
+        child: Row(
+          children: [
+            if (icon != null) ...[
+              AtIcon(icon!, size: 14, color: style.color),
+              const SizedBox(width: 6),
+            ],
+            Text(text, maxLines: 1, softWrap: false, style: style),
+          ],
+        ),
+      );
+    }
+    final inner = (icon == null ? 0 : 22) + words;
+    // 30 high, and taller when the text is: a chip never cuts its words.
+    return Container(
+      constraints: const BoxConstraints(minHeight: 30),
+      width: inner + (icon == null ? 28 : 24),
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      alignment: Alignment.center,
+      decoration: ShapeDecoration(
+        color: fg.withValues(alpha: onPaper ? .06 : .08),
+        shape: StadiumBorder(
+          side: BorderSide(color: fg.withValues(alpha: .2), width: 1.2),
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            AtIcon(icon!, size: 16, color: onPaper ? at.ink2 : at.ivory2),
+            const SizedBox(width: 6),
+          ],
+          Text(text, maxLines: 1, softWrap: false, style: style),
         ],
       ),
     );
@@ -126,6 +165,8 @@ class JourneyStateBadge extends StatelessWidget {
     this.done = false,
     this.locked = false,
     this.wide = false,
+    this.onPaper = false,
+    this.hue = AtHue.cini,
   });
 
   /// Set while a session is open (counts may be unknown: then only the word).
@@ -137,27 +178,27 @@ class JourneyStateBadge extends StatelessWidget {
   /// Premium and not open to this couple.
   final bool locked;
   final bool wide;
+  final bool onPaper;
+
+  /// The journey's own hue (a ring and a tint).
+  final AtHue hue;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final p = progress;
-    if (locked) return AtchaPlusPill(onPaper: context.onPaper, dense: true);
+    if (locked) return AtchaPlusPill(onPaper: onPaper, dense: true);
+    final tone = at.hue(hue);
+    final fg = onPaper ? at.ink : at.ivory;
     if (p != null) {
-      final accent = context.onPaper
-          ? colors.accentOnInverse
-          : colors.accentPrimary;
       final counts = p.known ? l10n.journeyProgress(p.done, p.total) : null;
       return Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AtchaSpace.sm,
-          vertical: AtchaSpace.xxs + 1,
-        ),
+        height: 26,
+        padding: const EdgeInsets.symmetric(horizontal: 10),
         decoration: BoxDecoration(
-          color: accent.withValues(alpha: 0.14),
-          borderRadius: AtchaRadius.pillAll,
+          color: tone.ink.withValues(alpha: onPaper ? .22 : .18),
+          borderRadius: BorderRadius.circular(13),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -165,10 +206,10 @@ class JourneyStateBadge extends StatelessWidget {
             if (counts != null) ...[
               _Ring(
                 value: p.value,
-                color: accent,
-                size: AtchaIcons.scaled(context, 14),
+                color: onPaper ? at.ink : tone.ink,
+                size: 14,
               ),
-              const SizedBox(width: AtchaSpace.xs),
+              const SizedBox(width: 6),
             ],
             Text(
               [
@@ -177,9 +218,9 @@ class JourneyStateBadge extends StatelessWidget {
               ].join(' '),
               maxLines: 1,
               softWrap: false,
-              style: type.caption.copyWith(
-                color: accent,
-                fontWeight: FontWeight.w700,
+              style: AtType.cap.copyWith(
+                color: fg,
+                fontWeight: FontWeight.w600,
                 fontFeatures: const [FontFeature.tabularFigures()],
               ),
             ),
@@ -191,18 +232,14 @@ class JourneyStateBadge extends StatelessWidget {
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            AtchaIcons.successFill,
-            size: AtchaIcons.scaled(context, 16),
-            color: context.onPaper ? colors.onPaperSecondary : colors.sage,
-          ),
+          AtIcon(AtIcons.check, size: 18, color: onPaper ? at.ink2 : tone.deep),
           if (wide) ...[
-            const SizedBox(width: AtchaSpace.xs),
+            const SizedBox(width: 6),
             Text(
               l10n.guideCompletedBadge,
               maxLines: 1,
               softWrap: false,
-              style: type.footnote.copyWith(color: context.inkTertiary),
+              style: AtType.cap.copyWith(color: onPaper ? at.ink2 : at.ivory2),
             ),
           ],
         ],
@@ -226,6 +263,9 @@ class JourneyMeta extends StatelessWidget {
     this.center = false,
     this.wide = false,
     this.showBar = false,
+    this.onPaper = false,
+    this.dense = false,
+    this.hue = AtHue.cini,
   });
 
   /// The facts of a catalogued journey.
@@ -236,6 +276,8 @@ class JourneyMeta extends StatelessWidget {
     bool center = false,
     bool wide = false,
     bool showBar = false,
+    bool onPaper = false,
+    bool dense = false,
   }) : this(
          key: key,
          minutes: guide.minutes,
@@ -248,6 +290,9 @@ class JourneyMeta extends StatelessWidget {
          center: center,
          wide: wide,
          showBar: showBar,
+         onPaper: onPaper,
+         dense: dense,
+         hue: journeyLook(guide.category).$2,
        );
 
   final int minutes;
@@ -260,6 +305,11 @@ class JourneyMeta extends StatelessWidget {
   /// Spell the state out ("Devam ediyor 3/7") rather than ring and "3/7".
   final bool wide;
   final bool showBar;
+  final bool onPaper;
+
+  /// Plain words instead of chips for the facts (a list row).
+  final bool dense;
+  final AtHue hue;
 
   bool get _hasState => locked || progress != null || done;
 
@@ -289,17 +339,22 @@ class JourneyMeta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final facts = JourneyFacts(minutes: minutes, steps: steps, center: center);
+    final facts = JourneyFacts(
+      minutes: minutes,
+      steps: steps,
+      center: center,
+      onPaper: onPaper,
+      dense: dense,
+    );
     final state = JourneyStateBadge(
       progress: progress,
       done: done,
       locked: locked,
       wide: wide,
+      onPaper: onPaper,
+      hue: hue,
     );
     final p = progress;
-    final accent = context.onPaper
-        ? context.colors.accentOnInverse
-        : context.colors.accentPrimary;
     final Widget row = center || !_hasState
         ? Column(
             crossAxisAlignment: center
@@ -308,7 +363,7 @@ class JourneyMeta extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               facts,
-              if (_hasState) ...[const SizedBox(height: AtchaSpace.sm), state],
+              if (_hasState) ...[const SizedBox(height: 10), state],
             ],
           )
         // The state goes to the far end of the line; when large text leaves
@@ -317,8 +372,8 @@ class JourneyMeta extends StatelessWidget {
         : Wrap(
             alignment: WrapAlignment.spaceBetween,
             crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: AtchaSpace.sm,
-            runSpacing: AtchaSpace.sm,
+            spacing: 10,
+            runSpacing: 8,
             children: [facts, state],
           );
     return Semantics(
@@ -332,22 +387,60 @@ class JourneyMeta extends StatelessWidget {
           row,
           if (showBar && p != null && p.known)
             Padding(
-              padding: const EdgeInsets.only(top: AtchaSpace.sm),
+              padding: const EdgeInsets.only(top: 12),
               child: Align(
                 alignment: center
                     ? Alignment.center
                     : AlignmentDirectional.centerStart,
                 child: ConstrainedBox(
                   constraints: BoxConstraints(maxWidth: center ? 240 : 1000),
-                  child: AtchaProgressBar(
-                    value: p.value,
-                    color: accent,
-                    height: 3,
-                  ),
+                  child: JourneyBar(value: p.value, hue: hue, onPaper: onPaper),
                 ),
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// A thin line of progress: a track and the part done in the journey's hue
+/// (the board's step segments, as one piece).
+class JourneyBar extends StatelessWidget {
+  const JourneyBar({
+    super.key,
+    required this.value,
+    this.hue = AtHue.cini,
+    this.onPaper = false,
+  });
+
+  /// 0 to 1.
+  final double value;
+  final AtHue hue;
+  final bool onPaper;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final tone = at.hue(hue);
+    return ExcludeSemantics(
+      child: Container(
+        height: 4,
+        decoration: BoxDecoration(
+          color: (onPaper ? at.ink : at.ivory).withValues(alpha: .14),
+          borderRadius: BorderRadius.circular(2),
+        ),
+        alignment: AlignmentDirectional.centerStart,
+        child: FractionallySizedBox(
+          widthFactor: value.clamp(0.0, 1.0),
+          heightFactor: 1,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: onPaper ? at.ink2 : tone.ink,
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -382,7 +475,7 @@ class _RingPainter extends CustomPainter {
     final track = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = stroke
-      ..color = color.withValues(alpha: 0.28);
+      ..color = color.withValues(alpha: 0.32);
     canvas.drawArc(rect, 0, math.pi * 2, false, track);
     if (value <= 0) return;
     final arc = Paint()

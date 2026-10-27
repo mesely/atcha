@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,7 +14,6 @@ import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../saved/domain/saved_item.dart';
 import '../../saved/presentation/saved_providers.dart';
-import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/history_repository.dart';
 import '../domain/memory.dart';
@@ -21,24 +21,27 @@ import '../domain/memory_albums.dart';
 import 'memory_providers.dart';
 import 'memory_resurfacing.dart';
 import 'memory_suggestions.dart';
+import 'widgets/history_plates.dart';
 import 'widgets/history_widgets.dart';
 import 'widgets/memory_albums_shelf.dart';
-import 'widgets/memory_journal_entry.dart';
-import 'widgets/memory_mosaic.dart';
 
-/// Geçmiş: the couple's story, newest month first: the memories you add
-/// and, without adding anything, each day's answers (how alike you were,
-/// what you learned about each other) and the rounds and journeys you
-/// finished. Memories still sit as a quilt under month dividers. A tab root: no back
-/// button, kept alive across tab switches, and lazy (only the rows on
-/// screen are built, so photos further down are neither signed nor
-/// decoded until they scroll in). "Anı ekle" sits in the header.
+/// Geçmiş (the board's frame): "Geçmiş" and the plus, a line under it, the
+/// taped "Bir an ekleyin" paper with the pair, then the months with their
+/// photo plates, newest first. A plate is a memory (its photo, or its object
+/// when it has none) or a day on which one of you saved a conversation.
+///
+/// A tab root: kept alive across tab switches, and lazy (only the rows on
+/// screen are built, so photos further down are neither signed nor decoded
+/// until they scroll in).
 class MemoriesScreen extends ConsumerStatefulWidget {
   const MemoriesScreen({super.key});
 
   @override
   ConsumerState<MemoriesScreen> createState() => _MemoriesScreenState();
 }
+
+/// Albums (the filter row) appear once the archive is a real gallery.
+const int _albumsFrom = 12;
 
 class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
   /// The album being browsed, or null for the whole archive.
@@ -69,15 +72,6 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
     );
     final session = ref.watch(sessionProvider).value;
     final partnerName = session?.partner?.firstName;
-    final people = MemoryPeople(
-      myId: session?.userId,
-      myName: session?.me.firstName ?? '',
-      partnerName: partnerName == null || partnerName.isEmpty
-          ? null
-          : partnerName,
-      myImage: ref.watch(myAvatarImageProvider),
-      partnerImage: ref.watch(partnerAvatarImageProvider),
-    );
     final memories = async.value;
 
     Future<void> add() async {
@@ -98,7 +92,6 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
     final List<Widget> slivers;
     if (memories == null) {
       slivers = [
-        const SliverToBoxAdapter(child: SizedBox(height: AtchaSpace.md)),
         SliverToBoxAdapter(
           child: async.hasError && !async.isLoading
               ? ErrorState(
@@ -106,26 +99,29 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
                   message: mapError(async.error!).message(l10n),
                   onRetry: () => ref.invalidate(memoriesProvider),
                 )
-              : const _MosaicSkeleton(),
+              : const _PlateSkeleton(),
         ),
       ];
     } else if (memories.isEmpty && days.isEmpty) {
-      slivers = [
-        SliverToBoxAdapter(
-          child: _Empty(people: people, onAdd: add),
-        ),
-      ];
+      slivers = [SliverToBoxAdapter(child: _EmptyInvite(onAdd: add))];
     } else {
       final start = session?.couple?.relationshipStart;
       final albums = albumsFor(memories, start);
       final album = albums.contains(_album) ? _album : null;
       final rewind = rewindYears(start, ref.read(clockProvider)());
       final rewindAlbum = rewind == null ? null : MemoryAlbum.year(rewind);
+      final shown = album == null
+          ? memories
+          : [
+              for (final m in memories)
+                if (album.contains(m, start)) m,
+            ];
       slivers = [
+        SliverToBoxAdapter(child: _PromptPaper(onAdd: add)),
         if (rewindAlbum != null)
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.only(top: AtchaSpace.xl),
+              padding: const EdgeInsets.only(top: 22),
               child: AnniversaryRewindCard(
                 years: rewind!,
                 count: memories
@@ -138,83 +134,75 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
           ),
         const SliverToBoxAdapter(child: MemoryResurfacing()),
         const SliverToBoxAdapter(child: PastPlansPrompt()),
-        SliverToBoxAdapter(
-          child: MemoryAlbumsShelf(
-            albums: albums,
-            counts: {
-              for (final a in albums)
-                a: memories.where((m) => a.contains(m, start)).length,
-            },
-            selected: album,
-            onSelect: (a) => setState(() => _album = a),
+        if (memories.length >= _albumsFrom)
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.only(top: 18),
+              child: MemoryAlbumsShelf(
+                albums: albums,
+                counts: {
+                  for (final a in albums)
+                    a: memories.where((m) => a.contains(m, start)).length,
+                },
+                selected: album,
+                onSelect: (a) => setState(() => _album = a),
+              ),
+            ),
           ),
-        ),
-        // The idea is always there, a new line every eight hours.
-        const SliverToBoxAdapter(child: SizedBox(height: AtchaSpace.md)),
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
-            child: _PromptCard(onAdd: add),
-          ),
-        ),
-        const SliverToBoxAdapter(child: SizedBox(height: AtchaSpace.lg)),
-        _Gallery(
-          // An album shows its memories only (no learned-day cards).
-          memories: album == null
-              ? memories
-              : [
-                  for (final m in memories)
-                    if (album.contains(m, start)) m,
-                ],
-          days: album == null ? days : const [],
+        const SliverToBoxAdapter(child: SizedBox(height: 22)),
+        SliverHistoryPlates(
+          // An album shows its memories only (no saved-conversation days).
+          entries: [
+            for (final m in shown) PlateEntry.memory(m),
+            if (album == null)
+              for (final d in days)
+                if (d.learned != null) PlateEntry.day(d),
+          ],
           partnerName: partnerName ?? l10n.partnerFallbackName,
-          onOpen: (m) => context.push(Routes.memory(m.id)),
+          onOpenMemory: (m) => context.push(Routes.memory(m.id)),
+          onOpenDay: (d) => context.push(
+            Routes.discussion(d.learned!.activityId, recap: true),
+          ),
         ),
         if (album != null && ref.read(memoriesProvider.notifier).hasMore)
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
+              padding: const EdgeInsets.only(top: 8),
               child: Text(
                 l10n.albumOlderHint,
                 textAlign: TextAlign.center,
-                style: context.type.footnote.copyWith(
-                  color: context.inkSecondary,
-                ),
+                style: AtType.cap.copyWith(color: context.at.ivory3),
               ),
             ),
           ),
         if (ref.read(memoriesProvider.notifier).hasMore ||
             ref.read(historyProvider.notifier).hasMore)
           SliverToBoxAdapter(
-            child: AtchaButton.tertiary(
-              label: l10n.memoriesOlder,
-              onPressed: () async {
-                try {
-                  await Future.wait([
-                    ref.read(memoriesProvider.notifier).loadMore(),
-                    ref.read(historyProvider.notifier).loadMore(),
-                  ]);
-                } catch (e) {
-                  if (context.mounted) {
-                    Toast.show(
-                      context,
-                      mapError(e).message(l10n),
-                      kind: ToastKind.error,
-                    );
-                  }
-                }
-              },
-            ),
-          ),
-        // With a real gallery the pair closes the page: an empty frame and
-        // the next memory, one tap away.
-        if (memories.length >= 6 && album == null)
-          SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.only(top: AtchaSpace.x2l),
-              child: _AddMemoryFooter(
-                onAdd: add,
-                now: ref.read(clockProvider)(),
+              padding: const EdgeInsets.only(top: 12),
+              child: Center(
+                child: AtButton(
+                  label: l10n.memoriesOlder,
+                  kind: AtButtonKind.ghost,
+                  small: true,
+                  expand: false,
+                  onPressed: () async {
+                    try {
+                      await Future.wait([
+                        ref.read(memoriesProvider.notifier).loadMore(),
+                        ref.read(historyProvider.notifier).loadMore(),
+                      ]);
+                    } catch (e) {
+                      if (context.mounted) {
+                        Toast.show(
+                          context,
+                          mapError(e).message(l10n),
+                          kind: ToastKind.error,
+                        );
+                      }
+                    }
+                  },
+                ),
               ),
             ),
           ),
@@ -231,30 +219,13 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
               SliverPadding(
-                // The gallery runs edge to edge; everything else keeps the
-                // page margin.
-                padding: EdgeInsets.fromLTRB(
-                  0,
-                  AtchaSpace.lg,
-                  0,
-                  AtchaSpace.x3l + bottomInset,
-                ),
+                padding: EdgeInsets.fromLTRB(24, 0, 24, bottomInset + 26),
                 sliver: SliverReadable(
                   maxWidth: AtchaSpace.hub,
                   sliver: SliverMainAxisGroup(
                     slivers: [
-                      for (final sliver in slivers)
-                        if (sliver is SliverToBoxAdapter)
-                          SliverToBoxAdapter(
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: AtchaSpace.gutter - AtchaSpace.xs,
-                              ),
-                              child: sliver.child,
-                            ),
-                          )
-                        else
-                          sliver,
+                      SliverToBoxAdapter(child: _Header(onAdd: add)),
+                      ...slivers,
                     ],
                   ),
                 ),
@@ -267,172 +238,107 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
   }
 }
 
-/// Memories and Geçmiş days by month, newest first, built lazily row by
-/// row: a day's summary card, then that day's memories two side by side.
-class _Gallery extends StatelessWidget {
-  const _Gallery({
-    required this.memories,
-    required this.days,
-    required this.partnerName,
-    required this.onOpen,
-  });
+/// "Geçmiş" in the serif, the round plus, and the quiet line under them.
+class _Header extends StatelessWidget {
+  const _Header({required this.onAdd});
 
-  final List<Memory> memories;
-  final List<HistoryDay> days;
-  final String partnerName;
-  final void Function(Memory) onOpen;
+  final VoidCallback onAdd;
 
   @override
   Widget build(BuildContext context) {
-    // Everything on one dated line: a day's card before its memories.
-    final entries =
-        <(DateTime, Object)>[
-          for (final d in days)
-            if (d.learned != null) (d.day, d),
-          for (final m in memories) (m.happenedOn, m),
-        ]..sort((a, b) {
-          final byDay = DateUtils.dateOnly(b.$1)
-              .compareTo(DateUtils.dateOnly(a.$1));
-          if (byDay != 0) return byDay;
-          return (a.$2 is HistoryDay ? 0 : 1).compareTo(
-            b.$2 is HistoryDay ? 0 : 1,
-          );
-        });
-    // A year header when the year turns, then memory pairs: two columns, a
-    // hairline of space between, edge to edge.
-    final rows = <Object>[];
-    int? year;
-    for (final (date, entry) in entries) {
-      if (year != date.year) {
-        year = date.year;
-        rows.add(year);
-      }
-      if (rows.last case final List<Object> pair when pair.length < 2) {
-        pair.add(entry);
-      } else {
-        rows.add(<Object>[entry]);
-      }
-    }
-    final colors = context.colors;
-    final type = context.type;
-    const gap = 3.0;
-    return SliverList.builder(
-      itemCount: rows.length,
-      itemBuilder: (context, index) => switch (rows[index]) {
-        final int year => Padding(
-          padding: EdgeInsets.fromLTRB(
-            AtchaSpace.gutter,
-            index == 0 ? 0 : AtchaSpace.xl,
-            AtchaSpace.gutter,
-            AtchaSpace.md,
-          ),
-          child: Semantics(
-            header: true,
-            child: Text(
-              '$year',
-              style: type.title2.copyWith(color: colors.textSecondary),
-            ),
-          ),
-        ),
-        final List<Object> pair => Padding(
-          padding: const EdgeInsets.only(bottom: gap),
+    final l10n = context.l10n;
+    final at = context.at;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          height: 44,
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              for (var c = 0; c < 2; c++) ...[
-                if (c > 0) const SizedBox(width: gap),
-                Expanded(
-                  child: switch (c < pair.length ? pair[c] : null) {
-                    final Memory m => MemoryGridTile(
-                      memory: m,
-                      onOpen: () => onOpen(m),
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    l10n.navTimeline,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AtType.h1.copyWith(
+                      fontSize: 38,
+                      height: 44 / 38,
+                      color: at.ivory,
                     ),
-                    final HistoryDay d => LearnedTile(
-                      learned: d.learned!,
-                      day: d.day,
-                      partnerName: partnerName,
-                    ),
-                    _ => const SizedBox.shrink(),
-                  },
+                    textScaler: AtchaType.displayScaler(context),
+                  ),
                 ),
-              ],
+              ),
+              AtIconButton(
+                AtIcons.plus,
+                key: const ValueKey('memories-add'),
+                semanticLabel: l10n.memoriesAdd,
+                onPressed: onAdd,
+              ),
             ],
           ),
         ),
-        _ => const SizedBox.shrink(),
-      },
+        const SizedBox(height: 4),
+        Text(
+          l10n.memoriesSubtitle,
+          style: AtType.small.copyWith(color: at.ivory2),
+        ),
+        const SizedBox(height: 16),
+      ],
     );
   }
 }
 
-/// The memory idea at the top of Geçmiş: a different line every eight hours,
-/// the round add button beside it (never a close). Tapping the line adds too.
-class _PromptCard extends ConsumerWidget {
-  const _PromptCard({required this.onAdd});
+/// The memory idea at the top of Geçmiş: a different line every eight hours
+/// on a taped paper with the pair reading their album. Pressing it adds.
+class _PromptPaper extends ConsumerWidget {
+  const _PromptPaper({required this.onAdd});
 
   final VoidCallback onAdd;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final suggestion = memorySuggestion(
       Localizations.localeOf(context).languageCode,
       ref.read(clockProvider)(),
     );
-    return Container(
-      padding: const EdgeInsets.fromLTRB(
-        AtchaSpace.md,
-        AtchaSpace.sm,
-        AtchaSpace.sm,
-        AtchaSpace.sm,
-      ),
-      decoration: BoxDecoration(
-        borderRadius: AtchaRadius.mdAll,
-        // A quiet functional tone: the memories tint went muddy on wine.
-        color: context.veil(0.08),
-      ),
+    return AtPaper(
+      key: const ValueKey('memories-prompt'),
+      padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+      tapes: const [AtTapeSpec(AtHue.kraft, right: 26, tilt: 4)],
+      onPressed: onAdd,
+      semanticLabel: '$suggestion ${l10n.memoriesAdd}',
       child: Row(
         children: [
-          // A thing to do (add a memory), so a rounded rectangle, not the
-          // round medallion of the Anılar topic.
-          const EditorialTile(
-            hue: AtchaHue.memories,
-            paper: true,
-            width: 48,
-            height: 48,
-            padding: EdgeInsets.all(AtchaSpace.xs),
-            child: AtchaArt(AtchaArtwork.topicMemories, maxHeight: 40),
-          ),
-          const SizedBox(width: AtchaSpace.md),
           Expanded(
-            child: AtchaPressable(
-              onPressed: onAdd,
-              semanticLabel: '$suggestion ${l10n.memoriesAdd}',
-              excludeChildSemantics: true,
-              builder: (context, state) => Padding(
-                padding: const EdgeInsets.symmetric(vertical: AtchaSpace.xs),
-                child: Text(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AtEyebrow(l10n.memoriesPromptEyebrow, onPaper: true),
+                const SizedBox(height: 4),
+                Text(
                   suggestion,
-                  maxLines: 3,
+                  maxLines: 4,
                   overflow: TextOverflow.ellipsis,
-                  style: type.question.copyWith(
-                    fontSize: 16,
-                    height: 1.22,
-                    color: colors.textPrimary,
+                  style: AtType.lead.copyWith(
+                    fontSize: 18,
+                    height: 23 / 18,
+                    color: at.ink,
                   ),
                 ),
-              ),
+              ],
             ),
           ),
-          const SizedBox(width: AtchaSpace.xs),
-          AtchaIconButton(
-            key: const ValueKey('memories-prompt-add'),
-            icon: AtchaIcons.add,
-            semanticLabel: l10n.memoriesAdd,
-            style: AtchaIconButtonStyle.glass,
-            onPressed: onAdd,
+          const SizedBox(width: 12),
+          // The pair reading their album: art beside the words, never on them.
+          Image.asset(
+            AtchaLove.album.asset,
+            height: 84,
+            excludeFromSemantics: true,
           ),
         ],
       ),
@@ -440,178 +346,107 @@ class _PromptCard extends ConsumerWidget {
   }
 }
 
-/// The end of a full gallery: the pair sitting on the add-memory card with an
-/// album, the next line to start a memory from, and the one action.
-class _AddMemoryFooter extends StatelessWidget {
-  const _AddMemoryFooter({required this.onAdd, required this.now});
+/// No memories yet: the same taped paper, larger, with the album scene and
+/// one invitation.
+class _EmptyInvite extends StatelessWidget {
+  const _EmptyInvite({required this.onAdd});
 
   final VoidCallback onAdd;
-  final DateTime now;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    // Not the line at the top of the page: the next one.
-    final suggestion = memorySuggestion(
-      Localizations.localeOf(context).languageCode,
-      now.add(const Duration(hours: 8)),
-    );
-    return LovePerch(
-      love: pickLove(LoveSpot.memories, now),
-      height: 132,
-      end: AtchaSpace.xl,
-      card: PaperCard(
-        hue: AtchaHue.memories,
-        borderRadius: AtchaRadius.xlAll,
-        semanticLabel: '$suggestion ${l10n.memoriesAdd}',
-        onPressed: onAdd,
-        child: Builder(
-          builder: (context) => Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    final at = context.at;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _PromptPaperFrame(
+          child: Column(
             children: [
+              Image.asset(
+                AtchaLove.album.asset,
+                height: 150,
+                excludeFromSemantics: true,
+              ),
+              const SizedBox(height: 14),
+              Semantics(
+                header: true,
+                child: Text.rich(
+                  atRich(
+                    l10n.memoriesEmptyHeadline,
+                    AtType.h3.copyWith(color: at.ink),
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+              const SizedBox(height: 8),
               Text(
-                suggestion,
-                style: context.type.question.copyWith(
-                  fontSize: 19,
-                  height: 1.25,
-                  color: context.colors.onPaper,
-                ),
+                l10n.memoriesEmptyBody,
+                textAlign: TextAlign.center,
+                style: AtType.small.copyWith(color: at.ink2),
               ),
-              const SizedBox(height: AtchaSpace.lg),
-              ExcludeSemantics(
-                child: AtchaButton.primary(
-                  label: l10n.memoriesAdd,
-                  icon: AtchaIcons.addPhoto,
-                  expand: false,
-                  onPressed: onAdd,
-                ),
-              ),
+              const SizedBox(height: 20),
+              AtButton(label: l10n.memoriesEmptyAction, onPressed: onAdd),
             ],
           ),
         ),
-      ),
+      ],
     );
   }
 }
 
-/// No memories yet: the polaroid scene, a warm invitation, one action.
-class _Empty extends StatelessWidget {
-  const _Empty({required this.people, required this.onAdd});
+class _PromptPaperFrame extends StatelessWidget {
+  const _PromptPaperFrame({required this.child});
 
-  final MemoryPeople people;
-  final VoidCallback onAdd;
+  final Widget child;
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final colors = context.colors;
-    final type = context.type;
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 440),
-        child: Column(
-          children: [
-            const SizedBox(height: AtchaSpace.xl),
-            const LoveFigure(
-              AtchaLove.album,
-              height: 190,
-              settle: false,
-            ).atchaEntrance(),
-            const SizedBox(height: AtchaSpace.x3l),
-            Semantics(
-              header: true,
-              child: Text(
-                l10n.memoriesEmptyTitle,
-                textAlign: TextAlign.center,
-                style: type.title1.copyWith(color: colors.textPrimary),
-                textScaler: AtchaType.displayScaler(context),
-              ),
-            ).atchaEntrance(index: 1),
-            const SizedBox(height: AtchaSpace.md),
-            Text(
-              l10n.memoriesEmptyBody,
-              textAlign: TextAlign.center,
-              style: type.callout.copyWith(color: colors.textSecondary),
-            ).atchaEntrance(index: 2),
-            const SizedBox(height: AtchaSpace.xl),
-            ExcludeSemantics(
-              child: PairedAvatars(
-                yourName: people.myName,
-                partnerName: people.partnerName,
-                yourImage: people.myImage,
-                partnerImage: people.partnerImage,
-              ),
-            ).atchaEntrance(index: 3),
-            const SizedBox(height: AtchaSpace.x2l),
-            AtchaButton.primary(
-              label: l10n.memoriesEmptyAction,
-              icon: AtchaIcons.addPhoto,
-              onPressed: onAdd,
-            ).atchaEntrance(index: 4),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => AtPaper(
+    padding: const EdgeInsets.fromLTRB(24, 22, 24, 24),
+    tapes: const [AtTapeSpec(AtHue.kraft, left: 24, tilt: -3)],
+    child: child,
+  );
 }
 
-/// The gallery's shape while it loads: a feature tile, then a tall tile
-/// beside two small ones.
-class _MosaicSkeleton extends StatelessWidget {
-  const _MosaicSkeleton();
+/// The plates' shape while they load: a big plate beside two small ones.
+class _PlateSkeleton extends StatelessWidget {
+  const _PlateSkeleton();
 
   @override
   Widget build(BuildContext context) {
     return Skeleton(
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final w = constraints.maxWidth;
-          final n = MemoryMosaic.columnsFor(w);
-          final col = (w - 10 * (n - 1)) / n;
+          const gap = 12.0;
+          final col = (constraints.maxWidth - gap) / 2;
+          final small = math.min(col * .536, 150.0);
+          final radius = BorderRadius.circular(HistoryPlate.radius);
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SkeletonBox(width: 140, height: 24),
-              const SizedBox(height: AtchaSpace.lg),
-              SkeletonBox(
-                height: n == 2 ? w * 1.0 : w * 0.48,
-                radius: AtchaRadius.lgAll,
+              const SkeletonBox(
+                height: 116,
+                radius: BorderRadius.all(Radius.circular(22)),
               ),
-              const SizedBox(height: 10),
-              SizedBox(
-                height: col * 1.7,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const Expanded(
-                      child: SkeletonBox(
-                        height: double.infinity,
-                        radius: AtchaRadius.mdAll,
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      flex: n - 1,
-                      child: const Column(
-                        children: [
-                          Expanded(
-                            child: SkeletonBox(
-                              height: double.infinity,
-                              radius: AtchaRadius.mdAll,
-                            ),
-                          ),
-                          SizedBox(height: 10),
-                          Expanded(
-                            child: SkeletonBox(
-                              height: double.infinity,
-                              radius: AtchaRadius.mdAll,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+              const SizedBox(height: 22),
+              const SkeletonBox(width: 120, height: 16),
+              const SizedBox(height: gap),
+              Row(
+                children: [
+                  SkeletonBox(
+                    width: col,
+                    height: small * 2 + gap,
+                    radius: radius,
+                  ),
+                  const SizedBox(width: gap),
+                  Column(
+                    children: [
+                      SkeletonBox(width: col, height: small, radius: radius),
+                      const SizedBox(height: gap),
+                      SkeletonBox(width: col, height: small, radius: radius),
+                    ],
+                  ),
+                ],
               ),
             ],
           );

@@ -1,30 +1,26 @@
 @Tags(['golden'])
 library;
 
-import 'package:atcha/design/art/art.dart';
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/discuss/domain/discussion.dart';
-import 'package:atcha/features/discuss/presentation/discuss_screen.dart';
 import 'package:atcha/features/discuss/presentation/discussion_screen.dart';
+import 'package:atcha/features/discuss/presentation/widgets/contextual_conversation.dart';
 import 'package:atcha/features/together/data/together_repository.dart';
-import 'package:atcha/features/together/domain/together.dart';
 import 'package:atcha/features/together/presentation/talk_topic_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../fakes/daily_ritual_harness.dart';
-import '../../fakes/fake_discussion_repository.dart';
 import '../../fakes/fake_together_repository.dart';
 import '../../helpers/golden.dart';
 import '../../helpers/pump.dart';
-import '../play/play_test_harness.dart';
 
-/// Konuş, a result with its conversation, and the "Konuşalım mı?" sheet,
-/// rendered with real fonts. Output: test/features/discuss/goldens/*.png
+/// A result with its conversation, and the "Konuşalım mı?" sheet, rendered
+/// with real fonts. Output: test/features/discuss/goldens/*.png (the Konuş
+/// list, thread and empty frames are in `konus_board_test.dart`).
 ///
-/// Konuş follows the play harness clock (2 October 2026, 10:00); messages sit
-/// at fixed times of the real "today", so their day line and their clock times
-/// never change between runs.
+/// Messages sit at fixed times of the real "today", so their day line and
+/// their clock times never change between runs.
 final _now = DateTime(2026, 10, 2, 10);
 
 String _ago(int minutes) =>
@@ -109,147 +105,12 @@ DiscussionDetail _detail({
   'messages': messages,
 });
 
-DiscussionSummary _row(
-  String id,
-  String prompt, {
-  Map<String, Object?>? last,
-  int unread = 0,
-  Map<String, Object?>? talkTopic,
-  String? partnerAt,
-}) => DiscussionSummary.fromJson({
-  'id': id,
-  'kind': 'daily',
-  'category': 'question',
-  'day': '2026-10-01',
-  'at': partnerAt ?? _ago(30),
-  'latest_partner_action_at': partnerAt ?? _ago(30),
-  'prompt': {'tr': prompt},
-  'total': 1,
-  'my_answered': 1,
-  'partner_answered': 1,
-  'revealed': 1,
-  'message_count': last == null ? 0 : 3,
-  'reactions': const [],
-  'last_message': ?last,
-  'unread': unread > 0,
-  'unread_count': unread,
-  'talk_topic': talkTopic,
-});
-
-TalkTopic _topic(
-  String id, {
-  String? text,
-  DateTime? at,
-  String? activity,
-  bool mine = true,
-  String? prompt,
-}) => TalkTopic.fromJson({
-  'id': id,
-  'activity_id': activity,
-  'created_by_me': mine,
-  'topic_text': text,
-  'at_time': at?.toUtc().toIso8601String(),
-  'prompt': prompt == null ? null : {'tr': prompt},
-});
-
 void main() {
   installTolerantGoldenComparator();
-  setUp(() => loveClock = () => _now);
-  tearDown(() => loveClock = DateTime.now);
 
   Future<void> shot(String name) => expectLater(
     find.byType(WidgetsApp).first,
     matchesGoldenFile('goldens/$name.png'),
-  );
-
-  Future<void> konus(
-    WidgetTester t,
-    String name, {
-    AtchaThemeVariant variant = AtchaThemeVariant.red,
-    AtchaDevice device = AtchaDevice.standard,
-    double textScale = 1,
-  }) async {
-    final repo = FakeDiscussionRepository()
-      ..rows.addAll([
-        // Your partner spoke 25 minutes ago... and you answered 5 minutes
-        // ago: the row says 5 minutes, the latest of the two.
-        _row(
-          'r1',
-          'Birlikte en çok güldüğümüz an?',
-          last: {'body': 'Bunu çok sevdim', 'mine': true, 'at': _ago(5)},
-          partnerAt: _ago(25),
-        ),
-        _row(
-          'r2',
-          'Aileyle sınır koymak sana en zor ne zaman geldi?',
-          last: {
-            'body': 'Annenle ilk buluşmamız',
-            'mine': false,
-            'at': _ago(70),
-          },
-          unread: 2,
-          partnerAt: _ago(70),
-        ),
-        _row(
-          'r3',
-          'Hesabı kim öder sorusuna aramızdaki cevap ne?',
-          partnerAt: _now
-              .subtract(const Duration(days: 1))
-              .toUtc()
-              .toIso8601String(),
-        ),
-      ]);
-    final together = FakeTogetherRepository()
-      ..pins = KonusPins(
-        tonight: [
-          _topic(
-            't1',
-            text: 'Hafta sonunu konuşalım',
-            at: DateTime(2026, 10, 2, 21),
-          ),
-          _topic(
-            't2',
-            activity: 'r2',
-            mine: false,
-            prompt: 'Aileyle sınır koymak',
-          ),
-        ],
-      );
-    final kit = PlayKit(discussion: repo);
-    await pumpScreen(
-      t,
-      const DiscussScreen(),
-      overrides: [
-        ...await kit.overrides(),
-        togetherRepositoryProvider.overrideWithValue(together),
-      ],
-      device: device,
-      variant: variant,
-      textScale: textScale,
-      forGolden: true,
-    );
-    for (var i = 0; i < 6; i++) {
-      await t.pump(const Duration(milliseconds: 50));
-    }
-    await settleImages(t);
-    expect(t.takeException(), isNull);
-    await shot(name);
-    debugDisableShadows = true;
-  }
-
-  testWidgets('Konuş red', (t) => konus(t, 'konus_red'));
-  testWidgets(
-    'Konuş yellow',
-    (t) => konus(t, 'konus_yellow', variant: AtchaThemeVariant.yellow),
-  );
-  testWidgets(
-    'Konuş compact, large text',
-    (t) => konus(
-      t,
-      'konus_compact_text2x',
-      device: AtchaDevice.small,
-      textScale: 2,
-    ),
   );
 
   Future<void> thread(
@@ -467,6 +328,83 @@ void main() {
       ),
     );
   });
+
+  // The conversation as a result page embeds it (workstreams A and B mount
+  // it by this name): the same bubbles and the same felt input.
+  Future<void> embedded(
+    WidgetTester t,
+    String name, {
+    AtchaThemeVariant variant = AtchaThemeVariant.red,
+    AtchaDevice device = AtchaDevice.standard,
+    double textScale = 1,
+  }) async {
+    final env = RitualEnv(
+      extra: [
+        togetherRepositoryProvider.overrideWithValue(FakeTogetherRepository()),
+      ],
+    );
+    await env.init();
+    env.discussion.details['a1'] = _detail(
+      items: [
+        _item(
+          'i1',
+          'Bu hafta sonu birlikte ne yapmak isterdin?',
+          mine: {'text': 'Uzun bir yürüyüş.'},
+          partner: {'text': 'Sahilde yürüyüp çay içmek.'},
+        ),
+      ],
+      messages: [
+        _message(
+          'm1',
+          'Sahilde yürümek çok iyi olur',
+          mine: false,
+          at: _today(8, 41),
+        ),
+        _message('m2', 'Evet, çay da içeriz', mine: true, at: _today(8, 44)),
+      ],
+    );
+    await pumpScreen(
+      t,
+      env.scope(
+        Scaffold(
+          backgroundColor: Colors.transparent,
+          body: ListView(
+            padding: const EdgeInsets.fromLTRB(24, 80, 24, 24),
+            children: const [ContextualConversation(activityId: 'a1')],
+          ),
+        ),
+      ),
+      device: device,
+      variant: variant,
+      textScale: textScale,
+      forGolden: true,
+    );
+    for (var i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 60));
+    }
+    await settleImages(t);
+    expect(t.takeException(), isNull);
+    await shot(name);
+    debugDisableShadows = true;
+  }
+
+  testWidgets(
+    'Conversation under a result red',
+    (t) => embedded(t, 'embedded_red'),
+  );
+  testWidgets(
+    'Conversation under a result yellow',
+    (t) => embedded(t, 'embedded_yellow', variant: AtchaThemeVariant.yellow),
+  );
+  testWidgets(
+    'Conversation under a result compact, large text',
+    (t) => embedded(
+      t,
+      'embedded_compact_text2x',
+      device: AtchaDevice.small,
+      textScale: 2,
+    ),
+  );
 
   Future<void> sheet(
     WidgetTester t,

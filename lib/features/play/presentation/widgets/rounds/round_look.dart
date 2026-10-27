@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 
-import '../../../../../design/art/art.dart';
 import '../../../../../design/design.dart';
 import '../../../../question/domain/activity_item.dart';
+import '../../hub/atolye_looks.dart';
 
 /// The interaction grammar a round uses. Each family has its own; an
 /// unknown family (a newer server) falls back by mode and format.
@@ -30,8 +30,9 @@ enum RoundGrammar {
   guess,
 }
 
-/// Everything a round screen needs to look like its family: the grammar,
-/// the family world's ink, its 3D object.
+/// Everything a round screen needs to look like its family: the grammar and
+/// the family's hue (its tile on Keşfet: the tape on the question, the fill of
+/// the choice you made).
 @immutable
 class RoundLook {
   const RoundLook({
@@ -83,11 +84,12 @@ class RoundLook {
   final AtchaFamily family;
   final String gameTypeId;
 
-  /// The family's 3D object (crystal ball, balance scale, compass…).
-  AtchaObject get object => AtchaObject.forGameType(gameTypeId);
+  /// The family's hue, the one its row wears on Keşfet.
+  AtHue get hue => gameLook(gameTypeId).hue;
 
-  /// The family world: ink for accents, deep for tiles.
-  AtchaFamilyWorld world(BuildContext context) => context.colors.family(family);
+  /// Ink on a [hue]-coloured fill (a chosen answer, a tape's label): the
+  /// board's dark wine, readable on every hue in both looks.
+  static const Color onHue = Color(0xFF2B0B17);
 
   /// This or That moves on by itself once you pick.
   bool get quickFire => grammar == RoundGrammar.thisOrThat;

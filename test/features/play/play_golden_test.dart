@@ -182,24 +182,28 @@ void main() {
   });
 
   testWidgets('round: waiting', (tester) async {
+    // Your last answer is sealed, and still on its way (no connection): the
+    // round waits on the sealed letter, with your partner two cards in.
     final kit = PlayKit(
       play: FakePlayRepository(
         sessions: {
-          'act-1': PlayFixtures.round(myAnswered: 5, partnerAnswered: 2),
+          'act-1': PlayFixtures.round(myAnswered: 4, partnerAnswered: 2),
         },
       ),
-    );
-    final (revealed, answers) = PlayFixtures.revealedRound();
-    kit.discussion.details['act-1'] = roundResultDetail(revealed, [
-      for (final a in answers)
-        if (a.userId == TestSessions.me) a,
-    ], partnerAnswered: 2);
+    )..online = false;
     await pumpPlay(
       tester,
       kit,
       const SessionScreen(activityId: 'act-1'),
       forGolden: true,
     );
+    await tester.tap(find.text('Evde film'));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.text('Gönder'));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('Bağlantı gelince gönderilecek'), findsOneWidget);
     await settleImages(tester, finishArtFade: true);
     await golden('round_waiting', AtchaDevice.standard);
   });

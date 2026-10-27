@@ -51,10 +51,10 @@ class SlotCodeField extends StatefulWidget {
   final ValueChanged<String>? onCompleted;
 
   /// Tallest a slot gets: roomy enough for the glyph at 1.3× text.
-  static const double slotHeight = AtchaSpace.x4l;
+  static const double slotHeight = 56;
 
   /// Narrow slots (8 on a small phone) stay at least this tall.
-  static const double minSlotHeight = AtchaSpace.x3l + AtchaSpace.xs;
+  static const double minSlotHeight = 52;
 
   /// Height to width of a slot.
   static const double slotAspect = 1.25;
@@ -65,7 +65,7 @@ class SlotCodeField extends StatefulWidget {
 
   /// Outline of the slot that takes the next character (as a selected
   /// `ChoiceOption`).
-  static const double activeStroke = 1.5;
+  static const double activeStroke = 1.6;
 
   /// Same dimming as a disabled `AtchaButton`.
   static const double disabledOpacity = 0.38;
@@ -117,26 +117,23 @@ class _SlotCodeFieldState extends State<SlotCodeField> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final type = context.type;
+    final at = context.at;
     final motion = context.motion;
-    final ink = context.ink;
+    final ink = at.ink;
     final text = widget.controller.text;
     final focused = _focus.hasFocus;
     final hasError = widget.error != null;
     final active = text.length.clamp(0, widget.length - 1);
-    final danger = context.onPaper ? colors.roseDeep : colors.terracotta;
+    const danger = AtField.errorOnPaper;
 
     Widget slot(int i, double height) {
       final char = i < text.length ? text[i] : '';
       final isActive = focused && widget.enabled && i == active;
       final border = hasError
-          ? danger.withValues(alpha: 0.8)
+          ? danger.withValues(alpha: 0.85)
           : isActive
-          ? ink.withValues(alpha: 0.7)
-          : (context.onPaper
-                ? colors.paperBorder.withValues(alpha: 0.14)
-                : colors.glassBorder);
+          ? ink.withValues(alpha: 0.55)
+          : Colors.transparent;
       return AnimatedContainer(
         duration: motion.fast,
         curve: motion.fastCurve,
@@ -144,12 +141,12 @@ class _SlotCodeFieldState extends State<SlotCodeField> {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: ink.withValues(
-            alpha: char.isNotEmpty || isActive ? 0.1 : 0.055,
+            alpha: char.isNotEmpty || isActive ? 0.1 : 0.06,
           ),
-          borderRadius: AtchaRadius.mdAll,
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: border,
-            width: isActive ? SlotCodeField.activeStroke : AtchaSpace.hairline,
+            width: isActive || hasError ? SlotCodeField.activeStroke : 0,
           ),
         ),
         child: AnimatedSwitcher(
@@ -164,19 +161,19 @@ class _SlotCodeFieldState extends State<SlotCodeField> {
           ),
           child: char.isEmpty
               ? (isActive
-                    ? _Caret(
-                        key: const ValueKey('caret'),
-                        color: context.onPaper ? colors.roseDeep : colors.rose,
-                      )
+                    ? _Caret(key: const ValueKey('caret'), color: ink)
                     : const SizedBox.shrink())
               : Text(
                   char,
                   key: ValueKey('$i$char'),
                   textScaler: MediaQuery.textScalerOf(context)
                       .clamp(maxScaleFactor: SlotCodeField.maxGlyphScale),
-                  style: type
-                      .tabular(type.title2)
-                      .copyWith(color: hasError ? danger : ink, height: 1),
+                  style: AtType.h3.copyWith(
+                    color: hasError ? danger : ink,
+                    fontSize: 24,
+                    height: 1,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
                 ),
         ),
       );
@@ -188,9 +185,7 @@ class _SlotCodeFieldState extends State<SlotCodeField> {
     final slotsRow = LayoutBuilder(
       builder: (context, constraints) {
         final slotWidth =
-            (constraints.maxWidth -
-                gaps * AtchaSpace.sm -
-                (groups - 1) * AtchaSpace.lg) /
+            (constraints.maxWidth - gaps * 6 - (groups - 1) * 14) /
             widget.length;
         final height = (slotWidth * SlotCodeField.slotAspect).clamp(
           SlotCodeField.minSlotHeight,
@@ -203,19 +198,19 @@ class _SlotCodeFieldState extends State<SlotCodeField> {
             slots.add(
               groupBreak
                   ? SizedBox(
-                      width: AtchaSpace.lg,
+                      width: 14,
                       child: Center(
                         child: Container(
-                          width: AtchaSpace.sm,
-                          height: AtchaSpace.xxs,
+                          width: 6,
+                          height: 2,
                           decoration: BoxDecoration(
                             color: ink.withValues(alpha: 0.3),
-                            borderRadius: AtchaRadius.pillAll,
+                            borderRadius: BorderRadius.circular(1),
                           ),
                         ),
                       ),
                     )
-                  : const SizedBox(width: AtchaSpace.sm),
+                  : const SizedBox(width: 6),
             );
           }
           slots.add(Expanded(child: slot(i, height)));
@@ -262,7 +257,7 @@ class _SlotCodeFieldState extends State<SlotCodeField> {
                         LengthLimitingTextInputFormatter(widget.length),
                       ],
                       onChanged: _onChanged,
-                      style: type.body.copyWith(color: Colors.transparent),
+                      style: AtType.body.copyWith(color: Colors.transparent),
                       decoration: atchaBareInputDecoration(context),
                     ),
                   ),
@@ -271,8 +266,8 @@ class _SlotCodeFieldState extends State<SlotCodeField> {
             ],
           ),
           if (hasError) ...[
-            const SizedBox(height: AtchaSpace.md),
-            FieldMessage(widget.error!),
+            const SizedBox(height: 12),
+            PaperNote(widget.error!, problem: true),
           ],
         ],
       ),
@@ -288,8 +283,11 @@ class _Caret extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    width: AtchaSpace.xxs,
-    height: AtchaSpace.xl,
-    decoration: BoxDecoration(color: color, borderRadius: AtchaRadius.pillAll),
+    width: 2,
+    height: 24,
+    decoration: BoxDecoration(
+      color: color,
+      borderRadius: BorderRadius.circular(1),
+    ),
   );
 }

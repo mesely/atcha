@@ -4,7 +4,8 @@
 // A (the inviter, driven through the API exactly as A's onboarding calls
 // it) picks a historical start date, leaves the date step and creates an
 // invite, then waits on the invite screen without finishing onboarding.
-// B signs up through "Davet kodum var" with the emailed code, gives a name,
+// B signs up from the welcome with the emailed code, gives a name, takes
+// "Davet kodum var" on the date step,
 // lands straight on code entry (no date step), joins with A's code and sees
 // A's real day count. Both sessions read the same shared date afterwards,
 // also after A finishes, and Today works for both.
@@ -32,14 +33,9 @@ void main() {
     final partners = <Partner>[];
     const start = '2021-06-12';
     try {
-      // ── B: welcome → "Davet kodum var" → email code ───────────────────
+      // ── B: welcome → email code ───────────────────────────────────────
       await d.launch();
-      await signInWithEmailUi(
-        d,
-        uniqueEmail('berk'),
-        shotPrefix: 'j0',
-        entry: 'Davet kodum var',
-      );
+      await signInWithEmailUi(d, uniqueEmail('berk'), shotPrefix: 'j0');
 
       // ── A: name, date step left with a date, invite on screen ─────────
       final a = await d.api(() => Partner.create(env, 'Ayla', onboard: false));
@@ -60,7 +56,9 @@ void main() {
       // ── B: name → code entry, never the date step or the share half ───
       await d.type('Berk');
       await d.tapText('Devam et');
-      await d.untilText('Partnerinin gönderdiği 8 karakterlik kodu yaz.');
+      await d.untilText('Ne zamandır birliktesiniz?');
+      await d.tapText('Davet kodum var');
+      await d.untilText('Eşinizin gönderdiği 8 karakterlik kodu yazın.');
       expect(d.showsText('Ne zamandır birliktesiniz?'), isFalse);
       expect(find.byType(EnterCodePanel), findsOneWidget);
       expect(find.byType(InvitePanel), findsNothing);
@@ -68,7 +66,7 @@ void main() {
       await d.screenshot('j01_code_entry');
 
       await d.type(code);
-      await d.untilShows('Ayla seni davet etti.');
+      await d.untilShows('Ayla size bir soru bıraktı.');
       await d.screenshot('j02_preview');
       await d.tapText('Katıl');
       await d.untilText('Bağlandınız.');
