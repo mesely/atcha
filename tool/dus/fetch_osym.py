@@ -28,7 +28,7 @@ def main(sources, out_dir):
             print(f"skip (host not allowed): {s['url']}")
             continue
         name = f"{s['year']}_{s.get('session') or 'tek'}_{s['kind']}.pdf"
-        req = urllib.request.Request(s["url"], headers={"User-Agent": "Mozilla/5.0"})
+        req = urllib.request.Request(s["url"], headers={"User-Agent": "atcha-dus-study/1.0 (private study copy)"})
         data = urllib.request.urlopen(req, timeout=60).read()
         if not data.startswith(b"%PDF"):
             print(f"not a PDF: {s['url']}")
