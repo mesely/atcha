@@ -85,3 +85,8 @@ tool/v107/content/src/content_rows.json
 tool/v107/content/src/guides_rows.json
 
 assets/models/
+
+# DUS bank: official question text stays out of git (private study use)
+supabase/dus_content/
+tool/dus/work/
+tool/dus/*.pdf
