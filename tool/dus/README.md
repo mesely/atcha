@@ -34,21 +34,42 @@ Each source question gets up to four variants: **the same question with the righ
 options in a new order; wording never changes, so a variant is right exactly when its source is). Made by
 `variants.py`, never by hand; a question whose options refer to each other ("A ve B", "hepsi") gets none.
 
+## What exists to feed it (checked, not assumed)
+
+ÖSYM publishes **full 120-question booklets with the answer table inside the PDF** for 2013 Sonbahar, 2014 İlkbahar,
+2014 Sonbahar, 2016, 2017, 2018, 2019, 2020 and 2021 (`sources.json`: nine files, 1080 questions, 10 of them
+cancelled by ÖSYM). 2015 and 2023 onward are only the %10 releases (≈12 questions a session), 2012, 2013 İlkbahar
+and 2022 are not found on the hosts reachable from the build environment. Booklets of 2013-2016 and 2020 contain
+no pictures at all; 33 questions in the others have one (cropped by `figures.py` to a folder outside the repo).
+
 ## The pipeline
 
-1. `fetch_osym.py sources.json ~/dus_pdfs` — download the listed ÖSYM PDFs (outside the repo).
-2. extract text (`pdftotext -layout`) and parse each booklet into the record below (`questions.jsonl`).
-3. classify: `branch_id`, `topic` (a title from `taxonomy.json`), `question_type`, `skill`, `difficulty`.
-4. write the short explanation and `key_points`; cross-check the key against the booklet's answer table.
-5. review passes (independent, blind to our key) into `reviews`.
-6. `build_sql.py questions.jsonl > supabase/dus_content/001_<name>.sql` (adds the variants), apply with psql /
-   `supabase db query --linked -f`. Idempotent.
+1. `fetch_osym.py sources.json ~/dus_pdfs` — download the listed ÖSYM PDFs (outside the repo; honest User-Agent).
+2. `parse_booklet.py <pdf>` (two-column and one-column layouts, per-page test detection, key table) then
+   `build_records.py` (joins the key, marks cancelled ones, applies `fixes.json`: the few layouts the parser cannot
+   read, each with its reason) then `figures.py` (pictures really in the PDF). Check: every word of the question
+   pages lands in a record (token-level coverage), 40 + 80 questions and keys per booklet.
+3. `batches.py` cuts batches; agents (`prompts/`) do the rest, per batch of 20:
+   - **author** (`author.md`): branch, topic, type, skill, difficulty, short explanation, key points, figure note;
+   - **explanation check** (`explain_check.md`): a second reader checks every explanation against the question and
+     key (accuracy, no option letters, length); a "fix" is applied and must pass a second check;
+   - **three blind passes** (`blind.md`, three different models): they answer without the key; a pass that differs
+     from the key is a dissent.
+4. `assemble.py` joins everything into `questions.jsonl` and a report. `ready` needs: three agreeing blind passes, no
+   hard flag (none/two correct, typo, picture missing), explanation checked, no open doubt about the key. A dissent is
+   withdrawn (kept as `unsure` with its reason) only if two **fresh** blind passes agree with the key; otherwise the
+   question stays a draft and is listed with the reason. Held questions are written without reviews.
+5. `build_sql.py questions.jsonl > supabase/dus_content/<name>.sql` (adds the four variants), apply with psql /
+   `supabase db query --linked -f`. Idempotent. `source_number` is TBT 1-40, KBT 41-120.
+
+What "quality 100" means here: three independent model passes agree with ÖSYM's key and a second reader found the
+explanation correct. It is machine verification, not a substitute for a dentist reading a sample.
 
 Record (one JSON per line): `origin` (`osym`|`original`), `source` {kind, year, session, title, url, rights_note,
-questions_in_exam, questions_available}, `source_number`, `branch_id`, `topic`, `question_type`, `skill`,
-`difficulty`, `stem`, `statements` (or null), `options` [{key,text}], `correct_key`, `explanation`, `key_points`,
-`tags`, `has_figure`, `figure_note`, `key_initial`, `key_final`, `cancelled`, `reviews` [{reviewer, verdict,
-proposed_key, score, notes}]. A question that needs a figure says what the figure shows (`figure_note`).
+questions_in_exam, questions_available}, `source_number`, `branch_id`, `topic` (a title from `taxonomy.json`),
+`question_type`, `skill`, `difficulty`, `stem`, `statements` (or null), `options` [{key,text}], `correct_key`,
+`explanation`, `key_points`, `tags`, `has_figure`, `figure_note`, `key_initial`, `key_final`, `cancelled`, `notes`,
+`reviews` [{reviewer, verdict, proposed_key, score, notes}]. A question that needs a figure says what it shows.
 
 ## Checks
 ```bash
