@@ -5,8 +5,9 @@ Runs on the owner's machine with their own API key (ANTHROPIC_API_KEY); nothing 
 anywhere else. Two stages, both in batches (half price, results within the hour):
 
   explain  every ÖSYM question gets its branch, topic, type, difficulty, a short explanation and key points
-  new      every ÖSYM question gets up to four NEW similar questions whose right answer sits on each of the other
-           four letters (own explanation each)
+  new      every text-only ÖSYM question gets NEW similar questions (default two) whose right answers sit on other
+           letters than the original's (own explanation each); picture questions get none (the PDF builder makes
+           their variants by moving the answer to another letter, same picture)
 
   pip3 install anthropic
   export ANTHROPIC_API_KEY=...            # never paste it into a chat or a file in the repo
@@ -81,7 +82,7 @@ def system_prompt(stage: str) -> str:
 
 def load_raw(path: Path) -> list[dict]:
     rows = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
-    return [r for r in rows if r.get("answer") and not r["cancelled"] and not r.get("images")]
+    return [r for r in rows if r.get("answer") and not r["cancelled"]]
 
 
 def spread(rows: list[dict], limit: int | None) -> list[dict]:
@@ -93,8 +94,18 @@ def spread(rows: list[dict], limit: int | None) -> list[dict]:
 
 
 def public(r: dict) -> dict:
-    return {"id": qid(r), "section": r["section"], "stem": r["stem"], "statements": r["statements"],
-            "options": r["options"], "key": r["answer"]}
+    d = {"id": qid(r), "section": r["section"], "stem": r["stem"], "statements": r["statements"],
+         "options": r["options"], "key": r["answer"]}
+    if r.get("images"):
+        d["attached_images"] = len(r["images"])
+    return d
+
+
+def targets_for(key: str, n: int) -> list[str]:
+    """The letters the new questions' answers go to: the ones after the original's, round the five (so the original
+    and its variants never share an answer letter, and variant 1 and 2 differ)."""
+    i = LETTERS.index(key)
+    return [LETTERS[(i + k) % 5] for k in range(1, min(n, 4) + 1)]
 
 
 def chunks(seq: list, n: int):
@@ -222,17 +233,36 @@ def validate_new(o: dict, src: dict, source_type: str, source_stem: str) -> list
 
 # ─── requests ───────────────────────────────────────────────────────────────
 
-def explain_items(rows: list[dict], group: int):
+def explain_items(rows: list[dict], group: int, figs: Path | None = None):
     for i, part in enumerate(chunks(rows, group), start=1):
         items = [public(r) for r in part]
-        yield f"explain-{i:04d}", [x["id"] for x in items], json.dumps(items, ensure_ascii=False), {x["id"]: r for x, r in zip(items, part)}
+        text = json.dumps(items, ensure_ascii=False)
+        yield f"explain-{i:04d}", [x["id"] for x in items], with_pictures(text, part, figs), {x["id"]: r for x, r in zip(items, part)}
+
+
+def with_pictures(text: str, rows: list[dict], figs: Path | None):
+    """The user message: plain text, or (when a question has pictures) the pictures first, then the text."""
+    pics = [(qid(r), im["file"]) for r in rows for im in r.get("images") or []]
+    if not pics:
+        return text
+    import base64
+    blocks: list[dict] = []
+    for q, f in pics:
+        path = (figs or Path("figs")) / f
+        if not path.exists():
+            sys.exit(f"missing picture {path} (put the figs folder of the input bundle at tool/dus/work/figs)")
+        blocks.append({"type": "text", "text": f"Picture of question {q}:"})
+        blocks.append({"type": "image", "source": {"type": "base64", "media_type": "image/png",
+                                                   "data": base64.b64encode(path.read_bytes()).decode()}})
+    blocks.append({"type": "text", "text": text})
+    return blocks
 
 
 def new_items(sources: list[dict], group: int, per_source: int):
     for i, part in enumerate(chunks(sources, group), start=1):
         items, ids = [], []
         for s in part:
-            targets = [k for k in LETTERS if k != s["key"]][:per_source]
+            targets = targets_for(s["key"], per_source)
             items.append({**{k: s[k] for k in ("id", "stem", "statements", "options", "key", "branch_id", "topic", "question_type",
                                                "difficulty", "explanation", "key_points")}, "targets": targets})
             ids += [f"{s['id']}#{t}" for t in targets]
@@ -250,14 +280,14 @@ def build_requests(stage: str, args, state: State, only: set[str] | None = None,
         rows = spread(raw, args.limit)
         have = state.results("explain")
         rows = [r for r in rows if qid(r) not in have and (only is None or qid(r) in only)]
-        for cid, ids, user, _ in explain_items(rows, group or args.group):
+        for cid, ids, user, _ in explain_items(rows, group or args.group, Path(args.figs)):
             out.append((cid, ids, user))
     else:
         explained = state.results("explain")
         srcs = []
         for r in spread(raw, args.limit):
             e = explained.get(qid(r))
-            if not e or e["question_type"] == "image_based" or e.get("key_doubt"):
+            if not e or r.get("images") or e.get("key_doubt"):
                 continue
             srcs.append({**public(r), **{k: e[k] for k in ("branch_id", "topic", "question_type", "difficulty", "explanation", "key_points")}})
         have = state.results("new")
@@ -273,9 +303,15 @@ def build_requests(stage: str, args, state: State, only: set[str] | None = None,
     return reqs
 
 
+def content_tokens(content) -> int:
+    if isinstance(content, str):
+        return est_tokens(content)
+    return sum(1600 if b["type"] == "image" else est_tokens(b["text"]) for b in content)
+
+
 def estimate(stage: str, reqs, model: str) -> tuple[int, int, float]:
     p_in, p_out = PRICES[model]
-    tin = sum(est_tokens(r[2]["system"]) + est_tokens(r[2]["messages"][0]["content"]) for r in reqs)
+    tin = sum(est_tokens(r[2]["system"]) + content_tokens(r[2]["messages"][0]["content"]) for r in reqs)
     tout = sum(len(r[1]) * OUT_PER_ITEM[stage] for r in reqs)
     return tin, tout, (tin * p_in + tout * p_out) / 1e6 * BATCH
 
@@ -427,9 +463,9 @@ def pending_ids(stage: str, args, state: State) -> list[str]:
     ids = []
     for r in spread(raw, args.limit):
         e = explained.get(qid(r))
-        if not e or e["question_type"] == "image_based" or e.get("key_doubt"):
+        if not e or r.get("images") or e.get("key_doubt"):
             continue
-        ids += [f"{qid(r)}#{t}" for t in [k for k in LETTERS if k != r["answer"]][:args.per_source] if f"{qid(r)}#{t}" not in have]
+        ids += [f"{qid(r)}#{t}" for t in targets_for(r["answer"], args.per_source) if f"{qid(r)}#{t}" not in have]
     return ids
 
 
@@ -469,7 +505,8 @@ def main():
     ap.add_argument("--limit", type=int, default=None, help="only this many items, spread over all years (smoke test)")
     ap.add_argument("--group", type=int, default=10, help="questions per request (explain)")
     ap.add_argument("--group-new", type=int, default=4, help="source questions per request (new)")
-    ap.add_argument("--per-source", type=int, default=4, help="new questions per source question (1-4)")
+    ap.add_argument("--per-source", type=int, default=2, help="new questions per source question (1-4)")
+    ap.add_argument("--figs", default=str(HERE / "work" / "figs"), help="folder of the picture crops (from the input bundle)")
     ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--effort", default=None, choices=["low", "medium", "high"])
     ap.add_argument("--max-usd", type=float, default=20.0)

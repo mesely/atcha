@@ -55,7 +55,7 @@ def new_for(src, target, **over):
 
 
 def args_for(tmp, **over):
-    a = dict(raw=str(Path(tmp) / "raw.jsonl"), dir=str(Path(tmp) / "gen"), limit=None, group=10, group_new=4, per_source=4,
+    a = dict(raw=str(Path(tmp) / "raw.jsonl"), dir=str(Path(tmp) / "gen"), limit=None, group=10, group_new=4, per_source=2, figs=str(Path(tmp) / "figs"),
              model=g.DEFAULT_MODEL, effort=None, max_usd=20.0, poll=0, yes=True, force=False)
     a.update(over)
     return argparse.Namespace(**a)
@@ -117,16 +117,17 @@ class Generate(unittest.TestCase):
         def new(req):
             out = []
             for src in json.loads(req["params"]["messages"][0]["content"]):
-                self.assertEqual(src["targets"], [k for k in "ABCDE" if k != src["key"]])
+                self.assertEqual(src["targets"], g.targets_for(src["key"], 2))
                 for t in src["targets"]:
                     out.append(new_for(src, t) if t != "B" else {"source_id": src["id"], "target_key": t, "skipped": "emin değilim"})
             return json.dumps(out)
         a, state, _ = self.run_stage("new", new)
         got = state.results("new")
         self.assertTrue(all(not k.endswith("#B") for k in got))
-        self.assertIn("2018-tek-TBT-1#A", got)
-        self.assertNotIn("2018-tek-TBT-1#C", got)  # C is that question's own key
-        self.assertTrue(any(k.endswith("#B") for k in json.loads((Path(a.dir) / "new.failed.json").read_text())))
+        self.assertIn("2018-tek-TBT-1#D", got)       # key C: the answers of its two new questions go to D and E
+        self.assertIn("2018-tek-TBT-1#E", got)
+        self.assertNotIn("2018-tek-TBT-1#A", got)
+        self.assertEqual(sorted(json.loads((Path(a.dir) / "new.failed.json").read_text())), ["2018-tek-TBT-3#B", "2018-tek-KBT-4#B"][::-1] if False else sorted(["2018-tek-TBT-3#B", "2018-tek-KBT-4#B"]))
 
 
 class Validation(unittest.TestCase):
@@ -175,6 +176,20 @@ class Validation(unittest.TestCase):
         self.assertEqual(g.extract_json('Tamam: [{"a": 1}] bitti'), [{"a": 1}])
         self.assertIsNone(g.extract_json("[{broken"))
         self.assertIsNone(g.extract_json("yok"))
+
+    def test_target_letters_rotate_and_never_repeat_the_original(self):
+        self.assertEqual(g.targets_for("A", 2), ["B", "C"])
+        self.assertEqual(g.targets_for("E", 2), ["A", "B"])
+        self.assertEqual(g.targets_for("C", 4), ["D", "E", "A", "B"])
+
+    def test_pictures_travel_with_the_explain_request(self):
+        tmp = Path(tempfile.mkdtemp())
+        (tmp / "p.png").write_bytes(b"\x89PNG fake")
+        r = {**row(5), "images": [{"file": "p.png"}]}
+        content = g.with_pictures("[]", [r], tmp)
+        self.assertEqual([b["type"] for b in content], ["text", "image", "text"])
+        self.assertEqual(g.with_pictures("[]", [row(1)], tmp), "[]")
+        self.assertEqual(g.content_tokens(content), g.est_tokens("Picture of question 2018-tek-TBT-5:") + 1600 + g.est_tokens("[]"))
 
     def test_the_estimate_matches_the_price_list(self):
         reqs = [("c", ["a", "b"], {"system": "x" * 280, "messages": [{"role": "user", "content": "y" * 280}]})]

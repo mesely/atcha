@@ -52,6 +52,14 @@ what comes back (letters, lengths, duplicates, statement combinations, letter ci
 `official` (ÖSYM key) and `generated` rows and the SQL. No review pass: the owner accepted that. The whole run is
 scripted for a local agent in `LOCAL_AGENT_PROMPT.md`; it needs `ANTHROPIC_API_KEY` on the owner's machine.
 
+**Booklets (current goal, no database):** `make_pdfs.py` turns the same results into 120-question PDFs per exam —
+`<year> DUS - Orijinal.pdf`, `- Varyant 1.pdf`, `- Varyant 2.pdf` (cover, TBT 1-40 + KBT 1-80 in two columns with the
+pictures, answer key, short explanations). Variant slot n = a new similar question to the original's n with its answer
+on another letter (`generate.py` writes two per text-only question); if none was made, the original's options moved so
+the answer lands on the target letter (also for picture questions, same picture); else the slot says it could not be
+made. `finalize.py`, the `official/generated` tiers and the Supabase migrations are the database route and are not
+needed for the PDFs.
+
 ## The pipeline (reviewed way)
 
 1. `fetch_osym.py sources.json ~/dus_pdfs` — download the listed ÖSYM PDFs (outside the repo; honest User-Agent).
