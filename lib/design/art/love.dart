@@ -8,32 +8,42 @@ import '../tokens.dart';
 /// Faces never change; clothes follow the concept.
 enum AtchaLove {
   // Lying and sitting: they rest on a surface (a perch, a hairline).
-  lying('love_lying', 860, 821, rests: true),
-  spoon('love_spoon', 860, 654, rests: true),
-  stars('love_stars', 860, 667, rests: true),
-  blanket('love_blanket', 760, 593, rests: true),
-  lap('love_lap', 820, 552, rests: true),
-  album('love_album', 820, 595, rests: true),
-  picnic('love_picnic', 860, 527, rests: true),
-  phones('love_phones', 720, 542, rests: true),
+  lying('love_lying', 427, 756, rests: true),
+  spoon('love_spoon', 424, 756, rests: true),
+  stars('love_stars', 464, 756, rests: true),
+  blanket('love_blanket', 554, 756, rests: true),
+  lap('love_lap', 375, 756, rests: true),
+  album('love_album', 685, 756, rests: true),
+  picnic('love_picnic', 714, 756, rests: true),
+  phones('love_phones', 366, 756, rests: true),
+  think('love_think', 376, 756, rests: true),
+  backrest('love_backrest', 896, 752, rests: true),
+  tickle('love_tickle', 489, 756, rests: true),
   // Standing: they can peek over the edge of a card.
-  kitchen('love_kitchen', 360, 640),
-  forehead('love_forehead', 457, 640),
-  kiss('love_kiss', 447, 640),
-  dance('love_dance', 376, 640),
-  piggy('love_piggy', 423, 640),
-  embrace('love_embrace', 434, 640),
-  // Games, results, Konuş, Ayarlar (build 39).
-  flags('love_flags', 589, 640),
-  lipkiss('love_lipkiss', 515, 640),
-  lift('love_lift', 531, 640),
-  think('love_think', 760, 832, rests: true),
-  point('love_point', 526, 640),
-  cheers('love_cheers', 449, 640),
-  heart('love_heart', 372, 640),
-  whisper('love_whisper', 531, 640),
-  pinky('love_pinky', 404, 640),
-  backrest('love_backrest', 742, 530, rests: true);
+  kitchen('love_kitchen', 481, 676),
+  forehead('love_forehead', 290, 676),
+  kiss('love_kiss', 311, 676),
+  dance('love_dance', 324, 676),
+  piggy('love_piggy', 334, 676),
+  embrace('love_embrace', 290, 676),
+  flags('love_flags', 379, 676),
+  lipkiss('love_lipkiss', 321, 676),
+  lift('love_lift', 371, 676),
+  point('love_point', 529, 676),
+  cheers('love_cheers', 335, 676),
+  heart('love_heart', 332, 676),
+  whisper('love_whisper', 486, 676),
+  pinky('love_pinky', 517, 676),
+  // 1.1: ten new poses (touch, play, closeness).
+  backhug('love_backhug', 317, 676),
+  hairstroke('love_hairstroke', 323, 676),
+  hairtug('love_hairtug', 345, 676),
+  gaze('love_gaze', 310, 676),
+  chase('love_chase', 392, 676),
+  earwhisper('love_earwhisper', 351, 676),
+  earbuds('love_earbuds', 367, 676),
+  umbrella('love_umbrella', 337, 676),
+  walk('love_walk', 390, 676);
 
   const AtchaLove(this._file, this.width, this.height, {this.rests = false});
 
@@ -63,10 +73,22 @@ enum LoveSpot {
     AtchaLove.kiss,
     AtchaLove.dance,
     AtchaLove.pinky,
+    AtchaLove.backhug,
+    AtchaLove.hairstroke,
+    AtchaLove.gaze,
+    AtchaLove.hairtug,
   ]),
 
-  /// The end of Keşfet.
-  exploreEnd([AtchaLove.stars, AtchaLove.picnic, AtchaLove.lap]),
+  /// The end of Keşfet: resting, or on their way somewhere together.
+  exploreEnd([
+    AtchaLove.stars,
+    AtchaLove.picnic,
+    AtchaLove.walk,
+    AtchaLove.lap,
+    AtchaLove.umbrella,
+    AtchaLove.earbuds,
+    AtchaLove.chase,
+  ]),
 
   /// Konuş, above the list: the couple stands on its first row.
   discuss([
@@ -76,6 +98,8 @@ enum LoveSpot {
     AtchaLove.lift,
     AtchaLove.lipkiss,
     AtchaLove.forehead,
+    AtchaLove.earwhisper,
+    AtchaLove.gaze,
   ]),
 
   /// Konuş, the end of the list and empty threads: curled up.
@@ -88,6 +112,8 @@ enum LoveSpot {
     AtchaLove.dance,
     AtchaLove.embrace,
     AtchaLove.kiss,
+    AtchaLove.backhug,
+    AtchaLove.hairstroke,
   ]),
 
   /// Ayarlar, half way down: resting.
@@ -106,6 +132,8 @@ enum LoveSpot {
     AtchaLove.embrace,
     AtchaLove.lift,
     AtchaLove.dance,
+    AtchaLove.walk,
+    AtchaLove.gaze,
   ]),
 
   /// Over a result the two of you got right (or wrongly, together).
@@ -116,6 +144,8 @@ enum LoveSpot {
     AtchaLove.embrace,
     AtchaLove.kiss,
     AtchaLove.cheers,
+    AtchaLove.chase,
+    AtchaLove.hairtug,
   ]),
 
   /// Geçmiş: an album on a lap, sitting on the add-memory card.
@@ -130,10 +160,21 @@ enum LoveSpot {
     AtchaLove.kiss,
     AtchaLove.piggy,
     AtchaLove.lift,
+    AtchaLove.hairstroke,
+    AtchaLove.gaze,
+    AtchaLove.umbrella,
   ]),
 
   /// Games and topics.
-  play([AtchaLove.picnic, AtchaLove.stars, AtchaLove.phones, AtchaLove.piggy]),
+  play([
+    AtchaLove.picnic,
+    AtchaLove.stars,
+    AtchaLove.phones,
+    AtchaLove.piggy,
+    AtchaLove.earbuds,
+    AtchaLove.chase,
+    AtchaLove.hairtug,
+  ]),
 
   /// Empty states, anywhere.
   empty([AtchaLove.blanket, AtchaLove.lying, AtchaLove.phones]),

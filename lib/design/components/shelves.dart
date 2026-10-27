@@ -299,7 +299,8 @@ class AtchaSnapPhysics extends ScrollPhysics {
 
 /// A responsive grid that grows columns with the width (each tile at least
 /// [minTileWidth]) instead of stretching tiles. Not scrollable itself: put
-/// it in a page's scroll view.
+/// it in a page's scroll view. For options and categories that must not end
+/// on a half-empty row, use [BalancedGrid] instead.
 class AtchaGrid extends StatelessWidget {
   const AtchaGrid({
     super.key,
@@ -325,8 +326,6 @@ class AtchaGrid extends StatelessWidget {
   /// arrangement on top of the automatic one).
   final List<(Key, Key)> swaps;
 
-  /// An incomplete last row shares the full width between its tiles (an odd
-  /// third family spans both columns) instead of leaving a hole.
   final double spacing;
   final double? runSpacing;
   final int maxColumns;
@@ -334,6 +333,12 @@ class AtchaGrid extends StatelessWidget {
   /// Width / height of each tile; null lets tiles size their own height
   /// (rows align to the tallest tile).
   final double? aspectRatio;
+
+  /// An incomplete last row shares the full width between its tiles (an odd
+  /// third family spans both columns, see [AtchaGridSpan]) instead of
+  /// leaving a hole. Off by default so a grid of equal tiles keeps one tile
+  /// width; a grid that must never end on a half-empty row uses
+  /// [BalancedGrid], which does this (and evens the rows) by itself.
   final bool fillLastRow;
 
   @override

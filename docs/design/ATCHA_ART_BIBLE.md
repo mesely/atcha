@@ -417,3 +417,14 @@ belong inside the app.
 See `docs/design/ATCHA_PAIR_PLACEMENT.md`: dead space only, one figure above the
 fold, contact scenes only, one scene per 8-hour block, settle-on-scroll
 (transform and opacity only, off under reduced motion), buttons flat.
+
+## 17. 1.1: the pair after the owners (supersedes the likeness parts of §2.5 and §11.1b)
+
+* **Who:** Hilo and Selo are drawn after the two people who own the app: Hilo has golden-copper wavy yarn hair, thin round gold glasses and freckles; Selo has dark brown curls, a wispy moustache and a light stubble, **no glasses**. Same hand-made carved-wood and wool-yarn puppet language as before; the faces never change between pictures.
+* **Clothes change, faces do not.** Hilo: leggings, shorts, short skirts with bare legs, one-piece date dresses, open-back, halter and scoop-neck tops, gym sets; classic canvas high-tops, retro blue-and-white trainers, grey and brown sneakers (generic, never a visible brand). Selo: old money (white or light shirts **worn untucked**, polos, pleated trousers, blazers, loafers) and baggy basketball shorts with chunky trainers for sport. No long pink or plum skirts. No logos.
+* **Poses vary on purpose** (kisses on the lips, cheek and forehead, hugs from behind, stroking and tugging hair, whispering in an ear, sharing earbuds, chasing, tickling, piggyback, dancing, sharing an umbrella, walking, looking at each other); the same pose is never reused for neighbouring placements.
+* **The set (shipped):** 34 cut-out scenes (`assets/atcha/cast/love_*.webp`), 12 faces, 4 busts (two outfits), 39 round medallions that carry their own cream rim, round chips. Source and recipe: `docs/release-1.1/ATCHA_1.1_ASSET_SYSTEM.md`; import: `tool/v110/art/import_pair.py`.
+* **Making more:** a **fresh chat every ~30 images** with the same 10 reference pictures (long chats make faces and eyes drift; Hilo's eyes must be open, calm and symmetric); flat `#00FF00` background; key and split with `docs/release-1.1/design-v2/tools/`.
+* **Never over text.** Art and text never share pixels: `IllustratedPanel` (art / text-safe / CTA-safe regions, art yields on compact widths) is the rule for every illustrated card (`lib/design/components/illustrated_panel.dart`). Content readability beats character art.
+* **Shape rule** (Keşfet): primary category = round medallion; content collection = rounded editorial rectangle (`EditorialTile`); deep experience = larger scene card on paper.
+* **Motion:** characters do not bob. They enter once, settle with scroll (`LoveSettle`) and otherwise rest. See `docs/design/ATCHA_MOTION.md`.

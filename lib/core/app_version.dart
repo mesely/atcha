@@ -1,2 +1,2 @@
 /// The version shown in Settings (kept equal to `pubspec.yaml` by a test).
-const appVersionName = '1.0.9';
+const appVersionName = '1.1.0';

@@ -268,7 +268,9 @@ void main() {
     expect(fluentEmojiLicense, contains('MIT License'));
     // No Lottie files ship since 1.0.7, so no Noto attribution either.
     expect(
-      entries.where((e) => e.packages.contains('Noto Emoji Animation (Google)')),
+      entries.where(
+        (e) => e.packages.contains('Noto Emoji Animation (Google)'),
+      ),
       isEmpty,
     );
   });

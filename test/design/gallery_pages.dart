@@ -537,7 +537,7 @@ class SurfacesPage extends StatelessWidget {
           minTileWidth: 150,
           children: [
             for (final (family, title, meta, icon) in [
-              (AtchaFamily.predict, 'Tahmin et', '10 soru', AtchaIcons.predict),
+              (AtchaFamily.predict, 'Sırala', '10 soru', AtchaIcons.predict),
               (
                 AtchaFamily.whoMore,
                 'Kim daha çok?',
@@ -735,7 +735,7 @@ class ShelvesPage extends StatelessWidget {
             ),
             const StatNumber(value: '146', label: 'cevap'),
             const SizedBox(width: AtchaSpace.xl),
-            StatNumber(value: '8/10', label: 'tahmin', color: colors.champagne),
+            StatNumber(value: '8/10', label: 'aynı', color: colors.champagne),
           ],
         ),
         _section,
@@ -1686,8 +1686,8 @@ class TodayCompositionPage extends StatelessWidget {
                   children: [
                     Expanded(
                       child: FeatureTile(
-                        title: 'Hilal ne yazdı?',
-                        subtitle: 'Tahmin et',
+                        title: 'Hangisi önce gelir?',
+                        subtitle: 'Sırala · 3 dk',
                         icon: AtchaIcons.predict,
                         world: colors.family(AtchaFamily.predict),
                         height: 132,

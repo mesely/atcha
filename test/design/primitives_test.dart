@@ -168,10 +168,12 @@ void main() {
             padding: const EdgeInsets.only(bottom: 20),
           ),
         );
-        // 1.0.9 art pass: one gilded glass capsule at every width (floating
-        // with a margin on a phone, centred and narrower on a wide screen).
-        expect(find.byType(BackdropFilter), findsOneWidget);
-        final capsule = tester.getRect(find.byType(BackdropFilter));
+        // 1.1: one solid paper shelf at every width (floating with a margin on
+        // a phone, centred and narrower on a wide screen). No blur: a
+        // backdrop filter under a scrolling page costs a GPU pass per frame.
+        expect(find.byKey(const ValueKey('nav-shelf')), findsOneWidget);
+        expect(find.byType(BackdropFilter), findsNothing);
+        final capsule = tester.getRect(find.byKey(const ValueKey('nav-shelf')));
         expect(capsule.width, pill ? lessThan(width) : greaterThan(width - 40));
         expect(capsule.left, greaterThan(0));
         // The selected tab wears the fill glyph; the others stay regular.
@@ -273,7 +275,7 @@ void main() {
         ),
       ),
     );
-    final bar = tester.getRect(find.byType(BackdropFilter));
+    final bar = tester.getRect(find.byKey(const ValueKey('nav-shelf')));
     await tester.dragFrom(
       Offset(bar.left + 40, bar.center.dy),
       Offset(bar.width - 80, 0),

@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:math' as math;
-import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -21,7 +20,12 @@ class AtchaNavDestination {
     required this.label,
     this.selectedIcon,
     this.hasNews = false,
+    this.hue = AtchaHue.daily,
   });
+
+  /// The section's colour: the active tab takes it in a soft blob behind its
+  /// glyph (Bugün daily, Keşfet play, Konuş talk, Geçmiş memories, Biz shared).
+  final AtchaHue hue;
 
   /// Regular glyph.
   final IconData icon;
@@ -216,7 +220,7 @@ class _NavItemsState extends State<_NavItems>
         final itemWidth = constraints.maxWidth / n;
         final lampWidth = horizontal
             ? itemWidth - AtchaSpace.xs
-            : math.min(itemWidth - 6, 24.0);
+            : math.max(itemWidth - 8, 40.0);
         double leftOf(double pos) =>
             itemWidth * pos + (itemWidth - lampWidth) / 2;
         return GestureDetector(
@@ -226,6 +230,7 @@ class _NavItemsState extends State<_NavItems>
           onHorizontalDragEnd: (_) => _release(),
           onHorizontalDragCancel: () => setState(() => _scrub = null),
           child: Stack(
+            clipBehavior: Clip.none,
             children: [
               AnimatedBuilder(
                 animation: _flight,
@@ -259,9 +264,9 @@ class _NavItemsState extends State<_NavItems>
                   return Positioned(
                     left: left,
                     width: right - left,
-                    top: horizontal ? 0 : 9,
-                    bottom: horizontal ? 0 : null,
-                    height: horizontal ? null : 3,
+                    // On a phone the paper tab rises 10 pt above the shelf.
+                    top: horizontal ? 0 : -10,
+                    bottom: horizontal ? 0 : 4,
                     child: AnimatedScale(
                       duration: context.motion.fast,
                       scale: scrub == null ? 1 : 1.1,
@@ -309,17 +314,34 @@ class _NavItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final motion = context.motion;
-    // The lit tab is the brightest thing in the bar; the others recede.
-    final color = active
-        ? (colors.isLight ? AtchaPigments.ivoryBlack : Colors.white)
-        : colors.textTertiary;
+    // The chosen tab is ink on paper; the others recede into the shelf.
+    final color = active ? colors.onPaper : colors.textTertiary;
+    final tone = colors.hue(destination.hue);
     final glyph = active
         ? (destination.selectedIcon ?? AtchaIcons.fillOf(destination.icon))
         : destination.icon;
 
     final icon = Stack(
       clipBehavior: Clip.none,
+      alignment: Alignment.center,
       children: [
+        // The section's colour as a soft blob behind the chosen glyph.
+        Positioned(
+          left: -10,
+          right: -10,
+          top: -3,
+          bottom: -3,
+          child: AnimatedOpacity(
+            duration: motion.fast,
+            opacity: active ? 1 : 0,
+            child: DecoratedBox(
+              decoration: ShapeDecoration(
+                shape: const StadiumBorder(),
+                color: tone.deepInk.withValues(alpha: 0.13),
+              ),
+            ),
+          ),
+        ),
         AnimatedSwitcher(
           duration: motion.fast,
           child: Icon(glyph, key: ValueKey(active), size: 25, color: color),
@@ -392,8 +414,10 @@ class _NavItem extends StatelessWidget {
   }
 }
 
-/// The floating frame of the bar: one pane of blurred glass in the theme's
-/// tone, one hairline, one soft shadow. Nothing nested inside it.
+/// The shelf of the bar (1.1): one solid strip in the theme's mid tone, a
+/// hairline and a faint dashed stitch inside it. No blur (a backdrop filter
+/// under a scrolling page costs a GPU pass per frame); the chosen tab is a
+/// piece of paper that rises above it ([_Lamp]).
 class _GildedCapsule extends StatelessWidget {
   const _GildedCapsule({required this.child});
 
@@ -402,51 +426,75 @@ class _GildedCapsule extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final tones = colors.tones;
-    final dark = !tones.isLight;
-    final radius = BorderRadius.circular(AtchaSpace.navBarHeight / 2);
-    // On the dark world the glass keeps a wine backing, so cream paper
-    // scrolling under it cannot wash it grey; on the light world it is milk.
-    final base = dark
-        ? Color.alphaBlend(
-            colors.glass,
-            tones.worldBottom.withValues(alpha: 0.86),
-          )
-        : colors.glass;
+    final dark = !colors.tones.isLight;
+    final radius = BorderRadius.circular(AtchaRadius.lg - 4);
     return DecoratedBox(
+      key: const ValueKey('nav-shelf'),
       decoration: BoxDecoration(
         borderRadius: radius,
         boxShadow: [
           BoxShadow(
             color: (dark ? const Color(0xFF14030A) : AtchaPigments.umber)
-                .withValues(alpha: dark ? 0.4 : 0.16),
-            blurRadius: 20,
+                .withValues(alpha: dark ? 0.45 : 0.16),
+            blurRadius: 18,
             offset: const Offset(0, 6),
           ),
         ],
       ),
-      child: ClipRRect(
-        borderRadius: radius,
-        child: BackdropFilter(
-          filter: ui.ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: base,
-              borderRadius: radius,
-              border: Border.all(color: colors.glassBorder),
-            ),
-            // The indicator moves inside; it must not repaint the glass.
-            child: RepaintBoundary(child: child),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: colors.backgroundSecondary,
+          borderRadius: radius,
+          border: Border.all(color: colors.glassBorder),
+        ),
+        child: CustomPaint(
+          painter: _StitchPainter(
+            color: colors.textTertiary.withValues(alpha: 0.28),
+            radius: radius.topLeft.x - 5,
           ),
+          // The indicator moves inside; it must not repaint the strip.
+          child: RepaintBoundary(child: child),
         ),
       ),
     );
   }
 }
 
-/// The mark under the chosen tab: a short bar of plain light (white on the
-/// dark world, black on the light one) on a phone; a tonal pill when the bar
-/// is wide and tabs sit side by side with their labels.
+/// A faint dashed line, 5 pt inside the shelf: the stitch of the paper craft.
+class _StitchPainter extends CustomPainter {
+  const _StitchPainter({required this.color, required this.radius});
+
+  final Color color;
+  final double radius;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = RRect.fromRectAndRadius(
+      const Offset(5, 5) & Size(size.width - 10, size.height - 10),
+      Radius.circular(radius),
+    );
+    final path = Path()..addRRect(rect);
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1;
+    for (final metric in path.computeMetrics()) {
+      var d = 0.0;
+      while (d < metric.length) {
+        canvas.drawPath(metric.extractPath(d, d + 4), paint);
+        d += 8;
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_StitchPainter old) =>
+      old.color != color || old.radius != radius;
+}
+
+/// The chosen tab: a piece of paper that rises above the shelf (a phone) or
+/// a paper pill (a wide bar). It glides between tabs; the glyph and label in
+/// it are ink on paper.
 class _Lamp extends StatelessWidget {
   const _Lamp({required this.bar});
 
@@ -454,12 +502,25 @@ class _Lamp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dark = !context.colors.isLight;
-    final tint = dark ? Colors.white : AtchaPigments.ivoryBlack;
+    final colors = context.colors;
+    final dark = !colors.tones.isLight;
     return DecoratedBox(
       decoration: BoxDecoration(
-        borderRadius: AtchaRadius.pillAll,
-        color: bar ? tint : tint.withValues(alpha: dark ? 0.14 : 0.08),
+        color: colors.surfaceInverse,
+        borderRadius: bar
+            ? const BorderRadius.vertical(
+                top: Radius.circular(AtchaRadius.md),
+                bottom: Radius.circular(AtchaRadius.sm),
+              )
+            : AtchaRadius.pillAll,
+        boxShadow: [
+          BoxShadow(
+            color: (dark ? const Color(0xFF14030A) : AtchaPigments.umber)
+                .withValues(alpha: dark ? 0.5 : 0.18),
+            blurRadius: 8,
+            offset: const Offset(0, 3),
+          ),
+        ],
       ),
     );
   }

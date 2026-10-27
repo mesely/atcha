@@ -36,7 +36,10 @@ class AtchaLocale {
   String get code => locale.toLanguageTag();
 }
 
-const atchaLocales = <AtchaLocale>[
+/// Every language Atcha has written, shelved or not. 1.1 ships Turkish only
+/// (product decision); the other ARB files and content stay in the repo, and
+/// bringing a language back is moving its row to [atchaLocales].
+const shelvedAtchaLocales = <AtchaLocale>[
   AtchaLocale(
     locale: Locale('tr'),
     nativeName: 'Türkçe',
@@ -81,8 +84,14 @@ const atchaLocales = <AtchaLocale>[
   ),
 ];
 
-/// English when the phone's language is not one of ours.
-const fallbackLocale = Locale('en');
+/// The languages the interface exposes: Turkish only in 1.1.
+final atchaLocales = <AtchaLocale>[
+  for (final l in shelvedAtchaLocales)
+    if (l.locale.languageCode == 'tr') l,
+];
+
+/// Turkish whatever the phone's language is (1.1 is Turkish only).
+const fallbackLocale = Locale('tr');
 
 /// The languages MaterialApp is told about, in registry order.
 final supportedAtchaLocales = [for (final l in atchaLocales) l.locale];
@@ -108,7 +117,7 @@ AtchaLocale? atchaLocaleForTag(String? tag) {
 Locale resolveAtchaLocale(Locale? device, [Iterable<Locale>? _]) =>
     atchaLocaleFor(device)?.locale ?? fallbackLocale;
 
-/// The content key for [locale] (`tr`, `en`, `es`, `pt-BR`, `de`, `fr`, `uk`).
+/// The content key for [locale] (`tr` while Turkish is the only exposed language).
 String contentLanguage(Locale locale) =>
     (atchaLocaleFor(locale)?.locale ?? fallbackLocale).toLanguageTag();
 

@@ -83,13 +83,28 @@ const _topicMedals = <String, AtchaHue>{
   'yakinlik': AtchaHue.talk,
   'arzu': AtchaHue.talk,
   'cesur_gece': AtchaHue.deep,
+  // 1.1 extras.
+  'dokunus': AtchaHue.talk,
+  'huzur': AtchaHue.journey,
+  'ilk_ev': AtchaHue.daily,
+  'hafta_sonu': AtchaHue.play,
+  'evde_yemek': AtchaHue.daily,
+  'oyun': AtchaHue.play,
+  'tatil': AtchaHue.journey,
+  'yemek': AtchaHue.daily,
 };
+
+/// Topics that share another topic's medallion until they get their own
+/// ("Dokunuş" wears the hands-in-a-heart of "Yakınlık").
+const _medalAlias = <String, String>{'dokunus': 'yakinlik'};
 
 /// The medallion asset and hue for the topic [id]. A topic without its own
 /// takes one of the six, the same one every time.
 (String, AtchaHue) topicMedal(String id) {
   final hue = _topicMedals[id];
-  if (hue != null) return ('assets/atcha/cast/medal_$id.webp', hue);
+  if (hue != null) {
+    return ('assets/atcha/cast/medal_${_medalAlias[id] ?? id}.webp', hue);
+  }
   final c = AtchaCategoryArt.forPack(id, id.codeUnits.fold(0, (a, b) => a + b));
   return (c.asset, c.hue);
 }
@@ -170,24 +185,93 @@ class _Medal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tone = context.colors.hue(hue);
+    // The 1.1 medallions carry their own cream rim and pastel ground (a
+    // transparent circle), so the widget only adds a ring when selected.
     return ExcludeSemantics(
-      child: Container(
+      child: SizedBox(
         width: size,
         height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(
-            color: selected ? tone.ink : tone.ink.withValues(alpha: 0.6),
-            width: selected ? 3 : 1.5,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: selected ? Border.all(color: tone.ink, width: 3) : null,
           ),
-        ),
-        padding: const EdgeInsets.all(2.5),
-        child: ClipOval(
-          child: Image.asset(asset, fit: BoxFit.cover, gaplessPlayback: true),
+          child: Padding(
+            padding: EdgeInsets.all(selected ? 2.5 : 0),
+            child: Image.asset(asset, fit: BoxFit.cover, gaplessPlayback: true),
+          ),
         ),
       ),
     );
   }
+}
+
+/// The six faces Hilo and Selo make (1.1): reactions, small states, a smile in
+/// the corner of a row. Head-and-shoulders cut-outs, transparent.
+enum PairMood { laugh, surprise, wink, love, sleepy, think }
+
+/// One face of the pair: [PairFace] draws it at [height] (the width follows).
+class PairFace extends StatelessWidget {
+  const PairFace(this.who, this.mood, {super.key, this.height = 64});
+
+  final AtchaCharacter who;
+  final PairMood mood;
+  final double height;
+
+  String get asset => 'assets/atcha/cast/face_${who.name}_${mood.name}.webp';
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Image.asset(
+      asset,
+      height: height,
+      fit: BoxFit.contain,
+      gaplessPlayback: true,
+    ),
+  );
+}
+
+/// A bust of Hilo or Selo, to peek over the edge of a card. [alt] is the
+/// second outfit (so repeated placements do not wear the same clothes).
+class PairBust extends StatelessWidget {
+  const PairBust(this.who, {super.key, this.height = 120, this.alt = false});
+
+  final AtchaCharacter who;
+  final double height;
+  final bool alt;
+
+  String get asset =>
+      'assets/atcha/cast/bust_${who.name}${alt ? '_b' : ''}.webp';
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Image.asset(
+      asset,
+      height: height,
+      fit: BoxFit.contain,
+      gaplessPlayback: true,
+    ),
+  );
+}
+
+/// The round chip of a character: a small face for a row or a message
+/// (a transparent circle with its own pastel ground).
+class PairChip extends StatelessWidget {
+  const PairChip(this.who, {super.key, this.size = 36});
+
+  final AtchaCharacter who;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Image.asset(
+      'assets/atcha/cast/avatar_${who.name}.webp',
+      width: size,
+      height: size,
+      fit: BoxFit.cover,
+      gaplessPlayback: true,
+    ),
+  );
 }
 
 /// Decodes the pair's art ahead of the first screen that shows it, so the

@@ -159,7 +159,7 @@ abstract final class AtchaIcons {
   static const IconData insights = FPhosphorIcons.lightbulbFilament;
   static const IconData dateIdeas = FPhosphorIcons.mapTrifold;
 
-  /// Family: predict your partner.
+  /// Family: Ne Kadar Benziyoruz? (answers side by side).
   static const IconData predict = FPhosphorIcons.target;
 
   /// Family: who is more likely.
@@ -177,7 +177,7 @@ abstract final class AtchaIcons {
   /// Family: red flag / green flag.
   static const IconData redGreen = FPhosphorIcons.flag;
 
-  /// Family: guess.
+  /// Family: Bizim Quizimiz (the retired 1.0.5 family shared its look).
   static const IconData guess = FPhosphorIcons.question;
   static const IconData agree = FPhosphorIcons.thumbsUp;
   static const IconData differ = FPhosphorIcons.thumbsDown;

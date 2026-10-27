@@ -104,6 +104,37 @@ class AtchaMotion {
   /// [snap], or linear under reduced motion.
   Curve get snapCurve => reduced ? Curves.linear : snap;
 
+  // Duration classes (1.1). Prefer these names in new code; the older ones
+  // above stay for existing call sites. See docs/design/ATCHA_MOTION.md.
+
+  /// Instant feedback: a press, a toggle, a reaction landing.
+  Duration get durationInstant =>
+      reduced ? Duration.zero : const Duration(milliseconds: 90);
+
+  /// A small transition: a chip, a progress dot settling, a count.
+  Duration get durationSmall =>
+      reduced ? _reducedDuration : const Duration(milliseconds: 160);
+
+  /// A standard transition: tab changes, a section opening, a list entering.
+  Duration get durationStandard =>
+      reduced ? _reducedDuration : const Duration(milliseconds: 260);
+
+  /// A major reveal: both answers opening, the monthly seal, a memento.
+  Duration get durationMajor =>
+      reduced ? _reducedDuration : const Duration(milliseconds: 520);
+
+  // Easing classes (1.1).
+
+  /// Functional: things that respond (a press, a selection, a progress fill).
+  Curve get curveFunctional => reduced ? Curves.linear : emphasized;
+
+  /// Expressive: things that land with a little life (a reaction, a seal).
+  Curve get curveExpressive => reduced ? Curves.linear : snap;
+
+  /// Shared / reveal: things that arrive and things that are shared
+  /// between two people (the reveal, a card entering).
+  Curve get curveShared => reduced ? Curves.linear : emphasizedDecelerate;
+
   /// Scale applied to a pressed control.
   double get pressScale => reduced ? 1 : 0.97;
 

@@ -195,6 +195,7 @@ enum AtchaArtwork {
     'arzu' ||
     'cesur_gece' => const [topicIntimacy, topicRomance, connectedMoment],
     'romantik' ||
+    'dokunus' ||
     'flortoz' ||
     'evlilik' ||
     'dugun_nisan' => const [topicRomance, connectedMoment, premiumHero],
