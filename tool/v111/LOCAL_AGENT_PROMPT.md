@@ -53,6 +53,9 @@ Bu betik: analyze → release derleme → kablosuz kurulum (üstüne, silmeden) 
   çalıştır (`tool/v111/heavy.sh flutter test --concurrency=1 <dosya>`), sonra tüm paketi bir kez daha.
   Bir düzeltme gerekirse sürüm numarasını değiştirme; neyi neden değiştirdiğini raporla.
 
+> Not: dalda zaten build 43'ün Mac'te çizilmiş golden'ları var (`0f52296`). Bu turda değişen ekranların (Bugün, Keşfet,
+> Konu, Geçmiş, Biz, Yolculuklar…) golden'ları eskidir; `--update-goldens` onları yeniler, farklı çıkmaları beklenir.
+
 ### 3) Golden'ları gözle doğrula (yalnız yeniden çizmek yetmez, çünkü yeniden çizilen golden her zaman geçer)
 ```bash
 git checkout -- docs/previews        # testler bu klasörü kirletir; commit'e girmesin
