@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
+import '../../../app/top_actions.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../capsule/capsule_data.dart';
@@ -25,11 +26,12 @@ import 'widgets/biz_week.dart';
 /// The widest Biz gets: a journal column, centered on wide screens.
 const double bizMaxWidth = 720;
 
-/// Biz (the board's frame): "Biz" and the settings button, the two of you in
-/// the serif with the day count and the pair dancing in their arch, this
-/// month's paper, what is coming up; then, in the same language, the
-/// postcards, the week and a few quiet ways on (Geçmiş, the year, mementos,
-/// the capsule, the calendar, Atcha+).
+/// Biz (the board's frame): the bell, "Biz" and Ayarlar on a bar that stays on
+/// screen, the two of you in the serif with the day count and the pair
+/// dancing in their arch, this month's paper, what is coming up; then, in the
+/// same language, the postcards, the week and a few quiet ways on (the year,
+/// mementos, the capsule, the calendar, Atcha+). Geçmiş is a tab of its own,
+/// not a link here.
 class UsScreen extends ConsumerWidget {
   const UsScreen({super.key});
 
@@ -82,15 +84,6 @@ class _BizSpace extends ConsumerWidget {
         ? ref.watch(yearInReviewProvider(false)).value
         : null;
     final links = <Widget>[
-      // Geçmiş stays its own place; Biz points to it.
-      AtRow(
-        key: const ValueKey('biz-history'),
-        title: l10n.bizHistoryTitle,
-        meta: l10n.bizHistoryDetail,
-        hue: AtHue.kraft,
-        icon: AtIcons.history,
-        onPressed: () => context.go(Routes.timeline),
-      ),
       if (connected) ...[
         if (yearReview != null && yearReview.visible)
           AtRow(
@@ -142,13 +135,21 @@ class _BizSpace extends ConsumerWidget {
     final top = MediaQuery.paddingOf(context).top;
     final bottom = MediaQuery.paddingOf(context).bottom;
     final slivers = <Widget>[
+      // The bar stays on screen as the page scrolls: the bell on the left,
+      // "Biz" in the middle, Ayarlar on the right (the cog and its word).
+      AtTabHeader(
+        title: l10n.navUs,
+        large: false,
+        side: side,
+        leading: const BellTopButton(scope: 'us'),
+        trailing: const SettingsTopButton(),
+      ),
       SliverToBoxAdapter(
         child: Padding(
-          padding: EdgeInsets.fromLTRB(side, top, side, 0),
+          padding: EdgeInsets.fromLTRB(side, 0, side, 0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const BizTabHeader(),
               BizHero(
                 yourName: session.me.firstName,
                 partnerName: partnerName,
@@ -209,6 +210,7 @@ class _BizSpace extends ConsumerWidget {
     ];
 
     return AtchaRefresh(
+      edgeOffset: top + AtTabHeader.bar,
       onRefresh: () async {
         ref
           ..invalidate(usUpcomingDatesProvider)

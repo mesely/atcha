@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,23 +11,25 @@ import '../../../core/analytics/analytics.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../guides/domain/guide.dart';
 import '../../guides/presentation/guide_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../domain/explore_time.dart';
 import '../domain/pack_catalog.dart';
 import 'hub/atolye_looks.dart';
 import 'hub/bond_blocks.dart';
-import 'hub/explore_header.dart';
 import 'hub/game_start.dart';
-import 'hub/hub_cards.dart';
+import 'hub/paper_bits.dart';
+import 'hub/play_visuals.dart' show guideCategoryLabel;
 import 'hub/theme_providers.dart';
+import 'hub/topic_decks.dart';
 import 'play_format.dart';
 
 /// One topic (the board's `konu`): the pair in its place under an arch, the
 /// topic's name with its italic "&", what it is about, where you are in it
-/// (five stars, Merak to Derinlik), and then "Oyunlar": every family that has
-/// questions in it (a tap starts the round, through the same flow as a game's
-/// page), and the topic's journeys.
+/// (five stars, Merak to Derinlik), and then its decks (quizzes, games,
+/// journeys): one tap on a deck starts a random card of it through the same
+/// flow as a game's page, and "Kendim seçeyim" opens the whole deck.
 class ThemeScreen extends ConsumerStatefulWidget {
   const ThemeScreen({super.key, required this.packId});
 
@@ -40,6 +43,11 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
   String _clientId = const Uuid().v4();
   String? _starting;
   AppFailure? _failure;
+
+  /// Which card of each deck comes up this time (a roll, kept until the deck
+  /// is played).
+  final _rng = math.Random();
+  final _rolled = <_DeckKind, int>{};
 
   @override
   void initState() {
@@ -69,7 +77,10 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
       );
       if (!mounted) return;
       _clientId = const Uuid().v4();
-      setState(() => _starting = null);
+      setState(() {
+        _starting = null;
+        _rolled.clear();
+      });
       unawaited(context.push(Routes.session(id)));
     } on Object catch (e) {
       if (!mounted) return;
@@ -97,6 +108,169 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
         ],
       ],
     );
+  }
+
+  int _roll(_DeckKind kind, int length) =>
+      _rolled.putIfAbsent(kind, () => _rng.nextInt(length)) % length;
+
+  Future<void> _chooseGame(List<ThemeGame> games, String title) async {
+    final picked = await showPaperSheet<ThemeGame>(
+      context,
+      builder: (sheet) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(title, style: AtType.h3.copyWith(color: context.at.ink)),
+          const SizedBox(height: 8),
+          for (final (i, g) in games.indexed)
+            _PickGameRow(
+              game: g,
+              last: i == games.length - 1,
+              onPressed: () => Navigator.of(sheet).pop(g),
+            ),
+          const SizedBox(height: 8),
+        ],
+      ),
+    );
+    if (picked != null && mounted) unawaited(_start(picked));
+  }
+
+  Future<void> _chooseGuide(List<GuideSummary> guides, String title) async {
+    final picked = await showPaperSheet<GuideSummary>(
+      context,
+      builder: (sheet) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(title, style: AtType.h3.copyWith(color: context.at.ink)),
+          const SizedBox(height: 8),
+          for (final (i, g) in guides.indexed)
+            DeckPickRow(
+              title: localized(context, g.title),
+              meta: [
+                guideCategoryLabel(context.l10n, g.category),
+                context.l10n.guideMinutes(g.minutes),
+              ].join(' · '),
+              hue: journeyLook(g.category).$2,
+              object: journeyLook(g.category).$1,
+              last: i == guides.length - 1,
+              onPressed: () => Navigator.of(sheet).pop(g),
+            ),
+          const SizedBox(height: 8),
+        ],
+      ),
+    );
+    if (picked != null && mounted) {
+      unawaited(context.push(Routes.guide(picked.id)));
+    }
+  }
+
+  /// The topic's decks: quizzes, games and journeys, each one tap to start.
+  List<Widget> _decks(
+    BuildContext context,
+    ThemePack pack,
+    List<GuideSummary> guides, {
+    required bool connected,
+  }) {
+    final l10n = context.l10n;
+    final quizzes = [
+      for (final g in pack.games)
+        if (quizFamilies.contains(g.id)) g,
+    ];
+    final games = [
+      for (final g in pack.games)
+        if (!quizFamilies.contains(g.id)) g,
+    ];
+    // A journey you finished is not offered again here (it stays in
+    // Yolculuklar); one you are in the middle of comes first.
+    final journeys =
+        [
+          for (final g in guides)
+            if (g.activeSessionId != null || g.completedCount == 0) g,
+        ]..sort(
+          (a, b) => (b.activeSessionId != null ? 1 : 0).compareTo(
+            a.activeSessionId != null ? 1 : 0,
+          ),
+        );
+    final locked = pack.locked;
+    void premium() => context.push(Routes.premium(source: 'theme'));
+
+    Widget gameDeck(_DeckKind kind, String title, List<ThemeGame> list) {
+      final pick = list[_roll(kind, list.length)];
+      final look = gameLook(pick.id);
+      final questions = pick.fullRound
+          ? pick.roundSize
+          : pick.questionCount.clamp(1, pick.roundSize);
+      return TopicDeck(
+        key: ValueKey('deck-${kind.name}'),
+        title: title,
+        countLabel: l10n.deckCount(list.length),
+        hue: look.hue,
+        object: look.object,
+        icon: look.object == null ? look.icon : null,
+        nextUp: l10n.deckNextUp(localized(context, pick.title)),
+        nextMeta: [
+          playModeLabel(l10n, pick.mode),
+          l10n.playRoundSize(questions),
+          l10n.guideMinutes(roundMinutes(pick.mode, questions)),
+        ].join(' · '),
+        startLabel: l10n.deckRandomStart,
+        onStart: _starting != null
+            ? null
+            : locked
+            ? premium
+            : connected
+            ? () => unawaited(_start(pick))
+            : null,
+        chooseLabel: list.length > 1 ? l10n.deckChoose : null,
+        onChoose: list.length > 1 && !locked && connected
+            ? () => unawaited(_chooseGame(list, l10n.deckChooseTitle))
+            : null,
+      );
+    }
+
+    return [
+      if (quizzes.isNotEmpty)
+        gameDeck(_DeckKind.quizzes, l10n.deckQuizTitle, quizzes),
+      if (games.isNotEmpty)
+        gameDeck(_DeckKind.games, l10n.deckGamesTitle, games),
+      if (journeys.isNotEmpty)
+        Builder(
+          builder: (context) {
+            final pick = journeys.first.activeSessionId != null
+                ? journeys.first
+                : journeys[_roll(_DeckKind.journeys, journeys.length)];
+            final (object, hue) = journeyLook(pick.category);
+            final resuming = pick.activeSessionId != null;
+            return TopicDeck(
+              key: const ValueKey('deck-journeys'),
+              title: l10n.deckJourneysTitle,
+              countLabel: l10n.deckCount(journeys.length),
+              hue: hue,
+              object: object,
+              nextUp: l10n.deckNextUp(localized(context, pick.title)),
+              nextMeta: [
+                guideCategoryLabel(l10n, pick.category),
+                l10n.guideMinutes(pick.minutes),
+              ].join(' · '),
+              startLabel: resuming ? l10n.guideContinue : l10n.deckRandomStart,
+              onStart: locked
+                  ? premium
+                  : () => unawaited(
+                      context.push(
+                        resuming
+                            ? Routes.guideSession(pick.activeSessionId!)
+                            : Routes.guide(pick.id),
+                      ),
+                    ),
+              chooseLabel: journeys.length > 1 ? l10n.deckChoose : null,
+              onChoose: journeys.length > 1 && !locked
+                  ? () => unawaited(
+                      _chooseGuide(journeys, l10n.deckChooseJourney),
+                    )
+                  : null,
+            );
+          },
+        ),
+    ];
   }
 
   @override
@@ -152,7 +326,6 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
     final connected = ref.watch(sessionProvider).value?.isConnected ?? false;
     final guides =
         ref.watch(guideCatalogProvider).value?.forPack(pack.id) ?? const [];
-    final progress = ref.watch(guideProgressProvider);
     final failure = _failure;
     final planRefusal = isPlanRefusal(failure);
     final action = failure == null || planRefusal
@@ -261,87 +434,49 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
             ),
           ),
         ],
-        if (pack.games.isNotEmpty) ...[
-          ExploreSectionHeader(
-            l10n.exploreGamesTitle,
-            meta: '${pack.games.length}',
-            top: 20,
-          ),
-          for (final (i, g) in pack.games.indexed)
-            _GameRow(
-              game: g,
-              starting: _starting == g.id,
-              last: i == pack.games.length - 1,
-              onPressed: pack.locked
-                  ? () => context.push(Routes.premium(source: 'theme'))
-                  : connected
-                  ? () => _start(g)
-                  : null,
-            ),
-        ],
-        if (guides.isNotEmpty) ...[
-          ExploreSectionHeader(l10n.themeGuidesTitle, top: 30, bottom: 18),
-          for (final g in guides) ...[
-            GuideCard(
-              guide: g,
-              progress: progress[g.id],
-              onPressed: () => context.push(Routes.guide(g.id)),
-            ),
-            const SizedBox(height: 22),
-          ],
-        ],
+        const SizedBox(height: 26),
+        for (final deck in _decks(context, pack, guides, connected: connected))
+          Padding(padding: const EdgeInsets.only(bottom: 18), child: deck),
         const LoveInterlude(LoveSpot.play),
       ],
     );
   }
 }
 
-/// A family to play the topic with, as a row on the canvas: its object or
-/// icon on a felt tile, the title, "Eşleşme · 5 soru · 3 dk", a dashed rule.
-class _GameRow extends StatelessWidget {
-  const _GameRow({
+enum _DeckKind { quizzes, games, journeys }
+
+/// A family of the "Kendim seçeyim" sheet: its object or icon, the title and
+/// "Eşleşme · 5 soru · 3 dk", on the paper of the sheet.
+class _PickGameRow extends StatelessWidget {
+  const _PickGameRow({
     required this.game,
-    required this.starting,
     required this.onPressed,
     this.last = false,
   });
 
   final ThemeGame game;
-  final bool starting;
   final bool last;
-  final VoidCallback? onPressed;
+  final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final title = localized(context, game.title);
     final questions = game.fullRound
         ? game.roundSize
         : game.questionCount.clamp(1, game.roundSize);
-    final meta = [
-      playModeLabel(l10n, game.mode),
-      l10n.playRoundSize(questions),
-      l10n.guideMinutes(roundMinutes(game.mode, questions)),
-    ].join(' · ');
     final look = gameLook(game.id);
-    return Semantics(
-      button: true,
-      container: true,
-      enabled: onPressed != null,
-      label: '$title. $meta',
-      onTap: onPressed,
-      child: ExcludeSemantics(
-        child: AtRow(
-          title: title,
-          meta: meta,
-          hue: look.hue,
-          object: look.object,
-          icon: look.icon,
-          divider: !last,
-          trailing: starting ? const AtchaSpinner() : null,
-          onPressed: onPressed,
-        ),
-      ),
+    return DeckPickRow(
+      title: localized(context, game.title),
+      meta: [
+        playModeLabel(l10n, game.mode),
+        l10n.playRoundSize(questions),
+        l10n.guideMinutes(roundMinutes(game.mode, questions)),
+      ].join(' · '),
+      hue: look.hue,
+      object: look.object,
+      icon: look.object == null ? look.icon : null,
+      last: last,
+      onPressed: onPressed,
     );
   }
 }

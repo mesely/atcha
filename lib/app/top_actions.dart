@@ -11,8 +11,8 @@ import '../features/session/presentation/session_controller.dart';
 import 'router.dart';
 
 /// The top row of Bugün (the board's `topbar`): the bell with its unread dot
-/// on the left, the pair's round photos on the right (they open Biz). Every
-/// tab draws its own top row now; this is Bugün's.
+/// on the left, the pair's round photos on the right (they open Biz). The
+/// other tabs draw their own top row (see [AtTabHeader]) with the same bell.
 class TodayTopRow extends ConsumerWidget {
   const TodayTopRow({super.key});
 
@@ -20,7 +20,6 @@ class TodayTopRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final session = ref.watch(sessionProvider).value;
-    final unread = ref.watch(inboxUnreadProvider).value ?? 0;
     final partner = session?.partner?.firstName;
     final hasPartner = partner != null && partner.isNotEmpty;
     final mine = ref.watch(myAvatarImageProvider);
@@ -28,15 +27,7 @@ class TodayTopRow extends ConsumerWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        AtIconButton(
-          AtIcons.bell,
-          key: const ValueKey('top-actions-bell'),
-          dot: unread > 0,
-          semanticLabel: unread > 0
-              ? l10n.inboxBellUnread(unread)
-              : l10n.inboxBell,
-          onPressed: () => unawaited(context.push(Routes.inbox)),
-        ),
+        const BellTopButton(),
         Semantics(
           button: true,
           label: l10n.navUs,
@@ -67,15 +58,40 @@ class TodayTopRow extends ConsumerWidget {
   }
 }
 
-/// The round settings button of Biz's top row.
+/// The bell with its unread dot: Bugün, Keşfet, Geçmiş and Biz each put it on
+/// the left of their top row; it opens the inbox.
+class BellTopButton extends ConsumerWidget {
+  /// [scope] names the tab it sits on (every tab stays alive in the shell, so
+  /// each bell needs a key of its own); Bugün's is the plain one.
+  const BellTopButton({super.key, this.scope});
+
+  final String? scope;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final unread = ref.watch(inboxUnreadProvider).value ?? 0;
+    return AtIconButton(
+      AtIcons.bell,
+      key: ValueKey(
+        scope == null ? 'top-actions-bell' : 'top-actions-bell-$scope',
+      ),
+      dot: unread > 0,
+      semanticLabel: unread > 0 ? l10n.inboxBellUnread(unread) : l10n.inboxBell,
+      onPressed: () => unawaited(context.push(Routes.inbox)),
+    );
+  }
+}
+
+/// Biz's settings button: the cog and the word, so it reads as "Ayarlar".
 class SettingsTopButton extends StatelessWidget {
   const SettingsTopButton({super.key});
 
   @override
-  Widget build(BuildContext context) => AtIconButton(
-    AtIcons.settings,
+  Widget build(BuildContext context) => AtPillButton(
     key: const ValueKey('top-actions-settings'),
-    semanticLabel: context.l10n.settingsTitle,
+    icon: AtIcons.settings,
+    label: context.l10n.settingsTitle,
     onPressed: () => unawaited(context.push(Routes.settings)),
   );
 }

@@ -3902,9 +3902,9 @@
   "exploreSearchGames": "Oyunlar",
   "exploreSearchJourneys": "Yolculuklar",
   "exploreSearchIdeas": "Buluşma fikirleri",
-  "exploreTimeQuestion": "Bu akşam ne kadar vaktiniz var?",
+  "exploreTimeQuestion": "Bugün birbiriniz için ne kadar vaktiniz var?",
   "exploreTimeEvening": "Bir akşam",
-  "exploreTimeSemantics": "Süre: {label}",
+  "exploreTimeSemantics": "Bugünkü vakit: {label}",
   "@exploreTimeSemantics": {
     "placeholders": {
       "label": {
@@ -3915,7 +3915,7 @@
   "exploreQuickMeta": "Beş soru, birkaç dakika",
   "exploreQuickMore": "Tüm oyunlar",
   "exploreTogetherTitle": "Birlikte",
-  "exploreTogetherLead": "Yolculuklar: acele etmeden, adım adım.",
+  "exploreTogetherLead": "Acele etmeden; canınız isteyince.",
   "exploreIdeaHours": "{hours} saat",
   "@exploreIdeaHours": {
     "placeholders": {
@@ -4174,7 +4174,7 @@
   "todayHeadReady": "İkiniz de <i>cevapladınız</i>",
   "todayHeadReadyBody": "Birlikte açmaya hazır. Acele yok.",
   "todayInviteCaption": "Cevaplarınız ikiniz de bitirince açılır",
-  "todayNext": "Sonra, isterseniz",
+  "todayNext": "Bugünün diğer görevleri",
   "todayDoneList": "Bugün tamamladıklarınız",
   "todaySealedTitle": "Senin cevabın mühürlendi",
   "todaySealedBody": "Yalnızca ikiniz açabilirsiniz",
@@ -4202,5 +4202,73 @@
   "settingsDayMorning": "Sabah",
   "settingsDayAfternoon": "Öğleden sonra",
   "settingsDayEvening": "Akşam",
-  "askHeadline": "Hangi <i>soruyu</i> sormak istersiniz?"
+  "askHeadline": "Hangi <i>soruyu</i> sormak istersiniz?",
+  "exploreTimeBusyTitle": "Bugün yoğunum",
+  "exploreTimeBusyBody": "Kısa, hafif bir şey yeter",
+  "exploreTimeBalancedTitle": "Dengeli bir gün",
+  "exploreTimeBalancedBody": "Birkaç dakikamızı ayırabiliriz",
+  "exploreTimeFreeTitle": "Bugün tamamen partnerimin olabilirim",
+  "exploreTimeFreeBody": "Uzun, derin bir şey olsun",
+  "exploreJourneysDetail": "Birlikte, adım adım. Canınız isteyince",
+  "exploreIdeasDetail": "Buluşma ve gün fikirleri. İsterseniz bakın",
+  "guidesDoneSection": "Tamamladıklarınız",
+  "deckQuizTitle": "Quizler",
+  "deckGamesTitle": "Oyunlar",
+  "deckJourneysTitle": "Yolculuklar",
+  "deckCount": "{count} seçenek",
+  "@deckCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deckRandomStart": "Rastgele başla",
+  "deckNextUp": "Bu sefer: {name}",
+  "@deckNextUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deckChoose": "Kendim seçeyim",
+  "deckChooseTitle": "Hangisini oynayalım?",
+  "deckChooseJourney": "Hangi yolculuk?",
+  "celebrateStreakDays": "{count} gün üst üste",
+  "@celebrateStreakDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "celebrateStreakFirst": "Seriniz bugün başladı",
+  "celebrateWellDone": "Bugün de birlikteydiniz",
+  "celebrateLevelUp": "Yeni yıldız: {stage}",
+  "@celebrateLevelUp": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "celebrateLevelUpTopic": "{topic} konusunda",
+  "@celebrateLevelUpTopic": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "celebrateContinue": "Devam",
+  "celebrateSemantics": "Tebrikler. {line}",
+  "@celebrateSemantics": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "celebrateStreakUnit": "gün üst üste"
 }

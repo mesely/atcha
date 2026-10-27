@@ -19,13 +19,17 @@ void main() {
       expect(find.bySemanticsLabel('1078 gündür birlikte'), findsOneWidget);
       expect(find.text('Yaklaşan'), findsOneWidget);
       expect(find.text('3. yılınıza 3 hafta'), findsNothing);
-      expect(find.byKey(const ValueKey('biz-history')), findsOneWidget);
+      // Geçmiş is a tab of its own: Biz carries no link to it.
+      expect(find.byKey(const ValueKey('biz-history')), findsNothing);
       expect(find.byKey(const ValueKey('biz-capsule')), findsOneWidget);
       expect(find.byKey(const ValueKey('biz-premium')), findsOneWidget);
       expect(
         find.byKey(const ValueKey('top-actions-settings')),
         findsOneWidget,
       );
+      // The cog says what it is, and the bell is on this tab too.
+      expect(find.text('Ayarlar'), findsOneWidget);
+      expect(find.byKey(const ValueKey('top-actions-bell-us')), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

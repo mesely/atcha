@@ -6303,14 +6303,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exploreSearchIdeas => 'Date ideas';
 
   @override
-  String get exploreTimeQuestion => 'How much time do you have tonight?';
+  String get exploreTimeQuestion =>
+      'How much time do you have for each other today?';
 
   @override
   String get exploreTimeEvening => 'An evening';
 
   @override
   String exploreTimeSemantics(String label) {
-    return 'Time: $label';
+    return 'Time today: $label';
   }
 
   @override
@@ -6323,7 +6324,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exploreTogetherTitle => 'Together';
 
   @override
-  String get exploreTogetherLead => 'Journeys: step by step, no rush.';
+  String get exploreTogetherLead => 'No rush, whenever you feel like it.';
 
   @override
   String exploreIdeaHours(String hours) {
@@ -6692,7 +6693,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayInviteCaption => 'Your answers open once you both finish';
 
   @override
-  String get todayNext => 'Later, if you like';
+  String get todayNext => 'The rest of today';
 
   @override
   String get todayDoneList => 'Done today';
@@ -6749,4 +6750,95 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get askHeadline => 'Which <i>question</i> would you like to ask?';
+
+  @override
+  String get exploreTimeBusyTitle => 'I\'m busy today';
+
+  @override
+  String get exploreTimeBusyBody => 'Something short and light is enough';
+
+  @override
+  String get exploreTimeBalancedTitle => 'A balanced day';
+
+  @override
+  String get exploreTimeBalancedBody => 'We can spare a few minutes';
+
+  @override
+  String get exploreTimeFreeTitle => 'I can be all my partner\'s today';
+
+  @override
+  String get exploreTimeFreeBody => 'Something long and deep';
+
+  @override
+  String get exploreJourneysDetail =>
+      'Step by step, together. When you feel like it';
+
+  @override
+  String get exploreIdeasDetail => 'Date and day ideas. Look when you like';
+
+  @override
+  String get guidesDoneSection => 'Completed';
+
+  @override
+  String get deckQuizTitle => 'Quizzes';
+
+  @override
+  String get deckGamesTitle => 'Games';
+
+  @override
+  String get deckJourneysTitle => 'Journeys';
+
+  @override
+  String deckCount(int count) {
+    return '$count to pick from';
+  }
+
+  @override
+  String get deckRandomStart => 'Start a random one';
+
+  @override
+  String deckNextUp(String name) {
+    return 'This time: $name';
+  }
+
+  @override
+  String get deckChoose => 'Let me choose';
+
+  @override
+  String get deckChooseTitle => 'Which one shall we play?';
+
+  @override
+  String get deckChooseJourney => 'Which journey?';
+
+  @override
+  String celebrateStreakDays(int count) {
+    return '$count days in a row';
+  }
+
+  @override
+  String get celebrateStreakFirst => 'Your streak starts today';
+
+  @override
+  String get celebrateWellDone => 'Together again today';
+
+  @override
+  String celebrateLevelUp(String stage) {
+    return 'New star: $stage';
+  }
+
+  @override
+  String celebrateLevelUpTopic(String topic) {
+    return 'in $topic';
+  }
+
+  @override
+  String get celebrateContinue => 'Continue';
+
+  @override
+  String celebrateSemantics(String line) {
+    return 'Well done. $line';
+  }
+
+  @override
+  String get celebrateStreakUnit => 'days in a row';
 }

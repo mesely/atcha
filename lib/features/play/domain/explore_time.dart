@@ -1,33 +1,39 @@
 import '../../question/domain/activity_item.dart';
 
-/// "Bu akşam ne kadar vaktiniz var?": the four answers of Keşfet's time chips
-/// (the board's `2 dk · 10 dk · 30 dk · Bir akşam`).
+/// "Bugün birbiriniz için ne kadar vaktiniz var?": the three answers of
+/// Keşfet's time question, said as the kind of day it is rather than as a
+/// stopwatch (a busy day, a balanced one, a day that is all your partner's).
 ///
 /// A choice does not hide the app; it orders it. What fits the time comes
 /// first (the longest of it, so the time is well used), what does not fit
 /// follows, shortest first, and only when too little fits to fill a shelf.
 enum ExploreTime {
-  quick(2),
-  short(10),
-  half(30),
-  evening(null);
+  /// "Bugün yoğunum": one short, light round (two or three minutes).
+  busy(3),
+
+  /// "Dengeli bir gün": about ten minutes can be spared.
+  balanced(10),
+
+  /// "Bugün tamamen partnerimin olabilirim": all of it, the long and deep
+  /// first.
+  free(null);
 
   const ExploreTime(this.minutes);
 
-  /// The minutes this choice stands for; null: the whole evening.
+  /// The minutes this choice stands for; null: the whole day.
   final int? minutes;
 
-  /// Whether an item of [minutes] (null: it does not say) fits. The evening
-  /// takes everything; an item of unknown length fits only the half hour.
+  /// Whether an item of [minutes] (null: it does not say) fits. The free day
+  /// takes everything; an item of unknown length fits only the balanced day.
   bool fits(int? minutes) {
     final budget = this.minutes;
     if (budget == null) return true;
-    if (minutes == null) return this == half;
+    if (minutes == null) return this == balanced;
     return minutes <= budget;
   }
 
-  /// The chip that is on when Keşfet opens.
-  static const defaultChoice = short;
+  /// The choice that is on when Keşfet opens.
+  static const defaultChoice = balanced;
 }
 
 /// The minutes of a round of [roundSize] questions: a quick pick of two

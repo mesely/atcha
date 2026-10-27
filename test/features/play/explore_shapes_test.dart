@@ -78,9 +78,10 @@ void main() {
     tester,
   ) async {
     await pumpHub(tester, device: AtchaDevice.small);
+    // The first three of the row (the topics you went deepest in lead).
     final tiles = [
-      for (final id in ['derin', 'eglenceli', 'romantik'])
-        tester.getRect(find.byKey(ValueKey('topic-$id'))),
+      for (final e in find.byType(TopicTile).evaluate().take(3))
+        tester.getRect(find.byWidget(e.widget)),
     ];
     expect(tiles[0].top, tiles[1].top);
     expect(tiles[1].top, tiles[2].top);

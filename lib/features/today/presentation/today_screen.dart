@@ -13,6 +13,7 @@ import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
 import '../../../design/art/love.dart';
 import '../../../design/design.dart';
+import '../../celebration/celebration.dart';
 import '../../discuss/presentation/discussion_providers.dart';
 import '../../monthly_review/presentation/review_entry.dart';
 import '../../notifications/presentation/push_prompt.dart';
@@ -34,6 +35,7 @@ import 'widgets/today_closure.dart';
 import 'widgets/today_head.dart';
 import 'widgets/today_hero.dart';
 import 'widgets/today_loop.dart';
+import 'widgets/today_peek.dart';
 import 'widgets/today_progress.dart';
 import 'widgets/today_rows.dart';
 import 'widgets/today_states.dart';
@@ -120,6 +122,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         if (steps[i].index > before[i].index) i,
     ];
     if (advanced.isNotEmpty && _visible) unawaited(AtchaHaptics.light());
+    // The last of the day's three just closed in front of you: a party.
+    final hasAll = key != null && key.$2 && key.$3;
+    if (hasAll && todayAllDone(steps) && !todayAllDone(before) && _visible) {
+      final day = key.$1?.toIso8601String().substring(0, 10) ?? 'today';
+      unawaited(celebrateStreak(context, ref, key: 'today:$day'));
+    }
   }
 
   bool get _visible {
@@ -406,7 +414,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           headline: card.myAnswered ? l10n.todayHeadWaiting : greeting,
           sub: card.myAnswered ? waitingBody : null,
         ),
-        SizedBox(height: card.myAnswered ? 96 : 84),
+        SizedBox(
+          height: _peekGap(
+            entry,
+            card.myAnswered ? TodayHeroKind.waiting : TodayHeroKind.invite,
+          ),
+        ),
         TodayHero(
           entry: entry,
           kind: card.myAnswered ? TodayHeroKind.waiting : TodayHeroKind.invite,
@@ -435,7 +448,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         if (round != null)
           _roundEntry(context, payload, slot, round, partnerName, presence),
     ];
-    final ordered = todayOrder(entries);
+    final ordered = todayOrder(
+      entries,
+      lead: TodayRotation.enabled
+          ? todayLead(payload.day ?? ref.read(clockProvider)())
+          : null,
+    );
     var focus = ordered.isNotEmpty && ordered.first.actionable
         ? ordered.first
         : null;
@@ -574,13 +592,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         ),
       ],
       if (focus != null && kind != null) ...[
-        SizedBox(
-          height: switch (kind) {
-            TodayHeroKind.waiting => 96,
-            TodayHeroKind.partner => 88,
-            _ => 84,
-          },
-        ),
+        SizedBox(height: _peekGap(focus, kind)),
         TodayHero(
           entry: focus,
           kind: kind,
@@ -646,6 +658,13 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       ),
     ];
     return (children: children, standing: closing && room);
+  }
+
+  /// The room above the open card for the faces that look over its edge:
+  /// photos need less than busts (the whole face is in the circle).
+  double _peekGap(TodayEntry entry, TodayHeroKind kind) {
+    final peek = peekFor(entry, kind);
+    return TodayPeek.reserve(ref, peek.who, size: peek.size, alt: peek.alt);
   }
 
   /// "24 Ekim · Cumartesi", from the couple's day (or the clock).

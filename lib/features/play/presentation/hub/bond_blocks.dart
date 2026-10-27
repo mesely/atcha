@@ -607,12 +607,7 @@ class BondSummary extends ConsumerWidget {
     final at = context.at;
     final lit = litStars(bond);
     final spelled = MediaQuery.textScalerOf(context).scale(11) <= 14;
-    final saffron = at.hue(AtHue.saffron).deep;
-    Widget star(int i) => AtIcon(
-      AtIcons.star,
-      size: 22,
-      color: i < lit ? saffron : at.ivory.withValues(alpha: .3),
-    );
+    Widget star(int i) => PaintedStar(lit: i < lit, size: 22);
     final stages = [for (final s in BondStage.values) bondStageName(l10n, s)];
     return Semantics(
       container: true,

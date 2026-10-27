@@ -14,13 +14,12 @@ import 'hub/explore_header.dart';
 import 'hub/explore_time_chips.dart';
 import 'hub/paper_bits.dart';
 import 'hub/theme_providers.dart';
+import 'hub/topic_decks.dart' show quizFamilies;
 import 'hub/topic_tiles.dart';
 import 'play_providers.dart';
 
 /// Image-led topics with content filters. Empty packs are omitted by the
 /// catalog; flirty visibility still follows mutual opt-in.
-const _quizFamilies = {'predict', 'who_more', 'kac_kalp', 'hizli_tur'};
-
 enum _TopicFilter { all, questions, quizzes, games }
 
 /// Konular (the board's `kesfet-konular`): every topic as a tile of the
@@ -135,10 +134,10 @@ class _ThemesScreenState extends ConsumerState<ThemesScreen> {
               _TopicFilter.all => true,
               _TopicFilter.questions => p.questionCount > 0,
               _TopicFilter.quizzes => p.games.any(
-                (g) => _quizFamilies.contains(g.id),
+                (g) => quizFamilies.contains(g.id),
               ),
               _TopicFilter.games => p.games.any(
-                (g) => !_quizFamilies.contains(g.id) && g.id != 'guess',
+                (g) => !quizFamilies.contains(g.id) && g.id != 'guess',
               ),
             },
           )

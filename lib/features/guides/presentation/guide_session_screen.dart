@@ -11,6 +11,7 @@ import '../../../core/offline/connectivity.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../celebration/celebration.dart';
 import '../../discuss/presentation/widgets/contextual_conversation.dart';
 import '../../play/presentation/hub/atolye_looks.dart';
 import '../../play/presentation/hub/paper_bits.dart';
@@ -55,6 +56,7 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
   int? _index;
   AnswerValue? _value;
   Timer? _poll;
+  bool _celebrated = false;
   late final AppLifecycleListener _lifecycle;
 
   GuideRunController get _controller =>
@@ -164,6 +166,16 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _syncPolling(waiting);
     });
+    // The journey is done and you are on its last page: a party, once.
+    if (step == null && run.completed && !_celebrated) {
+      _celebrated = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        unawaited(
+          celebrateStreak(context, ref, key: 'guide:${widget.activityId}'),
+        );
+      });
+    }
 
     final Widget body;
     final Widget? bottom;
@@ -283,8 +295,12 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
     }
 
     return JourneyFrame(
-      close: index == 0,
-      onExit: index > 0
+      // On the completion page "back" would walk you back through the steps
+      // you just finished: it leaves the journey instead, to Keşfet.
+      close: index == 0 || step == null,
+      onExit: step == null
+          ? () => context.go(Routes.play)
+          : index > 0
           ? () => _go(index - 1)
           : () => Navigator.of(context).maybePop(),
       onRefresh: _controller.refresh,

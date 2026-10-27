@@ -73,28 +73,40 @@ class GuideCard extends StatelessWidget {
             child: AtEyebrow(category, onPaper: true),
           ),
           const SizedBox(height: 8),
-          Text(
-            title,
-            maxLines: 3,
-            overflow: TextOverflow.ellipsis,
-            style: AtType.lead.copyWith(
-              fontSize: 21,
-              height: 26 / 21,
-              color: at.ink,
+          // Two lines are always kept for the name, so a short name ("Beş yıl
+          // sonra biz") does not make a smaller card than a long one.
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: AtchaType.displayScaler(context).scale(26) * 2,
             ),
-            textScaler: AtchaType.displayScaler(context),
+            child: Text(
+              title,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: AtType.lead.copyWith(
+                fontSize: 21,
+                height: 26 / 21,
+                color: at.ink,
+              ),
+              textScaler: AtchaType.displayScaler(context),
+            ),
           ),
           const SizedBox(height: 12),
           JourneyChips(minutes: guide.minutes, steps: guide.stepCount),
-          if (locked || active || done) ...[
-            const SizedBox(height: 10),
-            _JourneyState(
-              progress: active ? open : null,
-              done: done,
-              locked: locked,
-              hue: hue,
-            ),
-          ],
+          // The state's line keeps its place whether or not there is anything
+          // to say, so every card is the same height.
+          const SizedBox(height: 10),
+          SizedBox(
+            height: 20,
+            child: locked || active || done
+                ? _JourneyState(
+                    progress: active ? open : null,
+                    done: done,
+                    locked: locked,
+                    hue: hue,
+                  )
+                : null,
+          ),
         ],
       ),
     );

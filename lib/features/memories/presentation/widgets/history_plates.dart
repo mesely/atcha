@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -21,9 +19,6 @@ class PlateEntry {
 
   DateTime get when => memory?.happenedOn ?? day!.day;
 }
-
-/// The board's tilts, one per plate in the order the plates are laid out.
-const List<double> _tilts = [-1.5, 1.2, -1, 0, 1.4, -1.2];
 
 /// The object and hue a memory without a photo wears: its category's own,
 /// and for everyday moments one of a few, fixed by the memory so it never
@@ -55,173 +50,222 @@ const List<double> _tilts = [-1.5, 1.2, -1, 0, 1.4, -1.2];
   }
 }
 
-/// One plate of the Geçmiş page (the board's `photo()`): a tilted paper in a
-/// rounded frame with its own colour, the memory's object in the middle (or
-/// its photo, filling the frame) and the date at the bottom left.
+/// One dated tile of the Geçmiş grid, the way a timeline lays photos out: a
+/// square that fills its column, the photo edge to edge under a soft shade, a
+/// date plate (the day over the month) at the foot on the left and the memory's
+/// title beside it in white. A memory without a photo is its object on its own
+/// colour; a saved conversation is the line that was said.
 class HistoryPlate extends StatelessWidget {
   const HistoryPlate({
     super.key,
     required this.entry,
-    required this.width,
-    required this.height,
-    required this.tilt,
     required this.partnerName,
     required this.onOpenMemory,
     required this.onOpenDay,
   });
 
   final PlateEntry entry;
-  final double width;
-  final double height;
-
-  /// Degrees.
-  final double tilt;
   final String partnerName;
   final void Function(Memory memory) onOpenMemory;
   final void Function(HistoryDay day) onOpenDay;
 
-  static const double radius = 14;
+  /// The corners of the tiles: none, a photo grid is a wall of squares.
+  static const double radius = 0;
+
+  /// The gap between tiles.
+  static const double gap = 3;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final at = context.at;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final memory = entry.memory;
-    final chip = DateFormat('d MMM', locale).format(entry.when);
     final long = DateFormat.yMMMMd(locale).format(entry.when);
+    final title = memory != null
+        ? memory.title
+        : l10n.historyLearnedAbout(partnerName);
     final label = memory != null
         ? l10n.memoriesTileLabel(memory.title, long)
-        : '${l10n.historyLearnedAbout(partnerName)}: '
-              '${entry.day!.learned!.text}';
-    final at = context.at;
+        : '$title: ${entry.day!.learned!.text}';
     final hasPhoto = memory != null && memory.photos.isNotEmpty;
     final (object, hue) = memory != null
         ? plateObjectFor(memory)
         : ('cards', AtHue.lav);
     final tone = at.hue(hue);
+    final onPhoto = hasPhoto;
+    final ink = onPhoto ? Colors.white : at.ink;
 
     Widget face;
     if (hasPhoto) {
-      face = _PhotoFace(memory: memory, chip: chip);
-    } else if (memory != null) {
+      final cover = memory.photos.first;
       face = Stack(
+        fit: StackFit.expand,
         children: [
-          Center(
-            child: AtObject(object, hue, size: math.min(width, height) * .55),
+          Hero(
+            tag: memoryPhotoHeroTag(cover.id),
+            child: MemoryCoverImage(path: cover.storagePath),
           ),
-          _DateChip(chip, color: at.ink2),
+          const Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.bottomCenter,
+                  end: Alignment(0, -.1),
+                  colors: [Color(0xD9120408), Color(0x00120408)],
+                ),
+              ),
+            ),
+          ),
+          if (memory.photos.length > 1)
+            Positioned(
+              top: 8,
+              right: 8,
+              child: _CountPill(count: memory.photos.length),
+            ),
         ],
       );
+    } else if (memory != null) {
+      face = Center(
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 34),
+          child: FractionallySizedBox(
+            widthFactor: .46,
+            child: AtObject(object, hue, size: 120),
+          ),
+        ),
+      );
     } else {
-      face = _LearnedFace(
-        learned: entry.day!.learned!,
-        chip: chip,
-        height: height,
+      face = Padding(
+        padding: const EdgeInsets.fromLTRB(14, 14, 14, 56),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            AtIcon(AtIcons.quote, size: 18, color: at.ink2),
+            const SizedBox(height: 4),
+            Expanded(
+              child: Text(
+                entry.day!.learned!.text,
+                maxLines: 6,
+                overflow: TextOverflow.ellipsis,
+                style: AtType.lead.copyWith(
+                  fontSize: 15,
+                  height: 20 / 15,
+                  fontStyle: FontStyle.italic,
+                  color: at.ink,
+                ),
+                textScaler: MediaQuery.textScalerOf(context)
+                    .clamp(maxScaleFactor: 1.3),
+              ),
+            ),
+          ],
+        ),
       );
     }
 
-    return Transform.rotate(
-      angle: tilt * math.pi / 180,
-      child: AtchaPressable(
-        key: memory != null
-            ? ValueKey('plate-${memory.id}')
-            : ValueKey('plate-day-${entry.day!.learned!.activityId}'),
-        onPressed: () =>
-            memory != null ? onOpenMemory(memory) : onOpenDay(entry.day!),
-        semanticLabel: label,
-        excludeChildSemantics: true,
-        borderRadius: BorderRadius.circular(radius),
-        pressScale: context.motion.pressScaleSubtle,
-        minSize: Size.zero,
-        builder: (context, state) => SizedBox(
-          width: width,
-          height: height,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: hasPhoto ? at.paper : tone.paper,
-              borderRadius: BorderRadius.circular(radius),
-              boxShadow: const [
-                BoxShadow(color: Color(0x4D14020A), offset: Offset(0, 2)),
-                BoxShadow(
-                  color: Color(0x99000000),
-                  offset: Offset(0, 12),
-                  blurRadius: 14,
-                  spreadRadius: -10,
-                ),
-              ],
+    return AtchaPressable(
+      key: memory != null
+          ? ValueKey('plate-${memory.id}')
+          : ValueKey('plate-day-${entry.day!.learned!.activityId}'),
+      onPressed: () =>
+          memory != null ? onOpenMemory(memory) : onOpenDay(entry.day!),
+      semanticLabel: label,
+      excludeChildSemantics: true,
+      borderRadius: BorderRadius.zero,
+      pressScale: context.motion.pressScaleSubtle,
+      minSize: Size.zero,
+      builder: (context, state) => ColoredBox(
+        color: hasPhoto ? at.felt : tone.paper,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            face,
+            Positioned(
+              left: 10,
+              right: 10,
+              bottom: 10,
+              child: Row(
+                children: [
+                  _DatePlate(date: entry.when, onPhoto: onPhoto),
+                  const SizedBox(width: 9),
+                  Expanded(
+                    child: Text(
+                      title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AtType.small.copyWith(
+                        color: ink,
+                        fontWeight: FontWeight.w700,
+                        height: 18 / 14,
+                        shadows: onPhoto
+                            ? const [
+                                Shadow(color: Color(0x99000000), blurRadius: 6),
+                              ]
+                            : null,
+                      ),
+                      textScaler: MediaQuery.textScalerOf(context)
+                          .clamp(maxScaleFactor: 1.2),
+                    ),
+                  ),
+                ],
+              ),
             ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(radius),
-              child: face,
-            ),
-          ),
+          ],
         ),
       ),
     );
   }
 }
 
-class _DateChip extends StatelessWidget {
-  const _DateChip(this.text, {required this.color});
+/// The day over the month on a small dark plate (a plate of ink on a tile
+/// without a photo).
+class _DatePlate extends StatelessWidget {
+  const _DatePlate({required this.date, required this.onPhoto});
 
-  final String text;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) => Positioned(
-    left: 10,
-    bottom: 8,
-    child: Text(
-      text,
-      maxLines: 1,
-      style: AtType.cap.copyWith(color: color),
-      textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3),
-    ),
-  );
-}
-
-/// A memory with a photo: the picture sits in the paper frame, the date on a
-/// soft shade at its foot.
-class _PhotoFace extends StatelessWidget {
-  const _PhotoFace({required this.memory, required this.chip});
-
-  final Memory memory;
-  final String chip;
+  final DateTime date;
+  final bool onPhoto;
 
   @override
   Widget build(BuildContext context) {
-    final cover = memory.photos.first;
-    return Padding(
-      padding: const EdgeInsets.all(4),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(HistoryPlate.radius - 4),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Hero(
-              tag: memoryPhotoHeroTag(cover.id),
-              child: MemoryCoverImage(path: cover.storagePath),
-            ),
-            const Positioned.fill(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.bottomCenter,
-                    end: Alignment.center,
-                    colors: [Color(0xA6120408), Color(0x00120408)],
-                  ),
-                ),
-              ),
-            ),
-            if (memory.photos.length > 1)
-              Positioned(
-                top: 8,
-                right: 8,
-                child: _CountPill(count: memory.photos.length),
-              ),
-            _DateChip(chip, color: const Color(0xFFFFEFE4)),
-          ],
+    final at = context.at;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final fg = onPhoto ? Colors.white : at.ink;
+    final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2);
+    return Container(
+      width: 44,
+      padding: const EdgeInsets.symmetric(vertical: 5),
+      decoration: BoxDecoration(
+        color: onPhoto ? const Color(0xB31A1033) : at.ink.withValues(alpha: .1),
+        borderRadius: BorderRadius.circular(11),
+        border: Border.all(
+          color: (onPhoto ? Colors.white : at.ink).withValues(alpha: .16),
         ),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            DateFormat('d', locale).format(date),
+            maxLines: 1,
+            style: AtType.rowTitle.copyWith(
+              color: fg,
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+              height: 1.05,
+            ),
+            textScaler: scaler,
+          ),
+          Text(
+            DateFormat('MMM', locale).format(date),
+            maxLines: 1,
+            style: AtType.cap.copyWith(
+              color: fg.withValues(alpha: .86),
+              fontSize: 12,
+              height: 1.1,
+            ),
+            textScaler: scaler,
+          ),
+        ],
       ),
     );
   }
@@ -258,171 +302,9 @@ class _CountPill extends StatelessWidget {
   );
 }
 
-/// A day on which one of you saved a conversation: what your partner told
-/// you, as a line on the plate.
-class _LearnedFace extends StatelessWidget {
-  const _LearnedFace({
-    required this.learned,
-    required this.chip,
-    required this.height,
-  });
-
-  final HistoryLearned learned;
-  final String chip;
-  final double height;
-
-  @override
-  Widget build(BuildContext context) {
-    final at = context.at;
-    final lines = math.max(1, ((height - 58) / 18).floor());
-    return Stack(
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(12, 10, 12, 30),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AtIcon(AtIcons.quote, size: 16, color: at.ink2),
-              const SizedBox(height: 4),
-              Expanded(
-                child: Text(
-                  learned.text,
-                  maxLines: lines,
-                  overflow: TextOverflow.ellipsis,
-                  style: AtType.lead.copyWith(
-                    fontSize: 14,
-                    height: 18 / 14,
-                    fontStyle: FontStyle.italic,
-                    color: at.ink,
-                  ),
-                  textScaler: MediaQuery.textScalerOf(context)
-                      .clamp(maxScaleFactor: 1.3),
-                ),
-              ),
-            ],
-          ),
-        ),
-        _DateChip(chip, color: at.ink2),
-      ],
-    );
-  }
-}
-
-// ───────────────────────────── layout ─────────────────────────────
-
-sealed class _Row {
-  const _Row();
-}
-
-class _MonthRow extends _Row {
-  const _MonthRow(this.month, {required this.first});
-
-  final DateTime month;
-  final bool first;
-}
-
-/// One big plate beside two stacked ones (the board's October).
-class _TrioRow extends _Row {
-  const _TrioRow(
-    this.big,
-    this.a,
-    this.b,
-    this.tilt0, {
-    required this.mirrored,
-  });
-
-  final PlateEntry big;
-  final PlateEntry a;
-  final PlateEntry b;
-  final int tilt0;
-  final bool mirrored;
-}
-
-/// Three equal plates in a row (the board's September).
-class _ThreeRow extends _Row {
-  const _ThreeRow(this.items, this.tilt0);
-
-  final List<PlateEntry> items;
-  final int tilt0;
-}
-
-class _TwoRow extends _Row {
-  const _TwoRow(this.items, this.tilt0);
-
-  final List<PlateEntry> items;
-  final int tilt0;
-}
-
-class _OneRow extends _Row {
-  const _OneRow(this.item, this.tilt0);
-
-  final PlateEntry item;
-  final int tilt0;
-}
-
-/// The page's plates by month, newest first: the layout the board draws
-/// (month eyebrow, then a big plate beside two small ones, or three in a
-/// row, alternating). A month's remainder pairs up, or stands alone wide.
-List<Object> _rows(List<PlateEntry> entries) {
-  final sorted = [...entries]
-    ..sort((a, b) {
-      final byDay = DateUtils.dateOnly(b.when)
-          .compareTo(DateUtils.dateOnly(a.when));
-      if (byDay != 0) return byDay;
-      return (a.day != null ? 0 : 1).compareTo(b.day != null ? 0 : 1);
-    });
-  final rows = <Object>[];
-  var pattern = 0;
-  var tilt = 0;
-  DateTime? month;
-  var queue = <PlateEntry>[];
-
-  void flush() {
-    while (queue.isNotEmpty) {
-      if (queue.length >= 3) {
-        final take = queue.take(3).toList();
-        queue = queue.sublist(3);
-        if (pattern.isEven) {
-          rows.add(
-            _TrioRow(
-              take[0],
-              take[1],
-              take[2],
-              tilt,
-              mirrored: pattern % 4 == 2,
-            ),
-          );
-        } else {
-          rows.add(_ThreeRow(take, tilt));
-        }
-        pattern++;
-        tilt += 3;
-      } else if (queue.length == 2) {
-        rows.add(_TwoRow(queue, tilt));
-        queue = [];
-        tilt += 2;
-      } else {
-        rows.add(_OneRow(queue.single, tilt));
-        queue = [];
-        tilt += 1;
-      }
-    }
-  }
-
-  for (final e in sorted) {
-    final m = DateTime(e.when.year, e.when.month);
-    if (month != m) {
-      flush();
-      month = m;
-      rows.add(_MonthRow(m, first: rows.isEmpty));
-    }
-    queue.add(e);
-  }
-  flush();
-  return rows;
-}
-
-/// The plates as a lazy sliver: rows are built (and their photos signed and
+/// The page's tiles by year, newest first: the year as a quiet header, then
+/// its tiles two across (three and four on a wide window), edge to edge, a
+/// hair of canvas between them. Rows are built (and their photos signed and
 /// decoded) only as they scroll into view.
 class SliverHistoryPlates extends StatelessWidget {
   const SliverHistoryPlates({
@@ -431,6 +313,7 @@ class SliverHistoryPlates extends StatelessWidget {
     required this.partnerName,
     required this.onOpenMemory,
     required this.onOpenDay,
+    this.side = 24,
   });
 
   final List<PlateEntry> entries;
@@ -438,98 +321,73 @@ class SliverHistoryPlates extends StatelessWidget {
   final void Function(Memory memory) onOpenMemory;
   final void Function(HistoryDay day) onOpenDay;
 
-  static const double _gap = 12;
+  /// The inset of the year headers (the tiles themselves reach the edges).
+  final double side;
+
+  /// The entries grouped by year, newest first (a day with a saved
+  /// conversation comes before a memory of the same day).
+  static List<(int, List<PlateEntry>)> byYear(List<PlateEntry> entries) {
+    final sorted = [...entries]
+      ..sort((a, b) {
+        final byDay = DateUtils.dateOnly(b.when)
+            .compareTo(DateUtils.dateOnly(a.when));
+        if (byDay != 0) return byDay;
+        return (a.day != null ? 0 : 1).compareTo(b.day != null ? 0 : 1);
+      });
+    final out = <(int, List<PlateEntry>)>[];
+    for (final e in sorted) {
+      if (out.isEmpty || out.last.$1 != e.when.year) {
+        out.add((e.when.year, <PlateEntry>[]));
+      }
+      out.last.$2.add(e);
+    }
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
-    final rows = _rows(entries);
+    final years = byYear(entries);
     return SliverLayoutBuilder(
       builder: (context, constraints) {
         final w = constraints.crossAxisExtent;
-        return SliverList.builder(
-          itemCount: rows.length,
-          itemBuilder: (context, i) => _build(context, rows[i] as _Row, w),
+        final columns = w >= 900 ? 4 : (w >= 600 ? 3 : 2);
+        return SliverMainAxisGroup(
+          slivers: [
+            for (final (year, list) in years) ...[
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(side, 22, side, 12),
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      '$year',
+                      style: AtType.lead.copyWith(
+                        color: context.at.ivory2,
+                        fontSize: 20,
+                        height: 24 / 20,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              SliverGrid.builder(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: columns,
+                  mainAxisSpacing: HistoryPlate.gap,
+                  crossAxisSpacing: HistoryPlate.gap,
+                ),
+                itemCount: list.length,
+                itemBuilder: (context, i) => HistoryPlate(
+                  entry: list[i],
+                  partnerName: partnerName,
+                  onOpenMemory: onOpenMemory,
+                  onOpenDay: onOpenDay,
+                ),
+              ),
+            ],
+          ],
         );
       },
     );
-  }
-
-  Widget _plate(PlateEntry e, double w, double h, int tilt) => HistoryPlate(
-    entry: e,
-    width: w,
-    height: h,
-    tilt: _tilts[tilt % _tilts.length],
-    partnerName: partnerName,
-    onOpenMemory: onOpenMemory,
-    onOpenDay: onOpenDay,
-  );
-
-  Widget _build(BuildContext context, _Row row, double width) {
-    switch (row) {
-      case _MonthRow():
-        final locale = Localizations.localeOf(context).toLanguageTag();
-        return Padding(
-          padding: EdgeInsets.only(top: row.first ? 0 : 20, bottom: _gap),
-          child: Semantics(
-            header: true,
-            child: AtEyebrow(DateFormat('MMMM yyyy', locale).format(row.month)),
-          ),
-        );
-      case _TrioRow():
-        final col = (width - _gap) / 2;
-        final small = math.min(col * .536, 150.0);
-        final big = small * 2 + _gap;
-        final bigPlate = _plate(row.big, col, big, row.tilt0);
-        final stack = Column(
-          children: [
-            _plate(row.a, col, small, row.tilt0 + 1),
-            const SizedBox(height: _gap),
-            _plate(row.b, col, small, row.tilt0 + 2),
-          ],
-        );
-        return Padding(
-          padding: const EdgeInsets.only(bottom: _gap),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: row.mirrored
-                ? [stack, const SizedBox(width: _gap), bigPlate]
-                : [bigPlate, const SizedBox(width: _gap), stack],
-          ),
-        );
-      case _ThreeRow():
-        final w = (width - _gap * 2) / 3;
-        final h = math.min(w * 1.073, 160);
-        return Padding(
-          padding: const EdgeInsets.only(bottom: _gap),
-          child: Row(
-            children: [
-              for (final (i, e) in row.items.indexed) ...[
-                if (i > 0) const SizedBox(width: _gap),
-                _plate(e, w, h.toDouble(), row.tilt0 + i),
-              ],
-            ],
-          ),
-        );
-      case _TwoRow():
-        final w = (width - _gap) / 2;
-        final h = math.min(w * .9, 170);
-        return Padding(
-          padding: const EdgeInsets.only(bottom: _gap),
-          child: Row(
-            children: [
-              for (final (i, e) in row.items.indexed) ...[
-                if (i > 0) const SizedBox(width: _gap),
-                _plate(e, w, h.toDouble(), row.tilt0 + i),
-              ],
-            ],
-          ),
-        );
-      case _OneRow():
-        final h = math.min(width * .42, 190);
-        return Padding(
-          padding: const EdgeInsets.only(bottom: _gap),
-          child: _plate(row.item, width, h.toDouble(), row.tilt0),
-        );
-    }
   }
 }

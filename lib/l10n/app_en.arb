@@ -1724,13 +1724,13 @@
   "exploreSearchGames": "Games",
   "exploreSearchJourneys": "Journeys",
   "exploreSearchIdeas": "Date ideas",
-  "exploreTimeQuestion": "How much time do you have tonight?",
+  "exploreTimeQuestion": "How much time do you have for each other today?",
   "exploreTimeEvening": "An evening",
-  "exploreTimeSemantics": "Time: {label}",
+  "exploreTimeSemantics": "Time today: {label}",
   "exploreQuickMeta": "Five questions, a few minutes",
   "exploreQuickMore": "All games",
   "exploreTogetherTitle": "Together",
-  "exploreTogetherLead": "Journeys: step by step, no rush.",
+  "exploreTogetherLead": "No rush, whenever you feel like it.",
   "exploreIdeaHours": "{hours} h",
   "exploreIdeaMinutes": "{count} min",
   "bondRemaining": "{n} questions left to know each other in this topic.",
@@ -1834,7 +1834,7 @@
   "todayHeadReady": "You both <i>answered</i>",
   "todayHeadReadyBody": "Ready to open together. No rush.",
   "todayInviteCaption": "Your answers open once you both finish",
-  "todayNext": "Later, if you like",
+  "todayNext": "The rest of today",
   "todayDoneList": "Done today",
   "todaySealedTitle": "Your answer is sealed",
   "todaySealedBody": "Only the two of you can open it",
@@ -1852,5 +1852,80 @@
   "settingsDayMorning": "Morning",
   "settingsDayAfternoon": "Afternoon",
   "settingsDayEvening": "Evening",
-  "askHeadline": "Which <i>question</i> would you like to ask?"
+  "askHeadline": "Which <i>question</i> would you like to ask?",
+  "@exploreTimeSemantics": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "exploreTimeBusyTitle": "I'm busy today",
+  "exploreTimeBusyBody": "Something short and light is enough",
+  "exploreTimeBalancedTitle": "A balanced day",
+  "exploreTimeBalancedBody": "We can spare a few minutes",
+  "exploreTimeFreeTitle": "I can be all my partner's today",
+  "exploreTimeFreeBody": "Something long and deep",
+  "exploreJourneysDetail": "Step by step, together. When you feel like it",
+  "exploreIdeasDetail": "Date and day ideas. Look when you like",
+  "guidesDoneSection": "Completed",
+  "deckQuizTitle": "Quizzes",
+  "deckGamesTitle": "Games",
+  "deckJourneysTitle": "Journeys",
+  "deckCount": "{count} to pick from",
+  "@deckCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deckRandomStart": "Start a random one",
+  "deckNextUp": "This time: {name}",
+  "@deckNextUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deckChoose": "Let me choose",
+  "deckChooseTitle": "Which one shall we play?",
+  "deckChooseJourney": "Which journey?",
+  "celebrateStreakDays": "{count} days in a row",
+  "@celebrateStreakDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "celebrateStreakFirst": "Your streak starts today",
+  "celebrateWellDone": "Together again today",
+  "celebrateLevelUp": "New star: {stage}",
+  "@celebrateLevelUp": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "celebrateLevelUpTopic": "in {topic}",
+  "@celebrateLevelUpTopic": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "celebrateContinue": "Continue",
+  "celebrateSemantics": "Well done. {line}",
+  "@celebrateSemantics": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "celebrateStreakUnit": "days in a row"
 }

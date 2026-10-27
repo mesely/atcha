@@ -1,18 +1,18 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
+import '../../../app/top_actions.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
-import '../../dates/domain/date_idea.dart';
 import '../../dates/presentation/ideas/date_ideas_controller.dart';
 import '../../duel/duel_data.dart';
-import '../../guides/domain/guide.dart';
 import '../../guides/presentation/guide_providers.dart';
 import '../../monthly_review/presentation/review_entry.dart';
 import '../../premium/data/entitlement_repository.dart';
@@ -26,8 +26,6 @@ import 'hub/explore_blocks.dart';
 import 'hub/explore_header.dart';
 import 'hub/explore_search.dart';
 import 'hub/explore_time_chips.dart';
-import 'hub/hub_cards.dart';
-import 'hub/hub_sections.dart';
 import 'hub/play_visuals.dart';
 import 'hub/theme_providers.dart';
 import 'hub/topic_tiles.dart';
@@ -170,22 +168,9 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
     final now = ref.watch(clockProvider)();
     final yearSeason =
         (now.month == 12 && now.day >= 20) || (now.month == 1 && now.day <= 15);
-    // The top row: the serif title and the round search button.
-    final title = padded(
-      ExploreTitleRow(
-        title: l10n.navExplore,
-        trailing: AtIconButton(
-          AtIcons.search,
-          key: const ValueKey('explore-search'),
-          semanticLabel: l10n.exploreSearchLabel,
-          onPressed: () => unawaited(showExploreSearch(context)),
-        ),
-      ),
-    );
     final List<Widget> body;
     if (data == null) {
       body = [
-        title,
         if (catalog.hasError && !catalog.isLoading)
           padded(
             Padding(
@@ -203,7 +188,6 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
     } else {
       final games = [...data.quizzes, ...data.rounds];
       body = [
-        title,
         if (!connected) ...[
           const SizedBox(height: AtchaSpace.xl),
           padded(const _SoloInvite()),
@@ -261,7 +245,6 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
           side: side,
           deepKey: _deepKey,
           catalog: data,
-          time: time,
           locked: locked,
           yearSeason: yearSeason,
         ),
@@ -273,19 +256,35 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
       });
     }
 
+    final inset = MediaQuery.paddingOf(context);
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: AtchaRefresh(
         onRefresh: refresh,
-        child: ListView(
+        edgeOffset: inset.top + AtTabHeader.bar,
+        child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: EdgeInsets.fromLTRB(
-            0,
-            MediaQuery.paddingOf(context).top,
-            0,
-            MediaQuery.paddingOf(context).bottom + 26,
-          ),
-          children: body,
+          // The page is short and everything on it is built up front, so
+          // nothing arrives late as you scroll (the shelves used to start
+          // loading only when they came near the screen).
+          scrollCacheExtent: const ScrollCacheExtent.pixels(6000),
+          slivers: [
+            AtTabHeader(
+              title: l10n.navExplore,
+              side: side,
+              leading: const BellTopButton(scope: 'explore'),
+              trailing: AtIconButton(
+                AtIcons.search,
+                key: const ValueKey('explore-search'),
+                semanticLabel: l10n.exploreSearchLabel,
+                onPressed: () => unawaited(showExploreSearch(context)),
+              ),
+            ),
+            SliverPadding(
+              padding: EdgeInsets.only(bottom: inset.bottom + 26),
+              sliver: SliverList(delegate: SliverChildListDelegate(body)),
+            ),
+          ],
         ),
       ),
     );
@@ -301,7 +300,6 @@ class _Together extends ConsumerWidget {
     required this.side,
     required this.deepKey,
     required this.catalog,
-    required this.time,
     required this.locked,
     required this.yearSeason,
   });
@@ -310,7 +308,6 @@ class _Together extends ConsumerWidget {
   final double side;
   final GlobalKey deepKey;
   final PlayCatalog catalog;
-  final ExploreTime time;
   final bool locked;
   final bool yearSeason;
 
@@ -339,8 +336,37 @@ class _Together extends ConsumerWidget {
             style: AtType.small.copyWith(color: at.ivory2),
           ),
         ),
-        _GuidesShelf(side: side, time: time),
-        _IdeasShelf(side: side, catalog: catalog, time: time),
+        const SizedBox(height: 14),
+        // Journeys and date ideas are there when you want them, not served to
+        // you: two quiet doors, nothing previewed, nothing ranked for you.
+        inset(
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _FeltLink(
+                key: const ValueKey('explore-journeys'),
+                title: l10n.playHubGuidesTitle,
+                detail: l10n.exploreJourneysDetail,
+                object: 'moon',
+                hue: AtHue.lav,
+                onPressed: () => context.push(Routes.guides),
+              ),
+              const SizedBox(height: 12),
+              _FeltLink(
+                key: const ValueKey('explore-ideas'),
+                title: l10n.ideasTitle,
+                detail: l10n.exploreIdeasDetail,
+                object: 'sunset',
+                hue: AtHue.cini,
+                onPressed: () => context.push(
+                  locked
+                      ? Routes.premium(source: 'explore_ideas')
+                      : Routes.dateIdeas,
+                ),
+              ),
+            ],
+          ),
+        ),
         if (connected) ...[
           const SizedBox(height: 28),
           inset(const WeeklyGameEntry()),
@@ -505,197 +531,6 @@ class _SoloInvite extends StatelessWidget {
   }
 }
 
-/// "Yolculuklar": the journeys as taped papers in a row to scroll sideways
-/// (the board's `kesfet-dates`). Open ones first, then what fits the time.
-class _GuidesShelf extends ConsumerWidget {
-  const _GuidesShelf({required this.side, required this.time});
-
-  final double side;
-  final ExploreTime time;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final locked = ref.watch(exploreLockedProvider);
-    final guides = ref.watch(guideCatalogProvider).value?.guides ?? const [];
-    final progress = ref.watch(guideProgressProvider);
-    if (guides.isEmpty) return const SizedBox.shrink();
-    final started = [
-      for (final g in guides)
-        if (g.activeSessionId != null) g,
-    ];
-    final open = [
-      for (final g in guides)
-        if (g.activeSessionId == null && !g.locked) g,
-    ];
-    final closed = [
-      for (final g in guides)
-        if (g.activeSessionId == null && g.locked) g,
-    ];
-    final ordered = [
-      ...started,
-      ...orderForTime<GuideSummary>(open, time, (g) => g.minutes, fill: 4),
-      ...closed,
-    ].take(8).toList();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: side),
-          child: ExploreSectionHeader(
-            l10n.playHubGuidesTitle,
-            meta: l10n.commonSeeAll,
-            onMeta: () => context.push(Routes.guides),
-          ),
-        ),
-        // The stickers on the cards' corners reach above them.
-        const SizedBox(height: 18),
-        ShelfOrGrid(
-          side: side,
-          itemWidth: 230,
-          minTileWidth: 240,
-          maxGridItems: 6,
-          equalHeight: true,
-          children: [
-            for (final g in ordered)
-              GuideCard(
-                guide: g,
-                progress: progress[g.id],
-                onPressed: () => context.push(
-                  g.activeSessionId != null
-                      ? Routes.guideSession(g.activeSessionId!)
-                      : locked
-                      ? Routes.premium(source: 'explore_guide')
-                      : Routes.guide(g.id),
-                ),
-              ),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
-/// "Buluşma fikirleri": the header always comes with something under it —
-/// a skeleton while loading, the error with a retry, an honest empty line,
-/// or the ideas (what fits the time first). Never a header over nothing.
-class _IdeasShelf extends ConsumerWidget {
-  const _IdeasShelf({
-    required this.side,
-    required this.catalog,
-    required this.time,
-  });
-
-  final double side;
-  final PlayCatalog catalog;
-  final ExploreTime time;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final async = ref.watch(dateIdeasProvider);
-    final ideas = async.value?.ideas;
-    const shown = 6;
-    void open() => context.push(
-      ref.read(exploreLockedProvider)
-          ? Routes.premium(source: 'explore_ideas')
-          : Routes.dateIdeas,
-    );
-    Widget inset(Widget child) => Padding(
-      padding: EdgeInsets.symmetric(horizontal: side),
-      child: child,
-    );
-
-    final Widget body;
-    if (ideas == null && async.hasError && !async.isLoading) {
-      body = inset(
-        ErrorState(
-          compact: true,
-          message: l10n.ideasShelfError,
-          onRetry: () => ref.invalidate(dateIdeasProvider),
-        ),
-      );
-    } else if (ideas == null) {
-      body = _IdeasShelfSkeleton(side: side);
-    } else if (ideas.isEmpty) {
-      body = inset(
-        Text(
-          l10n.ideasShelfEmpty,
-          style: AtType.small.copyWith(color: context.at.ivory3),
-        ),
-      );
-    } else {
-      final more = ideas.length - shown;
-      final featured = orderForTime<DateIdea>(
-        ideas,
-        time,
-        (i) => i.minutes,
-        fill: shown,
-        limit: shown,
-      );
-      final locked = ref.watch(exploreLockedProvider);
-      body = ShelfOrGrid(
-        side: side,
-        itemWidth: 170,
-        minTileWidth: 170,
-        maxGridItems: shown + 1,
-        children: [
-          for (final i in featured)
-            IdeaTeaserCard(idea: i, onPressed: open, locked: locked),
-          if (more > 0)
-            MoreIdeasCard(label: l10n.playHubIdeasMore(more), onPressed: open),
-        ],
-      );
-    }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        inset(
-          ExploreSectionHeader(
-            l10n.ideasTitle,
-            meta: l10n.commonSeeAll,
-            onMeta: open,
-            top: 34,
-          ),
-        ),
-        body,
-      ],
-    );
-  }
-}
-
-/// Three plate-sized placeholders in the shelf's own footprint, so the
-/// section keeps its shape while the ideas load.
-class _IdeasShelfSkeleton extends StatelessWidget {
-  const _IdeasShelfSkeleton({required this.side});
-
-  final double side;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      label: context.l10n.commonLoading,
-      child: SizedBox(
-        height: 162,
-        child: Skeleton(
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            physics: const NeverScrollableScrollPhysics(),
-            padding: EdgeInsets.symmetric(horizontal: side),
-            itemCount: 3,
-            separatorBuilder: (_, _) => const SizedBox(width: 12),
-            itemBuilder: (_, _) => const SkeletonBox(
-              width: 170,
-              height: 130,
-              radius: BorderRadius.all(Radius.circular(22)),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 /// Keşfet while its catalog loads: the shape of what is coming, in the shapes
 /// it will have (a paper card, topic tiles, game rows), so the page does not
 /// jump when the content arrives.
@@ -782,8 +617,9 @@ class _TopicsShelf extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final all = ref.watch(packCatalogProvider).value?.packs ?? const [];
     if (all.isEmpty) return const SizedBox.shrink();
-    final packs = leadTopicsFirst(all);
     final bonds = ref.watch(topicBondsProvider).value ?? const {};
+    // The topics you have gone deepest in first, the same order as "Tümü".
+    final packs = sortedByStars(leadTopicsFirst(all), bonds);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

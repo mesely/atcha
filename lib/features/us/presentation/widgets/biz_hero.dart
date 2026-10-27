@@ -1,29 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../../app/top_actions.dart';
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../domain/milestones.dart';
-
-/// The top row of Biz (the board's `spread`): "Biz" as an eyebrow on the
-/// left, the round settings button on the right.
-class BizTabHeader extends StatelessWidget {
-  const BizTabHeader({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 44,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Semantics(header: true, child: AtEyebrow(context.l10n.navUs)),
-          const SettingsTopButton(),
-        ],
-      ),
-    );
-  }
-}
 
 /// The top of Biz: the two of you in the serif ("Defne & Kerem", the "&" in
 /// italic), how long your story is as the page's one big numeral, and the

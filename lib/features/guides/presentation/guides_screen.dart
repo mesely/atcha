@@ -35,7 +35,7 @@ class GuidesScreen extends ConsumerWidget {
     final progress = ref.watch(guideProgressProvider);
 
     final List<Widget> content;
-    var sections = <(GuideCategory, List<GuideSummary>)>[];
+    var sections = <(GuideCategory?, List<GuideSummary>)>[];
     if (data == null) {
       content = [
         const SizedBox(height: 28),
@@ -112,11 +112,18 @@ class GuidesScreen extends ConsumerWidget {
           ),
         ),
       ];
+      final finished = [
+        for (final g in data.guides)
+          if (_finished(g) && g.id != featured.id) g,
+      ];
       sections = [
         for (final category in GuideCategory.values)
           if (_inCategory(data, category, featured) case final guides
               when guides.isNotEmpty)
             (category, guides),
+        // What you finished together is not offered again among the rest: it
+        // waits at the end, with its check.
+        if (finished.isNotEmpty) (null, finished),
       ];
     }
 
@@ -172,7 +179,7 @@ class GuidesScreen extends ConsumerWidget {
               );
               final rows = <Object>[
                 for (final (category, guides) in sections) ...[
-                  category,
+                  category ?? const _DoneHeader(),
                   for (var i = 0; i < guides.length; i += columns)
                     (
                       guides.sublist(i, math.min(i + columns, guides.length)),
@@ -185,6 +192,11 @@ class GuidesScreen extends ConsumerWidget {
                 itemBuilder: (context, i) => switch (rows[i]) {
                   final GuideCategory c => ExploreSectionHeader(
                     guideCategoryLabel(l10n, c),
+                    top: 30,
+                    bottom: 4,
+                  ),
+                  _DoneHeader() => ExploreSectionHeader(
+                    l10n.guidesDoneSection,
                     top: 30,
                     bottom: 4,
                   ),
@@ -237,14 +249,23 @@ class GuidesScreen extends ConsumerWidget {
     return data.guides.first;
   }
 
+  /// Done together, and not open again right now.
+  static bool _finished(GuideSummary g) =>
+      g.activeSessionId == null && g.completedCount > 0;
+
   static List<GuideSummary> _inCategory(
     GuideCatalog data,
     GuideCategory category,
     GuideSummary featured,
   ) => [
     for (final g in data.inCategory(category))
-      if (g.id != featured.id) g,
+      if (g.id != featured.id && !_finished(g)) g,
   ];
+}
+
+/// The header of the finished journeys' section (a marker in the row list).
+class _DoneHeader {
+  const _DoneHeader();
 }
 
 /// The featured journey on a taped paper: its cover, the title and the intro,
@@ -312,11 +333,18 @@ class _FeaturedGuide extends StatelessWidget {
             textScaler: AtchaType.displayScaler(context),
           ),
           const SizedBox(height: 8),
-          Text(
-            localized(context, guide.intro),
-            maxLines: 4,
-            overflow: TextOverflow.ellipsis,
-            style: AtType.small.copyWith(color: at.ink2),
+          // Four lines are kept for the intro, so a short one does not make
+          // a smaller paper.
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: MediaQuery.textScalerOf(context).scale(20) * 4,
+            ),
+            child: Text(
+              localized(context, guide.intro),
+              maxLines: 4,
+              overflow: TextOverflow.ellipsis,
+              style: AtType.small.copyWith(color: at.ink2),
+            ),
           ),
           const SizedBox(height: 16),
           meta,

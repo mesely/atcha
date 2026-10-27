@@ -1,5 +1,6 @@
+import 'dart:io' show Platform;
+
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
 
 import '../../../../design/design.dart' show RailState;
 import '../../../together/presentation/couple_faces.dart';
@@ -102,14 +103,55 @@ class TodayEntry {
 
   /// Something you can do now (not just look at).
   bool get actionable => priority >= 60;
+
+  /// Nobody has touched it: it is open for either of you to start.
+  bool get untouched =>
+      !locked &&
+      !done &&
+      !waitingForPartner &&
+      !ready &&
+      !partnerStarted &&
+      !myStarted;
+}
+
+/// Whether the open card rotates by the day. Under `flutter test` it does not
+/// (every screen test would otherwise depend on the date of its fixture); the
+/// test of the rotation itself switches it on.
+abstract final class TodayRotation {
+  static bool enabled =
+      kIsWeb || !Platform.environment.containsKey('FLUTTER_TEST');
+}
+
+/// Which of the three leads on a day when nothing has started: the day's
+/// question on most days, the quiz and the game now and then, so the open
+/// card is not always the same kind of thing. Fixed by the day, so it holds
+/// all day and is the same on both phones.
+TodaySlot todayLead(DateTime day) {
+  const turns = [
+    TodaySlot.question,
+    TodaySlot.quiz,
+    TodaySlot.question,
+    TodaySlot.game,
+  ];
+  final n = DateTime.utc(
+    day.year,
+    day.month,
+    day.day,
+  ).difference(DateTime.utc(2026)).inDays;
+  return turns[n % turns.length];
 }
 
 /// [entries] in the order Today picks its focus: the most important first.
-/// Ties keep the given order (question, quiz, game).
-List<TodayEntry> todayOrder(List<TodayEntry> entries) {
+/// Ties keep the given order (question, quiz, game). [lead] is the slot whose
+/// turn it is to be the open card: it wins only over things that are all still
+/// untouched (anything you started, anything waiting on you or ready to open
+/// stays ahead of it).
+List<TodayEntry> todayOrder(List<TodayEntry> entries, {TodaySlot? lead}) {
+  int rank(TodayEntry e) =>
+      e.priority + (e.slot == lead && e.untouched ? 12 : 0);
   final indexed = [for (final (i, e) in entries.indexed) (i, e)];
   indexed.sort((a, b) {
-    final p = b.$2.priority.compareTo(a.$2.priority);
+    final p = rank(b.$2).compareTo(rank(a.$2));
     return p != 0 ? p : a.$1.compareTo(b.$1);
   });
   return [for (final (_, e) in indexed) e];

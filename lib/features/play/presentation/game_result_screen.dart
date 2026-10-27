@@ -8,6 +8,7 @@ import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../celebration/celebration.dart';
 import '../../discuss/domain/discussion.dart';
 import '../../discuss/presentation/discussion_labels.dart';
 import '../../discuss/presentation/discussion_providers.dart';
@@ -43,6 +44,8 @@ class GameResultScreen extends ConsumerStatefulWidget {
 }
 
 class _GameResultScreenState extends ConsumerState<GameResultScreen> {
+  bool _levelChecked = false;
+
   Future<void> _toggle(String emoji, {required bool on}) async {
     try {
       await ref
@@ -93,6 +96,22 @@ class _GameResultScreenState extends ConsumerState<GameResultScreen> {
             const _ResultSkeleton(),
         ],
       );
+    }
+    // A round that has just opened and carried you into a new star of its
+    // topic: the star is celebrated (once, and only for a fresh round).
+    if (!_levelChecked && detail.summary.revealed) {
+      _levelChecked = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        unawaited(
+          celebrateLevelUp(
+            context,
+            ref,
+            summary: detail.summary,
+            answered: detail.items.length,
+          ),
+        );
+      });
     }
     final session = ref.watch(sessionProvider).value;
     final myName = (session?.me.firstName.isNotEmpty ?? false)

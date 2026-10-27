@@ -6,6 +6,7 @@ import '../../../premium/presentation/widgets/atcha_plus_pill.dart';
 import '../../../question/presentation/widgets/answer_frame.dart';
 import '../../../question/presentation/widgets/session_faces.dart';
 import 'today_loop.dart';
+import 'today_peek.dart';
 
 /// Which of the board's four hero cards the day's open step is.
 enum TodayHeroKind {
@@ -104,25 +105,15 @@ class TodayHero extends StatelessWidget {
     final tape = _tapeHue;
 
     final AtTapeSpec tapeSpec;
-    final AtPeek peek;
+    final peek = peekFor(e, kind);
     switch (kind) {
       case TodayHeroKind.waiting:
         tapeSpec = AtTapeSpec(tape, right: 30, tilt: 4);
-        peek = const AtPeek(
-          who: AtPeekWho.selo,
-          size: 104,
-          tilt: 4,
-          top: -70,
-          left: 34,
-          alt: true,
-        );
       case TodayHeroKind.partner:
         tapeSpec = AtTapeSpec(tape, right: 34, tilt: 5);
-        peek = const AtPeek(who: AtPeekWho.hilo, size: 104, tilt: 4, top: -72);
       case TodayHeroKind.ready:
         // Left of the busts, so the tape never lies on a face.
         tapeSpec = AtTapeSpec(tape, left: 26, tilt: -4);
-        peek = const AtPeek(top: -66, left: 150, alt: true);
       case TodayHeroKind.invite:
         tapeSpec = AtTapeSpec(
           tape,
@@ -132,16 +123,6 @@ class TodayHero extends StatelessWidget {
           width: 64,
           height: 22,
         );
-        peek = _question
-            ? const AtPeek(top: -66, left: 150)
-            : AtPeek(
-                who: e.slot == TodaySlot.quiz ? AtPeekWho.hilo : AtPeekWho.selo,
-                size: 104,
-                tilt: 4,
-                top: -70,
-                left: e.slot == TodaySlot.quiz ? 40 : 34,
-                alt: true,
-              );
     }
 
     final sticker = switch (kind) {
@@ -229,6 +210,37 @@ class TodayHero extends StatelessWidget {
         );
       },
     );
+  }
+}
+
+/// Who looks over the edge of the day's open card, and how: the board's
+/// placement per kind of card (the waiting card has your partner alone, the
+/// card your partner opened has you, a round has one of you).
+TodayPeek peekFor(TodayEntry e, TodayHeroKind kind) {
+  final question = e.slot == TodaySlot.question;
+  switch (kind) {
+    case TodayHeroKind.waiting:
+      return const TodayPeek(
+        who: AtPeekWho.selo,
+        size: 104,
+        tilt: 4,
+        left: 34,
+        alt: true,
+      );
+    case TodayHeroKind.partner:
+      return const TodayPeek(who: AtPeekWho.hilo, size: 104, tilt: 4);
+    case TodayHeroKind.ready:
+      return const TodayPeek(left: 150, alt: true);
+    case TodayHeroKind.invite:
+      return question
+          ? const TodayPeek(left: 150)
+          : TodayPeek(
+              who: e.slot == TodaySlot.quiz ? AtPeekWho.hilo : AtPeekWho.selo,
+              size: 104,
+              tilt: 4,
+              left: e.slot == TodaySlot.quiz ? 40 : 34,
+              alt: true,
+            );
   }
 }
 

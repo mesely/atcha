@@ -6344,14 +6344,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get exploreSearchIdeas => 'Buluşma fikirleri';
 
   @override
-  String get exploreTimeQuestion => 'Bu akşam ne kadar vaktiniz var?';
+  String get exploreTimeQuestion =>
+      'Bugün birbiriniz için ne kadar vaktiniz var?';
 
   @override
   String get exploreTimeEvening => 'Bir akşam';
 
   @override
   String exploreTimeSemantics(String label) {
-    return 'Süre: $label';
+    return 'Bugünkü vakit: $label';
   }
 
   @override
@@ -6364,7 +6365,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get exploreTogetherTitle => 'Birlikte';
 
   @override
-  String get exploreTogetherLead => 'Yolculuklar: acele etmeden, adım adım.';
+  String get exploreTogetherLead => 'Acele etmeden; canınız isteyince.';
 
   @override
   String exploreIdeaHours(String hours) {
@@ -6727,7 +6728,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get todayInviteCaption => 'Cevaplarınız ikiniz de bitirince açılır';
 
   @override
-  String get todayNext => 'Sonra, isterseniz';
+  String get todayNext => 'Bugünün diğer görevleri';
 
   @override
   String get todayDoneList => 'Bugün tamamladıklarınız';
@@ -6784,4 +6785,94 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get askHeadline => 'Hangi <i>soruyu</i> sormak istersiniz?';
+
+  @override
+  String get exploreTimeBusyTitle => 'Bugün yoğunum';
+
+  @override
+  String get exploreTimeBusyBody => 'Kısa, hafif bir şey yeter';
+
+  @override
+  String get exploreTimeBalancedTitle => 'Dengeli bir gün';
+
+  @override
+  String get exploreTimeBalancedBody => 'Birkaç dakikamızı ayırabiliriz';
+
+  @override
+  String get exploreTimeFreeTitle => 'Bugün tamamen partnerimin olabilirim';
+
+  @override
+  String get exploreTimeFreeBody => 'Uzun, derin bir şey olsun';
+
+  @override
+  String get exploreJourneysDetail => 'Birlikte, adım adım. Canınız isteyince';
+
+  @override
+  String get exploreIdeasDetail => 'Buluşma ve gün fikirleri. İsterseniz bakın';
+
+  @override
+  String get guidesDoneSection => 'Tamamladıklarınız';
+
+  @override
+  String get deckQuizTitle => 'Quizler';
+
+  @override
+  String get deckGamesTitle => 'Oyunlar';
+
+  @override
+  String get deckJourneysTitle => 'Yolculuklar';
+
+  @override
+  String deckCount(int count) {
+    return '$count seçenek';
+  }
+
+  @override
+  String get deckRandomStart => 'Rastgele başla';
+
+  @override
+  String deckNextUp(String name) {
+    return 'Bu sefer: $name';
+  }
+
+  @override
+  String get deckChoose => 'Kendim seçeyim';
+
+  @override
+  String get deckChooseTitle => 'Hangisini oynayalım?';
+
+  @override
+  String get deckChooseJourney => 'Hangi yolculuk?';
+
+  @override
+  String celebrateStreakDays(int count) {
+    return '$count gün üst üste';
+  }
+
+  @override
+  String get celebrateStreakFirst => 'Seriniz bugün başladı';
+
+  @override
+  String get celebrateWellDone => 'Bugün de birlikteydiniz';
+
+  @override
+  String celebrateLevelUp(String stage) {
+    return 'Yeni yıldız: $stage';
+  }
+
+  @override
+  String celebrateLevelUpTopic(String topic) {
+    return '$topic konusunda';
+  }
+
+  @override
+  String get celebrateContinue => 'Devam';
+
+  @override
+  String celebrateSemantics(String line) {
+    return 'Tebrikler. $line';
+  }
+
+  @override
+  String get celebrateStreakUnit => 'gün üst üste';
 }

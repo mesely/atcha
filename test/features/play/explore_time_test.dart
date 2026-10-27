@@ -45,23 +45,25 @@ void main() {
   });
 
   group('what fits the time', () {
-    test('a chip takes what is within it; the evening takes everything', () {
-      expect(ExploreTime.quick.fits(2), isTrue);
-      expect(ExploreTime.quick.fits(3), isFalse);
-      expect(ExploreTime.short.fits(10), isTrue);
-      expect(ExploreTime.short.fits(11), isFalse);
-      expect(ExploreTime.evening.fits(240), isTrue);
-      // An item that does not say how long it is: only the half hour and the
-      // evening can hold it.
-      expect(ExploreTime.short.fits(null), isFalse);
-      expect(ExploreTime.half.fits(null), isTrue);
+    test('a choice takes what is within it; a free day takes everything', () {
+      expect(ExploreTime.busy.fits(2), isTrue);
+      expect(ExploreTime.busy.fits(3), isTrue);
+      expect(ExploreTime.busy.fits(4), isFalse);
+      expect(ExploreTime.balanced.fits(10), isTrue);
+      expect(ExploreTime.balanced.fits(11), isFalse);
+      expect(ExploreTime.free.fits(240), isTrue);
+      // An item that does not say how long it is: only the balanced day and
+      // the free one can hold it.
+      expect(ExploreTime.busy.fits(null), isFalse);
+      expect(ExploreTime.balanced.fits(null), isTrue);
+      expect(ExploreTime.free.fits(null), isTrue);
     });
 
     test('what fits comes first, the longest of it; then the nearest', () {
       final minutes = {'a': 5, 'b': 12, 'c': 9, 'd': 30, 'e': 2};
       final shown = orderForTime<String>(
         minutes.keys.toList(),
-        ExploreTime.short,
+        ExploreTime.balanced,
         (k) => minutes[k],
       );
       // 9, 5 and 2 fit ten minutes (the longest first, so the time is well
@@ -74,7 +76,7 @@ void main() {
       final minutes = {'a': 30, 'b': 45, 'c': 90};
       final shown = orderForTime<String>(
         minutes.keys.toList(),
-        ExploreTime.quick,
+        ExploreTime.busy,
         (k) => minutes[k],
       );
       expect(shown, ['a', 'b', 'c']);
@@ -84,7 +86,7 @@ void main() {
       final minutes = <String, int?>{'a': null, 'b': 20, 'c': 25};
       final shown = orderForTime<String>(
         minutes.keys.toList(),
-        ExploreTime.half,
+        ExploreTime.free,
         (k) => minutes[k],
         limit: 2,
       );
@@ -93,22 +95,24 @@ void main() {
   });
 
   group('the next step follows the time', () {
+    // A ten-question "predict" round takes six minutes, a five-question
+    // "who more" one two.
     final packs = [
-      _pack('a', [('predict', CompareMode.match, 5)]),
+      _pack('a', [('predict', CompareMode.match, 10)]),
       _pack('b', [
-        ('predict', CompareMode.match, 5),
+        ('predict', CompareMode.match, 10),
         ('who_more', CompareMode.who, 5),
       ]),
     ];
 
-    test('with 2 dk only the two-minute round is played', () {
+    test('on a busy day only the two-minute round is played', () {
       for (var nudge = 0; nudge < 6; nudge++) {
         final s = suggestBond(
           packs: packs,
           together: const {},
           now: DateTime(2026, 10, 24, 20),
           nudge: nudge,
-          time: ExploreTime.quick,
+          time: ExploreTime.busy,
         )!;
         expect(s.game.id, 'who_more');
         expect(s.pack.id, 'b');
@@ -121,13 +125,13 @@ void main() {
       'when nothing fits, the suggestion is made as if no time was said',
       () {
         final only = [
-          _pack('a', [('predict', CompareMode.match, 5)]),
+          _pack('a', [('predict', CompareMode.match, 10)]),
         ];
         final s = suggestBond(
           packs: only,
           together: const {},
           now: DateTime(2026, 10, 24, 20),
-          time: ExploreTime.quick,
+          time: ExploreTime.busy,
         )!;
         expect(s.game.id, 'predict');
         expect(s.fitsTime, isFalse);
@@ -139,7 +143,7 @@ void main() {
         packs: packs,
         together: const {},
         now: DateTime(2026, 10, 24, 20),
-        time: ExploreTime.short,
+        time: ExploreTime.balanced,
       )!;
       final reasons = explainSuggestion(s);
       expect(reasons.map((r) => r.signal), contains(SuggestionSignal.fitsTime));
@@ -161,7 +165,7 @@ void main() {
     });
   });
 
-  group('the chips on Keşfet', () {
+  group('the time rows on Keşfet', () {
     Future<void> pump(WidgetTester tester) async {
       await pumpPlay(
         tester,
@@ -188,7 +192,7 @@ void main() {
         ),
     };
 
-    testWidgets('ten minutes is the default, and a chip reorders the games', (
+    testWidgets('a balanced day is the default, and a row reorders the games', (
       tester,
     ) async {
       await pump(tester);
@@ -196,11 +200,11 @@ void main() {
       final tenMinutes = minutes(tester);
       expect(ten, isNotEmpty);
 
-      await tester.tap(find.byKey(const ValueKey('explore-time-quick')));
+      await tester.tap(find.byKey(const ValueKey('explore-time-busy')));
       await tester.pump(const Duration(milliseconds: 300));
       final two = rows(tester);
       expect(two, isNotEmpty);
-      // Two minutes is not ten: the shortest round leads.
+      // A busy day is not a balanced one: the shortest round leads.
       expect(two.first, isNot(ten.first));
       expect(
         minutes(tester)[two.first],
@@ -208,7 +212,7 @@ void main() {
       );
 
       // The choice is kept while the app is open.
-      await tester.tap(find.byKey(const ValueKey('explore-time-evening')));
+      await tester.tap(find.byKey(const ValueKey('explore-time-free')));
       await tester.pump(const Duration(milliseconds: 300));
       expect(rows(tester), isNotEmpty);
     });

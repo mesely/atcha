@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/app_tab.dart';
 import '../../../app/router.dart';
+import '../../../app/top_actions.dart';
 import '../../../core/analytics/analytics.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
@@ -89,9 +90,13 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
           .catchError((Object _) => const <Memory>[]);
     }
 
-    final List<Widget> slivers;
+    // The page in three parts: what sits in the gutter above the tiles, the
+    // tiles (edge to edge), and what follows them.
+    final List<Widget> lead;
+    Widget? plates;
+    var tail = <Widget>[];
     if (memories == null) {
-      slivers = [
+      lead = [
         SliverToBoxAdapter(
           child: async.hasError && !async.isLoading
               ? ErrorState(
@@ -103,7 +108,7 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
         ),
       ];
     } else if (memories.isEmpty && days.isEmpty) {
-      slivers = [SliverToBoxAdapter(child: _EmptyInvite(onAdd: add))];
+      lead = [SliverToBoxAdapter(child: _EmptyInvite(onAdd: add))];
     } else {
       final start = session?.couple?.relationshipStart;
       final albums = albumsFor(memories, start);
@@ -116,7 +121,7 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
               for (final m in memories)
                 if (album.contains(m, start)) m,
             ];
-      slivers = [
+      lead = [
         SliverToBoxAdapter(child: _PromptPaper(onAdd: add)),
         if (rewindAlbum != null)
           SliverToBoxAdapter(
@@ -149,21 +154,22 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
               ),
             ),
           ),
-        const SliverToBoxAdapter(child: SizedBox(height: 22)),
-        SliverHistoryPlates(
-          // An album shows its memories only (no saved-conversation days).
-          entries: [
-            for (final m in shown) PlateEntry.memory(m),
-            if (album == null)
-              for (final d in days)
-                if (d.learned != null) PlateEntry.day(d),
-          ],
-          partnerName: partnerName ?? l10n.partnerFallbackName,
-          onOpenMemory: (m) => context.push(Routes.memory(m.id)),
-          onOpenDay: (d) => context.push(
-            Routes.discussion(d.learned!.activityId, recap: true),
-          ),
-        ),
+        const SliverToBoxAdapter(child: SizedBox(height: 6)),
+      ];
+      plates = SliverHistoryPlates(
+        // An album shows its memories only (no saved-conversation days).
+        entries: [
+          for (final m in shown) PlateEntry.memory(m),
+          if (album == null)
+            for (final d in days)
+              if (d.learned != null) PlateEntry.day(d),
+        ],
+        partnerName: partnerName ?? l10n.partnerFallbackName,
+        onOpenMemory: (m) => context.push(Routes.memory(m.id)),
+        onOpenDay: (d) =>
+            context.push(Routes.discussion(d.learned!.activityId, recap: true)),
+      );
+      tail = [
         if (album != null && ref.read(memoriesProvider.notifier).hasMore)
           SliverToBoxAdapter(
             child: Padding(
@@ -209,84 +215,70 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
       ];
     }
 
-    final bottomInset = MediaQuery.paddingOf(context).bottom;
+    final inset = MediaQuery.paddingOf(context);
+    final width = MediaQuery.sizeOf(context).width;
+    final gutter = math.max(24.0, (width - AtchaSpace.hub) / 2);
     return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: AtchaRefresh(
-          onRefresh: refresh,
-          child: CustomScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            slivers: [
-              SliverPadding(
-                padding: EdgeInsets.fromLTRB(24, 0, 24, bottomInset + 26),
-                sliver: SliverReadable(
-                  maxWidth: AtchaSpace.hub,
-                  sliver: SliverMainAxisGroup(
-                    slivers: [
-                      SliverToBoxAdapter(child: _Header(onAdd: add)),
-                      ...slivers,
-                    ],
-                  ),
-                ),
+      body: AtchaRefresh(
+        onRefresh: refresh,
+        edgeOffset: inset.top + AtTabHeader.bar,
+        child: CustomScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          slivers: [
+            AtTabHeader(
+              title: l10n.navTimeline,
+              side: gutter,
+              leading: const BellTopButton(scope: 'timeline'),
+              trailing: AtIconButton(
+                AtIcons.plus,
+                key: const ValueKey('memories-add'),
+                semanticLabel: l10n.memoriesAdd,
+                onPressed: add,
               ),
-            ],
-          ),
+            ),
+            SliverPadding(
+              padding: EdgeInsets.symmetric(horizontal: gutter),
+              sliver: SliverMainAxisGroup(
+                slivers: [
+                  SliverToBoxAdapter(child: _Subtitle()),
+                  ...lead,
+                ],
+              ),
+            ),
+            // The tiles reach the edges of the screen (on a wide window, the
+            // edges of the column).
+            if (plates != null)
+              SliverReadable(
+                maxWidth: width < AtchaSpace.hub ? width : AtchaSpace.hub,
+                sliver: plates,
+              ),
+            SliverPadding(
+              padding: EdgeInsets.fromLTRB(
+                gutter,
+                0,
+                gutter,
+                inset.bottom + 26,
+              ),
+              sliver: SliverMainAxisGroup(slivers: tail),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-/// "Geçmiş" in the serif, the round plus, and the quiet line under them.
-class _Header extends StatelessWidget {
-  const _Header({required this.onAdd});
-
-  final VoidCallback onAdd;
-
+/// The quiet line under the page's title.
+class _Subtitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final at = context.at;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          height: 44,
-          child: Row(
-            children: [
-              Expanded(
-                child: Semantics(
-                  header: true,
-                  child: Text(
-                    l10n.navTimeline,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AtType.h1.copyWith(
-                      fontSize: 38,
-                      height: 44 / 38,
-                      color: at.ivory,
-                    ),
-                    textScaler: AtchaType.displayScaler(context),
-                  ),
-                ),
-              ),
-              AtIconButton(
-                AtIcons.plus,
-                key: const ValueKey('memories-add'),
-                semanticLabel: l10n.memoriesAdd,
-                onPressed: onAdd,
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          l10n.memoriesSubtitle,
-          style: AtType.small.copyWith(color: at.ivory2),
-        ),
-        const SizedBox(height: 16),
-      ],
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Text(
+        l10n.memoriesSubtitle,
+        style: AtType.small.copyWith(color: context.at.ivory2),
+      ),
     );
   }
 }
@@ -420,7 +412,7 @@ class _PlateSkeleton extends StatelessWidget {
           const gap = 12.0;
           final col = (constraints.maxWidth - gap) / 2;
           final small = math.min(col * .536, 150.0);
-          final radius = BorderRadius.circular(HistoryPlate.radius);
+          final radius = BorderRadius.circular(14);
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

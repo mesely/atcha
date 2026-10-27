@@ -10209,7 +10209,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreTimeQuestion.
   ///
   /// In tr, this message translates to:
-  /// **'Bu akşam ne kadar vaktiniz var?'**
+  /// **'Bugün birbiriniz için ne kadar vaktiniz var?'**
   String get exploreTimeQuestion;
 
   /// No description provided for @exploreTimeEvening.
@@ -10221,7 +10221,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreTimeSemantics.
   ///
   /// In tr, this message translates to:
-  /// **'Süre: {label}'**
+  /// **'Bugünkü vakit: {label}'**
   String exploreTimeSemantics(String label);
 
   /// No description provided for @exploreQuickMeta.
@@ -10245,7 +10245,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreTogetherLead.
   ///
   /// In tr, this message translates to:
-  /// **'Yolculuklar: acele etmeden, adım adım.'**
+  /// **'Acele etmeden; canınız isteyince.'**
   String get exploreTogetherLead;
 
   /// No description provided for @exploreIdeaHours.
@@ -10869,7 +10869,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayNext.
   ///
   /// In tr, this message translates to:
-  /// **'Sonra, isterseniz'**
+  /// **'Bugünün diğer görevleri'**
   String get todayNext;
 
   /// No description provided for @todayDoneList.
@@ -10979,6 +10979,162 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Hangi <i>soruyu</i> sormak istersiniz?'**
   String get askHeadline;
+
+  /// No description provided for @exploreTimeBusyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün yoğunum'**
+  String get exploreTimeBusyTitle;
+
+  /// No description provided for @exploreTimeBusyBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısa, hafif bir şey yeter'**
+  String get exploreTimeBusyBody;
+
+  /// No description provided for @exploreTimeBalancedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dengeli bir gün'**
+  String get exploreTimeBalancedTitle;
+
+  /// No description provided for @exploreTimeBalancedBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birkaç dakikamızı ayırabiliriz'**
+  String get exploreTimeBalancedBody;
+
+  /// No description provided for @exploreTimeFreeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün tamamen partnerimin olabilirim'**
+  String get exploreTimeFreeTitle;
+
+  /// No description provided for @exploreTimeFreeBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzun, derin bir şey olsun'**
+  String get exploreTimeFreeBody;
+
+  /// No description provided for @exploreJourneysDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte, adım adım. Canınız isteyince'**
+  String get exploreJourneysDetail;
+
+  /// No description provided for @exploreIdeasDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Buluşma ve gün fikirleri. İsterseniz bakın'**
+  String get exploreIdeasDetail;
+
+  /// No description provided for @guidesDoneSection.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamladıklarınız'**
+  String get guidesDoneSection;
+
+  /// No description provided for @deckQuizTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Quizler'**
+  String get deckQuizTitle;
+
+  /// No description provided for @deckGamesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyunlar'**
+  String get deckGamesTitle;
+
+  /// No description provided for @deckJourneysTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yolculuklar'**
+  String get deckJourneysTitle;
+
+  /// No description provided for @deckCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} seçenek'**
+  String deckCount(int count);
+
+  /// No description provided for @deckRandomStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rastgele başla'**
+  String get deckRandomStart;
+
+  /// No description provided for @deckNextUp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu sefer: {name}'**
+  String deckNextUp(String name);
+
+  /// No description provided for @deckChoose.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendim seçeyim'**
+  String get deckChoose;
+
+  /// No description provided for @deckChooseTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangisini oynayalım?'**
+  String get deckChooseTitle;
+
+  /// No description provided for @deckChooseJourney.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangi yolculuk?'**
+  String get deckChooseJourney;
+
+  /// No description provided for @celebrateStreakDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} gün üst üste'**
+  String celebrateStreakDays(int count);
+
+  /// No description provided for @celebrateStreakFirst.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seriniz bugün başladı'**
+  String get celebrateStreakFirst;
+
+  /// No description provided for @celebrateWellDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün de birlikteydiniz'**
+  String get celebrateWellDone;
+
+  /// No description provided for @celebrateLevelUp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni yıldız: {stage}'**
+  String celebrateLevelUp(String stage);
+
+  /// No description provided for @celebrateLevelUpTopic.
+  ///
+  /// In tr, this message translates to:
+  /// **'{topic} konusunda'**
+  String celebrateLevelUpTopic(String topic);
+
+  /// No description provided for @celebrateContinue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam'**
+  String get celebrateContinue;
+
+  /// No description provided for @celebrateSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tebrikler. {line}'**
+  String celebrateSemantics(String line);
+
+  /// No description provided for @celebrateStreakUnit.
+  ///
+  /// In tr, this message translates to:
+  /// **'gün üst üste'**
+  String get celebrateStreakUnit;
 }
 
 class _AppLocalizationsDelegate

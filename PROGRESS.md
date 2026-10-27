@@ -3115,3 +3115,25 @@ memories half superseded), `…-wip-e-biz` (merged), `…-wip-f-onboarding`
 - Not done here: the iPhone install of build 43 (it needs the Mac), no APK. `tool/v111/mac_ship.sh` does the Mac
   half in one go: analyze, release build, wireless `devicectl` install over the phone's copy, open, then the whole
   suite with the goldens regenerated.
+
+## 1.1.0 (44): retouches after the phone (2026-10-27)
+
+- Bugün: the faces over the open card are the couple's own photos from the database (cast busts only when someone has
+  none), and a bust now shows down to the chin; the second heading is "Bugünün diğer görevleri"; on a day when nothing
+  has started the quiz or the game sometimes leads (`todayLead`, fixed by the day, 2 of 8 days the question gives way),
+  anything started, waiting or ready still stays first.
+- Keşfet: "Bugün birbiriniz için ne kadar vaktiniz var?" is three full-width rows (Bugün yoğunum · Dengeli bir gün ·
+  Bugün tamamen partnerimin olabilirim); journeys and date ideas are two quiet doors, not shelves served to you
+  (nothing previewed, nothing ranked); the page is built whole, so nothing pops in on scroll; topics alternate oval and
+  square on the shelf and in "Tümü", are sorted by stars in both, and every star is painted (lit or muted); a topic's
+  page is a few decks (quizzes, games, journeys) with one "Rastgele başla" and "Kendim seçeyim".
+- Yolculuklar: finished ones wait under "Tamamladıklarınız"; the card keeps one height (two lines of name, a state line);
+  the top button of a finished journey closes to Keşfet instead of walking back through its steps.
+- Geçmiş: the Paired-style grid (year header, two across and edge to edge, a date plate and the title on each tile).
+  Bugün, Keşfet, Geçmiş and Biz share the bell on the left and a bar that stays while the page scrolls (`AtTabHeader`);
+  Biz's settings is "⚙ Ayarlar" and it no longer links to Geçmiş.
+- A party when you finish something together (`showAtCelebration`): confetti, the streak counted up, and a new star
+  when a round carried you to the next stage of a topic. Once per round, day or journey (kept on the phone); off under
+  reduced motion except the card; off under `flutter test`.
+- Checks: `dart analyze` clean; the affected suites green on Linux with `ATCHA_GOLDENS=skip`. Goldens and the iPhone
+  install are the Mac's: `tool/v111/mac_ship.sh`.

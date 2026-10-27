@@ -315,7 +315,7 @@ void main() {
   });
 
   group('MemoriesScreen', () {
-    testWidgets('the gallery shows the couple\'s memories as plates by month', (
+    testWidgets('the gallery shows the couple\'s memories as tiles by year', (
       tester,
     ) async {
       final kit = SpaceKit();
@@ -331,8 +331,7 @@ void main() {
       await pumpSpace(tester, kit, const MemoriesScreen());
       expect(find.text('Geçmiş'), findsOneWidget, reason: 'the page title');
       expect(find.text('Birlikte biriktirdikleriniz.'), findsOneWidget);
-      expect(find.text('HAZİRAN 2024'), findsOneWidget, reason: 'month header');
-      expect(find.text('MAYIS 2024'), findsOneWidget);
+      expect(find.text('2024'), findsOneWidget, reason: 'the year header');
       // A plate speaks its title and day (the plate shows the date only).
       expect(
         find.bySemanticsLabel('İlk konserimiz, 14 Haziran 2024'),
@@ -342,7 +341,10 @@ void main() {
         find.bySemanticsLabel('Balkonda çay, 2 Mayıs 2024'),
         findsOneWidget,
       );
-      expect(find.text('14 Haz'), findsOneWidget, reason: 'the date chip');
+      // The date plate: the day over the month.
+      expect(find.text('14'), findsOneWidget, reason: 'the date plate');
+      expect(find.text('Haz'), findsOneWidget);
+      expect(find.text('İlk konserimiz'), findsOneWidget, reason: 'the title');
       expect(
         find.bySemanticsLabel('Anı ekle'),
         findsOneWidget,
@@ -385,7 +387,12 @@ void main() {
           photos: const [],
         );
       }
-      await pumpSpace(tester, kit, const MemoriesScreen());
+      await pumpSpace(
+        tester,
+        kit,
+        const MemoriesScreen(),
+        device: AtchaDevice.standard.withHeight(2600),
+      );
       expect(find.text('Hepsi'), findsOneWidget);
       final plate = find.byKey(
         const ValueKey('plate-x-3'),

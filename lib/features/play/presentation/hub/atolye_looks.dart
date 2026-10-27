@@ -27,7 +27,8 @@ enum TopicShape {
       bottomRight: Radius.circular(22),
       bottomLeft: Radius.circular(8),
     ),
-    TopicShape.pill => BorderRadius.circular(40),
+    // An oval: the corners are as round as the tile allows.
+    TopicShape.pill => BorderRadius.circular(999),
   };
 }
 

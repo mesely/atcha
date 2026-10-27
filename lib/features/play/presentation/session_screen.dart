@@ -10,6 +10,7 @@ import '../../../core/offline/connectivity.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart' show AtchaStateKind;
 import '../../../design/design.dart';
+import '../../celebration/celebration.dart';
 import '../../question/data/answer_draft_store.dart';
 import '../../question/domain/activity_item.dart';
 import '../../question/domain/answer_rules.dart';
@@ -257,6 +258,10 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
         ref.read(analyticsProvider).track(AnalyticsEvent.roundCompleted),
       );
       setState(() => _finished = true);
+      // Your part of the round is in: a small party, with the streak.
+      unawaited(
+        celebrateStreak(context, ref, key: 'round:${widget.activityId}'),
+      );
     }
   }
 
