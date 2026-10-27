@@ -6,15 +6,18 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
+import '../../../core/time/clock.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../dates/presentation/ideas/date_ideas_controller.dart';
 import '../../duel/duel_data.dart';
 import '../../guides/presentation/guide_providers.dart';
+import '../../monthly_review/presentation/review_entry.dart';
 import '../../premium/data/entitlement_repository.dart';
 import '../../session/presentation/session_controller.dart';
 import '../../weekly_game/weekly_game_screen.dart';
 import '../domain/play_catalog.dart';
+import '../domain/topic_bond.dart';
 import 'hub/bond_blocks.dart';
 import 'hub/explore_blocks.dart';
 import 'hub/hub_cards.dart';
@@ -155,7 +158,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
       padding: EdgeInsets.symmetric(horizontal: side),
       child: child,
     );
-    final now = DateTime.now();
+    final now = ref.watch(clockProvider)();
     final yearSeason =
         (now.month == 12 && now.day >= 20) || (now.month == 1 && now.day <= 15);
     final header = padded(
@@ -237,9 +240,12 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
               ),
             ),
           ],
-          // The next step: a topic, where you are in it, one tap to play. Then
-          // the topics themselves, each with its bond stage; the quick games
-          // come after.
+          // The month's review (it draws nothing outside its last five days
+          // and carries its own margins), then the next step: a topic, where
+          // you are in it, one tap to play. Then the topics themselves, each
+          // with its bond stage; the quick games come after.
+          padded(const MonthlyReviewEntryCard()),
+          const SizedBox(height: AtchaSpace.lg),
           padded(BondHero(locked: locked)),
           _TopicsShelf(side: side),
           const SizedBox(height: atchaSectionGap),
@@ -278,7 +284,10 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
                   key: const ValueKey('explore-capsule'),
                   title: l10n.exploreCapsuleTitle,
                   detail: l10n.exploreCapsuleBody,
-                  leading: const LinkMedal(AtchaLinkMedal.kapsul, size: 60),
+                  leading: const _LinkArt(
+                    AtchaArtwork.capsuleSealed,
+                    hue: AtchaHue.memories,
+                  ),
                   onPressed: () => context.push(Routes.capsule),
                 ),
                 if (yearSeason)
@@ -286,14 +295,20 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
                     key: const ValueKey('explore-year'),
                     title: l10n.deepYearTitle,
                     detail: l10n.deepYearBody,
-                    leading: const _LinkArt(AtchaArtwork.yearInReview),
+                    leading: const _LinkArt(
+                      AtchaArtwork.yearInReview,
+                      hue: AtchaHue.shared,
+                    ),
                     onPressed: () => context.push(Routes.year),
                   ),
                 LinkEntry(
                   key: const ValueKey('explore-ask'),
                   title: l10n.exploreAskTitle,
                   detail: l10n.exploreAskBody,
-                  leading: const TopicMedal('iletisim', size: 60),
+                  leading: const _LinkArt(
+                    AtchaArtwork.customQuestion,
+                    hue: AtchaHue.talk,
+                  ),
                   badge: locked || !data.isPremium ? l10n.atchaPlus : null,
                   onPressed: () => context.push(
                     locked || !data.isPremium
@@ -349,16 +364,17 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
   }
 }
 
-/// The picture beside a link row in Keşfet: always from the one art family.
+/// The picture beside a link row in Keşfet: a rounded rectangle, the same
+/// size as a game row's, never a medallion (a medallion is a topic).
 class _LinkArt extends StatelessWidget {
-  const _LinkArt(this.art);
+  const _LinkArt(this.art, {required this.hue});
 
   final AtchaArtwork art;
+  final AtchaHue hue;
 
   @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-    child: SizedBox(width: 52, height: 44, child: AtchaArt(art, maxHeight: 44)),
-  );
+  Widget build(BuildContext context) =>
+      EditorialTile(hue: hue, paper: true, child: AtchaArt(art, maxHeight: 48));
 }
 
 /// Without a partner, games wait; the invitation takes their place.
@@ -417,6 +433,7 @@ class _GuidesShelf extends ConsumerWidget {
     final l10n = context.l10n;
     final locked = ref.watch(exploreLockedProvider);
     final guides = ref.watch(guideCatalogProvider).value?.guides ?? const [];
+    final progress = ref.watch(guideProgressProvider);
     if (guides.isEmpty) return const SizedBox.shrink();
     // Open ones first, so the shelf leads with something you can start.
     final ordered = [
@@ -431,7 +448,6 @@ class _GuidesShelf extends ConsumerWidget {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: side),
           child: SectionHeader(
-            hue: AtchaHue.journey,
             title: l10n.playHubGuidesTitle,
             subtitle: l10n.playHubGuidesSubtitle,
             actionLabel: l10n.commonSeeAll,
@@ -450,6 +466,7 @@ class _GuidesShelf extends ConsumerWidget {
             for (final g in ordered)
               GuideCard(
                 guide: g,
+                progress: progress[g.id],
                 compact: true,
                 expand: !wide,
                 onPressed: () => context.push(
@@ -554,7 +571,6 @@ class _IdeasShelf extends ConsumerWidget {
         const SizedBox(height: atchaSectionGap),
         inset(
           SectionHeader(
-            hue: AtchaHue.shared,
             title: l10n.ideasTitle,
             subtitle: l10n.playHubIdeasSubtitle,
             actionLabel: l10n.commonSeeAll,
@@ -601,35 +617,67 @@ class _IdeasShelfSkeleton extends StatelessWidget {
   }
 }
 
+/// Keşfet while its catalog loads: the shape of what is coming, in the shapes
+/// it will have (a scene card, round medallions, rounded game rows), so the
+/// page does not jump when the content arrives.
 class _HubSkeleton extends StatelessWidget {
   const _HubSkeleton();
 
   @override
   Widget build(BuildContext context) {
+    Widget medallion() => const Column(
+      children: [
+        SkeletonBox(width: 88, height: 88, radius: AtchaRadius.pillAll),
+        SizedBox(height: AtchaSpace.sm),
+        SkeletonBox(width: 64, height: 12),
+        SizedBox(height: AtchaSpace.xs),
+        SkeletonBox(width: 44, height: 10),
+      ],
+    );
+    Widget gameRow() => const Padding(
+      padding: EdgeInsets.symmetric(vertical: AtchaSpace.md),
+      child: Row(
+        children: [
+          SkeletonBox(width: 80, height: 60, radius: AtchaRadius.mdAll),
+          SizedBox(width: AtchaSpace.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SkeletonBox(width: 150, height: 16),
+                SizedBox(height: AtchaSpace.sm),
+                SkeletonBox(width: 110, height: 12),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
     return Padding(
       padding: const EdgeInsets.only(top: AtchaSpace.xl),
       child: Skeleton(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SkeletonBox(height: 380, radius: AtchaRadius.xlAll),
+            const SkeletonBox(height: 300, radius: AtchaRadius.xlAll),
             const SizedBox(height: atchaSectionGap),
             const SkeletonBox(width: 120, height: 20),
             const SizedBox(height: AtchaSpace.lg),
             for (var r = 0; r < 2; r++) ...[
-              const Row(
+              Row(
                 children: [
-                  Expanded(
-                    child: SkeletonBox(height: 200, radius: AtchaRadius.lgAll),
-                  ),
-                  SizedBox(width: AtchaSpace.md),
-                  Expanded(
-                    child: SkeletonBox(height: 200, radius: AtchaRadius.lgAll),
-                  ),
+                  for (var c = 0; c < 3; c++) ...[
+                    if (c > 0) const SizedBox(width: AtchaSpace.md),
+                    Expanded(child: medallion()),
+                  ],
                 ],
               ),
-              const SizedBox(height: AtchaSpace.md),
+              const SizedBox(height: AtchaSpace.xl),
             ],
+            const SizedBox(height: AtchaSpace.md),
+            const SkeletonBox(width: 140, height: 20),
+            const SizedBox(height: AtchaSpace.sm),
+            for (var r = 0; r < 3; r++) gameRow(),
           ],
         ),
       ),
@@ -637,6 +685,8 @@ class _HubSkeleton extends StatelessWidget {
   }
 }
 
+/// "Konular": the first two rows of round medallions with the stars of the
+/// couple's stage in each; "Tümü" opens every topic.
 class _TopicsShelf extends ConsumerWidget {
   const _TopicsShelf({required this.side});
   final double side;
@@ -659,15 +709,19 @@ class _TopicsShelf extends ConsumerWidget {
             onAction: () => context.push(Routes.themes),
           ),
         ),
-        const SizedBox(height: AtchaSpace.md),
-        CategoryRail(
-          packs: packs.take(8).toList(),
-          bonds: bonds,
-          side: side,
-          onSelected: (p) => context.push(
-            p.locked
-                ? Routes.premium(source: 'explore_topic')
-                : Routes.theme(p.id),
+        const SizedBox(height: AtchaSpace.lg),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: side),
+          child: TopicMedalGrid(
+            packs: packs,
+            glance: 6,
+            bondOf: (p) =>
+                TopicBond(together: bonds[p.id] ?? 0, total: p.questionCount),
+            onSelected: (p) => context.push(
+              p.locked
+                  ? Routes.premium(source: 'explore_topic')
+                  : Routes.theme(p.id),
+            ),
           ),
         ),
       ],

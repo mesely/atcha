@@ -76,7 +76,7 @@ class KonusLatest extends ConsumerWidget {
     final partnerName = session?.partner?.firstName ?? l10n.partnerFallbackName;
     final title = discussionTitle(context, s).title;
     final preview = konusPreview(l10n, s, partnerName);
-    final at = s.partnerActionAt ?? s.lastMessage?.at ?? s.at ?? s.day;
+    final at = s.lastActivityAt;
     final family = AtchaFamily.fromKey(s.gameTypeId);
     final accent = family == null ? colors.rose : colors.family(family).ink;
     final waitingOnYou = s.partnerAnswered > s.myAnswered;
@@ -121,9 +121,12 @@ class KonusLatest extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  // The list grammar: the kind on the left, the time at the
+                  // true top right.
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Flexible(
+                      Expanded(
                         child: Text(
                           discussionCategoryLabel(context, s),
                           maxLines: 1,
@@ -132,8 +135,11 @@ class KonusLatest extends ConsumerWidget {
                         ),
                       ),
                       if (at != null) ...[
-                        const SizedBox(width: AtchaSpace.xs),
-                        RelativeActivityLabel(at: at),
+                        const SizedBox(width: AtchaSpace.sm),
+                        RelativeActivityLabel(
+                          key: const ValueKey('konus-latest-time'),
+                          at: at,
+                        ),
                       ],
                     ],
                   ),
@@ -182,7 +188,7 @@ class KonusRow extends ConsumerWidget {
         ref.watch(sessionProvider).value?.partner?.firstName ??
         l10n.partnerFallbackName;
     final title = discussionTitle(context, s).title;
-    final at = s.partnerActionAt ?? s.lastMessage?.at ?? s.at ?? s.day;
+    final at = s.lastActivityAt;
     final family = AtchaFamily.fromKey(s.gameTypeId);
     final world = family == null ? null : colors.family(family);
     final accent = world?.ink ?? colors.rose;
@@ -234,17 +240,8 @@ class KonusRow extends ConsumerWidget {
           if (unread > 0) ...[
             const SizedBox(width: AtchaSpace.sm),
             _Count(unread),
-          ] else if (s.unread) ...[
-            const SizedBox(width: AtchaSpace.sm),
-            Container(
-              width: 8,
-              height: 8,
-              decoration: BoxDecoration(
-                color: colors.rose,
-                shape: BoxShape.circle,
-              ),
-            ),
-          ],
+          ] else
+            _UnreadDot(visible: s.unread),
         ],
       ),
     );
@@ -327,6 +324,40 @@ class _ConversationMark extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The unread dot. Read, it shrinks away (small, functional) and gives its
+/// room back; unread, it is there without a flourish.
+class _UnreadDot extends StatelessWidget {
+  const _UnreadDot({required this.visible});
+
+  final bool visible;
+
+  @override
+  Widget build(BuildContext context) {
+    final motion = context.motion;
+    return AnimatedContainer(
+      key: const ValueKey('konus-unread-dot'),
+      duration: motion.durationSmall,
+      curve: motion.curveFunctional,
+      width: visible ? 8 + AtchaSpace.sm : 0,
+      height: 8,
+      alignment: AlignmentDirectional.centerEnd,
+      child: AnimatedScale(
+        scale: visible ? 1 : 0,
+        duration: motion.durationSmall,
+        curve: motion.curveFunctional,
+        child: Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(
+            color: context.colors.rose,
+            shape: BoxShape.circle,
+          ),
         ),
       ),
     );

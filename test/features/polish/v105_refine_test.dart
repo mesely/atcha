@@ -164,7 +164,9 @@ void main() {
     for (final a in [
       AtchaArtwork.customQuestion,
       for (final a in AtchaArtwork.values)
-        if (a.key.startsWith('topic_') && a.category == AtchaArtworkCategory.today) a,
+        if (a.key.startsWith('topic_') &&
+            a.category == AtchaArtworkCategory.today)
+          a,
     ]) {
       for (final v in AtchaThemeVariant.values) {
         expect(a.isBuilt(v), isTrue, reason: '${a.key} ${v.name}');

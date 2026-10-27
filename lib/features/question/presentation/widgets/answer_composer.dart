@@ -192,7 +192,7 @@ class _Letter extends StatelessWidget {
 // ───────────────────────────── text ─────────────────────────────
 
 /// Ruled letter paper: you write on the ivory sheet, in wine ink, on its
-/// lines. A guess about your partner gets a rose margin and rose rules.
+/// lines.
 class LetterComposer extends StatelessWidget {
   const LetterComposer({
     super.key,
@@ -200,7 +200,6 @@ class LetterComposer extends StatelessWidget {
     required this.onChanged,
     required this.hint,
     this.autofocus = false,
-    this.guess = false,
     this.minLines = 6,
   });
 
@@ -208,7 +207,6 @@ class LetterComposer extends StatelessWidget {
   final ValueChanged<String> onChanged;
   final String hint;
   final bool autofocus;
-  final bool guess;
   final int minLines;
 
   @override
@@ -218,7 +216,6 @@ class LetterComposer extends StatelessWidget {
     final style = type.quote.copyWith(color: colors.onPaper);
     final scaler = MediaQuery.textScalerOf(context);
     final line = scaler.scale(style.fontSize!) * style.height!;
-    final rule = guess ? colors.roseDeep : colors.onPaper;
     return PaperCard(
       padding: const EdgeInsets.fromLTRB(
         AtchaSpace.xl + AtchaSpace.md,
@@ -233,8 +230,8 @@ class LetterComposer extends StatelessWidget {
               child: CustomPaint(
                 painter: _RulesPainter(
                   line: line,
-                  color: rule.withValues(alpha: guess ? 0.16 : 0.09),
-                  margin: colors.roseDeep.withValues(alpha: guess ? 0.5 : 0.22),
+                  color: colors.onPaper.withValues(alpha: 0.09),
+                  margin: colors.roseDeep.withValues(alpha: 0.22),
                 ),
               ),
             ),
@@ -253,7 +250,7 @@ class LetterComposer extends StatelessWidget {
                   keyboardType: TextInputType.multiline,
                   textCapitalization: TextCapitalization.sentences,
                   style: style,
-                  cursorColor: guess ? colors.roseDeep : colors.wine700,
+                  cursorColor: colors.wine700,
                   decoration: atchaBareInputDecoration(context, hint: hint)
                       .copyWith(
                         hintStyle: style.copyWith(

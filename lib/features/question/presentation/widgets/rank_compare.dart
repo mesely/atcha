@@ -1,7 +1,9 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../../../design/design.dart';
-import '../../../session/presentation/avatar_providers.dart';
+import '../../../discuss/presentation/widgets/result_faces.dart';
 import '../../domain/activity_item.dart';
 import 'hearts_rank.dart';
 
@@ -42,38 +44,97 @@ class RankCompare extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final a = RankColumn(
-      item: item,
-      order: mine,
-      other: theirs,
-      name: myName,
-      role: AvatarRole.you,
-    );
-    final b = RankColumn(
-      item: item,
-      order: theirs,
-      other: mine,
-      name: partnerName,
-      role: AvatarRole.partner,
-    );
+    final lang = Localizations.localeOf(context).languageCode;
     // At large text the two lists stack, each with its own header.
     if (MediaQuery.textScalerOf(context).scale(13) > 19.5) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          a,
+          RankColumn(
+            item: item,
+            order: mine,
+            other: theirs,
+            name: myName,
+            role: AvatarRole.you,
+          ),
           const SizedBox(height: AtchaSpace.lg),
-          b,
+          RankColumn(
+            item: item,
+            order: theirs,
+            other: mine,
+            name: partnerName,
+            role: AvatarRole.partner,
+          ),
         ],
       );
     }
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(child: a),
-        const SizedBox(width: AtchaSpace.md),
-        Expanded(child: b),
-      ],
+    // Side by side, rank by rank: the two options of one rank share a row
+    // and its height, so neither list ever runs ahead of the other.
+    final ranks = math.max(mine.length, theirs.length);
+    return Semantics(
+      container: true,
+      label:
+          '$myName: ${rankText(item, mine, lang)}. '
+          '$partnerName: ${rankText(item, theirs, lang)}',
+      excludeSemantics: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: ResultVoiceHeader(
+                  name: myName,
+                  role: AvatarRole.you,
+                  nameColor: context.colors.textPrimary,
+                ),
+              ),
+              const SizedBox(width: AtchaSpace.md),
+              Expanded(
+                child: ResultVoiceHeader(
+                  name: partnerName,
+                  role: AvatarRole.partner,
+                  nameColor: context.colors.textPrimary,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AtchaSpace.sm),
+          for (var i = 0; i < ranks; i++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AtchaSpace.xs),
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(child: _pairRow(context, i, mine, theirs, false)),
+                    const SizedBox(width: AtchaSpace.md),
+                    Expanded(child: _pairRow(context, i, theirs, mine, true)),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _pairRow(
+    BuildContext context,
+    int i,
+    List<String> order,
+    List<String> other,
+    bool partner,
+  ) {
+    if (i >= order.length) return const SizedBox.shrink();
+    final lang = Localizations.localeOf(context).languageCode;
+    final id = order[i];
+    return _RankRow(
+      rank: i + 1,
+      label: item.option(id)?.label.resolve(lang) ?? '',
+      hue: _optionHue(item, id),
+      partner: partner,
+      agree: i < other.length && other[i] == id,
     );
   }
 }
@@ -102,28 +163,12 @@ class RankColumn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final type = context.type;
     final lang = Localizations.localeOf(context).languageCode;
     final partner = role == AvatarRole.partner;
-    final face = SessionAvatar(initial: name, role: role, size: 34);
-    final label = Text(
-      name,
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-      style: type.footnote.copyWith(
-        color: colors.textPrimary,
-        fontWeight: FontWeight.w600,
-      ),
-    );
-    final head = Row(
-      mainAxisAlignment: partner
-          ? MainAxisAlignment.end
-          : MainAxisAlignment.start,
-      children: [
-        if (!partner) ...[face, const SizedBox(width: AtchaSpace.sm)],
-        Flexible(child: label),
-        if (partner) ...[const SizedBox(width: AtchaSpace.sm), face],
-      ],
+    final head = ResultVoiceHeader(
+      name: name,
+      role: role,
+      nameColor: colors.textPrimary,
     );
     return MergeSemantics(
       child: Semantics(

@@ -10,9 +10,11 @@ import '../../../core/analytics/analytics.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../together/presentation/talk_topic_sheet.dart';
 import '../domain/discussion.dart';
 import 'discussion_providers.dart';
 import 'widgets/konus_row.dart';
+import 'widgets/talk_topic_cards.dart';
 
 /// Konuş: everything you answered together, newest first, and the
 /// conversations on it. One quiet filter row; each row opens its result
@@ -76,26 +78,51 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
       style: AtchaIconButtonStyle.glass,
       onPressed: () => context.push(Routes.saved),
     );
+    // "Konuşalım mı?": something to talk about, in your words or at a time.
+    final add = AtchaIconButton(
+      key: const ValueKey('konus-add-topic'),
+      icon: AtchaIcons.edit,
+      semanticLabel: l10n.talkAddSemantics,
+      style: AtchaIconButtonStyle.glass,
+      onPressed: () => unawaited(showTalkTopicSheet(context)),
+    );
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.xs),
-          child: Row(
-            children: [
-              Expanded(
-                child: Semantics(
-                  header: true,
-                  // The pinned bar already says "Konuş".
-                  child: Text(
-                    context.l10n.discussConversations,
-                    style: type.pageTitle.copyWith(color: colors.textPrimary),
-                    textScaler: AtchaType.displayScaler(context),
+          // The two round buttons take their share; the title gets the rest
+          // and eases back at large text before a word would break.
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              const buttons = 44.0 * 2 + AtchaSpace.sm * 2;
+              final title = context.l10n.discussConversations;
+              return Row(
+                children: [
+                  Expanded(
+                    child: Semantics(
+                      header: true,
+                      // The pinned bar already says "Konuş".
+                      child: Text(
+                        title,
+                        style: type.pageTitle.copyWith(
+                          color: colors.textPrimary,
+                        ),
+                        textScaler: AtchaType.wordSafeDisplayScaler(
+                          context,
+                          text: title,
+                          style: type.pageTitle,
+                          maxWidth: constraints.maxWidth - buttons,
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-              ),
-              saved,
-            ],
+                  add,
+                  const SizedBox(width: AtchaSpace.sm),
+                  saved,
+                ],
+              );
+            },
           ),
         ),
         const SizedBox(height: AtchaSpace.md),
@@ -127,7 +154,9 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
             ],
           ),
         ),
-        const SizedBox(height: AtchaSpace.sm),
+        const SizedBox(height: AtchaSpace.md),
+        // What you saved to talk about, as paper cards (only on Tümü).
+        if (_filter == DiscussionFilter.all) const TalkTopicsSection(),
         // The newest conversation on the left, the couple standing on the
         // list on the right.
         if (history.value?.rows case final rows? when rows.isNotEmpty)

@@ -245,7 +245,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('saved-30')), findsOneWidget);
     expect(more, findsNothing);
-    await tester.scrollUntilVisible(find.text('31 cevap'), -500, maxScrolls: 100);
+    await tester.scrollUntilVisible(
+      find.text('31 cevap'),
+      -500,
+      maxScrolls: 100,
+    );
     expect(find.text('31 cevap'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

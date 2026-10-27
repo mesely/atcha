@@ -96,18 +96,12 @@ void main() {
   group('ItemOutcome', () {
     test('parses item_outcome', () {
       final o = ItemOutcome.fromJson(const {
-        'same': null,
-        'my_prediction': 'pending',
-        'partner_prediction': 'miss',
-        'my_prediction_similarity': 0.42,
-        'partner_prediction_similarity': 0.17,
+        'same': true,
+        'follow_up': {'tr': 'Bunu konuşalım mı?'},
       });
-      expect(o.myPrediction, PredictionResult.pending);
-      expect(o.partnerPrediction, PredictionResult.miss);
-      expect(o.myPredictionSimilarity, closeTo(0.42, 1e-9));
-      expect(o.partnerPredictionSimilarity, closeTo(0.17, 1e-9));
-      expect(o.hasPredictions, isTrue);
-      expect(const ItemOutcome().hasPredictions, isFalse);
+      expect(o.same, isTrue);
+      expect(o.followUp!.resolve('tr'), 'Bunu konuşalım mı?');
+      expect(const ItemOutcome(), ItemOutcome.fromJson(const {}));
     });
   });
 
@@ -143,7 +137,6 @@ void main() {
       expect(server.calls.single.$2, {
         'p_item': 'item-1',
         'p_value': {'text': 'merhaba'},
-        'p_prediction': null,
         'p_client_id': id,
       });
     });
@@ -210,18 +203,14 @@ void main() {
     });
 
     test('pending answer survives a restart and is found by item', () async {
-      await build(online: false).submit(
-        itemId: 'item-1',
-        value: const TextAnswer('saklı'),
-        prediction: const TextAnswer('tahmin'),
-      );
+      await build(online: false)
+          .submit(itemId: 'item-1', value: const TextAnswer('saklı'));
       await pumpEventQueue();
       // A new app process: same store, fresh outbox.
       final restarted = build(online: false);
       final emitted = await restarted.watch('item-1').first;
       expect(emitted, isNotNull);
       expect(emitted!.value, const TextAnswer('saklı'));
-      expect(emitted.prediction, const TextAnswer('tahmin'));
       expect(emitted.status, OutboxStatus.waiting);
       expect(restarted.pendingFor('other'), isNull);
     });
@@ -278,7 +267,7 @@ void main() {
     test('round-trips through its cache document', () {
       final payload = Fixtures.todayPayload(
         item: Fixtures.itemJson(status: Fixtures.status(my: true)),
-        answers: [Fixtures.myTextAnswerJson(guess: true)],
+        answers: [Fixtures.myTextAnswerJson(withOldGuess: true)],
         openCount: 2,
       );
       final again = TodayPayload.fromJson(payload.toJson());
@@ -287,8 +276,9 @@ void main() {
       expect(again.openCount, 2);
       expect(again.day, DateTime(2026, 10));
       expect(
-        again.answerOf(TestSessions.me)!.prediction,
-        const TextAnswer(Fixtures.myGuess),
+        again.answerOf(TestSessions.me)!.value,
+        const TextAnswer(Fixtures.myText),
+        reason: 'a row from before partner guessing was removed reads the same',
       );
       expect(again.partner!.firstName, 'Hilal');
     });

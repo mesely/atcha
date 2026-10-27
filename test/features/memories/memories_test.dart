@@ -336,6 +336,8 @@ void main() {
       );
       expect(find.text('2024'), findsOneWidget, reason: 'the year header');
       expect(find.text('İlk konserimiz'), findsOneWidget);
+      // The prompt card's picture is an image: let it decode.
+      await settleImages(tester, finishArtFade: true);
       await expectLater(
         find.byType(WidgetsApp).first,
         matchesGoldenFile('goldens/memories_gallery.png'),

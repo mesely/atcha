@@ -25,8 +25,8 @@ enum RoundGrammar {
   /// A short story on a page, choices as paths you'd take.
   scenario,
 
-  /// A meter, a grid, an index card (the merged "Tahmin Et" family, kept
-  /// for its rounds in history).
+  /// A meter, a grid, an index card: Bizim Quizimiz, and the retired 1.0.5
+  /// family whose rounds stay readable in history.
   guess,
 }
 

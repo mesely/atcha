@@ -16,7 +16,6 @@ void main() {
       expect(i.answeredTogether, 21);
       expect(i.topPack, 'gelecek');
       expect((i.sameChoice, i.sameChoiceTotal), (7, 10));
-      expect(i.predictionSurprises, 4);
       expect(i.totals.answeredTogether, 512);
     });
 
@@ -56,7 +55,7 @@ void main() {
           ),
         ),
       );
-      expect(facts, const [GamesCompletedFact(3), DiscoveriesFact(4)]);
+      expect(facts, const [GamesCompletedFact(3)]);
     });
 
     test('an empty month says nothing', () {

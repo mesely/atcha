@@ -7,6 +7,7 @@ import '../../../../core/analytics/analytics.dart';
 import '../../../../core/supabase/failure.dart';
 import '../../../../design/design.dart';
 import '../../../discuss/presentation/discussion_providers.dart';
+import '../../../discuss/presentation/widgets/reply_choice.dart';
 import '../../data/question_trust_repository.dart';
 
 /// The small ⓘ on a revealed question: why it is here, what research it
@@ -135,18 +136,15 @@ class _RevealBridgeState extends ConsumerState<RevealBridge> {
           Text(bridge, style: type.subhead.copyWith(color: colors.textPrimary)),
           const SizedBox(height: AtchaSpace.sm),
         ],
-        Wrap(
-          spacing: AtchaSpace.sm,
-          runSpacing: AtchaSpace.sm,
-          children: [
-            for (final m in micro)
-              AtchaChip(
-                label: m,
-                selected: _sent == m,
-                onPressed: _sent != null ? null : () => _send(m),
-              ),
-          ],
-        ),
+        // Four equal options: two by two, never three and an orphan.
+        ReplyChoice.grid([
+          for (final m in micro)
+            ReplyChoice(
+              label: m,
+              selected: _sent == m,
+              onPressed: _sent != null ? null : () => _send(m),
+            ),
+        ]),
         if (_sent != null) ...[
           const SizedBox(height: AtchaSpace.xs),
           Text(

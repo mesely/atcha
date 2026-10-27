@@ -24,6 +24,10 @@ class WeekSummary {
   int get different => weekInt(data, 'different');
   int get games => weekInt(data, 'games');
   int get journeys => weekInt(data, 'journeys');
+
+  /// Anything shared this week worth saying in numbers. A week without it is
+  /// said in words ("Haftanın ilk ortak anı…"), never as three zeros.
+  bool get hasActivity => answers > 0 || games > 0 || journeys > 0;
   // Old archived model verdicts never influence the choice distribution.
   int get openText => data.containsKey('open_text')
       ? weekInt(data, 'open_text')

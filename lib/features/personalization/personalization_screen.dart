@@ -150,31 +150,22 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
           else if (!packs.hasValue)
             const AtchaSpinner()
           else
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
+            // Equal tiles, two across: an odd last one spans the row, so the
+            // list never ends on half a row.
+            BalancedGrid(
+              minTileWidth: 150,
+              spacing: AtchaSpace.sm,
+              runSpacing: AtchaSpace.sm,
               children: [
                 for (final p in packs.value!.packs)
-                  FilterChip(
-                    avatar: ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: SizedBox(
-                        width: 28,
-                        height: 28,
-                        child: TopicArt(p.id),
-                      ),
-                    ),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 10,
-                    ),
-                    label: Text(
-                      p.title.resolve(
-                        Localizations.localeOf(context).languageCode,
-                      ),
+                  _InterestTile(
+                    key: ValueKey('interest-${p.id}'),
+                    packId: p.id,
+                    title: p.title.resolve(
+                      Localizations.localeOf(context).languageCode,
                     ),
                     selected: _interests.contains(p.id),
-                    onSelected: _busy
+                    onChanged: _busy
                         ? null
                         : (v) => setState(() {
                             if (!v) {
@@ -302,6 +293,80 @@ class _CoupleIdentitySectionState extends ConsumerState<CoupleIdentitySection> {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// One topic to mark as an interest: its picture, its name and a check when
+/// it is chosen. Rounded rectangle (a thing you pick), a 48 pt target.
+class _InterestTile extends StatelessWidget {
+  const _InterestTile({
+    super.key,
+    required this.packId,
+    required this.title,
+    required this.selected,
+    required this.onChanged,
+  });
+
+  final String packId;
+  final String title;
+  final bool selected;
+  final ValueChanged<bool>? onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return AtchaPressable(
+      onPressed: onChanged == null ? null : () => onChanged!(!selected),
+      selected: selected,
+      selectionHaptic: true,
+      semanticLabel: title,
+      excludeChildSemantics: true,
+      builder: (context, state) => AnimatedContainer(
+        duration: context.motion.fast,
+        constraints: const BoxConstraints(minHeight: 56),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AtchaSpace.sm,
+          vertical: AtchaSpace.sm,
+        ),
+        decoration: BoxDecoration(
+          borderRadius: AtchaRadius.mdAll,
+          color: selected
+              ? colors.rose.withValues(alpha: 0.22)
+              : context.veil(state.highlighted ? 0.1 : 0.05),
+          border: Border.all(
+            color: selected ? colors.rose : colors.glassBorder,
+          ),
+        ),
+        child: Row(
+          children: [
+            ClipRRect(
+              borderRadius: AtchaRadius.smAll,
+              child: SizedBox(width: 36, height: 36, child: TopicArt(packId)),
+            ),
+            const SizedBox(width: AtchaSpace.sm),
+            Expanded(
+              child: Text(
+                title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: context.type.subhead.copyWith(
+                  color: colors.textPrimary,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                ),
+              ),
+            ),
+            if (selected) ...[
+              const SizedBox(width: AtchaSpace.xs),
+              Icon(
+                AtchaIcons.checkFill,
+                size: AtchaIcons.scaled(context, 18),
+                color: colors.rose,
+              ),
+            ],
+          ],
+        ),
+      ),
     );
   }
 }

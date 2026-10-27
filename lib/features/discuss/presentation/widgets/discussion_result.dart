@@ -14,6 +14,7 @@ import '../../../together/presentation/notes.dart';
 import '../../domain/discussion.dart';
 import '../discussion_labels.dart';
 import '../discussion_screen.dart';
+import 'result_faces.dart';
 
 /// What you both answered: one question as two voices, or a round as a
 /// compact list (each prompt with both picks and whether they matched).
@@ -137,32 +138,30 @@ class _Duet extends StatelessWidget {
   final String myName;
   final String partnerName;
 
-  static const _size = 56.0;
-  static const _overlap = 18.0;
+  // Side by side with a small gap: close enough to read as "us", apart enough
+  // that neither face is covered or crowded by the other.
+  static const _size = ResultFace.pair;
+  static const _gap = 6.0;
 
   @override
   Widget build(BuildContext context) {
-    final gap = context.colors.backgroundPrimary;
     return Semantics(
       label: '$myName, $partnerName',
       excludeSemantics: true,
       child: SizedBox(
-        width: _size * 2 - _overlap,
+        width: _size * 2 + _gap,
         height: _size,
         child: Stack(
           clipBehavior: Clip.none,
           children: [
+            SessionAvatar(initial: myName, size: _size),
             PositionedDirectional(
-              start: _size - _overlap,
+              start: _size + _gap,
               child: SessionAvatar(
                 initial: partnerName,
                 role: AvatarRole.partner,
                 size: _size,
               ),
-            ),
-            PositionedDirectional(
-              start: 0,
-              child: SessionAvatar(initial: myName, size: _size, gapColor: gap),
             ),
           ],
         ),
@@ -342,86 +341,76 @@ class _AnswerCard extends StatelessWidget {
             : colors.paperHighlight,
         border: waiting ? Border.all(color: context.veil(0.1)) : null,
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // You read from the left, your partner mirrors to the right.
-          Row(
-            mainAxisAlignment: partner
-                ? MainAxisAlignment.end
-                : MainAxisAlignment.start,
-            children: [
-              if (!partner) ...[
-                SessionAvatar(initial: name, size: 28),
-                const SizedBox(width: AtchaSpace.sm),
-              ],
-              Flexible(
-                child: Text(
-                  name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: type.caption.copyWith(
-                    color: waiting
-                        ? colors.textTertiary
-                        : partner
-                        ? colors.partnerOnPaper
-                        : colors.onPaperSecondary,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-              if (partner) ...[
-                const SizedBox(width: AtchaSpace.sm),
-                SessionAvatar(
-                  initial: name,
-                  role: AvatarRole.partner,
-                  size: 28,
-                ),
-              ],
-            ],
-          ),
-          const SizedBox(height: AtchaSpace.xs),
-          if (waiting)
-            Row(
-              children: [
-                Icon(
-                  AtchaIcons.waiting,
-                  size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
-                  color: colors.textTertiary,
-                ),
-                const SizedBox(width: AtchaSpace.xs),
-                Expanded(
-                  child: Text(
-                    waitingLabel ?? '',
-                    style: type.subhead.copyWith(color: colors.textSecondary),
-                  ),
-                ),
-              ],
-            )
-          else if (hearts != null)
-            Padding(
-              padding: const EdgeInsets.only(top: AtchaSpace.xxs),
-              child: HeartsAnswer(value: hearts!, size: 26),
-            )
-          else if (flag != null)
-            Align(
-              alignment: partner
-                  ? AlignmentDirectional.centerEnd
-                  : AlignmentDirectional.centerStart,
-              child: FlagPick(flag: flag!, label: text!, height: 72),
-            )
-          else
-            Text(
-              text!,
-              style: (short ? type.bodyStrong : type.body).copyWith(
-                color: colors.onPaper,
-              ),
+      // On paper: the face reads as a face on paper (HeroScope), not as one
+      // lifted from the canvas.
+      child: _PaperIf(
+        paper: !waiting,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // You read from the left, your partner mirrors to the right. The
+            // face sits in a header of fixed height: it never moves with the
+            // answer below it.
+            ResultVoiceHeader(
+              name: name,
+              role: partner ? AvatarRole.partner : AvatarRole.you,
+              nameColor: waiting ? colors.textTertiary : null,
             ),
-        ],
+            const SizedBox(height: AtchaSpace.sm),
+            if (waiting)
+              Row(
+                children: [
+                  Icon(
+                    AtchaIcons.waiting,
+                    size: AtchaIcons.scaled(context, AtchaIcons.sizeSmall),
+                    color: colors.textTertiary,
+                  ),
+                  const SizedBox(width: AtchaSpace.xs),
+                  Expanded(
+                    child: Text(
+                      waitingLabel ?? '',
+                      style: type.subhead.copyWith(color: colors.textSecondary),
+                    ),
+                  ),
+                ],
+              )
+            else if (hearts != null)
+              Padding(
+                padding: const EdgeInsets.only(top: AtchaSpace.xxs),
+                child: HeartsAnswer(value: hearts!, size: 26),
+              )
+            else if (flag != null)
+              Align(
+                alignment: partner
+                    ? AlignmentDirectional.centerEnd
+                    : AlignmentDirectional.centerStart,
+                child: FlagPick(flag: flag!, label: text!, height: 72),
+              )
+            else
+              Text(
+                text!,
+                style: (short ? type.bodyStrong : type.body).copyWith(
+                  color: colors.onPaper,
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
+}
+
+/// [child] on paper (so faces and glyphs take their on-paper look), or as it
+/// is when it is not on paper (an answer still to come sits on the canvas).
+class _PaperIf extends StatelessWidget {
+  const _PaperIf({required this.paper, required this.child});
+
+  final bool paper;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => paper ? HeroScope(child: child) : child;
 }
 
 class _SameLine extends StatelessWidget {
@@ -591,9 +580,9 @@ class _RoundRow extends StatelessWidget {
 }
 
 /// One line under a revealed 1.0.5 item, in plain words: who knew the
-/// right answer (Bizim Quizimiz), whether the guess was right (Tahmin Et),
-/// where two rankings part most (Sırala) or a heart gap worth talking about
-/// (Kaç Kalp?). Null for everything else.
+/// right answer (Bizim Quizimiz), where two rankings part most (Sırala) or a
+/// heart gap worth talking about (Kaç Kalp?). Null for everything else; a
+/// round of the retired partner-guessing family reads as two plain answers.
 String? resultInsight(
   BuildContext context,
   DiscussionItem entry,
@@ -621,16 +610,6 @@ String? resultInsight(
         ? (context.l10n.resultKnewIt2(partnerName))
         : (context.l10n.resultNeitherThisTime);
     return label == null ? who : '$who · ${context.l10n.resultAnswer}: $label';
-  }
-  if (item.target != null) {
-    final right = mine == theirs;
-    return item.target == ItemTarget.partner
-        ? (right
-              ? (context.l10n.resultGuessedRight)
-              : (context.l10n.resultNotThisTime))
-        : (right
-              ? (context.l10n.resultKnows(partnerName))
-              : (context.l10n.resultGuessedDifferently(partnerName)));
   }
   if (mine is RankAnswer && theirs is RankAnswer) {
     String? apart;
@@ -685,44 +664,32 @@ class _Pick extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     final waiting = text == null;
-    final face = SessionAvatar(
-      initial: name,
-      role: partner ? AvatarRole.partner : AvatarRole.you,
-      size: 26,
-    );
-    final label = Flexible(
-      child: Text(
-        name,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: type.caption.copyWith(
-          fontWeight: FontWeight.w600,
-          color: partner ? colors.rose : colors.textSecondary,
-        ),
-      ),
-    );
     return Column(
-      crossAxisAlignment: partner
-          ? CrossAxisAlignment.end
-          : CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (!partner) ...[
-              face,
-              const SizedBox(width: AtchaSpace.xs),
-              label,
-            ],
-            if (partner) ...[label, const SizedBox(width: AtchaSpace.xs), face],
-          ],
+        ResultVoiceHeader(
+          name: name,
+          role: partner ? AvatarRole.partner : AvatarRole.you,
+          size: ResultFace.compact,
+          gap: AtchaSpace.xs,
+          nameColor: partner ? colors.rose : colors.textSecondary,
         ),
         const SizedBox(height: AtchaSpace.xs),
         if (hearts != null && !waiting)
-          HeartsAnswer(value: hearts!, size: 22)
+          Align(
+            alignment: partner
+                ? AlignmentDirectional.centerEnd
+                : AlignmentDirectional.centerStart,
+            child: HeartsAnswer(value: hearts!, size: 22),
+          )
         else if (flag != null && !waiting)
-          FlagPick(flag: flag!, label: text!, height: 52)
+          Align(
+            alignment: partner
+                ? AlignmentDirectional.centerEnd
+                : AlignmentDirectional.centerStart,
+            child: FlagPick(flag: flag!, label: text!, height: 52),
+          )
         else
           Text(
             text ?? pending ?? '',

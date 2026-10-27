@@ -78,8 +78,12 @@ class _CalendarState extends ConsumerState<CoupleCalendarScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
+                                  // No "Ritminiz: 0 gün": a rhythm is named only
+                                  // once there is one.
                                   Text(
-                                    c.l10n.calendarDayStreak(data.streak),
+                                    data.streak > 0
+                                        ? c.l10n.calendarDayStreak(data.streak)
+                                        : c.l10n.usOurCalendar,
                                     style: c.type.title3.copyWith(color: c.ink),
                                   ),
                                   Text(

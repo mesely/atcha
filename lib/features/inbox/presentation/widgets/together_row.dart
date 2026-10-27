@@ -7,8 +7,9 @@ import '../../../notifications/presentation/widgets/activity_nudge.dart';
 import '../../../play/domain/together.dart';
 import '../../../play/presentation/play_format.dart';
 
-/// One open activity ("Sıra sende"): its art, the title, whose move and
-/// when the partner last really acted.
+/// One open activity ("Sıra sende"), in the app's one list grammar: its art
+/// on the left, the title in the middle, the time at the top right and whose
+/// move it is below. Only a row that needs you takes the tonal ground.
 class TogetherRow extends StatelessWidget {
   const TogetherRow({
     super.key,
@@ -25,7 +26,6 @@ class TogetherRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final colors = context.colors;
-    final type = context.type;
     final kind = switch (activity.kind) {
       TogetherKind.quiz => l10n.togetherKindQuiz,
       TogetherKind.game => l10n.togetherKindGame,
@@ -38,79 +38,49 @@ class TogetherRow extends StatelessWidget {
       TogetherState.resultsReady => l10n.togetherResultsReady,
     };
     final title = localized(context, activity.title);
-    return AtchaPressable(
-      onPressed: onPressed,
-      semanticLabel: l10n.togetherSemantics(kind, title, status),
-      borderRadius: AtchaRadius.lgAll,
-      builder: (context, state) => Container(
-        padding: const EdgeInsets.fromLTRB(
-          AtchaSpace.md,
-          AtchaSpace.md,
-          AtchaSpace.sm,
-          AtchaSpace.md,
-        ),
-        decoration: BoxDecoration(
-          color: colors.surfaceElevated.withValues(alpha: 0.55),
-          borderRadius: AtchaRadius.lgAll,
-          border: Border.all(
-            color: activity.needsYou
-                ? colors.rose.withValues(alpha: 0.45)
-                : colors.borderSubtle,
+    final family = AtchaFamily.fromKey(activity.gameTypeId);
+    final accent = activity.kind == TogetherKind.guide
+        ? colors.hue(AtchaHue.journey).ink
+        : family == null
+        ? colors.hue(AtchaHue.play).ink
+        : colors.family(family).ink;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        InboxRow(
+          onPressed: onPressed,
+          semanticLabel: l10n.togetherSemantics(kind, title, status),
+          highlighted: activity.needsYou,
+          emphasis: activity.needsYou,
+          last: true,
+          overline: kind,
+          overlineColor: accent,
+          time: RelativeActivityLabel(
+            key: const ValueKey('together-time'),
+            at: activity.at,
+          ),
+          title: title,
+          preview: status,
+          // Bespoke family/guide art only (never the emoji-like objects);
+          // AtchaArt reserves the size while it decodes.
+          leading: SizedBox(
+            width: 56,
+            height: 56,
+            child: AtchaArt(
+              activity.kind == TogetherKind.guide
+                  ? AtchaArtwork.forGuideArt(activity.art)
+                  : AtchaArtwork.forGameType(activity.gameTypeId) ??
+                        AtchaArtwork.miniQuiz,
+              maxHeight: 56,
+            ),
           ),
         ),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 64,
-              height: 56,
-              // Bespoke family/guide art only (never the emoji-like objects);
-              // AtchaArt reserves the size while it decodes.
-              child: AtchaArt(
-                activity.kind == TogetherKind.guide
-                    ? AtchaArtwork.forGuideArt(activity.art)
-                    : AtchaArtwork.forGameType(activity.gameTypeId) ??
-                          AtchaArtwork.miniQuiz,
-                maxHeight: 56,
-              ),
-            ),
-            const SizedBox(width: AtchaSpace.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    kind,
-                    style: type.caption.copyWith(color: colors.textTertiary),
-                  ),
-                  Text(
-                    title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: type.headline.copyWith(color: colors.textPrimary),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    status,
-                    style: type.footnote.copyWith(
-                      color: activity.needsYou
-                          ? colors.rose
-                          : colors.textSecondary,
-                    ),
-                  ),
-                  if (activity.partnerActionAt != null)
-                    RelativeActivityLabel(at: activity.partnerActionAt!),
-                  if (activity.canNudge) ActivityNudge(activityId: activity.id),
-                ],
-              ),
-            ),
-            Icon(
-              AtchaIcons.chevron,
-              size: AtchaIcons.scaled(context, 18),
-              color: colors.textTertiary,
-            ),
-          ],
-        ),
-      ),
+        if (activity.canNudge)
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: ActivityNudge(activityId: activity.id),
+          ),
+      ],
     );
   }
 }

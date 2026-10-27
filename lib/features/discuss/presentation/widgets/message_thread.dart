@@ -286,6 +286,15 @@ class _BubbleState extends State<_Bubble> {
   double _dx = 0;
   bool _dragging = false;
 
+  /// Your message that has just left the composer slides up into its place,
+  /// once (it is a moment old when it is first drawn: on its way, or just
+  /// delivered). A message that was already there, or your partner's, simply
+  /// is.
+  late final bool _slidesIn =
+      widget.message.mine &&
+      DateTime.now().difference(widget.message.createdAt) <
+          const Duration(seconds: 3);
+
   bool get _armed => _dx >= _Bubble.swipeToReply;
 
   void _drag(DragUpdateDetails d) {
@@ -310,7 +319,7 @@ class _BubbleState extends State<_Bubble> {
   void _like() {
     const heart = '❤️';
     if (widget.reactions.any((r) => r.mine && r.emoji == heart)) return;
-    unawaited(HapticFeedback.mediumImpact());
+    unawaited(AtchaHaptics.selection());
     widget.onReact?.call(heart);
   }
 
@@ -381,6 +390,12 @@ class _BubbleState extends State<_Bubble> {
       },
     );
     picked?.call();
+  }
+
+  double get _reactionReserve {
+    if (widget.reactions.isEmpty) return 0;
+    final n = _Reactions.expand(widget.reactions, widget.myUserId).length;
+    return _Reactions.sizeFor(n) - _Reactions.lap;
   }
 
   bool get _hasActions =>
@@ -542,10 +557,11 @@ class _BubbleState extends State<_Bubble> {
               Stack(
                 clipBehavior: Clip.none,
                 children: [
+                  // The reactions hang on the bubble's lower edge, touching
+                  // only its padding (never its words); the room they need
+                  // below is reserved, so nothing jumps when one arrives.
                   Padding(
-                    padding: EdgeInsets.only(
-                      bottom: widget.reactions.isEmpty ? 0 : 18,
-                    ),
+                    padding: EdgeInsets.only(bottom: _reactionReserve),
                     child: bubble,
                   ),
                   if (widget.reactions.isNotEmpty)
@@ -624,10 +640,39 @@ class _BubbleState extends State<_Bubble> {
                 duration: _dragging ? Duration.zero : context.motion.fast,
                 curve: Curves.easeOutCubic,
                 transform: Matrix4.translationValues(_dx, 0, 0),
-                child: content,
+                child: _SlideUp(active: _slidesIn, child: content),
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A message leaving the composer: it rises the last stretch into its place
+/// and settles (small, functional). Nothing animates when [active] is false
+/// or motion is reduced; once it has landed it is inert.
+class _SlideUp extends StatelessWidget {
+  const _SlideUp({required this.active, required this.child});
+
+  final bool active;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final motion = context.motion;
+    if (!active || motion.reduced) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: motion.durationSmall,
+      curve: motion.curveFunctional,
+      child: child,
+      builder: (context, t, child) => Opacity(
+        opacity: 0.35 + 0.65 * t,
+        child: Transform.translate(
+          offset: Offset(0, (1 - t) * 20),
+          child: child,
         ),
       ),
     );
@@ -782,6 +827,13 @@ class _Reactions extends StatelessWidget {
   final String? myUserId;
   final VoidCallback? onTap;
 
+  /// How far a reaction overlaps the bubble above it: the bubble's own
+  /// padding, never its text.
+  static const double lap = 8;
+
+  /// The diameter of one reaction: one is larger than two or three grouped.
+  static double sizeFor(int entries) => entries <= 1 ? 34 : 28;
+
   /// Each emoji once per person who put it there: (emoji, mine).
   static List<(String, bool)> expand(
     List<ReactionSummary> reactions,
@@ -802,8 +854,11 @@ class _Reactions extends StatelessWidget {
     final few = entries.length <= 3;
     final Widget face;
     if (few) {
-      const size = 26.0;
-      const overlap = 8.0;
+      // One reaction is one larger emoji; two or three sit grouped, each
+      // a little smaller, overlapping. They hang on the bubble's lower edge
+      // and never widen it.
+      final size = sizeFor(entries.length);
+      final overlap = entries.length == 1 ? 0.0 : 10.0;
       face = SizedBox(
         width: size + (entries.length - 1) * (size - overlap),
         height: size,
@@ -913,6 +968,7 @@ class MessageComposer extends StatefulWidget {
     this.replySnippet,
     this.onCancelReply,
     this.editing = false,
+    this.onTextChanged,
   });
 
   final TextEditingController controller;
@@ -929,6 +985,10 @@ class MessageComposer extends StatefulWidget {
 
   /// The bar above is an edit, not a reply (its close button says so).
   final bool editing;
+
+  /// Called as the text changes (the conversation tells your partner you are
+  /// typing).
+  final VoidCallback? onTextChanged;
 
   /// What the server accepts.
   static const maxLength = 1000;
@@ -950,7 +1010,10 @@ class _MessageComposerState extends State<MessageComposer> {
     super.dispose();
   }
 
-  void _changed() => setState(() {});
+  void _changed() {
+    setState(() {});
+    widget.onTextChanged?.call();
+  }
 
   @override
   Widget build(BuildContext context) {

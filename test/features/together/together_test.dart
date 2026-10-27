@@ -19,26 +19,6 @@ import '../../helpers/pump.dart';
 
 class FakeTogether implements TogetherRepository {
   final calls = <String>[];
-  DailyMoods moods = const DailyMoods();
-
-  @override
-  Future<DailyMoods> setMood(Mood? mood, {MoodNeed? need}) async {
-    calls.add('mood:${mood?.wire}:${need?.wire}');
-    return moods = DailyMoods(
-      mine: mood == null ? null : DailyMood(mood: mood, need: need),
-      partner: moods.partner,
-    );
-  }
-
-  @override
-  Future<DailyMoods> replyMood(MoodReply? reply) async {
-    calls.add('reply:${reply?.wire}');
-    final p = moods.partner!;
-    return moods = DailyMoods(
-      mine: moods.mine,
-      partner: DailyMood(mood: p.mood, need: p.need, reply: reply),
-    );
-  }
 
   @override
   Future<TalkTopic> markTalkTopic(String activityId, {String? itemId}) async {
@@ -48,6 +28,23 @@ class FakeTogether implements TogetherRepository {
       activityId: activityId,
       createdByMe: true,
       category: DiscussionCategory.question,
+    );
+  }
+
+  @override
+  Future<TalkTopic> createTalkTopic({
+    String? topic,
+    DateTime? at,
+    String? activityId,
+    String? itemId,
+  }) async {
+    calls.add('create:${topic ?? ''}:${at?.hour ?? ''}:${activityId ?? ''}');
+    return TalkTopic(
+      id: 't2',
+      createdByMe: true,
+      topicText: topic,
+      atTime: at,
+      activityId: activityId,
     );
   }
 
@@ -65,23 +62,6 @@ class FakeTogether implements TogetherRepository {
 
 void main() {
   group('domain', () {
-    test('a state parses with its need and the partner reply', () {
-      final m = DailyMoods.fromJson(const {
-        'mine': {'mood': 'tired', 'need': 'quiet'},
-        'partner': {'mood': 'bright', 'reply': 'heart'},
-      });
-      expect(m.mine?.mood, Mood.tired);
-      expect(m.mine?.need, MoodNeed.quiet);
-      expect(m.partner?.reply, MoodReply.heart);
-      expect(DailyMoods.fromJson(null).mine, isNull);
-      expect(
-        DailyMoods.fromJson(const {
-          'mine': {'mood': 'nope'},
-        }).mine,
-        isNull,
-      );
-    });
-
     test('tonight topics: open ones first, talked ones do not count', () {
       final pins = KonusPins.fromJson(const {
         'turn': <Object>[],

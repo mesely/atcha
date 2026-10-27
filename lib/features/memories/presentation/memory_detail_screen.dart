@@ -587,7 +587,8 @@ class _Body extends StatelessWidget {
                     ),
                     const Spacer(),
                     Text(
-                      localUpper(context, 
+                      localUpper(
+                        context,
                         DateFormat.MMMMEEEEd(locale).format(memory.happenedOn),
                       ),
                       style: type.overline.copyWith(

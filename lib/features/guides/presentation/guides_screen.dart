@@ -13,6 +13,7 @@ import '../../play/presentation/hub/play_visuals.dart';
 import '../../play/presentation/play_format.dart';
 import '../domain/guide.dart';
 import 'guide_providers.dart';
+import 'journey_meta.dart';
 
 /// Every guide, editorial and calm: one featured (or the one you're in
 /// the middle of) on paper, then the rest by category as quiet rows.
@@ -25,6 +26,7 @@ class GuidesScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final async = ref.watch(guideCatalogProvider);
     final data = async.value;
+    final progress = ref.watch(guideProgressProvider);
 
     final List<Widget> content;
     var sections = <(GuideCategory, List<GuideSummary>)>[];
@@ -38,16 +40,42 @@ class GuidesScreen extends ConsumerWidget {
             onRetry: () => ref.invalidate(guideCatalogProvider),
           )
         else
+          // The shape of what is coming: a featured card, then rows with a
+          // rounded cover and two lines.
           Skeleton(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SkeletonBox(height: 280, radius: AtchaRadius.lgAll),
-                const SizedBox(height: AtchaSpace.x2l),
-                for (var i = 0; i < 3; i++) ...[
-                  SkeletonBox.lines(3),
-                  const SizedBox(height: AtchaSpace.xl),
-                ],
+                const SkeletonBox(height: 420, radius: AtchaRadius.lgAll),
+                const SizedBox(height: atchaSectionGap),
+                const SkeletonBox(width: 120, height: 20),
+                const SizedBox(height: AtchaSpace.lg),
+                for (var i = 0; i < 3; i++)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: AtchaSpace.sm),
+                    child: Row(
+                      children: [
+                        SkeletonBox(
+                          width: 96,
+                          height: 64,
+                          radius: AtchaRadius.mdAll,
+                        ),
+                        SizedBox(width: AtchaSpace.md),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              SkeletonBox(width: 150, height: 16),
+                              SizedBox(height: AtchaSpace.sm),
+                              SkeletonBox(width: 190, height: 12),
+                              SizedBox(height: AtchaSpace.sm),
+                              SkeletonBox(width: 110, height: 12),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
               ],
             ),
           ),
@@ -67,6 +95,7 @@ class GuidesScreen extends ConsumerWidget {
         const SizedBox(height: AtchaSpace.xl),
         _FeaturedGuide(
           guide: featured,
+          progress: progress[featured.id],
           onPressed: () => context.push(
             featured.locked && featured.activeSessionId == null
                 ? Routes.premium(source: 'guides')
@@ -150,6 +179,7 @@ class GuidesScreen extends ConsumerWidget {
                             child: c < row.length
                                 ? GuideRow(
                                     guide: row[c],
+                                    progress: progress[row[c].id],
                                     onPressed: () => _open(context, row[c]),
                                   )
                                 : const SizedBox.shrink(),
@@ -199,23 +229,36 @@ class GuidesScreen extends ConsumerWidget {
   ];
 }
 
-/// The featured guide on paper: the object, the title and the intro,
-/// set like the first page of a short essay.
+/// The featured journey on paper: the cover, the title and the intro, set
+/// like the first page of a short essay; under it the facts ([JourneyMeta])
+/// and the way in.
 class _FeaturedGuide extends StatelessWidget {
-  const _FeaturedGuide({required this.guide, required this.onPressed});
+  const _FeaturedGuide({
+    required this.guide,
+    required this.onPressed,
+    this.progress,
+  });
 
   final GuideSummary guide;
   final VoidCallback onPressed;
+  final JourneyProgress? progress;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final continuing = guide.activeSessionId != null;
     final title = localized(context, guide.title);
+    final meta = JourneyMeta.of(
+      guide,
+      progress: progress,
+      wide: true,
+      showBar: true,
+    );
     return PaperCard(
       stack: 1,
+      hue: AtchaHue.journey,
       onPressed: onPressed,
-      semanticLabel: title,
+      semanticLabel: [title, meta.semanticLabel(l10n)].join(', '),
       padding: const EdgeInsets.fromLTRB(
         AtchaSpace.xl,
         AtchaSpace.lg,
@@ -229,21 +272,14 @@ class _FeaturedGuide extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: AtchaSpace.sm),
-                      child: Eyebrow(
-                        continuing
-                            ? l10n.guidesContinueEyebrow
-                            : l10n.guidesFeaturedEyebrow,
-                        color: colors.roseDeep,
-                      ),
-                    ),
-                  ),
-                ],
+              Padding(
+                padding: const EdgeInsets.only(top: AtchaSpace.sm),
+                child: Eyebrow(
+                  continuing
+                      ? l10n.guidesContinueEyebrow
+                      : l10n.guidesFeaturedEyebrow,
+                  color: colors.roseDeep,
+                ),
               ),
               const SizedBox(height: AtchaSpace.sm),
               ClipRRect(
@@ -269,33 +305,28 @@ class _FeaturedGuide extends StatelessWidget {
                 style: type.body.copyWith(color: context.inkSecondary),
               ),
               const SizedBox(height: AtchaSpace.lg),
-              Row(
-                children: [
-                  Expanded(
-                    child: MetaRow(
-                      items: [
-                        (AtchaIcons.waiting, l10n.guideMinutes(guide.minutes)),
-                        (
-                          AtchaIcons.steps,
-                          l10n.guideStepCount(guide.stepCount),
-                        ),
-                      ],
+              meta,
+              const SizedBox(height: AtchaSpace.md),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      continuing ? l10n.guideContinue : l10n.guideStart,
+                      style: type.subhead.copyWith(
+                        color: colors.roseDeep,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                  ),
-                  Text(
-                    continuing ? l10n.guideContinue : l10n.guideStart,
-                    style: type.subhead.copyWith(
+                    const SizedBox(width: AtchaSpace.xs),
+                    Icon(
+                      AtchaIcons.forward,
+                      size: AtchaIcons.scaled(context, 16),
                       color: colors.roseDeep,
-                      fontWeight: FontWeight.w600,
                     ),
-                  ),
-                  const SizedBox(width: AtchaSpace.xs),
-                  Icon(
-                    AtchaIcons.forward,
-                    size: AtchaIcons.scaled(context, 16),
-                    color: colors.roseDeep,
-                  ),
-                ],
+                  ],
+                ),
               ),
             ],
           );
@@ -305,13 +336,20 @@ class _FeaturedGuide extends StatelessWidget {
   }
 }
 
-/// A guide as a quiet editorial row on wine: object, title, promise,
-/// minutes and steps. No box.
+/// A journey as a quiet editorial row on the wine canvas: its cover (a
+/// rounded rectangle, the same size in every row), the title, why, and the
+/// facts in their fixed slots. No box.
 class GuideRow extends StatelessWidget {
-  const GuideRow({super.key, required this.guide, required this.onPressed});
+  const GuideRow({
+    super.key,
+    required this.guide,
+    required this.onPressed,
+    this.progress,
+  });
 
   final GuideSummary guide;
   final VoidCallback onPressed;
+  final JourneyProgress? progress;
 
   @override
   Widget build(BuildContext context) {
@@ -319,16 +357,10 @@ class GuideRow extends StatelessWidget {
     final type = context.type;
     final colors = context.colors;
     final title = localized(context, guide.title);
-    final minutes = l10n.guideMinutes(guide.minutes);
-    final steps = l10n.guideStepCount(guide.stepCount);
+    final meta = JourneyMeta.of(guide, progress: progress);
     return AtchaPressable(
       onPressed: onPressed,
-      semanticLabel: [
-        title,
-        minutes,
-        steps,
-        if (guide.locked) l10n.playLockedPremium,
-      ].join(', '),
+      semanticLabel: [title, meta.semanticLabel(l10n)].join(', '),
       excludeChildSemantics: true,
       borderRadius: AtchaRadius.lgAll,
       builder: (context, state) => AnimatedContainer(
@@ -341,17 +373,14 @@ class GuideRow extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Opacity(
-              opacity: 1,
-              child: Padding(
-                padding: const EdgeInsets.only(top: AtchaSpace.xs),
-                child: ClipRRect(
-                  borderRadius: AtchaRadius.smAll,
-                  child: SizedBox(
-                    width: 96,
-                    height: 64,
-                    child: GuideArt(guide.id, guide.category, guide.art),
-                  ),
+            Padding(
+              padding: const EdgeInsets.only(top: AtchaSpace.xs),
+              child: ClipRRect(
+                borderRadius: EditorialTile.radius,
+                child: SizedBox(
+                  width: 96,
+                  height: 64,
+                  child: GuideArt(guide.id, guide.category, guide.art),
                 ),
               ),
             ),
@@ -372,40 +401,7 @@ class GuideRow extends StatelessWidget {
                       style: type.subhead.copyWith(color: colors.textSecondary),
                     ),
                     const SizedBox(height: AtchaSpace.sm),
-                    Row(
-                      children: [
-                        Flexible(
-                          child: MetaRow(
-                            items: [
-                              (AtchaIcons.waiting, minutes),
-                              (AtchaIcons.steps, steps),
-                            ],
-                          ),
-                        ),
-                        if (guide.locked) ...[
-                          const SizedBox(width: AtchaSpace.md),
-                          LockBadge(size: 22, label: l10n.playLockedPremium),
-                        ] else if (guide.activeSessionId != null) ...[
-                          const SizedBox(width: AtchaSpace.md),
-                          Text(
-                            l10n.guideInProgressBadge,
-                            style: type.footnote.copyWith(color: colors.rose),
-                          ),
-                        ] else if (guide.completedCount > 0) ...[
-                          const SizedBox(width: AtchaSpace.md),
-                          Icon(
-                            AtchaIcons.successFill,
-                            size: AtchaIcons.scaled(context, 14),
-                            color: colors.sage,
-                          ),
-                          const SizedBox(width: AtchaSpace.xs),
-                          Text(
-                            l10n.guideCompletedBadge,
-                            style: type.footnote.copyWith(color: colors.sage),
-                          ),
-                        ],
-                      ],
-                    ),
+                    meta,
                   ],
                 ),
               ),

@@ -170,8 +170,10 @@ void main() {
       await settleImages(tester, finishArtFade: true);
       expect(find.text('24'), findsOneWidget);
       expect(find.text('Ortak cevap'), findsOneWidget);
-      expect(find.text('14 Aynı · 58%'), findsOneWidget);
-      expect(find.text('4 Açık uçlu · 17%'), findsOneWidget);
+      // Counts, never shares: more equal answers is not "healthier".
+      expect(find.text('14 Aynı'), findsOneWidget);
+      expect(find.text('4 Açık uçlu'), findsOneWidget);
+      expect(find.textContaining('%'), findsNothing);
       expect(find.textContaining('benzerlik'), findsNothing);
       expect(find.byType(SwitchListTile), findsNothing);
       expect(find.byType(LinearProgressIndicator), findsNothing);
@@ -224,8 +226,15 @@ void main() {
     );
     await tester.pump();
     expect(tester.takeException(), isNull);
-    expect(find.text('Henüz ortak cevap yok.'), findsOneWidget);
-    expect(find.text('0'), findsNWidgets(3));
+    // A week that has not started says so in words: no zeros, no empty bar.
+    expect(find.byKey(const ValueKey('week-quiet')), findsOneWidget);
+    expect(
+      find.text('Bu haftanın ilk ortak anı burada görünecek.'),
+      findsOneWidget,
+    );
+    expect(find.text('0'), findsNothing);
+    expect(find.textContaining('%'), findsNothing);
+    expect(find.byType(WeeklyAlignment), findsNothing);
     // The two compatibility breakdowns are gone; the tabs stay.
     expect(find.text('Etkinlik bazlı uyum'), findsNothing);
     expect(find.text('Konu bazlı uyum'), findsNothing);

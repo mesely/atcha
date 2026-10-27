@@ -15,7 +15,7 @@ import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../discuss/domain/discussion.dart';
 import '../../discuss/presentation/discussion_providers.dart';
-import '../../discuss/presentation/widgets/contextual_conversation.dart';
+import '../../discuss/presentation/widgets/conversation_scope.dart';
 import '../../notifications/presentation/widgets/activity_nudge.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
@@ -178,7 +178,6 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
         .submit(
           itemId: _itemId,
           value: normalized,
-          prediction: data.mine?.prediction,
           questionId: data.item.questionId,
           note: (_note ?? '').isEmpty ? null : _note,
         );
@@ -1405,44 +1404,32 @@ class _RevealReadyBody extends StatelessWidget {
 /// time), whether they matched, one line and four one-tap replies that
 /// start the conversation, your reactions (any emoji, as many as you
 /// like) and the conversation itself.
-/// An answer and, right under it, the note its writer added: the context
-/// stays with the voice it belongs to.
-class _VoiceWithNote extends StatelessWidget {
-  const _VoiceWithNote({
-    required this.card,
-    required this.note,
-    required this.noteOwner,
-    this.partner = false,
-  });
-
-  final Widget card;
-  final String? note;
-  final String noteOwner;
-  final bool partner;
-
-  @override
-  Widget build(BuildContext context) {
-    final n = note;
-    if (n == null || n.isEmpty) return card;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        card,
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.sm),
-          child: Semantics(
-            label: '$noteOwner: ${context.l10n.noteSemantics(n)}',
-            excludeSemantics: true,
-            child: ExcludeSemantics(
-              child: AnswerNoteLine(note: n, partner: partner, onGlass: true),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
+/// The note its writer added under an answer: the context stays with the
+/// voice it belongs to. Nothing when there is no note.
+Widget? _voiceNote(
+  BuildContext context, {
+  required String? note,
+  required String owner,
+  bool partner = false,
+}) {
+  final n = note;
+  if (n == null || n.isEmpty) return null;
+  return Padding(
+    padding: const EdgeInsets.symmetric(horizontal: AtchaSpace.sm),
+    child: Semantics(
+      label: '$owner: ${context.l10n.noteSemantics(n)}',
+      excludeSemantics: true,
+      child: ExcludeSemantics(
+        child: AnswerNoteLine(note: n, partner: partner, onGlass: true),
+      ),
+    ),
+  );
 }
 
+/// After the reveal: the two voices (unveiled by the ceremony the first
+/// time), whether they matched, one line and four one-tap replies that
+/// start the conversation, your reactions (any emoji, as many as you
+/// like) and the conversation itself.
 class _RevealedBody extends ConsumerWidget {
   const _RevealedBody({
     super.key,
@@ -1500,11 +1487,31 @@ class _RevealedBody extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
     final discussion = ref.watch(discussionProvider(activityId)).value;
     final reactions =
         discussion?.summary.reactions ?? const <ReactionSummary>[];
 
+    // The conversation is part of the result: its thread follows the
+    // answers and its message field is pinned under the page, so you can
+    // type the moment you have read them.
+    return ConversationScope(
+      activityId: activityId,
+      builder: (context, parts) => _revealed(
+        context,
+        reactions: reactions,
+        conversation: parts.thread,
+        composer: parts.composer,
+      ),
+    );
+  }
+
+  Widget _revealed(
+    BuildContext context, {
+    required List<ReactionSummary> reactions,
+    required Widget conversation,
+    required Widget? composer,
+  }) {
+    final l10n = context.l10n;
     final after = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -1540,7 +1547,7 @@ class _RevealedBody extends ConsumerWidget {
           onToggle: onToggleReaction,
         ),
         const SizedBox(height: AtchaSpace.x2l),
-        ContextualConversation(activityId: activityId),
+        conversation,
       ],
     );
 
@@ -1554,6 +1561,7 @@ class _RevealedBody extends ConsumerWidget {
     );
 
     return _Page(
+      bottom: composer,
       children: [
         header.small,
         const SizedBox(height: AtchaSpace.md),
@@ -1564,65 +1572,54 @@ class _RevealedBody extends ConsumerWidget {
           motifLabel: l10n.revealCompleted,
           yours: liked(
             rank == null
-                ? _VoiceWithNote(
-                    note: yourNote,
-                    noteOwner: myName,
-                    card: VoiceCard(
-                      name: myName,
-                      label: myName,
-                      role: AvatarRole.you,
-                      text: yourText,
-                      short: short,
-                      visual: yourHearts != null
-                          ? HeartsAnswer(value: yourHearts!, size: 30)
-                          : yourFlag == null
-                          ? null
-                          : FlagPick(flag: yourFlag!, label: yourText),
-                    ),
+                ? VoiceCard(
+                    name: myName,
+                    label: myName,
+                    role: AvatarRole.you,
+                    text: yourText,
+                    short: short,
+                    visual: yourHearts != null
+                        ? HeartsAnswer(value: yourHearts!, size: 30)
+                        : yourFlag == null
+                        ? null
+                        : FlagPick(flag: yourFlag!, label: yourText),
                   )
-                : _VoiceWithNote(
-                    note: yourNote,
-                    noteOwner: myName,
-                    card: RankColumn(
-                      item: rank!.item,
-                      order: rank!.mine,
-                      other: rank!.theirs,
-                      name: myName,
-                      role: AvatarRole.you,
-                    ),
+                : RankColumn(
+                    item: rank!.item,
+                    order: rank!.mine,
+                    other: rank!.theirs,
+                    name: myName,
+                    role: AvatarRole.you,
                   ),
           ),
           theirs: liked(
             rank == null
-                ? _VoiceWithNote(
-                    note: partnerNote,
-                    noteOwner: partnerName,
-                    partner: true,
-                    card: VoiceCard(
-                      name: partnerName,
-                      label: partnerName,
-                      role: AvatarRole.partner,
-                      text: partnerText,
-                      short: short,
-                      visual: partnerHearts != null
-                          ? HeartsAnswer(value: partnerHearts!, size: 30)
-                          : partnerFlag == null
-                          ? null
-                          : FlagPick(flag: partnerFlag!, label: partnerText),
-                    ),
+                ? VoiceCard(
+                    name: partnerName,
+                    label: partnerName,
+                    role: AvatarRole.partner,
+                    text: partnerText,
+                    short: short,
+                    visual: partnerHearts != null
+                        ? HeartsAnswer(value: partnerHearts!, size: 30)
+                        : partnerFlag == null
+                        ? null
+                        : FlagPick(flag: partnerFlag!, label: partnerText),
                   )
-                : _VoiceWithNote(
-                    note: partnerNote,
-                    noteOwner: partnerName,
-                    partner: true,
-                    card: RankColumn(
-                      item: rank!.item,
-                      order: rank!.theirs,
-                      other: rank!.mine,
-                      name: partnerName,
-                      role: AvatarRole.partner,
-                    ),
+                : RankColumn(
+                    item: rank!.item,
+                    order: rank!.theirs,
+                    other: rank!.mine,
+                    name: partnerName,
+                    role: AvatarRole.partner,
                   ),
+          ),
+          yoursNote: _voiceNote(context, note: yourNote, owner: myName),
+          theirsNote: _voiceNote(
+            context,
+            note: partnerNote,
+            owner: partnerName,
+            partner: true,
           ),
           after: after,
         ),

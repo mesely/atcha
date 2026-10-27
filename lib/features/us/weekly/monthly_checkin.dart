@@ -1,3 +1,7 @@
+// SUPERSEDED in 1.1 by "Bu Ay Biz" (lib/features/monthly_review): this hearts
+// check-in is no longer mounted anywhere in the app. The file and the server
+// tables stay (data is never dropped); delete both with the old
+// `v107_lock_test` check-in group when that history is retired.
 import 'dart:async';
 
 import 'package:flutter/material.dart';

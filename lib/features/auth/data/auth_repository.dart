@@ -30,7 +30,10 @@ abstract interface class AuthRepository {
   /// The store reviewers' two demo accounts: the server hands out a one-time
   /// sign-in only for those emails and only with the review passphrase
   /// (`review-login`). Anyone else is refused.
-  Future<void> reviewSignIn({required String email, required String passphrase});
+  Future<void> reviewSignIn({
+    required String email,
+    required String passphrase,
+  });
 }
 
 /// Where OAuth and magic-link flows return to. Must be listed in the
@@ -145,9 +148,7 @@ AppFailure mapAuthError(Object error, {bool verifying = false}) {
   return mapError(error);
 }
 
-final authRepositoryProvider = Provider<AuthRepository>(
-  (ref) {
-    final client = ref.watch(supabaseClientProvider);
-    return SupabaseAuthRepository(client.auth, client.functions);
-  },
-);
+final authRepositoryProvider = Provider<AuthRepository>((ref) {
+  final client = ref.watch(supabaseClientProvider);
+  return SupabaseAuthRepository(client.auth, client.functions);
+});

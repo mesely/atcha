@@ -93,4 +93,61 @@ void main() {
     expect(find.byIcon(AtchaIcons.star), findsNWidgets(2));
     expect(find.text('Güven'), findsOneWidget);
   });
+
+  testWidgets('"Neden bu?" opens a sheet that names the signals, and an '
+      'invitation to another topic', (tester) async {
+    final kit = PlayKit();
+    final packs = FakePackCatalogRepository()..together = {'eglenceli': 5};
+    await pumpScreen(
+      tester,
+      const Scaffold(
+        body: SingleChildScrollView(child: BondHero(locked: false)),
+      ),
+      overrides: [
+        ...await kit.overrides(),
+        packCatalogRepositoryProvider.overrideWithValue(packs),
+      ],
+    );
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await tester.tap(find.byKey(const ValueKey('bond-why')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('bond-why-sheet')), findsOneWidget);
+    expect(find.text('Bu konuyu neden önerdik?'), findsOneWidget);
+    // Begun (5 together, 6 to the next stage): close to the next stage.
+    expect(find.text('Bir sonraki aşamaya yakınsınız'), findsOneWidget);
+    expect(find.text('Öneri gün içinde değişir'), findsOneWidget);
+    // Not a grade, said in the first lines.
+    expect(find.textContaining('Bir not ya da puan değil'), findsOneWidget);
+
+    // "Başka bir konu" closes the sheet and asks for another suggestion.
+    await tester.tap(find.byKey(const ValueKey('bond-why-another')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('bond-why-sheet')), findsNothing);
+  });
+
+  testWidgets('"Başka bir konu" on the card is an invitation, not an icon', (
+    tester,
+  ) async {
+    final kit = PlayKit();
+    await pumpScreen(
+      tester,
+      const Scaffold(
+        body: SingleChildScrollView(child: BondHero(locked: false)),
+      ),
+      overrides: [
+        ...await kit.overrides(),
+        packCatalogRepositoryProvider.overrideWithValue(
+          FakePackCatalogRepository(),
+        ),
+      ],
+    );
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(find.text('Başka bir konu'), findsOneWidget);
+    expect(find.text('Neden bu?'), findsOneWidget);
+    expect(find.text('Hemen oyna'), findsOneWidget);
+  });
 }

@@ -231,6 +231,7 @@ String inboxSentence(AppLocalizations l10n, InboxEntry e, String partnerName) {
           ? l10n.inboxMessageMany(name, e.count)
           : l10n.inboxMessageOne(name),
     'memory_message' => l10n.inboxMemoryMessage(name),
+    'talk_topic' => l10n.inboxTalkTopic(name),
     'memory_added' => l10n.inboxMemoryAdded(name),
     'partner_answered' || 'question_answered' => l10n.inboxAnswered(name),
     'reveal_ready' => l10n.inboxRevealed,
@@ -256,7 +257,7 @@ String inboxSentence(AppLocalizations l10n, InboxEntry e, String partnerName) {
 /// What a row is about, as a glyph and the hue of its section.
 (IconData, AtchaHue) _markFor(InboxEntry e) => switch (e.kind) {
   'weekly_report' => (AtchaIcons.insights, AtchaHue.shared),
-  'discussion_message' => (AtchaIcons.discuss, AtchaHue.talk),
+  'discussion_message' || 'talk_topic' => (AtchaIcons.discuss, AtchaHue.talk),
   'memory_message' || 'memory_added' => (AtchaIcons.gallery, AtchaHue.memories),
   'game_started' ||
   'game_turn' ||

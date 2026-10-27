@@ -36,7 +36,7 @@ class PackOption {
   final int questionCount;
 }
 
-/// One game family (Beni Ne Kadar Tanıyorsun?, Hangimiz Daha…?, …). Rows in
+/// One game family (Ne Kadar Benziyoruz?, Hangimiz Daha…?, …). Rows in
 /// `game_types`: new families need no app release.
 @immutable
 class GameFamily {
@@ -52,33 +52,9 @@ class GameFamily {
 
   factory GameFamily.fromJson(Map<String, Object?> json) => GameFamily(
     id: json['id']! as String,
-    title: json['id'] == 'predict' && json['mode'] == 'predict'
-        ? const LocalizedText({
-            'tr': 'Ne Kadar Benziyoruz?',
-            'en': 'How Alike Are We?',
-            'es': '¿Cuánto nos parecemos?',
-            'pt-BR': 'O quanto a gente se parece?',
-            'de': 'Wie ähnlich sind wir uns?',
-            'fr': 'À quel point se ressemble-t-on ?',
-            'uk': 'Наскільки ми схожі?',
-          })
-        : LocalizedText.fromJson(json['title']),
-    subtitle: json['id'] == 'predict' && json['mode'] == 'predict'
-        ? const LocalizedText({
-            'tr': 'İkiniz de kendiniz için cevaplayın, sonra yan yana görün.',
-            'en': 'Answer for yourselves, then see your answers side by side.',
-            'es': 'Respondan cada uno por sí mismo y después vean las respuestas juntas.',
-            'pt-BR': 'Cada um responde por si e depois vocês veem as respostas lado a lado.',
-            'de': 'Beantwortet die Fragen für euch selbst und seht dann eure Antworten nebeneinander.',
-            'fr': 'Répondez chacun pour vous, puis voyez vos réponses côte à côte.',
-            'uk':
-                'Кожен відповідає за себе, а потім ви бачите відповіді поруч.',
-          })
-        : LocalizedText.fromJson(json['subtitle']),
-    mode: switch (CompareMode.parse(json['mode'])) {
-      CompareMode.predict => CompareMode.match,
-      final mode => mode,
-    },
+    title: LocalizedText.fromJson(json['title']),
+    subtitle: LocalizedText.fromJson(json['subtitle']),
+    mode: CompareMode.parse(json['mode']),
     roundSize: (json['round_size'] as num?)?.toInt() ?? 5,
     // Families from an older server carry no category; the self-answer and
     // who-of-us families are the quizzes.
@@ -159,8 +135,8 @@ class PlayCatalog {
     return null;
   }
 
-  /// Families no longer offered (Tahmin Et, 1.0.5): their past rounds stay
-  /// in history; they are never shown to start again.
+  /// Families no longer offered (the 1.0.5 partner-guessing family): their
+  /// past rounds stay in history; they are never shown to start again.
   static const retired = {'guess'};
 
   List<GameFamily> get quizzes => [

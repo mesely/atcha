@@ -23,7 +23,6 @@ class TodayPayload {
     this.rounds,
     this.discussion,
     this.access,
-    this.moods = DailyMoods.empty,
     this.talkTopics = const [],
     this.habitHour,
   });
@@ -63,7 +62,6 @@ class TodayPayload {
       access: today['access'] is Map
           ? TodayAccess.fromJson((today['access']! as Map).cast())
           : null,
-      moods: DailyMoods.fromJson(today['moods']),
       talkTopics: TalkTopic.listFromJson(today['talk_topics']),
       habitHour: (today['habit_hour'] as num?)?.toInt(),
     );
@@ -104,9 +102,6 @@ class TodayPayload {
   /// Which of today's three experiences are open (Atcha+ access); null
   /// from an older server or cache: nothing is locked then.
   final TodayAccess? access;
-
-  /// Günün hâli: today's two states (1.0.9; empty from an older server).
-  final DailyMoods moods;
 
   /// Bu akşam konuşalım: open topics first, then recently talked ones.
   final List<TalkTopic> talkTopics;

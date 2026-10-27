@@ -120,7 +120,6 @@ void main() {
       o.followUp!.resolve('en'),
       'Have these three things changed over time?',
     );
-    expect(o.withPartnerPrediction(PredictionResult.hit).followUp, o.followUp);
     expect(ItemOutcome.fromJson(const {'same': true}).followUp, isNull);
   });
 

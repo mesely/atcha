@@ -44,7 +44,7 @@ final _week = FakeWeeklyRepository(
 
 /// The parts whose place must not depend on the language.
 const _parts = {
-  'week': ValueKey<String>('biz-week'),
+  'month': ValueKey<String>('biz-month'),
   'count': ValueKey<String>('biz-day-count'),
 };
 
@@ -78,10 +78,10 @@ Future<Map<String, Rect>> _measure(
 
 void _expectSame(Rect a, Rect b, String what) {
   // The count is set flush right: its block's width follows the label, its
-  // trailing edge does not. The week's block grows with its sentence, so its
+  // trailing edge does not. The month card grows with its sentence, so its
   // height may follow the words; its place and width may not.
   final trailing = what.endsWith('count');
-  final week = what.endsWith('week');
+  final week = what.endsWith('month');
   for (final (name, x, y) in [
     if (trailing) ('right', a.right, b.right) else ('left', a.left, b.left),
     ('top', a.top, b.top),
@@ -126,12 +126,11 @@ void main() {
       }
     });
 
-    testWidgets('the week is on the first screen of the reference iPhone', (
-      tester,
-    ) async {
+    testWidgets('what happened this month is on the first screen of the '
+        'reference iPhone', (tester) async {
       final r = await _measure(tester, locale: const Locale('tr'));
       final barTop = _reference.size.height - _reference.padding.bottom;
-      expect(r['week']!.top, lessThan(barTop - 120));
+      expect(r['month']!.top, lessThan(barTop - 120));
     });
 
     for (final device in [_reference, _small]) {

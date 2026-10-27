@@ -13,12 +13,21 @@ import '../../app/router.dart';
 import '../../core/supabase/failure.dart';
 import '../../design/art/art.dart';
 import '../../design/design.dart';
+import '../monthly_review/domain/review_models.dart';
+import '../monthly_review/domain/tr_month.dart';
+import '../monthly_review/presentation/monthly_review_providers.dart';
+import '../monthly_review/presentation/widgets/postcard.dart';
 import 'year_data.dart';
 
 /// Hands one card's picture to the share sheet. Behind a seam so tests can
 /// see what would be shared.
 abstract interface class YearSharer {
-  Future<void> sharePng(String fileName, Uint8List png, String text, {Rect? origin});
+  Future<void> sharePng(
+    String fileName,
+    Uint8List png,
+    String text, {
+    Rect? origin,
+  });
 }
 
 class PlatformYearSharer implements YearSharer {
@@ -66,7 +75,8 @@ List<_CardData> _cards(BuildContext context, YearInReview y) {
   final locale = Localizations.localeOf(context).toLanguageTag();
   final nf = NumberFormat.decimalPattern(locale);
   String weekday(int iso) =>
-      DateFormat.EEEE(locale).format(DateTime(2024, 1, iso)); // 2024-01-01 is a Monday
+      DateFormat.EEEE(locale)
+          .format(DateTime(2024, 1, iso)); // 2024-01-01 is a Monday
   String month(int m) => DateFormat.MMMM(locale).format(DateTime(2024, m));
   return [
     _CardData(
@@ -109,8 +119,10 @@ List<_CardData> _cards(BuildContext context, YearInReview y) {
         line: l10n.yearStreakLine,
         sub: [
           l10n.yearActiveDays(y.activeDays),
-          if (y.busiestWeekday != null) l10n.yearBusiestDay(weekday(y.busiestWeekday!)),
-          if (y.busiestMonth != null) l10n.yearBusiestMonth(month(y.busiestMonth!)),
+          if (y.busiestWeekday != null)
+            l10n.yearBusiestDay(weekday(y.busiestWeekday!)),
+          if (y.busiestMonth != null)
+            l10n.yearBusiestMonth(month(y.busiestMonth!)),
         ].join(' · '),
       ),
   ];
@@ -146,7 +158,8 @@ class _YearScreenState extends ConsumerState<YearScreen> {
     setState(() => _sharing = true);
     try {
       final boundary =
-          _keys[index]?.currentContext?.findRenderObject() as RenderRepaintBoundary?;
+          _keys[index]?.currentContext?.findRenderObject()
+              as RenderRepaintBoundary?;
       if (boundary == null) return;
       final image = await boundary.toImage(pixelRatio: 3);
       final data = await image.toByteData(format: ui.ImageByteFormat.png);
@@ -154,11 +167,7 @@ class _YearScreenState extends ConsumerState<YearScreen> {
       if (data == null) return;
       await ref
           .read(yearSharerProvider)
-          .sharePng(
-            'atcha-bizim-yilimiz.png',
-            data.buffer.asUint8List(),
-            text,
-          );
+          .sharePng('atcha-bizim-yilimiz.png', data.buffer.asUint8List(), text);
     } on Object catch (e) {
       if (mounted) setState(() => _notice = mapError(e).message(context.l10n));
     } finally {
@@ -173,9 +182,13 @@ class _YearScreenState extends ConsumerState<YearScreen> {
     final type = context.type;
     final async = ref.watch(yearInReviewProvider(widget.preview));
     final y = async.value;
-    final cards = y != null && y.visible ? _cards(context, y) : const <_CardData>[];
+    final cards = y != null && y.visible
+        ? _cards(context, y)
+        : const <_CardData>[];
     return AtchaPage(
-      notice: _notice ?? (async.hasError ? mapError(async.error!).message(l10n) : null),
+      notice:
+          _notice ??
+          (async.hasError ? mapError(async.error!).message(l10n) : null),
       children: [
         Center(
           child: AtchaArt(
@@ -194,7 +207,9 @@ class _YearScreenState extends ConsumerState<YearScreen> {
           ),
         ),
         const SizedBox(height: AtchaSpace.lg),
-        Eyebrow(y?.preview == true ? '${l10n.yearTitle} · preview' : l10n.yearEyebrow),
+        Eyebrow(
+          y?.preview == true ? '${l10n.yearTitle} · preview' : l10n.yearEyebrow,
+        ),
         const SizedBox(height: AtchaSpace.xxs),
         Semantics(
           header: true,
@@ -253,7 +268,9 @@ class _YearScreenState extends ConsumerState<YearScreen> {
             label: l10n.yearShare,
             icon: AtchaIcons.share,
             loading: _sharing,
-            onPressed: _sharing ? null : () => _share(_page, l10n.yearShareText),
+            onPressed: _sharing
+                ? null
+                : () => _share(_page, l10n.yearShareText),
           ),
           const SizedBox(height: AtchaSpace.sm),
           Text(
@@ -268,6 +285,64 @@ class _YearScreenState extends ConsumerState<YearScreen> {
             onPressed: () => unawaited(context.push(Routes.capsule)),
           ),
         ],
+        if (y != null && y.visible) _YearPostcards(year: y.year),
+      ],
+    );
+  }
+}
+
+/// The year's postcards (one per month you looked back on), small, under the
+/// figures: the year as the two of you wrote it. Nothing when there are none.
+class _YearPostcards extends ConsumerWidget {
+  const _YearPostcards({required this.year});
+
+  final int year;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final cards = [
+      for (final c
+          in ref.watch(monthlyCardsProvider).value ?? const <MonthlyCard>[])
+        if (c.month.year == year) c,
+    ]..sort((a, b) => a.month.compareTo(b.month));
+    if (cards.isEmpty) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    return Column(
+      key: const ValueKey('year-postcards'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: AtchaSpace.x2l),
+        const CanvasRule(),
+        const SizedBox(height: AtchaSpace.lg),
+        Text(
+          l10n.monthlyYearCards,
+          style: context.type.sectionTitle.copyWith(
+            color: context.colors.textPrimary,
+          ),
+        ),
+        const SizedBox(height: AtchaSpace.lg),
+        LayoutBuilder(
+          builder: (context, box) {
+            final tile = (box.maxWidth - AtchaSpace.md) / 2;
+            return BalancedGrid(
+              minTileWidth: 150,
+              children: [
+                for (final c in cards)
+                  AtchaPressable(
+                    onPressed: () =>
+                        context.push(Routes.monthlyCard(c.monthKey)),
+                    semanticLabel: l10n.monthlyCardMonth(
+                      TrMonth.of1(c.month.month).name,
+                    ),
+                    excludeChildSemantics: true,
+                    pressScale: context.motion.pressScaleSubtle,
+                    builder: (context, state) =>
+                        Postcard(card: c, width: tile, compact: true),
+                  ),
+              ],
+            );
+          },
+        ),
       ],
     );
   }

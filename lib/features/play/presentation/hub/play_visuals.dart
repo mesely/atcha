@@ -2,13 +2,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../guides/domain/guide.dart';
 import '../../../premium/presentation/widgets/atcha_plus_pill.dart';
-import '../../../question/domain/activity_item.dart';
-import '../../domain/play_catalog.dart';
 
 /// The world (tint and ink) of a game family by catalog id.
 AtchaFamilyWorld familyWorld(BuildContext context, String gameId) =>
@@ -17,10 +14,6 @@ AtchaFamilyWorld familyWorld(BuildContext context, String gameId) =>
 /// The calm world guides live in.
 AtchaFamilyWorld guidesWorld(BuildContext context) =>
     context.colors.family(AtchaFamily.guides);
-
-/// Questions a family can serve this couple (its open packs).
-int familyQuestionCount(GameFamily game) =>
-    [for (final p in game.openPacks) p.questionCount].fold(0, (a, b) => a + b);
 
 String guideCategoryLabel(AppLocalizations l10n, GuideCategory c) =>
     switch (c) {
@@ -31,26 +24,6 @@ String guideCategoryLabel(AppLocalizations l10n, GuideCategory c) =>
       GuideCategory.repair => l10n.guideCategoryRepair,
       GuideCategory.ritual => l10n.guideCategoryRitual,
     };
-
-/// The object of a guide: its own art key, else its category's.
-AtchaObject guideObject(String art, GuideCategory category) => art.isEmpty
-    ? AtchaObject.forGuideCategory(category.name)
-    : AtchaObject.forArtKey(art);
-
-String playToneLabel(AppLocalizations l10n, Tone tone) => switch (tone) {
-  Tone.light => l10n.answerToneLight,
-  Tone.deep => l10n.answerToneDeep,
-  Tone.flirty => l10n.answerToneFlirty,
-};
-
-/// The stage tint of a theme page, by tone: rose for light, mauve for
-/// deep, apricot for flirty.
-AtchaFamilyWorld themeWorld(BuildContext context, Tone tone) =>
-    context.colors.family(switch (tone) {
-      Tone.light => AtchaFamily.whoMore,
-      Tone.deep => AtchaFamily.predict,
-      Tone.flirty => AtchaFamily.thisOrThat,
-    });
 
 /// The deep tints image-led cards rotate through: the family worlds' deep
 /// wines, so a wall of cards stays one warm family, never a rainbow.
@@ -78,99 +51,6 @@ double textGrowth(BuildContext context, {double max = 2}) =>
 /// wide screens.
 double hubSide(BuildContext context, {double maxWidth = AtchaSpace.hub}) => math
     .max(AtchaSpace.gutter, (MediaQuery.sizeOf(context).width - maxWidth) / 2);
-
-/// An image-led panel: a world's deep tint, a soft glow of its ink, and a
-/// 3D object on its disc. The art half of themes, ideas and guides.
-class ArtPanel extends StatelessWidget {
-  const ArtPanel({
-    super.key,
-    required this.object,
-    required this.world,
-    this.objectSize = 96,
-    this.alignment = Alignment.center,
-    this.borderRadius = AtchaRadius.lgAll,
-    this.tilt = -6,
-    this.dimmed = false,
-    this.glyph = false,
-    this.child,
-  });
-
-  final AtchaObject object;
-  final AtchaFamilyWorld world;
-  final double objectSize;
-  final Alignment alignment;
-  final BorderRadius borderRadius;
-  final double tilt;
-
-  /// A locked item: the object sits back a little.
-  final bool dimmed;
-
-  /// A quiet line glyph in the world's ink instead of the 3D object.
-  final bool glyph;
-
-  /// Drawn over the panel (badges).
-  final Widget? child;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return ClipRRect(
-      borderRadius: borderRadius,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Color.lerp(world.deep, world.ink, 0.10)!,
-              Color.lerp(world.deep, colors.backgroundPrimary, 0.45)!,
-            ],
-          ),
-        ),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Positioned.fill(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: RadialGradient(
-                    center: Alignment(alignment.x * 0.6, alignment.y * 0.6),
-                    radius: 0.9,
-                    colors: [
-                      world.ink.withValues(alpha: 0.26),
-                      world.ink.withValues(alpha: 0),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            Align(
-              alignment: alignment,
-              child: Opacity(
-                opacity: 1,
-                child: glyph
-                    ? ObjectGlyph(
-                        object,
-                        size: objectSize * 0.4,
-                        tile: false,
-                        color: world.ink,
-                      )
-                    : ArtObject(
-                        object,
-                        size: objectSize,
-                        tilt: tilt,
-                        glow: false,
-                        objectScale: 0.62,
-                      ),
-              ),
-            ),
-            ?child,
-          ],
-        ),
-      ),
-    );
-  }
-}
 
 /// A small champagne lock in a dark disc: premium, never a blocker.
 class LockBadge extends StatelessWidget {

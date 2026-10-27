@@ -5,18 +5,21 @@ import '../../../core/supabase/failure.dart';
 import '../../../core/supabase/supabase_providers.dart';
 import '../domain/together.dart';
 
-/// The 1.0.9 couple actions: Günün hâli, tonight's topics, the note on an
+/// The 1.0.9 couple actions: tonight's topics, the note on an
 /// answer and Konuş's pins. Every write goes through an RPC that checks the
 /// couple on the server; nothing here decides what the partner may see.
 abstract interface class TogetherRepository {
-  /// Your state for today; a null [mood] takes it back.
-  Future<DailyMoods> setMood(Mood? mood, {MoodNeed? need});
-
-  /// Your one-tap answer to your partner's state; null takes it back.
-  Future<DailyMoods> replyMood(MoodReply? reply);
-
   /// Carries a revealed thread to the evening.
   Future<TalkTopic> markTalkTopic(String activityId, {String? itemId});
+
+  /// "Konuşalım mı?": a topic in your words, a time, the result it came
+  /// from, or any of them (at least one). Shared with your partner.
+  Future<TalkTopic> createTalkTopic({
+    String? topic,
+    DateTime? at,
+    String? activityId,
+    String? itemId,
+  });
 
   /// "Konuştuk" ([done] true) or take the topic back.
   Future<void> finishTalkTopic(String id, {required bool done});
@@ -41,26 +44,6 @@ class SupabaseTogetherRepository implements TogetherRepository {
   }
 
   @override
-  Future<DailyMoods> setMood(Mood? mood, {MoodNeed? need}) => _guard(
-    () async => DailyMoods.fromJson(
-      await _client.rpc<Object?>(
-        'set_daily_mood',
-        params: {'p_mood': mood?.wire, 'p_need': need?.wire},
-      ),
-    ),
-  );
-
-  @override
-  Future<DailyMoods> replyMood(MoodReply? reply) => _guard(
-    () async => DailyMoods.fromJson(
-      await _client.rpc<Object?>(
-        'reply_daily_mood',
-        params: {'p_reply': reply?.wire},
-      ),
-    ),
-  );
-
-  @override
   Future<TalkTopic> markTalkTopic(String activityId, {String? itemId}) =>
       _guard(() async {
         final json = await _client.rpc<Object?>(
@@ -69,6 +52,25 @@ class SupabaseTogetherRepository implements TogetherRepository {
         );
         return TalkTopic.fromJson((json! as Map).cast<String, Object?>());
       });
+
+  @override
+  Future<TalkTopic> createTalkTopic({
+    String? topic,
+    DateTime? at,
+    String? activityId,
+    String? itemId,
+  }) => _guard(() async {
+    final json = await _client.rpc<Object?>(
+      'create_talk_topic',
+      params: {
+        'p_topic': topic,
+        'p_at': at?.toUtc().toIso8601String(),
+        'p_activity': activityId,
+        'p_item': itemId,
+      },
+    );
+    return TalkTopic.fromJson((json! as Map).cast<String, Object?>());
+  });
 
   @override
   Future<void> finishTalkTopic(String id, {required bool done}) => _guard(

@@ -115,7 +115,7 @@ class SupabasePlayRepository implements PlayRepository {
         if (itemIds.isEmpty) return const [];
         final rows = await _client
             .from('answers')
-            .select('item_id, user_id, value, prediction, updated_at')
+            .select('item_id, user_id, value, updated_at')
             .inFilter('item_id', itemIds);
         return [for (final r in rows) AnswerRecord.fromJson(r.cast())];
       });

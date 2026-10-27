@@ -44,11 +44,14 @@ void main() {
     expect(router.state.uri.path, Routes.play);
   });
 
-  testWidgets('English device gets English labels', (tester) async {
+  testWidgets('an English device still gets Turkish labels (1.1)', (
+    tester,
+  ) async {
     await _pumpApp(tester, const Locale('en', 'US'));
-    expect(find.text('Today'), findsWidgets);
-    expect(find.text('Explore'), findsOneWidget);
-    expect(find.text('Us'), findsOneWidget);
+    expect(find.text('Bugün'), findsWidgets);
+    expect(find.text('Keşfet'), findsOneWidget);
+    expect(find.text('Biz'), findsOneWidget);
+    expect(find.text('Today'), findsNothing);
   });
 
   testWidgets('invite links land on /join/<code>', (tester) async {
@@ -60,14 +63,18 @@ void main() {
     expect(router.state.uri.path, '/join/K7QM2X');
   });
 
-  test('locale: the phone language when Atcha speaks it, else English', () {
-    expect(resolveAtchaLocale(const Locale('en', 'GB')), const Locale('en'));
-    expect(resolveAtchaLocale(const Locale('tr', 'TR')), const Locale('tr'));
-    expect(resolveAtchaLocale(const Locale('de', 'AT')), const Locale('de'));
-    expect(resolveAtchaLocale(const Locale('pt', 'PT')), const Locale('pt', 'BR'));
-    expect(resolveAtchaLocale(const Locale('uk')), const Locale('uk'));
-    expect(resolveAtchaLocale(const Locale('ru')), const Locale('en'));
-    expect(resolveAtchaLocale(const Locale('it')), const Locale('en'));
-    expect(resolveAtchaLocale(null), const Locale('en'));
+  test('locale: Turkish whatever the phone speaks (1.1 is Turkish only)', () {
+    for (final l in const [
+      Locale('en', 'GB'),
+      Locale('tr', 'TR'),
+      Locale('de', 'AT'),
+      Locale('pt', 'PT'),
+      Locale('uk'),
+      Locale('ru'),
+    ]) {
+      expect(resolveAtchaLocale(l), const Locale('tr'));
+    }
+    expect(resolveAtchaLocale(null), const Locale('tr'));
+    expect(supportedAtchaLocales, const [Locale('tr')]);
   });
 }

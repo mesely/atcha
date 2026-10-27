@@ -5,6 +5,7 @@ import 'dart:async';
 
 import 'package:atcha/core/offline/outbox.dart';
 import 'package:atcha/core/supabase/failure.dart';
+import 'package:atcha/design/tokens.dart' show AtchaThemeVariant;
 import 'package:atcha/features/today/domain/today_payload.dart';
 import 'package:atcha/features/today/presentation/today_screen.dart';
 import 'package:atcha/features/us/weekly/weekly_data.dart';
@@ -46,6 +47,18 @@ void main() {
     'today_s0_solo': () => RitualEnv(
       session: TestSessions.solo(),
       today: FakeTodayRepository(payload: Fixtures.todayPayload(solo: true)),
+    ),
+    // Before the partner joins, with your own answer kept: a state, not a
+    // button.
+    'today_s0_solo_answered': () => RitualEnv(
+      session: TestSessions.solo(),
+      today: FakeTodayRepository(
+        payload: Fixtures.todayPayload(
+          solo: true,
+          item: Fixtures.itemJson(status: s(my: true)),
+          answers: [Fixtures.myTextAnswerJson()],
+        ),
+      ),
     ),
     'today_s1_neither': () => RitualEnv(
       today: FakeTodayRepository(payload: Fixtures.todayPayload(openCount: 2)),
@@ -212,6 +225,7 @@ void main() {
     AtchaDevice device = AtchaDevice.standard,
     Brightness brightness = Brightness.light,
     double textScale = 1,
+    AtchaThemeVariant variant = AtchaThemeVariant.red,
     String? goldenName,
   }) async {
     final env = scenarios[name]!();
@@ -222,6 +236,7 @@ void main() {
       device: device,
       brightness: brightness,
       textScale: textScale,
+      variant: variant,
       forGolden: true,
     );
     expect(tester.takeException(), isNull);
@@ -248,6 +263,20 @@ void main() {
     }
   }
 
+  // The day on the rail, where it is tightest: a 360 pt phone and 2× text.
+  testWidgets('Today today_day_waiting on small', (tester) async {
+    await render(tester, 'today_day_waiting', device: AtchaDevice.small);
+  });
+  for (final name in [
+    'today_day_fresh',
+    'today_day_waiting',
+    'today_day_done',
+  ]) {
+    testWidgets('Today $name at 2x text', (tester) async {
+      await render(tester, name, textScale: 2, goldenName: '${name}_text2x');
+    });
+  }
+
   for (final name in [
     'today_s1_neither',
     'today_s4_both',
@@ -259,6 +288,22 @@ void main() {
         name,
         brightness: Brightness.dark,
         goldenName: '${name}_dark',
+      );
+    });
+  }
+
+  // The second theme, golden hour: the rail and the topic lines on it.
+  for (final name in [
+    'today_day_fresh',
+    'today_day_waiting',
+    'today_day_done',
+  ]) {
+    testWidgets('Today $name yellow', (tester) async {
+      await render(
+        tester,
+        name,
+        variant: AtchaThemeVariant.yellow,
+        goldenName: '${name}_yellow',
       );
     });
   }

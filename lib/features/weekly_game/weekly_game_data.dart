@@ -8,14 +8,24 @@ import '../question/domain/activity_item.dart' show LocalizedText;
 import '../session/presentation/session_controller.dart';
 
 /// Which of the three weekly games it is. The order is fixed by the server
-/// (duel, then Tahmin, then Açık Artırma) and the same for both partners.
+/// (duel, then the ranking game, then Açık Artırma) and the same for both
+/// partners.
+///
+/// The ranking game puts a list of public things (films by year, a Top 10)
+/// in order and compares each of you with the real order; neither of you is
+/// asked about the other's answer. The server still stores that week as
+/// `predict`, a name from before it was called Sıralama, so the wire value
+/// is mapped here and nowhere else.
 enum WeeklyKind {
   duel,
-  predict,
+  ranking,
   auction;
 
-  static WeeklyKind parse(Object? v) =>
-      values.firstWhere((k) => k.name == v, orElse: () => WeeklyKind.duel);
+  static WeeklyKind parse(Object? v) => switch (v) {
+    'predict' || 'ranking' => WeeklyKind.ranking,
+    'auction' => WeeklyKind.auction,
+    _ => WeeklyKind.duel,
+  };
 }
 
 @immutable
@@ -95,12 +105,13 @@ class WeeklyResult {
     );
   }
 
-  /// Tahmin: the real order, first to last.
+  /// Ranking game: the real order, first to last.
   final List<String> truth;
   final Map<String, int> scores;
   final Map<String, int> exact;
 
-  /// Everyone's answer by user id: an order (Tahmin) or a roster (Açık Artırma).
+  /// Everyone's answer by user id: an order (ranking game) or a roster
+  /// (Açık Artırma).
   final Map<String, List<String>> answers;
   final Map<String, (num, String)> facts;
   final Map<String, int> totals;
@@ -165,9 +176,7 @@ class WeeklyGame {
           WeeklyItem.fromJson((i as Map).cast<String, Object?>()),
       ],
       myAnswer: mine is Map
-          ? [
-              for (final x in (mine['order'] ?? mine['pick']) as List) '$x',
-            ]
+          ? [for (final x in (mine['order'] ?? mine['pick']) as List) '$x']
           : null,
       partnerAnswered: json['partner_answered'] == true,
       revealed: json['revealed'] == true,
@@ -213,7 +222,7 @@ class WeeklyGame {
 abstract interface class WeeklyGameRepository {
   Future<WeeklyGame> current();
 
-  /// Tahmin: all ten ids in your order; Açık Artırma: your five picks.
+  /// Ranking game: all ten ids in your order; Açık Artırma: your five picks.
   Future<WeeklyGame> submit(WeeklyKind kind, List<String> ids);
 
   /// Açık Artırma: the roster you think is better (your own or the other).
@@ -241,12 +250,10 @@ class SupabaseWeeklyGameRepository implements WeeklyGameRepository {
   Future<WeeklyGame> current() => _call('weekly_game');
 
   @override
-  Future<WeeklyGame> submit(WeeklyKind kind, List<String> ids) => _call(
-    'weekly_game_submit',
-    {
-      'p_answer': kind == WeeklyKind.predict ? {'order': ids} : {'pick': ids},
-    },
-  );
+  Future<WeeklyGame> submit(WeeklyKind kind, List<String> ids) =>
+      _call('weekly_game_submit', {
+        'p_answer': kind == WeeklyKind.ranking ? {'order': ids} : {'pick': ids},
+      });
 
   @override
   Future<WeeklyGame> vote(String userId) =>

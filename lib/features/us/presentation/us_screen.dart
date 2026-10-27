@@ -9,6 +9,7 @@ import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../capsule/capsule_data.dart';
 import '../../dates/domain/important_date.dart';
+import '../../monthly_review/presentation/monthly_review_providers.dart';
 import '../../personalization/couple_context.dart';
 import '../../premium/data/entitlement_repository.dart';
 import '../../session/domain/session_snapshot.dart';
@@ -18,6 +19,7 @@ import '../../year/year_data.dart';
 import '../weekly/weekly_data.dart';
 import 'us_providers.dart';
 import 'widgets/biz_hero.dart';
+import 'widgets/biz_month.dart';
 import 'widgets/biz_sections.dart';
 import 'widgets/biz_week.dart';
 
@@ -125,6 +127,13 @@ class _BizSpace extends ConsumerWidget {
             onPressed: () => context.push(Routes.year),
           ),
         LinkEntry(
+          key: const ValueKey('biz-mementos'),
+          title: l10n.monthlyBizMementosTitle,
+          detail: l10n.monthlyBizMementosDetail,
+          leading: const TopicMedal('anilar', size: _linkMedal),
+          onPressed: () => context.push(Routes.mementos),
+        ),
+        LinkEntry(
           key: const ValueKey('biz-capsule'),
           title: l10n.bizCapsuleTitle,
           detail: capsule?.anyReady == true
@@ -195,8 +204,9 @@ class _BizSpace extends ConsumerWidget {
                   ),
                   if (connected) ...[
                     const SizedBox(height: AtchaSpace.xl),
-                    // The week carries the couple (beside its sentence).
-                    const BizWeek(),
+                    // What happened between the two of you this month: the
+                    // postcard's seal, or when the ritual comes round.
+                    const BizMonthCard(),
                   ],
                 ],
               ),
@@ -225,6 +235,13 @@ class _BizSpace extends ConsumerWidget {
               side: side,
               onOpenDates: openDates,
             ),
+            if (connected) ...[
+              // Kartpostallarımız: nothing at all until there is a first one.
+              BizPostcards(side: side),
+              const SizedBox(height: atchaSectionGap),
+              // The week carries the couple (beside its sentence).
+              padded(const BizWeek()),
+            ],
             const SizedBox(height: atchaSectionGap),
             padded(Column(children: links)),
           ],
@@ -242,8 +259,11 @@ class _BizSpace extends ConsumerWidget {
 
     return AtchaRefresh(
       onRefresh: () async {
-        ref.invalidate(usUpcomingDatesProvider);
-        ref.invalidate(weeklyOverviewProvider);
+        ref
+          ..invalidate(usUpcomingDatesProvider)
+          ..invalidate(weeklyOverviewProvider)
+          ..invalidate(monthlyCardsProvider)
+          ..invalidate(reviewEntryProvider);
         await ref
             .read(usUpcomingDatesProvider.future)
             .catchError((Object _) => const <ImportantDate>[]);

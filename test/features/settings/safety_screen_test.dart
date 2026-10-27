@@ -1,4 +1,3 @@
-import 'package:atcha/features/settings/presentation/safety_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../fakes/activity_fixtures.dart';
@@ -7,12 +6,9 @@ import '../../fakes/fake_today_repository.dart';
 
 void main() {
   testWidgets(
-    'support and safety: lines to call, what Atcha is not, a quick exit',
+    'support and safety: what Atcha is not and how to report; no helplines, '
+    'no KADES, no quick exit (1.1)',
     (tester) async {
-      // A Turkish phone in Turkey (the test device itself reports en-US).
-      final region = SafetyScreen.region;
-      SafetyScreen.region = () => 'TR';
-      addTearDown(() => SafetyScreen.region = region);
       final env = RitualEnv(
         today: FakeTodayRepository(payload: Fixtures.todayPayload()),
       );
@@ -24,17 +20,14 @@ void main() {
         find.textContaining('terapi ya da danışmanlık hizmeti değildir'),
         findsOneWidget,
       );
-      expect(find.text('112 Acil Çağrı'), findsOneWidget);
-      expect(find.text('ALO 183'), findsOneWidget);
-      expect(find.text('KADES'), findsOneWidget);
-      expect(find.textContaining('partnerin görmez'), findsOneWidget);
+      // The way to report something stays (stores and law require it).
+      expect(find.textContaining('Bildir'), findsWidgets);
+      // The removed surfaces are gone.
+      for (final word in ['112', 'ALO 183', 'KADES', 'Hızlı çık']) {
+        expect(find.textContaining(word), findsNothing, reason: word);
+      }
       // Nothing about opening this screen is recorded.
       expect(env.analytics.events, isEmpty);
-
-      await tester.tap(find.text('Hızlı çık'));
-      await tester.pumpAndSettle();
-      expect(find.text('Destek ve güvenlik'), findsNothing);
-      expect(find.text('Cevapla'), findsOneWidget);
     },
   );
 }

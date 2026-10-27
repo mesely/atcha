@@ -202,16 +202,11 @@ class ScreenWorld {
   /// An invite code that arrived by link before the user could act on it.
   void pendingInviteCode(String code) => prefs['invite.pending_code'] = code;
 
-  /// A half-written answer the composer restores ([value] / [prediction]
-  /// as `submit_answer` JSON, e.g. `{'text': '…'}`).
-  void draft(
-    String itemId,
-    Map<String, Object?> value, {
-    Map<String, Object?>? prediction,
-  }) {
+  /// A half-written answer the composer restores ([value] as
+  /// `submit_answer` JSON, e.g. `{'text': '…'}`).
+  void draft(String itemId, Map<String, Object?> value) {
     prefs[AnswerDraftStore.key(Showcase.me, itemId)] = jsonEncode({
       'value': value,
-      'prediction': prediction,
     });
   }
 
@@ -221,7 +216,6 @@ class ScreenWorld {
   void queueAnswer(
     String itemId,
     Map<String, Object?> value, {
-    Map<String, Object?>? prediction,
     bool hold = false,
     String? failure,
   }) {
@@ -230,12 +224,7 @@ class ScreenWorld {
       OutboxItem.fromJson({
         'id': id,
         'rpc': 'submit_answer',
-        'params': {
-          'p_item': itemId,
-          'p_value': value,
-          'p_prediction': prediction,
-          'p_client_id': id,
-        },
+        'params': {'p_item': itemId, 'p_value': value, 'p_client_id': id},
         'createdAt': now.toIso8601String(),
         'status': failure == null ? 'queued' : 'failed',
         'attempts': failure == null ? 0 : 1,

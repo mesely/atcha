@@ -68,6 +68,7 @@ void main() {
     for (final family in [
       'predict',
       'guess',
+      'bizim_quiz',
       'this_or_that',
       'would_you_rather',
     ]) {
@@ -118,7 +119,11 @@ void main() {
       expect(sent, hasLength(5));
       expect(sent.first.$2['p_item'], 'it-0');
       expect(sent.first.$2['p_value'], {'choice': 'a'});
-      expect(sent.first.$2['p_prediction'], isNull);
+      expect(
+        sent.first.$2.keys,
+        isNot(contains('p_prediction')),
+        reason: 'nothing about a guess is sent any more',
+      );
     });
     testWidgets(
       'skip moves on without submitting and finish asks once for skipped items',
@@ -288,7 +293,9 @@ void main() {
       );
       expect(find.text('Oyunlar ikiniz için.'), findsOneWidget);
       expect(find.text('Buluşma fikirleri'), findsOneWidget);
-      expect(find.text('Beni Ne Kadar Tanıyorsun?'), findsNothing);
+      // No quick-game rows to start a round with a partner; what is left is
+      // the one-phone shelf.
+      expect(find.byType(FamilyRow), findsNothing);
     });
 
     testWidgets('premium couples see no free-tier note', (tester) async {

@@ -26,7 +26,6 @@ import '../data/intimate_repository.dart';
 import '../data/settings_repository.dart';
 import 'profile_screen.dart';
 import 'settings_providers.dart';
-import 'widgets/language_tile.dart';
 import 'widgets/notification_preferences_panel.dart';
 import 'widgets/settings_parts.dart';
 
@@ -268,9 +267,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ],
         gap(),
         const ThemeChoice(),
-        const SizedBox(height: AtchaSpace.md),
-        // In a group like every other setting (it sat bare in 1.0.7 drafts).
-        const AtchaListGroup(children: [LanguageTile()]),
+        // The language choice is shelved with the other languages (1.1 is
+        // Turkish only); LanguageTile stays for when they return.
         gap(),
         AtchaListGroup(
           title: l10n.settingsSectionQuestions,

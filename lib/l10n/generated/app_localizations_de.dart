@@ -178,17 +178,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String insightDiscoveries(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Eure Tipps haben $count neue Entdeckungen gebracht.',
-      one: 'Eure Tipps haben $count neue Entdeckung gebracht.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String milestoneOrdinal(int number) {
     return '$number.';
   }
@@ -436,10 +425,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get failurePartnerRequired =>
       'Dafür muss dein Schatz auch dabei sein.';
-
-  @override
-  String get failurePredictionRequired =>
-      'Gib erst einen Tipp ab, bevor es weitergeht.';
 
   @override
   String get failureToneNotEnabled =>
@@ -951,14 +936,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String predictionCta(String name) {
-    return 'Rate, was $name geschrieben hat';
-  }
-
-  @override
-  String get predictionClose => 'Ganz nah dran';
-
-  @override
   String get revealAddNote => 'Notiz hinzufügen';
 
   @override
@@ -1035,9 +1012,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get playLoadErrorTitle => 'Die Spiele konnten nicht geladen werden.';
-
-  @override
-  String get playModePredict => 'Tippen';
 
   @override
   String get playModeMatch => 'Übereinstimmung';
@@ -1864,9 +1838,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get deckToSummary => 'Was haben wir entdeckt?';
 
   @override
-  String get deckJudgeClose => 'Ganz nah dran';
-
-  @override
   String get scalePickHint => 'Wähl den Punkt, der dir am nächsten ist';
 
   @override
@@ -1874,9 +1845,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get answerSeal => 'Versiegeln und senden';
-
-  @override
-  String get answerNextGuess => 'Weiter: dein Tipp';
 
   @override
   String get lockedYourCopy => 'Deine Antwort';
@@ -3241,7 +3209,6 @@ class AppLocalizationsDe extends AppLocalizations {
           'Die kleinen Aufmerksamkeiten, die dir auffallen, in Worte fassen.',
       'self_expansion':
           'Gemeinsam Neues und Aufregendes erträumen oder ausprobieren.',
-      'empathic_accuracy': 'Tippe, was dein Schatz sagen wird, und frag dann nach. Es geht um Neugier, nicht ums Rechthaben.',
       'repair':
           'Darüber reden, wie ihr nach einer Spannung wieder zueinanderfindet.',
       'shared_meaning': 'Über eure Träume, Rituale und das, was euch zu einem „Wir“ macht, reden.',
@@ -3295,41 +3262,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Atcha HS ist keine Therapie und keine Beratung. Die Fragen sollen Gespräche anstoßen; sie bewerten oder diagnostizieren eure Beziehung nicht.';
 
   @override
-  String get safetyHelpTitle => 'Wenn du dich nicht sicher fühlst';
-
-  @override
-  String get safetyHelpBody =>
-      'Wenn du in deiner Beziehung Druck, Drohungen oder Gewalt erlebst, bist du nicht allein. Dein Schatz sieht nicht, dass du diesen Bildschirm geöffnet hast; es wird keine Mitteilung gesendet.';
-
-  @override
-  String get safety112 => '112 Notruf';
-
-  @override
-  String get safety112Detail => 'Bei Lebensgefahr oder Gewalt';
-
-  @override
-  String get safetyAlo183 => 'ALO 183';
-
-  @override
-  String get safetyAlo183Detail =>
-      'Soziale Hilfehotline für Familien, Frauen, Kinder und Menschen mit Behinderung';
-
-  @override
-  String get safetyKades => 'KADES';
-
-  @override
-  String get safetyKadesDetail =>
-      'Notfall-App für Frauen; im App Store unter „KADES“ zu finden.';
-
-  @override
-  String get safetyCall => 'Anrufen';
-
-  @override
   String get safetyProfessional =>
       'Bei Dingen, die dich belasten, kann ein Gespräch mit einer Psychologin oder einem Paartherapeuten ein guter Schritt sein.';
-
-  @override
-  String get safetyQuickExit => 'Schnell verlassen';
 
   @override
   String get premiumFreeTitle => 'Immer kostenlos';
@@ -4176,22 +4110,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get resultAnswer => 'Antwort';
 
   @override
-  String get resultGuessedRight => 'Richtig getippt!';
-
-  @override
-  String get resultNotThisTime => 'Diesmal nicht';
-
-  @override
-  String resultKnows(String partnerName) {
-    return '$partnerName kennt dich';
-  }
-
-  @override
-  String resultGuessedDifferently(String partnerName) {
-    return '$partnerName hat anders getippt';
-  }
-
-  @override
   String get resultExactlySameOrder => 'Genau dieselbe Reihenfolge';
 
   @override
@@ -4234,11 +4152,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get personalSaveForTwoUs => 'Für uns zwei speichern';
-
-  @override
-  String roundsGuess(String partnerName) {
-    return 'Dein Tipp · $partnerName';
-  }
 
   @override
   String convoTyping(String name) {
@@ -4625,34 +4538,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsLanguageSelected => 'Ausgewählt';
 
   @override
-  String safetyEmergencyTitle(String number) {
-    return '$number Notruf';
-  }
-
-  @override
-  String safetyPoliceTitle(String number) {
-    return '$number Polizei';
-  }
-
-  @override
-  String get safetyPoliceDetail => 'Um Gewalt oder eine Bedrohung zu melden';
-
-  @override
-  String get safetyDomesticDetail =>
-      'Kostenlose, vertrauliche Unterstützung bei häuslicher Gewalt';
-
-  @override
-  String get safetyNoLocalTitle => 'Die Notrufnummer vor Ort';
-
-  @override
-  String get safetyNoLocalBody =>
-      'Wenn Leben in Gefahr ist, ruf die Notrufnummer vor Ort an. Eine Ärztin oder ein Arzt, eine Vertrauensperson oder eine Beratungsstelle in deiner Nähe kann dir helfen, das passende Angebot zu finden.';
-
-  @override
-  String get safetyRegionNote =>
-      'Die Angebote richten sich nach der Region deines Handys. Nummern und Zeiten können sich ändern; prüfe sie im Zweifel vor Ort.';
-
-  @override
   String get localReminderBody =>
       'Ein kleiner Moment für die Fragen von heute?';
 
@@ -4947,14 +4832,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get discussMessageActions => 'Nachricht';
 
   @override
-  String get weeklyPredictName => 'Das Rate-Spiel der Woche';
-
-  @override
   String get weeklyAuctionName => 'Die Auktion der Woche';
-
-  @override
-  String get weeklyEntryPredictLine =>
-      'Diese Woche: Bringt eine Liste in die richtige Reihenfolge und seht sie dann gemeinsam an.';
 
   @override
   String get weeklyEntryAuctionLine =>
@@ -4978,21 +4856,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get weeklyPredictHint =>
-      'Zieh oder nutze die Pfeile. Oben steht, was deiner Meinung nach zuerst kommt.';
-
-  @override
   String weeklyPoints(int points) {
     return '$points Punkte';
   }
-
-  @override
-  String weeklyPredictExact(int count) {
-    return '$count genau richtig';
-  }
-
-  @override
-  String get weeklyPredictTruth => 'Die echte Reihenfolge';
 
   @override
   String weeklyAuctionBudget(int left, int total) {
@@ -5314,7 +5180,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Jeden Tag ein Erlebnis aus Heute: Frage, Quiz oder Spiel';
 
   @override
-  String get premiumFreeWeekly => 'Das Wochenspiel: Duell, Raten und Auktion';
+  String get premiumFreeWeekly =>
+      'Haftanın oyunu: düello, sıralama ve açık artırma';
 
   @override
   String get premiumFreeTalk => 'Gespräche und alle eure Unterhaltungen';
@@ -5350,79 +5217,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get authReviewContinue => 'Anmelden';
 
   @override
-  String get todayQuizTagline => 'Kleine Entdeckungen';
-
-  @override
-  String get todayGameTagline => 'Hör auf dein Herz';
-
-  @override
   String get todaySummaryBrowse => 'Das steht heute an.';
-
-  @override
-  String get moodAsk => 'Wie geht’s dir heute?';
-
-  @override
-  String get moodBright => 'Super';
-
-  @override
-  String get moodGood => 'Gut';
-
-  @override
-  String get moodCalm => 'Ruhig';
-
-  @override
-  String get moodTired => 'Müde';
-
-  @override
-  String get moodHeavy => 'Schwerer Tag';
-
-  @override
-  String get moodNeedQuiet => 'Etwas Ruhe';
-
-  @override
-  String get moodNeedHug => 'Eine Umarmung';
-
-  @override
-  String get moodNeedTalk => 'Reden';
-
-  @override
-  String get moodNeedHelp => 'Etwas Hilfe';
-
-  @override
-  String get moodNeedCelebrate => 'Feiern';
-
-  @override
-  String get moodReplyHere => 'Ich bin da';
-
-  @override
-  String get moodReplyTonight => 'Heute Abend reden';
-
-  @override
-  String get moodReplyHeart => 'Hab dich lieb';
-
-  @override
-  String moodNeedLine(Object need) {
-    return 'Würde helfen: $need';
-  }
-
-  @override
-  String moodPartnerReplied(Object name, Object reply) {
-    return '$name: $reply';
-  }
-
-  @override
-  String moodPartnerState(Object mood, Object name) {
-    return '$name: $mood';
-  }
-
-  @override
-  String get moodYours => 'Dein Tag';
-
-  @override
-  String get moodNeedPrompt => 'Was würde dir heute helfen? (optional)';
-
-  @override
-  String get moodClear => 'Heutigen Stand entfernen';
 
   @override
   String presenceHere(Object name) {
@@ -5748,11 +5543,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String bondTopicPrompt(String topic) {
-    return 'Lernt euch bei $topic besser kennen';
-  }
-
-  @override
   String get bondDeepest => 'Ihr seid hier auf der tiefsten Stufe';
 
   @override
@@ -5781,4 +5571,726 @@ class AppLocalizationsDe extends AppLocalizations {
   String bondCoverSemantics(String stage, String topic) {
     return '$topic, $stage';
   }
+
+  @override
+  String journeyProgress(int done, int total) {
+    return '$done/$total';
+  }
+
+  @override
+  String journeyProgressSemantics(int done, int total) {
+    return 'Devam ediyor. Yanıtlanan soru: $done, toplam: $total';
+  }
+
+  @override
+  String get guideHowIntro =>
+      'Yolculuk, bir konuya tek soruyla değil, birkaç adımla birlikte bakmaktır.';
+
+  @override
+  String get bondWhy => 'Neden bu?';
+
+  @override
+  String get bondWhyTitle => 'Bu konuyu neden önerdik?';
+
+  @override
+  String get bondWhyLead =>
+      'Bir not ya da puan değil; yalnızca Atcha\'da birlikte yaptıklarınıza bakıyoruz.';
+
+  @override
+  String bondWhyKinTitle(String topic) {
+    return 'Az önce $topic konusuna baktınız';
+  }
+
+  @override
+  String get bondWhyKinDetail => 'Bu konu ona yakın duruyor.';
+
+  @override
+  String get bondWhyNearTitle => 'Bir sonraki aşamaya yakınsınız';
+
+  @override
+  String get bondWhyStartedTitle => 'Bu konuya başlamıştınız';
+
+  @override
+  String bondWhyStartedDetail(String stage) {
+    return 'Şu an $stage aşamasındasınız.';
+  }
+
+  @override
+  String get bondWhyFreshTitle => 'Bu konuya henüz bakmadınız';
+
+  @override
+  String get bondWhyFreshDetail =>
+      'Yeni bir konuyla başlamak da iyi gelebilir.';
+
+  @override
+  String get bondWhyDeepestTitle => 'Bu konuda en derin aşamadasınız';
+
+  @override
+  String get bondWhyDeepestDetail => 'İsterseniz yine de dönüp bakabilirsiniz.';
+
+  @override
+  String get bondWhyVarietyTitle => 'Öneri gün içinde değişir';
+
+  @override
+  String get bondWhyVarietyDetail =>
+      'Aklınıza yatmadıysa başka bir konuya geçebilirsiniz.';
+
+  @override
+  String get bondWhyClose => 'Anladım';
+
+  @override
+  String get themesQuizzes => 'Quiz\'ler';
+
+  @override
+  String get bondStarsNote =>
+      'Yıldızlar, bu konuda birlikte ne kadar yol aldığınızı gösterir; bir not değildir.';
+
+  @override
+  String get weeklyRankingName => 'Haftanın Sıralama Oyunu';
+
+  @override
+  String get weeklyEntryRankingLine =>
+      'Bu hafta bir listeyi doğru sıraya dizmek ister misiniz? Sonra sonucu birlikte görürsünüz.';
+
+  @override
+  String get weeklyRankingHint =>
+      'Sürükleyerek ya da oklarla sıralayabilirsiniz. En üstte, sizce listenin başında olan yer alsın.';
+
+  @override
+  String weeklyRankingExact(int count) {
+    return '$count tanesi tam yerinde';
+  }
+
+  @override
+  String get weeklyRankingTruth => 'Gerçek sıra';
+
+  @override
+  String roundsAbout(String partnerName) {
+    return '$partnerName hakkında';
+  }
+
+  @override
+  String todayRoundSize(int count) {
+    return '$count soru';
+  }
+
+  @override
+  String get todayAnswerKept => 'Cevabın saklandı';
+
+  @override
+  String get talkSheetTitle => 'Konuşalım mı?';
+
+  @override
+  String talkSheetLead(String name) {
+    return 'Bir konu yazabilir ya da bir saat seçebilirsin. $name de görür.';
+  }
+
+  @override
+  String get talkFieldTopic => 'Konu';
+
+  @override
+  String get talkFieldTime => 'Zaman';
+
+  @override
+  String get talkTopicHint => 'Örn. Hafta sonunu konuşalım';
+
+  @override
+  String get talkWhenTonight => 'Bu akşam';
+
+  @override
+  String get talkWhenTomorrow => 'Yarın';
+
+  @override
+  String get talkWhenPick => 'Saat seç';
+
+  @override
+  String get talkSave => 'Kaydet';
+
+  @override
+  String get talkAddSemantics => 'Konuşmak istediğin bir şey ekle';
+
+  @override
+  String get talkLaterChip => 'Sonra konuşalım mı?';
+
+  @override
+  String get talkLaterSaved => 'Sonraya ayrıldı';
+
+  @override
+  String get talkCardTonight => 'Bu akşam';
+
+  @override
+  String get talkCardToday => 'Bugün';
+
+  @override
+  String get talkCardTomorrow => 'Yarın';
+
+  @override
+  String get talkCardWanted => 'Konuşmak istediğiniz';
+
+  @override
+  String get talkCardBackTo => 'Sonra dönelim dediğiniz';
+
+  @override
+  String talkAtQuestion(String at) {
+    return '$at konuşalım mı?';
+  }
+
+  @override
+  String get talkRemove => 'Kaldır';
+
+  @override
+  String get talkSaveFailed => 'Kaydedilemedi. Bir daha dener misin?';
+
+  @override
+  String inboxTalkTopic(String name) {
+    return '$name konuşmak istediği bir konu bıraktı';
+  }
+
+  @override
+  String get convoGuideLater =>
+      'Bütün adımları bitirince burada konuşabilirsiniz.';
+
+  @override
+  String get bondInvite =>
+      'Birbirinizi bu konuda biraz daha tanımak ister misiniz?';
+
+  @override
+  String get monthlyTitle => 'Bu Ay Biz';
+
+  @override
+  String get monthlyEntryEyebrow => 'Bu Ay Biz';
+
+  @override
+  String monthlyEntryInviteTitle(String monthTo) {
+    return '$monthTo birlikte dönüp bakmak ister misiniz?';
+  }
+
+  @override
+  String get monthlyEntryInviteBody =>
+      'Önce ayrı ayrı, sonra birlikte. Yaklaşık 6 dakika; isterseniz bir soruyu atlayabilirsiniz.';
+
+  @override
+  String get monthlyEntryStart => 'Başlayalım';
+
+  @override
+  String get monthlyEntryResumeTitle => 'Kaldığınız yerden devam edebilirsiniz';
+
+  @override
+  String get monthlyEntryResumeBody => 'Cevaplarınız kaydedildi; acele yok.';
+
+  @override
+  String get monthlyEntryResume => 'Devam edelim';
+
+  @override
+  String get monthlyEntryWaitingTitle => 'Cevaplarınız kapalı zarfta';
+
+  @override
+  String monthlyEntryWaitingBody(String partner) {
+    return '$partner de bitirince birlikte açarsınız.';
+  }
+
+  @override
+  String get monthlyEntryOpenedTitle => 'Cevaplar açıldı';
+
+  @override
+  String get monthlyEntryOpenedBody => 'Aynı ayı iki bakıştan gördünüz.';
+
+  @override
+  String get monthlyEntryOpened => 'Cevaplara bakalım';
+
+  @override
+  String get monthlyEntryTalkTitle => 'Birlikte konuşmak ister misiniz?';
+
+  @override
+  String get monthlyEntryTalkBody =>
+      'Hazır olduğunuzda buradan devam edebilirsiniz.';
+
+  @override
+  String monthlyEntryQuiet(String monthTo) {
+    return '$monthTo dönüp bakmak için biraz daha vaktiniz var';
+  }
+
+  @override
+  String get monthlyEntryNotNow => 'Bu ay olmasın';
+
+  @override
+  String get monthlyTodayReady => 'Bu Ay Biz hazır · yaklaşık 6 dakika';
+
+  @override
+  String get monthlyTodayContinue =>
+      'Bu Ay Biz için kaldığınız yerden devam edebilirsiniz';
+
+  @override
+  String get monthlyTodayOpened => 'Bu Ay Biz\'de cevaplar açıldı';
+
+  @override
+  String get monthlyTodayTalk => 'Bu Ay Biz\'de konuşma sizi bekliyor';
+
+  @override
+  String monthlyIntroTitle(String month) {
+    return '$month nasıl geçti?';
+  }
+
+  @override
+  String get monthlyIntroBody =>
+      'Her soruyu önce kendi başınıza yanıtlarsınız. İkiniz de bitirince cevaplar yan yana açılır; sonra isterseniz birlikte konuşursunuz.';
+
+  @override
+  String monthlyIntroOpenUntil(String dateTo) {
+    return '$dateTo kadar açık.';
+  }
+
+  @override
+  String get monthlyIntroStart => 'Başlayalım';
+
+  @override
+  String get monthlyIntroLater => 'Sonra devam ederim';
+
+  @override
+  String get monthlyIntroWhy => 'Neden bu?';
+
+  @override
+  String get monthlyWhyTitle => 'Neden bunu soruyoruz?';
+
+  @override
+  String get monthlyWhyHonest =>
+      'Araştırmaya dayalı bir fikir; klinik bir ölçek ya da terapi değil.';
+
+  @override
+  String get monthlyWhyIntro =>
+      'Bu Ay Biz, ayı birlikte hatırlamanız, birbirinizi dinlemeniz ve gelecek ay için küçük bir şey bulmanız için. Puan vermez, kimseyi kıyaslamaz; yalnızca ikinizin sözcükleri kalır.';
+
+  @override
+  String get monthlyWhyClose => 'Anladım';
+
+  @override
+  String get monthlyChapterAnswers => 'Cevaplar';
+
+  @override
+  String get monthlyChapterEnvelope => 'Kapalı zarf';
+
+  @override
+  String get monthlyChapterOpening => 'Açılış';
+
+  @override
+  String get monthlyChapterTalk => 'Konuşma';
+
+  @override
+  String get monthlyChapterSeal => 'Mühür';
+
+  @override
+  String monthlyPathStep(int n, int total, String chapter) {
+    return '$chapter · $n / $total';
+  }
+
+  @override
+  String monthlyPathSemantics(String chapter) {
+    return 'Bu Ay Biz yolu: $chapter';
+  }
+
+  @override
+  String get monthlyHeartHint =>
+      'Doğru ya da yanlış yok; yalnızca bu ay nasıl hissettiğiniz.';
+
+  @override
+  String get monthlyWordHint => 'Tek bir kelime';
+
+  @override
+  String get monthlyTextHint => 'Birkaç kelime yeter';
+
+  @override
+  String get monthlyStarLabel => 'Bunu konuşmak isterim';
+
+  @override
+  String get monthlyPrivateLabel => 'Yalnızca bende kalsın';
+
+  @override
+  String get monthlyPrivateHint => 'Cevabınız açılışta görünmez.';
+
+  @override
+  String get monthlySkip => 'Bu soruyu atla';
+
+  @override
+  String get monthlyNext => 'Devam';
+
+  @override
+  String get monthlySend => 'Gönder';
+
+  @override
+  String get monthlyStartersLabel =>
+      'İsterseniz bunlardan biriyle başlayabilirsiniz:';
+
+  @override
+  String get monthlyStarter1 => 'Bana çay yaptı';
+
+  @override
+  String get monthlyStarter2 => 'Beni güldürdü';
+
+  @override
+  String get monthlyStarter3 => 'Beni dinledi';
+
+  @override
+  String get monthlyStarter4 => 'Bir şey fark etti';
+
+  @override
+  String get monthlyWaitTitle => 'Cevaplarınız kapalı zarfta';
+
+  @override
+  String monthlyWaitBody(String partner) {
+    return '$partner de bitirince ikiniz birlikte açarsınız. Acele yok.';
+  }
+
+  @override
+  String monthlyWaitPartner(String partner) {
+    return '$partner yanıtlıyor';
+  }
+
+  @override
+  String monthlyWaitSteps(int done, int total) {
+    return '$done / $total adım';
+  }
+
+  @override
+  String get monthlyWaitLater => 'Sonra bakarım';
+
+  @override
+  String get monthlyRevealTitle => 'Cevaplar açıldı';
+
+  @override
+  String get monthlyRevealLead => 'Aynı ayı iki bakıştan gördünüz.';
+
+  @override
+  String get monthlyGroupWord => 'Ayın kelimesi';
+
+  @override
+  String get monthlyGroupAppreciation => 'Takdir';
+
+  @override
+  String get monthlyGroupMoment => 'En güzel an';
+
+  @override
+  String get monthlyGroupPositions => 'İki bakış';
+
+  @override
+  String get monthlyGroupStress => 'Sizi yoranlar';
+
+  @override
+  String get monthlyGroupOther => 'Bu ayın başka yanları';
+
+  @override
+  String get monthlyVantageNear => 'Burada yakın duruyorsunuz.';
+
+  @override
+  String get monthlyVantageApart => 'Burada farklı yerlerde duruyorsunuz.';
+
+  @override
+  String get monthlyVantageHint =>
+      '“Senin tarafında nasıldı?” diye sorabilirsiniz.';
+
+  @override
+  String get monthlySameChoice => 'İkiniz de aynısını seçtiniz.';
+
+  @override
+  String monthlyStarredBy(String name) {
+    return '$name bunu konuşmak istiyor';
+  }
+
+  @override
+  String get monthlyRevealNext => 'Bir konu seçin';
+
+  @override
+  String get monthlyRevealEmpty =>
+      'Bu ay yan yana açılan cevap yok. İsterseniz yine de birlikte bir şey konuşabilirsiniz.';
+
+  @override
+  String get monthlyYou => 'Sen';
+
+  @override
+  String get monthlyTopicEyebrow => 'Birlikte';
+
+  @override
+  String get monthlyTopicTitle => 'Bu ay üzerine konuşmak ister misiniz?';
+
+  @override
+  String get monthlyTopicLead =>
+      'Cevaplarınızdan birkaç öneri; hiçbirini seçmeyebilirsiniz.';
+
+  @override
+  String get monthlyReasonStarred => 'İşaretlediğiniz bir şey';
+
+  @override
+  String get monthlyReasonApart => 'Burada farklı yerlerde duruyorsunuz';
+
+  @override
+  String get monthlyReasonTogether => 'Burada yakın duruyorsunuz';
+
+  @override
+  String get monthlyReasonMonth => 'Bu ayın cevaplarından';
+
+  @override
+  String get monthlyTopicConfirm => 'Bunu konuşalım';
+
+  @override
+  String get monthlyTopicNone => 'Bu ay konuşmayalım';
+
+  @override
+  String get monthlyTopicEmpty =>
+      'Bu ay için önerilecek bir konu yok. İsterseniz yine de oturup sohbet edebilirsiniz.';
+
+  @override
+  String get monthlyTopicContinue => 'Devam';
+
+  @override
+  String get monthlyPauseEyebrow => 'Birlikte zaman';
+
+  @override
+  String get monthlyPauseTitle => 'Burada biraz size bırakalım.';
+
+  @override
+  String get monthlyPauseLead =>
+      'Bir yere oturup konuşmak ister misiniz? Çözmek zorunda değilsiniz. Sadece birbirinizi duyun.';
+
+  @override
+  String monthlyPauseTopic(String topic) {
+    return 'Konu: $topic';
+  }
+
+  @override
+  String get monthlyPauseNoTopic =>
+      'Bu ay bir konu seçmediniz. İsterseniz serbestçe sohbet edebilirsiniz.';
+
+  @override
+  String get monthlyPauseStarters => 'Buradan başlayabilirsiniz';
+
+  @override
+  String get monthlyStarterPraise =>
+      'İsterseniz önce birbirinize “Bu ay sende en çok … beğendim” diyebilirsiniz.';
+
+  @override
+  String get monthlyStarterWish =>
+      'Bir dilek bırakmak ister misiniz? “Eğer … olursa, … yaparız.”';
+
+  @override
+  String get monthlyPauseDone => 'Konuştuk';
+
+  @override
+  String get monthlyPauseLater => 'Sonra';
+
+  @override
+  String get monthlyPauseHint => 'Ne kadar sürdüyse.';
+
+  @override
+  String get monthlyAfterTitle => 'Konuştuktan sonra';
+
+  @override
+  String get monthlyAfterLead =>
+      'İsterseniz küçük bir dilek ve küçük bir niyet bırakabilirsiniz. İkisi de boş kalabilir.';
+
+  @override
+  String get monthlyAfterWish => 'Küçük bir dilek';
+
+  @override
+  String get monthlyAfterWishHint => 'Eğer … olursa, … yaparız.';
+
+  @override
+  String get monthlyAfterOffer => 'Küçük bir niyet';
+
+  @override
+  String get monthlyAfterOfferHint =>
+      'Önümüzdeki ay onun için yapmak istediğim küçük bir şey';
+
+  @override
+  String get monthlyAfterShare => 'Kartpostala eklensin';
+
+  @override
+  String get monthlyAfterShareHint => 'Kapatırsanız yalnızca sizde kalır.';
+
+  @override
+  String get monthlyAfterContinue => 'Kartpostala geç';
+
+  @override
+  String get monthlyCardEyebrow => 'Bu ayın kartpostalı';
+
+  @override
+  String monthlyCardTitle(String month) {
+    return '$month sizinle geçti';
+  }
+
+  @override
+  String monthlyCardMonth(String month) {
+    return '$month kartpostalı';
+  }
+
+  @override
+  String get monthlyCardKeep => 'Saklayın';
+
+  @override
+  String get monthlyCardShare => 'Paylaşın';
+
+  @override
+  String get monthlyCardPrivate =>
+      'Kelimeleriniz ve ayın bir sahnesi. Yalnızca ikinizin görebileceği bir yerde saklanır.';
+
+  @override
+  String get monthlyCardShareNote =>
+      'Paylaşırsanız yalnızca kartpostalda görünen sözcükler gider.';
+
+  @override
+  String get monthlyCardPromise => 'Söz';
+
+  @override
+  String monthlyCardTopic(String topic) {
+    return 'Konuştuğunuz: $topic';
+  }
+
+  @override
+  String monthlyCardShareText(String month) {
+    return '$month kartpostalımız';
+  }
+
+  @override
+  String get monthlySealNone => 'Konuştuktan sonra mühürlenir.';
+
+  @override
+  String get monthlySealHalf =>
+      'Mührünüzün yarısı hazır. Mühür, ikiniz de konuştuğunuzu söylediğinizde tamamlanır.';
+
+  @override
+  String get monthlySealFull => 'Mühürlendi.';
+
+  @override
+  String monthlySealSemantics(String state) {
+    return 'Mühür: $state';
+  }
+
+  @override
+  String get monthlySealStateNone => 'boş';
+
+  @override
+  String get monthlySealStateHalf => 'yarım';
+
+  @override
+  String get monthlySealStateFull => 'tam';
+
+  @override
+  String get monthlySumWords => 'Bu ayı şöyle gördünüz';
+
+  @override
+  String get monthlySumApart => 'Burada farklı yerlerde durmuş olabilirsiniz';
+
+  @override
+  String get monthlySumMoment => 'En sevdiğiniz ortak an';
+
+  @override
+  String get monthlySumContinue => 'Devam etmek istediğiniz';
+
+  @override
+  String get monthlySumReturn => 'Yeniden dönmek istediğiniz';
+
+  @override
+  String get monthlyBizEyebrow => 'Bu ay';
+
+  @override
+  String monthlyBizSealedTitle(String month) {
+    return '$month kartpostalınız hazır';
+  }
+
+  @override
+  String get monthlyBizSealedBody => 'Birlikte baktığınız bir ay daha.';
+
+  @override
+  String monthlyBizHalfTitle(String month) {
+    return '$month kartpostalınız hazır';
+  }
+
+  @override
+  String get monthlyBizHalfBody =>
+      'Mühür, ikiniz de konuştuğunuzda tamamlanır.';
+
+  @override
+  String monthlyBizOpenTitle(String month) {
+    return '$month kartpostalınız açıldı';
+  }
+
+  @override
+  String get monthlyBizOpenBody => 'Konuştuğunuzda mühürlenir.';
+
+  @override
+  String get monthlyBizDeck => 'Kartpostallarımız';
+
+  @override
+  String get monthlyBizDeckAll => 'Tümü';
+
+  @override
+  String get monthlyBizMementosTitle => 'Hatıralarımız';
+
+  @override
+  String get monthlyBizMementosDetail =>
+      'Kartpostallar, tamamladığınız yolculuklar ve özel günler.';
+
+  @override
+  String get monthlyMementosTitle => 'Hatıralarımız';
+
+  @override
+  String get monthlyMementosLead =>
+      'Birlikte biriktirdiğiniz kartpostallar, yolculuklar ve özel günler.';
+
+  @override
+  String get monthlyMementosEmptyTitle => 'Hatıralarınız burada birikecek';
+
+  @override
+  String get monthlyMementosEmptyBody =>
+      'Bir ayı birlikte değerlendirdiğinizde ya da bir yolculuğu tamamladığınızda burada saklanır.';
+
+  @override
+  String get monthlyMementoJourney => 'Yolculuğu tamamladınız';
+
+  @override
+  String get monthlyMementoJourneyBody => 'Birlikte tamamladınız.';
+
+  @override
+  String get monthlyMementoSealHalf => 'Mührün yarısı hazır';
+
+  @override
+  String get monthlyMementoSealOpen => 'Konuştuğunuzda mühürlenir';
+
+  @override
+  String get monthlyErrorTitle => 'Bu Ay Biz açılamadı';
+
+  @override
+  String get monthlyNeedPartnerTitle => 'Bu Ay Biz ikiniz için';
+
+  @override
+  String get monthlyNeedPartnerBody =>
+      'Partneriniz bağlandığında ayı birlikte değerlendirebilirsiniz.';
+
+  @override
+  String get monthlyClosedNote => 'Bu Ay Biz, her ayın son günlerinde açılır.';
+
+  @override
+  String get monthlyClosedAction => 'Tamam';
+
+  @override
+  String get monthlySavedToast => 'Kartpostal Biz’de saklandı';
+
+  @override
+  String get talkMoreSemantics => 'Seçenekler';
+
+  @override
+  String get monthlyWaitPrivate =>
+      'Cevaplarınız yalnızca ikiniz de bitirince açılır';
+
+  @override
+  String get weeklyQuietWeek => 'Bu haftanın ilk ortak anı burada görünecek.';
+
+  @override
+  String get monthlyBizIdleTitle =>
+      'Her ayın son günlerinde birlikte dönüp bakabilirsiniz';
+
+  @override
+  String get monthlyBizIdleBody =>
+      'Cevaplarınızdan ve iki kelimenizden bir kartpostal çıkar.';
+
+  @override
+  String get monthlyYearCards => 'Yılın kartpostalları';
 }

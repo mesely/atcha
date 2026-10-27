@@ -28,6 +28,9 @@ import '../features/memories/presentation/memories_screen.dart';
 import '../features/memories/presentation/memory_detail_screen.dart';
 import '../features/memories/presentation/memory_editor_screen.dart';
 import '../features/memories/presentation/photo_viewer_screen.dart';
+import '../features/monthly_review/presentation/card_view.dart';
+import '../features/monthly_review/presentation/mementos_screen.dart';
+import '../features/monthly_review/presentation/review_screen.dart';
 import '../features/onboarding/data/onboarding_draft.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/personalization/personalization_screen.dart';
@@ -57,6 +60,7 @@ import '../features/year/year_screen.dart';
 import 'app_tab.dart';
 import 'deep_links.dart';
 import 'splash_screen.dart';
+import 'tab_stack.dart';
 import 'top_actions.dart';
 
 /// Route paths. Features navigate with these, never with string literals.
@@ -103,6 +107,18 @@ abstract final class Routes {
   static const weeklyGame = '/play/weekly';
   static const capsule = '/us/capsule';
   static const year = '/us/year';
+
+  /// "Bu Ay Biz": the monthly review of the window's month.
+  static const monthlyReview = '/monthly';
+
+  /// The monthly review of [monthKey] (`2026-10`).
+  static String monthlyReviewOf(String monthKey) => '/monthly/$monthKey';
+
+  /// One month's postcard (`2026-10`), from Biz.
+  static String monthlyCard(String monthKey) => '/us/cards/$monthKey';
+
+  /// Hatıralarımız: the collection of postcards, journeys and special days.
+  static const mementos = '/us/mementos';
   static String soloRound(String gameTypeId) => '/play/solo/$gameTypeId';
   static const guides = '/guides';
   static const ask = '/ask';
@@ -395,6 +411,29 @@ final routerProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) => _page(state, const CapsuleScreen()),
       ),
       GoRoute(
+        path: Routes.monthlyReview,
+        pageBuilder: (context, state) =>
+            _page(state, const MonthlyReviewScreen()),
+      ),
+      GoRoute(
+        path: '/monthly/:month',
+        pageBuilder: (context, state) => _page(
+          state,
+          MonthlyReviewScreen(monthKey: state.pathParameters['month']),
+        ),
+      ),
+      GoRoute(
+        path: '/us/cards/:month',
+        pageBuilder: (context, state) => _page(
+          state,
+          MonthlyCardScreen(monthKey: state.pathParameters['month']!),
+        ),
+      ),
+      GoRoute(
+        path: Routes.mementos,
+        pageBuilder: (context, state) => _page(state, const MementosScreen()),
+      ),
+      GoRoute(
         path: Routes.weeklyGame,
         pageBuilder: (context, state) => _page(state, const WeeklyGameScreen()),
       ),
@@ -519,9 +558,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           MemoryEditorScreen(memoryId: state.pathParameters['memoryId']),
         ),
       ),
-      StatefulShellRoute.indexedStack(
+      StatefulShellRoute(
         pageBuilder: (context, state, shell) =>
             _page(state, AppShell(shell: shell)),
+        // Every tab stays alive; the one you switch to arrives (fade + 8 pt).
+        navigatorContainerBuilder: (context, shell, children) =>
+            TabStack(index: shell.currentIndex, children: children),
         branches: [
           StatefulShellBranch(
             routes: [
@@ -639,13 +681,26 @@ class AppShell extends ConsumerWidget {
         },
         destinations: [
           AtchaNavDestination(icon: AtchaIcons.today, label: l10n.navToday),
-          AtchaNavDestination(icon: AtchaIcons.explore, label: l10n.navExplore),
-          AtchaNavDestination(icon: AtchaIcons.discuss, label: l10n.navDiscuss),
+          AtchaNavDestination(
+            icon: AtchaIcons.explore,
+            label: l10n.navExplore,
+            hue: AtchaHue.play,
+          ),
+          AtchaNavDestination(
+            icon: AtchaIcons.discuss,
+            label: l10n.navDiscuss,
+            hue: AtchaHue.talk,
+          ),
           AtchaNavDestination(
             icon: AtchaIcons.timeline,
             label: l10n.navTimeline,
+            hue: AtchaHue.memories,
           ),
-          AtchaNavDestination(icon: AtchaIcons.us, label: l10n.navUs),
+          AtchaNavDestination(
+            icon: AtchaIcons.us,
+            label: l10n.navUs,
+            hue: AtchaHue.shared,
+          ),
         ],
       ),
     );
@@ -684,7 +739,6 @@ class _ArtPrecacheState extends State<_ArtPrecache> {
             'this_or_that',
             'what_would_you_do',
             'red_green',
-            'guess',
           ])
             ?AtchaArtwork.forGameType(key),
           AtchaArtwork.miniQuiz,

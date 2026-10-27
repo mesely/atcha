@@ -5,6 +5,7 @@ import 'package:atcha/features/dates/data/important_dates_repository.dart';
 import 'package:atcha/features/dates/domain/important_date.dart';
 import 'package:atcha/features/insights/data/insights_repository.dart';
 import 'package:atcha/features/memories/data/memory_repository.dart';
+import 'package:atcha/features/monthly_review/data/monthly_review_repository.dart';
 import 'package:atcha/features/saved/data/saved_items_repository.dart';
 import 'package:atcha/features/session/data/session_repository.dart';
 import 'package:atcha/features/session/domain/session_snapshot.dart';
@@ -24,6 +25,7 @@ import '../../fakes/fake_space_repositories.dart';
 import '../../fakes/fake_us_repository.dart';
 import '../../helpers/golden.dart';
 import '../../helpers/pump.dart';
+import '../monthly_review/fake_review_repository.dart';
 
 /// Fresh in-memory preferences, optionally pre-filled.
 Future<SharedPreferences> testPrefs([
@@ -44,6 +46,7 @@ List<Override> usOverrides({
   FakeInsightsRepository? insights,
   FakeSavedItemsRepository? saved,
   FakeWeeklyRepository? weekly,
+  MonthlyReviewRepository? reviews,
 }) => [
   sharedPreferencesProvider.overrideWithValue(prefs),
   sessionRepositoryProvider.overrideWithValue(FakeSessionRepository(session)),
@@ -61,6 +64,9 @@ List<Override> usOverrides({
     saved ?? FakeSavedItemsRepository(items: BizFixtures.savedItems()),
   ),
   weeklyRepositoryProvider.overrideWithValue(weekly ?? FakeWeeklyRepository()),
+  monthlyReviewRepositoryProvider.overrideWithValue(
+    reviews ?? FakeMonthlyReviewRepository(windowOpen: false),
+  ),
 ];
 
 /// A calm, ordinary week for the Biz weekly card.

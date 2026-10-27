@@ -283,12 +283,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, other{{count} oyun tamamladınız.}}'**
   String insightGamesCompleted(int count);
 
-  /// No description provided for @insightDiscoveries.
-  ///
-  /// In tr, this message translates to:
-  /// **'{count, plural, other{Tahminlerde {count} yeni şey keşfettiniz.}}'**
-  String insightDiscoveries(int count);
-
   /// No description provided for @milestoneOrdinal.
   ///
   /// In tr, this message translates to:
@@ -636,12 +630,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bunun için partnerinin de katılması gerekiyor.'**
   String get failurePartnerRequired;
-
-  /// No description provided for @failurePredictionRequired.
-  ///
-  /// In tr, this message translates to:
-  /// **'Devam etmeden önce bir tahmin bırak.'**
-  String get failurePredictionRequired;
 
   /// No description provided for @failureToneNotEnabled.
   ///
@@ -1465,18 +1453,6 @@ abstract class AppLocalizations {
   /// **'{value}/{steps} · {label}'**
   String answerScaleWithLabel(int value, int steps, String label);
 
-  /// No description provided for @predictionCta.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name} ne yazdı, tahmin et'**
-  String predictionCta(String name);
-
-  /// No description provided for @predictionClose.
-  ///
-  /// In tr, this message translates to:
-  /// **'Çok yakın'**
-  String get predictionClose;
-
   /// No description provided for @revealAddNote.
   ///
   /// In tr, this message translates to:
@@ -1596,12 +1572,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Oyunlar yüklenemedi.'**
   String get playLoadErrorTitle;
-
-  /// No description provided for @playModePredict.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tahmin'**
-  String get playModePredict;
 
   /// No description provided for @playModeMatch.
   ///
@@ -3013,12 +2983,6 @@ abstract class AppLocalizations {
   /// **'Neler keşfettik?'**
   String get deckToSummary;
 
-  /// No description provided for @deckJudgeClose.
-  ///
-  /// In tr, this message translates to:
-  /// **'Çok yakın'**
-  String get deckJudgeClose;
-
   /// No description provided for @scalePickHint.
   ///
   /// In tr, this message translates to:
@@ -3036,12 +3000,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Mühürle ve gönder'**
   String get answerSeal;
-
-  /// No description provided for @answerNextGuess.
-  ///
-  /// In tr, this message translates to:
-  /// **'Devam: tahminin'**
-  String get answerNextGuess;
 
   /// No description provided for @lockedYourCopy.
   ///
@@ -3280,7 +3238,7 @@ abstract class AppLocalizations {
   /// No description provided for @playHubGuidesSubtitle.
   ///
   /// In tr, this message translates to:
-  /// **'Acele etmeden, adım adım birlikte'**
+  /// **'Bir konuya birkaç adımla, birlikte. Ara verip sonra devam edebilirsiniz.'**
   String get playHubGuidesSubtitle;
 
   /// No description provided for @playHubIdeasSubtitle.
@@ -3382,7 +3340,7 @@ abstract class AppLocalizations {
   /// No description provided for @guidesLead.
   ///
   /// In tr, this message translates to:
-  /// **'Birlikte, acele etmeden yapılan kısa sohbetler ve küçük ritüeller. Her biri 5–15 dakika.'**
+  /// **'Bir konuya tek soruyla değil, birkaç adımla birlikte bakarsınız. İstediğiniz yerde ara verebilirsiniz; sonunda cevaplarınız yan yana durur.'**
   String get guidesLead;
 
   /// No description provided for @guidesFeaturedEyebrow.
@@ -3670,7 +3628,7 @@ abstract class AppLocalizations {
   /// No description provided for @themesLead.
   ///
   /// In tr, this message translates to:
-  /// **'Bir konu seçin; oyunlarla ve yolculuklarla biraz daha yakından bakın.'**
+  /// **'İsterseniz bir konu seçip oyunlarla ve yolculuklarla yakından bakabilirsiniz. Yıldızlar, birlikte ne kadar yol aldığınızı gösterir; bir not değildir.'**
   String get themesLead;
 
   /// No description provided for @themesLoadErrorTitle.
@@ -3682,7 +3640,7 @@ abstract class AppLocalizations {
   /// No description provided for @themePlayAsTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Bu konuyu şöyle oynayın'**
+  /// **'Bu konuyu nasıl oynamak istersiniz?'**
   String get themePlayAsTitle;
 
   /// No description provided for @themeFullRound.
@@ -5224,7 +5182,7 @@ abstract class AppLocalizations {
   /// No description provided for @whyConstructBody.
   ///
   /// In tr, this message translates to:
-  /// **'{construct, select, curiosity{Birbirinizi yeniden tanımak için küçük, merak uyandıran bir soru.} self_disclosure{Kendinden küçük bir parçayı paylaşmak; karşılıklı olduğunda yakınlığı besleyebilir.} responsiveness{Önemli olan cevabın kendisinden çok, nasıl karşılandığı: dinlenmek, anlaşılmak.} capitalization{Sevindiren bir şeyi birlikte büyütmek, iyi anları daha görünür kılar.} appreciation{Fark ettiğin küçük iyilikleri söze dökmek.} self_expansion{Yeni ve heyecan veren şeyleri birlikte hayal etmek ya da denemek.} empathic_accuracy{Partnerinin ne diyeceğini tahmin edip sonra sormak. Amaç doğru bilmek değil, merak etmek.} repair{Bir gerginlikten sonra yeniden yakınlaşmanın yollarını konuşmak.} shared_meaning{Hayallerinizi, ritüellerinizi ve sizi siz yapan şeyleri konuşmak.} family_boundaries{İki aile arasında ikinizin nasıl bir “biz” kurduğunu konuşmak.} play{Birlikte gülmek ve eğlenmek de ilişkinin bir parçası.} sexual_communication{Yakınlık hakkında rahat ve saygılı konuşabilmek.} other{Birbirinizi yeniden tanımak için küçük, merak uyandıran bir soru.}}'**
+  /// **'{construct, select, curiosity{Birbirinizi yeniden tanımak için küçük, merak uyandıran bir soru.} self_disclosure{Kendinden küçük bir parçayı paylaşmak; karşılıklı olduğunda yakınlığı besleyebilir.} responsiveness{Önemli olan cevabın kendisinden çok, nasıl karşılandığı: dinlenmek, anlaşılmak.} capitalization{Sevindiren bir şeyi birlikte büyütmek, iyi anları daha görünür kılar.} appreciation{Fark ettiğin küçük iyilikleri söze dökmek.} self_expansion{Yeni ve heyecan veren şeyleri birlikte hayal etmek ya da denemek.} empathic_accuracy{Aynı soruya verdiğiniz cevapları yan yana görüp nerede benzediğinizi, nerede ayrıldığınızı merak etmek. Amaç haklı çıkmak değil, birbirinizi daha iyi anlamak.} repair{Bir gerginlikten sonra yeniden yakınlaşmanın yollarını konuşmak.} shared_meaning{Hayallerinizi, ritüellerinizi ve sizi siz yapan şeyleri konuşmak.} family_boundaries{İki aile arasında ikinizin nasıl bir “biz” kurduğunu konuşmak.} play{Birlikte gülmek ve eğlenmek de ilişkinin bir parçası.} sexual_communication{Yakınlık hakkında rahat ve saygılı konuşabilmek.} other{Birbirinizi yeniden tanımak için küçük, merak uyandıran bir soru.}}'**
   String whyConstructBody(String construct);
 
   /// No description provided for @whyNoEvidence.
@@ -5281,71 +5239,11 @@ abstract class AppLocalizations {
   /// **'Atcha HS bir terapi ya da danışmanlık hizmeti değildir. Sorular sohbet başlatmak içindir; ilişkinizi puanlamaz, teşhis koymaz.'**
   String get safetyLead;
 
-  /// No description provided for @safetyHelpTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kendini güvende hissetmiyorsan'**
-  String get safetyHelpTitle;
-
-  /// No description provided for @safetyHelpBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'İlişkinde baskı, tehdit ya da şiddet yaşıyorsan yalnız değilsin. Bu ekranı açtığını partnerin görmez; hiçbir bildirim gitmez.'**
-  String get safetyHelpBody;
-
-  /// No description provided for @safety112.
-  ///
-  /// In tr, this message translates to:
-  /// **'112 Acil Çağrı'**
-  String get safety112;
-
-  /// No description provided for @safety112Detail.
-  ///
-  /// In tr, this message translates to:
-  /// **'Hayati tehlike ya da şiddet anında'**
-  String get safety112Detail;
-
-  /// No description provided for @safetyAlo183.
-  ///
-  /// In tr, this message translates to:
-  /// **'ALO 183'**
-  String get safetyAlo183;
-
-  /// No description provided for @safetyAlo183Detail.
-  ///
-  /// In tr, this message translates to:
-  /// **'Aile, kadın, çocuk ve engelli sosyal destek hattı'**
-  String get safetyAlo183Detail;
-
-  /// No description provided for @safetyKades.
-  ///
-  /// In tr, this message translates to:
-  /// **'KADES'**
-  String get safetyKades;
-
-  /// No description provided for @safetyKadesDetail.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kadın Acil Destek uygulaması; uygulama mağazasında “KADES” olarak bulunur.'**
-  String get safetyKadesDetail;
-
-  /// No description provided for @safetyCall.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ara'**
-  String get safetyCall;
-
   /// No description provided for @safetyProfessional.
   ///
   /// In tr, this message translates to:
   /// **'Sizi zorlayan konularda bir psikolog ya da çift danışmanıyla konuşmak iyi bir adım olabilir.'**
   String get safetyProfessional;
-
-  /// No description provided for @safetyQuickExit.
-  ///
-  /// In tr, this message translates to:
-  /// **'Hızlı çık'**
-  String get safetyQuickExit;
 
   /// No description provided for @premiumFreeTitle.
   ///
@@ -6496,13 +6394,13 @@ abstract class AppLocalizations {
   /// No description provided for @soloPlayOnOnePhone.
   ///
   /// In tr, this message translates to:
-  /// **'Tek telefonda oynayın'**
+  /// **'Tek telefonda da oynayabilirsiniz'**
   String get soloPlayOnOnePhone;
 
   /// No description provided for @soloSideBySideTake.
   ///
   /// In tr, this message translates to:
-  /// **'Yan yanayken sırayla cevaplayın; sonda birlikte açılsın.'**
+  /// **'Yan yana olduğunuzda sırayla cevaplayıp sonda birlikte açabilirsiniz.'**
   String get soloSideBySideTake;
 
   /// No description provided for @checkinCloseness.
@@ -6697,30 +6595,6 @@ abstract class AppLocalizations {
   /// **'Doğru cevap'**
   String get resultAnswer;
 
-  /// No description provided for @resultGuessedRight.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bildin!'**
-  String get resultGuessedRight;
-
-  /// No description provided for @resultNotThisTime.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu sefer olmadı'**
-  String get resultNotThisTime;
-
-  /// No description provided for @resultKnows.
-  ///
-  /// In tr, this message translates to:
-  /// **'{partnerName} seni bildi'**
-  String resultKnows(String partnerName);
-
-  /// No description provided for @resultGuessedDifferently.
-  ///
-  /// In tr, this message translates to:
-  /// **'{partnerName} farklı tahmin etti'**
-  String resultGuessedDifferently(String partnerName);
-
   /// No description provided for @resultExactlySameOrder.
   ///
   /// In tr, this message translates to:
@@ -6786,12 +6660,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bizim için kaydet'**
   String get personalSaveForTwoUs;
-
-  /// No description provided for @roundsGuess.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tahminin · {partnerName}'**
-  String roundsGuess(String partnerName);
 
   /// No description provided for @convoTyping.
   ///
@@ -7381,48 +7249,6 @@ abstract class AppLocalizations {
   /// **'Seçili'**
   String get settingsLanguageSelected;
 
-  /// No description provided for @safetyEmergencyTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'{number} Acil Çağrı'**
-  String safetyEmergencyTitle(String number);
-
-  /// No description provided for @safetyPoliceTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'{number} Polis'**
-  String safetyPoliceTitle(String number);
-
-  /// No description provided for @safetyPoliceDetail.
-  ///
-  /// In tr, this message translates to:
-  /// **'Şiddeti ya da tehdidi bildirmek için'**
-  String get safetyPoliceDetail;
-
-  /// No description provided for @safetyDomesticDetail.
-  ///
-  /// In tr, this message translates to:
-  /// **'Aile içi şiddet için ücretsiz, gizli destek'**
-  String get safetyDomesticDetail;
-
-  /// No description provided for @safetyNoLocalTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bulunduğun yerin acil numarası'**
-  String get safetyNoLocalTitle;
-
-  /// No description provided for @safetyNoLocalBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Hayati bir tehlike varsa bulunduğun yerin acil numarasını ara. Bir doktor, güvendiğin biri ya da yerel bir destek hizmeti, yaşadığın yerdeki doğru hattı bulmana yardım edebilir.'**
-  String get safetyNoLocalBody;
-
-  /// No description provided for @safetyRegionNote.
-  ///
-  /// In tr, this message translates to:
-  /// **'Hatlar telefonunun ayarlı olduğu bölgeye göre gösterilir. Numaralar ve saatler değişebilir; emin değilsen yerel olarak kontrol et.'**
-  String get safetyRegionNote;
-
   /// No description provided for @localReminderBody.
   ///
   /// In tr, this message translates to:
@@ -7842,23 +7668,11 @@ abstract class AppLocalizations {
   /// **'Mesaj'**
   String get discussMessageActions;
 
-  /// No description provided for @weeklyPredictName.
-  ///
-  /// In tr, this message translates to:
-  /// **'Haftanın Tahmin Oyunu'**
-  String get weeklyPredictName;
-
   /// No description provided for @weeklyAuctionName.
   ///
   /// In tr, this message translates to:
   /// **'Haftanın Açık Artırması'**
   String get weeklyAuctionName;
-
-  /// No description provided for @weeklyEntryPredictLine.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu hafta: bir listeyi doğru sıraya dizmeye çalışın, sonra birlikte görün.'**
-  String get weeklyEntryPredictLine;
 
   /// No description provided for @weeklyEntryAuctionLine.
   ///
@@ -7890,29 +7704,11 @@ abstract class AppLocalizations {
   /// **'{name} cevapladı. Sıra sende.'**
   String weeklyPartnerAnswered(String name);
 
-  /// No description provided for @weeklyPredictHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sürükleyin ya da okları kullanın. En üstte, listenin başında olduğunu düşündüğünüz olsun.'**
-  String get weeklyPredictHint;
-
   /// No description provided for @weeklyPoints.
   ///
   /// In tr, this message translates to:
   /// **'{points} puan'**
   String weeklyPoints(int points);
-
-  /// No description provided for @weeklyPredictExact.
-  ///
-  /// In tr, this message translates to:
-  /// **'{count} tam isabet'**
-  String weeklyPredictExact(int count);
-
-  /// No description provided for @weeklyPredictTruth.
-  ///
-  /// In tr, this message translates to:
-  /// **'Gerçek sıra'**
-  String get weeklyPredictTruth;
 
   /// No description provided for @weeklyAuctionBudget.
   ///
@@ -8427,7 +8223,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumFreeWeekly.
   ///
   /// In tr, this message translates to:
-  /// **'Haftanın oyunu: düello, tahmin ve açık artırma'**
+  /// **'Haftanın oyunu: düello, sıralama ve açık artırma'**
   String get premiumFreeWeekly;
 
   /// No description provided for @premiumFreeTalk.
@@ -8490,143 +8286,11 @@ abstract class AppLocalizations {
   /// **'Giriş yap'**
   String get authReviewContinue;
 
-  /// No description provided for @todayQuizTagline.
-  ///
-  /// In tr, this message translates to:
-  /// **'Küçük keşifler'**
-  String get todayQuizTagline;
-
-  /// No description provided for @todayGameTagline.
-  ///
-  /// In tr, this message translates to:
-  /// **'İçinden geleni seç'**
-  String get todayGameTagline;
-
   /// No description provided for @todaySummaryBrowse.
   ///
   /// In tr, this message translates to:
   /// **'Bugünün listesi burada.'**
   String get todaySummaryBrowse;
-
-  /// No description provided for @moodAsk.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugün nasılsın?'**
-  String get moodAsk;
-
-  /// No description provided for @moodBright.
-  ///
-  /// In tr, this message translates to:
-  /// **'Çok iyi'**
-  String get moodBright;
-
-  /// No description provided for @moodGood.
-  ///
-  /// In tr, this message translates to:
-  /// **'İyi'**
-  String get moodGood;
-
-  /// No description provided for @moodCalm.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sakin'**
-  String get moodCalm;
-
-  /// No description provided for @moodTired.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yorgun'**
-  String get moodTired;
-
-  /// No description provided for @moodHeavy.
-  ///
-  /// In tr, this message translates to:
-  /// **'Zor bir gün'**
-  String get moodHeavy;
-
-  /// No description provided for @moodNeedQuiet.
-  ///
-  /// In tr, this message translates to:
-  /// **'Biraz sessizlik'**
-  String get moodNeedQuiet;
-
-  /// No description provided for @moodNeedHug.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sarılmak'**
-  String get moodNeedHug;
-
-  /// No description provided for @moodNeedTalk.
-  ///
-  /// In tr, this message translates to:
-  /// **'Konuşmak'**
-  String get moodNeedTalk;
-
-  /// No description provided for @moodNeedHelp.
-  ///
-  /// In tr, this message translates to:
-  /// **'Biraz yardım'**
-  String get moodNeedHelp;
-
-  /// No description provided for @moodNeedCelebrate.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kutlamak'**
-  String get moodNeedCelebrate;
-
-  /// No description provided for @moodReplyHere.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yanındayım'**
-  String get moodReplyHere;
-
-  /// No description provided for @moodReplyTonight.
-  ///
-  /// In tr, this message translates to:
-  /// **'Akşam konuşalım'**
-  String get moodReplyTonight;
-
-  /// No description provided for @moodReplyHeart.
-  ///
-  /// In tr, this message translates to:
-  /// **'Seni seviyorum'**
-  String get moodReplyHeart;
-
-  /// No description provided for @moodNeedLine.
-  ///
-  /// In tr, this message translates to:
-  /// **'{need} iyi gelir'**
-  String moodNeedLine(Object need);
-
-  /// No description provided for @moodPartnerReplied.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name}: {reply}'**
-  String moodPartnerReplied(Object name, Object reply);
-
-  /// No description provided for @moodPartnerState.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name}: {mood}'**
-  String moodPartnerState(Object mood, Object name);
-
-  /// No description provided for @moodYours.
-  ///
-  /// In tr, this message translates to:
-  /// **'Senin hâlin'**
-  String get moodYours;
-
-  /// No description provided for @moodNeedPrompt.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugün ne iyi gelir? (isteğe bağlı)'**
-  String get moodNeedPrompt;
-
-  /// No description provided for @moodClear.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugünkü hâlimi kaldır'**
-  String get moodClear;
 
   /// No description provided for @presenceHere.
   ///
@@ -9144,12 +8808,6 @@ abstract class AppLocalizations {
   /// **'{stage} aşamasına {n} soru kaldı'**
   String bondNextLine(int n, String stage);
 
-  /// No description provided for @bondTopicPrompt.
-  ///
-  /// In tr, this message translates to:
-  /// **'{topic} konusunda birbirinizi daha iyi tanıyın'**
-  String bondTopicPrompt(String topic);
-
   /// No description provided for @bondDeepest.
   ///
   /// In tr, this message translates to:
@@ -9171,7 +8829,7 @@ abstract class AppLocalizations {
   /// No description provided for @bondAnother.
   ///
   /// In tr, this message translates to:
-  /// **'Başka konu öner'**
+  /// **'Başka bir konu'**
   String get bondAnother;
 
   /// No description provided for @bondPlaying.
@@ -9183,7 +8841,7 @@ abstract class AppLocalizations {
   /// No description provided for @bondKeepGoing.
   ///
   /// In tr, this message translates to:
-  /// **'Devam edin'**
+  /// **'Devam etmek isterseniz'**
   String get bondKeepGoing;
 
   /// No description provided for @bondNextTopic.
@@ -9197,6 +8855,1254 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{topic}, {stage}'**
   String bondCoverSemantics(String stage, String topic);
+
+  /// No description provided for @journeyProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done}/{total}'**
+  String journeyProgress(int done, int total);
+
+  /// No description provided for @journeyProgressSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam ediyor. Yanıtlanan soru: {done}, toplam: {total}'**
+  String journeyProgressSemantics(int done, int total);
+
+  /// No description provided for @guideHowIntro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yolculuk, bir konuya tek soruyla değil, birkaç adımla birlikte bakmaktır.'**
+  String get guideHowIntro;
+
+  /// No description provided for @bondWhy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Neden bu?'**
+  String get bondWhy;
+
+  /// No description provided for @bondWhyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu konuyu neden önerdik?'**
+  String get bondWhyTitle;
+
+  /// No description provided for @bondWhyLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir not ya da puan değil; yalnızca Atcha\'da birlikte yaptıklarınıza bakıyoruz.'**
+  String get bondWhyLead;
+
+  /// No description provided for @bondWhyKinTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Az önce {topic} konusuna baktınız'**
+  String bondWhyKinTitle(String topic);
+
+  /// No description provided for @bondWhyKinDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu konu ona yakın duruyor.'**
+  String get bondWhyKinDetail;
+
+  /// No description provided for @bondWhyNearTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir sonraki aşamaya yakınsınız'**
+  String get bondWhyNearTitle;
+
+  /// No description provided for @bondWhyStartedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu konuya başlamıştınız'**
+  String get bondWhyStartedTitle;
+
+  /// No description provided for @bondWhyStartedDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an {stage} aşamasındasınız.'**
+  String bondWhyStartedDetail(String stage);
+
+  /// No description provided for @bondWhyFreshTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu konuya henüz bakmadınız'**
+  String get bondWhyFreshTitle;
+
+  /// No description provided for @bondWhyFreshDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni bir konuyla başlamak da iyi gelebilir.'**
+  String get bondWhyFreshDetail;
+
+  /// No description provided for @bondWhyDeepestTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu konuda en derin aşamadasınız'**
+  String get bondWhyDeepestTitle;
+
+  /// No description provided for @bondWhyDeepestDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'İsterseniz yine de dönüp bakabilirsiniz.'**
+  String get bondWhyDeepestDetail;
+
+  /// No description provided for @bondWhyVarietyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öneri gün içinde değişir'**
+  String get bondWhyVarietyTitle;
+
+  /// No description provided for @bondWhyVarietyDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aklınıza yatmadıysa başka bir konuya geçebilirsiniz.'**
+  String get bondWhyVarietyDetail;
+
+  /// No description provided for @bondWhyClose.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anladım'**
+  String get bondWhyClose;
+
+  /// No description provided for @themesQuizzes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Quiz\'ler'**
+  String get themesQuizzes;
+
+  /// No description provided for @bondStarsNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yıldızlar, bu konuda birlikte ne kadar yol aldığınızı gösterir; bir not değildir.'**
+  String get bondStarsNote;
+
+  /// No description provided for @weeklyRankingName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftanın Sıralama Oyunu'**
+  String get weeklyRankingName;
+
+  /// No description provided for @weeklyEntryRankingLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta bir listeyi doğru sıraya dizmek ister misiniz? Sonra sonucu birlikte görürsünüz.'**
+  String get weeklyEntryRankingLine;
+
+  /// No description provided for @weeklyRankingHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sürükleyerek ya da oklarla sıralayabilirsiniz. En üstte, sizce listenin başında olan yer alsın.'**
+  String get weeklyRankingHint;
+
+  /// No description provided for @weeklyRankingExact.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} tanesi tam yerinde'**
+  String weeklyRankingExact(int count);
+
+  /// No description provided for @weeklyRankingTruth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gerçek sıra'**
+  String get weeklyRankingTruth;
+
+  /// No description provided for @roundsAbout.
+  ///
+  /// In tr, this message translates to:
+  /// **'{partnerName} hakkında'**
+  String roundsAbout(String partnerName);
+
+  /// No description provided for @todayRoundSize.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} soru'**
+  String todayRoundSize(int count);
+
+  /// No description provided for @todayAnswerKept.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevabın saklandı'**
+  String get todayAnswerKept;
+
+  /// No description provided for @talkSheetTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşalım mı?'**
+  String get talkSheetTitle;
+
+  /// No description provided for @talkSheetLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir konu yazabilir ya da bir saat seçebilirsin. {name} de görür.'**
+  String talkSheetLead(String name);
+
+  /// No description provided for @talkFieldTopic.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konu'**
+  String get talkFieldTopic;
+
+  /// No description provided for @talkFieldTime.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zaman'**
+  String get talkFieldTime;
+
+  /// No description provided for @talkTopicHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örn. Hafta sonunu konuşalım'**
+  String get talkTopicHint;
+
+  /// No description provided for @talkWhenTonight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu akşam'**
+  String get talkWhenTonight;
+
+  /// No description provided for @talkWhenTomorrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarın'**
+  String get talkWhenTomorrow;
+
+  /// No description provided for @talkWhenPick.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saat seç'**
+  String get talkWhenPick;
+
+  /// No description provided for @talkSave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get talkSave;
+
+  /// No description provided for @talkAddSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşmak istediğin bir şey ekle'**
+  String get talkAddSemantics;
+
+  /// No description provided for @talkLaterChip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra konuşalım mı?'**
+  String get talkLaterChip;
+
+  /// No description provided for @talkLaterSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraya ayrıldı'**
+  String get talkLaterSaved;
+
+  /// No description provided for @talkCardTonight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu akşam'**
+  String get talkCardTonight;
+
+  /// No description provided for @talkCardToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get talkCardToday;
+
+  /// No description provided for @talkCardTomorrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarın'**
+  String get talkCardTomorrow;
+
+  /// No description provided for @talkCardWanted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşmak istediğiniz'**
+  String get talkCardWanted;
+
+  /// No description provided for @talkCardBackTo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra dönelim dediğiniz'**
+  String get talkCardBackTo;
+
+  /// No description provided for @talkAtQuestion.
+  ///
+  /// In tr, this message translates to:
+  /// **'{at} konuşalım mı?'**
+  String talkAtQuestion(String at);
+
+  /// No description provided for @talkRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaldır'**
+  String get talkRemove;
+
+  /// No description provided for @talkSaveFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydedilemedi. Bir daha dener misin?'**
+  String get talkSaveFailed;
+
+  /// No description provided for @inboxTalkTopic.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} konuşmak istediği bir konu bıraktı'**
+  String inboxTalkTopic(String name);
+
+  /// No description provided for @convoGuideLater.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütün adımları bitirince burada konuşabilirsiniz.'**
+  String get convoGuideLater;
+
+  /// No description provided for @bondInvite.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birbirinizi bu konuda biraz daha tanımak ister misiniz?'**
+  String get bondInvite;
+
+  /// No description provided for @monthlyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu Ay Biz'**
+  String get monthlyTitle;
+
+  /// No description provided for @monthlyEntryEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu Ay Biz'**
+  String get monthlyEntryEyebrow;
+
+  /// No description provided for @monthlyEntryInviteTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{monthTo} birlikte dönüp bakmak ister misiniz?'**
+  String monthlyEntryInviteTitle(String monthTo);
+
+  /// No description provided for @monthlyEntryInviteBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce ayrı ayrı, sonra birlikte. Yaklaşık 6 dakika; isterseniz bir soruyu atlayabilirsiniz.'**
+  String get monthlyEntryInviteBody;
+
+  /// No description provided for @monthlyEntryStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlayalım'**
+  String get monthlyEntryStart;
+
+  /// No description provided for @monthlyEntryResumeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaldığınız yerden devam edebilirsiniz'**
+  String get monthlyEntryResumeTitle;
+
+  /// No description provided for @monthlyEntryResumeBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplarınız kaydedildi; acele yok.'**
+  String get monthlyEntryResumeBody;
+
+  /// No description provided for @monthlyEntryResume.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam edelim'**
+  String get monthlyEntryResume;
+
+  /// No description provided for @monthlyEntryWaitingTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplarınız kapalı zarfta'**
+  String get monthlyEntryWaitingTitle;
+
+  /// No description provided for @monthlyEntryWaitingBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{partner} de bitirince birlikte açarsınız.'**
+  String monthlyEntryWaitingBody(String partner);
+
+  /// No description provided for @monthlyEntryOpenedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplar açıldı'**
+  String get monthlyEntryOpenedTitle;
+
+  /// No description provided for @monthlyEntryOpenedBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aynı ayı iki bakıştan gördünüz.'**
+  String get monthlyEntryOpenedBody;
+
+  /// No description provided for @monthlyEntryOpened.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplara bakalım'**
+  String get monthlyEntryOpened;
+
+  /// No description provided for @monthlyEntryTalkTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte konuşmak ister misiniz?'**
+  String get monthlyEntryTalkTitle;
+
+  /// No description provided for @monthlyEntryTalkBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazır olduğunuzda buradan devam edebilirsiniz.'**
+  String get monthlyEntryTalkBody;
+
+  /// No description provided for @monthlyEntryQuiet.
+  ///
+  /// In tr, this message translates to:
+  /// **'{monthTo} dönüp bakmak için biraz daha vaktiniz var'**
+  String monthlyEntryQuiet(String monthTo);
+
+  /// No description provided for @monthlyEntryNotNow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ay olmasın'**
+  String get monthlyEntryNotNow;
+
+  /// No description provided for @monthlyTodayReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu Ay Biz hazır · yaklaşık 6 dakika'**
+  String get monthlyTodayReady;
+
+  /// No description provided for @monthlyTodayContinue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu Ay Biz için kaldığınız yerden devam edebilirsiniz'**
+  String get monthlyTodayContinue;
+
+  /// No description provided for @monthlyTodayOpened.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu Ay Biz\'de cevaplar açıldı'**
+  String get monthlyTodayOpened;
+
+  /// No description provided for @monthlyTodayTalk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu Ay Biz\'de konuşma sizi bekliyor'**
+  String get monthlyTodayTalk;
+
+  /// No description provided for @monthlyIntroTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{month} nasıl geçti?'**
+  String monthlyIntroTitle(String month);
+
+  /// No description provided for @monthlyIntroBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her soruyu önce kendi başınıza yanıtlarsınız. İkiniz de bitirince cevaplar yan yana açılır; sonra isterseniz birlikte konuşursunuz.'**
+  String get monthlyIntroBody;
+
+  /// No description provided for @monthlyIntroOpenUntil.
+  ///
+  /// In tr, this message translates to:
+  /// **'{dateTo} kadar açık.'**
+  String monthlyIntroOpenUntil(String dateTo);
+
+  /// No description provided for @monthlyIntroStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlayalım'**
+  String get monthlyIntroStart;
+
+  /// No description provided for @monthlyIntroLater.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra devam ederim'**
+  String get monthlyIntroLater;
+
+  /// No description provided for @monthlyIntroWhy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Neden bu?'**
+  String get monthlyIntroWhy;
+
+  /// No description provided for @monthlyWhyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Neden bunu soruyoruz?'**
+  String get monthlyWhyTitle;
+
+  /// No description provided for @monthlyWhyHonest.
+  ///
+  /// In tr, this message translates to:
+  /// **'Araştırmaya dayalı bir fikir; klinik bir ölçek ya da terapi değil.'**
+  String get monthlyWhyHonest;
+
+  /// No description provided for @monthlyWhyIntro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu Ay Biz, ayı birlikte hatırlamanız, birbirinizi dinlemeniz ve gelecek ay için küçük bir şey bulmanız için. Puan vermez, kimseyi kıyaslamaz; yalnızca ikinizin sözcükleri kalır.'**
+  String get monthlyWhyIntro;
+
+  /// No description provided for @monthlyWhyClose.
+  ///
+  /// In tr, this message translates to:
+  /// **'Anladım'**
+  String get monthlyWhyClose;
+
+  /// No description provided for @monthlyChapterAnswers.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplar'**
+  String get monthlyChapterAnswers;
+
+  /// No description provided for @monthlyChapterEnvelope.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapalı zarf'**
+  String get monthlyChapterEnvelope;
+
+  /// No description provided for @monthlyChapterOpening.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açılış'**
+  String get monthlyChapterOpening;
+
+  /// No description provided for @monthlyChapterTalk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşma'**
+  String get monthlyChapterTalk;
+
+  /// No description provided for @monthlyChapterSeal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mühür'**
+  String get monthlyChapterSeal;
+
+  /// No description provided for @monthlyPathStep.
+  ///
+  /// In tr, this message translates to:
+  /// **'{chapter} · {n} / {total}'**
+  String monthlyPathStep(int n, int total, String chapter);
+
+  /// No description provided for @monthlyPathSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu Ay Biz yolu: {chapter}'**
+  String monthlyPathSemantics(String chapter);
+
+  /// No description provided for @monthlyHeartHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğru ya da yanlış yok; yalnızca bu ay nasıl hissettiğiniz.'**
+  String get monthlyHeartHint;
+
+  /// No description provided for @monthlyWordHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tek bir kelime'**
+  String get monthlyWordHint;
+
+  /// No description provided for @monthlyTextHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birkaç kelime yeter'**
+  String get monthlyTextHint;
+
+  /// No description provided for @monthlyStarLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bunu konuşmak isterim'**
+  String get monthlyStarLabel;
+
+  /// No description provided for @monthlyPrivateLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnızca bende kalsın'**
+  String get monthlyPrivateLabel;
+
+  /// No description provided for @monthlyPrivateHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevabınız açılışta görünmez.'**
+  String get monthlyPrivateHint;
+
+  /// No description provided for @monthlySkip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu soruyu atla'**
+  String get monthlySkip;
+
+  /// No description provided for @monthlyNext.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam'**
+  String get monthlyNext;
+
+  /// No description provided for @monthlySend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönder'**
+  String get monthlySend;
+
+  /// No description provided for @monthlyStartersLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'İsterseniz bunlardan biriyle başlayabilirsiniz:'**
+  String get monthlyStartersLabel;
+
+  /// No description provided for @monthlyStarter1.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bana çay yaptı'**
+  String get monthlyStarter1;
+
+  /// No description provided for @monthlyStarter2.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beni güldürdü'**
+  String get monthlyStarter2;
+
+  /// No description provided for @monthlyStarter3.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beni dinledi'**
+  String get monthlyStarter3;
+
+  /// No description provided for @monthlyStarter4.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir şey fark etti'**
+  String get monthlyStarter4;
+
+  /// No description provided for @monthlyWaitTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplarınız kapalı zarfta'**
+  String get monthlyWaitTitle;
+
+  /// No description provided for @monthlyWaitBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{partner} de bitirince ikiniz birlikte açarsınız. Acele yok.'**
+  String monthlyWaitBody(String partner);
+
+  /// No description provided for @monthlyWaitPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'{partner} yanıtlıyor'**
+  String monthlyWaitPartner(String partner);
+
+  /// No description provided for @monthlyWaitSteps.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done} / {total} adım'**
+  String monthlyWaitSteps(int done, int total);
+
+  /// No description provided for @monthlyWaitLater.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra bakarım'**
+  String get monthlyWaitLater;
+
+  /// No description provided for @monthlyRevealTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplar açıldı'**
+  String get monthlyRevealTitle;
+
+  /// No description provided for @monthlyRevealLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aynı ayı iki bakıştan gördünüz.'**
+  String get monthlyRevealLead;
+
+  /// No description provided for @monthlyGroupWord.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayın kelimesi'**
+  String get monthlyGroupWord;
+
+  /// No description provided for @monthlyGroupAppreciation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takdir'**
+  String get monthlyGroupAppreciation;
+
+  /// No description provided for @monthlyGroupMoment.
+  ///
+  /// In tr, this message translates to:
+  /// **'En güzel an'**
+  String get monthlyGroupMoment;
+
+  /// No description provided for @monthlyGroupPositions.
+  ///
+  /// In tr, this message translates to:
+  /// **'İki bakış'**
+  String get monthlyGroupPositions;
+
+  /// No description provided for @monthlyGroupStress.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sizi yoranlar'**
+  String get monthlyGroupStress;
+
+  /// No description provided for @monthlyGroupOther.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ayın başka yanları'**
+  String get monthlyGroupOther;
+
+  /// No description provided for @monthlyVantageNear.
+  ///
+  /// In tr, this message translates to:
+  /// **'Burada yakın duruyorsunuz.'**
+  String get monthlyVantageNear;
+
+  /// No description provided for @monthlyVantageApart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Burada farklı yerlerde duruyorsunuz.'**
+  String get monthlyVantageApart;
+
+  /// No description provided for @monthlyVantageHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'“Senin tarafında nasıldı?” diye sorabilirsiniz.'**
+  String get monthlyVantageHint;
+
+  /// No description provided for @monthlySameChoice.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de aynısını seçtiniz.'**
+  String get monthlySameChoice;
+
+  /// No description provided for @monthlyStarredBy.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} bunu konuşmak istiyor'**
+  String monthlyStarredBy(String name);
+
+  /// No description provided for @monthlyRevealNext.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir konu seçin'**
+  String get monthlyRevealNext;
+
+  /// No description provided for @monthlyRevealEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ay yan yana açılan cevap yok. İsterseniz yine de birlikte bir şey konuşabilirsiniz.'**
+  String get monthlyRevealEmpty;
+
+  /// No description provided for @monthlyYou.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen'**
+  String get monthlyYou;
+
+  /// No description provided for @monthlyTopicEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte'**
+  String get monthlyTopicEyebrow;
+
+  /// No description provided for @monthlyTopicTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ay üzerine konuşmak ister misiniz?'**
+  String get monthlyTopicTitle;
+
+  /// No description provided for @monthlyTopicLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplarınızdan birkaç öneri; hiçbirini seçmeyebilirsiniz.'**
+  String get monthlyTopicLead;
+
+  /// No description provided for @monthlyReasonStarred.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşaretlediğiniz bir şey'**
+  String get monthlyReasonStarred;
+
+  /// No description provided for @monthlyReasonApart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Burada farklı yerlerde duruyorsunuz'**
+  String get monthlyReasonApart;
+
+  /// No description provided for @monthlyReasonTogether.
+  ///
+  /// In tr, this message translates to:
+  /// **'Burada yakın duruyorsunuz'**
+  String get monthlyReasonTogether;
+
+  /// No description provided for @monthlyReasonMonth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ayın cevaplarından'**
+  String get monthlyReasonMonth;
+
+  /// No description provided for @monthlyTopicConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bunu konuşalım'**
+  String get monthlyTopicConfirm;
+
+  /// No description provided for @monthlyTopicNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ay konuşmayalım'**
+  String get monthlyTopicNone;
+
+  /// No description provided for @monthlyTopicEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ay için önerilecek bir konu yok. İsterseniz yine de oturup sohbet edebilirsiniz.'**
+  String get monthlyTopicEmpty;
+
+  /// No description provided for @monthlyTopicContinue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam'**
+  String get monthlyTopicContinue;
+
+  /// No description provided for @monthlyPauseEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte zaman'**
+  String get monthlyPauseEyebrow;
+
+  /// No description provided for @monthlyPauseTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Burada biraz size bırakalım.'**
+  String get monthlyPauseTitle;
+
+  /// No description provided for @monthlyPauseLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir yere oturup konuşmak ister misiniz? Çözmek zorunda değilsiniz. Sadece birbirinizi duyun.'**
+  String get monthlyPauseLead;
+
+  /// No description provided for @monthlyPauseTopic.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konu: {topic}'**
+  String monthlyPauseTopic(String topic);
+
+  /// No description provided for @monthlyPauseNoTopic.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ay bir konu seçmediniz. İsterseniz serbestçe sohbet edebilirsiniz.'**
+  String get monthlyPauseNoTopic;
+
+  /// No description provided for @monthlyPauseStarters.
+  ///
+  /// In tr, this message translates to:
+  /// **'Buradan başlayabilirsiniz'**
+  String get monthlyPauseStarters;
+
+  /// No description provided for @monthlyStarterPraise.
+  ///
+  /// In tr, this message translates to:
+  /// **'İsterseniz önce birbirinize “Bu ay sende en çok … beğendim” diyebilirsiniz.'**
+  String get monthlyStarterPraise;
+
+  /// No description provided for @monthlyStarterWish.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir dilek bırakmak ister misiniz? “Eğer … olursa, … yaparız.”'**
+  String get monthlyStarterWish;
+
+  /// No description provided for @monthlyPauseDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuştuk'**
+  String get monthlyPauseDone;
+
+  /// No description provided for @monthlyPauseLater.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonra'**
+  String get monthlyPauseLater;
+
+  /// No description provided for @monthlyPauseHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne kadar sürdüyse.'**
+  String get monthlyPauseHint;
+
+  /// No description provided for @monthlyAfterTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuştuktan sonra'**
+  String get monthlyAfterTitle;
+
+  /// No description provided for @monthlyAfterLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'İsterseniz küçük bir dilek ve küçük bir niyet bırakabilirsiniz. İkisi de boş kalabilir.'**
+  String get monthlyAfterLead;
+
+  /// No description provided for @monthlyAfterWish.
+  ///
+  /// In tr, this message translates to:
+  /// **'Küçük bir dilek'**
+  String get monthlyAfterWish;
+
+  /// No description provided for @monthlyAfterWishHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eğer … olursa, … yaparız.'**
+  String get monthlyAfterWishHint;
+
+  /// No description provided for @monthlyAfterOffer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Küçük bir niyet'**
+  String get monthlyAfterOffer;
+
+  /// No description provided for @monthlyAfterOfferHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önümüzdeki ay onun için yapmak istediğim küçük bir şey'**
+  String get monthlyAfterOfferHint;
+
+  /// No description provided for @monthlyAfterShare.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kartpostala eklensin'**
+  String get monthlyAfterShare;
+
+  /// No description provided for @monthlyAfterShareHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapatırsanız yalnızca sizde kalır.'**
+  String get monthlyAfterShareHint;
+
+  /// No description provided for @monthlyAfterContinue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kartpostala geç'**
+  String get monthlyAfterContinue;
+
+  /// No description provided for @monthlyCardEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ayın kartpostalı'**
+  String get monthlyCardEyebrow;
+
+  /// No description provided for @monthlyCardTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{month} sizinle geçti'**
+  String monthlyCardTitle(String month);
+
+  /// No description provided for @monthlyCardMonth.
+  ///
+  /// In tr, this message translates to:
+  /// **'{month} kartpostalı'**
+  String monthlyCardMonth(String month);
+
+  /// No description provided for @monthlyCardKeep.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saklayın'**
+  String get monthlyCardKeep;
+
+  /// No description provided for @monthlyCardShare.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşın'**
+  String get monthlyCardShare;
+
+  /// No description provided for @monthlyCardPrivate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kelimeleriniz ve ayın bir sahnesi. Yalnızca ikinizin görebileceği bir yerde saklanır.'**
+  String get monthlyCardPrivate;
+
+  /// No description provided for @monthlyCardShareNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşırsanız yalnızca kartpostalda görünen sözcükler gider.'**
+  String get monthlyCardShareNote;
+
+  /// No description provided for @monthlyCardPromise.
+  ///
+  /// In tr, this message translates to:
+  /// **'Söz'**
+  String get monthlyCardPromise;
+
+  /// No description provided for @monthlyCardTopic.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuştuğunuz: {topic}'**
+  String monthlyCardTopic(String topic);
+
+  /// No description provided for @monthlyCardShareText.
+  ///
+  /// In tr, this message translates to:
+  /// **'{month} kartpostalımız'**
+  String monthlyCardShareText(String month);
+
+  /// No description provided for @monthlySealNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuştuktan sonra mühürlenir.'**
+  String get monthlySealNone;
+
+  /// No description provided for @monthlySealHalf.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mührünüzün yarısı hazır. Mühür, ikiniz de konuştuğunuzu söylediğinizde tamamlanır.'**
+  String get monthlySealHalf;
+
+  /// No description provided for @monthlySealFull.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mühürlendi.'**
+  String get monthlySealFull;
+
+  /// No description provided for @monthlySealSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mühür: {state}'**
+  String monthlySealSemantics(String state);
+
+  /// No description provided for @monthlySealStateNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'boş'**
+  String get monthlySealStateNone;
+
+  /// No description provided for @monthlySealStateHalf.
+  ///
+  /// In tr, this message translates to:
+  /// **'yarım'**
+  String get monthlySealStateHalf;
+
+  /// No description provided for @monthlySealStateFull.
+  ///
+  /// In tr, this message translates to:
+  /// **'tam'**
+  String get monthlySealStateFull;
+
+  /// No description provided for @monthlySumWords.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ayı şöyle gördünüz'**
+  String get monthlySumWords;
+
+  /// No description provided for @monthlySumApart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Burada farklı yerlerde durmuş olabilirsiniz'**
+  String get monthlySumApart;
+
+  /// No description provided for @monthlySumMoment.
+  ///
+  /// In tr, this message translates to:
+  /// **'En sevdiğiniz ortak an'**
+  String get monthlySumMoment;
+
+  /// No description provided for @monthlySumContinue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam etmek istediğiniz'**
+  String get monthlySumContinue;
+
+  /// No description provided for @monthlySumReturn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeniden dönmek istediğiniz'**
+  String get monthlySumReturn;
+
+  /// No description provided for @monthlyBizEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ay'**
+  String get monthlyBizEyebrow;
+
+  /// No description provided for @monthlyBizSealedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{month} kartpostalınız hazır'**
+  String monthlyBizSealedTitle(String month);
+
+  /// No description provided for @monthlyBizSealedBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte baktığınız bir ay daha.'**
+  String get monthlyBizSealedBody;
+
+  /// No description provided for @monthlyBizHalfTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{month} kartpostalınız hazır'**
+  String monthlyBizHalfTitle(String month);
+
+  /// No description provided for @monthlyBizHalfBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mühür, ikiniz de konuştuğunuzda tamamlanır.'**
+  String get monthlyBizHalfBody;
+
+  /// No description provided for @monthlyBizOpenTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{month} kartpostalınız açıldı'**
+  String monthlyBizOpenTitle(String month);
+
+  /// No description provided for @monthlyBizOpenBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuştuğunuzda mühürlenir.'**
+  String get monthlyBizOpenBody;
+
+  /// No description provided for @monthlyBizDeck.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kartpostallarımız'**
+  String get monthlyBizDeck;
+
+  /// No description provided for @monthlyBizDeckAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümü'**
+  String get monthlyBizDeckAll;
+
+  /// No description provided for @monthlyBizMementosTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatıralarımız'**
+  String get monthlyBizMementosTitle;
+
+  /// No description provided for @monthlyBizMementosDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kartpostallar, tamamladığınız yolculuklar ve özel günler.'**
+  String get monthlyBizMementosDetail;
+
+  /// No description provided for @monthlyMementosTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatıralarımız'**
+  String get monthlyMementosTitle;
+
+  /// No description provided for @monthlyMementosLead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte biriktirdiğiniz kartpostallar, yolculuklar ve özel günler.'**
+  String get monthlyMementosLead;
+
+  /// No description provided for @monthlyMementosEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatıralarınız burada birikecek'**
+  String get monthlyMementosEmptyTitle;
+
+  /// No description provided for @monthlyMementosEmptyBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir ayı birlikte değerlendirdiğinizde ya da bir yolculuğu tamamladığınızda burada saklanır.'**
+  String get monthlyMementosEmptyBody;
+
+  /// No description provided for @monthlyMementoJourney.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yolculuğu tamamladınız'**
+  String get monthlyMementoJourney;
+
+  /// No description provided for @monthlyMementoJourneyBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte tamamladınız.'**
+  String get monthlyMementoJourneyBody;
+
+  /// No description provided for @monthlyMementoSealHalf.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mührün yarısı hazır'**
+  String get monthlyMementoSealHalf;
+
+  /// No description provided for @monthlyMementoSealOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuştuğunuzda mühürlenir'**
+  String get monthlyMementoSealOpen;
+
+  /// No description provided for @monthlyErrorTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu Ay Biz açılamadı'**
+  String get monthlyErrorTitle;
+
+  /// No description provided for @monthlyNeedPartnerTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu Ay Biz ikiniz için'**
+  String get monthlyNeedPartnerTitle;
+
+  /// No description provided for @monthlyNeedPartnerBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Partneriniz bağlandığında ayı birlikte değerlendirebilirsiniz.'**
+  String get monthlyNeedPartnerBody;
+
+  /// No description provided for @monthlyClosedNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu Ay Biz, her ayın son günlerinde açılır.'**
+  String get monthlyClosedNote;
+
+  /// No description provided for @monthlyClosedAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamam'**
+  String get monthlyClosedAction;
+
+  /// No description provided for @monthlySavedToast.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kartpostal Biz’de saklandı'**
+  String get monthlySavedToast;
+
+  /// No description provided for @talkMoreSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçenekler'**
+  String get talkMoreSemantics;
+
+  /// No description provided for @monthlyWaitPrivate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplarınız yalnızca ikiniz de bitirince açılır'**
+  String get monthlyWaitPrivate;
+
+  /// No description provided for @weeklyQuietWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu haftanın ilk ortak anı burada görünecek.'**
+  String get weeklyQuietWeek;
+
+  /// No description provided for @monthlyBizIdleTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her ayın son günlerinde birlikte dönüp bakabilirsiniz'**
+  String get monthlyBizIdleTitle;
+
+  /// No description provided for @monthlyBizIdleBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplarınızdan ve iki kelimenizden bir kartpostal çıkar.'**
+  String get monthlyBizIdleBody;
+
+  /// No description provided for @monthlyYearCards.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yılın kartpostalları'**
+  String get monthlyYearCards;
 }
 
 class _AppLocalizationsDelegate

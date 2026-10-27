@@ -8,7 +8,6 @@ import '../../question/presentation/widgets/hearts_rank.dart';
 
 /// The register of play a family belongs to, for eyebrows.
 String playModeLabel(AppLocalizations l10n, CompareMode mode) => switch (mode) {
-  CompareMode.predict => l10n.playModePredict,
   CompareMode.match => l10n.playModeMatch,
   CompareMode.who => l10n.playModeWho,
 };
@@ -47,7 +46,7 @@ String roundAnswerText(
   };
 }
 
-/// The guessing wording with the partner's name in place of "partnerin",
+/// The wording about the partner with their name in place of "partnerin",
 /// in the right Turkish case ("Bora'nın", "Ada'ya"…). Other languages and
 /// a missing name keep the wording as it is.
 String personalizePrompt(String text, String partnerName, String lang) {

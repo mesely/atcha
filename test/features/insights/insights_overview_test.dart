@@ -23,11 +23,12 @@ void main() {
     expect(future.art, 'map');
     expect(future.same, 7);
     expect(future.sameTotal, 9);
-    expect(future.predictions, 6);
     expect(o.themesThisMonth.single.count, 3);
     expect(o.themesOverall.map((t) => t.packId), ['gelecek', 'eglenceli']);
     expect(o.learned.count, 3);
-    expect(o.learned.recent.single.source, LearnedSource.prediction);
+    // The fixture's one "learned" moment is a row from before partner guessing
+    // was removed (`source: prediction`): it still reads, as "other".
+    expect(o.learned.recent.single.source, LearnedSource.other);
   });
 
   test('an empty or partial payload parses to zeros, never throws', () {

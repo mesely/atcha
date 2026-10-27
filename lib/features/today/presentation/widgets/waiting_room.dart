@@ -59,7 +59,7 @@ class _WaitingRoomCardState extends ConsumerState<WaitingRoomCard> {
           if (widget.answered) ...[
             Row(
               children: [
-                Icon(AtchaIcons.successFill, size: 18, color: colors.sage),
+                Icon(AtchaIcons.mail, size: 18, color: colors.textSecondary),
                 const SizedBox(width: AtchaSpace.sm),
                 Expanded(
                   child: Text(

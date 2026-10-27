@@ -136,5 +136,7 @@ final dateIdeasRepositoryProvider = Provider<DateIdeasRepository>(
 bool dateIdeaFits(Object? locales, String language) {
   if (locales is! List || locales.isEmpty) return true;
   final base = language.split(RegExp('[-_]')).first;
-  return locales.any((l) => l == language || '$l'.split(RegExp('[-_]')).first == base);
+  return locales.any(
+    (l) => l == language || '$l'.split(RegExp('[-_]')).first == base,
+  );
 }

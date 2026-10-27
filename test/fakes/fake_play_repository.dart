@@ -193,8 +193,10 @@ abstract final class PlayFixtures {
     'games': [
       {
         'id': 'predict',
-        'title': _t('Beni Ne Kadar Tanıyorsun?'),
-        'subtitle': _t('Kendin için cevapla, partnerini tahmin et.'),
+        'title': _t('Ne Kadar Benziyoruz?'),
+        'subtitle': _t(
+          'Beş soru. İkiniz de kendiniz için cevaplayın, sonra yan yana görün.',
+        ),
         'mode': 'predict',
         'round_size': 5,
         'packs': [
@@ -243,7 +245,7 @@ abstract final class PlayFixtures {
     int position, {
     required String prompt,
     String format = 'choice',
-    String mode = 'predict',
+    String mode = 'match',
     List<(String, String)> options = const [
       ('a', 'Uzun bir yürüyüş'),
       ('b', 'Evde film'),
@@ -258,7 +260,6 @@ abstract final class PlayFixtures {
     'position': position,
     'format': format,
     'mode': mode,
-    'allow_prediction': mode == 'predict',
     'prompt': _t(prompt),
     'options': format == 'choice' || format == 'binary'
         ? [
@@ -284,7 +285,7 @@ abstract final class PlayFixtures {
     'Hangi hediye beni en çok şaşırtır?',
   ];
 
-  /// A five-item prediction round in the given state.
+  /// A five-item round in the given state.
   static GameSession round({
     String id = 'act-1',
     int myAnswered = 0,
@@ -292,7 +293,7 @@ abstract final class PlayFixtures {
     bool revealed = false,
     Map<String, Object?>? outcomes,
     String gameTypeId = 'predict',
-    String mode = 'predict',
+    String mode = 'match',
   }) => GameSession.fromJson({
     'id': id,
     'game_type_id': gameTypeId,
@@ -307,7 +308,6 @@ abstract final class PlayFixtures {
           'position': i,
           'format': mode == 'who' ? 'who' : 'choice',
           'mode': mode,
-          'allow_prediction': mode == 'predict',
           'prompt': _t(prompts[i]),
           'options': mode == 'who'
               ? null
@@ -327,23 +327,12 @@ abstract final class PlayFixtures {
     ],
   });
 
-  /// A revealed prediction round with a mix of hits, a close and surprises.
+  /// A revealed round of five choice items: you and your partner agree on
+  /// the even ones and part on the odd ones.
   static (GameSession, List<AnswerRecord>) revealedRound() {
-    const results = [
-      ('hit', 'miss'),
-      ('miss', 'hit'),
-      ('hit', 'hit'),
-      ('close', 'miss'),
-      ('hit', 'hit'),
-    ];
     final outcomes = <String, Object?>{
       for (var i = 0; i < 5; i++)
-        'it-$i': {
-          'item_id': 'it-$i',
-          'same': i.isEven,
-          'my_prediction': results[i].$1,
-          'partner_prediction': results[i].$2,
-        },
+        'it-$i': {'item_id': 'it-$i', 'same': i.isEven},
     };
     final session = round(revealed: true, outcomes: outcomes);
     final answers = <AnswerRecord>[
@@ -352,13 +341,11 @@ abstract final class PlayFixtures {
           itemId: 'it-$i',
           userId: TestSessions.me,
           value: ChoiceAnswer(i.isEven ? 'a' : 'b'),
-          prediction: const ChoiceAnswer('a'),
         ),
         AnswerRecord(
           itemId: 'it-$i',
           userId: TestSessions.partnerId,
           value: ChoiceAnswer(i.isEven ? 'a' : 'c'),
-          prediction: const ChoiceAnswer('b'),
         ),
       ],
     ];

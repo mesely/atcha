@@ -13,8 +13,8 @@ import '../domain/pending_answer.dart';
 /// restarts and flaky networks, and are sent exactly once.
 ///
 /// Idempotency: `submit_answer` treats a repeated `p_client_id` as already
-/// applied and returns unchanged. So every submission — first answer, edit,
-/// or added prediction — gets a fresh client id. Older entries for the same
+/// applied and returns unchanged. So every submission — first answer or
+/// edit — gets a fresh client id. Older entries for the same
 /// item that haven't left yet are dropped (the new one carries the whole
 /// answer); one already in flight is left alone and the outbox, which sends
 /// in order, delivers the newer entry after it, so the last write wins.
@@ -26,13 +26,12 @@ class AnswerOutbox {
   final String Function() _newId;
   final StreamController<String> _changes = StreamController.broadcast();
 
-  /// Queues [value] (and optional [prediction]) for [itemId] and starts
-  /// sending. Returns the client id. With [questionId] the server refuses
-  /// the answer if the item has since been swapped to another question.
+  /// Queues [value] for [itemId] and starts sending. Returns the client id.
+  /// With [questionId] the server refuses the answer if the item has since
+  /// been swapped to another question.
   Future<String> submit({
     required String itemId,
     required AnswerValue value,
-    AnswerValue? prediction,
     String? questionId,
     String? note,
   }) async {
@@ -51,9 +50,6 @@ class AnswerOutbox {
       params: {
         'p_item': itemId,
         'p_value': AnswerRules.normalize(value).toJson(),
-        'p_prediction': prediction == null
-            ? null
-            : AnswerRules.normalize(prediction).toJson(),
         'p_client_id': id,
         'p_question': ?questionId,
         // 1.0.9: the optional context, sealed with the answer. Absent means

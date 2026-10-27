@@ -59,7 +59,7 @@ String pushRoute(PushTap tap) {
       'guide_session' when targetId != null => '/guides/session/$targetId',
       'plan' when targetId != null => '/play/plans/$targetId',
       'important_date' when targetId != null => '/dates?focus=$targetId',
-      'thread' => '/discuss',
+      'thread' || 'discuss' => '/discuss',
       'memory_thread' || 'memory' => '/memories',
       'session' || 'guide_session' => '/play',
       'plan' => '/play/ideas',
@@ -98,7 +98,7 @@ String pushRoute(PushTap tap) {
     'game_results' when id != null => '/play/session/$id',
     'date_plan_reminder' when id != null => '/play/plans/$id',
     'important_date' when id != null => '/dates?focus=$id',
-    'discussion_message' => '/discuss',
+    'discussion_message' || 'talk_topic' || 'talk_reminder' => '/discuss',
     'memory_message' || 'memory_added' => '/memories',
     'game_nudge' || 'game_started' || 'game_turn' || 'game_results' => '/play',
     'guide_nudge' ||

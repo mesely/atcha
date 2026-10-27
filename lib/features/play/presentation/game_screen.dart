@@ -15,6 +15,7 @@ import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/play_repository.dart';
 import '../domain/play_catalog.dart';
+import 'hub/explore_blocks.dart';
 import 'hub/play_visuals.dart';
 import 'play_format.dart';
 import 'play_providers.dart';
@@ -107,15 +108,39 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               onRetry: () => ref.invalidate(playCatalogProvider),
             )
           else
+            // The shape of the page: the two of you, the name, the promise,
+            // the three steps of a round.
             Skeleton(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SkeletonBox(width: 120, height: 12),
+                  const SkeletonBox(
+                    width: 110,
+                    height: 190,
+                    radius: AtchaRadius.xlAll,
+                  ),
                   const SizedBox(height: AtchaSpace.lg),
-                  const SkeletonBox(height: 34),
+                  const SkeletonBox(width: 140, height: 12),
+                  const SizedBox(height: AtchaSpace.md),
+                  const SkeletonBox(width: 260, height: 32),
+                  const SizedBox(height: AtchaSpace.md),
+                  const SkeletonBox(width: 220, height: 14),
                   const SizedBox(height: AtchaSpace.x2l),
-                  SkeletonBox.lines(4),
+                  Row(
+                    children: [
+                      for (var i = 0; i < 3; i++) ...[
+                        if (i > 0) const SizedBox(width: AtchaSpace.lg),
+                        const Expanded(
+                          child: Column(
+                            children: [
+                              SkeletonBox(width: 64, height: 84),
+                              SizedBox(height: AtchaSpace.sm),
+                              SkeletonBox(width: 56, height: 12),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
                 ],
               ),
             ),
@@ -257,43 +282,34 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           if (_themesOpen) ...[
             const SizedBox(height: AtchaSpace.md),
             LayoutBuilder(
-              builder: (context, c) {
-                final columns = c.maxWidth >= 520 ? 4 : 3;
-                const gap = AtchaSpace.md;
-                final width = (c.maxWidth - gap * (columns - 1)) / columns;
-                return Wrap(
-                  spacing: gap,
-                  runSpacing: AtchaSpace.lg,
-                  children: [
-                    if (open.length > 1)
-                      SizedBox(
-                        width: width,
-                        child: _PackTile(
-                          title: l10n.gamePackMixed,
-                          selected: selected == null,
-                          onPressed: () => setState(() => _pack = null),
-                        ),
-                      ),
-                    for (final pack in game.packs)
-                      SizedBox(
-                        width: width,
-                        child: _PackTile(
-                          title: localized(context, pack.title),
-                          topicId: pack.id,
-                          locked: pack.locked,
-                          selected:
-                              !pack.locked &&
-                              (selected == pack.id ||
-                                  (open.length == 1 && selected == null)),
-                          onPressed: pack.locked
-                              ? () =>
-                                    context.push(Routes.premium(source: 'pack'))
-                              : () => setState(() => _pack = pack.id),
-                        ),
-                      ),
-                  ],
-                );
-              },
+              builder: (context, c) => BalancedGrid(
+                columns: TopicMedalGrid.columnsFor(context, c.maxWidth),
+                minTileWidth: 72,
+                runSpacing: AtchaSpace.lg,
+                evenRows: true,
+                partialRow: PartialRow.center,
+                children: [
+                  if (open.length > 1)
+                    _PackTile(
+                      title: l10n.gamePackMixed,
+                      selected: selected == null,
+                      onPressed: () => setState(() => _pack = null),
+                    ),
+                  for (final pack in game.packs)
+                    _PackTile(
+                      title: localized(context, pack.title),
+                      topicId: pack.id,
+                      locked: pack.locked,
+                      selected:
+                          !pack.locked &&
+                          (selected == pack.id ||
+                              (open.length == 1 && selected == null)),
+                      onPressed: pack.locked
+                          ? () => context.push(Routes.premium(source: 'pack'))
+                          : () => setState(() => _pack = pack.id),
+                    ),
+                ],
+              ),
             ),
           ],
         ],

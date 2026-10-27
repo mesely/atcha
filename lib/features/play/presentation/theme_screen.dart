@@ -131,6 +131,7 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
     final connected = ref.watch(sessionProvider).value?.isConnected ?? false;
     final guides =
         ref.watch(guideCatalogProvider).value?.forPack(pack.id) ?? const [];
+    final progress = ref.watch(guideProgressProvider);
     final failure = _failure;
     final planRefusal = isPlanRefusal(failure);
     final action = failure == null || planRefusal
@@ -239,6 +240,7 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
           for (final g in guides) ...[
             GuideCard(
               guide: g,
+              progress: progress[g.id],
               onPressed: () => context.push(Routes.guide(g.id)),
             ),
             const SizedBox(height: AtchaSpace.lg),
@@ -270,7 +272,6 @@ class _FamilyRow extends StatelessWidget {
     final l10n = context.l10n;
     final type = context.type;
     final colors = context.colors;
-    final world = familyWorld(context, game.id);
     final title = localized(context, game.title);
     final detail = game.fullRound ? l10n.themeFullRound : l10n.themeShortRound;
     return AtchaPressable(
@@ -284,16 +285,15 @@ class _FamilyRow extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: AtchaSpace.md),
             child: Row(
               children: [
-                // The family's bespoke art, as on Keşfet; its object until built.
-                SizedBox(
-                  width: 72,
-                  height: 56,
+                // The family's bespoke art, as on Keşfet, in the same rounded
+                // rectangle; its object until built.
+                EditorialTile(
+                  paper: true,
                   child: switch (AtchaArtwork.forGameType(game.id)) {
-                    final a? => AtchaArt(a, maxHeight: 56),
+                    final a? => AtchaArt(a, maxHeight: 48),
                     null => ObjectGlyph(
                       AtchaObject.forGameType(game.id),
-                      size: 56,
-                      color: world.ink,
+                      color: context.colors.roseDeep,
                     ),
                   },
                 ),

@@ -104,7 +104,6 @@ String insightSentence(
   ),
   MemoriesAddedFact(:final count) => l10n.insightMemoriesAdded(count),
   GamesCompletedFact(:final count) => l10n.insightGamesCompleted(count),
-  DiscoveriesFact(:final count) => l10n.insightDiscoveries(count),
 };
 
 /// "Sohbet", "İletişim"… for a guide category; null when unknown.

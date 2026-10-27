@@ -8,18 +8,14 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../fakes/activity_fixtures.dart';
 import '../../fakes/fake_session_repository.dart';
 
-PendingAnswer pending(
-  OutboxStatus status, {
-  AnswerValue? prediction,
-  AppFailure? failure,
-}) => PendingAnswer(
-  outboxId: 'ob-1',
-  itemId: 'item-1',
-  status: status,
-  value: const TextAnswer(Fixtures.myText),
-  prediction: prediction,
-  failure: failure,
-);
+PendingAnswer pending(OutboxStatus status, {AppFailure? failure}) =>
+    PendingAnswer(
+      outboxId: 'ob-1',
+      itemId: 'item-1',
+      status: status,
+      value: const TextAnswer(Fixtures.myText),
+      failure: failure,
+    );
 
 void main() {
   final connected = TestSessions.connected();
@@ -30,9 +26,7 @@ void main() {
     bool partner = false,
     bool revealed = false,
     bool myOpened = false,
-    bool allowPrediction = true,
   }) => Fixtures.text(
-    allowPrediction: allowPrediction,
     status: Fixtures.status(
       my: my,
       partner: partner,
@@ -64,24 +58,11 @@ void main() {
       expect(card.delivery, TodayDelivery.none);
     });
 
-    test('2 · you answered, partner not: prediction offered', () {
+    test('2 · you answered, partner not', () {
       final card = todayCardState(item(my: true), connected, null)!;
       expect(card.stage, TodayStage.youAnswered);
+      expect(card.myAnswered, isTrue);
       expect(card.partnerAnswered, isFalse);
-    });
-
-    test('2 · no prediction offer once a guess exists', () {
-      final card = todayCardState(item(my: true), connected, null)!;
-      expect(card.myAnswered, isTrue);
-    });
-
-    test('2 · no prediction offer when the item does not allow it', () {
-      final card = todayCardState(
-        item(my: true, allowPrediction: false),
-        connected,
-        null,
-      )!;
-      expect(card.myAnswered, isTrue);
     });
 
     test('3 · partner answered, you not', () {
@@ -208,18 +189,6 @@ void main() {
       )!;
       expect(card.stage, TodayStage.bothAnswered);
       expect(card.delivery, TodayDelivery.none);
-    });
-
-    test('a pending guess hides the prediction offer', () {
-      final card = todayCardState(
-        item(my: true),
-        connected,
-        pending(
-          OutboxStatus.queued,
-          prediction: const TextAnswer(Fixtures.myGuess),
-        ),
-      )!;
-      expect(card.myAnswered, isTrue);
     });
 
     test('solo + pending: state 0 with delivery status', () {

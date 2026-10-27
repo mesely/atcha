@@ -105,7 +105,7 @@ void main() {
         expect(t.takeException(), isNull);
       },
     );
-    testWidgets('compact Biz ${theme.name}: the week fits above nav', (
+    testWidgets('compact Biz ${theme.name}: the month card fits above nav', (
       t,
     ) async {
       final overrides = usOverrides(
@@ -150,9 +150,11 @@ void main() {
       for (var i = 0; i < 6; i++) {
         await t.pump(const Duration(milliseconds: 50));
       }
-      expect(find.text('BU HAFTA BİZ'), findsOneWidget);
+      // 1.1: what happened between the two of you this month leads; the
+      // week follows below the upcoming days.
+      expect(find.byKey(const ValueKey('biz-month')), findsOneWidget);
       expect(
-        t.getBottomRight(find.byKey(const ValueKey('biz-week'))).dy,
+        t.getBottomRight(find.byKey(const ValueKey('biz-month'))).dy,
         lessThanOrEqualTo(748),
       );
       // 1.0.9: Biz flows (no pinned first-screen geometry); what follows

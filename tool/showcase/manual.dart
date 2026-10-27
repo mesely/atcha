@@ -24,9 +24,7 @@ Future<void> main() async {
   HttpOverrides.global = FixtureHttpOverrides(photos);
   final world = ScreenWorld.couple();
   final overrides = await world.overrides();
-  runApp(
-    ProviderScope(overrides: overrides, child: const _Remote(AtchaApp())),
-  );
+  runApp(ProviderScope(overrides: overrides, child: const _Remote(AtchaApp())));
 }
 
 class _Remote extends ConsumerStatefulWidget {

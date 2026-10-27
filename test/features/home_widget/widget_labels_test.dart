@@ -3,13 +3,16 @@ import 'dart:io';
 import 'package:atcha/features/home_widget/widget_snapshot.dart';
 import 'package:atcha/l10n/generated/app_localizations.dart';
 import 'package:atcha/l10n/locale_registry.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   // Tokens the native widgets fill in; anything else in braces is a bug.
   const tokens = {'{a}', '{g}', '{s}', '{d}', '{n}', '{name}', '{action}'};
 
-  for (final locale in atchaLocales) {
+  // Every language that is written (shelved ones too) keeps its words intact
+  // so a language can return without a regression.
+  for (final locale in shelvedAtchaLocales) {
     test('${locale.code}: every widget word is there, tokens intact', () {
       final labels = widgetLabels(
         lookupAppLocalizations(locale.locale),
@@ -33,16 +36,24 @@ void main() {
     });
   }
 
-  test('the widget speaks the app language, not English everywhere', () {
+  test('the widget speaks Turkish whatever the stored tag is (1.1)', () {
     String q(String tag) => widgetLabels(l10nForTag(tag), days: 0)['partner']!;
     expect(q('tr'), 'Sıra sende');
-    expect(q('uk'), 'Твоя черга');
-    expect(q('pt-BR'), 'Sua vez');
-    expect({for (final l in atchaLocales) q(l.code)}.length, greaterThan(5));
+    expect(q('uk'), 'Sıra sende');
+    expect(q('pt-BR'), 'Sıra sende');
+    // The shelved languages are still written, for when they come back.
+    String w(Locale l) =>
+        widgetLabels(lookupAppLocalizations(l), days: 0)['partner']!;
+    expect(w(const Locale('uk')), 'Твоя черга');
+    expect(w(const Locale('pt', 'BR')), 'Sua vez');
+    expect(
+      {for (final l in shelvedAtchaLocales) w(l.locale)}.length,
+      greaterThan(5),
+    );
   });
 
   test('no days, no days line (the widget falls back to the week)', () {
-    expect(widgetLabels(l10nForTag('de'), days: 0)['days'], '');
+    expect(widgetLabels(l10nForTag('tr'), days: 0)['days'], '');
   });
 
   test('labels carry only interface words: no names, answers or messages', () {
@@ -53,9 +64,10 @@ void main() {
 
   test('daily reminder copy exists in all seven languages', () {
     final bodies = {
-      for (final l in atchaLocales) l10nForTag(l.code).localReminderBody,
+      for (final l in shelvedAtchaLocales)
+        lookupAppLocalizations(l.locale).localReminderBody,
     };
-    expect(bodies.length, atchaLocales.length);
+    expect(bodies.length, shelvedAtchaLocales.length);
   });
 
   // What Android shows before the app first fills the widget, and in the

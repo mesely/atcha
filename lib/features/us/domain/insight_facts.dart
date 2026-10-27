@@ -76,19 +76,6 @@ final class GamesCompletedFact extends InsightFact {
   int get hashCode => count.hashCode;
 }
 
-/// Prediction misses, framed as what you learned ("Keşifler").
-final class DiscoveriesFact extends InsightFact {
-  const DiscoveriesFact(this.count);
-  final int count;
-
-  @override
-  bool operator ==(Object other) =>
-      other is DiscoveriesFact && other.count == count;
-
-  @override
-  int get hashCode => count.hashCode;
-}
-
 /// Same-choice needs a few questions before a ratio means anything.
 const minSameChoiceQuestions = 3;
 
@@ -117,8 +104,6 @@ List<InsightFact> insightFacts(
     if (insights.memoriesAdded > 0) MemoriesAddedFact(insights.memoriesAdded),
     if (insights.gamesCompleted > 0)
       GamesCompletedFact(insights.gamesCompleted),
-    if (insights.predictionSurprises > 0)
-      DiscoveriesFact(insights.predictionSurprises),
   ];
   return facts.length <= maxInsightFacts
       ? facts

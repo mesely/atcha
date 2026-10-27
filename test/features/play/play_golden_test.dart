@@ -1,6 +1,7 @@
 @Tags(['golden'])
 library;
 
+import 'package:atcha/design/tokens.dart' show AtchaThemeVariant;
 import 'package:atcha/features/dates/presentation/date_ideas_screen.dart';
 import 'package:atcha/features/play/domain/game_session.dart';
 import 'package:atcha/features/play/presentation/game_screen.dart';
@@ -23,7 +24,7 @@ void main() {
     matchesGoldenFile('goldens/${name}_${device.name}.png'),
   ).whenComplete(() => debugDisableShadows = true);
 
-  PlayKit withRounds() => PlayKit(
+  PlayKit withRounds() => PlayKit.showcase(
     play: FakePlayRepository(
       summaries: [
         SessionSummary(
@@ -52,7 +53,7 @@ void main() {
         tester,
         withRounds(),
         const PlayScreen(),
-        device: device.withHeight(1500),
+        device: device.withHeight(2900),
         forGolden: true,
       );
       expect(tester.takeException(), isNull);
@@ -66,9 +67,22 @@ void main() {
       withRounds(),
       const PlayScreen(),
       brightness: Brightness.dark,
+      device: AtchaDevice.standard.withHeight(2900),
       forGolden: true,
     );
     await golden('play_tab_dark', AtchaDevice.standard);
+  });
+
+  testWidgets('play tab, the light theme', (tester) async {
+    await pumpPlay(
+      tester,
+      withRounds(),
+      const PlayScreen(),
+      variant: AtchaThemeVariant.yellow,
+      device: AtchaDevice.standard.withHeight(2900),
+      forGolden: true,
+    );
+    await golden('play_tab_sun', AtchaDevice.standard);
   });
 
   testWidgets('play tab text 2x', (tester) async {
@@ -77,7 +91,7 @@ void main() {
       withRounds(),
       const PlayScreen(),
       textScale: 2,
-      device: AtchaDevice.standard.withHeight(2400),
+      device: AtchaDevice.standard.withHeight(5200),
       forGolden: true,
     );
     expect(tester.takeException(), isNull);

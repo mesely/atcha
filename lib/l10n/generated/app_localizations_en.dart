@@ -178,17 +178,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String insightDiscoveries(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Your guesses turned up $count new discoveries.',
-      one: 'Your guesses turned up $count new discovery.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String milestoneOrdinal(int number) {
     return '$number';
   }
@@ -429,9 +418,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get failurePartnerRequired => 'Your partner needs to join for this.';
-
-  @override
-  String get failurePredictionRequired => 'Leave a guess before you continue.';
 
   @override
   String get failureToneNotEnabled =>
@@ -937,14 +923,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String predictionCta(String name) {
-    return 'Guess what $name wrote';
-  }
-
-  @override
-  String get predictionClose => 'So close';
-
-  @override
   String get revealAddNote => 'Add a note';
 
   @override
@@ -1021,9 +999,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playLoadErrorTitle => 'Couldn\'t load the games.';
-
-  @override
-  String get playModePredict => 'Prediction';
 
   @override
   String get playModeMatch => 'Match';
@@ -1839,9 +1814,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deckToSummary => 'What did we find?';
 
   @override
-  String get deckJudgeClose => 'So close';
-
-  @override
   String get scalePickHint => 'Pick the spot closest to you';
 
   @override
@@ -1849,9 +1821,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get answerSeal => 'Seal and send';
-
-  @override
-  String get answerNextGuess => 'Next: your guess';
 
   @override
   String get lockedYourCopy => 'Your answer';
@@ -1983,7 +1952,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get playHubGuidesTitle => 'Journeys';
 
   @override
-  String get playHubGuidesSubtitle => 'Unhurried, step by step, together';
+  String get playHubGuidesSubtitle =>
+      'A topic in a few steps, together. Pause and carry on later.';
 
   @override
   String get playHubIdeasSubtitle => 'Little things to do together';
@@ -2054,7 +2024,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guidesLead =>
-      'Short conversations and small rituals to do together, unhurried. Each takes 5–15 minutes.';
+      'You look at a topic in a few steps together, not a single question. Pause wherever you like; in the end your answers sit side by side.';
 
   @override
   String get guidesFeaturedEyebrow => 'For tonight';
@@ -2223,13 +2193,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themesLead =>
-      'Pick a topic and take a closer look with games and journeys.';
+      'Pick a topic if you like and look closer with games and journeys. The stars show how far you have come together; they are not a grade.';
 
   @override
   String get themesLoadErrorTitle => 'Topics couldn\'t load.';
 
   @override
-  String get themePlayAsTitle => 'Play this topic as';
+  String get themePlayAsTitle => 'How would you like to play this topic?';
 
   @override
   String get themeFullRound => 'Full round';
@@ -3203,7 +3173,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'capitalization': 'Growing something good together makes the good moments more visible.',
       'appreciation': 'Putting the small kindnesses you notice into words.',
       'self_expansion': 'Imagining or trying new, exciting things together.',
-      'empathic_accuracy': 'Guess what your partner will say, then ask. The point is curiosity, not being right.',
+      'empathic_accuracy': 'Seeing your answers to the same question side by side and getting curious where you match and where you differ. The point is understanding each other, not being right.',
       'repair': 'Talking about how you find your way back to each other after tension.',
       'shared_meaning':
           'Talking about your dreams, rituals and what makes you “us”.',
@@ -3257,41 +3227,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Atcha HS is not therapy or counselling. The questions are there to start conversations; they don\'t score or diagnose your relationship.';
 
   @override
-  String get safetyHelpTitle => 'If you don\'t feel safe';
-
-  @override
-  String get safetyHelpBody =>
-      'If you face pressure, threats or violence in your relationship, you are not alone. Your partner can\'t see that you opened this screen; no notification is sent.';
-
-  @override
-  String get safety112 => '112 Emergency';
-
-  @override
-  String get safety112Detail => 'When life is at risk or there is violence';
-
-  @override
-  String get safetyAlo183 => 'ALO 183';
-
-  @override
-  String get safetyAlo183Detail =>
-      'Social support line for families, women, children and people with disabilities';
-
-  @override
-  String get safetyKades => 'KADES';
-
-  @override
-  String get safetyKadesDetail =>
-      'Women\'s emergency support app; find “KADES” in your app store.';
-
-  @override
-  String get safetyCall => 'Call';
-
-  @override
   String get safetyProfessional =>
       'For the things that are hard for you, talking to a psychologist or a couples counsellor can be a good step.';
-
-  @override
-  String get safetyQuickExit => 'Leave quickly';
 
   @override
   String get premiumFreeTitle => 'Always free';
@@ -4008,11 +3945,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get soloInvitePartner => 'Invite your partner';
 
   @override
-  String get soloPlayOnOnePhone => 'Play on one phone';
+  String get soloPlayOnOnePhone => 'You can also play on one phone';
 
   @override
   String get soloSideBySideTake =>
-      'Side by side, take turns; open your answers together.';
+      'When you are side by side, answer in turn and open the answers together at the end.';
 
   @override
   String get checkinCloseness => 'Closeness';
@@ -4136,22 +4073,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resultAnswer => 'Answer';
 
   @override
-  String get resultGuessedRight => 'You guessed right!';
-
-  @override
-  String get resultNotThisTime => 'Not this time';
-
-  @override
-  String resultKnows(String partnerName) {
-    return '$partnerName knows you';
-  }
-
-  @override
-  String resultGuessedDifferently(String partnerName) {
-    return '$partnerName guessed differently';
-  }
-
-  @override
   String get resultExactlySameOrder => 'Exactly the same order';
 
   @override
@@ -4194,11 +4115,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get personalSaveForTwoUs => 'Save for the two of us';
-
-  @override
-  String roundsGuess(String partnerName) {
-    return 'Your guess · $partnerName';
-  }
 
   @override
   String convoTyping(String name) {
@@ -4580,34 +4496,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLanguageSelected => 'Selected';
 
   @override
-  String safetyEmergencyTitle(String number) {
-    return '$number Emergency';
-  }
-
-  @override
-  String safetyPoliceTitle(String number) {
-    return '$number Police';
-  }
-
-  @override
-  String get safetyPoliceDetail => 'To report violence or a threat';
-
-  @override
-  String get safetyDomesticDetail =>
-      'Free, confidential support for domestic violence';
-
-  @override
-  String get safetyNoLocalTitle => 'Your local emergency number';
-
-  @override
-  String get safetyNoLocalBody =>
-      'If life is at risk, call your local emergency number. A doctor, someone you trust or a local support service can help you find the right line where you live.';
-
-  @override
-  String get safetyRegionNote =>
-      'Lines are shown for the region your phone is set to. Numbers and hours can change; check locally if you are unsure.';
-
-  @override
   String get localReminderBody => 'A little moment for today\'s questions?';
 
   @override
@@ -4901,14 +4789,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get discussMessageActions => 'Message';
 
   @override
-  String get weeklyPredictName => 'Weekly Guess Game';
-
-  @override
   String get weeklyAuctionName => 'Weekly Auction';
-
-  @override
-  String get weeklyEntryPredictLine =>
-      'This week: try to put a list in the right order, then see it together.';
 
   @override
   String get weeklyEntryAuctionLine =>
@@ -4932,21 +4813,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get weeklyPredictHint =>
-      'Drag or use the arrows. Put at the top what you think comes first.';
-
-  @override
   String weeklyPoints(int points) {
     return '$points points';
   }
-
-  @override
-  String weeklyPredictExact(int count) {
-    return '$count exact';
-  }
-
-  @override
-  String get weeklyPredictTruth => 'The real order';
 
   @override
   String weeklyAuctionBudget(int left, int total) {
@@ -5269,7 +5138,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'One of Today\'s experiences every day: a question, a quiz or a game';
 
   @override
-  String get premiumFreeWeekly => 'The weekly game: duel, guessing and auction';
+  String get premiumFreeWeekly => 'The weekly game: duel, ranking and auction';
 
   @override
   String get premiumFreeTalk => 'Talk and all your conversations';
@@ -5305,79 +5174,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authReviewContinue => 'Sign in';
 
   @override
-  String get todayQuizTagline => 'Little discoveries';
-
-  @override
-  String get todayGameTagline => 'Go with your heart';
-
-  @override
   String get todaySummaryBrowse => 'Here\'s today\'s lineup.';
-
-  @override
-  String get moodAsk => 'How are you today?';
-
-  @override
-  String get moodBright => 'Great';
-
-  @override
-  String get moodGood => 'Good';
-
-  @override
-  String get moodCalm => 'Calm';
-
-  @override
-  String get moodTired => 'Tired';
-
-  @override
-  String get moodHeavy => 'A hard day';
-
-  @override
-  String get moodNeedQuiet => 'Some quiet';
-
-  @override
-  String get moodNeedHug => 'A hug';
-
-  @override
-  String get moodNeedTalk => 'A talk';
-
-  @override
-  String get moodNeedHelp => 'A little help';
-
-  @override
-  String get moodNeedCelebrate => 'A celebration';
-
-  @override
-  String get moodReplyHere => 'I’m with you';
-
-  @override
-  String get moodReplyTonight => 'Let’s talk tonight';
-
-  @override
-  String get moodReplyHeart => 'Love you';
-
-  @override
-  String moodNeedLine(Object need) {
-    return '$need would help';
-  }
-
-  @override
-  String moodPartnerReplied(Object name, Object reply) {
-    return '$name: $reply';
-  }
-
-  @override
-  String moodPartnerState(Object mood, Object name) {
-    return '$name: $mood';
-  }
-
-  @override
-  String get moodYours => 'Your day';
-
-  @override
-  String get moodNeedPrompt => 'What would help today? (optional)';
-
-  @override
-  String get moodClear => 'Remove today’s state';
 
   @override
   String presenceHere(Object name) {
@@ -5703,11 +5500,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String bondTopicPrompt(String topic) {
-    return 'Get to know each other better in $topic';
-  }
-
-  @override
   String get bondDeepest => 'You are at the deepest stage here';
 
   @override
@@ -5717,7 +5509,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bondPlayNow => 'Play now';
 
   @override
-  String get bondAnother => 'Suggest another topic';
+  String get bondAnother => 'Another topic';
 
   @override
   String bondPlaying(String game, int n) {
@@ -5725,7 +5517,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bondKeepGoing => 'Keep going';
+  String get bondKeepGoing => 'If you would like to go on';
 
   @override
   String bondNextTopic(String topic) {
@@ -5736,4 +5528,730 @@ class AppLocalizationsEn extends AppLocalizations {
   String bondCoverSemantics(String stage, String topic) {
     return '$topic, $stage';
   }
+
+  @override
+  String journeyProgress(int done, int total) {
+    return '$done/$total';
+  }
+
+  @override
+  String journeyProgressSemantics(int done, int total) {
+    return 'In progress. Questions answered: $done of $total';
+  }
+
+  @override
+  String get guideHowIntro =>
+      'A journey looks at one topic in a few steps together, not in a single question.';
+
+  @override
+  String get bondWhy => 'Why this?';
+
+  @override
+  String get bondWhyTitle => 'Why did we suggest this topic?';
+
+  @override
+  String get bondWhyLead =>
+      'Not a grade or a score; we only look at what you have done together in Atcha.';
+
+  @override
+  String bondWhyKinTitle(String topic) {
+    return 'You just looked at $topic';
+  }
+
+  @override
+  String get bondWhyKinDetail => 'This topic sits close to it.';
+
+  @override
+  String get bondWhyNearTitle => 'You are close to the next stage';
+
+  @override
+  String get bondWhyStartedTitle => 'You had started this topic';
+
+  @override
+  String bondWhyStartedDetail(String stage) {
+    return 'You are at the $stage stage.';
+  }
+
+  @override
+  String get bondWhyFreshTitle => 'You have not looked at this topic yet';
+
+  @override
+  String get bondWhyFreshDetail => 'Starting something new can feel good too.';
+
+  @override
+  String get bondWhyDeepestTitle => 'You are at the deepest stage here';
+
+  @override
+  String get bondWhyDeepestDetail => 'You are welcome to come back to it.';
+
+  @override
+  String get bondWhyVarietyTitle => 'The suggestion changes through the day';
+
+  @override
+  String get bondWhyVarietyDetail =>
+      'If it does not feel right, you can move to another topic.';
+
+  @override
+  String get bondWhyClose => 'Got it';
+
+  @override
+  String get themesQuizzes => 'Quizzes';
+
+  @override
+  String get bondStarsNote =>
+      'The stars show how far you have come together in this topic; they are not a grade.';
+
+  @override
+  String get weeklyRankingName => 'Weekly Ranking Game';
+
+  @override
+  String get weeklyEntryRankingLine =>
+      'This week: would you like to put a list in the right order? Then you see the result together.';
+
+  @override
+  String get weeklyRankingHint =>
+      'You can drag or use the arrows. The one you think comes first goes on top.';
+
+  @override
+  String weeklyRankingExact(int count) {
+    return '$count in exactly the right place';
+  }
+
+  @override
+  String get weeklyRankingTruth => 'The real order';
+
+  @override
+  String roundsAbout(String partnerName) {
+    return 'About $partnerName';
+  }
+
+  @override
+  String todayRoundSize(int count) {
+    return '$count questions';
+  }
+
+  @override
+  String get todayAnswerKept => 'Your answer is kept';
+
+  @override
+  String get talkSheetTitle => 'Shall we talk?';
+
+  @override
+  String talkSheetLead(String name) {
+    return 'You can write a topic or pick a time. $name will see it too.';
+  }
+
+  @override
+  String get talkFieldTopic => 'Topic';
+
+  @override
+  String get talkFieldTime => 'Time';
+
+  @override
+  String get talkTopicHint => 'e.g. Let\'s talk about the weekend';
+
+  @override
+  String get talkWhenTonight => 'Tonight';
+
+  @override
+  String get talkWhenTomorrow => 'Tomorrow';
+
+  @override
+  String get talkWhenPick => 'Pick a time';
+
+  @override
+  String get talkSave => 'Save';
+
+  @override
+  String get talkAddSemantics => 'Add something to talk about';
+
+  @override
+  String get talkLaterChip => 'Talk about it later?';
+
+  @override
+  String get talkLaterSaved => 'Kept for later';
+
+  @override
+  String get talkCardTonight => 'Tonight';
+
+  @override
+  String get talkCardToday => 'Today';
+
+  @override
+  String get talkCardTomorrow => 'Tomorrow';
+
+  @override
+  String get talkCardWanted => 'You wanted to talk about';
+
+  @override
+  String get talkCardBackTo => 'You wanted to come back to';
+
+  @override
+  String talkAtQuestion(String at) {
+    return 'Shall we talk $at?';
+  }
+
+  @override
+  String get talkRemove => 'Remove';
+
+  @override
+  String get talkSaveFailed => 'Could not save. Try again?';
+
+  @override
+  String inboxTalkTopic(String name) {
+    return '$name left something they\'d like to talk about';
+  }
+
+  @override
+  String get convoGuideLater =>
+      'You can talk here once you finish all the steps.';
+
+  @override
+  String get bondInvite =>
+      'Would you like to get to know each other a little better here?';
+
+  @override
+  String get monthlyTitle => 'This Month, Us';
+
+  @override
+  String get monthlyEntryEyebrow => 'This Month, Us';
+
+  @override
+  String monthlyEntryInviteTitle(String monthTo) {
+    return 'Would you like to look back on the month together?';
+  }
+
+  @override
+  String get monthlyEntryInviteBody =>
+      'First on your own, then together. About 6 minutes; you can skip a question.';
+
+  @override
+  String get monthlyEntryStart => 'Let\'s begin';
+
+  @override
+  String get monthlyEntryResumeTitle => 'You can pick up where you left off';
+
+  @override
+  String get monthlyEntryResumeBody =>
+      'Your answers are saved; there is no rush.';
+
+  @override
+  String get monthlyEntryResume => 'Continue';
+
+  @override
+  String get monthlyEntryWaitingTitle => 'Your answers are in the envelope';
+
+  @override
+  String monthlyEntryWaitingBody(String partner) {
+    return 'You open them together when $partner has finished.';
+  }
+
+  @override
+  String get monthlyEntryOpenedTitle => 'The answers are open';
+
+  @override
+  String get monthlyEntryOpenedBody =>
+      'You saw the same month from two vantage points.';
+
+  @override
+  String get monthlyEntryOpened => 'Take a look';
+
+  @override
+  String get monthlyEntryTalkTitle => 'Would you like to talk together?';
+
+  @override
+  String get monthlyEntryTalkBody =>
+      'You can continue here whenever you are ready.';
+
+  @override
+  String monthlyEntryQuiet(String monthTo) {
+    return 'There is still a little time to look back on the month';
+  }
+
+  @override
+  String get monthlyEntryNotNow => 'Not this month';
+
+  @override
+  String get monthlyTodayReady => 'This Month, Us is ready · about 6 minutes';
+
+  @override
+  String get monthlyTodayContinue =>
+      'You can continue This Month, Us where you left off';
+
+  @override
+  String get monthlyTodayOpened => 'In This Month, Us the answers are open';
+
+  @override
+  String get monthlyTodayTalk =>
+      'In This Month, Us the conversation is ready when you are';
+
+  @override
+  String monthlyIntroTitle(String month) {
+    return 'How was the month?';
+  }
+
+  @override
+  String get monthlyIntroBody =>
+      'You answer each question on your own first. When you have both finished, the answers open side by side; then, if you like, you talk.';
+
+  @override
+  String monthlyIntroOpenUntil(String dateTo) {
+    return 'Open until the end of the grace days.';
+  }
+
+  @override
+  String get monthlyIntroStart => 'Let\'s begin';
+
+  @override
+  String get monthlyIntroLater => 'I\'ll continue later';
+
+  @override
+  String get monthlyIntroWhy => 'Why this?';
+
+  @override
+  String get monthlyWhyTitle => 'Why do we ask this?';
+
+  @override
+  String get monthlyWhyHonest =>
+      'An idea grounded in research; not a clinical scale or therapy.';
+
+  @override
+  String get monthlyWhyIntro =>
+      'This Month, Us is for remembering the month together, listening to each other and finding one small thing for next month. It gives no score and compares no one; only your own words remain.';
+
+  @override
+  String get monthlyWhyClose => 'Got it';
+
+  @override
+  String get monthlyChapterAnswers => 'Answers';
+
+  @override
+  String get monthlyChapterEnvelope => 'Envelope';
+
+  @override
+  String get monthlyChapterOpening => 'Opening';
+
+  @override
+  String get monthlyChapterTalk => 'Talk';
+
+  @override
+  String get monthlyChapterSeal => 'Seal';
+
+  @override
+  String monthlyPathStep(int n, int total, String chapter) {
+    return '$chapter · $n / $total';
+  }
+
+  @override
+  String monthlyPathSemantics(String chapter) {
+    return 'This Month, Us path: $chapter';
+  }
+
+  @override
+  String get monthlyHeartHint =>
+      'There is no right or wrong, only how it felt this month.';
+
+  @override
+  String get monthlyWordHint => 'One word';
+
+  @override
+  String get monthlyTextHint => 'A few words are enough';
+
+  @override
+  String get monthlyStarLabel => 'I\'d like to talk about this';
+
+  @override
+  String get monthlyPrivateLabel => 'Keep this to myself';
+
+  @override
+  String get monthlyPrivateHint => 'It will not appear when the answers open.';
+
+  @override
+  String get monthlySkip => 'Skip this question';
+
+  @override
+  String get monthlyNext => 'Continue';
+
+  @override
+  String get monthlySend => 'Send';
+
+  @override
+  String get monthlyStartersLabel =>
+      'If you like, you can start with one of these:';
+
+  @override
+  String get monthlyStarter1 => 'Made me tea';
+
+  @override
+  String get monthlyStarter2 => 'Made me laugh';
+
+  @override
+  String get monthlyStarter3 => 'Listened to me';
+
+  @override
+  String get monthlyStarter4 => 'Noticed something';
+
+  @override
+  String get monthlyWaitTitle => 'Your answers are in the envelope';
+
+  @override
+  String monthlyWaitBody(String partner) {
+    return 'You open them together when $partner has finished. There is no rush.';
+  }
+
+  @override
+  String monthlyWaitPartner(String partner) {
+    return '$partner is answering';
+  }
+
+  @override
+  String monthlyWaitSteps(int done, int total) {
+    return '$done / $total steps';
+  }
+
+  @override
+  String get monthlyWaitLater => 'I\'ll look later';
+
+  @override
+  String get monthlyRevealTitle => 'The answers are open';
+
+  @override
+  String get monthlyRevealLead =>
+      'You saw the same month from two vantage points.';
+
+  @override
+  String get monthlyGroupWord => 'The word of the month';
+
+  @override
+  String get monthlyGroupAppreciation => 'Appreciation';
+
+  @override
+  String get monthlyGroupMoment => 'The best moment';
+
+  @override
+  String get monthlyGroupPositions => 'Two vantage points';
+
+  @override
+  String get monthlyGroupStress => 'What wore you out';
+
+  @override
+  String get monthlyGroupOther => 'Other sides of the month';
+
+  @override
+  String get monthlyVantageNear => 'You stand close here.';
+
+  @override
+  String get monthlyVantageApart => 'You stand in different places here.';
+
+  @override
+  String get monthlyVantageHint => 'You could ask: “How was it on your side?”';
+
+  @override
+  String get monthlySameChoice => 'You both chose the same.';
+
+  @override
+  String monthlyStarredBy(String name) {
+    return '$name would like to talk about this';
+  }
+
+  @override
+  String get monthlyRevealNext => 'Choose a topic';
+
+  @override
+  String get monthlyRevealEmpty =>
+      'No answers opened side by side this month. You can still talk about something together if you like.';
+
+  @override
+  String get monthlyYou => 'You';
+
+  @override
+  String get monthlyTopicEyebrow => 'Together';
+
+  @override
+  String get monthlyTopicTitle => 'Would you like to talk about the month?';
+
+  @override
+  String get monthlyTopicLead =>
+      'A few suggestions from your answers; you don\'t have to pick any.';
+
+  @override
+  String get monthlyReasonStarred => 'Something you marked';
+
+  @override
+  String get monthlyReasonApart => 'You stand in different places here';
+
+  @override
+  String get monthlyReasonTogether => 'You stand close here';
+
+  @override
+  String get monthlyReasonMonth => 'From this month\'s answers';
+
+  @override
+  String get monthlyTopicConfirm => 'Let\'s talk about this';
+
+  @override
+  String get monthlyTopicNone => 'Not this month';
+
+  @override
+  String get monthlyTopicEmpty =>
+      'There is no topic to suggest this month. You can still sit down and chat if you like.';
+
+  @override
+  String get monthlyTopicContinue => 'Continue';
+
+  @override
+  String get monthlyPauseEyebrow => 'Time together';
+
+  @override
+  String get monthlyPauseTitle => 'We\'ll leave you to it for a while.';
+
+  @override
+  String get monthlyPauseLead =>
+      'Would you like to sit down and talk? You don\'t have to solve anything. Just hear each other.';
+
+  @override
+  String monthlyPauseTopic(String topic) {
+    return 'Topic: $topic';
+  }
+
+  @override
+  String get monthlyPauseNoTopic =>
+      'You didn\'t choose a topic. You can chat freely if you like.';
+
+  @override
+  String get monthlyPauseStarters => 'You could start here';
+
+  @override
+  String get monthlyStarterPraise =>
+      'If you like, you could first tell each other: “This month, what I liked most about you was …”';
+
+  @override
+  String get monthlyStarterWish =>
+      'Would you like to leave a wish? “If … happens, we will …”';
+
+  @override
+  String get monthlyPauseDone => 'We talked';
+
+  @override
+  String get monthlyPauseLater => 'Later';
+
+  @override
+  String get monthlyPauseHint => 'However long it took.';
+
+  @override
+  String get monthlyAfterTitle => 'After talking';
+
+  @override
+  String get monthlyAfterLead =>
+      'If you like, you can leave a small wish and a small intention. Either can stay empty.';
+
+  @override
+  String get monthlyAfterWish => 'A small wish';
+
+  @override
+  String get monthlyAfterWishHint => 'If … happens, we will …';
+
+  @override
+  String get monthlyAfterOffer => 'A small intention';
+
+  @override
+  String get monthlyAfterOfferHint =>
+      'A small thing I\'d like to do for them next month';
+
+  @override
+  String get monthlyAfterShare => 'Add to the postcard';
+
+  @override
+  String get monthlyAfterShareHint => 'If you turn it off, it stays with you.';
+
+  @override
+  String get monthlyAfterContinue => 'On to the postcard';
+
+  @override
+  String get monthlyCardEyebrow => 'This month\'s postcard';
+
+  @override
+  String monthlyCardTitle(String month) {
+    return 'The month passed with you';
+  }
+
+  @override
+  String monthlyCardMonth(String month) {
+    return 'Postcard of the month';
+  }
+
+  @override
+  String get monthlyCardKeep => 'Keep it';
+
+  @override
+  String get monthlyCardShare => 'Share';
+
+  @override
+  String get monthlyCardPrivate =>
+      'Your words and a scene of the month. Kept where only the two of you can see it.';
+
+  @override
+  String get monthlyCardShareNote =>
+      'If you share it, only the words on the postcard go.';
+
+  @override
+  String get monthlyCardPromise => 'Promise';
+
+  @override
+  String monthlyCardTopic(String topic) {
+    return 'You talked about: $topic';
+  }
+
+  @override
+  String monthlyCardShareText(String month) {
+    return 'Our postcard of the month';
+  }
+
+  @override
+  String get monthlySealNone => 'It is sealed once you have talked.';
+
+  @override
+  String get monthlySealHalf =>
+      'Your half of the seal is ready. The seal is completed when you have both said you talked.';
+
+  @override
+  String get monthlySealFull => 'Sealed.';
+
+  @override
+  String monthlySealSemantics(String state) {
+    return 'Seal: $state';
+  }
+
+  @override
+  String get monthlySealStateNone => 'empty';
+
+  @override
+  String get monthlySealStateHalf => 'half';
+
+  @override
+  String get monthlySealStateFull => 'full';
+
+  @override
+  String get monthlySumWords => 'This is how you saw the month';
+
+  @override
+  String get monthlySumApart => 'You may have stood in different places here';
+
+  @override
+  String get monthlySumMoment => 'Your favourite moment together';
+
+  @override
+  String get monthlySumContinue => 'What you\'d like to keep going';
+
+  @override
+  String get monthlySumReturn => 'What you\'d like to come back to';
+
+  @override
+  String get monthlyBizEyebrow => 'This month';
+
+  @override
+  String monthlyBizSealedTitle(String month) {
+    return 'Your postcard of the month is ready';
+  }
+
+  @override
+  String get monthlyBizSealedBody => 'One more month you looked at together.';
+
+  @override
+  String monthlyBizHalfTitle(String month) {
+    return 'Your postcard of the month is ready';
+  }
+
+  @override
+  String get monthlyBizHalfBody =>
+      'The seal is completed when you have both talked.';
+
+  @override
+  String monthlyBizOpenTitle(String month) {
+    return 'Your postcard of the month has opened';
+  }
+
+  @override
+  String get monthlyBizOpenBody => 'It is sealed once you have talked.';
+
+  @override
+  String get monthlyBizDeck => 'Our postcards';
+
+  @override
+  String get monthlyBizDeckAll => 'All';
+
+  @override
+  String get monthlyBizMementosTitle => 'Our keepsakes';
+
+  @override
+  String get monthlyBizMementosDetail =>
+      'Postcards, journeys you finished and special days.';
+
+  @override
+  String get monthlyMementosTitle => 'Our keepsakes';
+
+  @override
+  String get monthlyMementosLead =>
+      'The postcards, journeys and special days you collected together.';
+
+  @override
+  String get monthlyMementosEmptyTitle => 'Your keepsakes will gather here';
+
+  @override
+  String get monthlyMementosEmptyBody =>
+      'When you look back on a month together or finish a journey, it is kept here.';
+
+  @override
+  String get monthlyMementoJourney => 'You finished a journey';
+
+  @override
+  String get monthlyMementoJourneyBody => 'You finished it together.';
+
+  @override
+  String get monthlyMementoSealHalf => 'Half of the seal is ready';
+
+  @override
+  String get monthlyMementoSealOpen => 'Sealed once you have talked';
+
+  @override
+  String get monthlyErrorTitle => 'This Month, Us could not open';
+
+  @override
+  String get monthlyNeedPartnerTitle => 'This Month, Us is for the two of you';
+
+  @override
+  String get monthlyNeedPartnerBody =>
+      'When your partner has connected, you can look back on the month together.';
+
+  @override
+  String get monthlyClosedNote =>
+      'This Month, Us opens in the last days of every month.';
+
+  @override
+  String get monthlyClosedAction => 'OK';
+
+  @override
+  String get monthlySavedToast => 'The postcard is kept in Us';
+
+  @override
+  String get talkMoreSemantics => 'Options';
+
+  @override
+  String get monthlyWaitPrivate =>
+      'Your answers open only once you have both finished';
+
+  @override
+  String get weeklyQuietWeek =>
+      'The first shared moment of this week will show here.';
+
+  @override
+  String get monthlyBizIdleTitle =>
+      'In the last days of every month you can look back together';
+
+  @override
+  String get monthlyBizIdleBody =>
+      'A postcard comes out of your answers and your two words.';
+
+  @override
+  String get monthlyYearCards => 'Postcards of the year';
 }

@@ -75,10 +75,10 @@ enum AnalyticsEvent {
 
   // 1.0.9 (20261025005700_v109_core.sql). Names only: no state, note or
   // topic content ever travels with them.
-  moodSet('mood_set'),
-  moodReplied('mood_replied'),
   talkTopicMarked('talk_topic_marked'),
   talkTopicDone('talk_topic_done'),
+  // 1.1 (20261028003100_v110_talk_analytics.sql): a free "Konuşalım mı?".
+  talkTopicCreated('talk_topic_created'),
   answerNoteAdded('answer_note_added'),
   togetherSeen('together_seen'),
   togetherReveal('together_reveal'),

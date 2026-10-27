@@ -391,7 +391,8 @@ class _SoloRoundScreenState extends ConsumerState<SoloRoundScreen> {
   }
 }
 
-/// Keşfet before you link: the families you can play on one phone.
+/// Keşfet before you link: the families you can play on one phone, as rounded
+/// tiles in a balanced grid (two across; an odd last one spans the row).
 class SoloGamesShelf extends StatelessWidget {
   const SoloGamesShelf({super.key, required this.games});
 
@@ -411,7 +412,8 @@ class SoloGamesShelf extends StatelessWidget {
           subtitle: context.l10n.soloSideBySideTake,
         ),
         const SizedBox(height: AtchaSpace.md),
-        Wrap(
+        BalancedGrid(
+          minTileWidth: 148,
           spacing: AtchaSpace.sm,
           runSpacing: AtchaSpace.sm,
           children: [
@@ -420,29 +422,37 @@ class SoloGamesShelf extends StatelessWidget {
                 key: ValueKey('solo-game-$id'),
                 semanticLabel: localized(context, title),
                 excludeChildSemantics: true,
-                borderRadius: AtchaRadius.pillAll,
                 onPressed: () => unawaited(context.push(Routes.soloRound(id))),
                 builder: (context, state) => Container(
+                  constraints: const BoxConstraints(minHeight: 56),
                   padding: const EdgeInsets.symmetric(
                     horizontal: AtchaSpace.md,
                     vertical: AtchaSpace.sm,
                   ),
                   decoration: BoxDecoration(
-                    borderRadius: AtchaRadius.pillAll,
-                    border: Border.all(color: colors.glassBorder),
+                    borderRadius: EditorialTile.radius,
+                    color: state.highlighted
+                        ? colors.pressOverlay
+                        : context.veil(0.06),
                   ),
                   child: Row(
-                    mainAxisSize: MainAxisSize.min,
                     children: [
                       ObjectGlyph(
                         AtchaObject.forGameType(id),
-                        size: 22,
+                        size: 28,
                         color: colors.rose,
                       ),
-                      const SizedBox(width: AtchaSpace.xs),
-                      Text(
-                        localized(context, title),
-                        style: type.subhead.copyWith(color: colors.textPrimary),
+                      const SizedBox(width: AtchaSpace.sm),
+                      Expanded(
+                        child: Text(
+                          localized(context, title),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: type.subhead.copyWith(
+                            color: colors.textPrimary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ),
                     ],
                   ),

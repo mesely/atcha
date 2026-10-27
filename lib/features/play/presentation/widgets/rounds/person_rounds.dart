@@ -31,12 +31,12 @@ class PredictComposer extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 RoundStepLabel(
-                  label: turn.guessing
-                      ? guessLabel(context, turn.partnerName)
+                  label: turn.aboutPartner
+                      ? aboutLabel(context, turn.partnerName)
                       : l10n.roundStepYou,
                   color: colors.onPaperSecondary,
                   leading: SessionAvatar(
-                    initial: turn.guessing ? turn.partnerName : turn.myName,
+                    initial: turn.aboutPartner ? turn.partnerName : turn.myName,
                     size: 22,
                   ),
                 ),
@@ -65,9 +65,9 @@ class PredictComposer extends StatelessWidget {
   }
 }
 
-/// "Tahminin · Bora": the card asks what you think the partner said.
-String guessLabel(BuildContext context, String partnerName) {
-  return context.l10n.roundsGuess(partnerName);
+/// "Bora hakkında": the card is about the partner (Bizim Quizimiz).
+String aboutLabel(BuildContext context, String partnerName) {
+  return context.l10n.roundsAbout(partnerName);
 }
 
 /// The input of a self-answer item, by format: rows, the scale or text.
@@ -125,7 +125,7 @@ class _PredictInput extends StatelessWidget {
 }
 
 /// One option as a row. Selecting yours turns it to ivory (on paper: wine);
-/// a guess about your partner lights it rose.
+/// an answer about your partner lights it rose.
 class RoundOptionRow extends StatelessWidget {
   const RoundOptionRow({
     super.key,

@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -20,12 +22,12 @@ import '../domain/discussion.dart';
 import 'discussion_labels.dart';
 import 'discussion_providers.dart';
 import 'thread_actions.dart';
+import 'thread_live.dart';
+import 'widgets/contextual_conversation.dart' show TypingBubble;
+import 'widgets/conversation_header.dart';
 import 'widgets/discussion_result.dart';
 import 'widgets/message_thread.dart';
-
-/// How often an open conversation asks for new messages when the live
-/// pulse has not already said so (a fallback, not the mechanism).
-const discussionPollInterval = Duration(seconds: 40);
+import 'widgets/reply_choice.dart';
 
 /// One thing you did together, its result, your reactions and the two of
 /// you talking about it. Opens from Konuş, from Today after a reveal and
@@ -44,7 +46,9 @@ class DiscussionScreen extends ConsumerStatefulWidget {
   /// the messages of the time), read-only. Konuş keeps the live thread.
   final bool recap;
 
-  /// Opens with the keyboard up (the "Konuş" button on a result).
+  /// Opens a conversation that has not begun with the keyboard up (the
+  /// "Konuşmayı aç" button on a result). A thread with messages in it opens
+  /// on its newest message and never raises the keyboard by itself.
   final bool focusComposer;
 
   @override
@@ -52,13 +56,10 @@ class DiscussionScreen extends ConsumerStatefulWidget {
 }
 
 class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
-    with ThreadActions<DiscussionScreen> {
+    with ThreadActions<DiscussionScreen>, ThreadLive<DiscussionScreen> {
   final _scroll = ScrollController();
   final _input = TextEditingController();
   final _focus = FocusNode();
-  late final AppLifecycleListener _lifecycle;
-  Timer? _poll;
-  bool _resumed = true;
   int _seenMessages = -1;
   bool _loadingOlder = false;
 
@@ -75,6 +76,12 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
   FocusNode get threadFocus => _focus;
   @override
   DiscussionController get threadController => _controller;
+  @override
+  String get liveThreadId => widget.activityId;
+  @override
+  bool get liveEnabled => !widget.recap;
+  @override
+  Future<void> liveRefresh() => _controller.refresh();
 
   DiscussionController get _controller =>
       ref.read(discussionProvider(widget.activityId).notifier);
@@ -82,24 +89,6 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
   @override
   void initState() {
     super.initState();
-    _lifecycle = AppLifecycleListener(
-      onResume: () {
-        _resumed = true;
-        unawaited(_controller.refresh());
-      },
-      onHide: () => _resumed = false,
-    );
-    if (!widget.recap) {
-      _poll = Timer.periodic(discussionPollInterval, (_) {
-        final visible = mounted && (ModalRoute.of(context)?.isCurrent ?? true);
-        if (_resumed && visible) unawaited(_controller.refresh());
-      });
-    }
-    if (widget.focusComposer && !widget.recap) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _focus.requestFocus();
-      });
-    }
     _scroll.addListener(_trackJump);
   }
 
@@ -107,16 +96,21 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
   void _trackJump() {
     if (!_scroll.hasClients) return;
     final p = _scroll.position;
-    _showJump.value = p.maxScrollExtent - p.pixels > 480;
+    // Only well above the end of a long thread: more than a screen away.
+    _showJump.value =
+        p.maxScrollExtent - p.pixels > math.max(480, p.viewportDimension);
   }
 
   /// Opens the thread where it should be: never half way up an old
-  /// conversation. The list builds lazily, so the jump is repeated while
-  /// the extents settle.
+  /// conversation. The extents settle over a few frames (images, fonts), so
+  /// the jump is repeated on the next frames (asked for explicitly, so they
+  /// really come) until they have, or until you take the scroll yourself.
   void _positionOnOpen({required bool toBoundary}) {
     var tries = 0;
     void settle() {
       if (!mounted || !_scroll.hasClients) return;
+      // You started scrolling: the thread is yours now.
+      if (_scroll.position.userScrollDirection != ScrollDirection.idle) return;
       final boundary = _boundaryKey.currentContext;
       if (toBoundary && boundary != null) {
         unawaited(Scrollable.ensureVisible(boundary, alignment: 0.12));
@@ -124,18 +118,20 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
         _scroll.jumpTo(_scroll.position.maxScrollExtent);
       }
       if (++tries < 4) {
-        WidgetsBinding.instance.addPostFrameCallback((_) => settle());
+        WidgetsBinding.instance
+          ..addPostFrameCallback((_) => settle())
+          ..scheduleFrame();
       }
     }
 
-    WidgetsBinding.instance.addPostFrameCallback((_) => settle());
+    WidgetsBinding.instance
+      ..addPostFrameCallback((_) => settle())
+      ..scheduleFrame();
   }
 
   @override
   void dispose() {
     _showJump.dispose();
-    _poll?.cancel();
-    _lifecycle.dispose();
     _scroll.dispose();
     _input.dispose();
     _focus.dispose();
@@ -162,8 +158,8 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
       unawaited(
         _scroll.animateTo(
           position.maxScrollExtent,
-          duration: context.motion.base,
-          curve: context.motion.curve,
+          duration: context.motion.durationStandard,
+          curve: context.motion.curveShared,
         ),
       );
     });
@@ -275,6 +271,13 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
       _positioned = true;
       if (detail.messages.isNotEmpty) {
         _positionOnOpen(toBoundary: (_unreadAtOpen ?? 0) > 0);
+      } else if (widget.focusComposer) {
+        // A conversation not begun yet, opened to begin it: the keyboard is
+        // already up. A thread with something in it opens on its newest
+        // message and waits for you.
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _focus.requestFocus();
+        });
       }
     }
     final session = ref.watch(sessionProvider).value;
@@ -380,15 +383,6 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
                                   ),
                                 const SizedBox(height: AtchaSpace.x2l),
                                 if (detail.canDiscuss) ...[
-                                  if (summary.messageCount >
-                                          detail.messages.length &&
-                                      _controller.hasOlder)
-                                    AtchaButton.tertiary(
-                                      label: l10n.discussOlderMessages,
-                                      onPressed: _loadingOlder
-                                          ? null
-                                          : _loadOlder,
-                                    ),
                                   if (widget.activityId.startsWith('memory:'))
                                     Text(
                                       summary.title?.resolve(
@@ -399,6 +393,21 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
                                       style: context.type.title3.copyWith(
                                         color: context.colors.textPrimary,
                                       ),
+                                    )
+                                  else
+                                    // The result's own conversation, with
+                                    // the quiet "Sonra konuşalım mı?".
+                                    ConversationHeader(
+                                      activityId: widget.activityId,
+                                    ),
+                                  if (summary.messageCount >
+                                          detail.messages.length &&
+                                      _controller.hasOlder)
+                                    AtchaButton.tertiary(
+                                      label: l10n.discussOlderMessages,
+                                      onPressed: _loadingOlder
+                                          ? null
+                                          : _loadOlder,
                                     ),
                                   if (detail.messages.isEmpty &&
                                       !widget.activityId.startsWith('memory:'))
@@ -436,6 +445,16 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
                                     onRetry: (clientId) =>
                                         unawaited(_controller.retry(clientId)),
                                   ),
+                                  AnimatedSize(
+                                    duration: context.motion.durationSmall,
+                                    curve: context.motion.curveFunctional,
+                                    alignment: Alignment.topLeft,
+                                    child: partnerTyping
+                                        ? TypingBubble(name: partnerName)
+                                        : const SizedBox(
+                                            width: double.infinity,
+                                          ),
+                                  ),
                                 ] else
                                   _AnswerFirst(onAnswer: () => _answer(detail)),
                               ],
@@ -451,28 +470,41 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
                       bottom: AtchaSpace.md,
                       child: ValueListenableBuilder<bool>(
                         valueListenable: _showJump,
-                        builder: (context, show, _) => ExcludeSemantics(
-                          excluding: !show,
-                          child: AnimatedScale(
-                            scale: show ? 1 : 0,
-                            duration: context.motion.fast,
-                            curve: Curves.easeOutBack,
-                            child: AtchaIconButton(
-                              icon: AtchaIcons.chevronDown,
-                              style: AtchaIconButtonStyle.glass,
-                              semanticLabel: l10n.discussJumpLatest,
-                              onPressed: show
-                                  ? () => unawaited(
-                                      _scroll.animateTo(
-                                        _scroll.position.maxScrollExtent,
-                                        duration: context.motion.base,
-                                        curve: context.motion.curve,
-                                      ),
-                                    )
-                                  : null,
+                        builder: (context, show, _) {
+                          final motion = context.motion;
+                          return IgnorePointer(
+                            ignoring: !show,
+                            child: ExcludeSemantics(
+                              excluding: !show,
+                              // Subtle: it fades in, a touch smaller, and
+                              // only after you have scrolled well up.
+                              child: AnimatedOpacity(
+                                opacity: show ? 1 : 0,
+                                duration: motion.durationSmall,
+                                curve: motion.curveFunctional,
+                                child: AnimatedScale(
+                                  scale: show || motion.reduced ? 1 : 0.85,
+                                  duration: motion.durationSmall,
+                                  curve: motion.curveFunctional,
+                                  child: AtchaIconButton(
+                                    icon: AtchaIcons.chevronDown,
+                                    style: AtchaIconButtonStyle.glass,
+                                    semanticLabel: l10n.discussJumpLatest,
+                                    onPressed: show
+                                        ? () => unawaited(
+                                            _scroll.animateTo(
+                                              _scroll.position.maxScrollExtent,
+                                              duration: motion.durationStandard,
+                                              curve: motion.curveShared,
+                                            ),
+                                          )
+                                        : null,
+                                  ),
+                                ),
+                              ),
                             ),
-                          ),
-                        ),
+                          );
+                        },
                       ),
                     ),
                 ],
@@ -487,6 +519,7 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
                 editing: editing != null,
                 onCancelReply: cancelCompose,
                 hint: l10n.messageComposerHint,
+                onTextChanged: pingTyping,
                 onSend: () => unawaited(_send()),
               ),
           ],
@@ -570,18 +603,10 @@ class _Starters extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AtchaSpace.sm),
-          Wrap(
-            spacing: AtchaSpace.sm,
-            runSpacing: AtchaSpace.sm,
-            children: [
-              for (final t in starters)
-                AtchaChip(
-                  label: t,
-                  selected: false,
-                  onPressed: () => onPick(t),
-                ),
-            ],
-          ),
+          ReplyChoice.grid([
+            for (final t in starters)
+              ReplyChoice(label: t, onPressed: () => onPick(t)),
+          ]),
         ],
       ),
     );
@@ -785,12 +810,18 @@ class _TopBar extends StatelessWidget {
           ),
           const SizedBox(width: AtchaSpace.sm),
           Expanded(
-            child: Eyebrow.parts([
-              memory
-                  ? context.l10n.memoryConversation
-                  : discussionCategoryLabel(context, summary),
-              if (day != null) DateFormat.MMMMd(locale).format(day),
-            ]),
+            // One line, even at large text: it shrinks rather than wraps
+            // into the thread beneath it.
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Eyebrow.parts([
+                memory
+                    ? context.l10n.memoryConversation
+                    : discussionCategoryLabel(context, summary),
+                if (day != null) DateFormat.MMMMd(locale).format(day),
+              ]),
+            ),
           ),
           const SizedBox(width: AtchaSpace.minTarget),
         ],

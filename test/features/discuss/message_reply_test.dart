@@ -10,7 +10,7 @@ import '../../helpers/pump.dart';
 
 void main() {
   test('a reply carries the quoted message from the server JSON', () {
-    final m = DiscussionMessage.fromJson({
+    final m = DiscussionMessage.fromJson(const {
       'id': 'm2',
       'activity_id': 'a1',
       'user_id': 'me',
@@ -28,7 +28,7 @@ void main() {
     expect(m.replyTo?.id, 'm1');
     expect(m.replyTo?.body, 'Bu akşam deniz kenarı?');
     expect(m.withStatus(MessageStatus.failed).replyTo?.id, 'm1');
-    final plain = DiscussionMessage.fromJson({
+    final plain = DiscussionMessage.fromJson(const {
       'id': 'm3',
       'activity_id': 'a1',
       'user_id': 'me',

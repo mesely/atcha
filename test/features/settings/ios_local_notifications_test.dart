@@ -43,7 +43,8 @@ void main() {
       );
       expect(
         (calls.last.arguments as Map)['body'],
-        'Знайдеш хвилинку для сьогоднішніх питань?',
+        // 1.1 is Turkish only: a stored 'uk' still gets the Turkish words.
+        'Günün soruları için küçük bir zaman?',
       );
       await service.sync(
         const NotificationPrefs(enabled: false),

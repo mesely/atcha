@@ -116,10 +116,6 @@ class FakeAnswerRepository implements AnswerRepository {
     }
   }
 
-  Future<void> judgePrediction(String itemId, PredictionVerdict verdict) async {
-    calls.add(('judge:${verdict.name}', itemId));
-  }
-
   @override
   Future<List<ActivityItem>> openItems() async {
     calls.add(('openItems', ''));

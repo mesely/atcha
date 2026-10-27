@@ -13,6 +13,7 @@ import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../monthly_review/presentation/review_entry.dart';
 import '../../notifications/presentation/push_prompt.dart';
 import '../../play/presentation/play_format.dart';
 import '../../question/data/answer_outbox.dart';
@@ -57,6 +58,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   bool _resumed = true;
   bool _sessionNudged = false;
 
+  /// The day's steps as last seen, to tell when one completes in front of
+  /// you (a soft tick; the rail does the rest).
+  List<TodayStep>? _seenSteps;
+  (DateTime?, bool, bool)? _seenFor;
+
   TodayController get _today => ref.read(todayControllerProvider.notifier);
 
   @override
@@ -99,6 +105,23 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       _poll!.cancel();
       _poll = null;
     }
+  }
+
+  /// A step of the day moved forward while Today is on screen: one light
+  /// tick, no confetti. The first read of a day, a refresh that changes
+  /// nothing and changes that happened while another screen was in front
+  /// stay silent.
+  void _noteSteps(List<TodayStep>? steps, (DateTime?, bool, bool)? key) {
+    final before = _seenSteps;
+    final sameDay = _seenFor == key;
+    _seenSteps = steps;
+    _seenFor = key;
+    if (steps == null || before == null || !sameDay) return;
+    final advanced = [
+      for (var i = 0; i < steps.length; i++)
+        if (steps[i].index > before[i].index) i,
+    ];
+    if (advanced.isNotEmpty && _visible) unawaited(AtchaHaptics.light());
   }
 
   bool get _visible {
@@ -228,8 +251,20 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       );
       _maybeRefreshSession(view.payload, session);
     }
+    final stepsNow = view == null || card == null
+        ? null
+        : _steps(view.payload, card);
+    final stepsFor = view == null
+        ? null
+        : (
+            view.payload.day,
+            view.payload.rounds?.quiz != null,
+            view.payload.rounds?.game != null,
+          );
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _syncPolling(card?.stage);
+      if (!mounted) return;
+      _syncPolling(card?.stage);
+      _noteSteps(stepsNow, stepsFor);
     });
 
     final offline = !online || (view?.offline ?? false);
@@ -358,7 +393,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             Localizations.localeOf(context).languageCode,
           ),
           art: art[0],
-          status: card.myAnswered ? l10n.todayRoundDone : l10n.todayAnswer,
+          status: card.myAnswered ? l10n.todayAnswerKept : l10n.todayAnswer,
+          waiting: card.myAnswered,
           locked: questionLocked,
           onPressed: () => questionLocked
               ? unawaited(_openAtchaPlus('question', () => _openItem(item)))
@@ -373,6 +409,9 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       ];
     }
 
+    // The day keeps its order (the question, the quiz, the game) so the
+    // progress rail only ever fills; which of them is open as a card is
+    // decided by what matters most right now.
     final entries = <TodayEntry>[
       if (item != null && card != null)
         _questionEntry(
@@ -395,9 +434,13 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final focus = ordered.isNotEmpty && ordered.first.actionable
         ? ordered.first
         : null;
-    final rest = [
-      for (final e in ordered)
-        if (e != focus) e,
+    // What the free plan keeps closed follows what is open to you; both keep
+    // the day's own order.
+    final day = [
+      for (final e in entries)
+        if (!e.locked) e,
+      for (final e in entries)
+        if (e.locked) e,
     ];
     final steps = card == null ? null : _steps(payload, card);
     final allDone =
@@ -427,6 +470,38 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                 payload.rounds?.quiz != null && payload.rounds?.game != null,
           );
 
+    // Quiet extras under an entry: the skip link under the question, a line
+    // when your partner is on the focus right now.
+    Widget? footerFor(TodayEntry e) {
+      final isFocus = e.slot == focus?.slot;
+      if (e.slot == TodaySlot.question && skip != null) {
+        return isFocus
+            ? Padding(
+                padding: const EdgeInsets.only(top: AtchaSpace.sm),
+                child: Center(child: skip),
+              )
+            : Align(alignment: AlignmentDirectional.centerEnd, child: skip);
+      }
+      if (isFocus && e.partnerHere) {
+        return Padding(
+          padding: const EdgeInsets.only(top: AtchaSpace.sm),
+          child: Center(
+            child: Text(
+              l10n.presenceOnThis,
+              style: context.type.footnote.copyWith(
+                color: context.colors.todayQuestionAccent,
+              ),
+            ),
+          ),
+        );
+      }
+      return null;
+    }
+
+    final footers = <TodaySlot, Widget>{
+      for (final e in entries) e.slot: ?footerFor(e),
+    };
+
     return [
       UsStrip(statusLine: status),
       if (item == null && entries.isEmpty)
@@ -435,42 +510,21 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           message: l10n.todayEmptyBody,
           art: const LoveScene(LoveSpot.empty, height: 140, settle: false),
         ),
-      if (focus != null) ...[
-        TodayFocusCard(
-          entry: focus,
-          footer: focus.slot == TodaySlot.question && skip != null
-              ? Padding(
-                  padding: const EdgeInsets.only(top: AtchaSpace.sm),
-                  child: Center(child: skip),
-                )
-              : (focus.partnerHere
-                    ? Padding(
-                        padding: const EdgeInsets.only(top: AtchaSpace.sm),
-                        child: Center(
-                          child: Text(
-                            l10n.presenceOnThis,
-                            style: context.type.footnote.copyWith(
-                              color: context.colors.todayQuestionAccent,
-                            ),
-                          ),
-                        ),
-                      )
-                    : null),
-        ),
-        const SizedBox(height: AtchaSpace.lg),
-      ],
+      // All three done: the day closes on a conversation, and the rail below
+      // is full.
       if (allDone) ...[
         TodayClosureCard(
           onOpenConversation: () => unawaited(_openBestThread(payload)),
         ),
         const SizedBox(height: AtchaSpace.lg),
       ],
-      for (final e in rest) ...[
-        TodayCompactRow(entry: e),
-        const SizedBox(height: AtchaSpace.sm),
-      ],
-      if (focus?.slot != TodaySlot.question && skip != null)
-        Align(alignment: AlignmentDirectional.centerEnd, child: skip),
+      if (day.isNotEmpty)
+        TodayRailList(entries: day, focus: focus?.slot, footers: footers),
+      // The month's review, once its window opens (draws nothing before).
+      const Padding(
+        padding: EdgeInsets.only(top: AtchaSpace.sm),
+        child: MonthlyReviewTodayLine(),
+      ),
       // Not done yet: the week so far, quietly, so there is a reason to come
       // back (the closure card carries it once the day is done).
       if (_showRhythm && !allDone && session?.isConnected == true) ...[
@@ -548,8 +602,9 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           : revealed
           ? l10n.todayOpenConversation
           : card.myAnswered
-          ? l10n.todayRoundDone
+          ? status
           : l10n.todayAnswer,
+      step: _questionStep(card),
       you: card.myAnswered ? FaceState.done : FaceState.open,
       partner: here
           ? FaceState.here
@@ -590,9 +645,15 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         payload.locked(round.slot) &&
         round.myAnswered == 0 &&
         round.partnerAnswered == 0;
+    // The topic of the round, so the row says what it is about before it
+    // opens (never a question). Not repeated when the title already says it.
+    final title = localized(context, round.title);
     final topicName = round.packTitle == null
         ? ''
         : localized(context, round.packTitle!).trim();
+    final showTopic =
+        topicName.isNotEmpty &&
+        !title.toLowerCase().contains(topicName.toLowerCase());
     final here =
         presence?.on(PresenceSurface.activity(round.activityId)) ?? false;
     final partnerAhead = round.partnerAnswered > round.myAnswered;
@@ -610,24 +671,21 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         l10n.todayPartnerWaitingOnYou(partnerName),
       DailyRoundState.yourTurn when round.myAnswered > 0 =>
         l10n.todayRoundYourProgress(round.myAnswered, round.total),
-      DailyRoundState.yourTurn =>
-        quiz ? l10n.todayQuizTagline : l10n.todayGameTagline,
+      DailyRoundState.yourTurn => l10n.todayRoundSize(round.total),
     };
     return TodayEntry(
       slot: slot,
       label: quiz ? l10n.todayQuizLabel : l10n.todayGameLabel,
-      title: localized(context, round.title),
-      subtitle: topicName.isEmpty
-          ? null
-          : (quiz
-                ? l10n.todayQuizInvitation(topicName)
-                : l10n.todayGameInvitation(topicName)),
+      title: title,
+      subtitle: showTopic ? topicName : null,
+      topicId: showTopic ? round.packId : null,
+      step: _roundStep(round),
       status: status,
       cta: locked
           ? l10n.todayLockedStatus
           : switch (state) {
               DailyRoundState.done => l10n.todayOpenConversation,
-              DailyRoundState.waitingForPartner => l10n.todayRoundDone,
+              DailyRoundState.waitingForPartner => status,
               DailyRoundState.yourTurn when round.myAnswered > 0 =>
                 l10n.commonContinue,
               DailyRoundState.yourTurn => l10n.playStart,
@@ -760,14 +818,19 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   /// Where each of you is with the question, the quiz and the game, from
   /// the server's progress for both sides.
   static List<TodayStep> _steps(TodayPayload payload, TodayCardState card) {
-    final question = !card.myAnswered
-        ? TodayStep.open
-        : card.partnerAnswered
-        ? TodayStep.both
-        : TodayStep.mine;
     final rounds = payload.rounds;
-    return [question, _roundStep(rounds?.quiz), _roundStep(rounds?.game)];
+    return [
+      _questionStep(card),
+      _roundStep(rounds?.quiz),
+      _roundStep(rounds?.game),
+    ];
   }
+
+  static TodayStep _questionStep(TodayCardState card) => !card.myAnswered
+      ? TodayStep.open
+      : card.partnerAnswered
+      ? TodayStep.both
+      : TodayStep.mine;
 
   static TodayStep _roundStep(DailyRound? r) {
     if (r == null || r.total == 0 || r.myAnswered < r.total) {

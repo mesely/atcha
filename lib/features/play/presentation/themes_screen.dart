@@ -8,7 +8,7 @@ import '../../../design/design.dart';
 
 import '../domain/pack_catalog.dart';
 import '../domain/topic_bond.dart';
-import 'hub/hub_cards.dart';
+import 'hub/explore_blocks.dart';
 import 'hub/theme_providers.dart';
 
 /// Image-led topics with centered content filters. Empty packs are omitted
@@ -45,15 +45,23 @@ class _ThemesScreenState extends ConsumerState<ThemesScreen> {
           )
         else
           Skeleton(
-            child: Wrap(
-              spacing: AtchaSpace.lg,
-              runSpacing: AtchaSpace.lg,
+            child: BalancedGrid(
+              minTileWidth: 72,
+              columns: 3,
+              runSpacing: AtchaSpace.xl,
+              partialRow: PartialRow.center,
               children: [
-                for (var i = 0; i < 6; i++)
-                  const SkeletonBox(
-                    width: 88,
-                    height: 88,
-                    radius: AtchaRadius.pillAll,
+                for (var i = 0; i < 9; i++)
+                  const Column(
+                    children: [
+                      SkeletonBox(
+                        width: 88,
+                        height: 88,
+                        radius: AtchaRadius.pillAll,
+                      ),
+                      SizedBox(height: AtchaSpace.sm),
+                      SkeletonBox(width: 64, height: 12),
+                    ],
                   ),
               ],
             ),
@@ -85,7 +93,10 @@ class _ThemesScreenState extends ConsumerState<ThemesScreen> {
               value: _TopicFilter.questions,
               label: context.l10n.themesQuestions,
             ),
-            const Segment(value: _TopicFilter.quizzes, label: 'Quiz'),
+            Segment(
+              value: _TopicFilter.quizzes,
+              label: context.l10n.themesQuizzes,
+            ),
             Segment(value: _TopicFilter.games, label: context.l10n.themesGames),
           ],
         ),
@@ -96,7 +107,7 @@ class _ThemesScreenState extends ConsumerState<ThemesScreen> {
             title: context.l10n.themesNoTopicsInThis,
             icon: AtchaIcons.guides,
           ),
-        _TopicGrid(
+        TopicMedalGrid(
           packs: sortedByStars(leadTopicsFirst(packs), together),
           bondOf: bondOf,
           onSelected: (p) => context.push(
@@ -120,48 +131,6 @@ class _ThemesScreenState extends ConsumerState<ThemesScreen> {
         AtchaPageTitle(title: l10n.themesTitle, lead: l10n.themesLead),
         ...content,
       ],
-    );
-  }
-}
-
-/// Topics as round medallions, three across (four on a wide window), each
-/// in its own hue.
-class _TopicGrid extends StatelessWidget {
-  const _TopicGrid({
-    required this.packs,
-    required this.onSelected,
-    required this.bondOf,
-  });
-
-  final List<ThemePack> packs;
-  final ValueChanged<ThemePack> onSelected;
-  final TopicBond Function(ThemePack) bondOf;
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, c) {
-        final columns = c.maxWidth >= 520 ? 4 : 3;
-        const gap = AtchaSpace.md;
-        final cell = (c.maxWidth - gap * (columns - 1)) / columns;
-        return Wrap(
-          spacing: gap,
-          runSpacing: AtchaSpace.xl,
-          children: [
-            for (final p in packs)
-              SizedBox(
-                width: cell,
-                child: ThemeCard(
-                  key: ValueKey('topic-${p.id}'),
-                  pack: p,
-                  bond: bondOf(p),
-                  medalSize: (cell - AtchaSpace.lg).clamp(72.0, 112.0),
-                  onPressed: () => onSelected(p),
-                ),
-              ),
-          ],
-        );
-      },
     );
   }
 }

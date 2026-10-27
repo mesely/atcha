@@ -402,4 +402,49 @@ class GuideSessionSummary {
   bool get yourTurn => !completed && myAnswered < total;
 }
 
+/// Where a couple is in a journey it has begun: the answers you gave of the
+/// ones asked ([total]), and your partner's. The "where are we" of a journey's
+/// card: shown only while a session is open.
+@immutable
+class JourneyProgress {
+  const JourneyProgress({
+    required this.done,
+    required this.total,
+    this.partnerDone = 0,
+  });
+
+  /// The progress of an open session.
+  factory JourneyProgress.of(GuideSessionSummary s) => JourneyProgress(
+    done: s.myAnswered,
+    total: s.total,
+    partnerDone: s.partnerAnswered,
+  );
+
+  /// Questions you have answered.
+  final int done;
+
+  /// Questions the journey asks.
+  final int total;
+
+  /// Questions your partner has answered.
+  final int partnerDone;
+
+  /// Whether the counts mean anything (a session that reports no total
+  /// shows only "Devam ediyor").
+  bool get known => total > 0;
+
+  /// 0..1, your share.
+  double get value => known ? (done / total).clamp(0.0, 1.0) : 0;
+
+  @override
+  bool operator ==(Object other) =>
+      other is JourneyProgress &&
+      other.done == done &&
+      other.total == total &&
+      other.partnerDone == partnerDone;
+
+  @override
+  int get hashCode => Object.hash(done, total, partnerDone);
+}
+
 DateTime? _date(Object? v) => v is String ? DateTime.tryParse(v) : null;

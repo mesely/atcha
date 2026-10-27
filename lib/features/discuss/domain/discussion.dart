@@ -126,8 +126,6 @@ List<ReactionSummary> toggledReactions(
 /// Where a message is on its way to the server.
 enum MessageStatus { sending, failed, sent }
 
-/// One line of a couple's conversation about an activity.
-@immutable
 /// The message a reply answers, as the server quotes it (first 140
 /// characters). Shown above the reply; the original stays where it was.
 @immutable
@@ -154,6 +152,8 @@ class MessageQuote {
   final bool hasPhoto;
 }
 
+/// One line of a couple's conversation about an activity.
+@immutable
 class DiscussionMessage {
   const DiscussionMessage({
     required this.id,
@@ -436,11 +436,28 @@ class DiscussionSummary {
   bool get partnerDone => total > 0 && partnerAnswered == total;
   bool get single => total == 1;
 
+  /// When this conversation last moved for the list: the latest of your
+  /// partner's last action, the last message (either of you) and your own
+  /// last action (`at`). A row never shows an old partner action when you
+  /// spoke after it.
+  DateTime? get lastActivityAt {
+    DateTime? latest;
+    for (final t in [partnerActionAt, lastMessage?.at, at]) {
+      if (t != null && (latest == null || t.isAfter(latest))) latest = t;
+    }
+    return latest ?? day;
+  }
+
+  /// The same conversation with what changed (a reaction, a message, a read,
+  /// tonight's topic). [clearTalkTopic] takes the topic off the row.
   DiscussionSummary copyWith({
     List<ReactionSummary>? reactions,
     int? messageCount,
     LastMessage? lastMessage,
     bool? unread,
+    int? unreadCount,
+    TalkTopicRef? talkTopic,
+    bool clearTalkTopic = false,
   }) => DiscussionSummary(
     id: id,
     kind: kind,
@@ -464,9 +481,10 @@ class DiscussionSummary {
     messageCount: messageCount ?? this.messageCount,
     lastMessage: lastMessage ?? this.lastMessage,
     unread: unread ?? this.unread,
-    unreadCount: unreadCount,
+    unreadCount: unreadCount ?? this.unreadCount,
     partnerActionAt: partnerActionAt,
     partnerAction: partnerAction,
+    talkTopic: clearTalkTopic ? null : (talkTopic ?? this.talkTopic),
   );
 }
 

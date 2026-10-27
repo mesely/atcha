@@ -610,21 +610,15 @@ class _FormatPicker extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (stacked)
-          for (final (i, tile) in tiles.indexed) ...[
-            if (i > 0) const SizedBox(height: AtchaSpace.sm),
-            tile,
-          ]
-        else
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (final (i, tile) in tiles.indexed) ...[
-                if (i > 0) const SizedBox(width: AtchaSpace.sm),
-                Expanded(child: tile),
-              ],
-            ],
-          ),
+        // Three kinds, three balanced columns when they read; one under the
+        // other at large text. Never two and a half.
+        BalancedGrid(
+          columns: 3,
+          minTileWidth: stacked ? 10000 : 92,
+          spacing: AtchaSpace.sm,
+          runSpacing: AtchaSpace.sm,
+          children: tiles,
+        ),
         AnimatedSize(
           duration: context.motion.base,
           curve: context.motion.curve,
@@ -633,7 +627,9 @@ class _FormatPicker extends StatelessWidget {
               ? const SizedBox(width: double.infinity)
               : Padding(
                   padding: const EdgeInsets.only(top: AtchaSpace.md),
-                  child: Wrap(
+                  child: BalancedGrid(
+                    columns: 3,
+                    minTileWidth: 104,
                     spacing: AtchaSpace.sm,
                     runSpacing: AtchaSpace.sm,
                     children: [
@@ -701,6 +697,7 @@ class _AnswerChip extends StatelessWidget {
         ),
         child: Text(
           label,
+          textAlign: TextAlign.center,
           style: context.type.footnote.copyWith(
             color: colors.textPrimary,
             fontWeight: selected ? FontWeight.w600 : FontWeight.w500,

@@ -11,6 +11,8 @@ import '../../../core/offline/connectivity.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../discuss/presentation/widgets/contextual_conversation.dart';
+import '../../discuss/presentation/widgets/result_faces.dart' show ResultFace;
 import '../../play/presentation/play_format.dart';
 import '../../question/domain/activity_item.dart';
 import '../../question/domain/answer_rules.dart';
@@ -265,6 +267,7 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
         } else {
           body = _Reveal(
             key: ValueKey('reveal-${item.id}'),
+            activityId: widget.activityId,
             itemId: item.id,
             prompt: localized(context, step.prompt),
             myName: myName,
@@ -760,12 +763,15 @@ class _Sealed extends ConsumerWidget {
 class _Reveal extends ConsumerStatefulWidget {
   const _Reveal({
     super.key,
+    required this.activityId,
     required this.itemId,
     required this.prompt,
     required this.myName,
     required this.partnerName,
   });
 
+  /// The journey's own conversation, which opens under every revealed step.
+  final String activityId;
   final String itemId;
   final String prompt;
   final String myName;
@@ -942,6 +948,14 @@ class _RevealState extends ConsumerState<_Reveal> {
             _notice!,
             style: type.caption.copyWith(color: colors.textSecondary),
           ),
+        // The result is also where you talk about it: the journey's
+        // conversation, or (until you have answered every step) a quiet
+        // line saying when it opens.
+        const SizedBox(height: AtchaSpace.xl),
+        ContextualConversation(
+          activityId: widget.activityId,
+          waitingNote: l10n.convoGuideLater,
+        ),
       ],
     );
   }
@@ -969,7 +983,12 @@ class _AnswerPaper extends StatelessWidget {
         builder: (context) => Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Avatar(initial: name, image: image, role: role, size: 36),
+            Avatar(
+              initial: name,
+              image: image,
+              role: role,
+              size: ResultFace.voice,
+            ),
             const SizedBox(width: AtchaSpace.md),
             Expanded(
               child: Column(

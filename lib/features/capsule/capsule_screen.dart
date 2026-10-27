@@ -61,7 +61,9 @@ class _CapsuleScreenState extends ConsumerState<CapsuleScreen> {
     try {
       final raw = await ref.read(photoPickerProvider).pick(limit: 1);
       if (raw.isEmpty) return;
-      final processed = await ref.read(photoProcessorProvider).process(raw.first);
+      final processed = await ref
+          .read(photoProcessorProvider)
+          .process(raw.first);
       if (mounted) {
         setState(() {
           _photo = processed;
@@ -149,7 +151,9 @@ class _CapsuleScreenState extends ConsumerState<CapsuleScreen> {
     final state = async.value;
     final ready = state?.anyReady ?? false;
     return AtchaPage(
-      notice: _notice ?? (async.hasError ? mapError(async.error!).message(l10n) : null),
+      notice:
+          _notice ??
+          (async.hasError ? mapError(async.error!).message(l10n) : null),
       children: [
         Center(
           child: AtchaArt(
@@ -289,7 +293,12 @@ class _CapsuleScreenState extends ConsumerState<CapsuleScreen> {
 }
 
 class _Card extends StatelessWidget {
-  const _Card({super.key, required this.eyebrow, required this.body, this.action});
+  const _Card({
+    super.key,
+    required this.eyebrow,
+    required this.body,
+    this.action,
+  });
 
   final String eyebrow;
   final String body;
@@ -428,8 +437,7 @@ class _Composer extends StatelessWidget {
             AtchaChip(
               key: const ValueKey('capsule-preset-pick'),
               label: l10n.capsulePresetPick,
-              selected:
-                  opensOn != null && !presets.any((p) => p.$2 == opensOn),
+              selected: opensOn != null && !presets.any((p) => p.$2 == opensOn),
               onPressed: busy
                   ? null
                   : () async {

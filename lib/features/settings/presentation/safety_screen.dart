@@ -1,10 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
@@ -14,23 +12,13 @@ import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/export_sharer.dart';
 import '../data/settings_repository.dart';
-import '../domain/helplines.dart';
 
-/// Ayarlar > Destek ve güvenlik (report 2 §Etik, report 4 §KVKK): what Atcha
-/// is not, and where to turn when someone does not feel safe. Nothing here
-/// is tracked or shown to the partner, and "Hızlı çık" leaves at once.
+/// Ayarlar > Destek ve güvenlik: what Atcha is not, the way to report
+/// something, and leaving the connection. 1.1 carries no helpline lists, no
+/// KADES and no quick exit (product decision): nothing here is tracked or
+/// shown to the partner.
 class SafetyScreen extends ConsumerWidget {
   const SafetyScreen({super.key});
-
-  /// The phone's region (ISO country), read from the device locales. Tests
-  /// override it.
-  static String? Function() region = () {
-    for (final l in PlatformDispatcher.instance.locales) {
-      final c = l.countryCode;
-      if (c != null && c.isNotEmpty) return c;
-    }
-    return null;
-  };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -39,40 +27,7 @@ class SafetyScreen extends ConsumerWidget {
     final type = context.type;
     final body = type.subhead.copyWith(color: colors.textSecondary);
 
-    final lines = helplinesFor(
-      region(),
-      Localizations.localeOf(context).languageCode,
-    );
-    final turkey = identical(lines, helplinesByCountry['TR']);
-    String lineTitle(Helpline line) => switch (line.kind) {
-      HelplineKind.emergency when turkey => l10n.safety112,
-      HelplineKind.emergency => l10n.safetyEmergencyTitle(line.number!),
-      HelplineKind.police => l10n.safetyPoliceTitle(line.number!),
-      HelplineKind.socialSupport => l10n.safetyAlo183,
-      HelplineKind.app => l10n.safetyKades,
-      HelplineKind.domesticViolence => line.name,
-    };
-    String lineDetail(Helpline line) => switch (line.kind) {
-      HelplineKind.emergency => l10n.safety112Detail,
-      HelplineKind.police => l10n.safetyPoliceDetail,
-      HelplineKind.socialSupport => l10n.safetyAlo183Detail,
-      HelplineKind.app => l10n.safetyKadesDetail,
-      HelplineKind.domesticViolence => l10n.safetyDomesticDetail,
-    };
-
-    Widget callTrailing() => Text(
-      l10n.safetyCall,
-      style: type.subhead.copyWith(color: colors.textPrimary),
-    );
-
     return AtchaPage(
-      actions: [
-        AtchaButton.tertiary(
-          label: l10n.safetyQuickExit,
-          compact: true,
-          onPressed: () => context.go(Routes.today),
-        ),
-      ],
       children: [
         AtchaPageTitle(title: l10n.settingsSafety, lead: l10n.safetyLead),
         const SizedBox(height: AtchaSpace.xl),
@@ -82,48 +37,6 @@ class SafetyScreen extends ConsumerWidget {
           subtitle: l10n.reportLead,
           onPressed: () => context.push(Routes.report()),
         ),
-        const SizedBox(height: AtchaSpace.lg),
-        Text(
-          l10n.safetyHelpTitle,
-          style: type.headline.copyWith(color: colors.textPrimary),
-        ),
-        const SizedBox(height: AtchaSpace.xs),
-        Text(l10n.safetyHelpBody, style: body),
-        const SizedBox(height: AtchaSpace.lg),
-        if (lines.isEmpty)
-          AtchaListGroup(
-            children: [
-              AtchaListTile(
-                title: l10n.safetyNoLocalTitle,
-                subtitle: l10n.safetyNoLocalBody,
-                showChevron: false,
-              ),
-            ],
-          )
-        else ...[
-          AtchaListGroup(
-            children: [
-              for (final line in lines)
-                AtchaListTile(
-                  key: ValueKey('helpline-${line.number ?? line.name}'),
-                  title: lineTitle(line),
-                  subtitle: lineDetail(line),
-                  trailing: line.number == null ? null : callTrailing(),
-                  showChevron: line.number != null,
-                  onPressed: line.number == null
-                      ? null
-                      : () => unawaited(
-                          launchUrl(Uri(scheme: 'tel', path: line.number)),
-                        ),
-                ),
-            ],
-          ),
-          const SizedBox(height: AtchaSpace.xs),
-          Text(
-            l10n.safetyRegionNote,
-            style: type.caption.copyWith(color: colors.textTertiary),
-          ),
-        ],
         const SizedBox(height: AtchaSpace.xl),
         Text(l10n.safetyProfessional, style: body),
         if (ref.watch(sessionProvider).value?.isConnected == true) ...[

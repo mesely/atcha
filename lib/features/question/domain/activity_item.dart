@@ -47,9 +47,11 @@ enum AnswerFormat {
       values.firstWhere((f) => f.name == v, orElse: () => AnswerFormat.text);
 }
 
+/// How an item's two answers are put together. An item from before partner
+/// guessing was removed may still say `predict` on the wire; like any value
+/// this build does not know, it reads as [match].
 enum CompareMode {
   match,
-  predict,
   who;
 
   static CompareMode parse(Object? v) =>
@@ -88,8 +90,8 @@ enum ActivityKind {
 enum DailyPresentation {
   question('question'),
 
-  /// Answer for yourself, then guess your partner (the item allows a
-  /// prediction, added after the answer like the optional daily guess).
+  /// Days from before partner guessing was removed. Nothing is guessed any
+  /// more: they read and answer like [question].
   prediction('prediction'),
 
   /// Two options, one pick (format binary).
@@ -218,7 +220,6 @@ class ActivityItem {
     required this.activityId,
     required this.format,
     required this.mode,
-    required this.allowPrediction,
     required this.prompt,
     required this.options,
     required this.tone,
@@ -245,14 +246,7 @@ class ActivityItem {
       id: json['id']! as String,
       activityId: (json['activity_id'] as String?) ?? '',
       format: AnswerFormat.parse(json['format']),
-      // Partner prediction is no longer part of the product: an item from
-      // before it was removed plays (and compares) as an ordinary match
-      // item, and never offers a guess.
-      mode: switch (CompareMode.parse(json['mode'])) {
-        CompareMode.predict => CompareMode.match,
-        final mode => mode,
-      },
-      allowPrediction: false,
+      mode: CompareMode.parse(json['mode']),
       prompt: LocalizedText.fromJson(json['prompt']),
       options: [
         for (final o in (json['options'] as List?) ?? const [])
@@ -280,7 +274,6 @@ class ActivityItem {
   final String activityId;
   final AnswerFormat format;
   final CompareMode mode;
-  final bool allowPrediction;
   final LocalizedText prompt;
   final List<ItemOption> options;
   final Tone tone;
@@ -302,8 +295,8 @@ class ActivityItem {
   /// A "Kaç Kalp?" statement: 1–5 glass hearts instead of numbers.
   final bool hearts;
 
-  /// Who the item is about (Tahmin Et, Bizim Quizimiz), relative to the
-  /// viewer; null when it is about both of you.
+  /// Who the item is about (Bizim Quizimiz: an answer one of you gave
+  /// before), relative to the viewer; null when it is about both of you.
   final ItemTarget? target;
 
   /// The wording for the person the item is not about ("…partnerin ne
@@ -320,7 +313,7 @@ class ActivityItem {
   final String? partnerNote;
 
   /// The prompt this viewer should read: their own wording when the item is
-  /// about them or about both, the guessing wording otherwise.
+  /// about them or about both, the wording about the partner otherwise.
   LocalizedText get promptForMe =>
       target == ItemTarget.partner && promptOther != null
       ? promptOther!
@@ -338,7 +331,6 @@ class ActivityItem {
     activityId: activityId,
     format: format,
     mode: mode,
-    allowPrediction: allowPrediction,
     prompt: prompt,
     options: options,
     tone: tone,
@@ -487,7 +479,6 @@ class AnswerRecord {
     required this.itemId,
     required this.userId,
     required this.value,
-    this.prediction,
     this.updatedAt,
     this.note,
   });
@@ -496,7 +487,6 @@ class AnswerRecord {
     itemId: json['item_id']! as String,
     userId: json['user_id']! as String,
     value: AnswerValue.fromJson(json['value']) ?? const TextAnswer(''),
-    prediction: AnswerValue.fromJson(json['prediction']),
     updatedAt: _date(json['updated_at']),
     note: json['note'] as String?,
   );
@@ -504,7 +494,6 @@ class AnswerRecord {
   final String itemId;
   final String userId;
   final AnswerValue value;
-  final AnswerValue? prediction;
   final DateTime? updatedAt;
 
   /// The optional context the answerer added (sealed like the answer: the

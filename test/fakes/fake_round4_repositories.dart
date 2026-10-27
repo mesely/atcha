@@ -388,10 +388,7 @@ abstract final class Round4Fixtures {
         'games': [
           {
             'id': 'predict',
-            'title': _t(
-              'Beni Ne Kadar Tanıyorsun?',
-              'How Well Do You Know Me?',
-            ),
+            'title': _t('Ne Kadar Benziyoruz?', 'How Well Do You Know Me?'),
             'mode': 'predict',
             'round_size': 5,
             'question_count': 5,

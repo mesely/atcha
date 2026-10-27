@@ -169,14 +169,12 @@ class PackInsight {
     this.art,
     this.same = 0,
     this.sameTotal = 0,
-    this.hits = 0,
-    this.close = 0,
-    this.misses = 0,
   });
 
+  /// The server also sends `predictions` per theme (partner guessing, removed
+  /// in 1.1); it is not read.
   factory PackInsight.fromJson(Map<String, Object?> json) {
     final same = _map(json['same']);
-    final predictions = _map(json['predictions']);
     return PackInsight(
       packId: (json['pack_id'] as String?) ?? '',
       title: LocalizedText.fromJson(json['title']),
@@ -184,9 +182,6 @@ class PackInsight {
       itemsRevealed: _int(json['items_revealed']),
       same: _int(same['same']),
       sameTotal: _int(same['total']),
-      hits: _int(predictions['hit']),
-      close: _int(predictions['close']),
-      misses: _int(predictions['miss']),
     );
   }
 
@@ -198,13 +193,6 @@ class PackInsight {
   /// Structured "match" items where you picked the same thing, of [sameTotal].
   final int same;
   final int sameTotal;
-
-  /// Prediction results, pooled for the two of you.
-  final int hits;
-  final int close;
-  final int misses;
-
-  int get predictions => hits + close + misses;
 }
 
 @immutable
@@ -228,14 +216,14 @@ class ThemeCount {
 
 /// Where a "learned" moment came from.
 enum LearnedSource {
-  /// A guess that missed: one of you found out something new.
-  prediction,
-
   /// A "bunu bilmiyordum" reaction.
-  reaction;
+  reaction,
 
-  static LearnedSource parse(Object? v) =>
-      v == 'reaction' ? reaction : prediction;
+  /// Anything else the server lists, e.g. the moments of partner guessing
+  /// that was removed in 1.1: they stay in the list as things you found out.
+  other;
+
+  static LearnedSource parse(Object? v) => v == 'reaction' ? reaction : other;
 }
 
 @immutable
@@ -260,13 +248,12 @@ class LearnedItem {
   final LearnedSource source;
 }
 
-/// "Things you learned about each other": missed guesses and "bunu
-/// bilmiyordum" reactions on revealed items.
+/// "Things you learned about each other": "bunu bilmiyordum" reactions on
+/// revealed items (and the older moments the server still counts).
 @immutable
 class LearnedTogether {
   const LearnedTogether({
     this.count = 0,
-    this.predictionMisses = 0,
     this.didntKnow = 0,
     this.recent = const [],
   });
@@ -274,7 +261,6 @@ class LearnedTogether {
   factory LearnedTogether.fromJson(Map<String, Object?> json) =>
       LearnedTogether(
         count: _int(json['count']),
-        predictionMisses: _int(json['prediction_misses']),
         didntKnow: _int(json['didnt_know']),
         recent: [
           for (final r in (json['recent'] as List?) ?? const [])
@@ -282,9 +268,8 @@ class LearnedTogether {
         ],
       );
 
-  /// Distinct items with a miss or a "bunu bilmiyordum".
+  /// Distinct items you found something new in.
   final int count;
-  final int predictionMisses;
   final int didntKnow;
 
   /// Up to five, newest first.

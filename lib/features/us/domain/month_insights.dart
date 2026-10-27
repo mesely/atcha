@@ -28,6 +28,8 @@ class InsightTotals {
 
 /// One month of `insights(p_month)`. Every field is a plain count of
 /// something the couple did in the app; nothing here rates the relationship.
+/// (The payload's `predictions` block, partner guessing removed in 1.1, is
+/// kept in [raw] for the offline cache and read by nothing.)
 @immutable
 class MonthInsights {
   const MonthInsights({
@@ -39,9 +41,6 @@ class MonthInsights {
     this.topPack,
     this.sameChoice = 0,
     this.sameChoiceTotal = 0,
-    this.predictionHits = 0,
-    this.predictionClose = 0,
-    this.predictionSurprises = 0,
     this.totals = const InsightTotals(),
     this.raw = const {},
   });
@@ -50,7 +49,6 @@ class MonthInsights {
     Map<String, Object?> obj(String key) =>
         json[key] is Map ? (json[key]! as Map).cast<String, Object?>() : {};
     final same = obj('same_choice');
-    final predictions = obj('predictions');
     final month = json['month'] is String
         ? DateTime.tryParse(json['month']! as String)
         : null;
@@ -65,9 +63,6 @@ class MonthInsights {
       topPack: json['top_pack'] as String?,
       sameChoice: _int(same['same']),
       sameChoiceTotal: _int(same['total']),
-      predictionHits: _int(predictions['hits']),
-      predictionClose: _int(predictions['close']),
-      predictionSurprises: _int(predictions['surprises']),
       totals: InsightTotals.fromJson(json['totals']),
       raw: json,
     );
@@ -82,9 +77,6 @@ class MonthInsights {
   final String? topPack;
   final int sameChoice;
   final int sameChoiceTotal;
-  final int predictionHits;
-  final int predictionClose;
-  final int predictionSurprises;
   final InsightTotals totals;
 
   /// The payload as received, for the offline cache.

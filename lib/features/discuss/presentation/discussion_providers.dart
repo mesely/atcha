@@ -42,8 +42,25 @@ class DiscussionController extends AsyncNotifier<DiscussionDetail> {
 
   /// The thread is on screen: Konuş's unread dot for it goes away. Best
   /// effort; a failure only leaves the dot until the next open.
-  void _markRead() =>
-      unawaited(_repo.markRead(activityId).catchError((Object _) {}));
+  void _markRead() {
+    if (activityId.startsWith('memory:')) return;
+    unawaited(
+      _repo
+          .markRead(activityId)
+          .then((_) {
+            if (!ref.mounted) return;
+            // Konuş's row stops saying "new" at once, not on its next fetch.
+            for (final filter in DiscussionFilter.values) {
+              if (ref.exists(discussionHistoryProvider(filter))) {
+                ref
+                    .read(discussionHistoryProvider(filter).notifier)
+                    .markRead(activityId);
+              }
+            }
+          })
+          .catchError((Object _) {}),
+    );
+  }
 
   /// Bumped by every refresh; only the newest may write.
   int _generation = 0;
@@ -474,6 +491,20 @@ class DiscussionHistoryController extends AsyncNotifier<DiscussionHistory> {
         current.copyWith(loadingMore: false, moreError: mapError(e)),
       );
     }
+  }
+
+  /// The thread was opened: its row no longer has anything new.
+  void markRead(String activityId) {
+    final current = state.value;
+    if (current == null) return;
+    final at = current.rows.indexWhere((r) => r.id == activityId);
+    if (at < 0 ||
+        (!current.rows[at].unread && current.rows[at].unreadCount == 0)) {
+      return;
+    }
+    final rows = [...current.rows];
+    rows[at] = rows[at].copyWith(unread: false, unreadCount: 0);
+    state = AsyncData(current.copyWith(rows: rows));
   }
 
   /// Replaces a row's reactions and message count after a change made on

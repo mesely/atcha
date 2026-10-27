@@ -10,16 +10,14 @@ import '../domain/activity_item.dart';
 /// What the composer held when the user left: never lose typed text.
 @immutable
 class AnswerDraft {
-  const AnswerDraft({this.value, this.prediction, this.note});
+  const AnswerDraft({this.value, this.note});
 
   final AnswerValue? value;
-  final AnswerValue? prediction;
 
   /// The optional note (1.0.9), kept with the pick until the round is sent.
   final String? note;
 
-  bool get isEmpty =>
-      value == null && prediction == null && (note == null || note!.isEmpty);
+  bool get isEmpty => value == null && (note == null || note!.isEmpty);
 }
 
 /// Local, per-user drafts. Written on every change, cleared on submit.
@@ -38,7 +36,6 @@ class AnswerDraftStore {
       final json = (jsonDecode(raw) as Map).cast<String, Object?>();
       final draft = AnswerDraft(
         value: AnswerValue.fromJson(json['value']),
-        prediction: AnswerValue.fromJson(json['prediction']),
         note: json['note'] as String?,
       );
       return draft.isEmpty ? null : draft;
@@ -51,11 +48,7 @@ class AnswerDraftStore {
     if (draft.isEmpty) return clear(userId, itemId);
     return _prefs.setString(
       key(userId, itemId),
-      jsonEncode({
-        'value': draft.value?.toJson(),
-        'prediction': draft.prediction?.toJson(),
-        'note': ?draft.note,
-      }),
+      jsonEncode({'value': draft.value?.toJson(), 'note': ?draft.note}),
     );
   }
 

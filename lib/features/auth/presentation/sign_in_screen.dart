@@ -272,10 +272,8 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               label: l10n.authReviewContinue,
               onPressed: _busy || !_valid
                   ? null
-                  : () => _reviewSignIn(
-                      normalizeEmail(_email.text),
-                      _pass.text,
-                    ),
+                  : () =>
+                        _reviewSignIn(normalizeEmail(_email.text), _pass.text),
             ),
           ],
         ],

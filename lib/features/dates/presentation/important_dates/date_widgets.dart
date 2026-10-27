@@ -55,7 +55,8 @@ class CalendarTile extends StatelessWidget {
     final colors = context.colors;
     final type = context.type;
     final locale = Localizations.localeOf(context).toLanguageTag();
-    final month = localUpper(context, 
+    final month = localUpper(
+      context,
       DateFormat.MMM(locale).format(date).replaceAll('.', ''),
     );
     return ExcludeSemantics(

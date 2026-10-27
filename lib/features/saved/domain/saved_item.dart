@@ -6,20 +6,17 @@ import '../../question/domain/item_outcome.dart';
 /// One partner's answer to a saved item.
 @immutable
 class SavedAnswer {
-  const SavedAnswer({required this.value, this.prediction});
+  const SavedAnswer({required this.value});
 
+  /// Reads `{value, prediction?}`; a `prediction` from before partner
+  /// guessing was removed is ignored.
   static SavedAnswer? fromJson(Object? json) {
     if (json is! Map) return null;
     final value = AnswerValue.fromJson(json['value']);
-    if (value == null) return null;
-    return SavedAnswer(
-      value: value,
-      prediction: AnswerValue.fromJson(json['prediction']),
-    );
+    return value == null ? null : SavedAnswer(value: value);
   }
 
   final AnswerValue value;
-  final AnswerValue? prediction;
 }
 
 /// A reveal the couple kept (`list_saved_items`). Only revealed items can

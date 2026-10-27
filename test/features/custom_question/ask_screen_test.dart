@@ -207,6 +207,36 @@ void main() {
     });
   }
 
+  testWidgets('the three kinds are three columns; the three answers are '
+      'never two and a half', (tester) async {
+    await pumpAsk(tester, device: AtchaDevice.small);
+    Rect of(String key) => tester.getRect(find.byKey(ValueKey(key)));
+    // Kinds: three across, one row, equal.
+    final q = of('ask-kind-text');
+    final h = of('ask-kind-hearts');
+    final r = of('ask-kind-rank');
+    expect(q.top, h.top);
+    expect(h.top, r.top);
+    expect(q.width, closeTo(h.width, 0.01));
+    // Answers (shown for a question of your own): 2 + 1 on a compact phone,
+    // the last spanning the row.
+    final text = of('ask-format-text');
+    final choice = of('ask-format-choice');
+    final binary = of('ask-format-binary');
+    expect(text.top, choice.top);
+    expect(binary.top, greaterThan(text.top));
+    expect(binary.width, closeTo(text.width + choice.width + 8, 0.5));
+  });
+
+  testWidgets('on a phone with room the three answers share one row', (
+    tester,
+  ) async {
+    await pumpAsk(tester, device: AtchaDevice.large);
+    Rect of(String key) => tester.getRect(find.byKey(ValueKey(key)));
+    expect(of('ask-format-text').top, of('ask-format-choice').top);
+    expect(of('ask-format-choice').top, of('ask-format-binary').top);
+  });
+
   testWidgets('not premium: a sample sheet and the way to Atcha+', (
     tester,
   ) async {

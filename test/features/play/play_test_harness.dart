@@ -3,9 +3,13 @@ import 'package:atcha/core/offline/connectivity.dart';
 import 'package:atcha/core/offline/outbox_provider.dart';
 import 'package:atcha/core/storage/preferences.dart';
 import 'package:atcha/core/time/clock.dart';
+import 'package:atcha/design/tokens.dart' show AtchaThemeVariant;
 import 'package:atcha/features/dates/data/date_ideas_repository.dart';
 import 'package:atcha/features/discuss/data/discussion_repository.dart';
 import 'package:atcha/features/discuss/domain/discussion.dart';
+import 'package:atcha/features/guides/data/guides_repository.dart';
+import 'package:atcha/features/guides/domain/guide.dart';
+import 'package:atcha/features/play/data/pack_catalog_repository.dart';
 import 'package:atcha/features/play/data/play_repository.dart';
 import 'package:atcha/features/play/domain/game_session.dart';
 import 'package:atcha/features/premium/data/entitlement_repository.dart';
@@ -23,9 +27,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../fakes/fake_answer_repository.dart';
 import '../../fakes/fake_discussion_repository.dart';
 import '../../fakes/fake_entitlement_repository.dart';
+import '../../fakes/fake_guides_repository.dart';
 import '../../fakes/fake_outbox.dart';
 import '../../fakes/fake_play_repository.dart';
+import '../../fakes/fake_round4_repositories.dart';
 import '../../fakes/fake_session_repository.dart';
+import '../../fakes/play_showcase.dart';
 import '../../fakes/recording_analytics.dart';
 import '../../helpers/pump.dart';
 
@@ -36,6 +43,8 @@ class PlayKit {
     FakePlayRepository? play,
     FakeDateIdeasRepository? ideas,
     FakeDiscussionRepository? discussion,
+    this.packs,
+    this.guides,
     bool premium = false,
   }) : session = session ?? TestSessions.connected(),
        play = play ?? FakePlayRepository(),
@@ -44,6 +53,55 @@ class PlayKit {
        entitlement = FakeEntitlementRepository(
          premium ? const Entitlement(isPremium: true) : Entitlement.free,
        );
+
+  /// Keşfet's catalogs, off unless asked for: the topics (with the bond
+  /// each has) and the journeys. [PlayKit.showcase] fills both.
+  final FakePackCatalogRepository? packs;
+  final FakeGuidesRepository? guides;
+
+  /// A full Keşfet: every topic of the seed with a believable bond in some of
+  /// them, the journeys with one of them open, and the date ideas.
+  factory PlayKit.showcase({
+    SessionSnapshot? session,
+    FakePlayRepository? play,
+    bool premium = false,
+  }) => PlayKit(
+    session: session,
+    play: play,
+    premium: premium,
+    packs:
+        FakePackCatalogRepository(
+            catalog: PlayShowcase.packCatalog(premium: premium),
+          )
+          ..together = const {
+            'eglenceli': 5,
+            'romantik': 22,
+            'derin': 9,
+            'iletisim': 40,
+            'aile': 2,
+          },
+    guides: FakeGuidesRepository(
+      guides: PlayShowcase.guides(),
+      catalog: PlayShowcase.guideCatalog(
+        premium: premium,
+        active: const {'g_gunun_sonunda': 'guide-open'},
+        completed: const {'g_uc_guzel_sey': 1},
+      ),
+      summaries: [
+        GuideSessionSummary(
+          id: 'guide-open',
+          guideId: 'g_gunun_sonunda',
+          total: 4,
+          myAnswered: 2,
+          partnerAnswered: 1,
+          createdAt: DateTime(2026, 10, 1, 20),
+        ),
+      ],
+    ),
+    ideas: FakeDateIdeasRepository(
+      ideas: PlayShowcase.dateIdeas(premium: premium),
+    ),
+  );
 
   final SessionSnapshot session;
   final FakePlayRepository play;
@@ -71,6 +129,9 @@ class PlayKit {
       answerRepositoryProvider.overrideWithValue(answers),
       discussionRepositoryProvider.overrideWithValue(discussion),
       dateIdeasRepositoryProvider.overrideWithValue(ideas),
+      if (packs != null)
+        packCatalogRepositoryProvider.overrideWithValue(packs!),
+      if (guides != null) guidesRepositoryProvider.overrideWithValue(guides!),
       entitlementRepositoryProvider.overrideWithValue(entitlement),
       outboxProvider.overrideWithValue(
         testOutbox(server: server, isOnline: () => online),
@@ -89,6 +150,7 @@ Future<void> pumpPlay(
   AtchaDevice device = AtchaDevice.standard,
   double textScale = 1,
   Brightness brightness = Brightness.light,
+  AtchaThemeVariant variant = AtchaThemeVariant.red,
   bool forGolden = false,
 }) async {
   await pumpScreen(
@@ -97,6 +159,7 @@ Future<void> pumpPlay(
     device: device,
     textScale: textScale,
     brightness: brightness,
+    variant: variant,
     forGolden: forGolden,
   );
   for (var i = 0; i < 6; i++) {
@@ -128,7 +191,7 @@ DiscussionDetail roundResultDetail(
     'kind': 'game',
     'category': 'game',
     'game_type_id': session.gameTypeId,
-    'title': const {'tr': 'Beni Ne Kadar Tanıyorsun?'},
+    'title': const {'tr': 'Ne Kadar Benziyoruz?'},
     'total': session.items.length,
     'my_answered': session.items.length,
     'partner_answered': partnerAnswered ?? session.items.length,

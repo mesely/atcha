@@ -3,9 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../guides/domain/guide.dart';
-import '../../../premium/presentation/widgets/atcha_plus_pill.dart';
+import '../../../guides/presentation/journey_meta.dart';
 import '../../domain/pack_catalog.dart';
-import '../../domain/play_catalog.dart';
 import '../../domain/topic_bond.dart';
 import '../play_format.dart';
 import 'bond_blocks.dart';
@@ -36,6 +35,12 @@ class ThemeCard extends StatelessWidget {
     final type = context.type;
     final colors = context.colors;
     final title = localized(context, pack.title);
+    final nameStyle = type.footnote.copyWith(
+      color: colors.textPrimary,
+      fontWeight: FontWeight.w600,
+    );
+    final nameHeight = MediaQuery.textScalerOf(context)
+        .scale(nameStyle.fontSize! * nameStyle.height! * 2);
     return AtchaPressable(
       onPressed: onPressed,
       semanticLabel: [
@@ -60,14 +65,18 @@ class ThemeCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AtchaSpace.sm),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: type.footnote.copyWith(
-              color: colors.textPrimary,
-              fontWeight: FontWeight.w600,
+          // Two lines are reserved, so the stars of a row sit on one line
+          // whatever the names.
+          SizedBox(
+            height: nameHeight,
+            child: Center(
+              child: Text(
+                title,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: nameStyle,
+              ),
             ),
           ),
           if (bond != null && !pack.locked) ...[
@@ -94,8 +103,10 @@ class ThemeCard extends StatelessWidget {
   }
 }
 
-/// A guide as calm, editorial paper: category, title, the promise, and
-/// how long it takes. Longer-form than a game tile on purpose.
+/// A journey as calm, editorial paper. The hierarchy is fixed: what it is
+/// about (the cover, the title), why you might do it (the line under it), how
+/// long, how many steps, where you are: the last three are [JourneyMeta], in
+/// the same slots on every card whatever the words.
 class GuideCard extends StatelessWidget {
   const GuideCard({
     super.key,
@@ -103,6 +114,7 @@ class GuideCard extends StatelessWidget {
     required this.onPressed,
     this.expand = false,
     this.compact = false,
+    this.progress,
   });
 
   final GuideSummary guide;
@@ -115,22 +127,33 @@ class GuideCard extends StatelessWidget {
   /// under the main content instead of competing with it.
   final bool compact;
 
+  /// Where the couple is while a session of this journey is open.
+  final JourneyProgress? progress;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final title = localized(context, guide.title);
     final category = guideCategoryLabel(l10n, guide.category);
-    final minutes = l10n.guideMinutes(guide.minutes);
-    final steps = l10n.guideStepCount(guide.stepCount);
+    final active = guide.activeSessionId != null;
+    final open = progress ?? const JourneyProgress(done: 0, total: 0);
+    final done = !active && guide.completedCount > 0;
+    final locked = guide.locked && !active;
+    final state = JourneyMeta.stateLabel(
+      l10n,
+      progress: active ? open : null,
+      done: done,
+      locked: locked,
+    );
     return PaperCard(
       hue: AtchaHue.journey,
       onPressed: onPressed,
       semanticLabel: [
         category,
         title,
-        minutes,
-        steps,
-        if (guide.locked) l10n.playLockedPremium,
+        l10n.guideMinutes(guide.minutes),
+        l10n.guideStepCount(guide.stepCount),
+        ?state,
       ].join(', '),
       padding: compact
           ? const EdgeInsets.all(AtchaSpace.md)
@@ -144,7 +167,10 @@ class GuideCard extends StatelessWidget {
         builder: (context) {
           final type = context.type;
           final colors = context.colors;
-          final content = Column(
+          final titleStyle = (compact ? type.headline : type.title3).copyWith(
+            color: context.ink,
+          );
+          return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
             children: [
@@ -156,32 +182,40 @@ class GuideCard extends StatelessWidget {
                 ),
               ),
               SizedBox(height: compact ? AtchaSpace.sm : AtchaSpace.md),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: AtchaSpace.xs),
+              // What it is (left) and where you are (right) share the first
+              // line; the facts sit at the foot, at the same height on every
+              // card.
+              Padding(
+                padding: const EdgeInsets.only(top: AtchaSpace.xs),
+                child: Row(
+                  children: [
+                    Expanded(
                       child: Text(
                         category.toUpperCase(),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: type.overline.copyWith(color: colors.roseDeep),
                       ),
                     ),
-                  ),
-                ],
+                    JourneyStateBadge(
+                      progress: active ? open : null,
+                      done: done,
+                      locked: locked,
+                    ),
+                  ],
+                ),
               ),
+              const SizedBox(height: AtchaSpace.xxs),
               Text(
                 title,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: (compact ? type.headline : type.title3).copyWith(
-                  color: context.ink,
-                ),
+                style: titleStyle,
               ),
               const SizedBox(height: AtchaSpace.xs),
               Text(
                 localized(context, guide.subtitle),
-                maxLines: compact ? 1 : 2,
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: type.subhead.copyWith(color: context.inkSecondary),
               ),
@@ -189,57 +223,11 @@ class GuideCard extends StatelessWidget {
                 const Spacer()
               else
                 const SizedBox(height: AtchaSpace.md),
-              Row(
-                children: [
-                  Expanded(
-                    child: MetaRow(
-                      items: [
-                        (AtchaIcons.waiting, minutes),
-                        (AtchaIcons.steps, steps),
-                      ],
-                    ),
-                  ),
-                  if (guide.locked)
-                    const AtchaPlusPill(onPaper: true, dense: true)
-                  else if (guide.activeSessionId != null)
-                    _PaperPill(label: l10n.guideInProgressBadge)
-                  else if (guide.completedCount > 0)
-                    Icon(
-                      AtchaIcons.successFill,
-                      size: AtchaIcons.scaled(context, 16),
-                      color: colors.onPaperSecondary,
-                    ),
-                ],
-              ),
+              if (expand) const SizedBox(height: AtchaSpace.md),
+              JourneyFacts(minutes: guide.minutes, steps: guide.stepCount),
             ],
           );
-          return content;
         },
-      ),
-    );
-  }
-}
-
-class _PaperPill extends StatelessWidget {
-  const _PaperPill({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AtchaSpace.sm,
-        vertical: AtchaSpace.xxs,
-      ),
-      decoration: BoxDecoration(
-        color: colors.roseDeep.withValues(alpha: 0.12),
-        borderRadius: AtchaRadius.pillAll,
-      ),
-      child: Text(
-        label,
-        style: context.type.caption.copyWith(color: colors.roseDeep),
       ),
     );
   }
@@ -269,133 +257,4 @@ class ExploreTileSheen extends StatelessWidget {
     height: 0,
     child: SizedBox.shrink(),
   );
-}
-
-/// A game family tile: the family's world, its object, the title and the
-/// one-line promise. Nothing under it when it is open; the Atcha+ pill
-/// only when the couple does not have it.
-class FamilyTile extends StatelessWidget {
-  const FamilyTile({
-    super.key,
-    required this.game,
-    required this.onPressed,
-    this.locked = false,
-  });
-
-  final GameFamily game;
-  final bool locked;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final type = context.type;
-    final colors = context.colors;
-    final world = context.colors.family(AtchaFamily.thisOrThat);
-    final title = localized(context, game.title);
-    final promise = localized(context, game.subtitle);
-    final object = Transform.translate(
-      offset: const Offset(-AtchaSpace.sm, 0),
-      child: ObjectGlyph(
-        AtchaObject.forGameType(game.id),
-        size: 72,
-        color: world.ink,
-      ),
-    );
-    // An odd last family spans the row: text beside its art.
-    final wide = AtchaGridSpan.of(context);
-    // The family's bespoke hero once built; its 3D object until then.
-    Widget art(double height) => switch (AtchaArtwork.forGameType(game.id)) {
-      final a? => AtchaArt(
-        a,
-        maxHeight: height,
-        alignment: wide ? Alignment.center : Alignment.centerLeft,
-      ),
-      null => object,
-    };
-    final texts = [
-      Text(title, style: type.headline.copyWith(color: colors.textPrimary)),
-      const SizedBox(height: AtchaSpace.xs),
-      Text(
-        promise,
-        maxLines: 3,
-        overflow: TextOverflow.ellipsis,
-        style: type.footnote.copyWith(color: colors.textSecondary),
-      ),
-    ];
-    const metaRow = Row(children: [AtchaPlusPill(dense: true)]);
-    return AtchaPressable(
-      onPressed: onPressed,
-      semanticLabel: [
-        title,
-        promise,
-        if (locked) l10n.playLockedPremium,
-      ].join('. '),
-      excludeChildSemantics: true,
-      borderRadius: AtchaRadius.lgAll,
-      pressScale: context.motion.pressScaleSubtle,
-      builder: (context, state) => AnimatedContainer(
-        duration: context.motion.fast,
-        clipBehavior: Clip.antiAlias,
-        decoration: exploreTileDecoration(
-          world,
-          highlighted: state.highlighted,
-        ),
-        child: Stack(
-          children: [
-            ExploreTileSheen(world: world),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AtchaSpace.lg,
-                AtchaSpace.md,
-                AtchaSpace.lg,
-                AtchaSpace.lg,
-              ),
-              child: wide
-                  ? Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              ...texts,
-                              if (locked) ...[
-                                const SizedBox(height: AtchaSpace.md),
-                                metaRow,
-                              ],
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: AtchaSpace.md),
-                        SizedBox(width: 112, height: 96, child: art(96)),
-                      ],
-                    )
-                  : Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      // Open: art and words sit centred in the tile; locked:
-                      // the pill keeps the bottom edge.
-                      mainAxisAlignment: locked
-                          ? MainAxisAlignment.start
-                          : MainAxisAlignment.center,
-                      children: [
-                        // A fixed height: the tile grid measures rows by
-                        // their intrinsic height, which the art's layout
-                        // cannot report.
-                        SizedBox(height: 76, child: art(76)),
-                        const SizedBox(height: AtchaSpace.xs),
-                        ...texts,
-                        if (locked) ...[
-                          const Spacer(),
-                          const SizedBox(height: AtchaSpace.md),
-                          metaRow,
-                        ],
-                      ],
-                    ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }

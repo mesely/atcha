@@ -1,11 +1,11 @@
 import 'support/screens.dart';
 
 /// A round of every game family in the seed, each in its own grammar: the
-/// game intro, answering (each step of a prediction), a selected state,
+/// game intro, answering (each step of a two-step card), a selected state,
 /// your partner already done, waiting for your partner, and the results
-/// deck (sealed, opened, judged, reacted, the summary).
+/// deck (sealed, opened, reacted, the summary).
 void main() {
-  const predictionFamilies = {'predict', 'what_would_you_do', 'guess'};
+  const twoStepFamilies = {'predict', 'what_would_you_do', 'guess'};
 
   String at(String family) => Routes.session(Showcase.roundId(family));
 
@@ -68,7 +68,7 @@ void main() {
   surface('rounds', () {
     for (final family in Showcase.gameFamilies) {
       final size = Showcase.round(family).items.length;
-      final predicts = predictionFamilies.contains(family);
+      final twoStep = twoStepFamilies.contains(family);
 
       shot(
         '${family}_intro',
@@ -94,12 +94,10 @@ void main() {
         act: (s) => pickFirst(s, family, settle: family != 'this_or_that'),
       );
 
-      if (predicts) {
+      if (twoStep) {
         shot(
           '${family}_second_step',
-          note: family == 'guess'
-              ? '$family: guess sealed, now your own answer.'
-              : '$family: your answer sealed, now guessing Emre.',
+          note: '$family: first card picked, on to the next step.',
           world: () => roundWorld(family),
           at: at(family),
           act: (s) async {
@@ -153,29 +151,6 @@ void main() {
     }
 
     shot(
-      'predict_results_judge',
-      note: 'predict: card 3, Emre guessed you in words: your verdict.',
-      world: () => roundWorld('predict', revealed: true),
-      at: at('predict'),
-      act: (s) async {
-        await swipe(s, 2);
-        await s.tapText(s.t.deckOpen);
-      },
-    );
-
-    shot(
-      'predict_results_judged',
-      note: 'predict: card 3 judged "Çok yakın" (half a point).',
-      world: () => roundWorld('predict', revealed: true),
-      at: at('predict'),
-      act: (s) async {
-        await swipe(s, 2);
-        await s.tapText(s.t.deckOpen);
-        await s.tapText(s.t.deckJudgeClose);
-      },
-    );
-
-    shot(
       'who_more_results_reacted',
       note: 'who_more: card 1 open, you answered Emre\'s heart with "Ben de".',
       world: () => roundWorld('who_more', revealed: true),
@@ -195,14 +170,14 @@ void main() {
 
     shot(
       'guess_text',
-      note: 'guess: a free-text guess on the index card.',
+      note: 'guess: a free-text answer on the index card.',
       world: () => roundWorld('guess', mine: 2),
       at: at('guess'),
     );
 
     shot(
       'guess_meter_set',
-      note: 'guess: the meter with a guess of 4.',
+      note: 'guess: the meter with a 4 picked.',
       world: () => roundWorld('guess', mine: 1),
       at: at('guess'),
       act: (s) => s.tapText('4'),

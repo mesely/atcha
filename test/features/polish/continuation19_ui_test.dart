@@ -66,7 +66,9 @@ void main() {
         }
         expect(find.text('Her şeyin başladığı soru'), findsNothing);
         expect(find.textContaining('benzerlik'), findsNothing);
-        expect(find.text('14 Aynı · 58%'), findsOneWidget);
+        // Counts, not percentages: a week is not graded.
+        expect(find.text('14 Aynı'), findsOneWidget);
+        expect(find.textContaining('%'), findsNothing);
         await capture(tester, 'week-${theme.name}');
         await tester.tap(find.text('Konular'));
         for (var i = 0; i < 4; i++) {

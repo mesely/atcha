@@ -257,30 +257,23 @@ class PremiumFeatureGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Two columns (three on a wide window); a short last row spans the row,
+    // never a half-empty one.
     return LayoutBuilder(
-      builder: (context, constraints) {
-        final columns = constraints.maxWidth >= 520 ? 3 : 2;
-        const gap = AtchaSpace.md;
-        final width = (constraints.maxWidth - gap * (columns - 1)) / columns;
-        return Wrap(
-          spacing: gap,
-          runSpacing: gap,
-          children: [
-            for (var i = 0; i < features.length; i++)
-              SizedBox(
-                width: width,
-                child: _FeatureTile(
-                  feature: features[i],
-                  unlocked: unlocked,
-                  tilt: i.isEven ? -8 : 6,
-                  onPressed: onOpen == null || features[i].route == null
-                      ? null
-                      : () => onOpen!(features[i]),
-                ).atchaEntrance(index: i),
-              ),
-          ],
-        );
-      },
+      builder: (context, constraints) => BalancedGrid(
+        columns: constraints.maxWidth >= 520 ? 3 : 2,
+        children: [
+          for (var i = 0; i < features.length; i++)
+            _FeatureTile(
+              feature: features[i],
+              unlocked: unlocked,
+              tilt: i.isEven ? -8 : 6,
+              onPressed: onOpen == null || features[i].route == null
+                  ? null
+                  : () => onOpen!(features[i]),
+            ).atchaEntrance(index: i),
+        ],
+      ),
     );
   }
 }

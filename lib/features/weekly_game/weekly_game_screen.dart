@@ -20,7 +20,8 @@ import '../session/presentation/session_controller.dart';
 import 'weekly_game_data.dart';
 
 /// The art of a weekly game that is not the duel: the scene when built,
-/// the glass object when not.
+/// the glass object when not. The ranking game's podium is stored under the
+/// artwork id `weekly_predict`, a file name from before it was renamed.
 class WeeklyGameArt extends StatelessWidget {
   const WeeklyGameArt({super.key, required this.kind, this.height = 112});
 
@@ -58,11 +59,11 @@ class WeeklyGameArt extends StatelessWidget {
 
 String weeklyEyebrow(BuildContext context, WeeklyKind kind) => switch (kind) {
   WeeklyKind.duel => context.l10n.duelDuelWeek,
-  WeeklyKind.predict => context.l10n.weeklyPredictName,
+  WeeklyKind.ranking => context.l10n.weeklyRankingName,
   WeeklyKind.auction => context.l10n.weeklyAuctionName,
 };
 
-/// Haftanın Tahmin Oyunu and Haftanın Açık Artırması: played apart, shown
+/// Haftanın Sıralama Oyunu and Haftanın Açık Artırması: played apart, shown
 /// together. The duel has its own screen; asking for it here hands over.
 class WeeklyGameScreen extends ConsumerStatefulWidget {
   const WeeklyGameScreen({super.key});
@@ -207,8 +208,8 @@ class _WeeklyGameScreenState extends ConsumerState<WeeklyGameScreen> {
         ),
         const SizedBox(height: AtchaSpace.lg),
         if (g.revealed)
-          (g.kind == WeeklyKind.predict
-              ? _PredictResult(game: g, people: people)
+          (g.kind == WeeklyKind.ranking
+              ? _RankingResult(game: g, people: people)
               : _AuctionResult(
                   game: g,
                   people: people,
@@ -219,15 +220,15 @@ class _WeeklyGameScreenState extends ConsumerState<WeeklyGameScreen> {
                 ))
         else if (g.answered)
           _Waiting(game: g, partner: partnerName)
-        else if (g.kind == WeeklyKind.predict)
-          _PredictBoard(
+        else if (g.kind == WeeklyKind.ranking)
+          _RankingBoard(
             game: g,
             partner: partnerName,
             busy: _busy,
             onSubmit: (ids) => _run(
               () => ref
                   .read(weeklyGameRepositoryProvider)
-                  .submit(WeeklyKind.predict, ids),
+                  .submit(WeeklyKind.ranking, ids),
             ),
           )
         else
@@ -350,10 +351,10 @@ class _Waiting extends StatelessWidget {
   }
 }
 
-// ── Tahmin ──────────────────────────────────────────────────────────────────
+// ── Sıralama ────────────────────────────────────────────────────────────────
 
-class _PredictBoard extends StatefulWidget {
-  const _PredictBoard({
+class _RankingBoard extends StatefulWidget {
+  const _RankingBoard({
     required this.game,
     required this.partner,
     required this.busy,
@@ -366,10 +367,10 @@ class _PredictBoard extends StatefulWidget {
   final ValueChanged<List<String>> onSubmit;
 
   @override
-  State<_PredictBoard> createState() => _PredictBoardState();
+  State<_RankingBoard> createState() => _RankingBoardState();
 }
 
-class _PredictBoardState extends State<_PredictBoard> {
+class _RankingBoardState extends State<_RankingBoard> {
   late final List<String> _order = [for (final i in widget.game.items) i.id];
 
   void _move(int from, int to) {
@@ -397,7 +398,7 @@ class _PredictBoardState extends State<_PredictBoard> {
             ),
           ),
         Text(
-          l10n.weeklyPredictHint,
+          l10n.weeklyRankingHint,
           style: type.footnote.copyWith(color: colors.textSecondary),
         ),
         const SizedBox(height: AtchaSpace.sm),
@@ -409,7 +410,7 @@ class _PredictBoardState extends State<_PredictBoard> {
           children: [
             for (final (i, id) in _order.indexed)
               Padding(
-                key: ValueKey('predict-$id'),
+                key: ValueKey('rank-$id'),
                 padding: const EdgeInsets.only(bottom: AtchaSpace.sm),
                 child: ReorderableDelayedDragStartListener(
                   index: i,
@@ -477,7 +478,7 @@ class _PredictBoardState extends State<_PredictBoard> {
         ),
         const SizedBox(height: AtchaSpace.sm),
         AtchaButton.primary(
-          key: const ValueKey('predict-confirm'),
+          key: const ValueKey('rank-confirm'),
           label: l10n.heartsThisMyOrder,
           icon: AtchaIcons.check,
           loading: widget.busy,
@@ -490,8 +491,8 @@ class _PredictBoardState extends State<_PredictBoard> {
   }
 }
 
-class _PredictResult extends StatelessWidget {
-  const _PredictResult({required this.game, required this.people});
+class _RankingResult extends StatelessWidget {
+  const _RankingResult({required this.game, required this.people});
 
   final WeeklyGame game;
   final _People people;
@@ -525,7 +526,7 @@ class _PredictResult extends StatelessWidget {
             style: type.footnote.copyWith(color: colors.textSecondary),
           ),
           Text(
-            l10n.weeklyPredictExact(r.exact[id] ?? 0),
+            l10n.weeklyRankingExact(r.exact[id] ?? 0),
             style: type.caption.copyWith(color: colors.textTertiary),
           ),
         ],
@@ -543,7 +544,7 @@ class _PredictResult extends StatelessWidget {
         ),
         const SizedBox(height: AtchaSpace.md),
         GlassSurface(
-          key: const ValueKey('weekly-predict-result'),
+          key: const ValueKey('weekly-ranking-result'),
           padding: const EdgeInsets.all(AtchaSpace.lg),
           child: Row(
             children: [
@@ -553,7 +554,7 @@ class _PredictResult extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AtchaSpace.lg),
-        Eyebrow(l10n.weeklyPredictTruth, color: colors.rose),
+        Eyebrow(l10n.weeklyRankingTruth, color: colors.rose),
         const SizedBox(height: AtchaSpace.sm),
         for (final (i, id) in r.truth.indexed)
           Padding(
@@ -947,8 +948,8 @@ class WeeklyGameEntry extends ConsumerWidget {
     final l10n = context.l10n;
     final world = colors.family(AtchaFamily.thisOrThat);
     final title = weeklyEyebrow(context, game.kind);
-    final line = game.kind == WeeklyKind.predict
-        ? l10n.weeklyEntryPredictLine
+    final line = game.kind == WeeklyKind.ranking
+        ? l10n.weeklyEntryRankingLine
         : l10n.weeklyEntryAuctionLine;
     return AtchaPressable(
       key: const ValueKey('weekly-entry'),

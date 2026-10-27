@@ -267,7 +267,6 @@ void main() {
           params: {
             'p_item': item['id'],
             'p_value': valueFor(item, text: 'Baran yazdı'),
-            'p_prediction': null,
             'p_client_id': uuid(),
           },
         ),

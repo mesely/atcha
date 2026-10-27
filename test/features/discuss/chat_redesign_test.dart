@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+
+import 'package:atcha/design/design.dart';
 import 'package:atcha/features/discuss/domain/discussion.dart';
 import 'package:atcha/features/discuss/presentation/discussion_screen.dart';
 import 'package:atcha/features/discuss/presentation/widgets/contextual_conversation.dart';
@@ -39,7 +42,7 @@ bool _onScreen(WidgetTester t, String text) {
 void main() {
   group('message reactions parse', () {
     test('a message carries its reactions, with who put them there', () {
-      final m = DiscussionMessage.fromJson({
+      final m = DiscussionMessage.fromJson(const {
         'id': 'm1',
         'activity_id': 'a1',
         'user_id': 'u1',
@@ -136,7 +139,11 @@ void main() {
   });
 
   group('how reactions are shown', () {
-    Future<void> show(WidgetTester t, List<ReactionSummary> r) async {
+    Future<void> show(
+      WidgetTester t,
+      List<ReactionSummary> r, {
+      bool mine = false,
+    }) async {
       await pumpScreen(
         t,
         Scaffold(
@@ -144,7 +151,7 @@ void main() {
             padding: const EdgeInsets.all(24),
             children: [
               MessageThread(
-                messages: [_msg('p-1', 'Merhaba', mine: false, reactions: r)],
+                messages: [_msg('p-1', 'Merhaba', mine: mine, reactions: r)],
                 myName: 'Selman',
                 partnerName: 'Hilal',
                 myUserId: 'user-me',
@@ -155,61 +162,72 @@ void main() {
           ),
         ),
       );
-      await t.pump();
+      // The pop settles before anything is measured.
+      await t.pumpAndSettle();
     }
 
-    testWidgets('one emoji is one emoji', (t) async {
-      await show(t, const [
-        ReactionSummary(
-          emoji: '❤️',
-          count: 1,
-          mine: false,
-          userIds: ['u-hilal'],
-        ),
-      ]);
+    ReactionSummary one(String emoji, {bool mine = false}) => ReactionSummary(
+      emoji: emoji,
+      count: 1,
+      mine: mine,
+      userIds: [mine ? 'user-me' : 'u-hilal'],
+    );
+
+    /// How big an emoji is drawn (the pip's glyph is 0.58 of its circle).
+    double glyph(WidgetTester t, String emoji) =>
+        t.widget<Text>(find.text(emoji)).style!.fontSize!;
+
+    Rect bubble(WidgetTester t) => t.getRect(
+      find
+          .ancestor(of: find.text('Merhaba'), matching: find.byType(Container))
+          .first,
+    );
+
+    testWidgets('one reaction is one emoji, drawn larger', (t) async {
+      await show(t, [one('❤️')]);
       expect(find.text('❤️'), findsOneWidget);
+      final single = glyph(t, '❤️');
+      await show(t, [one('😂'), one('🔥', mine: true)]);
+      // Two grouped are each a little smaller than a lone one.
+      expect(glyph(t, '😂'), lessThan(single));
+      expect(glyph(t, '🔥'), lessThan(single));
     });
 
-    testWidgets('two and three sit side by side, overlapping', (t) async {
-      await show(t, const [
-        ReactionSummary(
-          emoji: '😂',
-          count: 1,
-          mine: false,
-          userIds: ['u-hilal'],
-        ),
-        ReactionSummary(
-          emoji: '🔥',
-          count: 1,
-          mine: true,
-          userIds: ['user-me'],
-        ),
-      ]);
+    testWidgets('two and three sit grouped, overlapping, one emoji each', (
+      t,
+    ) async {
+      await show(t, [one('😂'), one('🔥', mine: true)]);
       expect(find.text('😂'), findsOneWidget);
       expect(find.text('🔥'), findsOneWidget);
-      await show(t, const [
-        ReactionSummary(
-          emoji: '😂',
-          count: 1,
-          mine: false,
-          userIds: ['u-hilal'],
-        ),
-        ReactionSummary(
-          emoji: '🔥',
-          count: 1,
-          mine: true,
-          userIds: ['user-me'],
-        ),
-        ReactionSummary(
-          emoji: '❤️',
-          count: 1,
-          mine: true,
-          userIds: ['user-me'],
-        ),
-      ]);
+      var gap =
+          (t.getCenter(find.text('🔥')).dx - t.getCenter(find.text('😂')).dx)
+              .abs();
+      final size = glyph(t, '😂') / 0.58;
+      expect(gap, lessThan(size), reason: 'they overlap, not side by side');
+      expect(gap, greaterThan(size / 2), reason: 'both stay readable');
+
+      await show(t, [one('😂'), one('🔥', mine: true), one('❤️', mine: true)]);
       expect(find.text('😂'), findsOneWidget);
       expect(find.text('🔥'), findsOneWidget);
       expect(find.text('❤️'), findsOneWidget);
+      gap = (t.getCenter(find.text('❤️')).dx - t.getCenter(find.text('🔥')).dx)
+          .abs();
+      expect(gap, lessThan(size));
+    });
+
+    testWidgets('two people on one emoji are two emoji, never "❤️ 2"', (
+      t,
+    ) async {
+      await show(t, const [
+        ReactionSummary(
+          emoji: '❤️',
+          count: 2,
+          mine: true,
+          userIds: ['user-me', 'u-hilal'],
+        ),
+      ]);
+      expect(find.text('❤️'), findsNWidgets(2));
+      expect(find.text('❤️ 2'), findsNothing);
     });
 
     testWidgets('more than three fold into counts and do not overflow', (
@@ -238,6 +256,72 @@ void main() {
       expect(find.text('❤️ 2'), findsOneWidget);
       expect(t.takeException(), isNull);
     });
+
+    for (final mine in [false, true]) {
+      testWidgets(
+        'a reaction never widens or covers the ${mine ? 'own' : 'partner'} '
+        'bubble',
+        (t) async {
+          await show(t, const [], mine: mine);
+          final plain = bubble(t);
+          await show(t, [one('❤️'), one('😂', mine: true)], mine: mine);
+          final reacted = bubble(t);
+          expect(reacted.width, plain.width, reason: 'same width');
+          expect(reacted.height, plain.height, reason: 'same bubble');
+          // The reactions hang on its lower edge, touching only padding.
+          final top = t.getRect(find.text('😂')).top;
+          final words = t.getRect(find.text('Merhaba')).bottom;
+          expect(top, greaterThanOrEqualTo(words - 1));
+        },
+      );
+    }
+  });
+
+  group('the two bubbles stay apart in both themes', () {
+    double contrast(Color a, Color b) {
+      double lum(Color c) {
+        double ch(double v) => v <= 0.03928
+            ? v / 12.92
+            : math.pow((v + 0.055) / 1.055, 2.4).toDouble();
+        return 0.2126 * ch(c.r) + 0.7152 * ch(c.g) + 0.0722 * ch(c.b);
+      }
+
+      final l1 = lum(a);
+      final l2 = lum(b);
+      return (math.max(l1, l2) + 0.05) / (math.min(l1, l2) + 0.05);
+    }
+
+    for (final variant in AtchaThemeVariant.values) {
+      testWidgets('${variant.name}: AA text and a clear difference', (t) async {
+        late AtchaColors colors;
+        await pumpScreen(
+          t,
+          Builder(
+            builder: (context) {
+              colors = context.colors;
+              return const SizedBox();
+            },
+          ),
+          variant: variant,
+        );
+        expect(
+          contrast(colors.onBubbleMine, colors.bubbleMine),
+          greaterThanOrEqualTo(4.5),
+          reason: 'your words',
+        );
+        expect(
+          contrast(colors.onBubblePartner, colors.bubblePartner),
+          greaterThanOrEqualTo(4.5),
+          reason: 'your partner\'s words',
+        );
+        // You and your partner are told apart by tone alone (not hue-coded
+        // by gender): a deep rose against warm paper.
+        expect(
+          contrast(colors.bubbleMine, colors.bubblePartner),
+          greaterThanOrEqualTo(2),
+        );
+      });
+    }
   });
 
   group('putting a reaction on a message', () {

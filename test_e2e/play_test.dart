@@ -1,5 +1,4 @@
-// Phase 4, Oyna against the real backend: a prediction round played in the
-// UI, the partner's side sealed until both finished, results as discovery,
+// Phase 4, Oyna against the real backend: a round played in the UI, the partner's side sealed until both finished, results as discovery,
 // the free daily limit, and another couple locked out of the round.
 @Tags(['e2e'])
 library;
@@ -15,7 +14,7 @@ import 'support/stack.dart';
 final _skip = StackEnv.skipReason();
 
 void main() {
-  testWidgets('A plays a prediction round; B stays sealed until both finished; '
+  testWidgets('A plays a round; B stays sealed until both finished; '
       'results open as discoveries; the free limit holds', (tester) async {
     final d = Driver(tester, StackEnv.tryLoad()!);
     await d.boot();
@@ -28,7 +27,7 @@ void main() {
       await d.launch();
       await landOnToday(d);
 
-      // Oyna: the prediction family is the one hero.
+      // Oyna: the self-answer family is the one hero.
       await d.tapText('Oyna');
       await d.untilText('Birlikte oynayın');
       await d.untilText('Beni Ne Kadar Tanıyorsun?');
@@ -52,7 +51,7 @@ void main() {
       await d.untilText('Senin turun tamam.');
       await d.screenshot('p4_play_04_waiting');
 
-      // Server: five answers with guesses, delivered once each.
+      // Server: five answers, delivered once each.
       await d.untilServer(() async {
         var n = 0;
         for (final item in items) {
@@ -70,7 +69,11 @@ void main() {
             .eq('user_id', aId)
             .inFilter('item_id', [for (final i in items) i['id']! as String]),
       );
-      expect(rows.every((r) => r['prediction'] != null), isTrue);
+      expect(
+        rows.every((r) => r['prediction'] == null),
+        isTrue,
+        reason: 'nothing about a guess is stored any more',
+      );
 
       // B sees none of A's answers before playing (RLS), item by item.
       for (final item in items) {
@@ -99,9 +102,7 @@ void main() {
       await d.untilShows('BU TURDA');
       expect(
         d.showsText('yeni şey öğrendiniz') ||
-            d.showsText('Bu tur birbirinizi ezbere bildiniz.') ||
-            // Free-text guesses still await verdicts: no claim either way.
-            d.showsText('değerlendirilmeyi bekliyor'),
+            d.showsText('Bu tur birbirinizi ezbere bildiniz.'),
         isTrue,
         reason: d.visibleTexts().join(' | '),
       );

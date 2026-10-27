@@ -261,7 +261,6 @@ class Partner {
   Future<void> answerText(String itemId, String text) => rpc('submit_answer', {
     'p_item': itemId,
     'p_value': {'text': text},
-    'p_prediction': null,
     'p_client_id': uuid(),
   });
 
@@ -280,7 +279,6 @@ class Partner {
     return rpc('submit_answer', {
       'p_item': item['id'],
       'p_value': value,
-      'p_prediction': null,
       'p_client_id': uuid(),
     });
   }

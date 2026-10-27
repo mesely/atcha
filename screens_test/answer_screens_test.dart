@@ -1,9 +1,7 @@
-import 'package:atcha/design/design.dart' show AnswerOptionTile;
-
 import '../test/fakes/daily_faces_fixtures.dart';
 import 'support/screens.dart';
 
-/// The answer screen: the composer for every format, the prediction step,
+/// The answer screen: the composer for every format,
 /// the locked wait, the reveal and what comes after it.
 void main() {
   const me = Showcase.me;
@@ -77,12 +75,6 @@ void main() {
             : face == DailyFaces.checkIn || face == DailyFaces.prediction
             ? false
             : null,
-        myPrediction: face == DailyFaces.prediction
-            ? PredictionResult.hit
-            : null,
-        partnerPrediction: face == DailyFaces.prediction
-            ? PredictionResult.miss
-            : null,
         followUp: follow,
       );
     }
@@ -99,44 +91,6 @@ void main() {
   String faceAt(String face) => Routes.answer(DailyFaces.itemId(face));
 
   surface('answer', () {
-    shot(
-      'prediction_step1_mine',
-      note: 'Prediction day, step 1 of 2: your own answer.',
-      world: () =>
-          faceAnswering(DailyFaces.prediction)
-            ..draft(DailyFaces.itemId(DailyFaces.prediction), {'choice': 'b'}),
-      at: faceAt(DailyFaces.prediction),
-    );
-
-    shot(
-      'prediction_step2_guess',
-      note: 'Prediction day, step 2 of 2: what Emre picked (rose).',
-      world: () =>
-          faceAnswering(DailyFaces.prediction)
-            ..draft(DailyFaces.itemId(DailyFaces.prediction), {'choice': 'b'}),
-      at: faceAt(DailyFaces.prediction),
-      act: (s) async {
-        await s.tapText(s.t.answerNextGuess);
-        // At standard text, prove the option is on the initial fold. Large
-        // text intentionally scrolls; use the real visible control there.
-        if (double.parse(screenSetting('SCREENS_TEXT_SCALE', '1')) > 1.5) {
-          await s.tester.ensureVisible(find.text('Her şeyi anlatmak'));
-          await s.tester.pump();
-        }
-        await s.tester.tap(find.text('Her şeyi anlatmak'));
-        await s.settle();
-        expect(find.text(s.t.lockedYourCopy), findsOneWidget);
-        expect(
-          s.tester
-              .widget<AnswerOptionTile>(
-                find.widgetWithText(AnswerOptionTile, 'Her şeyi anlatmak'),
-              )
-              .selected,
-          isTrue,
-        );
-      },
-    );
-
     shot(
       'compose_wyr_daily',
       note: 'Would-you-rather day: the split, B chosen.',
@@ -282,37 +236,8 @@ void main() {
 
     shot(
       'locked_waiting',
-      note: 'You answered; waiting for Emre, with the guess offer.',
+      note: 'You answered; waiting for Emre.',
       world: () => answering(daily, my: true, answers: [dailyAnswers.first]),
-      at: at(daily),
-    );
-
-    shot(
-      'prediction_step',
-      note: 'Guessing what Emre wrote while waiting.',
-      world: () => answering(daily, my: true, answers: [dailyAnswers.first]),
-      at: at(daily),
-      act: (s) async {
-        await s.tapText(s.t.predictionCta(Showcase.partnerName));
-        await s.type(Showcase.myGuess);
-      },
-    );
-
-    shot(
-      'locked_with_guess',
-      note: 'Answer and guess sent; waiting for Emre.',
-      world: () => answering(
-        daily,
-        my: true,
-        answers: [
-          Showcase.answer(
-            'item-$daily',
-            me,
-            {'text': Showcase.myAnswer},
-            prediction: {'text': Showcase.myGuess},
-          ),
-        ],
-      ),
       at: at(daily),
     );
 
@@ -338,65 +263,22 @@ void main() {
     );
 
     shot(
-      'revealed_predictions',
-      note: 'Text answers with both guesses; yours waits for a verdict.',
-      world: () => answering(
-        daily,
-        my: true,
-        theirs: true,
-        opened: true,
-        answers: [
-          Showcase.answer(
-            'item-$daily',
-            me,
-            {'text': Showcase.myAnswer},
-            prediction: {'text': Showcase.myGuess},
-          ),
-          Showcase.answer(
-            'item-$daily',
-            partner,
-            {'text': Showcase.partnerAnswer},
-            prediction: {'text': Showcase.partnerGuess},
-          ),
-        ],
-        outcome: const ItemOutcome(
-          myPrediction: PredictionResult.close,
-          partnerPrediction: PredictionResult.pending,
-          partnerPredictionSimilarity: 0.58,
-        ),
-      ),
-      at: at(daily),
-      fullPage: true,
-      devices: {'iphone15'},
-    );
-
-    shot(
       'revealed_choice',
-      note: 'Choice answers revealed: different picks, both guessed right.',
+      note: 'Choice answers revealed: different picks.',
       world: () => answering(
         Showcase.composerChoice,
         my: true,
         theirs: true,
         opened: true,
         answers: [
-          Showcase.answer(
-            'item-${Showcase.composerChoice}',
-            me,
-            {'choice': 'a'},
-            prediction: {'choice': 'b'},
-          ),
-          Showcase.answer(
-            'item-${Showcase.composerChoice}',
-            partner,
-            {'choice': 'b'},
-            prediction: {'choice': 'a'},
-          ),
+          Showcase.answer('item-${Showcase.composerChoice}', me, {
+            'choice': 'a',
+          }),
+          Showcase.answer('item-${Showcase.composerChoice}', partner, {
+            'choice': 'b',
+          }),
         ],
-        outcome: const ItemOutcome(
-          same: false,
-          myPrediction: PredictionResult.hit,
-          partnerPrediction: PredictionResult.hit,
-        ),
+        outcome: const ItemOutcome(same: false),
       ),
       at: at(Showcase.composerChoice),
     );
@@ -410,20 +292,12 @@ void main() {
         theirs: true,
         opened: true,
         answers: [
-          Showcase.answer(
-            'item-${Showcase.composerScale}',
-            me,
-            {'scale': 2},
-            prediction: {'scale': 5},
-          ),
+          Showcase.answer('item-${Showcase.composerScale}', me, {'scale': 2}),
           Showcase.answer('item-${Showcase.composerScale}', partner, {
             'scale': 4,
           }),
         ],
-        outcome: const ItemOutcome(
-          same: false,
-          myPrediction: PredictionResult.miss,
-        ),
+        outcome: const ItemOutcome(same: false),
       ),
       at: at(Showcase.composerScale),
     );

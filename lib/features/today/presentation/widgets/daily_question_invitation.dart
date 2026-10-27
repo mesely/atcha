@@ -23,6 +23,8 @@ class DailyQuestionInvitation extends StatelessWidget {
   final String prompt;
   final String status;
   final VoidCallback onPressed;
+
+  /// Your answer is kept and you wait for your partner (no arrow).
   final bool waiting;
   final bool complete;
 
@@ -122,12 +124,16 @@ class DailyQuestionInvitation extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 12),
-                Icon(
-                  locked ? AtchaIcons.lock : AtchaIcons.forward,
-                  size: 16,
-                  color: colors.todayQuestionAccent,
-                ),
+                // An answer that is kept is a state, not an invitation: no
+                // arrow once there is nothing left to do.
+                if (locked || !(waiting || complete)) ...[
+                  const SizedBox(width: 12),
+                  Icon(
+                    locked ? AtchaIcons.lock : AtchaIcons.forward,
+                    size: 16,
+                    color: colors.todayQuestionAccent,
+                  ),
+                ],
               ],
             ),
           ],

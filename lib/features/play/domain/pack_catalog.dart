@@ -17,10 +17,7 @@ class ThemeGame {
   factory ThemeGame.fromJson(Map<String, Object?> json) => ThemeGame(
     id: json['id']! as String,
     title: LocalizedText.fromJson(json['title']),
-    mode: switch (CompareMode.parse(json['mode'])) {
-      CompareMode.predict => CompareMode.match,
-      final mode => mode,
-    },
+    mode: CompareMode.parse(json['mode']),
     roundSize: (json['round_size'] as num?)?.toInt() ?? 5,
     questionCount: (json['question_count'] as num?)?.toInt() ?? 0,
     fullRound: json['full_round'] == true,

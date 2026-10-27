@@ -124,7 +124,7 @@ void main() {
           () => RitualEnv(
             answers: repo(
               Fixtures.text(status: s(my: true)),
-              answers: [Fixtures.myText1(guess: true)],
+              answers: [Fixtures.myText1()],
             ),
           ),
           'item-1',
@@ -155,50 +155,17 @@ void main() {
             answers: repo(
               Fixtures.choice(status: revealedOpened),
               answers: [
-                Fixtures.answer(
-                  'item-choice',
-                  me,
-                  const ChoiceAnswer('a'),
-                  prediction: const ChoiceAnswer('b'),
-                ),
+                Fixtures.answer('item-choice', me, const ChoiceAnswer('a')),
                 Fixtures.answer(
                   'item-choice',
                   partnerId,
                   const ChoiceAnswer('b'),
-                  prediction: const ChoiceAnswer('a'),
                 ),
               ],
-              outcome: const ItemOutcome(
-                same: false,
-                myPrediction: PredictionResult.hit,
-                partnerPrediction: PredictionResult.hit,
-              ),
+              outcome: const ItemOutcome(same: false),
             ),
           ),
           'item-choice',
-          const {},
-        ),
-        'revealed_predictions': (
-          () => RitualEnv(
-            answers: repo(
-              Fixtures.text(status: revealedOpened),
-              answers: [
-                Fixtures.myText1(guess: true),
-                Fixtures.answer(
-                  'item-1',
-                  partnerId,
-                  const TextAnswer(Fixtures.partnerText),
-                  prediction: const TextAnswer(Fixtures.partnerGuess),
-                ),
-              ],
-              outcome: const ItemOutcome(
-                myPrediction: PredictionResult.pending,
-                partnerPrediction: PredictionResult.pending,
-                myPredictionSimilarity: 0.41,
-              ),
-            ),
-          ),
-          'item-1',
           const {},
         ),
         'revealed_scale_surprise': (
@@ -206,18 +173,10 @@ void main() {
             answers: repo(
               Fixtures.scale(status: revealedOpened),
               answers: [
-                Fixtures.answer(
-                  'item-scale',
-                  me,
-                  const ScaleAnswer(2),
-                  prediction: const ScaleAnswer(5),
-                ),
+                Fixtures.answer('item-scale', me, const ScaleAnswer(2)),
                 Fixtures.answer('item-scale', partnerId, const ScaleAnswer(4)),
               ],
-              outcome: const ItemOutcome(
-                same: false,
-                myPrediction: PredictionResult.miss,
-              ),
+              outcome: const ItemOutcome(same: false),
             ),
           ),
           'item-scale',
@@ -321,11 +280,7 @@ void main() {
     });
   }
 
-  for (final name in [
-    'revealed_predictions',
-    'revealed_scale_surprise',
-    'reacted',
-  ]) {
+  for (final name in ['revealed_scale_surprise', 'reacted']) {
     testWidgets('Answer $name, full length', (tester) async {
       await render(
         tester,

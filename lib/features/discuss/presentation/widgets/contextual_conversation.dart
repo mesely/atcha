@@ -8,9 +8,9 @@ import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../session/presentation/avatar_providers.dart';
 import '../../../session/presentation/session_controller.dart';
-import '../../data/typing_channel.dart';
 import '../discussion_providers.dart';
 import '../thread_actions.dart';
+import '../thread_live.dart';
 
 import 'message_thread.dart';
 
@@ -18,8 +18,16 @@ import 'message_thread.dart';
 /// Uses the same provider, message IDs, pagination, send and retry behavior as
 /// the full-screen thread. No second chat data model or nested scroll view.
 class ContextualConversation extends ConsumerStatefulWidget {
-  const ContextualConversation({super.key, required this.activityId});
+  const ContextualConversation({
+    super.key,
+    required this.activityId,
+    this.waitingNote,
+  });
   final String activityId;
+
+  /// Said quietly in place of the conversation while it is not open to you
+  /// yet (the rest of a journey still to answer). Nothing when null.
+  final String? waitingNote;
 
   @override
   ConsumerState<ContextualConversation> createState() =>
@@ -27,15 +35,13 @@ class ContextualConversation extends ConsumerStatefulWidget {
 }
 
 class _ContextualConversationState extends ConsumerState<ContextualConversation>
-    with WidgetsBindingObserver, ThreadActions<ContextualConversation> {
+    with
+        WidgetsBindingObserver,
+        ThreadActions<ContextualConversation>,
+        ThreadLive<ContextualConversation> {
   final _input = TextEditingController();
   final _focus = FocusNode();
-  Timer? _poll;
-  late final AppLifecycleListener _lifecycle;
-  bool _resumed = true;
   bool _older = false;
-  StreamSubscription<bool>? _typingSub;
-  bool _partnerTyping = false;
 
   @override
   TextEditingController get threadInput => _input;
@@ -43,8 +49,10 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
   FocusNode get threadFocus => _focus;
   @override
   DiscussionController get threadController => _controller;
-
-  DateTime _lastPing = DateTime.fromMillisecondsSinceEpoch(0);
+  @override
+  String get liveThreadId => widget.activityId;
+  @override
+  Future<void> liveRefresh() => _controller.refresh();
 
   DiscussionController get _controller =>
       ref.read(discussionProvider(widget.activityId).notifier);
@@ -54,39 +62,6 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _focus.addListener(_revealInput);
-    _lifecycle = AppLifecycleListener(
-      onResume: () {
-        _resumed = true;
-        unawaited(_controller.refresh());
-      },
-      onHide: () => _resumed = false,
-    );
-    _typingSub = ref
-        .read(typingChannelProvider)
-        .partnerTyping(widget.activityId)
-        .listen((typing) {
-          if (mounted && typing != _partnerTyping) {
-            setState(() => _partnerTyping = typing);
-          }
-        });
-    _input.addListener(_typing);
-    _poll = Timer.periodic(const Duration(seconds: 10), (_) {
-      if (mounted &&
-          _resumed &&
-          TickerMode.valuesOf(context).enabled &&
-          (ModalRoute.of(context)?.isCurrent ?? true)) {
-        unawaited(_controller.refresh());
-      }
-    });
-  }
-
-  /// At most one "typing" signal every two seconds, only with text.
-  void _typing() {
-    if (_input.text.trim().isEmpty) return;
-    final now = DateTime.now();
-    if (now.difference(_lastPing) < const Duration(seconds: 2)) return;
-    _lastPing = now;
-    ref.read(typingChannelProvider).ping(widget.activityId);
   }
 
   @override
@@ -111,10 +86,6 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    _poll?.cancel();
-    unawaited(_typingSub?.cancel());
-    _input.removeListener(_typing);
-    _lifecycle.dispose();
     _focus.removeListener(_revealInput);
     _focus.dispose();
     _input.dispose();
@@ -185,7 +156,18 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
             )
           : const Center(child: AtchaPairLoader());
     }
-    if (!detail.canDiscuss) return const SizedBox.shrink();
+    if (!detail.canDiscuss) {
+      final note = widget.waitingNote;
+      return note == null
+          ? const SizedBox.shrink()
+          : Text(
+              note,
+              key: const ValueKey('conversation-waiting'),
+              style: context.type.footnote.copyWith(
+                color: context.colors.textSecondary,
+              ),
+            );
+    }
     final myName = session?.me.firstName.isNotEmpty == true
         ? session!.me.firstName
         : l10n.you;
@@ -243,7 +225,7 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
         AnimatedSize(
           duration: context.motion.fast,
           alignment: Alignment.topLeft,
-          child: _partnerTyping
+          child: partnerTyping
               ? TypingBubble(name: partnerName)
               : const SizedBox(width: double.infinity),
         ),
@@ -257,6 +239,7 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
           onCancelReply: cancelCompose,
           hint: l10n.messageComposerHint,
           embedded: true,
+          onTextChanged: pingTyping,
           onSend: () => unawaited(_send()),
         ),
       ],

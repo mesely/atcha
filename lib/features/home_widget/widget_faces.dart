@@ -114,7 +114,9 @@ class _Days extends StatelessWidget {
   }
 }
 
-/// The week's three counts in one quiet line of icons and numbers.
+/// What the week held, in one quiet line of icons and numbers: only what
+/// happened. A week that has not started says so in words, never as three
+/// zeros.
 class _Counts extends StatelessWidget {
   const _Counts(this.week);
 
@@ -124,27 +126,39 @@ class _Counts extends StatelessWidget {
   Widget build(BuildContext context) {
     final type = context.type;
     final items = [
-      (week.answers, AtchaIcons.quote),
-      (week.games, AtchaIcons.play),
-      (week.journeys, AtchaIcons.forward),
+      for (final item in [
+        (week.answers, AtchaIcons.quote),
+        (week.games, AtchaIcons.play),
+        (week.journeys, AtchaIcons.forward),
+      ])
+        if (item.$1 > 0) item,
     ];
-    final cells = [
-      for (final (n, icon) in items)
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 13, color: context.inkSecondary),
-            const SizedBox(width: 4),
-            Text(
-              '$n',
-              style: type.tabular(type.headline).copyWith(color: context.ink),
-            ),
-          ],
-        ),
-    ];
+    if (items.isEmpty) {
+      return Text(
+        context.l10n.rhythmFresh,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        style: type.caption.copyWith(color: context.inkSecondary),
+      );
+    }
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: cells,
+      mainAxisAlignment: items.length > 1
+          ? MainAxisAlignment.spaceBetween
+          : MainAxisAlignment.start,
+      children: [
+        for (final (n, icon) in items)
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 13, color: context.inkSecondary),
+              const SizedBox(width: 4),
+              Text(
+                '$n',
+                style: type.tabular(type.headline).copyWith(color: context.ink),
+              ),
+            ],
+          ),
+      ],
     );
   }
 }

@@ -101,8 +101,7 @@ Map<String, Object?> valueFor(
   };
 }
 
-/// The partner plays every item of a round, with guesses where the game
-/// asks for them.
+/// The partner plays every item of a round.
 Future<void> partnerPlaysRound(
   Driver d,
   Partner p,
@@ -112,9 +111,6 @@ Future<void> partnerPlaysRound(
     await p.rpc('submit_answer', {
       'p_item': item['id'],
       'p_value': valueFor(item, variant: i + 1, text: 'Ece cevabı $i'),
-      'p_prediction': item['allow_prediction'] == true
-          ? valueFor(item, variant: i, text: 'Ece tahmini $i')
-          : null,
       'p_client_id': uuid(),
     });
   }
@@ -147,8 +143,7 @@ Future<void> _fill(
   await d.settle(rounds: 2);
 }
 
-/// Answers item [index] of a round in the UI: your answer, then (in
-/// prediction games) your guess, then "Gönder".
+/// Answers item [index] of a round in the UI: your answer, then "Gönder".
 Future<void> answerRoundItemInUi(
   Driver d,
   Map<String, Object?> item, {
@@ -158,12 +153,6 @@ Future<void> answerRoundItemInUi(
   await d.untilText('${index + 1}/$total');
   await d.settle(rounds: 8);
   await _fill(d, item, 'Deniz cevabı $index', option: index);
-  if (item['mode'] == 'predict') {
-    await d.tapText('Devam');
-    await d.untilShows('ne dedi?');
-    await d.settle(rounds: 8);
-    await _fill(d, item, 'Deniz tahmini $index', option: index + 1);
-  }
   await d.tapText('Gönder');
   await d.settle(rounds: 4);
 }

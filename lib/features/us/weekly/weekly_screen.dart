@@ -10,7 +10,6 @@ import '../../../l10n/locale_registry.dart';
 import '../../discuss/domain/discussion.dart';
 import '../../discuss/presentation/discussion_providers.dart';
 import '../../insights/presentation/insights_providers.dart';
-import 'monthly_checkin.dart';
 import 'week_rhythm.dart';
 import 'weekly_data.dart';
 import 'weekly_shared_insights.dart';
@@ -100,11 +99,17 @@ class _Moments extends StatelessWidget {
 
   @override
   Widget build(BuildContext c) {
+    // Only what happened: a zero is not a count worth showing, and one or
+    // two tiles share the row equally (never a lone tile and two gaps).
     final items = [
-      (week.answers, c.l10n.weeklySharedAnswers, AtchaIcons.quote),
-      (week.games, c.l10n.weeklyGames, AtchaIcons.play),
-      (week.journeys, c.l10n.weeklyJourneys, AtchaIcons.forward),
+      for (final item in [
+        (week.answers, c.l10n.weeklySharedAnswers, AtchaIcons.quote),
+        (week.games, c.l10n.weeklyGames, AtchaIcons.play),
+        (week.journeys, c.l10n.weeklyJourneys, AtchaIcons.forward),
+      ])
+        if (item.$1 > 0) item,
     ];
+    if (items.isEmpty) return const SizedBox.shrink();
     final number = c.type.tabular(c.type.title2).copyWith(color: c.ink);
     final label = c.type.caption.copyWith(color: c.inkSecondary);
     return LayoutBuilder(
@@ -112,7 +117,7 @@ class _Moments extends StatelessWidget {
         final stacked = MediaQuery.textScalerOf(c).scale(14) > 21;
         final width = stacked
             ? bounds.maxWidth
-            : (bounds.maxWidth - 2 * _gap) / 3;
+            : (bounds.maxWidth - (items.length - 1) * _gap) / items.length;
         final labelHeight = ReservedText.sharedHeight(
           c,
           [
@@ -211,8 +216,6 @@ class WeeklyAlignment extends StatelessWidget {
     final green = colors.roseDeep;
     final red = colors.blush;
     final neutral = colors.onPaperSecondary.withValues(alpha: .25);
-    String percent(int count) =>
-        total == 0 ? '0%' : '${(100 * count / total).round()}%';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -274,8 +277,8 @@ class WeeklyAlignment extends StatelessWidget {
             runSpacing: 8,
             children: [
               for (final item in [
-                (same, c.l10n.weeklySame, green),
-                (different, c.l10n.weeklyDifferent, red),
+                if (same > 0) (same, c.l10n.weeklySame, green),
+                if (different > 0) (different, c.l10n.weeklyDifferent, red),
                 if (openText > 0)
                   (openText, c.l10n.weeklyOpenAnswers, c.inkSecondary),
               ])
@@ -292,7 +295,7 @@ class WeeklyAlignment extends StatelessWidget {
                     ),
                     const SizedBox(width: 5),
                     Text(
-                      '${item.$1} ${item.$2}${compact ? '' : ' · ${percent(item.$1)}'}',
+                      '${item.$1} ${item.$2}',
                       style: c.type.caption.copyWith(color: c.ink),
                     ),
                   ],
@@ -464,7 +467,6 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
     void refresh() {
       ref.invalidate(weeklyOverviewProvider);
       ref.invalidate(insightsOverviewProvider);
-      ref.invalidate(checkinProvider);
       ref.invalidate(discussionHistoryProvider(DiscussionFilter.questions));
       if (reportId != null) {
         ref.invalidate(weeklyReportProvider(reportId!));
@@ -521,25 +523,36 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
             child: Builder(
               builder: (p) => Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _Moments(week),
-                  const SizedBox(height: AtchaSpace.lg),
-                  WeekRhythm(week),
-                  const SizedBox(height: AtchaSpace.xl),
-                  WeeklyAlignment(
-                    same: week.same,
-                    different: week.different,
-                    openText: week.openText,
-                  ),
-                ],
+                children: week.hasActivity
+                    ? [
+                        _Moments(week),
+                        const SizedBox(height: AtchaSpace.lg),
+                        WeekRhythm(week),
+                        const SizedBox(height: AtchaSpace.xl),
+                        WeeklyAlignment(
+                          same: week.same,
+                          different: week.different,
+                          openText: week.openText,
+                        ),
+                      ]
+                    // A week that has not started says so in words: no
+                    // zeros, no empty bar.
+                    : [
+                        Text(
+                          p.l10n.weeklyQuietWeek,
+                          key: const ValueKey('week-quiet'),
+                          style: p.type.question.copyWith(
+                            color: p.ink,
+                            fontSize: 21,
+                            height: 1.3,
+                          ),
+                        ),
+                        const SizedBox(height: AtchaSpace.lg),
+                        WeekRhythm(week),
+                      ],
               ),
             ),
           ),
-          // Optional, once a month, under the week.
-          if (reportId == null) ...[
-            const SizedBox(height: 20),
-            const MonthlyCheckinCard(),
-          ],
         ],
         if (tab == _WeekTab.overview &&
             reportId == null &&

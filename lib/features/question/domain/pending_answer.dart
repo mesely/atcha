@@ -17,7 +17,6 @@ class PendingAnswer {
     required this.itemId,
     required this.status,
     required this.value,
-    this.prediction,
     this.failure,
   });
 
@@ -32,7 +31,6 @@ class PendingAnswer {
       itemId: itemId,
       status: item.status,
       value: value,
-      prediction: AnswerValue.fromJson(item.params['p_prediction']),
       failure: item.failure,
     );
   }
@@ -42,7 +40,6 @@ class PendingAnswer {
   final String itemId;
   final OutboxStatus status;
   final AnswerValue value;
-  final AnswerValue? prediction;
   final AppFailure? failure;
 
   bool get delivered => status == OutboxStatus.sent;
@@ -62,12 +59,10 @@ class PendingAnswer {
       other.itemId == itemId &&
       other.status == status &&
       other.value == value &&
-      other.prediction == prediction &&
       other.failure == failure;
 
   @override
-  int get hashCode =>
-      Object.hash(outboxId, itemId, status, value, prediction, failure);
+  int get hashCode => Object.hash(outboxId, itemId, status, value, failure);
 }
 
 /// The newest `submit_answer` entry for [itemId] in [items], if any.

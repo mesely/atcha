@@ -2,6 +2,7 @@ import 'package:atcha/core/analytics/analytics.dart';
 import 'package:atcha/core/offline/outbox.dart';
 import 'package:atcha/core/supabase/failure.dart';
 import 'package:atcha/design/design.dart';
+import 'package:atcha/features/discuss/presentation/widgets/message_thread.dart';
 import 'package:atcha/features/question/data/answer_draft_store.dart';
 import 'package:atcha/features/question/domain/activity_item.dart';
 import 'package:atcha/features/question/presentation/widgets/envelope.dart';
@@ -198,7 +199,7 @@ void main() {
   ) async {
     final env = envFor(
       Fixtures.text(status: s(my: true)),
-      answers: [Fixtures.myText1(guess: true)],
+      answers: [Fixtures.myText1()],
     );
     await env.init();
     await pumpRitualApp(tester, env, initialLocation: answerPath);
@@ -212,9 +213,11 @@ void main() {
 
     final params = env.server.calls.single.$2;
     expect(params['p_value'], {'text': 'Başka bir akşam.'});
-    expect(params['p_prediction'], {
-      'text': Fixtures.myGuess,
-    }, reason: 'an edit keeps the existing guess');
+    expect(
+      params.keys,
+      isNot(contains('p_prediction')),
+      reason: 'nothing about a guess is sent any more',
+    );
     expect(
       env.analytics.names,
       isNot(contains(AnalyticsEvent.activityAnswered)),
@@ -375,6 +378,39 @@ void main() {
     // No reviewer was recorded, so none is claimed.
     expect(find.textContaining('İnceleyen'), findsNothing);
     expect(env.analytics.names, contains(AnalyticsEvent.whyThisQuestionOpened));
+  });
+
+  testWidgets('revealed: the message field is already on the page, and what '
+      'you send stays in this activity\'s thread', (tester) async {
+    final env = envFor(
+      Fixtures.text(
+        status: s(my: true, partner: true, revealed: true, myOpened: true),
+      ),
+      answers: [Fixtures.myText1(), Fixtures.partnerText1()],
+    );
+    await env.init();
+    await pumpRitualApp(tester, env, initialLocation: answerPath);
+    await settle(tester);
+
+    // Pinned under the page: in view without scrolling to find it.
+    final composer = find.byType(MessageComposer);
+    expect(composer, findsOneWidget);
+    final height =
+        tester.view.physicalSize.height / tester.view.devicePixelRatio;
+    expect(tester.getRect(composer).bottom, lessThanOrEqualTo(height));
+    expect(tester.getRect(composer).top, greaterThan(height / 2));
+
+    await tester.enterText(
+      find.byType(EditableText).last,
+      'Bunu akşam konuşalım',
+    );
+    await tester.pump();
+    await tester.tap(find.bySemanticsLabel('Gönder'));
+    await settle(tester);
+    final sent = env.discussion.messages.single;
+    expect(sent.body, 'Bunu akşam konuşalım');
+    expect(sent.activityId, 'act-item-1', reason: 'the activity\'s own thread');
+    expect(find.text('Bunu akşam konuşalım'), findsOneWidget);
   });
 
   testWidgets('a failed reaction rolls back and says so', (tester) async {

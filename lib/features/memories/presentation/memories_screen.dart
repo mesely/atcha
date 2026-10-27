@@ -395,7 +395,16 @@ class _PromptCard extends ConsumerWidget {
       ),
       child: Row(
         children: [
-          const TopicMedal('anilar', size: 48),
+          // A thing to do (add a memory), so a rounded rectangle, not the
+          // round medallion of the Anılar topic.
+          const EditorialTile(
+            hue: AtchaHue.memories,
+            paper: true,
+            width: 48,
+            height: 48,
+            padding: EdgeInsets.all(AtchaSpace.xs),
+            child: AtchaArt(AtchaArtwork.topicMemories, maxHeight: 40),
+          ),
           const SizedBox(width: AtchaSpace.md),
           Expanded(
             child: AtchaPressable(

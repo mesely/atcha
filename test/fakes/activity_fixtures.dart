@@ -16,8 +16,10 @@ abstract final class Fixtures {
       'akşam.';
   static const partnerText =
       'Kadıköy’de yağmura yakalanıp bir kitapçıya sığındığımız gün.';
-  static const myGuess = 'Sanırım Kadıköy’deki o yağmurlu gün.';
-  static const partnerGuess = 'Bisikletle sahile gittiğimiz gün.';
+
+  /// What a row from before partner guessing was removed carried in its
+  /// `prediction` column. Nothing reads it; fixtures keep it to prove that.
+  static const oldGuess = 'Sanırım Kadıköy’deki o yağmurlu gün.';
 
   static Map<String, Object?> status({
     bool my = false,
@@ -40,7 +42,6 @@ abstract final class Fixtures {
     String mode = 'match',
     String tone = 'deep',
     String prompt = textPrompt,
-    bool allowPrediction = true,
     List<Map<String, Object?>>? options,
     Map<String, Object?>? scaleLabels,
     String? day = today,
@@ -50,7 +51,8 @@ abstract final class Fixtures {
     'activity_id': 'act-$id',
     'format': format,
     'mode': mode,
-    'allow_prediction': allowPrediction,
+    // The server still sends it, always false since 1.0.4.
+    'allow_prediction': false,
     'prompt': {'tr': prompt, 'en': prompt},
     'options': options,
     'scale_labels': scaleLabels,
@@ -68,16 +70,8 @@ abstract final class Fixtures {
   static ActivityItem text({
     String id = 'item-1',
     Map<String, Object?>? status,
-    bool allowPrediction = true,
     String? day = today,
-  }) => ActivityItem.fromJson(
-    itemJson(
-      id: id,
-      status: status,
-      allowPrediction: allowPrediction,
-      day: day,
-    ),
-  );
+  }) => ActivityItem.fromJson(itemJson(id: id, status: status, day: day));
 
   static ActivityItem choice({
     String id = 'item-choice',
@@ -138,7 +132,6 @@ abstract final class Fixtures {
       mode: 'who',
       tone: 'light',
       prompt: 'Bir tartışmadan sonra ilk adımı genelde kim atar?',
-      allowPrediction: false,
       status: status,
     ),
   );
@@ -147,44 +140,21 @@ abstract final class Fixtures {
     required String itemId,
     required String userId,
     required Map<String, Object?> value,
-    Map<String, Object?>? prediction,
   }) => {
     'item_id': itemId,
     'user_id': userId,
     'value': value,
-    'prediction': prediction,
     'updated_at': '2026-10-01T08:00:00Z',
   };
 
-  static AnswerRecord answer(
-    String itemId,
-    String userId,
-    AnswerValue value, {
-    AnswerValue? prediction,
-  }) => AnswerRecord(
-    itemId: itemId,
-    userId: userId,
-    value: value,
-    prediction: prediction,
-  );
+  static AnswerRecord answer(String itemId, String userId, AnswerValue value) =>
+      AnswerRecord(itemId: itemId, userId: userId, value: value);
 
-  static AnswerRecord myText1({String itemId = 'item-1', bool guess = false}) =>
-      answer(
-        itemId,
-        TestSessions.me,
-        const TextAnswer(myText),
-        prediction: guess ? const TextAnswer(myGuess) : null,
-      );
+  static AnswerRecord myText1({String itemId = 'item-1'}) =>
+      answer(itemId, TestSessions.me, const TextAnswer(myText));
 
-  static AnswerRecord partnerText1({
-    String itemId = 'item-1',
-    bool guess = false,
-  }) => answer(
-    itemId,
-    TestSessions.partnerId,
-    const TextAnswer(partnerText),
-    prediction: guess ? const TextAnswer(partnerGuess) : null,
-  );
+  static AnswerRecord partnerText1({String itemId = 'item-1'}) =>
+      answer(itemId, TestSessions.partnerId, const TextAnswer(partnerText));
 
   /// A Today payload as the server + RLS would return it.
   static TodayPayload todayPayload({
@@ -215,13 +185,16 @@ abstract final class Fixtures {
     ),
   );
 
-  static Map<String, Object?> myTextAnswerJson({bool guess = false}) =>
-      answerJson(
-        itemId: 'item-1',
-        userId: TestSessions.me,
-        value: {'text': myText},
-        prediction: guess ? {'text': myGuess} : null,
-      );
+  /// [withOldGuess] adds the `prediction` of a row from before partner
+  /// guessing was removed.
+  static Map<String, Object?> myTextAnswerJson({bool withOldGuess = false}) => {
+    ...answerJson(
+      itemId: 'item-1',
+      userId: TestSessions.me,
+      value: {'text': myText},
+    ),
+    if (withOldGuess) 'prediction': {'text': oldGuess},
+  };
 
   static Map<String, Object?> partnerTextAnswerJson() => answerJson(
     itemId: 'item-1',

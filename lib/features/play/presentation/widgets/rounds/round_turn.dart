@@ -39,8 +39,8 @@ class RoundTurn {
   /// Quick-fire families send without a button; null when a button sends.
   final VoidCallback? onCommit;
 
-  /// What this person reads: their own wording, or the guessing wording
-  /// with the partner's name when the item is about the partner.
+  /// What this person reads: their own wording, or the wording about the
+  /// partner, with their name, when the item is about the partner.
   String prompt(BuildContext context) => item.target == ItemTarget.partner
       ? personalizePrompt(
           localized(context, item.promptForMe),
@@ -49,8 +49,9 @@ class RoundTurn {
         )
       : localized(context, item.promptForMe);
 
-  /// "Sen" or "Tahminin": who this card asks about.
-  bool get guessing => item.target == ItemTarget.partner;
+  /// Whether this card asks about the partner (Bizim Quizimiz) rather than
+  /// about you.
+  bool get aboutPartner => item.target == ItemTarget.partner;
 
   String? get choice => switch (value) {
     ChoiceAnswer(:final optionId) => optionId,

@@ -17,6 +17,7 @@ import '../../session/presentation/session_controller.dart';
 import '../data/guides_repository.dart';
 import '../domain/guide.dart';
 import 'guide_providers.dart';
+import 'journey_meta.dart';
 
 /// A guide's intro: its object, title and promise, the intro text, how
 /// long it takes, a preview of the steps (read / together / answer) and
@@ -73,6 +74,7 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final catalog = ref.watch(guideCatalogProvider);
+    final progressById = ref.watch(guideProgressProvider);
     final summary = catalog.value?.guide(widget.guideId);
     final locked = summary?.locked ?? false;
     // A locked guide's steps stay on the server: don't even ask.
@@ -150,11 +152,10 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
         ).atchaEntrance(),
         const SizedBox(height: AtchaSpace.xl),
         Center(
-          child: Eyebrow.parts([
+          child: Eyebrow(
             guideCategoryLabel(l10n, category),
-            l10n.guideMinutes(minutes),
-            l10n.guideStepCount(stepCount),
-          ], color: colors.rose),
+            color: colors.rose,
+          ),
         ),
         const SizedBox(height: AtchaSpace.md),
         Semantics(
@@ -180,7 +181,23 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
           textAlign: TextAlign.center,
           style: type.callout.copyWith(color: colors.textSecondary),
         ),
-        const SizedBox(height: AtchaSpace.x2l),
+        const SizedBox(height: AtchaSpace.lg),
+        // How long, how many steps, where you are: the same slots as on
+        // every card.
+        JourneyMeta(
+          minutes: minutes,
+          steps: stepCount,
+          progress: active == null
+              ? null
+              : progressById[widget.guideId] ??
+                    const JourneyProgress(done: 0, total: 0),
+          done: active == null && (summary?.completedCount ?? 0) > 0,
+          locked: isLocked,
+          center: true,
+          wide: true,
+          showBar: true,
+        ),
+        const SizedBox(height: AtchaSpace.xl),
         PaperCard(
           child: Builder(
             builder: (context) => Text(
@@ -288,6 +305,11 @@ class GuideHowItWorks extends StatelessWidget {
               l10n.guideHowTitle,
               style: type.headline.copyWith(color: colors.textPrimary),
             ),
+          ),
+          const SizedBox(height: AtchaSpace.xs),
+          Text(
+            l10n.guideHowIntro,
+            style: type.subhead.copyWith(color: colors.textSecondary),
           ),
           const SizedBox(height: AtchaSpace.xs),
           if (answers > 0)

@@ -199,7 +199,7 @@ void main() {
       expect(turkishCase('Öykü', TurkishCase.accusative), "Öykü'yü");
     });
 
-    test('the guessing wording names the partner', () {
+    test('the wording about the partner names them', () {
       expect(
         personalizePrompt(
           'Partnerin stresli bir günün sonunda ilk ne yapar?',
@@ -251,16 +251,16 @@ void main() {
         const RankAnswer(['b', 'a']),
       );
 
-      final guess = _item({
+      final aboutPartner = _item({
         'target': 'partner',
         'prompt_other': {
           'tr': 'Partnerin stresli bir günün sonunda ilk ne yapar?',
         },
         'key': {'choice': 'b'},
       });
-      expect(guess.target, ItemTarget.partner);
-      expect(guess.promptForMe.resolve('tr'), contains('Partnerin'));
-      expect(guess.key, const ChoiceAnswer('b'));
+      expect(aboutPartner.target, ItemTarget.partner);
+      expect(aboutPartner.promptForMe.resolve('tr'), contains('Partnerin'));
+      expect(aboutPartner.key, const ChoiceAnswer('b'));
       expect(
         _item({'target': 'me'}).promptForMe.resolve('tr'),
         contains('yaparsın'),
@@ -341,12 +341,16 @@ void main() {
         resultInsight(ctx, quiz, 'Bora'),
         'Sen bildin · Doğru cevap: Bir şey atıştırmak',
       );
-      final guess = DiscussionItem(
-        item: _item({'target': 'partner'}),
-        mine: const ChoiceAnswer('a'),
-        partner: const ChoiceAnswer('a'),
-      );
-      expect(resultInsight(ctx, guess, 'Bora'), 'Bildin!');
+      // A round of the retired partner-guessing family reads as two plain
+      // answers: no verdict line, whatever each of you picked.
+      for (final partnerPick in ['a', 'b']) {
+        final aboutPartner = DiscussionItem(
+          item: _item({'target': 'partner'}),
+          mine: const ChoiceAnswer('a'),
+          partner: ChoiceAnswer(partnerPick),
+        );
+        expect(resultInsight(ctx, aboutPartner, 'Bora'), isNull);
+      }
       final ranks = DiscussionItem(
         item: _item({'format': 'rank'}),
         mine: const RankAnswer(['a', 'b', 'c', 'd']),

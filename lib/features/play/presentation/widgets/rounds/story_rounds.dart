@@ -496,9 +496,10 @@ class _Paths extends StatelessWidget {
   }
 }
 
-/// Tahmin Et (merged into the self-answer quiz; its rounds remain in
-/// history): your own answer, each format with its own instrument: a meter
-/// for a scale, a grid of cards for choices, an index card for words.
+/// The look of Bizim Quizimiz (and of the retired 1.0.5 family it inherited
+/// it from, whose rounds remain in history): each format with its own
+/// instrument: a meter for a scale, a grid of cards for choices, an index
+/// card for words.
 class GuessComposer extends StatelessWidget {
   const GuessComposer({super.key, required this.turn});
 
@@ -520,8 +521,8 @@ class GuessComposer extends StatelessWidget {
             const SizedBox(width: AtchaSpace.sm),
             Expanded(
               child: RoundStepLabel(
-                label: turn.guessing
-                    ? guessLabel(context, turn.partnerName)
+                label: turn.aboutPartner
+                    ? aboutLabel(context, turn.partnerName)
                     : l10n.roundStepYou,
                 color: colors.textSecondary,
               ),

@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import '../../../../design/art/art.dart';
 import '../../../../design/art/pigments.dart';
 import '../../../../design/design.dart';
-import '../../../session/presentation/avatar_providers.dart';
+import '../../../discuss/presentation/widgets/result_faces.dart';
 
 /// The reveal: the two of you meet, your answer comes first, then your
 /// partner's a beat later, then whatever sits with them (notes, reactions).
@@ -19,6 +19,8 @@ class RevealCeremony extends StatefulWidget {
     required this.yours,
     required this.theirs,
     required this.animate,
+    this.yoursNote,
+    this.theirsNote,
     this.after,
     this.sideBySide = false,
     this.onRevealed,
@@ -27,6 +29,12 @@ class RevealCeremony extends StatefulWidget {
 
   final Widget yours;
   final Widget theirs;
+
+  /// The note under each answer, when its writer added one. Side by side the
+  /// notes sit in a row of their own beneath the two cards, so the cards stay
+  /// the same height whichever of you wrote one.
+  final Widget? yoursNote;
+  final Widget? theirsNote;
 
   /// Shown once both answers are open.
   final Widget? after;
@@ -174,7 +182,7 @@ class _RevealCeremonyState extends State<RevealCeremony>
             // Short picks face each other; at large text they stack like
             // written answers, so no word breaks inside itself.
             if (widget.sideBySide &&
-                MediaQuery.textScalerOf(context).scale(13) <= 19.5)
+                MediaQuery.textScalerOf(context).scale(13) <= 19.5) ...[
               IntrinsicHeight(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -184,11 +192,34 @@ class _RevealCeremonyState extends State<RevealCeremony>
                     Expanded(child: theirs),
                   ],
                 ),
-              )
-            else ...[
+              ),
+              if (widget.yoursNote != null || widget.theirsNote != null)
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: _Unveil(
+                        progress: first,
+                        child: widget.yoursNote ?? const SizedBox.shrink(),
+                      ),
+                    ),
+                    const SizedBox(width: AtchaSpace.md),
+                    Expanded(
+                      child: _Unveil(
+                        progress: second,
+                        child: widget.theirsNote ?? const SizedBox.shrink(),
+                      ),
+                    ),
+                  ],
+                ),
+            ] else ...[
               yours,
+              if (widget.yoursNote != null)
+                _Unveil(progress: first, child: widget.yoursNote!),
               const SizedBox(height: AtchaSpace.lg),
               theirs,
+              if (widget.theirsNote != null)
+                _Unveil(progress: second, child: widget.theirsNote!),
             ],
             if (widget.after != null)
               Opacity(opacity: 0.12 + 0.88 * rest, child: widget.after),
@@ -277,42 +308,14 @@ class VoiceCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // You read from the left, your partner mirrors to the right.
-              Row(
-                mainAxisAlignment: partner
-                    ? MainAxisAlignment.end
-                    : MainAxisAlignment.start,
-                children: [
-                  if (!partner) ...[
-                    SessionAvatar(
-                      initial: name,
-                      role: role,
-                      size: AtchaSpace.x2l,
-                    ),
-                    const SizedBox(width: AtchaSpace.sm),
-                  ],
-                  Flexible(
-                    child: Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: type.caption.copyWith(
-                        color: partner
-                            ? colors.roseDeep
-                            : colors.onPaperSecondary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  if (partner) ...[
-                    const SizedBox(width: AtchaSpace.sm),
-                    SessionAvatar(
-                      initial: name,
-                      role: role,
-                      size: AtchaSpace.x2l,
-                    ),
-                  ],
-                ],
+              // You read from the left, your partner mirrors to the right. The
+              // face sits in a header of fixed height, so it is at the same
+              // place whatever the answer below says.
+              ResultVoiceHeader(
+                name: name,
+                label: label,
+                role: role,
+                nameColor: partner ? colors.roseDeep : colors.onPaperSecondary,
               ),
               SizedBox(height: short ? AtchaSpace.lg : AtchaSpace.md),
               visual ??
