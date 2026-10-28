@@ -128,11 +128,11 @@ def cmd_next(args):
     chosen = None
     for ex in ([k for k in exams_in_order(raw) if label(*k) == args.exam or str(k[0]) == args.exam] if args.exam else exams_in_order(raw)):
         rows = exam_rows(raw, ex)
-        pe = pending_explain(rows, explained, att)
+        pe = pending_explain(rows, explained, att) if args.stage in (None, "explain") else []
         if pe:
             chosen = (ex, "explain", pe)
             break
-        pn = pending_new(rows, explained, new, att)
+        pn = pending_new(rows, explained, new, att) if args.stage in (None, "new") else []
         if pn:
             chosen = (ex, "new", pn)
             break
@@ -240,6 +240,7 @@ def main():
     n.add_argument("--n", type=int, default=3, help="chunks to cut (one subagent each, in parallel)")
     n.add_argument("--size", type=int, default=None, help="items per chunk (explain 50, new 25 sources)")
     n.add_argument("--exam", default=None, help='only this exam: "2018" or "2014 DUS İlkbahar"')
+    n.add_argument("--stage", default=None, choices=["explain", "new"], help="force a stage (normally explain first, then new)")
     sub.add_parser("accept")
     p = sub.add_parser("pdf")
     p.add_argument("--exam", default=None)

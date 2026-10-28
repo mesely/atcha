@@ -27,7 +27,7 @@ class Local(unittest.TestCase):
     def call(self, fn, **kw):
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
-            fn(type("A", (), {"n": 3, "size": None, "exam": None, "out": str(self.tmp / "pdf"), **kw}))
+            fn(type("A", (), {"n": 3, "size": None, "exam": None, "stage": None, "out": str(self.tmp / "pdf"), **kw}))
         return buf.getvalue()
 
     def chunk(self, stage, n=1):
