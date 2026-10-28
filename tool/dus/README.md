@@ -52,6 +52,13 @@ what comes back (letters, lengths, duplicates, statement combinations, letter ci
 `official` (ÖSYM key) and `generated` rows and the SQL. No review pass: the owner accepted that. The whole run is
 scripted for a local agent in `LOCAL_AGENT_PROMPT.md`; it needs `ANTHROPIC_API_KEY` on the owner's machine.
 
+**No API key: `local.py`.** The same generation can run inside the owner's Claude Code session: `local.py next` cuts the
+next chunks (one exam at a time, newest first, explanations then new questions), a sonnet subagent per chunk writes
+its `*_out.json`, `local.py accept` validates and keeps what passes (same checks as `generate.py`, two attempts per
+item), `local.py pdf` writes the booklets. Everything is resumable after a usage limit. `LOCAL_AGENT_PROMPT.md` drives
+it. Measured on a real chunk: 49/50 explanations and 50/50 new questions accepted; ≈ 40k output tokens and ≈ 120k
+cached tokens per subagent; about 64 chunks for the nine exams.
+
 **Booklets (current goal, no database):** `make_pdfs.py` turns the same results into 120-question PDFs per exam —
 `<year> DUS - Orijinal.pdf`, `- Varyant 1.pdf`, `- Varyant 2.pdf` (cover, TBT 1-40 + KBT 1-80 in two columns with the
 pictures, answer key, short explanations). Variant slot n = a new similar question to the original's n with its answer
