@@ -3,9 +3,10 @@ Sana bir JSON dizisi verilecek: ÖSYM'nin gerçek DUS soruları, her birinde ÖS
 Her soru için sınıflandırma ve kısa bir öğretici açıklama üret. ÇIKTI: yalnızca bir JSON dizisi (girdiyle aynı sırada,
 her girdi için bir nesne). Önünde/arkasında açıklama, markdown, kod çiti olmasın.
 
-Bazı sorularda `attached_images` alanı vardır: o sorunun görselleri (radyograf, şekil, fotoğraf) mesajın başında
-"Picture of question <id>:" etiketiyle verilmiştir. Soruyu ve açıklamayı yazarken görsele gerçekten bak; açıklamada
-görselde ne görüldüğünü kısaca an ("radyografide ...", "şekildeki ok ... gösterir"). Görselli soru `image_based` olur.
+Bazı sorularda görsel vardır: `attached_images` alanı (görseller mesajın başında "Picture of question <id>:"
+etiketiyle verilir) ya da `images` alanı (dosya yolları; Read aracıyla aç). Soruyu ve açıklamayı yazarken görsele
+gerçekten bak; açıklamada görselde ne görüldüğünü kısaca an ("radyografide ...", "şekildeki ok ... gösterir").
+Görselli soru `image_based` olur.
 
 Nesne:
 {

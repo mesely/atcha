@@ -46,6 +46,11 @@ SECTION_TITLES = {"TBT": "TEMEL BİLİMLER TESTİ", "KBT": "KLİNİK BİLİMLER 
 SECTION_SIZE = {"TBT": 40, "KBT": 80}
 
 
+def flat(text: str) -> str:
+    """For matching --only: 'İlkbahar' and 'ilkbahar' alike, without the word DUS."""
+    return text.replace("İ", "i").replace("I", "i").casefold().replace(" dus", "").strip()
+
+
 def label(year: int, session: str | None) -> str:
     return f"{year} DUS" + (f" {SESSIONS.get(session, session)}" if session else "")
 
@@ -281,7 +286,7 @@ def main():
     ap.add_argument("--gen", default=str(HERE / "work" / "gen"))
     ap.add_argument("--figs", default=str(HERE / "work" / "figs"))
     ap.add_argument("--out", required=True)
-    ap.add_argument("--only", default=None, help='one exam: "2018" or "2014 ilkbahar"')
+    ap.add_argument("--only", default=None, help='one exam: "2018" or "2014 ilkbahar" (the year alone also matches a year with two sessions)')
     ap.add_argument("--variants", type=int, default=2, choices=[0, 1, 2, 3, 4])
     a = ap.parse_args()
     try:
@@ -294,7 +299,7 @@ def main():
     built = 0
     for (year, session), rows in sorted(exams(raw).items(), key=lambda x: (x[0][0], x[0][1] or "")):
         name = label(year, session)
-        if a.only and a.only.casefold() not in name.casefold():
+        if a.only and flat(a.only) not in flat(name):
             continue
         folder = Path(a.out) / name
         folder.mkdir(parents=True, exist_ok=True)
