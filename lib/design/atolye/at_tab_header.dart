@@ -1,5 +1,3 @@
-import 'dart:ui' show ImageFilter;
-
 import 'package:flutter/material.dart';
 
 import '../components/pressable.dart';
@@ -116,25 +114,19 @@ class _TabHeaderDelegate extends SliverPersistentHeaderDelegate {
       clipBehavior: Clip.none,
       children: [
         // The bar's own ground: clear at the top of the page, the canvas's
-        // top colour (and a soft blur of what passes under it) once it moves.
+        // top colour once it moves. (No backdrop blur: under a ground this
+        // opaque it shows nothing, and it costs a raster pass on every frame
+        // of every scroll.)
         Positioned.fill(
           child: IgnorePointer(
             child: wash == 0
                 ? const SizedBox.shrink()
-                : ClipRect(
-                    child: BackdropFilter(
-                      filter: ImageFilter.blur(
-                        sigmaX: 10 * wash,
-                        sigmaY: 10 * wash,
-                      ),
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: at.wine2.withValues(alpha: .9 * wash),
-                          border: Border(
-                            bottom: BorderSide(
-                              color: at.ivory.withValues(alpha: .08 * wash),
-                            ),
-                          ),
+                : DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: at.wine2.withValues(alpha: .96 * wash),
+                      border: Border(
+                        bottom: BorderSide(
+                          color: at.ivory.withValues(alpha: .08 * wash),
                         ),
                       ),
                     ),
@@ -146,45 +138,62 @@ class _TabHeaderDelegate extends SliverPersistentHeaderDelegate {
           right: side,
           top: top,
           height: AtTabHeader.bar,
-          child: Row(
-            children: [
-              // A round button is 44 wide; a labeled pill sets its own width.
-              if (leading == null)
-                const SizedBox(width: 44)
-              else
-                Align(alignment: Alignment.centerLeft, child: leading),
-              Expanded(
-                // The small title is there only once the big one has begun to
-                // leave (one title on screen at a time, for the eye and for a
-                // screen reader alike).
-                child: t == 0
-                    ? const SizedBox.shrink()
-                    : Opacity(
-                        opacity: t,
-                        child: Semantics(
-                          header: !large || t >= 1,
-                          child: Text(
-                            title,
-                            textAlign: TextAlign.center,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AtType.lead.copyWith(
-                              fontSize: 20,
-                              height: 24 / 20,
-                              color: at.ivory,
-                            ),
-                            textScaler: displayScaler.clamp(
-                              maxScaleFactor: 1.3,
+          // A pill never takes more than its half of the bar: its label gives
+          // way (an ellipsis) before the row overflows.
+          child: LayoutBuilder(
+            builder: (context, bar) => Row(
+              children: [
+                // A round button is 44 wide; a labeled pill sets its own width.
+                if (leading == null)
+                  const SizedBox(width: 44)
+                else
+                  Flexible(
+                    flex: 0,
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: leading,
+                    ),
+                  ),
+                Expanded(
+                  // The small title is there only once the big one has begun to
+                  // leave (one title on screen at a time, for the eye and for a
+                  // screen reader alike).
+                  child: t == 0
+                      ? const SizedBox.shrink()
+                      : Opacity(
+                          opacity: t,
+                          child: Semantics(
+                            header: !large || t >= 1,
+                            child: Text(
+                              title,
+                              textAlign: TextAlign.center,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AtType.lead.copyWith(
+                                fontSize: 20,
+                                height: 24 / 20,
+                                color: at.ivory,
+                              ),
+                              textScaler: displayScaler.clamp(
+                                maxScaleFactor: 1.3,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-              ),
-              if (trailing == null)
-                const SizedBox(width: 44)
-              else
-                Align(alignment: Alignment.centerRight, child: trailing),
-            ],
+                ),
+                if (trailing == null)
+                  const SizedBox(width: 44)
+                else
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: bar.maxWidth / 2 - 4),
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      widthFactor: 1,
+                      child: trailing,
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
         if (large && t < 1)
@@ -292,16 +301,19 @@ class AtPillButton extends StatelessWidget {
                 ],
               ),
               const SizedBox(width: 6),
-              Text(
-                label,
-                maxLines: 1,
-                style: AtType.cap.copyWith(
-                  color: at.ivory,
-                  fontWeight: FontWeight.w600,
-                  height: 1,
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AtType.cap.copyWith(
+                    color: at.ivory,
+                    fontWeight: FontWeight.w600,
+                    height: 1,
+                  ),
+                  textScaler: MediaQuery.textScalerOf(context)
+                      .clamp(maxScaleFactor: 1.3),
                 ),
-                textScaler: MediaQuery.textScalerOf(context)
-                    .clamp(maxScaleFactor: 1.3),
               ),
             ],
           ),

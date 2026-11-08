@@ -1,0 +1,183 @@
+// 1.1 content wave — takdir_minnet (Takdir & Minnet): appreciation and gratitude, in every game family.
+// Turkish only. Felt, specific, small and mutual; never a thank-you quota, never a verdict on who thanks more.
+
+@ pack=takdir_minnet tone=light depth=2 construct=appreciation te=takdir fu=curiosity
+
+# v112_tm_kk_01 kac_kalp depth=1
+tr: Teşekküre küçük bir ayrıntı eklenince, onu çok daha içten buluyorum.
+
+# v112_tm_kk_02 kac_kalp fu=validate
+tr: Yaptığım küçük bir şeyin fark edildiğini görmek, günümün geri kalanını değiştiriyor.
+
+# v112_tm_kk_03 kac_kalp depth=1
+tr: Hiç beklemediğim bir anda gelen teşekkür, özel bir günde duyduğumdan daha çok dokunuyor.
+
+
+# v112_tm_kk_05 kac_kalp depth=1
+tr: Teşekkürümü söylemek yerine küçük bir jestle göstermeyi daha çok seviyorum.
+
+# v112_tm_kk_06 kac_kalp fu=validate
+tr: Emeğimin fark edildiğini duymak içten içe çok hoşuma gidiyor.
+
+# v112_tm_kk_07 kac_kalp depth=3 construct=responsiveness fu=validate ev=laurenceau_1998
+tr: Zor bir günün sonunda “bugün çok emek verdin” cümlesi, bana bir sarılma kadar iyi geliyor.
+
+# v112_tm_kk_08 kac_kalp
+tr: Birlikte yaptığımız bir işte payımın görüldüğünü bilmek, bir sonrakine daha istekle girmemi sağlıyor.
+
+# v112_tm_kk_09 kac_kalp depth=1
+tr: Bir iyilik gördüğümde bunu söylemeden içimde tutmak bana zor geliyor.
+
+# v112_tm_kk_10 kac_kalp depth=1
+tr: Gözlerime bakarak söylenen bir teşekkür bana çok daha değerli geliyor.
+
+# v112_tm_kk_11 kac_kalp
+tr: Sevgilimin benim için bir şey yaparken ne düşündüğünü anlatması, yaptığı şeyden bile çok hoşuma gidiyor.
+
+# v112_tm_wm_01 who_more depth=1 construct=play te=neşe ev=none
+tr: Hangimiz teşekkürü daha çabuk söyler?
+
+# v112_tm_wm_02 who_more
+tr: Hangimiz küçük ayrıntıları daha çok fark eder?
+
+# v112_tm_wm_03 who_more depth=1 construct=play te=neşe ev=none
+tr: Hangimiz iltifat alınca daha çok kızarır?
+
+# v112_tm_wm_04 who_more
+tr: Hangimiz yapılan bir iyiliği daha uzun süre hatırlar?
+
+# v112_tm_wm_05 who_more
+tr: Hangimiz teşekkür ederken gözlerinin içine bakar?
+
+# v112_tm_wm_06 who_more depth=1 construct=play te=neşe ev=none
+tr: Hangimiz övgüyü duyunca konuyu hemen değiştirir?
+
+# v112_tm_wm_07 who_more
+tr: Hangimiz bir iyilik için ertesi gün bir kez daha teşekkür eder?
+
+# v112_tm_wm_08 who_more depth=1 construct=play te=neşe
+tr: Hangimiz teşekkür etmek için sözden çok yemek hazırlamayı seçer?
+
+# v112_tm_wm_09 who_more depth=1 construct=play te=neşe
+tr: Hangimiz bir iyilik görünce önce gülümseyip sonra teşekkür eder?
+
+# v112_tm_wm_10 who_more depth=1 construct=play te=neşe
+tr: Hangimiz teşekkürü bir şakayla süsleyerek söyler?
+
+# v112_tm_tt_01 this_or_that depth=1
+tr: Bir teşekkür: yüz yüze mi, yazıyla mı? // Yüz yüze // Yazıyla
+
+# v112_tm_tt_02 this_or_that depth=1
+tr: Teşekkür: kısa ve öz mü, uzun ve ayrıntılı mı? // Kısa ve öz // Uzun ve ayrıntılı
+
+# v112_tm_tt_03 this_or_that
+tr: Takdir edilmek: herkesin yanında mı, baş başayken mi? // Herkesin yanında // Baş başayken
+
+# v112_tm_tt_04 this_or_that depth=1
+tr: Bir teşekkür notu: kısa bir cümle mi, küçük bir çizim mi? // Kısa bir cümle // Küçük bir çizim
+
+# v112_tm_tt_05 this_or_that
+tr: “İyi ki varsın” mı, “iyi ki yaptın” mı? // İyi ki varsın // İyi ki yaptın
+
+# v112_tm_tt_06 this_or_that depth=1
+tr: Teşekkür olarak: bir sarılma mı, sıcak bir çay mı? // Bir sarılma // Sıcak bir çay
+
+# v112_tm_tt_07 this_or_that depth=1
+tr: Teşekkürü duymak: sabah güne başlarken mi, akşam günü kapatırken mi? // Güne başlarken // Günü kapatırken
+
+# v112_tm_tt_08 this_or_that depth=1
+tr: Teşekkür etmek: o anda mı, biraz sonra sakin bir anda mı? // O anda // Sakin bir anda
+
+# v112_tm_tt_10 this_or_that depth=1
+tr: Teşekkür notunu nereye bırakırsın: sevgilinin cebine mi, masasına mı? // Cebine // Masasına
+
+# v112_tm_tt_11 this_or_that depth=1 construct=play te=neşe
+tr: Teşekkür etmek için: bir yemek mi, bir yürüyüş mü? // Bir yemek // Bir yürüyüş
+
+# v112_tm_rg_01 red_green
+tr: Sevgilinin yaptığı küçük bir güzelliği başkalarının yanında da güzel sözlerle anlatmak.
+
+# v112_tm_rg_02 red_green
+tr: Her gün yapılan küçük bir şey için her seferinde teşekkür etmek.
+
+# v112_tm_rg_03 red_green depth=1
+tr: Teşekkürü şakaya vurup geçmek.
+
+# v112_tm_rg_04 red_green depth=1
+tr: Gün içinde sevgilinin yaptığı güzel bir şeyi fark edince, akşamı beklemeden mesajla söylemek.
+
+# v112_tm_rg_05 red_green
+tr: Yapılan her iyiliğe aynı hazır cümleyle teşekkür edip geçmek.
+
+# v112_tm_sr_01 sirala
+tr: Bir teşekkürün sende iz bırakması için hangileri önemli? // Ayrıntılı olması // İçten söylenmesi // Hemen söylenmesi // Yazıyla gelmesi // Beklenmedik bir anda gelmesi
+
+# v112_tm_sr_02 sirala depth=1
+tr: Bir teşekkür notuna en çok hangisi yakışır? // Tek satır // Küçük bir çizim // Ortak bir şaka // Bir şarkı sözü // Uzun bir mektup
+
+# v112_tm_sr_03 sirala
+tr: Hangi emeğin fark edilmesi seni en çok mutlu eder? // Evde yaptıklarım // İş ya da okuldaki çabam // Sevdiklerime ayırdığım zaman // Sabrım // Kendim için yaptığım küçük şeyler
+
+# v112_tm_sr_04 sirala depth=1
+tr: Hangi tür iyilikler seni en çok etkiler? // Fark edilen bir ihtiyaç // Hatırlanan bir ayrıntı // Zamanında gelen bir yardım // Sormadan yapılan bir iş // Söylenmeden anlaşılan bir şey
+
+# v112_tm_sr_05 sirala depth=1 ev=none
+tr: Bir iyiliğe karşılık vermenin en güzel yolu hangisi? // Aynı içtenlikle teşekkür etmek // Küçük bir sürpriz yapmak // Zamanında yardım etmek // Güzel bir söz söylemek // Birlikte bir an geçirmek
+
+# v112_tm_ww_01 what_would_you_do
+tr: Sevgilin bütün gün yorgundu ama akşam yemeği hazırlamış. Ne yaparsın? // Emeğini fark ettiğimi söylerim // Bulaşığı ben yıkarım // Sarılıp “iyi ki varsın” derim // Bir dahaki sefere birlikte pişirmeyi öneririm
+
+# v112_tm_ww_02 what_would_you_do depth=1
+tr: Sen çalışırken sevgilin sessizce çay bırakıp çıktı. Ne yaparsın? // Hemen kalkıp teşekkür ederim // Mola verince bir mesaj yazarım // Akşam bunu ona anlatırım // Ben de ona küçük bir şey hazırlarım
+
+# v112_tm_ww_03 what_would_you_do
+tr: Sevgilinin, arkadaşlarının yanında seni övdüğünü duydun. Ne yaparsın? // O an göz kırparım // Baş başa kalınca teşekkür ederim // Utanıp gülümserim // Sıra bana gelince ben de onu överim
+
+# v112_tm_ww_04 what_would_you_do depth=1
+tr: Uzun süredir aklında duran bir işi sevgilin sessizce halletmiş. Ne yaparsın? // Teşekkür edip nasıl yaptığını sorarım // Küçük bir sürpriz hazırlarım // Sarılıp gülerim // Bir dahaki sefere ben üstlenirim
+
+# v112_tm_ww_05 what_would_you_do
+tr: Sevgilin “bugün beni çok iyi dinledin” dedi. Ne yaparsın? // “Seni dinlemek hoşuma gidiyor” derim // “Sen de çok güzel anlattın” derim // Gülümseyip sarılırım // Utanıp konuyu değiştiririm
+
+# v112_tm_ww_06 what_would_you_do depth=1
+tr: Bugün sevgiline içten bir teşekkür etmek istiyorsun. Ne yaparsın? // Bir akşam yemeği hazırlarım // Güzel bir not yazarım // Sevdiği şarkıyı açarım // Yüzüne bakıp doğrudan söylerim
+
+# v112_tm_ww_07 what_would_you_do construct=responsiveness depth=3 fu=validate ev=laurenceau_1998
+tr: Sevgilin zor bir haftayı atlattı ama hiçbir şey söylemedi. Ne yaparsın? // “Bu hafta çok emek verdin” derim // Akşam onun sevdiği bir şey hazırlarım // Sormadan yanında otururum // Ne istediğini nazikçe sorarım
+
+# v112_tm_ww_09 what_would_you_do
+tr: Sevgilin “sen olmasan yapamazdım” diyerek sana teşekkür etti. Ne yaparsın? // “Ben de çok keyif aldım” derim // Gülümseyip sarılırım // “Sen de çok emek verdin” derim // Utanıp konuyu değiştiririm
+
+# v112_tm_ww_10 what_would_you_do
+tr: Sevgilinle birlikte yaptığınız bir işte herkes yalnızca seni kutladı. Ne yaparsın? // Onun katkısını açıkça söylerim // Sonra ona teşekkür ederim // Birlikte kutlamayı öneririm // Şaşırıp ne diyeceğimi bilemem
+
+# v112_tm_ww_11 what_would_you_do depth=1
+tr: Sevgilinin sana bıraktığı küçük bir notu geç fark ettin. Ne yaparsın? // Hemen ona yazarım // Görüşünce anlatırım // Ben de ona bir not bırakırım // Notun fotoğrafını çekip ona gönderirim
+
+
+# v112_tm_pr_01 predict depth=1 fu=validate
+tr: Gün sonunda hangi cümle sana en çok iyi gelir? // “Bugün için sağ ol” // “İyi ki varsın” // “Seni çok iyi anlıyorum” // “Bugün seninle gurur duydum”
+
+# v112_tm_pr_02 predict depth=1 construct=shared_meaning te=yakınlık ev=crespo_2008
+tr: Gün içinde bir teşekkür mesajı hangi saatte gelse en güzel olur? // Sabah erkenden // Öğle arasında // Akşam üzeri // Gece yatmadan önce
+
+# v112_tm_pr_03 predict depth=1
+tr: Teşekkür etmeyi en çok nasıl seversin? // Yüz yüze söyleyerek // Mesaj yazarak // Küçük bir jestle // Sarılarak
+
+# v112_tm_dl_01 daily pres=question fmt=text fu=curiosity
+tr: Bu hafta aklından geçen ama bana henüz söylemediğin bir “iyi ki” var mı?
+
+# v112_tm_dl_02 daily pres=tiny_challenge fmt=text depth=1
+tr: Bugün birbirinize, fark ettiğiniz ama söylemediğiniz bir iyilik için küçük bir not bırakmaya ne dersiniz? Buraya da yazabilirsiniz.
+
+# v112_tm_dl_03 daily pres=memory_prompt fmt=text depth=3 fu=validate
+tr: Benim yaptığım küçük bir şeyin, sonradan düşününce senin için çok büyük olduğunu fark ettiğin bir an oldu mu?
+
+# v112_tm_dl_04 daily pres=check_in fmt=scale construct=responsiveness fu=validate ev=laurenceau_1998
+tr: Bu hafta emeğimin fark edildiğini hissettim. // Pek hissetmedim // Çok hissettim
+
+# v112_tm_dl_05 daily pres=conversation fmt=text depth=3 fu=curiosity
+tr: Bir teşekkürün sizi gerçekten mutlu ettiği bir anı bugün konuşmak ister misiniz? O teşekkürde ne farklıydı?
+
+# v112_tm_dl_06 daily pres=question fmt=choice depth=1
+tr: Teşekkürü en çok hangi anlarda duymak seni mutlu eder? // Küçük bir işi bitirince // Zor bir günün ardından // Hiçbir sebep yokken // Başkalarının yanında

@@ -47,8 +47,9 @@ echo "ok: the phone answers"
 
 step "3/6 Build the release app (slow, one job at a time)"
 "$HEAVY" flutter build ios --config-only --release --dart-define-from-file="$DEFINES"
+# -allowProvisioningUpdates renews the free account's profile (it lasts 7 days) when it has expired.
 XB=(xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release
-    -destination generic/platform=iOS -xcconfig "$XCCONFIG")
+    -destination generic/platform=iOS -xcconfig "$XCCONFIG" -allowProvisioningUpdates)
 "$HEAVY" nice -n 20 "${XB[@]}" -jobs 1 build
 PRODUCTS="$("${XB[@]}" -showBuildSettings 2>/dev/null | awk -F' = ' '/^ *BUILT_PRODUCTS_DIR = /{print $2; exit}')"
 APP="$PRODUCTS/Runner.app"

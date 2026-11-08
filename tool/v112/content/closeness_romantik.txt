@@ -1,0 +1,48 @@
+// 1.1 content wave — romantik and dokunus (tier 1): small surprises and affection. Nothing explicit, no consent
+// switch needed. Turkish only. Small, specific and kind; a surprise is a gesture, never a duty or a test.
+
+@ pack=romantik tone=light depth=1 construct=responsiveness te=yakınlık fu=curiosity ev=laurenceau_1998
+
+# v112_ro_ww_01 what_would_you_do construct=appreciation te=takdir ev=algoe_2010
+tr: Bir dükkânda sevgilinin seveceği küçük bir şey gördün. Ne yaparsın? // Alıp akşam sürpriz yaparım // Fotoğrafını çekip ona gönderirim // Özel bir güne saklarım // Birlikte gelip bakmayı öneririm
+
+# v112_ro_ww_02 what_would_you_do
+tr: Sevgilin hasta yatıyor. Ne yaparsın? // Çorba yapıp ona getiririm // Sevdiği bir şeyi ona ulaştırırım // Uzun bir mesaj yazarım // Görüntülü arayıp yanında olurum
+
+# v112_ro_ww_03 what_would_you_do
+tr: Sevgilinin yorucu bir haftası var ve ona küçük bir sürpriz yapmak istiyorsun. Ne yaparsın? // Çantasına küçük bir not bırakırım // Sevdiği şarkıyı çalma listesine eklerim // Sevdiği bir şeyi ısmarlarım // Beklenmedik bir sesli mesaj gönderirim
+
+# v112_ro_ww_04 what_would_you_do construct=play te=neşe ev=aune_2002
+tr: Sevgilinle dışarıdayken birden yağmur bastırdı. Ne yaparsın? // Koşup bir çatı ararım // Yağmurda yürümeye devam etmeyi öneririm // Sıcak bir çay içmeyi öneririm // Ceketimi ona veririm
+
+# v112_ro_ww_05 what_would_you_do depth=2
+tr: Sevgilin yürürken lafın arasında bir şeyi çok sevdiğini söyledi. Ne yaparsın? // Telefonuma not alırım // Aklımda tutarım // Bir sürpriz için saklarım // “Bunu aklıma yazdım” derim
+
+# v112_ro_dl_01 daily pres=question fmt=text
+tr: Bana yapabileceğin en küçük sürpriz ne olurdu?
+
+# v112_ro_dl_02 daily pres=tiny_challenge fmt=text construct=appreciation te=takdir ev=algoe_2010
+tr: Bugün birbirinize küçük, beklenmedik bir şey bırakmaya ne dersiniz: bir not, bir şarkı, bir çiçek? Seçtiğinizi buraya yazabilirsiniz.
+
+# v112_ro_dl_03 daily pres=question fmt=choice construct=play te=neşe ev=none
+tr: Sıradan bir günde hangisi seni en çok mutlu eder? // Kapıda bir çiçek // Cebinde bir not // Telefonda bir şarkı // Akşam bir yürüyüş daveti
+
+# v112_ro_dl_04 daily pres=memory_prompt fmt=text construct=capitalization te=neşe ev=gable_2004
+tr: Benden aldığın en küçük ama unutamadığın sürpriz hangisiydi?
+
+# v112_ro_dl_05 daily pres=conversation fmt=text depth=2 construct=shared_meaning ev=crespo_2008
+tr: Küçük sürprizler sizin için ne anlama geliyor? Bugün biraz konuşmak ister misiniz?
+
+@ pack=dokunus tone=light depth=1 construct=responsiveness te=yakınlık fu=curiosity ev=laurenceau_1998
+
+# v112_dk_dl_01 daily pres=question fmt=text
+tr: Bugün sana yapabileceğim en yumuşak dokunuş hangisi olurdu?
+
+# v112_dk_dl_02 daily pres=question fmt=choice
+tr: Bir dokunuş hangi anda sana en çok iyi gelir? // Güne başlarken // Buluştuğumuzda // Yemek sırasında // Günü bitirirken
+
+# v112_dk_dl_03 daily pres=tiny_challenge fmt=text depth=1
+tr: Bugün birbirinize hiçbir şey söylemeden en az bir kez sarılmaya ne dersiniz? Sonrasında ne hissettiğinizi buraya yazabilirsiniz.
+
+# v112_dk_dl_04 daily pres=conversation fmt=text depth=2 construct=self_disclosure ev=collins_miller_1994,laurenceau_1998
+tr: Birbirinize en iyi gelen dokunuşları bugün konuşmak ister misiniz? Belki kısa bir “dokunuş listesi” çıkar.

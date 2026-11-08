@@ -1,24 +1,10 @@
 // 1.1 retouch, the pieces that are not a whole screen: the bar that stays, the
-// party, and the faces that look over the day's card.
-import 'dart:convert';
-
+// party.
 import 'package:atcha/design/atolye/atolye.dart';
-import 'package:atcha/features/session/presentation/avatar_providers.dart';
-import 'package:atcha/features/today/presentation/widgets/today_peek.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/pump.dart';
-import 'play/play_test_harness.dart';
-
-/// A 1 x 1 transparent PNG.
-final _photo = MemoryImage(
-  base64Decode(
-    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA'
-    '60e6kgAAAABJRU5ErkJggg==',
-  ),
-);
 
 void main() {
   group('the bar that stays (AtTabHeader)', () {
@@ -155,106 +141,6 @@ void main() {
       await tester.pump(const Duration(seconds: 6));
       await tester.pumpAndSettle();
       expect(find.text('7'), findsNothing);
-    });
-  });
-
-  group('the faces over the day\'s card (TodayPeek)', () {
-    Future<void> pump(
-      WidgetTester tester, {
-      required bool photos,
-      AtPeekWho who = AtPeekWho.both,
-    }) async {
-      final kit = PlayKit();
-      await pumpScreen(
-        tester,
-        ProviderScope(
-          overrides: [
-            ...await kit.overrides(),
-            if (photos) ...[
-              myAvatarImageProvider.overrideWith((ref) => _photo),
-              partnerAvatarImageProvider.overrideWith((ref) => _photo),
-            ],
-          ],
-          child: Scaffold(
-            body: Padding(
-              padding: const EdgeInsets.fromLTRB(24, 160, 24, 0),
-              child: AtPaper(
-                under: [TodayPeek(who: who)],
-                child: const SizedBox(height: 120),
-              ),
-            ),
-          ),
-        ),
-      );
-      await tester.pump(const Duration(milliseconds: 200));
-    }
-
-    testWidgets(
-      'with photos in the database, the cast busts still look over the card',
-      (tester) async {
-        await pump(tester, photos: true);
-        // Bugün's avatars are the characters; the photos live in the top row.
-        expect(find.byType(AtFace), findsNothing);
-        final busts = find.byWidgetPredicate(
-          (w) =>
-              w is Image &&
-              w.image is AssetImage &&
-              (w.image as AssetImage).assetName.contains('bust_'),
-        );
-        expect(busts, findsNWidgets(2));
-      },
-    );
-
-    testWidgets('without photos the cast busts look over, chin and all', (
-      tester,
-    ) async {
-      await pump(tester, photos: false);
-      expect(find.byType(AtFace), findsNothing);
-      final busts = find.byWidgetPredicate(
-        (w) =>
-            w is Image &&
-            w.image is AssetImage &&
-            (w.image as AssetImage).assetName.contains('bust_'),
-      );
-      expect(busts, findsNWidgets(2));
-      final card = tester.getTopLeft(find.byType(AtPaper)).dy;
-      for (final e in busts.evaluate()) {
-        final rect = tester.getRect(find.byWidget(e.widget));
-        // More than half of a bust is over the edge: the chin is above it.
-        expect(card - rect.top, greaterThan(rect.height * .5));
-      }
-    });
-
-    testWidgets('the room above the card is the same with or without photos', (
-      tester,
-    ) async {
-      var reserved = 0.0;
-      Future<double> reserveWith(bool photos) async {
-        final kit = PlayKit();
-        await pumpScreen(
-          tester,
-          ProviderScope(
-            key: UniqueKey(),
-            overrides: [
-              ...await kit.overrides(),
-              if (photos) ...[
-                myAvatarImageProvider.overrideWith((ref) => _photo),
-                partnerAvatarImageProvider.overrideWith((ref) => _photo),
-              ],
-            ],
-            child: Consumer(
-              builder: (context, ref, _) {
-                reserved = TodayPeek.reserve(ref, AtPeekWho.both);
-                return const SizedBox.shrink();
-              },
-            ),
-          ),
-        );
-        await tester.pump();
-        return reserved;
-      }
-
-      expect(await reserveWith(true), await reserveWith(false));
     });
   });
 }

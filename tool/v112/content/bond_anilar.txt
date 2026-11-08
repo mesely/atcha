@@ -1,0 +1,123 @@
+// 1.1 content wave — anilar (Anılar): our story. Retelling, savouring and keeping what we have lived.
+// Turkish only. The topic already holds many "first date" questions; these look at how we tell the story,
+// what we keep and what we would live again. No quizzing of facts, no "who remembers better" score.
+
+@ pack=anilar tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity ev=alea_2007
+
+# v112_an_kk_01 kac_kalp depth=1
+tr: Tanışma hikâyemizi anlatırken içimden hâlâ gülümsüyorum.
+
+# v112_an_kk_02 kac_kalp depth=1
+tr: Eski mesajlarımıza dönüp bakmak içimi ısıtıyor.
+
+# v112_an_kk_03 kac_kalp
+tr: Birlikte geçirdiğimiz sıradan bir günü bile yıllar sonra hatırlamak isterim.
+
+# v112_an_kk_04 kac_kalp
+tr: Hikâyemizin bazı bölümlerini yalnızca ikimizin bilmesi bana güzel geliyor.
+
+# v112_an_kk_05 kac_kalp depth=1 construct=capitalization te=neşe ev=gable_2004
+tr: Birlikte güldüğümüz bir anıyı yeniden anlatmak, onu yeniden yaşatıyor.
+
+# v112_an_kk_06 kac_kalp depth=3 construct=responsiveness te=duyarlılık ev=laurenceau_1998
+tr: Zor bir dönemi birlikte atlattığımızı hatırlamak bana güç veriyor.
+
+# v112_an_kk_07 kac_kalp te=hayal ev=none
+tr: Birlikte yeni anılar biriktireceğimizi düşünmek beni heyecanlandırıyor.
+
+# v112_an_kk_08 kac_kalp depth=1
+tr: Eski bir fotoğrafımıza bakıp “ne kadar yol geldik” demek bana iyi geliyor.
+
+# v112_an_kk_09 kac_kalp
+tr: Bir bileti ya da notu sırf bize ait diye saklamak bana çok anlamlı geliyor.
+
+# v112_an_kk_10 kac_kalp depth=1 construct=play te=neşe ev=none
+tr: İlk zamanlarımızdaki acemiliklerimize birlikte gülebilmek bizi yakınlaştırıyor.
+
+# v112_an_hz_01 hizli_tur depth=1
+tr: Anı biriktirmek: bilet mi, fotoğraf mı? // Bilet // Fotoğraf
+
+# v112_an_hz_02 hizli_tur depth=1
+tr: Hikâyemizin başı: ilk bakış mı, ilk sohbet mi? // İlk bakış // İlk sohbet
+
+# v112_an_hz_03 hizli_tur depth=1
+tr: Tatilden aklında en çok ne kalır: manzara mı, sofra mı? // Manzara // Sofra
+
+# v112_an_hz_04 hizli_tur depth=1
+tr: İlk günlerimizi hatırlarken: heyecan mı, huzur mu? // Heyecan // Huzur
+
+# v112_an_hz_05 hizli_tur depth=1
+tr: Hikâyemizi birine anlatırken: baştan mı başlarım, en sevdiğim sahneden mi? // Baştan // En sevdiğim sahneden
+
+# v112_an_hz_06 hizli_tur depth=1
+tr: Bir yolculuğun en güzeli: gidiş mi, dönüş mü? // Gidiş // Dönüş
+
+# v112_an_hz_07 hizli_tur depth=1
+tr: Eski bir anıyı anlatırken: güldürerek mi, duygulandırarak mı? // Güldürerek // Duygulandırarak
+
+# v112_an_hz_08 hizli_tur depth=1
+tr: Bir günü yeniden yaşasan: sabahı mı, akşamı mı? // Sabahı // Akşamı
+
+# v112_an_hz_09 hizli_tur depth=1
+tr: Hatıra olarak: bir eşya mı, bir ses kaydı mı? // Bir eşya // Bir ses kaydı
+
+# v112_an_hz_10 hizli_tur depth=1
+tr: Bizim yerimiz: sahil mi, kafe mi? // Sahil // Kafe
+
+# v112_an_hz_11 hizli_tur depth=1
+tr: Eski bir günü hatırlarken: tarihini mi, hissini mi? // Tarihini // Hissini
+
+# v112_an_sr_01 sirala depth=1
+tr: Bir anıyı en çok hangisi canlandırır? // Bir fotoğraf // Bir şarkı // Bir koku // Bir yer // Bir cümle
+
+# v112_an_sr_02 sirala
+tr: Hikâyemiz kısa bir film olsa, hangi sahneyle açılırdı? // İlk bakışımızla // Bir yolculuk sahnesiyle // Ortak bir şakamızla // Zor bir günün ortasıyla // Sıradan bir akşamla
+
+# v112_an_sr_03 sirala depth=1
+tr: Bir anıyı saklamanın en güzel yolu hangisi? // Fotoğraf albümü // Ortak bir defter // Sesli kayıt // Bir bilet kutusu // Anlatılan hikâyeler
+
+# v112_an_sr_04 sirala
+tr: Birlikte geçirdiğimiz hangi anlar sana en kıymetli geliyor? // Sıradan akşamlar // Yolculuklar // Küçük sürprizler // Gülüştüğümüz anlar // Zor günlerdeki yakınlığımız
+
+# v112_an_sr_05 sirala depth=1
+tr: Eski anılara dönmek için en güzel an hangisi? // Yağmurlu bir akşam // Bir yolculukta // Yemek masasında // Gece yatmadan önce // Yıldönümü gibi özel bir gün
+
+# v112_an_ww_01 what_would_you_do depth=1
+tr: Telefonunda bir yıl önceki ortak fotoğrafınız çıktı. Ne yaparsın? // Hemen sevgiline gönderirim // Akşam birlikte bakalım derim // “Hatırlıyor musun?” diye yazarım // Sessizce gülümseyip saklarım
+
+
+# v112_an_ww_03 what_would_you_do depth=1
+tr: Birlikte gittiğiniz eski bir kafenin önünden geçiyorsunuz. Ne yaparsın? // O günü anlatmaya başlarım // İçeri girip aynı masayı ararım // Yan yana durup susarım // Bir fotoğraf çekmeyi öneririm
+
+# v112_an_ww_04 what_would_you_do depth=1
+tr: Yıldönümünüz için hediye yerine bir anı kutusu hazırlıyorsun. Önce neyi koyarsın? // Bir bilet // Bir not // Bir fotoğraf // Bir şarkı listesi
+
+# v112_an_ww_05 what_would_you_do
+tr: Sevgilin hikâyenizi anlatırken senin hatırlamadığın bir ayrıntı ekledi. Ne yaparsın? // Gülüp “öyle miydi?” derim // Benim hatırladığımı da eklerim // Hatırlamaya çalışırım // Sonra baş başayken tekrar anlatmasını isterim
+
+# v112_an_ww_06 what_would_you_do
+tr: Birlikte sevdiğiniz bir yer kapanmış. Ne yaparsın? // Anısını konuşuruz // Yeni bir yer ararız // Fotoğraflara bakarız // O mekânın yemeğini evde yaparız
+
+# v112_an_rg_01 red_green depth=1 ev=none
+tr: Birlikte yaşanan bir anıyı sevgilin anlatırken “öyle olmadı ki” diye araya girmek.
+
+# v112_an_rg_02 red_green depth=1 ev=none
+tr: Birlikte çekilmiş eski bir fotoğrafı sormadan paylaşmak.
+
+# v112_an_rg_03 red_green ev=none
+tr: Anıları başkalarına anlatırken sevgilinin utandığı kısmı da eklemek.
+
+# v112_an_rg_04 red_green depth=1 ev=none
+tr: Yıldönümünü büyük bir kutlama yapmadan, küçük bir sözle ya da bakışla hatırlamak.
+
+# v112_an_rg_05 red_green depth=1 ev=none
+tr: Hikâyemizi anlatırken bir ayrıntıyı biraz süslemek.
+
+# v112_an_pr_01 predict depth=1
+tr: Hikâyemizin hangi bölümü en çok aklına gelir? // İlk tanışmamız // İlk yolculuğumuz // Zor bir dönem // Sıradan bir akşam
+
+# v112_an_pr_02 predict fmt=text depth=2
+tr: Bizim hikâyemizi tek cümleyle anlatsan ne derdin?
+
+# v112_an_pr_03 predict depth=1 ev=none
+tr: Anılarımızı en çok hangi yolla saklıyorsun? // Telefonda fotoğraf // Mesajlar // Aklımda // Bir defter ya da kutu

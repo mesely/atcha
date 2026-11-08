@@ -142,13 +142,7 @@ class _FlagTile extends StatelessWidget {
           duration: motion.base,
           curve: AtchaMotion.pop,
           turns: selected ? lean * 0.02 : 0,
-          child: AtIcon(
-            AtIcons.flag,
-            size: 60,
-            color: RoundLook.onHue,
-            blob: 'a',
-            blobColor: at.hue(hue).ink,
-          ),
+          child: AtFlag(green: hue == AtHue.sage, height: 92),
         ),
         const SizedBox(height: 14),
         Text(

@@ -7,6 +7,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../test/helpers/overlap_audit.dart';
 import 'devices.dart';
 
 /// The package root (`flutter test` runs there; walk up to be sure).
@@ -72,6 +73,8 @@ class ScreenshotWriter extends GoldenFileComparator {
   Uri getTestUri(Uri key, int? version) => key;
 
   Future<void> _write(Uint8List png, Uri key) async {
+    // ATOLYE_AUDIT=1: art painted over text on this screen goes to the log.
+    await auditAtGolden(key.toString());
     final shot = pending;
     pending = null;
     var bytes = png;

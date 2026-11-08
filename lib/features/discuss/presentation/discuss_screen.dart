@@ -308,13 +308,7 @@ class _KonusEmpty extends StatelessWidget {
           height: 250,
           sceneHeightFactor: 182 / 250,
           sceneBottomFactor: .07,
-          scene: ExcludeSemantics(
-            child: Image.asset(
-              AtchaLove.blanket.asset,
-              height: 182,
-              gaplessPlayback: true,
-            ),
-          ),
+          scene: const LoveInStage(LoveSpot.empty, height: 182, width: 182),
         ),
         const SizedBox(height: 26),
         Semantics(

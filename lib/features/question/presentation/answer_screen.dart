@@ -30,6 +30,7 @@ import 'format_identity.dart';
 import 'saved_reveals.dart';
 import 'widgets/answer_bodies.dart';
 import 'widgets/answer_composer.dart';
+import 'widgets/answer_depth_meter.dart';
 import 'widgets/answer_frame.dart';
 import 'widgets/flag_pick.dart';
 import 'widgets/reveal_body.dart';
@@ -556,32 +557,28 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
         prompt: title,
         face: face,
         keyboardUp: keyboardUp,
-        composer: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (challenge != null) ...[
-              Text(
+        onPaper: isText,
+        lead: challenge == null
+            ? null
+            : Text(
                 challenge.$1,
                 style: AtType.small.copyWith(color: context.at.ivory2),
               ),
-              const SizedBox(height: 14),
-            ],
-            AnswerComposer(
-              item: data.item,
-              value: _value,
-              textController: _text,
-              yourName: myName,
-              partnerName: partnerName,
-              accent: face.accent(context.colors),
-              autofocus: isText,
-              onChanged: (v) {
-                setState(() => _value = v);
-                _saveDraft();
-              },
-            ),
-          ],
+        composer: AnswerComposer(
+          item: data.item,
+          value: _value,
+          textController: _text,
+          yourName: myName,
+          partnerName: partnerName,
+          accent: face.accent(context.colors),
+          autofocus: isText,
+          compact: keyboardUp,
+          onChanged: (v) {
+            setState(() => _value = v);
+            _saveDraft();
+          },
         ),
-        hint: isText ? l10n.answerHint : null,
+        meter: isText ? AnswerDepthMeter(controller: _text) : null,
         reassurance: connected
             ? l10n.answerPrivacy(partnerName)
             : l10n.answerPrivacySolo,

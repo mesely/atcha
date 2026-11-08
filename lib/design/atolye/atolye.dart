@@ -7,6 +7,7 @@ export 'at_celebration.dart';
 export 'at_controls.dart';
 export 'at_face.dart';
 export 'at_field.dart';
+export 'at_flag.dart';
 export 'at_icon.dart';
 export 'at_object.dart';
 export 'at_page.dart';

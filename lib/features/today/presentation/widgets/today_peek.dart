@@ -1,192 +1,82 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../design/art/love.dart';
 import '../../../../design/design.dart';
-import '../../../session/presentation/avatar_providers.dart';
-import '../../../session/presentation/session_controller.dart';
 
-/// The two of you looking over the top edge of the day's card: Hilo for you,
-/// Selo for your partner, as busts that show down to the chin (the characters
-/// are Bugün's avatars; the profile photos live in the top row). Profile
-/// photos can be switched back on with [usePhotos], which is off.
+/// The two of you looking over the top edge of the day's card, as one of the
+/// scenes of the decorations' dice: a standing couple shows from the waist up,
+/// a couple on a sofa or a rug sits on the edge. Which scene changes every
+/// time you come back to Bugün (see [pickLove], [loveReroll]).
 ///
-/// Put it in [AtPaper.under]; it positions itself over the whole card.
-class TodayPeek extends ConsumerWidget {
+/// Put it in [AtPaper.under]; it positions itself over the whole card, to the
+/// right of the tape and clear of the sticker on the corner.
+class TodayPeek extends StatelessWidget {
   const TodayPeek({
     super.key,
-    this.who = AtPeekWho.both,
-    this.size = 98,
-    this.tilt = 5,
-    this.left = 40,
-    this.alt = false,
+    required this.love,
+    this.stickerOnCorner = false,
   });
 
-  final AtPeekWho who;
+  final AtchaLove love;
 
-  /// The bust's width (a photo is a round three quarters of it).
-  final double size;
+  /// A sticker stands on the card's top right corner (the invitation): the
+  /// scene keeps to its left.
+  final bool stickerOnCorner;
 
-  /// Degrees each head leans toward the other.
-  final double tilt;
-  final double left;
+  /// Height of a standing scene (half of it shows above the card) and of a
+  /// resting one (it shows whole, on the edge).
+  static const _standing = 176.0;
+  static const _resting = 104.0;
 
-  /// The second outfit of the busts (`bust_*_b`).
-  final bool alt;
+  /// How far a resting scene sinks into the card, so it sits on its edge.
+  static const _sink = 6.0;
 
-  /// Whether a profile photo replaces a cast bust here. Off: the characters
-  /// look over the card, always.
-  static const bool usePhotos = false;
+  static double _height(AtchaLove love) => love.rests ? _resting : _standing;
 
-  /// Bust image widths over heights, by file: how tall a bust of a given
-  /// width is.
-  static const _aspect = {
-    'hilo': 343 / 520,
-    'hilo_b': 391 / 520,
-    'selo': 311 / 520,
-    'selo_b': 326 / 520,
-  };
+  /// How much of the scene shows above the card.
+  static double above(AtchaLove love) =>
+      love.rests ? _resting - _sink : _standing * 0.5;
 
-  /// How much of a bust shows over the edge: the face down to the chin.
-  static const _bustVisible = 0.56;
-
-  /// A photo's share above the edge: the whole face, the paper holds the rest.
-  static const _photoVisible = 0.82;
-
-  double get _photo => size * .74;
-
-  ({double width, double top}) _bust(String name, double w, {double lift = 0}) {
-    final key = alt ? '${name}_b' : name;
-    final h = w / _aspect[key]!;
-    return (width: w, top: -(h * _bustVisible) - lift);
-  }
-
-  /// How much room the card needs above it for the heads that look over it.
-  static double reserve(
-    WidgetRef ref,
-    AtPeekWho who, {
-    double size = 98,
-    bool alt = false,
-  }) {
-    final photos = usePhotos && _photos(ref, who);
-    if (photos) return size * .74 * _photoVisible + 22;
-    double bust(String name, double w) {
-      final key = alt ? '${name}_b' : name;
-      return w / _aspect[key]! * _bustVisible;
-    }
-
-    final hilo = bust('hilo', size);
-    final selo = bust('selo', size * 1.1) + 8;
-    return switch (who) {
-          AtPeekWho.hilo => hilo,
-          AtPeekWho.selo => selo,
-          AtPeekWho.both => math.max(hilo, selo),
-        } +
-        20;
-  }
-
-  static bool _photos(WidgetRef ref, AtPeekWho who) {
-    final partner = ref.watch(
-      sessionProvider.select(
-        (s) => s.value?.partner?.firstName.isNotEmpty ?? false,
-      ),
-    );
-    final mine = ref.watch(myAvatarImageProvider) != null;
-    final theirs = partner && ref.watch(partnerAvatarImageProvider) != null;
-    return switch (who) {
-      AtPeekWho.hilo => mine,
-      AtPeekWho.selo => theirs,
-      AtPeekWho.both => mine && theirs,
-    };
-  }
-
-  Widget _face(ImageProvider image, double angle) {
-    final d = _photo;
-    return Transform.rotate(
-      angle: angle * math.pi / 180,
-      alignment: Alignment.bottomCenter,
-      child: DecoratedBox(
-        decoration: const BoxDecoration(
-          shape: BoxShape.circle,
-          boxShadow: [
-            BoxShadow(
-              color: Color(0x66000000),
-              offset: Offset(0, 4),
-              blurRadius: 8,
-              spreadRadius: -3,
-            ),
-          ],
-        ),
-        child: AtFace(image: image, size: d, onPaper: true),
-      ),
-    );
-  }
-
-  Widget _head(String name, double w, double angle) => Transform.rotate(
-    angle: angle * math.pi / 180,
-    alignment: Alignment.bottomCenter,
-    child: Image(
-      image: AssetImage('assets/atcha/cast/bust_$name${alt ? '_b' : ''}.webp'),
-      width: w,
-      excludeFromSemantics: true,
-    ),
-  );
+  /// How much room the card needs above it for [love]: what shows, and air
+  /// between the words above and the heads.
+  static double reserve(AtchaLove love) => above(love) + 18;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final partnerKnown =
-        ref.watch(sessionProvider).value?.partner?.firstName.isNotEmpty ??
-        false;
-    final mine = usePhotos ? ref.watch(myAvatarImageProvider) : null;
-    final theirs = usePhotos && partnerKnown
-        ? ref.watch(partnerAvatarImageProvider)
-        : null;
-    final children = <Widget>[];
-
-    if (who != AtPeekWho.selo) {
-      if (mine != null) {
-        children.add(
-          Positioned(
-            left: left,
-            top: -(_photo * _photoVisible),
-            child: _face(mine, -tilt),
-          ),
-        );
-      } else {
-        final b = _bust('hilo', size);
-        children.add(
-          Positioned(
-            left: left,
-            top: b.top,
-            child: _head('hilo', b.width, -tilt),
-          ),
-        );
-      }
-    }
-    if (who != AtPeekWho.hilo) {
-      final x = who == AtPeekWho.selo
-          ? left
-          : left + (mine != null ? _photo * .72 : size - 20);
-      if (theirs != null) {
-        children.add(
-          Positioned(
-            left: x,
-            top: -(_photo * _photoVisible) - 4,
-            child: _face(theirs, tilt),
-          ),
-        );
-      } else {
-        final b = _bust('selo', size * 1.1, lift: 8);
-        children.add(
-          Positioned(left: x, top: b.top, child: _head('selo', b.width, tilt)),
-        );
-      }
-    }
+  Widget build(BuildContext context) {
+    final height = _height(love);
+    final width = height * love.aspect;
+    final inset = stickerOnCorner ? 76.0 : 16.0;
     return Positioned.fill(
       child: IgnorePointer(
         child: ExcludeSemantics(
-          child: Stack(clipBehavior: Clip.none, children: children),
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final left = math.max(
+                // (the tape, which leans out of the top left corner)
+                96.0,
+                box.maxWidth - inset - width,
+              );
+              return Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Positioned(
+                    left: math.min(left, math.max(0, box.maxWidth - width)),
+                    top: love.rests ? -(height - _sink) : -above(love),
+                    child: LoveFigure(
+                      love,
+                      height: height,
+                      settle: false,
+                      alignment: love.rests
+                          ? Alignment.bottomCenter
+                          : Alignment.topCenter,
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
         ),
       ),
     );

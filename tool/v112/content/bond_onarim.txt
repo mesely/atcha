@@ -1,0 +1,182 @@
+// 1.1 content wave — onarim_baglanma (Onarım & Yeniden Bağlanma): closeness after a rough moment.
+// Turkish only. Gentle start-ups, breaks, apologies and how each of us reconnects; about preferences and
+// hindsight, never about a specific fight, never a verdict on who should move first.
+
+@ pack=onarim_baglanma tone=deep depth=2 construct=repair te=onarım fu=validate
+
+# v112_ob_kk_01 kac_kalp
+tr: Bir tartışmanın ertesi günü, hiçbir şey olmamış gibi davranmak yerine kısaca konuşmak istiyorum.
+
+# v112_ob_kk_02 kac_kalp
+tr: Kırgınlığımı hemen değil, biraz sakinleşince anlatmak bana daha iyi geliyor.
+
+# v112_ob_kk_03 kac_kalp depth=1
+tr: Barıştığımızda önce sarılmak, sonra konuşmak istiyorum.
+
+# v112_ob_kk_04 kac_kalp depth=3 ev=fincham_2004
+tr: Bana özür dilenirken “şunu anladım” denmesi, en çok iyi gelen kısım.
+
+# v112_ob_kk_05 kac_kalp
+tr: Tartışırken “bir dakika ara verelim” diyebilmek bana güven veriyor.
+
+# v112_ob_kk_06 kac_kalp
+tr: Kırıldığımı söylerken suçlamadan başlayabilmek istiyorum.
+
+# v112_ob_kk_07 kac_kalp depth=3 construct=responsiveness te=duyarlılık ev=feeney_2004
+tr: Tartışırken bile birbirimizin tarafında olduğumuzu hissetmek istiyorum.
+
+# v112_ob_kk_08 kac_kalp depth=1 ev=driver_2004
+tr: Gerginliğin ortasında hafif bir şaka bazen her şeyi yumuşatıyor.
+
+# v112_ob_kk_09 kac_kalp depth=3
+tr: Bir kırgınlığımızı konuştuktan sonra kendimi daha hafif hissediyorum.
+
+# v112_ob_kk_10 kac_kalp depth=3
+tr: Barışırken kimin haklı olduğundan çok, ikimizin de anlaşıldığını hissetmesi benim için önemli.
+
+# v112_ob_wm_01 who_more depth=1
+tr: Hangimiz tartışmadan sonra ilk gülümseyen olur?
+
+# v112_ob_wm_02 who_more
+tr: Hangimiz tartışırken “biraz ara verelim” demeyi daha kolay bulur?
+
+# v112_ob_wm_03 who_more depth=1 construct=play te=neşe
+tr: Hangimiz barışırken daha çok şaka yapar?
+
+# v112_ob_wm_04 who_more depth=1
+tr: Hangimiz “aklımdasın” mesajını daha çabuk atar?
+
+# v112_ob_wm_06 who_more depth=1 construct=play te=neşe
+tr: Hangimiz özür dilerken daha çok ayrıntıya girer?
+
+# v112_ob_wm_07 who_more depth=1 construct=play te=neşe
+tr: Hangimiz tatsız bir andan sonra ilk çayı koyar?
+
+# v112_ob_wm_08 who_more depth=1 construct=play te=yakınlık
+tr: Hangimiz barıştıktan sonra sarılmayı daha çok uzatır?
+
+# v112_ob_wm_09 who_more depth=1 construct=play te=neşe
+tr: Hangimiz sakinleşmek için önce biraz hava almak ister?
+
+# v112_ob_wm_10 who_more depth=1 construct=play te=neşe
+tr: Hangimiz özür dilerken kelimeleri daha dikkatle seçer?
+
+# v112_ob_wm_11 who_more depth=1 construct=play te=neşe
+tr: Hangimiz gergin bir anda sesini daha çabuk alçaltır?
+
+# v112_ob_tt_01 this_or_that depth=1
+tr: Kırgınlığı anlatmak: yazarak mı, konuşarak mı? // Yazarak // Konuşarak
+
+# v112_ob_tt_02 this_or_that
+tr: Özür dilemek: sözle mi, küçük bir jestle mi? // Sözle // Küçük bir jestle
+
+# v112_ob_tt_03 this_or_that depth=1
+tr: Barıştıktan sonra: sarılmak mı, el tutmak mı? // Sarılmak // El tutmak
+
+# v112_ob_tt_04 this_or_that depth=1
+tr: Gerginlik sonrası: bir yürüyüş mü, bir çay mı? // Bir yürüyüş // Bir çay
+
+# v112_ob_tt_05 this_or_that depth=1
+tr: Barışma yemeği: evde mi, dışarıda mı? // Evde // Dışarıda
+
+# v112_ob_tt_06 this_or_that
+tr: Kırgınken: biraz yalnızlık mı, yanımda sevdiğim biri mi iyi gelir? // Biraz yalnızlık // Yanımda sevdiğim biri
+
+# v112_ob_tt_07 this_or_that
+tr: Gergin bir konuşmaya ara verirsek: yarım saat mi, bir gece mi iyi gelir? // Yarım saat // Bir gece
+
+# v112_ob_tt_08 this_or_that depth=1
+tr: Barıştıktan sonra: sessiz bir akşam mı, eğlenceli bir akşam mı? // Sessiz bir akşam // Eğlenceli bir akşam
+
+# v112_ob_tt_09 this_or_that
+tr: Zor bir konuyu açmak: sabah dinçken mi, akşam sakinleşince mi? // Sabah dinçken // Akşam sakinleşince
+
+# v112_ob_tt_10 this_or_that depth=1
+tr: Kırgınlıktan sonra buzları ilk ne eritir: bir bakış mı, bir söz mü? // Bir bakış // Bir söz
+
+# v112_ob_rg_01 red_green
+tr: Tartışmanın ortasında “bir dakika, nefes alalım” diyebilmek.
+
+# v112_ob_rg_02 red_green
+tr: Bir tartışmadan sonra birkaç saat konuşmayı bırakıp sakinleşmek.
+
+# v112_ob_rg_03 red_green
+tr: Özür dilerken kendi tarafını da kısaca anlatmak.
+
+# v112_ob_rg_04 red_green
+tr: Tartışırken geçmişte işe yarayan bir çözümü hatırlatmak.
+
+# v112_ob_rg_05 red_green
+tr: Gerginlikte “biraz yürüyeceğim, sonra konuşalım” deyip çıkmak.
+
+# v112_ob_rg_06 red_green
+tr: Barıştıktan sonra konuyu kapatıp bir daha açmamak.
+
+# v112_ob_sr_01 sirala
+tr: Bir tartışmadan sonra yeniden yakınlaşmaya hangileri yardım eder? // Bir sarılma // Açık bir özür // Biraz zaman // Küçük bir şaka // Birlikte küçük bir iş
+
+# v112_ob_sr_02 sirala depth=3 ev=fincham_2004
+tr: Bir özrü anlamlı yapan şeyler hangileri? // Neyi fark ettiğini söylemesi // İçten söylenmesi // Gecikmeden gelmesi // Tekrarlanmaması için bir yol önermesi // Bir sarılmayla bitmesi
+
+# v112_ob_sr_03 sirala
+tr: Gergin bir anda ikimize en çok hangisi iyi gelir? // Sesi alçaltmak // Kısa bir ara vermek // Birbirimize bakmak // Birbirimizin elini tutmak // Konuyu sırayla konuşmak
+
+# v112_ob_sr_04 sirala depth=1 construct=self_disclosure te=merak ev=none
+tr: Gerginlikten sonra kendini en çok neyle toparlarsın? // Yürüyüşle // Müzikle // Uykuyla // Biriyle konuşarak // Biraz yalnız kalarak
+
+# v112_ob_sr_05 sirala depth=3
+tr: Biriniz kırıldığında konuşmaya hangi soruyla başlamak iyi gelir? // “Nasılsın?” // “Anlatmak ister misin?” // “Sana ne iyi gelir?” // “Seni dinlesem olur mu?” // “Biraz zaman ister misin?”
+
+# v112_ob_ww_01 what_would_you_do
+tr: Akşam yemeğinde ikiniz de yorgunsunuz ve küçük bir tartışma çıktı. Ne yaparsın? // Ortamı yumuşatıp sonra konuşmayı öneririm // Payıma düşeni kabul edip özür dilerim // Bir espriyle havayı dağıtmaya çalışırım // Kısa bir ara verip nefes alırım
+
+# v112_ob_ww_02 what_would_you_do depth=3
+tr: Sevgilin bir şeye kırıldığını söyledi ama sen ne olduğunu anlamadın. Ne yaparsın? // “Anlatır mısın, dinlemek istiyorum” derim // “Seni üzdüysem bilmek isterim” derim // Önce sarılırım, sonra dinlerim // Biraz zaman isteyip sonra dönerim
+
+# v112_ob_ww_03 what_would_you_do depth=1
+tr: Tartışma bitti ama ortamda hâlâ bir soğukluk var. Ne yaparsın? // Çay koyup yanına otururum // Kısa bir mesaj yazarım // Gülerek “barışalım mı?” derim // Birlikte yapabileceğimiz küçük bir iş bulurum
+
+# v112_ob_ww_04 what_would_you_do depth=3
+tr: Sevgilin sesini yükselttiğini fark edip durdu ve özür diledi. Ne yaparsın? // Özrünü kabul edip ben de hissettiğimi anlatırım // Sarılıp konuyu sakince açarım // Biraz zamana ihtiyacım olduğunu söylerim // “Önemli değil” deyip geçerim
+
+# v112_ob_ww_05 what_would_you_do
+tr: Bir yanlış anlaşılma yüzünden günün büyük kısmını küs geçirdiniz. Akşam ne yaparsın? // İlk adımı ben atarım // Küçük bir jest bırakırım // “Seni özledim” derim // O adım atsın diye bir süre beklerim
+
+# v112_ob_ww_06 what_would_you_do depth=3
+tr: Sevgilin tartışmayı yarıda bırakıp sessizleşti. Ne yaparsın? // Zamana ihtiyacı olduğunu düşünüp beklerim // “Ne zaman konuşmak istersin?” diye sorarım // Yanında sessizce otururum // Kısa bir not bırakırım
+
+# v112_ob_ww_07 what_would_you_do depth=3
+tr: Yaptığın bir şeyin sevgilini kırdığını fark ettin. Ne yaparsın? // Hemen özür dilerim // Önce neyi fark ettiğimi anlatırım // Küçük bir jestle telafi etmeye çalışırım // Biraz düşünüp sonra konuşurum
+
+# v112_ob_ww_08 what_would_you_do depth=3
+tr: Tartışmanın ortasında sevgilinin gözleri doldu. Ne yaparsın? // Sesimi yumuşatırım // “Biraz ara verelim mi?” diye sorarım // Elini tutarım // “Buradayım” derim
+
+# v112_ob_ww_09 what_would_you_do
+tr: Sevgilinle aynı konuda farklı düşündüğünüzü fark ettiniz ve ikiniz de sustunuz. Ne yaparsın? // “Sen ne düşünüyorsun?” diye başlarım // Önce kendi düşüncemi yumuşakça söylerim // Konuyu bir süre bırakırım // Yazarak anlatmayı öneririm
+
+# v112_ob_ww_10 what_would_you_do depth=1
+tr: Tartışmanın ardından sevgilin sana bir çay getirdi ama hiçbir şey söylemedi. Ne yaparsın? // Çayı alıp teşekkür ederim // Yanına oturup konuşmayı açarım // Gülümseyip bir şey söylemem // “Barışalım mı?” derim
+
+# v112_ob_pr_01 predict depth=3
+tr: Bir tartışmadan sonra ilk hangi cümle sana iyi gelir? // “Seni seviyorum, buradayım” // “Özür dilerim” // “Biraz ara verelim, sonra konuşalım” // “Seni anlıyorum”
+
+# v112_ob_pr_02 predict fmt=text depth=3 construct=self_disclosure te=yakınlık ev=collins_miller_1994,laurenceau_1998
+tr: Gergin bir anda bana en çok “___” denmesi iyi geliyor.
+
+# v112_ob_dl_01 daily pres=conversation fmt=text depth=3
+tr: Bir tartışmadan sonra bizi en çabuk toparlayan şeyin ne olduğunu bugün konuşmak ister misiniz?
+
+# v112_ob_dl_02 daily pres=question fmt=text depth=3 fu=curiosity
+tr: Kırıldığında bunu bana ilk hangi cümleyle söylemek sana kolay gelir?
+
+# v112_ob_dl_03 daily pres=question fmt=choice depth=2
+tr: Zor bir konuşmaya başlarken en çok hangisi işe yarıyor? // “Seni dinlemek istiyorum” diyerek // “Biraz anlatmak istiyorum” diyerek // Önce sarılarak // Önce bir çay koyarak
+
+# v112_ob_dl_04 daily pres=tiny_challenge fmt=text depth=1 te=yakınlık construct=shared_meaning ev=crespo_2008
+tr: Bugün küçük bir “barışma alışkanlığı” bulmaya ne dersiniz? İkinizin de seveceği bir şeyi buraya yazabilirsiniz.
+
+# v112_ob_dl_05 daily pres=memory_prompt fmt=text depth=3
+tr: Bir kırgınlığı atlattıktan sonra aramızın eskisinden daha yakın olduğunu hissettiğin bir an var mı?
+
+# v112_ob_dl_06 daily pres=check_in fmt=scale depth=2 construct=responsiveness te=duyarlılık ev=laurenceau_1998
+tr: Bu hafta aklımda kalan bir şeyi konuşabileceğimi hissettim. // Pek hissetmedim // Çok hissettim

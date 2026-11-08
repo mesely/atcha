@@ -1,0 +1,85 @@
+{
+ "sheets": {
+  "A_hug": [
+   "hugtight",
+   "hugup"
+  ],
+  "B_work": [
+   "cheekwork",
+   "sidework"
+  ],
+  "C_hand": [
+   "handkiss",
+   "handhold"
+  ],
+  "D_kiss": [
+   "softkiss",
+   "foreheads"
+  ],
+  "E_rest": [
+   "couchsleep",
+   "bedcoffee"
+  ],
+  "F_cook": [
+   "cookies",
+   "cookdinner"
+  ],
+  "G_couch": [
+   "coop",
+   "filmnight"
+  ],
+  "H_trip": [
+   "trip",
+   "twirl"
+  ],
+  "I_jobs": [
+   "dentist",
+   "codeproud"
+  ],
+  "J_cookie": [
+   "cookdinner",
+   "cookiegift"
+  ]
+ },
+ "rests": [
+  "bedcoffee",
+  "cheekwork",
+  "codeproud",
+  "cookiegift",
+  "coop",
+  "couchsleep",
+  "filmnight",
+  "foreheads",
+  "sidework"
+ ],
+ "accept": [
+  "bedcoffee",
+  "cheekwork",
+  "codeproud",
+  "cookdinner",
+  "cookiegift",
+  "cookies",
+  "coop",
+  "couchsleep",
+  "dentist",
+  "filmnight",
+  "foreheads",
+  "handhold",
+  "handkiss",
+  "hugtight",
+  "hugup",
+  "sidework",
+  "trip",
+  "twirl"
+ ],
+ "greenfix": [
+  "codeproud",
+  "cookdinner",
+  "cookiegift",
+  "cookies",
+  "dentist",
+  "handkiss",
+  "trip",
+  "twirl"
+ ]
+}

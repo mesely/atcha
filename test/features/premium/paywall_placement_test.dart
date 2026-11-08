@@ -18,6 +18,7 @@ void main() {
       'settings', // Ayarlar > Atcha Premium
       'biz', // Biz > Premium entry
       'ideas', // a locked date idea
+      'journeys', // a locked journey in the places-and-journeys page
       'custom_question', // asking your own question
       'guide', // a locked guide
       'pack', // a locked pack

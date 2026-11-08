@@ -11183,6 +11183,24 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Diğer fikirler'**
   String get explorePlacesOther;
+
+  /// No description provided for @answerDepthIdle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yazdıkça yıldızlar dolar'**
+  String get answerDepthIdle;
+
+  /// No description provided for @answerDepthStars.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} yıldızlı cevap'**
+  String answerDepthStars(int count);
+
+  /// No description provided for @answerDepthSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevabın ne kadar dolu olduğu'**
+  String get answerDepthSemantics;
 }
 
 class _AppLocalizationsDelegate

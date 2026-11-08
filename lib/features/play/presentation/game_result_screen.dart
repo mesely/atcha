@@ -245,7 +245,7 @@ class _Hero extends StatelessWidget {
     final love = s.gameTypeId == 'red_green'
         ? AtchaLove.flags
         : (s.same != null && s.same!.total > 0 && s.same!.same == s.same!.total)
-        ? pickLove(LoveSpot.result, loveClock())
+        ? pickLove(LoveSpot.matched, loveClock())
         : loveForGame(s.gameTypeId);
     return Column(
       children: [

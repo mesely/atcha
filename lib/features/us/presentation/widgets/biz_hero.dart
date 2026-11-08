@@ -130,7 +130,8 @@ class _DayCount extends StatelessWidget {
   }
 }
 
-/// The pair's own arch: a nar wall, a floor and Hilo & Selo dancing in it.
+/// The pair's own arch: a nar wall, a floor and Hilo & Selo in it, in a scene
+/// that is different every time.
 class _DanceStage extends StatelessWidget {
   const _DanceStage();
 
@@ -151,11 +152,9 @@ class _DanceStage extends StatelessWidget {
             width: width,
             height: 190,
             sceneHeightFactor: 160 / 190,
-            scene: Image.asset(
-              AtchaLove.dance.asset,
-              height: 160,
-              excludeFromSemantics: true,
-            ),
+            // Whichever scene the decorations rolled: they dance, or sit, or
+            // walk, in their arch (and a wide one is shrunk to fit it).
+            scene: LoveInStage(LoveSpot.us, height: 160, width: width - 28),
           ),
         ),
       ),

@@ -245,6 +245,7 @@ class AnswerPage extends StatelessWidget {
     required this.children,
     this.bottom,
     this.top = 16,
+    this.tight = false,
     this.scrollKey,
     this.controller,
   });
@@ -254,6 +255,9 @@ class AnswerPage extends StatelessWidget {
 
   /// Space above the first child, under the top bar.
   final double top;
+
+  /// Little air under the content (the keyboard is up and the page is short).
+  final bool tight;
   final Key? scrollKey;
   final ScrollController? controller;
 
@@ -275,7 +279,8 @@ class AnswerPage extends StatelessWidget {
               AtchaSpace.gutter,
               barHeight + top,
               AtchaSpace.gutter,
-              AtchaSpace.x2l + (bottom == null ? inset : 0),
+              (tight ? AtchaSpace.md : AtchaSpace.x2l) +
+                  (bottom == null ? inset : 0),
             ),
             child: Center(
               child: ConstrainedBox(

@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'overlap_audit.dart';
 import 'pump.dart';
 
 /// Allowed share of differing pixels before a golden fails. Font
@@ -15,6 +16,7 @@ class _TolerantComparator extends LocalFileComparator {
 
   @override
   Future<bool> compare(Uint8List imageBytes, Uri golden) async {
+    await auditAtGolden(golden.pathSegments.last);
     final result = await GoldenFileComparator.compareLists(
       imageBytes,
       await getGoldenBytes(golden),
@@ -27,6 +29,12 @@ class _TolerantComparator extends LocalFileComparator {
     result.dispose();
     throw FlutterError(error);
   }
+
+  @override
+  Future<void> update(Uri golden, Uint8List imageBytes) async {
+    await auditAtGolden(golden.pathSegments.last);
+    return super.update(golden, imageBytes);
+  }
 }
 
 /// Goldens are rendered on macOS (the reference fonts and rasterizer). On
@@ -34,7 +42,10 @@ class _TolerantComparator extends LocalFileComparator {
 /// pumps, finders, interactions — and skips only the pixel comparison.
 class _SkippingComparator extends GoldenFileComparator {
   @override
-  Future<bool> compare(Uint8List imageBytes, Uri golden) async => true;
+  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
+    await auditAtGolden(golden.pathSegments.last);
+    return true;
+  }
 
   @override
   Future<void> update(Uri golden, Uint8List imageBytes) async {}

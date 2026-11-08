@@ -1,0 +1,189 @@
+// 1.1 content wave — everyday intimacy and play: derin, iletisim (daily), bizim_evde, eglenceli.
+// Turkish only. Reciprocal disclosure that can be answered lightly, feeling understood, small rituals at home,
+// films and series, co-op games, coffee, music and short trips. No brands, no memes, no politics.
+
+@ pack=derin tone=deep depth=3 construct=self_disclosure te=yakınlık fu=curiosity
+
+# v112_de_dl_01 daily pres=question fmt=text depth=3
+tr: Son zamanlarda kimseye anlatmadığın küçük bir şey var mı? İstersen sadece bir ipucu da yeterli.
+
+# v112_de_dl_02 daily pres=question fmt=text depth=2 te=merak
+tr: Bu aralar kendinle ilgili en çok neyi merak ediyorsun?
+
+# v112_de_dl_03 daily pres=memory_prompt fmt=text depth=3
+tr: Seni en çok değiştiren küçük bir an hangisiydi?
+
+# v112_de_dl_04 daily pres=conversation fmt=text depth=3
+tr: Seni tanımak için bilinmesi iyi olan küçük bir şey var mı? Bugün birbirinize birer tane anlatmak ister misiniz?
+
+# v112_de_dl_06 daily pres=check_in fmt=scale depth=2 construct=responsiveness te=duyarlılık ev=laurenceau_1998
+tr: Bu hafta içimden geçenleri anlatabildiğimi hissettim. // Pek hissetmedim // Çok hissettim
+
+@ pack=derin tone=deep depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v112_de_hz_01 hizli_tur depth=1 construct=self_disclosure te=merak
+tr: Bir derdi anlatırken: yürüyerek mi, oturarak mı? // Yürüyerek // Oturarak
+
+# v112_de_hz_02 hizli_tur depth=1 construct=self_disclosure te=merak
+tr: Zor bir günü: hemen mi, sindirip sonra mı anlatırsın? // Hemen // Sindirip sonra
+
+# v112_de_hz_03 hizli_tur depth=1 construct=self_disclosure te=merak
+tr: Küçük bir sır: sabah mı, gece mi paylaşılır? // Sabah // Gece
+
+# v112_de_hz_04 hizli_tur depth=1 construct=self_disclosure te=merak
+tr: Çocukluğundan bir anı: güldüren mi, duygulandıran mı? // Güldüren // Duygulandıran
+
+# v112_de_hz_05 hizli_tur depth=2 construct=self_disclosure te=merak
+tr: Bir korku büyüdüğünde: hemen konuşmak mı, önce kendi başına düşünmek mi? // Hemen konuşmak // Önce kendi başıma düşünmek
+
+# v112_de_hz_06 hizli_tur depth=1 construct=self_disclosure te=merak
+tr: Derin bir sohbet: gece yarısı mı, uzun bir yolda mı? // Gece yarısı // Uzun bir yolda
+
+# v112_de_hz_07 hizli_tur depth=2 construct=self_disclosure te=hayal
+tr: Bir hayal: söyleyince mi büyür, içimde saklı kalınca mı? // Söyleyince büyür // Saklı kalınca büyür
+
+# v112_de_hz_08 hizli_tur depth=1 construct=self_disclosure te=merak
+tr: Dinlenmek: sessizlikte mi, bir sohbette mi? // Sessizlikte // Bir sohbette
+
+# v112_de_hz_09 hizli_tur depth=1 construct=self_disclosure te=merak
+tr: Bir şeyi anlatmadan önce: hazırlanmak mı, içinden geldiği gibi söylemek mi? // Hazırlanmak // İçimden geldiği gibi söylemek
+
+# v112_de_hz_10 hizli_tur depth=2 construct=curiosity te=merak
+tr: Çocukluğundan bir anı: bir koku mu, bir ses mi? // Bir koku // Bir ses
+
+@ pack=iletisim tone=deep depth=2 construct=responsiveness te=duyarlılık fu=validate ev=laurenceau_1998
+
+# v112_il_dl_01 daily pres=question fmt=choice depth=1
+tr: Bir şey anlatırken en çok hangisi seni anlaşılmış hissettirir? // Göz teması // Sorular sorulması // Sessizce dinlenmesi // “Anlıyorum” denmesi // Sarılınması
+
+# v112_il_dl_02 daily pres=question fmt=text
+tr: Son zamanlarda bana söylediğin ve beni rahatlatan bir cümle oldu mu?
+
+# v112_il_dl_03 daily pres=conversation fmt=text depth=2 fu=curiosity
+tr: Zor bir konuyu açmadan önce birbirinize nasıl haber vermek istersiniz? Küçük bir işaret bulabilirsiniz.
+
+# v112_il_dl_04 daily pres=check_in fmt=scale
+tr: Bu hafta anlaşıldığımı hissettim. // Pek hissetmedim // Çok hissettim
+
+@ pack=iletisim tone=deep depth=1 construct=responsiveness te=duyarlılık fu=validate
+
+# v112_il_hz_01 hizli_tur
+tr: Bir şey anlatırken: göz teması mı, el tutmak mı? // Göz teması // El tutmak
+
+# v112_il_hz_02 hizli_tur
+tr: Konuşmaya başlarken: kısa bir giriş mi, doğrudan konu mu? // Kısa bir giriş // Doğrudan konu
+
+# v112_il_hz_03 hizli_tur construct=play te=neşe
+tr: Gün içinde mesajlaşma: sık ve kısa mı, seyrek ve uzun mu? // Sık ve kısa // Seyrek ve uzun
+
+# v112_il_hz_04 hizli_tur
+tr: Bir derdi anlatırken: önce dinleyen biri mi, hemen çözüm öneren biri mi? // Önce dinleyen biri // Hemen çözüm öneren biri
+
+# v112_il_hz_05 hizli_tur
+tr: Teselli: bir cümle mi, bir sarılma mı? // Bir cümle // Bir sarılma
+
+# v112_il_hz_06 hizli_tur depth=2 construct=repair te=onarım ev=none
+tr: Bir fikir ayrılığında: önce ben mi anlatayım, önce o mu anlatsın? // Önce ben anlatayım // Önce o anlatsın
+
+# v112_il_hz_07 hizli_tur construct=shared_meaning te=yakınlık
+tr: Gün sonu sohbeti: yemekte mi, yatmadan önce mi? // Yemekte // Yatmadan önce
+
+# v112_il_hz_08 hizli_tur depth=2
+tr: Canım sıkkınken: sormadan yanımda durmak mı, “ne oldu?” diye sormak mı? // Sormadan yanımda durmak // “Ne oldu?” diye sormak
+
+# v112_il_hz_09 hizli_tur depth=2 construct=repair te=onarım ev=none
+tr: Yanlış anlaşıldığında: hemen düzeltmek mi, biraz beklemek mi? // Hemen düzeltmek // Biraz beklemek
+
+# v112_il_hz_10 hizli_tur construct=shared_meaning te=yakınlık
+tr: Planları konuşmak: aklımıza geldikçe mi, hepsini birden mi? // Aklımıza geldikçe // Hepsini birden
+
+@ pack=bizim_evde tone=light depth=1 construct=shared_meaning te=yakınlık fu=curiosity ev=crespo_2008 tags=ev
+
+# v112_be_tt_01 this_or_that construct=play te=neşe
+tr: Akşam yemeği: birlikte mi pişirmek, sırayla mı pişirmek? // Birlikte // Sırayla
+
+# v112_be_tt_02 this_or_that construct=play te=neşe
+tr: Sabah kahvesi: balkonda mı, mutfakta mı? // Balkonda // Mutfakta
+
+# v112_be_tt_03 this_or_that construct=play te=neşe
+tr: Evde müzik: çalma listesi mi, rastgele radyo mu? // Çalma listesi // Rastgele radyo
+
+# v112_be_tt_04 this_or_that construct=play te=neşe
+tr: Film gecesi: yeni bir film mi, eski bir favori mi? // Yeni bir film // Eski bir favori
+
+# v112_be_tt_05 this_or_that construct=play te=neşe
+tr: Birlikte oyun oynarken: yarışmak mı, takım olmak mı? // Yarışmak // Takım olmak
+
+# v112_be_sr_01 sirala
+tr: Bizim evde bir akşamı en güzel yapan şeyler hangileri? // Yemek yapmak // Film izlemek // Müzik dinlemek // Sohbet etmek // Oyun oynamak
+
+# v112_be_sr_02 sirala
+tr: Evdeki kahve molasının olmazsa olmazı hangisi? // Yan yana bir köşe // Güzel bir fincan // Küçük bir tatlı // Sessizlik // Müzik
+
+# v112_be_sr_03 sirala construct=play te=neşe ev=none
+tr: Birlikte yemek yaparken hangi iş sana ait olsun? // Doğramak // Karıştırmak // Sofrayı kurmak // Tadına bakıp ayarlamak // Müziği seçmek
+
+# v112_be_sr_04 sirala construct=play te=neşe ev=none
+tr: Yağmurlu bir pazar günü evde neler olsun? // Uzun bir kahvaltı // Dizi maratonu // Bir kitap // Ortak bir oyun // Yarım saat uyku
+
+# v112_be_sr_05 sirala
+tr: Birlikte izlediğimiz bir filmden sonra ne yapalım? // Konuşalım // Sessizce oturalım // Sahneleri taklit edelim // Filmin müziğini dinleyelim // Uyuyalım
+
+# v112_be_dl_01 daily pres=question fmt=choice
+tr: Bir filmi ya da diziyi birlikte izlemenin en güzel yanı ne? // Sonrasında konuşmak // Aynı anda gülmek // Yan yana sessizce oturmak // Birbirinin tepkisini görmek
+
+# v112_be_dl_02 daily pres=tiny_challenge fmt=text
+tr: Bugün birlikte bir çay ya da kahve için on dakika ayırmaya ne dersiniz? Neyi konuştuğunuzu buraya yazabilirsiniz.
+
+# v112_be_dl_03 daily pres=memory_prompt fmt=text construct=capitalization te=neşe ev=gable_2004
+tr: Birlikte izlediğimiz bir filmden ya da diziden hangi sahne aklında kaldı?
+
+# v112_be_dl_04 daily pres=question fmt=text
+tr: Eve girdiğinde seni en çok hangi ses mutlu eder?
+
+# v112_be_dl_05 daily pres=conversation fmt=text
+tr: Evde bize ait küçük bir ritüel kurmaya ne dersiniz? Bugün bir tane bulup adını koyabilirsiniz.
+
+@ pack=eglenceli tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v112_eg_sr_01 sirala
+tr: Hafta sonu kaçamağı için neler olmazsa olmaz? // İyi bir yol müziği // Güzel bir kahvaltı // Plansızlık // Manzara // Fotoğraf
+
+# v112_eg_sr_02 sirala
+tr: Birlikte oynadığımız bir oyunda hangi rolü seversin? // Planlayan // Cesur olan // Kurtaran // Şaka yapan // Sabırla bekleyen
+
+# v112_eg_sr_03 sirala
+tr: Dizi maratonunda seni en çok ne mutlu eder? // Atıştırmalıklar // Battaniye // Yorumlaşmalar // Bir sonraki bölüm merakı // Bölüm sonundaki sessizlik
+
+# v112_eg_sr_04 sirala
+tr: Yolda çalan bir şarkıda sana en çok ne önemli? // Hep birlikte söylenebilmesi // Nostalji yaşatması // Yeni bir keşif olması // Tempolu olması // Sözlerinin anlamlı olması
+
+# v112_eg_sr_05 sirala construct=self_expansion te=hayal ev=aron_2000
+tr: Sürpriz bir kaçamak olsa hangisini seçerdin? // Sahil kasabası // Dağ evi // Şehirde bir otel gecesi // Gün batımı pikniği // Bilinmeyen bir yol
+
+# v112_eg_ww_01 what_would_you_do
+tr: Birlikte oynadığınız bir oyunda sevgilin kötü bir hamle yaptı ve kaybettiniz. Ne yaparsın? // Kahkahayı patlatırım // “Yeniden deneyelim” derim // Anı spiker gibi yorumlarım // Başka bir oyun öneririm
+
+# v112_eg_ww_02 what_would_you_do
+tr: Dizi izlerken sevgilin bölümün ortasında uyuyakaldı. Ne yaparsın? // Üstüne battaniye örterim // Sessizce izlemeye devam ederim // Uyanınca baştan başlarım // Kaldığı yerde durdururum
+
+# v112_eg_ww_03 what_would_you_do construct=self_expansion te=hayal ev=aron_2000
+tr: Hafta sonu için planınız yok ve ikiniz de sıkıldınız. Ne yaparsın? // Bilinmeyen bir yöne giderim // Yürüyüşe çıkmayı öneririm // Yeni bir tarif denerim // Eski bir oyunu açarım
+
+# v112_eg_ww_04 what_would_you_do
+tr: Yolda çalan şarkı bitti ve ikiniz de farklı bir şey istiyorsunuz. Ne yaparsın? // Sırayla seçeriz // Ortak bir liste yaparız // Radyoya bırakırız // Biraz sessizliği dinleriz
+
+# v112_eg_ww_05 what_would_you_do
+tr: Gittiğiniz kafede sevdiğiniz masa dolu. Ne yaparsın? // Boşalmasını beklerim // Başka bir masa seçmeyi öneririm // Yeni bir yere bakmayı öneririm // Dışarıda yürümeyi öneririm
+
+# v112_eg_dl_01 daily pres=question fmt=choice construct=self_expansion te=hayal ev=aron_2000
+tr: Hangi mevsimde gezmek seni en çok heyecanlandırır? // İlkbaharda // Yazın // Sonbaharda // Kışın
+
+# v112_eg_dl_02 daily pres=would_you_rather fmt=binary
+tr: Yağmurlu bir günde hangisini seçerdin? // Dizi maratonu // Oyun turnuvası
+
+# v112_eg_dl_03 daily pres=tiny_challenge fmt=text
+tr: Bugün birbirinize çok sevdiğiniz bir şarkıyı gönderip nedenini anlatmaya ne dersiniz? Seçtiğiniz şarkıyı buraya yazabilirsiniz.
+
+# v112_eg_dl_04 daily pres=check_in fmt=scale
+tr: Bu hafta birlikte eğlendiğimizi hissettim. // Pek hissetmedim // Çok hissettim

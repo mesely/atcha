@@ -527,9 +527,10 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
               textScaler: AtchaType.displayScaler(c),
             ),
           ),
-        // The pair looks over the paper's top edge: the gap is theirs.
-        SizedBox(height: showsPaper ? 74 : 16),
+        // The pair looks over the paper's top edge: the gap above the paper is
+        // theirs, so the chips sit above it (never under the pair).
         if (reportId == null) ...[
+          const SizedBox(height: 16),
           Wrap(
             spacing: 8,
             runSpacing: 4,
@@ -554,8 +555,9 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
               ),
             ],
           ),
-          const SizedBox(height: 20),
-        ],
+          SizedBox(height: showsPaper ? 74 : 20),
+        ] else
+          SizedBox(height: showsPaper ? 74 : 16),
         if (tab == _WeekTab.learned && reportId == null)
           const WeeklySharedInsights()
         else if (week == null)

@@ -1,0 +1,153 @@
+// 1.1 content wave — what we build: gelecek, para, kariyer, kiskanclik.
+// Turkish only. Dreams said out loud, money as a shared language, work lives without envy, trust without
+// surveillance. No salary, job, home or family structure is assumed; every item can be answered lightly.
+
+@ pack=gelecek tone=deep depth=2 construct=self_expansion te=hayal fu=curiosity ev=aron_2000
+
+# v112_ge_rg_01 red_green construct=shared_meaning ev=none
+tr: Gelecek planlarını önce kendi içinde netleştirip sonra sevgilinle konuşmak.
+
+# v112_ge_rg_02 red_green construct=self_disclosure ev=none
+tr: Bir hayali, gerçek olmadan önce kimseye anlatmamak.
+
+# v112_ge_rg_03 red_green depth=1 ev=none
+tr: Hayallerinizi bir listeye yazıp yılda bir gözden geçirmek.
+
+# v112_ge_rg_04 red_green construct=responsiveness ev=none
+tr: Sevgilinin büyük bir hayaline önce rakamlarla bakmak.
+
+# v112_ge_rg_05 red_green depth=1 ev=none
+tr: Bir hayale ancak her şey hazır olunca başlamak.
+
+# v112_ge_dl_01 daily pres=question fmt=text depth=1
+tr: Beş yıl sonra birlikte geçirdiğimiz sıradan bir sabah nasıl olsun isterdin?
+
+# v112_ge_dl_02 daily pres=question fmt=text construct=self_disclosure te=merak ev=collins_miller_1994,laurenceau_1998
+tr: Önümüzdeki yıl için kendine verdiğin küçük bir söz var mı?
+
+# v112_ge_dl_03 daily pres=conversation fmt=text
+tr: Birlikte gerçekleştirmek istediğiniz küçük bir hayali bugün konuşmak ister misiniz? İlk adım ne olabilir?
+
+# v112_ge_dl_04 daily pres=memory_prompt fmt=text depth=1 construct=capitalization te=neşe ev=gable_2004
+tr: Eskiden hayal edip sonradan gerçek olan küçük bir şey var mı?
+
+# v112_ge_dl_05 daily pres=would_you_rather fmt=binary depth=1 construct=play te=neşe ev=none
+tr: Önünde bir yıllık boş zaman olsa hangisini seçerdin? // Yeni bir şehirde yaşamak // Dünyayı gezmek
+
+@ pack=para tone=deep depth=2 construct=shared_meaning te=yakınlık fu=curiosity ev=dew_2012,papp_2009 tags=para
+
+# v112_pa_kk_01 kac_kalp depth=3 construct=responsiveness te=duyarlılık ev=laurenceau_1998
+tr: Para konuşurken yargılanmadığımı hissetmek benim için çok önemli.
+
+# v112_pa_kk_02 kac_kalp depth=3
+tr: Harcamalarımı saklamam gerekmediğini bilmek bana huzur veriyor.
+
+# v112_pa_kk_03 kac_kalp depth=1
+tr: Küçük de olsa ortak bir hedef için düzenli olarak kenara bir şey koymak bana iyi geliyor.
+
+# v112_pa_kk_04 kac_kalp
+tr: Kimin ne kadar kazandığından çok, birlikte neye değer verdiğimiz önemli.
+
+# v112_pa_kk_05 kac_kalp depth=3 construct=self_disclosure ev=collins_miller_1994,laurenceau_1998
+tr: Para konusunda zorlandığımda bunu sevgilime açabilirim.
+
+# v112_pa_kk_06 kac_kalp
+tr: Birlikte bir bütçe yapmak bana kısıtlanmak değil, güvende olmak gibi geliyor.
+
+# v112_pa_kk_07 kac_kalp depth=3 construct=family_boundaries ev=oselemis_2024 tags=para,kok_aile
+tr: Ailemle ilgili bir maddi destek ya da sorumluluk söz konusu olursa, bunu sevgilimle rahatça konuşabilirim.
+
+# v112_pa_sr_01 sirala
+tr: Para konusunda ortak bir düzende en çok neyi önemsersin? // Açık olmak // Adil paylaşım // Esneklik // Küçük keyiflere yer // Güvenli bir birikim
+
+# v112_pa_sr_02 sirala depth=1 construct=self_disclosure ev=none
+tr: Para konusunda sana huzur veren şeyler hangileri? // Acil durum birikimi // Borçsuz bir ay // Öngörülebilir bir gelir // Net bir plan // Keyif için ayrılmış pay
+
+# v112_pa_sr_03 sirala depth=1 ev=none
+tr: Bir harcamayı konuşmak için en iyi zaman hangisi? // Harcamadan önce // Harcamadan hemen sonra // Sakin bir hafta sonunda // Ayda bir, kısa bir sohbette // Ortada sorun yokken
+
+# v112_pa_sr_04 sirala depth=1 construct=self_expansion ev=aron_2000
+tr: Birlikte harcamayı en çok sevdiğin şey hangisi? // Yemek // Seyahat // Ev eşyası // Konser ya da sinema // Küçük sürprizler
+
+# v112_pa_sr_05 sirala depth=3 construct=self_disclosure ev=collins_miller_1994,laurenceau_1998 tags=para,kok_aile
+tr: Aileden gelen para alışkanlıklarından hangisi sende iz bırakmış? // Biriktirmek // Harcamayı ertelemek // Hediye almak // Borç almamak // Para konuşmamak
+
+# v112_pa_dl_01 daily pres=question fmt=text depth=3 construct=self_disclosure te=merak ev=collins_miller_1994,laurenceau_1998
+tr: Küçükken para hakkında duyduğun ve hâlâ aklında olan bir söz var mı?
+
+# v112_pa_dl_02 daily pres=conversation fmt=text depth=1
+tr: Birlikte keyif almak için küçük bir pay ayırma fikrini bugün konuşmak ister misiniz?
+
+# v112_pa_dl_03 daily pres=check_in fmt=scale depth=2 construct=responsiveness te=duyarlılık ev=none
+tr: Bu hafta para konusunda kafamın rahat olduğunu hissettim. // Pek rahat değil // Çok rahat
+
+@ pack=kariyer tone=deep depth=2 construct=capitalization te=neşe fu=capitalize
+
+# v112_ka_rg_01 red_green construct=responsiveness ev=none
+tr: Sevgilinin işten çok yorulduğu bir akşam, kendi gününü anlatmayı sonraya bırakmak.
+
+# v112_ka_rg_02 red_green depth=1 ev=none
+tr: İş ya da okuldaki küçük bir başarıyı hemen mesajla paylaşmak.
+
+# v112_ka_rg_03 red_green depth=1 construct=responsiveness te=duyarlılık fu=validate ev=none
+tr: Sevgilinin iş sorunlarına hemen çözüm önermek.
+
+# v112_ka_rg_04 red_green construct=self_disclosure ev=none
+tr: İşteki sıkıntıyı “onu yormayayım” diye hiç anlatmamak.
+
+# v112_ka_rg_05 red_green depth=3 construct=shared_meaning ev=none
+tr: Sevgilinin yeni işini kutlarken kendi hayalini hiç konuşmadan geri plana atmak.
+
+# v112_ka_sr_01 sirala depth=1 ev=reis_2010
+tr: Çalıştığın ya da okuduğun yerde güzel geçen bir günü sevgiline anlatırken neyi paylaşmak istersin? // Aldığım takdiri // Öğrendiğim bir şeyi // Bir arkadaşımla yaşadığım anıyı // Bitirdiğim bir işi // Verdiğim küçük bir kararı
+
+# v112_ka_sr_02 sirala depth=1 ev=reis_2010
+tr: Sevgilinin işindeki bir başarısına nasıl eşlik etmek istersin? // Dinleyerek // Kutlama hazırlayarak // Sorular sorarak // Küçük bir not bırakarak // Yanında olarak
+
+# v112_ka_sr_03 sirala construct=self_disclosure te=merak fu=curiosity ev=collins_miller_1994,laurenceau_1998
+tr: Zor bir günde seni en çok ne yorar? // Belirsizlik // Yoğunluk // Takdir edilmemek // Sürekli bölünmek // Yalnızlık
+
+# v112_ka_sr_04 sirala depth=1 construct=shared_meaning te=yakınlık fu=curiosity ev=none
+tr: İş ile ilişki arasındaki dengeyi en çok ne kurar? // Çalışma saatlerini belli etmek // Birlikte geçecek zamana söz vermek // Birlikte yemek yemek // Gün içinde kısa mola vermek // Birbirimize haber vermek
+
+# v112_ka_sr_05 sirala construct=appreciation te=takdir fu=curiosity ev=algoe_2010
+tr: Sevgilinin iş hayatında seni en çok ne gururlandırır? // Emeği // Dürüstlüğü // Öğrenme isteği // Ekibine davranışı // Hayal kurması
+
+# v112_ka_dl_01 daily pres=question fmt=text depth=1
+tr: Bu hafta işte ya da okulda seni gururlandıran küçük bir an oldu mu?
+
+# v112_ka_dl_03 daily pres=conversation fmt=text depth=1 construct=curiosity te=merak fu=curiosity ev=aron_1997,kashdan_2004
+tr: Birbirinizin iş ya da okul gününü daha iyi anlamak için hangi soruları sormak isterdiniz? Bugün birini deneyebilirsiniz.
+
+@ pack=kiskanclik tone=deep risk=R1 depth=3 construct=self_disclosure te=duyarlılık fu=validate ev=dandurand_2014 tags=mahremiyet
+
+# v112_ki_kk_01 kac_kalp ev=collins_miller_1994,laurenceau_1998
+tr: Bir şey içimi sıktığında bunu suçlamadan söyleyebiliyorum.
+
+# v112_ki_kk_02 kac_kalp construct=responsiveness ev=laurenceau_1998
+tr: Güvende hissetmeme en çok, söylenenle yapılanın birbirini tutması yardım ediyor.
+
+# v112_ki_kk_03 kac_kalp depth=2 construct=shared_meaning ev=kumashiro_2008
+tr: Her birimizin kendi arkadaşlarına zaman ayırması ilişkimize iyi geliyor.
+
+# v112_ki_kk_04 kac_kalp
+tr: Güvensizlik hissettiğimde bunu dile getirmek, içimde büyütmekten daha iyi geliyor.
+
+
+# v112_ki_kk_06 kac_kalp construct=shared_meaning ev=none tags=mahremiyet,telefon
+tr: Birbirimize güvenmek bana doğal geliyor; bunun için kontrol etmeye ihtiyaç duymuyorum.
+
+# v112_ki_sr_01 sirala construct=responsiveness ev=laurenceau_1998
+tr: Güvende hissetmek için hangileri önemli? // Dürüstlük // Tutarlılık // Açık konuşma // Kendi zamanımıza saygı // Birlikte geçen vakit
+
+# v112_ki_sr_02 sirala depth=2 construct=self_disclosure
+tr: İçimi bir şey sıktığında bana ilk ne iyi gelir? // Nefes almak // Sevgilime anlatmak // Yazmak // Biriyle konuşmak // Biraz yürümek
+
+# v112_ki_sr_03 sirala construct=responsiveness ev=laurenceau_1998
+tr: İçine bir kuşku düştüğünde sevgilinden hangi cümleyi duymak iyi gelir? // “Buradayım” // “Anlatır mısın?” // “Seni anlıyorum” // “Birlikte konuşalım” // “Biraz sarılalım”
+
+# v112_ki_sr_04 sirala depth=2 construct=shared_meaning ev=none
+tr: Biri arkadaşlarıyla vakit geçirirken ikimize de ne iyi gelir? // Birbirimize keyifli vakitler dilemek // Dönünce nasıl geçtiğini merakla sormak // Birbirimizin arkadaşlarını tanımak // Güvenip alan bırakmak // Planı önceden konuşmak
+
+# v112_ki_sr_05 sirala depth=2 construct=shared_meaning ev=kumashiro_2008
+tr: Birbirimize kendi zamanımızı tanımanın en güzel yanı ne? // Özgür hissetmek // Özlemek // Anlatacak şey biriktirmek // Kendime vakit ayırmak // Yeniden buluşmaya heyecanlanmak

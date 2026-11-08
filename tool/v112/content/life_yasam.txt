@@ -1,0 +1,166 @@
+// 1.1 content wave — life together: birlikte_yasam, uzak_mesafe, evlilik, aile, kayin_aile.
+// Turkish only. Written for couples who live together or apart, are married or not; families as a third
+// voice (support as well as interference), never a villain; no assumption about children, a wedding or a home.
+
+@ pack=birlikte_yasam tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity tags=ev
+
+# v112_by_kk_01 kac_kalp construct=appreciation te=takdir ev=algoe_2010 tags=ev_isi
+tr: Evde yaptığım küçük işlerin fark edilmesi, o işleri bana çok daha hafif hissettiriyor.
+
+# v112_by_kk_02 kac_kalp depth=1
+tr: Aynı odada ayrı işlerle uğraşırken bile birlikte olduğumuzu hissediyorum.
+
+# v112_by_kk_03 kac_kalp depth=1 construct=curiosity ev=none
+tr: Birbirimizin ev alışkanlıklarındaki küçük farklar bana sevimli geliyor.
+
+# v112_by_kk_04 kac_kalp depth=1 construct=responsiveness te=duyarlılık ev=laurenceau_1998
+tr: Eve önce gelenin, diğeri gelmeden ışıkları yakıp çay demlemesi içimi ısıtıyor.
+
+# v112_by_kk_05 kac_kalp tags=ev_isi ev=carlson_2016
+tr: Ev işlerini “kim neyi yapıyor” diye değil, “bu hafta nasıl yaparız” diye konuşmak istiyorum.
+
+# v112_by_kk_06 kac_kalp depth=1
+tr: Evdeki sıradan bir akşam, bazen dışarıdaki bir geceden daha çok yakınlık veriyor.
+
+# v112_by_sr_01 sirala depth=1
+tr: Eve geldiğinde seni en çok ne karşılasın? // Yemek kokusu // Açık bir ışık // Sevgilimin sesi // Çalan bir şarkı // Sakin bir ortam
+
+# v112_by_sr_02 sirala tags=ev_isi,para ev=carlson_2016
+tr: Ev işlerinden hangisi sana en ağır gelir? // Bulaşık // Çamaşır // Market alışverişi // Temizlik // Fatura ve ödemeler
+
+# v112_by_sr_03 sirala depth=1
+tr: Evde birlikte vakit geçirirken en çok neyi seversin? // Yemek yapmak // Film izlemek // Sohbet etmek // Oyun oynamak // Aynı odada ayrı işlerle uğraşmak
+
+# v112_by_sr_04 sirala construct=responsiveness te=duyarlılık ev=laurenceau_1998
+tr: Yorucu bir günün ardından evde ilk ne yapmak istersin? // Duş almak // Bir şeyler yemek // Sevgilimle konuşmak // Sessizce oturmak // Üstümü değiştirip uzanmak
+
+# v112_by_sr_05 sirala depth=1 ev=crespo_2008
+tr: Bir evi “bizim” yapan şeyler hangileri? // Ortak eşyalar // Küçük ritüeller // Birlikte yapılan yemekler // Duvardaki fotoğraflar // Birbirimizin sesi
+
+@ pack=uzak_mesafe tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity ev=jiang_2013 tags=uzak_mesafe
+
+# v112_um_kk_01 kac_kalp depth=1 construct=responsiveness ev=laurenceau_1998
+tr: Uzaktayken gün içinde gelen tek bir cümle bile aramızdaki mesafeyi kısaltıyor.
+
+# v112_um_kk_02 kac_kalp construct=self_disclosure ev=jiang_2013
+tr: Uzak olsak da gündelik küçük şeyleri paylaşmak beni sevgilime yakın hissettiriyor.
+
+# v112_um_kk_03 kac_kalp depth=1 ev=none
+tr: Uzaktayken kavuşma anını hayal etmek beni heyecanlandırıyor.
+
+# v112_um_kk_04 kac_kalp construct=self_expansion te=hayal ev=aron_2000
+tr: Uzaktayken kendi hayatımı yaşayıp sonra ona anlatmak bana iyi geliyor.
+
+# v112_um_kk_05 kac_kalp depth=1 ev=none
+tr: Kavuştuğumuz ilk saatlerde bir şey yapmak yerine sadece yan yana olmak istiyorum.
+
+# v112_um_kk_06 kac_kalp construct=responsiveness te=duyarlılık ev=laurenceau_1998
+tr: Zor bir günümde uzaktan bile olsa sesini duymak beni sakinleştiriyor.
+
+# v112_um_sr_01 sirala depth=1 ev=none
+tr: Kavuştuğumuz ilk gün neler olsun? // Uzun bir sarılma // Sakin bir yemek // Bir yürüyüş // Yan yana sessizlik // Birikmiş anlatılacaklar
+
+# v112_um_sr_02 sirala ev=none
+tr: Bir sonraki buluşmaya kadar bekleyişi hangileri kolaylaştırır? // Geri sayım // Küçük sürprizler // Yoğun bir tempo // Ortak planlar // Sık mesajlaşma
+
+# v112_um_sr_03 sirala construct=self_disclosure
+tr: Uzak bir ilişkide hangi paylaşım sana en yakın hissettirir? // Günün ayrıntıları // Zor anlar // Küçük sevinçler // Planlar // Sessizlikler
+
+# v112_um_sr_04 sirala depth=1 construct=play te=neşe ev=none
+tr: Bir aramayı hangisi güzel yapar? // Kameranın açık olması // Aynı anda bir şey yapmak // Sessiz kalabilmek // Birlikte gülmek // Önceden bir konu hazırlamak
+
+# v112_um_sr_05 sirala depth=3 construct=self_disclosure
+tr: Uzakta olmanın en zor yanı hangisi? // Sarılamamak // Küçük günlük anları kaçırmak // Ne zaman görüşeceğimizi bilememek // Saat farkına uymak // Aynı sessizliği paylaşamamak
+
+@ pack=evlilik tone=deep depth=2 construct=shared_meaning te=hayal fu=curiosity
+
+# v112_ev_kk_01 kac_kalp ev=agnew_1998
+tr: Büyük kararları birlikte vermek, bana yalnız olmadığımı hatırlatıyor.
+
+# v112_ev_kk_02 kac_kalp ev=kumashiro_2008
+tr: Ortak bir hayatta bile kendime ait bir köşeye ve zamana ihtiyacım var.
+
+# v112_ev_kk_03 kac_kalp te=yakınlık ev=none
+tr: Ortak hayatı yolda birlikte kurmak, her şeyi önceden planlamaktan daha çok hoşuma gidiyor.
+
+# v112_ev_kk_04 kac_kalp te=yakınlık ev=acevedo_2009
+tr: Uzun bir birlikteliğin en güzel yanı, birbirimizin değişmesine tanıklık etmek.
+
+# v112_ev_kk_05 kac_kalp ev=stanley_2006
+tr: Büyük bir adımı kimse acele ettirmeden, kendi hızımızda atmak istiyorum.
+
+# v112_ev_sr_01 sirala te=yakınlık ev=none
+tr: Uzun bir birlikteliği ayakta tutan şeyler hangileri? // Dürüst konuşmak // Birlikte gülmek // Birbirine zaman ayırmak // Ortak hayaller kurmak // Zor günlerde yan yana olmak
+
+# v112_ev_sr_02 sirala ev=crespo_2008
+tr: Ortak bir hayatta en çok neyi birlikte kurmak istersin? // Güvenli bir ev // Küçük ritüeller // Ortak bir hayal // Güçlü bir arkadaşlık // Adil bir iş bölümü
+
+# v112_ev_sr_03 sirala construct=self_disclosure te=merak ev=none
+tr: Büyük bir karar öncesi sana en çok ne iyi gelir? // Baş başa bir konuşma // Bir yürüyüş // Yazıp çizme zamanı // Güvendiğim birinin görüşü // Biraz zaman
+
+# v112_ev_sr_04 sirala depth=1 construct=self_expansion ev=none
+tr: Yıllar geçse de birlikte vazgeçmek istemediğin şeyler hangileri? // Yürüyüşe çıkmak // Sofra kurmak // Yeni yerler görmek // Birlikte gülmek // Birbirine yazmak
+
+# v112_ev_sr_05 sirala construct=curiosity ev=none
+tr: Ortak bir kararda hangisi seni rahatlatır? // Birlikte liste yapmak // Önce ayrı ayrı düşünüp sonra buluşmak // Küçük bir deneme yapmak // Artıları ve eksileri sesli konuşmak // Birbirimizin ne düşündüğünü önce dinlemek
+
+@ pack=aile tone=deep depth=2 construct=family_boundaries te=yakınlık fu=curiosity ev=oselemis_2024 tags=kok_aile
+
+# v112_ai_kk_01 kac_kalp depth=3
+tr: Ailem ne kadar yakın ya da uzak olursa olsun, kendi hayatımı kendim kurabilmek benim için önemli.
+
+# v112_ai_kk_02 kac_kalp
+tr: Ailemle ilgili bir konuyu sevgilimle önce baş başa konuşabilmek bana iyi geliyor.
+
+# v112_ai_kk_03 kac_kalp depth=1 construct=capitalization te=neşe ev=reis_2010
+tr: Ailemden ya da yakınlarımdan gelen küçük bir ilgiyi sevgilimle paylaşmak hoşuma gidiyor.
+
+# v112_ai_kk_04 kac_kalp construct=self_disclosure ev=collins_miller_1994,laurenceau_1998
+tr: Ailemin alışkanlıklarını sevgilime anlatırken kendimi daha iyi tanıyorum.
+
+# v112_ai_kk_05 kac_kalp depth=1 construct=responsiveness te=duyarlılık ev=laurenceau_1998
+tr: Bir aile ziyaretinden sonra “nasıldı?” diye kısaca konuşmak bana iyi geliyor.
+
+# v112_ai_sr_01 sirala construct=self_disclosure depth=1 ev=collins_miller_1994,laurenceau_1998
+tr: Büyüdüğün yerden en çok neyi özlersin? // Sofrayı // Sesleri // Kokuları // Ortak şakaları // Yan yana sessizliği
+
+# v112_ai_sr_02 sirala depth=3 construct=self_disclosure ev=collins_miller_1994,laurenceau_1998
+tr: Ailenden ya da çevrenden öğrendiğin hangi şey bugün sana en çok yarıyor? // Sabır // Cömertlik // Çalışkanlık // Mizah // Dayanışma
+
+# v112_ai_sr_03 sirala depth=1 construct=responsiveness te=duyarlılık ev=none
+tr: Ailenle geçen hangi saat sana en çok iyi gelir? // Sabah kahvaltısı // Öğle yemeği // Akşam çayı // Gece sohbeti // Hafta sonu gezisi
+
+# v112_ai_sr_04 sirala te=duyarlılık ev=none
+tr: Sevgilin yakınlarınla tanışırken en çok neyi önemsersin? // Sıcak karşılanması // Yanında olmam // Rahat bir ortam olması // Kısa sürmesi // Ortak bir konu bulunması
+
+# v112_ai_sr_05 sirala depth=1 construct=shared_meaning ev=crespo_2008 tags=kok_aile,gelenek,sofra
+tr: Aile geleneklerinden hangisini birlikte sürdürmek isterdin? // Pazar kahvaltısı // Bayram ya da özel gün sofrası // Kış hazırlıkları // Akşam çayı // Yaz tatili
+
+@ pack=kayin_aile tone=deep depth=2 construct=family_boundaries te=yakınlık fu=curiosity ev=bryant_2001 tags=kok_aile
+
+# v112_ky_sr_01 sirala depth=1
+tr: Sevgilinin ailesiyle birlikteyken seni en çok ne rahatlatır? // Sıcak karşılanmam // Bir işe yardım edebilmem // Sohbetin rahat olması // Kendime bir köşe bulabilmem // Sevgilimin yanımda olması
+
+# v112_ky_sr_02 sirala depth=1
+tr: Sevgilinin ailesiyle bağ kurmanın en kolay yolu hangisi? // Yemek yapmak // Birlikte çay içmek // Eski fotoğraflara bakmak // Küçük bir hediye götürmek // Onları dinlemek
+
+# v112_ky_sr_03 sirala depth=1 construct=capitalization te=neşe ev=none
+tr: İki ailenin yan yana geldiği bir günde en çok neyi seversin? // Ortak bir sofra // Eski hikâyeler // Çocukluk fotoğrafları // Birlikte yapılan küçük bir iş // Sakin bir sohbet
+
+# v112_ky_sr_04 sirala construct=responsiveness te=duyarlılık ev=none
+tr: Kalabalık bir ziyarette sana ne iyi gelir? // Kısa bir mola // Elimi meşgul edecek bir iş // Balkonda bir nefes // Sevgilimle göz göze gelmek // Konuyu değiştiren birinin olması
+
+# v112_ky_sr_05 sirala depth=1 tags=kok_aile,gelenek
+tr: Sevgilinin ailesine nasıl hitap etmek seni rahat ettirir? // Adlarıyla // Anne, baba diyerek // Hanım, bey diyerek // Teyze, amca diyerek // Onların istediği şekilde
+
+# v112_ky_pr_01 predict depth=1 construct=responsiveness te=duyarlılık ev=bryant_2001
+tr: Sevgilinin ailesinden en çok hangi desteği görmek istersin? // Anlayış // Güven // Sıcak bir ilgi // Kendi kararlarımıza saygı
+
+# v112_ky_pr_02 predict fmt=text depth=1 construct=capitalization te=neşe ev=reis_2010
+tr: Sevgilinin ailesiyle yaşadığın, seni hoş bir şekilde şaşırtan bir an oldu mu?
+
+# v112_ky_pr_03 predict depth=1 construct=shared_meaning ev=crespo_2008 tags=gelenek
+tr: Bir geleneği ailelerimizden mi alalım, kendimiz mi başlatalım? // Ailelerimizden bir gelenek alalım // Kendi geleneğimizi başlatalım // İkisinden de olsun
+
+# v112_ky_pr_04 predict depth=3 construct=responsiveness te=duyarlılık ev=bryant_2001
+tr: Ailelerimizden biriyle gergin bir an olursa, benim ne yapmam sana en çok iyi gelir? // Yanında durmam // Önce seni dinlemem // Konuyu yumuşatmam // Aileyle ben konuşurum

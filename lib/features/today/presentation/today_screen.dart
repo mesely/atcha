@@ -70,9 +70,16 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
 
   TodayController get _today => ref.read(todayControllerProvider.notifier);
 
+  /// The decorations were rolled again: the scenes over the card and on the
+  /// shelf are drawn anew.
+  void _onRoll() {
+    if (mounted) setState(() {});
+  }
+
   @override
   void initState() {
     super.initState();
+    loveEpoch.addListener(_onRoll);
     _lifecycle = AppLifecycleListener(
       onResume: () {
         _resumed = true;
@@ -84,6 +91,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
 
   @override
   void dispose() {
+    loveEpoch.removeListener(_onRoll);
     _poll?.cancel();
     _lifecycle.dispose();
     super.dispose();
@@ -317,9 +325,13 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             ),
             // The day is done: the two of you stand on the nav shelf.
             if (content.standing)
-              const AtOnBar(
+              AtOnBar(
                 right: 10,
-                child: LoveFigure(AtchaLove.walk, height: 190, settle: false),
+                child: LoveFigure(
+                  pickLove(LoveSpot.dayDone, loveClock()),
+                  height: 190,
+                  settle: false,
+                ),
               ),
           ],
         ),
@@ -660,12 +672,9 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     return (children: children, standing: closing && room);
   }
 
-  /// The room above the open card for the faces that look over its edge:
-  /// photos need less than busts (the whole face is in the circle).
-  double _peekGap(TodayEntry entry, TodayHeroKind kind) {
-    final peek = peekFor(entry, kind);
-    return TodayPeek.reserve(ref, peek.who, size: peek.size, alt: peek.alt);
-  }
+  /// The room above the open card for the scene that looks over its edge.
+  double _peekGap(TodayEntry entry, TodayHeroKind kind) =>
+      TodayPeek.reserve(pickLove(LoveSpot.today, loveClock()));
 
   /// "24 Ekim · Cumartesi", from the couple's day (or the clock).
   String _dateLine(BuildContext context, DateTime? day) {

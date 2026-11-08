@@ -1,0 +1,176 @@
+// 1.1 content wave — iyi_haber (İyi Haber / Birlikte Sevinme): capitalization, celebrating together.
+// Turkish only. Active, curious, generous responses to good news; savouring; no envy traps, no scorekeeping.
+
+@ pack=iyi_haber tone=light depth=2 construct=capitalization te=neşe fu=capitalize
+
+# v112_ih_kk_01 kac_kalp depth=1
+tr: Güzel bir haberimi anlatırken karşımdakinin gözlerinin parlaması, haberin kendisi kadar güzel.
+
+# v112_ih_kk_02 kac_kalp depth=1
+tr: Bir iyi haberi ayrıntısıyla anlatmak, onu bana ikinci kez yaşatıyor.
+
+# v112_ih_kk_03 kac_kalp depth=1
+tr: Sevindiğim bir şeyi anlatırken “anlat, anlat!” denmesi çok hoşuma gidiyor.
+
+# v112_ih_kk_04 kac_kalp depth=1
+tr: Küçük başarılarımın bile kutlanmasını seviyorum.
+
+
+# v112_ih_kk_06 kac_kalp
+tr: İyi bir haberimi anlatırken öğüt ya da uyarı değil, sevinç görmek istiyorum.
+
+# v112_ih_kk_07 kac_kalp te=yakınlık
+tr: Sevgilimin sevincini görmek, bazen kendi sevincimden bile çok hoşuma gidiyor.
+
+# v112_ih_kk_08 kac_kalp depth=1 construct=self_disclosure te=merak fu=curiosity ev=none
+tr: İyi bir haberi hemen paylaşmak yerine bir süre içimde saklamayı seviyorum.
+
+# v112_ih_kk_09 kac_kalp
+tr: Bir başarıdan sonra “sırada ne var?” sorusu gelmeden önce biraz kutlamak istiyorum.
+
+# v112_ih_kk_10 kac_kalp depth=1
+tr: Güzel bir haberi verirken sevgilimin yüzündeki ilk ifadeyi görmek istiyorum.
+
+# v112_ih_kk_11 kac_kalp depth=1 construct=shared_meaning te=yakınlık ev=crespo_2008
+tr: İyi bir haberi kutlarken bize özel küçük bir geleneğimizin olması hoşuma gidiyor.
+
+# v112_ih_wm_01 who_more depth=1
+tr: Hangimiz iyi bir haberi daha ayrıntılı anlatır?
+
+# v112_ih_wm_02 who_more depth=1
+tr: Hangimiz bir başarıyı kutlamak için hemen plan yapar?
+
+# v112_ih_wm_03 who_more te=yakınlık
+tr: Hangimiz güzel bir haberi duyunca daha çok zıplar?
+
+# v112_ih_wm_04 who_more depth=1 construct=play
+tr: Hangimiz güzel bir haberi bir süre kendine saklamayı sever?
+
+# v112_ih_wm_05 who_more depth=1 construct=play
+tr: Hangimiz kutlama sofrasını daha çok önemser?
+
+# v112_ih_wm_06 who_more depth=1 construct=play
+tr: Hangimiz haberi dinlerken “dur dur, baştan anlat” der?
+
+# v112_ih_wm_07 who_more depth=1
+tr: Hangimizin sevinci yüzüne daha çabuk yansır?
+
+# v112_ih_wm_08 who_more depth=1 construct=play
+tr: Hangimiz iyi bir haber gelince yerinde duramaz?
+
+# v112_ih_wm_09 who_more depth=1 construct=play
+tr: Hangimiz kutlamayı daha uzun sürdürür?
+
+# v112_ih_wm_10 who_more depth=1
+tr: Hangimizin gözleri güzel bir haberde sevinçten daha çabuk dolar?
+
+# v112_ih_tt_02 this_or_that depth=1
+tr: Bir başarıyı kutlamak: sakin bir akşam mı, kalabalık bir sofra mı? // Sakin bir akşam // Kalabalık bir sofra
+
+# v112_ih_tt_04 this_or_that depth=1
+tr: Güzel bir haberden sonra: dışarıda yemek mi, evde yemek mi? // Dışarıda yemek // Evde yemek
+
+# v112_ih_tt_05 this_or_that depth=1
+tr: Sevincini göstermek: sarılmak mı, dans etmek mi? // Sarılmak // Dans etmek
+
+# v112_ih_tt_06 this_or_that depth=1
+tr: Bir başarıdan sonra: küçük bir hediye mi, güzel bir akşam mı? // Küçük bir hediye // Güzel bir akşam
+
+# v112_ih_tt_07 this_or_that depth=1
+tr: İyi haber gelince: önce sessiz bir an mı, hemen kutlama mı? // Önce sessiz bir an // Hemen kutlama
+
+# v112_ih_tt_08 this_or_that depth=1
+tr: Güzel bir haberi paylaşmak: yazıyla mı, sesle mi? // Yazıyla // Sesle
+
+# v112_ih_tt_09 this_or_that depth=1
+tr: Kutlamadan sonra: erkenden uyumak mı, geç saate kadar oturmak mı? // Erkenden uyumak // Geç saate kadar oturmak
+
+# v112_ih_tt_10 this_or_that depth=1
+tr: Kutlama yemeği: tanıdık bir yerde mi, yeni bir yerde mi? // Tanıdık bir yerde // Yeni bir yerde
+
+# v112_ih_tt_11 this_or_that depth=1
+tr: İyi haberden sonra: bir yürüyüş mü, bir tatlı mı? // Bir yürüyüş // Bir tatlı
+
+# v112_ih_tt_12 this_or_that depth=1
+tr: Bir kutlamada: bol bol fotoğraf mı, telefonsuz sohbet mi? // Bol bol fotoğraf // Telefonsuz sohbet
+
+# v112_ih_rg_02 red_green depth=1
+tr: Güzel bir habere önce kısa bir “hayırlı olsun” deyip ayrıntıları sonra sormak.
+
+# v112_ih_rg_03 red_green depth=1
+tr: Sevgilinin başarısını, o yanında yokken arkadaşlarına gururla anlatmak.
+
+# v112_ih_rg_04 red_green depth=1
+tr: Sevgilinin güzel haberine, kalabalığın içinde bile coşkuyla zıplayarak sevinmek.
+
+# v112_ih_rg_05 red_green depth=1 construct=responsiveness
+tr: Sevgilinin güzel haberini, o istemeden başkalarına duyurmak.
+
+# v112_ih_rg_06 red_green depth=2 construct=responsiveness
+tr: Sevgilinin başarısını kutlarken aynı gün kendi haberini de paylaşmak.
+
+# v112_ih_sr_01 sirala
+tr: Sevindiğin bir haberi anlatırken karşındakinden en çok ne beklersin? // Ayrıntıları sorması // Sevincini göstermesi // Dikkatle dinlemesi // Hemen bir kutlama önermesi // Beni övmesi
+
+# v112_ih_sr_02 sirala depth=1 construct=play ev=none
+tr: Bir kutlamayı unutulmaz yapan şeyler hangileri? // Baş başa bir an // Güzel bir yemek // Küçük bir sürpriz // Birkaç fotoğraf // Sevdiğimiz müzik
+
+# v112_ih_sr_03 sirala depth=1
+tr: İyi bir haberi anlatırken hangi anlar en çok keyif verir? // Anlatmaya başladığım an // En heyecanlı kısım // Karşımdakinin tepkisi // Birlikte güldüğümüz an // Birlikte plan yaptığımız an
+
+# v112_ih_sr_04 sirala depth=1 construct=play ev=none
+tr: Küçük bir kutlamaya hangileri eşlik etsin? // Çay // Tatlı // Müzik // Mum ışığı // Güzel bir manzara
+
+# v112_ih_sr_05 sirala depth=1
+tr: Hangi tür iyi haberi paylaşmak daha çok hoşuna gider? // İş ya da okuldan bir gelişme // Küçük bir keşif // Bir plan ya da hayal // Bir arkadaştan güzel haber // Kendimle ilgili bir ilerleme
+
+# v112_ih_ww_01 what_would_you_do
+tr: Sevgilin heyecanla bir haber verecek ama sen çok yorgunsun. Ne yaparsın? // Yorgunluğu bırakıp ayrıntıları sorarım // Sarılıp kutlama için söz veririm // Çay yapıp dinlerim // Önce kutlarım, ayrıntıları sonra isterim
+
+# v112_ih_ww_02 what_would_you_do depth=1
+tr: Sevgilin heyecanla aradı ama sen bir işin ortasındasın. Ne yaparsın? // Mesajla “akşam hepsini anlat” derim // Kenara çekilip iki dakika dinlerim // Kısa bir sesli mesaj bırakırım // Fırsat bulur bulmaz ararım
+
+# v112_ih_ww_03 what_would_you_do construct=responsiveness fu=validate ev=maisel_2009
+tr: Sevgilin zor bir günün ortasındayken sana güzel bir haber verdi. Ne yaparsın? // Hem sevinir hem de nasıl olduğunu sorarım // Önce haberini kutlarım // Akşama güzel bir şey planlarım // Haberi konuşarak gününü hafifletmeye çalışırım
+
+# v112_ih_ww_04 what_would_you_do
+tr: Sevgilinin başarısını herkese anlatmak istiyorsun ama o utanıyor. Ne yaparsın? // Sadece ikimiz kutlarız // Ne istediğini sorarım // Gururumu yalnızca ona söylerim // Onun istediği kadarıyla yetinirim
+
+# v112_ih_ww_05 what_would_you_do
+tr: Sevinçle anlattığın bir şeye sevgilin “güzel, tamam” deyip geçti. Ne yaparsın? // Biraz daha ayrıntı verip tekrar denerim // Akşam sakin bir anda yeniden açarım // Nasıl hissettiğimi nazikçe söylerim // Belki yorgundur diye üstelemem
+
+# v112_ih_ww_06 what_would_you_do depth=1
+tr: Beklediğin güzel haber, sevgilinle birlikteyken geldi. Ne yaparsın? // Hemen sarılırım // Telefonu uzatıp birlikte okurum // Sesli okuyup sevinç çığlığı atarım // Sakin kalıp sonra gülümserim
+
+# v112_ih_ww_07 what_would_you_do construct=self_expansion te=hayal fu=curiosity ev=aron_2000
+tr: Sevgilin yeni öğrendiği bir şeyi sana gösteriyor: bir yemek, bir şarkı, bir hobi. Ne yaparsın? // Hemen denemek isterim // Sorular sorarım // Birlikte yapmayı öneririm // Emeğini kutlarım
+
+# v112_ih_ww_08 what_would_you_do depth=3 construct=responsiveness te=duyarlılık fu=validate ev=maisel_2009
+tr: Sevgilin bir arkadaşının başarısına sevinirken biraz buruk görünüyor. Ne yaparsın? // “Hem sevinmen hem buruk olman çok normal” derim // Ona kendi küçük başarılarını hatırlatırım // Konuşmak ister mi diye sorarım // Yanında sessizce otururum
+
+# v112_ih_ww_09 what_would_you_do depth=1
+tr: Sevgilin kutlamak için seni beklenmedik bir yere götürüyor. Ne yaparsın? // Merakla sorular sorarım // Sürprizi bozmamak için sormam // Heyecanımı saklayamam // Yolda bir şarkı açarım
+
+# v112_ih_ww_10 what_would_you_do depth=1
+tr: Sevgilin kendi haberini anlatırken sen çok duygulandın. Ne yaparsın? // Sessizce dinlemeye devam ederim // Gülüp “bak, ağlıyorum” derim // Sarılırım // Biraz dışarı çıkıp toparlanırım
+
+# v112_ih_pr_02 predict depth=1 construct=play ev=none
+tr: Bir başarıdan sonra ilk cümlen genelde ne olur? // “Sonunda oldu!” // “Sana anlatacaklarım var” // “Hâlâ inanamıyorum” // “Önce bir otur”
+
+# v112_ih_dl_01 daily pres=question fmt=text fu=curiosity
+tr: Bu hafta seni sevindiren küçük bir şey oldu mu? Bana da anlatmak ister misin?
+
+# v112_ih_dl_02 daily pres=memory_prompt fmt=text depth=1
+tr: Bana verdiğin en güzel haberi hatırlıyor musun? O gün neredeydik?
+
+# v112_ih_dl_03 daily pres=tiny_challenge fmt=text depth=1
+tr: Bugünün küçük bir sevincini akşam birbirinize ayrıntısıyla anlatmaya ne dersiniz? Neyi anlattığınızı yazabilirsiniz.
+
+# v112_ih_dl_04 daily pres=check_in fmt=scale depth=1
+tr: Bu hafta sevincimi paylaşabildiğimi hissettim. // Pek hissetmedim // Çok hissettim
+
+# v112_ih_dl_05 daily pres=conversation fmt=text
+tr: İyi bir haber geldiğinde birlikte nasıl kutlamak istediğinizi bugün konuşmak ister misiniz?
+
+# v112_ih_dl_06 daily pres=question fmt=choice depth=1
+tr: İyi bir haberi sevgiline nasıl vermeyi seversin? // Hemen telefonla // Küçük bir sürprizle // Bir yemekle // Bir notla

@@ -6898,4 +6898,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get explorePlacesOther => 'Diğer fikirler';
+
+  @override
+  String get answerDepthIdle => 'Yazdıkça yıldızlar dolar';
+
+  @override
+  String answerDepthStars(int count) {
+    return '$count yıldızlı cevap';
+  }
+
+  @override
+  String get answerDepthSemantics => 'Cevabın ne kadar dolu olduğu';
 }

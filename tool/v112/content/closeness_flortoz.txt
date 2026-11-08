@@ -1,0 +1,68 @@
+// 1.1 content wave — flortoz (tier 2, flirty switch): anticipation, compliments, texting, the first-days feeling.
+// Turkish only, low intensity, nothing explicit. Warm and playful; consent is in the wording (a pace you can
+// slow down, "yarın" is a fine answer), never a performance or a score.
+
+@ pack=flortoz tone=flirty depth=1 construct=play te=flört fu=curiosity
+
+# v112_fl_kk_01 kac_kalp
+tr: Buluşmadan önce gelen küçük bir mesaj, buluşmanın yarısı kadar heyecan veriyor.
+
+# v112_fl_kk_02 kac_kalp construct=appreciation depth=2 te=takdir ev=algoe_2010
+tr: Sevgilimin gözlerime bakıp gülümsemesi beni hâlâ heyecanlandırıyor.
+
+# v112_fl_kk_03 kac_kalp depth=2 construct=self_expansion ev=acevedo_2009
+tr: Zaman geçse de arada ilk günlerin heyecanını yakalamak hoşuma gidiyor.
+
+# v112_fl_kk_04 kac_kalp depth=2 construct=appreciation te=takdir ev=algoe_2010
+tr: Açıkça söylenmiş bir “bugün çok çekicisin”, bütün günümü güzelleştiriyor.
+
+# v112_fl_kk_05 kac_kalp
+tr: Birlikte hazırlanırken birbirimize kaçamak bakmak bana ayrı bir keyif veriyor.
+
+# v112_fl_kk_06 kac_kalp
+tr: Flörtün bir kısmının mesajlarla, bir kısmının bakışlarla olması hoşuma gidiyor.
+
+# v112_fl_sr_01 sirala
+tr: Bir randevu öncesi seni en çok ne heyecanlandırır? // Mesajlaşmak // Hazırlanmak // Müzik dinlemek // Hayal kurmak // Yola çıkmak
+
+# v112_fl_sr_02 sirala depth=2 construct=appreciation te=takdir ev=algoe_2010
+tr: Bir iltifatın seni gerçekten etkilemesi için ne gerekir? // Samimi olması // Ayrıntılı olması // Beklenmedik olması // Sıcak bir sesle gelmesi // Bir bakışla gelmesi
+
+# v112_fl_sr_03 sirala
+tr: Güzel bir flört akşamını hangileri tamamlar? // Dans // Güzel bir yemek // Uzun bir yürüyüş // Baş başa sohbet // Müzik
+
+# v112_fl_sr_04 sirala depth=2 construct=appreciation te=takdir ev=algoe_2010
+tr: Sevgilinin hangi hâli seni en çok çeker? // Gülerken // Düşünürken // Yemek yaparken // Hazırlanırken // Beni dinlerken
+
+# v112_fl_sr_05 sirala
+tr: Gizli bir işaret seçsek hangisi olurdu? // Bir göz kırpma // Elime hafif bir dokunuş // Kulağa kısa bir söz // Bir emoji // Belli bir şarkı
+
+# v112_fl_ww_01 what_would_you_do
+tr: Kalabalık bir ortamdasınız ve sevgilin sana gizlice göz kırptı. Ne yaparsın? // Gülümseyip karşılık veririm // Yanına gidip kulağına bir şey fısıldarım // Ona mesaj atarım // Bakışmaya devam ederim
+
+# v112_fl_ww_02 what_would_you_do depth=2 construct=responsiveness te=duyarlılık ev=laurenceau_1998
+tr: Sevgilin çok yorgun görünüyor; sense ona biraz flörtöz davranmak istiyorsun. Ne yaparsın? // Önce sarılıp nasıl olduğunu sorarım // Hafif bir şaka yaparım // Başka bir gün için güzel bir buluşma ayarlarım // Çay yapıp yanında otururum
+
+# v112_fl_ww_03 what_would_you_do construct=appreciation te=takdir ev=algoe_2010
+tr: Sevgilin sana beklenmedik bir iltifat etti. Ne yaparsın? // Gülüp teşekkür ederim // Utanıp saklanırım // Ben de iltifatla karşılık veririm // Gözlerine bakarım
+
+# v112_fl_ww_04 what_would_you_do depth=2 construct=responsiveness te=duyarlılık ev=laurenceau_1998
+tr: Sevgiline flörtöz bir mesaj yazdın; cevabı çok kısa geldi. Ne yaparsın? // Meşgul olduğunu düşünüp beklerim // Akşam konuşuruz derim // Şakayla devam ederim // Bir şey demeden bırakırım
+
+# v112_fl_ww_05 what_would_you_do construct=shared_meaning te=yakınlık ev=alea_2007
+tr: İlk buluşmanızın yıldönümü için bir sürpriz hazırlıyorsun. Ne yaparsın? // İlk gittiğimiz yeri bulurum // Aynı kıyafeti giyerim // Eski mesajlarımızdan bir kart yaparım // İlk günkü gibi heyecanlı bir mesaj yazarım
+
+# v112_fl_dl_01 daily pres=question fmt=text depth=1
+tr: Bu hafta beni görünce aklından geçen ilk cümle ne oldu?
+
+# v112_fl_dl_02 daily pres=tiny_challenge fmt=text
+tr: Gün içinde bir kez, yalnızca ikinizin anlayacağı kısa bir mesaj göndermeye ne dersiniz? Mesajı isterseniz buraya da yazabilirsiniz.
+
+# v112_fl_dl_03 daily pres=memory_prompt fmt=text depth=2 construct=shared_meaning te=yakınlık ev=alea_2007
+tr: Birlikte hangi akşamı bir film sahnesi gibi hatırlıyorsun?
+
+# v112_fl_dl_04 daily pres=question fmt=choice
+tr: Flörtöz bir mesajda seni en çok ne gülümsetir? // Beklenmedik bir espri // Ortak bir anıya gönderme // Kısa bir iltifat // Komik bir fotoğraf
+
+# v112_fl_dl_05 daily pres=conversation fmt=text depth=2 construct=self_disclosure te=yakınlık ev=collins_miller_1994,laurenceau_1998
+tr: Flörtün ilişkinizde ne zaman en doğal geldiğini bugün konuşmak ister misiniz?

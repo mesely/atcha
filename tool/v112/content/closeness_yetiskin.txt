@@ -1,0 +1,55 @@
+// 1.1 content wave — the opt-in adult packs (tier 3: arzu, yakinlik, cesur_gece). Both partners must have turned
+// closeness on. Turkish only. Tasteful and warm, never more explicit than the existing rows: what we like first,
+// how a "yes" feels, how to say "not today", the minutes after. No frequency counters, no performance, no pressure;
+// every question can be answered with one honest line.
+
+@ pack=arzu tone=flirty risk=R1 depth=2 construct=sexual_communication te=flört fu=curiosity
+
+# v112_az_pr_01 predict depth=2
+tr: Arzulandığını en çok neyle hissedersin? // Bir bakışla // Bir dokunuşla // Bir sözle // Hazırlanmış bir akşamla
+
+# v112_az_pr_02 predict depth=2
+tr: Yakınlıktan önce seni en çok ne ısıtır? // Bir iltifat // Bir masaj // Baş başa bir sohbet // Bir dans
+
+# v112_az_dl_01 daily pres=question fmt=text depth=2
+tr: Yakınlıkta seni en çok rahatlatan şey ne? Tek bir cümle yeterli.
+
+# v112_az_dl_02 daily pres=question fmt=text depth=2
+tr: Seni en çok rahatlatan ışık, müzik ya da koku nedir?
+
+# v112_az_dl_03 daily pres=question fmt=text depth=2
+tr: Bir akşamı baş başa, yakın ve rahat başlatmak için ne yapabiliriz? “Bugün değil” de güzel bir cevap.
+
+# v112_az_dl_04 daily pres=question fmt=text depth=2 construct=play te=neşe
+tr: Bu hafta bir akşamı daha özel yapmak için küçük bir hazırlık seçsek ne olurdu?
+
+@ pack=yakinlik tone=flirty risk=R1 depth=2 construct=sexual_communication te=yakınlık fu=curiosity
+
+# v112_yk2_pr_01 predict depth=2
+tr: Sevgiline “bugün yavaş gidelim” demek sana nasıl gelir? // Çok rahat // Biraz çekingen // İlk başta zor, sonra rahat // Henüz çok zor
+
+# v112_yk2_pr_02 predict depth=2
+tr: Yakınlıkta en çok neyi konuşmak istersin? // Nelerden hoşlandığımızı // Hangi tempoyu sevdiğimizi // Yeni merak ettiklerimizi // Ne zaman duracağımızı
+
+# v112_yk2_dl_01 daily pres=question fmt=text depth=2
+tr: Yakınlıktan önce sana sormamı istediğin bir soru var mı?
+
+# v112_yk2_dl_02 daily pres=question fmt=text depth=3
+tr: Bir “evet”in içten olduğunu hissetmeni sağlayan şey ne?
+
+# v112_yk2_dl_03 daily pres=question fmt=text depth=3
+tr: “Bugün değil” dediğinde benden duymayı en çok sevdiğin karşılık ne olurdu?
+
+# v112_yk2_dl_04 daily pres=question fmt=choice depth=2 construct=responsiveness te=duyarlılık ev=laurenceau_1998
+tr: Birlikte yakın olduğumuz bir akşamın en güzel kısmı sana göre hangisi? // Başlamadan önceki heyecan // Birlikte olduğumuz an // Sonrasındaki sakinlik // Ertesi günkü gülümseme
+
+@ pack=cesur_gece tone=flirty risk=R1 depth=3 construct=sexual_communication te=flört fu=curiosity
+
+# v112_cg2_dl_01 daily pres=question fmt=text depth=3
+tr: Bir gece için ortak bir “dur” işareti seçsek, ne olsun isterdin?
+
+# v112_cg2_dl_02 daily pres=question fmt=text depth=2 construct=play te=neşe
+tr: Bir gece için ışığı, müziği ve temposunu seçsen nasıl olurdu?
+
+# v112_cg2_dl_03 daily pres=question fmt=choice depth=3
+tr: Yeni bir şeyi denemeden önce hangisi seni en çok rahatlatır? // Hepsini önceden konuşmak // Sınırları baştan koyup akışa bırakmak // Küçük adımlarla ilerlemek // Yazılı bir liste hazırlamak

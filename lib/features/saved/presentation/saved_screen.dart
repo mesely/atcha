@@ -461,11 +461,7 @@ class _EmptyPaper extends StatelessWidget {
           ],
           child: Column(
             children: [
-              Image.asset(
-                AtchaLove.lap.asset,
-                height: 130,
-                excludeFromSemantics: true,
-              ),
+              LoveInStage(LoveSpot.empty, height: 130, width: c.maxWidth - 72),
               const SizedBox(height: 14),
               Semantics(
                 header: true,

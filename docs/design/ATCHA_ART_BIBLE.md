@@ -428,3 +428,97 @@ fold, contact scenes only, one scene per 8-hour block, settle-on-scroll
 * **Never over text.** Art and text never share pixels: `IllustratedPanel` (art / text-safe / CTA-safe regions, art yields on compact widths) is the rule for every illustrated card (`lib/design/components/illustrated_panel.dart`). Content readability beats character art.
 * **Shape rule** (Keşfet): primary category = round medallion; content collection = rounded editorial rectangle (`EditorialTile`); deep experience = larger scene card on paper.
 * **Motion:** characters do not bob. They enter once, settle with scroll (`LoveSettle`) and otherwise rest. See `docs/design/ATCHA_MOTION.md`.
+
+## 18. 1.1 wave 2: more of Hilo and Selo, sweeter, with their jobs and their small culture (tool/v112/art)
+
+The owner asked for many more scenes of **the same two characters**: hugs, kisses, bond-building; scenes for
+their work (Hilo is a dentist, Selo a computer engineer); and the things they do together (film, cookies,
+cooking, the couch, co-op games, coffee, small trips). Every existing file stays and stays in use; wave 2 only
+adds `love_*` scenes (`assets/atcha/cast/`, the source cut-outs in `docs/release-1.1/design-v2/avatars/scene_*.webp`).
+
+### 18.1 Identity cards (written from the pictures: `bust_*`, `face_*`, `avatar_*`, `love_*`, `medal_*`)
+
+**Hilo (Hilal).** Long, voluminous curly-wavy wool-yarn hair, an orange-ginger copper base with honey and
+light-gold streaks, softly off-centre with loose ringlets at the forehead, falling past the chest; **thin round
+gold wire glasses** (large round lenses) that never come off, even asleep; large hazel-green eyes with lashes,
+calm and symmetric when open; a light dusting of **freckles** over nose and cheeks, rosy blush, a small closed
+gentle smile; warm light-olive carved-wood skin with a fine visible grain (never speckled, never glossy);
+tall and slender. Ears are large and round and mostly under her hair; where one shows it carries two tiny
+**silver studs** (helix and tragus), plus at most a thin silver bracelet or necklace: no other jewellery.
+
+**Selo (Selman).** Short, dense **dark chocolate-brown corkscrew curls** made of visible yarn loops in a rounded
+crop (a little warmth at the tips in the key light, never glossy black); thick, straight dark brows; dark brown
+half-lidded, relaxed eyes; a **wispy thread moustache and a light chin stubble**; faint freckles and rosy
+cheeks; the same warm olive wood skin; a round, soft face with prominent ears; **no glasses**; broader
+shoulders. Clothes in wave 2 follow the owner's own style: cream or navy knit, polo or shirt **worn untucked**
+(no belt), beige or brown trousers, brown sneakers; no bow tie, no jewellery.
+
+**Both.** Hand-made carved-wood-and-yarn puppet language rendered with a soft warm key light from the upper
+left; matte felt, knit and cotton clothes with visible weave; no outline; a flat chroma-green backdrop for
+keying. Faces and hair never change between pictures; clothes and props do. Plain props only: a blank silver
+laptop, plain mugs, controllers without marks, a cookie tray, a plush tooth, a dental mirror, a map, a camera.
+
+### 18.2 The gate
+
+Every candidate is viewed on a contact sheet next to the references (`tool/v112/art/gate_sheet.py`: Hilo and
+Selo's busts and `face_*_love`, two close existing scenes, then the candidate whole and its heads at 2x) and is
+accepted only if the two people are unmistakably the same two characters: hair colour, curl and volume,
+glasses, freckles, moustache and stubble, face shape and proportions, eyes, skin grain, material, light and a
+flat green backdrop that keys cleanly. Rejected for drift: stringy or redder hair, glossy skin, a new nose, a bow
+tie, extra jewellery, faces hidden so that the likeness cannot be confirmed, a pose that is too revealing.
+The source is the owner's ChatGPT conversation that holds the ten approved reference pictures; two scenes per
+image on flat `#00FF00`. The full log (accepted and rejected, with reasons) is `tool/v112/art/LOG.md`; the
+repeatable import is `tool/v112/art/import_new.py` with `manifest.json`.
+
+### 18.3 What the import changes compared with 1.1's `import_pair.py`
+
+* A stricter `clean`: the 1.1 `finish.clean` cut the alpha of cream and white clothing by up to 20 % at its rim
+  (it read the pale fabric as green spill), which showed as a translucent grey halo on the dark theme. wave 2
+  limits that step to hair tips (blue far below green).
+* `warm_rim`: the green backdrop lights the edge of pale clothes and shoes; after keying that is a lilac or
+  green rim. The rim keeps its own lightness but takes its colour (Lab a and b) from the nearest pixel deeper
+  in the figure; dark hair tips that turned brick-red are pulled back to the hair's brown.
+* Size: standing scenes 640 px tall, resting scenes at most 860 wide and 720 tall, the 18 px padding and the
+  baked soft contact shadow as in 1.1; WebP quality stepped down until the file is at most 150 KB and the long side
+  at most 900 px.
+
+### 18.4 The set (what shipped)
+
+Twenty scenes were generated (ten ChatGPT images, two scenes each); eighteen passed the gate, two were
+rejected (18.5) and one of those was re-rolled and passed. All eighteen are keyed, cleaned and shipped as
+transparent WebP, 289 to 733 px wide, at most 756 px tall, 51 to 108 KB each (1.5 MB in all); the full-size
+cut-outs without the shadow are in `docs/release-1.1/design-v2/avatars/scene_<name>.webp`.
+
+| Scene (`AtchaLove`) | Shows | Kind | Where it lives |
+|---|---|---|---|
+| `hugtight` | tight front hug, her cheek on his chest, eyes closed | standing | `dayDone`, `matched`, `capsule`, topics: onarim, romantik |
+| `hugup` | he lifts her, faces close, laughing | standing | `dayDone`, `matched`, `postcard` |
+| `foreheads` | cross-legged on a rug, forehead to forehead, hands held | rests | `dayDone`, `capsule` |
+| `handkiss` | he kisses the back of her hand | standing | `matched`, `capsule`, romantik |
+| `handhold` | she leads him by the hand toward you, laughing | standing | `dayDone`, `postcard`, tatil |
+| `cheekwork` | she kisses his cheek while he types at the desk | rests | `career` |
+| `sidework` | side by side, his laptop, her textbook, fingertips meet | rests | `career`, iletisim |
+| `couchsleep` | asleep on the sofa under a blanket, a book fallen | rests | `capsule`, `together`, huzur |
+| `bedcoffee` | morning coffee in bed, her head on his shoulder | rests | `capsule`, `postcard`, gunluk |
+| `cookies` | baking, flour on her nose, he brings the tray | standing | `together`, yemek |
+| `cookdinner` | chopping vegetables, he feeds her a tomato slice | standing | `together`, yemek |
+| `coop` | co-op game on the sofa, two plain controllers, high-five | rests | `matched`, oyun |
+| `filmnight` | film night: blanket, popcorn, she feeds him a piece | rests | `together`, `postcard`, hafta_sonu |
+| `trip` | a small trip: map, suitcase, camera | standing | `postcard`, `together`, tatil |
+| `twirl` | dancing in the kitchen, a wooden spoon for a microphone | standing | `matched`, `postcard`, oyun |
+| `dentist` | Hilo checks his smile: white coat, loupes, mirror, plush tooth | standing | `career` |
+| `codeproud` | Selo shows abstract code, her chin on his shoulder | rests | `career` |
+| `cookiegift` | he brings her a cookie while she studies | rests | `career`, work-life |
+
+Helpers (`lib/design/art/love.dart`, additive): new spots `dayDone`, `matched`, `capsule`, `postcard`, `career`
+and `together`, appended after `today` so every older spot keeps its index and its scene; `loveForTopic(id, salt:)`
+returns a topic's own scene (or null: the topic keeps its medallion).
+
+### 18.5 Rejected, and why
+
+`softkiss` (first try): Hilo's hair drifted (redder, stringy, waist-length), both faces hidden by the kiss, a micro-skirt
+in a bent pose. `cookdinner` (first try): the faces were right, but the kitchen island ran off the sheet edge. The
+re-roll of that one passed (`cookdinner`). `softkiss` is not shipped; it needs a re-roll in a fresh chat with the ten
+reference pictures (the long chat had begun to stretch Hilo's hair). The last re-roll request (a bench kiss and a
+shoulder rub) never finished: the chat stayed at "99 %". See `tool/v112/art/LOG.md` for every verdict.
+

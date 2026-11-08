@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
+import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../dates/domain/date_idea.dart';
 import '../../dates/presentation/ideas/date_ideas_controller.dart';
@@ -171,6 +172,9 @@ class _TogetherPlacesScreenState extends ConsumerState<TogetherPlacesScreen> {
           )
         else
           ...content,
+        // What they do together, somewhere at the end of the page (a different
+        // scene every time).
+        const LoveInterlude(LoveSpot.together),
       ],
     );
   }

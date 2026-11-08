@@ -1,10 +1,8 @@
 // Bugün 1.1 retouch: the open card is not always the day's question. On a day
 // when nothing has started, the quiz or the game sometimes leads, by the day,
 // and anything started, waiting or ready still comes first.
-import 'package:atcha/design/design.dart';
 import 'package:atcha/features/today/domain/today_payload.dart';
 import 'package:atcha/features/today/presentation/today_screen.dart';
-import 'package:atcha/features/today/presentation/widgets/today_hero.dart';
 import 'package:atcha/features/today/presentation/widgets/today_loop.dart';
 import 'package:atcha/features/together/presentation/couple_faces.dart';
 import 'package:flutter/material.dart';
@@ -44,18 +42,6 @@ List<TodaySlot> _order(List<TodayEntry> e, {TodaySlot? lead}) => [
 ];
 
 void main() {
-  test('both of you look over every kind of open card, together', () {
-    for (final slot in TodaySlot.values) {
-      for (final kind in TodayHeroKind.values) {
-        expect(
-          peekFor(_entry(slot), kind).who,
-          AtPeekWho.both,
-          reason: '${slot.name} / ${kind.name}',
-        );
-      }
-    }
-  });
-
   group('who leads the day', () {
     test(
       'the question leads on most days, the quiz and the game now and then',

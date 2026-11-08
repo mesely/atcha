@@ -64,21 +64,23 @@ class BizWeek extends ConsumerWidget {
           ),
           // What the two of you did, said once, with the couple of this
           // week standing beside it.
-          LoveBand(
-            love: pickLove(LoveSpot.week, loveClock()),
-            height: 124,
-            child: line == null
-                ? null
-                : Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: Text(
-                      line,
-                      style: AtType.lead.copyWith(
-                        height: 26 / 20,
-                        color: at.ivory,
+          LoveRolled(
+            builder: (context) => LoveBand(
+              love: pickLove(LoveSpot.week, loveClock()),
+              height: 124,
+              child: line == null
+                  ? null
+                  : Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Text(
+                        line,
+                        style: AtType.lead.copyWith(
+                          height: 26 / 20,
+                          color: at.ivory,
+                        ),
                       ),
                     ),
-                  ),
+            ),
           ),
           const SizedBox(height: 8),
           WeekRhythm(week, compact: true, onPaper: false),

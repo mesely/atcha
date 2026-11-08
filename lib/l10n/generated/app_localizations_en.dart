@@ -6865,4 +6865,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get explorePlacesOther => 'Other ideas';
+
+  @override
+  String get answerDepthIdle => 'The stars fill as you write';
+
+  @override
+  String answerDepthStars(int count) {
+    return '$count-star answer';
+  }
+
+  @override
+  String get answerDepthSemantics => 'How full the answer is';
 }

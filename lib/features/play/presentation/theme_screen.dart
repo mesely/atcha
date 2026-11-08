@@ -40,6 +40,11 @@ class ThemeScreen extends ConsumerStatefulWidget {
   ConsumerState<ThemeScreen> createState() => _ThemeScreenState();
 }
 
+/// Where a deck's roll comes from (which card comes up first). Tests set a
+/// seeded one so the page is the same every time.
+@visibleForTesting
+math.Random Function() deckRollSource = math.Random.new;
+
 class _ThemeScreenState extends ConsumerState<ThemeScreen> {
   String _clientId = const Uuid().v4();
   String? _starting;
@@ -47,7 +52,7 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
 
   /// Which card of each deck comes up this time (a roll, kept until the deck
   /// is played).
-  final _rng = math.Random();
+  final _rng = deckRollSource();
   final _rolled = <_DeckKind, int>{};
 
   @override
@@ -431,7 +436,9 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
         const SizedBox(height: 26),
         for (final deck in _decks(context, pack, guides, connected: connected))
           Padding(padding: const EdgeInsets.only(bottom: 18), child: deck),
-        const LoveInterlude(LoveSpot.play),
+        // The topic's own scene when it has one (their jobs, their cooking,
+        // their trips), the shared one otherwise.
+        LoveInterlude(LoveSpot.play, love: loveForTopic(pack.id)),
       ],
     );
   }

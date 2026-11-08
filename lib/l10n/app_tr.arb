@@ -4278,5 +4278,15 @@
   "exploreSuggestStart": "Başlayalım",
   "exploreSuggestIdea": "Bir göz atalım",
   "explorePlacesEmpty": "Burada henüz bir şey yok.",
-  "explorePlacesOther": "Diğer fikirler"
+  "explorePlacesOther": "Diğer fikirler",
+  "answerDepthIdle": "Yazdıkça yıldızlar dolar",
+  "answerDepthStars": "{count} yıldızlı cevap",
+  "@answerDepthStars": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "answerDepthSemantics": "Cevabın ne kadar dolu olduğu"
 }

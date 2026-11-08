@@ -2,14 +2,16 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:atcha/design/art/art.dart';
+import 'package:atcha/design/atolye/atolye.dart' show AtStage;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  loveInStageTests();
   group('pickLove', () {
-    test('holds still inside an 8-hour block and moves on after it', () {
+    test('a game or a topic keeps its scene inside an 8-hour block', () {
       final start = DateTime.utc(2026, 11, 3);
-      for (final spot in LoveSpot.values.where((s) => s != LoveSpot.today)) {
+      for (final spot in LoveSpot.values.where((s) => !s.random)) {
         final first = pickLove(spot, start);
         expect(
           pickLove(spot, start.add(const Duration(hours: 7, minutes: 59))),
@@ -26,12 +28,70 @@ void main() {
       }
     });
 
-    test('Bugün follows the time of day', () {
-      AtchaLove at(int h) => pickLove(LoveSpot.today, DateTime(2026, 11, 3, h));
-      expect(at(7), AtchaLove.kitchen);
-      expect(at(13), AtchaLove.picnic);
-      expect(at(20), AtchaLove.blanket);
-      expect(at(2), AtchaLove.spoon);
+    test(
+      'a decoration is rolled from every scene that fits, and holds still',
+      () {
+        final now = DateTime.utc(2026, 11, 3);
+        for (final spot in LoveSpot.values.where((s) => s.random)) {
+          final scene = pickLove(spot, now);
+          expect(decorScenes(spot.fit), contains(scene), reason: spot.name);
+          // The same scene however often it is asked and whatever the hour...
+          expect(pickLove(spot, now), scene, reason: spot.name);
+          expect(pickLove(spot, now.add(const Duration(days: 3))), scene);
+        }
+      },
+    );
+
+    test('rolled again, a place never shows the scene it showed last', () {
+      final now = DateTime.utc(2026, 11, 3);
+      for (final spot in [LoveSpot.today, LoveSpot.exploreEnd, LoveSpot.us]) {
+        var last = pickLove(spot, now);
+        final seen = <AtchaLove>{last};
+        for (var i = 0; i < 40; i++) {
+          loveReroll();
+          final next = pickLove(spot, now);
+          expect(next, isNot(last), reason: '${spot.name} repeated');
+          seen.add(next);
+          last = next;
+        }
+        // It wanders over the library (40 rolls of a pool of 40-odd scenes).
+        expect(seen.length, greaterThan(15), reason: spot.name);
+      }
+    });
+
+    test(
+      'no two places show the same scene at once when they can avoid it',
+      () {
+        final now = DateTime.utc(2026, 11, 3);
+        for (var i = 0; i < 30; i++) {
+          loveReroll();
+          final shown = [
+            for (final spot in [
+              LoveSpot.today,
+              LoveSpot.exploreEnd,
+              LoveSpot.us,
+              LoveSpot.week,
+            ])
+              pickLove(spot, now),
+          ];
+          expect(shown.toSet().length, shown.length, reason: '$shown');
+        }
+      },
+    );
+
+    test('the slim places (the nav shelf) only get slim standing scenes', () {
+      expect(LoveSpot.dayDone.fit, LoveFit.slim);
+      for (final scene in decorScenes(LoveFit.slim)) {
+        expect(scene.rests, isFalse, reason: scene.name);
+        expect(scene.aspect, lessThanOrEqualTo(.6), reason: scene.name);
+      }
+      expect(decorScenes(LoveFit.slim).length, greaterThan(10));
+    });
+
+    test('the flags scene belongs to the flag game alone', () {
+      for (final fit in LoveFit.values) {
+        expect(decorScenes(fit), isNot(contains(AtchaLove.flags)));
+      }
     });
 
     test('every pool holds only scenes that exist', () {
@@ -219,5 +279,53 @@ void main() {
     await tester.pump();
     expect(find.byType(LoveFigure), findsOneWidget);
     expect(find.byType(Opacity), findsNothing);
+  });
+}
+
+/// A scene of the dice, in an arch: every one of them fits the arch, whatever
+/// its shape, and is never cut off by it.
+void loveInStageTests() {
+  group('LoveInStage', () {
+    for (final (name, archWidth, height) in [
+      ('the Biz arch on a phone', 202.0, 190.0),
+      ('the Biz arch on the narrowest phone', 150.0, 190.0),
+      ('the empty Konuş arch', 210.0, 250.0),
+    ]) {
+      testWidgets('every scene fits $name', (tester) async {
+        for (final scene in decorScenes()) {
+          loveRollOverride = (spot, pool) => scene;
+          loveResetRolls();
+          await tester.pumpWidget(
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: Center(
+                child: AtStage(
+                  arch: true,
+                  width: archWidth,
+                  height: height,
+                  sceneHeightFactor: .84,
+                  scene: LoveInStage(
+                    LoveSpot.us,
+                    height: height * .84,
+                    width: archWidth - 28,
+                  ),
+                ),
+              ),
+            ),
+          );
+          final stage = tester.getRect(find.byType(AtStage));
+          final image = tester.getRect(find.byType(Image));
+          expect(
+            image.width,
+            lessThanOrEqualTo(archWidth - 27),
+            reason: '${scene.name} is wider than the arch',
+          );
+          expect(image.left, greaterThanOrEqualTo(stage.left));
+          expect(image.right, lessThanOrEqualTo(stage.right));
+          expect(image.height, lessThanOrEqualTo(height * .84 + .01));
+        }
+        loveRollOverride = null;
+      });
+    }
   });
 }

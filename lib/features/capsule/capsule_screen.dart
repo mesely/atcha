@@ -9,6 +9,7 @@ import 'package:intl/intl.dart';
 import '../../app/router.dart';
 import '../../core/supabase/failure.dart';
 import '../../core/time/clock.dart';
+import '../../design/art/art.dart';
 import '../../design/design.dart';
 import '../memories/data/photo_picker.dart';
 import '../memories/data/photo_processor.dart';
@@ -248,6 +249,7 @@ class _CapsuleScreenState extends ConsumerState<CapsuleScreen> {
                 onPressed: () => context.push(Routes.memory(o.id)),
               ),
           ],
+          const LoveInterlude(LoveSpot.capsule),
         ],
       ],
     );

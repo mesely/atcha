@@ -1935,5 +1935,8 @@
   "exploreSuggestStart": "Let's begin",
   "exploreSuggestIdea": "Take a look",
   "explorePlacesEmpty": "Nothing here yet.",
-  "explorePlacesOther": "Other ideas"
+  "explorePlacesOther": "Other ideas",
+  "answerDepthIdle": "The stars fill as you write",
+  "answerDepthStars": "{count}-star answer",
+  "answerDepthSemantics": "How full the answer is"
 }

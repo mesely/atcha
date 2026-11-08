@@ -12,7 +12,7 @@ import 'session_faces.dart';
 /// The input for one answer, chosen by the item's format, in the Atölye
 /// language: the answer is something you put on paper.
 ///
-/// * text: a sheet of ruled writing paper, focused on open
+/// * text: a sheet of plain writing paper, focused on open
 /// * choice: lettered options; the chosen one turns to paper
 /// * binary: the split, two opposed halves with "ya da" between
 /// * scale: five round felt buttons on a stitched line, the chosen one paper
@@ -30,6 +30,7 @@ class AnswerComposer extends StatelessWidget {
     required this.yourName,
     required this.partnerName,
     this.autofocus = false,
+    this.compact = false,
     this.accent,
   });
 
@@ -44,6 +45,10 @@ class AnswerComposer extends StatelessWidget {
   final String partnerName;
   final bool autofocus;
 
+  /// The keyboard is up and the page is short: the writing paper starts small
+  /// (and grows with the words) so it is never cut off flat.
+  final bool compact;
+
   /// The format's hue for outlines and glows.
   final Color? accent;
 
@@ -56,6 +61,7 @@ class AnswerComposer extends StatelessWidget {
         return LetterComposer(
           controller: textController,
           autofocus: autofocus,
+          minLines: compact ? 3 : 6,
           hint: l10n.answerTextHint,
           onChanged: (text) =>
               onChanged(text.trim().isEmpty ? null : TextAnswer(text)),
@@ -274,8 +280,8 @@ class _Letter extends StatelessWidget {
 
 // ───────────────────────────── text ─────────────────────────────
 
-/// Ruled writing paper: you write on the paper card in wine ink, on its
-/// lines (the board's `.ruled`: a rule every 34 px, the first 41 px down).
+/// Plain writing paper: you write on the paper card in wine ink, with no
+/// lines to keep to. The meter of stars under it fills as you write.
 class LetterComposer extends StatelessWidget {
   const LetterComposer({
     super.key,
@@ -292,122 +298,74 @@ class LetterComposer extends StatelessWidget {
   final bool autofocus;
   final int minLines;
 
-  static const double _line = 34;
-
   @override
   Widget build(BuildContext context) {
     final at = context.at;
-    final scaler = MediaQuery.textScalerOf(context);
     final style = AtType.lead.copyWith(
       fontSize: 22,
-      height: _line / 22,
+      height: 32 / 22,
       color: at.ink,
     );
-    final line = scaler.scale(_line);
-    const padding = EdgeInsets.fromLTRB(24, 22, 24, 22);
     return AtPaper(
-      padding: EdgeInsets.zero,
-      child: Stack(
+      padding: const EdgeInsets.fromLTRB(24, 22, 24, 22),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Positioned.fill(
-            child: IgnorePointer(
-              child: CustomPaint(
-                painter: _RulesPainter(
-                  line: line,
-                  offset: scaler.scale(8),
-                  color: const Color(0x387A5560),
-                ),
-              ),
+          TextField(
+            controller: controller,
+            autofocus: autofocus,
+            minLines: minLines,
+            maxLines: null,
+            maxLength: AnswerRules.maxTextLength,
+            maxLengthEnforcement: MaxLengthEnforcement.enforced,
+            keyboardType: TextInputType.multiline,
+            textCapitalization: TextCapitalization.sentences,
+            style: style,
+            cursorColor: at.ink,
+            cursorHeight: 26,
+            cursorRadius: const Radius.circular(1),
+            // The page ends above the stars and the button already, so the
+            // caret needs only a little air below it (a large padding pushed
+            // the whole page up under the bar).
+            scrollPadding: const EdgeInsets.only(bottom: 40),
+            decoration: InputDecoration(
+              isCollapsed: true,
+              border: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              focusedBorder: InputBorder.none,
+              filled: false,
+              counterText: '',
+              contentPadding: EdgeInsets.zero,
+              hintText: hint,
+              hintStyle: style.copyWith(color: at.ink3),
             ),
+            onChanged: onChanged,
           ),
-          Padding(
-            padding: padding,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                TextField(
-                  controller: controller,
-                  autofocus: autofocus,
-                  minLines: minLines,
-                  maxLines: null,
-                  maxLength: AnswerRules.maxTextLength,
-                  maxLengthEnforcement: MaxLengthEnforcement.enforced,
-                  keyboardType: TextInputType.multiline,
-                  textCapitalization: TextCapitalization.sentences,
-                  style: style,
-                  cursorColor: at.ink,
-                  cursorHeight: 26,
-                  cursorRadius: const Radius.circular(1),
-                  scrollPadding: const EdgeInsets.only(bottom: 140),
-                  decoration: InputDecoration(
-                    isCollapsed: true,
-                    border: InputBorder.none,
-                    enabledBorder: InputBorder.none,
-                    focusedBorder: InputBorder.none,
-                    filled: false,
-                    counterText: '',
-                    contentPadding: EdgeInsets.zero,
-                    hintText: hint,
-                    hintStyle: style.copyWith(color: at.ink3),
+          // The count says nothing until it matters.
+          ListenableBuilder(
+            listenable: controller,
+            builder: (context, _) {
+              final used = controller.text.characters.length;
+              final left = AnswerRules.maxTextLength - used;
+              if (left > 120) return const SizedBox.shrink();
+              return Semantics(
+                label: context.l10n.charactersRemaining(left),
+                excludeSemantics: true,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(
+                    '$used / ${AnswerRules.maxTextLength}',
+                    textAlign: TextAlign.end,
+                    style: AtType.cap.copyWith(color: at.ink3),
                   ),
-                  onChanged: onChanged,
                 ),
-                // The count says nothing until it matters.
-                ListenableBuilder(
-                  listenable: controller,
-                  builder: (context, _) {
-                    final used = controller.text.characters.length;
-                    final left = AnswerRules.maxTextLength - used;
-                    if (left > 120) return const SizedBox.shrink();
-                    return Semantics(
-                      label: context.l10n.charactersRemaining(left),
-                      excludeSemantics: true,
-                      child: Padding(
-                        padding: const EdgeInsets.only(top: 6),
-                        child: Text(
-                          '$used / ${AnswerRules.maxTextLength}',
-                          textAlign: TextAlign.end,
-                          style: AtType.cap.copyWith(color: at.ink3),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ],
-            ),
+              );
+            },
           ),
         ],
       ),
     );
   }
-}
-
-class _RulesPainter extends CustomPainter {
-  const _RulesPainter({
-    required this.line,
-    required this.offset,
-    required this.color,
-  });
-
-  final double line;
-  final double offset;
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 1;
-    // `repeating-linear-gradient(transparent 0 33px, rule 33px 34px)`, moved
-    // 8 px down: a one-pixel rule at the end of every line.
-    for (var y = offset + line - 1; y < size.height; y += line) {
-      canvas.drawLine(Offset(0, y + .5), Offset(size.width, y + .5), paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_RulesPainter old) =>
-      old.line != line || old.offset != offset || old.color != color;
 }
 
 // ───────────────────────────── binary ─────────────────────────────

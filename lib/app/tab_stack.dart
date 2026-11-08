@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../design/art/love.dart';
 import '../design/design.dart';
 
 /// The tab pages as an indexed stack that keeps every tab alive (state,
@@ -23,10 +24,15 @@ class _TabStackState extends State<TabStack>
     value: 1,
   );
 
+  /// The decorations come back different: every time the app is opened again.
+  late final AppLifecycleListener _lifecycle;
+
   @override
   void didUpdateWidget(TabStack old) {
     super.didUpdateWidget(old);
     if (old.index == widget.index) return;
+    // ...and every time you move to another tab.
+    loveReroll();
     final motion = AtchaMotion.of(context);
     if (motion.reduced) {
       _controller.value = 1;
@@ -37,7 +43,14 @@ class _TabStackState extends State<TabStack>
   }
 
   @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: loveReroll);
+  }
+
+  @override
   void dispose() {
+    _lifecycle.dispose();
     _controller.dispose();
     super.dispose();
   }

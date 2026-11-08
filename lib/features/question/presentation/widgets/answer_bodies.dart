@@ -17,8 +17,8 @@ import 'envelope.dart';
 
 // ───────────────────────────── compose ─────────────────────────────
 
-/// The question on the canvas, a bust looking over its right edge, and
-/// whatever you answer it with (the board's `answer`): ruled paper for words,
+/// The question on the canvas, a bust looking over the answer paper's edge,
+/// and whatever you answer it with (the board's `answer`): plain paper for words,
 /// felt options for a pick, then one canvas button and a quiet way out.
 class ComposeBody extends StatelessWidget {
   const ComposeBody({
@@ -29,7 +29,9 @@ class ComposeBody extends StatelessWidget {
     required this.reassurance,
     required this.actionLabel,
     required this.onSubmit,
-    this.hint,
+    this.lead,
+    this.onPaper = false,
+    this.meter,
     this.note,
     this.onLater,
     this.keyboardUp = false,
@@ -42,8 +44,17 @@ class ComposeBody extends StatelessWidget {
   /// "{name} cevaplayana kadar cevabın gizli kalır."
   final String reassurance;
 
-  /// Written answers only: "Birkaç cümle yeter…".
-  final String? hint;
+  /// The composer is the opaque paper of a written answer: only then does the
+  /// bust look over its edge (felt options are translucent, a scale is a row
+  /// of dots: nothing to sit behind).
+  final bool onPaper;
+
+  /// A tiny challenge's task, a line of its own between the question and the
+  /// paper.
+  final Widget? lead;
+
+  /// Written answers only: the bar of stars that fills as you write.
+  final Widget? meter;
 
   /// "Not ekle" under a pick; null for written answers.
   final Widget? note;
@@ -82,32 +93,48 @@ class ComposeBody extends StatelessWidget {
       height: 18 / 13,
       color: at.ivory3,
     );
+    // The bust looks over the paper's top edge, in a gap that is only theirs
+    // (never over the words); it steps aside at large text and while typing.
+    final peek = onPaper && !largeText && !keyboardUp;
     return AnswerPage(
-      top: 40,
-      bottom: keyboardUp ? button : null,
+      // Short page under the keyboard: less air above and below, so the
+      // question is not pushed up under the bar.
+      top: keyboardUp ? 12 : 40,
+      tight: keyboardUp,
+      // While you type the keyboard takes most of the page: the stars ride
+      // with the button above it, where you can see them fill.
+      bottom: keyboardUp
+          ? Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (meter != null) ...[meter!, const SizedBox(height: 12)],
+                button,
+              ],
+            )
+          : null,
       children: [
+        QuestionText(prompt, maxWidth: column < 342 ? column - 40 : 280),
+        if (lead != null) ...[const SizedBox(height: 14), lead!],
+        SizedBox(height: peek ? 26 + 40 : 26),
         Stack(
           clipBehavior: Clip.none,
           children: [
-            // The bust is behind the words: they stay readable over it, and
-            // it steps aside at large text.
-            if (!largeText)
+            if (peek)
               AtPeek(
                 who: _who(face),
                 alt: true,
-                size: 96,
+                size: 88,
                 tilt: 4,
-                top: -64,
+                top: -58,
                 left: column - 118,
               ),
-            QuestionText(prompt, maxWidth: column < 342 ? column - 40 : 280),
+            composer,
           ],
         ),
-        const SizedBox(height: 26),
-        composer,
-        if (hint != null) ...[
-          const SizedBox(height: 14),
-          Text(hint!, style: small),
+        if (meter != null && !keyboardUp) ...[
+          const SizedBox(height: 16),
+          meter!,
         ],
         const SizedBox(height: 6),
         Text(reassurance, style: small),
