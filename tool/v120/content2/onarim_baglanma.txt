@@ -1,0 +1,119 @@
+// Neşter II — Altın Çıta: onarim_baglanma (Onarım & Bağlanma). Onarım girişimleri ve yumuşak başlangıç
+// (Gottman 1998; sayılar değil fikirler), tarafsız gözle yeniden değerlendirme (Finkel 2013), dış stresin
+// tartışmaya taşması (Neff & Karney 2009), "seni gördüm" takdiri (Algoe 2016). Soru "kim haklı" değil "ne işe yarıyor".
+
+@ pack=onarim_baglanma tone=deep depth=2 construct=repair te=onarım fu=curiosity
+
+// Günün sorusu
+# v120_n2_ob_gs_01 daily replaces=v103_onarim_baglanma_01 pres=question
+tr: Küs kaldığımız bir akşam, "barışalım" demeden bunu belli ettiğin küçük bir hareketin var mı?
+
+# v120_n2_ob_gs_02 daily replaces=v112_ob_dl_04 pres=question construct=shared_meaning tone=light depth=1 te=neşe ev=none
+tr: Bizim bir "barışma yemeğimiz" olsa ne olurdu, neden o?
+
+# v120_n2_ob_gs_03 daily pres=question depth=3 fu=validate
+tr: Bir anlaşmazlığımızda içinden bana hak verdiğin ama bunu söylemediğin bir nokta oldu mu?
+
+# v120_n2_ob_gs_04 daily pres=question construct=self_disclosure te=duyarlılık
+tr: Kırıldığını bana söylemeden önce o cümleyi kafanda kaç kez prova edersin?
+
+// Hangi Bayrak? Durum başkası hakkında; konuşma cümlesi "biz"e döner
+# v120_n2_ob_by_01 red_green replaces=v120_on_bg_02
+tr: Biri, gece yarısına kadar süren bir tartışmayı "sabah konuşuruz" deyip yarıda bırakıyor ve uyuyor.
+talk: Biz bir tartışmayı yarıda bırakıp uyuyabilir miyiz; sabah ne olursa bu iyi gelir?
+
+# v120_n2_ob_by_02 red_green replaces=v120_on_bg_04
+tr: Biri, barıştıktan sonra kavganın konusunu bir daha hiç açmıyor; "geçti işte" diyor.
+talk: Kapanmış bir konuyu yeniden açmak bizde neye benzer: kurcalamak mı, gerçekten kapatmak mı?
+
+# v120_n2_ob_by_03 red_green replaces=v120_on_bg_03
+tr: Biri, özür dilerken cümlenin sonuna hep bir "ama sen de…" ekliyor.
+talk: Bir özürde "ama" olabilir mi; bizim için tam bir özür neye benzer?
+
+# v120_n2_ob_by_04 red_green replaces=v120_on_bg_11
+tr: Bir çiftin kuralı belli: tartışmadan sonra ilk adımı kim haksızsa o atar.
+talk: Bizde ilk adımı genelde kim atıyor; bu haklılıkla mı ilgili, cesaretle mi?
+
+# v120_n2_ob_by_05 red_green te=neşe
+tr: Biri, tartışmanın en hararetli yerinde bir espri yapıyor; ikisi de gülüyor ve kavga orada bitiyor.
+talk: Kavgayı bir kahkahayla bitirmek bizde konuyu çözer mi, yoksa yalnızca erteler mi?
+
+# v120_n2_ob_by_06 red_green replaces=v120_on_bg_10 depth=3
+tr: Biri, iki yıl önceki bir kırgınlığı yeni bir tartışmanın ortasında yeniden gündeme getiriyor.
+talk: Eski bir kırgınlık geri geliyorsa ne anlatıyor: kapanmamış bir yara mı, eski bir alışkanlık mı?
+
+# v120_n2_ob_by_07 red_green replaces=v120_on_bg_07 construct=autonomy ev=none
+tr: Biri, sevgilisi "biraz yalnız kalmak istiyorum" deyip odaya geçince on dakika sonra kapıyı çalıp "iyi misin?" diye soruyor.
+talk: Ara isteyenin peşinden gitmek sence sevgi mi, alanına girmek mi? Bizde kaç dakika?
+
+# v120_n2_ob_by_08 red_green
+tr: Biri, büyük bir tartışmadan sonra yüz yüze konuşmak yerine ne hissettiğini uzun bir mesajla yazıyor.
+talk: Zor bir şeyi yazarak anlatmak aramıza mesafe mi koyar, yoksa işimizi kolaylaştırır mı?
+
+# v120_n2_ob_by_09 red_green replaces=v120_on_bg_06
+tr: Biri, kavgadan sonra sevgilisine çiçek gönderiyor ama ne olduğunu hiç konuşmuyor.
+talk: Bizde bir jest özrün yerini tutar mı, yoksa önce konuşmak mı lazım?
+
+// Yan Yana
+# v120_n2_ob_yy_01 predict replaces=v108_pr_onarim_baglanma_01
+tr: Küslükten sonra ilk adımı çoğu zaman nasıl atarsın? // "Çay ister misin?" gibi alakasız bir soruyla // Gelip yanına oturarak // Komik bir şey göndererek // Açıkça "konuşalım mı?" diyerek // Beklerim, ilk adım ondan gelsin
+
+# v120_n2_ob_yy_02 predict tone=light te=neşe
+tr: Kavganın ortasında aklından en çok ne geçer? // Haklı olduğumu nasıl anlatacağım // Bu konu nereden çıktı // Keşke biraz ara versek // Onu kırmadan nasıl söylerim // Galiba acıktım
+
+# v120_n2_ob_yy_03 predict
+tr: Bir tartışmadan sonra sende en uzun ne kalır? // Söylenen bir cümle // Ses tonu // Konunun çözülmemesi // Kendi söylediğim bir şey // Pek bir şey kalmaz
+
+# v120_n2_ob_yy_04 predict
+tr: Sana göre bir tartışma ne zaman gerçekten biter? // Biri özür dileyince // İkimiz de gülünce // Bir çözüm bulununca // Ertesi sabah her şey normale dönünce // Konuşup sarılınca
+
+# v120_n2_ob_yy_05 predict depth=3 fu=validate te=duyarlılık
+tr: Kırıldığını söylemeyi en çok ne zorlaştırır? // Abartıyormuşum gibi hissetmek // Kavgaya dönmesinden korkmak // Doğru kelimeyi bulamamak // Anlaşılmayacağını düşünmek // Zamanın hiç uygun olmaması
+
+# v120_n2_ob_yy_06 predict construct=self_disclosure
+tr: Kızgınken sende ilk ne olur? // Sesim yükselir // Susarım // Hızlı hızlı konuşurum // Odadan çıkmak isterim // Gülmeye başlarım
+
+# v120_n2_ob_yy_07 predict tone=light te=neşe
+tr: Biri sana kızgınken "sakin ol" dediğinde ne olur? // Gerçekten sakinleşirim // Daha çok sinirlenirim // "Ben sakinim!" diye bağırırım // Gülerim, çünkü komik geliyor
+
+# v120_n2_ob_yy_08 predict construct=support te=destek ev=neff_2009
+tr: Gergin geçen bir günün akşamı tartışma çıkmasın diye kendine ne yaparsın? // Önce bir şey yerim // Biraz yalnız kalırım // "Bugün gerginim" diye haber veririm // Erken yatarım // Yürüyüşe ya da spora çıkarım
+
+// Sırala
+# v120_n2_ob_sr_01 sirala replaces=v112_ob_sr_01
+tr: Bir tartışmadan sonra seni en çabuk ne yumuşatır? // Bir sarılma // "Orada haklısın" cümlesi // Bir saat kendi hâlime kalmak // Birlikte mutfağa girmek // Ortak bir şeye gülmek
+
+# v120_n2_ob_sr_02 sirala depth=3 fu=validate te=duyarlılık
+tr: Bir kavgada en çok neyi kaybetmekten korkarsın? // Haklılığımı // Ona olan yakınlığımı // Sakinliğimi // Kendime saygımı // O akşamı
+
+# v120_n2_ob_sr_03 sirala
+tr: Bir konuda tıkandığımızda bizi en çok hangisi açar? // Konuyu küçük parçalara bölmek // Önce ne hissettiğimizi söylemek // Bir orta yol aramak // Bir gece üstünde uyumak // Dışarıdan biri gibi bakmak
+
+# v120_n2_ob_sr_04 sirala
+tr: Barışırken en çok hangisini duymaya ihtiyaç duyarsın? // "Seni anlıyorum" // "Özür dilerim" // "Seni seviyorum" // "Bir dahakine şöyle yapalım" // "Ben de hata yaptım"
+
+# v120_n2_ob_sr_05 sirala
+tr: Kavgadan sonra hangisi seni en çok kırar? // Hiçbir şey olmamış gibi davranılması // Konunun başkalarına anlatılması // Saatlerce susulması // Özrün geç gelmesi // Aynı lafın tekrar edilmesi
+
+# v120_n2_ob_sr_06 sirala construct=empathic_accuracy tone=light te=neşe ev=none
+tr: Aramızda bir şeylerin gerildiğini en çok neyden anlarsın? // Kısa cevaplardan // Sessiz bir yemekten // Telefona dalmaktan // Kapıların biraz sert kapanmasından // "Yok bir şey" cümlesinden
+
+// Sen Olsan Ne Yapardın?
+# v120_n2_ob_so_01 what_would_you_do tone=light te=neşe
+tr: Kavganın ortasında partnerin birden gülmeye başladı. Ne yaparsın? // Ben de gülerim, kavga biter // "Neye gülüyorsun?" diye sorarım // Biraz alınırım // Gülüp sonra konuya dönerim
+
+# v120_n2_ob_so_02 what_would_you_do ev=neff_2009
+tr: Bir tartışmadan sonra asıl derdinin konu değil, o günkü yorgunluğun olduğunu fark ettin. Ne yaparsın? // Hemen söyleyip özür dilerim // Akşam sakin bir anda anlatırım // Ona da sorarım: senin için de öyle miydi? // Bir dahakine yorgunken haber veririm
+
+# v120_n2_ob_so_03 what_would_you_do
+tr: Barıştınız ama partnerin hâlâ biraz mesafeli. Ne yaparsın? // Biraz daha zaman tanırım // "Hâlâ bir şey var mı?" diye sorarım // Küçük bir jest yaparım // Ben de mesafemi korurum
+
+# v120_n2_ob_so_04 what_would_you_do depth=3 fu=validate
+tr: Partnerin içtenlikle özür diledi ama sen henüz hazır değilsin. Ne yaparsın? // "Biraz zamana ihtiyacım var" derim // Kabul eder, kırgınlığımı sonra anlatırım // Neyi anladığını sormak isterim // Sarılırım ama konuşmayı yarına bırakırım
+
+# v120_n2_ob_so_05 what_would_you_do tone=light te=neşe
+tr: Tartışmanın tam ortasında kapı çaldı, misafir geldi. Ne yaparsın? // Hiçbir şey olmamış gibi davranırız // Bir bakışla "sonra" deriz // Gergin olduğumuz belli olur // Misafire durumu gülerek söyleriz
+
+// Fark Ettim
+# v120_n2_ob_fe_01 fark_ettim replaces=v120_on_fe_04 construct=appreciation te=takdir ev=algoe_2016
+tr: Barışmak için onun attığı küçük bir adım, bir özürden daha çok şey söylediği oldu mu?

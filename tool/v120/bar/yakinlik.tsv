@@ -1,0 +1,100 @@
+v108_yk_d_03	keep	K M2 H2 Y2 O2 G1		söylemek isteyip söyleyemediğin: davetli, derin
+v108_yk_d_05	cut	C0 M1 H1 Y1 O0 G2		baş başa akşam isteği genel
+v108_yk_d_06	cut	C0 M1 H0 Y1 O0 G2		telefonsuz/yürüyüş: planlama listesi
+v112_yk2_dl_01	keep	K M2 H2 Y2 O2 G2		yakınlıktan önce sorulmasını istediğin soru
+v112_yk2_dl_02	keep	K M2 H2 Y2 O2 G2		içten "evet"i ne hissettirir: rıza
+v112_yk2_dl_03	keep	K M2 H2 Y2 O2 G2		"bugün değil"e en sevdiğin karşılık
+v112_yk2_dl_04	keep	K M2 H1 Y2 O2 G2		yakın bir akşamın en güzel kısmı: öncesi, an, sonrası
+v120_ya_dl_01	cut	C0 M2 H1 Y1 O0 G2		"en yakın hissettiğin an" her bankada var
+v108_yk_ht_01	cut	C7 M1 H0 Y1 O0 G2		Hızlı Tur sıfırlandı; el/omuz bilgi
+v108_yk_ht_03	cut	C7 M0 H0 Y1 O0 G2		fısıltı/bakış
+v108_yk_ht_04	cut	C7 M0 H0 Y0 O0 G2		mum/müzik
+v120_ya_ht_01	cut	C7 M1 H0 Y1 O0 G2		kaşık/yüz yüze: bilgi
+v120_ya_ht_02	cut	C7 M0 H0 Y1 O0 G2		öpücük temposu
+v120_ya_ht_03	cut	C7 M0 H0 Y0 O0 G2		çarşaf kumaşı
+v120_ya_ht_04	cut	C7 M1 H0 Y1 O0 G2		banyo/dans
+v120_ya_ht_05	cut	C7 M1 H0 Y1 O1 G2		hazırlık/doğal hâl
+v120_ya_ht_06	cut	C7 M1 H0 Y1 O0 G2		hazırlamak/bulmak
+v120_ya_ht_07	cut	C7 M0 H0 Y1 O0 G2		iltifatın yeri
+v120_ya_ht_08	cut	C7 M0 H0 Y0 O0 G2		kapı/mutfak
+v120_ya_ht_09	cut	C7 M0 H0 Y0 O0 G2		ışık
+v120_ya_ht_10	cut	C7 M0 H0 Y0 O0 G2		notun yeri
+v120_ya_ht_11	cut	C7 M0 H0 Y1 O0 G2		müzik listesi
+v120_ya_ht_12	cut	C7 M1 H0 Y1 O1 G2		uyandırmak
+v120_ya_ht_13	cut	C7 M0 H0 Y0 O0 G2		sarılma yönü
+v120_ya_ht_14	cut	C7 M1 H0 Y1 O1 G2		konuşmanın ışığı
+v120_ya_ht_15	cut	C7 M0 H0 Y0 O0 G2		ellerin yeri
+v120_ya_ht_16	cut	C7 M0 H0 Y0 O0 G2		yatakta yemek
+v120_ya_ht_17	cut	C7 M0 H0 Y0 O0 G2		hediye
+v120_ya_ht_18	cut	C7 M0 H0 Y0 O0 G2		yağmur/kar
+v108_yk_pr_01	rewrite	R2 M2 H1 Y2 O1 G2		sarılma/bakış/söz → "hâlâ çözemediğim işaret"
+v108_yk_pr_02	cut	C0 M1 H0 Y1 O0 G2		yorgun gün listesi
+v108_yk_pr_04	cut	C8 M2 H1 Y1 O1 G2		rahatsızlığı söylemek: Arzu ar_so_01'de
+v108_yk_pr_06	cut	C8 M2 H1 Y2 O1 G2		sonrası: ya_sr_04 ve yk_by_07 taşıyor
+v109_pr_yakinlik_02	keep	K M2 H1 Y2 O2 G2		"istemiyorum"u nasıl söylemek kolay: "sorulmasını beklerim" dürüst
+v109_pr_yakinlik_04	cut	C8 M2 H0 Y1 O1 G2		konuşmanın zamanı: ya_sr_02 ile aynı
+v112_yk2_pr_01	cut	C0 M1 H0 Y1 O1 G2		"yavaş gidelim" demek: ölçek gibi
+v112_yk2_pr_02	cut	C0 M2 H0 Y1 O1 G2		konuşulacak konu listesi
+v120_ya_pr_01	keep	K M2 H2 Y2 O2 G2		söylemeyi zorlaştıran: korku, kelime, utanç
+v120_ya_pr_02	keep	K M2 H2 Y2 O2 G2		kendini cesur hissettiğin an
+v108_yk_tot_02	cut	C0 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+v108_yk_tot_03	cut	C0 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+v108_yk_tot_06	cut	C0 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+v108_yk_tot_08	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+v109_tot_yakinlik_01	cut	C7 M0 H0 Y0 O0 G2		Bu mu O mu emekli
+v109_tot_yakinlik_02	cut	C0 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+v120_ya_tt_01	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+v120_ya_tt_02	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+v120_ya_tt_03	cut	C0 M1 H0 Y1 O1 G2		Bu mu O mu emekli
+v120_ya_tt_04	cut	C0 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+v109_who_yakinlik_01	keep	K M1 H1 Y2 O2 G2		sarılırken ilk bırakan olmak istemeyen
+v109_who_yakinlik_02	cut	C4 M0 H0 Y1 O0 G1		sürpriz hazırlamaya yatkın: emek kıyası
+v109_who_yakinlik_03	keep	K M2 H2 Y2 O2 G2		isteğini önce şakayla söyleyen
+v120_ya_wm_01	keep	K M2 H1 Y2 O2 G2		yakınlaşmadan önce sohbete ihtiyaç: kullanım kılavuzu
+v120_ya_wm_02	keep	K M1 H2 Y2 O2 G2		tatlı lakaplar: lakap listesi hikâye çağırır
+v120_ya_wm_03	cut	C7 M0 H0 Y1 O0 G2		müziği kim seçer
+v120_ya_wm_04	cut	C8 M0 H1 Y1 O0 G2		yorgan çalmak: her bankada
+v120_ya_wm_05	cut	C0 M0 H1 Y1 O0 G2		önce uyuyan: klişe
+v120_ya_wm_06	cut	C0 M1 H1 Y1 O1 G2		anıyı hatırlayan: hafıza yarışı
+v120_ya_wm_90	cut	C7 M0 H0 Y0 O0 G2		mum yakmayı unutmayan: tuhaf varsayım
+v108_yk_wwyd_01	cut	C6 M2 H0 Y0 O0 G2		sınırı duyunca: üç seçenek de bariz doğru
+v108_yk_wwyd_02	cut	C6 M2 H0 Y1 O1 G2		eş yorgun: herkes sarılır
+v108_yk_wwyd_04	keep	K M2 H1 Y2 O2 G2		romantik sürpriz ama stresli gün: gerçek çatışma
+v108_yk_wwyd_05	cut	C8 M2 H1 Y1 O0 G2		yeni şey denemek: Cesur Gece'de
+v109_wwyd_yakinlik_01	cut	C6 M2 H0 Y0 O0 G2		çekingen eş: bariz
+v109_wwyd_yakinlik_02	keep	K M2 H2 Y2 O2 G2		hazır değil ama sen kırıldın: dürüst seçenekler
+v109_wwyd_yakinlik_03	cut	C0 M2 H0 Y1 O1 G2		hoşlandıklarını sormak
+v109_wwyd_yakinlik_04	keep	K M2 H1 Y2 O2 G2		uzun süredir mesafe: yaklaşım farkları
+v109_wwyd_yakinlik_05	cut	C6 M2 H0 Y0 O0 G2		sınır çakışması: bariz
+v120_rv_v108_yk_wwyd_03	keep	K M2 H1 Y2 O2 G2		farklı beklentiler: en sık sorun, sakin çerçeve
+v120_rv_v108_yk_kk_05	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v120_ya_kk_01	cut	C0 M1 H0 Y0 O0 G2		Kaç Kalp emekli; rahatlık ölçer
+v120_ya_kk_02	cut	C8 M2 H0 Y1 O1 G2		Kaç Kalp emekli; "bugün değil" sr_04'te
+v120_ya_kk_03	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v120_ya_kk_04	cut	C0 M1 H0 Y0 O0 G2		Kaç Kalp emekli
+v120_ya_kk_05	cut	C0 M1 H0 Y1 O1 G2		Kaç Kalp emekli
+v120_ya_kk_06	cut	C0 M1 H0 Y0 O0 G2		Kaç Kalp emekli; bariz
+v120_ya_kk_07	rewrite	R2 M2 H1 Y1 O1 G2		ilk adımın cesareti → "ne zaman cesaret ister" (yk_yy_06)
+v120_ya_kk_08	cut	C0 M1 H0 Y0 O0 G2		Kaç Kalp emekli
+v120_ya_kk_09	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v109_sr_yakinlik_01	cut	C0 M1 H0 Y1 O0 G2		selam/mesaj/akşam: genel
+v109_sr_yakinlik_03	cut	C0 M1 H0 Y1 O0 G2		genel "ne iyi gelir"
+v109_sr_yakinlik_04	keep	K M2 H2 Y2 O2 G2		"bugün değil" diyebilmek için ne gerek: rıza zemini
+v120_rv_v108_yk_sr_01	cut	C0 M1 H0 Y1 O0 G2		sarılma/sohbet/yürüyüş genel
+v120_ya_sr_01	cut	C0 M1 H0 Y1 O0 G2		güzel gece: soyut
+v120_ya_sr_02	keep	K M2 H1 Y2 O2 G2		konuyu açmanın en rahat yolu: yürürken, yazarak
+v120_ya_sr_03	keep	K M2 H1 Y2 O2 G2		dokunuş ne anlatır: şefkat mi arzu mu, yanlış okumayı açar
+v120_ya_sr_04	keep	K M2 H1 Y2 O2 G2		yakın bir anın ardından duymak istenen cümle
+v120_ya_sr_05	rewrite	R2 M2 H1 Y1 O1 G2		yoğun haftada yakınlık → "en küçük ama yeten hâl" (yk_yy_05)
+v120_ya_sr_06	cut	C0 M1 H0 Y1 O0 G2		kaçamak listesi
+v120_ya_bg_01	cut	C6 M2 H0 Y0 O0 G2		sormak: bariz
+v120_ya_bg_02	rewrite	R3 M2 H1 Y2 O1 G2		sonrası sarılmak → bölen Bayrak yk_by_07
+v120_ya_bg_03	cut	C6 M1 H0 Y1 O0 G2		bariz
+v120_ya_bg_04	cut	C6 M1 H0 Y0 O0 G2		bariz
+v120_ya_bg_05	rewrite	R3 M2 H1 Y2 O1 G2		yatakta telefon → somut durum yk_by_02
+v120_ya_bg_06	cut	C8 M1 H0 Y1 O1 G2		mahrem şakalar: Cesur Gece cg_ww_04 taşıyor
+v120_ya_bg_07	cut	C6 M1 H0 Y1 O0 G2		bariz
+v120_ya_bg_08	cut	C8 M1 H0 Y1 O0 G2		planlı yakınlık: Arzu ar_by_05
+v120_ya_bg_09	cut	C6 M1 H0 Y1 O0 G2		bariz
+v120_ya_bg_10	cut	C8 M1 H0 Y1 O1 G2		uzman desteği: Evlilik ev_by_06
+v120_ya_bg_11	cut	C0 M0 H0 Y1 O0 G2		duş ritüeli

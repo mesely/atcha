@@ -1,0 +1,75 @@
+pr_flortoz_03	cut	C7 M1 H0 Y1 O0 G2		dans şarkısı: bilgi
+tot_flortoz_03	cut	C7 M0 H0 Y1 O0 G2		emekli aile; koku trivia
+tot_flortoz_04	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+tot_flortoz_05	cut	C7 M0 H0 Y1 O0 G2		şık mı rahat mı
+tot_flortoz_07	cut	C0 M1 H0 Y1 O0 G2		mesaj mı yüz yüze mi
+tot_flortoz_08	cut	C7 M0 H0 Y1 O0 G2		öpücük saati
+v108_pr_flortoz_01	cut	C0 M1 H0 Y1 O1 G2		hazırlık listesi: genel
+v108_pr_flortoz_04	cut	C0 M1 H0 Y1 O1 G2		dansta sevilen: genel
+v108_pr_flortoz_06	cut	C0 M1 H0 Y1 O0 G2		sürpriz mesaja tepki: sıradan
+v108_tot_flortoz_01	cut	C7 M0 H0 Y1 O0 G2		emekli aile
+v108_tot_flortoz_03	cut	C7 M0 H0 Y1 O0 G2		emekli aile
+v108_who_flortoz_04	cut	C0 M1 H0 Y1 O1 G2		mesajla güldüren: sıradan
+v108_who_flortoz_05	cut	C0 M0 H0 Y1 O1 G2		dans pistinde rahat: bilgi
+v110_fl_dl_04	keep	K M2 H2 Y2 O2 G2		yazıp gönderemediğin cümle: merak boşluğu
+v112_fl_dl_01	cut	C0 M1 H1 Y1 O1 G2		aklından geçen ilk cümle: genel
+v112_fl_dl_02	cut	C0 M1 H0 Y1 O1 G2		gizli mesaj görevi: sıradan
+v112_fl_dl_03	keep	K M2 H2 Y2 O2 G2		film sahnesi gibi hatırlanan akşam
+v112_fl_dl_04	cut	C0 M1 H0 Y1 O1 G2		flörtöz mesaj listesi; Yan Yana'da daha iyisi
+v112_fl_dl_05	cut	C0 M1 H0 Y1 O0 G2		soyut sohbet daveti
+v112_fl_kk_01	cut	C6 M1 H0 Y0 O1 G2		emekli Kaç Kalp
+v112_fl_kk_03	cut	C6 M1 H0 Y0 O0 G2		emekli Kaç Kalp; bariz
+v112_fl_kk_04	rewrite	R2 M2 H0 Y1 O1 G2		"bugün çok çekicisin" → Yan Yana: iltifata iç tepki
+v112_fl_kk_05	cut	C6 M1 H0 Y0 O0 G2		emekli Kaç Kalp
+v112_fl_kk_06	cut	C6 M1 H0 Y0 O0 G2		emekli Kaç Kalp
+v112_fl_sr_01	cut	C0 M1 H0 Y1 O1 G2		randevu öncesi: genel
+v112_fl_sr_02	cut	C8 M2 H0 Y1 O1 G2		iltifat koşulları: Takdir'de ve Yan Yana'da
+v112_fl_sr_03	cut	C0 M1 H0 Y1 O0 G2		akşam listesi
+v112_fl_sr_04	keep	K M2 H1 Y2 O2 G2		sevgilinin seni çeken hâli: yan yana çok konuşturur
+v112_fl_sr_05	keep	K M2 H1 Y2 O2 G2		gizli işaret seçmek: ortak dil kurar
+v112_fl_ww_01	cut	C0 M1 H0 Y1 O1 G2		göz kırpma: sıradan
+v112_fl_ww_02	cut	C0 M2 H0 Y1 O1 G2		yorgun sevgili: seçenekler bariz
+v112_fl_ww_03	cut	C0 M2 H0 Y1 O1 G2		iltifata tepki: Yan Yana'da keskinleşti
+v112_fl_ww_04	keep	K M2 H1 Y2 O2 G2		flörtöz mesaja kısa cevap: reddedilme hassasiyeti, dört makul yol
+v112_fl_ww_05	cut	C0 M1 H0 Y1 O1 G2		yıldönümü sürprizi: sıradan
+v120_fl_dl_01	keep	K M2 H2 Y2 O2 G2		ilk buluşmada söylenemeyen
+v120_fl_dl_02	cut	C8 M2 H2 Y2 O1 G2		sr_04 (seni çeken hâli) ile aynı fikir
+v120_fl_dl_03	keep	K M2 H2 Y2 O2 G2		anlamı bilinen bakış: ortak kod
+v120_fl_kk_01	cut	C6 M1 H0 Y0 O0 G2		emekli Kaç Kalp
+v120_fl_kk_02	cut	C6 M1 H0 Y0 O1 G2		emekli Kaç Kalp
+v120_fl_kk_03	rewrite	R2 M2 H1 Y1 O1 G2		iltifatı kabul zorluğu → Yan Yana: iltifata iç tepki
+v120_fl_kk_04	cut	C0 M1 H0 Y0 O1 G2		emekli Kaç Kalp
+v120_fl_kk_05	cut	C8 M2 H0 Y0 O1 G2		"hayır" diyebilmek Sen Olsan'da ("bugün değil")
+v120_fl_pr_01	keep	K M1 H1 Y2 O2 G2		flörtöz mesaj zamanı: "aynı odadayken" ile tatlı
+v120_fl_pr_02	cut	C0 M1 H0 Y1 O1 G2		davet biçimi: genel
+v120_fl_pr_03	cut	C0 M1 H1 Y2 O1 G2		"flört tarzın" bilinen soru; yy_04 daha özgül
+v120_fl_pr_04	keep	K M1 H1 Y2 O2 G2		flörtte sevilen an: "beklemenin kendisi"
+v120_fl_pr_05	keep	K M2 H2 Y2 O2 G2		ilk tanışmada etkilemek için ne yaptın: anı ve itiraf
+v120_fl_sr_01	cut	C0 M1 H0 Y1 O1 G2		kur biçimi: genel
+v120_fl_sr_02	cut	C0 M1 H0 Y1 O1 G2		bakışma: sığ
+v120_fl_sr_03	keep	K M1 H1 Y2 O2 G2		market sırası, düğün, sofra: Türk hayatından flört yerleri
+v120_fl_sr_04	keep	K M2 H1 Y2 O2 G2		kendini çekici hissettiğin an
+v120_fl_sr_05	keep	K M2 H1 Y2 O2 G2		"yeniden tanışıyormuş gibi" birlikte yenilik
+v120_fl_tt_01	cut	C7 M0 H0 Y1 O0 G2		emekli aile
+v120_fl_wm_01	keep	K M1 H1 Y2 O2 G2		yazıp silip yeniden yazan
+v120_fl_wm_02	keep	K M1 H1 Y2 O2 G2		"bir daha söyle" diyen
+v120_fl_wm_03	keep	K M1 H1 Y2 O2 G2		şarkıyı bakarak söyleyen
+v120_fl_wm_04	cut	C0 M1 H0 Y1 O1 G2		tatlı cevap: belirsiz
+v120_fl_ww_01	cut	C0 M1 H0 Y1 O1 G2		yeni kıyafet: sıradan
+v120_fl_ww_02	keep	K M2 H1 Y2 O2 G2		"bugün değil"e zarif karşılık: rıza
+v120_fl_ww_03	keep	K M1 H1 Y2 O2 G2		flörtöz mesaj ve yanında annen
+v120_fl_ww_04	cut	C8 M1 H0 Y1 O1 G2		düğünde süzmek: ww_01 ve hg_04 ile aynı
+v120_fl_ww_05	keep	K M1 H1 Y2 O2 G2		gece yarısı "uyudun mu?": tanıdık ve tatlı
+v120_rv_v108_pr_flortoz_05	cut	C0 M1 H0 Y1 O1 G2		romantik akşamın başladığı an: genel
+v120_rv_v108_who_flortoz_01	cut	C0 M0 H0 Y1 O1 G2		yolda şarkı: sığ
+v120_rv_wyr_flortoz_02	cut	C0 M1 H0 Y1 O1 G2		emekli aile
+who_flortoz_02	cut	C0 M1 H0 Y1 O1 G2		bakışla anlatan: genel
+who_flortoz_03	cut	C0 M1 H0 Y1 O1 G2		cesur iltifat: genel
+who_flortoz_05	cut	C3 M0 H0 Y1 O0 G1		aynaya bakan: hafif olumsuz atıf
+who_flortoz_07	keep	K M1 H1 Y2 O2 G2		iltifat ederken kızaran
+wyr_flortoz_01	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+wyr_flortoz_03	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+wyr_flortoz_04	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+wyr_flortoz_05	rewrite	R2 M2 H1 Y1 O1 G2		ilk adım → Yan Yana, dört makul hâl
+wyr_flortoz_06	cut	C0 M0 H0 Y1 O0 G2		emekli aile
+wyr_flortoz_07	cut	C0 M1 H0 Y1 O0 G2		emekli aile

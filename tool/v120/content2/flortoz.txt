@@ -1,0 +1,92 @@
+// 1.2 Neşter II — Altın Çıta — flortoz (tier 2, tone=flirty). Oyunbaz, zevkli, grafik değil; "bugün değil"e saygı.
+// Kalan aileler: günlük, Yan Yana, Sırala, Hangimiz, Sen Olsan. Bu mu, O mu? ve Kaç Kalp emekli.
+
+// ---- Günün sorusu
+@ pack=flortoz tone=flirty depth=2 construct=appreciation te=flört fu=capitalize
+
+# v120_n2_fl_gs_01 daily
+tr: Beni hiç tanımayan biri gibi ilk kez görsen, dikkatini ilk ne çekerdi?
+
+// ---- Yan Yana
+@ pack=flortoz tone=flirty depth=2 construct=self_disclosure te=flört fu=curiosity
+
+# v120_n2_fl_yy_01 predict replaces=v120_fl_kk_03,v112_fl_kk_04
+tr: Sana "bugün çok çekicisin" dendiğinde içinden ilk ne geçer? // "Biliyorum" // "Kibarlık yapıyor" // Konuyu hemen değiştirmek isterim // Kızarırım, o kadar
+
+# v120_n2_fl_yy_02 predict replaces=wyr_flortoz_05
+tr: Flörtte ilk adımı atmak sana nasıl gelir? // Severim, çoğu zaman ben atarım // Atarım ama arada beklenmek isterim // Beklenmeyi severim // Güne göre değişir
+
+# v120_n2_fl_yy_03 predict construct=play
+tr: Aramızdaki flört en çok ne zaman canlanıyor? // Bir yere hazırlanırken // Tatilde // Biraz atıştıktan sonra // Kalabalık bir ortamda // Sıradan bir hafta içi akşamı
+
+# v120_n2_fl_yy_04 predict construct=play te=neşe
+tr: Flört ederken en çok hangi hâline güvenirsin? // Esprilerime // Bakışlarıma // Sesime // Kokuma // Hiçbirine, şansıma
+
+# v120_n2_fl_yy_05 predict construct=appreciation te=takdir
+tr: Bir iltifatın tam isabet olması için neyini övmeli? // Görünüşümü // Kokumu // Sesimi // Bir hareketimi // Zekâmı
+
+# v120_n2_fl_yy_06 predict construct=shared_meaning te=yakınlık
+tr: Sence aramızdaki ilk kıvılcım ne zaman çaktı? // İlk bakışta // İlk konuşmada // Bir şakada // Aylar içinde, yavaş yavaş // Hâlâ çakıp duruyor
+
+# v120_n2_fl_yy_07 predict construct=play
+tr: Flörtöz bir mesajda en çok neye bayılırsın? // Ses kaydına // Yarım bırakılmış bir cümleye // Bir fotoğrafa // Eski bir anıya göndermeye
+
+// ---- Sırala
+@ pack=flortoz tone=flirty depth=2 construct=self_disclosure te=flört fu=curiosity
+
+# v120_n2_fl_sr_01 sirala construct=self_expansion ev=aron_2000
+tr: Hangisi sende en çok "ilk günler" hissini geri getirir? // Bir yerde beni beklerken görmek // Yeni bir kıyafetle karşılaşmak // Gizlice el tutmak // Uzun uzun mesajlaşmak // Yabancı bir şehirde baş başa olmak
+
+# v120_n2_fl_sr_02 sirala construct=appreciation te=takdir
+tr: Benim hangi sesim sana en çekici gelir? // Sabah uykulu sesin // Gülerken çıkan sesin // Fısıltın // Telefondaki sesin // Heyecanla bir şey anlatırken
+
+# v120_n2_fl_sr_03 sirala construct=play te=neşe
+tr: Flörtöz bir akşamı en hızlı ne söndürür? // Bir iş telefonu // Aile grubundan gelen mesaj // Fazla dolu bir mide // Yorgunluk // Bir tartışmanın kalıntısı
+
+# v120_n2_fl_sr_04 sirala construct=play
+tr: Kaçamak bir öpücük için en heyecanlı yer hangisi? // Asansör // Sinemanın karanlığı // Kırmızı ışıkta, arabada // Yağmur altında // Bir düğünün kalabalığında
+
+# v120_n2_fl_sr_05 sirala
+tr: Uzun bir günün ardından seni flörte en hızlı ne açar? // Bir duş ve temiz kıyafet // Sevdiğim müzik // Güzel bir yemek // Biraz kahkaha // Önce biraz uyku
+
+// ---- Hangimiz?
+@ pack=flortoz tone=flirty depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n2_fl_hg_01 who_more
+tr: Hangimiz bir buluşmadan önce üç kez kıyafet değiştirir?
+
+# v120_n2_fl_hg_02 who_more
+tr: Hangimiz bir bakışma yarışında önce gülmeye başlar?
+
+# v120_n2_fl_hg_03 who_more te=flört
+tr: Hangimiz ötekinin sesli mesajını birkaç kez dinler?
+
+# v120_n2_fl_hg_04 who_more te=flört
+tr: Hangimiz kalabalıkta ötekini uzaktan süzerken yakalanır?
+
+# v120_n2_fl_hg_05 who_more te=flört
+tr: Hangimiz bir iltifatı hiç bekletmeden bir iltifatla geri yollar?
+
+# v120_n2_fl_hg_06 who_more te=flört
+tr: Hangimiz ötekinin kokusunu kıyafetlerinde arar?
+
+// ---- Sen Olsan Ne Yapardın?
+@ pack=flortoz tone=flirty depth=2 construct=play te=flört fu=curiosity
+
+# v120_n2_fl_so_01 what_would_you_do depth=1 te=neşe
+tr: Sevgilin bir davette senin hiç bilmediğin bir dans figürüyle herkesi şaşırttı. Ne yaparsın? // Yanına gidip eşlik ederim // Uzaktan alkışlarım // Eve dönünce özel gösteri isterim // Telefonu çıkarıp videoya alırım
+
+# v120_n2_fl_so_02 what_would_you_do depth=1 te=neşe
+tr: Sevgilin sana yazdığı flörtöz mesajı yanlışlıkla aile grubuna gönderdi. Ne yaparsın? // Hemen ekran görüntüsünü alırım // Gruba bir espriyle yetişirim // Onu arayıp birlikte gülüp ağlarız // Sessizce silmesini beklerim
+
+# v120_n2_fl_so_03 what_would_you_do depth=1 te=neşe
+tr: Sevgilin "beni ilk gördüğün gün ne giymiştim?" diye sordu; hiç hatırlamıyorsun. Ne yaparsın? // Dürüstçe itiraf ederim // Kendimden emin uydururum // "Gözlerine bakıyordum" derim // Konuyu bir öpücükle kapatırım
+
+# v120_n2_fl_so_04 what_would_you_do construct=responsiveness te=duyarlılık
+tr: Sevgilin bir buluşma için hazırlanmış seni bekliyor; sen işten çok yorgun döndün. Ne yaparsın? // Duş alıp yine de çıkarız // Evde aynı şıklıkta bir akşam öneririm // Dürüstçe başka güne erteleriz // Yarım saat kestirip sonra çıkarız
+
+# v120_n2_fl_so_05 what_would_you_do construct=self_expansion ev=aron_2000
+tr: Sevgilin tanıştığınız mekâna gelip yanına oturdu ve "tanışıyor muyuz?" dedi. Ne yaparsın? // Oyuna girip kendimi yeniden tanıtırım // Gülmekten oyunu bozarım // İlk günkü sözlerimi tekrarlarım // Ona numaramı yazıp uzatırım
+
+# v120_n2_fl_so_06 what_would_you_do depth=1
+tr: Arkadaş sofrasında sevgilin masanın altından ayağıyla sana dokundu. Ne yaparsın? // Hiç bozmadan karşılık veririm // Gülmemek için kendimi zor tutarım // Bakışımla "sonra" derim // Yanlış ayak mı diye endişelenirim

@@ -1,0 +1,142 @@
+d_017	rewrite	R1 M2 H2 Y1 O1 G2		fikir iyi, ifade sıradan; çocukken verilen "kesin şöyle olacağım" sözüne bağlandı
+d_024	cut	C0 M1 H1 Y0 O0 G2		genel gurur sorusu; iyi haber şeridinde daha özgülleri var
+d_028	rewrite	R1 M1 H2 Y2 O1 G2		"fikrin değişti mi" listelerden tanıdık; gülümseyerek bakılan eski fikre çevrildi
+d_033	rewrite	R1 M1 H2 Y1 O1 G2		alışkanlık bilgisi; kendini yaparken yakalayıp gülünen huya çevrildi
+d_037	cut	C0 M1 H1 Y1 O0 G2		listelerden tanıdık
+d_043	cut	C0 M1 H1 Y1 O0 G2		genel "iyi ki" dönemeci
+d_047	cut	C8 M2 H1 Y0 O0 G2		destek sorusu; Yanımda'da özgülleri var
+d_052	rewrite	R1 M1 H2 Y1 O1 G2		tavsiye sorusu tanıdık; o gün kızılıp yıllar sonra hak verilen söze çevrildi
+d_059	cut	C0 M1 H1 Y1 O0 G2		bilgi, devamı yok
+d_122	rewrite	R1 M1 H0 Y1 O0 G2		soyut; "benden kaptığın laf" somut ve oyunlu
+d_123	cut	C0 M1 H1 Y1 O0 G2		genel; merdivende daha iyisi var
+d_124	cut	C8 M2 H1 Y1 O0 G2		Yanımda'daki yük sorularıyla aynı fikir
+d_127	keep	K M2 H2 Y2 O2 G2		geleceğe dönük nostalji: taze, ortak anlam
+d_128	keep	K M2 H2 Y2 O2 G2		özerklik ve beklentiler; iki cevap yan yana konuşturur
+d_129	keep	K M2 H2 Y2 O2 G2		"bizde böyle yapılır" Türk çiftinin tam gündemi
+d_254	cut	C0 M1 H1 Y1 O0 G2		varsayımsal "birlikte yaşasak"; Birlikte Yaşam konusunun işi
+d_256	cut	C8 M1 H1 Y1 O0 G2		kariyer/gelecek konusu
+d_258	cut	C8 M1 H0 Y1 O0 G2		para konusu, d4
+d_264	cut	C0 M1 H1 Y0 O0 G2		genel
+d_270	cut	C0 M1 H0 Y0 O0 G2		ifade bulanık
+gs_derin_01	cut	C0 M0 H0 Y0 O0 G2		ölçek; iki sayı yan yana sohbet açmıyor
+gs_derin_02	cut	C0 M1 H1 Y0 O0 G2		genel "aklını ne meşgul ediyor"
+gs_derin_03	cut	C7 M0 H0 Y1 O0 G2		pazartesi hissi bilgisi
+gs_derin_04	cut	C0 M1 H1 Y1 O1 G2		fena değil ama çıtanın altında
+gs_derin_06	cut	C0 M0 H0 Y0 O0 G2		devamı yok
+gs_derin_07	cut	C0 M1 H1 Y1 O1 G2		sevimli ama taze değil
+pr_derin_01	cut	C8 M1 H1 Y1 O0 G2		zor gün Yanımda'da
+pr_derin_02	cut	C0 M1 H1 Y1 O0 G2		karar tarzı bilgisi
+pr_derin_03	cut	C0 M0 H0 Y0 O0 G2		ölçek
+pr_derin_04	cut	C0 M1 H1 Y1 O1 G2		çıtanın altında
+pr_derin_05	cut	C8 M1 H1 Y1 O1 G2		yorgunluk Yanımda'nın işi
+pr_derin_06	cut	C0 M1 H1 Y1 O0 G2		"genç kendine" klişe
+pr_derin_07	rewrite	R2 M2 H1 Y2 O1 G2		öz-şefkat fikri iyi; iç sesin kime benzediğine çevrildi (günlük seçenekli)
+pr_derin_09	cut	C0 M0 H0 Y0 O0 G2		bilgi
+pr_derin_10	cut	C0 M0 H1 Y1 O0 G2		hobi bilgisi
+pr_derin_11	cut	C8 M2 H1 Y1 O1 G2		Yanımda merdiveninde yardım istemek var
+v105_sr_derin_02	cut	C8 M2 H0 Y1 O0 G2		destek türü Yanımda'da
+v107_d_12	cut	C0 M1 H0 Y1 O0 G1		büyük konu, seçenekler hikâye çağırmıyor; gelecek konusunun işi
+v107_d_13	cut	C0 M0 H0 Y0 O0 G1		ölçek, sohbet açmıyor
+v107_d_14	keep	K M2 H2 Y2 O2 G2		evde konuşulmayanı bize açmak: güçlü davet
+v108_wwyd_derin_02	cut	C8 M1 H0 Y1 O0 G2		İletişim'de daha iyileri var
+v109_who_derin_01	rewrite	R1 M0 H1 Y1 O0 G2		"içine döner" düz; kafasında toplantı yapan sevimli tuhaflığa çevrildi
+v109_who_derin_02	cut	C0 M0 H1 Y1 O1 G2		tahmin edilebilir
+v112_de_dl_01	keep	K M2 H2 Y1 O2 G2		"ipucu da yeter" kapısı akıllı ve güvenli
+v112_de_dl_02	cut	C0 M1 H0 Y0 O0 G2		soyut
+v112_de_dl_03	cut	C8 M2 H2 Y1 O0 G2		merdivendeki "seni değiştiren an" ile aynı
+v112_de_dl_04	cut	C0 M1 H1 Y1 O0 G2		ifade dağınık
+v112_de_dl_06	cut	C0 M1 H0 Y0 O0 G2		ölçek, kendini puanlatıyor
+v112_de_hz_01	cut	C0 M1 H0 Y1 O0 G2		bilgi
+v112_de_hz_02	keep	K M2 H1 Y2 O2 G2		zor günü anlatma zamanlaması: kullanım kılavuzu
+v112_de_hz_03	cut	C0 M0 H0 Y1 O1 G2		süs
+v112_de_hz_04	cut	C0 M0 H1 Y0 O0 G2		devamı yok
+v112_de_hz_05	cut	C8 M2 H1 Y1 O0 G2		hz_02 ile aynı fikir
+v112_de_hz_06	keep	K M1 H1 Y2 O2 G2		gece yarısı ya da uzun yol: anı çağırır
+v112_de_hz_07	keep	K M2 H1 Y2 O2 G2		hayali saklamak/söylemek: güzel ve bölen
+v112_de_hz_08	cut	C0 M0 H0 Y1 O0 G2		tercih
+v112_de_hz_09	cut	C0 M1 H0 Y1 O0 G2		düz
+v112_de_hz_10	keep	K M1 H2 Y2 O2 G2		koku mu ses mi: hemen bir anıya götürür
+v120_de_dl_01	keep	K M2 H2 Y2 O2 G2		sıradan salıda iyi hayat: ortak anlam, taze
+v120_de_hz_01	cut	C0 M0 H0 Y1 O0 G2		meta
+v120_de_hz_02	cut	C8 M1 H1 Y1 O1 G2		hz_06 ile aynı fikir
+v120_de_hz_03	cut	C0 M1 H0 Y1 O0 G2		düz
+v120_de_hz_04	cut	C0 M1 H0 Y1 O1 G2		çıtanın altında
+v120_de_hz_05	keep	K M1 H2 Y2 O2 G2		eski günlük: komik ve açıcı
+v120_de_hz_06	cut	C8 M1 H1 Y1 O1 G2		koku/ses ikiliği ile aynı
+v120_de_hz_07	cut	C0 M0 H0 Y1 O0 G2		devamı yok
+v120_de_hz_08	cut	C8 M1 H1 Y1 O1 G2		yabancıyla derin sohbet Hangimiz'de
+v120_de_hz_09	keep	K M2 H1 Y2 O2 G2		övgü mü eleştiri mi daha zor: şaşırtıcı
+v120_de_hz_10	cut	C8 M2 H1 Y2 O1 G2		iç ses fikri günlük seçenekliye taşındı
+v120_de_hz_11	keep	K M1 H2 Y2 O2 G2		anıyı süslemek: gülümsetir, örnek ister
+v120_de_kk_01	cut	C0 M1 H0 Y0 O0 G2		emekli aile; ölçek
+v120_de_kk_02	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v120_de_kk_03	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v120_de_kk_04	cut	C8 M1 H0 Y0 O1 G2		emekli aile; fikir Sen Olsan'da (derin sohbet açmak)
+v120_de_kk_05	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v120_de_kk_06	cut	C0 M0 H0 Y0 O0 G2		emekli aile
+v120_de_kk_07	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v120_de_kk_08	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v120_de_kk_09	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v120_de_kk_10	cut	C0 M0 H0 Y0 O0 G2		emekli aile
+v120_de_kk_11	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v120_de_mr_01	keep	K M2 H2 Y2 O2 G2		odanın duvarı: özgül, hafif, hikâye
+v120_de_mr_02	cut	C0 M1 H1 Y1 O0 G2		listelerden tanıdık
+v120_de_mr_03	cut	C0 M1 H2 Y1 O1 G2		öğretmen sorusu tanıdık
+v120_de_mr_04	cut	C0 M1 H1 Y1 O1 G2		şarkı sorusu tanıdık
+v120_de_mr_05	cut	C0 M1 H1 Y0 O0 G2		genel
+v120_de_mr_06	cut	C0 M1 H1 Y1 O1 G2		çıtanın altında
+v120_de_mr_07	keep	K M2 H2 Y2 O2 G2		bırakılan hayal: d2 hikâye
+v120_de_mr_08	keep	K M2 H2 Y2 O2 G2		geç fark edilen yan
+v120_de_mr_09	cut	C0 M1 H1 Y1 O0 G2		ifade karışık
+v120_de_mr_10	keep	K M2 H2 Y2 O2 G2		cesaretlendiren kişi ve nasıl: hikâye
+v120_de_mr_11	cut	C0 M1 H1 Y1 O0 G2		klişe
+v120_de_mr_12	cut	C8 M2 H2 Y1 O1 G2		Yanımda merdiveninde aynısı
+v120_de_mr_13	keep	K M2 H2 Y2 O2 G2		görülmek istenen yan: d3
+v120_de_mr_14	keep	K M2 H1 Y2 O2 G2		benden duymak istediğin cümle: d3
+v120_de_mr_15	keep	K M2 H2 Y2 O2 G2		kendine sertlik: öz-şefkat
+v120_de_mr_16	keep	K M2 H2 Y2 O2 G2		gerçekten tanıyan neyi bilir
+v120_de_mr_17	cut	C0 M2 H1 Y1 O1 G2		çıtanın altında
+v120_de_mr_18	keep	K M2 H1 Y2 O2 G2		söylenemeyen istek: d3
+v120_de_pr_01	cut	C0 M1 H1 Y1 O1 G2		çıtanın altında
+v120_de_sr_01	cut	C2 M1 H0 Y1 O0 G1		ilişkide eksiği sıralatıyor
+v120_de_sr_02	cut	C0 M1 H1 Y1 O0 G2		genel öncelik listesi
+v120_de_sr_03	keep	K M2 H2 Y2 O2 G2		tartışmada seni yaralayan: özgül kullanım kılavuzu
+v120_de_sr_04	cut	C0 M1 H0 Y1 O0 G2		genel
+v120_de_sr_05	cut	C0 M1 H1 Y1 O0 G2		genel
+v120_de_sr_06	keep	K M2 H1 Y2 O2 G2		sohbeti derin yapan: Derin'in kendi kılavuzu
+v120_de_sr_07	keep	K M2 H2 Y2 O2 G2		en kolay anlatılan: nereye yavaş basılacağını gösterir
+v120_de_sr_08	cut	C0 M1 H1 Y1 O0 G2		karar tarzı bilgisi
+v120_de_tt_01	cut	C0 M0 H0 Y1 O0 G2		emekli aile
+v120_de_tt_02	rewrite	R2 M1 H0 Y1 O0 G2		emekli aile; huzur/heyecan "on yıl sonra ne demek istersin"e çevrildi (Hızlı Tur)
+v120_de_tt_03	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+v120_de_tt_04	cut	C0 M1 H1 Y1 O0 G2		emekli aile; klişe mektup
+v120_de_wm_01	cut	C0 M1 H1 Y1 O1 G2		çıtanın altında
+v120_de_wm_02	keep	K M1 H2 Y2 O2 G2		soruyu geri soran: sevimli tuhaflık, anı çağırır
+v120_de_wm_03	cut	C0 M0 H1 Y1 O1 G2		tahmin edilebilir
+v120_de_wm_04	keep	K M2 H2 Y2 O2 G2		yabancıyla derin sohbet: altın örnek ayarında
+v120_de_ww_01	cut	C8 M1 H1 Y1 O1 G2		kıskançlık konusunun işi
+v120_de_ww_02	keep	K M2 H2 Y2 O2 G2		hayalden vazgeçen eş: güvenli üs, seçenekler makul
+v120_de_ww_03	keep	K M2 H1 Y2 O2 G2		gece açılan çocukluk anısı: karşılık verme
+v120_de_ww_04	keep	K M2 H2 Y2 O2 G2		derin sohbeti açmaya çekinmek (Kardas)
+v120_rv_d_068	cut	C0 M1 H1 Y1 O1 G2		çıtanın altında
+v120_rv_d_268	cut	C8 M1 H1 Y1 O0 G2		kariyer konusu
+v120_rv_v108_sr_derin_01	cut	C6 M1 H0 Y0 O0 G2		dürüstlük/tutarlılık: herkes aynı
+v120_rv_v108_wwyd_derin_04	cut	C3 M1 H1 Y1 O0 G1		eşin kusuru üzerine kurulu
+v120_rv_who_derin_01	cut	C0 M0 H1 Y1 O0 G2		tahmin edilebilir
+v120_rv_wwyd_derin_04	cut	C0 M1 H1 Y1 O1 G2		hayal oyunu; Derin'e katkısı yok
+who_derin_03	cut	C0 M0 H1 Y1 O0 G2		genel
+who_derin_04	cut	C4 M0 H1 Y1 O0 G1		zorlukta kim daha sakin: karşılaştırma
+who_derin_06	cut	C0 M0 H1 Y1 O0 G2		genel
+who_derin_08	cut	C0 M0 H1 Y1 O1 G2		sevimli ama taze değil
+wwyd_derin_01	cut	C0 M1 H1 Y1 O0 G2		ilişkiyle bağı yok
+wwyd_derin_02	cut	C0 M1 H1 Y1 O0 G2		genel ikilem
+wwyd_derin_03	cut	C0 M1 H1 Y1 O0 G2		genel
+wwyd_derin_05	cut	C7 M0 H1 Y1 O0 G2		bilgi
+wyr_derin_01	rewrite	R2 M1 H1 Y1 O0 G2		emekli aile; zaman yolculuğu "değiştirmek mi yeniden yaşamak mı"ya çevrildi (Hızlı Tur)
+wyr_derin_02	cut	C0 M0 H0 Y1 O0 G2		emekli aile
+wyr_derin_03	cut	C0 M0 H0 Y1 O0 G2		emekli aile
+wyr_derin_04	cut	C0 M1 H0 Y1 O1 G2		emekli aile
+wyr_derin_05	cut	C0 M0 H0 Y1 O0 G2		emekli aile
+wyr_derin_06	cut	C8 M2 H0 Y1 O0 G2		emekli aile; destek Yanımda'da
+wyr_derin_07	cut	C0 M0 H0 Y1 O0 G2		emekli aile
+wyr_derin_08	cut	C0 M0 H0 Y1 O0 G2		emekli aile

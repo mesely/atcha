@@ -1,0 +1,106 @@
+// Neşter II — sosyal_hayat (Sosyal Hayat): biz ve ötekiler. Davetler, dostluklar, sofralar; ikimizin ortak normu ve gizli dili.
+
+// Yan Yana — ikisi de kendini anlatır.
+@ pack=sosyal_hayat tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n2_sh_yy_01 predict
+tr: Bir davette en çok hangi anı seversin? // Kapıda karşılandığımız an // Sofranın en kalabalık hâli // Herkes gidince kalan üç beş kişi // Eve dönüş yolundaki dedikodu
+
+# v120_n2_sh_yy_02 predict
+tr: Yeni biriyle tanışırken seni en çok ne yorar? // “Ne iş yapıyorsun?” sorusu // Uzayan sessizlikler // Kendimi anlatmak // Herkesin aynı anda konuşması
+
+# v120_n2_sh_yy_03 predict construct=shared_meaning depth=2 te=yakınlık
+tr: Bir arkadaşlığın bittiğini en çok ne zaman anlarsın? // Arayan hep ben olunca // Sevincimi paylaşamayınca // Konuşacak bir şey kalmayınca // Zor günümde yokluğunda
+
+# v120_n2_sh_yy_04 predict construct=repair depth=2 te=onarım ev=gottman_1998
+tr: Bir dostunla küsünce barışmayı genelde nasıl başlatırsın? // Hiçbir şey olmamış gibi yazarım // Açıkça konuşmak isterim // Bir bahaneyle ararım // Onun başlatmasını beklerim
+
+# v120_n2_sh_yy_05 predict te=neşe
+tr: Bir dostunun düğününde senden bir konuşma yapmanı isteseler ne olurdu? // Hemen kabul eder, döktürürüm // Kısa ve duygusal tutarım // Komik bir anıyla açarım // Kibarca reddederim
+
+# v120_n2_sh_yy_06 predict construct=shared_meaning
+tr: Uzun zamandır görmediğin bir arkadaşınla buluşunca ilk ne olur? // Kaldığımız yerden devam ederiz // İlk yarım saat biraz yabancılık // Hemen eski anılara dalarız // Hayatlarımızı özetleriz
+
+# v120_n2_sh_yy_07 predict depth=2
+tr: Bir arkadaş grubunda “artık buradanım” dediğin an hangisidir? // İlk iç şakaya dahil olunca // Bana bir sır anlatılınca // Gruba ilk planı ben yazınca // Yokluğum fark edilince
+
+// Hangimiz — sofradaki sevimli hâllerimiz, güçlü yanlarımız.
+@ pack=sosyal_hayat tone=light depth=1 construct=play te=neşe fu=curiosity ev=none
+
+# v120_n2_sh_hg_01 who_more
+tr: Hangimiz bir davette ev sahibinin kedisiyle ya da çocuğuyla arkadaş olur?
+
+# v120_n2_sh_hg_02 who_more construct=appreciation te=takdir
+tr: Hangimiz bir buluşmada herkesin derdini ilk dinleyen olur?
+
+# v120_n2_sh_hg_03 who_more
+tr: Hangimiz bir yemek davetinden tarifi almadan kalkamaz?
+
+# v120_n2_sh_hg_04 who_more
+tr: Hangimiz yeni tanıştığı birine beş dakikada lakap takar?
+
+# v120_n2_sh_hg_05 who_more construct=responsiveness te=yakınlık
+tr: Hangimiz kalabalıkta öbürünü gözüyle bulup göz kırpar?
+
+// Sen Olsan Ne Yapardın? — dostlar, sofralar, bütçe; dört yol da makul.
+@ pack=sosyal_hayat tone=light depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_n2_sh_so_01 what_would_you_do construct=responsiveness te=duyarlılık
+tr: Yakın bir arkadaşın, sevgilinle ilgili “bir şey diyeceğim ama kızma” diye söze başladı. Ne yaparsın? // Dinler, sonra sevgilimle konuşurum // Önce ne olduğunu sorarım // “Onu ona sor” derim // Dedikoduya girmem, keserim
+
+# v120_n2_sh_so_02 what_would_you_do construct=autonomy depth=1 te=neşe
+tr: Arkadaş sofrasında “Eee, sıra kimde?” esprileri hep ikinize dönüyor. Ne yaparsın? // Gülerek geçiştiririm // Esprili bir cevabım hazırdır // Sevgilime bakıp sözü ona bırakırım // Konuyu nazikçe değiştiririm
+
+# v120_n2_sh_so_03 what_would_you_do depth=1 te=neşe
+tr: Bir arkadaşının sevgilisi her buluşmada bütün masayı kendi konusuna çekiyor. Ne yaparsın? // Sabırla dinlerim // Sohbete herkesi katmaya çalışırım // Sevgilimle göz göze gelip sonra güleriz // Daha az görüşmeyi düşünürüm
+
+# v120_n2_sh_so_04 what_would_you_do
+tr: Çok sevdiğin bir arkadaşınla sevgilin bir türlü ısınamıyor. Ne yaparsın? // Onları yan yana getiririm // Arkadaşımla ayrı görüşürüm // İkisine de ne hissettiğini sorarım // Zamana bırakırım
+
+# v120_n2_sh_so_05 what_would_you_do construct=autonomy
+tr: Arkadaşların bu ayki buluşma için çok pahalı bir mekân seçti; senin bütçen dar. Ne yaparsın? // Açıkça söyler, başka yer öneririm // Giderim, az sipariş veririm // Bu sefer katılmam // Bir sonrakini evde yapmayı öneririm
+
+# v120_n2_sh_so_06 what_would_you_do construct=appreciation te=takdir fu=capitalize
+tr: Bir doğum gününde sevgilin herkesin önünde senin için beklemediğin duygusal bir konuşma yaptı. Ne yaparsın? // Gözlerim dolar, sarılırım // Utanırım, şakayla kapatırım // Ben de kısa bir şey söylerim // Sonra baş başa teşekkür ederim
+
+# v120_n2_sh_so_07 what_would_you_do construct=repair te=onarım
+tr: Bir arkadaşın, aranızdaki eski bir kırgınlığı yıllar sonra bir düğünde açtı. Ne yaparsın? // Orada kısaca özür dilerim // Sonra baş başa konuşmayı öneririm // Gülümseyip konuyu değiştiririm // Kendi tarafımı da anlatırım
+
+// Hangi Bayrak? — sosyal hayatın gri alanları: arkadaşlar, davetler, sırlar, haberleşme.
+@ pack=sosyal_hayat tone=light depth=2 construct=autonomy te=merak fu=curiosity
+
+# v120_n2_sh_by_01 red_green replaces=v120_sh_bg_04
+tr: Biri, arkadaş buluşmalarının çoğuna sevgilisini çağırmadan tek başına gidiyor.
+talk: Bizde “benim arkadaşlarım” ile “bizim arkadaşlarımız” nerede ayrılıyor?
+
+# v120_n2_sh_by_02 red_green replaces=v120_sh_bg_05
+tr: Biri, arkadaşlarıyla dışarıdayken sevgilisine gece boyunca hiç yazmıyor; eve gelince her şeyi anlatıyor.
+talk: Ayrı akşamlarda arada bir haber vermek bizde ilgi mi, yük mü?
+
+# v120_n2_sh_by_03 red_green construct=family_boundaries tone=deep replaces=v120_sh_bg_06
+tr: Biri, en yakın arkadaşının “aramızda kalsın” dediği ilişki derdini o akşam sevgilisine anlatıyor.
+talk: Bize emanet edilen bir sır ikimizin sırrı mı olur? Bizde çizgi nerede?
+
+# v120_n2_sh_by_04 red_green construct=shared_meaning replaces=v120_sh_bg_07
+tr: Biri, baş başa planladıkları hafta sonuna sevgilisine sormadan bir arkadaş çiftini de çağırıyor.
+talk: Planımıza biri eklenince sende ne olur: sevinç mi, hayal kırıklığı mı?
+
+# v120_n2_sh_by_05 red_green construct=shared_meaning replaces=v120_sh_bg_08
+tr: Biri, ev davetlerine bilerek yarım saat geç gidiyor; “ev sahibine hazırlanma payı” diyor.
+talk: Bir davete saatinde gitmek bizde nezaket mi, gereksiz telaş mı?
+
+# v120_n2_sh_by_06 red_green replaces=v120_sh_bg_10
+tr: Biri, sevgilisinin arası bozulduğu bir arkadaşla görüşmeye devam ediyor ama bunu hiç açmıyor.
+talk: Birimizin küs olduğu biriyle öbürünün dostluğu bizde nasıl olsun?
+
+# v120_n2_sh_by_07 red_green construct=shared_meaning
+tr: Biri, arkadaş grubundaki bir çiftin kavgasında açıkça taraf tutuyor ve sevgilisinin de aynı tarafta durmasını bekliyor.
+talk: Dostlarımızın kavgasında taraf tutmak mı, uzak durmak mı? İkimiz hep aynı tarafta mı olmalıyız?
+
+# v120_n2_sh_by_08 red_green construct=shared_meaning
+tr: Biri, arkadaş grubunun ortak tatil planına sevgilisine sormadan ikisi adına “biz de varız” diyor.
+talk: İkimiz adına “evet” demeden önce neyi konuşmalıyız: bütçeyi mi, isteği mi?
+
+# v120_n2_sh_by_09 red_green construct=shared_meaning
+tr: Bir çiftin her hafta sonu arkadaş planlarıyla dolu; baş başa geçen bir akşamları neredeyse hiç olmuyor.
+talk: Bizim takvimimizde dostlar ile ikimiz arasındaki denge nerede?

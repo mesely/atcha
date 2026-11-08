@@ -1,0 +1,86 @@
+// Neşter II — Altın Çıta: evlilik. Ortak hayat, aileler, ortak karar; bölen ama sıcak. Evli olana da evliliği konuşana da uyar.
+
+@ pack=evlilik tone=deep depth=2 construct=shared_meaning te=merak fu=curiosity
+
+// Hangi Bayrak?
+# v120_n2_ev_by_01 red_green construct=family_boundaries ev=bryant_2001
+tr: Bir çift, evlendikten sonraki ilk bayramı ailelerinden birinde değil, baş başa bir tatilde geçiriyor.
+talk: Bayramlar bizde nasıl bölünsün; hangi bayram yalnızca bizim olabilir?
+
+# v120_n2_ev_by_02 red_green construct=family_boundaries
+tr: Biri, eşinin ailesinin her pazarki yemek davetini “artık iki haftada bir” diye seyreltmek istiyor.
+talk: Ailelerimizle görüşme ritmimizi kim belirler; bize iyi gelen ritim ne olurdu?
+
+# v120_n2_ev_by_03 red_green
+tr: Bir çift maaşlarını tek hesapta topluyor ama ikisi de kendi ailesine ayrıca, sormadan para gönderiyor.
+talk: Ailelerimize destek bizde nasıl konuşulsun: birlikte karar mı, herkes kendi payından mı?
+
+# v120_n2_ev_by_04 red_green replaces=v120_ev_tt_03 construct=autonomy
+tr: Bir çift, evlendikten sonra da yılda bir kez ayrı ayrı, kendi arkadaşlarıyla tatile çıkıyor.
+talk: Evlilik bizim için “her şey birlikte” mi demek; ne kadar ayrı alan bize iyi gelir?
+
+# v120_n2_ev_by_05 red_green construct=family_boundaries
+tr: Bir çift, evlenmeden önce bir yıl aynı evde yaşamaya karar veriyor; aileler bunu henüz bilmiyor.
+talk: Ailelerimizin bilmediği bir kararı taşıyabilir miydik; nerede “artık söyleyelim” derdik?
+
+# v120_n2_ev_by_06 red_green replaces=v120_ev_tt_05 construct=repair te=onarım
+tr: Bir çift, zor bir dönemde ailelerine danışmak yerine önce bir çift terapistine gidiyor.
+talk: Bir konu uzarsa bize kim yardım etsin; kime anlatmak içimizi rahatlatır, kime asla?
+
+// Sırala
+# v120_n2_ev_sr_01 sirala depth=3 construct=family_boundaries
+tr: Büyüdüğün evdeki evlilikten hangisini bilerek farklı yapmak isterdin? // Tartışmaların çocukların önünde olması // Kararların tek kişide olması // Duyguların hiç konuşulmaması // Paranın sır gibi saklanması // Baş başa hiç vakit geçirilmemesi
+
+# v120_n2_ev_sr_02 sirala
+tr: Ortak hayatta hangi konuda karar vermek sana en zor gelir? // Nerede yaşayacağımız // Paranın nereye gideceği // Bayramların nasıl bölüneceği // Çocuk konusu // İş için taşınmak
+
+# v120_n2_ev_sr_03 sirala te=yakınlık
+tr: Hangisi sana en çok “artık bir aileyiz” dedirtir? // Kendi evimizde ilk bayram sofrası // Aynı soyadını taşımak // Hastane koridorunda yan yana beklemek // Ortak bir hesap açmak // Onun annesine “anne” demek
+
+# v120_n2_ev_sr_04 sirala replaces=v112_ev_kk_02 construct=autonomy
+tr: Ortak hayatta en çok hangisini kendine saklamak istersin? // Arkadaşlarımla kendi zamanımı // Kendi paramın bir kısmını // Ailemle ayrı vakitleri // Tek başıma bir hobimi // Evde kendime ait bir köşeyi
+
+# v120_n2_ev_sr_05 sirala replaces=v120_ev_pr_02 construct=appreciation te=takdir
+tr: Uzun yıllardır evli çiftlerde en çok neye imrenirsin? // Hâlâ birbirleriyle şakalaşmalarına // Zor günde yan yana durmalarına // Hâlâ el ele yürümelerine // Birbirlerine saygılarına // Birbirinin cümlesini tamamlamalarına
+
+// Sen Olsan Ne Yapardın?
+# v120_n2_ev_so_01 what_would_you_do construct=responsiveness te=duyarlılık
+tr: Yorgun bir pazartesi akşamı sevgilin yarı şaka “Hayalini kurduğumuz ortak hayat bu muydu?” dedi. Ne yaparsın? // Gülüp ben de bir itiraf eklerim // “Nasıl hayal etmiştik?” diye sorarım // O hafta küçük bir kaçamak planlarım // Ciddiye alıp neyin değiştiğini konuşuruz
+
+# v120_n2_ev_so_02 what_would_you_do construct=curiosity
+tr: Yeni evli arkadaşlarınız ilk yılın “en zor yıl” olduğunu anlatıp duruyor. Ne yaparsın? // “Bize de öyle mi olacak?” diye düşünürüm // Neyin zorladığını merakla sorarım // Gülüp “her çift başka” derim // Eve dönünce sevgilimle konuşurum
+
+# v120_n2_ev_so_03 what_would_you_do construct=family_boundaries
+tr: Bir aile büyüğü sofrada “Artık bir torun görelim” dedi ve herkes ikinize döndü. Ne yaparsın? // Gülüp “İnşallah” derim // Nazikçe “Zamanı gelince” derim // Sevgilime bakar, sözü ona bırakırım // Tatlı bir şakayla konuyu değiştiririm
+
+# v120_n2_ev_so_04 what_would_you_do construct=repair te=onarım
+tr: Ev ya da araba gibi büyük bir kararda ikiniz de kendi seçeneğinizde ısrarlısınız; konu haftalardır kapanmıyor. Ne yaparsın? // Üçüncü bir seçenek ararım // Benim için neden önemli olduğunu anlatırım // Konuyu bir süre rafa kaldırırız // Yazı tura atmayı öneririm
+
+# v120_n2_ev_so_05 what_would_you_do construct=family_boundaries
+tr: Sevgilinin ailesi, ikinizin bir kararını sizden değil başkasından duymuş ve kırılmış. Ne yaparsın? // Arayıp kendim anlatırım // Sevgilimin konuşmasını isterim // Kırgınlıklarını dinler, özür dilerim // Kime ne zaman söyleyeceğimizi konuşuruz
+
+// Hangimiz?
+@ tone=light depth=1 construct=play te=neşe
+# v120_n2_ev_hg_01 who_more
+tr: Hangimiz bir aile toplantısında iki tarafın arasını tatlı dille bulur?
+
+# v120_n2_ev_hg_02 who_more
+tr: Hangimiz bayram ziyaret programını kafasında çoktan yapmıştır?
+
+# v120_n2_ev_hg_03 who_more
+tr: Hangimiz yaşlanınca bahçeli bir köy evi hayal eder?
+
+# v120_n2_ev_hg_04 who_more
+tr: Hangimiz bir tartışmanın ortasında gülmeye başlayıp her şeyi dağıtır?
+
+# v120_n2_ev_hg_05 who_more
+tr: Hangimiz annesinin bir tarifini bizim mutfakta yaşatmaya çalışır?
+
+# v120_n2_ev_hg_06 who_more
+tr: Hangimiz evdeki bir eşyanın hikâyesini misafirlere anlatmaya bayılır?
+
+# v120_n2_ev_hg_07 who_more
+tr: Hangimiz yıllar sonra tanışma hikâyemizi anlatırken biraz abartır?
+
+# v120_n2_ev_hg_08 who_more
+tr: Hangimiz evin dışişleri bakanıdır, kim aranacaksa o arar?

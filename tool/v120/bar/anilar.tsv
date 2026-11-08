@@ -1,0 +1,145 @@
+d_016	cut	C0 M1 H2 Y1 O0 G2		en çok güldüğümüz an: her listede var
+d_023	cut	C0 M1 H2 Y1 O0 G2		ilk buluşma ayrıntısı: tanıdık
+d_031	cut	C0 M2 H2 Y2 O1 G2		beni hatırlatan koku: güzel ama tanıdık
+d_040	cut	C0 M1 H1 Y1 O0 G2		tekrar yapmak: genel
+d_051	retag	R6 M2 H2 Y2 O2 G2	construct=shared_meaning	fotoğrafı olmayan an: anı/ortak anlam, iyi haber değil
+d_062	cut	C0 M1 H1 Y1 O0 G2		dönülecek yer: genel
+d_069	cut	C0 M1 H1 Y1 O1 G2		en çok ne değişti: geniş
+d_080	cut	C7 M1 H0 Y1 O0 G2		fotoğraf mı mesaj mı: ikilik
+d_101	retag	R6 M2 H2 Y2 O2 G2	construct=shared_meaning	"bu iş ciddi" anı: ortak anlam
+d_102	cut	C0 M1 H1 Y1 O0 G2		unutulmaz yemek: tanıdık
+d_104	cut	C0 M1 H1 Y1 O0 G2		yolculuk ayrıntısı: genel
+d_106	cut	C0 M1 H1 Y1 O1 G2		ilk mesajdan cümle: Hangimiz maddeleriyle yakın
+d_107	keep	K M2 H2 Y2 O2 G2		yanında olduğumu hissettiğin küçük an: destek anısı
+d_108	retag	R6 M2 H2 Y2 O2 G2	construct=play	ilk lakap, ilk iç şaka: oyun ve ortak kimlik
+d_211	cut	C8 M1 H2 Y1 O1 G2		ilk yanlış anlaşılma: d_225 ile aynı
+d_213	cut	C0 M1 H1 Y1 O0 G2		ilk fotoğraf: zayıf
+d_215	retag	R6 M2 H2 Y2 O2 G2	construct=self_disclosure	zevkini ilk gösterdiğin şey: kendini açma
+d_216	cut	C0 M1 H0 Y1 O0 G2		gülümseme kalan an: belirsiz
+d_217	cut	C0 M1 H1 Y1 O0 G2		iyiye dönen plan: genel
+d_218	cut	C8 M1 H1 Y1 O1 G2		yanlış yer/saat: aksilik maddeleriyle aynı
+d_220	cut	C0 M1 H0 Y1 O0 G2		aynı anda aynı mesaj: tek cevaplık
+d_221	cut	C8 M1 H1 Y1 O1 G2		şaşırtan özellik: d_225 ile aynı
+d_222	keep	K M2 H2 Y2 O2 G2		konuşmamızdan sonra fikrini değiştirdiğin şey: taze
+d_223	cut	C8 M1 H1 Y1 O1 G2		sıradan iş eğlenceli: Günlük d_053 ile aynı
+d_225	keep	K M2 H2 Y2 O2 G2		hakkımda yanıldığın komik şey: oyun + kendini açma
+d_226	keep	K M2 H2 Y2 O2 G2		benden kaptığın söz: birbirine karışmak, taze
+d_227	cut	C0 M1 H1 Y1 O0 G2		anlatmaya sabırsızlandığın: genel
+d_228	retag	R6 M1 H2 Y2 O2 G2	construct=play	şakaya dönen video: oyun, iyi haber değil
+d_230	keep	K M2 H2 Y2 O2 G2		günü değiştiren kısa mesaj: takdir
+gs_anilar_02	keep	K M1 H2 Y2 O2 G2		ilk buluşmaya ne zaman geldin: tatlı itiraf
+pr_anilar_03	cut	C0 M2 H2 Y1 O1 G2		güvenin ilk anı: tanıdık
+pr_anilar_04	cut	C0 M1 H1 Y1 O0 G2		başta seni ne heyecanlandırıyordu: genel
+pr_anilar_05	cut	C8 M1 H2 Y1 O0 G2		gülünen aksilik: Günlük dl_62 ile aynı
+pr_anilar_07	keep	K M2 H2 Y2 O2 G2		sormaya çekindiğin sıradan soru: taze itiraf
+tot_anilar_01	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; bağlamsız ikilik
+tot_anilar_06	cut	C0 M1 H1 Y1 O1 G2		Bu mu O mu emekli; çıtanın altında
+v109_who_anilar_02	cut	C0 M1 H1 Y1 O1 G2		şarkıyla geri dönmek: tanıdık
+v112_an_hz_01	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v112_an_hz_02	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v112_an_hz_03	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v112_an_hz_04	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v112_an_hz_06	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v112_an_hz_07	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v112_an_hz_08	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v112_an_hz_09	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v112_an_hz_10	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v112_an_hz_11	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v112_an_kk_02	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli; ifade sohbet açmıyor
+v112_an_kk_04	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli; ifade sohbet açmıyor
+v112_an_kk_05	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli; ifade sohbet açmıyor
+v112_an_kk_06	cut	C8 M2 H1 Y1 O0 G2		Kaç Kalp emekli; zor dönem fikri Günlük dl_27'de
+v112_an_kk_08	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli; ifade sohbet açmıyor
+v112_an_kk_09	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli; ifade sohbet açmıyor
+v112_an_pr_01	cut	C0 M1 H1 Y1 O0 G2		hangi bölüm: genel
+v112_an_pr_02	cut	C0 M1 H1 Y1 O0 G2		tek cümlelik hikâye: genel
+v112_an_pr_03	cut	C7 M0 H0 Y1 O0 G2		anı saklama yolu: bilgi
+v112_an_sr_01	cut	C0 M1 H1 Y1 O0 G2		anı sıralaması: genel; Sırala bu konudan çekildi
+v112_an_sr_02	cut	C0 M1 H1 Y1 O0 G2		anı sıralaması: genel; Sırala bu konudan çekildi
+v112_an_sr_03	cut	C0 M1 H1 Y1 O0 G2		anı sıralaması: genel; Sırala bu konudan çekildi
+v112_an_sr_04	cut	C0 M1 H1 Y1 O0 G2		anı sıralaması: genel; Sırala bu konudan çekildi
+v112_an_sr_05	cut	C0 M1 H1 Y1 O0 G2		anı sıralaması: genel; Sırala bu konudan çekildi
+v112_an_ww_01	cut	C0 M1 H1 Y1 O1 G2		bir yıl önceki fotoğraf: tanıdık
+v112_an_ww_03	cut	C0 M1 H1 Y1 O1 G2		eski kafe: zayıf
+v112_an_ww_04	cut	C0 M1 H1 Y1 O1 G2		anı kutusu: genel
+v112_an_ww_05	keep	K M2 H2 Y2 O2 G2		hatırlamadığın ayrıntı: farklı hafızalar, merak
+v112_an_ww_06	keep	K M2 H2 Y2 O2 G2		sevdiğimiz yer kapandı: gerçek, yerli, ortak anlam
+v120_an_bg_01	rewrite	R3 M2 H1 Y2 O1 G2		Bayrak kartına: anlatırken düzeltmek
+v120_an_bg_02	cut	C8 M1 H1 Y1 O1 G2		utanç anını anlatmak: Eğlenceli Bayrak'ta
+v120_an_bg_03	rewrite	R3 M2 H1 Y2 O1 G2		Bayrak kartına: yıldönümü unutulunca beklemek
+v120_an_bg_04	cut	C8 M1 H1 Y1 O1 G2		süslemek: Hangimiz maddesinde var
+v120_an_bg_05	rewrite	R3 M2 H1 Y2 O1 G2		Bayrak kartına: farklı hatırlanan kavga, eski mesajlar
+v120_an_bg_06	cut	C0 M1 H0 Y1 O0 G2		yıl sonu özeti: bariz
+v120_an_bg_07	rewrite	R3 M2 H1 Y2 O1 G2		Bayrak kartına: zor dönemi şakaya vurmak
+v120_an_bg_08	rewrite	R3 M2 H1 Y2 O1 G2		Bayrak kartına: hiç paylaşmamak
+v120_an_bg_09	cut	C0 M1 H0 Y1 O0 G2		eski mesajları saklamak: bariz evet
+v120_an_bg_10	rewrite	R3 M1 H1 Y2 O1 G2		Bayrak kartına: her tarihi kutlamak
+v120_an_bg_11	rewrite	R3 M2 H1 Y2 O1 G2		Bayrak kartına: "bizim yer" sonradan
+v120_an_dl_01	keep	K M2 H2 Y2 O2 G2		öğretirken gülmek: özgül, taze
+v120_an_dl_02	keep	K M2 H2 Y2 O2 G2		beklerken güzelleşen an: taze
+v120_an_fe_01	keep	K M2 H2 Y2 O2 G2		Fark Ettim: geçmişte görülen bir güzellik, eşi öven
+v120_an_fe_02	keep	K M2 H2 Y2 O2 G2		Fark Ettim: geçmişte görülen bir güzellik, eşi öven
+v120_an_fe_03	cut	C8 M2 H1 Y1 O1 G2		yolculukta "iyi ki": diğer kartlarla aynı
+v120_an_fe_04	keep	K M2 H2 Y2 O2 G2		Fark Ettim: geçmişte görülen bir güzellik, eşi öven
+v120_an_fe_05	keep	K M2 H2 Y2 O2 G2		Fark Ettim: geçmişte görülen bir güzellik, eşi öven
+v120_an_fe_06	keep	K M2 H2 Y2 O2 G2		Fark Ettim: geçmişte görülen bir güzellik, eşi öven
+v120_an_fe_07	keep	K M2 H2 Y2 O2 G2		Fark Ettim: geçmişte görülen bir güzellik, eşi öven
+v120_an_hz_01	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_an_hz_02	rewrite	R2 M1 H1 Y2 O1 G2		ilk zamanlardaki çekingenlik: Hangimiz'e
+v120_an_hz_03	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_an_hz_04	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_an_hz_05	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_an_hz_06	cut	C8 M2 H1 Y2 O1 G2		tesadüf mü karar mı: yeni Yan Yana "neye bağlıydı" içinde
+v120_an_hz_07	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_an_hz_08	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_an_hz_09	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_an_hz_10	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_an_kk_90	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli; ifade sohbet açmıyor
+v120_an_md_01	keep	K M2 H2 Y2 O2 G2		Merdiven d1: özgül, yavaş derinleşen
+v120_an_md_02	keep	K M2 H2 Y2 O2 G2		Merdiven d1: özgül, yavaş derinleşen
+v120_an_md_03	keep	K M2 H2 Y2 O2 G2		Merdiven d1: özgül, yavaş derinleşen
+v120_an_md_04	keep	K M2 H2 Y2 O2 G2		Merdiven d1: özgül, yavaş derinleşen
+v120_an_md_05	keep	K M2 H2 Y2 O2 G2		Merdiven d2: özgül, yavaş derinleşen
+v120_an_md_06	keep	K M2 H2 Y2 O2 G2		Merdiven d2: özgül, yavaş derinleşen
+v120_an_md_07	keep	K M2 H2 Y2 O2 G2		Merdiven d2: özgül, yavaş derinleşen
+v120_an_md_08	keep	K M2 H2 Y2 O2 G2		Merdiven d2: özgül, yavaş derinleşen
+v120_an_md_09	cut	C0 M2 H1 Y1 O1 G2		seni en çok değiştiren an: genel
+v120_an_md_10	keep	K M2 H2 Y2 O2 G2		Merdiven d3: özgül, yavaş derinleşen
+v120_an_md_11	keep	K M2 H2 Y2 O2 G2		Merdiven d3: özgül, yavaş derinleşen
+v120_an_md_12	keep	K M2 H2 Y2 O2 G2		Merdiven d3: özgül, yavaş derinleşen
+v120_an_pr_01	keep	K M2 H2 Y2 O2 G2		ilk haftalarda aklına düşmek: tatlı itiraf
+v120_an_pr_02	keep	K M1 H2 Y2 O2 G2		mesajımı nerede okurdun: sahne çağırır
+v120_an_pr_03	cut	C0 M1 H1 Y1 O1 G2		ilk izlenim: her listede var
+v120_an_pr_04	keep	K M2 H2 Y2 O2 G2		ilk buluşmadan dönüş: kırılgan ve tatlı
+v120_an_sr_01	cut	C0 M1 H1 Y1 O1 G2		anı sıralaması: çıtanın altında; Sırala çekildi
+v120_an_sr_02	rewrite	R2 M1 H2 Y2 O1 G2		güldüren anı türleri: Yan Yana'ya
+v120_an_sr_03	cut	C0 M1 H1 Y1 O1 G2		anı sıralaması: çıtanın altında; Sırala çekildi
+v120_an_sr_04	cut	C0 M1 H1 Y1 O1 G2		anı sıralaması: çıtanın altında; Sırala çekildi
+v120_an_sr_05	cut	C0 M1 H1 Y1 O1 G2		anı sıralaması: çıtanın altında; Sırala çekildi
+v120_an_tt_01	cut	C0 M1 H1 Y1 O1 G2		Bu mu O mu emekli; çıtanın altında
+v120_an_tt_02	rewrite	R2 M2 H1 Y1 O1 G2		bir yıl sonra açılacak not: günlük küçük davete
+v120_an_tt_03	cut	C0 M1 H1 Y1 O1 G2		Bu mu O mu emekli; çıtanın altında
+v120_an_wm_01	keep	K M1 H2 Y2 O2 G2		eski mesajı ezbere bilmek: sevimli
+v120_an_wm_02	keep	K M1 H2 Y2 O2 G2		"burada şunu yapmıştık": hemen anı
+v120_an_wm_03	keep	K M1 H2 Y2 O2 G2		"bir yıl önce bugün" göndermek: bugünün dili
+v120_an_ww_01	keep	K M1 H2 Y2 O2 G2		eski mesajlardan utanmak: kahkaha
+v120_an_ww_02	keep	K M2 H2 Y2 O2 G2		"nasıl tanıştınız?": kim anlatır, nasıl
+v120_an_ww_03	cut	C0 M1 H1 Y1 O1 G2		fotoğraf silmek: zayıf
+v120_an_ww_04	keep	K M2 H2 Y2 O2 G2		zor dönemin fotoğrafı: ortak anlam
+v120_an_ww_05	keep	K M2 H2 Y2 O2 G2		bilmediğin bir duygusu: merak ve karşılık
+v120_rv_v109_who_anilar_01	keep	K M1 H2 Y2 O2 G2		hikâyeyi süslemek: sevimli tuhaflık
+v120_rv_v112_an_hz_05	cut	C7 M0 H0 Y1 O1 G2		anlatış biçimi: ikilik; Hızlı Tur çekildi
+v120_rv_v112_an_kk_01	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli; ifade sohbet açmıyor
+v120_rv_v112_an_kk_03	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli; ifade sohbet açmıyor
+v120_rv_v112_an_kk_10	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli; ifade sohbet açmıyor
+who_anilar_02	cut	C0 M0 H1 Y1 O0 G2		fotoğraflara bakmak: zayıf
+who_anilar_03	keep	K M1 H2 Y2 O2 G2		ilk mesajı gönderirken düşünmek: tatlı itiraf
+who_anilar_05	cut	C0 M0 H1 Y1 O1 G2		anı biriktirmek: zayıf
+who_anilar_06	cut	C0 M0 H1 Y1 O0 G2		hikâyeyi anlatmayı sevmek: zayıf
+who_anilar_07	cut	C8 M0 H1 Y1 O1 G2		eski konuşmayı aramak: eski mesaj maddesiyle aynı
+who_anilar_08	cut	C0 M0 H0 Y1 O0 G2		fotoğraf tarihi: trivia
+wyr_anilar_01	rewrite	R2 M2 H1 Y2 O1 G2		yeniden yaşanacak gün: günlük ikiliğe
+wyr_anilar_02	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; bağlamsız ikilik
+wyr_anilar_05	cut	C0 M1 H1 Y1 O1 G2		Bu mu O mu emekli; çıtanın altında
+wyr_anilar_06	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; bağlamsız ikilik
+wyr_anilar_07	cut	C0 M1 H1 Y1 O1 G2		Bu mu O mu emekli; çıtanın altında

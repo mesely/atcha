@@ -1,0 +1,126 @@
+// Neşter II (Altın Çıta) — birlikte_yasam: aynı evi paylaşmak; ritimler, alan, ekranlar, iş bölümü, büyük adımlar.
+// Bayrak kartları bir başkası hakkında; konuşma cümlesi "biz"e döner.
+
+@ pack=birlikte_yasam tone=light depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_n2_bl_by_01 red_green replaces=v120_by_bg_03
+tr: Biri, ev işlerinin hangisini kimin yaptığını bir tabloya işleyip buzdolabının kapağına asıyor.
+talk: İş bölümü bizde yazılı mı olsun, akışında mı; hangisi sana daha adil gelir?
+
+# v120_n2_bl_by_02 red_green replaces=v120_by_bg_04
+tr: Biri, akşam yemeğine sevgilisine sormadan iki arkadaşını çağırıyor; "evimiz herkese açık" diyor.
+talk: Evimize birini çağırmadan önce ne kadar haber vermek bize göre yeterli?
+
+# v120_n2_bl_by_03 red_green construct=autonomy replaces=v120_by_bg_05
+tr: Bir çift, birinin horlaması yüzünden haftanın bazı geceleri ayrı odalarda uyuyor.
+talk: Ayrı uyumak sana ne anlatır: araya giren bir mesafe mi, iyi uyumuş iki insan mı?
+
+# v120_n2_bl_by_04 red_green construct=autonomy te=neşe replaces=v120_by_bg_07
+tr: Biri, buzdolabında kendine bir raf ayırıyor ve oradakilere sorulmadan dokunulmasını istemiyor.
+talk: Bizde "benim" ile "bizim" arasındaki çizgi nerede: yemekte, eşyada, zamanda?
+
+# v120_n2_bl_by_05 red_green construct=autonomy
+tr: Biri, evden çalıştığı günlerde sevgilisinin eve erken dönmesini istemiyor; "iş bitene kadar burası ofis" diyor.
+talk: Evden çalışırken ev kimin; iş saatinde birbirimizden ne bekleriz?
+
+# v120_n2_bl_by_06 red_green construct=responsiveness
+tr: Biri, sevgilisi de evdeyken akşamları kulaklıkla dizi izliyor, yemeğini bilgisayarın başında yiyor.
+talk: Aynı evde ayrı ekranlar bizde dinlenmek mi, uzaklaşmak mı? Hangi saatler ekransız olsun?
+
+# v120_n2_bl_by_07 red_green construct=responsiveness
+tr: Biri, eve dönüş saatini sevgilisine hiç haber vermiyor; "nasılsa gelirim, merak etme" diyor.
+talk: Bizde "geç kalacağım" mesajı ilgi mi, hesap vermek mi? Hangi durumda birbirimizi bekleriz?
+
+# v120_n2_bl_by_08 red_green
+tr: Biri, sevgilisinin evinde eşyaları çoğaldıkça, hiç konuşmadan yavaş yavaş oraya taşınmış oluyor.
+talk: Büyük adımları bizde konuşarak mı atarız, kendiliğinden olsun mu isteriz?
+
+# v120_n2_bl_by_09 red_green
+tr: Biri, ortak evin bütün dekorasyon kararlarını sevgilisine bırakıyor; "bana fark etmez" diyor.
+talk: Evde "bana fark etmez" demek rahatlık mı, ilgisizlik mi? Senin için hangi konu fark eder?
+
+// Yan Yana
+
+# v120_n2_bl_yy_01 predict fmt=text construct=autonomy replaces=v120_by_pr_06
+tr: Evde hangi konuda "sen bilirsin" demek sana kolay gelir, hangisinde zor?
+
+# v120_n2_bl_yy_02 predict construct=self_expansion replaces=v120_by_kk_03
+tr: Biriyle aynı evi paylaşmak sana kendinle ilgili ne öğretti? // Sandığımdan daha düzenliymişim // Yalnız kalmaya daha çok ihtiyacım varmış // Sandığımdan kolay uyum sağlıyormuşum // İstediğimi söylemeyi öğrendim
+
+# v120_n2_bl_yy_03 predict construct=autonomy replaces=v120_rv_v112_by_kk_02
+tr: İkimiz de evde kendi işimizle meşgulken sana en rahat gelen hâl hangisi? // Aynı odada, sessizce // Aynı odada, arada konuşarak // Ayrı odalarda, arada uğrayarak // Ayrı odalarda, kapılar kapalı
+
+# v120_n2_bl_yy_04 predict fmt=text construct=self_disclosure replaces=v120_by_kk_01
+tr: Biriyle yaşamak için bıraktığın ya da değiştirdiğin bir alışkanlığın var mı? Onu hâlâ özlüyor musun?
+
+# v120_n2_bl_yy_05 predict construct=curiosity te=neşe depth=1
+tr: Başka biriyle yaşamaya başladığında ilk haftalarda seni en çok ne şaşırttı? // Ne kadar çok çamaşır çıktığı // Ne kadar az yalnız kaldığım // Ne kadar çok şey konuştuğumuz // Ne kadar çabuk alıştığım
+
+# v120_n2_bl_yy_06 predict construct=responsiveness
+tr: Eve geldiğinde ilk on dakika nasıl geçsin istersin? // Hemen sarılıp günü anlatmak // Sessizce üstümü değiştirmek // Önce bir şey yiyip sonra konuşmak // Kanepeye gömülüp hiçbir şey yapmamak
+
+# v120_n2_bl_yy_07 predict construct=autonomy
+tr: Evde "biraz yalnız kalmak istiyorum"u nasıl söylersin? // Doğrudan söylerim // Kulaklığı takarım, anlaşılır // Bir işe dalarım, belli olur // Söyleyemem, idare ederim
+
+# v120_n2_bl_yy_08 predict construct=responsiveness
+tr: Evde uzun süren bir sessizlik sana ne anlatır? // Huzur // Bir sorun olduğunu // Herkesin işine daldığını // Biraz yalnız kalma ihtiyacını
+
+// Sırala
+
+# v120_n2_bl_sr_01 sirala replaces=v112_by_sr_02
+tr: Bu ev işlerini, en seve seve yaptığından en kaçtığına doğru sıralar mısın? // Bulaşık // Çamaşır asmak ve katlamak // Market alışverişi // Banyo temizliği // Faturalar ve ödemeler
+
+# v120_n2_bl_sr_02 sirala replaces=v112_by_sr_05 ev=fiese_2002
+tr: Bir evi ilk günden "bizim" yapmak için önce hangisi gelsin? // Ortak bir fotoğraf asmak // İlk yemeği birlikte pişirmek // Bir bitki almak // Komşularla tanışmak // İlk misafiri ağırlamak
+
+# v120_n2_bl_sr_03 sirala construct=responsiveness replaces=v112_by_sr_01
+tr: Evde sana sevildiğini en çok hangisi hissettirir? // Sabah hazır bir kahve // Benim için ayrılan son lokma // Yorgunken bir işin devralınması // Evde şarkı söyleyerek dolaşılması // Kapıda karşılanmak
+
+# v120_n2_bl_sr_04 sirala construct=self_disclosure
+tr: Ortak evde hangi konuyu açmak sana en zor gelir? // Para ve faturalar // Temizlik ve düzen // Misafir sıklığı // Uyku ve sessizlik // Ailelerin gelişi
+
+# v120_n2_bl_sr_05 sirala te=neşe
+tr: Ortak bir evde hangi kural senin için en vazgeçilmez? // Ayakkabılar kapıda kalır // Yatağa sokak kıyafetiyle girilmez // Lavaboda bulaşık bırakılmaz // Gece geç saatte yüksek ses olmaz // Dolaptaki son şey sorularak yenir
+
+# v120_n2_bl_sr_06 sirala construct=self_disclosure te=neşe
+tr: Evden bir şey atmak gerektiğinde hangisi sana en zor gelir? // Eski kıyafetler // Kitaplar // Hediyeler // Mutfak eşyaları // Biriktirdiğim kutular ve poşetler
+
+# v120_n2_bl_sr_07 sirala
+tr: Eve yeni bir eşya girecekken senin için önce hangisi sorulmalı? // Gerçekten lazım mı // Nereye koyacağız // İkimiz de seviyor muyuz // Ne kadar tutar // Eskisini ne yapacağız
+
+# v120_n2_bl_sr_08 sirala construct=self_disclosure
+tr: Ev için para harcarken hangisine en kolay "tamam" dersin? // İyi bir yatağa // Mutfak için bir alete // Bitkiye ve süse // Teknolojiye // Misafir için bir şeye
+
+// Sen Olsan Ne Yapardın?
+
+@ pack=birlikte_yasam tone=light depth=2 construct=responsiveness te=merak fu=curiosity
+
+# v120_n2_bl_so_01 what_would_you_do replaces=v108_wwyd_birlikte_yasam_03
+tr: Gece geç saate kadar çalışman gerekiyor; sevgilin uyumak istiyor ama "yanımda ol" diyor. Ne yaparsın? // Bilgisayarla yatağın ucunda çalışırım // Onu uyutup sonra salona geçerim // Erken kalkıp sabah bitiririm // Bu gece işi bırakırım
+
+# v120_n2_bl_so_02 what_would_you_do replaces=v120_by_ww_04
+tr: Cumartesi için arkadaşlarını eve çağırmak üzeresin; sevgilin "bu hafta hiç insan görmek istemiyorum" dedi. Ne yaparsın? // Buluşmayı dışarıya taşırım // Bir hafta ertelerim // Gelsinler, o odasında dinlensin // Kısa bir akşam olur mu, ona sorarım
+
+# v120_n2_bl_so_03 what_would_you_do replaces=v120_rv_wwyd_birlikte_yasam_01
+tr: Sen sabah altıda kalkıyorsun, o gece ikide yatıyor; aynı anda yatağa girmek ikiniz için de önemli. Ne yaparsın? // Birlikte yatarız, o sonra kalkar // Haftanın birkaç gecesi birlikte yatarız // Ben uyurken o yanımda okur // Ayrı saatlere razı olur, sabah sarılırız
+
+# v120_n2_bl_so_04 what_would_you_do construct=autonomy replaces=v120_rv_wwyd_birlikte_yasam_04
+tr: İkiniz de evden çalışıyorsunuz; sevgilin gün içinde sık sık sohbete geliyor, senin odaklanman gerek. Ne yaparsın? // Kapıya bir "toplantıdayım" işareti asarım // Öğle arasını birlikte yapmayı öneririm // Bir kafeye geçerim // Hoşuma gidiyor, bir şey demem
+
+# v120_n2_bl_so_05 what_would_you_do construct=shared_meaning
+tr: Sevgilinin bir arkadaşı birkaç günlüğüne evinizde kalacaktı; "birkaç gün" ikinci haftaya girdi. Ne yaparsın? // Sevgilime planın ne olduğunu sorarım // Arkadaşa tatlı bir dille ben sorarım // Bir hafta daha idare ederim // Bir akşam üçümüz konuşalım derim
+
+# v120_n2_bl_so_06 what_would_you_do construct=repair te=onarım
+tr: Faturaları sen takip ediyorsun ve bu ay ikisinin son ödeme gününü kaçırdın. Ne yaparsın? // Hemen söyler, birlikte çözeriz // Sessizce öder, sonra anlatırım // Bu işi birlikte takip etmeyi öneririm // Otomatik ödemeye geçelim derim
+
+# v120_n2_bl_so_07 what_would_you_do construct=play te=neşe depth=1
+tr: Akşam ne yiyeceğinize bir saattir karar veremiyorsunuz ve ikiniz de acıktınız. Ne yaparsın? // Üç seçenek sunar, ona seçtiririm // Bu akşam kararı ben veririm // Dolapta ne varsa onu yaparız // Yazı tura atarız
+
+# v120_n2_bl_so_08 what_would_you_do construct=support te=destek
+tr: Masraflar artınca sevgilin daha küçük bir eve geçmeyi öneriyor; sen bu evi çok seviyorsun. Ne yaparsın? // Önce bütçeye birlikte otururuz // Evi bırakmanın bana zor geldiğini söylerim // Kısıntıyı başka yerden yapmayı öneririm // Haklı, yeni evi birlikte severiz derim
+
+# v120_n2_bl_so_09 what_would_you_do construct=autonomy
+tr: Sabah koşusu senin tek başına kafa dinlediğin saat; sevgilin artık her sabah seninle gelmek istiyor. Ne yaparsın? // Söylemem, birlikte de güzel // Bazı sabahlar yalnız koşmak istediğimi söylerim // Ona başka bir ortak saat öneririm // Söylemeye kıyamam, idare ederim
+
+# v120_n2_bl_so_10 what_would_you_do construct=capitalization te=yakınlık fu=capitalize depth=1
+tr: İlk ortak evinizin anahtarını aldınız; ilk geceyi nasıl geçireceğinize karar veriyorsunuz. Ne yaparsın? // Kolilerin arasında yere oturup yemek söyleriz // Önce yatağı kurarız // Ailelerimizi çağırırız // Boş evde müzik açıp dans ederiz

@@ -1,0 +1,97 @@
+k_ph_d_01	cut	C0 M1 H2 Y1 O1 G2		ilk kazanılan para: tanıdık sohbet, Para'nın para hikâyesi alanıyla çakışır
+k_ph_d_02	keep	K M1 H2 Y2 O2 G2		en iyi ikinci el alım: taze, hemen bir hikâye çağırıyor
+k_ph_d_03	cut	C0 M1 H2 Y1 O1 G2		"iyi ki biriktirmişim" anı: düz, ders gibi
+k_ph_d_04	cut	C8 M1 H1 Y1 O0 G2		emeklilik yeri: Gelecek'te taşınıyor, klişe
+k_ph_d_05	cut	C8 M1 H1 Y1 O0 G2		keyif aldığın harcama: en son kısılan kalemle aynı fikir
+k_ph_d_06	keep	K M1 H2 Y2 O2 G2		eskiden üç kuruş şimdi acı gülüş: hayat pahalılığına ortak kahkaha, hikâye çağırıyor
+k_ph_d_07	rewrite	R1 M2 H2 Y2 O1 G2		ailenin para dersi → Para'ya: büyüdüğün evden hangi alışkanlık girsin, hangisi kapıda kalsın
+k_ph_d_09	keep	K M1 H1 Y2 O2 G2		maaş günü ilk ne yaparsın; "bakiyeye bakıp derin nefes" yan yana güldürür
+k_ph_d_10	keep	K M1 H2 Y2 O2 G2		altın, döviz, vadeli, yastık altı: aileden gelen güven biçimi, neden sorusu kendiliğinden
+k_ph_d_11	cut	C0 M1 H1 Y1 O1 G2		arkadaş masasında hesap: ilişkiye kancası zayıf; fikir Bayrak'ta
+k_ph_d_12	cut	C7 M0 H1 Y1 O0 G2		pahalılık taktiği: bilgi
+k_ph_d_13	cut	C8 M1 H1 Y1 O0 G2		devredilecek ev işi: Birlikte Yaşam alanı
+k_ph_d_14	cut	C0 M1 H1 Y1 O0 G2		hediye bütçesi: sıradan
+k_ph_d_15	cut	C0 M1 H0 Y1 O0 G2		bütçe rahatlığına puan: sayı sohbet açmıyor; destek yeni günlüğe taşındı
+k_ph_d_17	cut	C0 M0 H0 Y1 O0 G2		ev düzenine puan
+k_ph_d_18	cut	C2 M1 H0 Y1 O0 G1		ortak hayallerin ulaşılabilirliğine puan: ilişkiyi notlar
+k_ph_d_20	cut	C7 M0 H1 Y1 O0 G2		piyango mu ikinci maaş mı: klişe ikilem
+k_ph_pr_02	cut	C0 M1 H2 Y1 O1 G2		en iyi para kararı: genel, iş görüşmesi sorusu gibi
+k_ph_pr_04	keep	K M2 H2 Y1 O2 G2		geri alınamayan borç ve bugünkü his: dürüst, hikâyeli
+k_ph_pr_05	cut	C8 M1 H1 Y1 O1 G2		"hak ettim" harcaması: Para'daki içinden geçen ses maddesiyle aynı
+k_ph_pr_06	cut	C8 M2 H1 Y2 O1 G2		hesap düzeni: ortak hesap ve maaş farkı senaryosu daha iyi taşıyor
+k_ph_pr_07	keep	K M2 H2 Y2 O2 G2		takılar kime ait: gerçek Türk gündemi, gerekçe çağırıyor
+k_ph_pr_08	keep	K M2 H1 Y2 O2 G2		aileye düzenli destek nasıl: dört yol da makul, çiftin pratiği
+k_ph_pr_09	keep	K M2 H2 Y2 O2 G2		kira mı kredi mi peşin mi aile desteği mi: 2026'nın ev sorusu
+k_ph_pr_10	keep	K M1 H1 Y2 O2 G2		kredi kartı nedir; "elimden alınsa daha iyi" güldürür ve açar
+k_ph_pr_11	cut	C8 M1 H1 Y1 O1 G2		yan gelir: "bundan iş çıkar" Hangimiz'i taşıyor
+k_ph_pr_13	rewrite	C0 R2 M2 H0 Y1 O0 G2		pahalılığın etkisine puan → pahalılık yüzünden en çok özlenen şey
+k_ph_pr_14	cut	C0 M1 H0 Y1 O0 G2		birikimsiz aya puan
+k_ph_tot_01	cut	C7 M0 H1 Y1 O0 G2		Bu mu O mu emekli
+k_ph_tot_02	cut	C7 M1 H0 Y1 O1 G2		Bu mu O mu emekli
+k_ph_tot_03	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+k_ph_tot_04	cut	C7 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+k_ph_tot_05	cut	C6 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+k_ph_tot_06	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+k_ph_tot_07	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+k_ph_tot_09	cut	C7 M0 H1 Y1 O1 G2		Bu mu O mu emekli
+k_ph_tot_11	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+k_ph_tot_12	cut	C8 M1 H0 Y1 O0 G2		Bu mu O mu emekli; emeklilik Gelecek'te
+k_ph_who_01	cut	C0 M0 H1 Y1 O1 G2		maaş bildirimi: sevimli ama devamı yok
+k_ph_who_03	cut	C8 M1 H1 Y1 O2 G2		"eskiden yarısıydı": aynı fikir günlükte (üç kuruşa aldığın) daha iyi
+k_ph_who_04	cut	C4 M0 H1 Y1 O0 G1		kim daha cömert harçlık: cömertlik yarışı
+k_ph_who_05	cut	C7 M1 H0 Y1 O2 G2		altın bülteni: komik ama anı çağırmıyor
+k_ph_who_06	cut	C7 M0 H0 Y1 O0 G2		para üstü: trivia
+k_ph_who_07	keep	K M1 H2 Y2 O2 G2		piyango planı ince ayrıntısıyla: "anlat bakalım" kendiliğinden
+k_ph_who_08	keep	K M1 H2 Y1 O2 G2		emlak ilanına sırf bakmak: 2026'nın tatlı itirafı, hangi ev sorusu gelir
+k_ph_who_09	keep	K M1 H2 Y1 O2 G2		"bundan iş çıkar" fikirleri: hemen bir anı çağırıyor
+k_ph_wwyd_01	cut	C0 M1 H1 Y2 O1 G2		arkadaş borç istiyor: kefil senaryosu daha keskin
+k_ph_wwyd_02	keep	K M2 H2 Y2 O2 G2		kefil olmak: Türk ailesinin gerçek ikilemi
+k_ph_wwyd_03	keep	K M2 H1 Y2 O2 G2		takıları bozdurmak ve aile büyüğü: dört yol da makul
+k_ph_wwyd_04	cut	C8 M2 H1 Y2 O1 G2		aileye para göndermek: aileye düzenli destek maddesiyle aynı
+k_ph_wwyd_05	keep	K M1 H1 Y2 O2 G2		iki aile hesaba atılıyor: sevimli ve çok tanıdık
+k_ph_wwyd_06	keep	K M2 H1 Y2 O2 G2		kendi işi için ortak birikim: çiftler gerçekten ayrışır
+k_ph_wwyd_07	retag	R6 M1 H1 Y2 O2 G2	construct=shared_meaning	kira zammı ortak karar; merak değil
+k_ph_wwyd_08	keep	K M2 H1 Y2 O2 G2		taksitle alıp sonradan söylemek: onarım, hepsi makul
+k_ph_wwyd_09	keep	K M2 H2 Y2 O2 G2		maaş farkı ve ortak hesap: adalet duygusunu konuşturur
+k_ph_wwyd_10	cut	C0 M1 H0 Y1 O0 G2		tatil parası gitti: seçenekler sıradan
+k_ph_wwyd_11	cut	C8 M1 H1 Y2 O1 G2		temizlikçi: Birlikte Yaşam alanı
+k_ph_wwyd_12	keep	K M1 H1 Y2 O2 G2		altın pahalıyken düğün takısı: çeyrek mi zarf mı, sosyal yük
+k_ph_wwyd_13	keep	K M2 H1 Y2 O2 G2		sevgilinin ailesi ev için para teklif ediyor: sınır ve minnet
+k_ph_wwyd_14	cut	C0 M1 H1 Y2 O1 G2		ay sonu açık: Yanımda'daki ay sonu ile yakın, sıradan
+v108_sr_para_hayat_05	cut	C0 M1 H0 Y1 O0 G2		Sırala Para & Hayat'ta sıfıra indi; hediyede önemsenen genel
+v109_sr_para_hayat_01	cut	C0 M1 H0 Y1 O0 G2		Sırala sıfıra indi; birikim hedefi genel
+v109_sr_para_hayat_02	cut	C7 M0 H0 Y1 O0 G2		Sırala sıfıra indi; takip yöntemi
+v120_ph_bg_01	cut	C8 M2 H1 Y2 O1 G2		Bize Göre emekli; aileye sormadan para gönderme Evlilik Bayrağında
+v120_ph_bg_02	cut	C6 M1 H0 Y1 O0 G2		Bize Göre emekli; hesabı aynı kişinin ödemesi Para Bayrağında (ilk buluşma)
+v120_ph_bg_03	rewrite	C6 R3 M2 H1 Y2 O1 G2		ailenin yanına taşınmak → Bayrak: kira artınca birkaç yıllığına
+v120_ph_bg_04	rewrite	C6 R3 M1 H1 Y2 O1 G2		hedef için feda → Bayrak: ev için beş yıl tatilsiz
+v120_ph_bg_05	cut	C8 M1 H1 Y2 O1 G2		Bize Göre emekli; gezi mi birikim mi Gelecek Bayrağında (peşinat ile dünya turu)
+v120_ph_bg_06	cut	C6 M1 H0 Y1 O0 G2		Bize Göre emekli; tutar sınırı düz norm
+v120_ph_bg_07	cut	C6 M1 H0 Y1 O0 G2		Bize Göre emekli; aile masrafları ortak bütçeden
+v120_ph_bg_08	cut	C6 M1 H0 Y1 O0 G2		Bize Göre emekli; aileden borç
+v120_ph_bg_09	rewrite	C6 R3 M1 H1 Y2 O1 G2		pahalıyken dışarıda yemek → Bayrak: "tek keyfim" sabah kahvesi
+v120_ph_bg_10	rewrite	C6 R3 M2 H1 Y2 O1 G2		sıkıntıyı aileden saklamak → Bayrak: zor ayı saklamak için bayramda pahalı hediye
+v120_ph_bg_11	rewrite	C6 R3 M1 H1 Y2 O1 G2		meraklı olan yönetsin → Bayrak: biri yürütüyor, öbürü özet alıyor
+v120_ph_dl_01	keep	K M2 H2 Y2 O2 G2		"rahat bir hayat" rakamsız, sabahtan akşama: altın
+v120_ph_kk_01	cut	C6 M1 H0 Y0 O0 G2		Kaç Kalp emekli
+v120_ph_kk_02	cut	C6 M2 H0 Y1 O0 G2		Kaç Kalp emekli; "birlikte bakarız" ihtiyacı Yan Yana'ya taşındı
+v120_ph_kk_03	cut	C6 M1 H0 Y0 O0 G2		Kaç Kalp emekli
+v120_ph_kk_04	cut	C6 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v120_ph_kk_05	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v120_ph_kk_06	cut	C0 M1 H0 Y1 O1 G2		Kaç Kalp emekli
+v120_ph_kk_07	cut	C6 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v120_ph_kk_08	cut	C0 M1 H0 Y1 O1 G2		Kaç Kalp emekli
+v120_ph_kk_09	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v120_ph_kk_10	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v120_ph_pr_01	keep	K M2 H2 Y2 O2 G2		ailen için maddi olarak yapabilmek istediğin: duygulandırır, hikâye çağırır
+v120_ph_sr_01	cut	C0 M1 H1 Y2 O1 G2		Sırala sıfıra indi; ek gelir nereye: tahmin edilebilir
+v120_ph_sr_02	rewrite	R2 M1 H2 Y2 O2 G2		Sırala sıfıra indi → Yan Yana: bütçe sıkışınca en son neden kısarsın
+v120_ph_sr_03	cut	C0 M1 H0 Y1 O0 G2		Sırala sıfıra indi; alışverişte neye bakarsın
+v120_ph_sr_04	rewrite	R2 M2 H1 Y2 O2 G2		Sırala sıfıra indi → Yan Yana: ay sonu sıkışınca ne iyi gelir (destek türü)
+v120_ph_sr_05	cut	C0 M2 H1 Y1 O1 G2		Sırala sıfıra indi; kira çoğu kişide ilk sırada, fark çıkmaz
+v120_ph_sr_06	cut	C0 M1 H0 Y1 O0 G2		Sırala sıfıra indi; bayram parası
+v120_ph_sr_07	cut	C8 M2 H1 Y2 O1 G2		Sırala sıfıra indi; para konuşması Para'daki isteksizlik maddesinde
+v120_ph_tt_01	cut	C7 M1 H0 Y1 O1 G2		Bu mu O mu emekli
+v120_ph_tt_02	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+v120_ph_wm_01	cut	C0 M0 H1 Y1 O1 G2		tatil fotoğraflarına bakmak: sevimli ama devamı yok
+v120_ph_wm_02	keep	K M1 H2 Y1 O2 G2		pazarda esnafla sohbet ve tadımlık: tanıdık, sıcak bir anı

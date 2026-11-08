@@ -1,0 +1,92 @@
+// Neşter II — Para & Hayat: günlük para alışkanlıkları, hayat pahalılığı, ev ve ailelerle bugünkü para pratikleri.
+// Paranın anlamı ve çocukluktan gelen para hikâyesi Para'da; aynı fikir iki yerde yok. Sırala bu konuda sıfıra indi.
+
+@ pack=para_hayat tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n2_ph_yy_01 predict replaces=v120_ph_sr_02 construct=shared_meaning
+tr: Bütçe sıkışınca en son neden kısarsın? // Dışarıda kahveden // Kitaptan ya da hobimden // Arkadaş buluşmalarından // Kıyafetten // Tatil hayalinden
+
+# v120_n2_ph_yy_02 predict replaces=v120_ph_sr_04 construct=support te=destek fu=validate ev=girme_2015
+tr: Ay sonu sıkışınca sana en çok hangisi iyi gelir? // Oturup birlikte bir plan yapmak // “Hallederiz” diye duymak // Ucuz ama güzel bir keyif // Hiç para konuşmadan bir akşam // Biraz yalnız kalıp kafamı toplamak
+
+# v120_n2_ph_yy_03 predict replaces=k_ph_pr_13 construct=support te=destek fu=validate
+tr: Pahalılık yüzünden vazgeçtiğin şeylerden en çok hangisini özlüyorsun? // Sık sık dışarıda yemeyi // Yıllık tatili // Hobime para ayırmayı // Arkadaşlarla rahat buluşmaları // Sevdiğim bir markayı
+
+# v120_n2_ph_yy_04 predict construct=self_expansion te=hayal fu=action ev=aron_2000
+tr: Fiyatlar arttıkça birlikte vakit geçirme biçimimiz nasıl değişsin isterdin? // Evde daha özenli sofralar kuralım // Bedava etkinlikleri kovalayalım // Ayda bir, ama gerçekten güzel bir yere // Arkadaşları bize çağıralım
+
+# v120_n2_ph_so_01 what_would_you_do construct=support te=destek fu=validate ev=girme_2015
+tr: Sevgilin bu ay ortak masraflardaki payını ödeyemeyeceği için mahcup olduğunu söyledi. Ne yaparsın? // Bu ay benden olsun, dert etme derim // Sonra dengeleriz, not bile tutmayız derim // Birlikte daha ucuz bir ay planlarız // Önce nasıl hissettiğini dinlerim
+
+@ pack=para_hayat tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n2_ph_hg_01 who_more
+tr: Hangimiz eski telefonları, şarj aletlerini “lazım olur” diye bir çekmecede saklar?
+
+# v120_n2_ph_hg_02 who_more
+tr: Hangimiz restoranda hesabı görünce “evde bunun üç katını yapardık” der?
+
+# v120_n2_ph_hg_03 who_more
+tr: Hangimiz bir arkadaş tavsiyesiyle yatırım uygulaması indirip bir hafta sonra unutur?
+
+# v120_n2_ph_hg_04 who_more construct=self_expansion te=hayal
+tr: Hangimiz bedava bir etkinlik bulunca ikimizin takvimini anında doldurur?
+
+# v120_n2_ph_hg_05 who_more
+tr: Hangimiz beğendiği bir şeyi sepette günlerce bekletip fiyatını kollar?
+
+# v120_n2_ph_hg_06 who_more
+tr: Hangimiz fatura gelince “bu ay neden bu kadar?” diye kalem kalem dedektifliğe girişir?
+
+@ pack=para_hayat tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n2_ph_gs_01 daily construct=support depth=2 tone=deep pres=question te=destek fu=validate ev=girme_2015
+tr: Bu hafta parayla ilgili seni en çok yoran düşünce ne? Birlikte bakmamı mı istersin, yoksa sadece dinlememi mi?
+
+# v120_n2_ph_gs_02 daily construct=appreciation pres=question te=takdir fu=validate
+tr: Bu aralar evin hesabını tutarken onda gördüğün, belki kimsenin fark etmediği bir emek var mı?
+
+# v120_n2_ph_gs_03 daily construct=self_expansion pres=tiny_challenge te=hayal fu=action ev=aron_2000
+tr: Şehirde bedava olduğu hâlde hiç gitmediğiniz bir yer var mı? Bu hafta oraya gitmeye ne dersiniz?
+
+# v120_n2_ph_gs_04 daily construct=capitalization pres=question te=neşe fu=capitalize
+tr: Bu ay parayla ilgili küçük bir zafer yaşadın mı? Bir pazarlık, bir indirim, bir birikim…
+
+// Hangi Bayrak? — durum bir başkası hakkında; konuşma cümlesi "biz"e döner.
+@ pack=para_hayat tone=deep depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_n2_ph_by_01 red_green replaces=v120_pa_bg_04
+tr: Biri, sevgilisiyle her market fişini ikiye bölüp kuruşu kuruşuna hesaplıyor.
+talk: Bizde masrafı bölmek ne zaman adalet, ne zaman mesafe gibi gelir?
+
+# v120_n2_ph_by_02 red_green replaces=v120_ph_bg_03 construct=family_boundaries
+tr: Bir çift, kira artınca birkaç yıllığına ailelerinden birinin yanına taşınmaya karar veriyor.
+talk: Böyle bir dönemde bizim için hangi kurallar şart olurdu, hangisi esneyebilirdi?
+
+# v120_n2_ph_by_03 red_green replaces=v120_ph_bg_10 construct=family_boundaries
+tr: Bir çift, zor geçen bir ayı ailelerinden saklamak için bayram ziyaretinde yine pahalı hediyeler alıyor.
+talk: Ailelerimizin önünde “iyiyiz” görünmek bize ne zaman iyi gelir, ne zaman yük olur?
+
+# v120_n2_ph_by_04 red_green replaces=v120_ph_bg_09 construct=autonomy tone=light
+tr: Biri, bütçe sıkışıkken bile her sabah “bu benim tek keyfim” deyip dışarıdan kahve alıyor.
+talk: Birimizin keyfi öbürümüze israf gibi gelirse bunu nasıl konuşuruz?
+
+# v120_n2_ph_by_05 red_green construct=support
+tr: Biri, ay sonu sıkışınca sevgilisinden değil, arkadaşlarından borç almayı tercih ediyor.
+talk: Sıkıştığımızda önce birbirimizden mi isteriz, başkasından mı? Neden?
+
+# v120_n2_ph_by_06 red_green replaces=v120_ph_bg_04
+tr: Bir çift, ev sahibi olmak için beş yıl boyunca hiç tatile çıkmamaya karar veriyor.
+talk: Bir hedef için bugünden ne kadar vazgeçeriz; bizim sınırımız nerede?
+
+# v120_n2_ph_by_07 red_green construct=family_boundaries
+tr: Biri, ev alırken ailesinin verdiği parayla tapuyu yalnızca kendi adına yaptırıyor.
+talk: Ailelerimizden gelen bir destekte kimin adı, kimin sözü olsun; bunu önceden konuşur muyuz?
+
+# v120_n2_ph_by_08 red_green tone=light
+tr: Biri, arkadaş masasında hesap eşit bölünecekken yalnızca kendi yediğini ödemek istiyor.
+talk: Arkadaşlarla hesap bölüşürken biz hangi taraftayız, bunu hiç konuştuk mu?
+
+# v120_n2_ph_by_09 red_green replaces=v120_ph_bg_11
+tr: Biri, birikim ve yatırım işlerini meraklı olduğu için üstleniyor; sevgilisi ayda bir yalnızca özet alıyor.
+talk: Paramızın işini birimiz mi yürütsün, ikimiz mi? Bir özet bize yeter mi?

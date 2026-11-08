@@ -1,0 +1,148 @@
+// Neşter II — Altın Çıta: iletisim (İletişim). Yumuşak başlangıç ve onarım girişimleri (Gottman 1998),
+// algılanan duyarlılık (Laurenceau 1998), iyi habere aktif-yapıcı karşılık (Gable 2004), destek türünü sormak (Girme 2015).
+
+@ pack=iletisim tone=deep depth=2 construct=responsiveness te=duyarlılık fu=curiosity
+
+// Günün sorusu
+# v120_n2_il_gs_01 daily replaces=d_021 pres=question construct=repair te=onarım ev=gottman_1998
+tr: Sana katılmadığımı söylerken hangi cümleyle başlarsam kulağın açık kalır?
+
+# v120_n2_il_gs_02 daily replaces=v112_il_dl_02 pres=question construct=appreciation te=takdir fu=capitalize ev=algoe_2012
+tr: Son zamanlarda benden duyduğun ve hâlâ aklında olan bir cümle var mı?
+
+# v120_n2_il_gs_03 daily replaces=v112_il_dl_03 pres=question construct=shared_meaning tone=light depth=1 te=neşe ev=none
+tr: Zor bir konuyu açmadan önce aramızda kullanabileceğimiz komik bir parola olsa ne olurdu?
+
+# v120_n2_il_gs_04 daily replaces=v120_il_tt_02 pres=would_you_rather fmt=binary construct=play tone=light depth=1 te=yakınlık fu=action ev=none
+tr: Bu akşam hangisi: telefonlar başka odada bir saat sohbet mi, yan yana herkes kendi işinde mi? // Telefonsuz bir saat sohbet // Yan yana, herkes kendi işinde
+
+# v120_n2_il_gs_05 daily pres=question construct=support te=destek fu=validate
+tr: Bu aralar anlatmaya başlayıp "neyse, boş ver" dediğin bir şey oldu mu?
+
+# v120_n2_il_gs_06 daily pres=question construct=curiosity te=merak
+tr: Kimsenin sana sormadığı ama sorulmasını beklediğin bir soru var mı?
+
+# v120_n2_il_gs_07 daily pres=question construct=play tone=light depth=1 te=neşe ev=none
+tr: Aramızda yalnızca ikimizin anladığı bir kelime ya da bakış var mı? Nereden çıkmıştı?
+
+# v120_n2_il_gs_08 daily pres=question construct=capitalization te=yakınlık fu=capitalize ev=gable_2004
+tr: Son zamanlarda "bunu hemen ona anlatmalıyım" dediğin bir an hangisiydi?
+
+# v120_n2_il_gs_09 daily pres=question construct=curiosity te=merak ev=kardas_2022
+tr: Hiç açmadığımız ama bir akşam açsak sabaha kadar konuşacağımızı düşündüğün bir konu var mı?
+
+# v120_n2_il_gs_10 daily pres=question construct=repair depth=3 te=onarım fu=validate
+tr: Biten bir tartışmamıza şimdi dönüp baksan, o gün asıl söylemek istediğin cümle neydi?
+
+// Hangi Bayrak? Durum başkası hakkında; konuşma cümlesi "biz"e döner
+# v120_n2_il_by_01 red_green replaces=v120_il_bg_04 construct=shared_meaning te=merak ev=none
+tr: Biri, sevgilisiyle yaşadığı her tartışmayı aynı akşam en yakın arkadaşına anlatıp ondan akıl alıyor.
+talk: Bizim tartışmalarımız kimin kulağına gidebilir, kiminkine hiç gitmemeli?
+
+# v120_n2_il_by_02 red_green replaces=v120_il_bg_03 te=merak
+tr: Biri, sevgilisinin uzun ve dertli bir mesajına yalnızca bir kalp emojisiyle cevap veriyor.
+talk: Bizde hangi mesaj bir kalple geçiştirilmez, hangisine bir kalp yeter?
+
+# v120_n2_il_by_03 red_green replaces=v120_il_bg_10 construct=repair te=onarım
+tr: Biri, kırıldığı şeyleri hep şakaya sarıp söylüyor; "ciddi misin?" diye sorulunca gülüp geçiyor.
+talk: Şakanın arkasında duran bir kırgınlığı nasıl fark ederiz, sonra nasıl açarız?
+
+# v120_n2_il_by_04 red_green replaces=wwyd_iletisim_02 construct=shared_meaning te=merak ev=none
+tr: Biri, arkadaş sofrasında sevgilisinin ilk denediği yemeğin nasıl yandığını anlatıyor; herkes gülüyor, sevgilisi de.
+talk: Arkadaş sofrasında hangi hikâyemiz anlatılabilir, hangisi yalnızca bizim kalmalı?
+
+# v120_n2_il_by_05 red_green replaces=v120_il_bg_09 construct=support te=destek ev=girme_2015
+tr: Biri, derdini anlatmaya başlamadan önce "sadece dinle, akıl verme" diye uyarıyor.
+talk: Sen anlatırken benden ne bekliyorsun; bunu baştan söylemek sana kolay mı?
+
+# v120_n2_il_by_06 red_green replaces=v120_il_bg_05 construct=repair te=merak
+tr: Biri, sevgilisine doğrudan söyleyemediği bir şeyi ilişkilerle ilgili bir video göndererek anlatmaya çalışıyor.
+talk: Bize böyle bir video gelse bir kapı mı açar, laf sokmak gibi mi durur?
+
+# v120_n2_il_by_07 red_green replaces=v120_il_bg_08 construct=repair te=onarım ev=gottman_1998
+tr: Biri, mesai ortasında sevgilisine "akşam konuşmamız lazım" yazıyor ve başka hiçbir şey eklemiyor.
+talk: "Konuşmamız lazım" sende ne uyandırır; zor bir konuyu bizde nasıl haber verelim?
+
+# v120_n2_il_by_08 red_green replaces=v120_il_bg_07 construct=repair te=onarım
+tr: Biri, kırıldığı bir şeyi o gün söylemiyor; üç gün sonra "aklıma takıldı" diye açıyor.
+talk: Bizde bir kırgınlığın son kullanma tarihi var mı; geç söylenince ne değişir?
+
+# v120_n2_il_by_09 red_green construct=family_boundaries te=merak
+tr: Biri, sevgilisi annesiyle telefonda konuşurken yanından ne demesi gerektiğini fısıldıyor.
+talk: Birimiz ailesiyle konuşurken öbürünün fısıltısı yardım mı sayılır, araya girmek mi?
+
+// Hızlı Tur: her ikilik ilişkide nasıl konuştuğunu söylesin
+# v120_n2_il_ht_01 hizli_tur replaces=v120_il_wm_03 depth=1 tone=light
+tr: Bir derdi açarken: "Sana bir şey diyeceğim" diye mi başlarsın, lafı dolandırarak mı? // “Sana bir şey diyeceğim” // Lafı dolandırarak
+
+# v120_n2_il_ht_02 hizli_tur replaces=v120_il_wm_05 depth=1 tone=light
+tr: Önemli bir mesaj: bir çırpıda yazıp atmak mı, üç kez baştan yazmak mı? // Bir çırpıda atarım // Üç kez baştan yazarım
+
+# v120_n2_il_ht_03 hizli_tur replaces=v120_il_pr_03 depth=1 tone=light
+tr: Seninle sohbet açmanın en garanti yolu: taze bir dedikodu mu, bir yemek teklifi mi? // Taze bir dedikodu // Bir yemek teklifi
+
+# v120_n2_il_ht_04 hizli_tur construct=repair
+tr: Bir anlaşmazlıkta seni ne rahatlatır: haklı çıkmak mı, anlaşılmak mı? // Haklı çıkmak // Anlaşılmak
+
+# v120_n2_il_ht_05 hizli_tur depth=1 tone=light
+tr: Bir şeye kızınca: hemen söylemek mi, yazıp silmek mi? // Hemen söylerim // Yazıp silerim
+
+# v120_n2_il_ht_06 hizli_tur construct=self_disclosure
+tr: Bir şey isterken: ima mı edersin, açık açık mı söylersin? // İma ederim // Açık açık söylerim
+
+# v120_n2_il_ht_07 hizli_tur construct=repair
+tr: Sana yönelik bir eleştiri: hemen mi söylensin, uygun bir an mı beklensin? // Hemen söylensin // Uygun an beklensin
+
+# v120_n2_il_ht_08 hizli_tur construct=self_disclosure
+tr: Bir şeyi ilk kez anlatırken: yüzüne bakarak mı, başka bir yere bakarak mı? // Yüzüne bakarak // Başka yere bakarak
+
+# v120_n2_il_ht_10 hizli_tur construct=self_disclosure depth=1 tone=light
+tr: Bir iltifat gelince: teşekkür edip kabul mü edersin, "yok canım" diye geri mi çevirirsin? // Kabul ederim // “Yok canım” derim
+
+# v120_n2_il_ht_09 hizli_tur construct=support
+tr: Biri sana dert anlatırken: aklına önce bir çözüm mü gelir, kendi benzer hikâyen mi? // Bir çözüm // Kendi benzer hikâyem
+
+// Sırala
+# v120_n2_il_sr_01 sirala tone=light
+tr: Bir mesajda seni en çok ne kırar? // Tek kelimelik bir cevap // Saatlerce cevapsız kalmak // Noktayla biten bir “tamam” // Görülüp cevaplanmaması // Sesli mesajıma yazıyla cevap
+
+# v120_n2_il_sr_02 sirala te=yakınlık
+tr: Yoğun bir haftadan sonra yeniden yakınlaşmanın en iyi yolu hangisi? // Uzun bir sarılma // Birlikte bir yemek // Her şeyi baştan anlatmak // Önce biraz sessizlik // Bir akşam yürüyüşü
+
+# v120_n2_il_sr_03 sirala ev=laurenceau_1998
+tr: Bir sohbette seni en çok ne "görülmüş" hissettirir? // Anlattığım bir şeyin hatırlanması // Bir takip sorusu // Telefonun bırakılması // Aynı fikirde olmasa da dinlenmek // Bana dönüp oturulması
+
+# v120_n2_il_sr_04 sirala construct=repair tone=light te=neşe
+tr: Zor bir konuyu açmanın en kötü zamanı hangisi? // Uykuya dalarken // Aç karnına // Trafikte, arabada // Misafir yeni gitmişken // Sabah işe çıkarken
+
+# v120_n2_il_sr_05 sirala construct=curiosity te=merak
+tr: Hangi konuda benden daha çok soru duymak isterdin? // İşim // Ailem // Arkadaşlarım // Hayallerim // Çocukluğum
+
+# v120_n2_il_sr_06 sirala construct=shared_meaning tone=light te=yakınlık ev=none
+tr: İkimizin en güzel sohbetleri en çok nerede çıkar? // Yürürken // Arabada // Yatmadan önce // Mutfakta iş yaparken // Masada karşılıklı
+
+// Sen Olsan Ne Yapardın?
+# v120_n2_il_so_01 what_would_you_do tone=light depth=1 te=neşe
+tr: Partnerin bir hikâye anlatıyor ve sen onu daha önce duydun. Ne yaparsın? // İlk kez duyuyormuş gibi dinlerim // Gülümseyip "bunu anlatmıştın" derim // Sonunu ben söylerim, birlikte güleriz // Bu sefer başka bir ayrıntı sorarım
+
+# v120_n2_il_so_02 what_would_you_do construct=empathic_accuracy te=duyarlılık ev=none
+tr: Partnerin "bir şey yok" dedi ama sesi başka bir şey söylüyor. Ne yaparsın? // Bir kez daha, yumuşakça sorarım // "Hazır olunca buradayım" derim // Sevdiği bir şey hazırlarım // Sözüne güvenip üstelemem
+
+# v120_n2_il_so_03 what_would_you_do construct=repair te=onarım
+tr: Mesajlaşırken başlayan bir gerginlik giderek büyüyor. Ne yaparsın? // "Arayabilir miyim?" diye sorarım // Akşam yüz yüze konuşalım derim // Sesli mesajla tonumu duyururum // Bir süre yazmayı bırakırım
+
+# v120_n2_il_so_04 what_would_you_do replaces=wwyd_iletisim_04 construct=repair te=onarım
+tr: Tartışırken partnerinin haklı olabileceğini düşünmeye başladın. Ne yaparsın? // O an "galiba haklısın" derim // Biraz düşünüp sonra dönerim // Haklı olduğu yeri söyler, kalanını konuşurum // Ertesi gün "düşündüm de" diye açarım
+
+# v120_n2_il_so_05 what_would_you_do tone=light depth=1 te=yakınlık
+tr: Akşam yemeğinde ikinizin de telefona daldığını fark ettin. Ne yaparsın? // Telefonu bırakıp bir soru sorarım // Gördüğüm komik şeyi ona da gösteririm // "Telefonları kaldıralım mı?" derim // Bir şey demem, bazen böyle de iyi
+
+# v120_n2_il_so_06 what_would_you_do
+tr: Partnerin anlatırken aklın başka yere kaydı ve son kısmı kaçırdın. Ne yaparsın? // Dürüstçe "son kısmı kaçırdım" derim // Bağlamdan çıkarıp devam ederim // Bir soru sorup yakalamaya çalışırım // Gülerek "bir daha anlatır mısın?" derim
+
+# v120_n2_il_so_07 what_would_you_do construct=shared_meaning te=merak ev=none
+tr: Taşınma gibi büyük bir kararı konuşurken partnerin "Sen nasıl istersen" diyor. Ne yaparsın? // Gerçekten ne istediğini sorarım // Önce kendi tercihimi söylerim // Kararı birkaç güne yayarız // Artıları ve eksileri birlikte yazarız
+
+// Merdiven
+# v120_n2_il_md_01 merdiven construct=self_disclosure depth=2
+tr: Birine yazıp da hiç göndermediğin bir mesaj oldu mu? Kime yazmıştın?

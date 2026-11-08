@@ -1,0 +1,87 @@
+// Neşter II (Altın Çıta) — kayin_aile: iki aileyi birlikte taşımak; bayramlar, haberler, hediyeler, eleştiriler, kararlar.
+// "Aile mi biz mi" değil, "ikisini birlikte nasıl taşırız". Bayrak kartları bir başkası hakkında, konuşma cümlesi "biz"e döner.
+
+@ pack=kayin_aile tone=deep depth=2 construct=family_boundaries te=merak fu=curiosity
+
+# v120_n2_ka_by_01 red_green replaces=k_ka_wwyd_03,v120_ka_bg_05 ev=bryant_2001
+tr: Bir çift, bayramın ilk gününü her yıl aynı ailenin yanında geçiriyor; "bizde âdet böyle" deniyor.
+talk: Bayramları iki aile arasında nasıl taşırız: âdete göre mi, sırayla mı, kendi düzenimizle mi?
+
+# v120_n2_ka_by_02 red_green construct=autonomy replaces=k_ka_wwyd_06,v120_ka_bg_07,v120_ka_bg_12
+tr: Biri, her pazar ailesinin kahvaltısına gidiyor; sevgilisi gelmek istemediği haftalarda da tek başına gitmeyi sürdürüyor.
+talk: Ailelerimizle görüşmenin bizim için doğru ritmi ne; ayrı ayrı gitmek de bize uyar mı?
+
+# v120_n2_ka_by_03 red_green
+tr: Biri, kayınvalidesinin hediye ettiği yemek takımını hiç kullanmıyor; "bizim tarzımız değil" deyip dolabın en arkasına kaldırıyor.
+talk: Ailelerden gelen hediyeler bizim evde nerede durur: vitrinde mi, kullanımda mı, dolapta mı?
+
+# v120_n2_ka_by_04 red_green
+tr: Bir çift, ailelerinden birinin verdiği parayla ev peşinatını ödüyor; o aile evin dekorasyonunda da söz sahibi olmak istiyor.
+talk: Ailelerimizden yardım alırsak, karşılığında neyi paylaşırız, neyi kendimize saklarız?
+
+# v120_n2_ka_by_05 red_green replaces=v120_ka_bg_01
+tr: Biri, sevgilisinin terfi haberini, o daha kendi ailesine söylemeden aile grubunda paylaşıyor.
+talk: Bir haber kimindir; ikimizden birine ait bir haberi ailelere kim, ne zaman verir?
+
+# v120_n2_ka_by_06 red_green tone=light te=neşe
+tr: Biri, sevgilisinin ailesinin evinde kalırken her sabah herkesten sonra, öğleye doğru kalkıyor; "tatildeyim" diyor.
+talk: Birbirimizin ailesinin evinde ne kadar "kendi evimizdeymiş gibi" davranabiliriz?
+
+# v120_n2_ka_by_07 red_green replaces=v120_ka_bg_08
+tr: Biri, ailesinden sevgilisi hakkında gelen eleştirileri ona olduğu gibi aktarıyor; "senden bir şey saklamam" diyor.
+talk: Ailelerimizden gelen bir eleştiriyi birbirimize nasıl taşırız: olduğu gibi mi, süzerek mi, hiç mi?
+
+# v120_n2_ka_by_08 red_green replaces=v120_ka_bg_06
+tr: Biri, sevgilisinin ailesiyle yaşadığı bir sorunu, sevgilisine danışmadan doğrudan kayınvalidesiyle konuşuyor.
+talk: Ailelerle bir mesele çıkınca bizde kim konuşur: herkes kendi ailesiyle mi, ikimiz birlikte mi?
+
+# v120_n2_ka_by_09 red_green construct=autonomy replaces=v120_ka_bg_03
+tr: Bir çift, ev, iş ya da şehir değiştirmek gibi büyük kararlarını ailelerine danışmadan alıp sonradan haber veriyor.
+talk: Hangi kararlarda ailelerimizin fikri bize yol gösterir, hangisinde yalnızca haber veririz?
+
+// Günün sorusu (Pzt destek · Cum iyi haber · Paz onarım)
+
+# v120_n2_ka_gs_01 daily pres=question fmt=choice construct=support te=destek fu=validate replaces=k_ka_d_17
+tr: Bu hafta aile tarafında seni en çok ne düşündürüyor? // Birinin sağlığı // Bir kırgınlık // Yaklaşan bir ziyaret // Bir beklenti ya da baskı // Hiçbir şey, sakin bir hafta
+
+# v120_n2_ka_gs_02 daily pres=question construct=capitalization tone=light te=neşe fu=capitalize depth=1
+tr: Bu hafta aile grubundan seni gülümseten bir mesaj, fotoğraf ya da sesli mesaj geldi mi?
+
+# v120_n2_ka_gs_03 daily pres=memory_prompt construct=repair te=onarım
+tr: Ailelerden biriyle yaşanan bir gerginlikten sonra aramızı en çok ne düzeltmişti?
+
+// Yan Yana
+
+# v120_n2_ka_yy_01 predict fmt=text construct=self_disclosure
+tr: Ailende dışarıya karşı savunduğun ama bana gülerek anlattığın bir huy var mı?
+
+# v120_n2_ka_yy_02 predict
+tr: Sevgilinin ailesine bir şeye "hayır" demen gerekse nasıl dersin? // Gülümseyip başka bir öneri getiririm // Sevgilimin söylemesini isterim // Doğrudan ama tatlı bir dille söylerim // Genelde diyemem, "olur" derim
+
+# v120_n2_ka_yy_03 predict fmt=text construct=self_disclosure tone=light te=neşe
+tr: Ailenden birini bana ilk kez tanıtırken kulağıma hangi uyarıyı fısıldardın?
+
+// Sırala
+
+# v120_n2_ka_sr_01 sirala te=yakınlık replaces=v120_ka_kk_12
+tr: Sevgilinin ailesinde seni en çok "aileden biri" gibi hissettiren hangisi olur? // Mutfağa rahatça girebilmem // Aile grubuna eklenmem // Bana bir lakap takılması // Benim için özel bir yemek yapılması // Dertlerinin bana da anlatılması
+
+# v120_n2_ka_sr_02 sirala construct=support te=destek
+tr: Bir aile ziyaretinden dönerken yolda sana en iyi gelen hangisi? // Kim ne dedi, uzun uzun konuşmak // Nasıl hissettiğimizi konuşmak // Hiç konuşmadan müzik dinlemek // Bir yerde durup ikimize bir şey almak // Bir sonraki ziyareti planlamak
+
+# v120_n2_ka_sr_03 sirala replaces=v120_ka_bg_10
+tr: Ailelerden birinin evinde misafir kalırken hangisi sana en zor gelir? // Kendi rutinimi sürdürememek // Banyo sırası // Bitmeyen ikramlar // Baş başa hiç kalamamak // Evin kurallarını bilmemek
+
+# v120_n2_ka_sr_04 sirala construct=self_disclosure
+tr: Sevgilinin ailesinin yanında kendin gibi olmayı en çok ne zorlaştırır? // Resmî bir hava // Kalabalık // Hakkımda sorulan sorular // Şakaların, dilin farklı olması // Sevgilimin orada başka biri olması
+
+# v120_n2_ka_sr_05 sirala construct=appreciation te=takdir
+tr: Ailelerimizin hangi yanı bizim ilişkimize en çok iyi geliyor? // Sofraları // Destekleri // Hikâyeleri // Mizahları // Bize alan bırakmaları
+
+// Sen Olsan Ne Yapardın?
+
+# v120_n2_ka_so_01 what_would_you_do depth=3
+tr: Sevgilinin annesi seni arayıp sevgilinle ilgili bir derdini anlatıyor ve "ona söyleme" diyor. Ne yaparsın? // Dinler, sır olarak tutarım // Dinler, saklayamayacağımı nazikçe söylerim // Sevgilime anlatırım // Bunu doğrudan onunla konuşmasını öneririm
+
+# v120_n2_ka_so_02 what_would_you_do construct=autonomy tone=light te=yakınlık replaces=v120_ka_kk_09,k_ka_tot_04
+tr: Sevgilinin ailesiyle bir haftalık tatildesiniz; üçüncü gün baş başa bir akşam yemeğine kaçmak istiyorsun. Ne yaparsın? // Sevgilime fısıldar, bir bahane buluruz // Açıkça "bu akşam ikimiz çıkıyoruz" derim // Tatil bitince telafi ederiz // Aileyle olmanın tadını çıkarırım

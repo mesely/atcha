@@ -1,0 +1,100 @@
+v103_takdir_minnet_03	cut	C8 M2 H1 Y2 O1 G2		sevilen davranış: Fark Ettim'de daha özgülü var
+v103_takdir_minnet_05	rewrite	R1 M2 H1 Y2 O1 G2		"sağ ol"dan sonraki cümle: Algoe'nin özgüllüğü daha net
+v103_takdir_minnet_06	keep	K M2 H2 Y2 O2 G2		birlikte yapılan işte benim payımı görmek
+v103_takdir_minnet_07	cut	C8 M2 H1 Y2 O1 G2		fark edilmek istenen çaba Sırala'da (v112_tm_sr_03)
+v103_takdir_minnet_11	rewrite	R2 M2 H2 Y2 O2 G2		metin Yan Yana → günlük: "nasıl gidiyor?" diye sorulmak istenen şey
+v103_takdir_minnet_12	cut	C8 M2 H1 Y2 O1 G2		"iyi ki" günlükte (v112_tm_dl_01) var
+v107_d_15	cut	C8 M2 H1 Y2 O1 G2		günümü kolaylaştıran: Fark Ettim'le aynı fikir, daha genel
+v108_pr_takdir_minnet_01	cut	C0 M1 H0 Y1 O1 G2		teşekkür biçimi: genel
+v108_pr_takdir_minnet_02	cut	C0 M1 H0 Y1 O0 G2		gün sonu jest: genel
+v108_pr_takdir_minnet_05	cut	C0 M1 H0 Y1 O1 G2		minnete tepki: Bayrak'ta keskinleşti
+v108_pr_takdir_minnet_06	cut	C0 M1 H0 Y1 O0 G2		küçük güzel şey listesi
+v112_tm_dl_01	keep	K M2 H2 Y2 O2 G2		söylenmemiş "iyi ki"
+v112_tm_dl_02	cut	C0 M1 H0 Y1 O1 G2		not görevi: sıradan
+v112_tm_dl_03	keep	K M2 H2 Y2 O2 G2		sonradan büyüdüğü anlaşılan küçük şey
+v112_tm_dl_05	cut	C0 M2 H1 Y1 O1 G2		teşekkür anısı sohbeti: dağınık
+v112_tm_dl_06	cut	C0 M1 H0 Y1 O0 G2		teşekkür anı listesi
+v112_tm_kk_01	cut	C6 M1 H0 Y0 O1 G2		emekli Kaç Kalp
+v112_tm_kk_02	cut	C6 M1 H0 Y0 O0 G2		emekli Kaç Kalp; bariz
+v112_tm_kk_03	cut	C6 M1 H0 Y0 O1 G2		emekli Kaç Kalp
+v112_tm_kk_05	cut	C0 M1 H0 Y1 O0 G2		emekli Kaç Kalp
+v112_tm_kk_07	rewrite	R2 M2 H0 Y1 O1 G2		"bugün çok emek verdin" → Sırala: sende en uzun kalan cümle
+v112_tm_kk_08	cut	C6 M1 H0 Y0 O0 G2		emekli Kaç Kalp
+v112_tm_kk_09	cut	C0 M1 H0 Y0 O1 G2		emekli Kaç Kalp
+v112_tm_kk_10	cut	C6 M1 H0 Y0 O0 G2		emekli Kaç Kalp
+v112_tm_kk_11	rewrite	R1 M2 H0 Y1 O2 G2		iyiliği yaparken aklından geçen → günlük soru
+v112_tm_pr_01	rewrite	R2 M2 H1 Y2 O1 G2		gün sonu cümlesi → Sırala: "olmak" mı "yapmak" mı
+v112_tm_pr_03	cut	C0 M1 H0 Y1 O0 G2		teşekkür biçimi: genel
+v112_tm_sr_01	cut	C0 M1 H0 Y1 O1 G2		iz bırakan teşekkür: genel
+v112_tm_sr_02	cut	C0 M1 H0 Y1 O0 G2		not süsü
+v112_tm_sr_03	keep	K M2 H2 Y2 O2 G2		fark edilmesi istenen emek: kılavuz ve hikâye
+v112_tm_sr_04	cut	C0 M1 H0 Y1 O1 G2		iyilik türleri: yeni madde daha özgül
+v112_tm_sr_05	cut	C0 M1 H0 Y1 O0 G2		karşılık yolları: genel
+v112_tm_tt_01	cut	C7 M0 H0 Y1 O0 G2		emekli aile
+v112_tm_tt_02	cut	C7 M0 H0 Y1 O0 G2		emekli aile
+v112_tm_tt_03	cut	C8 M1 H0 Y1 O1 G2		herkesin önünde mi: Bayrak'ta
+v112_tm_tt_05	rewrite	R2 M2 H0 Y1 O1 G2		"iyi ki varsın / iyi ki yaptın" → Sırala
+v112_tm_tt_06	cut	C7 M0 H0 Y1 O0 G2		emekli aile
+v112_tm_tt_07	cut	C7 M0 H0 Y1 O0 G2		emekli aile
+v112_tm_tt_08	cut	C7 M1 H0 Y1 O0 G2		emekli aile
+v112_tm_tt_11	cut	C7 M0 H0 Y1 O0 G2		emekli aile
+v112_tm_wm_02	cut	C0 M1 H0 Y1 O1 G2		ayrıntı fark eden: genel
+v112_tm_wm_03	cut	C8 M0 H0 Y1 O1 G2		iltifatta kızaran Flörtöz'de var
+v112_tm_wm_04	cut	C0 M1 H0 Y1 O1 G2		iyiliği hatırlayan: genel
+v112_tm_wm_05	cut	C0 M1 H0 Y1 O0 G2		göz göze teşekkür: bilgi
+v112_tm_wm_06	cut	C0 M1 H1 Y1 O1 G2		Hangimiz sıfıra indi; övgüden kaçış Bayrak'ta
+v112_tm_wm_08	cut	C0 M1 H1 Y1 O1 G2		Hangimiz sıfıra indi
+v112_tm_wm_10	cut	C0 M1 H0 Y1 O1 G2		şakayla teşekkür: Bayrak'ta
+v112_tm_ww_01	cut	C0 M2 H0 Y1 O1 G2		yorgun ama yemek yapmış: bariz
+v112_tm_ww_02	cut	C0 M1 H0 Y1 O1 G2		sessiz çay: yeni madde daha keskin
+v112_tm_ww_03	keep	K M2 H1 Y2 O2 G2		arkadaşların yanında övüldüğünü duymak
+v112_tm_ww_04	cut	C0 M1 H0 Y1 O1 G2		sessizce halledilen iş: genel
+v112_tm_ww_05	keep	K M2 H1 Y2 O2 G2		"beni iyi dinledin"e karşılık: takdiri almak
+v112_tm_ww_06	cut	C0 M1 H0 Y1 O0 G2		teşekkür etmek istiyorsun: genel
+v112_tm_ww_07	cut	C8 M2 H1 Y1 O1 G2		zor hafta: Yanımda konusunda
+v112_tm_ww_10	keep	K M2 H1 Y2 O2 G2		herkes yalnız seni kutladı: payı görünür kılmak
+v112_tm_ww_11	cut	C0 M1 H0 Y1 O0 G2		geç fark edilen not
+v120_rv_v108_pr_takdir_minnet_04	cut	C0 M1 H1 Y1 O1 G2		iltifat konusu: genel
+v120_rv_v112_tm_wm_07	cut	C0 M0 H0 Y1 O0 G2		notla teşekkür: bilgi
+v120_tm_bg_01	rewrite	C0 R3 M2 H1 Y1 O1 G2		emekli Bize Göre → Bayrak: iyilikleri arkadaşlara anlatan
+v120_tm_bg_02	rewrite	C0 R3 M2 H1 Y1 O1 G2		→ Bayrak: "zaten sıra ondaydı"
+v120_tm_bg_03	rewrite	C0 R3 M2 H1 Y1 O1 G2		→ Bayrak: duygusal teşekkürü esprisiyle kesen
+v120_tm_bg_04	cut	C6 M1 H0 Y1 O0 G2		akşamı beklemeden mesaj: bariz
+v120_tm_bg_05	rewrite	C0 R3 M2 H1 Y1 O1 G2		→ Bayrak: kurala bağlanan pazar iltifatı
+v120_tm_bg_06	rewrite	C0 R3 M2 H1 Y2 O1 G2		→ Bayrak: ailenin yanında "nazar değer" diye övmemek
+v120_tm_bg_07	cut	C6 M1 H0 Y1 O0 G2		notları saklamak: bariz
+v120_tm_bg_08	rewrite	C0 R3 M2 H1 Y1 O1 G2		→ Bayrak: her iyiliğin hesabını hemen kapatan
+v120_tm_bg_09	rewrite	C0 R3 M2 H1 Y1 O1 G2		→ Bayrak: "ne demek, görevim"
+v120_tm_bg_10	rewrite	C0 R3 M1 H1 Y1 O1 G2		→ Bayrak: teşekkürü sosyal medyada yapan
+v120_tm_bg_11	rewrite	C0 R3 M2 H1 Y2 O1 G2		→ Bayrak: beğenilmeyen hediyeye sevinmiş gibi yapmak
+v120_tm_dl_01	keep	K M2 H2 Y2 O2 G2		kimseye söylenmemiş küçük minnet
+v120_tm_dl_02	cut	C0 M1 H0 Y1 O1 G2		minnet ölçeği: sohbet üretmez
+v120_tm_dl_03	cut	C0 M1 H0 Y1 O0 G2		teşekkür görevi: genel
+v120_tm_dl_04	keep	K M2 H2 Y2 O2 G2		teşekkürü kimden öğrendin: köken hikâyesi
+v120_tm_fe_01	keep	K M2 H2 Y2 O2 G2		sıradan alışkanlığın söyledikleri
+v120_tm_fe_02	keep	K M2 H2 Y2 O2 G2		başkasıyla konuşurken "ne güzel insan"
+v120_tm_fe_03	keep	K M2 H2 Y2 O2 G2		yorgunken vazgeçmediği
+v120_tm_fe_04	cut	C0 M2 H1 Y1 O1 G2		sabır/incelik/cesaret: liste gibi
+v120_tm_fe_05	keep	K M2 H2 Y2 O2 G2		kendi bildiği gibi yapışındaki hayranlık
+v120_tm_fe_06	keep	K M2 H2 Y2 O2 G2		güldürüşü hangi yanını gösteriyor
+v120_tm_fe_07	keep	K M2 H2 Y2 O2 G2		hatasını sahiplenince artan saygı
+v120_tm_fe_08	keep	K M2 H2 Y2 O2 G2		ailene ve arkadaşlarına tavrı
+v120_tm_fe_09	cut	C8 M2 H1 Y1 O1 G2		fe_07 ile aynı fikir
+v120_tm_fe_10	keep	K M2 H2 Y2 O2 G2		bir şeye dalmışken gözleri parlarken
+v120_tm_fe_12	keep	K M2 H2 Y2 O2 G2		"tam ondan beklenir" seçimi
+v120_tm_fe_13	cut	C0 M2 H1 Y1 O1 G2		cömertlik: soyutlaşıyor
+v120_tm_fe_14	keep	K M2 H2 Y2 O2 G2		yıllar içinde güzelleşen yanı
+v120_tm_fe_15	keep	K M2 H2 Y2 O2 G2		başkası için yaptığı ve gururlandıran
+v120_tm_fe_16	keep	K M2 H2 Y2 O2 G2		kimse görmezken yaptığı güzellik
+v120_tm_kk_01	cut	C6 M1 H0 Y0 O1 G2		emekli Kaç Kalp
+v120_tm_kk_02	rewrite	R2 M2 H0 Y1 O1 G2		"ne yaptığım değil kim olduğum" → Sırala
+v120_tm_sr_01	cut	C6 M1 H1 Y1 O0 G2		neye minnettarsın: sağlık hep birinci
+v120_tm_sr_02	keep	K M2 H1 Y2 O2 G2		teşekkürü geciktiren: "zaten bildiğini sanmak"
+v120_tm_sr_03	keep	K M1 H1 Y2 O2 G2		"Eline sağlık", "Var ol": Türkçenin teşekkürleri
+v120_tm_sr_04	cut	C8 M2 H1 Y2 O1 G2		görünmeyen emek yeni Sırala'da (ev işleri) daha somut
+v120_tm_sr_05	keep	K M2 H2 Y2 O2 G1		minnetini en kolay kime gösterdiğin: fark konuşturur
+v120_tm_tt_01	cut	C7 M0 H0 Y1 O0 G2		emekli aile
+v120_tm_tt_02	cut	C7 M1 H0 Y1 O0 G2		emekli aile
+v120_tm_wm_01	rewrite	R2 M1 H1 Y1 O2 G2		komşu kabı (Hangimiz sıfıra indi) → günlük: senin evinde iyiliğe karşılık
+v120_tm_wm_02	cut	C0 M1 H1 Y1 O1 G2		eski not saklayan: Hangimiz sıfıra indi
+v120_tm_ww_01	keep	K M2 H1 Y2 O2 G2		annenin sarması: teşekkürün aile içindeki yolu

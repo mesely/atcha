@@ -1,0 +1,129 @@
+// Neşter II — Kariyer: birbirinin işine gerçek ilgi (merak, iyi habere ortak olma) ve iş stresinde destek (türünü sorarak).
+// Hangimiz bu konuda sıfıra indi; Fark Ettim kalıyor.
+
+@ pack=kariyer tone=deep depth=2 construct=curiosity te=merak fu=curiosity
+
+# v120_n2_kr_yy_01 predict tone=light te=neşe
+tr: Bir günlüğüne işlerimizi değiş tokuş etsek, benim işimde en çok neye şaşırırdın? // Ne kadar insanla konuştuğuma // Ne kadar sessiz geçtiğine // Kaç kez bölündüğüme // Ne kadar yorduğuna // Aslında ne kadar keyifli olduğuna
+
+# v120_n2_kr_yy_02 predict
+tr: Sence işinin dışarıdan en az anlaşılan yanı hangisi? // Ne kadar yorduğu // Aslında ne yaptığım // Ne kadar insanla uğraştığım // Neden hâlâ sevdiğim // Ne kadar kafa yorduğum
+
+# v120_n2_kr_yy_03 predict replaces=v120_ka2_kk_09 construct=capitalization te=takdir fu=capitalize
+tr: İşte duyduğunda gün boyu aklından çıkmayan cümle hangisi olur? // “Sensiz olmazdı.” // “Bunu nasıl çözdün?” // “Seninle çalışmak çok rahat.” // “Bugün erken çık.” // “Bir dahakini de sen yap.”
+
+# v120_n2_kr_yy_04 predict tone=light te=neşe
+tr: Şu sıralar iş hikâyelerinin baş karakteri kim? // Yöneticim // Bir iş arkadaşım // Bir müşteri ya da hasta // Ben, kendi maceralarımla // Kimse, iş kapıda kalıyor
+
+# v120_n2_kr_yy_05 predict construct=self_expansion
+tr: Bugünkü işinin, çocukken hayal ettiğin işle nasıl bir akrabalığı var? // Neredeyse aynısı // Uzak bir kuzen // Hiç alakası yok // Hayalimi hâlâ yan yoldan yapıyorum
+
+# v120_n2_kr_yy_06 predict construct=support te=destek fu=validate
+tr: İş stresi sende ilk nerede belli olur? // Uykumda // İştahımda // Sabrımda // Sessizleşmemde // Telefonu elimden bırakamamamda
+
+# v120_n2_kr_yy_07 predict replaces=v120_ka2_kk_02 construct=support depth=3 te=destek fu=validate ev=girme_2015
+tr: İşte bir hata yaptığın gün akşam benden hangisini duymak iyi gelir? // “Herkesin başına gelir.” // “Ne oldu, baştan anlat.” // “Yarın nasıl düzeltirsin, bakalım.” // “Bugün işi bırak, sana çay koyayım.”
+
+# v120_n2_kr_sr_01 sirala replaces=v112_ka_sr_02 construct=capitalization te=neşe fu=capitalize ev=gable_2004
+tr: İşle ilgili iyi bir haberin olduğunda benden en çok hangisini beklersin? // Hemen arayıp seninle sevinmemi // Akşam ayrıntıları sormamı // Küçük bir kutlama // Başkalarına da anlatmamı // Sadece sarılmamı
+
+# v120_n2_kr_sr_02 sirala construct=responsiveness
+tr: İş hayatında hangi kararı verirken benim fikrimi en çok duymak istersin? // İş değiştirmek // Zam ya da terfi istemek // Zor bir konuşma yapmak // Yeni bir şey öğrenmeye başlamak // Bir teklifi geri çevirmek
+
+# v120_n2_kr_sr_03 sirala tone=light
+tr: Hangi iş arkadaşı tipiyle çalışmak sana en çok enerji verir? // Her şeye şaka katan // Sessizce işi bitiren // Toplantıyı kısa tutan // Herkesi kollayan // Fikirleriyle şaşırtan
+
+# v120_n2_kr_sr_04 sirala construct=appreciation te=takdir fu=validate
+tr: İş hayatında hangi yanını benim daha çok görmemi isterdin? // Cesaretimi // Emeğimi // Yaratıcılığımı // İnsanlara yaklaşımımı // Sabrımı
+
+# v120_n2_kr_sr_05 sirala replaces=v120_ka2_kk_08 construct=support te=destek fu=validate
+tr: Pazar akşamı yeni hafta içini daraltırsa en çok hangisi iyi gelir? // Haftayı birlikte planlamak // Hiç iş konuşmamak // Erkenden yatmak // Kısa bir akşam yürüyüşü // Pazartesiye küçük bir keyif ayarlamak
+
+# v120_n2_kr_sr_06 sirala tone=light construct=self_disclosure te=neşe
+tr: Hangi iş alışkanlığın eve de taşınıyor? // Liste yapmak // Her şeyi planlamak // Her soruna çözüm aramak // Herkesi idare etmek // Hızlı karar vermek
+
+# v120_n2_kr_sr_07 sirala construct=self_disclosure
+tr: İşin sana hayatın geri kalanında en çok hangi beceriyi kazandırdı? // Sabır // İnsanları okumak // Kriz anında sakin kalmak // Pazarlık // Plan yapmak
+
+# v120_n2_kr_so_01 what_would_you_do replaces=wwyd_kariyer_05 construct=responsiveness te=duyarlılık fu=validate
+tr: Sevgilin, toplantıda fikrini bir iş arkadaşının sahiplendiğini anlatıyor; sen olaya biraz farklı bakıyorsun. Ne yaparsın? // Önce tamamen onun yanında olurum // Dinler, sonra kendi bakışımı nazikçe söylerim // Sorular sorup birlikte düşünürüz // O akşam yorum yapmam, sadece dinlerim
+
+# v120_n2_kr_so_02 what_would_you_do construct=support depth=3 te=destek fu=validate ev=girme_2015
+tr: Sevgilin işten ayrılmayı düşündüğünü ama henüz yeni bir iş bulmadığını söyledi. Ne yaparsın? // Önce neden bu kadar yorulduğunu sorarım // Birlikte birkaç aylık bütçe çıkarırız // Biraz daha dayanmasını öneririm // Kararı ona bırakır, yanında dururum
+
+# v120_n2_kr_so_03 what_would_you_do construct=capitalization te=takdir fu=capitalize ev=gable_2004
+tr: Sevgilin işinde bir ödül aldı ama ilk tepkisi “abartılacak bir şey değil” oldu. Ne yaparsın? // Yine de küçük bir kutlama yaparım // Neden küçümsediğini merak ederim // Ailesine ve arkadaşlarına ben anlatırım // Onun istediği kadar sevinirim
+
+# v120_n2_kr_so_04 what_would_you_do tone=light te=neşe
+tr: Sevgilin akşam yemeğinde işini anlatıyor ama terimlerin yarısını anlamıyorsun. Ne yaparsın? // Durdurup her terimi sorarım // Anladığım kadarıyla eşlik ederim // “Bana beş yaşındaymışım gibi anlat” derim // Bir gün işini yerinde görmek isterim
+
+# v120_n2_kr_so_05 what_would_you_do construct=support te=destek fu=validate
+tr: Sevgilin yeni iş yerinde kendini biraz yalnız hissettiğini söyledi. Ne yaparsın? // Öğle arası ona küçük mesajlar atarım // Biriyle kahveye çıkmasını öneririm // İlk zamanların hep böyle olduğunu anlatırım // Her akşam gününü merakla sorarım
+
+# v120_n2_kr_so_06 what_would_you_do construct=family_boundaries
+tr: Sevgilinin işi yüzünden bu bayram ailelere gidemeyeceksiniz. Ne yaparsın? // Ailelere durumu ben anlatırım // Bayramdan sonra birlikte ziyarete gideriz // Ben tek başıma giderim // Evde ikimize küçük bir bayram sofrası kurarım
+
+# v120_n2_kr_so_07 what_would_you_do construct=appreciation tone=light te=neşe
+tr: Arkadaş ortamında biri, sevgilinin mesleği hakkında ona bilmiş bilmiş akıl veriyor. Ne yaparsın? // Onun cevap vermesini beklerim // Lafı alıp onu överim // Göz göze gelip güleriz // Konuyu tatlılıkla değiştiririm
+
+# v120_n2_kr_so_08 what_would_you_do tone=light
+tr: Sevgilin bir iş yemeğine seni de çağırdı; orada kimseyi tanımıyorsun. Ne yaparsın? // Onun yanından ayrılmam // Kendi başıma insanlarla tanışırım // Önceden kim kimdir diye çalışırım // Bir saat kalıp kibarca kaçarım
+
+# v120_n2_kr_gs_01 daily construct=capitalization depth=1 pres=question te=neşe fu=capitalize
+tr: Bu hafta işte birine iyi gelen bir şey yaptın mı? Küçük de olsa anlatır mısın?
+
+# v120_n2_kr_gs_02 daily construct=support pres=question te=destek fu=action
+tr: Bu hafta işte seni en çok zorlayacak gün hangisi? O gün sana nasıl bir mesaj atayım?
+
+@ pack=kariyer tone=light depth=2 construct=appreciation te=takdir fu=validate ev=algoe_2016
+
+# v120_n2_kr_fe_01 fark_ettim
+tr: İşinden anlattığı bir hikâyede, kendini değil de başkasını kolladığı an hangisiydi?
+
+# v120_n2_kr_fe_02 fark_ettim
+tr: İşten dönünce anlattıklarında onun hangi değerini tekrar tekrar duyuyorsun?
+
+# v120_n2_kr_fe_03 fark_ettim
+tr: Onun işinde, senin asla bu kadar kolay yapamayacağın ama onun yaptığı şey ne?
+
+# v120_n2_kr_fe_04 fark_ettim
+tr: İşi yoğunken bile sana zaman açtığını gördüğün küçük bir an oldu mu?
+
+// Hangi Bayrak? — durum bir başkası hakkında; konuşma cümlesi "biz"e döner.
+@ pack=kariyer tone=deep depth=2 construct=support te=merak fu=curiosity
+
+# v120_n2_kr_by_01 red_green ev=girme_2015
+tr: Biri, sevgilisi işinde mutsuz olduğu için ona her gün yeni iş ilanları gönderiyor.
+talk: Biri zorlanırken yardım etmek ile acele ettirmek arasındaki çizgi bizde nerede?
+
+# v120_n2_kr_by_02 red_green construct=curiosity tone=light
+tr: Biri, sevgilisinin önemli sunumuna habersiz gidip arka sıraya oturuyor.
+talk: Birbirimizin iş dünyasına ne kadar girmek isteriz; sürpriz mi, saygı mı?
+
+# v120_n2_kr_by_03 red_green replaces=v120_ka2_bg_01 construct=responsiveness
+tr: Biri, gününü anlatmayı hep ertesi sabaha bırakıyor; akşamları evde iş hiç konuşulmuyor.
+talk: İşten dönüş anı bizde nasıl olsun: hemen anlatmak mı, önce biraz mesafe mi?
+
+# v120_n2_kr_by_04 red_green construct=shared_meaning
+tr: Biri, terfi teklifini sevgilisine danışmadan kabul ediyor; “nasılsa evet diyeceğini biliyordum” diyor.
+talk: İşle ilgili hangi kararlar “benim”, hangileri “bizim”? Sınırı nerede çizeriz?
+
+# v120_n2_kr_by_05 red_green construct=responsiveness
+tr: Biri, sevgilisinin iş yerindeki bir sorununu, onun haberi olmadan kendi iş arkadaşlarına danışıyor.
+talk: Birbirimizin iş derdini kime, ne kadar anlatabiliriz; nerede yardım biter, nerede mahremiyet başlar?
+
+# v120_n2_kr_by_06 red_green ev=girme_2015
+tr: Biri, sevgilisi işten çıkarıldığı daha ilk akşam “bu bir fırsat” deyip yeni planlar kurmaya başlıyor.
+talk: Kötü bir haberde önce yas mı, plan mı? Bize hangisi iyi gelir?
+
+# v120_n2_kr_by_07 red_green replaces=v120_ka2_bg_07 construct=autonomy
+tr: Biri, hafta sonu planının ortasında işten gelen her telefona çıkıyor; “işim bunu gerektiriyor” diyor.
+talk: İşin hayatımıza ne kadar girmesine izin veriyoruz; hangi saatler yalnızca bizim?
+
+# v120_n2_kr_by_08 red_green construct=shared_meaning
+tr: Biri, sevgilisinin kendisinden daha çok kazandığını arkadaş ortamında şakayla sık sık anıyor.
+talk: Kim daha çok kazanırsa kazansın, bizde bu konu nasıl konuşulsun?
+
+# v120_n2_kr_by_09 red_green replaces=v120_ka2_bg_05 construct=shared_meaning ev=drigotas_1999
+tr: Bir çiftte biri, öbürünün kariyeri için iki yıl boyunca kendi işini yarı zamana indiriyor.
+talk: Birimizin işi öne geçerse, öbürümüzün hayali beklemede kalmadan nasıl yaşar?

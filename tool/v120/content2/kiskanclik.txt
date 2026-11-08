@@ -1,0 +1,114 @@
+// 1.2 Neşter II (Altın Çıta) — kiskanclik: kıskançlık sevgi kanıtı değildir; bir haberci. Bariz olan (telefon
+// karıştırma, şifre, konum, aldatma) yok. Gri alanlar: eski sevgililer, beğeniler, iş arkadaşları, cevap hızı, sırdaşlık.
+
+@ pack=kiskanclik tone=deep depth=2 construct=self_disclosure te=yakınlık fu=curiosity
+
+// Yan Yana
+# v120_n2_kk_yy_01 predict replaces=v108_pr_kiskanclik_04
+tr: Biri yanında partnerine “Çok yakışmış” dediğinde içinden ilk ne geçer? // “Değil mi ama” diye gururlanırım // Pek dikkatimi çekmez // Bir an tetikte olurum // “Bunu ben söylemeliydim” diye hayıflanırım
+
+# v120_n2_kk_yy_02 predict construct=responsiveness ev=laurenceau_1998 replaces=v112_ki_sr_03
+tr: İçine bir kurt düştüğünde benden hangi cümleyi duymak seni en hızlı yumuşatır? // “Sor, ne merak ediyorsan anlatayım.” // “Ben de olsam takılırdım.” // “Gel buraya.” // “Söylediğin için sağ ol.”
+
+# v120_n2_kk_yy_03 predict construct=curiosity replaces=v120_ki_sr_05
+tr: Partnerinin hayatında hangi köşede daha çok yer almak isterdin? // İş hayatının dertlerinde // Arkadaş sofralarında // Ailesinin bayram masasında // Çocukluk hikâyelerinde // Kendi başına yaptığı hobilerinde
+
+# v120_n2_kk_yy_04 predict construct=autonomy replaces=v120_ki_tt_04
+tr: Partnerin bir arkadaş buluşmasından dönünce ne kadarını duymak istersin? // Her şeyi, kim ne dedi dahil // Eğlenip eğlenmediğini, o kadar // En komik anını // Hiçbir şey, keyfi yerindeyse yeter
+
+# v120_n2_kk_yy_05 predict replaces=wwyd_kiskanclik_04
+tr: İçinde bir kıskançlık kıpırdadığında bunu bana en kolay nasıl söylersin? // Bir şakanın içine saklayarak // Aynı gün, dümdüz // Yazarak; yüz yüze zor gelir // Birkaç gün sindirip sonra // Pek söylemem, kendi kendine geçer
+
+# v120_n2_kk_yy_06 predict construct=curiosity
+tr: Partnerinin geçmiş ilişkilerinden ne kadarını bilmek istersin? // Her şeyi, ayrıntısıyla // Ana hatlarını, isimsiz // Sadece bugünü etkileyenleri // Sorduğumda anlatılması yeter // Hiçbirini, geçmiş geçmişte kalsın
+
+# v120_n2_kk_yy_07 predict tone=light te=neşe
+tr: Kıskançlık sende neye benzer? // Hemen sönen bir kibrit // Saatlerce çalan bir alarm // Midede küçük bir taş // Ani bir sessizlik, içime kapanırım
+
+// Sen Olsan Ne Yapardın?
+# v120_n2_kk_so_01 what_would_you_do construct=curiosity replaces=v109_wwyd_kiskanclik_02
+tr: Partnerin yeni bir iş arkadaşından o kadar çok bahsediyor ki adını artık sen de ezbere biliyorsun. Ne yaparsın? // Adı geçince gülerek takılırım // Onunla tanışmak isterim // İçimde bir şey kıpırdar, söylerim // Dert etmem, anlattıkça dinlerim
+
+# v120_n2_kk_so_02 what_would_you_do construct=responsiveness
+tr: Partnerin en yakın arkadaşınla o kadar iyi anlaştı ki artık sensiz de buluşuyorlar. Ne yaparsın? // Çok sevinirim, iki sevdiğim bir arada // Biraz kıskanırım, itiraf ederim // Bir dahakine beni de çağırın derim // Ben de onun arkadaşlarıyla buluşurum
+
+# v120_n2_kk_so_03 what_would_you_do construct=curiosity
+tr: Bir arkadaş sofrasında biri, partnerinin senin hiç bilmediğin eski hâllerini anlatmaya başladı. Ne yaparsın? // Keyifle dinler, sorular sorarım // “Bunu neden anlatmadın” diye bakarım // Biraz dışarıda kalmış hissederim // Ben de bilmediği bir hikâyemi anlatırım
+
+# v120_n2_kk_so_04 what_would_you_do construct=responsiveness depth=3
+tr: Partnerin, eski sevgilisinin annesi vefat edince taziyeye gitmek istediğini söyledi. Ne yaparsın? // Gitmesini çok doğal bulurum // Birlikte gitmeyi öneririm // Gitsin ama kısa tutsun isterim // İçim rahat etmez, bunu söylerim
+
+# v120_n2_kk_so_05 what_would_you_do tone=light construct=responsiveness
+tr: Partnerin akşam gülerek “Bugün biri bana asıldı” dedi. Ne yaparsın? // Gülerim, zevkine güvenirim // Kim olduğunu merak eder, sorarım // Anlattığı için içim ısınır // İçim biraz cız eder, söylerim
+
+# v120_n2_kk_so_06 what_would_you_do tone=light construct=play te=neşe
+tr: Partnerin dans kursuna başladı ve her hafta aynı kişiyle eşleşiyor. Ne yaparsın? // Gösteri günü en önde alkışlarım // Ben de kursa yazılırım // Eşini merak eder, tanışmak isterim // İçim kıpırdar, şakayla söylerim
+
+# v120_n2_kk_so_07 what_would_you_do tone=light construct=shared_meaning te=neşe
+tr: Partnerin, ikinize ait bir iç şakayı arkadaş grubunda başkasıyla da yapmaya başladı. Ne yaparsın? // Gülerim, şakamız ün salmış // “O bizimdi ama” diye takılırım // Biraz içerlerim, belli etmem // Hemen yeni bir şaka buluruz
+
+// Hangi Bayrak?
+# v120_n2_kk_by_01 red_green construct=shared_meaning replaces=v120_ki_bg_01
+tr: Biri, ayrıldığı sevgilisiyle hâlâ ayda bir kahve içiyor ve her seferinde yeni sevgilisine anlatıyor.
+talk: Bizde eski bir sevgiliyle ne kadar yakınlık rahat; nerede içimizden bir şey cız eder?
+
+# v120_n2_kk_by_02 red_green construct=autonomy replaces=v120_ki_bg_03
+tr: Biri, proje bitince iş arkadaşıyla baş başa kutlama yemeğine çıkıyor; sevgilisine ertesi gün söylüyor.
+talk: Hangi buluşmayı önceden bilmek isteriz, hangisini sonradan duymak yeter?
+
+# v120_n2_kk_by_03 red_green construct=shared_meaning replaces=v120_ki_bg_04
+tr: Biri, eski ilişkisinden kalan fotoğrafları silmemiş; hepsi telefonunda “Arşiv” adlı bir klasörde duruyor.
+talk: Geçmiş bizim için saklanabilecek bir hikâye mi, kapanması gereken bir dosya mı?
+
+# v120_n2_kk_by_04 red_green tone=light replaces=v120_ki_bg_06
+tr: Biri, yeni sevgilisiyle gittiği restoranlarda sık sık “Burayı eskiden de çok severdik” diye eski ilişkisinden bir anı anlatıyor.
+talk: Eski bir anı ne zaman paylaşım gibi gelir, ne zaman kıyas gibi? Bizde sınır nerede?
+
+# v120_n2_kk_by_05 red_green tone=light construct=play te=neşe replaces=v120_ki_bg_08
+tr: Biri, sevgilisinin yanında bir oyuncu için “Bununla evlenirdim” diyor; telefonunun ekranında da o oyuncu var.
+talk: Bizde “ünlü aşkı” serbest mi? Hangi şaka tatlı gelir, hangisi biraz batar?
+
+# v120_n2_kk_by_06 red_green construct=shared_meaning replaces=v120_ki_bg_09
+tr: Biri, sevgilisinin paylaşımlarını pek beğenmiyor ama eski bir iş arkadaşının her fotoğrafına kalp bırakıyor.
+talk: Bir beğeni bize bir şey söyler mi, yoksa sadece parmak alışkanlığı mı?
+
+# v120_n2_kk_by_07 red_green construct=shared_meaning replaces=v120_ki_bg_10
+tr: Biri, arkadaş ortamında herkesle flörtöz bir dille şakalaşıyor; “Ben herkese böyleyim” diyor.
+talk: Bir şakanın flörte döndüğü yeri bizde kim belirler; sen bunu nasıl anlarsın?
+
+# v120_n2_kk_by_08 red_green construct=responsiveness
+tr: Biri, sevgilisi onu hiç kıskanmayınca “Demek ki çok da umursamıyor” diye içleniyor.
+talk: Kıskançlık dışında sana sevildiğini en çok ne hissettirir? Bende bunu nerede görüyorsun?
+
+# v120_n2_kk_by_09 red_green construct=autonomy
+tr: Biri, en yakın arkadaşıyla her gün uzun sesli mesajlar gönderiyor; sevgilisi bu sohbetlerin içeriğini hiç bilmiyor.
+talk: Bir arkadaşlığın bize ait olmayan bir köşesi olabilir mi? O köşe ne kadar büyürse dert olur?
+
+# v120_n2_kk_by_10 red_green construct=responsiveness
+tr: Biri, sevgilisinin mesajına saatlerce dönmüyor; o sırada arkadaş grubunda yazışmaya devam ediyor.
+talk: Cevap hızı bizde neyi anlatır? Hangi gecikme hiç dert olmaz, hangisi içine dokunur?
+
+# v120_n2_kk_by_11 red_green construct=autonomy
+tr: Biri, sevgilisinin eski sevgilisiyle aynı spor salonuna gittiğini öğrenince salonu değiştirmesini rica ediyor.
+talk: Birimizden bir şeyi değiştirmesini istemek ne zaman makul bir rica, ne zaman fazla gelir?
+
+# v120_n2_kk_by_12 red_green
+tr: Biri, sevgilisine anlatacağı bir derdi önce en yakın arkadaşına anlatmış; sevgilisi bunu sonradan öğreniyor.
+talk: Bir derdi önce kime anlatırız? İkinci sırada olduğunu öğrenmek sana ne hissettirir?
+
+// Fark Ettim
+# v120_n2_kk_fe_01 fark_ettim tone=light construct=appreciation te=takdir ev=algoe_2016 replaces=v120_ki_fe_02
+tr: Son zamanlarda sen sormadan anlattığı, içini rahatlatan küçük bir şey ne oldu?
+
+# v120_n2_kk_fe_02 fark_ettim tone=light construct=appreciation te=takdir ev=algoe_2016 replaces=v120_ki_fe_06
+tr: Biri seni övdüğünde onun gururla gülümsediğini fark ettiğin bir an oldu mu?
+
+// Merdiven
+# v120_n2_kk_md_01 merdiven depth=2 replaces=v120_ki_md_05
+tr: Bir arkadaşının başarısına hem sevinip hem içten içe imrendiğin bir an oldu mu?
+
+# v120_n2_kk_md_02 merdiven depth=3 replaces=v120_ki_md_12
+tr: Kendini en çok hangi anlarda “yerime kolayca biri konabilir” gibi hissedersin?
+
+# v120_n2_kk_md_03 merdiven depth=2
+tr: Birinin sana imrendiğini sonradan öğrenip şaşırdığın oldu mu?

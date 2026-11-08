@@ -1,0 +1,130 @@
+k_be_d_01	keep	K M1 H2 Y2 O2 G2		Demliğin başındaki kişi bir aile hikâyesi açıyor; Türk evine özgü.
+k_be_d_02	cut	C0 C8 M1 H1 Y1 O0 G2		"Çocukluğumun yemeği" her listede var.
+k_be_d_03	cut	C0 M1 H1 Y1 O1 G2		Yazlık alışkanlığı herkese uymuyor, sohbet sığ kalıyor.
+k_be_d_04	cut	C0 M1 H1 Y1 O1 G2		Ev bakarken tek özellik: cevaplar tahmin edilebilir.
+k_be_d_05	keep	K M1 H2 Y2 O2 G2		Takım tutmanın hikâyesi bir baba ya da dede anısı açıyor.
+k_be_d_06	cut	C7 M0 H1 Y1 O1 G2		Rutin listesi, devamı yok.
+k_be_d_07	keep	K M2 H2 Y2 O2 G2		Getir/kapıda bırak ikiliği ortak anlamı çalıştırıyor.
+k_be_d_10	cut	C7 M0 H1 Y1 O1 G2		Fal tercihi bilgi, bağ kurmuyor.
+k_be_d_12	cut	C0 M1 H1 Y1 O0 G2		Hafta sonu hâli klişe.
+k_be_d_14	cut	C7 M0 H0 Y1 O0 G2		Pazar sepeti trivia.
+k_be_d_15	cut	C0 M1 H0 Y1 O0 G2		Ölçek iki sayı üretiyor; destek yeni günlükte.
+k_be_d_18	cut	C0 M1 H0 Y1 O0 G2		Ruh hâli ölçeği sohbet bırakmıyor.
+k_be_d_19	cut	C7 M0 H1 Y1 O1 G2		Ev sahibi/misafir ikiliği.
+k_be_d_20	cut	C7 M0 H0 Y1 O0 G2		Yazlık/yayla tercihi.
+k_be_pr_01	cut	C0 M1 H1 Y1 O1 G2		İkram gururu genel kalıyor.
+k_be_pr_02	keep	K M1 H1 Y2 O2 G2		Gizlice sevilen ev işi yan yana bir iş takası doğuruyor.
+k_be_pr_04	keep	K M1 H2 Y2 O2 G2		Evde en çok duyulan uyarı: komik, özgül, anı çağırıyor.
+k_be_pr_05	cut	C0 M0 H1 Y1 O1 G2		Eve isim oyunu sığ.
+k_be_pr_08	cut	C7 M0 H1 Y1 O1 G2		Ayakkabı kuralı bilgi.
+k_be_pr_09	cut	C7 M0 H0 Y1 O0 G2		Kış hazırlığı trivia.
+k_be_pr_10	rewrite	R2 M1 H1 Y2 O1 G2		Dağınıklık tipi → hangi dağınıklık gerer, hangisi hiç dert değil.
+k_be_pr_11	cut	C7 M0 H0 Y1 O1 G2		Maç izleme tipi.
+k_be_pr_12	cut	C0 C8 M1 H1 Y1 O1 G2		Habersiz misafir wwyd_02'de daha iyi.
+k_be_pr_13	cut	C7 M0 H0 Y1 O0 G2		Uyku hassasiyeti bilgi.
+k_be_tot_03	cut	C7 M0 H0 Y1 O0 G2		Emekli aile; kahvaltı tercihi.
+k_be_tot_04	cut	C7 M0 H0 Y1 O0 G2		Emekli aile; menemen tartışması trivia.
+k_be_tot_05	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+k_be_tot_06	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+k_be_tot_07	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+k_be_tot_09	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+k_be_tot_11	cut	C7 M1 H1 Y1 O0 G2		Emekli aile; ev seçimi klişe.
+k_be_tot_12	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+k_be_tot_14	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+k_be_who_01	keep	K M1 H2 Y1 O2 G2		Sevimli tuhaflık, hemen bir an çağırıyor.
+k_be_who_02	cut	C0 M0 H1 Y1 O1 G2		Son dakika toplama klişe.
+k_be_who_03	cut	C0 M0 H1 Y1 O1 G2		Fal esprisi tek seferlik.
+k_be_who_04	keep	K M1 H1 Y2 O2 G2		Kapı kapanınca pijama: iki cevap da güldürür.
+k_be_who_05	cut	C0 C8 M0 H1 Y1 O1 G2		Maç bağırması klişe.
+k_be_who_06	cut	C0 M0 H1 Y1 O1 G2		"İzliyordum ama" çok bilinen espri.
+k_be_who_07	cut	C0 M1 H1 Y1 O2 G2		Sevimli ama anı çağırmıyor.
+k_be_who_09	keep	K M1 H2 Y1 O2 G2		Ev partisi anısı ve ev sahipliği tarzı.
+k_be_who_10	cut	C0 M0 H0 Y1 O1 G1		Turşu kurmayan çiftte boş kalır.
+k_be_wwyd_01	keep	K M1 H2 Y2 O2 G2		Kayın sofrasında sevilmeyen yemek: üç yol da makul, bölen.
+k_be_wwyd_02	keep	K M1 H1 Y2 O2 G2		Pazar sabahı habersiz komşu; komik ve bölen.
+k_be_wwyd_04	cut	C0 C8 M2 H1 Y2 O1 G2		Destek fikri yanimda'da daha iyi; maç kaybı zayıf kopya.
+k_be_wwyd_05	cut	C7 M0 H1 Y1 O1 G2		Kumanda pazarlığı.
+k_be_wwyd_06	keep	K M1 H2 Y2 O2 G2		Eski koltuk: eşyanın anlamı ve pazarlık.
+k_be_wwyd_07	cut	C0 M0 H1 Y1 O1 G2		Darmadağın ev telaşı, devamı yok.
+k_be_wwyd_08	keep	K M1 H1 Y2 O2 G2		Kayınlarla iki hafta yazlık: gerçek gri alan.
+k_be_wwyd_09	keep	K M1 H2 Y2 O2 G2		Boş oda pazarlığı "neden önemli"yi konuşturuyor.
+k_be_wwyd_10	cut	C0 M1 H1 Y1 O1 G2		Uyku/dizi çatışması genel.
+k_be_wwyd_11	cut	C0 M1 H1 Y2 O1 G1		Evcil hayvan varsayıyor.
+k_be_wwyd_12	keep	K M1 H1 Y2 O2 G2		Kayınlarla turşu: birlikte yenilik, sevimli.
+k_be_wwyd_13	cut	C0 M0 H1 Y2 O1 G2		Kalkmayan misafir esprisi, mekanizma yok.
+k_be_wwyd_14	keep	K M2 H1 Y1 O2 G2		"Anneminki gibi olmadı" anında duyarlılık; "bizim tarifimiz" seçeneği altın.
+v105_kk_bizim_evde_02	cut	C0 M1 H0 Y0 O0 G2		Emekli aile; genel ifade.
+v105_kk_bizim_evde_05	cut	C0 M1 H0 Y0 O0 G2		Emekli aile; genel ifade.
+v109_kk_bizim_evde_02	cut	C0 M1 H0 Y0 O0 G2		Emekli aile.
+v109_sr_bizim_evde_03	cut	C0 M1 H1 Y1 O0 G2		Keyifli ev işi sırası klişe; Sırala bu konuda kapandı.
+v112_be_dl_01	cut	C0 M1 H1 Y1 O1 G2		Birlikte izlemenin güzel yanı genel.
+v112_be_dl_02	cut	C0 M1 H0 Y0 O0 G2		On dakika çay görevi sohbet bırakmıyor.
+v112_be_dl_03	cut	C0 C8 M1 H1 Y1 O1 G2		Film sahnesi anısı anilar'da var.
+v112_be_dl_04	keep	K M1 H2 Y2 O2 G2		Eve girince mutlu eden ses: özgül ve sıcak.
+v112_be_dl_05	rewrite	R1 M2 H1 Y1 O1 G2		Ritüel kur daveti → adı konmuş küçük alışkanlığımız var mı.
+v112_be_sr_01	cut	C0 M1 H1 Y1 O0 G2		Akşam bileşenleri klişe; Sırala kapandı.
+v112_be_sr_02	cut	C0 M0 H0 Y1 O0 G2		Kahve molası sırası trivia.
+v112_be_sr_03	cut	C0 M1 H1 Y1 O1 G2		Mutfakta iş payı; Sırala kapandı.
+v112_be_sr_04	cut	C0 M1 H0 Y1 O0 G2		Yağmurlu pazar listesi.
+v112_be_tt_02	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+v112_be_tt_05	cut	C7 M1 H0 Y1 O0 G2		Emekli aile.
+v120_be_bg_01	cut	C0 M1 H0 Y1 O0 G2		Emekli aile; soyut.
+v120_be_bg_02	cut	C6 M1 H0 Y0 O0 G2		Emekli aile; bariz.
+v120_be_bg_03	cut	C0 M0 H1 Y1 O1 G2		Emekli aile; sevimli ama bayrak taşımaz.
+v120_be_bg_04	rewrite	R3 M1 H1 Y1 O1 G2		→ Bayrak: ev toplanmadan yatamayan biri.
+v120_be_bg_05	rewrite	R3 M1 H1 Y2 O1 G2		→ Bayrak: sevgiliye sormadan alınan halı.
+v120_be_bg_06	cut	C0 M1 H0 Y1 O0 G2		Emekli aile.
+v120_be_bg_07	cut	C0 M1 H0 Y1 O0 G2		Emekli aile; klişe norm.
+v120_be_bg_08	rewrite	R3 M1 H1 Y2 O1 G2		→ Bayrak: yemeği yapan bulaşığa hiç girmiyor.
+v120_be_bg_09	cut	C0 M1 H0 Y1 O0 G2		Emekli aile.
+v120_be_bg_10	cut	C0 M0 H0 Y1 O0 G2		Emekli aile.
+v120_be_bg_11	cut	C7 M0 H0 Y0 O0 G2		Emekli aile.
+v120_be_dl_01	keep	K M2 H2 Y2 O2 G2		Evin ilk kez "yuva" olduğu an: ortak anlam ve hikâye.
+v120_be_dl_02	cut	C7 M0 H0 Y1 O1 G2		Kahvaltıda iş kapmak trivia.
+v120_be_dl_03	rewrite	R2 M1 H0 Y1 O1 G2		Ağırlık ölçeği → evin hangi yükü yordu (zihinsel yük dahil).
+v120_be_fe_01	keep	K M2 H2 Y2 O2 G2		Görünmeyen işi görmek: altın Fark Ettim.
+v120_be_fe_02	keep	K M2 H2 Y1 O2 G2		"Burada düşünülüyorum" özgül bir anı arıyor.
+v120_be_fe_03	keep	K M2 H2 Y1 O2 G2		Alışkanlığını hesaba katması: "sen"i öven takdir.
+v120_be_fe_04	rewrite	R1 M2 H1 Y1 O1 G2		Yorgunken yaptığı → senin yerine aklında tuttuğu şey.
+v120_be_fe_05	keep	K M2 H2 Y2 O2 G2		Evdeki dokunuşu ve onun hakkında söyledikleri.
+v120_be_fe_06	cut	C0 M2 H1 Y1 O1 G2		Genel özen; fe_01 ve fe_05 kapsıyor.
+v120_be_fe_07	cut	C0 C8 M2 H1 Y1 O1 G2		fe_05 ile aynı fikir.
+v120_be_hz_01	cut	C7 M0 H0 Y1 O1 G2		Hızlı Tur bu konuda kapandı; tercih trivia.
+v120_be_hz_02	cut	C0 M1 H0 Y1 O1 G2		İyi bir ikilik ama Hızlı Tur kapandı (20 altın yok).
+v120_be_hz_03	cut	C7 M0 H0 Y1 O0 G2		Trivia.
+v120_be_hz_04	cut	C7 M0 H0 Y1 O0 G2		Trivia.
+v120_be_hz_05	cut	C7 M0 H0 Y1 O0 G2		Trivia.
+v120_be_hz_06	cut	C7 M0 H0 Y1 O0 G2		Trivia.
+v120_be_hz_07	cut	C0 M1 H0 Y1 O1 G2		Hızlı Tur kapandı.
+v120_be_hz_08	cut	C7 M0 H0 Y1 O1 G2		Trivia.
+v120_be_hz_09	cut	C7 M0 H0 Y1 O0 G2		Trivia.
+v120_be_hz_10	cut	C7 M0 H0 Y1 O0 G2		Trivia.
+v120_be_hz_11	cut	C7 M0 H0 Y1 O1 G2		Trivia.
+v120_be_hz_12	cut	C7 M0 H0 Y1 O1 G2		Trivia.
+v120_be_hz_13	cut	C7 M0 H0 Y1 O0 G2		Trivia.
+v120_be_hz_14	rewrite	R3 M1 H1 Y1 O1 G2		Yatılı misafir ikiliği → Bayrak: yatak odasını misafire veren çift.
+v120_be_kk_01	cut	C0 M1 H0 Y1 O0 G2		Emekli aile.
+v120_be_kk_02	cut	C0 M1 H0 Y1 O0 G2		Emekli aile.
+v120_be_kk_03	cut	C0 M1 H0 Y1 O0 G2		Emekli aile.
+v120_be_kk_04	cut	C0 M0 H0 Y0 O0 G2		Emekli aile.
+v120_be_kk_05	cut	C0 M1 H0 Y1 O1 G2		Emekli aile.
+v120_be_kk_06	cut	C0 M1 H0 Y0 O0 G2		Emekli aile.
+v120_be_kk_07	cut	C0 C8 M1 H0 Y1 O0 G2		Emekli aile; yanimda'da var.
+v120_be_pr_01	cut	C8 M2 H1 Y2 O1 G2		Hastalıkta destek yanimda'da var.
+v120_be_sr_01	cut	C0 M1 H1 Y2 O1 G2		Huzur bileşenleri; Sırala kapandı.
+v120_be_sr_02	cut	C7 M0 H0 Y1 O0 G2		Alışveriş sırası trivia.
+v120_be_sr_03	cut	C0 M0 H0 Y1 O0 G2		Akşam sırası genel.
+v120_be_sr_04	cut	C7 M0 H0 Y1 O0 G2		Trivia.
+v120_be_wm_01	cut	C0 M0 H0 Y1 O1 G2		Müzik açan, anı çağırmıyor.
+v120_be_wm_02	cut	C0 M0 H1 Y1 O1 G2		Tamir videosu, yeni Yan Yana'da daha iyi.
+v120_be_ww_01	rewrite	R3 M2 H1 Y1 O1 G1		Eşin payını erteleme suçluyor → senin payın kayıyor, dört makul yol.
+v120_rv_v105_ht_bizim_evde_05	cut	C7 M0 H0 Y1 O0 G2		Hızlı Tur kapandı.
+v120_rv_v105_ht_bizim_evde_07	cut	C7 M0 H0 Y1 O0 G2		Hızlı Tur kapandı.
+v120_rv_v105_ht_bizim_evde_10	cut	C0 M0 H0 Y1 O1 G2		Hızlı Tur kapandı.
+v120_rv_v105_ht_bizim_evde_12	cut	C7 M0 H0 Y0 O0 G2		Trivia.
+v120_rv_v105_ht_bizim_evde_13	cut	C7 M0 H0 Y1 O0 G2		Trivia.
+v120_rv_v105_ht_bizim_evde_15	cut	C0 M1 H0 Y1 O1 G2		Hızlı Tur kapandı; bayram ritmi kayin_aile bayrağında.
+v120_rv_v109_sr_bizim_evde_01	cut	C0 M1 H1 Y1 O0 G2		Klişe.
+v120_rv_v109_sr_bizim_evde_02	cut	C0 M0 H0 Y1 O0 G2		Klişe.
+v120_rv_v109_sr_bizim_evde_04	cut	C0 M0 H0 Y1 O0 G2		Klişe.
+v120_rv_v112_be_tt_01	cut	C7 M1 H0 Y1 O0 G2		Emekli aile.

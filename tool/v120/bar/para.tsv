@@ -1,0 +1,80 @@
+gs_para_01	cut	C0 M1 H2 Y1 O1 G2		vazgeçilen fiyat; Para & Hayat'ın gündelik alanı, sıradan
+gs_para_02	cut	C7 M0 H1 Y1 O0 G2		ayın işe yarar alışverişi: bilgi, sohbet bırakmıyor
+pr_para_04	rewrite	R1 M2 H2 Y1 O1 G2		kıyamadığın şey → kendine kıyamayıp başkasına aldığın: cömertliğin yönü
+pr_para_05	cut	C0 M1 H0 Y1 O0 G2		konuşma rahatlığına puan; sayı yan yana sohbet açmıyor
+pr_para_10	cut	C8 M1 H2 Y2 O1 G2		vazgeçilmez ürün fikri Para & Hayat'ta (bütçe sıkışınca en son kısılan) taşınıyor
+tot_para_01	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; liste mi raf mı trivia
+tot_para_02	cut	C7 M0 H1 Y1 O0 G2		Bu mu O mu emekli; hediye boyu bağlamsız
+tot_para_06	cut	C7 M1 H1 Y1 O0 G2		Bu mu O mu emekli; gezi mi hobi mi klişe
+v109_who_para_01	cut	C0 M1 H1 Y1 O0 G2		Hangimiz Para'da sıfıra indi; bütçe konuşmasını açan, tahmin edilebilir
+v112_pa_dl_01	keep	K M2 H2 Y2 O2 G2		çocuklukta duyulan para sözü: aileden gelen para hikâyesinin kapısı
+v112_pa_dl_02	cut	C0 M1 H0 Y0 O0 G2		keyif payı fikrini konuşmak: genel, bir ana bağlanmıyor
+v112_pa_kk_01	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli; yargılanmamak herkesin evet dediği cümle
+v112_pa_kk_02	cut	C6 M1 H0 Y1 O0 G2		Kaç Kalp emekli; saklamamak bariz
+v112_pa_kk_03	cut	C6 M1 H0 Y0 O0 G2		Kaç Kalp emekli; ortak hedef bariz
+v112_pa_kk_04	cut	C6 M1 H0 Y0 O0 G2		Kaç Kalp emekli; "neye değer verdiğimiz" bariz
+v112_pa_kk_06	cut	C6 M1 H0 Y1 O0 G2		Kaç Kalp emekli; bütçe güvendir cümlesi
+v112_pa_sr_01	cut	C0 M1 H1 Y2 O0 G2		ortak düzende değerler: soyut kelimeler
+v112_pa_sr_02	cut	C8 M1 H1 Y2 O1 G2		huzur veren şeyler; "para neyi satın alır" ile aynı damar
+v112_pa_sr_03	cut	C0 M1 H0 Y1 O0 G2		harcamayı konuşmanın zamanı: lojistik
+v112_pa_sr_04	rewrite	R2 M1 H1 Y1 O0 G2		birlikte harcama listesi → hangi harcama "biz" hissettirir
+v112_pa_sr_05	keep	K M2 H2 Y2 O2 G2		aileden gelen para alışkanlığının izi; "para konuşmamak" seçeneği altın
+v120_pa_bg_01	rewrite	C6 R3 M1 H1 Y1 O1 G2		maaşı bilmek → Bayrak: rakamı söylemeyen ama fazlasını üstlenen
+v120_pa_bg_02	cut	C6 M1 H0 Y1 O0 G2		Bize Göre emekli; hediye üst sınırı düz norm
+v120_pa_bg_03	cut	C6 M1 H0 Y0 O0 G2		Bize Göre emekli; deneyim hediyesi bariz
+v120_pa_bg_04	rewrite	C6 R3 M1 H1 Y2 O1 G2		kabaca bölüşmek → Para & Hayat Bayrak: fişi kuruşu kuruşuna bölen
+v120_pa_bg_05	rewrite	C6 R3 M2 H1 Y2 O1 G2		açıklamasız keyif payı → Bayrak: evlilik öncesi birikimi "benim güvencem"
+v120_pa_bg_06	cut	C6 M0 H1 Y1 O0 G2		Bize Göre emekli; indirim fırsatçılığı hafif
+v120_pa_bg_07	cut	C6 M1 H0 Y1 O0 G2		Bize Göre emekli; bir gün beklemek bariz
+v120_pa_bg_08	rewrite	C6 R3 M1 H1 Y2 O1 G2		aramızda borç → Bayrak: küçük borçları deftere yazan
+v120_pa_bg_09	cut	C6 M1 H0 Y1 O0 G2		Bize Göre emekli; cömert kalmak bariz
+v120_pa_bg_10	cut	C6 M1 H0 Y0 O0 G2		Bize Göre emekli; birlikte biriktirip almak bariz
+v120_pa_bg_11	cut	C6 M1 H0 Y1 O0 G2		Bize Göre emekli; harcamasız hafta sonu Para & Hayat günlüğünde
+v120_pa_dl_01	cut	C0 M1 H0 Y1 O1 G2		küçük para kararı seçmek: görev gibi, bir hikâye çağırmıyor
+v120_pa_dl_02	cut	C8 M1 H2 Y1 O1 G2		ucuz/bedava iyi gelen: hayat pahalılığı alanı, Para & Hayat'taki bedava fikirleriyle çakışır
+v120_pa_kk_01	cut	C0 M2 H0 Y1 O0 G2		Kaç Kalp emekli; "ne hissettiğim sorulsun" bariz
+v120_pa_kk_02	cut	C7 M0 H0 Y1 O0 G2		Kaç Kalp emekli; indirim zaferi trivia
+v120_pa_kk_03	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli; biriktirip almak düz tercih
+v120_pa_kk_04	cut	C0 M1 H0 Y0 O0 G2		Kaç Kalp emekli; fatura düzeni
+v120_pa_pr_01	keep	K M2 H2 Y2 O2 G2		alırken içinden geçen ses: para kişiliği, dört ses de makul
+v120_pa_pr_02	cut	C0 M1 H1 Y1 O0 G2		kararsızlıkta ne olur: alışkanlık, devamı yok
+v120_pa_pr_03	cut	C7 M0 H0 Y1 O0 G2		bilgili olmak istenen alan: bilgi
+v120_pa_pr_04	cut	C8 M1 H2 Y2 O1 G2		parasına acımadığın: Para & Hayat'taki en son kısılan kalemle aynı fikir
+v120_pa_pr_05	cut	C0 M1 H1 Y1 O0 G2		bir ay gereksizsiz: tahmin edilebilir
+v120_pa_pr_06	cut	C6 M1 H1 Y1 O1 G2		cömertliğin nerede: herkes kendini cömert gösterir; fikir yeni Yan Yana'ya (kendine/başkasına) taşındı
+v120_pa_sr_01	cut	C8 M1 H1 Y2 O1 G2		değer katan harcama; "para neyi satın alır" ile aynı
+v120_pa_sr_02	rewrite	R1 M2 H1 Y1 O1 G2		"birbirimizden ne öğreniriz" belirsiz → partnerinin hangi yanını kapmak isterdin
+v120_pa_sr_03	cut	C8 M1 H1 Y2 O1 G2		kendine ısmarlama bahanesi; "içinden geçen ses" ile aynı damar
+v120_pa_sr_04	keep	K M2 H1 Y2 O2 G2		para gerçekten neyi satın alır: zaman/huzur/özgürlük farkı sohbet açar
+v120_pa_sr_05	cut	C8 M2 H1 Y1 O1 G2		para kaygısı: Para & Hayat ve Yanımda'da taşınıyor
+v120_pa_tt_01	cut	C7 M1 H0 Y1 O1 G2		Bu mu O mu emekli
+v120_pa_tt_02	cut	C6 M1 H0 Y1 O0 G2		Bu mu O mu emekli; kendime/sevdiğime bariz
+v120_pa_tt_03	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; kumbara trivia
+v120_pa_tt_04	cut	C6 M1 H0 Y1 O0 G2		Bu mu O mu emekli; ortak plan bariz
+v120_pa_tt_05	cut	C7 M0 H0 Y1 O1 G2		Bu mu O mu emekli
+v120_pa_wm_01	cut	C7 M0 H1 Y1 O1 G2		Hangimiz Para'da sıfıra indi; kavanoz trivia
+v120_pa_wm_02	cut	C0 M1 H1 Y1 O1 G2		Hangimiz Para'da sıfıra indi
+v120_pa_wm_03	cut	C7 M0 H1 Y1 O1 G2		Hangimiz Para'da sıfıra indi
+v120_pa_ww_01	cut	C6 M1 H1 Y1 O1 G2		gizli bağış: dört seçenek de "sevinirim", fark çıkmıyor
+v120_pa_ww_02	cut	C6 M1 H0 Y1 O0 G2		ufak hediye: seçenekler hep onaylayıcı
+v120_pa_ww_03	cut	C7 M0 H1 Y1 O0 G2		telefon değiştirmek: alışveriş trivia
+v120_pa_ww_04	cut	C8 M2 H1 Y2 O1 G2		maaş gecikmesi ve destek: Yanımda'daki ay sonu sıkışması ile aynı
+v120_pa_ww_05	keep	K M2 H1 Y2 O2 G2		arkadaşların pahalı tatili: bütçeyi yüksek sesle söylemek, para ve mahcubiyet
+v120_pa_ww_06	cut	C6 M1 H1 Y1 O1 G2		pahalı kurs: bütün seçenekler destekleyici
+v120_pa_ww_07	cut	C7 M0 H0 Y1 O0 G2		aynı şeyi iki kez almak: trivia
+v120_pa_ww_08	keep	K M2 H1 Y2 O2 G2		para konuşmasına isteksizlik: dört yol da makul, kaçınma konuşulur
+v120_pa_ww_09	cut	C8 M1 H1 Y1 O1 G2		düğün sezonu hediye bütçesi: Para & Hayat'taki altın/düğün maddesiyle aynı
+v120_rv_v112_pa_kk_05	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli; tek başına çözmek
+v120_rv_v112_pa_kk_07	cut	C6 M1 H0 Y1 O0 G2		Kaç Kalp emekli; önce sevgilimle konuşmak bariz
+who_para_01	cut	C0 M0 H0 Y1 O0 G2		Hangimiz Para'da sıfıra indi
+who_para_04	cut	C7 M0 H0 Y1 O0 G2		Hangimiz Para'da sıfıra indi
+who_para_05	cut	C7 M0 H0 Y1 O0 G2		Hangimiz Para'da sıfıra indi
+who_para_06	cut	C7 M0 H1 Y1 O1 G2		Hangimiz Para'da sıfıra indi
+who_para_07	cut	C7 M1 H1 Y1 O1 G2		Hangimiz Para'da sıfıra indi; kargo sepeti sevimli ama devamı yok
+who_para_08	cut	C7 M0 H0 Y1 O0 G2		Hangimiz Para'da sıfıra indi
+wwyd_para_01	cut	C0 M1 H0 Y1 O0 G2		etkinlik bütçeyi aşıyor: genel, üç seçenek
+wwyd_para_02	cut	C0 M1 H0 Y1 O0 G2		tatilde farklı öncelik: genel
+wyr_para_01	cut	C7 M0 H1 Y1 O0 G2		Bu mu O mu emekli
+wyr_para_02	cut	C6 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+wyr_para_03	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+wyr_para_04	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli

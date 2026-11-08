@@ -1,0 +1,98 @@
+v109_cgc_dl_03	cut	C8 M2 H2 Y1 O1 G2		güvende hissettiren an: Arzu ar_mr_08 "görülmüş hissetmek" ile aynı
+v109_cgc_dl_04	keep	K M2 H2 Y2 O2 G2		kontrol bir gece sende olsa: oyunlu, hikâyeli
+v109_cgc_dl_06	keep	K M2 H2 Y2 O2 G2		"evet/belki/hayır" listesinde belki sütunu
+v112_cg2_dl_01	keep	K M2 H1 Y2 O2 G2		ortak "dur" işareti seçmek: güven + oyun
+v112_cg2_dl_02	cut	C0 M1 H0 Y1 O0 G2		ışık/müzik/tempo: liste
+v112_cg2_dl_03	cut	C8 M2 H0 Y1 O1 G2		denemeden önce rahatlatan: cg_yy_04 daha keskin
+v120_cg_dl_01	cut	C8 M2 H1 Y2 O1 G2		merak edilen şey: dl_06 belki sütunu aynı fikir
+v120_cg_dl_02	keep	K M2 H1 Y2 O2 G2		bilinmesi istenen sınır
+v109_cgc_hz_02	cut	C7 M1 H0 Y1 O1 G2		Hızlı Tur sıfırlandı; soyunmak/soyulmak tek kelime
+v109_cgc_hz_03	cut	C7 M1 H0 Y1 O1 G2		bekletmek: tek kelime
+v109_cgc_hz_07	cut	C7 M0 H0 Y0 O0 G2		ışık
+v109_cgc_hz_08	cut	C7 M1 H0 Y1 O0 G2		dokunuş yoğunluğu
+v109_cgc_hz_09	cut	C7 M1 H0 Y1 O1 G2		önce/sonra konuşmak
+v120_cg_ht_01	cut	C7 M0 H0 Y0 O0 G2		eşarp/kravat
+v120_cg_ht_02	cut	C7 M0 H0 Y0 O0 G2		zar/kart
+v120_cg_ht_03	cut	C7 M0 H0 Y1 O0 G2		kostüm/aksesuar
+v120_cg_ht_04	rewrite	R2 M1 H1 Y2 O1 G2		yasak kuralı → Sırala "hangi kural" (cg_sr_01)
+v120_cg_ht_05	cut	C7 M1 H0 Y1 O0 G2		konuşarak/oynayarak
+v120_cg_ht_06	cut	C7 M0 H0 Y0 O0 G2		ipek/kadife
+v120_cg_ht_07	rewrite	R2 M1 H1 Y2 O1 G2		ipucu daveti → Sırala "en çekici davet" (cg_sr_02)
+v120_cg_ht_08	cut	C7 M1 H0 Y1 O1 G2		itirafın biçimi
+v120_cg_ht_09	cut	C7 M1 H0 Y1 O0 G2		fikirleri kim getirir
+v120_cg_ht_10	cut	C7 M0 H0 Y1 O0 G2		oyunun süresi
+v120_cg_ht_11	cut	C0 M0 H0 Y1 O0 G2		doğruluk/cesaret: klişe
+v120_cg_ht_12	rewrite	R2 M1 H1 Y2 O1 G2		rol adları → Sırala "rol oyununda hangi ayrıntı" (cg_sr_03)
+v120_cg_ht_13	rewrite	R2 M1 H1 Y1 O1 G2		davet şifresi → cg_sr_02
+v120_cg_ht_14	cut	C7 M0 H0 Y1 O0 G2		ödül
+v120_cg_ht_15	cut	C7 M0 H0 Y0 O0 G2		nefes/serin dokunuş
+v109_cgc_kk_01	cut	C0 M1 H0 Y1 O1 G2		Kaç Kalp emekli
+v109_cgc_kk_04	cut	C0 M1 H0 Y1 O1 G2		Kaç Kalp emekli
+v109_cgc_kk_05	cut	C0 M1 H0 Y1 O1 G1		Kaç Kalp emekli; puanlanan sert tercih
+v109_cgc_kk_06	cut	C8 M2 H0 Y1 O1 G2		Kaç Kalp emekli; "dur" kelimesi günlükte
+v120_cg_kk_01	cut	C0 M1 H0 Y1 O1 G2		Kaç Kalp emekli
+v120_cg_kk_02	cut	C8 M1 H0 Y1 O0 G2		Kaç Kalp emekli; gülmek cg_ww_01'de
+v120_cg_kk_03	cut	C8 M2 H0 Y1 O1 G2		Kaç Kalp emekli; fikir cg_by_06'da
+v120_cg_kk_04	cut	C0 M1 H0 Y0 O0 G2		Kaç Kalp emekli; bariz
+v120_cg_kk_05	cut	C0 M1 H0 Y1 O1 G2		Kaç Kalp emekli
+v120_cg_kk_06	cut	C0 M1 H0 Y1 O1 G2		Kaç Kalp emekli
+v109_cgc_tt_02	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+v109_cgc_tt_05	cut	C7 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+v109_cgc_tt_07	cut	C7 M0 H0 Y0 O0 G2		Bu mu O mu emekli
+v109_cgc_tt_08	cut	C7 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+v120_cg_tt_01	cut	C7 M1 H0 Y1 O1 G2		Bu mu O mu emekli
+v120_cg_tt_02	cut	C7 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+v120_cg_tt_03	cut	C7 M0 H0 Y0 O0 G2		Bu mu O mu emekli
+v120_cg_tt_04	cut	C7 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+v120_cg_tt_05	cut	C7 M0 H0 Y0 O0 G2		Bu mu O mu emekli
+v120_cg_tt_06	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+v109_cgc_wm_03	cut	C0 M1 H0 Y1 O0 G2		kim önce konuşmak ister: düz
+v109_cgc_wm_05	keep	K M1 H1 Y2 O2 G2		oyunbaz emri kolay veren
+v120_cg_wm_01	keep	K M1 H2 Y2 O2 G2		rol oyununda karakterden önce çıkıp gülen
+v120_cg_wm_02	keep	K M1 H2 Y2 O2 G2		denemeden önce internette araştıran
+v120_cg_wm_03	keep	K M1 H2 Y2 O2 G2		fanteziyi anlatırken kızaran
+v120_cg_wm_04	keep	K M2 H2 Y2 O2 G2		önce "belki" deyip en çok heveslenen
+v120_cg_wm_05	keep	K M1 H2 Y2 O2 G2		planı günler öncesinden ima eden
+v120_cg_wm_06	cut	C0 M0 H0 Y1 O0 G2		gizemli kalmak: belirsiz
+v120_cg_wm_07	keep	K M1 H2 Y2 O2 G2		oyunlara komik isim koyan
+v120_cg_wm_08	cut	C0 M0 H1 Y1 O0 G2		meydan okumayı kabul eden: genel
+v109_cgc_ww_01	cut	C0 M2 H0 Y1 O0 G2		istemediğini istiyor: hayır biçimleri, ww_02 daha iyi
+v109_cgc_ww_02	keep	K M2 H2 Y2 O2 G2		utanarak açılan yabancı fanteziye karşılık
+v109_cgc_ww_05	keep	K M2 H2 Y2 O2 G2		beklendiği gibi gitmeyen deneyim: onarım
+v120_cg_ww_01	keep	K M1 H2 Y2 O2 G2		oyunun ortasında gülme krizi
+v120_cg_ww_02	keep	K M2 H1 Y2 O2 G2		"belki" cevabına ne yaparsın
+v120_cg_ww_03	cut	C8 M2 H1 Y1 O1 G2		sürpriz ama eş yorgun: Yakınlık'ta aynısı
+v120_cg_ww_04	keep	K M2 H2 Y2 O2 G2		arkadaş ortamında ima: mahremiyet çizgisi
+v120_rv_v109_cgc_ww_03	cut	C6 M2 H0 Y0 O0 G2		geri çekilme: dört seçenek de "dururum"
+v120_rv_v109_cgc_ww_04	cut	C8 M1 H0 Y1 O1 G2		fikri açmanın yolu: Yakınlık ya_sr_02
+v120_rv_v109_cgc_ww_06	cut	C8 M2 H0 Y1 O1 G2		güvenli kelime: cg2_dl_01
+v120_cg_pr_01	cut	C0 M1 H1 Y1 O1 G2		rolde ortaya çıkan yan: sıfat listesi
+v120_cg_pr_02	keep	K M2 H2 Y2 O2 G2		cesur fikirler nereden gelir: "bir rüyadan" hikâye açar
+v120_cg_pr_03	keep	K M2 H2 Y2 O2 G2		fanteziye görmek istenen karşılık: duyarlılık
+v120_cg_pr_04	keep	K M2 H2 Y2 O2 G2		"belki"yi "evet"e çeviren
+v120_cg_pr_05	keep	K M2 H2 Y2 O2 G2		hem utandıran hem heyecanlandıran
+v120_cg_pr_06	cut	C0 M1 H0 Y1 O0 G2		nerede denemek: mekân listesi
+v120_rv_v109_cgc_pr_01	cut	C8 M2 H0 Y1 O1 G2		denemeye yakın şey: belki sütunu ile aynı
+v120_rv_v109_cgc_pr_02	cut	C8 M2 H1 Y2 O1 G2		kontrol: dl_04 aynı fikri oyunla soruyor
+v120_rv_v109_cgc_pr_03	cut	C0 M2 H0 Y1 O1 G2		sınırları konuşmak: ölçek gibi
+v120_rv_v109_cgc_pr_05	cut	C0 M1 H0 Y1 O0 G2		güven/merak/heyecan: soyut
+v120_cg_sr_01	cut	C8 M2 H1 Y1 O1 G2		güvende hissettiren: dl_01 ve cg_yy_04
+v120_cg_sr_02	keep	K M1 H1 Y2 O2 G2		hangi duyu: "tat" ile cesur ve oyunlu
+v120_cg_sr_03	keep	K M1 H2 Y2 O2 G2		rol oyunu senaryoları: "ilk buluşmamız"
+v120_cg_sr_04	keep	K M2 H1 Y2 O2 G2		heyecanlandıran cümleler
+v120_cg_sr_05	keep	K M2 H1 Y2 O2 G2		yaşamak istenen duygu: teslimiyet mi güç mü
+v120_cg_sr_06	cut	C0 M1 H0 Y1 O0 G2		meydan okuma seçimi
+v120_cg_sr_07	cut	C7 M0 H0 Y1 O0 G2		aksesuar listesi
+v120_cg_sr_08	keep	K M2 H2 Y2 O2 G2		cesur şeyde en çok neyden çekinirsin
+v120_cg_sr_09	keep	K M2 H2 Y2 O2 G2		cesaretlendiren söz: "istemezsen sorun değil"
+v120_cg_sr_10	keep	K M2 H1 Y2 O2 G2		fantezinin çekici kısmı: yasak hissi, oyun
+v120_cg_bg_01	cut	C6 M2 H0 Y0 O0 G2		önce konuşmak: bariz
+v120_cg_bg_02	cut	C6 M2 H0 Y1 O0 G2		"nasıldı?" konuşması: bariz, cg_so_03 taşıyor
+v120_cg_bg_03	rewrite	R3 M2 H1 Y2 O1 G2		beğenmediğimizi denemek → "bir şans daha" Bayrağı
+v120_cg_bg_04	rewrite	R3 M2 H1 Y2 O1 G2		kimseye anlatmamak → sırdaş Bayrağı
+v120_cg_bg_05	rewrite	R3 M2 H1 Y2 O1 G2		oyuncak → sormadan sürpriz Bayrağı
+v120_cg_bg_06	rewrite	R3 M1 H1 Y2 O1 G2		özel gecede denemek → sürpriz gecesi Bayrağı
+v120_cg_bg_07	cut	C6 M1 H0 Y1 O0 G2		ertesi gün şaka: bariz
+v120_cg_bg_08	cut	C6 M0 H0 Y1 O0 G2		ertesi gün işi olmayan gece: bariz
+v120_cg_bg_09	cut	C0 M1 H0 Y1 O0 G2		yüz yüze konuşmak
+v120_cg_bg_10	cut	C6 M1 H0 Y0 O0 G2		kuralları yeniden konuşmak: bariz

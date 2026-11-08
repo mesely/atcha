@@ -1,0 +1,80 @@
+gs_sosyal_hayat_01	cut	C0 M1 H1 Y1 O0 G2		en son kutlama: bilgi
+gs_sosyal_hayat_02	keep	K M1 H2 Y2 O2 G2		ayrılırken söylenen cümle: yerli veda ritüeli, kahkaha
+pr_sosyal_hayat_01	cut	C0 M1 H1 Y1 O0 G2		önerdiğin plan: zayıf
+pr_sosyal_hayat_04	cut	C0 M1 H1 Y1 O0 G2		sohbet açılışı: genel
+tot_sosyal_hayat_01	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; bağlamsız ikilik
+tot_sosyal_hayat_02	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; bağlamsız ikilik
+tot_sosyal_hayat_03	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; bağlamsız ikilik
+tot_sosyal_hayat_04	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; bağlamsız ikilik
+tot_sosyal_hayat_06	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; bağlamsız ikilik
+tot_sosyal_hayat_07	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; bağlamsız ikilik
+tot_sosyal_hayat_08	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; bağlamsız ikilik
+v108_sr_sosyal_hayat_04	cut	C7 M0 H1 Y1 O0 G2		yeni çiftle ilk buluşma: liste; Sırala çekildi
+v108_sr_sosyal_hayat_05	cut	C0 M1 H1 Y1 O0 G2		arkadaş tatili ölçütü: liste
+v109_who_sosyal_hayat_01	cut	C7 M0 H0 Y1 O0 G2		fotoğraf istemek: trivia
+v109_who_sosyal_hayat_02	keep	K M1 H2 Y2 O2 G2		kalabalıkta sessiz köşe: sevimli, kendini açma
+v109_who_sosyal_hayat_03	cut	C0 M1 H1 Y1 O1 G2		tanıştırmak: zayıf
+v120_rv_pr_sosyal_hayat_02	keep	K M2 H2 Y2 O2 G2		erken kalkmak için işaretimiz: çiftin gizli dili
+v120_rv_v105_ht_sosyal_hayat_01	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_rv_v105_ht_sosyal_hayat_03	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_rv_v105_ht_sosyal_hayat_04	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_rv_v105_ht_sosyal_hayat_05	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_rv_v105_ht_sosyal_hayat_06	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_rv_v105_ht_sosyal_hayat_08	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_rv_v105_ht_sosyal_hayat_09	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_sh_bg_01	cut	C8 M1 H1 Y1 O1 G2		hikâyeyi düzeltmek: Anılar Bayrak kartında
+v120_sh_bg_02	cut	C0 M1 H0 Y1 O0 G2		hafta sonu arkadaşlara: bölmüyor
+v120_sh_bg_03	cut	C0 M1 H0 Y1 O0 G2		ayrı dolaşmak: hafif
+v120_sh_bg_04	rewrite	R3 M2 H1 Y2 O1 G2		Bayrak kartına: buluşmalara hep tek başına
+v120_sh_bg_05	rewrite	R3 M2 H1 Y2 O1 G2		Bayrak kartına: gece boyu hiç yazmamak
+v120_sh_bg_06	rewrite	R3 M2 H1 Y2 O1 G2		Bayrak kartına: arkadaşın sırrını eve taşımak
+v120_sh_bg_07	rewrite	R3 M2 H1 Y2 O1 G2		Bayrak kartına: sormadan plana çift eklemek
+v120_sh_bg_08	rewrite	R3 M1 H1 Y2 O1 G2		Bayrak kartına: davete bilerek geç
+v120_sh_bg_09	cut	C6 M1 H0 Y1 O0 G2		telefon ters: bariz
+v120_sh_bg_10	rewrite	R3 M2 H1 Y2 O1 G2		Bayrak kartına: küs arkadaşla görüşmek
+v120_sh_hz_01	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_sh_hz_02	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_sh_hz_03	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_sh_hz_04	cut	C7 M0 H0 Y1 O1 G2		habersiz mi arayarak mı: ikilik; habersiz misafir fikri Birlikte Yaşam'da
+v120_sh_hz_05	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_sh_hz_06	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_sh_hz_07	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_sh_hz_08	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_sh_hz_09	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_sh_hz_10	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_sh_hz_11	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_sh_hz_12	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_sh_hz_13	cut	C7 M0 H0 Y1 O0 G2		bağlamsız ikilik; Hızlı Tur bu konudan çekildi
+v120_sh_pr_01	keep	K M2 H2 Y2 O2 G2		kalabalıktan sonra toparlanmak: kullanım kılavuzu
+v120_sh_pr_02	cut	C0 M1 H1 Y1 O0 G2		arkadaşa ulaşmak: zayıf
+v120_sh_pr_03	cut	C8 M1 H1 Y1 O0 G2		dinlendiren buluşma: pr_01 ile aynı
+v120_sh_pr_04	cut	C0 M2 H1 Y2 O1 G2		arkadaşın zor günü: iyi ama tanıdık
+v120_sh_pr_05	cut	C8 M1 H1 Y1 O1 G2		arkadaşlar seni nasıl anlatır: tanıdık
+v120_sh_sr_01	cut	C0 M1 H1 Y1 O0 G2		tercih sıralaması: liste; Sırala bu konudan çekildi
+v120_sh_sr_02	cut	C0 M1 H1 Y1 O0 G2		tercih sıralaması: liste; Sırala bu konudan çekildi
+v120_sh_sr_03	cut	C0 M1 H1 Y1 O0 G2		tercih sıralaması: liste; Sırala bu konudan çekildi
+v120_sh_sr_04	cut	C0 M1 H1 Y1 O0 G2		tercih sıralaması: liste; Sırala bu konudan çekildi
+v120_sh_sr_05	cut	C0 M1 H1 Y1 O0 G2		tercih sıralaması: liste; Sırala bu konudan çekildi
+v120_sh_sr_06	cut	C0 M1 H1 Y1 O0 G2		tercih sıralaması: liste; Sırala bu konudan çekildi
+v120_sh_sr_07	cut	C0 M1 H1 Y1 O0 G2		tercih sıralaması: liste; Sırala bu konudan çekildi
+v120_sh_sr_08	cut	C0 M1 H1 Y1 O0 G2		tercih sıralaması: liste; Sırala bu konudan çekildi
+v120_sh_wm_01	keep	K M1 H2 Y2 O2 G2		herkesin adını tutmak: güçlü yan, sevimli
+v120_sh_ww_01	keep	K M2 H2 Y2 O2 G2		onun arkadaşları arasında yabancılık: destek isteği
+v120_sh_ww_02	cut	C0 M1 H1 Y1 O1 G2		iki davet: tanıdık
+v120_sh_ww_03	keep	K M2 H2 Y2 O2 G2		sevgiline yapılan şaka: sınır ve karşılık
+v120_sh_ww_04	cut	C8 M2 H1 Y1 O1 G2		kimseyi tanımadığın davet: ww_01 ile aynı
+v120_sh_ww_05	keep	K M2 H2 Y2 O2 G2		komşu çayı ve yorgunluk: yerli, özerklik
+who_sosyal_hayat_01	cut	C0 M0 H1 Y1 O0 G2		geç saate kalmak: zayıf
+who_sosyal_hayat_02	cut	C0 M0 H1 Y1 O0 G2		kaynaşmak: genel
+who_sosyal_hayat_04	keep	K M1 H2 Y2 O2 G2		plan iptaline gizli sevinç: itiraf, kahkaha
+who_sosyal_hayat_05	cut	C0 M1 H0 Y1 O0 G2		ayarlayan taraf: zayıf
+who_sosyal_hayat_06	keep	K M1 H2 Y2 O2 G2		kapanış saatini sormak: sevimli tuhaflık
+who_sosyal_hayat_07	keep	K M1 H2 Y2 O2 G2		fotoğrafı önce herkese göstermek: sevimli tuhaflık
+wwyd_sosyal_hayat_01	cut	C0 M1 H0 Y1 O0 G2		plan çakışması: zayıf
+wwyd_sosyal_hayat_02	cut	C8 M2 H1 Y2 O1 G2		erken yorulmak: erken kalkma işareti maddesiyle aynı
+wwyd_sosyal_hayat_03	cut	C0 M1 H1 Y1 O0 G2		zayıf seçenek seti, genel durum
+wwyd_sosyal_hayat_04	cut	C0 M1 H1 Y1 O0 G2		zayıf seçenek seti, genel durum
+wwyd_sosyal_hayat_05	cut	C0 M1 H1 Y1 O0 G2		zayıf seçenek seti, genel durum
+wyr_sosyal_hayat_01	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; bağlamsız ikilik
+wyr_sosyal_hayat_02	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; bağlamsız ikilik
+wyr_sosyal_hayat_06	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; bağlamsız ikilik

@@ -1,0 +1,95 @@
+// Neşter II (Altın Çıta) — gelenek_degerler: bayramlar, misafirlik, komşuluk, inanç ve değerler; iki gelenek bir evde.
+// Bayrak kartları bir başkası hakkında, konuşma cümlesi "biz"e döner. İnanç maddeleri hüküm vermez, yer açar.
+
+@ pack=gelenek_degerler tone=light depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_n2_gd_by_01 red_green construct=family_boundaries replaces=v120_gd_bg_01
+tr: Biri, bayramda yalnızca kendi büyüklerini arıyor; sevgilisinin ailesini aramayı sevgilisine bırakıyor.
+talk: Birbirimizin büyüklerini aramak bizde kimin işi; bu bir incelik mi, bir görev mi?
+
+# v120_n2_gd_by_02 red_green construct=responsiveness tone=deep replaces=v120_gd_bg_02
+tr: Biri, pek inançlı olmadığı hâlde kandil gecesi sevgilisiyle camiye gidiyor; "onun için önemli" diyor.
+talk: Birimiz için kutsal olan bir şeye diğerimiz nasıl eşlik eder; nerede durmak samimi gelir?
+
+# v120_n2_gd_by_03 red_green construct=family_boundaries replaces=v120_gd_bg_04
+tr: Bir çift, büyüklerin yanında el ele tutuşmuyor, birbirine "aşkım" demiyor; evde ise hiç ayrılmıyor.
+talk: Büyüklerin yanında nasıl bir "biz" oluruz; bu saygı mı, saklanmak mı?
+
+# v120_n2_gd_by_04 red_green construct=family_boundaries replaces=v120_gd_bg_09
+tr: Biri, habersiz gelen akrabalarına kapıda "şu an müsait değiliz, yarın bekleriz" diyor.
+talk: Kapımız habersiz gelene ne kadar açık; "müsait değiliz" demek bizde ayıp mı, hak mı?
+
+# v120_n2_gd_by_05 red_green te=neşe replaces=k_gd_wwyd_07
+tr: Biri, komşudan dolu gelen tabağı yıkayıp boş geri veriyor; "bu devirde kim bakar" diyor.
+talk: Bizim evde hangi küçük âdet "ayıp olmasın" diye sürer, hangisini çoktan bıraktık?
+
+# v120_n2_gd_by_06 red_green construct=family_boundaries
+tr: Bir çift, bayram tatilini baş başa bir otelde geçiriyor ve ailelerine "izin alamadık" diyor.
+talk: Ailelerimizi kırmamak için söylenen küçük yalanlar bize göre tatlı mı, yük mü?
+
+# v120_n2_gd_by_07 red_green
+tr: Bir çift, yeni evlerine taşındıktan sonra "hayırlı olsun" ziyaretlerini kabul etmiyor, kimseyi çağırmıyor.
+talk: Yeni bir başlangıcı bizde kiminle paylaşırız: herkesle mi, bir avuç insanla mı, yalnızca ikimizle mi?
+
+# v120_n2_gd_by_08 red_green construct=responsiveness
+tr: Biri, doğum gününün hiç kutlanmasını istemiyor; sevgilisinin hazırladığı sürpriz partiye bozuluyor.
+talk: Özel günlerimizi nasıl kutlarız; sürpriz bizde sevinç mi, baskı mı?
+
+# v120_n2_gd_by_09 red_green te=neşe
+tr: Biri, davetlere eli boş gidiyor; "çağıran ağırlasın, biz sohbete gidiyoruz" diyor.
+talk: Bir davete ne götürürüz: bir hediye mi, yardım eden bir el mi, yalnızca kendimizi mi?
+
+// Günün sorusu (Pzt destek · Salı merak · Cum iyi haber · Cmt yenilik)
+
+# v120_n2_gd_gs_01 daily pres=memory_prompt construct=capitalization te=neşe fu=capitalize
+tr: Ailende iyi bir haber gelince nasıl kutlanırdı: lokma mı dökülürdü, telefon trafiği mi başlardı?
+
+# v120_n2_gd_gs_02 daily pres=question fmt=choice construct=self_expansion te=hayal fu=action depth=1 replaces=k_gd_d_20 ev=aron_2000
+tr: Hiç kutlamadığımız bir geleneği bu yıl birlikte denesek hangisi olsun? // Hıdrellez'de dilek ağacı // Aşure pişirip dağıtmak // Nevruz'da ateşten atlamak // Kandilde komşulara simit götürmek
+
+# v120_n2_gd_gs_03 daily pres=question construct=support te=destek fu=validate
+tr: Gelenek gereği yapman beklenen ama içinden gelmeyen bir şey bu aralar seni yoruyor mu?
+
+# v120_n2_gd_gs_04 daily pres=question construct=curiosity depth=1
+tr: Büyüdüğün yerde "bizde böyle denir" dediğin, başka yerde kimsenin anlamadığı bir söz var mı?
+
+// Merdiven (D1)
+
+# v120_n2_gd_md_01 merdiven depth=1 construct=self_disclosure te=neşe replaces=v120_gd_md_03
+tr: Çocukken kapı kapı bir şey dağıtmaya gönderildiğin oldu mu? Aşure, kandil simidi, bayram şekeri… Başına neler geldi?
+
+// Fark Ettim
+
+# v120_n2_gd_fe_01 fark_ettim construct=appreciation te=takdir fu=capitalize replaces=v120_gd_fe_03
+tr: Kalabalık bir aile gününde onun, ortamda yalnız kalmış birine yöneldiğini gördüğün bir an oldu mu?
+
+// Yan Yana
+
+# v120_n2_gd_yy_01 predict
+tr: Bir gelenekte seni en çok ne tutar? // Tadı ve kokusu // Herkesin bir araya gelmesi // Anlamı ve inancı // Çocukluğumu hatırlatması // Hiçbiri, alışkanlıktan
+
+# v120_n2_gd_yy_02 predict te=neşe
+tr: Sana göre hangisi daha büyük ayıp? // Misafire bir şey ikram etmemek // Büyükler konuşurken lafa girmek // Bayramda büyükleri aramamak // Komşuya selam vermemek // Yaşlıya yer vermemek
+
+# v120_n2_gd_yy_03 predict fmt=text
+tr: Bir düğünde, bir bayramda ya da bir taziyede "işte bu bizim kültürümüz" dediğin bir an hangisiydi?
+
+# v120_n2_gd_yy_04 predict construct=self_disclosure depth=3 tone=deep replaces=v120_gd_kk_06
+tr: İnanç senin hayatında nerede duruyor? // Gündelik hayatımın içinde // Daha çok zor günlerde // Kültür ve gelenek olarak // Pek yer kaplamıyor
+
+# v120_n2_gd_yy_05 predict fmt=text construct=self_disclosure
+tr: Senin için bir sofrayı "bayram sofrası" yapan tek şey ne?
+
+# v120_n2_gd_yy_06 predict construct=self_disclosure te=neşe depth=1
+tr: Seni ilk kez "büyüdüm" diye hissettiren gelenek anı hangisiydi? // Elimin ilk kez öpülmesi // İlk kez harçlık vermek // Bayram sofrasını ilk kez kendim kurmak // Bir düğünde ilk kez takı takmak
+
+// Sen Olsan Ne Yapardın?
+
+# v120_n2_gd_so_01 what_would_you_do construct=family_boundaries replaces=v120_gd_bg_10
+tr: Yılbaşında eve çam ağacı koymak istiyorsun; sevgilinin ailesi bunu "bize ait değil" diye tuhaf karşılıyor. Ne yaparsın? // Kendi evimizde istediğimizi yaparız derim // Ailemiz gelince ağacı kaldırırım // Neden bizim için anlamlı olduğunu anlatırım // Tartışmaya değmez, ağaçsız kutlarız
+
+# v120_n2_gd_so_02 what_would_you_do construct=family_boundaries te=neşe replaces=v120_gd_bg_08
+tr: Annen yeni evinize nazar boncuğu ve kapıya at nalı asmak istiyor; sen bu tür şeylere pek inanmıyorsun. Ne yaparsın? // Asarım, gönlü olsun // Göze batmayan bir yere asarım // Nazikçe istemediğimi söylerim // Sevgilimle birlikte karar veririz
+
+# v120_n2_gd_so_03 what_would_you_do depth=3 tone=deep
+tr: Dedenin yıllardır topladığı büyük aile buluşmasını artık o yapamıyor; herkes bu işi senden bekliyor. Ne yaparsın? // Seve seve üstlenirim // Kardeşlerimle sırayla yaparız // Daha küçük, kendi usulümle sürdürürüm // Bırakmanın zamanı gelmiş derim

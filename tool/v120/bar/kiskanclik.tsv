@@ -1,0 +1,89 @@
+pr_kiskanclik_02	cut	C8 M1 H1 Y2 O1 G1		tetikleyici listesi; her biri Bayrak kartı olarak daha iyi yaşıyor
+pr_kiskanclik_05	cut	C0 M1 H0 Y1 O0 G1		iki sayı yan yana sohbet üretmiyor
+pr_kiskanclik_09	cut	C0 M1 H1 Y1 O1 G1		telefon mahremiyeti; ifade bulanık, Sınırlar kartları taşıyor
+v108_pr_kiskanclik_02	cut	C0 M1 H1 Y1 O0 G1		"eski arkadaş" belirsiz, seçenekler genel his etiketi
+v108_pr_kiskanclik_04	rewrite	R3 M1 H1 Y2 O1 G2		iltifat fikri iyi; somut an ve "ben söylemeliydim" seçeneğiyle yeniden
+v120_ki_pr_01	keep	K M2 H2 Y2 O2 G2		kıskançlığı haberci olarak okutuyor; taze çerçeve
+v120_ki_pr_02	cut	C0 M2 H1 Y1 O1 G1		doğru cevabı belli öz-denetim listesi, biraz ders verir
+v120_ki_pr_03	keep	K M2 H2 Y2 O2 G2		"geride kalmış hissederim" dürüst ve özgül
+v120_ki_pr_04	keep	K M2 H2 Y2 O2 G2		aileden gelen kıskançlık dili; nadir, hikâye çağırır
+v120_rv_pr_kiskanclik_08	cut	C0 M1 H1 Y1 O1 G2		meta soru, cevap bir yöntemde biter
+v108_tot_kiskanclik_03	cut	C0 M1 H1 Y1 O1 G2		soyut ikilik; emekli aile
+v108_tot_kiskanclik_04	cut	C8 M1 H0 Y1 O0 G2		sarılmak mı konuşmak mı: bankada çok kez var
+v120_ki_tt_01	cut	C0 M1 H0 Y1 O0 G2		emekli aile; kelimede biter
+v120_ki_tt_02	cut	C0 M1 H0 Y1 O0 G2		emekli aile; tahmin edilebilir
+v120_ki_tt_03	cut	C0 M1 H1 Y1 O1 G2		düğün sahnesi sevimli ama kıskançlık köşesi yok
+v120_ki_tt_04	rewrite	R2 M2 H1 Y1 O1 G2		"ne kadarını duymak istersin" Yan Yana olarak yeniden
+v120_ki_tt_05	cut	C8 M1 H1 Y1 O1 G2		"önce kime anlatırız" Bayrak kartına taşındı (kk_by_12)
+v120_rv_wyr_kiskanclik_02	cut	C8 M1 H0 Y1 O0 G2		kıskançlığı söyleme hızı kk_yy_05'te
+v120_rv_wyr_kiskanclik_04	cut	C0 M1 H0 Y1 O0 G2		bağlamı belirsiz ikilik
+wyr_kiskanclik_01	cut	C7 M0 H0 Y0 O0 G2		konuyla ilgisiz tanışma tercihi
+v108_who_kiskanclik_03	cut	C0 M1 H1 Y1 O0 G1		güvensizlik karşılaştırması; aile sıfıra iniyor
+v120_ki_wm_01	cut	C0 M1 H1 Y1 O1 G2		Hangimiz bu konuda sıfır; tatlı ama sıradan
+v120_ki_wm_02	cut	C0 M1 H1 Y1 O1 G2		dizi sahnesi fikri Merdiven'de (md_04)
+v120_ki_wm_03	cut	C0 M1 H1 Y1 O1 G2		anlatma alışkanlığı; kk_yy_04 daha iyi soruyor
+v120_rv_v108_who_kiskanclik_04	cut	C0 M1 H1 Y1 O0 G2		genel, konuya kanca yok
+v120_rv_who_kiskanclik_01	cut	C7 M0 H1 Y1 O0 G2		konu dışı merak
+who_kiskanclik_02	cut	C7 M0 H1 Y0 O0 G2		trivia
+who_kiskanclik_03	cut	C7 M0 H0 Y0 O0 G2		trivia
+who_kiskanclik_04	cut	C0 M1 H0 Y1 O1 G2		kelimede biter
+who_kiskanclik_05	cut	C7 M0 H1 Y0 O0 G2		trivia
+v109_wwyd_kiskanclik_01	keep	K M2 H2 Y2 O2 G2		çağrılmadığı keyifli fotoğraf: gerçek, gri, dört yol da makul
+v109_wwyd_kiskanclik_02	rewrite	R1 M1 H1 Y1 O1 G2		"eski arkadaş" yerine adını ezbere bildiğin iş arkadaşı
+v120_ki_ww_01	keep	K M2 H2 Y2 O2 G2		kıskanılan taraf olmak; nadir ve karşılık verme çalıştırır
+v120_ki_ww_02	keep	K M2 H2 Y2 O2 G2		eski sevgiliyle düğünde karşılaşma; Türk hayatından, bölen
+v120_rv_wwyd_kiskanclik_02	cut	C0 M1 H1 Y1 O1 G2		davette uzun sohbet; tahmin edilebilir
+v120_rv_wwyd_kiskanclik_03	cut	C0 M1 H1 Y1 O1 G1		titreyen telefon; şüphe tiyatrosu, bariz
+v120_rv_wwyd_kiskanclik_07	cut	C8 M1 H1 Y1 O1 G2		dışarıda kalma fikri kk_so_03'te daha güçlü
+wwyd_kiskanclik_01	cut	C8 M1 H1 Y1 O1 G1		eski sevgili mesajı; konu Bayrak kartlarıyla doymuş
+wwyd_kiskanclik_04	rewrite	R2 M2 H1 Y1 O1 G2		"nasıl söylersin" kullanım kılavuzu olarak Yan Yana
+wwyd_kiskanclik_05	cut	C8 M1 H1 Y1 O1 G2		iş yerinde yakın arkadaş kk_so_01'de
+wwyd_kiskanclik_08	cut	C8 M1 H1 Y2 O1 G2		cevap hızı kk_by_10 ve Sınırlar günlüğünde
+v112_ki_kk_01	cut	C0 M1 H0 Y0 O0 G1		kendini puanlama; emekli aile
+v112_ki_kk_02	cut	C0 M1 H0 Y0 O0 G2		herkes katılır; emekli aile
+v112_ki_kk_03	cut	C8 M1 H0 Y0 O0 G2		ayrı arkadaş vakti Sınırlar'da
+v112_ki_kk_04	cut	C8 M1 H0 Y0 O0 G1		kk_yy_05 ile aynı fikir
+v120_ki_kk_01	cut	C0 M1 H0 Y0 O0 G1		doğru cevabı belli
+v120_ki_kk_02	cut	C0 M1 H0 Y0 O0 G2		kendini puanlama
+v120_ki_kk_03	cut	C8 M1 H0 Y0 O1 G2		geçmiş kaygılar md_11'de
+v120_ki_kk_04	cut	C8 M1 H0 Y0 O0 G2		kk_yy_02 aynı ihtiyacı soruyor
+v120_ki_kk_05	cut	C8 M1 H0 Y0 O1 G2		öz-durum fikri ki_pr_01'de
+v120_rv_v112_ki_kk_06	cut	C8 M1 H0 Y0 O0 G1		kk_yy_05 ile aynı
+v112_ki_sr_01	cut	C6 M1 H0 Y0 O0 G2		herkes dürüstlüğü başa koyar
+v112_ki_sr_02	cut	C8 M1 H0 Y1 O0 G2		genel rahatlama listesi; Yanımda konusunda
+v112_ki_sr_03	rewrite	R3 M2 H1 Y2 O1 G2		doğru fikir; somut, birbirinden ayrışan dört cümleyle Yan Yana
+v112_ki_sr_05	cut	C8 M1 H0 Y1 O0 G2		özerklik Sınırlar'da
+v120_ki_sr_01	cut	C6 M1 H0 Y0 O0 G1		erdem listesi, ders verir
+v120_ki_sr_02	cut	C0 M1 H1 Y1 O1 G2		konu dışı, genel
+v120_ki_sr_03	cut	C8 M1 H0 Y1 O0 G2		kk_yy_02 ile aynı
+v120_ki_sr_04	cut	C7 M0 H0 Y1 O0 G2		konu dışı arkadaşlık değerleri
+v120_ki_sr_05	rewrite	R2 M2 H1 Y2 O1 G2		"hayatının hangi köşesinde" Yan Yana olarak
+v120_rv_v112_ki_sr_04	cut	C8 M1 H0 Y1 O0 G2		Sınırlar ile çakışır
+v120_ki_bg_01	rewrite	R3 M2 H1 Y1 O1 G2		eski sevgiliyle arkadaşlık: somut Bayrak durumu
+v120_ki_bg_03	rewrite	R3 M2 H1 Y1 O1 G2		iş arkadaşıyla yemek: Bayrak durumu
+v120_ki_bg_04	rewrite	R3 M2 H1 Y1 O1 G2		eski fotoğraf arşivi: Bayrak durumu
+v120_ki_bg_05	cut	C8 M1 H0 Y0 O0 G2		iltifat kk_yy_01'de
+v120_ki_bg_06	rewrite	R3 M2 H1 Y1 O1 G2		eski anılar: kıyas çerçevesiyle Bayrak
+v120_ki_bg_07	cut	C8 M1 H0 Y0 O0 G2		şakayla söylemek kk_yy_05 seçeneği
+v120_ki_bg_08	rewrite	R3 M1 H1 Y1 O1 G2		ünlü hayranlığı: hafif Bayrak kartı
+v120_ki_bg_09	rewrite	R3 M2 H1 Y1 O1 G2		beğeni: gri alan Bayrak kartı
+v120_ki_bg_10	rewrite	R3 M2 H1 Y1 O1 G2		flörtöz şakalaşma: Bayrak kartı
+v120_ki_bg_90	cut	C8 M1 H0 Y0 O0 G2		kk_yy_05 ile aynı fikir
+v120_ki_fe_01	keep	K M2 H2 Y2 O2 G2		güven veren davranışı görmek; konuya özgü takdir
+v120_ki_fe_02	rewrite	R1 M2 H1 Y1 O1 G1		kuşku anlatılmış olmasını varsayıyordu; "sen sormadan anlattığı"
+v120_ki_fe_03	keep	K M2 H2 Y1 O2 G2		tutulan küçük söz: güvenin gerçek kaynağı
+v120_ki_fe_04	keep	K M2 H2 Y2 O2 G2		kalabalıkta seni yanına çağırması; kıskançlığın panzehiri
+v120_ki_fe_05	keep	K M2 H2 Y2 O2 G2		arkadaşlarına seni anlatışı; taze, özgül
+v120_ki_fe_06	rewrite	R1 M1 H1 Y1 O0 G2		genel incelik; övüldüğünde gururlanması olarak
+v120_ki_md_01	keep	K M2 H2 Y2 O2 G2		çocukluk kıskançlığı, komik hikâye
+v120_ki_md_02	cut	C0 M1 H1 Y1 O0 G2		genel, konuya kancası zayıf
+v120_ki_md_03	keep	K M1 H2 Y2 O2 G2		herkesin imrendiği oyuncak: nostalji ve hikâye
+v120_ki_md_04	keep	K M1 H2 Y2 O2 G2		Türk dizisi kıskançlığı; ekran görüntüsü alınır
+v120_ki_md_05	rewrite	R1 M2 H1 Y1 O1 G2		soyut ders; "hem sevinip hem imrendiğin an"
+v120_ki_md_06	keep	K M2 H2 Y2 O2 G2		şakayla gizlenen kıskançlık; dürüst ve hafif
+v120_ki_md_07	cut	C0 M1 H1 Y1 O0 G2		genel güven sorusu
+v120_ki_md_08	keep	K M2 H2 Y2 O2 G2		arkadaşı paylaşmak; herkesin yaşadığı ama sorulmayan
+v120_ki_md_09	keep	K M2 H2 Y2 O2 G2		altındaki korku; iyi bir D3
+v120_ki_md_10	cut	C0 M2 H1 Y1 O1 G2		yeterlilik sorusu genel kalıyor
+v120_ki_md_11	keep	K M2 H2 Y1 O2 G2		eski kırgınlığın bugünkü güvene dokunuşu
+v120_ki_md_12	rewrite	R1 M1 H0 Y1 O0 G2		soyut; "yerime biri konabilir" hissi olarak

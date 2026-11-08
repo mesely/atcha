@@ -1,0 +1,114 @@
+// 1.2 Neşter II — Altın Çıta — takdir_minnet (tier 0, light). Perşembe yayının ve Fark Ettim'in ana kaynağı.
+// Algoe 2016: teşekkürün içine "sen"i koy; Algoe & Zhaoyang 2016: takdir davettir, kota değil.
+// Kalan aileler: günlük, Fark Ettim, Hangi Bayrak?, Sırala, Sen Olsan. Yan Yana ve Hangimiz sıfıra indi.
+
+// ---- Günün sorusu (perşembe)
+@ pack=takdir_minnet tone=light depth=2 construct=appreciation te=takdir fu=capitalize
+
+# v120_n2_tm_gs_01 daily replaces=v103_takdir_minnet_05 ev=algoe_2016
+tr: Bir teşekkürde "sağ ol"dan sonra hangi cümle gelince içine işler?
+
+# v120_n2_tm_gs_02 daily construct=responsiveness te=duyarlılık fu=curiosity replaces=v103_takdir_minnet_11
+tr: Bu hafta uğraştığın hangi şey için "nasıl gidiyor?" diye sormamı isterdin?
+
+# v120_n2_tm_gs_03 daily construct=self_disclosure te=merak fu=curiosity replaces=v120_tm_wm_01
+tr: Senin evinde bir iyiliğe karşılık nasıl verilirdi? Komşuya giden tabak boş döner miydi?
+
+# v120_n2_tm_gs_04 daily ev=algoe_2012 replaces=v112_tm_kk_11
+tr: Benim için yaptığın son güzel şeyi yaparken aklından ne geçiyordu?
+
+# v120_n2_tm_gs_05 daily pres=memory_prompt depth=3 tone=deep te=yakınlık fu=validate
+tr: Hiç teşekkür edemediğin ve şimdi edebilsen edeceğin biri var mı? Ona ne derdin?
+
+# v120_n2_tm_gs_06 daily ev=algoe_2016
+tr: Benim hangi yanım sana "o yanımdayken daha cesurum" dedirtiyor?
+
+# v120_n2_tm_gs_07 daily ev=algoe_2016
+tr: Beni bir arkadaşına anlatırken hangi hikâyeyle övmeyi seversin?
+
+// ---- Fark Ettim
+@ pack=takdir_minnet tone=light depth=2 construct=appreciation te=takdir fu=capitalize ev=algoe_2016
+
+# v120_n2_tm_fe_01 fark_ettim
+tr: Bu hafta onun küçük bir sözünü tuttuğunu fark ettiğin an hangisiydi? Bu sana onun hakkında ne söylüyor?
+
+// ---- Hangi Bayrak?
+@ pack=takdir_minnet tone=deep depth=2 construct=appreciation te=merak fu=curiosity
+
+# v120_n2_tm_by_01 red_green replaces=v120_tm_bg_01
+tr: Biri, sevgilisinin onun için yaptığı her güzel şeyi arkadaş grubuna ayrıntısıyla anlatıyor.
+talk: İyiliklerimizin dışarıda anlatılması bize gurur mu verir, mahremiyet kaybı mı?
+
+# v120_n2_tm_by_02 red_green replaces=v120_tm_bg_02
+tr: Bir çiftte biri, her akşam bulaşığı yıkayan sevgilisine "zaten sıra ondaydı" diye hiç teşekkür etmiyor.
+talk: Sırası gelen bir iş bizde teşekkürü hak eder mi? Teşekkür edilmeyince ne eksilir?
+
+# v120_n2_tm_by_03 red_green replaces=v120_tm_bg_03
+tr: Biri, sevgilisi duygulanıp uzun uzun teşekkür ederken araya hep bir espri sıkıştırıyor.
+talk: Duygusal anlarda espri bizde yakınlaştırır mı, kaçış mı olur?
+
+# v120_n2_tm_by_04 red_green construct=family_boundaries replaces=v120_tm_bg_06
+tr: Biri, ailesinin yanında sevgilisini hiç övmüyor; "nazar değer, ayıp olur" diyor.
+talk: Ailelerimizin yanında birbirimizi övmek bize nasıl gelir? Övülmemek ne anlatır?
+
+# v120_n2_tm_by_05 red_green construct=self_disclosure replaces=v120_tm_bg_09
+tr: Biri, sevgilisi her teşekkür ettiğinde "ne demek, görevim" deyip konuyu kapatıyor.
+talk: Bir teşekkürü geri çevirmek tevazu mu, mesafe mi? Biz teşekkürü nasıl alıyoruz?
+
+# v120_n2_tm_by_06 red_green replaces=v120_tm_bg_10
+tr: Biri, sevgilisine teşekkürünü sosyal medyada uzun bir yazıyla yapıyor; yüz yüzeyken pek söylemiyor.
+talk: Bize yazılan güzel bir söz herkesin önünde mi daha değerli, baş başa mı?
+
+# v120_n2_tm_by_07 red_green replaces=v120_tm_bg_11
+tr: Biri, sevgilisinin aldığı ve hiç beğenmediği hediyeye çok sevinmiş gibi yapıyor, sonra sessizce kaldırıyor.
+talk: Beğenmediğimiz bir hediyede dürüstlük mü, incelik mi? Biz birbirimize ne kadar söyleriz?
+
+# v120_n2_tm_by_08 red_green construct=shared_meaning replaces=v120_tm_bg_08
+tr: Bir çiftte biri her iyiliğin karşılığını hemen ödüyor: sevgilisi kahve yaptıysa o da tatlı alıyor.
+talk: İyiliklerin hesabını tutmak bizde adalet mi, yorgunluk mu? Biz denge mi ararız, akış mı?
+
+# v120_n2_tm_by_09 red_green construct=shared_meaning replaces=v120_tm_bg_05
+tr: Bir çift, her pazar akşamı birbirine o hafta sevdiği bir şeyi söylemeyi kural yapmış.
+talk: Kurala bağlanan bir iltifat bize içten mi gelir, yapmacık mı?
+
+// ---- Sırala
+@ pack=takdir_minnet tone=light depth=2 construct=appreciation te=takdir fu=curiosity
+
+# v120_n2_tm_sr_01 sirala ev=algoe_2016 replaces=v112_tm_pr_01,v112_tm_tt_05,v120_tm_kk_02,v112_tm_kk_07
+tr: Hangi cümle sende en uzun süre kalır? // "İyi ki varsın" // "İyi ki bunu yaptın" // "Bugün çok emek verdin" // "Bunu nasıl düşündün?" // "Seninle gurur duyuyorum"
+
+# v120_n2_tm_sr_02 sirala construct=self_disclosure te=merak
+tr: Takdir edilmek seni en çok ne zaman utandırır? // Kalabalıkta // Hak etmediğimi düşünürken // Fazla abartılınca // Ailemin yanında // Hiç utanmam
+
+# v120_n2_tm_sr_03 sirala construct=self_disclosure te=merak
+tr: Kimden gelen bir teşekkür seni en çok şaşırtır? // Annemden // Babamdan // Kardeşimden // Patronumdan // Bir yabancıdan
+
+# v120_n2_tm_sr_04 sirala
+tr: Evde hangi görünmez iş en çok teşekkürü hak ediyor? // Çöpü çıkarmak // Faturaları takip etmek // Bulaşık // Market listesini tutmak // Aileleri aramayı hatırlamak
+
+# v120_n2_tm_sr_05 sirala te=yakınlık
+tr: Hangi iyilik seni en çok duygulandırır? // Hatırlanmak // Savunulmak // Beklenmek // Bir işimin üstlenilmesi // Söylemeden anlaşılmak
+
+# v120_n2_tm_sr_06 sirala te=merak
+tr: Bir teşekkür sende ne zaman ters teper? // Ardından hemen bir rica gelince // Fazla resmî olunca // Herkesin önünde olunca // Çok geç gelince // Abartılı olunca
+
+// ---- Sen Olsan Ne Yapardın?
+@ pack=takdir_minnet tone=light depth=2 construct=appreciation te=takdir fu=curiosity
+
+# v120_n2_tm_so_01 what_would_you_do construct=support te=destek fu=validate
+tr: Sevgilinin müdürü, onun haftalardır uğraştığı işi hiç anmadı; akşam buna üzülüyor. Ne yaparsın? // Ben teşekkür ederim, onun yerine // Emeğini ayrıntısıyla dinlerim // Birlikte biraz söyleniriz // Bir sonraki adımı birlikte düşünürüz
+
+# v120_n2_tm_so_02 what_would_you_do
+tr: Sevgilin her sabah sana çay demliyor; bugün ilk kez demlemedi. Ne yaparsın? // Ben demleyip ona götürürüm // İyi olup olmadığını sorarım // Fark ettiğimi şakayla söylerim // Bugünlük ben üstlenirim, söylemem
+
+# v120_n2_tm_so_03 what_would_you_do ev=algoe_2016
+tr: Bir arkadaşın, sevgilinin ona yaptığı bir iyiliği anlatıp onu övdü; sevgilin sana hiç bahsetmemişti. Ne yaparsın? // Akşam anlatıp gururlandığımı söylerim // Neden bahsetmediğini sorarım // Arkadaşıma "tam ondan beklenir" derim // Bir şey demem, içimden gururlanırım
+
+# v120_n2_tm_so_04 what_would_you_do construct=play te=neşe
+tr: Sevgilin sana teşekkür için yemek yapmış ama mutfak savaş alanına dönmüş. Ne yaparsın? // Önce yemeği över, sonra birlikte toplarız // Mutfağı sessizce toplarım // Fotoğrafını çekip güleriz // Bir dahaki sefere birlikte pişirelim derim
+
+# v120_n2_tm_so_05 what_would_you_do construct=family_boundaries
+tr: Sevgilinin az konuşan babası, ilk kez yaptığın bir şey için sana teşekkür etti. Ne yaparsın? // Akşam sevgilime heyecanla anlatırım // O an duygulanıp bir şey diyemem // "Ne demek" deyip geçerim // Bir sonraki ziyarette ona bir şey götürürüm
+
+# v120_n2_tm_so_06 what_would_you_do construct=repair te=onarım ev=gottman_1998
+tr: Bir tartışmanın ortasında sevgilin, kızgın olsa da geçen hafta yaptığın bir iyiliği andı. Ne yaparsın? // Yumuşarım, konuşma değişir // Teşekkür edip konuya dönerim // Ben de onun bir iyiliğini anarım // Şaşırıp bir an susarım

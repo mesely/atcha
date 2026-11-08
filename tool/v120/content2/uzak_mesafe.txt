@@ -1,0 +1,144 @@
+// 1.2 Neşter II (Altın Çıta) — uzak_mesafe: özlemi, ritüeli ve uzaktan desteği yaratıcı taşımak. Desteğin türünü sorar
+// (Girme 2015); kavuşma, veda, saat farkı ve "bizim kararımız" gri alanları Hangi Bayrak? kartlarında.
+
+@ pack=uzak_mesafe tone=light depth=2 construct=responsiveness te=yakınlık fu=curiosity
+
+// Yan Yana
+# v120_n2_um_yy_01 predict replaces=pr_uzak_mesafe_01
+tr: Uzaktayken seni en çok hangisi yanımdaymışım gibi hissettirir? // Gün içinde gelen rastgele bir fotoğraf // Uyumadan önceki sesli mesaj // Kapına gelen küçük bir kargo // Aynı anda başlattığımız bir film // Ortak listemize eklenen bir şarkı
+
+# v120_n2_um_yy_02 predict tone=deep depth=3 construct=support ev=falconier_2015 replaces=v120_um_sr_01
+tr: Uzaktayken hangi gün sana en ağır gelir? // Pazar akşamları // Hasta olduğum günler // Bayramlar // Doğum günleri // İyi bir haber alıp sarılamadığım gün
+
+# v120_n2_um_yy_03 predict construct=shared_meaning replaces=v112_um_sr_01
+tr: Kavuştuğumuz ilk bir saatte en çok ne istersin? // Hiç konuşmadan uzun bir sarılma // Birikmiş her şeyi bir solukta anlatmak // Doğruca sevdiğimiz yere yemeğe // Duş, pijama, sessizlik
+
+# v120_n2_um_yy_04 predict
+tr: Uzaktayken doğum gününde ondan en çok ne isterdin? // Gece yarısı ilk aramanın ondan gelmesi // Arkadaşlarımla kurduğu bir sürpriz // Kargoyla gelen el yazısı bir mektup // Kavuşunca baştan bir kutlama
+
+# v120_n2_um_yy_05 predict construct=self_disclosure
+tr: Uzaktayken en çok neyimi özlersin? // Sesini // Kokunu // Ellerini // Gülüşünü // Yanımdaki ağırlığını
+
+// Sen Olsan Ne Yapardın?
+# v120_n2_um_so_01 what_would_you_do construct=repair replaces=wwyd_uzak_mesafe_01
+tr: Haftalardır beklenen buluşma son gün iş yüzünden iptal oldu, bilet de yandı. Ne yaparsın? // Önce bir saat üzülmeme izin veririm // Hemen yeni tarihi bulurum // O akşam buluşmayı görüntülüde yine yaparız // Kızgınlığımı söylerim, sonra geçer
+
+# v120_n2_um_so_02 what_would_you_do tone=deep depth=3 construct=support ev=girme_2015 replaces=wwyd_uzak_mesafe_03
+tr: Partnerin uzaktayken çok kötü bir gün geçirdi ve sadece “İyiyim, takma” yazdı. Ne yaparsın? // İnanmam, hemen ararım // “Tamam” der, gece bir sesli mesaj bırakırım // Kapısına sevdiği bir yemek gönderirim // Sorarım: konuşalım mı, oyalayayım mı?
+
+# v120_n2_um_so_03 what_would_you_do construct=shared_meaning replaces=wwyd_uzak_mesafe_06
+tr: Her akşamki arama saatinde ikimizin de pili bitik. Ne yaparsın? // On dakikalık bir “iyi geceler” araması // Sesli mesajla idare ederiz // Arama açık, konuşmadan dizi izleriz // Atlarız, yarın uzun konuşuruz
+
+# v120_n2_um_so_04 what_would_you_do tone=deep construct=shared_meaning replaces=wwyd_uzak_mesafe_07
+tr: Bu ay gelme sırası sende ama bilet pahalı, bütçen de dar. Ne yaparsın? // Söylerim, bu sefer o gelsin // Masrafı bölüşmeyi öneririm // Ziyareti bir ay ertelemeyi öneririm // Bir yolunu bulup gelirim, dert etmem
+
+# v120_n2_um_so_05 what_would_you_do construct=play te=neşe
+tr: Partnerin senin olmadığın bir düğünde; “Herkes çift, ben tekim” diye mesaj attı. Ne yaparsın? // Görüntülüde bir şarkılık dans ederiz // “Benim yerime de oyna” derim // Ertesi gün her şeyi anlattırırım // Bir sonraki düğüne birlikte gitmeyi planlarız
+
+# v120_n2_um_so_06 what_would_you_do tone=deep depth=3 construct=support te=destek fu=validate
+tr: Partnerin yeni şehrinde yalnız hissediyor ve “Keşke hiç gelmeseydim” dedi. Ne yaparsın? // Dinlerim, çözüm önermem // Oradaki güzel şeyleri hatırlatırım // Gelme nedenini birlikte hatırlarız // Bir sonraki ziyareti öne çekerim
+
+# v120_n2_um_so_07 what_would_you_do
+tr: Akşam aradın; partnerin arkadaş ortamında, sesin ona kesik kesik gidiyor. Ne yaparsın? // “Sonra konuşuruz” der, kapatırım // Herkese selam verir, ben de eğlenirim // Biraz bozulurum ama belli etmem // Eve dönünce aramasını isterim
+
+# v120_n2_um_so_08 what_would_you_do tone=deep construct=family_boundaries
+tr: İki ay sonra kavuşacaksın; partnerinin ailesi ilk akşam için yemek daveti yaptı. Ne yaparsın? // Seve seve gideriz // İlk akşamı ikimize, aileyi ertesi güne isterim // Kısa bir uğrar, erkenden kaçarız // Ona sorarım, ne isterse
+
+# v120_n2_um_so_09 what_would_you_do construct=play te=neşe
+tr: Görüntülü aramada partnerinin odasını yeniden düzenlediğini görüyorsun; senin hediyen ortalıkta yok. Ne yaparsın? // Gülerek sorarım, nerede o? // Bir sonraki kargoda yenisini yollarım // Hiç fark etmemiş gibi yaparım // Biraz bozulurum, söylerim
+
+// Merdiven
+# v120_n2_um_md_01 merdiven depth=2 construct=self_disclosure replaces=v120_um_mr_07
+tr: Uzak bir ilişkiye başlarken “bu iş yürür mü” diye düşündüğün oldu mu, sana ne cesaret verdi?
+
+# v120_n2_um_md_02 merdiven tone=deep depth=3 construct=support replaces=v120_um_mr_08
+tr: Ayrı geçen günlerde aklından geçip de bana söylemediğin bir korku var mı?
+
+# v120_n2_um_md_03 merdiven depth=2 construct=self_disclosure
+tr: Uzaktayken bir anda “keşke şu an burada olsa” dediğin, bana hiç anlatmadığın bir an var mı?
+
+# v120_n2_um_md_04 merdiven depth=2 construct=curiosity
+tr: Ayrıyken benim hakkımda öğrendiğin, yan yana olsak belki hiç fark etmeyeceğin bir şey ne?
+
+// Hızlı Tur
+# v120_n2_um_ht_01 hizli_tur construct=play depth=1 replaces=tot_uzak_mesafe_03
+tr: Ziyaret sırası: yola çıkan olmak mı, evinde ağırlayan olmak mı? // Yola çıkan // Evinde ağırlayan
+
+# v120_n2_um_ht_02 hizli_tur construct=play depth=1 replaces=tot_uzak_mesafe_08
+tr: Kavuşmaya kalan günler: tek tek saymak mı, hiç saymamak mı? // Tek tek sayarım // Hiç saymam
+
+# v120_n2_um_ht_03 hizli_tur construct=shared_meaning depth=1 replaces=wyr_uzak_mesafe_01
+tr: Aynı toplam süre: sık ve kısa ziyaretler mi, seyrek ve uzun mu? // Sık ve kısa // Seyrek ve uzun
+
+# v120_n2_um_ht_04 hizli_tur construct=play depth=1 replaces=tot_uzak_mesafe_07
+tr: Kavuşma anı: havalimanında koşarak mı, kapıda sakin bir sarılmayla mı? // Havalimanında koşarak // Kapıda sakin bir sarılma
+
+# v120_n2_um_ht_05 hizli_tur construct=play depth=1 replaces=wyr_uzak_mesafe_04
+tr: Uzaktan aynı yemek: aramada birlikte pişirmek mi, ayrı pişirip birlikte yemek mi? // Birlikte pişirmek // Birlikte yemek
+
+# v120_n2_um_ht_06 hizli_tur construct=repair depth=1 replaces=v120_um_sr_04
+tr: Uzaktan bir kırgınlıkta: hemen sesli konuşmak mı, önce yazıyla düşünerek anlatmak mı? // Hemen sesli konuşmak // Önce yazıyla anlatmak
+
+# v120_n2_um_ht_07 hizli_tur construct=play depth=1 replaces=v120_um_kk_01
+tr: Ziyaretin son günü: dolu dolu bir plan mı, evden hiç çıkmamak mı? // Dolu dolu plan // Evden hiç çıkmamak
+
+# v120_n2_um_ht_08 hizli_tur construct=shared_meaning depth=1 replaces=v120_um_bg_01
+tr: Arama düzeni: her gün kısa mı, haftada birkaç uzun mu? // Her gün kısa // Haftada birkaç uzun
+
+# v120_n2_um_ht_09 hizli_tur construct=support depth=1
+tr: Moralin bozukken: onun sesi mi, ondan gelen komik bir video mu? // Onun sesi // Komik bir video
+
+# v120_n2_um_ht_10 hizli_tur construct=play depth=1
+tr: Kavuşmadan önceki gece: heyecandan uykusuzluk mu, mışıl mışıl uyku mu? // Heyecandan uykusuzluk // Mışıl mışıl uyku
+
+# v120_n2_um_ht_11 hizli_tur construct=play depth=1
+tr: Arama kapanırken: bir “seni seviyorum” mu, son bir saçma şaka mı? // “Seni seviyorum” // Son bir saçma şaka
+
+// Hangi Bayrak?
+# v120_n2_um_by_01 red_green tone=deep construct=shared_meaning replaces=v120_um_bg_13
+tr: Biri, uzaktaki sevgilisiyle her gece uykuya dalana kadar görüntülü aramada kalmak istiyor.
+talk: Her gece aynı ritüel bize yakınlık mı katar, yük mü? Hangi gece atlanabilir?
+
+# v120_n2_um_by_02 red_green tone=deep construct=support replaces=v120_um_bg_12
+tr: Biri, uzaktaki sevgilisi üzülmesin diye kötü haberlerini bir sonraki ziyarete kadar saklıyor.
+talk: Uzaktayken hangisi daha ağır gelir: senin üzülmen mi, benim hiç bilmemem mi?
+
+# v120_n2_um_by_03 red_green tone=deep replaces=v120_um_bg_02
+tr: Biri, uzaktaki sevgilisiyle görüntülü konuşurken başka bir pencerede iş yazışmalarına devam ediyor.
+talk: Bizde “aramadayım” demek tam dikkat mi demek, yoksa yan yana çalışmak da sayılır mı?
+
+# v120_n2_um_by_04 red_green tone=deep construct=repair ev=gottman_1998 replaces=v120_um_bg_07
+tr: Biri, uzaktaki sevgilisiyle tartıştıktan sonra telefonu kapatıp iki gün yazmıyor; “Sakinleşiyorum” diyor.
+talk: Uzaktayken susmak sana sakinleşmek gibi mi gelir, cezalandırmak gibi mi? Bizde ne kadar sessizlik olur?
+
+# v120_n2_um_by_05 red_green tone=deep construct=autonomy
+tr: Biri, uzaktaki sevgilisine haber vermeden arkadaşlarıyla gece geç saate kadar dışarıda kalıyor, ertesi sabah her şeyi anlatıyor.
+talk: Uzaktayken haber vermek bizde neyi kapsar? Bir gecelik sessizlik sende ne uyandırır?
+
+# v120_n2_um_by_06 red_green tone=deep construct=shared_meaning
+tr: Biri, sevgilisinin şehrinde bir iş teklifini kabul ediyor; sevgilisine ancak imzadan sonra söylüyor.
+talk: Birimiz için büyük bir karar ne zaman “bizim” kararımız olur? Sürpriz mi, danışmak mı?
+
+# v120_n2_um_by_07 red_green tone=deep construct=shared_meaning
+tr: Bir çift iki yıldır uzak ilişkide; kimin nereye taşınacağını hiç konuşmamışlar, “Zamanı gelince” diyorlar.
+talk: Bizim uzaklığımızın bir ufku var mı? O tarihi konuşmak sana iyi mi gelir, baskı mı?
+
+# v120_n2_um_by_08 red_green tone=deep
+tr: Biri, uzaktaki sevgilisine her ay özenle bir kargo gönderiyor ve içten içe aynısını bekliyor.
+talk: Uzaktan özen bizde nasıl görünür? Aynı şeyle karşılık beklemek sana doğal mı gelir?
+
+# v120_n2_um_by_09 red_green tone=deep construct=capitalization
+tr: Biri, uzaktaki sevgilisinin orada yeni arkadaşlar edinip mutlu olmasını “Orada kök salıyor” diye endişeyle izliyor.
+talk: Birimiz orada mutlu olursa bu bizim için iyi haber mi, korkutucu mu? İkisi birden olabilir mi?
+
+# v120_n2_um_by_10 red_green tone=deep construct=autonomy
+tr: Biri, sevgilisi ziyarete geldiğinde de her sabah iki saatlik spor rutinini bozmuyor.
+talk: Kısa ziyaretlerde kendi rutinimize ne kadar yer kalmalı? Hangisinden vazgeçmek sana zor gelir?
+
+# v120_n2_um_by_11 red_green tone=deep construct=autonomy
+tr: Biri, uzaktaki sevgilisine gün içinde sık sık “Ne yedin, nereye gittin?” diye soruyor; “Merak ediyorum” diyor.
+talk: Uzaktan merak ile takip arasındaki çizgi bizde nerede? Hangi soru sana ilgi gibi gelir?
+
+# v120_n2_um_by_12 red_green tone=deep construct=family_boundaries
+tr: Biri, bir yıllık uzak ilişkisini ailesine hâlâ anlatmamış; “Önce aynı şehre geçelim” diyor.
+talk: İlişkimizi ailelerimize ne zaman, nasıl anlatmak bize iyi gelir? Beklemek neyi korur?

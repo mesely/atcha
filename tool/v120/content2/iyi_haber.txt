@@ -1,0 +1,105 @@
+// 1.2 Neşter II — Altın Çıta — iyi_haber (tier 0, light). Cuma yayının ana kaynağı.
+// Gable 2004: iyi habere aktif-yapıcı ortak olmak; sevinci uzatmak (Bryant), kutlamanın aile kökleri.
+// Kalan aileler: günlük, Fark Ettim, Hangi Bayrak?, Sen Olsan, Sırala. Yan Yana ve Hangimiz sıfıra indi.
+
+// ---- Günün sorusu (cuma)
+@ pack=iyi_haber tone=light depth=2 construct=capitalization te=neşe fu=capitalize
+
+# v120_n2_ih_gs_01 daily replaces=v103_iyi_haber_08 te=hayal
+tr: Şu sıralar gelmesini sabırsızlıkla beklediğin bir haber var mı? Gelince nasıl kutlayalım?
+
+# v120_n2_ih_gs_02 daily
+tr: Bu hafta küçük olduğu için kimseye söylemediğin bir sevinç oldu mu? Bana anlatır mısın?
+
+# v120_n2_ih_gs_03 daily pres=memory_prompt te=yakınlık fu=curiosity
+tr: Çocukken evinizde iyi bir haber nasıl kutlanırdı? Tatlı mı yapılırdı, telefonlar mı açılırdı?
+
+# v120_n2_ih_gs_04 daily te=merak fu=curiosity
+tr: Bu ay geriye bakınca "aslında iyi bir haberdi" dediğin, o an fark etmediğin bir şey oldu mu?
+
+// ---- Fark Ettim
+@ pack=iyi_haber tone=light depth=2 construct=capitalization te=takdir fu=capitalize ev=algoe_2016
+
+# v120_n2_ih_fe_01 fark_ettim
+tr: Onun iyi haberlerini sana verme biçiminde en sevdiğin ne? Bu hafta bunu gördün mü?
+
+// ---- Hangi Bayrak?
+@ pack=iyi_haber tone=deep depth=2 construct=capitalization te=merak fu=curiosity
+
+# v120_n2_ih_by_01 red_green replaces=v120_ih_bg_01
+tr: Biri, sevgilisinin heyecanlı terfi mesajına iş arasında yalnızca "süper, akşam konuşuruz" diye cevap veriyor.
+talk: Bir haberin ilk beş dakikası bizde ne kadar önemli? Akşam kutlamak aynı tadı verir mi?
+
+# v120_n2_ih_by_02 red_green replaces=v120_ih_bg_02
+tr: Biri, sevgilisinin henüz kimseye söylemediği iş teklifini arkadaş sofrasında gururla anlatıyor.
+talk: Bir haberi duyurmak kimin hakkı? Bizde gurur ile sır arasındaki çizgi nerede?
+
+# v120_n2_ih_by_03 red_green construct=play replaces=v120_ih_bg_03
+tr: Biri, sevgilisinin iyi haberini duyunca kalabalık bir restoranda çığlık atıp ayağa fırlıyor.
+talk: Sevincimizi dışarıda ne kadar gösterebiliriz? Coşku bize gurur mu verir, mahcubiyet mi?
+
+# v120_n2_ih_by_04 red_green construct=shared_meaning replaces=v120_ih_bg_06
+tr: Bir çift, ev aldıklarını "nazar değmesin" diye aileleri dâhil aylarca kimseye söylemiyor.
+talk: Güzel haberlerimizi kimlerle, ne zaman paylaşırız? Saklamak bizi korur mu, yalnızlaştırır mı?
+
+# v120_n2_ih_by_05 red_green construct=family_boundaries replaces=v120_ih_bg_07
+tr: Biri, sevgilisinin aldığı zammı rakamıyla birlikte kendi ailesine anlatıyor.
+talk: Paramızla ilgili güzel haberler bizde nereye kadar anlatılır? Rakam söylemek sana ne hissettirir?
+
+# v120_n2_ih_by_06 red_green construct=support replaces=v120_ih_bg_09
+tr: Biri, sevgilisinin işten çıkarıldığı hafta kendi terfisini arkadaşlarıyla dışarıda kutluyor.
+talk: Birimiz düşerken öbürümüzün sevinci bizde nasıl yaşanmalı: ertelenerek mi, birlikte mi?
+
+# v120_n2_ih_by_07 red_green construct=family_boundaries replaces=v120_ih_pr_01,v120_ih_bg_10
+tr: Biri, terfi haberini önce annesine veriyor; sevgilisi akşam eve gelince öğreniyor.
+talk: Güzel bir haber bizde önce kime gider? Bu sıra sana bir şey anlatır mı?
+
+# v120_n2_ih_by_08 red_green ev=gable_2004
+tr: Biri, sevgilisinin iş haberine hemen "maaş ne kadar, yol nasıl olacak?" diye sorularla karşılık veriyor.
+talk: Habere soruyla karşılık vermek bizde ilgi mi demek, gölge mi? İlk ne duymak isteriz?
+
+# v120_n2_ih_by_09 red_green ev=gable_2004
+tr: Biri, sınavını geçen sevgilisine "zaten geçeceğini biliyordum" diyor.
+talk: Bu cümle sana güven mi anlatır, sevincin küçültülmesi mi? Bizde nasıl duyulur?
+
+// ---- Sen Olsan Ne Yapardın?
+@ pack=iyi_haber tone=light depth=2 construct=capitalization te=merak fu=curiosity
+
+# v120_n2_ih_so_01 what_would_you_do construct=support te=destek fu=validate
+tr: Sevgilin çok istediği işi aldı ama bu, bir yıl başka şehirde yaşamak demek. Ne yaparsın? // Önce bütün kalbimle kutlarım // Sevinirken burukluğumu da söylerim // Hemen planlamaya başlarım // Bugün kutlar, yarın konuşuruz derim
+
+# v120_n2_ih_so_02 what_would_you_do fu=capitalize ev=gable_2004
+tr: Sevgilin küçük bir başarısını anlatırken "aslında önemli bir şey değil" diye küçümsüyor. Ne yaparsın? // "Bence önemli" deyip ayrıntıları sorarım // Akşam küçük bir kutlama yaparım // Eski bir başarısını hatırlatırım // Onun istediği kadar sevinirim
+
+# v120_n2_ih_so_03 what_would_you_do construct=responsiveness te=duyarlılık
+tr: Bir arkadaşın, sevgilinin başarısını "şanslıymış" diye küçümseyen bir yorum yaptı. Ne yaparsın? // O an kibarca düzeltirim // Arkadaşımla sonra baş başa konuşurum // Başarıyı daha da çok överim // Sevgilime hiç anlatmam
+
+# v120_n2_ih_so_04 what_would_you_do fu=capitalize replaces=v112_ih_kk_09
+tr: Sevgilin aylardır uğraştığı işi başardı ama "sıradaki işe bakmalıyım" deyip kutlamak istemiyor. Ne yaparsın? // Küçük de olsa ısrarla kutlarım // Onun ritmine uyarım // Sonraya bir kutlama sözü alırım // Başardıklarını yüksek sesle sayarım
+
+# v120_n2_ih_so_05 what_would_you_do depth=1 te=neşe fu=action
+tr: İkinize aynı gün iki ayrı güzel haber geldi. Ne yaparsın? // İki ayrı akşam kutlarız // Tek bir büyük kutlama yaparız // Önce onunkini kutlarız // Haberleri yarıştırıp şakalaşırız
+
+// ---- Sırala
+@ pack=iyi_haber tone=light depth=2 construct=capitalization te=merak fu=curiosity
+
+# v120_n2_ih_sr_01 sirala ev=gable_2004
+tr: Bir haber ne zaman sende "gerçekten oldu" hissi verir? // Resmî yazı gelince // İlk kişiye anlatınca // Sana anlatınca // Kutlayınca // Ancak birkaç gün sonra
+
+# v120_n2_ih_sr_02 sirala ev=bryant_2001
+tr: Bir sevinci uzatmanın en sevdiğin yolu hangisi? // Defalarca anlatmak // Fotoğraflarına bakmak // Küçük bir hatıra eşyası // Yıllar sonra yeniden anmak // Ona bir isim vermek
+
+# v120_n2_ih_sr_03 sirala construct=self_disclosure
+tr: Sende iz bırakan sevinç en çok nereden gelir? // Çok uğraştığım bir şeyden // Hiç beklemediğim bir şeyden // Sevdiğim birinin başına gelenden // Birlikte başardığımız bir şeyden // Küçük ama tam zamanında gelenden
+
+# v120_n2_ih_sr_04 sirala te=neşe
+tr: Bir hayalin gerçekleştiğinde ilk ne yapmak istersin? // Ağlamak // Birine sarılmak // Hemen yeni bir hayal kurmak // Sessizce yürümek // Herkese anlatmak
+
+# v120_n2_ih_sr_05 sirala construct=shared_meaning te=yakınlık
+tr: Hangi güzel haber sana en çok "biz" hissini verir? // Ortak bir planın tutması // Birimizin başarısı // Ailelerimizden bir haber // Bir arkadaşımızın mutluluğu // Bir borcun bitmesi
+
+# v120_n2_ih_sr_06 sirala construct=self_disclosure fu=validate
+tr: Başkasının iyi haberi sende en çok hangi duyguyu uyandırır? // Saf sevinç // Biraz kıyas // İlham // "Benim de olur" umudu // Ona karşı bir sevgi dalgası
+
+# v120_n2_ih_sr_07 sirala construct=play te=neşe fu=action
+tr: Sıfır lirayla bir kutlamada hangisi en çok işe yarar? // Sevdiğimiz şarkıyla dans // Balkonda iki çay // Telefonsuz uzun bir yürüyüş // Eski fotoğraflara bakmak // Kendi elimizle yapılmış bir tatlı

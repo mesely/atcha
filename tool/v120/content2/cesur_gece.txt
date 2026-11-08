@@ -1,0 +1,96 @@
+// Neşter II — Altın Çıta: cesur_gece (tier 3, karşılıklı açık rıza). Merak, oyun, rıza ve "dur" saygısı; grafik değil, ısrar yok.
+
+@ pack=cesur_gece tone=flirty depth=3 construct=sexual_communication te=flört fu=curiosity
+
+// Hangi Bayrak?
+# v120_n2_cg_by_01 red_green replaces=v120_cg_bg_04
+tr: Biri, sevgilisiyle yaşadığı cesur bir geceyi en yakın arkadaşına ayrıntısıyla anlatıyor; “ondan hiçbir şey saklamam” diyor.
+talk: Bizim gecelerimiz kimseye anlatılmaz mı, bir sırdaşa anlatılabilir mi; çizgimiz nerede?
+
+# v120_n2_cg_by_02 red_green replaces=v120_cg_bg_05
+tr: Biri, sevgilisine sormadan bir yetişkin oyuncağı sipariş edip sürpriz yapıyor.
+talk: Yeni bir şey yatağımıza hangi yoldan girsin: sürprizle mi, önce konuşarak mı?
+
+# v120_n2_cg_by_03 red_green
+tr: Bir çift, cesur bir şeyi denemeden önce bir kadeh içmeyi alışkanlık edinmiş; “ancak öyle rahatlıyoruz” diyorlar.
+talk: Cesaret bizde nereden gelsin: bir kadehten mi, konuşmaktan mı, güvenden mi?
+
+# v120_n2_cg_by_04 red_green
+tr: Bir çift, yakınken birbirinin fotoğrafını çekiyor; fotoğraflar ikisinin telefonunda, şifreli bir klasörde duruyor.
+talk: Yalnızca bizde kalması gerekenler için güven çizgimiz nerede; telefon o çizginin neresinde?
+
+# v120_n2_cg_by_05 red_green construct=responsiveness te=duyarlılık
+tr: Biri, sevgilisinin yalnızca bir kez, yarı şaka anlattığı bir fanteziyi doğum gününde sürprizle gerçekleştiriyor.
+talk: Bir kez, yarı şaka söylenen bir şey bizde ne zaman “evet” sayılır?
+
+# v120_n2_cg_by_06 red_green replaces=v120_cg_bg_03
+tr: Bir çiftte biri, bir kez denedikleri şeyden hoşlanmadığını söylüyor; öteki “bir şans daha” istiyor.
+talk: Bizde bir “hoşuma gitmedi” kapıyı kapatır mı, aralık mı bırakır?
+
+# v120_n2_cg_by_07 red_green
+tr: Biri, yakınken birkaç dakikada bir durup sevgilisine “iyi misin?” diye soruyor.
+talk: Araya giren bir “iyi misin?” sana güven mi verir, büyüyü mü bozar?
+
+# v120_n2_cg_by_08 red_green replaces=v120_cg_bg_06 construct=self_expansion te=hayal
+tr: Bir çift ayda bir “sürpriz gecesi” yapıyor: sırayla biri planlıyor, öteki ne olacağını ancak o akşam öğreniyor.
+talk: Sürpriz bizde heyecan mı yaratır, baskı mı; hangi kısmını önceden bilmek isteriz?
+
+# v120_n2_cg_by_09 red_green construct=repair te=onarım
+tr: Biri, sevgilisi kabul ettiği bir şeyin ortasında “dur” deyince bozuluyor ve bunu belli ediyor.
+talk: Yarıda kalan bir şey ikimizde nasıl bir iz bırakır; “dur” diyene ve duyana ne iyi gelir?
+
+// Yan Yana
+# v120_n2_cg_yy_01 predict
+tr: Cesur bir gecenin ertesi sabahı en çok ne hissedersin? // Gülümseten bir utanç // Yeniden isteme // Biraz kafa karışıklığı // Ona her zamankinden yakın // Hiçbir şey olmamış gibi
+
+# v120_n2_cg_yy_02 predict te=duyarlılık
+tr: “Hayır” demek sana en çok ne zaman zor gelir? // Onu çok heyecanlı görünce // Daha önce “evet” dediysem // Tam ortasındayken // Bir süredir yakınlaşmadıysak // Hiç zorlanmam
+
+# v120_n2_cg_yy_03 predict depth=2 construct=play te=neşe
+tr: Bir oyunda hangi rol sana daha çok yakışır? // Kuralı koyan // Kurala uyan // Kuralı bozan // Hakem // Kenardan izleyen
+
+# v120_n2_cg_yy_04 predict
+tr: Cesur bir şeyi denemeden önce en çok neyi bilmek istersin? // Ne kadar süreceğini // Her an durabileceğimizi // Onun neden istediğini // Kimsenin bilmeyeceğini // Sonra konuşacağımızı
+
+# v120_n2_cg_yy_05 predict construct=responsiveness te=duyarlılık
+tr: Sevgilinin bir fantezisini duyunca ilk ne hissedeceğini düşünüyorsun? // Merak // Gurur, bana açıldı diye // Biraz kıskançlık // Şaşkınlık // Heyecan
+
+# v120_n2_cg_yy_06 predict depth=2 construct=play te=neşe
+tr: Cesur bir anı en hızlı ne bozar? // Telefonun çalması // Bir kahkaha // Yanlış bir şarkı // Komşunun sesi // Fazla ciddiyet
+
+// Sırala
+# v120_n2_cg_sr_01 sirala depth=2 construct=play replaces=v120_cg_ht_04
+tr: Bir oyunu hangi yasak daha heyecanlı kılar? // Konuşmak yasak // Dokunmak yasak // Gözler kapalı // Süre sınırı // Sırayla dilek hakkı
+
+# v120_n2_cg_sr_02 sirala depth=2 replaces=v120_cg_ht_07,v120_cg_ht_13
+tr: Cesur bir gece için en çekici davet hangisi? // Sabah gelen bir ipucu // Yastıkta bir not // Yemekte bir göz kırpma // Kulağa söylenen bir şifre // Hiçbir uyarı olmadan
+
+# v120_n2_cg_sr_03 sirala depth=2 replaces=v120_cg_ht_12
+tr: Bir rol oyununda en çok hangi ayrıntı seni içine çeker? // Uydurma bir isim // Bir kıyafet // Bir hikâye // Başka bir oda // Farklı bir ses tonu
+
+// Sen Olsan Ne Yapardın?
+# v120_n2_cg_so_01 what_would_you_do
+tr: Sevgilin cesur bir şey önerdi; merak ediyorsun ama bu hafta hiç havanda değilsin. Ne yaparsın? // Bir tarih veririm, merakımı da söylerim // “Önce konuşalım” derim // Küçük bir parçasını hemen denerim // “Havam gelince ben açarım” derim
+
+# v120_n2_cg_so_02 what_would_you_do construct=responsiveness te=duyarlılık
+tr: Bir fantezini anlattın, sevgilin güldü; alay mı, şaşkınlık mı anlayamadın. Ne yaparsın? // Ben de gülerim, sonra sorarım // Hemen “Neden güldün?” derim // Konuyu kapatırım // Biraz kırılırım, sonra söylerim
+
+# v120_n2_cg_so_03 what_would_you_do
+tr: Cesur bir gece çok güzel geçti ama ertesi gün sevgilin bundan hiç söz etmiyor. Ne yaparsın? // Ben açar, ne hissettiğini sorarım // İmalı bir mesaj atarım // O açana kadar beklerim // Bir sonrakini planlarım
+
+# v120_n2_cg_so_04 what_would_you_do
+tr: Sevgilin bir oyunda kontrolü senin almanı istedi ama sen bunda hiç rahat değilsin. Ne yaparsın? // Denerim, beğenmezsem söylerim // Rahat olduğum küçük bir kısmını alırım // Neden istediğini sorarım // “Şimdilik bana göre değil” derim
+
+# v120_n2_cg_so_05 what_would_you_do
+tr: Sevgilin, bir zamanlar “asla” dediğin bir şeyi şakayla yeniden sordu. Ne yaparsın? // Gülüp yine “asla” derim // Fikrim değişti mi, düşünürüm // Neden yeniden sorduğunu merak ederim // Bu sorunun beni zorladığını söylerim
+
+// Hangimiz?
+@ depth=2 construct=play te=neşe
+# v120_n2_cg_hg_01 who_more
+tr: Hangimiz bir fikri açmadan önce günlerce kafasında prova yapar?
+
+# v120_n2_cg_hg_02 who_more
+tr: Hangimiz bir mağazada cesur bir şeye bakarken yakalansa daha çok kızarır?
+
+# v120_n2_cg_hg_03 who_more
+tr: Hangimiz bir oyunda kaybetmeyi gizliden gizliye daha çok sever?

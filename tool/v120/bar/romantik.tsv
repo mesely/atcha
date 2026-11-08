@@ -1,0 +1,141 @@
+d_008	keep	K M2 H2 Y2 O2 G2		başkasının görmediği ayrıntı: "sen"i gören takdir
+d_013	cut	C0 M1 H1 Y1 O0 G2		"bizim şarkımız" her listede var
+d_019	cut	C8 M2 H1 Y2 O1 G2		fikir Merdiven'deki "farkında olmadığım an"da daha keskin
+d_027	rewrite	R1 M2 H1 Y2 O1 G2		gelenek → yıllar sonra anlatılacak "bizde hep böyle yapılırdı"
+d_035	rewrite	R1 M2 H1 Y2 O1 G2		"aklında kaldı" → dönüp yeniden okunan mesaj
+d_045	keep	K M2 H1 Y2 O2 G2		"hangi hâlinle" rahatsın: güvenli liman, iki cevap yan yana öğretici
+d_057	keep	K M2 H2 Y2 O2 G2		en sıradan ama en güzel gün: tadını çıkarma, anı çağırır
+d_061	cut	C8 M2 H1 Y2 O0 G2		"duymayı sevdiğin cümle" klişe ve bankada kopyası çok
+d_070	cut	C0 M1 H1 Y2 O1 G2		tek satır not: tatlı ama sıradan
+d_073	cut	C7 M1 H0 Y1 O0 G2		mektup mu hediye mi: bağlamsız tercih
+d_078	cut	C7 M0 H0 Y1 O0 G2		parti mi baş başa mı: tahmin edilebilir
+d_134	keep	K M1 H2 Y2 O2 G2		görüşmeden önceki küçük hazırlık: sevimli ve özgül
+d_138	cut	C0 M1 H1 Y1 O1 G2		bildirim: sığ
+d_148	cut	C0 M1 H1 Y2 O1 G2		aklına geldiğim saat: hikâyesi zayıf
+d_208	keep	K M2 H1 Y2 O2 G2		komik video = bugünün bağ kurma daveti (bid); iki beklenti yan yana öğretici
+gs_romantik_02	cut	C7 M0 H0 Y1 O0 G2		emoji: bilgi
+gs_romantik_03	cut	C7 M0 H1 Y1 O1 G2		telefonda kayıt adı: trivia
+gs_romantik_04	cut	C0 M2 H2 Y2 O0 G2		"ilk ne zaman hoşlandın" her listede
+gs_romantik_05	cut	C0 M1 H1 Y1 O0 G2		Sevgililer Günü görüşü: genel
+pr_romantik_01	cut	C0 M1 H0 Y1 O0 G2		jest listesi: genel
+pr_romantik_04	cut	C0 M0 H0 Y1 O0 G2		gün batımı listesi: klişe
+pr_romantik_05	cut	C0 M2 H2 Y1 O1 G2		genel "şaşırtan güzel şey"; Merdiven'de daha iyisi var
+pr_romantik_06	cut	C0 M1 H0 Y1 O0 G2		hediyede ne değerli: genel
+tot_romantik_06	cut	C0 M1 H0 Y1 O0 G2		emekli aile, ikilik zayıf
+v105_ct_romantik_01	cut	C8 M1 H1 Y2 O1 G2		boşluk doldurma, "duymayı sevdiğin cümle"nin kopyası
+v105_ct_romantik_02	cut	C0 M0 H0 Y1 O0 G2		ideal gün: genel
+v105_ct_romantik_03	cut	C0 M1 H0 Y1 O0 G2		bizi anlatan kelime: klişe
+v105_kk_romantik_04	rewrite	R2 M1 H0 Y1 O1 G2		emekli Kaç Kalp → Yan Yana "sevgini en rahat hangi yoldan söylersin"
+v108_hz_romantik_01	cut	C7 M0 H0 Y1 O0 G2		çiçek mi yemek mi: trivia
+v108_hz_romantik_05	cut	C7 M0 H0 Y1 O0 G2		yemek tercihi: trivia
+v108_hz_romantik_06	cut	C7 M0 H0 Y1 O0 G2		mesaj uzunluğu: trivia
+v108_kk_romantik_02	cut	C6 M1 H0 Y0 O0 G2		emekli Kaç Kalp; herkes "evet" der
+v108_wwyd_romantik_05	rewrite	R1 M1 H1 Y2 O1 G2		kalabalıkta ilan → düğünde mikrofon, dört makul tepki
+v109_who_romantik_01	cut	C0 M1 H0 Y1 O0 G2		not bırakmak: tahmin edilebilir
+v109_who_romantik_02	keep	K M1 H2 Y2 O2 G2		"bizim şarkımız" ilan eden: anıyı hemen çağırır
+v112_ro_dl_01	cut	C0 M1 H1 Y1 O1 G2		kendine sürpriz sormak: tuhaf ve sığ
+v112_ro_dl_02	cut	C0 M1 H0 Y1 O0 G2		genel küçük sürpriz görevi
+v112_ro_dl_03	cut	C0 M1 H0 Y1 O0 G2		çiçek/not/şarkı listesi: genel
+v112_ro_dl_04	keep	K M2 H2 Y2 O2 G2		en küçük ama unutulmayan sürpriz: anı + "o mu?!" şaşkınlığı
+v112_ro_dl_05	cut	C0 M1 H0 Y1 O0 G2		soyut "ne anlama geliyor"
+v112_ro_ww_01	cut	C0 M1 H0 Y1 O0 G2		dükkânda hediye: sıradan
+v112_ro_ww_02	cut	C0 M2 H0 Y1 O0 G2		hasta sevgili: destek Yanımda'da daha iyi
+v112_ro_ww_03	cut	C0 M1 H0 Y1 O0 G2		yorucu haftaya sürpriz: genel
+v112_ro_ww_04	cut	C7 M0 H0 Y1 O1 G2		yağmur: senaryo var, bağ yok
+v112_ro_ww_05	cut	C8 M2 H1 Y1 O1 G2		hatırlamak fikri Fark Ettim'de daha güçlü
+v120_ro_bg_01	rewrite	C0 R3 M1 H1 Y1 O1 G2		emekli Bize Göre → Bayrak: "seni seviyorum"u özel anlara saklayan
+v120_ro_bg_02	rewrite	C0 R3 M2 H1 Y1 O1 G2		→ Bayrak: ay dönümü unutulunca kırılan
+v120_ro_bg_03	cut	C0 M1 H0 Y1 O0 G2		ortak çalma listesi: bölmez
+v120_ro_bg_04	cut	C0 M1 H0 Y1 O0 G2		sırayla plan: bölmez
+v120_ro_bg_05	cut	C8 M1 H0 Y1 O0 G2		sofrada telefon: başka konularda var
+v120_ro_bg_06	rewrite	C0 R3 M1 H1 Y2 O1 G2		→ Bayrak: bebeksi lakap arkadaş sofrasında
+v120_ro_bg_07	cut	C6 M1 H0 Y1 O0 G2		randevuya hazırlanmak: herkes "uyar" der
+v120_ro_bg_08	rewrite	C0 R3 M2 H1 Y2 O1 G2		→ Bayrak: tek fotoğraf paylaşmayan ilişki
+v120_ro_bg_09	rewrite	C0 R3 M2 H1 Y2 O1 G2		→ Bayrak: kırgınken yıldönümü yemeği
+v120_ro_bg_10	cut	C6 M1 H0 Y1 O0 G2		el yazısı kart: bariz
+v120_ro_bg_11	rewrite	C0 R3 M1 H1 Y1 O1 G2		→ Bayrak: kalabalık sürpriz parti
+v120_ro_dl_01	cut	C8 M2 H1 Y1 O1 G2		d_008'in görev hâli; kopya
+v120_ro_dl_02	keep	K M2 H2 Y2 O2 G2		telefonların akla gelmediği akşam: özgül anı
+v120_ro_fe_01	keep	K M2 H2 Y2 O2 G2		en sessiz incelik
+v120_ro_fe_02	cut	C8 M2 H1 Y1 O1 G2		fe_01'in genel hâli
+v120_ro_fe_03	keep	K M2 H2 Y2 O2 G2		ona yeniden tutulduğun hâl
+v120_ro_fe_04	cut	C0 M2 H1 Y1 O1 G2		özenle hazırlanan şey: genel
+v120_ro_fe_05	keep	K M2 H1 Y2 O2 G2		dinleyişindeki ayrıntı: duyarlılığı görünür kılar
+v120_ro_fe_06	cut	C0 M1 H1 Y1 O1 G2		gülüş/ses/bakış: dağınık
+v120_ro_fe_07	keep	K M2 H2 Y2 O2 G2		senin unuttuğunu onun hatırlaması
+v120_ro_fe_08	cut	C0 M1 H1 Y1 O0 G2		sıradan günü güzelleştirmek: klişe
+v120_ro_fe_09	cut	C8 M2 H1 Y1 O1 G2		fe_01 ile aynı fikir
+v120_ro_hz_01	cut	C7 M0 H0 Y1 O1 G2		Hızlı Tur sıfıra indi: tercih trivia
+v120_ro_hz_02	cut	C7 M0 H0 Y1 O0 G2		tercih trivia
+v120_ro_hz_03	cut	C7 M0 H0 Y1 O0 G2		tercih trivia
+v120_ro_hz_04	cut	C7 M1 H0 Y1 O0 G2		tahmin edilebilir
+v120_ro_hz_05	cut	C7 M0 H0 Y1 O0 G2		tercih trivia
+v120_ro_hz_06	cut	C7 M1 H0 Y1 O1 G2		lakap mı ad mı: tek kelimede biter
+v120_ro_hz_07	cut	C7 M0 H0 Y1 O0 G2		kahvaltı tercihi
+v120_ro_hz_08	cut	C7 M0 H0 Y1 O1 G2		fotoğraf tercihi
+v120_ro_hz_09	cut	C7 M1 H0 Y1 O1 G2		bayram dönüşü: sevimli ama tek kelime
+v120_ro_hz_10	cut	C7 M0 H0 Y1 O0 G2		sinema mı yürüyüş mü
+v120_ro_hz_11	cut	C7 M0 H0 Y1 O0 G2		yolculuk tercihi
+v120_ro_hz_12	cut	C7 M0 H0 Y1 O0 G2		pasta tercihi
+v120_ro_hz_13	cut	C7 M0 H0 Y1 O0 G2		film türü
+v120_ro_hz_14	cut	C7 M0 H0 Y1 O1 G2		paket: sevimli, bağ yok
+v120_ro_hz_15	cut	C7 M0 H0 Y0 O0 G2		makarna mı mantı mı
+v120_ro_hz_16	cut	C7 M0 H0 Y1 O0 G2		albüm mü klasör mü
+v120_ro_hz_17	cut	C7 M0 H0 Y1 O1 G2		fincan tercihi
+v120_ro_kk_01	cut	C0 M1 H0 Y1 O0 G2		emekli Kaç Kalp; sürpriz yapmak/yaşamak sıradan
+v120_ro_kk_02	rewrite	R2 M1 H0 Y1 O1 G2		→ Yan Yana "sevgini en rahat hangi yoldan söylersin"
+v120_ro_kk_03	cut	C0 M1 H0 Y1 O0 G2		plan heyecanı: genel
+v120_ro_kk_04	rewrite	R2 M1 H0 Y1 O1 G2		utanma fikri Yan Yana seçeneğinde ("şakanın arasına")
+v120_ro_kk_05	rewrite	R1 M2 H1 Y1 O1 G2		→ günlük: bizden kalan, atılamayan küçük şey
+v120_ro_kk_06	rewrite	R2 M2 H1 Y1 O1 G2		→ Yan Yana: ayrıyken bizi nerede hatırlarsın
+v120_ro_kk_07	cut	C6 M0 H0 Y0 O0 G2		bariz
+v120_ro_kk_90	cut	C0 M1 H0 Y1 O0 G2		kavuşma ritüeli: genel ifade
+v120_ro_md_01	keep	K M2 H2 Y2 O2 G2		"aşk böyle olmalı" dediğin film sahnesi
+v120_ro_md_02	keep	K M1 H2 Y2 O2 G2		telefondaki en eski fotoğrafımız: hikâye çağırır
+v120_ro_md_03	keep	K M2 H2 Y2 O2 G2		ilk hediyeyi seçerken aklından geçenler
+v120_ro_md_04	cut	C0 M1 H1 Y1 O0 G2		iç espri her listede
+v120_ro_md_05	rewrite	R1 M2 H2 Y2 O1 G2		örnek çift → "bunu isterim / bu bende olmasın"
+v120_ro_md_06	keep	K M2 H2 Y2 O2 G2		başta heyecanlandıran, şimdi başka türlü sevilen
+v120_ro_md_07	keep	K M2 H2 Y2 O2 G2		romantizm hakkında değişen fikir
+v120_ro_md_08	cut	C0 M2 H1 Y1 O1 G2		"bizi ayıran şey": genel
+v120_ro_md_09	rewrite	R1 M2 H2 Y2 O1 G2		"en derinden sevildiğin an" klişe → benim farkında olmadığım an
+v120_ro_md_10	keep	K M2 H2 Y2 O2 G1		söylemeye çekinilen ihtiyaç; D3 davet
+v120_ro_md_11	keep	K M2 H1 Y2 O2 G2		kendini sevilesi bulmadığın gün
+v120_ro_md_12	cut	C0 M2 H1 Y1 O1 G2		yaşlanınca değişmesin: tatlı ama genel
+v120_ro_sr_01	cut	C0 M1 H0 Y1 O0 G2		ortam/müzik/yemek: genel
+v120_ro_sr_02	cut	C0 M1 H1 Y1 O1 G2		film sahnesi sıralaması: sığ
+v120_ro_sr_03	keep	K M2 H2 Y2 O2 G2		ilk buluşmamızın duygusunu sıralamak: anı + farklı hatıra
+v120_ro_sr_04	cut	C0 M1 H0 Y1 O0 G2		yıldönümü planı: genel
+v120_ro_sr_05	keep	K M2 H2 Y2 O2 G2		"seni seviyorum"un anı: özgül seçenekler
+v120_ro_sr_06	cut	C0 M1 H0 Y1 O1 G2		not nereye: sevimli, hikâyesiz
+v120_ro_sr_07	cut	C0 M1 H0 Y1 O0 G2		kaçamak listesi
+v120_ro_sr_08	cut	C0 M2 H1 Y1 O1 G2		ilk kez yapılacaklar: genel liste
+v120_ro_sr_09	cut	C0 M2 H1 Y2 O1 G2		sevgiyi göstermenin anı: yakın ama çıtanın altında
+v120_ro_sr_10	cut	C0 M1 H0 Y1 O0 G2		romantizmi ne canlı tutar: genel
+v120_ro_tt_01	cut	C0 M1 H0 Y1 O1 G2		emekli aile
+v120_ro_tt_02	cut	C7 M1 H0 Y1 O0 G2		dans mı yemek kursu mu
+v120_ro_wm_01	keep	K M1 H2 Y2 O2 G2		sürprizde kendini ele veren: anı çağırır
+v120_ro_wm_02	keep	K M1 H2 Y2 O2 G2		romantik anda gülme krizi
+v120_ro_wm_03	cut	C0 M0 H0 Y1 O0 G2		paketleme becerisi: bilgi
+v120_ro_wm_04	cut	C0 M1 H1 Y1 O1 G2		son dakika doğaçlama: sıradan
+v120_ro_wm_05	keep	K M1 H1 Y2 O2 G2		aşk şarkısını yanlış sözlerle söyleyen: sevimli tuhaflık
+v120_ro_wm_06	keep	K M1 H1 Y2 O2 G2		hep aynı masa: özgül
+v120_ro_wm_07	keep	K M1 H2 Y2 O2 G2		anıyı süsleyip büyüten: tartışmalı ve tatlı
+v120_ro_wm_08	keep	K M1 H2 Y2 O2 G2		yolda sevimli çifti dürterek gösteren
+v120_ro_ww_01	cut	C0 M1 H1 Y1 O1 G2		iptal olan plan: genel
+v120_ro_ww_02	keep	K M2 H1 Y2 O2 G2		kötü şiir: içtenliğe karşılık, dört makul yol
+v120_rv_gs_romantik_01	cut	C8 M1 H2 Y2 O1 G2		d_134 (görüşme öncesi hazırlık) ile aynı fikir
+v120_rv_pr_romantik_10	rewrite	R2 M2 H2 Y2 O2 G2		metin Yan Yana → günlük "yeniden okuduğun mesaj" (d_035 ile birleşti)
+v120_rv_v108_wwyd_romantik_01	keep	K M1 H1 Y2 O2 G2		çakışan gizli sürprizler: komik ve gerçek
+v120_rv_wwyd_romantik_02	cut	C0 M1 H0 Y1 O1 G2		aynı hediye: zayıf
+who_romantik_06	cut	C0 M0 H0 Y1 O0 G2		romantik film düşkünlüğü: bilgi
+wwyd_romantik_04	cut	C8 M2 H1 Y1 O1 G2		iyi haber İyi Haber konusunda
+wwyd_romantik_05	cut	C0 M1 H1 Y1 O1 G2		hafta içi yıldönümü: sıradan
+wyr_romantik_01	cut	C0 M1 H0 Y1 O0 G2		emekli aile, klişe ikilik
+wyr_romantik_02	cut	C0 M0 H0 Y1 O0 G2		emekli aile
+wyr_romantik_03	cut	C7 M0 H0 Y1 O0 G2		mum mu piknik mi
+wyr_romantik_04	cut	C0 M1 H0 Y1 O0 G2		küçük jest mi büyük sürpriz mi: bilinen
+wyr_romantik_05	cut	C0 M1 H0 Y1 O1 G2		emekli aile
+wyr_romantik_06	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+wyr_romantik_07	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+wyr_romantik_08	cut	C0 M1 H0 Y1 O0 G2		emekli aile

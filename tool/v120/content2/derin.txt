@@ -1,0 +1,155 @@
+// Neşter II — Altın Çıta: derin (Derin Sohbet). Kademeli karşılıklı açılma (Aron 1997, Sprecher 2013),
+// derin sohbetin hafife alınan değeri (Kardas 2022), açılmaya duyarlı karşılık (Laurenceau 1998).
+// Yeniden yazımlar replaces= taşır; geri kalanı boşlukları dolduran yeni maddeler.
+
+@ pack=derin tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+// Günün sorusu: haftalık yaya dağılsın diye yapılar karışık
+# v120_n2_dr_gs_01 daily replaces=d_017 pres=question
+tr: Çocukken "büyüyünce kesin şöyle olacağım" dediğin bir şeyden bugün geriye ne kaldı?
+
+# v120_n2_dr_gs_02 daily replaces=d_028 pres=question
+tr: Bir zamanlar hararetle savunduğun, bugün gülümseyerek baktığın bir fikrin var mı?
+
+# v120_n2_dr_gs_03 daily replaces=d_033 pres=question te=neşe
+tr: Seni büyütenlerden birinden kalma, kendini yaparken yakalayınca güldüğün bir huyun var mı?
+
+# v120_n2_dr_gs_04 daily replaces=d_052 pres=question
+tr: Birinin sana söylediği, o gün kızdığın ama yıllar sonra hak verdiğin bir söz var mı?
+
+# v120_n2_dr_gs_05 daily replaces=d_122 pres=question construct=self_expansion te=neşe depth=1 ev=none
+tr: Benden kaptığın ve artık senin sanılan bir laf ya da alışkanlık hangisi?
+
+# v120_n2_dr_gs_06 daily replaces=pr_derin_07 pres=question fmt=choice depth=3 fu=validate te=duyarlılık
+tr: Bir hata yaptığında içindeki ses en çok kime benzer? // Sert bir öğretmene // Telaşlı bir büyüğe // Sakin bir koça // Alaycı bir arkadaşa // Hiç sesi çıkmayan birine
+
+# v120_n2_dr_gs_07 daily pres=question construct=capitalization te=merak fu=capitalize ev=gable_2004
+tr: Bu aralar yaptığın bir şeyi on yaşındaki sen görse en çok neye şaşırırdı?
+
+# v120_n2_dr_gs_08 daily pres=question construct=play tone=light depth=1 te=neşe ev=none
+tr: Çocukken yıllarca gerçek sandığın en komik yanlış bilgi neydi?
+
+# v120_n2_dr_gs_09 daily pres=question construct=support depth=3 te=destek fu=validate
+tr: Bu aralar "iyiyim" derken biraz eksik bıraktığın bir şey var mı?
+
+# v120_n2_dr_gs_10 daily pres=question construct=appreciation te=takdir fu=capitalize ev=algoe_2016
+tr: Bende, ilk tanıştığımızda fark etmediğin ama şimdi çok sevdiğin bir taraf var mı?
+
+// Merdiven: hafif başlangıç basamakları (D1)
+# v120_n2_dr_md_01 merdiven depth=1
+tr: Büyüdüğün evde en sevdiğin köşe neresiydi, orada ne yapardın?
+
+# v120_n2_dr_md_02 merdiven depth=1 te=neşe
+tr: Çocukken bir büyüğünün cebinden ya da çantasından hep ne çıkardı?
+
+# v120_n2_dr_md_03 merdiven depth=1
+tr: Çocukluğundan bir bayram sabahını düşününce aklına ilk ne geliyor?
+
+// Sırala
+# v120_n2_dr_sr_01 sirala
+tr: Seni gerçekten tanımak isteyen biri hangisini önce bilmeli? // Neye güldüğümü // Neden korktuğumu // Neyi özlediğimi // Neye kızdığımı // Neyle övündüğümü
+
+# v120_n2_dr_sr_02 sirala
+tr: Hayatında seni en çok hangisi şekillendirdi? // Bir kayıp // Bir taşınma // Bir arkadaşlık // Bir başarısızlık // Bir öğretmen
+
+# v120_n2_dr_sr_03 sirala construct=shared_meaning ev=none
+tr: Bir gün senden hikâye dinleyecek bir çocuğa en çok neyi anlatmak isterdin? // Nasıl tanıştığımızı // Kendi çocukluğumu // En büyük hatamı // Aile büyüklerimizi // En çok güldüğüm anları
+
+# v120_n2_dr_sr_04 sirala construct=self_expansion ev=none
+tr: Bir yılın sonunda hangisi seni en çok mutlu ederdi? // Bir şeyi bırakmış olmak // Yeni bir şey öğrenmiş olmak // Biriyle barışmış olmak // Hiç görmediğim bir yere gitmiş olmak // Daha az koşturmuş olmak
+
+# v120_n2_dr_sr_05 sirala
+tr: Bir gününü yeniden yaşayabilsen hangisini seçerdin? // Çocukluğumdan bir yaz günü // İlk kez tek başıma yola çıktığım gün // Bir şeyi başardığımı öğrendiğim an // İlk tanıştığımız gün // Bir büyüğümle oturduğum son sofra
+
+# v120_n2_dr_sr_06 sirala tone=light te=neşe
+tr: Yaşın kaç olursa olsun kendinde hangisini korumak isterdin? // Merakımı // Saflığımı // İnadımı // Mizahımı // Hayallerimi
+
+# v120_n2_dr_sr_07 sirala depth=3 fu=validate te=duyarlılık
+tr: İleride hangisinden pişmanlık duymaktan en çok korkarsın? // Sevdiklerime az vakit ayırmaktan // Hiç risk almamış olmaktan // Sağlığımı ihmal etmekten // Bir sözü söylememiş olmaktan // Sevmediğim bir işte kalmaktan
+
+// Sen Olsan Ne Yapardın?
+# v120_n2_dr_so_01 what_would_you_do construct=responsiveness depth=3 ev=laurenceau_1998
+tr: Gece yarısı partnerin "Sence ben iyi bir insan mıyım?" diye soruyor. Ne yaparsın? // Önce bunu neden sorduğunu sorarım // Aklıma gelen örnekleri tek tek sayarım // Sarılıp "bunu konuşalım" derim // Bir şakayla başlayıp sonra ciddileşirim
+
+# v120_n2_dr_so_02 what_would_you_do construct=responsiveness depth=2
+tr: Arkadaş sofrasında partnerin, sana bile anlatmadığı bir çocukluk anısını anlattı. Ne yaparsın? // Eve dönünce merakla sorarım // Bir şey demem, zamanı gelince anlatır // Biraz alındığımı söylerim // O an elini tutar, sonra konuşuruz
+
+# v120_n2_dr_so_03 what_would_you_do construct=curiosity tone=light depth=1 te=neşe ev=kardas_2022
+tr: Uzun bir yolda partnerin "Birbirimize hiç sormadığımız bir şey soralım" dedi. Ne yaparsın? // İlk soruyu ben sorarım // Önce onun sormasını beklerim // Hafif bir soruyla ısınırım // Aklımdaki zor soruyu sona saklarım
+
+# v120_n2_dr_so_04 what_would_you_do depth=3 fu=validate te=duyarlılık
+tr: Kendinle ilgili zor bir şeyi anlattın ve partnerin uzun süre sessiz kaldı. Ne yaparsın? // "Ne düşünüyorsun?" diye sorarım // Sessizliği bozmadan beklerim // Anlattığıma pişman olup konuyu değiştiririm // "Bir şey demen gerekmiyor" derim
+
+# v120_n2_dr_so_05 what_would_you_do tone=light depth=1 te=neşe
+tr: Eski bir fotoğrafa bakarken partnerin "O zamanki beni tanısan sever miydin?" dedi. Ne yaparsın? // Fotoğraftaki hâlini sorarım // "Kesin severdim" deyip gülerim // O dönemi anlatmasını isterim // Kendi o yaşımdan bir fotoğraf açarım
+
+# v120_n2_dr_so_06 what_would_you_do construct=autonomy depth=2
+tr: Partnerin önemli bir kararı tek başına verdi ve sana sonradan anlattı. Ne yaparsın? // Önce nasıl karar verdiğini sorarım // Bana da danışılmasını istediğimi söylerim // Kararına güvenip destek olurum // Neden önce anlatmadığını merak ederim
+
+# v120_n2_dr_so_07 what_would_you_do construct=responsiveness depth=2 te=duyarlılık
+tr: Partnerinin doğum günlerinde hep biraz hüzünlendiğini fark ettin. Ne yaparsın? // Nedenini nazikçe sorarım // O gün ona sessiz bir alan bırakırım // Hüznüne yer açan küçük bir plan yaparım // Kendi doğum günü hislerimi anlatırım
+
+// Hangimiz: derin sohbetin sevimli tuhaflıkları
+# v120_n2_dr_hg_01 who_more replaces=v109_who_derin_01 tone=light depth=1 construct=play te=neşe
+tr: Hangimiz bir karar vermeden önce kafasında iki saatlik bir toplantı yapar?
+
+# v120_n2_dr_hg_02 who_more tone=light depth=1 construct=play te=neşe
+tr: Hangimiz gördüğü bir rüyayı sabah kahvaltıda en ince ayrıntısıyla anlatır?
+
+# v120_n2_dr_hg_03 who_more tone=light depth=1 construct=play te=neşe
+tr: Hangimiz bir şarkıyı dinlerken "Şu söze bak" deyip başa sarar?
+
+# v120_n2_dr_hg_04 who_more construct=curiosity
+tr: Hangimiz bir hikâyenin ortasında "Peki sen o an ne hissettin?" diye sorar?
+
+# v120_n2_dr_hg_05 who_more tone=light depth=1 construct=play te=hayal
+tr: Hangimiz "Ya şöyle olsaydı" diye başlayan hayallere daha kolay kapılır?
+
+# v120_n2_dr_hg_06 who_more tone=light depth=1 construct=play te=neşe
+tr: Hangimiz ışıklar söndükten sonra en derin konuları açar?
+
+# v120_n2_dr_hg_07 who_more tone=light depth=1 construct=play te=neşe
+tr: Hangimiz bir sohbet bittikten sonra "Aslında şunu da diyecektim" diye geri döner?
+
+# v120_n2_dr_hg_08 who_more tone=light depth=1 construct=play te=neşe
+tr: Hangimiz çocukluğundan bir anıyı anlatırken o yaşın sesine bürünür?
+
+// Hızlı Tur: iç dünyayı ve açılma biçimini söyleyen ikilikler
+# v120_n2_dr_ht_01 hizli_tur replaces=wyr_derin_01 depth=1
+tr: Geçmişten bir günü: değiştirmek mi, bir kez daha aynen yaşamak mı? // Değiştirmek // Aynen yaşamak
+
+# v120_n2_dr_ht_02 hizli_tur replaces=v120_de_tt_02 depth=1
+tr: On yıl sonra bu döneme bakınca hangisini demek istersin? // "Ne cesurmuşum" // "Ne huzurluymuşum"
+
+# v120_n2_dr_ht_03 hizli_tur depth=1
+tr: Gece uyuyamayınca: geçmişi mi düşünürsün, geleceği mi? // Geçmişi // Geleceği
+
+# v120_n2_dr_ht_04 hizli_tur depth=2
+tr: Bir hayal kırıklığını: anlatarak mı atlatırsın, zamanla mı? // Anlatarak // Zamanla
+
+# v120_n2_dr_ht_05 hizli_tur depth=1 tone=light
+tr: Kendinle ilgili yeni bir şeyi: yalnızken mi fark edersin, biriyle konuşurken mi? // Yalnızken // Biriyle konuşurken
+
+# v120_n2_dr_ht_06 hizli_tur depth=2
+tr: Hakkında bir övgü: yüzüne mi söylensin, başkasından mı duyasın? // Yüzüme söylensin // Başkasından duyayım
+
+# v120_n2_dr_ht_07 hizli_tur depth=2
+tr: Yalnızlık hissi: kalabalıkta mı daha çok gelir, evde tek başınayken mi? // Kalabalıkta // Evde tek başımayken
+
+# v120_n2_dr_ht_08 hizli_tur depth=2
+tr: Hafızanda: kötü bir anıyı silmek mi, güzel bir anıyı hiç soldurmamak mı? // Kötüsünü silmek // Güzelini korumak
+
+# v120_n2_dr_ht_09 hizli_tur depth=1 tone=light
+tr: Zor bir kararda: liste mi yaparsın, yazı tura atıp içinin sesine mi bakarsın? // Liste yaparım // Yazı tura atarım
+
+# v120_n2_dr_ht_10 hizli_tur depth=1 tone=light
+tr: Seni daha iyi anlatan: kitaplığın mı, çalma listen mi? // Kitaplığım // Çalma listem
+
+# v120_n2_dr_ht_11 hizli_tur depth=1
+tr: Kendini yeni birine anlatırken: komik hikâyelerle mi başlarsın, ciddi olanlarla mı? // Komik olanlarla // Ciddi olanlarla
+
+# v120_n2_dr_ht_12 hizli_tur depth=2
+tr: Bir vedalaşma: uzun uzun mu, arkana bakmadan mı? // Uzun uzun // Arkama bakmadan
+
+# v120_n2_dr_ht_13 hizli_tur depth=1
+tr: Bir sohbetin en güzel yeri: ilk yarım saati mi, tam kalkarken başlayan kısmı mı? // İlk yarım saat // Kalkarken başlayan kısım

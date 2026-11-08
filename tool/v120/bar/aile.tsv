@@ -1,0 +1,89 @@
+gs_aile_02	keep	K M1 H2 Y2 O2 G2		Büyütenlerin sözünü sen de kullanıyorsun: miras ve mizah bir arada.
+pr_aile_04	cut	C0 M1 H1 Y2 O1 G2		Sık görüşme tanımı; ritim kayin_aile bayrağında.
+pr_aile_05	cut	C0 M1 H1 Y1 O0 G2		Aile sofrası mutluluğu genel.
+pr_aile_06	cut	C0 M0 H0 Y1 O1 G2		Ziyaret ayrıntısı bilgi.
+pr_aile_07	cut	C0 M1 H1 Y1 O1 G2		Açılan konu genel.
+pr_aile_08	cut	C0 M1 H0 Y1 O1 G2		Kalkma cümlesi; yeni bayrak kartında işaret var.
+pr_aile_09	keep	K M2 H2 Y2 O2 G2		Büyütenlerden öğrendiğin tarifi göstermek: hikâye + birlikte mutfak daveti.
+tot_aile_01	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+tot_aile_04	cut	C7 M1 H0 Y1 O1 G2		Emekli aile.
+tot_aile_05	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+tot_aile_06	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+tot_aile_07	cut	C7 M1 H0 Y1 O1 G2		Emekli aile.
+tot_aile_08	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+v108_pr_aile_02	cut	C0 M1 H1 Y2 O1 G2		Aranmayı karşılama; yeni Sen Olsan'daki sitem daha keskin.
+v108_pr_aile_03	keep	K M1 H1 Y2 O2 G2		Aile fotoğrafındaki yerin: ailedeki rolünü sevimli yoldan açıyor.
+v108_who_aile_02	cut	C0 M0 H0 Y1 O0 G2		Hangimiz bu konuda kapandı; klişe.
+v108_who_aile_04	cut	C0 M1 H1 Y1 O1 G2		Hangimiz kapandı.
+v108_who_aile_05	cut	C0 M0 H0 Y1 O0 G2		Hangimiz kapandı.
+v109_who_aile_01	cut	C0 M0 H1 Y1 O1 G2		Hangimiz kapandı.
+v112_ai_kk_01	cut	C0 M1 H0 Y1 O1 G2		Emekli aile.
+v112_ai_kk_02	cut	C0 M1 H0 Y1 O1 G2		Emekli aile.
+v112_ai_kk_03	cut	C0 M1 H0 Y0 O0 G2		Emekli aile.
+v112_ai_kk_04	cut	C0 M1 H0 Y0 O1 G2		Emekli aile.
+v112_ai_kk_05	cut	C0 M1 H0 Y1 O1 G2		Emekli aile; dönüş yolu kayin_aile Sırala'da.
+v112_ai_sr_02	keep	K M2 H2 Y2 O2 G2		Ailenden öğrenip bugün işine yarayan: değerleri hikâyeyle açıyor.
+v112_ai_sr_03	cut	C0 M0 H0 Y1 O0 G2		Saat sırası trivia.
+v112_ai_sr_04	cut	C8 M1 H1 Y2 O1 G2		Tanışmada önemsenen; kayin_aile'de var.
+v112_ai_sr_05	cut	C8 M1 H1 Y1 O1 G2		Gelenek sürdürme gelenek_degerler'de.
+v120_ai_bg_01	cut	C8 M1 H0 Y1 O1 G2		Emekli aile; pazar ritmi kayin_aile bayrağında.
+v120_ai_bg_02	cut	C0 M1 H0 Y1 O0 G2		Emekli aile.
+v120_ai_bg_03	rewrite	R3 M1 H1 Y1 O1 G2		Kalkış saatini konuşmak → Bayrak: ziyarette gizli işaret.
+v120_ai_bg_04	cut	C8 M1 H0 Y1 O1 G2		Emekli aile; kayin_aile tatil kaçamağında.
+v120_ai_bg_05	rewrite	R3 M1 H1 Y2 O1 G2		→ Bayrak: aile grubunu sessize almak.
+v120_ai_bg_06	rewrite	R3 M1 H1 Y2 O1 G2		→ Bayrak: üç aylık sevgiliyi bayram sofrasında tanıştırmak.
+v120_ai_bg_07	cut	C0 M1 H0 Y1 O0 G2		Emekli aile.
+v120_ai_bg_08	cut	C0 M1 H0 Y1 O1 G2		Emekli aile.
+v120_ai_bg_09	cut	C0 M1 H0 Y1 O1 G2		Emekli aile.
+v120_ai_bg_10	rewrite	R3 M2 H1 Y2 O1 G2		→ Bayrak: kendi ailesini eleştirip sevgilisinin tek lafına alınan biri.
+v120_ai_bg_11	cut	C0 M1 H0 Y1 O0 G2		Emekli aile.
+v120_ai_bg_12	cut	C0 M1 H0 Y1 O1 G2		Emekli aile.
+v120_ai_kk_01	rewrite	R2 M1 H0 Y1 O1 G2		Yakın kalıp yolunu çizmek → aile içinde senin için en zor olan.
+v120_ai_kk_02	cut	C0 M1 H0 Y0 O0 G2		Emekli aile.
+v120_ai_kk_03	cut	C0 M1 H0 Y0 O0 G2		Emekli aile.
+v120_ai_kk_04	cut	C0 M1 H0 Y0 O0 G2		Emekli aile.
+v120_ai_kk_05	cut	C0 M1 H0 Y1 O0 G2		Emekli aile.
+v120_ai_md_01	rewrite	R1 M1 H2 Y2 O1 G2		Hafta sonu havası → pazar sabahı evden gelen sesler.
+v120_ai_md_02	keep	K M1 H2 Y2 O2 G2		Seni kim, nasıl şımartırdı: sıcak bir giriş basamağı.
+v120_ai_md_03	rewrite	R1 M1 H2 Y2 O1 G2		En komik olay → her bayram yeniden anlatılan ezber hikâye.
+v120_ai_md_04	keep	K M1 H2 Y2 O2 G2		Adının hikâyesi: Türk ailesinde hep bir dede ya da adak çıkar.
+v120_ai_md_05	keep	K M2 H2 Y2 O2 G2		Ailede kendine benzettiğin kişi: kimlik ve miras.
+v120_ai_md_06	keep	K M2 H2 Y2 O2 G2		Büyüklerden dinlenen hayat hikâyesi: ortak anlam.
+v120_ai_md_07	keep	K M2 H2 Y2 O2 G2		Sana kalan en güzel şey ve ne zaman hissettiğin.
+v120_ai_md_08	retag	R6 M2 H2 Y1 O2 G2	depth=3	Ailede değişen dönem kırılgan bir açılma: D3 basamağı.
+v120_ai_md_09	keep	K M2 H2 Y2 O2 G2		Söylenemeyen teşekkür: minnet ve kırılganlık.
+v120_ai_md_10	keep	K M2 H2 Y2 O2 G2		Bulamadığını benden nasıl istersin: güvenli limanı adıyla soruyor.
+v120_ai_md_11	cut	C8 M2 H2 Y1 O2 G1		Çocuk isteğini varsayıyor; pr_03 aynı fikri kapsayıcı soruyor.
+v120_ai_md_12	keep	K M2 H2 Y2 O2 G2		Ailenin seni en çok anladığı an.
+v120_ai_pr_01	cut	C8 M1 H1 Y2 O1 G2		Yersiz tavsiye kayin_aile maddelerinde.
+v120_ai_pr_02	keep	K M2 H2 Y2 O2 G2		Ailedeki rolün (arabulucu, asi): bugünü açıklıyor.
+v120_ai_pr_03	keep	K M2 H2 Y2 O2 G2		Kendi ailenden farklı ne yapardın; "bana uzak" seçeneği kapsayıcı.
+v120_ai_sr_01	cut	C0 M1 H2 Y2 O1 G2		Çocukluk evinde mutluluk listesi; Merdiven daha derin soruyor.
+v120_ai_sr_02	cut	C0 M1 H1 Y1 O1 G2		Öğrenme yolu genel.
+v120_ai_sr_03	keep	K M1 H2 Y2 O2 G2		Evde en çok ne konuşulurdu: aile kültürü bir bakışta.
+v120_ai_sr_04	keep	K M2 H2 Y2 O2 G2		Ailenle ilgili bilmemi istediğin: hassasiyetlere kapı.
+v120_ai_sr_05	keep	K M2 H2 Y2 O2 G2		Zor dönemde ailede ne iyi gelirdi: bugünkü destek ihtiyacının kökü.
+v120_ai_sr_06	keep	K M1 H2 Y2 O2 G2		Karne günü, uzaktan biri gelince: küçük özel günler.
+v120_ai_tt_01	cut	C7 M1 H1 Y1 O1 G2		Emekli aile.
+v120_ai_tt_02	rewrite	R2 M1 H1 Y1 O1 G2		Kullan/sakla ikiliği → paha biçilmez aile eşyası sıralaması.
+v120_ai_tt_03	cut	C7 M1 H0 Y1 O1 G2		Emekli aile.
+v120_ai_wm_01	cut	C0 M1 H2 Y1 O2 G2		Çıtayı geçiyor ama Hangimiz bu konuda kapandı (iki madde tur yapmaz).
+v120_ai_wm_02	cut	C0 M1 H2 Y1 O2 G2		Çıtayı geçiyor ama Hangimiz kapandı.
+v120_ai_ww_01	keep	K M2 H1 Y2 O2 G2		Ailenin esprisine kırılan sevgili: sadakat ve duyarlılık.
+v120_ai_ww_02	cut	C8 M1 H1 Y1 O1 G2		İlk tanışma kayin_aile'de.
+v120_ai_ww_03	cut	C8 M1 H1 Y2 O1 G2		Büyüğün yorumu kayin_aile ve gelenek maddelerinde.
+v120_ai_ww_04	keep	K M1 H2 Y2 O2 G2		Utandırıcı çocukluk anısı sofrada: komik ve açılma.
+v120_ai_ww_05	keep	K M1 H1 Y2 O2 G2		Kardeşin taraf tutmanı istemesi: aile sistemi.
+v120_ai_ww_06	keep	K M2 H2 Y2 O2 G2		Anlatmadığın hikâye sofrada açıldı: açılmanın zamanlaması.
+v120_rv_v108_who_aile_01	cut	C0 M0 H1 Y1 O2 G2		Komik ama Hangimiz kapandı.
+v120_rv_wwyd_aile_04	cut	C8 M1 H1 Y2 O1 G2		Habersiz gelen: bizim_evde ve gelenek'te var.
+who_aile_01	cut	C0 M0 H1 Y1 O1 G2		Hangimiz kapandı.
+who_aile_02	cut	C0 M0 H1 Y1 O1 G2		Hangimiz kapandı.
+who_aile_03	cut	C0 M0 H0 Y1 O0 G2		Hangimiz kapandı.
+who_aile_04	cut	C0 M0 H1 Y1 O1 G2		Hangimiz kapandı.
+wwyd_aile_01	cut	C8 M1 H1 Y2 O1 G2		Ailenin bayram planı kayin_aile bayrağında.
+wwyd_aile_05	cut	C8 M1 H1 Y2 O1 G2		Karara itiraz kayin_aile'de.
+wwyd_aile_06	cut	C0 M1 H1 Y1 O1 G2		Dinlenme/aile yemeği genel.
+wwyd_aile_08	cut	C0 M1 H0 Y1 O1 G2		Yabancı konu, sığ.
+wyr_aile_03	cut	C7 M1 H0 Y1 O0 G2		Emekli aile.
+wyr_aile_04	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.

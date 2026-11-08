@@ -1,0 +1,112 @@
+// Neşter II — anilar (Anılar): ortak hikâye. Her soru tek bir ana iner; iki hafıza yan yana açılınca "öyle miydi?" dedirtir.
+
+// Yan Yana — ikisi de kendini anlatır.
+@ pack=anilar tone=light depth=1 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_n2_an_yy_01 predict construct=play te=neşe replaces=v120_an_sr_02
+tr: Hangi tür anımız seni hâlâ en çok güldürüyor? // Yolda kaybolduklarımız // Mutfak felaketlerimiz // Yanlış anlaşılmalar // Aile yanındaki tuhaf anlar // Uykusuz gece sohbetleri
+
+# v120_n2_an_yy_02 predict depth=2 te=merak
+tr: Tanışmamız sence en çok neye bağlıydı? // Tamamen tesadüfe // Birimizin cesaretine // Bir arkadaşın aracılığına // Küçük bir yanlış anlaşılmaya // Kaderdi, başka türlü olamazdı
+
+# v120_n2_an_yy_03 predict construct=self_disclosure te=neşe
+tr: İlk zamanlarda beni etkilemek için sevmediğin hâlde yaptığın bir şey oldu mu? // Bir yemeği sevmiş gibi yaptım // Bir müziği dinledim // Spora ya da yürüyüşe katıldım // Erkenden kalktım // Hayır, hep kendimdim
+
+# v120_n2_an_yy_04 predict construct=play te=neşe
+tr: Eski fotoğraflarımıza bakınca en çok neye gülersin? // Kıyafetlerimize // Saçlarımıza // Pozlarımıza // Ne kadar heyecanlı göründüğümüze
+
+# v120_n2_an_yy_05 predict construct=appreciation depth=2 te=takdir fu=capitalize
+tr: Seni bana ilk ne bağlamıştı? // Sesin // Gülüşün // Kokun // Bir mesajın // Bir bakışın
+
+// Hangimiz — geçmişten sevimli itiraflar.
+@ pack=anilar tone=light depth=1 construct=play te=neşe fu=curiosity ev=none
+
+# v120_n2_an_hg_01 who_more replaces=v120_an_hz_02
+tr: Hangimiz ilk zamanlarda şimdi olduğundan çok daha çekingendi?
+
+# v120_n2_an_hg_02 who_more
+tr: Hangimiz ilk buluşmada çok heyecanlıydı ama hiç belli etmedi?
+
+# v120_n2_an_hg_03 who_more construct=shared_meaning te=yakınlık
+tr: Hangimiz bir anımızı başkasına anlatırken gözleri dolar?
+
+# v120_n2_an_hg_04 who_more
+tr: Hangimiz eski bir kıyafeti “onu ilk buluşmada giymiştim” diye atamaz?
+
+# v120_n2_an_hg_05 who_more
+tr: Hangimiz sıradan bir günü bile “bunu hatırlayalım” diye fotoğraflar?
+
+// Sen Olsan Ne Yapardın? — geçmiş bugüne dokununca.
+@ pack=anilar tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_n2_an_so_01 what_would_you_do construct=appreciation te=takdir fu=capitalize ev=algoe_2016
+tr: Eski bir arkadaşın, sevgilinin yıllar önce senin için yaptığı ama hiç bilmediğin bir şeyi anlattı. Ne yaparsın? // Hemen sevgilime sorarım // Akşam sarılıp teşekkür ederim // Bildiğimi belli etmem, saklarım // Ona benzer bir sürpriz yaparım
+
+# v120_n2_an_so_02 what_would_you_do
+tr: Telefonun bozuldu ve ilk yılınızın bütün fotoğrafları gitti. Ne yaparsın? // O günleri birlikte yeniden anlatırız // Arkadaşlardan fotoğraf toplarım // Aynı yerlere gidip yeniden çekeriz // Üzülürüm ama anılar bizde, derim
+
+# v120_n2_an_so_03 what_would_you_do construct=responsiveness depth=1
+tr: Sevgilin herkesin bildiği bir anınızı yine anlatmaya başladı; masadakiler bunu daha önce dinledi. Ne yaparsın? // Gülümseyip yine dinlerim // Tatlı bir dille sözünü keserim // Yeni bir ayrıntı ekleyip tazelerim // Göz göze gelip işaret ederim
+
+# v120_n2_an_so_04 what_would_you_do construct=play te=neşe
+tr: Bir arkadaşın, ilişkinizin başında ona sevgilin hakkında söylediğin bir cümleyi herkesin önünde hatırlattı. Ne yaparsın? // Gülerek doğrularım // Utanırım ama anlatırım // “Öyle demedim” diye itiraz ederim // Sonra baş başa anlatırım
+
+// Günün sorusu — anı ve anlam (pazar şeridi).
+@ pack=anilar tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_n2_an_gs_01 daily depth=1 pres=would_you_rather fmt=binary replaces=wyr_anilar_01
+tr: Bir günümüzü yeniden yaşayabilsek: tanıştığımız gün mü, birbirimize ilk kez içimizi döktüğümüz gün mü? // Tanıştığımız gün // İçimizi ilk döktüğümüz gün
+
+# v120_n2_an_gs_02 daily pres=tiny_challenge fu=action replaces=v120_an_tt_02
+tr: Bir yıl sonra açmak üzere bugün birbirinize kısa birer not yazıp saklamaya ne dersiniz? Notunda neyi hatırlatmak isterdin?
+
+# v120_n2_an_gs_03 daily depth=1 pres=memory_prompt construct=play te=neşe ev=none
+tr: Birlikte çekildiğimiz en kötü fotoğrafın hikâyesi ne?
+
+# v120_n2_an_gs_04 daily pres=memory_prompt construct=responsiveness te=duyarlılık
+tr: Sana anlattığım çocukluk anılarımdan hangisi aklında en çok kalmış?
+
+# v120_n2_an_gs_05 daily depth=1
+tr: Hayatımızdan tek bir sesi kaydedip saklayabilsek hangisini seçerdin: bir gülüş, bir kapı sesi, bir “günaydın”?
+
+# v120_n2_an_gs_06 daily depth=1 pres=memory_prompt
+tr: Birlikte geçirdiğimiz ilk bayramı ya da ilk yılbaşını hatırlıyor musun? Aklında en çok ne kaldı?
+
+// Hangi Bayrak? — anıların gri alanları: anlatmak, saklamak, unutmak, eski sevgililer.
+@ pack=anilar tone=light depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_n2_an_by_01 red_green replaces=v120_an_bg_01
+tr: Biri, ortak anılarını anlatan sevgilisini arkadaşlarının önünde her yanlış ayrıntıda oracıkta düzeltiyor.
+talk: Bir anıyı anlatırken doğruluk mu önemli, keyif mi? Düzeltilmek sende ne bırakır?
+
+# v120_n2_an_by_02 red_green construct=repair te=onarım replaces=v120_an_bg_05
+tr: Bir çift, aynı tartışmayı ikisi de bambaşka hatırlıyor; kimin haklı olduğunu bulmak için eski mesajları açıyorlar.
+talk: Geçmişi kanıtla mı çözeriz, yoksa iki hatırayı da mı dinleriz?
+
+# v120_n2_an_by_03 red_green construct=repair tone=deep te=onarım replaces=v120_an_bg_07
+tr: Biri, çiftin en zor dönemini yıllar sonra arkadaş sofrasında bir şaka gibi anlatıyor; sevgilisi gülmüyor.
+talk: Bizim hangi zor günümüz artık gülünebilir, hangisi hâlâ değil?
+
+# v120_n2_an_by_04 red_green replaces=v120_an_bg_08
+tr: Bir çift birlikteliklerinin hiçbir fotoğrafını paylaşmıyor; bazı arkadaşları ilişkiyi yıllarca bilmiyor.
+talk: Bizi göstermek ya da kendimize saklamak: bizde neyi anlatır?
+
+# v120_n2_an_by_05 red_green construct=autonomy tone=deep
+tr: Biri, eski sevgilisiyle yazışmalarını “hayatımın bir parçası” diyerek silmeden saklıyor.
+talk: Geçmişten neyi saklamak doğal, neyi saklamak yeni ilişkiye ağır gelir?
+
+# v120_n2_an_by_06 red_green replaces=v120_an_bg_10
+tr: Bir çift yıldönümünü, tanışma gününü, ilk mesaj gününü ve ilk öpücük gününü ayrı ayrı kutluyor.
+talk: Bizim için gerçekten önemli tarihler hangileri? Hangisini unutmak dert olmaz?
+
+# v120_n2_an_by_07 red_green replaces=v120_an_bg_11
+tr: Ayrıldıktan sonra biri, eski sevgilisiyle “bizim yer” dedikleri kafeye yeni sevgilisini götürüyor.
+talk: Bir yer bir ilişkiye ait olabilir mi? Bizim “bizim” dediğimiz bir yer var mı?
+
+# v120_n2_an_by_08 red_green construct=responsiveness tone=deep replaces=v120_an_bg_03
+tr: Biri, yıldönümünü unutan sevgilisine hiçbir şey söylemiyor; bütün gün onun hatırlamasını bekliyor.
+talk: Bizde beklemek mi kolay, söylemek mi? Unutulmak sana ne anlatır?
+
+# v120_n2_an_by_09 red_green construct=self_disclosure
+tr: Biri, ilişkinin ilk aylarında tuttuğu günlüğü sevgilisine okutuyor; içindeki ilk izlenimler pek de övgü dolu değil.
+talk: İlk izlenimlerimizi bugün dürüstçe duymak ister miyiz? Bizde geçmiş ne kadar açık?

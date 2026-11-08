@@ -1,0 +1,102 @@
+// Neşter II (Altın Çıta) — aile: büyüdüğün aile; sevgi ve kavga dili, roller, miras, aileye ne anlatılır.
+// Bayrak kartları bir başkası hakkında, konuşma cümlesi "biz"e döner; "aile mi biz mi" yerine "ikisini birlikte nasıl taşırız".
+
+@ pack=aile tone=deep depth=2 construct=family_boundaries te=merak fu=curiosity
+
+# v120_n2_ai_by_01 red_green tone=light te=neşe replaces=v120_ai_bg_03
+tr: Biri, aile ziyaretine giderken sevgilisiyle gizli bir işaret belirliyor: kulağını tutarsa kalkma vakti gelmiş demek.
+talk: Bir ziyaretten ne zaman kalkacağımıza nasıl karar veririz; bizim de bir işaretimiz olsun mu?
+
+# v120_n2_ai_by_02 red_green construct=autonomy replaces=v120_ai_bg_05
+tr: Biri, ailesinin mesaj grubunu sessize alıyor; haftada bir bakıp herkese toplu cevap veriyor.
+talk: Ailelerimize ulaşılabilir olmak bize ne demek; sessize almak kabalık mı, nefes almak mı?
+
+# v120_n2_ai_by_03 red_green replaces=v120_ai_bg_06
+tr: Biri, üç aylık sevgilisini bayram sofrasında bütün ailesiyle tanıştırıyor.
+talk: Birini ailemizle tanıştırmak bize ne anlatır; erken mi, geç mi derken neye bakarız?
+
+# v120_n2_ai_by_04 red_green replaces=v120_ai_bg_10
+tr: Biri, kendi ailesini sevgilisinin yanında sık sık eleştiriyor ama sevgilisi tek bir laf edince alınıyor.
+talk: Kendi ailemiz hakkında söylenebilecekler ile söylenemeyecekler bizde nerede ayrılıyor?
+
+# v120_n2_ai_by_05 red_green
+tr: Biri, annesiyle her akşam bir saat telefonda konuşuyor; sevgilisiyle akşam planları bu aramaya göre ayarlanıyor.
+talk: Ailelerimizle bağımız günümüzde ne kadar yer kaplasın; hangi saatler yalnızca bizim?
+
+# v120_n2_ai_by_06 red_green
+tr: Biri, maaşının bir kısmını her ay ailesine gönderiyor ve bunu sevgilisine hiç söylemiyor.
+talk: Ailelere maddi destek bizde nasıl konuşulur: kişisel bir mesele mi, ortak bir karar mı?
+
+# v120_n2_ai_by_07 red_green
+tr: Biri, kardeşiyle küs olduğu için bu bayram aile evine gitmiyor; sevgilisinin gitmesini de istemiyor.
+talk: Birimizin ailesindeki bir küslükte diğerimiz nerede durur?
+
+# v120_n2_ai_by_08 red_green
+tr: Biri, ailesine sevgilisi hakkında yalnızca güzel şeyler anlatıyor; aralarındaki sorunlardan hiç söz etmiyor.
+talk: Ailelerimize sorunlarımızı anlatmak bize göre yardım istemek mi, aramıza birini almak mı?
+
+# v120_n2_ai_by_09 red_green construct=autonomy
+tr: Biri, otuz yaşında ve iyi bir işi olduğu hâlde ailesinin yanında yaşıyor; "evlenince çıkarım" diyor.
+talk: Ayrı bir ev kurmak bize göre büyümenin işareti mi, bir tercih mi? Bizde neyi değiştirirdi?
+
+// Merdiven (D1 basamakları)
+
+# v120_n2_ai_md_01 merdiven depth=1 tone=light construct=self_disclosure replaces=v120_ai_md_01
+tr: Çocukken pazar sabahları evinizden hangi sesler gelirdi?
+
+# v120_n2_ai_md_02 merdiven depth=1 tone=light construct=play te=neşe replaces=v120_ai_md_03
+tr: Ailende her bayram yeniden anlatılan, artık herkesin ezbere bildiği hikâye hangisi?
+
+// Yan Yana: büyüdüğün evin dili
+
+# v120_n2_ai_yy_01 predict construct=self_disclosure
+tr: Ailende sevgi en çok nasıl gösterilirdi? // Yemekle // Sözle, açıkça söyleyerek // Sarılarak, dokunarak // Bir işi halledip yük alarak // Pek gösterilmezdi, hissedilirdi
+
+# v120_n2_ai_yy_02 predict construct=repair te=onarım
+tr: Ailende tartışmalar genelde nasıl biterdi? // Kimse özür dilemeden, unutularak // Bir büyük araya girerek // Oturup konuşarak // Kapılar çarpılır, sonra sofrada barışılırdı
+
+# v120_n2_ai_yy_03 predict fmt=text construct=self_disclosure depth=3
+tr: Ailende hangi duyguyu göstermek kolaydı, hangisini göstermek zordu?
+
+# v120_n2_ai_yy_04 predict fmt=text construct=play tone=light te=neşe depth=1
+tr: Kardeşlerinle ya da kuzenlerinle aranızda bugün hâlâ süren bir çocukluk şakası var mı?
+
+# v120_n2_ai_yy_05 predict fmt=text construct=self_disclosure tone=light
+tr: Ailende "bizim sülalenin huyu" denen bir şey var mı; sende de var mı?
+
+// Sırala
+
+# v120_n2_ai_sr_01 sirala construct=shared_meaning
+tr: Büyüdüğün evde hangisi en kutsal sayılırdı? // Sofraya birlikte oturmak // Büyüklere saygı // Okul ve başarı // Komşuluk // Aile içinin dışarıya anlatılmaması
+
+# v120_n2_ai_sr_02 sirala construct=self_disclosure
+tr: Ailenle hangi konuları paylaşmak sana daha kolay gelir? // İşimdeki sorunlar // Sağlığım // Para durumum // Bir kırgınlığım // Hayallerim
+
+# v120_n2_ai_sr_03 sirala construct=shared_meaning tone=light
+tr: Aile toplantılarında senin için vazgeçilmez an hangisi? // Herkesin gelmesini beklemek // Yemekten sonraki çay // Eski fotoğraflar // Gece büyüklerin anlattıkları // Kapıda bitmeyen vedalaşma
+
+# v120_n2_ai_sr_04 sirala construct=shared_meaning replaces=v120_ai_tt_02
+tr: Ailenden kalan hangi eşya senin için paha biçilmez olurdu? // Bir fotoğraf albümü // Bir mutfak eşyası // Bir mektup ya da defter // Bir takı // Bir saat ya da tespih
+
+# v120_n2_ai_sr_05 sirala construct=autonomy depth=3 replaces=v120_ai_kk_01
+tr: Aile içinde senin için en zor olan hangisi? // Herkesi memnun etmek // Kendi kararımı savunmak // Küslüklerin arasında kalmak // Beklentilere yetişmek // Uzakta olmanın suçluluğu
+
+// Sen Olsan Ne Yapardın?
+
+# v120_n2_ai_so_01 what_would_you_do depth=3
+tr: Ailenden biri senden borç para istiyor; tutar küçük değil ve ortak bütçenizden çıkacak. Ne yaparsın? // Önce sevgilimle konuşurum // Kendi payımdan veririm // Bir kısmını veririm // Nazikçe geri çeviririm
+
+# v120_n2_ai_so_02 what_would_you_do construct=responsiveness
+tr: Ailende herkesin olağan bulduğu bir alışkanlığı (yüksek sesle tartışmak gibi) sevgilin ilk kez görüp şaşırdı. Ne yaparsın? // Gülerek açıklarım: bizde böyle // Ona nasıl hissettiğini sorarım // Aslında beni de yoruyor derim // Ailemin iyi niyetli olduğunu anlatırım
+
+# v120_n2_ai_so_03 what_would_you_do
+tr: Babanın doğum günü ile sevgilinin önemli bir iş yemeği aynı akşama denk geldi. Ne yaparsın? // Ben babama giderim, o yemeğine // İkimiz babama kısa uğrar, sonra ayrılırız // Kutlamayı ertesi güne kaydırırım // Sevgilimin yanında olur, babamı ararım
+
+# v120_n2_ai_so_04 what_would_you_do construct=support te=destek depth=3
+tr: Ailenden bir büyük hastalandı; birkaç hafta onun yanında kalman gerekiyor. Ne yaparsın? // Giderim, sevgilime her gün haber veririm // Sevgilimle sırayla kalırız // Hafta içi çalışır, hafta sonları giderim // Bakım için başka bir destek ararız
+
+# v120_n2_ai_so_05 what_would_you_do construct=autonomy
+tr: Annen "eskiden her gün arardın, artık aramıyorsun" diye sitem etti. Ne yaparsın? // Gönlünü alır, daha sık ararım // Hayatımın değiştiğini tatlılıkla anlatırım // Sabit bir arama saati öneririm // Sevgilime anlatır, dertleşirim
+
+# v120_n2_ai_so_06 what_would_you_do depth=3
+tr: Aileden kalan bir evin paylaşımında kardeşlerinle görüş ayrılığı çıktı. Ne yaparsın? // Konuşup orta yol ararım // Küslük olmasın diye hakkımdan vazgeçerim // Hakkımı nazikçe ama net savunurum // Sevgilime danışır, birlikte düşünürüz

@@ -1,0 +1,113 @@
+v110_dk_dl_06	rewrite	R1 M2 H2 Y2 O1 G2		ilk öpücük klişe → "benim hatırlamadığım ayrıntı"
+v110_dk_dl_10	keep	K M2 H1 Y2 O2 G2		beş dakikalık sevgi hediyesi: ihtiyacı türüyle sorar
+v110_dk_hz_01	cut	C7 M0 H0 Y1 O1 G2		Hızlı Tur sıfıra indi; göz açık/kapalı trivia
+v110_dk_hz_04	cut	C7 M0 H0 Y1 O0 G2		tercih trivia
+v110_dk_hz_05	cut	C7 M0 H0 Y1 O0 G2		tercih trivia
+v110_dk_hz_07	cut	C7 M0 H0 Y1 O0 G2		şemsiye tercihi
+v110_dk_hz_08	cut	C7 M0 H0 Y1 O0 G2		öpücük mü kahve mi
+v110_dk_hz_09	cut	C7 M0 H0 Y1 O0 G2		çikolata mı sarılma mı
+v110_dk_hz_10	cut	C7 M0 H0 Y1 O0 G2		selfie pozu
+v110_dk_hz_12	cut	C7 M0 H0 Y1 O0 G2		dans yeri
+v110_dk_hz_17	cut	C7 M1 H0 Y1 O0 G2		fısıltı mı sarılma mı
+v110_dk_hz_19	cut	C7 M0 H0 Y1 O0 G2		sinemada el
+v110_dk_hz_20	cut	C7 M0 H0 Y1 O0 G2		omuz mu kucak mı
+v110_dk_kk_01	cut	C6 M1 H0 Y0 O0 G2		emekli Kaç Kalp; kapıda sarılma bariz
+v110_dk_kk_02	cut	C6 M1 H0 Y0 O0 G2		emekli Kaç Kalp; bariz
+v110_dk_kk_03	cut	C6 M1 H0 Y0 O0 G2		emekli Kaç Kalp; bariz
+v110_dk_kk_04	cut	C8 M1 H0 Y1 O0 G2		iltifat Takdir konusunda
+v110_dk_kk_05	cut	C6 M1 H0 Y1 O1 G2		emekli Kaç Kalp
+v110_dk_kk_06	cut	C6 M1 H0 Y1 O1 G2		emekli Kaç Kalp
+v110_dk_kk_08	cut	C6 M0 H0 Y0 O0 G2		emekli Kaç Kalp
+v110_dk_kk_09	cut	C8 M1 H0 Y1 O0 G2		iltifat Takdir konusunda
+v110_dk_tt_01	cut	C7 M0 H0 Y1 O0 G2		emekli Bu mu O mu
+v110_dk_tt_02	cut	C8 M1 H0 Y1 O1 G2		uyku yakınlığı Bayrak'ta konuşuluyor
+v110_dk_tt_03	cut	C7 M0 H0 Y1 O0 G2		parmak mı avuç mu
+v110_dk_tt_05	cut	C7 M0 H0 Y1 O0 G2		tatil tercihi
+v110_dk_tt_06	rewrite	R2 M1 H0 Y1 O1 G2		okşamak/okşanmak → Yan Yana "veren mi alan mı"
+v110_dk_tt_07	cut	C7 M0 H0 Y1 O0 G2		battaniye tercihi
+v110_dk_tt_08	cut	C0 M1 H0 Y1 O1 G2		emekli aile
+v110_dk_tt_09	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+v110_dk_tt_10	cut	C8 M0 H0 Y1 O0 G2		yolculuk Sırala'da
+v110_dk_wm_04	keep	K M1 H1 Y2 O2 G2		uykuda sokulan: kimse kendini bilmez, tatlı tartışma
+v110_dk_wm_05	cut	C0 M0 H0 Y1 O0 G2		saç okşamayı seven: bilgi
+v110_dk_wm_07	keep	K M1 H1 Y2 O2 G2		kapıda vedayı uzatan: özgül
+v110_dk_wm_09	cut	C0 M0 H0 Y1 O0 G2		eli sıkı tutan
+v110_dk_wm_10	cut	C0 M1 H0 Y1 O0 G2		öpücükle uyanmak
+v110_dk_ww_01	cut	C8 M2 H1 Y2 O1 G2		zor gün sessizliği: Yanımda konusunda
+v110_dk_ww_03	keep	K M1 H1 Y2 O2 G2		uyuyan sevgili ve erken çıkış: dört şefkatli yol
+v110_dk_ww_04	cut	C0 M1 H0 Y1 O0 G2		karşılama: tahmin edilebilir
+v110_dk_ww_07	cut	C0 M1 H0 Y1 O1 G2		omuzda uyuyakalmak: tatlı ama hikâyesiz
+v110_dk_ww_09	keep	K M2 H1 Y2 O2 G2		kalabalıkta seni gözleriyle arayan: davete karşılık
+v110_dk_ww_10	cut	C0 M0 H0 Y1 O0 G2		doğum günü sabahı: klişe
+v112_dk_dl_01	cut	C8 M2 H1 Y1 O1 G2		dl_10 ile aynı fikir
+v112_dk_dl_02	cut	C0 M1 H0 Y1 O0 G2		dokunuş anı listesi: genel
+v112_dk_dl_03	cut	C0 M1 H0 Y1 O0 G2		sarılma görevi: sıradan
+v112_dk_dl_04	cut	C0 M2 H1 Y1 O1 G2		dokunuş listesi sohbeti: soyut
+v120_do_bg_01	rewrite	C0 R3 M2 H1 Y1 O1 G2		emekli Bize Göre → Bayrak: her sarılmadan önce soran
+v120_do_bg_02	cut	C6 M2 H0 Y1 O0 G2		kötü günde sarılmak: bariz
+v120_do_bg_04	rewrite	C0 R3 M2 H1 Y1 O1 G2		→ Bayrak: açıklamasız "şu an olmaz"
+v120_do_bg_05	cut	C0 M1 H0 Y1 O0 G2		şirinlik: bölmez
+v120_do_bg_06	rewrite	C0 R3 M2 H1 Y1 O1 G2		→ Bayrak: atlanan sabah sarılması
+v120_do_bg_07	rewrite	C0 R3 M1 H1 Y2 O1 G2		→ Bayrak: kayınvalide salondayken kaçamak öpücük
+v120_do_bg_08	cut	C5 M0 H0 Y1 O0 G1		gıdıklamayı "serbest" saymak rıza çizgisini bulanıklaştırır
+v120_do_bg_09	rewrite	C0 R3 M2 H1 Y2 O1 G2		→ Bayrak: tartışmanın ortasında sarılmak
+v120_do_bg_10	rewrite	C0 R3 M1 H1 Y1 O1 G2		→ Bayrak: hep aynı kişinin masaj yaptığı denge
+v120_do_bg_11	cut	C8 M1 H0 Y1 O1 G2		dışarıda yakınlık Yan Yana'da (pr_04)
+v120_do_bg_12	rewrite	C0 R3 M2 H1 Y1 O1 G2		→ Bayrak: söylemeden bekleyen
+v120_do_dl_01	keep	K M2 H1 Y2 O2 G2		sarılınca ilk beliren his
+v120_do_fe_01	keep	K M2 H2 Y2 O2 G2		söze dökülmeyeni anlatan dokunuş
+v120_do_fe_02	keep	K M2 H1 Y2 O2 G2		sarılış biçimi = karakter
+v120_do_fe_03	keep	K M2 H1 Y2 O2 G2		farkında olmadan yapılan dokunuş
+v120_do_fe_04	keep	K M2 H2 Y2 O2 G2		tam zamanında gelen el
+v120_do_fe_05	cut	C0 M2 H1 Y1 O1 G2		yorgunken jest: genel
+v120_do_fe_06	keep	K M2 H2 Y2 O2 G2		sakinleştiren dokunuş ve "nasıl anladı"
+v120_do_fe_07	cut	C0 M2 H1 Y1 O1 G2		karşılama/uğurlama: genel
+v120_do_hz_01	cut	C7 M0 H0 Y1 O0 G2		tercih trivia
+v120_do_hz_02	cut	C7 M0 H0 Y1 O0 G2		metro tercihi
+v120_do_hz_03	rewrite	R2 M1 H0 Y1 O1 G2		sarılan/sarılınan → Yan Yana "veren mi alan mı"
+v120_do_hz_04	cut	C7 M0 H0 Y1 O1 G2		cep mi eldiven mi
+v120_do_hz_05	cut	C7 M0 H0 Y1 O0 G2		yürüyüş tercihi
+v120_do_hz_06	cut	C7 M0 H0 Y1 O0 G2		kar tercihi
+v120_do_hz_08	cut	C7 M0 H0 Y1 O0 G2		sallanmak mı durmak mı
+v120_do_hz_09	cut	C7 M0 H0 Y1 O0 G2		kanepe tercihi
+v120_do_hz_10	cut	C7 M0 H0 Y1 O0 G2		selamlaşma tercihi
+v120_do_kk_01	rewrite	R2 M2 H1 Y1 O1 G2		emekli Kaç Kalp → Yan Yana "dokunamayınca sende nasıl belli olur"
+v120_do_kk_02	cut	C8 M2 H0 Y1 O1 G2		habersiz dokunuş Yan Yana'da (yy_07, pr_09)
+v120_do_kk_03	cut	C8 M2 H0 Y1 O1 G2		yalnız kalma isteği Sen Olsan'da (rv_ww_06)
+v120_do_pr_01	cut	C0 M1 H0 Y1 O1 G2		yüzü nereye gömmek: bilgi
+v120_do_pr_02	cut	C8 M2 H1 Y2 O1 G2		onarım yumuşatıcısı: altın örnekle aynı, Onarım'da var
+v120_do_pr_03	cut	C0 M1 H0 Y1 O0 G2		öpücük anı: genel
+v120_do_pr_04	keep	K M2 H1 Y2 O2 G2		kalabalıkta yakınlık ölçüsü: Türk bağlamında gerçek fark
+v120_do_pr_05	cut	C0 M0 H0 Y1 O0 G2		yağmurlu akşam: genel
+v120_do_pr_06	cut	C0 M0 H0 Y1 O0 G2		masaj yeri: bilgi
+v120_do_pr_07	cut	C0 M1 H0 Y1 O1 G2		uyku öncesi: sıradan
+v120_do_pr_08	cut	C0 M1 H1 Y1 O1 G2		sarılma türü: Sırala'da daha iyisi var
+v120_do_pr_09	keep	K M2 H1 Y2 O2 G2		dokunulmak istemeyince nasıl belli edersin: işe yarar kılavuz
+v120_do_pr_10	keep	K M1 H1 Y2 O2 G2		sarılma ne zaman bitmeli: "hiç bitmesin" ile tatlı
+v120_do_sr_01	cut	C8 M2 H1 Y2 O1 G2		zor gün dokunuşu: altın destek örneğine yakın
+v120_do_sr_02	cut	C8 M1 H0 Y1 O1 G2		iltifat konusu Takdir'de
+v120_do_sr_03	cut	C0 M1 H1 Y1 O1 G2		öpücük yeri: sığ
+v120_do_sr_04	cut	C0 M1 H0 Y1 O1 G2		veda türü: genel
+v120_do_sr_05	cut	C0 M1 H0 Y1 O0 G2		pazar sabahı: genel
+v120_do_sr_06	keep	K M2 H1 Y2 O2 G2		"buradayım" diyen dokunuş: özgül seçenekler
+v120_do_sr_07	cut	C0 M2 H0 Y1 O1 G2		ritüel listesi: genel
+v120_do_sr_08	cut	C0 M0 H0 Y1 O1 G2		güldüren dokunuş: trivia
+v120_do_sr_09	cut	C0 M1 H0 Y1 O1 G2		dokunarak denenecekler: genel
+v120_do_sr_11	keep	K M2 H2 Y2 O2 G2		dokunuşa en çok ihtiyaç duyulan an: kılavuz + hikâye
+v120_do_tt_01	cut	C7 M0 H0 Y1 O0 G2		emekli aile
+v120_do_tt_02	cut	C7 M0 H0 Y1 O0 G2		emekli aile
+v120_do_wm_01	cut	C0 M0 H1 Y1 O1 G2		gıdıklanmak: sevimli ama sığ
+v120_do_wm_02	keep	K M1 H1 Y2 O2 G2		adımlarını uyduran: güzel, fark edilmemiş bir şey
+v120_do_wm_03	keep	K M1 H1 Y2 O2 G2		film izlerken değmeden duramayan
+v120_do_wm_04	keep	K M1 H1 Y2 O2 G2		soğuk ayaklarını dayayan: herkesin evinden
+v120_do_ww_01	keep	K M2 H1 Y2 O2 G2		mutfakta arkadan sarılmak: rıza, dört makul yol
+v120_do_ww_02	keep	K M2 H1 Y2 O2 G2		kırgınken el tutmak: onarım
+v120_do_ww_03	keep	K M1 H1 Y2 O2 G2		düğünde slow, dans sevmeyen sevgili
+v120_do_ww_04	cut	C0 M2 H0 Y1 O1 G2		kâbus: seçenekler bariz
+v120_rv_v110_dk_dl_01	cut	C0 M2 H1 Y1 O1 G2		haftanın dokunuşu: genel
+v120_rv_v110_dk_dl_04	cut	C8 M2 H1 Y1 O1 G2		dl_10 ile aynı fikir
+v120_rv_v110_dk_hz_13	cut	C7 M0 H0 Y1 O0 G2		veda tercihi
+v120_rv_v110_dk_kk_10	cut	C8 M2 H0 Y1 O1 G2		stres dokunuşu Sırala'da (sr_11)
+v120_rv_v110_dk_wm_01	cut	C0 M0 H0 Y1 O1 G2		sarılınca uyuyan: sığ
+v120_rv_v110_dk_wm_02	cut	C0 M0 H0 Y1 O1 G2		parmakla oynayan: yeni maddeyle (saç) daha iyi
+v120_rv_v110_dk_ww_06	keep	K M2 H1 Y2 O2 G2		sarılmak istemezken: özerklik, tüm seçenekler makul

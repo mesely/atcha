@@ -1,0 +1,134 @@
+// Neşter II (Altın Çıta) — bizim_evde: ev hayatı, misafir, mutfak, görünmeyen ev yükü.
+// Bayrak kartları ev içindeki gündelik gri alanlar; durum hep bir başkası hakkında, konuşma cümlesi "biz"e döner.
+
+@ pack=bizim_evde tone=light depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_n2_be_by_01 red_green replaces=v120_be_bg_05
+tr: Biri, sevgilisiyle yaşadığı eve ona sormadan yeni bir halı alıyor; "beğenmezsen değiştiririz" diyor.
+talk: Bizim evde hangi eşya sorulmadan alınabilir, hangisine birlikte karar veririz?
+
+# v120_n2_be_by_02 red_green replaces=v120_be_bg_08
+tr: Biri, akşam yemeğini hep kendisi pişirdiği için bulaşığa hiç girmiyor; "işi böyle bölüştük" diyor.
+talk: Bize göre adil bölüşmek ne demek: eşit iş mi, herkesin sevdiği iş mi, eşit yorgunluk mu?
+
+# v120_n2_be_by_03 red_green te=neşe
+tr: Biri, misafire ikram ettiği tatlıyı pastaneden alıp tabağa diziyor; "ellerine sağlık" denince sesini çıkarmıyor.
+talk: Misafire karşı küçük bir rol yapmak bize göre tatlı mı, gereksiz mi? Bizde hangi "ben yaptım" serbest?
+
+# v120_n2_be_by_04 red_green construct=autonomy
+tr: Biri, evin yedek anahtarını en yakın arkadaşına veriyor; "acil bir durumda lazım olur" diyor.
+talk: Evimizin anahtarı kimde dursun; bize göre o kadar yakın kim?
+
+# v120_n2_be_by_05 red_green
+tr: Biri, yeni eve taşınırken eski sevgilisinden kalan, çok sevdiği bir lambayı da getiriyor.
+talk: Bir eşyanın geçmişi onu evimizde tutmaya engel mi? Bize göre hangisi anı, hangisi yük?
+
+# v120_n2_be_by_06 red_green
+tr: Biri, misafir ağırlarken bütün işi tek başına yapıyor ve sevgilisinin mutfağa girmesini istemiyor.
+talk: Misafir varken bizde işler nasıl bölünsün; kimin mutfağa girmesi yardım, kiminki karışmak sayılır?
+
+# v120_n2_be_by_07 red_green construct=autonomy replaces=v120_be_bg_04
+tr: Biri, ev baştan sona toplanmadan yatamıyor; gece yarısı tek başına bulaşık ve çamaşırla uğraşıyor.
+talk: Bizim evde "yarına kalsın" neyi kapsar, neyi hiç kapsamaz?
+
+# v120_n2_be_by_08 red_green replaces=v120_be_hz_14
+tr: Bir çift, yatılı misafir geldiğinde yatak odasını misafire verip kendileri salonda yatıyor.
+talk: Misafirperverlik bizde nereye kadar; kendi yatağımızı vermek fazla mı, olması gereken mi?
+
+# v120_n2_be_by_09 red_green te=neşe
+tr: Bir çift, evle ilgili her kararı birlikte vermeye o kadar önem veriyor ki salon perdesini seçmeleri iki ay sürüyor.
+talk: Evle ilgili kararlarımız bizde ne hızda alınsın; hangi konu iki ay tartışmaya değer?
+
+// Günün sorusu: haftalık yay (Pzt destek · Çar oyun · Cum iyi haber · Cmt yenilik · Paz anlam ve onarım)
+
+# v120_n2_be_gs_01 daily pres=conversation replaces=v112_be_dl_05 ev=fiese_2002
+tr: Evde sadece ikimize ait, adı bile konmuş küçük bir alışkanlığımız var mı? Yoksa bugün bir tane uydurmaya ne dersiniz?
+
+# v120_n2_be_gs_02 daily pres=question fmt=choice construct=support te=destek fu=validate replaces=v120_be_dl_03
+tr: Bu hafta evle ilgili seni en çok ne yordu? // İşlerin kendisi // Hepsini aklımda tutmak // Yorgunken bir de evle uğraşmak // Hiçbiri, hafif bir haftaydı
+
+# v120_n2_be_gs_03 daily pres=question construct=play te=neşe depth=1
+tr: Evdeki eşyalardan biri bir gün dile gelse, ikimiz hakkında ilk neyi ispiyonlardı?
+
+# v120_n2_be_gs_04 daily pres=memory_prompt construct=capitalization te=yakınlık fu=capitalize
+tr: Bu evde kutladığımız en küçük ama en tatlı şey neydi?
+
+# v120_n2_be_gs_05 daily pres=question fmt=choice construct=self_expansion te=hayal fu=action depth=1
+tr: Bu hafta sonu evin içinde hiç denemediğimiz hangisini yapalım? // Salonda yer sofrası, ev içi piknik // Pencere önünde film gecesi // Hiç bilmediğimiz bir mutfaktan yemek // Mobilyaların yerini değiştirmek
+
+# v120_n2_be_gs_06 daily pres=conversation construct=repair te=onarım
+tr: Evde en çok hangi küçük şey yüzünden atıştık? Şimdi düşününce sana komik geliyor mu?
+
+// Yan Yana
+
+# v120_n2_be_yy_01 predict fmt=text construct=self_disclosure replaces=k_be_pr_10
+tr: Evde hangi dağınıklık seni hiç rahatsız etmez, hangisi bir anda geriyor?
+
+# v120_n2_be_yy_02 predict construct=autonomy te=neşe depth=1
+tr: Evde kimse yokken ilk hangi kuralı bozarsın? // Yemeği ayakta, tezgâhın başında yerim // Yatağı toplamam // Müziği sonuna kadar açarım // Kanepede yemek yerim
+
+# v120_n2_be_yy_03 predict fmt=text
+tr: Evimize ilk kez giren biri, sadece etrafa bakarak ikimiz hakkında neyi anlar?
+
+# v120_n2_be_yy_04 predict construct=self_disclosure te=neşe depth=1
+tr: Evde bir şey bozulunca içinden geçen ilk cümle hangisi? // Ben hallederim // Hemen bir usta bulalım // Bir süre böyle de idare eder // Önce bir video açayım
+
+# v120_n2_be_yy_05 predict construct=self_disclosure
+tr: Misafir gidip kapı kapanınca ilk cümlen genelde hangisi olur? // Ne güzel geçti, değil mi? // Şunu fark ettin mi? // Çok yoruldum // Keşke biraz daha kalsalardı
+
+# v120_n2_be_yy_06 predict fmt=text construct=self_disclosure depth=1
+tr: Çocukken evde sana verilen ilk büyük görev neydi: ekmek almak mı, misafire çay taşımak mı, başka bir şey mi?
+
+# v120_n2_be_yy_07 predict fmt=text construct=play te=neşe depth=1
+tr: Evinde misafire hiç göstermediğin, her şeyin tıkıldığı bir köşe var mı; orada neler saklı?
+
+# v120_n2_be_yy_08 predict fmt=text construct=self_disclosure
+tr: Bizim evde bir gün geçirse, çocukluğundaki sen en çok neye şaşırırdı?
+
+// Hangimiz — sevimli tuhaflık, her biri bir an çağırır
+
+@ pack=bizim_evde tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n2_be_hg_01 who_more
+tr: Hangimiz yeni bir tarifi ilk denemede misafire yapacak kadar cesurdur?
+
+# v120_n2_be_hg_02 who_more
+tr: Hangimiz evde telefonla konuşurken odadan odaya tur atar?
+
+# v120_n2_be_hg_03 who_more
+tr: Hangimiz evdeki bir eşyaya isim takmıştır?
+
+# v120_n2_be_hg_04 who_more
+tr: Hangimiz gece yarısı ışığı yakmadan, buzdolabının ışığında bir şey atıştırırken yakalanır?
+
+# v120_n2_be_hg_05 who_more
+tr: Hangimiz bir şeyi monte ettikten sonra artan vidaya bakıp "bu nereden çıktı" der?
+
+# v120_n2_be_hg_06 who_more construct=capitalization
+tr: Hangimiz bir ev işini bitirince "gel bak" diye diğerini çağırıp gösterir?
+
+# v120_n2_be_hg_07 who_more
+tr: Hangimiz bulaşık makinesini yerleştirmenin tek doğru yolunu bildiğine inanır?
+
+// Sen Olsan Ne Yapardın?
+
+@ pack=bizim_evde tone=light depth=2 construct=repair te=merak fu=curiosity
+
+# v120_n2_be_so_01 what_would_you_do replaces=v120_be_ww_01
+tr: Ev işlerini bölüşmüştünüz ama son haftalarda işin yoğun ve senin payın sürekli kayıyor. Ne yaparsın? // Açıkça söyler, bir süre yardım isterim // Geç de olsa kendi payımı yetiştiririm // Bir işi bir süre dışarıya yaptırmayı öneririm // Sonraki hafta fazlasıyla telafi ederim
+
+# v120_n2_be_so_02 what_would_you_do construct=autonomy
+tr: Sevgilin, yıllardır senin yaptığın bir ev işini "böylesi daha kolay" diyerek başka türlü yapmaya başladı. Ne yaparsın? // Denerim, belki haklıdır // Bu iş benim usulümle kalsın derim // O kendi usulüyle, ben kendiminkiyle // Neden öyle yaptığını merak edip sorarım
+
+# v120_n2_be_so_03 what_would_you_do construct=shared_meaning
+tr: Taşınırken bir koli ailenden kalma eşyalarla dolu çıktı; sevgilin "bunlar nereye sığacak?" diyor. Ne yaparsın? // Birkaçını seçer, gerisini aileme bırakırım // Hepsine evde bir yer bulurum // Önce hikâyelerini anlatır, birlikte seçeriz // Bir kutuda saklarım, açılmasa da olur
+
+// Fark Ettim
+
+@ pack=bizim_evde tone=light depth=2 construct=appreciation te=takdir fu=capitalize
+
+# v120_n2_be_fe_01 fark_ettim replaces=v120_be_fe_04
+tr: Bu hafta onun evle ilgili senin yerine aklında tuttuğu bir şey oldu mu? Biten bir şey, bir fatura, bir randevu…
+
+# v120_n2_be_fe_02 fark_ettim
+tr: Ev işlerinden birini artık onun yaptığı gibi yaptığını fark ettin mi? Ondan hangi usulü kaptın?

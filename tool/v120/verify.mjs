@@ -2,8 +2,9 @@
 //   ATCHA_PGLITE=<path to node_modules/@electric-sql/pglite> node tool/v120/verify.mjs
 //
 // What it proves
-//   * game families: Yan Yana is predict renamed; red_green and guess are inactive and none of their questions
-//     is active; bize_gore / fark_ettim / merdiven exist with round sizes 5 / 3 / 5;
+//   * game families: Yan Yana is predict renamed; Neşter II: guess, Bize Göre, Bu mu O mu? and Kaç Kalp? are
+//     inactive and none of their questions is active; Hangi Bayrak? (red_green) is back with rounds of three, every
+//     active flag card carries red / grey / green and a conversation line; fark_ettim / merdiven are 3 / 5;
 //   * the construct check accepts support and autonomy; every evidence id an active question cites is in the ledger;
 //   * every active (pack, family) can fill at least one round, and Yanımda is a free, tier-0 topic;
 //   * a Merdiven round is stored in depth order, whatever order its items were added in;
@@ -18,11 +19,23 @@ const q = async (sql, params = []) => (await db.query(sql, params)).rows;
 // ─── 1. families ─────────────────────────────────────────────────────────────────────────────────
 const games = Object.fromEntries((await q(`select id, title, is_active, round_size, category from game_types`)).map((g) => [g.id, g]));
 assert.equal(games.predict.title.tr, 'Yan Yana');
-assert.equal(games.red_green.is_active, false);
-assert.equal(games.guess.is_active, false);
-assert.deepEqual([games.bize_gore.round_size, games.fark_ettim.round_size, games.merdiven.round_size], [5, 3, 5]);
-const retiredLive = await q(`select count(*)::int n from questions where is_active and game_type_id in ('red_green', 'guess')`);
+const RETIRED = ['guess', 'bize_gore', 'this_or_that', 'kac_kalp'];
+for (const id of RETIRED) assert.equal(games[id].is_active, false, `${id} is retired`);
+assert.equal(games.red_green.is_active, true);
+assert.equal(games.red_green.title.tr, 'Hangi Bayrak?');
+assert.deepEqual([games.red_green.round_size, games.fark_ettim.round_size, games.merdiven.round_size], [3, 3, 5]);
+const retiredLive = await q(`select count(*)::int n from questions where is_active and game_type_id = any($1)`, [RETIRED]);
 assert.equal(retiredLive[0].n, 0, 'no active question in a retired family');
+const flagCards = await q(`select id, options, follow_up from questions where is_active and game_type_id = 'red_green'`);
+assert.ok(flagCards.length >= 60, `Hangi Bayrak? has ${flagCards.length} cards`);
+for (const c of flagCards) {
+  assert.deepEqual(c.options.map((o) => o.id), ['red', 'grey', 'green'], `${c.id} flags`);
+  assert.ok(c.follow_up?.tr?.endsWith('?'), `${c.id} has a conversation line`);
+}
+const extras = (await q(`select prosrc from pg_proc where proname = 'item_extras'`))[0].prosrc;
+assert.ok(extras.includes('follow_up') && extras.includes('is_item_revealed'), 'item_extras sends follow_up after the reveal');
+const activeN = (await q(`select count(*)::int n from questions where is_active`))[0].n;
+console.log('active questions:', activeN, '| flag cards:', flagCards.length);
 
 // ─── 2. ledger and playability ───────────────────────────────────────────────────────────────────
 const missing = await q(`select q.id, e from questions q, unnest(q.evidence_ids) e

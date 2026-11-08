@@ -1,0 +1,101 @@
+// Neşter II — Altın Çıta: dugun_nisan. Kız isteme, kına, masraf, aileler; hazırlık stresi ve ortak karar. Bölen ama sıcak.
+
+@ pack=dugun_nisan tone=deep depth=2 construct=family_boundaries te=merak fu=curiosity
+
+// Hangi Bayrak?
+# v120_n2_dn_by_01 red_green replaces=v120_dn_bg_02 ev=bryant_2001
+tr: İki aile düğün masrafını imkânlarına göre farklı oranda paylaşıyor; fazla ödeyen taraf kararlarda da biraz daha söz istiyor.
+talk: Parayı kim verirse sözü de o mu söyler; bizim günümüzün kararları kimde olmalı?
+
+# v120_n2_dn_by_02 red_green replaces=v120_dn_bg_06
+tr: Bir çift, hiç sevmedikleri bir geleneği yalnızca babaanne üzülmesin diye düğünlerinde yaşatıyor.
+talk: Büyüklerimizin gönlü için neyi yapardık; nerede “bu bizim günümüz” derdik?
+
+# v120_n2_dn_by_03 red_green replaces=v120_dn_bg_11 construct=shared_meaning
+tr: Bir çift, hayallerindeki düğün için kredi çekiyor; “hayatta bir kez” diyorlar.
+talk: Bir günlük sevinç için ne kadar borçlanmaya razıyız; bizim sınırımız nerede?
+
+# v120_n2_dn_by_04 red_green construct=shared_meaning
+tr: Biri, düğün davetli listesine eski sevgilisini de “artık sadece arkadaşız” diye yazıyor.
+talk: Düğünümüzde geçmişimizden kimler olabilir; kimin varlığı içimizi daraltır?
+
+# v120_n2_dn_by_05 red_green tone=light construct=shared_meaning
+tr: Bir çift, düğünde kendi yazdıkları evlilik sözlerini herkesin önünde mikrofonla okuyor.
+talk: En içten sözümüzü nerede söylemek isterdik: kalabalığın önünde mi, baş başa mı?
+
+# v120_n2_dn_by_06 red_green tone=light construct=shared_meaning
+tr: Gelin ve damat, misafirlerden düğün boyunca telefonlarını cepte tutmalarını rica ediyor; fotoğrafı yalnızca fotoğrafçı çekecek.
+talk: Günümüzün anıları kimin elinde olsun; paylaşılmasını istemeyeceğimiz bir an olur mu?
+
+# v120_n2_dn_by_07 red_green construct=support te=destek
+tr: Bir çiftte biri, düğün hazırlığındaki bütün kararları “sen daha iyi bilirsin” diyerek ötekine bırakıyor.
+talk: Hazırlığın yükü bizde nasıl bölünsün; “sana bıraktım” sevgi mi, kaçış mı?
+
+# v120_n2_dn_by_08 red_green replaces=v120_dn_bg_01
+tr: Bir çift, kız isteme yerine iki aileyi bir restoranda, tuzlu kahvesiz, sade bir akşam yemeğinde buluşturuyor.
+talk: Kız isteme bizde nasıl olsun isterdik; hangi kısmını büyüklerimiz için yapardık?
+
+# v120_n2_dn_by_09 red_green tone=light construct=shared_meaning te=neşe
+tr: Nikâh şahidi, düğün konuşmasında çiftin ilk tanışmasıyla ilgili utandırıcı bir anıyı anlatıyor.
+talk: Hangi hikâyemiz herkesle paylaşılabilir, hangisi yalnızca bizim kalmalı?
+
+// Merdiven
+# v120_n2_dn_md_01 merdiven depth=3 replaces=v120_dn_md_10 construct=shared_meaning
+tr: Nikâhta “evet” derken aklından geçmesini istediğin tek bir cümle olsa ne olurdu?
+
+# v120_n2_dn_md_02 merdiven depth=3 replaces=v120_dn_md_11 construct=support te=destek fu=validate
+tr: Ailenin beklentisiyle kendi isteğin arasında kaldığın bir an oldu mu; o gün yanında ne olsun isterdin?
+
+# v120_n2_dn_md_03 merdiven depth=2 replaces=v120_dn_md_12
+tr: İki ailemizi aynı sofrada düşününce gözünün önüne ilk hangi sahne geliyor?
+
+# v120_n2_dn_md_04 merdiven depth=1 tone=light construct=self_disclosure te=neşe
+tr: Çocukken evcilik oynarken düğün de yapar mıydınız; kim gelin, kim damat olurdu?
+
+// Yan Yana
+# v120_n2_dn_yy_01 predict tone=light replaces=v120_dn_kk_03 te=neşe
+tr: Davetli listesinden birini çıkarmak gerekse en çok kimde zorlanırsın? // Çocukluk arkadaşımda // Annemin ısrar ettiği bir akrabada // İş yerinden birinde // Yıllardır görmediğim bir kuzende // Komşumuzda
+
+// Sen Olsan Ne Yapardın?
+# v120_n2_dn_so_01 what_would_you_do replaces=v120_dn_kk_08 construct=support te=destek fu=validate ev=falconier_2015
+tr: Hazırlığın ortasında ikiniz de çok gerginsiniz ve küçük bir şey için tartıştınız. Ne yaparsın? // Bir akşamı tamamen düğünsüz geçirmeyi öneririm // Sarılıp gülerim, konuyu bırakırım // Listeyi bölüşüp yükü azaltırız // Ertesi gün sakinken konuşuruz
+
+// Hangimiz?
+@ tone=light depth=1 construct=play te=neşe
+# v120_n2_dn_hg_01 who_more
+tr: Hangimiz bir düğünde pistten çok yemek masasını sever?
+
+# v120_n2_dn_hg_02 who_more
+tr: Hangimiz bir düğün masasında tanımadığı akrabaların soy ağacını çözer?
+
+# v120_n2_dn_hg_03 who_more
+tr: Hangimiz bir düğünde mikrofon eline geçse kolay kolay bırakmaz?
+
+# v120_n2_dn_hg_04 who_more
+tr: Hangimiz düğünden eve dönerken bütün gecenin özetini arabada çıkarır?
+
+# v120_n2_dn_hg_05 who_more construct=self_disclosure
+tr: Hangimiz salon, fotoğrafçı, kuyumcu pazarlığında daha cesurdur?
+
+# v120_n2_dn_hg_06 who_more
+tr: Hangimiz bir düğünde çocuk masasına kaçıp çocuklarla oynar?
+
+// Günün sorusu (haftalık yay: Pzt destek · Sal merak · Çar oyun · Per takdir · Cmt yenilik · Paz anlam)
+@ pack=dugun_nisan tone=light depth=1 construct=curiosity te=merak fu=curiosity
+# v120_n2_dn_gs_01 daily replaces=k_dn_d_02
+tr: Gittiğin bir düğünde kimsenin fark etmediği ama senin hiç unutmadığın küçük bir an var mı?
+
+# v120_n2_dn_gs_02 daily replaces=k_dn_d_10 construct=play te=neşe
+tr: Bir düğünde seni piste ancak hangi şarkı kaldırır, neden o?
+
+# v120_n2_dn_gs_03 daily replaces=k_dn_d_13 construct=self_expansion te=hayal
+tr: Balayı için kimsenin aklına gelmeyecek bir yer seçsek neresi olurdu?
+
+# v120_n2_dn_gs_04 daily depth=2 tone=deep construct=support te=destek fu=validate
+tr: Düğün ya da nişan konuşulurken içini en çok ne daraltıyor?
+
+# v120_n2_dn_gs_05 daily depth=2 construct=appreciation te=takdir fu=validate
+tr: Bir düğünde ya da aile toplantısında benimle gurur duyduğun bir an oldu mu?
+
+# v120_n2_dn_gs_06 daily depth=2 construct=shared_meaning te=yakınlık
+tr: Düğünümüzde yalnızca ikimizin bileceği gizli bir ayrıntı olsa ne olurdu?

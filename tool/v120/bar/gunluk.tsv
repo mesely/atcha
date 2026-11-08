@@ -1,0 +1,153 @@
+d_001	cut	C0 M1 H1 Y1 O0 G2		üç kelimeyle anlat: her listede var
+d_002	cut	C8 M1 H2 Y1 O0 G2		ilk izlenim: Anılar'da daha iyi hâli var
+d_003	cut	C7 M1 H0 Y1 O0 G2		kaçamak tercihi: liste sorusu
+d_004	keep	K M2 H2 Y2 O2 G1		fark edilen ama hiç söylenmeyen huy: merak ve "seni gördüm"
+d_005	cut	C0 M2 H1 Y1 O0 G2		genel heyecan sorusu
+d_006	cut	C7 M0 H0 Y1 O0 G2		sürpriz ölçeği: iki sayı sohbet açmıyor
+d_007	cut	C0 M1 H1 Y1 O1 G2		çocukluk lezzeti: tanıdık
+d_009	cut	C8 M2 H1 Y2 O0 G2		destek türü Yanımda'da var
+d_010	cut	C0 M1 H1 Y1 O0 G2		gizli yetenek: klişe
+d_011	cut	C0 M1 H1 Y1 O0 G2		genel
+d_012	rewrite	R1 M2 H1 Y1 O0 G2		birlikte öğrenmek: iki yönlü öğretme sorusuna
+d_014	cut	C0 M1 H1 Y1 O0 G2		bir yıl sonra: genel gelecek
+d_015	rewrite	R1 M1 H1 Y1 O0 G2		bomboş gün klişesi: bugünkü kendine ait keyfe
+d_020	cut	C0 M1 H1 Y1 O0 G2		ertelenen şey: genel
+d_022	cut	C7 M0 H0 Y1 O0 G2		tatil planı ölçeği
+d_025	cut	C0 M1 H1 Y1 O0 G2		hayatın film müziği: klişe
+d_026	cut	C7 M0 H0 Y1 O0 G2		ideal akşam yemeği: tercih listesi
+d_029	keep	K M2 H1 Y2 O2 G2		gizli uzmanlık: oyunla takdir
+d_032	cut	C0 M1 H0 Y0 O0 G2		enerji ölçeği
+d_038	cut	C0 M2 H2 Y1 O1 G2		yılın en iyi kararı: yıl sonu listelerinde var; ikinci okumada düştü
+d_042	cut	C7 M0 H1 Y1 O0 G2		çocukluk oyunu: bilgi
+d_044	cut	C7 M0 H0 Y1 O0 G2		kalabalık ölçeği
+d_046	cut	C8 M1 H2 Y1 O1 G2		bayram sabahı anısı: Gelenekler'in yeni maddesinde var
+d_053	keep	K M2 H2 Y2 O2 G2		sıkıcı işi benimle eğlenceli kılan: takdir + oyun
+d_054	cut	C8 M1 H2 Y1 O0 G2		çekimin ilk anı: Anılar'da var
+d_055	cut	C0 M1 H1 Y1 O0 G2		hayal ev
+d_058	cut	C0 M1 H1 Y1 O1 G2		merak konusu: genel
+d_060	cut	C8 M1 H1 Y1 O1 G2		arkadaşlar beni nasıl anlatır: Sosyal Hayat'ta var
+d_065	keep	K M2 H2 Y2 O2 G2		bana danıştığın konular: güvenin haritası
+d_075	cut	C7 M0 H0 Y1 O0 G2		film gecesi ikiliği
+d_077	cut	C7 M0 H0 Y1 O0 G2		tatil ikiliği
+d_082	cut	C0 M1 H0 Y0 O0 G2		ölçek: iki sayı yan yana sohbet açmıyor
+d_083	cut	C0 M1 H0 Y0 O0 G2		ölçek: iki sayı yan yana sohbet açmıyor
+d_084	cut	C0 M1 H0 Y0 O0 G2		ölçek: iki sayı yan yana sohbet açmıyor
+d_085	cut	C0 M1 H0 Y0 O0 G2		ölçek: iki sayı yan yana sohbet açmıyor
+d_086	cut	C0 M1 H0 Y0 O0 G2		ölçek: iki sayı yan yana sohbet açmıyor
+d_087	cut	C0 M1 H0 Y0 O0 G2		ölçek: iki sayı yan yana sohbet açmıyor
+d_089	cut	C0 M1 H0 Y0 O0 G2		ölçek: iki sayı yan yana sohbet açmıyor
+d_090	cut	C0 M1 H0 Y0 O0 G2		ölçek: iki sayı yan yana sohbet açmıyor
+d_097	cut	C0 M0 H1 Y1 O0 G2		telefondan önce: zayıf
+d_130	cut	C8 M1 H1 Y1 O1 G2		bölüm adı: Anılar Merdiveni'nde var
+d_131	keep	K M1 H1 Y2 O2 G2		göstermek için sakladığın: açılışta hemen paylaşım
+d_132	cut	C7 M0 H0 Y1 O1 G2		market listesi: trivia
+d_135	cut	C7 M0 H0 Y1 O0 G2		yolculuk oyalanması: bilgi
+d_136	cut	C0 M1 H1 Y1 O0 G2		iki saat erken: genel
+d_139	cut	C0 M1 H0 Y1 O1 G2		lokma: tatlı ama boş
+d_140	cut	C7 M0 H1 Y1 O1 G2		kontrol huyu: trivia
+d_142	cut	C8 M2 H2 Y2 O2 G2		benden kaptığın: Anılar d_226 ile aynı fikir, orada kaldı
+d_144	cut	C0 M1 H0 Y1 O0 G2		kolay yenilik: genel
+d_146	keep	K M2 H1 Y2 O2 G2		karar yorgunluğu: destek türünü sorar
+d_147	cut	C0 M1 H0 Y1 O0 G2		kuyrukta konu: zayıf
+d_149	keep	K M2 H2 Y2 O2 G2		mahallenden bir köşe: kendini açma, hikâye
+d_151	cut	C7 M1 H0 Y1 O0 G2		bağlamsız ikilik: seçim bir kelimede biter
+d_152	cut	C7 M1 H0 Y1 O0 G2		bağlamsız ikilik: seçim bir kelimede biter
+d_153	cut	C7 M1 H0 Y1 O0 G2		bağlamsız ikilik: seçim bir kelimede biter
+d_155	cut	C7 M1 H0 Y1 O0 G2		bağlamsız ikilik: seçim bir kelimede biter
+d_156	cut	C7 M1 H0 Y1 O0 G2		bağlamsız ikilik: seçim bir kelimede biter
+d_157	cut	C7 M1 H0 Y1 O0 G2		bağlamsız ikilik: seçim bir kelimede biter
+d_158	cut	C7 M1 H0 Y1 O0 G2		bağlamsız ikilik: seçim bir kelimede biter
+d_159	cut	C7 M1 H0 Y1 O0 G2		bağlamsız ikilik: seçim bir kelimede biter
+d_160	cut	C7 M1 H0 Y1 O0 G2		bağlamsız ikilik: seçim bir kelimede biter
+d_161	cut	C7 M1 H0 Y1 O0 G2		bağlamsız ikilik: seçim bir kelimede biter
+d_162	cut	C7 M1 H0 Y1 O0 G2		bağlamsız ikilik: seçim bir kelimede biter
+d_163	cut	C7 M1 H0 Y1 O0 G2		bağlamsız ikilik: seçim bir kelimede biter
+d_166	cut	C7 M1 H0 Y1 O0 G2		bağlamsız ikilik: seçim bir kelimede biter
+d_167	cut	C7 M1 H0 Y1 O0 G2		bağlamsız ikilik: seçim bir kelimede biter
+d_168	cut	C7 M1 H0 Y1 O0 G2		bağlamsız ikilik: seçim bir kelimede biter
+d_169	cut	C7 M1 H0 Y1 O0 G2		bağlamsız ikilik: seçim bir kelimede biter
+d_170	cut	C7 M1 H0 Y1 O0 G2		bağlamsız ikilik: seçim bir kelimede biter
+d_172	cut	C0 M1 H0 Y0 O0 G2		ölçek: iki sayı yan yana sohbet açmıyor
+d_173	cut	C0 M1 H0 Y0 O0 G2		ölçek: iki sayı yan yana sohbet açmıyor
+d_174	cut	C0 M1 H0 Y0 O0 G2		ölçek: iki sayı yan yana sohbet açmıyor
+d_175	cut	C0 M1 H0 Y0 O0 G2		ölçek: iki sayı yan yana sohbet açmıyor
+d_176	cut	C0 M1 H0 Y0 O0 G2		ölçek: iki sayı yan yana sohbet açmıyor
+d_177	cut	C0 M1 H0 Y0 O0 G2		ölçek: iki sayı yan yana sohbet açmıyor
+d_179	cut	C0 M1 H0 Y0 O0 G2		ölçek: iki sayı yan yana sohbet açmıyor
+d_180	cut	C0 M1 H0 Y0 O0 G2		ölçek: iki sayı yan yana sohbet açmıyor
+d_185	cut	C0 M1 H0 Y0 O0 G2		ölçek: iki sayı yan yana sohbet açmıyor
+d_186	cut	C0 M1 H0 Y0 O0 G2		ölçek: iki sayı yan yana sohbet açmıyor
+d_189	cut	C0 M1 H0 Y0 O0 G2		ölçek: iki sayı yan yana sohbet açmıyor
+d_190	cut	C0 M1 H0 Y0 O0 G2		ölçek: iki sayı yan yana sohbet açmıyor
+v105_ct_gunluk_01	cut	C0 M1 H1 Y1 O0 G2		boşluk doldurma: yüzeyde kalıyor
+v105_ct_gunluk_02	rewrite	R1 M2 H1 Y1 O1 G2		seni en çok … yaparken: fark edilmeyen bir hâle bağla
+v105_ct_gunluk_04	cut	C0 M1 H1 Y1 O0 G2		boşluk doldurma: yüzeyde kalıyor
+v105_ct_gunluk_06	cut	C8 M2 H1 Y1 O0 G2		kötü günde iyi gelen: Yanımda'da var
+v105_ct_gunluk_09	cut	C0 M1 H1 Y1 O0 G2		boşluk doldurma: yüzeyde kalıyor
+v105_ct_gunluk_10	cut	C0 M1 H1 Y1 O0 G2		boşluk doldurma: yüzeyde kalıyor
+v105_ct_gunluk_11	cut	C0 M1 H1 Y1 O0 G2		boşluk doldurma: yüzeyde kalıyor
+v107_d_20	cut	C0 M1 H1 Y1 O1 G2		arkadaş zamanı: genel
+v107_d_22	cut	C7 M1 H0 Y1 O0 G2		cuma akşamı seçimi: liste
+v120_gu_dl_01	cut	C0 M1 H1 Y1 O0 G2		denenecek yemek: genel
+v120_gu_dl_02	cut	C0 M1 H1 Y1 O0 G2		şarkı dinleme: zayıf
+v120_gu_dl_03	cut	C0 M1 H1 Y1 O0 G2		güzel şeyin fotoğrafı: çıtanın altında
+v120_gu_dl_04	cut	C0 M1 H1 Y1 O0 G2		neden seviyorsun: soyut
+v120_gu_dl_05	cut	C0 M1 H1 Y1 O0 G2		takvime plan: görev gibi
+v120_gu_dl_06	cut	C0 M1 H1 Y1 O0 G2		tek emoji: klişe
+v120_gu_dl_07	keep	K M2 H2 Y2 O2 G2		evin en eski eşyası: hikâye, taze
+v120_gu_dl_08	cut	C0 M1 H1 Y1 O0 G2		gökyüzü: zayıf
+v120_gu_dl_09	cut	C0 M1 H1 Y1 O0 G2		çizim: zayıf
+v120_gu_dl_10	cut	C0 M1 H1 Y1 O0 G2		replik: zayıf
+v120_gu_dl_11	keep	K M2 H2 Y2 O2 G2		günün en güzel sesi: tadını çıkarma, taze
+v120_gu_dl_12	cut	C0 M1 H1 Y1 O0 G2		bedava fikir: zayıf
+v120_gu_dl_13	cut	C0 M1 H1 Y1 O0 G2		birlikte yapmak istediğin: genel
+v120_gu_dl_14	keep	K M2 H2 Y2 O2 G2		farklı şehirde neyi özlerdin: sıradan hayata takdir
+v120_gu_dl_15	cut	C8 M1 H1 Y1 O0 G2		yükün kaynağı: Yanımda'da var
+v120_gu_dl_16	cut	C8 M1 H1 Y1 O0 G2		ne yapsam işine yarar: Yanımda'da var
+v120_gu_dl_17	rewrite	R1 M2 H2 Y1 O1 G2		geren gün: daha özgül ve sıcak
+v120_gu_dl_18	cut	C8 M1 H1 Y1 O0 G2		akıl mı dinlemek mi: Yanımda'da var
+v120_gu_dl_19	cut	C8 M1 H1 Y1 O0 G2		birlikte mi kendi başına mı: Yanımda'da var
+v120_gu_dl_20	cut	C0 M1 H1 Y1 O0 G2		ölçek
+v120_gu_dl_21	cut	C0 M1 H1 Y1 O0 G2		ölçek
+v120_gu_dl_22	cut	C0 M1 H1 Y1 O0 G2		iş üstlenme: görev
+v120_gu_dl_23	cut	C0 M1 H1 Y1 O0 G2		seni rahatlatan: genel
+v120_gu_dl_24	cut	C0 M1 H1 Y1 O0 G2		genel konuşma daveti
+v120_gu_dl_25	keep	K M2 H2 Y2 O2 G2		yalnız kalmayı nasıl söylemek istersin: özerklik + destek
+v120_gu_dl_26	cut	C0 M1 H1 Y1 O0 G2		kendine iyi bakmak: genel
+v120_gu_dl_27	keep	K M2 H2 Y2 O2 G2		bizi ne taşımıştı: ortak anlam
+v120_gu_dl_28	keep	K M2 H2 Y2 O2 G2		kafada dönen soru: merak
+v120_gu_dl_29	keep	K M2 H2 Y2 O2 G2		kendini acemi hissettiğin konu: kırılganlık, taze
+v120_gu_dl_30	keep	K M2 H2 Y2 O2 G2		maç spikeri: amaçlı oyun
+v120_gu_dl_31	cut	C8 M1 H1 Y1 O0 G2		tuhaf şey: spiker sorusuyla aynı
+v120_gu_dl_32	keep	K M2 H2 Y2 O2 G2		evin maskotu: ortak kimlikle oyun
+v120_gu_dl_33	keep	K M2 H2 Y2 O2 G2		benden bahsederken: takdir
+v120_gu_dl_34	keep	K M2 H2 Y2 O2 G2		herkes görse dediğin huy: takdir
+v120_gu_dl_35	keep	K M2 H2 Y2 O2 G2		kalabalıkta izlediğin hâlim: "seni gördüm"
+v120_gu_dl_36	keep	K M2 H2 Y2 O2 G2		zor anda "iyi ki": eşi öven takdir
+v120_gu_dl_37	cut	C8 M1 H1 Y1 O0 G2		huy + neden: takdir maddeleriyle aynı
+v120_gu_dl_38	keep	K M2 H2 Y2 O2 G2		birine iyi davranışım: eşi öven takdir
+v120_gu_dl_39	cut	C0 M1 H1 Y1 O0 G2		güvendiğin özellik: soyut
+v120_gu_dl_40	cut	C0 M1 H1 Y1 O0 G2		en komik yanım: tanıdık
+v120_gu_dl_41	keep	K M2 H2 Y2 O2 G2		kimseninkine değişmeyeceğin: somut takdir
+v120_gu_dl_43	keep	K M2 H2 Y2 O2 G2		benimle güzelleşen küçük şey
+v120_gu_dl_44	keep	K M2 H2 Y2 O2 G2		"oh be" anı: tadını çıkarma, yerli dil
+v120_gu_dl_45	cut	C0 M1 H1 Y1 O0 G2		başkasının haberi: zayıf
+v120_gu_dl_46	cut	C0 M1 H1 Y1 O0 G2		ölçek
+v120_gu_dl_47	cut	C0 M1 H1 Y1 O0 G2		fotoğraf: zayıf
+v120_gu_dl_48	keep	K M2 H2 Y2 O2 G2		benim adıma sevindiğin gün: iyi habere ortaklık
+v120_gu_dl_49	cut	C0 M1 H1 Y1 O0 G2		iyi giden şey: genel
+v120_gu_dl_50	cut	C8 M1 H1 Y1 O0 G2		rastlantı: şans sorusuyla aynı
+v120_gu_dl_51	cut	C8 M1 H1 Y1 O0 G2		şanslı an: aynı fikir
+v120_gu_dl_52	cut	C0 M1 H1 Y1 O0 G2		iyiye giden: genel
+v120_gu_dl_53	cut	C0 M1 H1 Y1 O0 G2		ölçek
+v120_gu_dl_54	cut	C0 M1 H1 Y1 O0 G2		ilk kez: genel
+v120_gu_dl_55	keep	K M2 H2 Y2 O2 G2		bunu iyi yaptım: küçük gurur
+v120_gu_dl_56	rewrite	R1 M2 H1 Y1 O1 G2		hedef + destek: Michelangelo, daha özgül
+v120_gu_dl_57	cut	C0 M1 H1 Y1 O0 G2		sokak yürüyüşü: görev gibi
+v120_gu_dl_58	cut	C7 M1 H1 Y1 O0 G2		kurs mu şehir mi: ikilik
+v120_gu_dl_59	keep	K M2 H2 Y2 O2 G2		bende gördüğün büyüme: Michelangelo
+v120_gu_dl_60	cut	C0 M1 H1 Y1 O0 G2		ilk adım: görev gibi
+v120_gu_dl_61	cut	C0 M1 H1 Y1 O0 G2		haftayı kapatma: genel
+v120_gu_dl_62	keep	K M2 H2 Y2 O2 G2		aksiliğe gülebilmek: onarım
+v120_gu_dl_63	cut	C0 M1 H1 Y1 O0 G2		geçen yıl bu zaman: tanıdık; ikinci okumada düştü
+v120_gu_dl_64	cut	C0 M1 H1 Y1 O0 G2		ilk kez yaptığımız: genel

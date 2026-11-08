@@ -1,0 +1,60 @@
+gs_evlilik_05	cut	C0 M1 H1 Y2 O0 G2		teklif biçimi: her listede var
+pr_evlilik_02	cut	C0 M1 H0 Y1 O0 G2		"ne kadar değiştirir" ölçeği: soyut
+pr_evlilik_03	cut	C7 M1 H0 Y1 O0 G2		ilk kelime: çağrışım oyunu
+pr_evlilik_08	cut	C7 M1 H0 Y1 O0 G2		pratik konu listesi
+pr_evlilik_10	cut	C8 M2 H1 Y1 O1 G2		kendine ayrılan zaman: ev_sr_04'te
+v108_pr_evlilik_01	cut	C0 M1 H0 Y1 O0 G2		slogan seçmek
+v108_pr_evlilik_05	cut	C0 M2 H1 Y1 O1 G2		ritüel listesi: ev_sr_02 daha iyi
+v108_who_evlilik_02	cut	C7 M0 H0 Y1 O0 G2		bütçeyi kim takip eder
+v108_who_evlilik_03	cut	C7 M0 H0 Y1 O0 G2		kim araştırır
+v112_ev_kk_01	cut	C0 M1 H0 Y0 O0 G2		Kaç Kalp emekli; bariz
+v112_ev_kk_02	rewrite	R2 M2 H1 Y1 O1 G2		kendime ait köşe → neyi kendine saklarsın (ev_sr_04)
+v112_ev_kk_03	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v112_ev_kk_04	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v112_ev_kk_05	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v112_ev_sr_01	cut	C0 M1 H0 Y1 O0 G2		ayakta tutan şeyler: genel
+v112_ev_sr_02	cut	C0 M1 H0 Y1 O0 G2		birlikte kurulacaklar: genel
+v112_ev_sr_03	cut	C8 M1 H1 Y1 O1 G2		karar öncesi iyi gelen: sr_05 aynı
+v112_ev_sr_04	cut	C0 M1 H0 Y1 O0 G2		vazgeçilmeyenler: genel
+v112_ev_sr_05	keep	K M2 H1 Y2 O2 G2		ortak karar biçimi: biri sesli, biri sessiz düşünür
+v120_ev_kk_01	cut	C0 M1 H0 Y1 O1 G2		Kaç Kalp emekli; kıyas
+v120_ev_kk_02	cut	C0 M1 H0 Y0 O0 G2		Kaç Kalp emekli; bariz
+v120_ev_kk_03	cut	C0 M1 H0 Y0 O0 G2		Kaç Kalp emekli; bariz
+v120_ev_kk_04	cut	C0 M2 H0 Y1 O1 G2		Kaç Kalp emekli
+v120_ev_kk_05	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v120_ev_pr_01	cut	C0 M1 H1 Y1 O1 G2		ilk yılı zorlayan: genel kanı
+v120_ev_pr_02	rewrite	R4 M2 H2 Y2 O1 G2		yaşlı çiftlere imrenmek → Sırala (Yan Yana ailesi sıfırlandı)
+v120_ev_sr_01	keep	K M2 H2 Y2 O2 G2		evlilikte tedirgin eden: kırılganlık
+v120_ev_sr_02	keep	K M2 H2 Y2 O2 G2		büyüdüğün evden taşınacak olan: sofra, tartışmayı kapatma
+v120_ev_sr_03	cut	C0 M1 H0 Y1 O0 G2		"biz"in güzel yanı: genel
+v120_ev_sr_04	keep	K M2 H2 Y2 O2 G2		evlilik fikrini ne etkiledi: ailem mi diziler mi
+v120_ev_sr_05	keep	K M2 H1 Y2 O2 G2		daha sık duymak istenen söz: "haklısın"
+v120_ev_tt_01	cut	C0 M1 H0 Y1 O1 G2		Bu mu O mu emekli; hesap Para'da
+v120_ev_tt_02	cut	C0 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+v120_ev_tt_03	rewrite	R3 M2 H1 Y2 O1 G2		ayrı tatil → Bayrak ev_by_04
+v120_ev_tt_04	cut	C0 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+v120_ev_tt_05	rewrite	R3 M2 H1 Y2 O1 G2		terapist → Bayrak ev_by_06
+v120_ev_tt_06	cut	C0 M0 H0 Y1 O1 G2		Bu mu O mu emekli; yüzük
+v120_ev_tt_07	cut	C8 M1 H0 Y1 O0 G2		Bu mu O mu emekli; karar biçimi sr_05'te
+v120_ev_tt_08	cut	C0 M1 H0 Y1 O1 G2		Bu mu O mu emekli
+v120_ev_tt_09	cut	C0 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+v120_ev_wm_01	cut	C0 M1 H1 Y1 O1 G2		yaşlanınca el ele: tatlı ama tahmin edilebilir
+v120_ev_wm_02	cut	C0 M0 H0 Y1 O0 G2		ritüel ekleyen: belirsiz
+v120_ev_wm_03	keep	K M1 H2 Y2 O2 G2		"bir gece düşünelim" diyen: gerçek, gülümseten
+v120_ev_wm_04	keep	K M2 H2 Y2 O2 G2		bizden söz ederken gülümseyen: takdir
+v120_ev_wm_05	cut	C0 M0 H0 Y1 O0 G2		hayal kuran: genel
+v120_ev_wm_06	cut	C0 M0 H0 Y0 O0 G2		mektup varsayımı
+v120_ev_ww_01	keep	K M2 H2 Y2 O2 G1		sen zaman istiyorsun, o hazır: gerçek ayrışma
+v120_ev_ww_02	keep	K M2 H2 Y2 O2 G2		arkadaş boşanıyor ve seni düşündürdü
+v120_ev_ww_03	keep	K M2 H1 Y2 O2 G2		"ne zaman evleniyorsunuz?" baskısı: çok Türk
+v120_ev_ww_04	cut	C0 M1 H0 Y1 O0 G2		aksayan baş başa akşam: genel
+v120_ev_ww_05	cut	C6 M2 H0 Y0 O0 G2		korkuyu dinlemek: dört seçenek de bariz doğru
+v120_ev_ww_06	keep	K M2 H2 Y2 O2 G2		kalabalıkta evlilik şakası kırdı: onarım
+v120_ev_ww_07	cut	C0 M2 H0 Y1 O1 G2		kendi zamanı azaldı: ev_sr_04 taşıyor
+v120_ev_ww_08	keep	K M2 H2 Y2 O2 G2		düğünden dönerken "nasıl bir evlilik isteriz?"
+v120_rv_v108_pr_evlilik_04	cut	C0 M1 H1 Y2 O1 G2		ilk kime danışırsın: kısa bilgi
+v120_rv_v108_wwyd_evlilik_03	cut	C8 M1 H0 Y1 O0 G2		ev işi paylaşımı: Birlikte Yaşam'da
+v120_rv_v108_wwyd_evlilik_05	cut	C8 M2 H1 Y1 O1 G2		geç saat, telefon: Kıskançlık/Sınırlar'da
+v120_rv_who_evlilik_01	cut	C8 M0 H0 Y1 O0 G2		düğün listesi: Düğün & Nişan konusu
+v120_rv_who_evlilik_02	cut	C7 M0 H0 Y0 O0 G2		evrak kontrolü
+wyr_evlilik_03	cut	C0 M1 H0 Y1 O0 G2		teklif ortamı: Bu mu O mu emekli

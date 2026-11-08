@@ -1,0 +1,125 @@
+// Neşter II — Para: paranın anlamı ve aileden gelen para hikâyesi (çocukluk, sesler, cömertlik, para ve duygu).
+// Günlük alışkanlıklar, bütçe, hayat pahalılığı ve ailelerle bugünkü para pratikleri Para & Hayat'ta; aynı fikir iki yerde yok.
+// Hangimiz bu konuda sıfıra indi (Para & Hayat taşıyor).
+
+@ pack=para tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n2_pa_yy_01 predict replaces=pr_para_04
+tr: Kendine almaya kıyamadığın bir şeyi başkası için hiç düşünmeden aldığın olur mu? // Sık sık, kendime hep en son sıra gelir // Ara sıra, özel günlerde // Pek değil, kendime de cömertimdir // Tam tersi, kendime daha kolay alırım
+
+# v120_n2_pa_yy_02 predict depth=3 te=yakınlık fu=validate
+tr: Çocukken evde para sıkışınca bunu en çok nereden anlardın? // Sofradan // Annemle babamın sesinden // Bir şey istediğimde aldığım cevaptan // Anlamazdım, bizden saklanırdı // Hiç sıkışmazdı ya da ben öyle sanırdım
+
+# v120_n2_pa_yy_03 predict construct=capitalization te=takdir fu=capitalize
+tr: Parayla ilgili en çok hangisiyle gurur duyarsın? // Kimseden almadan ayakta durmakla // Borçlanmadan büyük bir şey almakla // Aileme destek olabilmekle // Biriktirip bir hayali gerçekleştirmekle // Birine sessizce yardım etmekle
+
+# v120_n2_pa_yy_04 predict construct=shared_meaning
+tr: Senin için “zengin hissetmek” en çok hangisine benzer? // Menüde fiyata bakmadan sipariş vermek // Faturayı açarken içimin sıkılmaması // Sevdiklerime hesapsız hediye alabilmek // Bir ay çalışmasam da paniğe kapılmamak // İşimi sırf para için yapmamak
+
+# v120_n2_pa_yy_05 predict construct=shared_meaning
+tr: Bir şeyi “çok pahalı” bulduğunda içinden en çok neyle kıyaslarsın? // Kaç saatlik emeğime denk geldiğiyle // Eskiden kaça olduğuyla // Onunla başka neler alınabileceğiyle // Beni ne kadar mutlu edeceğiyle
+
+# v120_n2_pa_yy_06 predict tone=light depth=1 construct=play te=neşe
+tr: Hangi harcamayı yaparken içinden “annem görse ne derdi” diye geçer? // Pahalı bir kahve // Kargo ücreti // Taksi // Bir bakım ürünü // Bir oyun ya da uygulama
+
+# v120_n2_pa_yy_07 predict construct=shared_meaning
+tr: Çok paran olsa bile hayatında neyi aynen bırakırdın? // Oturduğum semti // İşimi // Sabah rutinimi // Arkadaş çevremi // Eski ama sevdiğim eşyalarımı
+
+# v120_n2_pa_yy_08 predict construct=appreciation depth=3 te=takdir fu=validate
+tr: Birinin sana parayla yaptığı, hiç unutmadığın iyilik hangisine benziyor? // Zor bir anda sessizce borç vermesi // Bir okul ya da kurs masrafını üstlenmesi // Hiç beklemediğim bir anda harçlık vermesi // Geri istemeyeceğini söyleyerek yardım etmesi
+
+# v120_n2_pa_yy_09 predict construct=shared_meaning
+tr: Bir çocuğa paraya dair tek bir şey öğretebilsen hangisi olurdu? // Biriktirmeyi // Paylaşmayı // Emeğin değerini // Pazarlık etmeyi // Harcamaktan korkmamayı
+
+# v120_n2_pa_sr_01 sirala replaces=v120_pa_sr_02 construct=appreciation te=takdir
+tr: Paraya bakışta partnerinin hangi yanını biraz kapmak isterdin? // Keyfine harcamayı bilmesini // Planlı olmasını // Pazarlıktaki rahatlığını // Hayır diyebilmesini // Cömertliğini
+
+# v120_n2_pa_sr_02 sirala replaces=v112_pa_sr_04 construct=shared_meaning te=yakınlık
+tr: Birlikte yaptığımız hangi harcama sana en çok “biz” hissettirir? // Bir yolculuk // Ev için bir eşya // Bir aile büyüğüne hediye // Bir yardım ya da bağış // Güzel bir akşam yemeği
+
+# v120_n2_pa_sr_03 sirala
+tr: Para konusunda hangisi sana en zor gelir? // Kendime para harcamak // Birinden borç istemek // Pazarlık etmek // Birine hayır demek // Bir fiyatı yüksek sesle sormak
+
+# v120_n2_pa_sr_04 sirala tone=light construct=shared_meaning te=neşe
+tr: Paraya dair bu sözlerden hangisi sende hâlâ en çok çalışıyor? // Ayağını yorganına göre uzat // Ak akçe kara gün içindir // Damlaya damlaya göl olur // Para elin kiridir // Borç yiğidin kamçısıdır
+
+# v120_n2_pa_sr_05 sirala construct=shared_meaning
+tr: Senin için “yeterince para” en çok hangisini karşılayabilmek demek? // Kirayı ve faturaları düşünmeden ödemek // Ailemize destek olabilmek // Yılda bir tatil // Her ay biraz birikim // Küçük keyiflere izin vermek
+
+# v120_n2_pa_sr_06 sirala construct=repair depth=3 te=onarım ev=gottman_1998
+tr: Parayla ilgili bir gerginliğin altında sende çoğu zaman ne yatar? // Güvende olma ihtiyacı // Özgürlüğümün kısılması // Adalet duygusu // Aileden gelen alışkanlıklar // Gelecek kaygısı
+
+# v120_n2_pa_sr_07 sirala tone=light depth=1 te=neşe
+tr: Çocukken sana hangisi en büyük lüks gibi gelirdi? // Dışarıda yemek yemek // Tatile gitmek // Markalı bir ayakkabı // Paket paket çikolata // Yepyeni bir okul çantası
+
+# v120_n2_pa_sr_08 sirala depth=3
+tr: Parayla ilgili hangi deneyim seni en çok büyüttü? // İlk maaşım // İlk borcum // Bir şeyi kaybetmek // Birine yardım edebilmek // Ailemin zor bir dönemi
+
+# v120_n2_pa_so_01 what_would_you_do construct=responsiveness
+tr: Sevgilin sana pahalı bir hediye aldı; içinden “bu paraya yazık” geçti. Ne yaparsın? // Çok sevindiğimi söyler, gerisini içimde tutarım // Teşekkür eder, bir dahakine sade olsun derim // Neden bunu seçtiğini merakla sorarım // Hediyeden çok düşüncesine odaklanırım
+
+# v120_n2_pa_so_02 what_would_you_do te=yakınlık
+tr: Çocukken çok istediğin ama alınamayan oyuncağı bir vitrinde gördün; artık alabilirsin. Ne yaparsın? // Hemen alırım, içimdeki çocuk için // Gülümser, fotoğrafını çekerim // Bir çocuğa hediye ederim // Alırım ama kimseye söylemem
+
+# v120_n2_pa_so_03 what_would_you_do construct=responsiveness depth=3 te=duyarlılık fu=validate ev=laurenceau_1998
+tr: Sevgilin, ailesinin para yüzünden yaşadığı zor bir dönemi ilk kez anlatıyor. Ne yaparsın? // Sözünü kesmeden sonuna kadar dinlerim // Bunun onu nasıl etkilediğini sorarım // Kendi ailemden benzer bir an anlatırım // Sarılırım, sözden çok yanında olurum
+
+# v120_n2_pa_so_04 what_would_you_do construct=repair depth=3 te=onarım
+tr: Sevgilin, senin ailenin parayı konuşma biçimini biraz rahatsız edici bulduğunu söyledi. Ne yaparsın? // Neyin rahatsız ettiğini merakla sorarım // Ailemi anlatırım, öyle büyüdük derim // Hak veririm, ben de bazen bunalıyorum // Bizim evde nasıl olsun, onu konuşuruz
+
+# v120_n2_pa_so_05 what_would_you_do tone=light depth=1 construct=shared_meaning te=neşe
+tr: Bir arkadaşın, sofrada ikinizin ne kadar kazandığını soruverdi. Ne yaparsın? // Açık açık söylerim // Şakayla geçiştiririm // “Bize yetiyor” deyip gülerim // Sevgilime bakıp onun cevabını beklerim
+
+# v120_n2_pa_so_06 what_would_you_do
+tr: Doğum gününde sevgilin “ne istersen al, benden” dedi. Ne yaparsın? // Gerçekten istediğim pahalı şeyi seçerim // Küçük bir şey seçip gerisini sakla derim // Birlikte yaşayacağımız bir şey seçerim // Seçmeyi ona bırakırım
+
+# v120_n2_pa_so_07 what_would_you_do tone=light depth=1 construct=play te=neşe
+tr: Kafede yan masadaki çift hesap yüzünden tartışıyor ve her kelimesini duyuyorsunuz. Ne yaparsın? // Göz göze gelip gülümseriz // Kimin haklı olduğunu fısıldaşırız // “Bize benziyorlar mı?” diye konuyu açarım // Duymazdan gelip sohbete dönerim
+
+# v120_n2_pa_so_08 what_would_you_do te=duyarlılık fu=validate
+tr: Bir tanıdığın sürekli yeni araba, yeni ev paylaşıyor; bu akşam içinde bir sızı var. Ne yaparsın? // Sevgilime açıkça söylerim // Bir süre paylaşımlarını sessize alırım // Bizim küçük keyiflerimizi hatırlarım // Gülüp geçerim, vitrin bu
+
+# v120_n2_pa_gs_01 daily replaces=k_ph_d_07 construct=shared_meaning depth=3 pres=conversation fu=action
+tr: Büyüdüğün evden paraya dair hangi alışkanlık bizim hayatımıza da girsin, hangisi kapıda kalsın?
+
+# v120_n2_pa_gs_02 daily construct=curiosity tone=light depth=1 pres=memory_prompt te=neşe
+tr: Çocukken harçlığın eline geçince ilk nereye koşardın?
+
+// Hangi Bayrak? — durum bir başkası hakkında; konuşma cümlesi "biz"e döner.
+@ pack=para tone=deep depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_n2_pa_by_01 red_green replaces=v120_pa_bg_05 construct=autonomy
+tr: Biri, ilişkiden önceki birikimini “bu benim güvencem” deyip evlendikten sonra da ortak paraya katmıyor.
+talk: Bizde “benim param” ile “bizim paramız” arasındaki çizgi nerede olsun?
+
+# v120_n2_pa_by_02 red_green construct=family_boundaries
+tr: Biri, sevgilisinin harcamalarını sık sık “bizim evde buna para verilmezdi” diye yorumluyor.
+talk: Ailelerimizin para sesi aramızda ne zaman konuşuyor; bunu fark edebiliyor muyuz?
+
+# v120_n2_pa_by_03 red_green tone=light
+tr: Biri, sevgilisine aldığı pahalı hediyenin fiyat etiketini bilerek kutunun içinde bırakıyor.
+talk: Bir hediyenin fiyatını bilmek sana ne anlatır: emek mi, gösteriş mi, hiçbiri mi?
+
+# v120_n2_pa_by_04 red_green
+tr: Biri, ilk buluşmalarda hesabın hep kendisi tarafından ödenmesini bir saygı göstergesi sayıyor.
+talk: İlk zamanlarımızda hesap kimdeydi; bugün bizde nasıl olsun isteriz?
+
+# v120_n2_pa_by_05 red_green construct=family_boundaries
+tr: Biri, ilişkiyi ciddiye almadan önce sevgilisinin ailesinin maddi durumunu öğrenmek istiyor.
+talk: Birbirimizin ailesinin maddi hâlini ne zaman öğrendik, bu bizde bir şey değiştirdi mi?
+
+# v120_n2_pa_by_06 red_green construct=self_disclosure
+tr: Biri, yeni sevgilisine daha ilk aylarda bütün borçlarını ve kart ekstresini gösteriyor.
+talk: Para konusunda ne kadar erken ve ne kadar açık olmak bize iyi gelirdi?
+
+# v120_n2_pa_by_07 red_green construct=family_boundaries
+tr: Biri, ilk ikramiyesiyle sevgilisine danışmadan anne babasını tatile gönderiyor.
+talk: Ailemizi sevindirmek ile birlikte karar vermek arasında bizim dengemiz nerede?
+
+# v120_n2_pa_by_08 red_green replaces=v120_pa_bg_08
+tr: Biri, sevgilisine verdiği küçük borçları bir deftere yazıp zamanı gelince nazikçe hatırlatıyor.
+talk: Aramızda para alıp vermek nasıl olsun: hesap mı tutalım, unutup gidelim mi?
+
+# v120_n2_pa_by_09 red_green replaces=v120_pa_bg_01
+tr: Biri, maaşının tam rakamını sevgilisine söylemiyor ama ortak masrafların hep fazlasını üstleniyor.
+talk: Rakamı bilmek mi güven verir, emeği görmek mi? Bize hangisi yeter?

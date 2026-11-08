@@ -1,0 +1,146 @@
+// 1.2 Neşter II — Altın Çıta — dokunus (tier 1, tone light/deep; flörtöz değil, cinsel değil).
+// Kalan aileler: günlük, Fark Ettim, Hangi Bayrak?, Yan Yana, Sen Olsan, Hangimiz, Sırala. Hızlı Tur sıfıra indi.
+
+// ---- Günün sorusu
+@ pack=dokunus tone=light depth=2 construct=responsiveness te=yakınlık fu=curiosity
+
+# v120_n2_dk_gs_01 daily pres=memory_prompt construct=shared_meaning replaces=v110_dk_dl_06
+tr: İlk öpüşmemizden aklında kalan, benim büyük ihtimalle hiç hatırlamadığım ayrıntı ne?
+
+# v120_n2_dk_gs_02 daily construct=self_disclosure te=merak
+tr: Çocukken senin evinde sevgi nasıl gösterilirdi: sarılarak mı, sözle mi, yoksa soyulup getirilen bir tabak meyveyle mi?
+
+# v120_n2_dk_gs_03 daily construct=support te=destek fu=action
+tr: Bugün sana bir sarılma borçlu olsam, hangi saatte gelmesini isterdin? Neden o saat?
+
+# v120_n2_dk_gs_04 daily pres=memory_prompt
+tr: Ben yanında yokken bir dokunuşumu hatırladığın oldu mu? Hangisiydi?
+
+// ---- Fark Ettim
+@ pack=dokunus tone=light depth=2 construct=appreciation te=takdir fu=capitalize ev=algoe_2016
+
+# v120_n2_dk_fe_01 fark_ettim
+tr: Onun sana dokunma biçimi ilk zamanlardan bu yana nasıl değişti? Bu değişim sana onun hakkında ne söylüyor?
+
+// ---- Hangi Bayrak?
+@ pack=dokunus tone=deep depth=2 construct=autonomy te=merak fu=curiosity
+
+# v120_n2_dk_by_01 red_green replaces=v120_do_bg_01
+tr: Biri, beş yıllık sevgilisine her sarılmadan önce "şimdi sarılabilir miyim?" diye soruyor.
+talk: Sormak sana özen gibi mi gelir, mesafe gibi mi? Bizde ne zaman sormak iyi olur?
+
+# v120_n2_dk_by_02 red_green replaces=v120_do_bg_04
+tr: Biri, sevgilisi sarılmak isteyince "şu an olmaz" deyip hiçbir açıklama yapmıyor.
+talk: Bir "şimdi değil"in yanında açıklama ister misin? Bizde bu cümle nasıl söylenince kırmaz?
+
+# v120_n2_dk_by_03 red_green construct=shared_meaning replaces=v120_do_bg_06
+tr: Bir çiftte biri, sabah aceleyle sarılmadan evden çıkınca öbürü bütün gün buna takılıyor.
+talk: Bizde hangi sarılma atlanırsa gün eksik kalır, hangisi atlansa da olur?
+
+# v120_n2_dk_by_04 red_green construct=family_boundaries replaces=v120_do_bg_07
+tr: Biri, ailesi salondayken mutfakta sevgilisine sarılıp kaçamak bir öpücük çalıyor.
+talk: Ailelerimiz evdeyken bizim dokunuş çizgimiz nerede? Kaçamak bize tatlı mı gelir, tedirgin mi eder?
+
+# v120_n2_dk_by_05 red_green construct=repair te=onarım ev=gottman_1998 replaces=v120_do_bg_09
+tr: Bir çiftte biri, tartışma tam kızışmışken lafı kesip öbürüne sarılıyor.
+talk: Kavganın ortasında gelen bir sarılma sana barış mı der, susturma mı?
+
+# v120_n2_dk_by_06 red_green construct=self_disclosure replaces=v120_do_bg_12
+tr: Biri, sarılmak istediğinde hiç söylemiyor; sevgilisinin yanına gelip sessizce bekliyor.
+talk: Biz dokunuş isteğimizi nasıl belli ediyoruz: işaretle mi, sözle mi? Hangisi daha kolay?
+
+# v120_n2_dk_by_07 red_green construct=shared_meaning replaces=v120_do_bg_10
+tr: Bir çiftte hep aynı kişi masaj yapıyor, öbürü hep alıyor; ikisi de bu düzenden memnun görünüyor.
+talk: Dokunuşta bizde bir denge var mı? Olmasa bir şey eksilir mi, yoksa herkes sevdiğini mi yapar?
+
+# v120_n2_dk_by_08 red_green
+tr: Biri, uyurken kimsenin ona değmesini istemiyor; sevgilisi ise sarılarak uyumanın hayalini kurmuştu.
+talk: Uyurken yakınlık bizde nasıl olsun? Ayrı köşelerde uyumak sana ne anlatır?
+
+# v120_n2_dk_by_09 red_green construct=responsiveness
+tr: Biri, arkadaşlarıyla otururken elini bütün akşam sevgilisinin dizinde tutuyor.
+talk: Dışarıda bir dokunuş bize "buradayım" mı der, "benimsin" mi? Hangisi bize iyi gelir?
+
+// ---- Yan Yana
+@ pack=dokunus tone=light depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n2_dk_yy_01 predict replaces=v120_do_kk_01
+tr: Birkaç gün yeterince dokunamayınca bu sende nasıl belli olur? // Huysuzlanırım // Daha çok yanına sokulurum // Fark etmem bile // Açıkça söylerim // Gereksiz şeylere alınırım
+
+# v120_n2_dk_yy_02 predict depth=1 replaces=v110_dk_tt_06,v120_do_hz_03
+tr: Dokunuşta hangisi sana daha iyi gelir? // Veren olmak // Alan olmak // İkisi aynı anda // Güne göre değişir
+
+# v120_n2_dk_yy_03 predict depth=1 construct=play te=neşe
+tr: Bir sarılmanın "iyi" olduğunu sana en çok ne söyler? // Ne kadar sürdüğü // Ne kadar sıkı olduğu // Önce kimin bıraktığı // Nefeslerimizin yavaşlaması
+
+# v120_n2_dk_yy_04 predict depth=1 construct=shared_meaning te=neşe
+tr: Bir davette elini tuttuğumda bu sana en çok ne anlatır? // "Buradayım" // "Sakin ol" // "Seninle gurur duyuyorum" // "Hadi kalkalım artık"
+
+# v120_n2_dk_yy_05 predict depth=1 construct=play te=neşe
+tr: Sabah ilk dokunuş senin için nasıl olmalı? // Hiç dokunulmasın, önce kahve // Kısa bir öpücük // Uzun, uykulu bir sarılma // Saçımın okşanması
+
+# v120_n2_dk_yy_06 predict depth=1 construct=play te=neşe
+tr: Seni en hızlı uyutan dokunuş hangisi? // Saçımın okşanması // Sırtımın kaşınması // Elimin tutulması // Ayaklarımızın değmesi // Kolunun üstümde olması
+
+# v120_n2_dk_yy_07 predict construct=autonomy
+tr: Hangi durumda dokunulmak sana yük gibi gelir? // Kalabalıkta // Çok yorgunken // Habersiz gelince // Bir işe dalmışken // Neredeyse hiçbir zaman
+
+// ---- Sen Olsan Ne Yapardın?
+@ pack=dokunus tone=light depth=2 construct=responsiveness te=duyarlılık fu=curiosity
+
+# v120_n2_dk_so_01 what_would_you_do construct=repair te=onarım fu=validate
+tr: Sevgilin eve sinirli geldi; sarılmak için kollarını açtın ama yanından geçip gitti. Ne yaparsın? // Bir süre kendi hâline bırakırım // Peşinden gidip ne olduğunu sorarım // Biraz alınırım, söylerim // Sonra bir çay götürürüm
+
+# v120_n2_dk_so_02 what_would_you_do construct=shared_meaning te=yakınlık fu=action
+tr: Sevgilin bir öneriyle geldi: her akşam yatmadan beş dakika telefonsuz sarılmak. Ne yaparsın? // Hemen varım derim // Denerim ama beş dakika uzun gelir // Bir hafta deneyip sonra konuşalım derim // Önce gülerim, sonra kabul ederim
+
+# v120_n2_dk_so_03 what_would_you_do depth=1 te=yakınlık
+tr: Kalabalık bir otobüste ayakta duruyorsunuz; sevgilin sana yaslanıp gözlerini kapattı. Ne yaparsın? // Kıpırdamadan dururum // Belinden tutarım // Kulağına bir şey fısıldarım // Yer açılınca onu oturturum
+
+# v120_n2_dk_so_04 what_would_you_do depth=1 construct=support te=destek
+tr: Sevgilin hasta ve sana bulaştırmamak için sarılmak istemiyor. Ne yaparsın? // Yine de sarılırım // Uzaktan bir öpücük atarım // Battaniyesini düzeltip yanında otururum // Ayaklarına masaj öneririm
+
+// ---- Hangimiz?
+@ pack=dokunus tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n2_dk_hg_01 who_more
+tr: Hangimiz sarılırken önce bırakan taraftır?
+
+# v120_n2_dk_hg_02 who_more
+tr: Hangimiz ötekinin saçıyla farkında olmadan oynar?
+
+# v120_n2_dk_hg_03 who_more
+tr: Hangimiz bir sarılmayı "bir dakika daha" diye uzatır?
+
+# v120_n2_dk_hg_04 who_more
+tr: Hangimiz yolda yürürken ötekini hep kaldırımın iç tarafına alır?
+
+# v120_n2_dk_hg_05 who_more
+tr: Hangimiz misafirlik dönüşü arabaya biner binmez ötekinin elini tutar?
+
+// ---- Sırala
+@ pack=dokunus tone=light depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n2_dk_sr_01 sirala construct=shared_meaning
+tr: Dokunuş bizde en çok hangi işe yarıyor? // Barışmaya // Sakinleşmeye // Uykuya dalmaya // "Seni gördüm" demeye // Gülmeye
+
+# v120_n2_dk_sr_02 sirala depth=1 construct=play te=neşe
+tr: El ele tutuşmak en çok nerede güzel? // Sahilde // Kalabalık bir çarşıda // Arabada, vitesin üstünde // Hastane koridorunda // Sinemanın karanlığında
+
+# v120_n2_dk_sr_03 sirala construct=responsiveness te=yakınlık
+tr: Hangi dokunuşla kendini çocuk gibi sevilmiş hissedersin? // Saçımın okşanması // Üstümün örtülmesi // Alnımdan öpülmek // Yanağımın sıkılması // Karşıdan karşıya elimden tutulmak
+
+# v120_n2_dk_sr_04 sirala construct=repair te=onarım ev=gottman_1998
+tr: Bir kırgınlıktan sonra hangisi sana en çok "özür" gibi gelir? // Elimin sıkıca tutulması // Alnımdan öpülmek // Arkadan sarılmak // Saçımın okşanması // Yanıma usulca oturulması
+
+# v120_n2_dk_sr_05 sirala construct=capitalization te=neşe
+tr: Bir başarını kutlarken hangi dokunuşu istersin? // Havaya kaldırılmak // Sıkı bir sarılma // Bir çak // Alnımdan öpülmek // Elimin bırakılmaması
+
+# v120_n2_dk_sr_06 sirala construct=shared_meaning te=yakınlık
+tr: Hangisi sana en çok "yuva" hissi verir? // Kapıda karşılanmak // Kanepede ayaklarımın kucağa alınması // Sofrada dizlerimizin değmesi // Uyurken sırtıma el konması // Mutfakta arkadan sarılmak
+
+# v120_n2_dk_sr_07 sirala depth=1 construct=play te=neşe
+tr: Uzun bir yolculukta hangisi en güzel? // Omzuna yaslanıp uyumak // Vitesin üstünde el ele // Kulaklığın bir tekini paylaşmak // Kol dayanağını paylaşmak // Battaniyeyi bölüşmek
+
+# v120_n2_dk_sr_08 sirala depth=1 construct=play te=neşe
+tr: Hangi mevsimin dokunuşunu en çok seversin? // Kışın soğuk elleri ısıtmak // Yazın serin çarşafta ayak ayağa // Sonbaharda yağmurda tek şemsiye // Baharda çimde başımı dizine koymak

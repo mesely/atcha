@@ -1,0 +1,172 @@
+// Neşter II — eglenceli (Eğlenceli): amaçlı oyun. Kahkaha bir ana, bir iç şakaya, ilişkideki küçük bir davranışa bağlanır.
+
+// Yan Yana — ikisi de kendini anlatır; seçenekler bir sahne çağırır.
+@ pack=eglenceli tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n2_eg_yy_01 predict construct=self_disclosure replaces=v112_eg_sr_02
+tr: Birlikte bir oyun oynarken genelde hangi rolü üstlenirsin? // Stratejiyi kuran // Riski alan // Kaybedeni kurtaran // Ortamı güldüren // Kuralları bilen
+
+# v120_n2_eg_yy_02 predict construct=responsiveness depth=2 te=yakınlık replaces=v120_eg_kk_07
+tr: Gün içinde sevgiline komik bir video attığında, çoğu zaman aslında ne demek istersin? // Aklımdasın // Bunu ancak sen anlarsın // Biraz sıkıldım, bana yaz // Sadece gülmeni istiyorum
+
+# v120_n2_eg_yy_03 predict construct=repair depth=2 te=onarım
+tr: Küçük bir tartışmayı şakayla tatlıya bağlamak istediğinde en çok hangisini denersin? // Komik bir ses taklidi // Eski bir iç şakamız // Abartılı bir özür // Gıdıklamak ya da sarılmak
+
+# v120_n2_eg_yy_04 predict construct=self_disclosure
+tr: Arkadaş ortamında hangi espri türüyle tanınırsın? // Yüzüm gülmeden, kuru kuru // Taklitle, sesle // Kendime gülerek // Tek kelimelik zamanlamayla // Espri yapmam, iyi gülerim
+
+# v120_n2_eg_yy_05 predict
+tr: Bir aile yemeğinde gülme krizi gelince ne yaparsın? // Tabağıma bakıp nefesimi tutarım // Masanın altından sana dokunurum // Mutfağa kaçarım // Dayanamam, patlarım
+
+# v120_n2_eg_yy_06 predict construct=self_disclosure
+tr: Çocukluğundan kalan, hâlâ kendini tutamadığın bir oyun hangisi? // Kaldırımda çizgilere basmamak // Her kararı taş kâğıt makasla vermek // Plakalardan kelime türetmek // Kafamdan hikâye uydurmak
+
+# v120_n2_eg_yy_07 predict
+tr: Biri sana şaka yaptığında ilk tepkin hangisine yakın? // Kahkahayı basarım // Bozulmuş gibi yaparım // Hemen intikam planlarım // Kanarım, her seferinde kanarım
+
+// Hangimiz — sevimli tuhaflık, güçlü yan; hemen bir anı çağırır.
+@ pack=eglenceli tone=light depth=1 construct=play te=neşe fu=curiosity ev=none
+
+# v120_n2_eg_hg_01 who_more replaces=v120_eg_kk_04
+tr: Hangimiz öbürünün taklidini daha iyi yapar?
+
+# v120_n2_eg_hg_02 who_more
+tr: Hangimiz evde tek başınayken avazı çıktığı kadar şarkı söyler?
+
+# v120_n2_eg_hg_03 who_more
+tr: Hangimiz bir hayvanla konuşurken sesini tamamen değiştirir?
+
+# v120_n2_eg_hg_04 who_more
+tr: Hangimiz gülerken en tuhaf sesi çıkarır?
+
+# v120_n2_eg_hg_05 who_more
+tr: Hangimiz bir oyunda blöf yaparken yüzünü hiç bozmadan durabilir?
+
+# v120_n2_eg_hg_06 who_more
+tr: Hangimiz bir kuyrukta beklerken bile bir oyun uydurur?
+
+# v120_n2_eg_hg_07 who_more
+tr: Hangimiz eşyalara isim takar?
+
+// Hızlı Tur — her ikilik bir oyun anında nasıl davrandığını söyler, trivia değil.
+@ pack=eglenceli tone=light depth=1 construct=play te=neşe fu=curiosity ev=none
+
+# v120_n2_eg_ht_01 hizli_tur replaces=v120_eg_kk_03
+tr: Bir oyunda seninle: aynı takımda mı, karşı karşıya mı? // Aynı takımda // Karşı karşıya
+
+# v120_n2_eg_ht_02 hizli_tur construct=support te=destek replaces=v120_eg_kk_05
+tr: Yorgun bir akşam: saçma bir oyun mu, uzun bir sohbet mi? // Saçma bir oyun // Uzun bir sohbet
+
+# v120_n2_eg_ht_03 hizli_tur replaces=wyr_eglenceli_02
+tr: Ömür boyu: her yere beş dakika geç mi, yarım saat erken mi? // Beş dakika geç // Yarım saat erken
+
+# v120_n2_eg_ht_04 hizli_tur construct=capitalization
+tr: Birlikte bir iddia ya da yarışma kazanınca: herkese mi anlatırız, aramızda mı kalır? // Herkese anlatırız // Aramızda kalır
+
+# v120_n2_eg_ht_05 hizli_tur
+tr: Bir esprin yanlış anlaşılınca: hemen açıklar mısın, üstüne bir espri daha mı yaparsın? // Hemen açıklarım // Bir espri daha yaparım
+
+# v120_n2_eg_ht_06 hizli_tur
+tr: Gülme krizine girince: durdurabilir misin, herkesi de bulaştırır mısın? // Durdurabilirim // Herkese bulaştırırım
+
+# v120_n2_eg_ht_07 hizli_tur
+tr: Bir sürprizi: son ana kadar saklar mısın, heyecandan ağzından mı kaçırırsın? // Son ana kadar saklarım // Ağzımdan kaçırırım
+
+# v120_n2_eg_ht_08 hizli_tur
+tr: Oyunda kaybedince: hemen rövanş mı, bir süre o oyunun adını anmamak mı? // Hemen rövanş // Bir süre adını anmam
+
+# v120_n2_eg_ht_09 hizli_tur
+tr: Kimse esprini anlamayınca: tekrar mı anlatırsın, kendi kendine mi gülersin? // Tekrar anlatırım // Kendi kendime gülerim
+
+# v120_n2_eg_ht_10 hizli_tur
+tr: Birlikte dans ederken: sen mi yönetirsin, akışa mı uyarsın? // Ben yönetirim // Akışa uyarım
+
+# v120_n2_eg_ht_11 hizli_tur
+tr: Fotoğraf çekilirken: hep aynı poz mu, her seferinde yeni bir surat mı? // Hep aynı poz // Her seferinde yeni surat
+
+# v120_n2_eg_ht_12 hizli_tur
+tr: Bir planın son dakikada değişmesi: heyecan mı, kriz mi? // Heyecan // Kriz
+
+# v120_n2_eg_ht_13 hizli_tur
+tr: Birlikte film izlerken: yorum yaparak mı, tek kelime etmeden mi? // Yorum yaparak // Tek kelime etmeden
+
+# v120_n2_eg_ht_14 hizli_tur
+tr: Hediye alırken: ne istediğini sorar mısın, sürprizden şaşmaz mısın? // Ne istediğini sorarım // Sürprizden şaşmam
+
+# v120_n2_eg_ht_15 hizli_tur
+tr: Gece gülmekten uykumuz kaçınca: konuşmaya devam mı, “hadi artık uyuyalım” mı? // Konuşmaya devam // Hadi artık uyuyalım
+
+# v120_n2_eg_ht_16 hizli_tur construct=responsiveness
+tr: Evde canın sıkılınca: beni oyuna mı çekersin, kendine bir uğraş mı bulursun? // Seni oyuna çekerim // Kendime uğraş bulurum
+
+# v120_n2_eg_ht_17 hizli_tur
+tr: Beni güldürmek için: kendini mi rezil edersin, beni mi? // Kendimi rezil ederim // Seni rezil ederim
+
+# v120_n2_eg_ht_18 hizli_tur
+tr: Bir iddiayı kazanınca: bir ay boyunca hatırlatır mısın, ertesi gün unutur musun? // Bir ay hatırlatırım // Ertesi gün unuturum
+
+# v120_n2_eg_ht_19 hizli_tur
+tr: Tatlı bir intikam: hemen mi alınır, yıllarca mı beklenir? // Hemen alınır // Yıllarca beklenir
+
+// Sen Olsan Ne Yapardın? — dört seçenek de makul; oyunun içinden ilişkiye bakar.
+@ pack=eglenceli tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n2_eg_so_01 what_would_you_do
+tr: İddiayı kaybettin; ceza, sevgilinin seçtiği bir şarkıyı kalabalık bir sofrada söylemek. Ne yaparsın? // Sahnedeymiş gibi söylerim // Cezayı pazarlıkla değiştiririm // Sadece nakaratı söylerim // Önce rövanş isterim
+
+# v120_n2_eg_so_02 what_would_you_do construct=responsiveness depth=2 te=yakınlık
+tr: Sevgilin seni güldürmek için yıllardır aynı esprisini yapıyor ve sen artık gülmüyorsun. Ne yaparsın? // Yine gülerim, onu seviyorum // “Yenisini bekliyorum” diye takılırım // Esprinin sonunu ben söylerim // Gülmem ama sarılırım
+
+# v120_n2_eg_so_03 what_would_you_do
+tr: Birlikte yaptığınız yemek felakete döndü ve misafirler yarım saat sonra kapıda. Ne yaparsın? // Hemen dışarıdan söyleriz // Felaketi menünün yıldızı yaparım // Kahvaltı sofrası kurarız // Misafirlerle yeniden yaparız
+
+# v120_n2_eg_so_04 what_would_you_do construct=shared_meaning te=yakınlık
+tr: Kalabalık bir sofrada sevgilin ikinizin iç şakasını yaptı; kimse anlamadı, sadece sen güldün. Ne yaparsın? // Gülmemi tutamam // Herkese açıklarım // Göz göze gelip susarım // Bir iç şakayla karşılık veririm
+
+# v120_n2_eg_so_05 what_would_you_do construct=self_expansion
+tr: Sevgilin seni yeni hobisine götürdü ve sen o işte tam bir felaketsin. Ne yaparsın? // Gülerek devam ederim // Bir daha gelmem ama keyif alırım // Gizlice çalışıp şaşırtırım // Onu izlemeyi seçerim
+
+# v120_n2_eg_so_06 what_would_you_do
+tr: Hafta sonu için hazırladığın sürpriz son anda iptal oldu; sevgilin heyecanla bekliyor. Ne yaparsın? // Yedek bir sürpriz uydururum // Dürüstçe anlatır, birlikte güleriz // Ertelendi der, merakta bırakırım // Aynı havayı evde kurarım
+
+# v120_n2_eg_so_07 what_would_you_do construct=autonomy depth=2 te=duyarlılık
+tr: Sevgilin eğlenceli bir planla geldi ama sen o akşam evde kalmak istiyorsun. Ne yaparsın? // Kalkıp giderim, eğlenirim // Daha kısa bir versiyonunu öneririm // Başka bir güne ertelemek isterim // Planı eve taşırız
+
+// Hangi Bayrak? — eğlencenin gri alanları: rekabet, sürpriz, şaka, paylaşım, plan.
+@ pack=eglenceli tone=light depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_n2_eg_by_01 red_green construct=responsiveness
+tr: Biri, sevgilisinin doğum günü hediyesini her yıl kendi de çok sevdiği bir etkinliğe çeviriyor: konser, festival, maç.
+talk: Bize hediye bir eşya mı, birlikte yaşanacak bir an mı? Peki kimin zevkine göre?
+
+# v120_n2_eg_by_02 red_green construct=play
+tr: Biri, her akşam saatlerce bilgisayar oyununa gömülüyor; sevgilisi yanında oturuyor, o da buna “birlikte vakit” diyor.
+talk: Yan yana ayrı şeyler yapmak bizde birlikte vakit sayılır mı? Ne zaman sayılmaz?
+
+# v120_n2_eg_by_03 red_green construct=self_expansion
+tr: Biri, hafta sonu planlarını hep sürpriz yapıyor; sevgilisi nereye gittiklerini ancak yolda öğreniyor.
+talk: Bilmemek sende heyecan mı yaratır, huzursuzluk mu? Sürprizin dozu bizde ne kadar?
+
+# v120_n2_eg_by_04 red_green construct=play replaces=v120_eg_bg_11
+tr: Bir çiftin kutu oyunu geceleri o kadar hırslı geçiyor ki oyun neredeyse her seferinde küçük bir küslükle bitiyor.
+talk: Bizde rekabet ne zaman tatlı, ne zaman fazla? Oyunu bırakma zamanını nereden anlarız?
+
+# v120_n2_eg_by_05 red_green replaces=v120_eg_bg_04
+tr: Biri, tatilde her manzarada sevgilisinden “bir tane daha” diyerek onlarca fotoğraf istiyor.
+talk: Anı biriktirmek mi, anı yaşamak mı? Bizim tatilimizde denge nerede?
+
+# v120_n2_eg_by_06 red_green construct=self_expansion replaces=v120_eg_bg_07
+tr: Biri, birlikte gidecekleri tatilin her saatini önceden bir tabloya döküyor.
+talk: Plan sana huzur mu verir, kafes mi? Bizim tatilimizde plan ne kadar olsun?
+
+# v120_n2_eg_by_07 red_green construct=play
+tr: Biri, sevgilisinin evde yaptığı esprileri sosyal medyada kendi esprisi gibi paylaşıyor.
+talk: Aramızda doğan bir espri kimin olur? Paylaşılması hoşuna gider mi?
+
+# v120_n2_eg_by_08 red_green construct=play
+tr: Biri, her 1 Nisan'da sevgilisine inandırıcı bir şaka yapıyor; geçen yılki şaka bütün gün sürdü.
+talk: Bize yapılan bir şakada çizgi nerede: güldüğümüz an mı, inandığımız an mı?
+
+# v120_n2_eg_by_09 red_green construct=autonomy
+tr: Biri, sevgilisini hiç sevmediği hobisine her hafta sonu götürüyor; “zamanla seversin” diyor.
+talk: Birbirimizin hobisine ne kadar ortak olalım? “Sen git, ben kalayım” ne zaman iyi gelir?

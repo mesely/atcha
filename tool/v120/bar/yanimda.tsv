@@ -1,0 +1,111 @@
+v120_yn_bg_01	rewrite	R3 M2 H0 Y2 O1 G2		emekli aile; "sormadan beklemek" saygı mı ilgisizlik mi Bayrak'ı
+v120_yn_bg_02	rewrite	R3 M2 H0 Y2 O1 G2		emekli aile; sorulmadan yapılan yardım Bayrak'ı (Girme 2015)
+v120_yn_bg_03	rewrite	R3 M2 H0 Y2 O1 G2		emekli aile; zor dönemde aileden destek istemek Bayrak'ı
+v120_yn_bg_04	rewrite	R3 M2 H0 Y2 O1 G2		emekli aile; kötü haberi akşama saklamak Bayrak'ı
+v120_yn_bg_05	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+v120_yn_bg_06	rewrite	R3 M2 H0 Y2 O1 G2		emekli aile; "bu hafta beni idare et" Bayrak'ı
+v120_yn_bg_07	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+v120_yn_bg_08	rewrite	R3 M2 H0 Y2 O1 G2		emekli aile; zor gün için planı iptal etmek Bayrak'ı
+v120_yn_bg_09	rewrite	R3 M2 H0 Y2 O1 G2		emekli aile; derdi önce arkadaşa anlatmak Bayrak'ı
+v120_yn_bg_10	rewrite	R3 M1 H0 Y2 O1 G2		emekli aile; hastalıkta annenin gelip yerleşmesi Bayrak'ı
+v120_yn_bg_11	rewrite	R3 M2 H0 Y2 O1 G2		emekli aile; uzmandan destek önermek Bayrak'ı
+v120_yn_dl_01	rewrite	R1 M2 H1 Y1 O0 G2		pazartesi destek sorusu genel; kaşları çatarak bakılan güne çevrildi
+v120_yn_dl_02	cut	C0 M1 H0 Y1 O1 G2		ölçek; etiketler sevimli ama iki sayı sohbet açmıyor
+v120_yn_dl_03	cut	C8 M2 H0 Y2 O1 G2		destek türü Sırala'da (sr_01) daha zengin
+v120_yn_dl_04	cut	C8 M2 H1 Y1 O0 G2		dl_01 ile aynı
+v120_yn_dl_05	cut	C0 M1 H0 Y1 O1 G2		ölçek
+v120_yn_dl_06	cut	C0 M1 H0 Y0 O0 G2		ölçek, kendini puanlatıyor
+v120_yn_dl_07	cut	C0 M1 H0 Y1 O1 G2		çıtanın altında
+v120_yn_dl_08	cut	C0 M2 H0 Y1 O1 G2		çıtanın altında
+v120_yn_dl_09	cut	C0 M2 H0 Y1 O0 G2		genel davet
+v120_yn_dl_10	keep	K M2 H2 Y2 O2 G2		"nasılsın" dışında hangi soru: desteğin türünü sorar, taze
+v120_yn_dl_11	keep	K M2 H2 Y2 O2 G2		unutulmayan küçük iyilik: hikâye
+v120_yn_dl_12	cut	C8 M2 H0 Y1 O0 G2		destek türü Sırala'da
+v120_yn_dl_13	cut	C0 M1 H1 Y1 O1 G2		çıtanın altında
+v120_yn_dl_14	cut	C7 M0 H0 Y1 O0 G2		yemek tercihi
+v120_yn_dl_15	keep	K M2 H1 Y2 O2 G2		bu haftaya taşınmayacak şey: hafifletici
+v120_yn_dl_16	rewrite	R4 M2 H1 Y1 O1 G2		uzun davet; "en yoğun akşam seni ne karşılasın" sorusuna çevrildi
+v120_yn_dl_17	keep	K M1 H1 Y2 O2 G2		stres bedende nerede: güldürür, tanıtır
+v120_yn_dl_18	keep	K M2 H1 Y2 O2 G2		kendine tanınan küçük izin: özerklik
+v120_yn_dl_19	keep	K M2 H2 Y2 O2 G2		zor haftada kendine söylenen cümle
+v120_yn_dl_20	cut	C0 M1 H0 Y1 O1 G2		ölçek
+v120_yn_dl_21	keep	K M2 H1 Y2 O2 G2		tek cümle karşılığında sarılma: küçük ritüel
+v120_yn_fe_01	cut	C0 M2 H1 Y1 O1 G2		ifade karışık
+v120_yn_fe_02	keep	K M2 H2 Y1 O2 G2		kendi yüküyle başa çıkışı: takdir
+v120_yn_fe_03	keep	K M2 H2 Y2 O2 G2		sessizce kolaylaştırılan iş: görünmez destek
+v120_yn_fe_04	keep	K M2 H2 Y1 O2 G2		başkasına destek olurken inceliği: taze açı
+v120_yn_fe_05	keep	K M2 H2 Y1 O2 G2		stresli günde güldürmesi
+v120_yn_fe_06	cut	C8 M2 H2 Y1 O1 G2		sabır Onarım'ın Fark Ettim'inde
+v120_yn_fe_07	keep	K M2 H2 Y2 O2 G2		yorgunken "senin günün nasıldı?": karşılık verme
+v120_yn_fe_08	keep	K M2 H2 Y1 O2 G2		zorluğun üstesinden gelişini izlemek
+v120_yn_kk_01	cut	C0 M2 H0 Y0 O0 G2		emekli aile
+v120_yn_kk_02	cut	C0 M2 H0 Y0 O1 G2		emekli aile
+v120_yn_kk_03	cut	C8 M2 H0 Y0 O1 G2		emekli aile; sorulmadan yardım Bayrak'ta
+v120_yn_kk_04	cut	C0 M2 H0 Y0 O1 G2		emekli aile
+v120_yn_kk_05	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v120_yn_kk_06	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v120_yn_kk_07	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v120_yn_kk_08	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v120_yn_kk_09	cut	C8 M1 H0 Y0 O1 G2		emekli aile; hastalık Sen Olsan'da
+v120_yn_kk_10	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v120_yn_kk_11	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v120_yn_mr_01	keep	K M2 H2 Y2 O2 G2		çocukken hastalanınca: D1, sıcak
+v120_yn_mr_02	cut	C0 M1 H1 Y1 O0 G2		genel
+v120_yn_mr_03	keep	K M1 H2 Y2 O2 G2		stresliyken açılan şarkı ya da sahne: D1
+v120_yn_mr_04	keep	K M2 H2 Y2 O2 G2		"kimin elinden olsun": D1, özgül
+v120_yn_mr_05	keep	K M2 H2 Y2 O2 G2		zor dönemden çıkaran alışkanlık: D2
+v120_yn_mr_06	cut	C8 M2 H2 Y1 O0 G2		günlükteki "unutulmayan iyilik" ile aynı
+v120_yn_mr_07	keep	K M2 H2 Y2 O2 G2		ailede teselli biçimi: D2, bizi açıklar
+v120_yn_mr_08	keep	K M2 H2 Y2 O2 G2		yardım istemek: D3
+v120_yn_mr_09	keep	K M2 H1 Y2 O2 G2		kötü günde nasıl yaklaşılsın: D3
+v120_yn_mr_10	keep	K M2 H2 Y2 O2 G2		"yalnız değilim" anı: D3
+v120_yn_pr_01	keep	K M2 H1 Y2 O2 G2		stresin ilk işareti: eşin fark etmesini öğretir
+v120_yn_pr_02	cut	C0 M1 H1 Y1 O1 G2		çıtanın altında
+v120_yn_pr_03	keep	K M2 H1 Y2 O2 G2		"ne yapabilirim?"e cevabın: dürüst ve bölen
+v120_yn_pr_04	cut	C0 M1 H1 Y1 O1 G2		çıtanın altında
+v120_yn_pr_05	keep	K M2 H2 Y2 O2 G2		ağlamak: kırılgan, güvenli seçenekler
+v120_yn_pr_06	cut	C8 M2 H1 Y1 O1 G2		merdivendeki çocukluk tesellisi ile aynı
+v120_yn_pr_07	cut	C7 M0 H1 Y1 O0 G2		bilgi
+v120_yn_pr_08	keep	K M2 H1 Y2 O2 G2		toparlandığını nasıl anlarsın: taze
+v120_yn_pr_09	cut	C8 M1 H0 Y1 O0 G2		günlükteki stres sorusuyla aynı alan
+v120_yn_pr_10	cut	C0 M1 H1 Y1 O1 G2		çıtanın altında
+v120_yn_sr_01	keep	K M2 H1 Y2 O2 G2		desteğin türünü sıralatır (Girme 2015): iki sıra bir kullanım kılavuzu
+v120_yn_sr_02	keep	K M2 H1 Y2 O2 G2		dış yükler (Neff & Karney 2009): konuşturur
+v120_yn_sr_03	cut	C8 M2 H0 Y1 O1 G2		sr_01 ile aynı alan
+v120_yn_sr_04	keep	K M2 H1 Y2 O2 G2		"ailelerle telefonlar" dahil alınacak iş: özgül
+v120_yn_sr_05	cut	C0 M1 H0 Y1 O0 G2		dost beklentisi, ilişkiye dönmüyor
+v120_yn_sr_06	cut	C0 M1 H0 Y1 O1 G2		çıtanın altında
+v120_yn_sr_07	keep	K M2 H1 Y2 O2 G2		destek isteme biçimi: ima ve sessiz bekleme görünür olur
+v120_yn_sr_08	cut	C0 M1 H0 Y1 O1 G2		çıtanın altında
+v120_yn_sr_09	cut	C0 M2 H0 Y1 O1 G2		çıtanın altında
+v120_yn_sr_10	keep	K M2 H1 Y2 O2 G2		stresliyken duyulmak istenen cümle
+v120_yn_tt_01	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+v120_yn_tt_02	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+v120_yn_tt_03	cut	C0 M1 H0 Y1 O1 G2		emekli aile
+v120_yn_tt_04	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+v120_yn_tt_05	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+v120_yn_tt_07	cut	C8 M2 H0 Y1 O1 G2		emekli aile; sorulmadan yardım Bayrak'ta
+v120_yn_tt_08	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+v120_yn_tt_09	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+v120_yn_tt_10	cut	C0 M0 H0 Y1 O0 G2		emekli aile
+v120_yn_tt_90	cut	C7 M0 H0 Y1 O0 G2		emekli aile; yemek tercihi
+v120_yn_wm_01	cut	C0 M1 H1 Y1 O1 G2		Hangimiz kalmadı
+v120_yn_wm_02	cut	C0 M0 H1 Y2 O2 G2		Hangimiz bu konuda kalmadı (miktar tavanı); sevimli ama destek çalıştırmıyor
+v120_yn_wm_03	cut	C0 M1 H1 Y1 O1 G2		Hangimiz kalmadı
+v120_yn_wm_04	cut	C0 M0 H1 Y1 O1 G2		Hangimiz kalmadı
+v120_yn_wm_05	cut	C0 M0 H0 Y1 O0 G2		Hangimiz kalmadı
+v120_yn_wm_06	cut	C0 M0 H0 Y1 O0 G2		Hangimiz kalmadı
+v120_yn_wm_07	cut	C0 M0 H1 Y2 O1 G2		Hangimiz kalmadı
+v120_yn_wm_08	cut	C0 M1 H0 Y1 O0 G2		Hangimiz kalmadı
+v120_yn_wm_09	cut	C0 M0 H0 Y1 O1 G2		Hangimiz kalmadı
+v120_yn_wm_10	cut	C0 M0 H1 Y1 O1 G2		Hangimiz kalmadı
+v120_yn_ww_01	keep	K M2 H1 Y2 O2 G2		ailesiyle gergin telefon: Türk gündemi, seçenekler makul
+v120_yn_ww_02	keep	K M2 H1 Y2 O2 G2		sunumdan önceki gece: destek türleri yan yana
+v120_yn_ww_03	keep	K M2 H2 Y2 O2 G2		hemen çözüm öneren eş: dinlenmek istemek (Girme)
+v120_yn_ww_04	keep	K M2 H1 Y2 O2 G2		ay sonu kira: ortak stres, gerçek
+v120_yn_ww_05	cut	C0 M1 H0 Y1 O1 G2		çıtanın altında
+v120_yn_ww_06	keep	K M2 H2 Y2 O2 G2		ikisi de yorgun: destek çatışması, hepsi makul
+v120_yn_ww_07	keep	K M2 H1 Y2 O2 G2		bayram ziyareti gerginliği: kaçış işareti taze
+v120_yn_ww_08	rewrite	R3 M2 H1 Y1 O1 G2		hasta eş tanıdık; "yalnız uyusam iyi olur" ikilemine çevrildi
+v120_yn_ww_09	keep	K M2 H1 Y2 O2 G2		yıldönümünde sessiz eş: derin ve özenli
+v120_yn_ww_10	keep	K M2 H1 Y2 O2 G2		yoğun haftayı haber vermek: "huysuz olabilirim" güzel

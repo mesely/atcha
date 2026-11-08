@@ -10,6 +10,11 @@
 
 ## 0. Bir sayfada karar
 
+> **Neşter II (9 Kasım 2026, §10) bu tablonun üç satırını değiştirdi:** sahip ilk neşteri yeterince sert bulmadı. Banka
+> "ooo, güzel soru" çıtasından yeniden geçti (3.126 → 1.679 aktif; eski soruların yalnızca %22'si kaldı). **Bayrak geri
+> döndü** (*Hangi Bayrak?*: üç kallavi durum, kırmızı · gri · yeşil, her kartın altında bir konuşma cümlesi);
+> **Bize Göre** onun içinde eridi; **Kaç Kalp?** ve **Bu mu, O mu?** emekli.
+
 | | Karar | Neden (en güçlü kanıt) |
 |---|---|---|
 | **Benzerlik ödülü** | Sonuç ekranı artık "kaçında aynı yerdeydiniz"i başarı gibi sunmuyor; farklar "konuşmaya değer köşe" olarak çerçeveleniyor. *Ne Kadar Benziyoruz?* → **Yan Yana**. | Benzerlik, çift memnuniyetindeki varyansın **%0,5'inden azını** açıklıyor (Dyrenforth vd. 2010 ✔); 43 boylamsal veri setinde benzerlik zayıf, ilişkiye özgü algılar güçlü yordayıcı (Joel vd. 2020 ✔) [S, YÜKSEK] |
@@ -384,3 +389,93 @@ Her konu × aile en az bir tur dolduruyor (doğrulayıcı kontrol eder); konular
 - Welker, K.M., Baker, L., Padilla, A., Holmes, H., Aron, A., Slatcher, R.B. (2014). Effects of self-disclosure and responsiveness between couples on passionate love within couples. *Personal Relationships* 21(4). https://doi.org/10.1111/pere.12058 ✔
 
 Diğer bütün kaynaklar 1.1 listesindedir (`docs/release-1.1/ATCHA_1.1_REFERENCES.md`, ✔).
+
+---
+
+## 10. Neşter II — Altın Çıta (9 Kasım 2026)
+
+**Neden.** Sahip, ilk neşterden sonra bankayı yeterince sert bulmadı: *"Hâlâ hiçbir şey katmayan sorular var. Yalnızca
+gerçekten kaliteli, makalelere dayanan, bağı artıran, ilgi çeken, 'ooo, güzel soru' dedirtecek sorular kalsın; dörtte
+üçü gidebilir."* Ayrıca Bayrak oyununun ilişkisel çekişmesini sevdiğini, sorunun beşli ve magazinsel olması olduğunu
+söyledi.
+
+### 10.1 Çıta
+Her aktif soru beş eksende 0–2 puanlandı (`tool/v120/AGENT_BRIEF_2.md`):
+- **M** — §2'deki bir mekanizmayı çalıştırıyor mu?
+- **H** — hikâye ya da gerekçe çağırıyor mu?
+- **Y** — iki cevap yan yana gelince "anlat" dedirtiyor mu?
+- **O** — taze ve özgül mü, liste klişesi mi?
+- **G** — güvenli ve davetkâr mı?
+
+Kararlar:
+- **Keep** yalnızca O = 2 ve toplam ≥ 8.
+- **Yeniden yazım** kendisi çıtayı geçmek zorunda.
+- **Varsayılan karar kes.**
+
+Yedi ajan konu konu okudu; her birinin keep listesini ikinci kez okuması istendi. Birleşen banka ortak bir tekrar
+denetiminden geçti ve ajanlar arası dört çakışma elle çözüldü [I].
+
+### 10.2 Sonuç
+| | |
+|---|---:|
+| Okunan aktif soru | 3.126 |
+| Tut / yeniden etiket | 672 / 8 (**%22**) |
+| Yeniden yaz | 333 eski madde → 318 yeni satır |
+| Çıkar | 2.113 (C0 "çıtanın altında" 1.195, C7 bağlamsız trivia 488, C8 tekrar 345, C6 bariz cevap 137) |
+| Tamamen yeni | 681 |
+| **Neşterin dokunduğu** | **%78** |
+| Aktif banka | **3.126 → 1.679** (günlük havuz 509 → 281; Bayrak kartı 248) |
+
+Konu başına son toplam, eskinin %43–60'ı. Kalan aileler konu başına ya en az iki tur ya da sıfır. 36 konu × aile
+çifti bilerek kapandı: kalan maddeler iki turu taşıyacak kadar altın değildi. Örnekler: yetişkin konulardaki "pamuk mu
+saten mi" Hızlı Turları, Kıskançlık'taki "kim daha kıskanç"a kayan Hangimiz.
+
+### 10.3 Oyun aileleri
+| Aile | Karar | Gerekçe |
+|---|---|---|
+| **Hangi Bayrak?** (`red_green`) | **Geri döndü, yeni biçimde.** | Tur = 3 kallavi durum. Cevaplar: kırmızı · **gri** ("duruma göre, konuşmak lazım") · yeşil. Cevaplar açılınca kartın kendi **konuşma cümlesi** görünür (`questions.follow_up`, `item_extras`). |
+| Bize Göre | Emekli; Bayrak'ın içinde eridi | Aynı norm konuşması, ama sahibin istediği çekişme olmadan. İyi fikirleri Bayrak kartı oldu. |
+| Kaç Kalp? | Emekli | İki kalp sayısı yan yana sohbet üretmiyordu [I]. İyi fikirler Yan Yana'ya (hikâye çağıran seçenekler) ya da günlük ölçeğe geçti. |
+| Bu mu, O mu? | Emekli | Hızlı Tur ve günlük "hangisini seçerdin" ile çakışıyordu [A]. Altın ikilikler Hızlı Tur'a geçti. |
+| Yan Yana, Hangimiz, Sırala, Sen Olsan, Hızlı Tur, Merdiven, Fark Ettim, Bizim Quizimiz | Kalıyor | Bunlar artık yalnızca çıtayı geçen maddelerle oynanıyor. Emir kipindeki alt başlıklar ("Düşünmeden seç.", "İkiniz de seçin", "dizin") betimlemeye çevrildi. |
+
+**Bayrak neden şimdi uygun?** İlk neşterde Bayrak'ı emekliye ayırmamın iki gerekçesi vardı. Birincisi, bayrak dili
+bir kişiyi eleme diliydi. İkincisi, maddelerin çoğunun cevabı barizdi ve kontrol davranışlarını "eşit seçenek" gibi
+sunuyordu (§0). Yeni biçim üçünü de ayrı ayrı karşılıyor [I]:
+- **Durum eşle ilgili değil.** "Biri…", "Sevgilisi…" diye anlatılıyor; `partnerin` kullanılmıyor. Konuşma cümlesi
+  hükmü "biz"e çeviriyor ("Bizde çizgi nerede?").
+- **Yalnızca bölen durumlar var.** Şiddet, takip, şifre ve aldatma yazılmadı. Gri bayrak, "duruma göre" demeyi meşru
+  bir cevap yapıyor.
+- **Tur artık beşli seri değil.** Üç kart var ve her kartın altında bir sohbet açılıyor. Bu, ortak kuralı "kaymak
+  yerine konuşarak koymak" (Stanley vd. 2006, katalogdaki `stanley_2006`) çizgisinde [I].
+
+### 10.4 Doğrulama
+`tool/v120/verify.mjs`, PGlite üzerinde bütün migration zincirini çalıştırdı. Kontroller:
+- Emekli ailelerde aktif soru yok.
+- Her Bayrak kartı `red`/`grey`/`green` seçeneklerini ve `?` ile biten bir konuşma cümlesini taşıyor.
+- `item_extras`, `follow_up`'ı yalnızca açılıştan sonra gönderiyor.
+- Her aktif konu × aile en az bir tur dolduruyor.
+- 28 günlük iki çift simülasyonunda günün sorusu 28 günün 26'sında haftalık yaya oturuyor.
+- İlk hafta derinlik 2'yi aşmıyor.
+
+Eski istemciler (build 47/48) üç seçenekli bayrak kartını satır seçeneklerle (Yan Yana görünümü) gösterir ve
+konuşma cümlesini görmez. 1.2 istemcisi üç bayrağı çizer ve konuşma cümlesini oyun sonucunda ve sohbet sayfasında
+gösterir.
+
+### 10.5 Açık kalanlar ve riskler
+- **Envanter.** Banka yarıya indi. Tekrar etmeme hafızası olan bir çift, seçtiği konularda turları daha erken
+  bitirir. Sonraki içerik dalgaları yalnızca bu çıtada yazılmalı ve sayıyı yavaş yavaş geri büyütmeli [I].
+- **Sahibin bir kez okuması iyi olur** (hassas ama bölen kartlar):
+  - `v120_n2_ar_by_02` (yetişkin içerik)
+  - `v120_n2_cg_by_04` (mahrem fotoğraflar)
+  - `v120_n2_ev_by_05` (evlilik öncesi aynı ev, aileler bilmiyor)
+  - `v120_n2_gl_by_03` (çocuk isteğine "bilmiyorum")
+  - `v120_n2_kk_by_11` (eski sevgilinin spor salonu)
+  - `v120_n2_si_by_06` (telefonun mahremiyeti)
+  - `v120_n2_gd_by_02` (kandil)
+  - `v120_n2_ai_so_06` (miras)
+- **Kapanan aileler.** Kayın Aile ve Aile'de Hangimiz gibi kapanan ailelerin bir kısmı, 8–10 altın madde yazılırsa
+  geri açılabilir.
+- **Prod.** `20261108000700_v120_flags.sql` ve `20261108000800_v120_bar.sql` henüz yalnızca yerelde. Prod'a basmak
+  sahibin onayını bekler.
+

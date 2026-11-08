@@ -1,0 +1,126 @@
+// Neşter II — Gelecek: ortak hayal (ritüel, ev, yaşlanmak) ve kendini genişletme (birlikte acemi olmak, ertelenmeyen hayal,
+// birinin kendi hayali). Hangimiz bu konuda sıfıra indi; Merdiven kalıyor.
+
+@ pack=gelecek tone=deep depth=2 construct=shared_meaning te=hayal fu=curiosity
+
+# v120_n2_gl_yy_01 predict replaces=v120_ge_sr_02 construct=self_expansion tone=light te=neşe ev=aron_2000
+tr: Birlikte acemisi olacağımız bir şey seçsek hangisi olsun? // Bir enstrüman // Halk oyunu ya da tango // Çömlek // Dalış // Yeni bir dil
+
+# v120_n2_gl_yy_02 predict construct=self_disclosure
+tr: En uzun süredir “bir gün” dediğin hayal hangisine benziyor? // Bir yolculuk // Bir beceri // Bir iş fikri // Başka bir şehirde yaşamak // Bir sağlık ya da spor hedefi
+
+# v120_n2_gl_yy_03 predict tone=light construct=play te=neşe
+tr: Yaşlanınca nasıl bir “tatlı yaşlı” olmak isterdin? // Her sabah yürüyüşe çıkan // Mahallenin haber merkezi // Torunlara masal anlatan // Hâlâ yeni şey öğrenen // Dünyayı gezen emekli
+
+# v120_n2_gl_yy_04 predict construct=capitalization te=neşe fu=capitalize
+tr: Bir hayalin en çok hangi aşamasını seversin? // İlk aklıma düştüğü anı // Plan yapmayı // Hazırlık telaşını // Gerçekleştiği günü // Sonradan anlatmayı
+
+# v120_n2_gl_yy_05 predict
+tr: İleride evimizin kapısı en çok kime açık olsun isterdin? // Ailelerimize // Arkadaşlarımıza // Komşulara // Yeğenlere, çocuklara // En çok ikimize
+
+# v120_n2_gl_yy_06 predict replaces=v112_ge_dl_01
+tr: Beş yıl sonra sıradan bir salı akşamımız nasıl geçsin isterdin? // Sofrada misafirlerle // Bir kursta yeni bir şey öğrenirken // Kanepede, dizimizin başında // Sahilde yürürken // Çocuklarla ödev başında
+
+# v120_n2_gl_yy_07 predict replaces=v120_rv_v109_kk_gelecek_04 construct=autonomy ev=deci_2006
+tr: Yalnızca sana ait bir hayal hangisine benziyor? // Bir kitap ya da blog yazmak // Kendi işim // Bir sanat ya da zanaat // Bir spor hedefi // Yeni bir dil
+
+# v120_n2_gl_yy_08 predict construct=self_expansion fu=action ev=aron_2000
+tr: Birlikte ilk kez yapacağımız şeylerden hangisi önce gelsin? // Kamp // Bir dağa tırmanmak // Gönüllü bir iş // Bir festival // Bir köyde bir hafta
+
+# v120_n2_gl_sr_01 sirala replaces=v120_ge_sr_01 construct=self_disclosure depth=3 te=duyarlılık fu=validate
+tr: Önümüzdeki beş yılda hangisi gecikirse en çok içine dert olur? // Ev sahibi olmak // Uzun bir yolculuk // Kariyerde bir adım // Ailemizi büyütmek // Yeni bir şehir
+
+# v120_n2_gl_sr_02 sirala construct=self_disclosure depth=3
+tr: Geleceğe dair hangi konuşmayı en çok ertelersin? // Çocuk // Emeklilik // Ailelerimizin yaşlılığı // Nerede yaşayacağımız // Ev ve kredi
+
+# v120_n2_gl_sr_03 sirala construct=self_expansion
+tr: Bir hayale başlarken seni en çok ne durdurur? // Para // Zaman // “Ya olmazsa?” korkusu // Başkalarının ne diyeceği // Nereden başlayacağımı bilmemek
+
+# v120_n2_gl_sr_04 sirala construct=capitalization tone=light te=neşe fu=capitalize
+tr: Hangisini kutlamak için en büyük sofrayı kurardık? // Borçsuz ilk ay // Yeni evin anahtarı // Bir terfi // Bir hayalin gerçekleşmesi // Onuncu yılımız
+
+# v120_n2_gl_sr_05 sirala replaces=tot_gelecek_04 tone=light construct=play
+tr: Yeni bir eve taşınsak hangisi olmazsa olmaz? // Güneş alan bir mutfak // Balkon ya da bahçe // Bir çalışma köşesi // Misafir odası // Yürüme mesafesinde bir fırın
+
+# v120_n2_gl_sr_06 sirala replaces=pr_gelecek_04 construct=self_expansion fu=action ev=aron_2000
+tr: Hangisini “emekli olunca” diye ertelemeyip şimdi yapalım? // Uzun bir yolculuk // Balkonda bir bostan // Bir enstrüman // Her ay bir sergi ya da konser // Bir yazı sahil kasabasında geçirmek
+
+# v120_n2_gl_sr_07 sirala tone=light
+tr: Hayal kurarken sen en çok hangi roldesin? // Fikri ilk atan // Hesabı yapan // “Neden olmasın?” diyen // Ayakları yere bastıran // İlk adımı atan
+
+# v120_n2_gl_sr_08 sirala tone=light construct=play te=neşe
+tr: Önümüzdeki beş yılımız bir film olsa en çok hangi türde geçsin? // Yol filmi // Romantik komedi // Sakin bir aile filmi // Macera // Biraz da belgesel
+
+# v120_n2_gl_so_01 what_would_you_do replaces=v120_rv_v108_wwyd_gelecek_01
+tr: İkinize aynı hafta başka şehirlerden teklif geldi; ikisi de hayalinizdeki iş. Ne önerirsin? // Bu sefer seninki, sonraki benimki // Hangisi daha çok heyecanlandırıyorsa o // İkimizi de tutan üçüncü bir şehir // Bir süre ayrı şehirlerde yaşarız
+
+# v120_n2_gl_so_02 what_would_you_do construct=self_expansion ev=drigotas_1999
+tr: Sevgilin bir akşam, bir gün bambaşka bir mesleğe geçme hayalini ilk kez anlattı. Ne yaparsın? // Heyecanla ayrıntıları sorarım // Neden şimdi aklına geldiğini sorarım // Hesabını birlikte yapmayı öneririm // Gülümser, “neden olmasın” derim
+
+# v120_n2_gl_so_03 what_would_you_do construct=curiosity tone=light
+tr: Birlikte bir hayal panosu yapıyorsunuz; sevgilin hiç düşünmediğin bir şey ekledi. Ne yaparsın? // Neden eklediğini merakla sorarım // Hemen benimkinin yanına koyarım // Biraz düşünmem gerektiğini söylerim // Karşılığında ben de sürpriz bir şey eklerim
+
+# v120_n2_gl_so_04 what_would_you_do replaces=v120_rv_v108_wwyd_gelecek_04 tone=light construct=play te=neşe
+tr: Yılbaşında geçen yılın hedef listesini buldunuz; çoğu yapılmamış. Ne yaparsın? // Gülüp yenisini yazarız // Önce yapılanları kutlarız // Birini bu ay yapalım derim // Listeyi bırakıp akışa güveniriz
+
+# v120_n2_gl_so_05 what_would_you_do construct=autonomy te=duyarlılık ev=deci_2006
+tr: Sevgilin, yıllardır biriktirdiği parayla tek başına uzun bir yolculuğa çıkmak istediğini söyledi. Ne yaparsın? // Sevinir, rotasını birlikte çizeriz // Bir kısmına katılıp katılamayacağımı sorarım // Biraz buruk olduğumu saklamam // Ben de kendime bir hayal seçerim
+
+# v120_n2_gl_so_06 what_would_you_do replaces=v120_ge_bg_06 construct=family_boundaries depth=3
+tr: Bir aile büyüğünüz “yaşlanınca bizim yanımıza taşınırsınız” diye şimdiden söz istedi. Ne yaparsın? // Şimdiden söz vermem, zamanı gelince bakarız // Seve seve derim // Önce baş başa konuşuruz // Yakın bir eve taşınmayı öneririm
+
+# v120_n2_gl_so_07 what_would_you_do construct=responsiveness
+tr: Uzun süredir konuştuğunuz bir hayalde ilk adım günü geldi; sevgilin son anda “bekleyelim” dedi. Ne yaparsın? // Neden çekindiğini sorarım // Daha küçük bir ilk adım öneririm // Bir tarih koyup bekleriz // Hayal kırıklığımı saklamadan söylerim
+
+# v120_n2_gl_gs_01 daily construct=self_expansion depth=1 pres=conversation fu=action ev=aron_2000
+tr: “Bir gün yaparız” dediğimiz şeylerden en küçüğünü bu hafta sonu yapmaya ne dersiniz? Hangisi olurdu?
+
+# v120_n2_gl_gs_02 daily depth=1 pres=memory_prompt te=yakınlık fu=validate
+tr: Bu hafta küçük bir an oldu mu ki içinden “yaşlanınca da böyle olsun” dedin?
+
+@ pack=gelecek tone=deep depth=3 construct=shared_meaning te=yakınlık fu=validate
+
+# v120_n2_gl_md_01 merdiven
+tr: Benim bir hayalim için senin de bir şeyden vazgeçmen gerekse, en zor neyden vazgeçerdin?
+
+# v120_n2_gl_md_02 merdiven construct=self_disclosure
+tr: Yetmiş yaşındaki sen bugünkü sana tek bir cümle fısıldasa ne derdi?
+
+// Hangi Bayrak? — durum bir başkası hakkında; konuşma cümlesi "biz"e döner.
+@ pack=gelecek tone=deep depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_n2_gl_by_01 red_green replaces=v120_ge_bg_01 construct=autonomy
+tr: Biri, sevgilisine danışmadan yurt dışında bir yüksek lisansa başvuruyor; “kabul edilirsem konuşuruz” diyor.
+talk: Bir hayalin peşine düşmeden önce ne kadarını birbirimize açmalıyız?
+
+# v120_n2_gl_by_02 red_green tone=light construct=self_expansion
+tr: Biri, şehir değiştirme hayalini yıllardır her yılbaşı yeniden açıyor ama hiç adım atmıyor.
+talk: Konuşup durduğumuz ama adım atmadığımız bir hayalimiz var mı; bu bize iyi mi geliyor?
+
+# v120_n2_gl_by_03 red_green replaces=v120_ge_bg_05 depth=3
+tr: Biri, ilişkinin ikinci yılında çocuk isteyip istemediği sorusuna hâlâ “bilmiyorum” diyor.
+talk: Bilmemek bizim için bir cevap mı, bir bekleme odası mı? Ne kadar beklemek iyi gelir?
+
+# v120_n2_gl_by_04 red_green replaces=v120_ge_bg_07 construct=self_expansion
+tr: Bir çift, ev peşinatı için biriktirdiği parayı bir yıl dünyayı gezmeye harcıyor.
+talk: Güvence mi, anı mı? Bizim terazimiz bugün hangi tarafa eğiliyor?
+
+# v120_n2_gl_by_05 red_green replaces=v120_ge_bg_09 construct=support tone=light
+tr: Biri, sevgilisinin spor hedefini hatırlatmak için ona her sabah mesaj atıyor.
+talk: Birbirimizin hedefine destek olmak bizde nasıl görünsün: hatırlatmak mı, beklemek mi?
+
+# v120_n2_gl_by_06 red_green replaces=v120_ge_bg_03 construct=responsiveness ev=drigotas_1999
+tr: Biri, sevgilisinin “bir gün kendi kafemi açacağım” hayalini her seferinde “önce hesabı yapalım” diye karşılıyor.
+talk: Bir hayal ilk anlatıldığında ne duymak isteriz: alkış mı, soru mu?
+
+# v120_n2_gl_by_07 red_green tone=light
+tr: Biri, her doğum gününde sevgilisinden “bir yıl sonra bugün nerede olacağız?” sorusuna bir cevap bekliyor.
+talk: Geleceği sık sık konuşmak bize güven mi verir, baskı mı?
+
+# v120_n2_gl_by_08 red_green tone=light
+tr: Biri, yeni sevgilisiyle daha üçüncü ayda ileride çocuklarına koyacağı isimleri konuşuyor.
+talk: Geleceği konuşmaya ne zaman başladık; erken mi geldi, tam zamanında mı?
+
+# v120_n2_gl_by_09 red_green replaces=v120_ge_bg_02 construct=family_boundaries
+tr: Biri, sevgilisiyle kurduğu gelecek planlarını her aile yemeğinde ayrıntısıyla anlatıyor.
+talk: Hayallerimizin ne kadarı ailelerimizle paylaşılır, ne kadarı yalnızca ikimizde kalır?

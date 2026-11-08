@@ -1,0 +1,103 @@
+k_sn_d_01	rewrite	R1 M1 H1 Y1 O0 G2		"sana ait bir akşam" klişe; kimsenin görmediği yalnız ritüel olarak
+k_sn_d_02	cut	C8 M2 H1 Y1 O1 G2		güven veren küçük davranış Fark Ettim'de (fe_01, kk fe_01)
+k_sn_d_03	keep	K M2 H2 Y2 O2 G2		"Eve geldim" mesajının anlamı: özen mi denetim mi, iki cevap yan yana konuşturur
+k_sn_d_05	cut	C0 M0 H1 Y1 O0 G2		başka çiftlerin paylaşımları; mekanizma yok
+k_sn_d_06	rewrite	R1 M2 H1 Y1 O1 G2		"sınır" jargonu; "bu bana iyi gelmiyor" dediğin an ve ilk cümle
+k_sn_d_08	cut	C8 M2 H1 Y1 O1 G2		çift soru, soyut; md_09 aynı şeyi daha iyi soruyor
+k_sn_d_09	cut	C8 M1 H0 Y1 O0 G2		haber verme alışkanlığı d_03'te
+k_sn_d_10	cut	C0 M1 H0 Y1 O0 G2		herkesin bildiği sosyal medya anketi
+k_sn_d_12	cut	C8 M1 H1 Y2 O1 G2		kıyafet fikri wwyd_01 ve who_04'te
+k_sn_d_13	keep	K M2 H1 Y2 O2 G2		"Neredesin?" mesajı ilgi mi daralma mı; tam gri alan
+k_sn_d_14	cut	C5 M0 H0 Y1 O0 G1		konum paylaşımı: bariz ve denetim dili
+k_sn_d_15	cut	C0 M1 H0 Y0 O0 G2		ölçek, iki sayı sohbet üretmiyor
+k_sn_d_18	cut	C0 M1 H0 Y0 O0 G1		ölçek; ayrıca az görüşeni puanlar gibi
+k_sn_d_19	cut	C8 M1 H0 Y1 O0 G2		haberleşme ritmi d_13 ve v107_d_01'de
+k_sn_d_20	cut	C0 M1 H0 Y1 O0 G2		tahmin edilebilir ikilik
+v107_d_01	keep	K M2 H1 Y2 O2 G2		geç cevapta akla ilk gelen; dürüst seçenekler, gri alan
+v107_d_02	keep	K M2 H1 Y2 O2 G2		"ekran görüntüsünü hemen sana atarım": şeffaflık normunu eğlenceli açar
+v107_d_03	cut	C8 M1 H0 Y1 O0 G2		yemekte telefon kuralı bankada çok kez var
+v107_d_04	cut	C0 M1 H0 Y0 O0 G1		ölçek; eski sevgili Kıskançlık kartlarında
+v120_rv_k_sn_d_04	cut	C0 M1 H2 Y1 O1 G2		güzel ama sıradan anı sorusu
+v120_rv_k_sn_d_07	rewrite	R1 M2 H2 Y1 O1 G2		"güvenin büyüdüğü an" yerine "güvenmeye karar verdiğin an"
+k_sn_pr_03	cut	C8 M1 H1 Y1 O1 G1		eski sevgili sınırı Kıskançlık Bayrak kartlarında
+k_sn_pr_06	cut	C8 M2 H1 Y2 O1 G2		izinsiz paylaşım si_by_03'te bir durum olarak
+k_sn_pr_07	rewrite	R2 M2 H2 Y2 O2 G2		altın fikir; Yan Yana sıfırlandığı için günlüğe taşındı
+k_sn_pr_09	cut	C0 M1 H0 Y1 O0 G2		haber verme biçimi; sıradan
+k_sn_pr_10	rewrite	R2 M1 H2 Y2 O2 G2		"dönmeni beklerim, uyuyamam" iyi; günlük seçenekli soruya taşındı
+k_sn_pr_11	cut	C8 M1 H1 Y1 O1 G2		beğeni Kıskançlık kk_by_06'da
+k_sn_pr_12	cut	C8 M1 H1 Y1 O1 G1		iş yerinde ilgi v107_d_02 ile aynı aile
+k_sn_pr_13	cut	C0 M1 H0 Y0 O0 G1		ölçek
+k_sn_pr_14	cut	C0 M1 H0 Y0 O0 G1		ölçek
+v120_si_pr_01	cut	C8 M2 H1 Y2 O1 G2		"hayır demek" md_06 ve fe_03'te
+v120_si_pr_02	cut	C0 M1 H0 Y1 O1 G2		etiket seçimi, hikâyeye gitmiyor
+k_sn_tot_02	cut	C8 M1 H0 Y1 O0 G2		zor gün Yanımda konusunda
+k_sn_tot_03	cut	C8 M1 H1 Y1 O1 G2		Bu mu, O mu? emekli; dizi önden izleme fikri Eğlenceli Sen Olsan v120_rv_v112_eg_ww_02 ile aynı (C8)
+k_sn_tot_05	cut	C0 M1 H0 Y1 O0 G2		emekli aile, tahmin edilebilir
+k_sn_tot_07	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+k_sn_tot_09	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+k_sn_tot_13	cut	C0 M1 H0 Y1 O1 G2		soyut güven ikiliği
+k_sn_tot_14	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+v120_si_tt_01	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+v120_si_tt_02	cut	C8 M1 H0 Y1 O1 G2		ayrı tatil si_by_02'de
+v120_si_tt_03	cut	C8 M1 H0 Y1 O0 G2		telefonda balkon wm_02'de
+k_sn_who_01	cut	C0 M1 H1 Y1 O1 G2		duymadım bahanesi; bilinen espri
+k_sn_who_04	keep	K M1 H2 Y2 O2 G2		"Ne giyeyim?" diye sorup kendi seçtiğini giymek: sevimli ve özerk
+k_sn_who_05	keep	K M2 H2 Y1 O2 G2		kulaklık = yalnız kalma işareti; ilişkide alan dilini güldürerek açar
+k_sn_who_06	keep	K M1 H2 Y2 O2 G2		"Kalkalım mı?" bakışı; herkes bir anı hatırlar
+k_sn_who_07	cut	C0 M1 H1 Y1 O1 G2		filtre; sevimli ama ince
+k_sn_who_08	cut	C0 M1 H1 Y1 O1 G2		"tanısan çok seversin"; devamı zayıf
+v120_rv_k_sn_who_02	cut	C0 M1 H0 Y1 O0 G2		tahmin edilebilir
+v120_rv_k_sn_who_09	cut	C0 M1 H1 Y1 O1 G2		sevimli ama kelimede biter
+v120_si_wm_01	cut	C0 M1 H1 Y1 O0 G2		sıradan
+v120_si_wm_02	keep	K M1 H2 Y1 O2 G2		arkadaş telefonunda balkona çıkmak: mahremiyetin tatlı hâli
+v120_si_wm_03	cut	C0 M1 H0 Y1 O0 G2		sıradan
+k_sn_wwyd_01	keep	K M2 H2 Y2 O2 G2		kıyafet içine sinmedi ama karar onun; özerkliğe saygıyla gri alan
+k_sn_wwyd_05	cut	C8 M2 H1 Y2 O1 G1		eski sevgilinin düğünü Kıskançlık ki_ww_02 ile aynı
+k_sn_wwyd_06	keep	K M2 H2 Y2 O2 G2		biri paylaşmak ister, öbürü istemez; iki taraf da meşru
+k_sn_wwyd_07	keep	K M2 H2 Y2 O2 G2		sevgilinin davetli olmadığı doğum günü yemeği; gerçek Türk derdi
+k_sn_wwyd_08	keep	K M2 H2 Y2 O2 G2		kendine ait hafta sonu isteği; "bir şey mi oldu?" refleksi
+k_sn_wwyd_09	cut	C6 M1 H0 Y1 O0 G1		taciz senaryosu; ilişki gri alanı değil
+k_sn_wwyd_10	keep	K M2 H2 Y2 O2 G2		her paylaşıma ilk yorum; "neden battığını kendime sorarım"
+k_sn_wwyd_13	keep	K M2 H2 Y2 O2 G2		laf sokulan sevgiliyi korumak mı, ona sormak mı
+v120_rv_k_sn_wwyd_04	cut	C8 M1 H1 Y1 O1 G1		"Neredesin?" d_13'te
+v120_si_ww_01	keep	K M2 H2 Y2 O2 G2		kurs akşamları; güvenli üs ve kayıp aynı anda
+v120_si_ww_02	keep	K M2 H2 Y2 O2 G2		arkadaşın sırrı ve sevgilinin sorusu: mahremiyet üçgeni
+v108_kk_sinirlar_03	cut	C8 M1 H0 Y0 O0 G2		emekli aile; ayrı zaman fikri başka yerde
+v120_rv_v108_kk_sinirlar_01	cut	C8 M1 H0 Y0 O0 G1		hayır demek md_06'da
+v120_si_kk_01	rewrite	R3 M1 H0 Y1 O1 G2		telefon mahremiyeti; "herkesin telefonu kendi odası" Bayrak kartı
+v120_si_kk_02	cut	C0 M1 H0 Y0 O0 G1		kendini puanlama
+v120_si_kk_03	cut	C0 M1 H0 Y0 O0 G2		herkes katılır
+v120_si_kk_04	cut	C8 M1 H0 Y0 O0 G1		günlük gs_04 ile aynı
+v120_si_kk_05	cut	C8 M1 H0 Y0 O0 G2		fe_02 aynı şeyi takdirle soruyor
+v120_si_kk_06	cut	C0 M1 H0 Y0 O0 G2		herkes katılır
+v120_si_kk_07	rewrite	R3 M2 H1 Y1 O1 G2		"bu sefer gelmeyeceğim" aile kahvaltısında Bayrak kartı
+v120_si_kk_08	cut	C0 M1 H0 Y0 O0 G1		eşi dolaylı puanlar
+v120_si_kk_09	cut	C8 M1 H0 Y0 O0 G2		hg_03 sevimli hâliyle soruyor
+v120_si_bg_01	rewrite	R3 M2 H1 Y1 O1 G2		"herkes kendine" akşamı: Bayrak durumu
+v120_si_bg_02	cut	C8 M1 H0 Y1 O0 G2		sensiz arkadaş buluşması Kıskançlık kk_so_02'de
+v120_si_bg_03	cut	C8 M1 H0 Y1 O0 G2		eski sevgili takibi Kıskançlık kartlarında
+v120_si_bg_04	rewrite	R3 M2 H1 Y1 O1 G2		ayrı tatil: haber zamanlamasıyla Bayrak
+v120_si_bg_05	cut	C8 M1 H0 Y1 O0 G2		dönüş saati d_03'te
+v120_si_bg_06	rewrite	R3 M2 H1 Y1 O1 G2		izinsiz ortak fotoğraf: Bayrak durumu
+v120_si_bg_07	rewrite	R3 M2 H1 Y1 O1 G2		yorgunlukla son dakika vazgeçme: Bayrak
+v120_si_bg_08	cut	C8 M1 H0 Y1 O0 G2		ayrı hobi si_ww_01'de
+v120_si_bg_09	cut	C8 M1 H0 Y1 O0 G2		plan haberi kk_by_02 ve d_03'te
+v120_si_bg_10	rewrite	R3 M1 H1 Y1 O1 G2		sessiz sabah: hafif Bayrak kartı
+v120_si_fe_01	keep	K M2 H2 Y1 O2 G2		alanına saygının küçük anı; konuya özgü takdir
+v120_si_fe_02	keep	K M2 H2 Y2 O2 G2		arkadaşlarından dönünce üstündeki parıltı
+v120_si_fe_03	keep	K M2 H2 Y2 O2 G2		"hayır"ını kırılmadan karşılaması: duyarlılığın en ince hâli
+v120_si_fe_04	keep	K M2 H2 Y2 O2 G2		kendi uğraşında gözünün parlaması: güvenli üs
+v120_si_fe_05	rewrite	R1 M2 H1 Y1 O1 G2		ifade dolambaçlı; "dolandırmadan söylediği istek"
+v120_si_fe_06	rewrite	R1 M2 H1 Y1 O0 G2		genel güven; "sen bilirsin, arkandayım" anı
+v120_si_md_01	keep	K M2 H2 Y2 O2 G2		çocuklukta sana ait köşe: hafif ve konunun tam kökü
+v120_si_md_02	keep	K M1 H2 Y2 O2 G2		ergenlik odasının kapısı; nostalji ve mahremiyet
+v120_si_md_03	cut	C0 M1 H1 Y1 O0 G2		genel arkadaşlık sorusu
+v120_si_md_04	cut	C8 M1 H1 Y1 O1 G2		md_01 ile aynı fikir
+v120_si_md_05	keep	K M2 H2 Y2 O2 G2		"eski sen" gibi hissettiren arkadaş; özerkliği güzel açar
+v120_si_md_06	keep	K M2 H2 Y2 O2 G2		"hayır" demeyi öğrendiğin an
+v120_si_md_07	rewrite	R1 M2 H1 Y1 O1 G2		soyut dönem; "nefes almak için nereye kaçardın"
+v120_si_md_08	cut	C0 M1 H1 Y1 O0 G2		genel
+v120_si_md_09	keep	K M2 H2 Y2 O2 G2		yanımdayken kendin kalabilmek; çok iyi D3
+v120_si_md_10	keep	K M2 H2 Y2 O2 G2		benden alan istemenin zorluğu; cesur, davetkâr D3
+v120_si_md_11	cut	C0 M1 H1 Y1 O1 G2		soyut tek cümle
+v120_si_md_12	cut	C8 M2 H1 Y1 O1 G2		hayal desteği Kariyer/Gelecek'te

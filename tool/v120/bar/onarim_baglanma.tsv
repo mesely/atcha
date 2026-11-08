@@ -1,0 +1,92 @@
+v103_onarim_baglanma_01	rewrite	R1 M2 H1 Y2 O1 G2		onarım teklifini görmek önemli; "barışalım demeden belli ettiğin hareket"e çevrildi
+v103_onarim_baglanma_02	keep	K M2 H1 Y2 O2 G2		sesler yükselince işe yarayan cümle: özgül kullanım kılavuzu
+v103_onarim_baglanma_03	cut	C8 M2 H0 Y1 O1 G2		ara verme Bayrak kartında ve Sen Olsan'da
+v103_onarim_baglanma_05	cut	C0 M1 H1 Y1 O0 G2		genel
+v103_onarim_baglanma_06	cut	C8 M2 H1 Y1 O1 G2		özrü anlamlı yapan şey Sırala'da
+v103_onarim_baglanma_11	cut	C0 M1 H0 Y1 O0 G2		lojistik
+v107_d_16	cut	C8 M2 H0 Y1 O1 G2		tartışma ortasında iyi gelen Sırala'da
+v108_pr_onarim_baglanma_01	rewrite	R2 M2 H2 Y2 O1 G2		ilk adım fikri iyi; seçenekler gizli onarım tekliflerine ("çay ister misin?") çevrildi
+v108_pr_onarim_baglanma_03	cut	C0 M1 H0 Y1 O0 G2		tek kelimelik seçenekler
+v108_pr_onarim_baglanma_05	cut	C0 M1 H0 Y1 O0 G2		tahmin edilebilir
+v112_ob_dl_01	cut	C0 M1 H0 Y0 O0 G2		genel davet
+v112_ob_dl_02	cut	C0 M1 H1 Y1 O1 G2		çıtanın altında
+v112_ob_dl_03	cut	C0 M1 H0 Y1 O1 G2		çıtanın altında
+v112_ob_dl_04	rewrite	R1 M1 H0 Y1 O1 G2		barışma ritüeli fikri; "barışma yemeğimiz" somutluğuna çevrildi
+v112_ob_dl_05	keep	K M2 H2 Y2 O2 G2		kırgınlıktan sonra daha yakın olduğumuz an: onarımın ödülü
+v112_ob_kk_01	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v112_ob_kk_02	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v112_ob_kk_03	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v112_ob_kk_04	cut	C0 M2 H0 Y0 O1 G2		emekli aile; özür bileşenleri Sırala'da
+v112_ob_kk_05	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v112_ob_kk_06	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v112_ob_kk_07	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v112_ob_kk_08	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v112_ob_kk_09	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v112_ob_kk_10	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v112_ob_pr_01	cut	C0 M2 H0 Y1 O1 G2		cümleler tahmin edilebilir
+v112_ob_sr_01	rewrite	R3 M2 H1 Y2 O1 G2		yumuşatan şeyler; seçenekler özgülleştirildi
+v112_ob_sr_02	keep	K M2 H2 Y2 O2 G2		özrü anlamlı yapan parçalar: iki sıra yan yana bir kılavuz
+v112_ob_sr_03	cut	C8 M2 H0 Y1 O0 G2		ob_sr_01 ile aynı alan
+v112_ob_sr_04	cut	C0 M1 H1 Y1 O0 G2		genel toparlanma
+v112_ob_sr_05	keep	K M2 H1 Y2 O2 G2		kırılınca hangi soruyla başlanmalı: özgül
+v112_ob_tt_01	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+v112_ob_tt_02	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+v112_ob_tt_03	cut	C0 M0 H0 Y1 O0 G2		emekli aile
+v112_ob_tt_04	cut	C0 M0 H0 Y1 O0 G2		emekli aile
+v112_ob_tt_05	cut	C0 M0 H0 Y1 O0 G2		emekli aile
+v112_ob_tt_06	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+v112_ob_tt_07	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+v112_ob_tt_08	cut	C0 M0 H0 Y1 O0 G2		emekli aile
+v112_ob_tt_10	cut	C0 M0 H0 Y1 O0 G2		emekli aile
+v112_ob_wm_01	cut	C4 M1 H1 Y1 O1 G1		Hangimiz kalmadı; ilk adım yarışına döner
+v112_ob_wm_02	cut	C0 M1 H0 Y1 O0 G2		Hangimiz kalmadı
+v112_ob_wm_03	cut	C0 M0 H1 Y1 O0 G2		Hangimiz kalmadı
+v112_ob_wm_04	cut	C0 M0 H0 Y1 O0 G2		Hangimiz kalmadı; konuyla bağı zayıf
+v112_ob_wm_06	cut	C0 M0 H1 Y1 O1 G2		Hangimiz kalmadı
+v112_ob_wm_07	cut	C8 M1 H1 Y2 O2 G2		Hangimiz kalmadı; tartışma sonrası çay Sen Olsan'da
+v112_ob_wm_08	cut	C0 M1 H1 Y1 O1 G2		Hangimiz kalmadı
+v112_ob_wm_09	cut	C0 M0 H0 Y1 O0 G2		Hangimiz kalmadı
+v112_ob_wm_10	cut	C0 M0 H0 Y1 O0 G2		Hangimiz kalmadı
+v112_ob_wm_11	cut	C4 M0 H0 Y1 O0 G1		Hangimiz kalmadı; erdem yarışı
+v112_ob_ww_01	cut	C0 M1 H0 Y1 O1 G2		çıtanın altında
+v112_ob_ww_02	keep	K M2 H2 Y2 O2 G2		kırıldığını söyledi ama anlamadın: gerçek an, seçenekler makul
+v112_ob_ww_03	cut	C8 M1 H0 Y1 O1 G2		barışmadan sonra soğukluk yeni Sen Olsan'da
+v112_ob_ww_04	keep	K M2 H1 Y2 O2 G2		onarımı almak: "önemli değil" de meşru
+v112_ob_ww_05	cut	C0 M1 H0 Y1 O1 G2		çıtanın altında
+v112_ob_ww_06	keep	K M2 H1 Y2 O2 G2		sessizleşen eş: ara mı duvar mı
+v112_ob_ww_07	cut	C0 M1 H0 Y1 O1 G2		çıtanın altında
+v112_ob_ww_08	keep	K M2 H1 Y2 O2 G2		gözleri dolan eş: güçlü an
+v112_ob_ww_09	cut	C0 M1 H0 Y1 O1 G2		çıtanın altında
+v112_ob_ww_10	keep	K M2 H2 Y2 O2 G2		sözsüz çay: Türk çiftinin onarım dili
+v120_on_bg_01	cut	C8 M2 H0 Y1 O1 G2		emekli aile; ara verme brifteki Bayrak örneğinde
+v120_on_bg_02	rewrite	R3 M2 H0 Y2 O1 G2		emekli aile; tartışmayı yarıda bırakıp uyumak Bayrak'ı
+v120_on_bg_03	rewrite	R3 M2 H0 Y2 O1 G2		emekli aile; "ama sen de" diye biten özür Bayrak'ı
+v120_on_bg_04	rewrite	R3 M2 H0 Y2 O1 G2		emekli aile; konuyu bir daha hiç açmamak Bayrak'ı
+v120_on_bg_06	rewrite	R3 M1 H0 Y1 O1 G2		emekli aile; konuşmadan çiçekle barışmak Bayrak'ı
+v120_on_bg_07	rewrite	R3 M2 H0 Y2 O1 G2		emekli aile; ara isteyenin kapısını çalmak Bayrak'ı
+v120_on_bg_08	cut	C6 M1 H0 Y0 O0 G2		emekli aile; herkes aynı cevabı verir
+v120_on_bg_09	cut	C0 M1 H0 Y1 O1 G2		emekli aile
+v120_on_bg_10	rewrite	R3 M2 H0 Y2 O1 G2		emekli aile; iki yıllık kırgınlığı açmak Bayrak'ı
+v120_on_bg_11	rewrite	R3 M2 H0 Y2 O1 G2		emekli aile; "haksız olan ilk adımı atar" kuralı Bayrak'ı
+v120_on_dl_01	keep	K M2 H2 Y2 O2 G2		yanlış anlaşılan mesaj ve aslında ne denmek istendi
+v120_on_fe_01	keep	K M2 H2 Y1 O2 G2		gerginlikte yumuşatan küçük şey: seni gördüm
+v120_on_fe_02	keep	K M2 H2 Y1 O2 G2		anlaşmazlıkta dinlemeye çalışması
+v120_on_fe_03	keep	K M2 H2 Y2 O2 G2		kırgınken bile nazik kalması
+v120_on_fe_04	rewrite	R1 M2 H1 Y1 O1 G2		genel; "özürden çok şey söyleyen küçük adım"a çevrildi
+v120_on_fe_05	keep	K M2 H2 Y2 O2 G2		özür dileme biçiminde sevilen şey: taze
+v120_on_fe_06	keep	K M2 H2 Y1 O2 G2		sabrın onun hakkında anlattığı (Algoe 2016)
+v120_on_kk_01	cut	C8 M2 H0 Y0 O1 G2		emekli aile; dışarıdan bakma Yan Yana'da
+v120_on_pr_01	cut	C8 M2 H0 Y1 O1 G2		ob_sr_01 ve Sen Olsan ile aynı alan
+v120_on_pr_02	keep	K M2 H2 Y2 O2 G2		tarafsız gözle bakmak (Finkel 2013): taze
+v120_on_pr_03	keep	K M2 H2 Y2 O2 G2		güvenin geri gelme süresi: farklılık konuşturur
+v120_on_sr_01	keep	K M2 H1 Y2 O2 G2		barışmanın ertesi günü: taze açı
+v120_on_sr_02	cut	C0 M2 H0 Y1 O1 G2		genel
+v120_on_sr_03	keep	K M2 H2 Y2 O2 G2		tartışmayı büyüten açlık ve yorgunluk: güldürür, öğretir
+v120_on_sr_04	cut	C8 M2 H0 Y1 O1 G2		güven onarımı on_pr_03 ve ob_sr_02'de
+v120_on_sr_05	cut	C8 M2 H0 Y1 O1 G2		ob_sr_05 ile aynı alan
+v120_on_tt_01	cut	C0 M0 H0 Y1 O1 G2		emekli aile
+v120_on_tt_02	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+v120_on_ww_01	cut	C0 M1 H0 Y1 O1 G2		çıtanın altında
+v120_rv_v103_onarim_baglanma_09	cut	C0 M1 H0 Y1 O0 G2		metin tahmin, düz
+v120_rv_v108_pr_onarim_baglanma_06	cut	C0 M1 H1 Y1 O1 G2		çıtanın altında
+v120_rv_v112_ob_dl_06	cut	C0 M0 H0 Y0 O0 G2		ölçek

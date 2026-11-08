@@ -1,0 +1,105 @@
+k_dn_d_01	cut	C0 M1 H1 Y1 O0 G2		tuzlu kahve ilk izlenim: tek cümle
+k_dn_d_02	rewrite	R1 M2 H2 Y1 O1 G2		"aklında kalan an" genel → kimsenin fark etmediği an
+k_dn_d_03	cut	C0 M1 H1 Y1 O0 G2		kına sahnesi: tahmin edilebilir
+k_dn_d_04	keep	K M2 H2 Y2 O2 G2		çeyiz sandığına senden tek bir şey
+k_dn_d_06	keep	K M2 H2 Y2 O2 G2		ailede anlatılıp bitmeyen düğün hikâyesi
+k_dn_d_07	keep	K M2 H2 Y2 O2 G2		çocukken hayal edilen düğün ile bugün
+k_dn_d_08	keep	K M2 H2 Y2 O2 G2		yaşatılacak ve geride bırakılacak gelenek
+k_dn_d_09	cut	C7 M0 H0 Y1 O0 G2		düğün yemeği: bilgi
+k_dn_d_10	rewrite	R2 M1 H1 Y1 O1 G2		ilk hangi hava → seni piste ancak hangi şarkı kaldırır
+k_dn_d_11	cut	C7 M0 H1 Y1 O1 G2		düğünde merak edilen: bilgi
+k_dn_d_12	keep	K M1 H2 Y2 O2 G2		takıda sıra sana gelince: "sıranın sonuna kaçarım"
+k_dn_d_13	rewrite	R2 M1 H1 Y1 O0 G2		balayı tipi listesi → kimsenin aklına gelmeyecek balayı
+k_dn_d_14	cut	C7 M1 H0 Y1 O1 G2		ilk evde olmazsa olmaz eşya
+k_dn_d_15	cut	C0 M0 H0 Y1 O0 G2		kalabalık düğün ölçeği
+k_dn_d_16	cut	C8 M1 H0 Y2 O1 G2		geleneklerin yaşatılması: d_08 daha iyi
+k_dn_d_17	cut	C7 M0 H0 Y1 O1 G2		halay puanı
+k_dn_d_18	cut	C0 M2 H0 Y1 O1 G2		hazırlık hissi ölçeği: herkese uymuyor, dn_gs_04 taşıyor
+k_dn_d_19	cut	C7 M0 H0 Y1 O0 G2		sürpriz dans/konuşma
+k_dn_d_20	cut	C7 M0 H0 Y1 O1 G2		iki zahmetten biri: bilgi
+k_dn_pr_01	keep	K M2 H2 Y2 O2 G2		kız isteme gecesinde seni geren an
+k_dn_pr_03	keep	K M1 H2 Y2 O2 G2		ailenden ilk kim ağlar: anı çağırır
+k_dn_pr_05	keep	K M2 H2 Y2 O2 G2		masrafında asla kısmam dediğin kalem: değerler
+k_dn_pr_06	keep	K M1 H1 Y2 O2 G2		nikâhta "evet" derken sesin
+k_dn_pr_07	keep	K M2 H2 Y2 O2 G2		aileler masrafı üstlenmek isterse: bölen
+k_dn_pr_08	cut	C0 M1 H0 Y1 O1 G2		kıyafette kimin fikri: kısa
+k_dn_pr_09	keep	K M2 H2 Y2 O2 G2		takılan altınlar nereye gitmeli
+k_dn_pr_10	cut	C0 M1 H0 Y1 O0 G2		davetli sayısı: her listede
+k_dn_pr_11	keep	K M2 H2 Y2 O2 G2		soyadı: bölen, sakin
+k_dn_pr_13	keep	K M2 H1 Y2 O2 G2		"düğün iki ailenin işidir": kışkırtıcı, iyi
+k_dn_pr_14	cut	C0 M0 H0 Y1 O0 G2		sade/gösterişli ölçeği
+k_dn_tot_01	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+k_dn_tot_02	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+k_dn_tot_03	cut	C0 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+k_dn_tot_04	cut	C0 M1 H0 Y1 O1 G2		Bu mu O mu emekli
+k_dn_tot_05	cut	C8 M1 H0 Y1 O0 G2		Bu mu O mu emekli; kına wwyd_05'te
+k_dn_tot_06	cut	C8 M1 H0 Y1 O0 G2		Bu mu O mu emekli; şehir wwyd_06'da
+k_dn_tot_07	cut	C7 M0 H0 Y0 O0 G2		Bu mu O mu emekli
+k_dn_tot_08	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+k_dn_tot_09	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+k_dn_tot_10	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+k_dn_tot_11	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+k_dn_tot_12	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+k_dn_tot_14	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+k_dn_who_01	cut	C0 M0 H1 Y1 O0 G2		tuzlu kahvede gülen: klişe
+k_dn_who_02	keep	K M1 H2 Y2 O2 G2		takıda kimin ne taktığını aklında tutan
+k_dn_who_03	cut	C8 M1 H1 Y1 O0 G2		kınada ilk ağlayan: pr_03 ile aynı
+k_dn_who_04	cut	C0 M0 H1 Y1 O1 G2		konvoyda korna
+k_dn_who_05	keep	K M1 H2 Y2 O2 G2		davetiyenin yazı tipine takılan
+k_dn_who_06	keep	K M1 H2 Y2 O2 G2		listeye "o da gelsin" diye isim ekleyen
+k_dn_who_07	cut	C0 M0 H1 Y1 O0 G2		bir tane daha deneyen
+k_dn_who_08	cut	C0 M0 H0 Y1 O0 G2		balayı planı
+k_dn_who_09	cut	C0 M0 H1 Y1 O0 G2		gözleri kapalı çıkan
+k_dn_who_10	keep	K M2 H2 Y2 O2 G2		akrabaların imalı sorularına tatlı cevap: güçlü yan
+k_dn_wwyd_02	keep	K M2 H2 Y2 O2 G2		isteme gecesinde gelenek tartışması
+k_dn_wwyd_03	keep	K M2 H2 Y2 O2 G2		takı töreninde yüksek sesle yorum
+k_dn_wwyd_04	keep	K M2 H1 Y2 O2 G2		eve sığmayan çeyiz
+k_dn_wwyd_05	keep	K M2 H2 Y2 O2 G2		kına: aile geleneksel, sevgilin parti
+k_dn_wwyd_06	keep	K M2 H1 Y2 O2 G2		iki aile de kendi şehrini istiyor
+k_dn_wwyd_07	keep	K M2 H2 Y2 O2 G2		küçük nikâh ama "düğünsüz olmaz"
+k_dn_wwyd_08	cut	C0 M1 H1 Y1 O1 G2		halaya kaldırılmak: hafif
+k_dn_wwyd_09	cut	C0 M1 H0 Y1 O1 G2		masraf aştı: pratik liste
+k_dn_wwyd_10	keep	K M2 H1 Y2 O2 G2		tanımadığın onlarca davetli
+k_dn_wwyd_11	keep	K M2 H1 Y2 O2 G2		iki arkadaş, tek şahitlik
+k_dn_wwyd_12	cut	C0 M1 H0 Y1 O0 G2		bütçeyi aşan kıyafet
+k_dn_wwyd_13	cut	C0 M1 H0 Y1 O1 G2		balayında gezmek/dinlenmek
+k_dn_wwyd_14	keep	K M2 H2 Y2 O2 G2		en sevdiğin anın fotoğrafı yok
+v107_tr_03	keep	K M2 H1 Y2 O2 G2		takı yerine hediye listesi/IBAN: güncel ve bölen
+v109_kk_dugun_nisan_03	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v120_dn_bg_01	rewrite	R3 M2 H1 Y2 O1 G2		ailelerin tanışması → sade kız isteme Bayrağı
+v120_dn_bg_02	rewrite	R3 M2 H1 Y2 O1 G2		farklı oranda masraf → "parayı veren söz de ister" Bayrağı
+v120_dn_bg_03	cut	C6 M0 H0 Y1 O0 G2		tuzlu kahve: bariz
+v120_dn_bg_04	cut	C0 M1 H0 Y1 O0 G2		ortak kına
+v120_dn_bg_05	cut	C7 M0 H0 Y1 O0 G2		ayağa basma
+v120_dn_bg_06	rewrite	R3 M2 H1 Y2 O1 G2		büyükler istiyor diye gelenek → babaanne Bayrağı
+v120_dn_bg_07	cut	C6 M1 H0 Y1 O0 G2		tarih: bariz
+v120_dn_bg_08	cut	C7 M0 H0 Y1 O0 G2		kapı bahşişi
+v120_dn_bg_09	cut	C0 M0 H0 Y1 O0 G2		gelinliği görmemek
+v120_dn_bg_10	cut	C0 M0 H0 Y1 O0 G2		yüzüğü takmak
+v120_dn_bg_11	rewrite	R3 M2 H1 Y2 O1 G2		düğün kredisi → Bayrak
+v120_dn_kk_01	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v120_dn_kk_02	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v120_dn_kk_03	rewrite	R2 M1 H1 Y2 O1 G2		listeden birini çıkarmak → "en çok kimde zorlanırsın"
+v120_dn_kk_04	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v120_dn_kk_05	cut	C8 M1 H0 Y1 O0 G2		Kaç Kalp emekli; kına türküsü md_06'da
+v120_dn_kk_06	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v120_dn_kk_07	cut	C0 M1 H0 Y0 O0 G2		Kaç Kalp emekli; bariz
+v120_dn_kk_08	rewrite	R2 M2 H1 Y1 O1 G2		telaşta molalar → hazırlık gerginliği senaryosu
+v120_dn_md_01	keep	K M2 H2 Y2 O2 G2		çocukken düğünde yaramazlık
+v120_dn_md_02	keep	K M2 H2 Y2 O2 G2		fotoğraflarına doyamadığın çift
+v120_dn_md_03	cut	C0 M1 H1 Y1 O1 G2		saklanan hatıra: kısa
+v120_dn_md_04	cut	C0 M1 H1 Y1 O1 G2		sıra dışı eğlence: d_06 taşıyor
+v120_dn_md_05	keep	K M2 H2 Y2 O2 G2		annenle babanın evlenme hikâyesini kimden duydun
+v120_dn_md_06	keep	K M2 H2 Y1 O2 G2		dokunan kına türküsü
+v120_dn_md_07	keep	K M2 H2 Y2 O2 G2		"ben de böyle bir an isterdim"
+v120_dn_md_08	keep	K M2 H2 Y2 O2 G2		büyüğünden kalan evlilik sözü
+v120_dn_md_09	keep	K M2 H2 Y2 O2 G2		düğünde yanında olmasını isteyeceğin kişi
+v120_dn_md_10	rewrite	R1 M2 H1 Y1 O1 G2		soyut "evlilik sözü ne ifade eder" → "evet" derken aklından geçecek cümle
+v120_dn_md_11	rewrite	R1 M2 H1 Y2 O1 G2		genel arada kalmak → somut an ve ihtiyaç
+v120_dn_md_12	rewrite	R1 M2 H1 Y1 O1 G2		soyut kaynaşma → iki aile aynı sofrada sahnesi
+v120_rv_k_dn_d_05	cut	C0 M1 H1 Y1 O1 G2		albüm karesi
+v120_rv_k_dn_pr_02	keep	K M2 H2 Y2 O2 G2		bir büyükten ilk eve kalacak eşya
+v120_rv_k_dn_pr_04	cut	C0 M1 H1 Y1 O1 G2		kınada olmazsa olmaz
+v120_rv_k_dn_wwyd_01	cut	C0 M1 H1 Y1 O0 G2		tuzlu kahve: hafif
+v120_rv_v105_kk_dugun_nisan_03	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v120_rv_v109_kk_dugun_nisan_04	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli

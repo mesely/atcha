@@ -1,0 +1,117 @@
+// 1.2 Neşter II (Altın Çıta) — sinirlar: alan, mahremiyet, "hayır" ve ayrı geçen zaman. Kontrol dili yok; telefonun
+// "herkesin odası" olup olmadığı gibi gerçek gri alanlar ve her kartta "biz"e dönen bir konuşma cümlesi.
+
+@ pack=sinirlar tone=deep depth=2 construct=autonomy te=yakınlık fu=curiosity
+
+// Günün sorusu
+# v120_n2_si_gs_01 daily tone=light te=neşe pres=question replaces=k_sn_d_01
+tr: Evde tek başına kaldığın bir akşam, kimsenin görmediği hangi küçük ritüelin ortaya çıkar?
+
+# v120_n2_si_gs_02 daily construct=responsiveness fu=validate pres=question ev=laurenceau_1998 replaces=k_sn_d_06
+tr: Bana “bu bana iyi gelmiyor” dediğin bir anda, benden ilk hangi cümleyi duymak isterdin?
+
+# v120_n2_si_gs_03 daily construct=shared_meaning depth=3 pres=memory_prompt replaces=v120_rv_k_sn_d_07
+tr: Bana güvenmeye karar verdiğin bir an hatırlıyor musun? Küçük de olsa olur.
+
+# v120_n2_si_gs_04 daily pres=question replaces=k_sn_pr_07
+tr: Yalnız kalmaya ihtiyacın olduğunu kendinde ilk hangi işaretten anlarsın?
+
+# v120_n2_si_gs_05 daily tone=light construct=play te=neşe pres=question fmt=choice replaces=k_sn_pr_10
+tr: Ben gece dışarıdayken sen evde ne yaparsın? // Keyfime bakarım, ev bana kalır // Arada bir telefona bakarım // Dönmeni beklerim, uyuyamam // Ben de kendime bir plan yaparım
+
+# v120_n2_si_gs_06 daily tone=light construct=shared_meaning pres=question
+tr: Bizim evde hiç konuşmadığımız ama ikimizin de uyduğu bir kural var mı?
+
+# v120_n2_si_gs_07 daily tone=light construct=capitalization fu=capitalize pres=question
+tr: Bu hafta kimseye sormadan, tek başına karar verip “iyi ki” dediğin bir şey oldu mu?
+
+// Hangimiz
+# v120_n2_si_hg_01 who_more tone=light construct=play te=neşe depth=1
+tr: Hangimiz bir sır saklarken yüzünden hemen belli eder?
+
+# v120_n2_si_hg_02 who_more tone=light construct=play te=neşe depth=1
+tr: Hangimiz bir arkadaşına “hayır” diyemeyip kendini bir taşınmada koli taşırken bulur?
+
+# v120_n2_si_hg_03 who_more tone=light construct=play te=neşe depth=1
+tr: Hangimiz tek başına geçirdiği bir akşamın sonunda “Çok iyiydi ama özledim” der?
+
+# v120_n2_si_hg_04 who_more tone=light construct=play te=neşe depth=1
+tr: Hangimiz evde bir köşeyi sessizce kendine ait ilan eder?
+
+# v120_n2_si_hg_05 who_more tone=light construct=play te=neşe depth=1
+tr: Hangimiz bir davete “Belki uğrarım” deyip gitmeyeceğini baştan bilir?
+
+# v120_n2_si_hg_06 who_more tone=light construct=play te=neşe depth=1
+tr: Hangimiz bir grup tatilinde bir sabahı sessizce kendine ayırır?
+
+// Sen Olsan Ne Yapardın?
+# v120_n2_si_so_01 what_would_you_do tone=light
+tr: Partnerin, ona anlattığın utandırıcı bir çocukluk hikâyeni arkadaş sofrasında gülerek anlatmaya başladı. Ne yaparsın? // Ben de gülerim, güzel anlatıyor // Masanın altından hafifçe dürterim // Hikâyeyi ben devralırım // Sonra “onu bize sakla” derim
+
+# v120_n2_si_so_02 what_would_you_do
+tr: Partnerin yorgun bir akşam “Bugün hiç konuşmak istemiyorum” dedi; senin de anlatacak çok şeyin var. Ne yaparsın? // Yanına oturur, sessizce takılırım // Anlatacaklarımı yarına saklarım // Tek cümleyle özetleyip bırakırım // Bir arkadaşımı arar, ona anlatırım
+
+// Hangi Bayrak?
+# v120_n2_si_by_01 red_green replaces=v120_si_bg_01
+tr: Bir çift, haftanın bir akşamını “herkes kendine” ilan etmiş; o akşam birbirlerine mesaj bile atmıyorlar.
+talk: Ayrı geçen bir akşam bizde özlem mi biriktirir, mesafe mi? Ne kadarı iyi gelir?
+
+# v120_n2_si_by_02 red_green replaces=v120_si_bg_04
+tr: Biri, sevgilisi olmadan arkadaşlarıyla dört günlük bir yaz tatili planlıyor; sevgilisine plan kesinleşince söylüyor.
+talk: Ayrı bir tatil sende neyi uyandırır: özgürlük mü, dışarıda kalmak mı? Haberi ne zaman duymak istersin?
+
+# v120_n2_si_by_03 red_green construct=shared_meaning replaces=v120_si_bg_06
+tr: Biri, sevgilisinin uykulu çıktığı bir fotoğrafı “Çok tatlı” diye ona sormadan story'de paylaşıyor.
+talk: Bizden hangi anlar herkese açık, hangileri sadece ikimize ait? Sormak ne zaman şart?
+
+# v120_n2_si_by_04 red_green replaces=v120_si_bg_07
+tr: Biri, sevgilisiyle aylardır planladığı konsere son gün “Çok yoruldum, sen arkadaşınla git” diyor.
+talk: Son dakika vazgeçmek bizde ne zaman anlayışla karşılanır, ne zaman kırar?
+
+# v120_n2_si_by_05 red_green tone=light replaces=v120_si_bg_10
+tr: Biri, sabahları ilk yarım saat konuşulmasını istemiyor; sevgilisinin “Günaydın”ına bile sadece başıyla karşılık veriyor.
+talk: Bizim günümüzün bir “sessiz saati” var mı; olsa sana iyi mi gelir, uzak mı?
+
+# v120_n2_si_by_06 red_green replaces=v120_si_kk_01
+tr: Bir çiftte ikisi de birbirinin telefonuna hiç dokunmuyor; “Herkesin telefonu kendi odası” diyorlar.
+talk: Bizde telefonun ortak bir yanı var mı, yoksa herkesin kendi odası mı? Hangisi sana huzur verir?
+
+# v120_n2_si_by_07 red_green construct=family_boundaries replaces=v120_si_kk_07
+tr: Biri, sevgilisinin ailesinin pazar kahvaltılarına ayda bir “Bu sefer ben yokum” diyor; sevgilisi tek gidiyor.
+talk: “Bu sefer ben yokum” demek bizde ne kadar serbest? Kimin davetinde söylemek zorlaşır?
+
+# v120_n2_si_by_09 red_green construct=shared_meaning
+tr: Biri, sevgilisiyle yaşadığı her tartışmayı ertesi gün en yakın arkadaşına ayrıntısıyla anlatıyor.
+talk: Bizim tartışmalarımız kime anlatılabilir? Hangi ayrıntı ikimizde kalsın isteriz?
+
+# v120_n2_si_by_10 red_green
+tr: Biri, sevgilisiyle aynı evde yaşıyor ama kendi çalışma odasına kapı çalınmadan girilmesini istemiyor.
+talk: Evde “benim köşem” diyebileceğimiz bir yer var mı, olmalı mı? Kapı çalmak sana nasıl gelir?
+
+# v120_n2_si_by_11 red_green construct=shared_meaning
+tr: Biri, sevgilisinin en yakın arkadaşı haftada üç akşam onlarda kalınca “Misafir değil, ev arkadaşı oldu” diye söyleniyor.
+talk: Evimizin kapısı kime ne kadar açık? Misafirlik bizde nerede başka bir şeye döner?
+
+# v120_n2_si_by_12 red_green construct=self_disclosure
+tr: Biri, iş yerinde sevgilisi olduğundan hiç bahsetmiyor; “İş başka, özel hayat başka” diyor.
+talk: Bizi kimlerin bilmesi bize iyi gelir? Nerede “özel” kalmak isteriz?
+
+// Fark Ettim
+# v120_n2_si_fe_01 fark_ettim tone=light construct=appreciation te=takdir ev=algoe_2016 replaces=v120_si_fe_05
+tr: Bu aralar onun bir isteğini dolandırmadan, açıkça söylediği bir an oldu mu? Sana nasıl gelmişti?
+
+# v120_n2_si_fe_02 fark_ettim tone=light construct=appreciation te=takdir ev=algoe_2016 replaces=v120_si_fe_06
+tr: Bir kararında seni sorgulamadan “Sen bilirsin, arkandayım” dediği bir an aklına geliyor mu?
+
+// Merdiven
+# v120_n2_si_md_01 merdiven tone=light depth=1
+tr: Çocukken evinizde “bu benim yerim” denen bir koltuk ya da sandalye var mıydı, kimindi?
+
+# v120_n2_si_md_02 merdiven depth=2 replaces=v120_si_md_07
+tr: Kendine ait bir alanın olmadığı bir dönemde, nefes almak için nereye kaçardın?
+
+# v120_n2_si_md_03 merdiven depth=2
+tr: Bir arkadaşlığı kendi isteğinle seyrelttiğin oldu mu, seni o karara ne götürdü?
+
+# v120_n2_si_md_04 merdiven depth=3 construct=family_boundaries
+tr: Büyürken evinde kimin sınırlarına pek saygı duyulmazdı, bu sana ne öğretti?

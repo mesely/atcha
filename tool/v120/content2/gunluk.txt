@@ -1,0 +1,173 @@
+// Neşter II — gunluk (Günlük): günün sorusu havuzu. Altın çıta: her madde bir ana, bir hikâyeye götürür.
+// Haftalık yaya göre: Pzt destek · Salı merak · Çar oyun · Per takdir · Cum iyi haber · Cmt yenilik/özerklik · Paz anlam/onarım.
+
+// Pazartesi — güvenli liman: desteğin türünü sorar, eşi puanlamaz.
+@ pack=gunluk tone=light depth=2 construct=support te=destek fu=validate
+
+# v120_n2_gn_gs_01 daily replaces=v120_gu_dl_17
+tr: Bu hafta takviminde, şimdiden “o gün de geçer” dediğin bir gün var mı? O sabah benden ne duymak isterdin?
+
+# v120_n2_gn_gs_02 daily te=duyarlılık fu=curiosity
+tr: Bir şey canını sıktığında, bunu ilk hangi küçük huyun ele verir?
+
+# v120_n2_gn_gs_03 daily
+tr: Kafan doluyken “İyi misin?” yerine hangi soruyu duymak sana daha iyi gelir?
+
+# v120_n2_gn_gs_04 daily depth=1 fu=action
+tr: Bu haftaki yapılacaklar listenden tek bir maddeyi sihirle silebilsen, hangisi olurdu?
+
+# v120_n2_gn_gs_05 daily depth=1 fmt=choice fu=curiosity
+tr: Yorgun bir akşam seni en çok ne daha da yorar? // Peş peşe soru sorulması // Bir karar vermem gerekmesi // Evdeki ses ve kalabalık // Hiç konuşulmaması
+
+# v120_n2_gn_gs_06 daily construct=responsiveness te=duyarlılık ev=laurenceau_1998
+tr: Zor bir günü bana anlatırken, en çok hangi anda “beni anladı” dersin?
+
+# v120_n2_gn_gs_07 daily
+tr: Senin için bazen en iyi destek hiç konuşmamak olabiliyor mu? Hangi anlarda?
+
+# v120_n2_gn_gs_08 daily depth=1 fu=curiosity
+tr: Bu hafta, ben dışında, sana iyi gelen biri oldu mu? Ne yaptı da iyi geldi?
+
+# v120_n2_gn_gs_09 daily depth=1 pres=would_you_rather fmt=binary fu=curiosity
+tr: Kötü bir haber aldığın gün: hemen anlatmak mı, önce kendi içinde sindirmek mi? // Hemen anlatırım // Önce kendimde sindiririm
+
+# v120_n2_gn_gs_10 daily depth=1 fmt=choice fu=curiosity
+tr: Önemli bir günün sabahı benden nasıl bir uğurlama istersin? // Sıkı bir sarılma // Kısa bir “yaparsın” mesajı // Hiç konuşmadan bir kahve // Akşam için bir kutlama sözü
+
+# v120_n2_gn_gs_49 daily depth=1 fu=action
+tr: Pazartesi sabahını senin için biraz daha kolay yapacak tek şey ne olurdu?
+
+// Salı — merak: iç dünyanın haritası.
+@ pack=gunluk tone=light depth=1 construct=curiosity te=merak fu=curiosity
+
+# v120_n2_gn_gs_11 daily
+tr: Bugün kafandan geçip de kimseye söylemediğin, saçma ya da güzel bir düşünce var mı?
+
+# v120_n2_gn_gs_12 daily construct=self_disclosure depth=2
+tr: Herkesin senin hakkında bilmesini istediğin ama pek kimsenin bilmediği tek bir şey ne olurdu?
+
+# v120_n2_gn_gs_13 daily
+tr: Hangi konu açılsa saatlerce konuşursun ama kimse pek açmıyor?
+
+# v120_n2_gn_gs_14 daily depth=2
+tr: Bir yabancı sana tek bir soru sorabilse, en çok hangisini sormasını isterdin?
+
+# v120_n2_gn_gs_15 daily construct=self_disclosure depth=2
+tr: Gün içinde kendini en çok “işte ben buyum” diye hissettiğin sıradan an hangisi?
+
+# v120_n2_gn_gs_16 daily construct=self_disclosure
+tr: Son zamanlarda kendinde fark edip “bu bana ailemden geçmiş” dediğin bir huy var mı?
+
+# v120_n2_gn_gs_48 daily
+tr: Bu aralar öğrendiğin ve beni de şaşırtacağını düşündüğün bir bilgi var mı?
+
+// Çarşamba — oyun: hafta ortası hafiflik, ortak kimlik.
+@ pack=gunluk tone=light depth=1 construct=play te=neşe fu=curiosity ev=none
+
+# v120_n2_gn_gs_17 daily
+tr: Evimizde bir günlüğüne tek bir kural koyabilsen, ne olurdu?
+
+# v120_n2_gn_gs_18 daily
+tr: Arkadaşlarımız bize bir çift lakabı taksa, sence ne takarlardı?
+
+# v120_n2_gn_gs_19 daily
+tr: Elinde bir kumanda olsa, bugünün hangi anını geri sarardın, hangisini ileri?
+
+# v120_n2_gn_gs_20 daily
+tr: Hangi sıradan ev işi olimpiyat dalı olsa, sen madalya alırdın?
+
+# v120_n2_gn_gs_21 daily pres=would_you_rather fmt=binary
+tr: Bir hafta boyunca: yalnızca şarkıyla konuşmak mı, yalnızca emojiyle yazışmak mı? // Şarkıyla konuşmak // Emojiyle yazışmak
+
+# v120_n2_gn_gs_22 daily
+tr: Bizim evin bir kokusu olsa, misafir kapıdan girince neyi koklardı?
+
+# v120_n2_gn_gs_23 daily
+tr: Bir günlüğüne bizim evde bir eşya olsan, hangisi olmak isterdin?
+
+# v120_n2_gn_gs_24 daily
+tr: Komşular bizi duvarın arkasından duysa, en çok hangi cümlemizi duyarlardı?
+
+// Perşembe — takdir: "sen"i teşekküre koyan, somut.
+@ pack=gunluk tone=light depth=2 construct=appreciation te=takdir fu=capitalize
+
+# v120_n2_gn_gs_25 daily replaces=v105_ct_gunluk_02 ev=algoe_2016
+tr: Ben fark etmeden izlediğin hangi küçük hâlim seni en çok yumuşatıyor?
+
+# v120_n2_gn_gs_26 daily
+tr: Annenden, babandan ya da bir arkadaşından benim hakkımda duyduğun, seni gülümseten bir cümle var mı?
+
+// Cuma — iyi haber: haftanın sevinci ve nasıl karşılanmak istendiği.
+@ pack=gunluk tone=light depth=1 construct=capitalization te=yakınlık fu=capitalize
+
+# v120_n2_gn_gs_27 daily
+tr: Bu hafta içinden “bunu akşam anlatmalıyım” dediğin bir şey oldu mu?
+
+# v120_n2_gn_gs_28 daily fmt=choice fu=curiosity ev=gable_2004
+tr: İyi bir haber verdiğinde benden en çok hangi tepkiyi görmek istersin? // Çığlık atıp sarılmamı // Bütün ayrıntıları sormamı // Hemen bir kutlama ayarlamamı // Sessizce gurur duymamı
+
+# v120_n2_gn_gs_29 daily
+tr: Bu hafta kimsenin fark etmediği ama senin sevindiğin küçük bir ilerleme var mı?
+
+# v120_n2_gn_gs_30 daily
+tr: Bu haftanın en güzel beş dakikası hangisiydi?
+
+# v120_n2_gn_gs_31 daily depth=2
+tr: Son zamanlarda “küçük ben bunu görse ne sevinirdi” dediğin bir şey oldu mu?
+
+# v120_n2_gn_gs_32 daily
+tr: Bu hafta beklemediğin birinden güzel bir söz duydun mu? Ne demişti?
+
+// Cumartesi — yenilik ve güvenli üs: senin hedefin, benim desteğim; kendine ait alan.
+@ pack=gunluk tone=light depth=1 construct=self_expansion te=hayal fu=action
+
+# v120_n2_gn_gs_33 daily replaces=d_012
+tr: Birbirimize birer şey öğretecek olsak, sen bana neyi öğretirdin, benden neyi öğrenmek isterdin?
+
+# v120_n2_gn_gs_34 daily depth=2 te=destek fu=curiosity replaces=v120_gu_dl_56 ev=drigotas_1999
+tr: Bir yıl sonra “iyi ki başlamışım” demek istediğin bir şey var mı? O yolda yanında nasıl durayım?
+
+# v120_n2_gn_gs_35 daily construct=autonomy te=merak fu=curiosity replaces=d_015
+tr: Bu aralar yalnızca kendin için yaptığın küçük bir keyif var mı?
+
+# v120_n2_gn_gs_36 daily depth=2 fu=curiosity
+tr: Geç kaldığını düşündüğün ama içinden hâlâ denemek geçen bir şey var mı?
+
+# v120_n2_gn_gs_37 daily construct=autonomy depth=2 te=duyarlılık fu=curiosity ev=deci_2006
+tr: Sadece sana ait olduğunu hissettiğin bir alan var mı? Ona nasıl yer açayım?
+
+# v120_n2_gn_gs_38 daily depth=2 te=takdir fu=capitalize
+tr: Benimle tanıştıktan sonra denemeye cesaret ettiğin bir şey oldu mu?
+
+# v120_n2_gn_gs_39 daily fmt=choice te=neşe
+tr: Yeni bir şeyi öğrenirken nasıl bir öğrencisin? // Hemen ustalaşmak isteyen // Gülüp eğlenen // Not alan, soru soran // İlk zorlukta kaçamak arayan
+
+# v120_n2_gn_gs_40 daily construct=autonomy pres=would_you_rather fmt=binary te=merak fu=curiosity
+tr: Bir tatilde: bir günü ayrı ayrı kendi keyfimize mi, her anı birlikte mi? // Bir gün ayrı ayrı // Her an birlikte
+
+# v120_n2_gn_gs_41 daily fu=curiosity
+tr: Yarım bıraktığın ve bazen aklına gelen bir hobin var mı? Seni ne bıraktırmıştı?
+
+// Pazar — anlam ve onarım: haftayı birlikte kapatmak, gün olumlu biter.
+@ pack=gunluk tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_n2_gn_gs_42 daily depth=1 pres=memory_prompt
+tr: Bizim için “bayram gibi” geçen sıradan bir gün hangisiydi?
+
+# v120_n2_gn_gs_43 daily construct=repair te=onarım ev=gottman_1998
+tr: Tartıştıktan sonra, “barıştık” demeden barıştığımızı nereden anlarsın?
+
+# v120_n2_gn_gs_44 daily depth=1
+tr: Bizim evde olup başka hiçbir evde olmayan bir alışkanlık hangisi?
+
+# v120_n2_gn_gs_45 daily construct=repair fu=validate
+tr: Bu hafta içinde kalan, küçük de olsa söylemek istediğin bir şey var mı? İyi ya da zor, fark etmez.
+
+# v120_n2_gn_gs_46 daily
+tr: Yıllar sonra bu dönemimizden birine tek bir hikâye anlatacak olsan, hangisi olurdu?
+
+# v120_n2_gn_gs_50 daily depth=1 te=neşe
+tr: Bu hafta ikimizin çok güldüğü ama başkasına anlatınca hiç komik gelmeyecek bir an oldu mu?
+
+# v120_n2_gn_gs_47 daily
+tr: Seni “evdeyim” diye hissettiren, bir yerden çok bir an var mı? Hangisi?

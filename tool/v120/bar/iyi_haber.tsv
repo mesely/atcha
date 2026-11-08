@@ -1,0 +1,90 @@
+v103_iyi_haber_02	cut	C0 M2 H1 Y2 O1 G2		kendi ilk tepkini anlatmak: Fark Ettim'de karşı taraftan daha güçlü
+v103_iyi_haber_03	keep	K M2 H2 Y2 O2 G2		başarılmış ama kutlanmamış küçük şey
+v103_iyi_haber_04	keep	K M2 H1 Y2 O2 G2		tekrar tekrar anlatılmak istenen kısım: sevinci uzatmak
+v103_iyi_haber_06	keep	K M2 H1 Y2 O2 G2		iyi günü anlatırken sorulmak istenen soru: aktif-yapıcı kılavuz
+v103_iyi_haber_07	cut	C0 M1 H0 Y1 O0 G2		kutlama tercihi: genel
+v103_iyi_haber_08	rewrite	R1 M2 H1 Y2 O1 G2		beklenen gelişme → günlük: beklenen haber ve kutlama planı
+v103_iyi_haber_10	cut	C8 M2 H1 Y2 O1 G2		gurur veren küçük şey: altın günlük örneğiyle aynı
+v103_iyi_haber_12	cut	C8 M2 H1 Y2 O1 G2		sevindiğini anlamak Sırala'da (v112_ih_sr_01) var
+v108_pr_iyi_haber_02	cut	C0 M1 H0 Y1 O1 G2		habere tepki: genel
+v108_pr_iyi_haber_04	cut	C0 M1 H0 Y1 O0 G2		haftanın anı: genel
+v108_pr_iyi_haber_05	cut	C0 M1 H0 Y1 O0 G2		dilek listesi
+v112_ih_dl_01	cut	C0 M2 H1 Y1 O1 G2		haftanın sevinci: genel, yenisi daha özgül
+v112_ih_dl_02	keep	K M2 H2 Y2 O2 G2		bana verdiğin en güzel haber ve o gün neredeydik
+v112_ih_dl_03	cut	C0 M1 H0 Y1 O1 G2		sevinç anlatma görevi: sıradan
+v112_ih_dl_05	cut	C0 M1 H0 Y1 O0 G2		kutlama sohbeti: soyut
+v112_ih_dl_06	cut	C0 M1 H0 Y1 O0 G2		haber verme biçimi listesi
+v112_ih_kk_01	cut	C6 M1 H0 Y0 O1 G2		emekli Kaç Kalp
+v112_ih_kk_02	cut	C8 M1 H0 Y0 O1 G2		ayrıntıyla anlatmak günlükte (v103_04)
+v112_ih_kk_03	cut	C6 M1 H0 Y0 O1 G2		emekli Kaç Kalp
+v112_ih_kk_04	cut	C6 M1 H0 Y0 O0 G2		emekli Kaç Kalp; bariz
+v112_ih_kk_06	cut	C8 M2 H0 Y1 O1 G2		öğüt değil sevinç: Bayrak'ta ("maaş ne kadar")
+v112_ih_kk_08	cut	C8 M1 H0 Y1 O1 G2		haberi saklamak Bayrak'ta ("nazar")
+v112_ih_kk_09	rewrite	R2 M2 H0 Y1 O1 G2		"sırada ne var?" → Sen Olsan: kutlamak istemeyen sevgili
+v112_ih_kk_11	cut	C0 M1 H0 Y0 O1 G2		kutlama geleneği günlükte (aile kutlaması)
+v112_ih_pr_02	cut	C0 M1 H1 Y1 O1 G2		başarıdan sonra ilk cümle: Yan Yana sıfıra indi, tek başına zayıf
+v112_ih_sr_01	keep	K M2 H1 Y2 O2 G2		haberi anlatırken beklenen tepki: kullanım kılavuzu
+v112_ih_sr_02	cut	C0 M1 H0 Y1 O0 G2		kutlama öğeleri
+v112_ih_sr_03	cut	C0 M1 H0 Y1 O1 G2		anlatmanın anları: sığ
+v112_ih_sr_04	cut	C7 M0 H0 Y1 O0 G2		çay/tatlı/müzik listesi
+v112_ih_sr_05	cut	C0 M1 H0 Y1 O1 G2		haber türü: genel
+v112_ih_tt_02	cut	C7 M1 H0 Y1 O0 G2		emekli aile
+v112_ih_tt_04	cut	C7 M0 H0 Y1 O0 G2		emekli aile
+v112_ih_tt_05	cut	C7 M0 H0 Y1 O0 G2		emekli aile
+v112_ih_tt_06	cut	C7 M0 H0 Y1 O0 G2		emekli aile
+v112_ih_tt_07	cut	C7 M1 H0 Y1 O0 G2		emekli aile
+v112_ih_tt_08	cut	C7 M0 H0 Y1 O0 G2		emekli aile
+v112_ih_tt_10	cut	C7 M0 H0 Y1 O0 G2		emekli aile
+v112_ih_tt_11	cut	C7 M0 H0 Y1 O0 G2		emekli aile
+v112_ih_tt_12	cut	C7 M0 H0 Y1 O0 G2		emekli aile
+v112_ih_wm_01	cut	C0 M1 H0 Y1 O1 G2		Hangimiz sıfıra indi; ayrıntılı anlatan
+v112_ih_wm_02	cut	C0 M1 H0 Y1 O1 G2		Hangimiz sıfıra indi
+v112_ih_wm_05	cut	C0 M0 H0 Y1 O0 G2		kutlama sofrası
+v112_ih_wm_06	cut	C0 M1 H1 Y2 O2 G2		"dur dur, baştan anlat": iyi ama aile tek maddeyle yaşayamaz
+v112_ih_wm_07	cut	C0 M0 H0 Y1 O1 G2		yüzüne yansıyan sevinç
+v112_ih_wm_08	cut	C0 M0 H0 Y1 O1 G2		yerinde duramayan
+v112_ih_wm_09	cut	C0 M0 H0 Y1 O0 G2		uzun kutlama
+v112_ih_wm_10	cut	C0 M1 H0 Y1 O1 G2		gözleri dolan
+v112_ih_ww_01	keep	K M2 H1 Y2 O2 G2		yorgunken gelen heyecanlı haber: dört makul yol
+v112_ih_ww_02	cut	C8 M2 H0 Y1 O1 G2		ww_01 ile aynı fikir
+v112_ih_ww_03	keep	K M2 H1 Y2 O2 G2		zor günün ortasında gelen iyi haber: iki duygu birden
+v112_ih_ww_04	keep	K M2 H1 Y2 O2 G2		başarısını anlatmak istiyorsun ama o utanıyor
+v112_ih_ww_05	keep	K M2 H2 Y2 O2 G2		"güzel, tamam" denince: pasif tepkiden sonra onarım
+v112_ih_ww_06	cut	C0 M1 H0 Y1 O0 G2		birlikteyken gelen haber: bariz
+v112_ih_ww_07	cut	C0 M1 H0 Y1 O1 G2		yeni öğrenilen şey: genel
+v112_ih_ww_08	keep	K M2 H2 Y2 O2 G2		arkadaşının başarısına buruk sevinç
+v112_ih_ww_09	cut	C0 M1 H0 Y1 O1 G2		sürpriz kutlama yeri
+v112_ih_ww_10	cut	C0 M1 H0 Y1 O1 G2		duygulanmak: sığ
+v120_ih_bg_01	rewrite	C0 R3 M2 H1 Y1 O1 G2		emekli Bize Göre → Bayrak: "süper, akşam konuşuruz"
+v120_ih_bg_02	rewrite	C0 R3 M2 H1 Y2 O1 G2		→ Bayrak: henüz söylenmemiş haberi sofrada anlatmak
+v120_ih_bg_03	rewrite	C0 R3 M1 H1 Y1 O1 G2		→ Bayrak: restoranda çığlık
+v120_ih_bg_04	cut	C8 M2 H1 Y1 O1 G2		aynı gün iki haber Sen Olsan ve Bayrak'ta
+v120_ih_bg_05	cut	C8 M2 H0 Y1 O1 G2		duyurma hakkı Bayrak'ta (by_02)
+v120_ih_bg_06	rewrite	C0 R3 M2 H1 Y2 O1 G2		→ Bayrak: "nazar değmesin" diye saklanan ev haberi
+v120_ih_bg_07	rewrite	C0 R3 M2 H1 Y2 O1 G2		→ Bayrak: zammı rakamıyla aileye anlatmak
+v120_ih_bg_08	cut	C6 M1 H0 Y1 O0 G2		planı bırakıp kutlamak: bariz
+v120_ih_bg_09	rewrite	C0 R3 M2 H1 Y2 O1 G2		→ Bayrak: sevgilisi işsizken terfiyi dışarıda kutlamak
+v120_ih_bg_10	rewrite	C0 R3 M1 H1 Y1 O1 G2		→ Bayrak: haberi önce anneye vermek
+v120_ih_fe_01	keep	K M2 H2 Y2 O2 G2		küçük ama önemli başarı ve söyledikleri
+v120_ih_fe_02	keep	K M2 H2 Y2 O2 G2		yüzündeki en içten sevinç
+v120_ih_fe_03	keep	K M2 H2 Y2 O2 G2		hedefine sessizce attığı adım
+v120_ih_fe_04	keep	K M2 H1 Y2 O2 G2		başkalarının sevincine ortak olma biçimi
+v120_ih_fe_05	cut	C8 M2 H1 Y1 O1 G2		fe_01 ile aynı fikir
+v120_ih_fe_06	cut	C8 M2 H1 Y1 O1 G2		gözleri parlayan an Takdir'de (tm_fe_10)
+v120_ih_fe_07	cut	C8 M2 H1 Y1 O1 G2		yıllar içinde büyüyen yan Takdir'de (tm_fe_14)
+v120_ih_fe_08	keep	K M2 H2 Y2 O2 G2		zorlandığı şeyi yine de denemesi
+v120_ih_fe_09	keep	K M2 H2 Y2 O2 G2		iyi haberine verdiği iz bırakan tepki
+v120_ih_kk_01	cut	C6 M1 H0 Y0 O1 G2		emekli Kaç Kalp
+v120_ih_kk_02	cut	C8 M1 H0 Y0 O1 G2		emeğin görülmesi Takdir'de
+v120_ih_pr_01	rewrite	R3 M2 H2 Y2 O1 G1		haberi önce kime verirsin → Bayrak (by_07), konuşma cümlesiyle
+v120_ih_sr_01	cut	C0 M1 H1 Y1 O1 G2		haberin geldiği yerler: genel
+v120_ih_sr_02	cut	C0 M1 H0 Y1 O1 G2		küçük sevinç listesi
+v120_ih_sr_03	keep	K M2 H2 Y2 O2 G2		senin için başarı sayılan: sevgiliyi doğru kutlamanın anahtarı
+v120_ih_sr_04	cut	C0 M1 H0 Y1 O1 G2		tebrik yolları: genel
+v120_ih_sr_05	keep	K M2 H2 Y2 O2 G2		hayaline yaklaştığını hissettiren
+v120_ih_tt_01	cut	C7 M0 H0 Y1 O0 G2		emekli aile
+v120_ih_wm_01	cut	C0 M1 H0 Y1 O1 G2		Hangimiz sıfıra indi
+v120_ih_wm_02	cut	C0 M1 H1 Y1 O1 G2		Hangimiz sıfıra indi
+v120_rv_v103_iyi_haber_09	cut	C0 M1 H1 Y1 O1 G2		ilk ayrıntı: genel
+v120_rv_v112_ih_dl_04	cut	C0 M0 H0 Y1 O0 G2		sevinç ölçeği: sohbet üretmez
+v120_rv_v112_ih_kk_07	cut	C8 M1 H0 Y0 O1 G2		başkasının sevinci Sırala'da (sr_06)

@@ -1,0 +1,109 @@
+k_ka_d_02	cut	C0 M1 H2 Y1 O1 G2		Sofrada kim konuşurdu: tatlı ama tahmin edilebilir.
+k_ka_d_03	cut	C0 M1 H1 Y1 O0 G2		Kardeşle komik an genel.
+k_ka_d_04	keep	K M2 H2 Y2 O2 G2		Ailemle ilk tanışmadaki ayrıntı: iki taraf birbirinin ailesini anlatır.
+k_ka_d_05	keep	K M2 H1 Y2 O2 G2		Ailemden biriyle baş başa ne konuşurdun: merak ve özen.
+k_ka_d_06	keep	K M2 H2 Y2 O2 G2		Ailen bizi görünce neye seviniyor: birlikte sevinmek.
+k_ka_d_07	keep	K M2 H2 Y2 O2 G2		Büyütenlerin birbirine davranışından taşımak istediğin: ortak anlam.
+k_ka_d_08	cut	C8 M2 H2 Y2 O1 G1		d_06'nın ağır kopyası; onaylamayan ailede kırıcı olabilir.
+k_ka_d_09	keep	K M1 H1 Y2 O2 G2		Ailelerin anlaştığı konu; "eskiden her şey güzeldi" seçeneği altın.
+k_ka_d_10	cut	C0 C8 M1 H1 Y2 O1 G2		Haber verme biçimi genel; ağzından kaçırma Hangimiz'deydi.
+k_ka_d_11	cut	C0 M0 H0 Y1 O0 G2		Sofrada iş, sığ.
+k_ka_d_13	cut	C0 M1 H1 Y1 O1 G1		Tanışma yeri her çifte uymuyor.
+k_ka_d_14	cut	C0 M0 H1 Y1 O1 G2		Yeğenlerle tarz, sığ.
+k_ka_d_15	cut	C0 M1 H1 Y2 O1 G2		Sıklık ölçeği iki sayı; ritim bayrak kartında.
+k_ka_d_17	rewrite	R2 M1 H0 Y1 O0 G2		Meşguliyet ölçeği → bu hafta aile tarafında seni ne düşündürüyor.
+k_ka_d_18	cut	C0 M1 H0 Y1 O1 G2		Özlem ölçeği, sohbet bırakmıyor.
+k_ka_d_19	cut	C8 M1 H2 Y2 O2 G2		İyi ikilem ama wwyd_11 (taşınma fırsatı) aynı fikri daha güçlü sorduğu için.
+k_ka_d_20	cut	C0 M0 H0 Y1 O1 G2		Bayram ziyaret temposu; bayrak kartı kapsıyor.
+k_ka_pr_02	keep	K M1 H2 Y2 O2 G2		Ailemden kiminle anlaşıyorsun: "neden?" kendiliğinden gelir.
+k_ka_pr_04	keep	K M1 H2 Y2 O2 G2		Tartışmaya kapalı ev kuralı: aile kültürünü açıyor.
+k_ka_pr_06	cut	C0 M1 H1 Y2 O1 G2		Ailenin sorduğu konu tahmin edilebilir.
+k_ka_pr_09	cut	C0 M1 H1 Y1 O1 G1		Ailelerin tanışması her çifte uymuyor.
+k_ka_pr_10	cut	C8 M1 H2 Y2 O1 G2		Uzak şehir fikri wwyd_11'de.
+k_ka_pr_11	keep	K M2 H2 Y2 O2 G2		Hangi konu açılınca bunalırsın: eş kurtarıcı olmayı öğrenir.
+k_ka_pr_12	cut	C7 M0 H0 Y1 O1 G2		Grup aktifliği ölçeği.
+k_ka_tot_01	cut	C7 M1 H0 Y1 O1 G2		Emekli aile; bayram ritmi bayrak kartında.
+k_ka_tot_02	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+k_ka_tot_03	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+k_ka_tot_04	rewrite	R3 M1 H1 Y1 O1 G2		Kayınlarla ilk tatil ikiliği → tatilde baş başa kaçamak senaryosu.
+k_ka_tot_05	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+k_ka_tot_06	cut	C7 M1 H0 Y1 O1 G2		Emekli aile.
+k_ka_tot_07	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+k_ka_tot_09	cut	C7 M0 H0 Y1 O0 G2		Emekli aile; gelenek gelenek_degerler'de.
+k_ka_tot_10	cut	C7 C8 M1 H0 Y1 O1 G2		Emekli aile; wwyd_12 kapsıyor.
+k_ka_tot_12	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+k_ka_tot_13	cut	C7 M1 H0 Y1 O1 G2		Emekli aile.
+k_ka_tot_14	cut	C7 M1 H0 Y1 O1 G2		Emekli aile.
+k_ka_who_01	cut	C0 M0 H1 Y1 O2 G2		Komik ama Hangimiz bu konuda kapandı.
+k_ka_who_02	cut	C0 M0 H1 Y1 O1 G2		Hangimiz kapandı.
+k_ka_who_03	cut	C3 M0 H1 Y1 O1 G1		Olumsuz atıf.
+k_ka_who_04	cut	C0 M0 H0 Y1 O2 G2		Sevimli ama anı çağırmıyor.
+k_ka_who_05	cut	C0 M0 H0 Y1 O1 G2		Hangimiz kapandı.
+k_ka_who_06	cut	C0 M1 H2 Y1 O2 G2		Çıtayı geçiyor ama tek başına bir tur kurmuyor; Hangimiz kapandı.
+k_ka_who_07	cut	C0 M0 H0 Y1 O1 G2		Hangimiz kapandı.
+k_ka_who_08	cut	C0 M0 H0 Y1 O1 G1		Karşılaştırma, sohbet bırakmıyor.
+k_ka_who_09	cut	C0 M0 H1 Y1 O2 G2		Bagajda erzak sevimli; Hangimiz kapandı.
+k_ka_who_10	cut	C0 M0 H1 Y1 O2 G2		Hangimiz kapandı.
+k_ka_wwyd_03	rewrite	R3 M1 H1 Y2 O1 G2		Bayram ilk gün klasiği → Bayrak: her yıl aynı aile, "âdet böyle".
+k_ka_wwyd_04	keep	K M1 H1 Y2 O2 G2		Aile grubunda fotoğrafınız: güncel, özgül, dört yol makul.
+k_ka_wwyd_05	keep	K M1 H1 Y2 O2 G2		Yedek anahtarla gelip evi toplamak: gerçek gri alan.
+k_ka_wwyd_06	rewrite	R3 M2 H1 Y2 O1 G2		Pazar ziyaret sıklığı → Bayrak: sevgili gelmese de her pazar giden biri.
+k_ka_wwyd_07	cut	C0 M1 H1 Y2 O1 G2		Tanışmada gerginlik genel.
+k_ka_wwyd_08	cut	C8 M2 H1 Y2 O1 G2		"Ne zaman?" baskısı pr_11'de daha iyi.
+k_ka_wwyd_09	keep	K M1 H1 Y2 O2 G2		Kardeşin haftalarca kalması: bölen ve somut.
+k_ka_wwyd_10	keep	K M1 H2 Y1 O2 G2		Herkes oturmadan lokma: komik bir anı çağırıyor.
+k_ka_wwyd_11	keep	K M2 H2 Y2 O2 G2		Taşınma fırsatı ve üzülecek aile: ikisini birlikte taşımak.
+k_ka_wwyd_12	keep	K M1 H1 Y2 O2 G2		Haberi önce bir ailenin duyması: Türk çiftine özgü ince ayar.
+k_ka_wwyd_13	keep	K M1 H1 Y2 O2 G2		Konuşmayan kayınpeder: seçeneklerin hepsi makul.
+k_ka_wwyd_14	cut	C0 M2 H2 Y2 O1 G1		Eşi "gereksiz" diyen olarak çiziyor; gelenek fikri gelenek_degerler'de.
+v105_kk_kayin_aile_02	cut	C6 M1 H0 Y1 O0 G2		Emekli aile; eşit zaman bariz.
+v107_d_09	keep	K M2 H2 Y2 O2 G2		Yaşlanan anne babaya destek: gerçek ve az sorulan.
+v107_d_24	keep	K M1 H2 Y2 O2 G2		Hâlâ çocuk gibi davranılan konu: komik ve derin.
+v107_tr_02	keep	K M2 H2 Y2 O2 G2		"El âlem ne der" yüzünden ertelenen şey: kendini açma.
+v112_ky_pr_02	keep	K M2 H2 Y2 O2 G2		Kayınlarla hoş şaşırtan an: iyi anı paylaşmak.
+v112_ky_pr_03	cut	C0 C8 M1 H0 Y1 O1 G2		Gelenek alma/başlatma d_027'de var.
+v112_ky_sr_01	cut	C8 M2 H1 Y2 O1 G2		sr_04 ile aynı ihtiyaç; o daha özgül.
+v112_ky_sr_02	cut	C0 M1 H1 Y1 O1 G2		Bağ kurma yolu genel.
+v112_ky_sr_03	cut	C0 M1 H1 Y1 O1 G2		Ortak gün sevgisi genel.
+v112_ky_sr_04	keep	K M2 H1 Y2 O2 G2		Kalabalık ziyarette ne iyi gelir: "balkonda bir nefes" bir kullanım kılavuzu.
+v112_ky_sr_05	keep	K M1 H2 Y2 O2 G2		Kayınlara hitap: Türk çiftinin gerçek ve konuşulmayan sorusu.
+v120_ka_bg_01	rewrite	R3 M1 H1 Y2 O1 G2		→ Bayrak: sevgilinin terfi haberini aile grubunda paylaşmak.
+v120_ka_bg_02	cut	C8 M1 H0 Y1 O1 G2		Emekli aile; aileye ne anlatılır aile bayrağında.
+v120_ka_bg_03	rewrite	R3 M1 H1 Y2 O1 G2		→ Bayrak: büyük kararları danışmadan alıp haber veren çift.
+v120_ka_bg_04	cut	C0 M0 H0 Y1 O1 G2		Emekli aile.
+v120_ka_bg_05	rewrite	R3 M1 H0 Y1 O1 G2		Dönüşümlü bayram → bayram bayrak kartıyla birleşti.
+v120_ka_bg_06	rewrite	R3 M1 H1 Y2 O1 G2		→ Bayrak: sorunu sevgiliye sormadan kayınvalideyle konuşmak.
+v120_ka_bg_07	rewrite	R3 M1 H0 Y1 O1 G2		Tek başına ziyaret → pazar kahvaltısı bayrak kartında.
+v120_ka_bg_08	rewrite	R3 M2 H1 Y2 O1 G2		→ Bayrak: aileden gelen eleştiriyi olduğu gibi aktarmak.
+v120_ka_bg_09	cut	C0 M1 H0 Y1 O0 G2		Emekli aile; eşit karşılık bariz.
+v120_ka_bg_10	rewrite	R2 M1 H1 Y2 O1 G2		Ev kuralına uymak → kayın evinde misafir kalırken en zoru.
+v120_ka_bg_11	cut	C0 M1 H0 Y1 O1 G2		Emekli aile.
+v120_ka_bg_12	rewrite	R3 M1 H0 Y1 O1 G2		Bazı davetlere gitmek → pazar kahvaltısı bayrak kartında.
+v120_ka_dl_01	cut	C0 M1 H1 Y2 O1 G2		Kayınvalide önerisi klasik; seçenekler tahmin edilebilir.
+v120_ka_kk_01	cut	C0 M1 H0 Y0 O0 G2		Emekli aile.
+v120_ka_kk_02	cut	C0 M0 H0 Y0 O0 G2		Emekli aile.
+v120_ka_kk_03	cut	C0 M1 H0 Y1 O1 G2		Emekli aile.
+v120_ka_kk_04	cut	C0 M1 H0 Y1 O1 G2		Emekli aile.
+v120_ka_kk_05	cut	C0 M0 H0 Y1 O0 G2		Emekli aile.
+v120_ka_kk_06	cut	C0 M0 H0 Y1 O1 G2		Emekli aile.
+v120_ka_kk_07	cut	C0 M1 H0 Y1 O1 G2		Emekli aile.
+v120_ka_kk_08	cut	C0 M1 H0 Y0 O0 G2		Emekli aile.
+v120_ka_kk_09	rewrite	R2 M1 H0 Y1 O1 G2		Kalabalıkta ikimize an → kayınlarla tatilde baş başa kaçamak.
+v120_ka_kk_10	cut	C0 M1 H0 Y1 O1 G2		Emekli aile.
+v120_ka_kk_11	cut	C0 M1 H0 Y0 O0 G2		Emekli aile.
+v120_ka_kk_12	rewrite	R2 M1 H0 Y1 O1 G2		Danışılınca aileden hissetmek → seni "aileden biri" yapan anlar.
+v120_ka_pr_01	keep	K M2 H2 Y2 O2 G2		Ailen kararını beğenmeyince ne olur: aile dinamiği açılıyor.
+v120_ka_pr_02	keep	K M2 H1 Y2 O2 G2		Kayınlardan hangi ilgi: eş kendi ailesine yol gösterebilir.
+v120_ka_sr_01	cut	C0 M1 H1 Y2 O1 G2		Bayram yorgunluğu listesi.
+v120_ka_sr_02	keep	K M2 H1 Y2 O2 G2		Kayınlardan neyi öğrenmek istersin; "iç şakalar" seçeneği taze.
+v120_ka_sr_03	keep	K M2 H1 Y2 O2 G2		Aile kararında öncelik: değerleri yan yana koyuyor.
+v120_ka_sr_04	cut	C0 M1 H1 Y2 O1 G2		Misafirlikte önem listesi genel.
+v120_ka_sr_05	keep	K M1 H2 Y2 O2 G2		Hangi konuda aile tavsiyesi: "neden o?" hikâyesi çıkar.
+v120_ka_tt_01	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+v120_ka_ww_01	cut	C0 M1 H1 Y2 O1 G2		Grupta plan sorulması; bayrak kartları kapsıyor.
+v120_ka_ww_02	keep	K M1 H1 Y2 O2 G2		Kayınpederin iş öğüdü; "deneyimini sorarım" seçeneği altın.
+v120_rv_k_ka_d_16	keep	K M2 H2 Y2 O2 G2		Ailemin yanında evinde hissettiğin an: "seni gördüm".
+v120_rv_k_ka_wwyd_01	cut	C0 M1 H1 Y1 O1 G1		Kabul etmezlerse: genel ve ağır varsayım.
+v120_rv_k_ka_wwyd_02	cut	C0 M1 H1 Y2 O1 G2		Hayat tarzı değiştirme isteği genel.
+v120_rv_v107_d_10	cut	C0 M0 H1 Y1 O1 G2		Telefon konusu listesi.
+v120_rv_v112_ky_pr_04	keep	K M2 H1 Y2 O2 G2		Gerginlikte benden ne istersin: destek türünü soruyor.

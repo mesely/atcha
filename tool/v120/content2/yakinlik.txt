@@ -1,0 +1,128 @@
+// Neşter II — Altın Çıta: yakinlik (tier 3, karşılıklı açık rıza). Dokunuş, sarılma, mahremiyet ve rıza; grafik değil, sayaç yok.
+
+@ pack=yakinlik tone=flirty depth=2 construct=sexual_communication te=yakınlık fu=curiosity
+
+// Hangi Bayrak?
+# v120_n2_yk_by_01 red_green te=merak
+tr: Bir çift, biri horladığı için hafta içi ayrı odalarda uyuyor; hafta sonları aynı yatakta buluşuyor.
+talk: Aynı yatakta uyumak bizim için ne demek; uykudan mı, yakınlıktan mı vazgeçmezdik?
+
+# v120_n2_yk_by_02 red_green replaces=v120_ya_bg_05
+tr: Bir çift yatak odasına telefon sokmuyor; şarj aletleri salonda, alarm için eski bir saat almışlar.
+talk: Yatağımızda ikimizden başka neler var; hangisini çıkarmak bize iyi gelirdi?
+
+# v120_n2_yk_by_03 red_green
+tr: Biri, sevgilisine sarılmadan önce her seferinde soruyor: “Sarılabilir miyim?”
+talk: Dokunmadan önce sormak bizde nasıl duyulur: özen mi, mesafe mi?
+
+# v120_n2_yk_by_04 red_green construct=repair te=onarım
+tr: Bir çift, tartıştıkları akşam da sırt sırta olsa aynı yatakta uyumayı kural edinmiş.
+talk: Küs yattığımız bir gece bize ne iyi gelir: aynı yatak mı, biraz mesafe mi?
+
+# v120_n2_yk_by_05 red_green construct=family_boundaries
+tr: Biri, sevgilisinin annesinin yanında ona “aşkım” demekten hiç çekinmiyor.
+talk: Ailelerimizin yanında sevgimizi ne kadar gösteririz; nerede çekiniriz, neden?
+
+# v120_n2_yk_by_06 red_green construct=autonomy
+tr: Yeni bir ilişkide biri her gece birlikte kalmak istiyor; öteki haftanın birkaç gecesini kendi evinde geçirmek istiyor.
+talk: Yakınlıkta bize iyi gelen mesafe ne kadar; kendi alanımızı nasıl isteriz?
+
+# v120_n2_yk_by_07 red_green replaces=v120_ya_bg_02
+tr: Bir çiftte biri, yakınlaştıktan hemen sonra kalkıp işine dönüyor; öteki biraz daha sarılı kalmak isterdi.
+talk: Yakınlıktan sonraki dakikalar bizde nasıl geçsin; kim neye ihtiyaç duyuyor?
+
+# v120_n2_yk_by_08 red_green depth=3 construct=self_disclosure te=duyarlılık
+tr: Biri, sevgilisinin yanında hiç ağlamıyor; “beni öyle görmesini istemem” diyor.
+talk: Birbirimizin yanında ne kadar dağılabiliriz; ağlarken görülmek bize ne hissettirir?
+
+# v120_n2_yk_by_09 red_green te=neşe
+tr: Bir çift yıllardır birlikte olmasına rağmen ikisi de banyo kapısını hâlâ kilitliyor.
+talk: Bizde mahremiyetin kapısı nerede: banyo kapısı açık mı kalsın, kapalı mı?
+
+// Yan Yana
+# v120_n2_yk_yy_01 predict replaces=v108_yk_pr_01 te=neşe
+tr: Yakınlık istediğini belli etmek için kullandığın, belki benim hâlâ çözemediğim işaret hangisi? // Erkenden duşa girmek // Yanına sokulup susmak // Bir şarkı açmak // “Erken mi yatsak?” demek // Hiçbiri, açık açık söylerim
+
+# v120_n2_yk_yy_02 predict
+tr: Bir sarılma sana ne zaman “tamam, şimdi iyiyim” dedirtir? // İlk birkaç saniyede // Nefeslerimiz eşitlenince // Biri gülmeye başlayınca // Hiç bitmesin isterim
+
+# v120_n2_yk_yy_03 predict depth=3 te=duyarlılık
+tr: Yakınken bedeninle ilgili seni en çok ne rahatlatır? // Işığın loş olması // Bir yerimin övülmesi // Hiç konuşulmaması // Birlikte gülmemiz // Acele edilmemesi
+
+# v120_n2_yk_yy_04 predict construct=autonomy te=neşe
+tr: Uyurken aramızda nasıl bir mesafe seni en çok dinlendirir? // Sarmaş dolaş // Sadece ayaklarımız değsin // Elimiz birbirimizde // Herkes kendi yarısında // Önce sarılıp sonra ayrılmak
+
+# v120_n2_yk_yy_05 predict replaces=v120_ya_sr_05 construct=support te=destek
+tr: Yoğun bir dönemde yakınlığın en küçük ama yeten hâli sence hangisi? // Uyumadan önce beş dakika sarılmak // Kapıda uzun bir öpücük // Gün içinde bir “özledim” // Koltukta yan yana, sessizce oturmak // El ele dizi izlemek
+
+# v120_n2_yk_yy_06 predict depth=3 replaces=v120_ya_kk_07
+tr: İlk adımı atmak sana en çok ne zaman cesaret ister? // Bir süredir yakınlaşmamışsak // Daha önce geri çevrilmişsem // Kendimi çekici hissetmediğimde // Onun keyfini bilmediğimde // Hiç zorlanmam
+
+# v120_n2_yk_yy_07 predict depth=3
+tr: Yakınlık sende en çok hangi duyguyu bırakır? // Huzur // Enerji // Hafiflik // Tuhaf, küçük bir hüzün // Daha çok konuşma isteği
+
+// Sırala
+# v120_n2_yk_sr_01 sirala construct=shared_meaning
+tr: Yakınlığımızı en çok ne çalıyor? // Telefonlar // Yorgunluk // Ev işleri // Farklı uyku saatleri // Evdeki kalabalık
+
+# v120_n2_yk_sr_02 sirala
+tr: Hangi ortak deneyimin ardından bana en çok sokulursun? // Birlikte bir sorunu çözünce // Uzun bir yolculukta konuşunca // Bir düğünde dans edince // Birlikte ağlayınca // Birbirimizi güldürünce
+
+# v120_n2_yk_sr_03 sirala
+tr: Hangi küçük yakınlık sana en çok “evdeyim” dedirtir? // Kokunun kazağımda kalması // Ayaklarımın senin kucağında olması // Sabah saçımın karıştırılması // Dizide başımın omzunda olması // Kapıdan girince “geldin mi?” denmesi
+
+# v120_n2_yk_sr_04 sirala
+tr: Araya hayat girince en çok hangisini özlersin? // Sebepsiz sarılmaları // Birlikte uyanmayı // Gece sohbetlerini // Dokunarak dizi izlemeyi // Birbirimize kur yapmayı
+
+# v120_n2_yk_sr_05 sirala
+tr: Gün içinde birbirimize en çok hangi saatte yakın oluruz? // Sabah kahvesinde // Akşam yemeğini hazırlarken // Dizi karşısında // Gece ışıklar kapanınca // Hafta sonu öğle uykusunda
+
+# v120_n2_yk_sr_06 sirala depth=3 construct=self_disclosure
+tr: Hangi tür açıklık sana en çok cesaret ister? // Göz göze uzun bakmak // Ağlarken sarılmak // Duygularımı yüksek sesle söylemek // Kalabalıkta el ele tutuşmak // Yardım istemek
+
+// Sen Olsan Ne Yapardın?
+# v120_n2_yk_so_01 what_would_you_do
+tr: Sevgilin bir akşam “Bugün sadece sarılmak istiyorum, başka bir şey değil” dedi. Ne yaparsın? // Sarılıp konuşmaya dalarız // Sarılıp bir dizi açarız // Biraz bozulurum ama belli etmem // Sevinirim, ben de bunu istiyordum
+
+# v120_n2_yk_so_02 what_would_you_do construct=repair te=onarım ev=gottman_1998
+tr: Bir tartışmanın ortasındasınız ve sevgilin aniden elini tuttu. Ne yaparsın? // Elini bırakmam, sesim yumuşar // Önce sözümü bitiririm // Gülerim, buz kırılır // Biraz geri çekilirim, henüz hazır değilim
+
+# v120_n2_yk_so_03 what_would_you_do construct=play te=neşe
+tr: Bir düğünde ağır bir şarkı başladı; sen dansı hiç sevmezsin ama sevgilin sana bakıyor. Ne yaparsın? // Kalkarım, onun hatırına // Kulağına “evde dans ederiz” derim // Masada elini tutarım // Gülerek başka birini öneririm
+
+# v120_n2_yk_so_04 what_would_you_do construct=play te=neşe
+tr: Sabah ikiniz de geç kalmak üzeresiniz ama sevgilin sarılıp seni bırakmıyor. Ne yaparsın? // Beş dakika daha kalırım // Öpüp kalkarım // Onu da kaldırırım // Geç kalmayı göze alırım
+
+# v120_n2_yk_so_05 what_would_you_do construct=play te=neşe
+tr: Film izlerken sevgilin başı omzunda uyuyakaldı; film bitti, kolun uyuştu. Ne yaparsın? // Kıpırdamadan beklerim // Usulca uyandırırım // Önce bir fotoğrafını çekerim // Ben de öyle uyurum
+
+# v120_n2_yk_so_06 what_would_you_do construct=responsiveness te=duyarlılık
+tr: Sevgilin gülerek ama biraz da ciddi “Bugün beni hiç öpmedin” dedi. Ne yaparsın? // Hemen telafi ederim // Gülüp “Sen de beni” derim // Günün neden öyle geçtiğini anlatırım // Öper, ciddi kısmını da sorarım
+
+// Hangimiz?
+@ construct=play te=neşe
+# v120_n2_yk_hg_01 who_more
+tr: Hangimiz telefonda “önce sen kapat” oyununu hâlâ oynar?
+
+# v120_n2_yk_hg_02 who_more
+tr: Hangimiz uykusunda yatağın ortasına, öbürüne doğru kayar?
+
+# v120_n2_yk_hg_03 who_more
+tr: Hangimiz sarılınca öbürünün kokusunu derin derin içine çeker?
+
+# v120_n2_yk_hg_04 who_more
+tr: Hangimiz farkında olmadan öbürünün saçıyla, parmaklarıyla oynar?
+
+# v120_n2_yk_hg_05 who_more
+tr: Hangimiz ayrı kaldığımız gece öbürünün yastığına sarılır?
+
+# v120_n2_yk_hg_06 who_more
+tr: Hangimiz uzun bir kucaklaşmanın ortasında gülmeye başlar?
+
+// Günün sorusu
+@ pack=yakinlik tone=flirty depth=2 construct=support te=destek fu=validate
+# v120_n2_yk_gs_01 daily
+tr: Bugün bir sarılmanın çok iyi geleceği bir an oldu mu?
+
+# v120_n2_yk_gs_02 daily construct=play te=yakınlık fu=curiosity pres=would_you_rather fmt=binary
+tr: Bu akşam hangisi? // Konuşa konuşa uykuya dalmak // Hiç konuşmadan sarılı uyumak

@@ -1,0 +1,114 @@
+d_095	cut	C7 M1 H1 Y1 O0 G2		kalabalıkta ilk durak: sohbet bırakmıyor
+d_100	cut	C7 M0 H1 Y1 O0 G2		dizi izleme tipi: trivia
+d_133	keep	K M2 H2 Y2 O2 G2		ikimiz bir takım: ortak kimlik, hemen anı çağırır
+d_137	keep	K M2 H2 Y2 O2 G2		ortak dükkân hayali: gülerek kurulan biz
+d_141	keep	K M1 H2 Y2 O2 G2		grup adı: iç şakaları çağırır
+d_145	keep	K M2 H1 Y2 O2 G2		bana uygulama tasarlamak: beni ne kadar gördüğün, oyunla
+d_150	keep	K M1 H1 Y2 O2 G2		sohbetimize ses efekti: iç şaka üretir
+gs_eglenceli_05	cut	C7 M0 H1 Y1 O0 G2		tarif sadakati: bilgi
+gs_eglenceli_07	cut	C7 M0 H1 Y1 O1 G2		çantadaki şey: trivia
+pr_eglenceli_02	cut	C7 M1 H0 Y1 O0 G2		filmde ağlamak: tek kelime
+pr_eglenceli_03	cut	C0 M1 H1 Y1 O0 G2		buluşmada görev: zayıf
+pr_eglenceli_04	cut	C7 M0 H1 Y1 O0 G2		favori dizi: liste sorusu
+pr_eglenceli_09	cut	C0 M0 H1 Y1 O1 G2		dizi karakteri ev arkadaşı: tanıdık
+pr_eglenceli_10	keep	K M1 H2 Y2 O2 G2		yanlış bilinen şarkı sözü: kahkaha ve hikâye
+v105_kk_eglenceli_04	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli; fikir çıtanın altında
+v108_kk_eglenceli_02	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli; fikir çıtanın altında
+v108_kk_eglenceli_03	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli; fikir çıtanın altında
+v108_sr_eglenceli_01	cut	C7 M0 H1 Y1 O0 G2		hafta sonu planı sıralaması: liste
+v109_wwyd_eglenceli_01	cut	C0 M0 H1 Y1 O1 G2		yanlış salon: ilişkiye kanca yok
+v109_wwyd_eglenceli_02	cut	C0 M1 H1 Y1 O1 G2		erken gelen sürpriz: sevimli ama çıtanın altında
+v109_wwyd_eglenceli_03	cut	C0 M0 H1 Y1 O0 G2		ekmek peynir: zayıf
+v112_eg_dl_03	cut	C8 M1 H1 Y1 O0 G2		şarkı gönderme: başka konularda var
+v112_eg_sr_01	cut	C7 M0 H1 Y1 O0 G2		kaçamak olmazsa olmazları: liste
+v112_eg_sr_02	rewrite	R2 M1 H1 Y2 O1 G2		oyundaki rol: Yan Yana'ya, sevimli seçeneklerle
+v112_eg_sr_03	cut	C7 M0 H1 Y1 O0 G2		dizi maratonu: trivia
+v112_eg_sr_04	cut	C7 M0 H1 Y1 O0 G2		şarkı ölçütü: trivia
+v112_eg_ww_01	keep	K M2 H2 Y2 O2 G2		sevgilinin kötü hamlesine tepki: oyunda karşılık verme
+v112_eg_ww_03	cut	C0 M1 H0 Y1 O0 G2		sıkılan hafta sonu: genel
+v112_eg_ww_04	cut	C0 M1 H1 Y1 O1 G2		şarkı anlaşmazlığı: hafif
+v112_eg_ww_05	cut	C7 M0 H0 Y1 O0 G2		masa dolu: trivia
+v120_eg_bg_01	cut	C8 M2 H1 Y2 O1 G2		gizlice önden izlemek: kalan Sen Olsan maddesinde (rv_eg_ww_02)
+v120_eg_bg_02	cut	C0 M0 H0 Y1 O0 G2		tabaktan lokma: bölmüyor
+v120_eg_bg_03	cut	C0 M0 H0 Y1 O0 G2		aynı yere tatil: bölmüyor
+v120_eg_bg_04	rewrite	R3 M1 H1 Y2 O1 G2		Bayrak kartına: onlarca fotoğraf istemek
+v120_eg_bg_05	cut	C8 M1 H0 Y1 O0 G2		rövanş: hırslı oyun kartında
+v120_eg_bg_06	cut	C0 M0 H0 Y1 O0 G2		sırayla film: bariz
+v120_eg_bg_07	rewrite	R3 M1 H1 Y2 O1 G2		Bayrak kartına: tatilin her saati tabloda
+v120_eg_bg_08	cut	C8 M2 H1 Y2 O1 G2		sofrada eşin utanç anı: İletişim'in yeni Bayrak kartında
+v120_eg_bg_09	cut	C8 M2 H1 Y1 O0 G2		anlatmadan sormak: İletişim Bayrak kartıyla aynı
+v120_eg_bg_10	cut	C6 M1 H0 Y0 O0 G2		her ay yeni şey: bariz evet
+v120_eg_bg_11	rewrite	R3 M2 H1 Y2 O1 G2		Bayrak kartına: her oyun küslükle bitiyor
+v120_eg_hz_01	cut	C7 M0 H0 Y1 O0 G2		bağlamsız tercih: tek kelimede biter
+v120_eg_hz_02	cut	C7 M0 H0 Y1 O0 G2		bağlamsız tercih: tek kelimede biter
+v120_eg_hz_03	cut	C7 M0 H0 Y1 O0 G2		bağlamsız tercih: tek kelimede biter
+v120_eg_hz_04	cut	C7 M0 H0 Y1 O0 G2		bağlamsız tercih: tek kelimede biter
+v120_eg_hz_05	cut	C7 M0 H0 Y1 O0 G2		bağlamsız tercih: tek kelimede biter
+v120_eg_hz_06	cut	C7 M0 H0 Y1 O0 G2		bağlamsız tercih: tek kelimede biter
+v120_eg_hz_07	cut	C7 M0 H0 Y1 O0 G2		bağlamsız tercih: tek kelimede biter
+v120_eg_hz_08	cut	C7 M0 H0 Y1 O0 G2		bağlamsız tercih: tek kelimede biter
+v120_eg_hz_09	cut	C7 M0 H0 Y1 O0 G2		bağlamsız tercih: tek kelimede biter
+v120_eg_hz_10	cut	C7 M0 H0 Y1 O0 G2		bağlamsız tercih: tek kelimede biter
+v120_eg_hz_11	keep	K M2 H1 Y2 O2 G2		ekmeğe birlikte mi: küçük birliktelik ritüeli, sıcak
+v120_eg_hz_12	cut	C7 M0 H0 Y1 O0 G2		bağlamsız tercih: tek kelimede biter
+v120_eg_hz_13	cut	C7 M0 H0 Y1 O0 G2		bağlamsız tercih: tek kelimede biter
+v120_eg_hz_14	cut	C7 M0 H0 Y1 O0 G2		bağlamsız tercih: tek kelimede biter
+v120_eg_hz_15	cut	C7 M0 H0 Y1 O0 G2		bağlamsız tercih: tek kelimede biter
+v120_eg_hz_16	cut	C7 M0 H0 Y1 O0 G2		bağlamsız tercih: tek kelimede biter
+v120_eg_hz_17	cut	C7 M0 H0 Y1 O0 G2		bağlamsız tercih: tek kelimede biter
+v120_eg_hz_18	cut	C7 M0 H0 Y1 O0 G2		bağlamsız tercih: tek kelimede biter
+v120_eg_kk_01	cut	C8 M1 H1 Y2 O1 G2		Kaç Kalp emekli; takılmaya karşılık Flörtöz Hangimiz'de var
+v120_eg_kk_02	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli; fikir çıtanın altında
+v120_eg_kk_03	rewrite	R2 M1 H1 Y2 O1 G2		takım mı rakip mi: Hızlı Tur ikiliğine
+v120_eg_kk_04	rewrite	R2 M1 H1 Y2 O1 G2		taklit: Hangimiz'e
+v120_eg_kk_05	rewrite	R2 M2 H1 Y2 O1 G2		yorgun akşam oyun mu sohbet mi: Hızlı Tur'a
+v120_eg_kk_06	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli; fikir çıtanın altında
+v120_eg_kk_07	rewrite	R2 M2 H1 Y2 O1 G2		komik video = bağlantı teklifi: Yan Yana'ya
+v120_eg_kk_08	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli; fikir çıtanın altında
+v120_eg_pr_01	cut	C0 M1 H1 Y1 O1 G2		dizideki karakterin: tanıdık
+v120_eg_pr_02	keep	K M1 H2 Y2 O2 G2		karaoke: yerli seçenekler, hemen sahne çağırır
+v120_eg_pr_03	keep	K M2 H2 Y2 O2 G2		çocukluk ev kuralı: kültür, kahkaha, hikâye
+v120_eg_sr_01	cut	C7 M0 H1 Y1 O0 G2		tercih sıralaması: liste; Sırala bu konudan çekildi
+v120_eg_sr_02	cut	C7 M0 H1 Y1 O0 G2		tercih sıralaması: liste; Sırala bu konudan çekildi
+v120_eg_sr_03	cut	C7 M0 H1 Y1 O0 G2		tercih sıralaması: liste; Sırala bu konudan çekildi
+v120_eg_sr_04	cut	C7 M0 H1 Y1 O0 G2		tercih sıralaması: liste; Sırala bu konudan çekildi
+v120_eg_sr_05	cut	C7 M0 H1 Y1 O0 G2		tercih sıralaması: liste; Sırala bu konudan çekildi
+v120_eg_tt_01	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; bağlamsız ikilik
+v120_eg_tt_02	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; bağlamsız ikilik
+v120_eg_tt_03	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; bağlamsız ikilik
+v120_eg_tt_04	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; bağlamsız ikilik
+v120_eg_tt_05	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; bağlamsız ikilik
+v120_eg_tt_06	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; bağlamsız ikilik
+v120_eg_tt_07	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; bağlamsız ikilik
+v120_eg_wm_01	keep	K M1 H2 Y2 O2 G2		birden dans: hemen bir anı çağırır
+v120_eg_wm_02	keep	K M1 H2 Y2 O2 G2		fıkrayı bitiremeden gülmek: sevimli tuhaflık
+v120_eg_wm_03	cut	C8 M0 H1 Y1 O0 G2		zafer dansı: dans maddesiyle aynı
+v120_eg_wm_04	cut	C0 M0 H0 Y1 O1 G2		şarkıyı iki notadan tanımak: trivia
+v120_rv_v105_ct_eglenceli_01	cut	C0 M1 H1 Y1 O0 G2		hayatının filmi: klişe
+v120_rv_v105_ct_eglenceli_02	cut	C0 M2 H2 Y1 O1 G2		saçma korku: her listede var
+v120_rv_v107_d_19	cut	C7 M1 H0 Y1 O0 G2		ulaşma kanalı: bilgi
+v120_rv_v108_hz_eglenceli_03	cut	C7 M0 H0 Y1 O0 G2		bağlamsız tercih
+v120_rv_v108_hz_eglenceli_06	cut	C7 M0 H0 Y1 O0 G2		bağlamsız tercih
+v120_rv_v108_hz_eglenceli_07	cut	C7 M0 H0 Y1 O0 G2		bağlamsız tercih
+v120_rv_v108_sr_eglenceli_04	cut	C7 M0 H1 Y1 O0 G2		sürpriz unsurları: liste
+v120_rv_v112_eg_dl_04	cut	C0 M1 H0 Y0 O0 G2		ölçek
+v120_rv_v112_eg_ww_02	keep	K M2 H2 Y2 O2 G2		diziden gizlice önden gitmek: tatlı ihanet, herkesin anısı
+who_eglenceli_01	cut	C3 M0 H1 Y1 O0 G1		kaybolmaya yatkın: hafif kusur, klişe
+who_eglenceli_02	cut	C7 M0 H0 Y1 O0 G2		dizi bitirmek: trivia
+who_eglenceli_03	cut	C3 M0 H1 Y1 O0 G1		kararsızlık: kusur atfı
+who_eglenceli_04	cut	C7 M0 H0 Y1 O0 G2		selfie: trivia
+who_eglenceli_06	cut	C0 M0 H0 Y1 O0 G2		alarm erteleme: klişe
+who_eglenceli_07	cut	C0 M0 H0 Y1 O0 G2		kedi sevmek: klişe
+who_eglenceli_09	cut	C7 M0 H0 Y1 O0 G2		asansör: trivia
+who_eglenceli_11	keep	K M1 H2 Y2 O2 G2		kuralı oyunun ortasında değiştirmek: sevimli tuhaflık
+wwyd_eglenceli_01	cut	C0 M1 H1 Y1 O1 G2		düğün masası: genel
+wwyd_eglenceli_02	cut	C0 M0 H1 Y1 O0 G2		yanlış sipariş: zayıf
+wwyd_eglenceli_03	cut	C0 M1 H1 Y2 O1 G2		kötü yemek ikilemi: tanıdık
+wwyd_eglenceli_04	keep	K M1 H2 Y2 O2 G2		yanlış gruba fotoğraf: ekran görüntüsü alınacak yerli an
+wwyd_eglenceli_05	cut	C7 M0 H1 Y1 O0 G2		ünlü: ilişkiye kanca yok
+wwyd_eglenceli_06	cut	C0 M1 H1 Y1 O1 G2		tabak takası: hafif
+wwyd_eglenceli_07	cut	C0 M0 H0 Y1 O0 G2		kural bilinmiyor: zayıf
+wyr_eglenceli_02	rewrite	R2 M1 H1 Y2 O1 G2		geç mi erken mi: Hızlı Tur'a
+wyr_eglenceli_05	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; bağlamsız ikilik
+wyr_eglenceli_07	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; bağlamsız ikilik
+wyr_eglenceli_08	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli; bağlamsız ikilik

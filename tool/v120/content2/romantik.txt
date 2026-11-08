@@ -1,0 +1,182 @@
+// 1.2 Neşter II — Altın Çıta — romantik (tier 1, tone light/deep; flörtöz değil).
+// Kalan aileler: günlük, Merdiven, Fark Ettim, Hangi Bayrak?, Yan Yana, Sen Olsan, Hangimiz, Sırala. Hızlı Tur sıfıra indi.
+
+// ---- Günün sorusu
+@ pack=romantik tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_n2_ro_gs_01 daily replaces=d_027 te=hayal fu=action
+tr: Yıllar sonra "bizde hep böyle yapılırdı" diye anlatılacak küçük bir alışkanlığımız ne olsun isterdin?
+
+# v120_n2_ro_gs_02 daily pres=memory_prompt construct=appreciation fu=capitalize replaces=d_035,v120_rv_pr_romantik_10
+tr: Benden gelen ve arada açıp yeniden okuduğun bir mesaj var mı? Ne yazıyordu?
+
+# v120_n2_ro_gs_03 daily pres=memory_prompt replaces=v120_ro_kk_05
+tr: Başkasına sıradan görünse de bizden kaldığı için atamadığın bir şey var mı? Bir bilet, bir peçete, bir taş…
+
+# v120_n2_ro_gs_04 daily construct=self_expansion ev=aron_2000
+tr: Benden sana geçen küçük bir alışkanlık var mı? Bir söz, bir tat, bir huy…
+
+# v120_n2_ro_gs_05 daily construct=play te=neşe
+tr: Bir yabancı bizi bir akşam boyunca izlese, bizim hakkımızda neyi yanlış anlardı?
+
+# v120_n2_ro_gs_06 daily construct=responsiveness te=duyarlılık fu=validate
+tr: Bu hafta aklına gelip de bana yazmadığın bir an oldu mu? Neredeydin?
+
+// ---- Merdiven
+@ pack=romantik tone=light depth=2 construct=self_disclosure te=yakınlık fu=curiosity
+
+# v120_n2_ro_md_01 merdiven depth=2 construct=shared_meaning replaces=v120_ro_md_05
+tr: Büyürken gördüğün çiftlerden hangisinden "bunu ben de isterim", hangisinden "bu bende olmasın" dediğin bir şey aldın?
+
+# v120_n2_ro_md_02 merdiven depth=3 tone=deep construct=responsiveness te=duyarlılık fu=validate replaces=v120_ro_md_09
+tr: Sevildiğini derinden hissettiğin ama benim o an hiç farkında olmadığım bir an var mı?
+
+# v120_n2_ro_md_03 merdiven depth=3 tone=deep construct=shared_meaning
+tr: İçinden ilk kez "bu insanla yaşlanırım" dediğin an hangisiydi?
+
+// ---- Fark Ettim (Algoe 2016: teşekkürün içine "sen"i koy)
+@ pack=romantik tone=light depth=2 construct=appreciation te=takdir fu=capitalize ev=algoe_2016
+
+# v120_n2_ro_fe_01 fark_ettim
+tr: Bu hafta onun sana konuşmadan bir şey söyleyen bir bakışı oldu mu? Sence ne diyordu?
+
+# v120_n2_ro_fe_02 fark_ettim
+tr: Onun seni başkalarına anlatışında, sana kendini sevilmiş hissettiren ne var?
+
+// ---- Hangi Bayrak? (durum bir başkası hakkında; konuşma cümlesi "biz"e döner)
+@ pack=romantik tone=deep depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_n2_ro_by_01 red_green construct=self_disclosure replaces=v120_ro_bg_01
+tr: Biri, "çok söylenince anlamı kalmıyor" diyerek "seni seviyorum"u yalnızca özel anlara saklıyor.
+talk: Bu cümle bizde ne sıklıkla söylenince güzel? Azalınca neyi özleriz?
+
+# v120_n2_ro_by_02 red_green replaces=v120_ro_bg_02
+tr: Biri, sevgilisi tanıştıkları günün ay dönümünü unutunca kırılıyor; sevgilisi "yılda bir yeter" diyor.
+talk: Bizim için hangi tarihler unutulmamalı, hangileri unutulsa da olur?
+
+# v120_n2_ro_by_03 red_green construct=play replaces=v120_ro_bg_06
+tr: Biri, evde sevgilisine taktığı bebeksi lakabı arkadaş sofrasında da yüksek sesle kullanıyor.
+talk: Lakaplarımızdan hangisi dışarı çıkabilir, hangisi evde kalmalı?
+
+# v120_n2_ro_by_04 red_green replaces=v120_ro_bg_08
+tr: Biri, üç yıllık ilişkisinde sevgilisiyle tek bir fotoğraf paylaşmamış; "aşk bizim özelimiz" diyor.
+talk: Bizi dışarıya ne kadar göstermek sana iyi gelir? Görünmemek sana ne düşündürür?
+
+# v120_n2_ro_by_05 red_green construct=repair te=onarım ev=gottman_1998 replaces=v120_ro_bg_09
+tr: Bir çift sabah tartışmış; akşam yıldönümü yemeğine yine de gidiyor ve konuyu hiç açmıyor.
+talk: Kırgınken bir kutlamaya gitmek bizde iyileştirir mi, üstünü mü örter?
+
+# v120_n2_ro_by_06 red_green construct=responsiveness replaces=v120_ro_bg_11
+tr: Biri, sevgilisinin doğum günü için en yakın arkadaşlarını toplayıp gizlice kalabalık bir sürpriz parti hazırlıyor.
+talk: Sürpriz kimin içindir sence: yapanın mı, yaşayanın mı? Biz nasıl bir sürpriz isteriz?
+
+# v120_n2_ro_by_07 red_green
+tr: Biri, yıldönümünde sevgilisine ikisinin de uzun zamandır istediği bir kahve makinesi alıyor.
+talk: İşe yarayan bir hediye bizde romantizmi söndürür mü, yoksa romantizm tam da bu mu?
+
+# v120_n2_ro_by_08 red_green construct=self_disclosure
+tr: Biri, sevgilisinden gelen tatlı mesajların ekran görüntüsünü "bak ne yazmış" diye en yakın arkadaşına atıyor.
+talk: Bizim mesajlarımız kime, nereye kadar gösterilebilir? Hangisi yalnızca bizde kalmalı?
+
+# v120_n2_ro_by_09 red_green
+tr: Biri, ilişkinin ilk ayındaki mesajları okuyup sevgilisine "artık bana böyle yazmıyorsun" diyor.
+talk: Başlardaki romantizmle bugünkü arasında ne değişti? Hangisini özlüyoruz, hangisini hiç?
+
+// ---- Yan Yana
+@ pack=romantik tone=light depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n2_ro_yy_01 predict replaces=v105_kk_romantik_04,v120_ro_kk_02,v120_ro_kk_04
+tr: Sevgini en rahat hangi yoldan söylersin? // Yazarak, mesajla // Yüz yüze, gözlerine bakarak // Bir şey yaparak, söylemeden // Bir şarkı ya da video göndererek // Şakanın arasına sıkıştırarak
+
+# v120_n2_ro_yy_02 predict construct=shared_meaning te=yakınlık replaces=v120_ro_kk_06
+tr: Ayrıyken bize ait bir şey seni en çok nerede yakalar? // Bir kokuda // Bir şarkıda // Bir sokakta // Bir yemekte // Birinin söylediği bir sözde
+
+# v120_n2_ro_yy_03 predict construct=play te=neşe
+tr: Romantik bir anı senin için en çabuk ne bozar? // Telefonun çalması // Fazla planlanmış olması // Birinin gülme krizine girmesi // Yorgunluk // Bir şeyin ters gitmesi
+
+# v120_n2_ro_yy_04 predict te=neşe
+tr: İlk aylarımızdan şimdi bakınca seni en çok hangisi gülümsetiyor? // O zamanki aşırı özenim // Mesajları saatlerce düşünmem // Kendimi olduğumdan farklı göstermem // Her şeye "olur" demem
+
+# v120_n2_ro_yy_05 predict construct=responsiveness te=duyarlılık
+tr: Bir buluşmada seni en çok hangisi "bu beni düşünmüş" diye eritir? // Sevdiğim masayı ayırtmış olması // Hırkamı yanına almış olması // Geçen ay söylediğim bir şeyi hatırlaması // Telefonunu hiç çıkarmaması
+
+# v120_n2_ro_yy_06 predict construct=appreciation te=takdir
+tr: Sana bir mektup yazsam, en çok hangi kısmını yeniden okurdun? // Bizi anlattığım kısmı // Seni anlattığım kısmı // Geleceğe dair kısmı // Komik bir anımızı anlattığım kısmı
+
+# v120_n2_ro_yy_07 predict
+tr: Romantik bir jest sana ne zaman fazla gelir? // Herkesin önünde olunca // Çok pahalı olunca // Karşılık beklediği belli olunca // Fazla planlı görününce // Hiçbir zaman, hepsine varım
+
+# v120_n2_ro_yy_08 predict construct=shared_meaning te=yakınlık
+tr: Hangisi sana daha çok "biz" hissettirir? // Aynı şakaya aynı anda gülmek // Kalabalıkta göz göze gelmek // Birbirimizin cümlesini tamamlamak // Bir işi konuşmadan birlikte halletmek
+
+# v120_n2_ro_yy_09 predict construct=responsiveness te=duyarlılık fu=validate
+tr: Sevildiğini en çok hangi gün anlarsın? // Hasta olduğum gün // Bir şeyi berbat ettiğim gün // Çok mutlu olduğum gün // Hiçbir şeyin olmadığı sıradan bir gün
+
+# v120_n2_ro_yy_10 predict construct=play te=neşe
+tr: Bizim hikâyemiz bir film olsa türü ne olurdu? // Romantik komedi // Yavaş akan bir Avrupa filmi // Yol filmi // Kalabalık bir aile dizisi // Bol aksiyonlu bir macera
+
+// ---- Sen Olsan Ne Yapardın?
+@ pack=romantik tone=light depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_n2_ro_so_01 what_would_you_do replaces=v108_wwyd_romantik_05
+tr: Bir düğünde mikrofon eline geçen sevgilin, herkesin önünde sana aşkını ilan etmeye başladı. Ne yaparsın? // Kalkıp yanına giderim // Yüzümü saklarım ama içim erir // Sonra baş başa tatlı tatlı sitem ederim // Mikrofonu alıp ben de karşılık veririm
+
+# v120_n2_ro_so_02 what_would_you_do construct=play te=neşe
+tr: Yıldönümünüzü ikiniz de unuttunuz; üç gün sonra aynı anda fark ettiniz. Ne yaparsın? // Gülüp o akşamı yıldönümü ilan ederim // Gelecek yıl için hatırlatıcı kurarım // Bunun bir şey anlatıp anlatmadığını sorarım // Hiç dert etmem, her gün kutlanır
+
+# v120_n2_ro_so_03 what_would_you_do
+tr: Arkadaşların ilişkiniz için "çok sıradansınız, hiç romantik değilsiniz" dedi. Ne yaparsın? // Güler geçerim, bize uyuyor // Akşam sevgilime anlatıp birlikte güleriz // İçimden bir "acaba" geçer // Bu hafta küçük bir sürpriz planlarım
+
+# v120_n2_ro_so_04 what_would_you_do construct=responsiveness te=duyarlılık
+tr: Sevgilin senin için özenle bir akşam hazırlamış ama hiç keyfin yok. Ne yaparsın? // Saklamadan söylerim // Kendimi toplayıp akşamın tadını çıkarırım // Akşamı biraz kısaltmayı rica ederim // Sarılıp neden keyfimin olmadığını anlatırım
+
+# v120_n2_ro_so_05 what_would_you_do construct=play te=neşe
+tr: Bir kafede yan masadaki yaşlı çift, kırk yıllık evli olduklarını söyleyip bize ilişki tavsiyesi vermeye başladı. Ne yaparsın? // Merakla dinler, sorular sorarım // Gülümseyip sevgilime göz kırparım // Kendi tavsiyemizi de veririm // Kibarca konuyu değiştiririm
+
+# v120_n2_ro_so_06 what_would_you_do construct=self_expansion te=hayal fu=action ev=aron_2000
+tr: Saat gece on bir; sevgilin "hiç yapmadığımız bir şey yapalım" dedi. Ne yaparsın? // Montları alıp çıkarız // Evde yeni bir şey icat ederiz // Yarın için söz alırım // Gülüp yatmayı öneririm
+
+# v120_n2_ro_so_07 what_would_you_do construct=play te=neşe
+tr: Yolda yürürken ikinizin şarkısı bir arabadan son ses çalmaya başladı. Ne yaparsın? // Orada durup dans ederim // Göz göze gelip gülümserim // Kim ne derse desin eşlik ederim // Elini sıkar, yürümeye devam ederim
+
+# v120_n2_ro_so_08 what_would_you_do te=yakınlık
+tr: Sevgilin seni ilk buluştuğunuz yere götürdü ama orası tamamen değişmiş. Ne yaparsın? // Yine de o köşeyi ararım // Gülüp yeni hâlini keşfederiz // İçim burkulur, söylerim // Kendimize yeni bir "ilk yer" seçeriz
+
+// ---- Hangimiz?
+@ pack=romantik tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n2_ro_hg_01 who_more
+tr: Hangimiz tartışmanın ortasında bile ötekine bir iltifat kaçırır?
+
+# v120_n2_ro_hg_02 who_more
+tr: Hangimiz ötekinin uyuduğunu görünce sessizce fotoğrafını çeker?
+
+# v120_n2_ro_hg_03 who_more
+tr: Hangimiz bir filmin aşk sahnesinde ekrana değil ötekine bakar?
+
+// ---- Sırala
+@ pack=romantik tone=light depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n2_ro_sr_01 sirala construct=shared_meaning ev=bryant_2001
+tr: Romantik bir akşamın en güzel kısmı sence hangisi? // Hazırlık // Yola çıkmak // Akşamın ortası // Eve dönüş yolu // Ertesi gün anlatmak
+
+# v120_n2_ro_sr_02 sirala
+tr: Birlikte geçen bir günden sonra aklında en çok ne kalır? // Ne yediğimiz // Ne konuştuğumuz // Nereye gittiğimiz // Nasıl güldüğümüz // Nasıl göründüğümüz
+
+# v120_n2_ro_sr_03 sirala construct=shared_meaning te=yakınlık
+tr: Bize ait hangi küçük sesi en çok özlersin? // Anahtarın kapıda dönmesi // Çaydanlığın fokurtusu // Mutfaktan gelen şarkı // Gece fısıltısı // "Geldim" mesajının sesi
+
+# v120_n2_ro_sr_04 sirala construct=responsiveness te=duyarlılık
+tr: Sana en çok "şımartıldım" dedirten hangisi? // Kahvaltının hazırlanması // Saçımın okşanması // Planı tamamen onun yapması // Sevdiğim şeyin evde hep bulunması // Hiç sormadan yanımda olunması
+
+# v120_n2_ro_sr_05 sirala construct=responsiveness te=duyarlılık
+tr: Hangisi sana en çok "özlendim" dedirtir? // Eve döndüğümde ışığın açık olması // Gün ortasında gelen bir fotoğraf // Kokumun yastıkta kalması // Sofrada tabağımın hazır olması // "Sensiz sıkıcıydı" cümlesi
+
+# v120_n2_ro_sr_06 sirala construct=shared_meaning te=hayal
+tr: Yaşlandığımızda hangi sahne bizim olsun isterdin? // Sahilde el ele bir yürüyüş // Kalabalık bir bayram sofrası // Balkonda iki çay // Hâlâ birbirimize takılmak // Hâlâ yeni yerler gezmek
+
+# v120_n2_ro_sr_07 sirala construct=play te=neşe
+tr: Hangi romantik klişe sende hâlâ işe yarıyor? // Kırmızı gül // Mum ışığı // Gün batımı // Ortak bir şarkı // Elle yazılmış not
+
+# v120_n2_ro_sr_08 sirala construct=shared_meaning te=yakınlık
+tr: Bir anının "bizim anımız" olması için ne gerekir? // Birlikte gülmüş olmak // Biraz macera // Yalnızca ikimizin bilmesi // Fotoğrafının olmaması // Zor bir anı birlikte atlatmak

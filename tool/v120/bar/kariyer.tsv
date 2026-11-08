@@ -1,0 +1,87 @@
+gs_kariyer_02	cut	C0 M1 H2 Y1 O1 G2		öğrenilen en küçük şey: hoş ama devamı zayıf
+pr_kariyer_01	cut	C0 M1 H1 Y1 O0 G2		seni ne motive eder: iş görüşmesi sorusu
+pr_kariyer_03	cut	C0 M1 H1 Y1 O0 G2		kısıtsız hayal iş: liste klişesi; çocukluk hayali ile yeni Yan Yana'da
+pr_kariyer_04	cut	C8 M1 H1 Y1 O1 G2		iş için şehir değiştirmek: Gelecek'te iki teklif senaryosu taşıyor
+pr_kariyer_05	cut	C0 M1 H0 Y1 O0 G2		iş-özel hayat dengesine puan
+pr_kariyer_09	keep	K M2 H1 Y2 O2 G2		yoğun haftada benden istemesi kolay gelen yardım: yardım istemenin zorluğu
+pr_kariyer_10	cut	C0 M1 H1 Y1 O1 G1		başarıyı önce kime söylersin: eşi sıralatır; iyi haber yeni Sırala'da
+tot_kariyer_06	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+tot_kariyer_07	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+v108_who_kariyer_02	cut	C0 M0 H0 Y1 O0 G2		Hangimiz Kariyer'de sıfıra indi
+v108_who_kariyer_04	cut	C0 M0 H1 Y1 O1 G2		Hangimiz Kariyer'de sıfıra indi
+v109_wwyd_kariyer_01	cut	C0 M2 H1 Y2 O1 G2		yeni işin yoğun haftaları: tanıdık; yeni iş yerinde yalnızlık senaryosu daha keskin
+v112_ka_dl_01	cut	C8 M2 H2 Y1 O1 G2		gururlandıran an: altın örnekteki günün sorusunun kopyası
+v112_ka_dl_03	cut	C0 M1 H0 Y0 O0 G2		hangi soruları sorardınız: meta, ödev gibi
+v112_ka_sr_01	cut	C0 M1 H1 Y1 O1 G2		güzel günü anlatırken ne paylaşırsın: dağınık
+v112_ka_sr_02	rewrite	R1 M2 H1 Y1 O1 G2		başarısına nasıl eşlik edersin → iyi haberinde benden ne beklersin (Gable)
+v112_ka_sr_03	retag	R6 M2 H2 Y2 O2 G2	construct=support	zor günde seni ne yorar: stres kaynağı, destek yapısı
+v112_ka_sr_04	cut	C0 M1 H0 Y1 O0 G2		dengeyi ne kurar: soyut
+v120_ka2_bg_01	rewrite	C6 R3 M2 H1 Y2 O1 G2		günü anlatmayı ertelemek → Bayrak: akşamları iş hiç konuşulmuyor, ertesi sabah anlatılıyor
+v120_ka2_bg_02	cut	C6 M1 H0 Y1 O0 G2		Bize Göre emekli; iyi haberi mesajla paylaşmak bariz
+v120_ka2_bg_03	cut	C6 M1 H0 Y1 O0 G2		Bize Göre emekli; sorulmadan çözüm
+v120_ka2_bg_04	cut	C6 M1 H0 Y1 O0 G2		Bize Göre emekli
+v120_ka2_bg_05	rewrite	C6 R3 M2 H1 Y2 O1 G2		biri geri planda → Bayrak: öbürünün kariyeri için iki yıl yarı zaman
+v120_ka2_bg_06	cut	C6 M0 H0 Y1 O0 G2		Bize Göre emekli; yemekte iş konuşmamak
+v120_ka2_bg_07	rewrite	C6 R3 M1 H1 Y2 O1 G2		hafta sonu iş mesajı → Bayrak: plan ortasında her iş telefonuna çıkan
+v120_ka2_bg_08	cut	C6 M0 H0 Y1 O0 G2		Bize Göre emekli
+v120_ka2_bg_09	cut	C6 M0 H0 Y1 O1 G2		Bize Göre emekli
+v120_ka2_bg_10	cut	C6 M1 H0 Y1 O0 G2		Bize Göre emekli
+v120_ka2_bg_11	cut	C6 M1 H0 Y1 O0 G2		Bize Göre emekli
+v120_ka2_dl_01	cut	C8 M2 H2 Y1 O1 G2		hedefe nasıl eşlik: "hangi destek iyi gelir" Sırala'sıyla aynı
+v120_ka2_dl_02	keep	K M2 H2 Y2 O2 G2		ötekinin bilmediği küçük iş rutini: birbirinin işine merak, taze
+v120_ka2_fe_01	keep	K M2 H2 Y2 O2 G2		işine gösterdiği özende bir ayrıntı
+v120_ka2_fe_02	keep	K M2 H2 Y2 O2 G2		işini anlatırken hayranlıkla fark edilen yetenek
+v120_ka2_fe_03	keep	K M2 H2 Y2 O2 G2		yorgun günde işini nasıl taşıdığı
+v120_ka2_fe_04	keep	K M2 H2 Y2 O2 G2		kendisinin küçümsediği ama senin değerli bulduğun emek: altın
+v120_ka2_fe_05	cut	C0 M2 H1 Y1 O0 G2		"ilham veren": klişe sözcük, genel
+v120_ka2_fe_06	cut	C0 M2 H1 Y1 O1 G2		öğrenme çabası: düz
+v120_ka2_fe_07	keep	K M2 H2 Y2 O2 G2		insanlarla çalışırken "iyi ki böyle biri" tavrı
+v120_ka2_kk_01	cut	C6 M2 H0 Y1 O0 G2		Kaç Kalp emekli
+v120_ka2_kk_02	rewrite	C6 R2 M2 H1 Y1 O1 G2		Kaç Kalp emekli → Yan Yana: hata günü akşamı benden ne duymak iyi gelir
+v120_ka2_kk_03	cut	C6 M2 H0 Y1 O0 G2		Kaç Kalp emekli
+v120_ka2_kk_04	cut	C6 M2 H0 Y1 O0 G2		Kaç Kalp emekli
+v120_ka2_kk_05	cut	C6 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v120_ka2_kk_06	cut	C0 M1 H0 Y1 O1 G2		Kaç Kalp emekli
+v120_ka2_kk_07	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v120_ka2_kk_08	rewrite	C0 R2 M2 H1 Y1 O1 G2		Kaç Kalp emekli → Sırala: pazar akşamı içini daraltırsa ne iyi gelir
+v120_ka2_kk_09	rewrite	C0 R2 M1 H1 Y1 O1 G2		Kaç Kalp emekli → Yan Yana: işte gün boyu aklından çıkmayan cümle
+v120_ka2_kk_10	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v120_ka2_pr_01	keep	K M2 H1 Y2 O2 G2		işi kafadan çıkarmak: dört canlı seçenek, birbirini anlamanın kılavuzu
+v120_ka2_pr_02	keep	K M2 H2 Y2 O2 G2		işte zamanı unuttuğun an: birbirinin işine ilgi
+v120_ka2_pr_03	cut	C8 M2 H1 Y2 O1 G2		işi bıraksan neyi özlerdin: zamanı unuttuğun an ile aynı damar
+v120_ka2_pr_04	cut	C0 M2 H1 Y2 O1 G2		şu an neye ihtiyacın var: genel
+v120_ka2_sr_01	keep	K M2 H1 Y2 O2 G2		hedefin için hangi destek: güvenli üs, türünü soruyor
+v120_ka2_sr_02	cut	C0 M1 H0 Y1 O0 G2		beş yıl sonra iş hayatı: klişe
+v120_ka2_sr_03	cut	C8 M1 H2 Y2 O1 G2		gurur duyduğun yan: yeniden yazılmış eski Sırala ile aynı, ikisi de düz
+v120_ka2_sr_04	keep	K M2 H1 Y2 O2 G2		partnerinin işinde neyi merak ediyorsun: birbirinin işine ilgi
+v120_ka2_sr_05	cut	C0 M1 H0 Y1 O0 G2		öğrenilecek beceri: liste
+v120_ka2_tt_01	cut	C7 M1 H0 Y1 O1 G2		Bu mu O mu emekli
+v120_ka2_tt_02	cut	C7 M1 H0 Y1 O1 G2		Bu mu O mu emekli
+v120_ka2_tt_03	cut	C7 M2 H0 Y1 O1 G2		Bu mu O mu emekli; sunum gecesi Yanımda'da var
+v120_ka2_tt_04	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+v120_ka2_wm_01	cut	C0 M1 H1 Y1 O1 G2		Hangimiz Kariyer'de sıfıra indi
+v120_ka2_wm_02	cut	C0 M1 H1 Y1 O2 G2		Hangimiz Kariyer'de sıfıra indi; pasta organizatörü sevimli ama tek başına
+v120_ka2_wm_03	cut	C0 M2 H2 Y1 O2 G2		Hangimiz Kariyer'de sıfıra indi; en iyisiydi, fikir Bayrak ve Fark Ettim'de
+v120_ka2_ww_01	keep	K M2 H2 Y2 O2 G2		görüşme sonucunu beklerken: söylemek mi, nazar mı; çok Türk
+v120_ka2_ww_02	cut	C0 M2 H1 Y2 O1 G2		cuma akşamı acil iş: tanıdık; iş telefonu Bayrağı taşıyor
+v120_ka2_ww_03	cut	C6 M1 H1 Y1 O1 G2		ertelenen sınav: seçenekler hep destekleyici
+v120_ka2_ww_04	keep	K M2 H1 Y2 O2 G2		yeni role aday ama emin değil: güvenli üs, dört yol da makul
+v120_rv_v112_ka_sr_05	cut	C8 M1 H2 Y2 O1 G2		iş hayatında gurur: düz değer listesi
+who_kariyer_01	cut	C3 M0 H1 Y1 O0 G1		Hangimiz Kariyer'de sıfıra indi; molada iş konuşan hafif suçlama
+who_kariyer_02	cut	C7 M0 H1 Y1 O1 G2		Hangimiz Kariyer'de sıfıra indi
+who_kariyer_03	cut	C7 M0 H0 Y1 O0 G2		Hangimiz Kariyer'de sıfıra indi
+who_kariyer_04	cut	C7 M0 H0 Y1 O1 G2		Hangimiz Kariyer'de sıfıra indi
+who_kariyer_05	cut	C7 M0 H0 Y1 O0 G2		Hangimiz Kariyer'de sıfıra indi
+wwyd_kariyer_02	cut	C0 M1 H1 Y2 O1 G2		terfi ve boş vakit: tanıdık; terfi Bayrağı taşıyor
+wwyd_kariyer_03	cut	C0 M1 H0 Y1 O0 G2		yorgun dönüş, üç seçenek
+wwyd_kariyer_04	cut	C0 M1 H0 Y1 O0 G2		başka alan ilgini çekti: genel
+wwyd_kariyer_05	rewrite	R1 M1 H2 Y2 O1 G2		fikrin çalındı → sevgilin anlatıyor, sen farklı bakıyorsun: destek ile dürüstlük
+wwyd_kariyer_06	cut	C0 M1 H0 Y1 O0 G2		boş akşam, üç dağınık seçenek
+wwyd_kariyer_07	cut	C0 M1 H0 Y1 O0 G2		sınav haftası gezi: öğrenci senaryosu, sıradan
+wwyd_kariyer_08	cut	C0 M1 H0 Y1 O0 G2		erken çıkış: sohbet bırakmıyor
+wyr_kariyer_01	cut	C6 M1 H1 Y1 O0 G2		Bu mu O mu emekli
+wyr_kariyer_02	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+wyr_kariyer_03	cut	C7 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+wyr_kariyer_04	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+wyr_kariyer_05	cut	C8 M1 H0 Y1 O0 G2		Bu mu O mu emekli; Gelecek'te
+wyr_kariyer_06	cut	C7 M1 H0 Y1 O0 G2		Bu mu O mu emekli

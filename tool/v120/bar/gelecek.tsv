@@ -1,0 +1,93 @@
+gs_gelecek_01	cut	C0 M1 H1 Y1 O0 G2		bir sonraki tatil nereye: liste klişesi
+gs_gelecek_03	cut	C7 M1 H1 Y2 O1 G2		evcil hayvan adı: sevimli ama devamı yok
+gs_gelecek_05	cut	C8 M2 H2 Y2 O2 G2		yetmiş yaşında pazar sabahı: Merdiven'deki "birlikte yaşlandığımız ilk sahne" ile aynı
+gs_gelecek_06	cut	C7 M1 H1 Y1 O0 G2		gezi listesine eklenen yer: bilgi
+pr_gelecek_01	cut	C0 M1 H1 Y1 O0 G2		on yıl sonra nerede: iş görüşmesi sorusu
+pr_gelecek_04	rewrite	R1 M2 H1 Y1 O0 G2		emekli olunca günler → "emekli olunca" diye ertelemeyip şimdi yapacağımız
+pr_gelecek_06	keep	K M2 H2 Y2 O2 G2		şehir değiştirsek seni en çok ne zorlar: kırılganlık, aileden uzaklık
+pr_gelecek_08	cut	C0 M1 H0 Y1 O0 G2		daha az yapmak istenen: üç düz seçenek
+pr_gelecek_09	cut	C0 M1 H1 Y1 O0 G2		bir yıl boş zamanda beceri: klişe
+tot_gelecek_01	cut	C7 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+tot_gelecek_03	cut	C7 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+tot_gelecek_04	rewrite	C7 R2 M1 H1 Y1 O1 G2		bahçe mi balkon mu → Sırala: yeni evde olmazsa olmaz
+tot_gelecek_05	cut	C7 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+tot_gelecek_06	cut	C7 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+tot_gelecek_07	cut	C7 M0 H0 Y1 O0 G2		Bu mu O mu emekli
+tot_gelecek_08	cut	C7 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+v108_kk_gelecek_06	cut	C6 M1 H0 Y0 O0 G2		Kaç Kalp emekli
+v108_who_gelecek_01	cut	C0 M0 H1 Y1 O0 G2		Hangimiz Gelecek'te sıfıra indi
+v108_who_gelecek_02	cut	C0 M1 H1 Y1 O0 G2		Hangimiz Gelecek'te sıfıra indi
+v108_who_gelecek_03	cut	C0 M0 H1 Y1 O1 G2		Hangimiz Gelecek'te sıfıra indi
+v108_who_gelecek_04	cut	C0 M0 H0 Y1 O0 G2		Hangimiz Gelecek'te sıfıra indi
+v108_who_gelecek_05	cut	C0 M0 H0 Y1 O0 G2		Hangimiz Gelecek'te sıfıra indi
+v108_wwyd_gelecek_03	cut	C6 M2 H1 Y1 O0 G2		heyecanlı ve tereddütlü: üç seçenek de "dinlerim", fark yok
+v109_kk_gelecek_03	cut	C6 M1 H0 Y0 O0 G2		Kaç Kalp emekli
+v112_ge_dl_01	rewrite	R1 M2 H2 Y1 O1 G2		beş yıl sonra sıradan sabah → Yan Yana: sıradan bir salı akşamımız
+v112_ge_dl_02	cut	C0 M1 H1 Y1 O1 G2		kendine verdiğin söz: düz
+v112_ge_dl_03	cut	C0 M1 H0 Y1 O0 G2		küçük hayali konuşmak: genel davet
+v112_ge_dl_04	keep	K M2 H2 Y2 O2 G2		hayal edip gerçek olan küçük şey: birlikte sevinmek
+v112_ge_dl_05	cut	C7 M0 H1 Y1 O0 G2		yeni şehir mi dünya turu mu: klişe ikilem
+v120_ge_bg_01	rewrite	C6 R3 M2 H1 Y2 O1 G2		planı önce tek başına netleştirmek → Bayrak: danışmadan yüksek lisans başvurusu
+v120_ge_bg_02	rewrite	C6 R3 M1 H1 Y2 O1 G2		hayali ailelerle paylaşmak → Bayrak: nazar değmesin diye kimseye söylemeyen
+v120_ge_bg_03	rewrite	C6 R3 M2 H1 Y2 O1 G2		büyük hayale hesap kitap → Bayrak: kafe hayalini hep "önce hesap" diye karşılayan
+v120_ge_bg_04	cut	C6 M1 H0 Y1 O0 G2		Bize Göre emekli; küçük adımla başlamak bariz
+v120_ge_bg_05	rewrite	C6 R3 M2 H1 Y2 O1 G2		çocuk konusu açık soru → Bayrak: ikinci yılda hâlâ "bilmiyorum"
+v120_ge_bg_06	rewrite	C6 R3 M2 H1 Y2 O1 G2		ailelerle aynı evde yaşlanmak → Sen Olsan: büyükler şimdiden söz istiyor
+v120_ge_bg_07	rewrite	C6 R3 M1 H1 Y2 O1 G2		bir yıl başka ülke → Bayrak: ev peşinatını dünya turuna harcamak
+v120_ge_bg_08	cut	C6 M1 H0 Y1 O0 G2		Bize Göre emekli
+v120_ge_bg_09	rewrite	C6 R3 M1 H1 Y2 O1 G2		hedeflerde hatırlatıcı → Bayrak: her sabah spor hedefini hatırlatan mesaj
+v120_ge_bg_10	cut	C6 M0 H0 Y1 O1 G2		Bize Göre emekli
+v120_ge_bg_11	cut	C6 M0 H0 Y1 O0 G2		Bize Göre emekli
+v120_ge_kk_01	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v120_ge_kk_02	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v120_ge_kk_03	cut	C6 M1 H0 Y0 O0 G2		Kaç Kalp emekli
+v120_ge_kk_04	cut	C6 M1 H0 Y0 O0 G2		Kaç Kalp emekli
+v120_ge_kk_05	cut	C0 M1 H0 Y1 O0 G2		Kaç Kalp emekli
+v120_ge_kk_06	cut	C0 M1 H0 Y1 O1 G2		Kaç Kalp emekli
+v120_ge_kk_07	cut	C6 M1 H0 Y0 O0 G2		Kaç Kalp emekli
+v120_ge_md_01	keep	K M2 H2 Y2 O2 G2		çocukken "büyüyünce ilk iş": hafif, hikâyeli ilk basamak
+v120_ge_md_02	keep	K M2 H2 Y2 O2 G2		hayalindeki evin penceresi: güzel bir imge
+v120_ge_md_03	cut	C0 M1 H1 Y1 O1 G2		önümüzdeki ay beklenen küçük şey: düz
+v120_ge_md_04	keep	K M2 H2 Y2 O2 G2		bugünkü evden saklanacak eşya: altın
+v120_ge_md_05	keep	K M2 H2 Y2 O2 G2		gerçekleşmeyen hayalin izi
+v120_ge_md_06	keep	K M2 H2 Y2 O2 G2		beş yıl önceki sen neye şaşırırdı
+v120_ge_md_07	keep	K M2 H2 Y2 O2 G2		yeğenlerin anlatacağı hikâye
+v120_ge_md_08	keep	K M2 H2 Y2 O2 G2		birlikte yaşlandığımız ilk sahne
+v120_ge_md_09	cut	C0 M1 H1 Y1 O1 G2		on yıl sonra fark yaratacak küçük şey: ders tonu
+v120_ge_md_10	keep	K M2 H2 Y2 O2 G2		gelecek korkusu ve yanında nasıl durayım: destek türünü soruyor
+v120_ge_md_11	cut	C0 M1 H1 Y1 O0 G2		vazgeçilmez değer: soyut
+v120_ge_md_12	keep	K M2 H2 Y2 O2 G2		söylemeye çekindiğin umut: altın
+v120_ge_md_13	cut	C0 M1 H1 Y1 O0 G2		dönüp bakınca ne olmuş olsun: genel
+v120_ge_pr_01	keep	K M2 H1 Y2 O2 G2		birlikte kuracağımız gelenek: ritüel, dört seçenek de çekici
+v120_ge_pr_02	cut	C0 M2 H1 Y2 O1 G2		geleceğe dair his: kelime seçimi, Merdiven'deki korku basamağı daha güçlü
+v120_ge_sr_01	rewrite	R1 M2 H1 Y2 O1 G2		beş yılda ne önce → hangisi gecikirse içine dert olur
+v120_ge_sr_02	rewrite	R2 M1 H1 Y1 O0 G2		birlikte öğrenilecek → Yan Yana: birlikte acemisi olacağımız şey
+v120_ge_sr_03	cut	C0 M1 H0 Y1 O0 G2		güven/macera/konfor: soyut kelimeler
+v120_ge_sr_04	keep	K M2 H2 Y2 O2 G2		hayal için en kolay neyden vazgeçersin
+v120_ge_sr_05	cut	C0 M1 H0 Y1 O0 G2		hangi soru önce konuşulsun: meta
+v120_ge_sr_06	keep	K M2 H2 Y2 O2 G2		on yılda hangi değişime hazırlıklı olmak: "ailelerimizin yaşlanması" Türk gündemi
+v120_ge_sr_07	cut	C0 M1 H0 Y2 O1 G2		ortak hayale başlarken ne önce: süreç listesi
+v120_ge_sr_08	cut	C0 M1 H0 Y1 O0 G2		edinilecek alışkanlık: liste
+v120_ge_tt_01	cut	C7 M1 H0 Y1 O0 G2		Bu mu O mu emekli; ev mi dünya turu mu Bayrak'ta
+v120_ge_ww_01	keep	K M2 H1 Y2 O2 G2		hayal için fırsat ama ekonomi belirsiz: dört yol da makul
+v120_ge_ww_02	keep	K M1 H1 Y2 O2 G2		arkadaş çiftle arsa: taze, para ve dostluk
+v120_ge_ww_03	keep	K M2 H2 Y2 O2 G2		âşık olduğumuz şehirde yaşamak: ortak hayal
+v120_rv_v108_sr_gelecek_02	cut	C0 M1 H0 Y1 O0 G2		önümüzdeki yıl ne isterdin: genel
+v120_rv_v108_sr_gelecek_05	cut	C0 M1 H0 Y1 O0 G2		büyük adıma hazırlık: soyut
+v120_rv_v108_wwyd_gelecek_01	rewrite	R3 M2 H1 Y2 O1 G2		iki şehir teklifi → ikisi de hayal işi; uzak mesafe seçeneği eklendi
+v120_rv_v108_wwyd_gelecek_02	cut	C0 M1 H0 Y1 O0 G2		macera mı dinlenmek mi: üç seçenek, tahmin edilebilir
+v120_rv_v108_wwyd_gelecek_04	rewrite	R1 M1 H1 Y1 O1 G2		iddialı hedef listesi → geçen yılın listesi bulundu, çoğu yapılmamış
+v120_rv_v108_wwyd_gelecek_05	cut	C8 M1 H1 Y1 O1 G2		hayal yolculuk zamanlama: "fırsat ama ekonomi belirsiz" ile aynı
+v120_rv_v109_kk_gelecek_04	rewrite	C0 R2 M2 H0 Y1 O1 G2		Kaç Kalp emekli → Yan Yana: yalnızca sana ait hayal
+v120_rv_wyr_gelecek_04	cut	C7 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+who_gelecek_01	cut	C0 M0 H1 Y1 O1 G2		Hangimiz Gelecek'te sıfıra indi
+who_gelecek_02	cut	C0 M1 H1 Y1 O1 G2		Hangimiz Gelecek'te sıfıra indi
+who_gelecek_03	cut	C0 M0 H1 Y1 O1 G2		Hangimiz Gelecek'te sıfıra indi
+who_gelecek_04	cut	C0 M0 H0 Y1 O0 G2		Hangimiz Gelecek'te sıfıra indi
+who_gelecek_05	cut	C0 M0 H0 Y1 O0 G2		Hangimiz Gelecek'te sıfıra indi
+wwyd_gelecek_01	cut	C0 M1 H0 Y1 O0 G2		farklı şehirler hayali: üç zayıf seçenek
+wwyd_gelecek_04	cut	C0 M0 H0 Y1 O0 G2		farklı semtler: lojistik
+wwyd_gelecek_05	cut	C0 M1 H0 Y1 O0 G2		hobi bütçesi: lojistik
+wyr_gelecek_02	cut	C7 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+wyr_gelecek_05	cut	C7 M1 H0 Y1 O0 G2		Bu mu O mu emekli
+wyr_gelecek_06	cut	C7 M1 H0 Y1 O0 G2		Bu mu O mu emekli

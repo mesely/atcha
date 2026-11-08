@@ -1,0 +1,111 @@
+// Neşter II — Altın Çıta: arzu (tier 3, karşılıklı açık rıza). Zevkli, grafik değil; önce sevdiklerin, "bugün değil" saygısı, sayaç yok.
+
+@ pack=arzu tone=flirty depth=3 construct=sexual_communication te=flört fu=curiosity
+
+// Hangi Bayrak? — üç kartlık turlar; durum bir başkası hakkında, konuşma cümlesi "biz"e döner.
+# v120_n2_ar_by_01 red_green replaces=v120_ar_bg_01
+tr: Bir çiftte yakınlaşmayı hep aynı kişi başlatıyor; öteki “ben de istiyorum ama ilk adım bana göre değil” diyor.
+talk: İlk adımı atmak bizde kime daha kolay geliyor; öteki neyle işini kolaylaştırabilir?
+
+# v120_n2_ar_by_02 red_green replaces=v120_ar_bg_03
+tr: Biri, kendi başına yetişkin içerikler izlediğini sevgilisinden saklamıyor; “bunun seninle bir ilgisi yok” diyor.
+talk: Bu konu bizde açıkça konuşulabilir mi; hangi kısmı seni rahatlatır, hangisi düşündürür?
+
+# v120_n2_ar_by_03 red_green replaces=v120_ar_bg_06 te=duyarlılık
+tr: Biri, arzusunun bir süredir azaldığını sevgilisine açıkça söylüyor ama nedenini kendisi de bilmiyor.
+talk: Böyle bir cümle sende önce ne uyandırırdı; nasıl söylense ikimize de iyi gelirdi?
+
+# v120_n2_ar_by_04 red_green replaces=v120_ar_bg_10
+tr: Biri, eski ilişkisinde yatakta sevdiği bir şeyi sevgilisine anlatıyor: “Belki biz de deneriz.”
+talk: Geçmişten öğrendiklerimiz bizim yatağımıza ne kadar girebilir; çizgimiz nerede?
+
+# v120_n2_ar_by_05 red_green replaces=v120_ar_bg_11
+tr: Bir çift yakınlığı takvime yazıyor: “Perşembe akşamı bizim, başka plan yok.”
+talk: Planlanmış bir yakınlık sana romantik mi gelir, mekanik mi; bizde neye yarardı?
+
+# v120_n2_ar_by_06 red_green te=neşe
+tr: Biri, yıldönümünde sevgilisine hediye olarak iddialı bir iç çamaşırı alıyor.
+talk: Hediyenin aslında kime olduğu belli olmayınca bu jest bizde nasıl karşılanırdı?
+
+# v120_n2_ar_by_07 red_green
+tr: Bir çiftte biri, yakınlaşmadan önce duş almadan rahat edemiyor; öteki bu yüzden anın hep kaçtığını söylüyor.
+talk: Bizde kendiliğindenlik mi, hazırlık mı ağır basıyor; ortasını nasıl buluruz?
+
+# v120_n2_ar_by_08 red_green te=duyarlılık
+tr: Biri, sevgilisinin birkaç yıl önceki fotoğraflarına bakıp “o zamanki hâline bayılıyordum” diyor.
+talk: Bedenlerimiz değişirken birbirimize ne söylemek isteriz; hangi iyi niyetli cümle yine de acıtır?
+
+# v120_n2_ar_by_09 red_green te=neşe
+tr: Biri, canı istemediği akşamlarda “hayır” demek yerine erkenden uyuyor numarası yapıyor.
+talk: Canımız istemediğinde bunu nasıl söylüyoruz; uyuyor numarası bizde de oldu mu?
+
+// Merdiven
+# v120_n2_ar_md_01 merdiven depth=2 replaces=v120_ar_mr_01
+tr: Bana ilk kez “eyvah, bu iş ciddi” diye baktığın anda ben ne yapıyordum?
+
+# v120_n2_ar_md_02 merdiven depth=3 replaces=v120_ar_mr_11 te=hayal
+tr: Yetmiş yaşında bir akşam, aramızda hâlâ nasıl bir kıvılcım olsun isterdin?
+
+# v120_n2_ar_md_03 merdiven depth=2 construct=play te=neşe
+tr: Yakın bir anımızın ortasında ikimizi de güldüren bir aksilik hatırlıyor musun?
+
+# v120_n2_ar_md_04 merdiven depth=3 construct=self_disclosure
+tr: Arzunu benden sakladığın bir dönem oldu mu; o zaman seni ne durdurmuştu?
+
+// Yan Yana
+# v120_n2_ar_yy_01 predict depth=2 replaces=v112_az_pr_01
+tr: Arzulandığını en çok hangi anda hissedersin? // Kalabalıkta uzaktan bana bakılınca // Masanın altında elim tutulunca // Kulağıma alçak sesle bir şey söylenince // Sıradan bir anda durup beni izleyince
+
+# v120_n2_ar_yy_02 predict replaces=v120_rv_v109_arz_pr_03 te=duyarlılık
+tr: Canın isterken bile seni en çok ne frenler? // Yarının işleri kafamda dönerken // Bulaşık, çamaşır göz önündeyken // Duvarın öbür yanında biri varken // Kendimi hantal hissederken // Az önce tartışmışsak
+
+# v120_n2_ar_yy_03 predict replaces=v120_ar_ht_07,v120_ar_kk_02
+tr: Arzun çoğu zaman nasıl uyanır? // Gün içinde, bir anda // Sarılmaya başlayınca, yavaş yavaş // Biraz özlem birikince // Güzel bir sohbetten sonra // Önce kafam rahatlayınca
+
+# v120_n2_ar_yy_04 predict replaces=v120_ar_kk_06
+tr: Bir yakınlığı senin için “güzeldi” yapan çoğu zaman hangisi olur? // Hiç acele etmememiz // Arada gülmemiz // Sonrasındaki sohbet // Ne istediğimizi söylememiz // Bir yere varmanın hedeflenmemesi
+
+# v120_n2_ar_yy_05 predict depth=2 construct=appreciation te=takdir
+tr: Hangi iltifat seni en çok şaşırtır? // Hiç beğenmediğim bir yanıma yapılanı // Sabah, en dağınık hâlime yapılanı // Bir işi iyi yaptığım anda yapılanı // Kalabalıkta kulağıma fısıldananı
+
+# v120_n2_ar_yy_06 predict depth=2
+tr: Hangisi sana en çok “işte bizim gecemiz” dedirtir? // Telefonların başka odada kaldığı // Gülmekten başlayamadığımız // Hiç plansız, birden olan // Günler öncesinden ima ettiğimiz
+
+// Sırala
+# v120_n2_ar_sr_01 sirala depth=2 replaces=v120_ar_sr_01
+tr: Hangi an sana en çok “keşke şimdi baş başa olsak” dedirtir? // Pazar sabahı geç uyanınca // Cuma akşamı eve girince // Bir düğünden dönerken // Yağmurlu bir öğleden sonra // Uzun bir telefon konuşmasından sonra
+
+# v120_n2_ar_sr_02 sirala replaces=v120_ar_sr_05 construct=self_expansion ev=aron_2000
+tr: Seni bana yeniden çeken anlar hangileri? // Seni kendi işinde, ustalıkla izlemek // Bir süre ayrı kalmak // Yeni bir şehirde birlikte olmak // Seni başkalarıyla gülerken görmek // Birlikte bir şeyi başarmak
+
+# v120_n2_ar_sr_03 sirala
+tr: Hangisini söylemek sana daha zor gelir? // “Bunu daha çok yap” // “Bunu artık yapmayalım” // “Bu gece istemiyorum” // “Yeni bir şey denesek mi?” // “Bu gece ben başlatmak istiyorum”
+
+# v120_n2_ar_sr_04 sirala depth=2 construct=shared_meaning te=yakınlık
+tr: Hangi “ilk”imizi bir kez daha yaşamak isterdin? // İlk öpüşmemiz // Aynı evdeki ilk gecemiz // İlk tatilimizdeki otel odası // Birbirimize ilk açıldığımız gece // İlk kavgadan sonraki barışma
+
+# v120_n2_ar_sr_05 sirala depth=2 construct=appreciation te=takdir
+tr: Güzel bir gecenin ertesi günü sana en çok hangisi iyi gelir? // Gün içinde bir göz kırpma // Öğlen gelen bir mesaj // Sabah yatağa gelen bir kahve // “Dün gece…” diye başlayan bir cümle // Hiç konuşulmaması, bizde kalması
+
+// Sen Olsan Ne Yapardın?
+# v120_n2_ar_so_01 what_would_you_do replaces=v109_arz_ww_03
+tr: Yakınken yaptığımız bir şey sana pek iyi gelmiyor. Ne yaparsın? // O an nazikçe söylerim // Elimle yavaşça başka yöne çekerim // Sonra, sakin bir anda anlatırım // Bir şey demem, geçmesini beklerim
+
+# v120_n2_ar_so_02 what_would_you_do depth=2 construct=responsiveness te=duyarlılık
+tr: Sevgilin, eskisi gibi sebepsiz, uzun öpüşmeleri özlediğini söyledi. Ne yaparsın? // Hemen orada bir tane başlatırım // Neyin değiştiğini konuşuruz // Ben de özlediğim bir şeyi söylerim // Gün içine küçük öpüşme molaları koyarız
+
+# v120_n2_ar_so_03 what_would_you_do
+tr: Arkadaş sohbetinde başka bir çiftin ne kadar “ateşli” olduğu konuşuldu; eve dönerken aklın orada. Ne yaparsın? // Sevgilime gülerek anlatırım // Bizi kıyaslamamaya çalışırım // “Bizde en çok neyi seviyorsun?” diye sorarım // Bir şey demem, kendi içimde düşünürüm
+
+# v120_n2_ar_so_04 what_would_you_do depth=2 construct=play te=neşe
+tr: Yoğun bir haftanın sonunda nihayet baş başasınız ama ikiniz de esniyorsunuz. Ne yaparsın? // Gülüp sarılır, uyuruz // Sabaha randevu veririz // Bir duşla canlanmayı denerim // Uzanıp uykuya kadar konuşuruz
+
+// Günün sorusu
+# v120_n2_ar_gs_01 daily replaces=v109_arz_dl_02 construct=shared_meaning te=yakınlık
+tr: Birlikte geçirdiğimiz gecelerden hangisi, hiç söylemesen de arada bir aklından geçiyor?
+
+# v120_n2_ar_gs_02 daily depth=2 construct=capitalization fu=capitalize
+tr: Bugün kendini çekici hissettiğin bir an oldu mu? Neredeydin?
+
+# v120_n2_ar_gs_03 daily depth=2 pres=would_you_rather fmt=binary
+tr: Bugün hangisine daha çok ihtiyacın var? // Sevilmeye // Arzulanmaya

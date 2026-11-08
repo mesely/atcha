@@ -1,0 +1,71 @@
+pr_birlikte_yasam_02	cut	C8 M1 H1 Y1 O1 G2		Kendi köşe/raf fikri d_254'te var.
+tot_birlikte_yasam_01	cut	C7 M0 H0 Y1 O0 G2		Emekli aile; ev işi tercihi.
+tot_birlikte_yasam_03	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+tot_birlikte_yasam_05	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+tot_birlikte_yasam_06	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+tot_birlikte_yasam_07	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+tot_birlikte_yasam_09	cut	C7 C8 M0 H0 Y1 O0 G2		Emekli aile; tot_01'in kopyası.
+v108_wwyd_birlikte_yasam_03	rewrite	R3 M1 H1 Y1 O1 G2		Geç çalışma → "yanımda ol" diyen sevgili: yakınlık ile iş çatışıyor.
+v109_who_birlikte_yasam_01	cut	C0 C3 M0 H0 Y1 O0 G2		Banyo süresi klişe, hafif suçlayıcı.
+v112_by_kk_01	cut	C0 M1 H0 Y1 O1 G2		Emekli aile.
+v112_by_kk_03	cut	C0 M1 H0 Y0 O0 G2		Emekli aile.
+v112_by_kk_04	cut	C0 M1 H0 Y1 O1 G2		Emekli aile; sıcak ama ifade bir puanlama.
+v112_by_kk_05	cut	C0 M1 H0 Y0 O1 G2		Emekli aile; iş bölümü sirala'da.
+v112_by_kk_06	cut	C0 M1 H0 Y0 O0 G2		Emekli aile.
+v112_by_sr_01	rewrite	R2 M1 H1 Y2 O1 G2		Karşılama sırası → evde sana sevildiğini hissettiren somut şeyler.
+v112_by_sr_02	rewrite	R2 M1 H1 Y2 O1 G2		En ağır iş → seve seve yapılandan en kaçılana: yan yana iş takası.
+v112_by_sr_03	cut	C0 M1 H1 Y1 O1 G2		Birlikte vakit sırası genel.
+v112_by_sr_04	cut	C8 M2 H1 Y2 O1 G2		Zor gün sonrası ihtiyaç yanimda'da var.
+v112_by_sr_05	rewrite	R1 M2 H1 Y1 O1 G2		Evi "bizim" yapanlar → ilk günden hangisi önce gelsin.
+v120_by_bg_01	cut	C0 C8 M1 H0 Y1 O0 G2		Emekli aile; bizim_evde bayrağında "yarına kalsın" var.
+v120_by_bg_02	cut	C0 M1 H0 Y1 O0 G2		Emekli aile.
+v120_by_bg_03	rewrite	R3 M1 H1 Y2 O1 G2		→ Bayrak: buzdolabına asılan iş tablosu.
+v120_by_bg_04	rewrite	R3 M1 H1 Y2 O1 G2		→ Bayrak: sormadan arkadaş çağırmak.
+v120_by_bg_05	rewrite	R3 M1 H1 Y2 O1 G2		Ayrı saatlerde yatmak → Bayrak: horlama yüzünden ayrı odalar.
+v120_by_bg_06	cut	C0 M1 H0 Y1 O0 G2		Emekli aile.
+v120_by_bg_07	rewrite	R3 M1 H1 Y2 O1 G2		→ Bayrak: buzdolabında dokunulmaz raf.
+v120_by_bg_08	cut	C0 C8 M1 H0 Y1 O1 G2		Emekli aile; yeni Yan Yana'da var.
+v120_by_bg_09	cut	C0 M0 H0 Y1 O0 G2		Emekli aile.
+v120_by_bg_10	cut	C0 M1 H0 Y1 O0 G2		Emekli aile.
+v120_by_kk_01	rewrite	R2 M1 H0 Y1 O1 G2		Alışkanlık değiştirmek kolay → bıraktığın alışkanlık ve onu özlemek.
+v120_by_kk_02	cut	C0 M1 H0 Y0 O0 G2		Emekli aile.
+v120_by_kk_03	rewrite	R1 M2 H0 Y1 O1 G2		Ev paylaşmak bana öğretiyor → sana kendinle ilgili ne öğretti.
+v120_by_kk_04	cut	C0 M0 H0 Y0 O0 G2		Emekli aile.
+v120_by_kk_05	cut	C0 M1 H0 Y1 O1 G2		Emekli aile.
+v120_by_pr_01	cut	C7 M0 H0 Y1 O0 G2		Oyalanma yolu trivia.
+v120_by_pr_02	cut	C0 C8 M1 H1 Y2 O1 G2		Evde tek başına: bizim_evde Yan Yana'da daha keskin.
+v120_by_pr_03	cut	C0 M1 H0 Y2 O1 G2		Sabah düzeni genel.
+v120_by_pr_04	cut	C0 M2 H1 Y2 O1 G2		Canın sıkılınca tepki: çok bilinen soru.
+v120_by_pr_05	cut	C0 M1 H1 Y1 O1 G2		Isıtan küçük yan genel.
+v120_by_pr_06	rewrite	R2 M1 H1 Y2 O1 G2		Söz sahibi alanı → hangi konuda "sen bilirsin" kolay, hangisinde zor.
+v120_by_pr_07	keep	K M1 H2 Y2 O2 G2		Ev paylaşmayı kimden öğrendin: yurt, kardeş, anne; hikâye çıkar.
+v120_by_pr_08	cut	C0 M0 H1 Y1 O1 G2		Taşınma rolü sevimli ama sığ.
+v120_by_pr_09	keep	K M1 H2 Y2 O2 G2		Eski evlerdeki şaka konusu alışkanlık: komik ve özgül.
+v120_by_sr_01	keep	K M2 H1 Y2 O2 G2		Birlikte yaşamada öncelikler: yan yana bir sürtünme haritası.
+v120_by_sr_02	cut	C0 M0 H0 Y1 O1 G2		Eşya alırken bakılanlar; yenisi daha iyi.
+v120_by_sr_03	keep	K M2 H1 Y2 O2 G2		İşi neye göre bölüşelim: adaletin tanımını konuşturuyor.
+v120_by_sr_04	cut	C8 M2 H1 Y2 O1 G2		Onarım sırası onarim_baglanma'da var.
+v120_by_sr_05	cut	C0 M1 H1 Y1 O1 G2		Heyecan listesi genel.
+v120_by_wm_01	cut	C0 M0 H1 Y1 O2 G2		Sevimli ama Hangimiz bu konuda kapandı (iki tur yok).
+v120_by_wm_02	cut	C0 M0 H1 Y1 O1 G2		Hangimiz kapandı.
+v120_by_wm_03	cut	C0 M1 H1 Y1 O2 G2		Sıcak ama anı çağırmıyor; Hangimiz kapandı.
+v120_by_ww_01	cut	C0 C8 M1 H1 Y2 O1 G2		Bulaşık senaryosu bizim_evde'de var.
+v120_by_ww_02	cut	C0 C8 M1 H1 Y2 O1 G2		Düzen değişikliği bizim_evde'deki koltukla aynı fikir.
+v120_by_ww_03	cut	C0 M1 H1 Y1 O1 G2		Pahalı tamir genel.
+v120_by_ww_04	rewrite	R1 M1 H1 Y2 O1 G2		Misafir/dinlenme → "bu hafta insan görmek istemiyorum" diyen sevgili.
+v120_rv_v112_by_kk_02	rewrite	R2 M1 H0 Y1 O1 G2		Aynı odada ayrı işler → meşgulken hangi yakınlık hâli rahat.
+v120_rv_who_birlikte_yasam_07	cut	C0 M0 H1 Y1 O1 G2		Hangimiz kapandı.
+v120_rv_wwyd_birlikte_yasam_01	rewrite	R1 M1 H1 Y2 O1 G2		Erken/geç uyku → birlikte yatmanın önemli olduğu somut senaryo.
+v120_rv_wwyd_birlikte_yasam_02	cut	C0 M1 H1 Y1 O1 G2		Sınav haftası misafir genel.
+v120_rv_wwyd_birlikte_yasam_04	rewrite	R1 M1 H1 Y1 O1 G2		Aynı anda toplantı → evden çalışırken sohbete gelen sevgili.
+v120_rv_wwyd_birlikte_yasam_05	cut	C0 M0 H1 Y1 O1 G2		Kayıp eşya, sığ.
+who_birlikte_yasam_02	cut	C0 M0 H0 Y1 O1 G2		Klişe.
+who_birlikte_yasam_03	cut	C0 M0 H1 Y1 O1 G2		Battaniye esprisi klişe.
+who_birlikte_yasam_05	cut	C0 C3 M0 H0 Y1 O0 G1		Kumanda kaybetmek klişe ve olumsuz.
+who_birlikte_yasam_06	cut	C0 M0 H0 Y1 O0 G2		Klişe.
+who_birlikte_yasam_08	cut	C0 M0 H1 Y1 O1 G2		Mutfakta unutmak klişe.
+wwyd_birlikte_yasam_03	cut	C0 M1 H0 Y1 O1 G2		Tarif çatışması sığ.
+wyr_birlikte_yasam_01	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+wyr_birlikte_yasam_03	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+wyr_birlikte_yasam_04	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+wyr_birlikte_yasam_05	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.

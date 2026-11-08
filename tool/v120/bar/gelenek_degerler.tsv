@@ -1,0 +1,107 @@
+k_gd_d_01	keep	K M1 H2 Y2 O2 G2		Asker uğurlaması hikâyesi: Türk ailesine özgü, anı çağırıyor.
+k_gd_d_02	cut	C0 M1 H1 Y1 O1 G2		Memleket özlemi genel.
+k_gd_d_03	cut	C0 C7 M0 H1 Y1 O1 G2		Yöresel yemek bilgisi.
+k_gd_d_05	keep	K M1 H2 Y2 O2 G2		Ailedeki en komik batıl inanç: güldürür, aile kültürünü açar.
+k_gd_d_06	cut	C0 M1 H1 Y1 O1 G2		Doğum günü kutlaması genel.
+k_gd_d_07	cut	C8 M2 H1 Y1 O1 G2		Aileden değer aile Sırala'da (ai_sr_02).
+k_gd_d_08	keep	K M2 H2 Y2 O2 G2		"Onların evinde hep … olurdu": ortak anlamı geleceğe taşıyor.
+k_gd_d_09	cut	C7 M0 H0 Y1 O0 G2		Şeker tabağı trivia.
+k_gd_d_10	cut	C0 M0 H0 Y1 O0 G2		Yılbaşı yeri klişe.
+k_gd_d_11	keep	K M1 H1 Y2 O2 G2		"Biz kalkalım artık" anı: komik, Türk misafirliğine özgü.
+k_gd_d_12	cut	C0 M0 H1 Y1 O1 G2		Komşuyla tanışma adımı genel.
+k_gd_d_14	cut	C0 M1 H1 Y1 O1 G2		Bayram beklentisi klişe.
+k_gd_d_15	cut	C0 M1 H0 Y1 O0 G2		Özlem ölçeği.
+k_gd_d_16	cut	C7 M0 H0 Y1 O0 G2		Yemek isteği ölçeği.
+k_gd_d_20	rewrite	R2 M1 H1 Y2 O1 G2		Aynı gelenek mi yenisi mi → bu yıl birlikte deneyeceğimiz bir gelenek.
+k_gd_pr_01	keep	K M1 H2 Y2 O2 G2		Ramazan denince ilk anı ya da tat: kültürel ve kişisel.
+k_gd_pr_03	cut	C0 M0 H1 Y1 O1 G2		Misafirliğin olmazsa olmazı genel.
+k_gd_pr_04	cut	C0 M1 H1 Y1 O1 G2		Yılbaşı ritüeli genel.
+k_gd_pr_05	cut	C0 M1 H1 Y1 O1 G2		"Asla vazgeçmem" değeri soyut; Merdiven D3'te somutu var.
+k_gd_pr_06	keep	K M1 H2 Y2 O2 G2		Bayram harçlığını ne yapardın: para kişiliğine tatlı bir kapı.
+k_gd_pr_07	cut	C0 M0 H1 Y1 O1 G2		Bayram sabahı kısmı genel.
+k_gd_pr_08	cut	C8 M1 H1 Y2 O2 G2		Nazar tepkisi; batıl inanç d_05'te daha iyi.
+k_gd_pr_09	keep	K M1 H1 Y2 O2 G2		Komşuluk anlayışı: "yedek anahtar"a kadar uzanan bölen seçenekler.
+k_gd_pr_10	cut	C0 M0 H1 Y1 O1 G2		Doğum günü tavrı genel.
+k_gd_pr_11	keep	K M1 H1 Y2 O2 G2		Farklı inançtan arkadaşın bayramı: değerleri nazikçe açıyor.
+k_gd_pr_12	cut	C0 M1 H0 Y1 O0 G2		Ziyaret önemi ölçeği.
+k_gd_tot_01	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+k_gd_tot_02	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+k_gd_tot_03	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+k_gd_tot_04	cut	C7 M0 H0 Y1 O1 G2		Emekli aile.
+k_gd_tot_08	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+k_gd_tot_12	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+k_gd_tot_14	cut	C7 M1 H0 Y1 O1 G2		Emekli aile.
+k_gd_who_01	cut	C0 M0 H1 Y1 O1 G2		Hangimiz bu konuda kapandı.
+k_gd_who_02	cut	C0 M0 H0 Y1 O1 G2		Hangimiz kapandı.
+k_gd_who_03	cut	C0 M1 H2 Y1 O2 G2		Çıtayı geçiyor ama Hangimiz kapandı (iki madde tur yapmaz).
+k_gd_who_04	cut	C0 M0 H1 Y1 O1 G2		Hangimiz kapandı.
+k_gd_who_05	cut	C0 M0 H1 Y1 O2 G2		Sevimli ama anı çağırmıyor.
+k_gd_who_06	cut	C8 M0 H1 Y1 O1 G2		Komşuluk pr_09'da.
+k_gd_who_07	cut	C3 M0 H0 Y1 O0 G1		Olumsuz atıf, klişe.
+k_gd_who_08	cut	C0 M0 H0 Y1 O1 G2		Hangimiz kapandı.
+k_gd_who_09	cut	C0 M0 H1 Y1 O1 G2		Hangimiz kapandı.
+k_gd_who_10	cut	C0 M1 H2 Y1 O2 G2		Çıtayı geçiyor ama Hangimiz kapandı.
+k_gd_wwyd_01	cut	C8 M1 H1 Y2 O1 G2		Büyüklerin maaş sorusu kayin_aile pr_11'de.
+k_gd_wwyd_02	keep	K M1 H1 Y2 O2 G2		Uzak ve masraflı akraba düğünü: "sadece birimiz" seçeneği bölüyor.
+k_gd_wwyd_03	keep	K M1 H1 Y2 O2 G2		El öpülen aile, el öpmeyen sen: iki gelenek tanışıyor.
+k_gd_wwyd_04	keep	K M1 H1 Y2 O2 G2		Çalışırken sıkıştırılan harçlık: tatlı ve tanıdık.
+k_gd_wwyd_05	keep	K M2 H1 Y2 O2 G2		Oruç tutan sevgili: duyarlılık, hepsi makul.
+k_gd_wwyd_06	cut	C8 M1 H1 Y2 O1 G2		Tanıdık olmayan gelenek wwyd_03'le aynı fikir.
+k_gd_wwyd_07	rewrite	R3 M1 H0 Y1 O2 G2		Tabak iadesi → Bayrak: tabağı boş geri veren biri.
+k_gd_wwyd_08	cut	C8 M1 H1 Y2 O1 G2		Habersiz misafir bizim_evde'de.
+k_gd_wwyd_09	cut	C0 M0 H1 Y1 O1 G2		Üçüncü tabak esprisi.
+k_gd_wwyd_10	keep	K M2 H2 Y2 O2 G2		Çocuğa büyüğün adı: anlam ve pazarlık.
+k_gd_wwyd_11	cut	C0 M1 H1 Y1 O2 G2		Sevimli ama tek yönlü dinleme.
+k_gd_wwyd_12	cut	C0 M1 H1 Y2 O1 G2		Yılbaşı bölüşümü genel.
+k_gd_wwyd_13	keep	K M1 H2 Y2 O2 G2		Seni tanıyan, senin çıkaramadığın büyük: herkesin bir anısı var.
+k_gd_wwyd_14	keep	K M2 H1 Y2 O2 G2		İnanç farkını ilk kez konuşmak: cesur, Türk çiftinde gerçek.
+v105_kk_gelenek_degerler_03	cut	C0 M1 H0 Y1 O0 G2		Emekli aile.
+v109_kk_gelenek_degerler_02	cut	C0 M1 H0 Y0 O0 G2		Emekli aile.
+v120_gd_bg_01	rewrite	R3 M1 H1 Y2 O1 G2		→ Bayrak: yalnızca kendi büyüklerini arayan biri.
+v120_gd_bg_02	rewrite	R3 M2 H1 Y2 O1 G2		→ Bayrak: inanmadan kandilde eşlik eden biri.
+v120_gd_bg_03	cut	C0 M1 H0 Y1 O0 G2		Emekli aile.
+v120_gd_bg_04	rewrite	R3 M1 H1 Y2 O1 G2		→ Bayrak: büyüklerin yanında el ele tutuşmayan çift.
+v120_gd_bg_05	cut	C0 M0 H0 Y1 O0 G2		Emekli aile.
+v120_gd_bg_06	cut	C8 M1 H0 Y1 O1 G2		Emekli aile; hitap kayin_aile Sırala'da.
+v120_gd_bg_07	cut	C0 M1 H0 Y1 O0 G2		Emekli aile; soyut.
+v120_gd_bg_08	rewrite	R3 M1 H1 Y2 O1 G2		Nazar boncuğu → annenin nazar boncuğu ve at nalı senaryosu.
+v120_gd_bg_09	rewrite	R3 M1 H1 Y2 O1 G2		→ Bayrak: habersiz akrabaya kapıda "müsait değiliz".
+v120_gd_bg_10	rewrite	R3 M1 H1 Y2 O1 G2		Çam ağacı → ailenin yadırgadığı yılbaşı ağacı senaryosu.
+v120_gd_dl_01	keep	K M1 H2 Y1 O2 G2		Kapısı herkese açık komşu: bir insan portresi çağırıyor.
+v120_gd_fe_01	keep	K M2 H2 Y1 O2 G2		Büyüklere gösterdiği incelik: değeri davranışta görmek.
+v120_gd_fe_02	keep	K M2 H2 Y1 O2 G2		Ailesinden getirdiği alışkanlığın sana iyi gelişi.
+v120_gd_fe_03	rewrite	R1 M2 H1 Y1 O1 G2		Bayramda gülümseten şey → kalabalıkta yalnız kalana yönelmesi.
+v120_gd_fe_04	keep	K M2 H2 Y1 O2 G2		Misafir ağırlarken "iyi ki" dedirten hâli.
+v120_gd_fe_05	keep	K M2 H2 Y1 O2 G2		Senin geleneğine merakla katılması: duyarlılığı görmek.
+v120_gd_fe_06	keep	K M2 H2 Y2 O2 G2		Değerini bir davranışında görmek: "sen"i öven takdir.
+v120_gd_kk_01	cut	C0 M1 H0 Y1 O1 G2		Emekli aile.
+v120_gd_kk_02	cut	C0 M1 H0 Y1 O1 G2		Emekli aile.
+v120_gd_kk_03	cut	C0 M1 H0 Y0 O0 G2		Emekli aile.
+v120_gd_kk_04	cut	C0 M1 H0 Y1 O1 G2		Emekli aile.
+v120_gd_kk_05	cut	C0 M1 H0 Y1 O1 G2		Emekli aile.
+v120_gd_kk_06	rewrite	R2 M2 H0 Y1 O1 G2		İnanç hakkında rahat konuşmak → inanç hayatında nerede duruyor.
+v120_gd_kk_07	cut	C0 M1 H0 Y1 O0 G2		Emekli aile.
+v120_gd_md_01	keep	K M1 H2 Y2 O2 G2		Bayram arifesinin telaşı: sıcak D1 basamağı.
+v120_gd_md_02	keep	K M1 H2 Y2 O2 G2		Misafire çıkan tabaklar: küçük, özgül, evi anlatıyor.
+v120_gd_md_03	rewrite	R1 M1 H1 Y1 O1 G2		Tekrarlanan âdet genel → kapı kapı dağıtmaya gönderilen çocuk.
+v120_gd_md_04	cut	C8 M1 H2 Y2 O2 G2		Büyüklerden kalan söz aile (gs_aile_02) ve bizim_evde'de; üçüncü kopya.
+v120_gd_md_05	cut	C8 M1 H1 Y1 O1 G2		Büyükten öğrenilen şey aile Merdiven'de (md_07).
+v120_gd_md_06	keep	K M2 H2 Y2 O2 G2		Bir geleneği ilk sorguladığın an: kimlik hikâyesi.
+v120_gd_md_07	keep	K M2 H2 Y2 O2 G2		"Biz" duygusunu yaşatan gün.
+v120_gd_md_08	keep	K M1 H2 Y2 O2 G2		Memlekette karşılayan ses, koku, yer.
+v120_gd_md_09	keep	K M2 H2 Y2 O2 G2		Benim ailemde seni şaşırtan: merakla iki kültür.
+v120_gd_md_10	keep	K M2 H2 Y2 O2 G2		Bırakması zor gelen aile değeri.
+v120_gd_md_11	keep	K M2 H2 Y2 O2 G2		"İyi insan" ölçüsünü kimden öğrendin.
+v120_gd_md_12	keep	K M2 H2 Y2 O2 G2		İnancın ya da değerlerin zor günde yol göstermesi.
+v120_gd_md_13	cut	C0 M2 H1 Y1 O1 G2		"Nasıl alan açmak" soyut; cevap bir ana bağlanmıyor.
+v120_gd_tt_01	cut	C7 M1 H0 Y1 O1 G2		Emekli aile.
+v120_gd_tt_02	cut	C7 M0 H0 Y1 O1 G2		Emekli aile.
+v120_gd_tt_03	cut	C7 M1 H0 Y1 O1 G2		Emekli aile.
+v120_gd_tt_04	cut	C7 M0 H0 Y1 O0 G2		Emekli aile.
+v120_rv_k_gd_d_17	cut	C0 M1 H0 Y1 O0 G2		Komşuluk ölçeği.
+v120_rv_k_gd_d_18	cut	C0 M1 H0 Y1 O0 G2		Misafir hevesi ölçeği.
+v120_rv_k_gd_tot_13	cut	C7 M0 H0 Y1 O1 G2		Emekli aile.
+v120_rv_v105_kk_gelenek_degerler_02	cut	C0 M1 H0 Y1 O1 G2		Emekli aile.
+v120_rv_v105_sy_gelenek_degerler_04	cut	C0 M1 H1 Y1 O1 G2		İftar daveti ile plan genel.
+v120_rv_v105_sy_gelenek_degerler_05	cut	C8 M1 H0 Y1 O1 G2		Yüzük takma dugun_nisan konusu.
+v120_rv_v109_kk_gelenek_degerler_04	cut	C0 M1 H0 Y1 O1 G2		Emekli aile.

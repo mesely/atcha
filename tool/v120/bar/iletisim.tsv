@@ -1,0 +1,135 @@
+d_021	rewrite	R1 M2 H1 Y2 O1 G2		yumuşak başlangıç fikri iyi; "kulağın açık kalsın" diye hangi cümle sorusuna çevrildi
+d_030	cut	C0 M1 H0 Y1 O0 G2		lojistik, devamı yok
+d_039	cut	C8 M2 H1 Y1 O0 G2		onarım konusunda aynısı
+d_048	keep	K M2 H2 Y2 O2 G2		mesajla kolay, yüz yüze zor: özgül ve açıcı
+d_050	cut	C8 M1 H0 Y1 O0 G2		kavga sonrası tarz Onarım'da ve Hızlı Tur'da
+d_056	cut	C0 M0 H0 Y0 O0 G2		ölçek, kendini puanlatıyor
+d_067	keep	K M2 H2 Y2 O2 G2		dinlendiğini belli eden hareketim: "seni gördüm" ve kılavuz
+d_088	cut	C0 M1 H0 Y1 O1 G2		ölçek; iki sayı yan yana sohbet açmıyor
+d_092	cut	C7 M0 H0 Y1 O1 G2		ses tercihi bilgisi
+d_121	cut	C0 M1 H0 Y1 O0 G2		lojistik
+d_126	keep	K M2 H2 Y2 O2 G2		anlaşılmış hissettiren son konuşma (Reis): hikâye
+d_251	cut	C0 M1 H0 Y1 O0 G2		lojistik
+d_253	cut	C8 M1 H1 Y1 O0 G2		kayın/aile konusunda
+d_255	cut	C0 M1 H0 Y1 O0 G2		sosyal medya lojistiği
+d_257	cut	C0 M1 H0 Y1 O0 G2		lojistik, tekrar eden kalıp
+d_259	cut	C0 M1 H0 Y1 O0 G2		lojistik
+d_261	cut	C0 M1 H0 Y1 O0 G2		lojistik
+d_263	cut	C8 M1 H0 Y1 O0 G2		mahremiyet fikri Bayrak'ta (arkadaşa anlatmak)
+d_265	cut	C8 M1 H0 Y1 O0 G2		uzak mesafe konusunun işi
+d_267	cut	C8 M1 H1 Y1 O1 G2		şakaya sarılan kırgınlık Bayrak'ta
+d_269	cut	C0 M0 H0 Y1 O0 G2		lojistik
+pr_iletisim_01	cut	C8 M2 H1 Y2 O1 G2		kırgınlığın nasıl belli olduğu Hızlı Tur'da
+pr_iletisim_02	cut	C0 M0 H0 Y0 O0 G2		ölçek
+pr_iletisim_03	cut	C8 M2 H1 Y2 O0 G2		destek türü Yanımda'da
+pr_iletisim_04	cut	C0 M1 H0 Y1 O0 G2		lojistik
+pr_iletisim_05	cut	C8 M1 H1 Y1 O0 G2		zamanlama Sırala'daki "en kötü zaman"da
+pr_iletisim_06	cut	C0 M0 H0 Y0 O0 G2		ölçek
+pr_iletisim_09	cut	C0 M1 H0 Y1 O0 G1		kime önce yazdığın, kıyas doğurabilir
+v105_kk_iletisim_01	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v105_kk_iletisim_03	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v107_d_05	keep	K M1 H1 Y2 O2 G2		evden çalışılan gün: modern, özgül, iki cevap kılavuz olur
+v108_kk_iletisim_03	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v108_sr_iletisim_03	cut	C0 M1 H0 Y1 O0 G2		genel
+v108_sr_iletisim_04	cut	C8 M1 H0 Y1 O1 G2		mesaj hassasiyeti yeni Sırala maddesinde
+v109_sr_iletisim_02	cut	C8 M1 H0 Y1 O0 G2		il_sr_01 ile aynı alan
+v109_sr_iletisim_03	cut	C8 M1 H0 Y1 O0 G2		iyi haber günlük seçenekliye taşındı
+v109_who_iletisim_01	cut	C0 M0 H1 Y1 O0 G2		Hangimiz bu konuda kalmadı; tahmin edilebilir
+v112_il_dl_01	cut	C8 M2 H0 Y1 O0 G2		d_067 ile aynı
+v112_il_dl_02	rewrite	R4 M2 H1 Y1 O1 G2		ifade karışık; "benden duyduğun ve aklında kalan cümle"
+v112_il_dl_03	rewrite	R1 M2 H0 Y1 O1 G2		işaret fikri iyi; komik bir parolaya çevrildi
+v112_il_hz_01	cut	C0 M1 H0 Y1 O0 G2		tercih
+v112_il_hz_02	cut	C0 M1 H0 Y1 O0 G2		düz
+v112_il_hz_03	keep	K M1 H1 Y2 O2 G2		mesajlaşma ritmi: çiftin gerçek sürtünmesi
+v112_il_hz_05	cut	C8 M1 H0 Y1 O0 G2		teselli tercihi Yanımda'da
+v112_il_hz_06	keep	K M2 H1 Y2 O2 G2		fikir ayrılığında kim önce anlatsın: bölen
+v112_il_hz_07	cut	C0 M0 H0 Y1 O0 G2		tercih
+v112_il_hz_08	cut	C8 M2 H0 Y1 O0 G2		Yanımda'da aynısı
+v112_il_hz_09	keep	K M2 H1 Y2 O2 G2		yanlış anlaşılınca: onarım tarzı
+v112_il_hz_10	cut	C0 M0 H0 Y1 O0 G2		lojistik
+v120_il_bg_01	cut	C0 M1 H0 Y1 O0 G2		emekli aile; mesaj gecikmesi Sırala'da
+v120_il_bg_02	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+v120_il_bg_03	rewrite	R3 M1 H0 Y1 O1 G2		emekli aile; uzun mesaja kalp emojisi Bayrak'ı
+v120_il_bg_04	rewrite	R3 M2 H0 Y2 O1 G2		emekli aile; her tartışmayı arkadaşa anlatmak Bayrak'ı
+v120_il_bg_05	rewrite	R3 M1 H0 Y2 O1 G2		emekli aile; video göndererek anlatmak Bayrak'ı
+v120_il_bg_06	cut	C0 M0 H0 Y1 O0 G2		emekli aile
+v120_il_bg_07	rewrite	R3 M2 H0 Y2 O1 G2		emekli aile; kırgınlığı üç gün sonra açmak Bayrak'ı
+v120_il_bg_08	rewrite	R3 M2 H0 Y1 O1 G2		emekli aile; "akşam konuşmamız lazım" mesajı Bayrak'ı
+v120_il_bg_09	rewrite	R3 M2 H0 Y2 O1 G2		emekli aile; "sadece dinle" uyarısı Bayrak'ı
+v120_il_bg_10	rewrite	R3 M2 H0 Y2 O1 G2		emekli aile; kırgınlığı hep şakaya sarmak Bayrak'ı
+v120_il_bg_11	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+v120_il_dl_01	cut	C0 M1 H0 Y0 O0 G2		uzun, dağınık
+v120_il_dl_02	cut	C0 M1 H1 Y1 O0 G2		"iyi an, zor an" listelerden tanıdık
+v120_il_hz_01	keep	K M2 H1 Y2 O2 G2		komik şeyi hemen atmak: küçük bağlanma teklifleri
+v120_il_hz_02	cut	C0 M0 H0 Y1 O1 G2		tercih
+v120_il_hz_03	keep	K M1 H1 Y2 O2 G2		kısa mı ayrıntılı mı: gerçek sürtünme
+v120_il_hz_04	keep	K M1 H1 Y2 O2 G2		emoji mi nokta mı: 2026 çiftinin kavgası
+v120_il_hz_05	cut	C0 M1 H1 Y1 O0 G2		"iyi haber mi kötü mü" her listede var
+v120_il_hz_06	keep	K M2 H1 Y2 O2 G2		yan yana sessizlik: bölen ve derin
+v120_il_hz_07	keep	K M1 H1 Y2 O2 G2		bir dakikalık sesli mesaj: güldürür
+v120_il_hz_08	cut	C0 M1 H0 Y1 O0 G2		düz
+v120_il_hz_09	keep	K M2 H1 Y2 O2 G2		önce his mi istek mi: onarım dili
+v120_il_hz_10	cut	C0 M0 H0 Y1 O1 G2		tercih
+v120_il_hz_11	keep	K M2 H1 Y2 O2 G2		kırgınlık yüzden mi sesten mi: fark etmeyi öğretir
+v120_il_kk_01	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v120_il_kk_02	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v120_il_kk_03	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v120_il_kk_04	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v120_il_kk_05	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v120_il_kk_06	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v120_il_kk_07	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v120_il_mr_01	keep	K M2 H2 Y2 O2 G2		evde kiminle sohbet ederdin: D1 hikâye
+v120_il_mr_02	keep	K M2 H2 Y2 O2 G2		saatlerce telefon: nostalji, gülümsetir
+v120_il_mr_03	keep	K M1 H2 Y2 O2 G2		iç şaka: hikâye çağırır
+v120_il_mr_04	cut	C8 M1 H1 Y1 O1 G2		mr_07 ile aynı alan
+v120_il_mr_05	keep	K M2 H2 Y2 O2 G2		dinlenmiş hissettiren büyük: D2
+v120_il_mr_06	cut	C0 M2 H1 Y1 O1 G2		çıtanın altında
+v120_il_mr_07	keep	K M2 H2 Y2 O2 G2		ailede kırgınlıklar: D2, bizi açıklar
+v120_il_mr_08	keep	K M2 H2 Y2 O2 G2		söylenmeyen "keşke"
+v120_il_mr_09	keep	K M2 H1 Y2 O2 G2		benimle daha cesur olmak: D3
+v120_il_mr_10	keep	K M2 H2 Y2 O2 G2		yanlış anlaşılmak: D3
+v120_il_mr_11	keep	K M2 H1 Y2 O2 G2		doğru anı beklenen şey: D3
+v120_il_mr_12	cut	C0 M2 H1 Y1 O1 G2		bulanık
+v120_il_pr_01	cut	C8 M2 H1 Y2 O1 G2		Hızlı Tur'daki "Sana bir şey diyeceğim" ile aynı alan
+v120_il_pr_02	cut	C8 M1 H1 Y1 O1 G2		rica etmek Sırala'da (açıkça istemek)
+v120_il_pr_03	rewrite	R2 M1 H1 Y2 O2 G2		Yan Yana bu konuda kalmadı; fikir Hızlı Tur'a taşındı
+v120_il_pr_04	cut	C0 M1 H0 Y1 O0 G2		genel
+v120_il_sr_01	keep	K M2 H2 Y2 O2 G2		sohbetten koparan: kılavuz
+v120_il_sr_02	keep	K M2 H1 Y2 O2 G2		zor konu açılırken yardım eden: yumuşak başlangıç
+v120_il_sr_03	keep	K M2 H1 Y2 O2 G2		gün içi mesaj teklifleri: sıcak
+v120_il_sr_04	keep	K M2 H2 Y2 O2 G2		açıkça istemesi zor konu: derin ve bölen
+v120_il_sr_05	cut	C0 M1 H0 Y1 O0 G2		genel
+v120_il_tt_01	cut	C0 M0 H0 Y1 O0 G2		emekli aile
+v120_il_tt_02	rewrite	R2 M1 H0 Y1 O1 G2		emekli aile; telefonsuz akşam günlük ikiliye taşındı
+v120_il_tt_03	cut	C0 M0 H0 Y1 O0 G2		emekli aile
+v120_il_tt_04	cut	C0 M0 H0 Y1 O0 G2		emekli aile
+v120_il_tt_05	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+v120_il_tt_06	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+v120_il_wm_01	cut	C0 M1 H1 Y2 O1 G1		Hangimiz kalmadı; algı yarışına dönebilir
+v120_il_wm_02	cut	C0 M0 H1 Y1 O1 G2		Hangimiz kalmadı
+v120_il_wm_03	rewrite	R2 M1 H1 Y2 O2 G2		Hangimiz kalmadı; "Sana bir şey diyeceğim" Hızlı Tur'a taşındı
+v120_il_wm_04	cut	C0 M1 H1 Y1 O1 G2		Hangimiz kalmadı
+v120_il_wm_05	rewrite	R2 M0 H1 Y2 O2 G2		Hangimiz kalmadı; üç kez baştan yazılan mesaj Hızlı Tur'a taşındı
+v120_il_ww_01	keep	K M2 H1 Y2 O2 G2		heyecanla anlatırken gelen iş mesajı: iyi habere ortak olma
+v120_il_ww_02	keep	K M2 H1 Y2 O2 G2		bir alışkanlığı söylemek: yumuşak başlangıç, seçenekler makul
+v120_il_ww_03	keep	K M2 H1 Y2 O2 G2		"kim haklı" yarışı: onarım girişimleri
+v120_rv_v105_kk_iletisim_06	cut	C0 M1 H0 Y0 O0 G2		emekli aile
+v120_rv_v108_sr_iletisim_06	cut	C0 M1 H0 Y1 O0 G2		genel
+v120_rv_v109_wwyd_iletisim_01	cut	C0 M1 H0 Y1 O1 G2		çıtanın altında
+v120_rv_v109_wwyd_iletisim_02	cut	C3 M1 H0 Y1 O0 G1		eşin eksiği üzerine kurulu
+who_iletisim_02	cut	C0 M0 H1 Y1 O0 G2		Hangimiz kalmadı
+who_iletisim_03	cut	C0 M0 H0 Y1 O0 G2		Hangimiz kalmadı
+who_iletisim_05	cut	C0 M0 H1 Y1 O0 G2		Hangimiz kalmadı
+who_iletisim_07	cut	C8 M0 H1 Y1 O1 G2		Hangimiz kalmadı; sesli mesaj Hızlı Tur'da
+who_iletisim_08	cut	C0 M1 H1 Y1 O1 G2		Hangimiz kalmadı
+wwyd_iletisim_01	cut	C3 M1 H1 Y1 O0 G1		eşin unutkanlığı üzerine kurulu
+wwyd_iletisim_02	rewrite	R3 M2 H1 Y2 O1 G1		eşi suçlu koyuyor; sofrada anlatılan komik anı Bayrak'ına çevrildi
+wwyd_iletisim_03	cut	C8 M2 H1 Y1 O0 G2		Yanımda'da aynısı
+wwyd_iletisim_04	rewrite	R1 M2 H1 Y1 O1 G2		"haksızım" yerine "galiba o haklı" anına çevrildi
+wwyd_iletisim_05	cut	C0 M1 H0 Y1 O0 G2		genel
+wwyd_iletisim_06	cut	C8 M1 H0 Y1 O1 G2		mesajda büyüyen gerginlik yeni Sen Olsan'da
+wyr_iletisim_02	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+wyr_iletisim_03	cut	C0 M1 H0 Y1 O0 G2		emekli aile
+wyr_iletisim_04	cut	C0 M1 H0 Y1 O1 G2		emekli aile
+wyr_iletisim_05	cut	C8 M1 H0 Y1 O0 G2		emekli aile; Hızlı Tur'da benzeri
+wyr_iletisim_06	cut	C8 M1 H0 Y1 O0 G2		emekli aile; yer Sırala'da
