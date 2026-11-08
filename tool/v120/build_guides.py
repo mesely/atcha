@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 NEW = ROOT / 'tool/v120/guides/guides_tr.json'
 OUT = ROOT / 'supabase/migrations/20261108000400_v120_guides.sql'
 COMMAND = re.compile(r'\b\w+(?:ın|in|un|ün|yın|yin|yun|yün)\s*[.!]\s*$')
-OK_END = ('için.', 'bile.', 'sizin.', 'birinin.', 'gün.', 'hepsini.')
+OK_END = ('için.', 'bile.', 'sizin.', 'birinin.', 'gün.', 'hepsini.', 'mümkün.', 'bilirsin.', 'abilirsin.')
 
 
 def lit(obj):

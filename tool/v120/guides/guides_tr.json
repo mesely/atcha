@@ -1,0 +1,1670 @@
+[
+ {
+  "id": "g_aile_daveti",
+  "pack_id": "aile",
+  "category": "communication",
+  "minutes": 10,
+  "is_premium": true,
+  "title": "Davet geldi, planımız ne?",
+  "subtitle": "Bir aile davetinden önce ne kadar kalmak istediğiniz ve ortak cevabınız.",
+  "intro": "Bir daveti kabul etmeden önce takviminize birlikte bakmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Gerçek ya da olası bir davet üzerinden gidebilirsiniz; aile yerine başka bir yakınınızın daveti de olur."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bu ziyarette ne kadar kalmak sana rahat gelir?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Gitmek istemediğin bir gün olsa bunu nasıl söylemek istersin?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Görüşmek isterseniz kabul, kısa ziyaret ya da başka bir gün seçeneklerinden ikinize uyanı bulup cevap cümlenizi birlikte yazmaya ne dersiniz?"
+   }
+  ],
+  "active": true,
+  "note": "Emirler davete döndü; içerik ve sıra aynı."
+ },
+ {
+  "id": "g_aileler_ve_biz",
+  "pack_id": "aile",
+  "category": "communication",
+  "minutes": 12,
+  "is_premium": true,
+  "title": "Aileler ve biz",
+  "subtitle": "Ailelerinizde sevdiğiniz ve zorlandığınız şeyler, ziyaretler için ikinize uyan bir plan.",
+  "intro": "Aileyle yakınlık herkes için aynı değil. Ziyaretleri, özel konuları ve kendi planlarınızı konuşmak için birkaç dakika ayırabilirsiniz.",
+  "steps": [
+   {
+    "kind": "answer",
+    "prompt": "Ailende en çok neyi seviyorsun?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Ailelerimizle ilgili seni zaman zaman zorlayan bir şey var mı?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "title": "Bayram sorusu",
+    "body": "Bir bayram ya da aile ziyaretini düşünebilirsiniz. Kim ne kadar zaman ayırmak istiyor; görüşmek istemeyen bunu da söyleyebilir. İkinize uyan plan nasıl olurdu?"
+   },
+   {
+    "kind": "answer",
+    "prompt": "Ailelerimizle ilgili birlikte koymak istediğin küçük bir sınır ya da alışkanlık var mı?",
+    "_other_keys": [
+     "format"
+    ]
+   }
+  ],
+  "active": true,
+  "note": "\"On dakika\" süresi kalktı; aile ile biz arasında seçim yerine ikisini birlikte taşıma çerçevesi (Kağıtçıbaşı 2005). Son istem tam soru oldu."
+ },
+ {
+  "id": "g_aradaki_kilometreler",
+  "pack_id": "uzak_mesafe",
+  "category": "ritual",
+  "minutes": 10,
+  "is_premium": true,
+  "title": "Aradaki kilometreler",
+  "subtitle": "Görüntülü aramada etrafınızdan birer hikâye, sonra bir sonraki buluşma.",
+  "intro": "Mesafe her şeyi biraz daha planlı kılar. Bu rehber, görüntülü görüşmelerinize küçük ve sıcak bir ritüel eklemek için.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Görüntülü görüşmede yanınıza birer içecek almaya ne dersiniz? Aynısını içiyorsanız daha da güzel."
+   },
+   {
+    "kind": "together",
+    "title": "Etrafta ne var?",
+    "body": "Sırayla etrafınızdan bir şey gösterip hikâyesini anlatmak ister misiniz? Bir kupa, bir kitap, pencereden bir manzara.",
+    "_other_keys": [
+     "timer_seconds"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Şu an yanımda olsaydın birlikte ne yapardık?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bir sonraki buluşmamızda en çok ne yapmak istersin?",
+    "_other_keys": [
+     "format"
+    ]
+   }
+  ],
+  "active": true,
+  "note": "Emirler ve \"mutlaka\" çıktı; eksik soru tamamlandı. timer_seconds değeri uygulamada geri sayım olarak gösterilmesin önerilir."
+ },
+ {
+  "id": "g_arama_enerjisi",
+  "pack_id": "uzak_mesafe",
+  "category": "communication",
+  "minutes": 10,
+  "is_premium": true,
+  "title": "Kısa da olur, uzun da",
+  "subtitle": "Yoğun ve rahat günler için ikinizi de yormayan birer haberleşme biçimi.",
+  "intro": "Uzaktayken sizi yormayan haberleşme nasıl olurdu?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Yoğun bir günü ve rahat bir günü düşünebilirsiniz. İkisinde aynı uzunlukta konuşmak gerekmiyor."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Yorgunken hangi haberleşme sana kolay geliyor?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Uzun bir konuşma için sana en uygun zaman hangisi?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Yoğun ve boş gün için birer seçenek bulmaya ne dersiniz? Bir gün aramamak da olur; sonraki hafta yeniden bakabilirsiniz."
+   }
+  ],
+  "active": true,
+  "note": "Başlıktaki ve gövdedeki \"zorunda\" çıktı; karar dayatması yerine yumuşak yeniden bakma daveti."
+ },
+ {
+  "id": "g_arkadas_zamani",
+  "pack_id": "sosyal_hayat",
+  "category": "trust",
+  "minutes": 10,
+  "is_premium": true,
+  "title": "Dostlara da zaman",
+  "subtitle": "Kendi arkadaşlarınıza ayırdığınız zaman ve takvimlerin uyumu üzerine.",
+  "intro": "Kendi dostlarınıza da takvimde yer açmanın yolu nasıl olabilir?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bir arkadaş buluşması düşünebilirsiniz. Birlikte katılmak da ayrı gitmek de güzel seçenekler."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bu aralar görüşmek istediğin bir dostun kim?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Birlikte gelmemi istediğin ve yalnız gitmek istediğin buluşmalar nasıl farklı?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Bu hafta kendinize ait birer buluşma zamanı düşünebilirsiniz. İzin konuşması değil; takvimlerin nasıl uyacağını paylaşmak yeter."
+   }
+  ],
+  "active": true,
+  "note": "Özerklik saygısı korundu ve güçlendi (ayrı gitmek eşit seçenek); emirler davete döndü."
+ },
+ {
+  "id": "g_ayin_detaylari",
+  "pack_id": "anilar",
+  "category": "appreciation",
+  "minutes": 10,
+  "is_premium": false,
+  "title": "Bu ay gözden kaçmasın",
+  "subtitle": "Son haftalardan aklınızda kalan küçük güzel anlar.",
+  "intro": "Büyük olaylar yerine son haftaların küçük iyi anları.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "İlk konuşmanızdan bugüne herhangi bir an olur; bir ayı doldurmanız gerekmiyor."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bu ay aramızda geçen hangi küçük şey aklında kaldı?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "O anda bana söylemediğin güzel bir ayrıntı neydi?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Her biriniz bir anı anlatabilir; yeni tanıştıysanız ilk konuşmalar da olur. İsterseniz bir fotoğraf ya da kısa notla saklarsınız."
+   }
+  ],
+  "active": true,
+  "note": "Emirler davete döndü; anı paylaşma fikri aynı."
+ },
+ {
+  "id": "g_begeniler",
+  "pack_id": "kiskanclik",
+  "category": "communication",
+  "minutes": 10,
+  "is_premium": true,
+  "title": "Bir beğeninin hikâyesi",
+  "subtitle": "Aklınıza takılan bir beğeni ya da yorum üzerine, suçlamadan ve merakla.",
+  "intro": "Dijital bir alışkanlığı etiketlemeden konuşmak mümkün.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Sakin bir anda uydurma bir örnek üzerinden konuşmak yeter; gerçek bir paylaşım gerekmiyor."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bir beğeni ya da yorumda seni düşündüren ayrıntı ne?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Böyle bir şeyi sormak için hangi cümle sana rahat gelir?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Her biriniz böyle bir anda ne hissettiğini ve neyin iyi geleceğini anlatabilir. Sonra konuyu sakin bir yerde kapatmak iyi gelir."
+   }
+  ],
+  "active": true,
+  "note": "\"Telefonları kontrol etmeden\" ve \"hesapları açmak\" çıktı; kontrol çağrışımı yok. \"Neyi bilmek istediğiniz\" yerine his ve ihtiyaç (C5/C10 çizgisi)."
+ },
+ {
+  "id": "g_bes_yil_sonra",
+  "pack_id": "gelecek",
+  "category": "conversation",
+  "minutes": 15,
+  "is_premium": true,
+  "title": "Beş yıl sonra biz",
+  "subtitle": "Beş yıl sonrası için ayrı ayrı hayaller, sonra bu aya küçük bir adım.",
+  "intro": "Gelecek hakkında konuşmak her şeyi şimdiden bilmek demek değil. Bu rehber, aynı yöne bakıp bakmadığınızı merakla keşfetmek için.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "“Olmalı” yerine “isterdim” demek işi kolaylaştırır. Cevapların zamanla değişmesi çok doğal."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Beş yıl sonra sıradan bir hafta içi akşamımız nasıl geçiyor?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Beş yıl içinde nerede yaşıyor olmak isterdin?",
+    "_other_keys": [
+     "format",
+     "options"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Gelecekle ilgili seni biraz endişelendiren bir şey var mı?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "title": "İlk adım",
+    "body": "Hayallerinizden birine doğru bu ay atılabilecek küçük bir adım var mı?"
+   }
+  ],
+  "active": true,
+  "note": "Emirler davete döndü; \"isterdim\" dili korundu."
+ },
+ {
+  "id": "g_bir_gun_mutlaka",
+  "pack_id": "derin",
+  "category": "conversation",
+  "minutes": 12,
+  "is_premium": false,
+  "title": "Bir gün birlikte",
+  "subtitle": "Bir gün birlikte yapmak istediklerinizden ortak bir hayal listesi başlatmak için.",
+  "intro": "Birlikte yapmak istediğiniz şeyleri konuşmak, onları yapmanın ilk adımı. Burada plan yok, sadece \"bir gün\" var.",
+  "steps": [
+   {
+    "kind": "answer",
+    "prompt": "Bir gün birlikte gitmek istediğin yer neresi?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Birlikte öğrenmek istediğin bir şey var mı?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bu yıl hangisinden daha çok olsun isterdin?",
+    "_other_keys": [
+     "format",
+     "options"
+    ]
+   },
+   {
+    "kind": "together",
+    "title": "Ortak liste",
+    "body": "Cevaplardan ortak bir liste çıkarmak ister misiniz? En üste ikinizi de en çok heyecanlandıran şey yakışır."
+   }
+  ],
+  "active": true,
+  "note": "\"Bir gün mutlaka\" başlığı değişti; yarım istemler tam soru oldu; \"Listeyi yazın\" başlığı davete döndü."
+ },
+ {
+  "id": "g_bulusma_ipucu",
+  "pack_id": "flortoz",
+  "category": "ritual",
+  "minutes": 10,
+  "is_premium": true,
+  "title": "Akşama küçük bir ipucu",
+  "subtitle": "Bir sonraki buluşma öncesi birbirinize tatlı birer ipucu.",
+  "intro": "Bir sonraki buluşmanıza küçük, tatlı bir ayrıntı eklemek ister misiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "İkiniz de istiyorsanız bir iltifat ya da kıyafet ayrıntısı yeter; rahat etmediğiniz adımı geçebilirsiniz."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bir buluşmada beni görünce en çok hangi ayrıntıyı fark edersin?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bana önceden vereceğin tatlı bir ipucu ne olurdu?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "İsterseniz mesajla birer ipucu gönderip buluşmada ya da aramada açıklayabilirsiniz; istemediğiniz adımı geçmek serbest."
+   }
+  ],
+  "active": true,
+  "note": "Karşılıklı isteklilik vurgusu korundu; emirler davete döndü."
+ },
+ {
+  "id": "g_gelecek_degisebilir",
+  "pack_id": "gelecek",
+  "category": "conversation",
+  "minutes": 10,
+  "is_premium": true,
+  "title": "Plan değişebilir",
+  "subtitle": "Değişen bir hayal, çözüme koşmadan dinlemek ve birlikte merak edilecek tek bir soru.",
+  "intro": "Geçmiş bir hayaliniz bugün farklıysa onu sakince anlatabilirsiniz.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bir zamanlar istediğiniz küçük bir plan yeter; bütün geleceği tek konuşmada çözmek gerekmiyor."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Eskiden istediğin ama şimdi sana uymayan bir plan ne?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Yeni fikrini anlatırken benden ilk ne duymak istersin?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Birbirinizin fikrini hemen çözüme çevirmeden dinlemek iyi gelir. Sonra araştırmak istediğiniz tek bir soru seçebilirsiniz; aramada da olur."
+   }
+  ],
+  "active": true,
+  "note": "Büyümeye destek (güvenli üs; Feeney & Collins 2015) çizgisi korundu; emirler davete döndü."
+ },
+ {
+  "id": "g_gunun_sonunda",
+  "pack_id": "iletisim",
+  "category": "ritual",
+  "minutes": 7,
+  "is_premium": false,
+  "title": "Günün sonunda",
+  "subtitle": "Akşam birkaç dakikada günün güzel anı, zor anı ve yarın için beklenen bir şey.",
+  "intro": "Günün koşturmacasında birbirinize sadece \"nasıldı?\" diye sorup geçebiliyorsunuz. Bu kısa ritüel, cevabın biraz daha uzun olmasına alan açar.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Yan yana ya da görüntülü, ikinizin de rahat olduğu bir an bulabilirsiniz."
+   },
+   {
+    "kind": "together",
+    "title": "Günün üç anı",
+    "body": "Sırayla günün güzel bir anını, zor bir anını ve yarın beklediğiniz bir şeyi anlatmak ister misiniz? Aramada ya da sesli mesajla da olur.",
+    "_other_keys": [
+     "timer_seconds"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bugün enerjin nasıldı?",
+    "_other_keys": [
+     "format",
+     "scale_labels"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Partnerinin yarın heyecanla beklediği şeyde ona nasıl eşlik edebilirsin?",
+    "_other_keys": [
+     "format"
+    ]
+   }
+  ],
+  "active": true,
+  "note": "\"Bildirimleri sessize alın\" fikri tamamen çıktı; \"beş dakika oturun\" yumuşadı. Yarına eşlik sorusu aktif-yapıcı karşılığa (Gable 2004) dönük, korundu. timer_seconds değeri uygulamada geri sayım olarak gösterilmesin önerilir."
+ },
+ {
+  "id": "g_guvenebilirsin",
+  "pack_id": "derin",
+  "category": "trust",
+  "minutes": 10,
+  "is_premium": true,
+  "title": "Bana güvenebilirsin",
+  "subtitle": "Aranızda güveni büyüten küçük anlar ve alışkanlıklar üzerine.",
+  "intro": "Güven çoğu zaman büyük sınavlarda değil, küçük anlarda kurulur: söylenen saatte gelmek, bir sırrı saklamak, zor bir günde aramak.",
+  "steps": [
+   {
+    "kind": "answer",
+    "prompt": "Bana en çok güvendiğini hissettiğin an hangisiydi?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Sana güvendiğimi nasıl anlarsın?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "title": "Küçük alışkanlıklar",
+    "body": "Aranızdaki güveni büyüten küçük alışkanlıkları sırayla saymaya ne dersiniz? “Geç kalacaksam haber veririm” gibi. Hangileri ikinizde de var?"
+   },
+   {
+    "kind": "answer",
+    "prompt": "Güveninin daha da büyümesi için benden ne isterdin?",
+    "_other_keys": [
+     "format"
+    ]
+   }
+  ],
+  "active": true,
+  "note": "\"Üç alışkanlık\" kotası kalktı; emirler davete döndü. Son soru yumuşak ama doğrudan istek (Overall 2009) olarak kaldı."
+ },
+ {
+  "id": "g_hafta_plani",
+  "pack_id": "gunluk",
+  "category": "ritual",
+  "minutes": 10,
+  "is_premium": false,
+  "title": "Takvimde bize de yer var",
+  "subtitle": "Bu haftaki boş saatlerinizi yan yana koyup küçük bir ortak plan bulmak için.",
+  "intro": "Bu haftaya küçük bir ortak plan eklemek ister misiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Önce boş saatleri bulmak işi kolaylaştırır; ne yapacağınız sonra seçilebilir."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bu hafta gerçekten boş olduğun zaman ne?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "O zamanda birlikte ne yapmak istersin?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Ortak bir saat çıkıyor mu? Kısa bir buluşma ya da arama yeter; isterseniz takvime de eklersiniz."
+   }
+  ],
+  "active": true,
+  "note": "\"Takvimlerinizi açın\" ve \"takvime yazın\" davete döndü."
+ },
+ {
+  "id": "g_hediye_sohbeti",
+  "pack_id": "para",
+  "category": "appreciation",
+  "minutes": 10,
+  "is_premium": true,
+  "title": "Hediye, bütçe ve biz",
+  "subtitle": "Yaklaşan bir kutlamada hediye bütçesi ve para gerektirmeyen fikirler.",
+  "intro": "Kutlama yaklaşırken bütçe ve küçük sevinçler üzerine.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Yaklaşan bir kutlamayı ya da sıradan bir jesti düşünebilirsiniz. Hediye almak şart değil."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bu kutlamada hediyeden çok neyi hatırlamak istersin?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bütçeyi önceden konuşsak sana nasıl gelir?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Her biriniz maddi olmayan bir fikir de önerebilir. Rahat ettiğiniz ölçü yeter; sürprizin bütün ayrıntısı açılmayabilir."
+   }
+  ],
+  "active": true,
+  "note": "Norm koyan başlık (\"konuşulur\") ve \"zorunda\" çıktı; emirler davete döndü."
+ },
+ {
+  "id": "g_ilk_adim_yeni",
+  "pack_id": "eglenceli",
+  "category": "ritual",
+  "minutes": 10,
+  "is_premium": false,
+  "title": "Birlikte ilk deneme",
+  "subtitle": "İkinizin de ilk kez deneyeceği küçük bir uğraş.",
+  "intro": "Yeni bir uğraş denemeye ne dersiniz? İyi yapmak gerekmiyor.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Kâğıt kalem ya da bir deste kart yeter. Uzaktaysanız kamerada gösterilebilecek basit bir şey de olur."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bana öğretmek için hangi küçük beceriyi seçerdin?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "İlk denemede en çok hangi kısmına güleriz?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Bir katlama, çizim ya da kelime oyunu nasıl olur? Yan yana ya da görüntülü; bitince yeniden denemek isteyip istemediğinizi konuşursunuz."
+   }
+  ],
+  "active": true,
+  "note": "Yenilik ve kendini genişletme (Aron 2000) korundu; \"on dakika\" süresi yumuşadı, emirler davete döndü."
+ },
+ {
+  "id": "g_ilk_zamanlar",
+  "pack_id": "anilar",
+  "category": "conversation",
+  "minutes": 10,
+  "is_premium": false,
+  "title": "İlk zamanlarımız",
+  "subtitle": "İlk zamanlarınızla ilgili soruları ayrı ayrı cevaplayıp iki hikâyeyi yan yana koymak için.",
+  "intro": "Aynı başlangıcı ikiniz de yaşadınız ama muhtemelen farklı hatırlıyorsunuz. Bu rehber, iki hikâyeyi yan yana koymak için.",
+  "steps": [
+   {
+    "kind": "answer",
+    "prompt": "İlk konuşmamızdan aklında kalan bir ayrıntı ne?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "İlk buluşmamızdan önce nasıl hissediyordun?",
+    "_other_keys": [
+     "format",
+     "options"
+    ]
+   },
+   {
+    "kind": "together",
+    "title": "İki hikâye",
+    "body": "Cevaplar açılınca başlangıcınızdan birer sahne anlatmak ister misiniz? Biriniz farklı hatırlıyorsa o da hikâyenin parçası; aynı hatırlamanız gerekmiyor."
+   },
+   {
+    "kind": "answer",
+    "prompt": "O ilk zamanlardan bugüne geri getirmek istediğin bir şey var mı?",
+    "_other_keys": [
+     "format"
+    ]
+   }
+  ],
+  "active": true,
+  "note": "\"Hikâyeyi tamamlayın\" başlığı ve \"zorunda\" çıktı; farklı hatırlamak eşit değerde (benzerlik ödülü yok)."
+ },
+ {
+  "id": "g_isin_takibi",
+  "pack_id": "birlikte_yasam",
+  "category": "communication",
+  "minutes": 10,
+  "is_premium": true,
+  "title": "İşi kim hatırlıyor?",
+  "subtitle": "Tek bir ev işinin hatırlanmasından bitmesine kadar nasıl bölüşüldüğünü konuşmak için.",
+  "intro": "Ev işini yapmak kadar hatırlamak da vakit alıyor; tek bir iş baştan sona.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Ortak hayattan tek bir iş düşünebilirsiniz: alışveriş, çamaşır ya da fatura takibi. Başından sonuna kim neyi fark ediyor?"
+   },
+   {
+    "kind": "answer",
+    "prompt": "Birlikte yaşasak hangi işi fark etmek hep bana kalabilir?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bir işi hatırlamak, malzemesini almak ve tamamlamak: hangisi sana daha kolay gelir?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Birlikte yaşıyorsanız bir işin takibini bir hafta paylaşmayı deneyebilirsiniz; yaşamıyorsanız örnek bir market alışverişi de olur."
+   }
+  ],
+  "active": true,
+  "note": "Zihinsel yük fikri korundu; emirler davete döndü."
+ },
+ {
+  "id": "g_kendime_zaman",
+  "pack_id": "derin",
+  "category": "conversation",
+  "minutes": 10,
+  "is_premium": false,
+  "title": "Biraz da kendi zamanım",
+  "subtitle": "Kendinize ayırmak istediğiniz zaman ve bunu nasıl dile getirmek istediğiniz.",
+  "intro": "Yalnız kalma isteği kişisel bir ihtiyaç, kaçış değil.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Kendi başınıza geçen bir saat düşünebilirsiniz. Bu, birlikte zamandan vazgeçmek değil; günlük bir tercih."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Kendine ayırdığın bir saatte en çok ne yapmak istersin?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bu zamanı istediğini bana nasıl söylemek istersin?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "İkinizin de kendine ait zamanını paylaşmak ister misiniz? Ardından birlikte yapmak istediğiniz küçük bir şey de seçebilirsiniz."
+   }
+  ],
+  "active": true,
+  "note": "Özerklik ve yalnız kalmanın meşruluğu güçlendi (Girme 2015); emirler davete döndü."
+ },
+ {
+  "id": "g_kesintisiz_dinleme",
+  "pack_id": "iletisim",
+  "category": "communication",
+  "minutes": 10,
+  "is_premium": false,
+  "title": "Sözün kesilmeden",
+  "subtitle": "Sırayla anlatmak, araya girmeden dinlemek ve duyulanı kendi sözleriyle söylemek.",
+  "intro": "Bu akşam birbirinize birkaç dakika ayırmak ister misiniz? Biriniz anlatırken diğeri araya girmeden dinler, sonra sıra değişir; aramada da olur.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Büyük bir mesele değil, bu hafta aklınızı kurcalayan herhangi bir şey olabilir: iş, bir arkadaş, bir plan."
+   },
+   {
+    "kind": "together",
+    "title": "Biri anlatır",
+    "body": "Biriniz anlatırken diğeri soruyu ve tavsiyeyi sonraya bırakıp sadece dinlemeyi deneyebilir. Sonunda dinleyen duyduğunu kendi cümleleriyle özetleyebilir: “Anladığım kadarıyla…”",
+    "_other_keys": [
+     "timer_seconds"
+    ]
+   },
+   {
+    "kind": "together",
+    "title": "Sıra öbüründe",
+    "body": "İsterseniz sıra değişebilir. Özetin eksik kaldığı yeri anlatan nazikçe tamamlayabilir.",
+    "_other_keys": [
+     "timer_seconds"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Sözün kesilmeden dinlenmek sana nasıl geldi?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Sadece dinlemek senin için ne kadar zordu?",
+    "_other_keys": [
+     "format",
+     "scale_labels"
+    ]
+   }
+  ],
+  "active": true,
+  "note": "Konuşmacı–dinleyici (yansıtma) fikri korundu; \"iki dakika\" ve \"soru sormasın, tavsiye vermesin\" kuralları seçeneğe döndü, başlık değişti. timer_seconds değeri uygulamada geri sayım olarak gösterilmesin önerilir."
+ },
+ {
+  "id": "g_kiskanclik_acik",
+  "pack_id": "kiskanclik",
+  "category": "trust",
+  "minutes": 12,
+  "is_premium": true,
+  "title": "Kıskançlık üzerine, açık açık",
+  "subtitle": "Aklınıza takılanları yargılamadan anlatmak ve ikinize de güven veren birer alışkanlık bulmak.",
+  "intro": "Eski fotoğraflar, beğeniler, yeni arkadaşlar… Hangisi aklınıza takılıyor, hangisi takılmıyor? Sakin bir zamanda konuşmak iyi gelir.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Buradaki cevaplar yarışmak için değil. Partnerinin seni rahatsız eden bir şeyi dert etmemesi seni daha az sevdiği anlamına gelmez; sadece farklı olduğunuzu gösterir."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Partnerinin eski bir sevgilisiyle görüşmesi seni ne kadar rahatsız eder?",
+    "_other_keys": [
+     "format",
+     "scale_labels"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Sosyal medyada bir beğeni ya da yorum seni ne kadar düşündürür?",
+    "_other_keys": [
+     "format",
+     "scale_labels"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Kıskandığında sana en çok ne iyi gelir?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "title": "Güven veren bir alışkanlık",
+    "body": "Cevaplar açılınca, ikinize de güven veren birer küçük alışkanlık önermek ister misiniz? Kendi sözünüz gibi: “Aklıma bir şey takılırsa sakin bir anda sorarım.”"
+   }
+  ],
+  "active": true,
+  "note": "\"Buluşacağım zaman haber veririm\" örneği (yer bildirme normu, C5 çağrışımı) çıktı; alışkanlık karşıdan istenen değil kendi verilen söz. \"Daha az sevdiği anlamına gelmez\" cümlesi (C10 karşıtı) korundu."
+ },
+ {
+  "id": "g_kucuk_sozler",
+  "pack_id": "romantik",
+  "category": "ritual",
+  "minutes": 8,
+  "is_premium": false,
+  "title": "Küçük sözler",
+  "subtitle": "Önümüzdeki hafta için tutabileceğiniz küçük birer söz.",
+  "intro": "Büyük vaatler yerine yapılabilir küçük şeyler. Bu rehberin sonunda ikinizin de önümüzdeki hafta için birer küçük sözü olacak.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bu hafta gerçekten yapılabilecek küçük bir şey düşünebilirsiniz: bir arama, bir işi üstlenmek ya da beraber bir mola."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bu hafta partnerin için yapacağın küçük şey ne?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bu hafta ondan küçük bir şey isteyebilsen, ne isterdin?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "title": "Sözler buluşunca",
+    "body": "Cevaplar açılınca birbirinizin isteğine bakabilirsiniz. Kendi sözünü diğerinin isteğine göre değiştirmek isteyen için tam zamanı."
+   }
+  ],
+  "active": true,
+  "note": "İkinci soru yumuşak ama doğrudan istek (Overall 2009) olarak korundu; emirler davete döndü."
+ },
+ {
+  "id": "g_kutlama_bizim",
+  "pack_id": "evlilik",
+  "category": "conversation",
+  "minutes": 10,
+  "is_premium": true,
+  "title": "Kutlama kime göre?",
+  "subtitle": "Hayalî bir kutlamada sizin için neyin önemli olduğunu konuşup kısa bir plan çıkarmak için.",
+  "intro": "Bir nikâh ya da önemli bir kutlamada kendinize ait hangi tercihleri korumak isterdiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Evlilik istiyorsanız bir nikâh, istemiyorsanız başka bir dönüm noktası olabilir. Bugün kesin karar gerekmiyor."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Böyle bir kutlamada sana yük gelecek beklenti ne olabilir?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Küçük de olsa olmazsa olmazın olan ayrıntı ne?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Hayalî kutlama için üç satırlık bir plan yazmaya ne dersiniz? Başkalarının listesinden çok sizin fikriniz önemli."
+   }
+  ],
+  "active": true,
+  "note": "\"Mutlaka\" çıktı; tekrar eden evlilik cümlesi tek yerde kaldı; emirler davete döndü."
+ },
+ {
+  "id": "g_ortak_ev",
+  "pack_id": "birlikte_yasam",
+  "category": "communication",
+  "minutes": 10,
+  "is_premium": true,
+  "title": "Ortak evin küçük meseleleri",
+  "subtitle": "Evdeki küçük işler, kişisel alan ve bir haftalık iş paylaşımı.",
+  "intro": "Birlikte yaşıyorsanız ya da bir gün yaşamayı düşünüyorsanız: ortak hayatın en çok konuşulan meseleleri genelde en küçükleridir.",
+  "steps": [
+   {
+    "kind": "answer",
+    "prompt": "Evde en sevmediğin iş hangisi?",
+    "_other_keys": [
+     "format",
+     "options"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Kişisel alana ne kadar ihtiyaç duyarsın?",
+    "_other_keys": [
+     "format",
+     "scale_labels"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Kombinin ayarı konusunda hangisisin?",
+    "_other_keys": [
+     "format",
+     "options"
+    ]
+   },
+   {
+    "kind": "together",
+    "title": "Bir haftalık takas",
+    "body": "Birlikte yaşıyorsanız bu hafta tek bir işi paylaşmayı deneyebilirsiniz; yaşamıyorsanız ileride nasıl bölüşeceğinizi konuşmak da olur. İşin takibini kimin yapacağı da konuşmaya değer."
+   }
+  ],
+  "active": true,
+  "note": "Emirler davete döndü; seçenekli sorular aynı."
+ },
+ {
+  "id": "g_ortak_rutin",
+  "pack_id": "romantik",
+  "category": "ritual",
+  "minutes": 10,
+  "is_premium": false,
+  "title": "Bize uyan bir alışkanlık",
+  "subtitle": "İkinize de iyi gelen küçük bir alışkanlığı bir hafta denemek için.",
+  "intro": "Her gün şart değil; yapınca iyi gelen küçük bir rutin yeter.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Her gün yapılmayacak bir keyif de olur; bir haftalık deneme yeter."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Birlikte tekrarlamak istediğin küçük keyif ne?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bunu hangi sıklıkta yapmak sana rahat gelir?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Bir hafta denemek ister misiniz? Bir şarkı, kısa bir kahve araması ya da yürüyüş olabilir. Bir gün olmazsa sonraki güne borç kalmaz."
+   }
+  ],
+  "active": true,
+  "note": "\"Zorunda\" çıktı; kaçırılan gün suçluluk yaratmıyor (Lally 2009) çizgisi korundu."
+ },
+ {
+  "id": "g_para_rahatca",
+  "pack_id": "para",
+  "category": "communication",
+  "minutes": 15,
+  "is_premium": true,
+  "title": "Para hakkında rahatça",
+  "subtitle": "Rakamsız: paraya dair alışkanlıklar ve küçük bir ortak hedef.",
+  "intro": "Para, çiftlerin en çok düşünüp en az konuştuğu konulardan biri. Burada rakam yok; sadece alışkanlıklar ve hisler var.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bu bir bütçe toplantısı değil. Amaç, paraya dair nereden geldiğinizi ve neyi önemsediğinizi anlamak."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Çocukken evinizde para hakkında nasıl konuşulurdu?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Harcarken mi, biriktirirken mi daha mutlu olursun?",
+    "_other_keys": [
+     "format",
+     "scale_labels"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Birlikte dışarıda yediğimizde hesap konusunda en rahat ettiğin hangisi?",
+    "_other_keys": [
+     "format",
+     "options"
+    ]
+   },
+   {
+    "kind": "together",
+    "title": "Ortak bir hedef",
+    "body": "Cevaplar açılınca ikinizi de heyecanlandıran küçük bir hedef var mı? Bir yolculuk, bir eşya, bir deneyim; ne kadar küçükse o kadar iyi."
+   }
+  ],
+  "active": true,
+  "note": "Emirler davete döndü; rakamsız çerçeve korundu."
+ },
+ {
+  "id": "g_paylasmadan_once",
+  "pack_id": "kiskanclik",
+  "category": "trust",
+  "minutes": 10,
+  "is_premium": true,
+  "title": "Fotoğrafı paylaşmadan önce",
+  "subtitle": "Ortak fotoğraflarınızı kimlerle ve nasıl paylaşmak istediğiniz.",
+  "intro": "Ortak bir fotoğrafı paylaşmadan önce neyi sormak istersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bir fotoğrafa bakabilirsiniz ama paylaşmak şart değil. Her biriniz neyin rahat olduğunu anlatabilir."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bir fotoğrafta paylaşmak istemediğin ayrıntı ne olabilir?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "İkimizin fotoğrafı hangi kişilere açık olsun isterdin?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Paylaşmak istemediğinizde bunu birbirinize nasıl söylemek istersiniz? Yan yana da konuşabilirsiniz, aramada da."
+   }
+  ],
+  "active": true,
+  "note": "Kendi görüntüsü üzerinde rıza çerçevesi; \"zorunda\" ve emirler çıktı."
+ },
+ {
+  "id": "g_plan_degisti",
+  "pack_id": "iletisim",
+  "category": "repair",
+  "minutes": 10,
+  "is_premium": false,
+  "title": "Plan değişti, güzel bir şey kalsın",
+  "subtitle": "İptal olan bir planda en çok neyi beklediğinizi anlatıp onun küçük bir parçasını yeniden kurmak için.",
+  "intro": "Bir plan iptal olunca, hazır olduğunuzda başka bir seçenek bulmak için.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Son iptal olan küçük bir plan yeter. Önce hevesinizin hangi kısmının yarım kaldığını anlatmak iyi gelir."
+   },
+   {
+    "kind": "answer",
+    "prompt": "O planda en çok hangi kısmı bekliyordun?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bugün onun küçük bir parçasını nasıl yapabiliriz?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Önce birbirinizin hevesini dinlemek iyi gelebilir. Yeni bir gün ya da kısa bir arama yeter; aynı akşam telafi etmek şart değil."
+   }
+  ],
+  "active": true,
+  "note": "Hayal kırıklığını önce duyma (onarım) korundu; emirler davete döndü."
+ },
+ {
+  "id": "g_sevildigini_hissetmek",
+  "pack_id": "romantik",
+  "category": "appreciation",
+  "minutes": 10,
+  "is_premium": true,
+  "title": "Küçük şeyler gözden kaçmasın",
+  "subtitle": "Son günlerde birbiriniz için yapılan küçük şeyler.",
+  "intro": "Bazen bir işi kolaylaştırmak ya da tam zamanında mesaj atmak akılda kalır. Son günlerin küçük jestlerine ne dersiniz?",
+  "steps": [
+   {
+    "kind": "answer",
+    "prompt": "Son günlerde yaptığım hangi küçük şey hoşuna gitti?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Beni düşündüğün için son yaptığın şey neydi?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "title": "O anlar",
+    "body": "O anların hikâyesini anlatmak ister misiniz? Birinizin küçük sandığı şey öbürüne onun ne kadar düşünceli olduğunu göstermiş olabilir."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bu hafta benim için yapmak istediğin küçük bir şey ne?",
+    "_other_keys": [
+     "format"
+    ]
+   }
+  ],
+  "active": true,
+  "note": "\"Karşılaştırın\" başlığı çıktı (karşılaştırma çağrışımı); takdir eşi öven yöne çekildi (Algoe 2016)."
+ },
+ {
+  "id": "g_sinav_destegi",
+  "pack_id": "kariyer",
+  "category": "appreciation",
+  "minutes": 10,
+  "is_premium": true,
+  "title": "Teslimden önce yanında olayım",
+  "subtitle": "Yoğun bir günde gerçekten iyi gelen destek ve bir sonraki için bir kolaylık.",
+  "intro": "Yoğun haftada iyi gelen desteğin türü herkese göre değişir.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Yaklaşan bir teslim ya da sınav olabilir; yoksa yoğun geçen bir gün de olur."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Yoğunken yapılan hangi küçük şey seni rahatlatır?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Sana destek olmak istediğimde önce ne sormam iyi gelir?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Bir sonraki yoğun gün için bir kolaylık nasıl olur? Yemek, kısa bir arama ya da sessiz zaman; ikinizin de sınırına uyacak kadar küçük."
+   }
+  ],
+  "active": true,
+  "note": "Desteğin türünü sormak (Girme 2015) ve dış stres (Neff & Karney 2009) öne çıktı; bulanık ikinci soru netleşti; emirler davete döndü."
+ },
+ {
+  "id": "g_tartismadan_sonra",
+  "pack_id": "iletisim",
+  "category": "repair",
+  "minutes": 12,
+  "is_premium": true,
+  "title": "Tartışmadan sonra",
+  "subtitle": "Sakinleşince o anı ikiniz de anlatmak, duyduğunuzu söylemek ve bir sonraki sefer için küçük bir şey bulmak.",
+  "intro": "Her çift tartışır; önemli olan sonrasında nasıl geri döndüğünüz. Bu rehber, ikiniz de sakinleştiğinizde daha iyi gelir.",
+  "steps": [
+   {
+    "kind": "read",
+    "title": "Hazır mısınız?",
+    "body": "İkiniz de sakinseniz o anı sırayla kendi gözünüzden anlatabilirsiniz; hazır değilseniz başka bir zaman da olur. Tarafsız bir arkadaşın gözü de işe yarayabilir."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Tartışmanın ortasında en çok ne hissettin?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "O an ondan neye ihtiyacın vardı?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "title": "Ne duydum?",
+    "body": "Cevaplar açılınca, duyduğunuz bir cümleyi kendi sözlerinizle söylemek ister misiniz? Eksik kalan yeri sormak da olur, aramada da."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bir dahaki sefere farklı yapmak istediğin küçük bir şey var mı?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "title": "Kapanış",
+    "body": "Bitirirken birbirinize bir şey için teşekkür etmeye ne dersiniz? Bu konuşma için bile olabilir."
+   }
+  ],
+  "active": true,
+  "note": "\"Önce bir kural\" başlığı çıktı; tarafsız arkadaş gözü (Finkel 2013) ve yansıtma eklendi; kapanış teşekkürü davete döndü."
+ },
+ {
+  "id": "g_tatil_ilk_adim",
+  "pack_id": "gelecek",
+  "category": "conversation",
+  "minutes": 10,
+  "is_premium": true,
+  "title": "Tatile ilk adım",
+  "subtitle": "Bilet bakmadan önce nasıl bir tatil istediğiniz ve iki rota.",
+  "intro": "Bilet bakmadan önce: nasıl bir mola istiyorsunuz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Yakın ya da uzak bir gezi düşünebilirsiniz. Bugün bilet yok; ikinizin ne beklediği önemli."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bir tatilde en çok neyi azaltmak istiyorsun?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Tatil bütçesinde sana en çok değecek şey ne?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "İkinizi de heyecanlandıran iki rota not etmeye ne dersiniz? Tarih ya da bütçe uymazsa yakında küçük bir gün planı da olur."
+   }
+  ],
+  "active": true,
+  "note": "Yenilik planı (Cumartesi yenilik şeridi) korundu; emirler davete döndü. Süre çağrıştıran \"ilk on dakika\" başlığı değişti."
+ },
+ {
+  "id": "g_telefon_molasi",
+  "pack_id": "iletisim",
+  "category": "ritual",
+  "minutes": 10,
+  "is_premium": false,
+  "title": "Ekrana küçük bir ara",
+  "subtitle": "Birkaç dakika tek bir konuya dönüp bunu ne zaman tekrarlamak istediğinizi konuşmak için.",
+  "intro": "Bu akşam birkaç dakikalığına birbirinize dönmek ister misiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Birinizin acil bir iş beklemediği bir saat iyi olabilir. Yan yana da olur, aramada da."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Birlikteyken telefonu en çok hangi anda eline alıyorsun?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Telefonsuz beş dakikada ne yapmak istersin?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Birkaç dakika tek bir konuyu konuşup bunun hangi saatte kolay olacağını birlikte bulmaya ne dersiniz?"
+   }
+  ],
+  "active": false,
+  "note": "PASİF: rehberin tüm fikri telefonu kenara koymaya dayanıyor (sahibin 1.1 kuralı: bu fikir hiç yok). Metinler yine de emirsiz bırakıldı; sorular telefon alışkanlığını sorduğu için yeniden açılmamalı."
+ },
+ {
+  "id": "g_uc_guzel_sey",
+  "pack_id": "romantik",
+  "category": "appreciation",
+  "minutes": 5,
+  "is_premium": false,
+  "title": "Üç güzel şey",
+  "subtitle": "Bu hafta birbirinizde fark ettiğiniz küçük iyilikler.",
+  "intro": "Teşekkür etmek için büyük bir sebep gerekmez. Bu rehber, hafta içinde gözden kaçan küçük iyilikleri yakalamak için.",
+  "steps": [
+   {
+    "kind": "read",
+    "title": "Küçük şeyler",
+    "body": "Bu hafta onda fark ettiğin birkaç küçük güzel şeyi düşünebilirsin: çayını tazelemesi, bir mesajı, bir bakışı. Büyük jest gerekmiyor; sonra isterseniz sırayla söylersiniz."
+   },
+   {
+    "kind": "together",
+    "title": "İlk teşekkür",
+    "body": "Biriniz fark ettiği ilk şeyi ve bunun onun hakkında ne gösterdiğini söyleyebilir: “Çok düşüncelisin, çünkü…” Diğeri isterse sadece dinler; sonra sıra değişir."
+   },
+   {
+    "kind": "together",
+    "title": "Biraz daha",
+    "body": "İsterseniz sırayla birkaç tane daha. Sonuncusu biraz daha derinden gelebilir: bu hafta işinizi gerçekten kolaylaştıran bir şey."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bugün duyduğun teşekkürlerden hangisi seni en çok şaşırttı?",
+    "_other_keys": [
+     "format"
+    ]
+   }
+  ],
+  "active": true,
+  "note": "Teşekküre \"sen\"i koyan eşi öven takdir (Algoe 2016) eklendi; \"ikişer tane daha\" kotası ve \"Nasıl yapılıyor?\" talimat başlığı çıktı."
+ },
+ {
+  "id": "g_uygun_butce",
+  "pack_id": "para",
+  "category": "communication",
+  "minutes": 10,
+  "is_premium": true,
+  "title": "İkimize uyan bütçe",
+  "subtitle": "Bir planın pahalı geldiğini söylemenin rahat yolu ve ikinize uyan bir plan.",
+  "intro": "Pahalı gelen bir planı söylemenin rahat bir yolunu birlikte bulabilirsiniz.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Küçük bir dışarı çıkma planı yeter. Rakam yerine “uygun”, “biraz pahalı” gibi tariflerle başlamak da olur."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bir plan bütçeni aştığında bunu bana nasıl söylemek istersin?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bu ay ikimize iyi gelecek uygun fiyatlı plan ne?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "İkinizin de rahat ettiği bir plan nasıl olur? Kimin ne kadar kazandığını açıklamak şart değil; biriniz vazgeçerse daha sade bir seçenek de var."
+   }
+  ],
+  "active": true,
+  "note": "Bozuk kişi kipi olan ilk soru (\"söylemek isterim?\") düzeldi; emirler davete döndü."
+ },
+ {
+  "id": "g_uyku_duzeni",
+  "pack_id": "birlikte_yasam",
+  "category": "ritual",
+  "minutes": 10,
+  "is_premium": true,
+  "title": "Gece başka, sabah başka",
+  "subtitle": "Birlikte geçen bir gece için ışık, ses ve alarm konusunda birer tercih.",
+  "intro": "Birlikte bir gece geçirseniz farklı uyku saatlerinize nasıl uyum sağlarsınız?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Birlikte geçen bir gece hayal edebilirsiniz; ortak bir ev gerekmiyor."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Uykuya hazırlanırken sessiz olmasını istediğin şey ne?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Erken uyuyanı rahatsız etmeden akşamını nasıl sürdürürsün?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Işık, ses ve alarm için birer küçük tercih bulmaya ne dersiniz? Birlikte yaşamıyorsanız bir ziyaret gecesini düşünebilirsiniz; aramada da olur."
+   }
+  ],
+  "active": true,
+  "note": "Emirler davete döndü."
+ },
+ {
+  "id": "g_v103_iyi_haber",
+  "pack_id": "iyi_haber",
+  "category": "conversation",
+  "minutes": 5,
+  "is_premium": true,
+  "title": "Bugünün güzel haberi",
+  "subtitle": "Biriniz sevindiği bir şeyi anlatırken diğeri ayrıntısını merak edebilir.",
+  "intro": "İyi haberin büyük olması gerekmiyor. Biriniz o anı paylaşırken diğeri merakla ayrıntısını sorup sevince yer açabilir.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Yakın zamanda sevindiğiniz küçük bir şey yeter; büyük bir başarı gerekmiyor. Diğeriniz birkaç dakika bütün dikkatini verebilir."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Paylaşmak istediğin iyi haber ne; senin için en güzel kısmı hangisiydi?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Sırayla “O anda en çok neye sevindin?” gibi bir soru sormak ister misiniz? Tavsiyeye ya da kendi haberinize geçmeden biraz onun sevincinde kalmak iyi gelir."
+   }
+  ],
+  "active": true,
+  "note": "Aktif-yapıcı karşılık (Gable 2004) korundu; 3. kişi emirleri (\"anlatsın, sorsun\") davete döndü."
+ },
+ {
+  "id": "g_v103_once_anla",
+  "pack_id": "onarim_baglanma",
+  "category": "communication",
+  "minutes": 6,
+  "is_premium": true,
+  "title": "Önce anlamak",
+  "subtitle": "Önce ne anladığını söylemek, sonra neye ihtiyaç olduğunu sormak.",
+  "intro": "Dinleyen önce duyduğunu kendi sözleriyle söyleyebilir; sonra anlatanın dinlenmek mi, birlikte düşünmek mi istediğini sorabilir.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Çözüme atlamak kolay. Bu kez ağır olmayan bir konu üzerinden önce birbirinizi anlamayı deneyebilirsiniz. İstemediğiniz ayrıntıya girmeniz gerekmiyor."
+   },
+   {
+    "kind": "together",
+    "body": "Biriniz anlatırken diğeri “Seni doğru anladıysam…” diye kendi sözleriyle özetleyebilir; anlatan eksik yeri tamamlar. Sonra isterseniz yer değiştirirsiniz."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Böyle bir anda benden dinlememi mi, birlikte düşünmemizi mi, yoksa biraz alan mı istersin?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Tercihleriniz farklı olabilir. Bir dahaki konuşmada başlamadan şu soruyu sormak nasıl olur: “Şimdi sana nasıl eşlik edeyim?”"
+   }
+  ],
+  "active": true,
+  "note": "Desteğin türünü sormak (Girme 2015) güçlendi: \"biraz alan\" meşru seçenek. \"İki dakika\" ve emirler yumuşadı; yansıtma korundu. Emir kipindeki başlık (\"Önce anla, sonra düşün\") değişti."
+ },
+ {
+  "id": "g_v103_tesekkur",
+  "pack_id": "takdir_minnet",
+  "category": "appreciation",
+  "minutes": 5,
+  "is_premium": true,
+  "title": "Teşekkür etmek istedim",
+  "subtitle": "Son günlerden küçük bir iyiliği hatırlayıp neden sevindiğinizi birbirinize söylemek için.",
+  "intro": "Büyük bir jest gerekmiyor. Bugünden ya da bu haftadan küçük, somut bir davranış ve neden aklınızda kaldığı yeter.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Son birkaç günde partnerinin yaptığı küçük, somut bir şeyi hatırlayabilirsin. Borç ya da karşılık hesabı yok; sadece bir teşekkür."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Hangi davranışına teşekkür etmek istiyorsun; bu onun hakkında sana ne söylüyor?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Cevaplar açılınca teşekkürünüzü sırayla kendi sözlerinizle söylemek ister misiniz? Dinleyen isterse “Bunu duyunca…” diye bir cümle ekleyebilir."
+   }
+  ],
+  "active": true,
+  "note": "Yasak \"partnerinizin\" çıktı. Soru kendine faydadan eşi övmeye çevrildi (Algoe, Kurtz & Hilaire 2016); emirler davete döndü."
+ },
+ {
+  "id": "g_v103_yeniden_basla",
+  "pack_id": "onarim_baglanma",
+  "category": "repair",
+  "minutes": 8,
+  "is_premium": true,
+  "title": "Yeniden başlarken",
+  "subtitle": "Küçük bir anlaşmazlıktan sonra, ikiniz de hazırken yeniden başlamak.",
+  "intro": "Bu kısa konuşma, ikiniz de sakin ve güvende hissederken içindir. Konu ağırlaşırsa durmak da bir seçenek.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "İkiniz de konuşmak istiyor musunuz? Biriniz hazır değilse dönmek için uygun bir zaman bulabilirsiniz. Aranızda baskı ya da korku varsa bu rehber size göre olmayabilir."
+   },
+   {
+    "kind": "together",
+    "body": "Biriniz tek bir küçük anı anlatabilir: “Şu olduğunda böyle hissettim.” Diğeri savunmaya geçmeden ne duyduğunu kendi sözleriyle söyleyebilir; sonra sıra değişir."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Konuşmayı daha sakin sürdürmek için bugün üstlenebileceğin küçük bir adım ne?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Birbirinizden yumuşak ama açık tek bir somut rica dile getirmek ister misiniz? İkinize de uygunsa denersiniz; anlaşmak için acele yok."
+   }
+  ],
+  "active": true,
+  "note": "Güvenlik notu \"zorunda\" olmadan korundu; yumuşak ama doğrudan istek (Overall 2009) netleşti; emirler davete döndü. Emir kipindeki başlık (\"Konuşmayı yeniden başlat\") değişti."
+ },
+ {
+  "id": "g_yavas_bir_aksam",
+  "pack_id": "flortoz",
+  "category": "ritual",
+  "minutes": 15,
+  "is_premium": true,
+  "title": "Yavaş bir akşam",
+  "subtitle": "Acele etmeden birbirinize bakmak, birkaç romantik soru ve tek cümlelik bir kapanış.",
+  "intro": "Bazen en romantik şey yavaşlamaktır. Bu rehber, ışıkları kısıp birbirinize biraz daha dikkatle bakmak için.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Yan yanaysanız rahat bir köşe, uzaktaysanız bir görüntülü arama yeter. İstediğiniz adımı deneyip istemediğinizi geçebilirsiniz."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bende seni hâlâ heyecanlandıran bir şey ne?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "title": "Bir bakış",
+    "body": "İsterseniz bir süre birbirinize bakabilirsiniz; aramada da olur. Gülmek ya da kısa tutmak serbest.",
+    "_other_keys": [
+     "timer_seconds"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Birlikte denemek istediğin romantik bir şey var mı?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "title": "Kapanış",
+    "body": "Akşamı, birbirinizi neden sevdiğinizi tek bir cümleyle söyleyerek kapatmak ister misiniz?"
+   }
+  ],
+  "active": true,
+  "note": "\"Bildirimleri sessize alın\" çıktı; \"bir dakika\" süresi kalktı; yarım istemler tam soru oldu; kapanış davete döndü. timer_seconds değeri uygulamada geri sayım olarak gösterilmesin önerilir."
+ },
+ {
+  "id": "g_yeniden_mesaj",
+  "pack_id": "iletisim",
+  "category": "repair",
+  "minutes": 10,
+  "is_premium": false,
+  "title": "Mesajı yeniden okuyalım",
+  "subtitle": "Yanlış anlaşılan tek bir mesaj: ne demek istediğiniz ve ne anladığınız.",
+  "intro": "Bir mesaj yanlış anlaşıldıysa, sakinleşince kısa bir konuşma iyi gelebilir.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Hazır değilseniz beklemek de olur. Yanlış anlaşılan tek bir cümle yeter; bütün geçmişi açmak gerekmiyor."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Mesajda aslında söylemek istediğin şey neydi?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Cevabı okurken hangi ayrıntıyı kaçırmış olabilirsin?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Sırayla birer cümleyle ne anladığınızı söylemek ister misiniz? Henüz istemiyorsanız başka bir zaman, kısa bir arama da olur."
+   }
+  ],
+  "active": true,
+  "note": "Yansıtma korundu; emirler davete döndü."
+ },
+ {
+  "id": "g_yogun_hafta",
+  "pack_id": "kariyer",
+  "category": "conversation",
+  "minutes": 10,
+  "is_premium": true,
+  "title": "Bu hafta sende neler var?",
+  "subtitle": "Haftanın en yoğun günü ve o gün için tek bir kolaylık.",
+  "intro": "Yoğun bir haftanın başında birbirinizin yükünü bilmek iyi gelebilir.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bu haftanın programına birlikte bakabilirsiniz; iş, ders ve diğer sorumluluklar dahil."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bu haftanın en yoğun günü hangisi, neden?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "O gün benden isteyeceğin küçük yardım ne?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Birinizin yoğun gününde öbürünün yapabileceği tek bir kolaylık var mı? Ders, mesai ya da bakım işi olabilir; aramada da konuşulur."
+   }
+  ],
+  "active": true,
+  "note": "Dış stres önce (Neff & Karney 2009) çizgisi; \"on dakikada\" süresi kalktı, emirler davete döndü."
+ },
+ {
+  "id": "g_ziyaret_yolu",
+  "pack_id": "uzak_mesafe",
+  "category": "conversation",
+  "minutes": 10,
+  "is_premium": true,
+  "title": "Yol da planın bir parçası",
+  "subtitle": "Bir sonraki buluşmanın yolu, masrafı ve ilk saati.",
+  "intro": "Ziyaret gününün yolu, masrafı ve dinlenme vakti üzerine.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bir sonraki buluşmanın olası yolu yeter; tarih yoksa örnek bir hafta sonu da olur."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Bir ziyarette yolun en yorucu kısmı senin için ne?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Buluşmanın ilk saatinde nasıl bir tempo istersin?",
+    "_other_keys": [
+     "format"
+    ]
+   },
+   {
+    "kind": "together",
+    "body": "Bir sonraki ziyaret için ulaşımı ve ilk saati konuşmak ister misiniz? Tarih yoksa olası bir hafta sonu yeter; hemen bilet almak gerekmiyor."
+   }
+  ],
+  "active": true,
+  "note": "Emirler davete döndü."
+ }
+]
