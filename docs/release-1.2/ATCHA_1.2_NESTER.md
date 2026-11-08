@@ -23,7 +23,7 @@
 | **Günlük boru hattı** | Haftalık **işlev yayı** (Pzt destek · Sal merak · Çar oyun · Per takdir · Cum iyi haber · Cmt yenilik · Paz anı ve anlam), **derinlik kapısı** (az birlikte açılmış çiftte en çok D2), tek ağır madde/gün, gün daima olumlu biter. | Dış stres önce (Neff & Karney 2009); olumlu şerit güvenli (Gable 2004 ✔, Algoe 2010 ✔); kaçınmacı kişi olumlu deneyimden daha çok kazanıyor (Stanton vd. 2017 ✔); derinlik açık davet olmalı (Lemay & Clark 2008) [S/I] |
 | **Bağımlılık** | Evet ama **etik**: merak boşluğu (mühürlü açılış), karşılıklılık, küçük tamamlanmış setler, çeşitlilik, kendi sözlerinizden gelen ödül. **Seri kaybı, suçluluk, sayaç yok.** | Kontrol edici ödüller içsel motivasyonu oyar (Deci vd. 1999 ✔); bozulan seri sonraki katılımı düşürür (Silverman & Barasch 2022 ✔); alışkanlık bir günü kaçırınca bozulmaz (Lally vd. 2009 ✔) [S, ORTA] |
 
-**Soru bankasında ne oldu (özet; ayrıntı §7):** 2.793 aktif sorunun **her biri** neşterden geçti. Sonuç tablosu §7'de.
+**Soru bankasında ne oldu (özet; ayrıntı §7):** 2.793 aktif sorunun **her biri** neşterden geçti: 1.278 tut · 298 yeniden etiket · 342 yeniden yaz · 875 çıkar, artı 1.214 tamamen yeni soru. Neşter bankanın **%54'üne** dokundu; yeni bankanın yaklaşık yarısı yeni yazım. 44 rehber ve 100 buluşma fikri de davet diline çevrildi.
 
 ---
 
@@ -259,7 +259,96 @@ Kanıt sırayı **doğrudan** test etmiyor (1.1 §5.3: "olumludan zora" sırası
 
 ## 7. Sonuç tablosu
 
-*(Bu bölüm neşter bittikçe `tool/v120/build_scalpel.py --stats` çıktısıyla doldurulur.)*
+Kaynak: `python3 tool/v120/build_scalpel.py <katalog.json> --stats`; doğrulama: `node tool/v120/verify.mjs` (PGlite, bütün migration zinciri) [A].
+
+### 7.1 Karar dağılımı (2.793 aktif sorunun her biri)
+
+| Karar | Sayı | Pay |
+|---|---:|---:|
+| Tut | 1.278 | %46 |
+| Yeniden etiketle (kelimeler aynı, yapı/derinlik içerikten) | 298 | %11 |
+| Yeniden yaz (yeni kimlikle, eskisi pasif) | 342 | %12 |
+| Çıkar | 875 | %31 |
+| **Neşterin dokunduğu (çıkar + yeniden yaz + etiket)** | **1.515** | **%54** |
+| Tamamen yeni madde | 1.214 | — |
+
+Aktif katalog **2.758 → 3.130**. Yeni bankanın yaklaşık **yarısı yeni yazım** (1.554 / 3.130).
+
+**Çıkarma ve yeniden yazma gerekçeleri** (bir madde birden çok kod taşıyabilir): C8 tekrar 479 · C7 bağlamsız trivia 256 · R3 kötü seçenek seti 139 · C6 bariz cevap 102 · C2 eşi/ilişkiyi puanlama 73 · R4 başlık gibi istem 56 · R7 hitap 49 · R5 emir kipi 44 · R1 soyut→somut 42 · R2 tek kelime→gerekçe 33 · C4 yatırım kıyası 30 · C3 olumsuz atıf 24 · C5 kontrolü normalleştirme 23 · C1 benzerlik/hafıza sınavı 16 · C9 sözde-bilim (sevgi dili kategorileri) 6 · C10 1.
+
+### 7.2 Oyun aileleri
+
+| Aile | Önce | Sonra |
+|---|---:|---:|
+| Yan Yana (eski *Ne Kadar Benziyoruz?*) | 426 | 320 |
+| Kaç Kalp? | 249 | 297 |
+| Hızlı Tur | 162 | 247 |
+| Hangimiz Daha…? | 274 | 301 |
+| Bu mu, O mu? | 382 | 321 |
+| Kırmızı/Yeşil Bayrak | 214 | **0 (emekli)** |
+| **Bize Göre** | 0 | **285** |
+| Sırala | 190 | 263 |
+| Sen Olsan Ne Yapardın? | 308 | 333 |
+| **Fark Ettim** | 0 | **94** |
+| **Merdiven** | 0 | **160** |
+| Günlük havuz | 553 | 512 |
+| guess (pasif oyun) | 35 | 0 |
+
+Her konu × aile en az bir tur dolduruyor (doğrulayıcı kontrol eder); konuların büyük çoğunluğunda her aile en az iki tur.
+
+### 7.3 Yapılar (construct) — bankanın neyi çalıştırdığı
+
+| Yapı | Önce | Sonra | Not |
+|---|---:|---:|---|
+| empathic_accuracy | 347 | **4** | 1.1 F2: etiket formattan geliyordu, içerikten değil |
+| **support** (yeni) | 0 | **173** | güvenli liman; en güçlü bağlam değişkeni |
+| **autonomy** (yeni) | 0 | **127** | kendi alanı; kontrol yerine güven |
+| appreciation | 119 | 208 | Fark Ettim + takdir |
+| self_disclosure | 204 | 470 | trivia yerine hikâye çağıran Yan Yana / Merdiven |
+| self_expansion | 75 | 123 | ortak yenilik |
+| capitalization | 108 | 127 | |
+| repair | 113 | 134 | |
+| sexual_communication | 196 | 225 | yalnızca karşılıklı rıza katmanlarında |
+| play | 603 | 753 | oyun şeridi korunur, "iddia yok" etiketiyle |
+| shared_meaning | 534 | 397 | formattan gelen yanlış etiketler ayrıştı |
+| responsiveness / curiosity / family_boundaries | 234 / 136 / 124 | 175 / 93 / 121 | |
+
+**Derinlik:** D1 1.212 → 1.249 · D2 1.115 → 1.413 · D3 395 → 444 · D4 71 → 24 (D4 artık seçilen konularda; rastgele günlük akışta yok).
+
+### 7.4 Konu bazında öne çıkanlar
+
+- **Derin:** Kaç Kalp cümlelerinin 12'sinin 12'si eşi ya da ilişkiyi puanlıyordu; 9'u çıktı, 3'ü kişinin kendi hissine döndü, 8 yeni cümle yazıldı. Merdiven 18 basamak.
+- **Sınırlar & Kıskançlık:** şifre, kıyafete karışma, story izleyenlerini denetleme, saat başı "neredesin", "göz ucuyla bakarım" seçeneği çıktı (C5); hiçbiri Bize Göre'ye taşınmadı. Yerine 44 özerklik maddesi.
+- **Bizim Evde:** "bu hafta ev işlerinin ne kadarını sen üstlendin" türü sayaçlar çıktı; görünmez emek kıyasla değil Fark Ettim'le konuşuluyor.
+- **Romantik / Dokunuş / Flörtöz:** "kim daha çok seviyor/özlüyor/sarılmak istiyor" (11 madde) çıktı; sevgi dili kategorileri çıktı; Dokunuş'ta rıza normları ("Sarılmadan önce sormak").
+- **Yetişkin paketler:** "hoşuna gitmeyeni ısrarla denemek" ve "ikna etmeye çalışmak" Bize Göre'ye bile taşınmadı; "kim daha sık başlatır" sayaçları çıktı; "'Bugün değil' diyebildiğimi bilmek, başka bir gün 'evet' dememi kolaylaştırıyor."
+- **Evlilik:** Düğün sorularından ayrıştı (onlar Söz, Nişan, Düğün'de); evlenmeyi düşünmeyen çiftleri de kapsayan maddeler.
+- **Gelenekler:** "planları erkek yapar", "hesabı erkek öder" çıktı (C9); kültürel zenginlik büyüdü (aşure, yeni eve ekmek-tuz, nazar).
+- **Yanımda (yeni, 111 madde):** her madde desteğin *türünü* soruyor; "biraz yalnız kalmak" meşru seçenek; eşin destek becerisini puanlayan madde yok.
+
+### 7.5 Yolculuklar ve buluşma fikirleri
+
+- **44 rehber:** 1.1'deki "Atcha asla emretmez" kuralı rehberlere hiç uygulanmamıştı. Hepsi davet diline çevrildi; "Önce bir kural" başlığı, iki dakikalık süreler, "bildirimleri sessize alın" ve 5 adımdaki zamanlayıcı (`timer_seconds`) kaldırıldı; telefonu kenara koyma fikrine dayanan `g_telefon_molasi` pasif. Literatür güçlendirildi: eşi öven takdir (Algoe 2016), desteğin türü (Girme 2015), tarafsız arkadaş gözü (Finkel 2013), aktif-yapıcı karşılık (Gable 2004).
+- **100 buluşma fikri:** 96'sı emir kipindeydi; hepsi davete döndü, "telefonları başka odaya bırakın" çıktı, çoğuna bir yenilik kancası (ilk kez denenen bir tat, hiç gidilmemiş bir semt, birbirine bir şey öğretmek) ve tek bir sohbet sorusu eklendi; 2 tekrar gizlendi.
+
+### 7.6 Günlük boru hattı (PGlite, 28 gün, iki çift)
+
+| Ölçüt | Premium, ikisi de rıza | Ücretsiz, rıza kapalı |
+|---|---|---|
+| Başlangıç dizisinden sonra günün sorusu haftalık yaya uydu | 17/17 gün | 17/17 gün |
+| Turların günün işlevine değmesi | 46/56 | 48/56 |
+| Yeni çiftin ilk haftasında derinlik > 2 günlük soru | 0 | 0 |
+| Merdiven günlük tur olarak verildi | 0 | 0 |
+| Fark Ettim perşembe dışında | 0 | 0 |
+| Plan / rıza kapısını aşan madde | 0 | 0 |
+
+### 7.7 Uygulanmadı / açık kalanlar
+
+- **Prod'a hiçbir migration basılmadı** (`20261108000100`–`000500`). Basmadan önce: PGlite zinciri (yapıldı) → `supabase db push --dry-run` → sahibin onayı → push.
+- **Flutter SDK bu makinede yok** (`~/development` silinmiş); istemci değişiklikleri (yeni ailelerin sahne/kutucuk eşlemeleri, sonuç cümlesi) okunarak yazıldı, derlenip test edilmedi. SDK geri gelince: `tool/v111/heavy.sh flutter gen-l10n`, `dart analyze`, ilgili golden'lar.
+- **Yeni ailelere ve Yanımda'ya özel Gemini sahneleri** henüz yok; mevcut Hilo & Selo sahneleri (el ele, elde öpücük, alın alına, sıkı sarılma) kullanıldı.
+- **İkimiz de Evet** (§8) tasarım olarak duruyor.
+- 1.1'deki diğer diller (en, es, pt-BR, de, fr, uk) için yeni içerik yok: 1.1 yalnızca Türkçe yayında.
 
 ---
 
