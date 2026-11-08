@@ -18,10 +18,10 @@ d_138	keep	K
 d_143	cut	C8		d_057 ile aynı fikir (sıradan ama güzel an)
 d_148	keep	K		
 d_192	cut	C7 C8		buluşma öncesi kontrol trivia; pr_flortoz_01 ile aynı
-d_199	cut	C7		"birinden" genel; ilişkiye kanca yok
+d_199	cut	C7		birinden genel; ilişkiye kanca yok
 d_208	retag	R6	construct=responsiveness	ilgi çağrısına (video) karşılık beklentisi
 v107_d_17	cut	C8		dokunuş tercihleri dokunus konusunda (sirala/günlük)
-v107_d_18	rewrite	R1		"en son ne zaman" sayaç gibi okunuyor → olumlu anı
+v107_d_18	rewrite	R1		en son ne zaman sayaç gibi okunuyor → olumlu anı
 v112_ro_dl_01	keep	K		
 v112_ro_dl_02	keep	K		
 v112_ro_dl_03	keep	K		
@@ -58,17 +58,17 @@ v108_hz_romantik_03	cut	C8		söz/davranış v105_kk_romantik_04 ile aynı
 v108_hz_romantik_04	cut	C8		yıldönümü planı sirala yeniden yazımında
 v108_hz_romantik_05	keep	K		
 v108_hz_romantik_06	keep	K		
-v105_kk_romantik_01	cut	C2		"Partnerim … hissettirir": eşi puanlıyor
+v105_kk_romantik_01	cut	C2		Partnerim … hissettirir: eşi puanlıyor
 v105_kk_romantik_02	rewrite	R1		ilişki hakkında genel inanç → kendi tercihi
-v105_kk_romantik_03	rewrite	R3		"-malı" norm cümlesi → Bize Göre
+v105_kk_romantik_03	rewrite	R3		-malı norm cümlesi → Bize Göre
 v105_kk_romantik_04	retag	R6	construct=self_disclosure	kendi ifade biçimi
 v105_kk_romantik_05	cut	C6		herkes katılır; bilgi taşımıyor
-v105_kk_romantik_06	cut	C8		"Partnerimin" + sarılma dokunus Kaç Kalp maddelerinde
-v108_kk_romantik_01	cut	C2		ilişkiyi puanlıyor ("hiç bırakmadık")
+v105_kk_romantik_06	cut	C8		Partnerimin + sarılma dokunus Kaç Kalp maddelerinde
+v108_kk_romantik_01	cut	C2		"ilişkiyi puanlıyor (""hiç bırakmadık"")"
 v108_kk_romantik_02	keep	K		
 v108_kk_romantik_03	cut	C2 C8		çekimi puanlıyor; v112_fl_kk_03 aynı fikir
 v108_kk_romantik_04	cut	C6		sosyal istenirlik; onarım konusu
-v108_kk_romantik_05	keep	K		
+v108_kk_romantik_05	rewrite	C4 R1		"birleştirme incelemesi: eşin az kalbi ""beni özlemiyor"" diye okunur (Lemay & Clark 2008); kendi ritüel tercihine döndü"
 v108_kk_romantik_06	cut	C2		eşin yanında rahatlığı puanlıyor; d_045 olumlu hâli soruyor
 gs_romantik_01	retag	R6	construct=self_disclosure	yapı içerikten: kendini anlatma / tercih
 gs_romantik_02	retag	R6	construct=play	oyun: emoji
@@ -91,7 +91,7 @@ pr_romantik_11	cut	C8		d_013 bizim şarkımız
 v105_ct_romantik_01	keep	K		
 v105_ct_romantik_02	keep	K		
 v105_ct_romantik_03	keep	K		
-rg_romantik_01	rewrite	C6 R3		üçüncü buluşma çiftte anlamsız → Bize Göre: "seni seviyorum" sıklığı
+rg_romantik_01	rewrite	C6 R3		"üçüncü buluşma çiftte anlamsız → Bize Göre: ""seni seviyorum"" sıklığı"
 rg_romantik_02	rewrite	R3		bayrak → Bize Göre (aylık anma)
 rg_romantik_03	rewrite	R3		bayrak → Bize Göre (ortak çalma listesi)
 rg_romantik_04	cut	C8		Sevgililer Günü bakışı gs_romantik_05
@@ -130,7 +130,7 @@ wyr_romantik_06	keep	K
 wyr_romantik_07	keep	K		
 wyr_romantik_08	keep	K		
 v108_wwyd_romantik_01	keep	K		
-v108_wwyd_romantik_02	rewrite	R7		"ne yaparsınız/ikinizin" → tek kişiye sen
+v108_wwyd_romantik_02	rewrite	R7		ne yaparsınız/ikinizin → tek kişiye sen
 v108_wwyd_romantik_03	rewrite	R3		üçüncü seçenek bozuk Türkçe; dört makul yol
 v108_wwyd_romantik_04	cut	C7		garson hatası: ilişkiye kanca yok
 v108_wwyd_romantik_05	keep	K		
@@ -149,7 +149,7 @@ v109_who_romantik_02	keep	K
 who_romantik_01	cut	C4		kim daha çok beraber kalmak ister: yatırım karşılaştırması
 who_romantik_02	cut	C3 C8		öbürü unutur ima; v108_who_evlilik_01 aynı
 who_romantik_03	cut	C4		kim daha çok sarılmak ister
-who_romantik_04	rewrite	C4 R1		"daha iyi sürpriz yapar" yarışı → sevimli tuhaflık
+who_romantik_04	rewrite	C4 R1		daha iyi sürpriz yapar yarışı → sevimli tuhaflık
 who_romantik_05	cut	C4		kim daha çok özlüyor
 who_romantik_06	retag	R6	construct=play	film zevki: oyun
 who_romantik_07	cut	C4		kim önce mesaj atar: yatırım karşılaştırması

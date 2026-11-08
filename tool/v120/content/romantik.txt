@@ -270,3 +270,7 @@ tr: Kendini pek sevilesi bulmadığın günlerde, benden ne görmek sana iyi gel
 
 # v120_ro_md_12 merdiven depth=3 tone=deep construct=shared_meaning
 tr: Birlikte yaşlandığımızı düşününce, aramızda hiç değişmesin istediğin şey ne?
+
+// birleştirme incelemesi
+# v120_ro_kk_90 kac_kalp pack=romantik tone=light depth=1 construct=self_disclosure te=yakınlık fu=curiosity replaces=v108_kk_romantik_05
+tr: Ayrı geçen bir günün sonunda kavuşmayı küçük bir ritüelle karşılamak hoşuma gider.
