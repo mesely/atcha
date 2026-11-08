@@ -1643,7 +1643,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get faceChallengeThen => 'Sonra yaz';
 
   @override
-  String get faceConversationHint => 'Önce yazmak, sonra yüz yüze konuşmak iyi gelebilir.';
+  String get faceConversationHint =>
+      'Önce yazmak, sonra yüz yüze konuşmak iyi gelebilir.';
 
   @override
   String todayGreeting(String greeting, String name) {
@@ -1679,7 +1680,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get presenceAlmost => 'Cevabın yolda; ulaşınca ikisi birlikte açılır';
 
   @override
-  String get presenceBoth => 'İkiniz de cevapladınız. Birlikte açmaya ne dersiniz?';
+  String get presenceBoth =>
+      'İkiniz de cevapladınız. Birlikte açmaya ne dersiniz?';
 
   @override
   String get presenceRevealed => 'Cevaplar açıldı. Bir tepki bırak.';
@@ -2302,7 +2304,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get memoriesAdd => 'Anı ekle';
 
   @override
-  String get memoriesEmptyTitle => 'İlk anınızı birlikte saklamak ister misiniz?';
+  String get memoriesEmptyTitle =>
+      'İlk anınızı birlikte saklamak ister misiniz?';
 
   @override
   String get memoriesEmptyBody =>
@@ -2350,7 +2353,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get usDatesEmptyBody =>
-      'Doğum günlerini, yıldönümünüzü ve size özel günleri ekleyin. Yaklaştıklarında burada belirsinler.';
+      'Doğum günleri, yıldönümünüz ve size özel günler burada durabilir; yaklaştıkça öne çıkarlar.';
 
   @override
   String get usDatesEmptyAction => 'Tarih ekle';
@@ -4762,7 +4765,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get capsuleReadyTitle => 'Açılmaya hazır';
 
   @override
-  String get capsuleReadyBody => 'Kapsülünün günü geldi. Birlikte açmaya ne dersiniz?';
+  String get capsuleReadyBody =>
+      'Kapsülünün günü geldi. Birlikte açmaya ne dersiniz?';
 
   @override
   String get capsuleOpenMine => 'Kapsülümü aç';
@@ -5793,8 +5797,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bir yere <i>oturup</i> konuşmak ister misiniz?';
 
   @override
-  String get monthlyPauseLead =>
-      'Çözmek gerekmiyor. Birbirinizi duymak yeter.';
+  String get monthlyPauseLead => 'Çözmek gerekmiyor. Birbirinizi duymak yeter.';
 
   @override
   String monthlyPauseTopic(String topic) {
@@ -6033,7 +6036,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get memoriesPromptEyebrow => 'Bir an ekleyin';
 
   @override
-  String get memoriesEmptyHeadline => 'İlk anınızı birlikte <i>saklayın</i>.';
+  String get memoriesEmptyHeadline =>
+      'İlk anınızı birlikte <i>saklamak</i> ister misiniz?';
 
   @override
   String get konusLead => 'Cevaplarınızın üzerine, kendi hızınızda.';
@@ -6238,24 +6242,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String resultHeadlineSome(String total, String same) {
-    return '$total sorunun <i>$same</i> ortak zemin;\nfarklar konuşmaya değer';
+    return '$total sorunun <i>$same</i>\naynı yerdeydiniz';
   }
 
   @override
   String resultHeadlineAll(String total) {
-    return '$total sorunun <i>hepsinde</i> aynı yerdeydiniz;\nnedenleriniz de aynı mı?';
+    return '<i>Hepsinde</i> aynı yerdeydiniz;\nnedenleri de aynı mı?';
   }
 
   @override
-  String get resultHeadlineNone =>
-      'Bu turda <i>hep farklı</i> yerlerdeydiniz:\nöğrenecek çok şey var';
+  String get resultHeadlineNone => 'Bu turda <i>farklı yerlerdeydiniz</i>';
 
   @override
   String get resultHeadlineOneSame => 'Bu soruda <i>aynı yerdeydiniz</i>';
 
   @override
-  String get resultHeadlineOneDiff =>
-      'Bu soruda <i>farklı yerlerdeydiniz</i>:\nkonuşmaya değer';
+  String get resultHeadlineOneDiff => 'Bu soruda <i>farklı yerlerdeydiniz</i>';
 
   @override
   String get resultHeadlineWaiting => 'Senin cevapların <i>hazır</i>';
@@ -6265,7 +6267,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get resultLead =>
-      'Bu bir uyum puanı değil; sadece bugün nerede buluştuğunuzun fotoğrafı.';
+      'Bu bir uyum puanı değil. Farklı cevaplar, birbirinizi tanımanın en kısa yolu.';
 
   @override
   String get resultLater => 'Sonra';

@@ -402,7 +402,7 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('duel-leader')));
         await tester.pump();
         expect(find.text('1 / 63'), findsOneWidget);
-        expect(find.textContaining('seçiyor'), findsOneWidget);
+        expect(find.textContaining('seçiyor…'), findsOneWidget);
         // The partner picked the other side: a visible conflict, still round 1.
         repo.partnerSide = 'challenger';
         await pump();

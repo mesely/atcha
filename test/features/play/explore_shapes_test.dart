@@ -151,7 +151,7 @@ void main() {
         padding: const EdgeInsets.symmetric(horizontal: 24),
         child: SoloGamesShelf(
           games: [
-            ('predict', const LocalizedText({'tr': 'Ne Kadar Benziyoruz?'})),
+            ('predict', const LocalizedText({'tr': 'Yan Yana'})),
             ('who_more', const LocalizedText({'tr': 'Hangimiz Daha...?'})),
             ('this_or_that', const LocalizedText({'tr': 'Bu mu, O mu?'})),
           ],

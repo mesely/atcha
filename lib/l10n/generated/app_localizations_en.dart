@@ -6173,7 +6173,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memoriesPromptEyebrow => 'Add a moment';
 
   @override
-  String get memoriesEmptyHeadline => 'Keep your first memory <i>together</i>.';
+  String get memoriesEmptyHeadline =>
+      'Would you like to <i>keep</i> your first memory together?';
 
   @override
   String get konusLead => 'On top of your answers, at your own pace.';
@@ -6378,17 +6379,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String resultHeadlineSome(String total, String same) {
-    return 'Common ground on <i>$same</i> of $total;\nthe differences are worth a talk';
+    return 'Same place on <i>$same</i> of $total';
   }
 
   @override
   String resultHeadlineAll(String total) {
-    return 'On <i>all</i> of $total you were in the same place;\nare your reasons the same too?';
+    return 'Same place on <i>all</i> of them;\nare the reasons the same too?';
   }
 
   @override
   String get resultHeadlineNone =>
-      'This round you were in <i>different places</i>:\nso much to learn';
+      'This round you were in <i>different places</i>';
 
   @override
   String get resultHeadlineOneSame =>
@@ -6396,7 +6397,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resultHeadlineOneDiff =>
-      'On this question you were in <i>different places</i>:\nworth a talk';
+      'On this question you were in <i>different places</i>';
 
   @override
   String get resultHeadlineWaiting => 'Your answers are <i>ready</i>';
@@ -6406,7 +6407,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resultLead =>
-      'This is not a match score; only a photo of where you met today.';
+      'This is not a match score. Different answers are the shortest way to know each other.';
 
   @override
   String get resultLater => 'Later';

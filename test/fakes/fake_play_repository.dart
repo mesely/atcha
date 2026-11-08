@@ -193,9 +193,9 @@ abstract final class PlayFixtures {
     'games': [
       {
         'id': 'predict',
-        'title': _t('Ne Kadar Benziyoruz?'),
+        'title': _t('Yan Yana'),
         'subtitle': _t(
-          'Beş soru. İkiniz de kendiniz için cevaplayın, sonra yan yana görün.',
+          'Beş soru. İkiniz de kendinizi anlatırsınız; farklar en güzel sohbetler.',
         ),
         'mode': 'predict',
         'round_size': 5,

@@ -10,9 +10,9 @@ abstract final class SeedContent {
   static const List<Map<String, Object?>> catalogGames = [
     {
       'id': 'predict',
-      'title': {'tr': 'Ne Kadar Benziyoruz?', 'en': 'How Alike Are We?'},
+      'title': {'tr': 'Yan Yana', 'en': 'Side by Side'},
       'subtitle': {
-        'tr': 'Beş soru. İkiniz de kendiniz için cevaplayın, sonra yan yana görün.',
+        'tr': 'Beş soru. İkiniz de kendinizi anlatırsınız; farklar en güzel sohbetler.',
         'en': 'Five questions. You each answer for yourself, then see them side by side.',
       },
       'mode': 'match',
@@ -1196,7 +1196,7 @@ abstract final class SeedContent {
 
   /// Game family titles by id (`game_types.title`).
   static const Map<String, Map<String, Object?>> gameTitles = {
-    'predict': {'tr': 'Ne Kadar Benziyoruz?', 'en': 'How Alike Are We?'},
+    'predict': {'tr': 'Yan Yana', 'en': 'Side by Side'},
     'who_more': {'tr': 'Hangimiz Daha...?', 'en': 'Which of Us...?'},
     'this_or_that': {'tr': 'Bu mu, O mu?', 'en': 'This or That?'},
     'red_green': {

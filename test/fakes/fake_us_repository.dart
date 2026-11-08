@@ -519,7 +519,7 @@ abstract final class LocalizedTextFixture {
   static const gelecek = LocalizedText({'tr': 'Gelecek', 'en': 'Future'});
   static const eglenceli = LocalizedText({'tr': 'Eğlenceli', 'en': 'Fun'});
   static const predict = LocalizedText({
-    'tr': 'Ne Kadar Benziyoruz?',
+    'tr': 'Yan Yana',
     'en': 'How Well Do You Know Me?',
   });
   static const thisOrThat = LocalizedText({

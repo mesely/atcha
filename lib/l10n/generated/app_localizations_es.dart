@@ -5949,8 +5949,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Bir yere <i>oturup</i> konuşmak ister misiniz?';
 
   @override
-  String get monthlyPauseLead =>
-      'Çözmek zorunda değilsiniz. Sadece birbirinizi duyun.';
+  String get monthlyPauseLead => 'Çözmek gerekmiyor. Birbirinizi duymak yeter.';
 
   @override
   String monthlyPauseTopic(String topic) {
@@ -6189,7 +6188,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get memoriesPromptEyebrow => 'Bir an ekleyin';
 
   @override
-  String get memoriesEmptyHeadline => 'İlk anınızı birlikte <i>saklayın</i>.';
+  String get memoriesEmptyHeadline =>
+      'İlk anınızı birlikte <i>saklamak</i> ister misiniz?';
 
   @override
   String get konusLead => 'Cevaplarınızın üzerine, kendi hızınızda.';
@@ -6399,7 +6399,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String resultHeadlineAll(String total) {
-    return '$total sorunun <i>hepsinde</i>\naynı yerdeydiniz';
+    return '<i>Hepsinde</i> aynı yerdeydiniz;\nnedenleri de aynı mı?';
   }
 
   @override
@@ -6419,7 +6419,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get resultLead =>
-      'Bu bir uyum puanı değil; sadece bugün nerede buluştuğunuzun fotoğrafı.';
+      'Bu bir uyum puanı değil. Farklı cevaplar, birbirinizi tanımanın en kısa yolu.';
 
   @override
   String get resultLater => 'Sonra';
@@ -6715,7 +6715,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get todaySealedBody => 'Yalnızca ikiniz açabilirsiniz';
 
   @override
-  String get todayStartersEyebrow => 'Konuşmaya bir yerden başlayın';
+  String get todayStartersEyebrow => 'Konuşmaya bir yerden başlamak için';
 
   @override
   String get todayStarterRemind => 'Bu bana bir şey hatırlattı';

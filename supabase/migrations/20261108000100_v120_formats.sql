@@ -72,7 +72,7 @@ on conflict (id) do nothing;
 -- ─── game families ───────────────────────────────────────────────────────────
 update public.game_types set
   title = title || '{"tr": "Yan Yana", "en": "Side by Side"}'::jsonb,
-  subtitle = subtitle || '{"tr": "Beş soru. İkiniz de kendinizi anlatın, sonra yan yana okuyun: farklar en güzel sohbetler.", "en": "Five questions. Each of you answers for yourself, then read them side by side: the differences make the best conversations."}'::jsonb
+  subtitle = subtitle || '{"tr": "Beş soru. İkiniz de kendinizi anlatırsınız; farklar en güzel sohbetler.", "en": "Five questions. Each of you answers for yourself; the differences make the best conversations."}'::jsonb
 where id = 'predict';
 
 update public.game_types set is_active = false where id in ('red_green', 'guess');
@@ -87,7 +87,7 @@ insert into public.game_types (id, title, subtitle, mode, round_size, sort_order
    '{"tr": "Beş durum. Her biri bize uyar mı, konuşalım mı, yoksa bize göre değil mi? Kuralları siz koyarsınız.", "en": "Five situations. Does each suit us, should we talk, or is it not for us? You set the rules."}'::jsonb,
    'match', 5, 40, true, 'game'),
   ('fark_ettim', '{"tr": "Fark Ettim", "en": "I Noticed"}'::jsonb,
-   '{"tr": "Üç kart. Onda fark ettiğin güzel bir şeyi ve bunun onun hakkında ne söylediğini yaz.", "en": "Three cards. Write something good you noticed in them and what it says about them."}'::jsonb,
+   '{"tr": "Üç kart. Onda fark ettiğin güzel bir şeyi ve bunun onun hakkında ne söylediğini yazmak için.", "en": "Three cards. Write something good you noticed in them and what it says about them."}'::jsonb,
    'match', 3, 16, true, 'quiz'),
   ('merdiven', '{"tr": "Merdiven", "en": "The Ladder"}'::jsonb,
    '{"tr": "Beş basamak. Hafif başlar, her basamakta biraz daha derine iner. Acele yok.", "en": "Five steps. It starts light and goes a little deeper with each step. No hurry."}'::jsonb,

@@ -71,7 +71,7 @@ Bunun yerine soru bankası, bağlanma kuramının **iki işlevini** hedefler:
 - 43 boylamsal çalışmada ilişki kalitesinin en güçlü yordayıcıları **ilişkiye özgü algılar** (algılanan eş bağlılığı, takdir, cinsel doyum, algılanan eş memnuniyeti, çatışma); bireysel farklar ve benzerlik çok az ekliyor (Joel vd. 2020 ✔).
 - Çiftlerde duygusal yakınsama zamanla oluşabiliyor, ama bu bir *süreç*, bir test sonucu değil (Gonzaga, Campos & Bradbury 2007 ✔).
 
-**Neşter.** "Beş sorunun beşinde aynı yerdeydiniz" + özel kutlama sahnesi, kullanıcıya *aynı olmak iyidir* dersini veriyordu [A]. Yeni çerçeve: **aynı cevaplar "ortak zemin", farklı cevaplar "yeni bir şey öğrendiniz"** — ikisi de eşit değerde, hiçbiri skor değil. Oyunun adı da *Yan Yana* oldu.
+**Neşter.** "Beş sorunun beşinde aynı yerdeydiniz" + özel kutlama sahnesi, kullanıcıya *aynı olmak iyidir* dersini veriyordu [A]. Yeni çerçeve: kutlama sahnesi kalktı; başlık yalnızca ne olduğunu söyler ("Beş sorunun üçünde aynı yerdeydiniz"), her sonucun altındaki satır **"Bu bir uyum puanı değil. Farklı cevaplar, birbirinizi tanımanın en kısa yolu."** der; hepsi aynıysa başlık "nedenleri de aynı mı?" diye merak açar. Aynı ve farklı eşit değerde, hiçbiri skor değil (başlığa sığdırılan uzun çerçeve küçük ekranda altı satıra taşıyordu; açıklama alt satıra indi). Oyunun adı da *Yan Yana* oldu.
 
 ### 2.4 "Beni ne kadar tanıyorsun?" zayıf ve bazen zararlı
 

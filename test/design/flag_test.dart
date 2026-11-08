@@ -44,7 +44,6 @@ void main() {
                         const SizedBox(width: 12),
                         Expanded(
                           child: AtPaper(
-                            padding: const EdgeInsets.all(20),
                             child: Column(
                               children: [
                                 const AtFlag(green: true, height: 92),

@@ -388,7 +388,7 @@ abstract final class Round4Fixtures {
         'games': [
           {
             'id': 'predict',
-            'title': _t('Ne Kadar Benziyoruz?', 'How Well Do You Know Me?'),
+            'title': _t('Yan Yana', 'Side by Side'),
             'mode': 'predict',
             'round_size': 5,
             'question_count': 5,

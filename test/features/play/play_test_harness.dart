@@ -191,7 +191,7 @@ DiscussionDetail roundResultDetail(
     'kind': 'game',
     'category': 'game',
     'game_type_id': session.gameTypeId,
-    'title': const {'tr': 'Ne Kadar Benziyoruz?'},
+    'title': const {'tr': 'Yan Yana'},
     'total': session.items.length,
     'my_answered': session.items.length,
     'partner_answered': partnerAnswered ?? session.items.length,
