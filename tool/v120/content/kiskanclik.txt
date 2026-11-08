@@ -7,8 +7,6 @@
 # v120_ki_bg_01 bize_gore replaces=rg_kiskanclik_01
 tr: Eski sevgiliyle arkadaş kalmak.
 
-# v120_ki_bg_02 bize_gore construct=autonomy replaces=pr_kiskanclik_04
-tr: Müzik açmak ya da fotoğraf göstermek için birbirimizin telefonunu sormadan alabilmek.
 
 # v120_ki_bg_03 bize_gore construct=autonomy replaces=rg_kiskanclik_05
 tr: Bir iş arkadaşıyla mesai dışında baş başa yemeğe çıkmak.
@@ -71,13 +69,13 @@ tr: Bir kuşkuyu konuşurken en çok neye dikkat etmek isterim? // Suçlamadan k
 tr: Kendime güvenimi en çok ne besler? // İşimde iyi olmak // Arkadaşlarımın yanımda olması // Bedenime iyi bakmak // Sevildiğimi duymak // Kendime vakit ayırmak
 
 # v120_ki_sr_03 sirala construct=repair depth=3 te=onarım
-tr: Sarsılan bir güvenin yeniden kurulması için en çok ne gerekir? // İçten bir özür // Zaman // Tutarlı davranış // Açık bir konuşma // Birlikte yeni bir başlangıç
+tr: İçime bir kuşku düştüğünde beni en çok ne sakinleştirir? // Açık bir konuşma // Sıkı bir sarılma // Planların netleşmesi // Biraz zaman // Birlikte gülmek
 
 # v120_ki_sr_04 sirala construct=autonomy tone=light
 tr: Bir arkadaşlıkta bana en değerli gelen ne? // Sadakat // Birlikte gülmek // Dertleşebilmek // Yıllar geçse de değişmemek // Fikir alışverişi
 
 # v120_ki_sr_05 sirala construct=autonomy
-tr: Sevgilimin hayatında en çok hangi alanlarda yer almak isterim? // Arkadaş ortamında // İş hayatında // Ailesinde // Hobilerinde // Geçmişinde
+tr: Sevgilimin hayatında en çok hangi alanlarda yer almak isterim? // Arkadaş ortamında // İş hayatında // Ailesinde // Hobilerinde // Geçmişinin hikâyelerinde
 
 // Bu mu, O mu?
 # v120_ki_tt_01 this_or_that construct=repair
@@ -107,7 +105,7 @@ tr: Eski sevgilinle ortak bir arkadaşın düğününde karşılaşacaksın. Ne 
 tr: Hangimiz bir kuşkuyu tatlı bir şakayla dağıtmayı daha iyi bilir?
 
 # v120_ki_wm_02 who_more construct=play tone=light depth=1 te=neşe ev=none
-tr: Hangimiz dizideki kıskanç bir sahneye ekrandan laf yetiştirir?
+tr: Hangimiz dizideki kıskanç bir sahneye ekranın karşısından laf yetiştirir?
 
 # v120_ki_wm_03 who_more construct=play tone=light depth=1 te=neşe ev=none
 tr: Hangimiz bir arkadaş buluşmasından dönünce her şeyi en ince ayrıntısıyla anlatır?

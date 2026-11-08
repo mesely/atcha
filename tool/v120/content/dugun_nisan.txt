@@ -17,7 +17,7 @@ tr: Kız isteme gecesinde tuzlu kahve şakasını yaşatmak.
 tr: Kına gecesini gelin ve damat tarafının birlikte yapması.
 
 # v120_dn_bg_05 bize_gore construct=play te=neşe depth=1
-tr: Nikâhta 'evet' derken ayağa basma geleneğini yaşatmak.
+tr: Nikâhta “evet” derken ayağa basma geleneğini yaşatmak.
 
 # v120_dn_bg_06 bize_gore construct=family_boundaries
 tr: Düğünde bir geleneği sırf büyükler istiyor diye yaşatmak.
@@ -66,10 +66,10 @@ tr: Düğün telaşında bile birbirimize küçük molalar ayırmak bana iyi gel
 @ pack=dugun_nisan tone=light depth=2 construct=self_disclosure te=yakınlık fu=curiosity
 
 # v120_dn_md_01 merdiven depth=1 te=neşe
-tr: Çocukken bir düğünde yaptığın bir yaramazlık hatırlıyor musun?
+tr: Çocukken bir düğünde yaptığın bir yaramazlığı hatırlıyor musun?
 
 # v120_dn_md_02 merdiven depth=1
-tr: Ailende düğün fotoğrafına bakmayı en çok sevdiğin kişi kim?
+tr: Ailende düğün fotoğraflarına bakmaya doyamadığın çift hangisi?
 
 # v120_dn_md_03 merdiven depth=1
 tr: Nikâh şekeri, davetiye gibi sakladığın küçük bir düğün hatırası var mı?
@@ -84,7 +84,7 @@ tr: Annenle babanın nasıl evlendiğini ilk kimden, nasıl duymuştun?
 tr: Kına gecesinde okunan türkülerden hangisi sana dokunuyor?
 
 # v120_dn_md_07 merdiven depth=2
-tr: Bir düğünde 'ben de böyle bir an isterdim' dediğin oldu mu?
+tr: Bir düğünde “ben de böyle bir an isterdim” dediğin oldu mu?
 
 # v120_dn_md_08 merdiven depth=2
 tr: Bir aile büyüğünün evlilik hakkında sana söylediği, aklında kalan bir söz var mı?

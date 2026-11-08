@@ -124,7 +124,7 @@ tr: Paradan konuşmak: yürürken mi, masada kâğıt kalemle mi? // Yürürken 
 tr: Partnerin sana söylemeden bir yere bağış yapmış, sonradan duydun. Ne yaparsın? // Neye bağış yaptığını merakla sorarım // Güzel bir şey, sevindiğimi söylerim // Büyük tutarlarda haberleşmeyi konuşuruz // Bir dahakine birlikte yapmayı öneririm
 
 # v120_pa_ww_02 what_would_you_do replaces=v108_wwyd_para_03
-tr: Büyük bir hedef için birlikte biriktirirken partnerin kendine küçük bir keyif aldı. Ne yaparsın? // Küçük keyiflere de yer olmalı derim // Neye aldığını sorup sevinirim // Bir sonraki ay dengeleriz derim // Hedefimize birlikte bir göz atmayı öneririm
+tr: Büyük bir hedef için birlikte biriktirirken partnerin kendine ufak bir hediye aldı. Ne yaparsın? // Küçük keyiflere de yer olmalı derim // Ne aldığını sorup sevinirim // Bir sonraki ay dengeleriz derim // Hedefimize birlikte bir göz atmayı öneririm
 
 # v120_pa_ww_03 what_would_you_do construct=self_disclosure replaces=v108_wwyd_para_05
 tr: Yeni bir telefon almak istiyorsun ama eskisi hâlâ çalışıyor. Ne yaparsın? // Bozulana kadar beklerim // Sevgilimle konuşup karar veririm // Kampanyayı bekleyip alırım // Eskisini satıp farkı denkleştiririm

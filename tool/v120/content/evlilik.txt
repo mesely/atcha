@@ -11,7 +11,7 @@ tr: Ortak hayatta para: tek bir hesap mı, ayrı hesaplar ve ortak bir kumbara m
 @ pack=evlilik tone=deep depth=2 construct=shared_meaning te=yakınlık fu=validate
 
 # v120_ev_kk_01 kac_kalp construct=autonomy
-tr: Evlilik bir yarış değil; kendimizi çevremizdeki çiftlerle kıyaslamak istemiyorum.
+tr: Çevremizdeki çiftlerin hayatlarını görünce bazen kendimizi kıyaslarken buluyorum.
 
 # v120_ev_kk_02 kac_kalp depth=3
 tr: Resmî bir imzadan çok, her gün yeniden seçilmek bana önemli geliyor.
@@ -32,14 +32,14 @@ tr: Ortak hayatın ilk yıllarında birlikte bolca acemilik yapmayı göze alıy
 tr: Sence bir evliliğin ilk yılını en çok ne zorlar? // Alışkanlıkları birleştirmek // Ailelerin beklentileri // Para // Romantizmi korumak // Kendine alan bulmak
 
 # v120_ev_pr_02 predict tone=light construct=appreciation te=takdir
-tr: Uzun yıllardır evli çiftlerde en çok neye imrenirsin? // Birbirlerine şakalarına // Zor günde yan yana durmalarına // Hâlâ el ele yürümelerine // Birbirlerine saygılarına
+tr: Uzun yıllardır evli çiftlerde en çok neye imrenirsin? // Birbirleriyle şakalaşmalarına // Zor günde yan yana durmalarına // Hâlâ el ele yürümelerine // Birbirlerine saygılarına
 
 // ---- Sırala
 # v120_ev_sr_01 sirala depth=3 fu=validate
 tr: Evlilik fikrinde seni en çok ne tedirgin eder? // Özgürlüğümü kaybetmek // Ailelerin araya girmesi // Rutine düşmek // Para kaygıları // Zamanla uzaklaşmak
 
 # v120_ev_sr_02 sirala construct=family_boundaries
-tr: Ailelerimizin evliliklerinden hangisini kendi hayatımıza taşımak isterdin? // Birbirlerine bağlılıklarını // Sofra kültürlerini // Tartışmayı kapatma biçimlerini // Bayram ve misafir geleneklerini // Birbirleriyle şakalaşmalarını
+tr: Büyüdüğün evden kendi evimize en çok neyi taşımak isterdin? // Sofra kültürünü // Tartışmayı kapatma biçimini // Bayram ve misafir geleneklerini // Evdeki şakalaşmayı // Birbirine sahip çıkmayı
 
 # v120_ev_sr_03 sirala te=yakınlık
 tr: Evlilikte “biz” olmanın en güzel yanı sence hangisi? // Yalnız olmadığını bilmek // Birlikte büyümek // Bir ev, bir sofra // Aynı esprilere gülmek // Zor günde bir omuz
@@ -48,7 +48,7 @@ tr: Evlilikte “biz” olmanın en güzel yanı sence hangisi? // Yalnız olmad
 tr: Evlilik konusunda fikirlerini en çok ne etkiledi? // Ailemin evliliği // Arkadaşlarımın deneyimleri // Kendi hayallerim // Dizi ve filmler // Ekonomik koşullar
 
 # v120_ev_sr_05 sirala construct=appreciation te=takdir
-tr: Bir evlilikte en çok hangi sözü sık duymak istersin? // “İyi ki” // “Teşekkür ederim” // “Haklısın” // “Özür dilerim” // “Seninleyim”
+tr: Evlilikte hangi sözü daha sık duymak istersin? // “İyi ki” // “Teşekkür ederim” // “Haklısın” // “Özür dilerim” // “Seninleyim”
 
 // ---- Bu mu, O mu? (birlikte kuracağımız hayattan somut seçimler)
 @ pack=evlilik tone=light depth=2 construct=shared_meaning te=merak fu=curiosity
@@ -90,7 +90,7 @@ tr: Yakın bir arkadaşınız boşanıyor ve bu seni de düşündürdü. Ne yapa
 tr: Evlenmeyi şimdilik düşünmüyorsunuz ama çevreniz sürekli soruyor. Ne yaparsın? // Gülüp geçerim // “Bu bizim kararımız” derim // Sevgilimle ortak bir cevap buluruz // Yakın olanlara içtenlikle anlatırım
 
 # v120_ev_ww_04 what_would_you_do construct=shared_meaning fu=action
-tr: Kendinize söz verdiğiniz haftalık baş başa akşamı bir süredir yapamıyorsunuz. Ne yaparsın? // Takvime yeniden koyarım // Daha kısa bir ritüele çeviririz // Neden kaçtığını konuşuruz // Bu hafta sürpriz bir akşam hazırlarım
+tr: Birbirinize söz verdiğiniz haftalık baş başa akşamı bir süredir yapamıyorsunuz. Ne yaparsın? // Takvime yeniden koyarım // Daha kısa bir ritüele çevirmeyi öneririm // Neden aksadığını konuşmayı öneririm // Bu hafta sürpriz bir akşam hazırlarım
 
 # v120_ev_ww_05 what_would_you_do depth=3 fu=validate ev=laurenceau_1998
 tr: Evlilik hakkında konuşurken sevgilin, senin hiç düşünmediğin bir korkusunu anlattı. Ne yaparsın? // Sözünü kesmeden dinlerim // Bu korkunun nereden geldiğini sorarım // Kendi korkumu da anlatırım // Ona sarılıp teşekkür ederim
@@ -117,7 +117,7 @@ tr: Hangimiz evdeki küçük ritüellere yenisini eklemeye daha meraklı?
 tr: Hangimiz ortak kararlarda “bir gece düşünelim” der?
 
 # v120_ev_wm_04 who_more depth=2
-tr: Hangimiz “biz” diye konuşmaya daha erken başladı?
+tr: Hangimiz başkalarına bizden söz ederken daha çok gülümser?
 
 # v120_ev_wm_05 who_more te=hayal
 tr: Hangimiz uzun vadeli planlarda daha çok hayal kurar?

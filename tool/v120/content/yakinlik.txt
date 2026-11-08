@@ -29,7 +29,7 @@ tr: Baş başa bir geceyi senin için güzel yapan en önemli şey hangisi? // A
 tr: Yakınlıkla ilgili bir konuyu açmanın sana en rahat gelen yolu hangisi? // Yürürken konuşmak // Yazarak anlatmak // Sakin bir akşam konuşmak // Şakayla başlamak
 
 # v120_ya_sr_03 sirala replaces=v108_yk_sr_04
-tr: Dokunuş sana en çok neyi anlatıyor? // Şefkat // Güven // Oyunculuk // Arzu
+tr: Dokunuş sana en çok neyi anlatıyor? // Şefkat // Güven // Oyunbazlık // Arzu
 
 # v120_ya_wm_01 who_more replaces=v108_yk_who_05
 tr: Hangimiz yakınlaşmadan önce biraz sohbete ihtiyaç duyar?

@@ -5,7 +5,7 @@
 
 // Kaç Kalp
 # v120_ai_kk_01 kac_kalp construct=autonomy
-tr: Aileme yakın olmakla kendi yolumu çizmek bende yan yana durabiliyor.
+tr: Aileme yakın kalırken kendi yolumu da çizebildiğimi hissediyorum.
 
 # v120_ai_kk_02 kac_kalp construct=responsiveness fu=validate
 tr: Çocukluğumdan bir anıyı anlatırken sevgilimin merakla soru sorması hoşuma gidiyor.
@@ -27,7 +27,7 @@ tr: Aileden birinin tavsiyesi sana yersiz geldiğinde ne yaparsın? // Dinler, k
 tr: Çocukken ailende senin rolün hangisiydi? // Uslu olan // Şakacı olan // Arabulucu // Biraz asi olan // Herkesin derdini dinleyen
 
 # v120_ai_pr_03 predict depth=3 construct=shared_meaning te=hayal
-tr: Bir gün çocuğumuz olursa, onu büyütürken neyi kendi ailenden farklı yapmak isterdin? // Daha çok konuşmak // Daha az kaygılanmak // Daha çok birlikte oynamak // Kararlara onu da katmak // Henüz hiç düşünmedim
+tr: Bir gün çocuk büyütsen, neyi kendi ailenden farklı yapmak isterdin? // Daha çok konuşmak // Daha az kaygılanmak // Daha çok birlikte oynamak // Kararlara onu da katmak // Bu bana uzak bir soru
 
 // Bize Göre (bayrağın yerine)
 @ pack=aile tone=deep depth=2 construct=family_boundaries te=yakınlık fu=curiosity
@@ -48,7 +48,7 @@ tr: Bayram tatilinin bir gününü yalnızca ikimize ayırmak.
 tr: Aile grubundaki her mesaja hemen cevap yetiştirmemek.
 
 # v120_ai_bg_06 bize_gore replaces=rg_aile_10
-tr: Ailelerimizle tanışmayı acele etmeden, ikimiz hazır hissedince yapmak.
+tr: Ailelerimizle tanışmayı, ilişkimiz ciddileşmeden önce de yapabilmek.
 
 # v120_ai_bg_07 bize_gore replaces=rg_aile_11
 tr: Ailelerimizle her yıl birlikte bir tatile çıkmak.
@@ -75,7 +75,7 @@ tr: Ailemizden gelen bir âdeti, anlamını tam bilmesek de sürdürmek.
 tr: Çocukluk evinde seni en çok ne mutlu ederdi? // Kalabalık sofralar // Akşam herkesin eve dönmesi // Kardeş ya da kuzenlerle oyunlar // Misafirli geceler // Kendi küçük köşem
 
 # v120_ai_sr_02 sirala
-tr: Ailende en çok kimden bir şey öğrendin? // Annemden // Babamdan // Bir büyükanne ya da büyükbabadan // Bir kardeş ya da kuzenden // Bir teyze, hala, dayı ya da amcadan
+tr: Ailende bir şey öğrenmenin en güzel yolu hangisiydi? // Yanında yaparak // Hikâye dinleyerek // Sabırla tekrar ederek // Kendi başıma deneyip yanılarak
 
 # v120_ai_sr_03 sirala depth=1
 tr: Çocukken evinizde en çok ne konuşulurdu? // Geçim ve para // Akrabalar // Okul ve dersler // Haberler ve siyaset // Yemek
@@ -97,7 +97,7 @@ tr: Büyüklerden dinlemek: gençlik aşk hikâyeleri mi, zor yılların hikâye
 tr: Ailemizden kalan bir eşya: evde kullanmak mı, özenle saklamak mı? // Evde kullanmak // Özenle saklamak
 
 # v120_ai_tt_03 this_or_that depth=1 construct=autonomy
-tr: Aile tarifini: birebir aynı yapmak mı, kendimize göre değiştirmek mi? // Birebir aynı // Kendimize göre
+tr: Aileden kalan bir tarif: birebir aynısı mı, bize göre bir yorum mu? // Birebir aynısı // Bize göre bir yorum
 
 // Sen Olsan Ne Yapardın?
 # v120_ai_ww_01 what_would_you_do construct=responsiveness te=duyarlılık replaces=v109_wwyd_aile_01

@@ -5,7 +5,7 @@
 @ pack=iletisim tone=light depth=1 construct=self_disclosure te=yakınlık fu=curiosity
 
 # v120_il_dl_01 daily pres=tiny_challenge replaces=d_113
-tr: Bugün gününden sıradan bir ayrıntıyı birbirinize anlatmaya ne dersiniz? Konuşarak ya da mesajla olur; sen ne anlattın?
+tr: Bugün günlerinizden sıradan bir ayrıntıyı birbirinize anlatmaya ne dersiniz? Konuşarak ya da mesajla olur; sen ne anlattın?
 
 # v120_il_dl_02 daily pres=tiny_challenge depth=2 fu=validate replaces=d_117
 tr: Bugün gününüzün iyi ve zor birer anını birbirinize anlatmak ister misiniz? Anlatmak sana nasıl geldi?
@@ -26,7 +26,7 @@ tr: Gün içinde başıma gelen küçük şeyleri akşam sevgilime anlatmayı ip
 tr: Haklı olduğumu düşündüğüm bir tartışmada bile, sesimi yükselttiysem özür dilemek bana zor gelmiyor.
 
 # v120_il_kk_05 kac_kalp replaces=v108_kk_iletisim_06
-tr: Tartışma dağılınca “asıl derdimiz neydi?” diye sorulması beni rahatlatıyor.
+tr: Tartışma konudan sapınca “asıl derdimiz neydi?” diye sorulması beni rahatlatıyor.
 
 # v120_il_kk_06 kac_kalp ev=gottman_1998
 tr: Zor bir konuyu suçlamadan açabildiğimde konuşmanın bambaşka aktığını görüyorum.
@@ -85,8 +85,6 @@ tr: Kırgınlığı şakayla karışık söylemek.
 # v120_il_bg_11 bize_gore depth=1 tone=light construct=responsiveness te=yakınlık
 tr: Eve gelince ilk on dakikayı günümüzü anlatmaya ayırmak.
 
-# v120_il_bg_12 bize_gore construct=capitalization te=yakınlık
-tr: Önemli bir haberi önce birbirimize, sonra başkalarına anlatmak.
 
 // Sırala: kendi önceliğini sıralar
 @ pack=iletisim tone=light depth=2 construct=self_disclosure te=merak fu=curiosity
@@ -155,7 +153,7 @@ tr: Hangimiz bir derdi anlatmaya “Sana bir şey diyeceğim” diye başlar?
 tr: Hangimiz sönen bir sohbeti güzel bir soruyla yeniden canlandırır?
 
 # v120_il_wm_05 who_more
-tr: Hangimiz telefonda vedalaşmayı daha çok uzatır?
+tr: Hangimiz bir mesajı göndermeden önce üç kez baştan yazar?
 
 // Hızlı Tur: iletişimden hafif ikilikler
 @ pack=iletisim tone=light depth=1 construct=play te=neşe fu=none

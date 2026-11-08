@@ -8,7 +8,7 @@
 tr: Bir evin sana ilk kez “yuva” gibi geldiği an hangisiydi?
 
 # v120_be_dl_02 daily depth=1 construct=play te=neşe fu=none pres=question fmt=choice replaces=k_be_d_09 ev=none
-tr: Pazar kahvaltısında hangisi yoksa sofra sana eksik gelir? // Menemen // Sucuklu yumurta // Bal kaymak // Sıcak simit
+tr: Pazar kahvaltısını birlikte hazırlarken sen hangi işi kaparsın? // Menemeni ben yaparım // Çayı demlerim // Sofrayı kurarım // Simit almaya inerim
 
 # v120_be_dl_03 daily depth=1 construct=support te=destek fu=validate pres=check_in fmt=scale replaces=k_be_d_16
 tr: Bu hafta ev işleri sana ne kadar ağır geldi? // Hafif geçti // Epey yordu
@@ -130,7 +130,7 @@ tr: Misafir gelmeden önce ortadaki her şeyi aceleyle bir dolaba tıkıştırma
 tr: Yatmadan önce salonu beş dakikada birlikte toplamak.
 
 # v120_be_bg_05 bize_gore replaces=v105_kk_bizim_evde_04
-tr: Eve büyük bir eşya alırken ikimizin de “evet” demesini beklemek.
+tr: Eve küçük eşyaları birbirimize sormadan alabilmek.
 
 # v120_be_bg_06 bize_gore
 tr: Ev işlerini ayda bir oturup, o ay kimin neye vakti olduğuna göre yeniden bölüşmek.
@@ -160,7 +160,7 @@ tr: Bu hafta partnerinin evde sessizce hallettiği, belki kimsenin görmediği b
 tr: Partnerinin evde yaptığı hangi küçük şey sana “burada düşünülüyorum” dedirtti?
 
 # v120_be_fe_03 fark_ettim
-tr: Partnerinin evde hatırlayıp sessizce hallettiği bir şey sana nasıl iyi geldi?
+tr: Partnerinin evde senin bir alışkanlığını hesaba kattığını fark ettiğin bir an hangisiydi?
 
 # v120_be_fe_04 fark_ettim
 tr: Yorgun olduğu bir gün bile partnerinin evde senin için yaptığı bir şey hangisiydi?

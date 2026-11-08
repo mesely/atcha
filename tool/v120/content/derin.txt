@@ -53,28 +53,28 @@ tr: Bir şeyi yapamayacağını düşündüğünde cesareti en çok nereden bulu
 @ pack=derin tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
 
 # v120_de_sr_01 sirala construct=self_expansion fu=action replaces=v105_sr_derin_01
-tr: Önümüzdeki ay ilişkimize en çok ne katmak isterim? // Daha çok kahkaha // Daha çok baş başa vakit // Daha çok yenilik // Daha çok derin sohbet // Daha çok dokunuş
+tr: Önümüzdeki ay ilişkimize en çok ne katmak isterdin? // Daha çok kahkaha // Daha çok baş başa vakit // Daha çok yenilik // Daha çok derin sohbet // Daha çok dokunuş
 
 # v120_de_sr_02 sirala construct=shared_meaning te=hayal replaces=v105_sr_derin_03
-tr: Önümüzdeki birkaç yılda hayatımda en çok neye yer açmak isterim? // Aileme // İşime // Sağlığıma // Arkadaşlarıma // Kendime ait bir uğraşa
+tr: Önümüzdeki birkaç yılda hayatında en çok neye yer açmak isterdin? // Aileme // İşime // Sağlığıma // Arkadaşlarıma // Kendime ait bir uğraşa
 
 # v120_de_sr_03 sirala construct=repair te=onarım fu=validate replaces=v105_sr_derin_04
-tr: Bir tartışmada beni en çok ne yaralar? // Sesin yükselmesi // Cevapsız kalmak // Alaycı bir ton // Geçmişin açılması
+tr: Bir tartışmada seni en çok ne yaralar? // Sesin yükselmesi // Cevapsız kalmak // Alaycı bir ton // Geçmişin açılması
 
 # v120_de_sr_04 sirala tone=light replaces=v105_sr_derin_05
-tr: Sıradan bir günü benim için güzel yapan ne? // Sevdiğim insanlar // Küçük bir başarı // Biraz huzur // Yeni bir şey denemek
+tr: Sıradan bir günü senin için güzel yapan ne? // Sevdiğim insanlar // Küçük bir başarı // Biraz huzur // Yeni bir şey denemek
 
 # v120_de_sr_05 sirala construct=shared_meaning te=hayal replaces=v105_sr_derin_06
-tr: Gelecekte beni en çok ne heyecanlandırıyor? // Yeni bir şehir // Büyüyen bir aile // Bir hayali gerçekleştirmek // Sakin bir hayat
+tr: Gelecekte seni en çok ne heyecanlandırıyor? // Yeni bir şehir // Büyüyen bir aile // Bir hayali gerçekleştirmek // Sakin bir hayat
 
 # v120_de_sr_06 sirala construct=curiosity ev=kardas_2022,sprecher_2013
-tr: Bir sohbeti benim için derin yapan ne? // Acele edilmemesi // Karşılıklı açılmak // İyi bir takip sorusu // Gece saatleri // Telefonların uzakta olması
+tr: Bir sohbeti senin için derin yapan ne? // Acele edilmemesi // Karşılıklı açılmak // İyi bir takip sorusu // Gece saatleri // Telefonların uzakta olması
 
 # v120_de_sr_07 sirala depth=3
-tr: Kendimle ilgili en kolay hangisini anlatırım? // Hayallerimi // Korkularımı // Çocukluğumu // Pişmanlıklarımı // Gurur duyduklarımı
+tr: Kendinle ilgili en kolay hangisini anlatırsın? // Hayallerimi // Korkularımı // Çocukluğumu // Pişmanlıklarımı // Gurur duyduklarımı
 
 # v120_de_sr_08 sirala
-tr: Zor bir kararda en çok neye kulak veririm? // İçimdeki sese // Mantığıma // Geçmiş tecrübelerime // Güvendiğim birinin fikrine
+tr: Zor bir kararda en çok neye kulak verirsin? // İçimdeki sese // Mantığıma // Geçmiş tecrübelerime // Güvendiğim birinin fikrine
 
 // Bu mu, O mu?
 @ pack=derin tone=light depth=1 construct=curiosity te=merak fu=curiosity
@@ -83,7 +83,7 @@ tr: Zor bir kararda en çok neye kulak veririm? // İçimdeki sese // Mantığı
 tr: Bu akşamki sohbet: eski anılarımız mı, gelecek hayallerimiz mi? // Eski anılarımız // Gelecek hayallerimiz
 
 # v120_de_tt_02 this_or_that depth=2 construct=self_disclosure replaces=tot_derin_04
-tr: Yılın geri kalanından: biraz daha huzur mu, biraz daha heyecan mı? // Biraz daha huzur // Biraz daha heyecan
+tr: Yılın geri kalanında: biraz daha huzur mu, biraz daha heyecan mı? // Biraz daha huzur // Biraz daha heyecan
 
 # v120_de_tt_03 this_or_that construct=self_expansion fu=action
 tr: Bu hafta sonu: yeni bir yerde uzun bir yürüyüş mü, evde gece yarısına kadar sohbet mi? // Yeni bir yerde yürüyüş // Evde gece yarısı sohbeti
@@ -185,7 +185,7 @@ tr: Bir dönem çok inandığın ama sonra bıraktığın bir hayalin var mı?
 tr: Kendinle ilgili geç fark ettiğin bir şey ne?
 
 # v120_de_mr_09 merdiven depth=2
-tr: Sana “tam da sen” dedirten bir alışkanlığın sence nereden geliyor?
+tr: Sana “işte bu tam ben” dedirten bir alışkanlığın sence nereden geliyor?
 
 # v120_de_mr_10 merdiven depth=2
 tr: Hayatında seni en çok cesaretlendiren kişi kimdi, bunu nasıl yapmıştı?

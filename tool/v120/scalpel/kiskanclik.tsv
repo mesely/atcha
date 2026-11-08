@@ -11,7 +11,7 @@ gs_kiskanclik_05	cut	C7		tek kelimelik tanıtım bilgisi
 pr_kiskanclik_01	cut	C8		'beğeni' üç maddede; pr_kiskanclik_08 ve wyr_kiskanclik_02 kalıyor
 pr_kiskanclik_02	retag	R6	construct=self_disclosure depth=3	ne huzursuz eder: kendi açılması, 'hiçbiri' seçeneği var
 pr_kiskanclik_03	cut	C8		v112_ki_sr_03 aynı fikir (iyi gelen cümle)
-pr_kiskanclik_04	rewrite	R3		telefon açıklığı makul norm farkı → bize_gore (sormadan alabilmek)
+pr_kiskanclik_04	cut	R3		telefon açıklığı makul norm farkı → bize_gore (sormadan alabilmek) (incelemede yeni hâli de çıktı)
 pr_kiskanclik_05	retag	R6	construct=self_disclosure depth=3	tanımadığın yakın arkadaş: kendi hissi
 pr_kiskanclik_06	cut	C7 C8		trivia; v107_d_02 aynı durum
 pr_kiskanclik_07	cut	C7 C8		belirsiz; wwyd/v112_an_ww_01 benzer

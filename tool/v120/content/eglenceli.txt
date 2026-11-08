@@ -46,8 +46,8 @@ tr: Bir dizide seni oynasalar, karakterin hangisi olurdu? // Herkesi güldüren 
 # v120_eg_pr_02 predict replaces=v105_te_eglenceli_05
 tr: Karaokede mikrofon sana gelse ne söylersin? // Arabesk bir klasik // Doksanlardan bir pop şarkısı // Avaz avaz bir rock şarkısı // Mikrofonu hemen paslarım
 
-# v120_eg_pr_03 predict fmt=text construct=self_disclosure replaces=pr_eglenceli_12
-tr: Küçükken evde ciddiye aldığın, şimdi seni gülümseten bir kural var mı?
+# v120_eg_pr_03 predict construct=self_disclosure replaces=pr_eglenceli_12
+tr: Küçükken evde ciddiye aldığın hangi kural bugün seni gülümsetiyor? // Yemekte konuşmamak // Islak saçla dışarı çıkmamak // Misafirin yanında son lokmayı almamak // Akşam ezanında evde olmak
 
 // ---- Hızlı Tur: ikilikler ortak bir sahneye bağlandı ----
 @ pack=eglenceli tone=light depth=1 construct=play te=neşe fu=none
@@ -77,16 +77,16 @@ tr: Gün içinde bana: sesli mesaj mı, yazılı mesaj mı? // Sesli mesaj // Ya
 tr: Hafta sonu: erken yatmak mı, geç kalkmak mı? // Erken yatmak // Geç kalkmak
 
 # v120_eg_hz_09 hizli_tur replaces=v105_ht_eglenceli_13
-tr: Dönerin yanında: ayran mı, şalgam mı? // Ayran // Şalgam
+tr: Gece yarısı acıkınca: dürüm mü söyleriz, mutfakta ne varsa mı? // Dürüm söyleriz // Mutfakta ne varsa
 
 # v120_eg_hz_10 hizli_tur
 tr: Pazar akşamı: erkenden pijama mı, son bir dışarı turu mu? // Erkenden pijama // Son bir dışarı turu
 
 # v120_eg_hz_11 hizli_tur replaces=v105_ht_eglenceli_15
-tr: Sabah yolda: simit mi, poğaça mı? // Simit // Poğaça
+tr: Pazar sabahı ekmek almaya: biri mi gitsin, ikimiz birlikte mi? // Biri gitsin // Birlikte gidelim
 
 # v120_eg_hz_12 hizli_tur replaces=v105_ht_eglenceli_16
-tr: Birlikte bir gece dışarıda: dans etmek mi, sohbet etmek mi? // Dans etmek // Sohbet etmek
+tr: Birlikte bir gece dışarıda: canlı müzik mi, stand-up mı? // Canlı müzik // Stand-up
 
 # v120_eg_hz_13 hizli_tur replaces=v105_ht_eglenceli_18
 tr: Kış akşamı elimizde: sahlep mi, sıcak çikolata mı? // Sahlep // Sıcak çikolata

@@ -152,7 +152,7 @@ tr: Arzum çoğu zaman önceden değil, yakınlaşmaya başlayınca uyanıyor.
 tr: Uzun zamandır birlikte olsak da sevgilimi yeniden keşfetmek beni heyecanlandırıyor.
 
 # v120_ar_kk_04 kac_kalp
-tr: “Hayır” dediğimde “peki ne istersin?” diye sorulması hoşuma gidiyor.
+tr: “Bugün değil” dediğimde yine de yakın kalabilmek, sarılabilmek hoşuma gidiyor.
 
 # v120_ar_kk_05 kac_kalp depth=2 te=flört
 tr: Sevgilimi bir işe kendini kaptırmışken görmek bana çok çekici geliyor.
@@ -164,7 +164,7 @@ tr: Sevişmenin bir “sona” varması gerekmiyor; yolun kendisi bana yetiyor.
 @ pack=arzu tone=flirty risk=R1 depth=3 construct=sexual_communication te=yakınlık fu=curiosity
 
 # v120_ar_pr_01 predict depth=2 te=flört
-tr: Uzun bir ayrılıktan sonraki ilk gece nasıl olsun isterdin? // Kapıdan girer girmez // Önce yemek, sonra yavaş yavaş // Önce uzun bir sohbet // Bir duş ve uzun bir sarılma
+tr: Uzun süre ayrı kaldıktan sonraki ilk gece nasıl olsun isterdin? // Kapıdan girer girmez // Önce yemek, sonra yavaş yavaş // Önce uzun bir sohbet // Bir duş ve uzun bir sarılma
 
 # v120_ar_pr_02 predict fu=validate
 tr: Arzunun azaldığı günlerde sana en çok ne iyi gelir? // Baskısız bir sarılma // Konuşmak // Kendime biraz zaman // Birlikte gülmek // Hiçbir şey beklenmemesi
@@ -173,7 +173,7 @@ tr: Arzunun azaldığı günlerde sana en çok ne iyi gelir? // Baskısız bir s
 tr: Bir fantezini paylaşmak sana nasıl gelir? // Çok heyecanlı // Biraz utandırıcı // Önce onun anlatmasını beklerim // Henüz zor
 
 # v120_ar_pr_04 predict
-tr: Seni bana çeken şey zamanla değişti mi? // Hep aynı şey // Çekimden yakınlığa kaydı // Yakınlıktan oyuna kaydı // Her yıl başka bir şey
+tr: Seni bana çeken şey zamanla nasıl değişti? // Hep aynı şey // Bakışlardan sohbetlere kaydı // Heyecandan güvene kaydı // Her yıl başka bir şey
 
 # v120_ar_pr_05 predict construct=repair
 tr: Bir tartışmadan sonra yakınlaşmak sana nasıl gelir? // Barıştıktan sonra çok güzel // Önce tam konuşmamız lazım // Bazen barışmanın yolu olur // Bir gün beklemek isterim

@@ -6,7 +6,7 @@
 
 // Günlük: yeniden yazım
 # v120_ka_dl_01 daily pres=question fmt=choice replaces=v107_tr_01
-tr: Kayınvalide ya da kayınpeder evimizin düzeni için bir öneride bulunsa nasıl karşılarsın? // Gülümser, geçerim // Kibarca kendi düzenimizi anlatırım // Kendi ailesi olduğu için sevgilime bırakırım // Dinlerim, mantıklıysa uygularım
+tr: Kayınvalide ya da kayınpeder evinizin düzeni için bir öneride bulunsa nasıl karşılarsın? // Gülümser, geçerim // Kibarca kendi düzenimizi anlatırım // Kendi ailesi olduğu için sevgilime bırakırım // Dinlerim, mantıklıysa uygularım
 
 // Kaç Kalp: kendi his ve ihtiyaç
 # v120_ka_kk_01 kac_kalp replaces=v105_kk_kayin_aile_05
@@ -63,7 +63,7 @@ tr: Ailelerimize ilişkimizle ilgili her şeyi anlatmamak.
 tr: Büyük kararlardan önce ailelerimizin de fikrini almak.
 
 # v120_ka_bg_04 bize_gore replaces=k_ka_rg_04
-tr: Birbirimizin aile WhatsApp grubunda biz de olmak.
+tr: Birbirimizin ailesinin mesaj grubunda biz de yer almak.
 
 # v120_ka_bg_05 bize_gore fu=action replaces=k_ka_rg_06
 tr: Bayram ziyaretlerini her yıl dönüşümlü yapmak.
@@ -87,7 +87,7 @@ tr: Bir ailenin evinde kalırken o evin kurallarına tamamen uymak.
 tr: Ailelerimizden biriyle aynı apartmanda ya da aynı sokakta yaşamak.
 
 # v120_ka_bg_12 bize_gore
-tr: Ailelerimizin bazı davetlerine nazikçe “bu sefer olmaz” diyebilmek.
+tr: Ailelerimizin her hafta sonu davetine değil, bazılarına gitmek.
 
 // Sırala
 # v120_ka_sr_01 sirala tone=light depth=1 construct=self_disclosure te=neşe

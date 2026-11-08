@@ -5,7 +5,7 @@
 @ pack=romantik tone=light depth=2 construct=appreciation te=takdir fu=capitalize
 
 # v120_ro_dl_01 daily pres=tiny_challenge replaces=d_109
-tr: Bugün birbirinize fark ettiğiniz güzel bir ayrıntıyı söylemeye ne dersiniz? Söylediğin ayrıntıyı buraya da yazabilirsin.
+tr: Bugün birbirinize, ötekinde fark ettiğiniz güzel bir ayrıntıyı söylemeye ne dersiniz? Söylediğin ayrıntıyı buraya da yazabilirsin.
 
 # v120_ro_dl_02 daily pres=memory_prompt construct=shared_meaning te=yakınlık replaces=v107_d_18
 tr: Telefonların hiç aklımıza gelmediği bir akşamımızı hatırlıyor musun? Ne yapıyorduk?
@@ -20,7 +20,7 @@ tr: Bir düğünde dans: slow mu, halay mı? // Slow // Halay
 tr: Doğum günü hediyesi: sürpriz mi, birlikte seçmek mi? // Sürpriz // Birlikte seçmek
 
 # v120_ro_hz_03 hizli_tur replaces=v105_ht_romantik_11
-tr: Bizim için: ortak bir şarkı mı, ortak bir film mi? // Ortak bir şarkı // Ortak bir film
+tr: Bizi anlatan: ortak bir şarkı mı, ortak bir film mi? // Ortak bir şarkı // Ortak bir film
 
 # v120_ro_hz_04 hizli_tur replaces=v105_ht_romantik_12
 tr: Yılbaşı gecesi: evde ikimiz mi, dışarıda kalabalık mı? // Evde ikimiz // Dışarıda kalabalık
@@ -62,7 +62,7 @@ tr: Evde romantik bir yemek: makarna mı, mantı mı? // Makarna // Mantı
 tr: Bizim fotoğraflar: basılı bir albüm mü, telefonda bir klasör mü? // Basılı bir albüm // Telefonda bir klasör
 
 # v120_ro_hz_17 hizli_tur
-tr: Sabah kahvesi: aynı fincandan mı, ikişer fincan mı? // Aynı fincandan // İkişer fincan
+tr: Sabah kahvesi: aynı fincandan mı, ayrı fincanlardan mı? // Aynı fincandan // Ayrı fincanlardan
 
 // ---- Bu mu, O mu?
 @ pack=romantik tone=light depth=1 construct=self_expansion te=hayal fu=action

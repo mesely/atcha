@@ -11,7 +11,7 @@ tr: İlk buluşmamızda söylemek isteyip de utandığın için söyleyemediğin
 tr: Son zamanlarda beni en çekici bulduğun an hangisiydi?
 
 # v120_fl_dl_03 daily replaces=v110_fl_dl_05
-tr: Bakışlarımdan hangisinin ne anlama geldiğini hemen çözüyorsun?
+tr: Hangi bakışımı görünce ne demek istediğimi hemen anlıyorsun?
 
 // ---- Kaç Kalp
 @ pack=flortoz tone=flirty depth=1 construct=play te=flört fu=curiosity

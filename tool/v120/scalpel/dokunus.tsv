@@ -1,5 +1,5 @@
 v110_dk_dl_01	keep	K		
-v110_dk_dl_02	rewrite	R5		"Bir cümleyle anlat." emir kipi
+v110_dk_dl_02	rewrite	R5		Bir cümleyle anlat. emir kipi
 v110_dk_dl_03	cut	C8		d_061 aynı soru (en sevdiğin cümle/iltifat)
 v110_dk_dl_04	keep	K		
 v110_dk_dl_05	cut	C8		d_027 gelenek ve v110_dk_sr_08 ritüel
@@ -43,7 +43,7 @@ v110_dk_kk_08	keep	K
 v110_dk_kk_09	keep	K		
 v110_dk_kk_10	keep	K		
 v110_dk_pr_01	cut	C8		gün ortası mesaj: pr_romantik_01, wyr_romantik_08
-v110_dk_pr_02	rewrite	R7		birinci tekil "severim?" → Yan Yana: sen
+v110_dk_pr_02	rewrite	R7		"birinci tekil ""severim?"" → Yan Yana: sen"
 v110_dk_pr_03	rewrite	R7		birinci tekil → sen; seçenekler ad öbeği
 v110_dk_pr_04	rewrite	R7		birinci tekil → sen
 v110_dk_pr_05	rewrite	R7		birinci tekil → sen
@@ -56,20 +56,20 @@ v110_dk_rg_01	rewrite	R3		bayrak → Bize Göre (sarılmadan önce sormak)
 v110_dk_rg_02	cut	C6		herkes kırmızı der
 v110_dk_rg_03	cut	C6		herkes kırmızı der
 v110_dk_rg_04	rewrite	R3		bayrak → Bize Göre (sormadan sarılmak)
-v110_dk_rg_05	rewrite	R3		bayrak → Bize Göre (başkalarının yanında mesafe)
-v110_dk_rg_06	rewrite	R3		bayrak → Bize Göre (gerekçesiz "şimdi değil")
+v110_dk_rg_05	cut	R3		bayrak → Bize Göre (başkalarının yanında mesafe) (incelemede yeni hâli de çıktı)
+v110_dk_rg_06	rewrite	R3		"bayrak → Bize Göre (gerekçesiz ""şimdi değil"")"
 v110_dk_rg_07	rewrite	R3		bayrak → Bize Göre (şirinlik yapmak, oyunlu)
 v110_dk_rg_08	rewrite	R3		bayrak → Bize Göre (veda/kavuşma sarılması)
 v110_dk_rg_09	cut	C6		herkes yeşil der; dokunuş değil
 v110_dk_rg_10	cut	C6		herkes kırmızı der
-v110_dk_sr_01	rewrite	R5		"Sırala." emir kipi
-v110_dk_sr_02	rewrite	R5		"Sırala." emir kipi
-v110_dk_sr_03	rewrite	R5		"Sırala." emir kipi
-v110_dk_sr_04	rewrite	R5		"Sırala." emir kipi
-v110_dk_sr_05	rewrite	R5		"Sırala." emir kipi
+v110_dk_sr_01	rewrite	R5		Sırala. emir kipi
+v110_dk_sr_02	rewrite	R5		Sırala. emir kipi
+v110_dk_sr_03	rewrite	R5		Sırala. emir kipi
+v110_dk_sr_04	rewrite	R5		Sırala. emir kipi
+v110_dk_sr_05	rewrite	R5		Sırala. emir kipi
 v110_dk_sr_06	cut	C8		flört hareketleri flortoz konusunda (v112_fl_sr_05, wyr_flortoz_03)
-v110_dk_sr_07	rewrite	R5		"Sırala." emir kipi
-v110_dk_sr_08	rewrite	R5		"Sırala." emir kipi
+v110_dk_sr_07	rewrite	R5		Sırala. emir kipi
+v110_dk_sr_08	rewrite	R5		Sırala. emir kipi
 v110_dk_sr_09	cut	C8		iltifat yolu v110_dk_kk_09 ve v108_tot_flortoz_03
 v110_dk_sr_10	cut	C8		v110_dk_sr_07 ile neredeyse aynı seçenekler
 v110_dk_tt_01	keep	K		

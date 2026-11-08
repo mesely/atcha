@@ -13,7 +13,7 @@ tr: Bu hafta seni en çok ne yoruyor?
 tr: Bu hafta omzundaki yük ne kadar ağır? // Tüy gibi // Sırtımda dağ var
 
 # v120_yn_dl_03 daily pres=question fmt=choice depth=1 ev=girme_2015
-tr: Bu akşam nasıl bir destek istersin? // Dinlenmek // Bir akıl, bir fikir // Kafamı dağıtmak // Biraz yalnızlık // Sarılmak
+tr: Bu akşam nasıl bir destek istersin? // Derdimi anlatıp dinlenilmek // Bir akıl, bir fikir // Kafamı dağıtmak // Biraz yalnızlık // Sarılmak
 
 # v120_yn_dl_04 daily pres=question ev=neff_2009,falconier_2015
 tr: Bu hafta seni neler bekliyor, hangisinde biraz destek iyi gelir?
@@ -129,13 +129,13 @@ tr: Zor bir dönemde bir dosttan en çok neyi beklersin? // Aramasını // Sorma
 tr: Zor bir haftada kendin için hangilerinden vazgeçmezsin? // Uyku // Spor // Arkadaşlarla bir kahve // Sevdiğim dizi // Yalnız bir yürüyüş
 
 # v120_yn_sr_07 sirala construct=self_disclosure
-tr: Destek isterken hangisi senin için daha kolay? // Açıkça söylemek // İma etmek // Mesajla yazmak // Sessiz kalıp fark edilmeyi beklemek // Şakayla söylemek
+tr: Destek isterken hangisi senin için en kolay? // Açıkça söylemek // İma etmek // Mesajla yazmak // Sessiz kalıp fark edilmeyi beklemek // Şakayla söylemek
 
 # v120_yn_sr_08 sirala construct=shared_meaning
 tr: Zor bir dönemde hangi küçük ritüel sana en çok güven verir? // Sabah kahvemiz // Akşam yürüyüşü // Uyumadan önce konuşmak // Hafta sonu kahvaltısı // Aynı diziyi izlemek
 
 # v120_yn_sr_09 sirala ev=falconier_2015
-tr: Bir sorunu birlikte göğüslerken hangisi senin için en önemli? // Planı birlikte yapmak // İşleri bölüşmek // Birbirimize moral vermek // Kararı benim vermem // Birinin dışarıyla konuşması
+tr: Bir sorunu birlikte göğüslerken hangisi senin için en önemli? // Planı birlikte yapmak // İşleri bölüşmek // Birbirimize moral vermek // Kararı benim vermem // Birimizin dış işleri üstlenmesi
 
 # v120_yn_sr_10 sirala construct=responsiveness
 tr: Stresliyken hangi cümleyi duymak sana en çok iyi gelir? // “Buradayım” // “Ne istersen” // “Hallederiz” // “Haklısın, çok zor” // “Hadi biraz çıkalım”
@@ -193,8 +193,6 @@ tr: Teselli: güzel bir söz mü, sessiz bir sarılma mı? // Güzel bir söz //
 # v120_yn_tt_05 this_or_that
 tr: Gergin bir sabah: konuşmadan bir kahve mi, kısa bir “kolay gelsin” mi? // Konuşmadan kahve // Kısa bir “kolay gelsin”
 
-# v120_yn_tt_06 this_or_that depth=2
-tr: Üzücü bir haberi duymak: hemen telefonda mı, akşam yüz yüze mi? // Hemen telefonda // Akşam yüz yüze
 
 # v120_yn_tt_07 this_or_that depth=2 ev=maisel_2009
 tr: Yardım: hiç sormadan yapılması mı, sorulup yapılması mı? // Sormadan yapılması // Sorulup yapılması
@@ -281,7 +279,7 @@ tr: Senin için “kötü gün” en çok neye benzer? // Her şeyin üst üste 
 @ pack=yanimda tone=deep depth=2 construct=support te=destek fu=curiosity
 
 # v120_yn_bg_01 bize_gore construct=autonomy ev=girme_2015
-tr: Kötü bir günde, sormadan önce biraz yalnız bırakılmak.
+tr: Kötü bir günde, soru sormadan önce birbirimizi biraz yalnız bırakmak.
 
 # v120_yn_bg_02 bize_gore ev=maisel_2009
 tr: Birimiz stresliyken ev işlerini o hafta sormadan üstlenmek.
@@ -311,7 +309,7 @@ tr: Bir derdi önce bir arkadaşla konuşup sonra birbirimize anlatmak.
 tr: Hastalandığımızda annelerimizin gelip bakması.
 
 # v120_yn_bg_11 bize_gore depth=3
-tr: Zor bir dönemde bir uzmandan destek almayı birlikte konuşmak.
+tr: Zor bir dönemde birimizin bir uzmandan destek alması.
 
 // Fark Ettim
 
@@ -370,7 +368,7 @@ tr: Ailende biri üzüldüğünde nasıl teselli edilirdi, bundan sende ne kald�
 tr: Yardım istemek sana neden kolay ya da zor geliyor?
 
 # v120_yn_mr_09 merdiven depth=3 construct=support te=destek fu=validate ev=girme_2015
-tr: Kötü bir gününde sana nasıl yaklaşmamı istersin, bana hiç söylemediğin bir şey var mı?
+tr: Kötü bir gününde sana nasıl yaklaşmamı istersin? Bunu bana daha önce hiç söylemiş miydin?
 
 # v120_yn_mr_10 merdiven depth=3 construct=support te=destek fu=validate
 tr: Hayatında “yalnız değilim” dediğin bir an hangisiydi?

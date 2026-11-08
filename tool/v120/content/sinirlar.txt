@@ -30,14 +30,14 @@ tr: Birimiz çok yorgunsa, plan olsa bile evde tek başına kalmayı seçebilmek
 tr: Ayrı hobilerimize, bazı haftalar ortak vakitten daha fazla zaman ayırmak.
 
 # v120_si_bg_09 bize_gore
-tr: Ayrı yaptığımız planlar için birbirimizden izin değil, yalnızca haber beklemek.
+tr: Ayrı yaptığımız planları birbirimize önceden haber vermek.
 
 # v120_si_bg_10 bize_gore tone=light
 tr: Sabahları birimizin bir süre kimseyle konuşmadan kendi hâlinde takılması.
 
 // Kaç Kalp: kendi his ve ihtiyacım; eşi ya da ilişkiyi puanlamaz
 # v120_si_kk_01 kac_kalp replaces=v105_kk_sinirlar_01
-tr: Telefonumun bana özel kalması, bir şey sakladığım anlamına gelmiyor.
+tr: Telefonumun bana ait bir alan olarak kalması bana iyi geliyor.
 
 # v120_si_kk_02 kac_kalp construct=self_disclosure fu=validate replaces=v108_kk_sinirlar_04
 tr: Bir konuyu konuşmaya henüz hazır olmadığımda bunu söyleyebiliyorum.
@@ -52,10 +52,10 @@ tr: Bir akşamı kendime ayırmak istediğimde bunu rahatça söyleyebiliyorum.
 tr: Sevgilimin ben yokken de keyifli vakit geçirdiğini bilmek içimi rahatlatıyor.
 
 # v120_si_kk_06 kac_kalp
-tr: Fikrim sorulduğunda son kararın yine bende olduğunu bilmek hoşuma gidiyor.
+tr: Bir konuda sevgilimin fikrini sorduğumda, son kararın yine bende olduğunu bilmek hoşuma gidiyor.
 
 # v120_si_kk_07 kac_kalp depth=3 fu=validate
-tr: Bazen 'bugün olmaz' diyebilmek, 'evet'lerimi daha içten yapıyor.
+tr: Bir davete “bu sefer gelmeyeceğim” diyebildiğimde, gittiğim davetlerden daha çok keyif alıyorum.
 
 # v120_si_kk_08 kac_kalp construct=support fu=validate
 tr: Kendi kararlarımı verirken sevgilimin arkamda durduğunu hissetmek bana cesaret veriyor.
@@ -155,4 +155,4 @@ tr: Benden alan istemek sana hiç zor geldi mi, neyden çekindin?
 tr: Senin için güven tek bir cümle olsa, o cümle ne olurdu?
 
 # v120_si_md_12 merdiven depth=3 construct=support te=destek
-tr: Kendine ait bir hayalin için benden nasıl bir destek duymak istersin?
+tr: Kendine ait bir hayalin için benden nasıl bir destek görmek istersin?

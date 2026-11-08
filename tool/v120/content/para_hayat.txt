@@ -26,7 +26,7 @@ tr: Fiyatlar her ay değişirken, elimizde bir planın olduğunu bilmek içimi r
 tr: Pahalılıktan dert yanarken birlikte gülebilmek bana iyi geliyor.
 
 # v120_ph_kk_05 kac_kalp depth=3 construct=family_boundaries fu=curiosity
-tr: Ailemize destek olabilmek, kendi birikimimizden kısmayı gerektirse bile bana anlamlı geliyor.
+tr: Ailelerimize destek olabilmek, kendi birikimimizden kısmayı gerektirse bile bana anlamlı geliyor.
 
 # v120_ph_kk_06 kac_kalp construct=self_disclosure fu=curiosity
 tr: Ev sahibi olmak bana ekonomik bir hedeften çok bir güven duygusu gibi geliyor.
@@ -119,4 +119,4 @@ tr: Bu ayın keyfi: evde özenli bir akşam yemeği mi, dışarıda bir kahve mi
 tr: Hangimiz tatil için biriktirirken gideceğimiz yerin fotoğraflarına bakıp durur?
 
 # v120_ph_wm_02 who_more
-tr: Hangimiz pazarda esnafla sohbet edip bir de üstüne çeşni kapar?
+tr: Hangimiz pazarda esnafla sohbet edip üstüne bir de tadımlık kapar?

@@ -12,7 +12,7 @@ tr: Çocukluğunda kapısı herkese açık bir komşunuz var mıydı, nasıl bir
 tr: Bayramda herkesin kendi büyüklerini kendisinin araması.
 
 # v120_gd_bg_02 bize_gore replaces=k_gd_rg_03
-tr: Birimizin önem verdiği dini günlerde diğerimizin de ona eşlik etmesi.
+tr: Birimizin önem verdiği dinî günlerde diğerimizin de ona eşlik etmesi.
 
 # v120_gd_bg_03 bize_gore replaces=k_gd_rg_05
 tr: Misafir geldiğinde mutfağı birimizin, sohbeti diğerimizin üstlenmesi.
@@ -24,16 +24,16 @@ tr: Büyüklerin yanında el ele tutuşmamak.
 tr: Bayram mesajlarını iki aileye de ikimiz adına tek bir mesajla göndermek.
 
 # v120_gd_bg_06 bize_gore construct=family_boundaries
-tr: Birbirimizin annesine ve babasına 'anne', 'baba' diye seslenmek.
+tr: Birbirimizin annesine ve babasına “anne”, “baba” diye seslenmek.
 
 # v120_gd_bg_07 bize_gore construct=family_boundaries
-tr: Ailelerimizin bazı âdetlerini, onları kırmadan kendi evimizde sürdürmemek.
+tr: Ailelerimizin âdetlerinden yalnızca bize uyanları kendi evimizde sürdürmek.
 
 # v120_gd_bg_08 bize_gore construct=play te=neşe replaces=k_gd_tot_10
 tr: Evimize nazar boncuğu asmak.
 
 # v120_gd_bg_09 bize_gore
-tr: Misafirliğe her seferinde elimizde bir şeyle gitmek.
+tr: Habersiz gelen misafire, müsait değilsek bunu nazikçe söyleyebilmek.
 
 # v120_gd_bg_10 bize_gore
 tr: Yılbaşında evi çam ağacı ve süslerle donatmak.
@@ -43,7 +43,7 @@ tr: Yılbaşında evi çam ağacı ve süslerle donatmak.
 tr: Büyüdüğüm evdeki bir geleneği, kendi tarzımıza göre değiştirerek sürdürmek hoşuma gider.
 
 # v120_gd_kk_02 kac_kalp construct=family_boundaries replaces=v109_kk_gelenek_degerler_03
-tr: Büyüklerin tavsiyesini dinlemek hoşuma gidiyor, ama son sözün bizde olması bana huzur veriyor.
+tr: Büyüklerin tavsiyesini dinleyip son kararı ikimizin vermesi bana huzur veriyor.
 
 # v120_gd_kk_03 kac_kalp construct=self_disclosure
 tr: Bayram sabahının o telaşlı, kalabalık hâlini her yıl özlüyorum.
@@ -86,7 +86,7 @@ tr: Onun ailesinden getirdiği bir alışkanlık sana ne zaman iyi geldi?
 tr: Son bayramda ya da özel bir günde onda fark ettiğin, seni gülümseten şey ne oldu?
 
 # v120_gd_fe_04 fark_ettim
-tr: Misafir ağırlarken onun hangi hâli sana 'iyi ki' dedirtti?
+tr: Misafir ağırlarken onun hangi hâli sana “iyi ki” dedirtti?
 
 # v120_gd_fe_05 fark_ettim
 tr: Senin bir geleneğine merakla katıldığı bir an hatırlıyor musun?
@@ -116,7 +116,7 @@ tr: Bir büyüğünden öğrendiğin ve hâlâ yaptığın bir şey var mı?
 tr: Bir geleneği ilk kez sorguladığın an hangisiydi?
 
 # v120_gd_md_07 merdiven depth=2
-tr: Ailende sana en çok 'biz' duygusunu yaşatan gün hangisiydi?
+tr: Ailende sana en çok “biz” duygusunu yaşatan gün hangisiydi?
 
 # v120_gd_md_08 merdiven depth=2
 tr: Memleketine her gidişinde seni karşılayan tanıdık bir ses, koku ya da yer var mı?
@@ -128,7 +128,7 @@ tr: Benim ailemde ya da geleneklerimde seni en çok şaşırtan ne oldu?
 tr: Ailenden aldığın değerlerden hangisini bırakmak sana zor geldi?
 
 # v120_gd_md_11 merdiven depth=3 tone=deep
-tr: Senin için 'iyi insan' olmanın ölçüsünü kimden öğrendin?
+tr: Senin için “iyi insan” olmanın ölçüsünü kimden öğrendin?
 
 # v120_gd_md_12 merdiven depth=3 tone=deep fu=validate
 tr: İnancın ya da değerlerin zor bir gününde sana nasıl yol gösterdi?

@@ -5,13 +5,13 @@
 
 // ---- yeniden yazımlar
 # v120_cg_dl_01 daily replaces=v109_cgc_dl_01
-tr: Birlikte denemeyi hiç düşünmediğin ama merak ettiğin bir şey var mı? Bir ipucu da yeter.
+tr: Birlikte hiç denemediğimiz ama merak ettiğin bir şey var mı? Bir ipucu da yeter.
 
 # v120_cg_dl_02 daily replaces=v109_cgc_dl_02 te=yakınlık fu=validate
 tr: Bir sınırını bilmemi en çok istediğin konu hangisi?
 
 # v120_cg_sr_01 sirala replaces=v109_cgc_sr_02 te=yakınlık
-tr: Cesur bir gecede senin için en önemli olan hangisi? // Güvenli kelime // Önceden konuşmak // Her adımda onay // Durmak için bir işaret // Sonrasında sarılmak
+tr: Cesur bir gecede kendini güvende hissetmene en çok ne yardım eder? // Önceden konuşmak // Bir durma kelimemizin olması // Yavaş başlamak // Arada göz göze bakışmak // Sonrasında sarılmak
 
 # v120_cg_sr_02 sirala replaces=v109_cgc_sr_03
 tr: Sevişirken hangi duyun seni en çok etkiler? // Dokunma // Duyma // Görme // Koku // Tat
@@ -20,7 +20,7 @@ tr: Sevişirken hangi duyun seni en çok etkiler? // Dokunma // Duyma // Görme 
 tr: Hangi rol oyunu sana daha çekici gelir? // Yeni tanışmış iki yabancı // Uzun ayrılıktan dönen sevgililer // Otel odasında gizli buluşma // Bir masaj seansı // İlk buluşmamızı yeniden oynamak
 
 # v120_cg_sr_04 sirala replaces=v109_cgc_sr_06
-tr: Hangi cümleyi duymak ya da söylemek seni daha çok heyecanlandırır? // Yavaş yavaş soyun // Gözlerini kapat // Dokunma, bekle // Yanıma gel // Bana ne istediğini anlat
+tr: Hangi cümleyi duymak ya da söylemek seni daha çok heyecanlandırır? // “Yavaş yavaş soyun” // “Gözlerini kapat” // “Dokunma, bekle” // “Yanıma gel” // “Bana ne istediğini anlat”
 
 // ---- Bize Göre
 @ pack=cesur_gece tone=flirty risk=R1 depth=3 construct=sexual_communication te=flört fu=curiosity
@@ -83,7 +83,7 @@ tr: Bir gece için ipucu: sabahtan bir mesaj mı, akşam yastıkta bir not mu? /
 tr: Bir itiraf: kulağa fısıltıyla mı, kâğıda yazılı mı? // Fısıltıyla // Kâğıda yazılı
 
 # v120_cg_ht_09 hizli_tur construct=sexual_communication
-tr: Yeni fikirler: hep ikimizden mi, sırayla birimizden mi? // İkimizden // Sırayla birimizden
+tr: Yeni fikirler: birlikte mi bulunsun, sırayla birimiz mi getirsin? // Birlikte bulalım // Sırayla birimiz getirsin
 
 # v120_cg_ht_10 hizli_tur
 tr: Bir oyun: beş dakikalık bir meydan okuma mı, bütün gece süren bir oyun mu? // Beş dakikalık meydan okuma // Bütün gece süren oyun
@@ -140,7 +140,7 @@ tr: Bir fantezini anlatınca en çok hangi karşılığı görmek istersin? // M
 tr: “Belki” dediğin bir şeyi “evet”e çevirmek için neye ihtiyacın olur? // Daha çok konuşmak // Küçük bir deneme // Biraz zaman // Doğru bir an
 
 # v120_cg_pr_05 predict
-tr: Seni hem utandıran hem heyecanlandıran hangisi? // İzlenmek // İstediğimi yüksek sesle söylemek // Gözlerimin bağlı olması // Rol yapmak
+tr: Seni hem utandıran hem heyecanlandıran hangisi? // Sevgilimin beni seyretmesi // İstediğimi yüksek sesle söylemek // Gözlerimin bağlı olması // Rol yapmak
 
 # v120_cg_pr_06 predict depth=2 te=flört
 tr: Cesur bir şeyi en çok nerede denemek istersin? // Kendi yatağımızda // Bir otel odasında // Tatilde // Hiç beklemediğimiz bir akşam
@@ -174,7 +174,7 @@ tr: Rol: bambaşka biri mi, biraz abartılmış kendimiz mi? // Bambaşka biri /
 tr: Bir oyun: kuralları önceden konuşulmuş mu, oyunda birlikte uydurulan mı? // Önceden konuşulmuş // Oyunda uydurulan
 
 # v120_cg_tt_03 this_or_that depth=2 construct=play
-tr: Göz göze: hiç ayırmadan mı, hiç bakmadan mı? // Hiç ayırmadan // Hiç bakmadan
+tr: Bu gece: ışıklar açık mı, yalnızca mum ışığı mı? // Işıklar açık // Mum ışığı
 
 # v120_cg_tt_04 this_or_that
 tr: Bir gece: tek bir cesur adım mı, birkaç küçük oyun mu? // Tek bir cesur adım // Birkaç küçük oyun
@@ -213,7 +213,7 @@ tr: Hangimiz yeni bir şeyi denemeden önce internette araştırır?
 tr: Hangimiz bir fanteziyi anlatırken daha çok kızarır?
 
 # v120_cg_wm_04 who_more
-tr: Hangimiz “belki” listesine daha çok şey yazar?
+tr: Hangimiz bir fikre önce “belki” deyip sonra en çok heveslenen olur?
 
 # v120_cg_wm_05 who_more
 tr: Hangimiz cesur bir planı günler öncesinden ima etmeye başlar?

@@ -9,7 +9,7 @@
 tr: Hiç yemediğin ama bir gün birlikte denemek istediğin bir yemek var mı?
 
 # v120_gu_dl_02 daily pres=tiny_challenge construct=play te=neşe fu=curiosity replaces=d_111
-tr: Bugün aynı şarkıyı, birlikte ya da ayrı ayrı dinlemeye ne dersiniz? Hangi söz aklında kaldı?
+tr: Bugün birinizin seçtiği bir şarkıyı, birlikte ya da ayrı ayrı dinlemeye ne dersiniz? Hangi söz aklında kaldı?
 
 # v120_gu_dl_03 daily pres=tiny_challenge construct=self_disclosure te=yakınlık fu=curiosity replaces=d_112
 tr: Bugün gözünüze çarpan en güzel şeyin fotoğrafını birbirinize göndermeye ne dersiniz? Neden onu seçtin?
@@ -42,7 +42,7 @@ tr: Bugün duyduğunuz en güzel sesi birbirinize anlatmaya ne dersiniz? Sesli m
 tr: Bu hafta sonu için para harcamadan yapılacak birer fikir bulmaya ne dersiniz? Senin fikrin ne?
 
 # v120_gu_dl_13 daily depth=2 replaces=v105_ct_gunluk_07
-tr: Bir gün birlikte yapmayı en çok istediğim şey ___
+tr: Bir gün birlikte yapmayı en çok istediğin şey ne?
 
 # v120_gu_dl_14 daily pres=conversation construct=shared_meaning depth=2 risk=R1 te=yakınlık fu=curiosity replaces=v107_d_21
 tr: Bir süre farklı şehirlerde yaşasak, günlük hayatımızdan en çok neyi özlerdin?
@@ -54,7 +54,7 @@ tr: Bir süre farklı şehirlerde yaşasak, günlük hayatımızdan en çok neyi
 tr: Bu haftanın yükü en çok nereden geliyor? // İş ya da okul // Yol ve koşturma // Para ve faturalar // Aile ve misafir işleri // Pek bir yük yok
 
 # v120_gu_dl_16 daily fmt=choice ev=girme_2015
-tr: Bugün senin için ne yapsam daha çok işine yarar? // Sadece dinlemen yeter // Bir işimi üstlenmen // Beni biraz güldürmen // Bana biraz alan tanıman
+tr: Bugün senin için ne yapsam daha çok işine yarar? // Sadece beni dinlemen // Bir işimi üstlenmen // Beni biraz güldürmen // Bana biraz alan tanıman
 
 # v120_gu_dl_17 daily depth=2
 tr: Bu hafta önünde seni biraz geren bir gün var mı? O gün sana ne iyi gelir?
@@ -78,7 +78,7 @@ tr: Bu akşam birbirinizin küçük bir işini üstlenmeye ne dersiniz? Sen hang
 tr: Bu hafta seni en çok ne rahatlattı: bir şarkı, bir yürüyüş, bir insan?
 
 # v120_gu_dl_24 daily pres=conversation depth=2 ev=falconier_2015
-tr: Yoğun bir dönemde birbirimize en çok neyin iyi geldiğini bugün konuşmak ister misiniz?
+tr: Yoğun bir dönemde birbirinize en çok neyin iyi geldiğini bugün konuşmak ister misiniz?
 
 # v120_gu_dl_25 daily depth=2 ev=girme_2015
 tr: Yorgun bir günde biraz yalnız kalmak istersen, bunu bana nasıl söylemek istersin?
@@ -126,7 +126,7 @@ tr: Kalabalık bir ortamda beni izlerken hoşuna giden bir hâlim var mı?
 tr: Zor bir anda nasıl davrandığımı görüp “iyi ki” dediğin bir an hatırlıyor musun?
 
 # v120_gu_dl_37 daily pres=tiny_challenge ev=algoe_2016
-tr: Bugün birbirinize, karşınızdakinin sevdiğiniz bir huyunu ve nedenini tek cümleyle yazmaya ne dersiniz? Hangi huyu seçtin?
+tr: Bugün birbirinizin sevdiğiniz bir huyunu, nedeniyle tek cümlede yazmaya ne dersiniz? Hangi huyu seçtin?
 
 # v120_gu_dl_38 daily pres=memory_prompt depth=2
 tr: Benim birine iyi davrandığımı görüp etkilendiğin bir anı hatırlıyor musun?
@@ -140,8 +140,6 @@ tr: Senin gözünden benim en komik yanım ne?
 # v120_gu_dl_41 daily
 tr: Benim yaptığım hangi yemeği ya da işi kimseninkine değişmezsin?
 
-# v120_gu_dl_42 daily
-tr: Benim hangi alışkanlığım evimizi daha güzel bir yer yapıyor?
 
 # v120_gu_dl_43 daily depth=2 te=yakınlık
 tr: Benimle tanıştıktan sonra hayatında güzelleşen küçük bir şey ne?
@@ -171,7 +169,7 @@ tr: Bu hafta beklemediğin bir şey iyi gitti mi?
 tr: Bu hafta seni şaşırtan güzel bir rastlantı oldu mu?
 
 # v120_gu_dl_51 daily pres=conversation
-tr: Bu hafta ikinizin de “bugün şanslıydım” dediği bir an var mı? Birbirinize anlatmak ister misiniz?
+tr: Bu hafta “bugün şanslıyım” dediğin bir an oldu mu? Birbirinize anlatmak ister misiniz?
 
 # v120_gu_dl_52 daily depth=2
 tr: Son zamanlarda daha iyiye giden bir şey var mı: bir alışkanlık, bir iş, bir dostluk?

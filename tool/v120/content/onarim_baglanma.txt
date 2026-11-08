@@ -40,8 +40,6 @@ tr: Özür dilerken kendi tarafımızı da kısaca anlatmak.
 # v120_on_bg_04 bize_gore replaces=v112_ob_rg_06
 tr: Barıştıktan sonra konuyu kapatıp bir daha açmamak.
 
-# v120_on_bg_05 bize_gore ev=none
-tr: Bir tartışmayı ertesi gün, ikimizi de seven bir arkadaşın gözüyle yeniden düşünmek.
 
 # v120_on_bg_06 bize_gore tone=light construct=self_expansion te=yakınlık fu=action
 tr: Barıştıktan sonra birlikte dışarı çıkıp küçük bir şey yemek.
@@ -68,7 +66,7 @@ tr: Tartışmadan sonra ilk adımı, kim haksızsa onun atması.
 tr: Barıştıktan sonraki gün bizi en çok ne yakınlaştırır? // Birlikte kahvaltı // Gün içinde tatlı bir mesaj // Akşam kısa bir yürüyüş // Konuyu bir kez daha sakince konuşmak // Hiç konuyu açmadan güzel bir akşam
 
 # v120_on_sr_02 sirala
-tr: Aynı tartışmanın tekrar etmemesi için en çok neye ihtiyacımız var? // Asıl derdi bulmaya // Küçük bir anlaşmaya // Yorgunken konuşmamaya // Arada bir hâl hatır sormaya // Biraz sabra
+tr: Aynı tartışmanın tekrarlanmaması için en çok neye ihtiyacımız var? // Asıl derdi bulmaya // Küçük bir anlaşmaya // Yorgunken konuşmamaya // Sakinken konuyu açmaya // Biraz sabra
 
 # v120_on_sr_03 sirala tone=light
 tr: Aramızdaki bir tartışmayı en çok ne büyütür? // Yorgunluk // Açlık // Yanlış zamanlama // Telefon ya da ekran // Araya giren başka bir dert

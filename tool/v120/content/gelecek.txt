@@ -41,7 +41,7 @@ tr: Geleceği düşününce içindeki his çoğunlukla hangisine yakın? // Heye
 tr: Büyük bir planı önce tek başına netleştirip sonra birbirimize açmak.
 
 # v120_ge_bg_02 bize_gore replaces=v112_ge_rg_02
-tr: Bir hayalimizi, nazar değmesin diye gerçekleşene kadar kimseye anlatmamak.
+tr: Büyük bir hayalimizi, gerçekleşmeden önce ailelerimizle de paylaşmak.
 
 # v120_ge_bg_03 bize_gore construct=responsiveness replaces=v112_ge_rg_04
 tr: Birimiz büyük bir hayalle geldiğinde, önce hesap kitaba oturmak.
@@ -107,7 +107,7 @@ tr: Büyük bir birikimimiz olsa: kendi evimizi yaptırmak mı, dünyayı gezmek
 @ pack=gelecek tone=deep depth=2 construct=shared_meaning te=merak fu=curiosity
 
 # v120_ge_ww_01 what_would_you_do construct=support ev=falconier_2015
-tr: Uzun süredir biriktirdiğiniz bir hayal için fırsat çıktı ama ekonomi belirsiz. Ne yaparsın? // Plana sadık kalıp giderim // Bir yıl daha beklemeyi öneririm // Hayalin küçük bir hâlini öneririm // Birikimin yarısını kullanmayı öneririm
+tr: Uzun süredir para biriktirdiğiniz bir hayal için fırsat çıktı ama ekonomi belirsiz. Ne yaparsın? // Plana sadık kalıp giderim // Bir yıl daha beklemeyi öneririm // Hayalin küçük bir hâlini öneririm // Birikimin yarısını kullanmayı öneririm
 
 # v120_ge_ww_02 what_would_you_do depth=3
 tr: Arkadaş bir çift, birlikte arsa almayı teklif etti. Ne yaparsın? // Ayrıntıları birlikte dinleriz // Arkadaşlıkla parayı karıştırmam // Küçük bir payla katılırız // Önce bir uzmana danışırız

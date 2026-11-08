@@ -89,10 +89,8 @@ tr: Bir sarılma sence ne zaman bitmeli? // İkimiz de gevşeyince // Biri hafif
 tr: Sarılmadan önce “şimdi sarılabilir miyim?” diye sormak.
 
 # v120_do_bg_02 bize_gore construct=support te=destek replaces=v110_dk_rg_04
-tr: Kötü bir günün ardından hiçbir şey sormadan önce sarılmak.
+tr: Kötü bir günün ardından, ne olduğunu sormadan önce sarılmak.
 
-# v120_do_bg_03 bize_gore replaces=v110_dk_rg_05
-tr: Başkalarının yanında el ele bile tutuşmayıp sevgiyi baş başayken göstermek.
 
 # v120_do_bg_04 bize_gore construct=autonomy replaces=v110_dk_rg_06
 tr: Dokunulmak istemediğimiz anları gerekçe sunmadan söyleyebilmek.

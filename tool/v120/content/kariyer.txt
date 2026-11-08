@@ -115,7 +115,7 @@ tr: Yeni bir beceri öğrenecek olsan hangisi önce gelir? // Yabancı dil // Te
 @ pack=kariyer tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
 
 # v120_ka2_tt_01 this_or_that construct=capitalization te=takdir fu=capitalize
-tr: Partnerinin iş başarısı: aynı akşam kutlamak mı, hafta sonu büyük kutlama mı? // Aynı akşam kutlamak // Hafta sonu büyük kutlama
+tr: Partnerinin önemli bir iş gününde: sabah küçük bir not mu, akşam küçük bir sürpriz mi? // Sabah küçük bir not // Akşam küçük bir sürpriz
 
 # v120_ka2_tt_02 this_or_that depth=2
 tr: Hayalindeki iş için: maaştan mı vazgeçersin, şehirden mi? // Maaştan // Şehirden

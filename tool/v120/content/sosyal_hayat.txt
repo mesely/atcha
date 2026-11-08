@@ -101,7 +101,7 @@ tr: Tatil: arkadaşlarla mı, sadece ikimiz mi? // Arkadaşlarla // Sadece ikimi
 tr: Davette: ayakta kokteyl mi, oturmalı sofra mı? // Ayakta kokteyl // Oturmalı sofra
 
 # v120_sh_hz_10 hizli_tur
-tr: Sohbette sen: dinleyen mi, anlatan mı? // Dinleyen // Anlatan
+tr: Arkadaş buluşmasından dönünce: uzun bir dedikodu turu mu, hemen uyku mu? // Dedikodu turu // Hemen uyku
 
 # v120_sh_hz_11 hizli_tur
 tr: Oyun gecesi: kelime oyunu mu, kart oyunu mu? // Kelime oyunu // Kart oyunu
@@ -116,7 +116,7 @@ tr: Yeni tanıştığımız bir çiftle: hemen ev daveti mi, önce dışarıda k
 @ pack=sosyal_hayat tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity
 
 # v120_sh_bg_01 bize_gore replaces=rg_sosyal_hayat_01
-tr: İlişkimizi sosyal medyada hiç paylaşmamak.
+tr: Arkadaş ortamında birbirimizin anlattığı hikâyeyi araya girip düzeltmemek.
 
 # v120_sh_bg_02 bize_gore depth=1 replaces=rg_sosyal_hayat_03
 tr: Hafta sonlarından en az birini arkadaşlarımıza ayırmak.
@@ -131,7 +131,7 @@ tr: Arkadaş buluşmalarına bazen tek başımıza gitmek.
 tr: Ayrı bir akşam planındayken eve dönmeden önce kısa bir mesaj atmak.
 
 # v120_sh_bg_06 bize_gore
-tr: Arkadaşlarımızla ilişkimizdeki küçük tartışmaları konuşmak.
+tr: Arkadaşlarımızın ilişki dertlerini dinleyip sonra kendi aramızda da konuşmak.
 
 # v120_sh_bg_07 bize_gore depth=1
 tr: Hafta sonu planına, diğerimize sormadan bir arkadaşı eklemek.

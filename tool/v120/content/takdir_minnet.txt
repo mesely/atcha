@@ -4,7 +4,7 @@
 @ pack=takdir_minnet tone=light depth=2 construct=appreciation te=takdir fu=capitalize ev=algoe_2016
 
 # v120_tm_fe_01 fark_ettim replaces=v103_takdir_minnet_09
-tr: Çay demlemek, bir mesaj, bir plan… Onun hangi sıradan alışkanlığı bu hafta sana nasıl biri olduğunu hatırlattı?
+tr: Çay demlemek, bir mesaj, bir plan… Onun hangi sıradan alışkanlığı bu hafta sana onun nasıl biri olduğunu hatırlattı?
 
 # v120_tm_fe_02 fark_ettim
 tr: Bu hafta onu başka biriyle konuşurken izleyip içinden “ne güzel insan” dediğin bir an oldu mu?
@@ -33,8 +33,6 @@ tr: Zor bir anda bile koruduğu ve sana “iyi ki onunla” dedirten bir huyu ha
 # v120_tm_fe_10 fark_ettim
 tr: Bu hafta onu bir şeye dalmışken, gözleri parlarken gördüğün an hangisiydi?
 
-# v120_tm_fe_11 fark_ettim ev=algoe_2016,lambert_2011
-tr: Verdiği küçük bir sözü tuttuğunu gördüğün son an hangisiydi?
 
 # v120_tm_fe_12 fark_ettim
 tr: Bu hafta partnerinin bir seçiminde “tam ondan beklenir” diye gülümsediğin an neydi?
@@ -127,13 +125,13 @@ tr: Hangimiz eski bir teşekkür notunu yıllarca saklar?
 @ pack=takdir_minnet tone=light depth=2 construct=appreciation te=takdir fu=capitalize
 
 # v120_tm_dl_01 daily pres=question ev=algoe_2012
-tr: Bu hafta hayatında, adını koymadan minnettar olduğun küçük bir şey ne oldu?
+tr: Bu hafta hayatında, belki kimseye söylemediğin ama minnettar olduğun küçük bir şey ne oldu?
 
 # v120_tm_dl_02 daily pres=check_in fmt=scale depth=1 fu=curiosity
 tr: Bugün içinde ne kadar minnet var? // Pek yok // Taşıyor
 
 # v120_tm_dl_03 daily pres=tiny_challenge fmt=text depth=1 fu=action ev=algoe_2016
-tr: Bugün birbirinize, sevdiğiniz bir huyunu adıyla söyleyen tek bir cümle kurmaya ne dersiniz? Buraya da yazabilirsiniz.
+tr: Bugün birbirinize, bu hafta size iyi gelen bir şey için teşekkür etmeye ne dersiniz? Neye teşekkür ettin?
 
 # v120_tm_dl_04 daily pres=memory_prompt fmt=text depth=3 tone=deep construct=self_disclosure fu=curiosity
 tr: Çocukken teşekkür etmeyi kimden öğrendin? O nasıl biriydi?

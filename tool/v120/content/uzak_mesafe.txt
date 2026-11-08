@@ -55,7 +55,7 @@ tr: Buluşma tarihleri: ortak bir takvimde mi, kafamızda mı? // Ortak takvimde
 tr: Hastayken: telefonda başında beklemesi mi, kapına çorba göndermesi mi? // Telefonda beklemesi // Kapıma çorba
 
 # v120_um_hz_18 hizli_tur
-tr: Ondan yanında kalacak: kokulu bir tişört mü, el yazısı bir not mu? // Kokulu bir tişört // El yazısı bir not
+tr: Ondan yanında kalacak bir şey: kokusu sinmiş bir tişört mü, el yazısı bir not mu? // Kokusu sinmiş bir tişört // El yazısı bir not
 
 # v120_um_hz_19 hizli_tur construct=self_expansion
 tr: Bir sonraki buluşma: onun şehri mi, ikimize de yeni bir şehir mi? // Onun şehri // Yeni bir şehir
@@ -69,7 +69,7 @@ tr: Uzun bir aramada: durmadan konuşmak mı, aynı odadaymış gibi sessizce du
 @ pack=uzak_mesafe tone=light depth=2 construct=responsiveness te=yakınlık fu=validate
 
 # v120_um_kk_01 kac_kalp construct=shared_meaning
-tr: Ayrılık günü yaklaşırken son günü hüzünle değil keyifle geçirmek istiyorum.
+tr: Ziyaretin sonu yaklaşırken son günü hüzünle değil keyifle geçirmek istiyorum.
 
 # v120_um_kk_02 kac_kalp construct=support te=destek ev=feeney_2004
 tr: Uzaktayken üzgün olduğumu saklamak yerine söylemek bana daha iyi geliyor.
