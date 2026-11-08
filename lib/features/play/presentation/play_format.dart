@@ -53,8 +53,13 @@ String personalizePrompt(String text, String partnerName, String lang) {
   final name = partnerName.trim();
   if (lang != 'tr' || name.isEmpty) return text;
   var out = text;
+  // Longest first: "partnerinden" before "partnerinde", every case before the
+  // bare "partnerin" (which would otherwise leave "Hilalle", "Hilalde").
   for (final (word, form) in [
+    ('artnerinden', turkishCase(name, TurkishCase.ablative)),
     ('artnerinin', turkishCase(name, TurkishCase.genitive)),
+    ('artnerinle', turkishCase(name, TurkishCase.comitative)),
+    ('artnerinde', turkishCase(name, TurkishCase.locative)),
     ('artnerine', turkishCase(name, TurkishCase.dative)),
     ('artnerini', turkishCase(name, TurkishCase.accusative)),
     ('artnerin', name),
@@ -71,6 +76,12 @@ enum TurkishCase {
 
   /// "ile" as a suffix: Hilal'le, Emre'yle.
   comitative,
+
+  /// "-de": Hilal'de, Selman'da, Ahmet'te.
+  locative,
+
+  /// "-den": Hilal'den, Selman'dan, Ahmet'ten.
+  ablative,
 }
 
 /// Names whose last syllable takes front endings despite a back vowel
@@ -106,6 +117,8 @@ String turkishCase(String name, TurkishCase c) {
   final palatal = _palatalNames.contains(trLower(name));
   final back = !palatal && 'aıou'.contains(last);
   final round = 'ouöü'.contains(last);
+  // After a voiceless consonant the d of -de/-den hardens: Ahmet'te, Burak'tan.
+  final hard = 'fstkçşhp'.contains(lower[lower.length - 1]);
   final suffix = switch (c) {
     TurkishCase.genitive =>
       '${endsWithVowel ? 'n' : ''}${round ? (back ? 'u' : 'ü') : (back ? 'ı' : 'i')}n',
@@ -113,6 +126,8 @@ String turkishCase(String name, TurkishCase c) {
     TurkishCase.accusative =>
       '${endsWithVowel ? 'y' : ''}${round ? (back ? 'u' : 'ü') : (back ? 'ı' : 'i')}',
     TurkishCase.comitative => '${endsWithVowel ? 'y' : ''}l${back ? 'a' : 'e'}',
+    TurkishCase.locative => '${hard ? 't' : 'd'}${back ? 'a' : 'e'}',
+    TurkishCase.ablative => '${hard ? 't' : 'd'}${back ? 'a' : 'e'}n',
   };
   return "$name'$suffix";
 }

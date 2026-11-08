@@ -1,7 +1,7 @@
-v110_dk_dl_01	keep	K		
+v110_dk_dl_01	rewrite	K C2		ikinci okuma: sana yaptığım hangi dokunuş bu hafta dokunuş olduğunu varsayıyor; yoksa cevap eşe not gibi okunur.
 v110_dk_dl_02	rewrite	R5		Bir cümleyle anlat. emir kipi
 v110_dk_dl_03	cut	C8		d_061 aynı soru (en sevdiğin cümle/iltifat)
-v110_dk_dl_04	keep	K		
+v110_dk_dl_04	rewrite	K C2		ikinci okuma: Yapmayı unuttuğum çerçevesi eksik/kusur sayıyor; istek davet değil şikâyet gibi açılıyor.
 v110_dk_dl_05	cut	C8		d_027 gelenek ve v110_dk_sr_08 ritüel
 v110_dk_dl_06	keep	K		
 v110_dk_dl_07	cut	C8		gizli işaret v112_fl_sr_05 ve wyr_romantik_05
@@ -24,7 +24,7 @@ v110_dk_hz_09	keep	K
 v110_dk_hz_10	keep	K		
 v110_dk_hz_11	cut	C8		mesaj/kalp dokunuş değil; wyr_romantik_08
 v110_dk_hz_12	keep	K		
-v110_dk_hz_13	keep	K		
+v110_dk_hz_13	rewrite	K C2		"ikinci okuma: Görüşürüz mü ""Seni seviyorum"" mu: yan yana açılınca ""Görüşürüz"" seçen eş sevgiyi esirgiyor gibi görünür; doğru cevap belli."
 v110_dk_hz_14	cut	C8		v110_dk_tt_09 sarılıp anlatmak
 v110_dk_hz_15	cut	C7 C8		bağlamsız hafif/sıkı; tt_01 içinde
 v110_dk_hz_16	cut	C7		ayakta/oturarak: sohbet bırakmıyor
@@ -41,7 +41,7 @@ v110_dk_kk_06	keep	K
 v110_dk_kk_07	rewrite	C2 R7		ikimiz adına konuşup ilişkiyi puanlıyor → kendi hissi
 v110_dk_kk_08	keep	K		
 v110_dk_kk_09	keep	K		
-v110_dk_kk_10	keep	K		
+v110_dk_kk_10	rewrite	K C2		ikinci okuma: ilişkimizde kendimi güvende hissettiren: az kalp güvensizlik beyanı gibi okunur.
 v110_dk_pr_01	cut	C8		gün ortası mesaj: pr_romantik_01, wyr_romantik_08
 v110_dk_pr_02	rewrite	R7		"birinci tekil ""severim?"" → Yan Yana: sen"
 v110_dk_pr_03	rewrite	R7		birinci tekil → sen; seçenekler ad öbeği
@@ -87,13 +87,13 @@ v110_dk_ww_02	cut	C8		kalabalıkta göz göze: v112_fl_ww_01
 v110_dk_ww_03	keep	K		
 v110_dk_ww_04	keep	K		
 v110_dk_ww_05	cut	C8		iltifata tepki: v112_fl_ww_03
-v110_dk_ww_06	retag	R6	construct=autonomy	yalnız kalma isteği ve sarılma: özerklik
+v110_dk_ww_06	rewrite	R6 FORM		ikinci okuma: Seçenek 48 karakteri aşıyor.
 v110_dk_ww_07	keep	K		
 v110_dk_ww_08	cut	C8		telefonsuz akşam: v108_wwyd_romantik_02
 v110_dk_ww_09	keep	K		
 v110_dk_ww_10	keep	K		
-v110_dk_wm_01	keep	K		
-v110_dk_wm_02	keep	K		
+v110_dk_wm_01	rewrite	K C4		"ikinci okuma: Sevgi gösterisini kimin başlattığını kıyaslıyor (""kim daha çok seviyor"" vekili); kaygılı eş için yük."
+v110_dk_wm_02	rewrite	K C4		ikinci okuma: El uzatmayı kimin başlattığı = yakınlığı kim daha çok istiyor kıyası.
 v110_dk_wm_03	cut	C4		kim daha cömert iltifat eder: yatırım karşılaştırması
 v110_dk_wm_04	keep	K		
 v110_dk_wm_05	keep	K		

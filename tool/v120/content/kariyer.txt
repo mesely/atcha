@@ -176,3 +176,9 @@ tr: Son zamanlarda onun bir şey öğrenmek için harcadığı çabayı nerede g
 
 # v120_ka2_fe_07 fark_ettim
 tr: İnsanlarla çalışırken onda hangi tavrı görünce “iyi ki böyle biri” dedin?
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=kariyer
+
+# v120_rv_v112_ka_sr_05 sirala pack=kariyer tone=deep depth=2 construct=appreciation te=merak fu=curiosity replaces=v112_ka_sr_05 risk=R0
+tr: İş hayatında seni en çok ne gururlandırır? // Emeğim // Dürüstlüğüm // Öğrenme isteğim // Ekibime davranışım // Hayal kurmam

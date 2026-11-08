@@ -5,7 +5,7 @@ d_004	keep	K		Fark edilmiş küçük alışkanlık; merak açar.
 d_005	keep	K		Heyecanı paylaşma daveti; cuma iyi haber.
 d_006	retag	R6	construct=play	Tercih/oyun maddesi; merak değil.
 d_007	keep	K		Somut çocukluk lezzeti, hikâye bırakır.
-d_009	retag	R6	construct=support	Desteğin türünü soruyor, "biraz yalnız kalmak" meşru: tam güvenli liman.
+d_009	retag	R6	construct=support	"Desteğin türünü soruyor, ""biraz yalnız kalmak"" meşru: tam güvenli liman."
 d_010	keep	K		Hafif açılma, anlatı bırakır.
 d_011	keep	K		Günün gülüşünü paylaşmak.
 d_012	keep	K		Birlikte öğrenme: cumartesi yenilik.
@@ -18,7 +18,7 @@ d_025	keep	K		Yaratıcı açılma, anlatı bırakır.
 d_026	retag	R6	construct=play	Akşam yemeği tercihi; yenilik değil oyun.
 d_029	keep	K		Eşi öven gizli uzmanlık; takdir.
 d_032	retag	R6	construct=support	Haftalık enerji: pazartesi destek nabzı.
-d_034	rewrite	R4		"mutlaka" yasak; birlikte denemeye bağlandı.
+d_034	rewrite	R4		mutlaka yasak; birlikte denemeye bağlandı.
 d_036	cut	C7 C8		Süper güç trivia; eglenceli guess'te aynısı.
 d_038	keep	K		Kendi iyi kararını paylaşmak; iyi haber.
 d_041	cut	C8		Flörtöz çekicilik sorusu flortoz günlüğünde var (v110_fl_dl_02); tier-0 havuzda flörtöz ton.
@@ -55,7 +55,7 @@ d_094	cut	C7 C8		Piyango; para_hayat ve eglenceli'de var.
 d_097	retag	R6	construct=self_disclosure	Kendi sabah ritüeli; empatik isabet değil.
 d_111	rewrite	R5		Emir kipi; davet olarak yeniden.
 d_112	rewrite	R5		Emir kipi; güzel fikir davet olarak.
-d_114	rewrite	R5		Emir kipi ("sor", "yaz"); karşılıklı merak daveti.
+d_114	rewrite	R5		"Emir kipi (""sor"", ""yaz""); karşılıklı merak daveti."
 d_119	rewrite	R5		Emir kipi; ortak plan daveti.
 d_120	cut	C8		Kıyafet/flört; d_066 ile aynı fikir, flortoz alanı.
 d_130	keep	K		Ortak hikâyeye ad koymak: anlam.
@@ -144,11 +144,11 @@ d_249	cut	C7		Yeni kelime bağlamsız.
 d_250	cut	C6		Hatırlatma göndermek sohbet üretmiyor.
 v105_ct_gunluk_01	retag	R6	construct=shared_meaning	Pazar ritüeli: çift kültürü.
 v105_ct_gunluk_02	retag	R6	construct=appreciation	Eşi öven tamamlama: takdir.
-v105_ct_gunluk_03	retag	R6	construct=shared_meaning	İlişkinin şarkısı: ortak anlam.
+v105_ct_gunluk_03	cut	C8		"ikinci okuma: d_013 (""Bizim bir şarkımız olsa hangisi olurdu?"") ile aynı oyunda aynı fikir"
 v105_ct_gunluk_04	retag	R6	construct=play	Ortak gülme: oyun.
 v105_ct_gunluk_05	cut	C8 R1		İlk tanışma d_002 ile aynı; boşluk çok belirsiz.
 v105_ct_gunluk_06	retag	R6	construct=support	Kötü günde ne iyi gelir: destek türü.
-v105_ct_gunluk_07	rewrite	R4		"mutlaka" yasak.
+v105_ct_gunluk_07	rewrite	R4		mutlaka yasak.
 v105_ct_gunluk_08	cut	C7 R1		Kimin hakkında olduğu belirsiz; sohbet yönü yok.
 v105_ct_gunluk_09	retag	R6	construct=shared_meaning	Evimizin köşesi: ortak yuva.
 v105_ct_gunluk_10	retag	R6	construct=shared_meaning	Ortak öğrenme yılı.
@@ -156,7 +156,7 @@ v105_ct_gunluk_11	retag	R6	construct=appreciation	Teşekkür tamamlama: takdir.
 v105_ct_gunluk_12	cut	C8		d_002 ile aynı (ilk görüş).
 v107_d_06	cut	C7 C8		Uzaktan çalışma tercihi kariyer bilgisi; sohbet zayıf.
 v107_d_07	cut	C8		takdir_minnet v103_takdir_minnet_02 ile aynı.
-v107_d_08	cut	C4		"En çok kim hatırlıyor" ben/sen sayacı: yatırım karşılaştırması.
+v107_d_08	cut	C4		En çok kim hatırlıyor ben/sen sayacı: yatırım karşılaştırması.
 v107_d_20	retag	R6	construct=autonomy	Kendi arkadaş zamanı: özerklik.
-v107_d_21	rewrite	R4		"zorunda" yasak; aynı fikir yumuşak.
+v107_d_21	rewrite	R4		zorunda yasak; aynı fikir yumuşak.
 v107_d_22	retag	R6	construct=support	Yorucu hafta sonrası ne iyi gelir: destek türü.

@@ -36,7 +36,7 @@ d_224	cut	C8		d_215 ve d_102 ile aynı (ilk yemek önerileri)
 d_229	cut	C7		çok dar; çoğu çift için cevapsız
 v112_an_hz_02	keep	K		hikâyemize bağlı hızlı seçim
 v112_an_hz_04	keep	K		hikâyemize bağlı hızlı seçim
-v112_an_hz_05	keep	K		hikâyemize bağlı hızlı seçim
+v112_an_hz_05	rewrite	K FORM		"ikinci okuma: başlarım birinci tekil; hızlı turun geri kalanı ""sen"" diliyle."
 v112_an_hz_07	keep	K		hikâyemize bağlı hızlı seçim
 v112_an_hz_01	retag	R6	construct=play	hızlı tercih; ortak anlam değil oyun
 v112_an_hz_03	retag	R6	construct=play	hızlı tercih; ortak anlam değil oyun
@@ -45,16 +45,16 @@ v112_an_hz_08	retag	R6	construct=play	hızlı tercih; ortak anlam değil oyun
 v112_an_hz_09	retag	R6	construct=play	hızlı tercih; ortak anlam değil oyun
 v112_an_hz_10	retag	R6	construct=play	hızlı tercih; ortak anlam değil oyun
 v112_an_hz_11	retag	R6	construct=play	hızlı tercih; ortak anlam değil oyun
-v112_an_kk_01	keep	K		kendi hissi, puanlama yok
+v112_an_kk_01	rewrite	K C2		"ikinci okuma: hâlâ gülümsüyorum: eşin az kalbi ""artık gülümsemiyorum"" diye okunur, his zamanla sönmüş gibi."
 v112_an_kk_02	keep	K		kendi hissi, puanlama yok
-v112_an_kk_03	keep	K		kendi hissi, puanlama yok
+v112_an_kk_03	rewrite	K C2 C8		"ikinci okuma: Az kalp ""günlerimizi hatırlamak istemiyorum"" diye okunur; fikir wyr_anilar_05 (büyük maceralar / sıradan günler) ile aynı."
 v112_an_kk_04	keep	K		kendi hissi, puanlama yok
 v112_an_kk_05	keep	K		kendi hissi, puanlama yok
 v112_an_kk_06	keep	K		kendi hissi, puanlama yok
 v112_an_kk_07	rewrite	C4 R1		birleştirme incelemesi: ortak gelecek heyecanına az kalp yatırım kıyası gibi okunur; kendi anı saklama tercihine döndü
 v112_an_kk_08	keep	K		kendi hissi, puanlama yok
 v112_an_kk_09	keep	K		kendi hissi, puanlama yok
-v112_an_kk_10	keep	K		kendi hissi, puanlama yok
+v112_an_kk_10	rewrite	K C2		"ikinci okuma: bizi yakınlaştırıyor ilişki hakkında hüküm; az kalp ""yakınlaştırmıyor"" diye okunur."
 gs_anilar_01	cut	C7		ne giydin: tek kelimelik bilgi
 gs_anilar_02	retag	R6	construct=play	eğlenceli yan yana; empatik isabet değil
 gs_anilar_03	cut	C8		d_106 (ilk mesajlaşmalardan bir cümle) ile aynı
@@ -106,7 +106,7 @@ v112_an_ww_03	keep	K		dört makul yol
 v112_an_ww_04	keep	K		dört makul yol
 v112_an_ww_05	keep	K		dört makul yol
 v112_an_ww_06	keep	K		dört makul yol
-v109_who_anilar_01	keep	K		sevimli hafıza farkı
+v109_who_anilar_01	rewrite	K C4		ikinci okuma: İlk buluşmayı kimin daha iyi hatırladığı = kim daha çok önemsiyor kıyası (sık kırgınlık noktası).
 v109_who_anilar_02	keep	K		sevimli
 who_anilar_01	cut	C8		v109_who_anilar_01 ile aynı
 who_anilar_02	keep	K		alışkanlık

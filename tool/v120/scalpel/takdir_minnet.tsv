@@ -1,13 +1,13 @@
-v103_takdir_minnet_02	cut	C8		v103_takdir_minnet_07 ile aynı fikir; "fark etmediğimi" çerçevesi eşe sitem gibi okunur
+v103_takdir_minnet_02	cut	C8		"v103_takdir_minnet_07 ile aynı fikir; ""fark etmediğimi"" çerçevesi eşe sitem gibi okunur"
 v103_takdir_minnet_03	keep	K		somut, eşi öven gündelik takdir
 v103_takdir_minnet_04	cut	C8		v107_d_15 ile aynı fikir (benim yaptığım küçük şey)
 v103_takdir_minnet_05	keep	K		teşekkürün ayrıntısı, iyi sohbet açar
 v103_takdir_minnet_06	keep	K		ortak işte eşin payını övmek (Algoe 2016)
 v107_d_15	keep	K		somut, haftalık
-v112_tm_dl_01	keep	K		söylenmemiş "iyi ki"
+v112_tm_dl_01	keep	K		"söylenmemiş ""iyi ki"""
 v112_tm_dl_02	keep	K		küçük, davet eden görev
 v112_tm_dl_03	keep	K		anı; derinlik doğru
-v112_tm_dl_04	cut	C2		eşin takdirini ölçeğe döküyor; yan yana "pek hissetmedim" not gibi okunur
+v112_tm_dl_04	cut	C2		"eşin takdirini ölçeğe döküyor; yan yana ""pek hissetmedim"" not gibi okunur"
 v112_tm_dl_05	keep	K		davet, sohbet
 v112_tm_dl_06	keep	K		seçenekler hikâye çağırıyor
 v112_tm_kk_01	keep	K		kendi tercihi
@@ -25,11 +25,11 @@ v103_takdir_minnet_08	cut	C8		v112_tm_pr_03 ile aynı (teşekkür etme yolu)
 v103_takdir_minnet_09	rewrite	R1		alışkanlık yerine alışkanlığın söylediği nitelik → fark_ettim
 v103_takdir_minnet_10	cut	C8		d_107 (zor günümde yanında olduğun an) ile aynı
 v103_takdir_minnet_11	retag	R6	construct=responsiveness	sorulmak istenen şey: duyarlılık
-v103_takdir_minnet_12	keep	K		ortak sıradanlık için "iyi ki"
+v103_takdir_minnet_12	keep	K		"ortak sıradanlık için ""iyi ki"""
 v108_pr_takdir_minnet_01	retag	R6	construct=appreciation	tercih, empatik isabet değil
 v108_pr_takdir_minnet_02	retag	R6	construct=responsiveness	gün sonu jesti: duyarlılık
 v108_pr_takdir_minnet_03	cut	C8		v103_iyi_haber_07 (başarı kutlama) ile aynı; konusu iyi haber
-v108_pr_takdir_minnet_04	retag	R6	construct=appreciation	tercih, empatik isabet değil
+v108_pr_takdir_minnet_04	rewrite	R6 Türkçe		ikinci okuma: Bir iltifat en çok hangisine dokunur? yapısı bozuk
 v108_pr_takdir_minnet_05	retag	R6	construct=self_disclosure	kendi tepkisini anlatma
 v108_pr_takdir_minnet_06	retag	R6	construct=appreciation	verilen takdir; tahmin değil
 v112_tm_pr_01	keep	K		seçenekler iyi hikâye çağırıyor
@@ -65,13 +65,13 @@ v112_tm_ww_07	keep	K		duyarlılık, türünü soran seçenek var
 v112_tm_ww_09	cut	C8		ww_05 ile aynı senaryo (teşekkürü almak)
 v112_tm_ww_10	keep	K		paylaşılan emek
 v112_tm_ww_11	keep	K		makul seçenekler
-v112_tm_wm_01	cut	C4		"kim daha çabuk teşekkür eder" teşekkür yarışı
+v112_tm_wm_01	cut	C4		kim daha çabuk teşekkür eder teşekkür yarışı
 v112_tm_wm_02	keep	K		güçlü yan
 v112_tm_wm_03	keep	K		sevimli
 v112_tm_wm_04	keep	K		güçlü yan
 v112_tm_wm_05	keep	K		sevimli alışkanlık
 v112_tm_wm_06	keep	K		sevimli
-v112_tm_wm_07	keep	K		sevimli alışkanlık
+v112_tm_wm_07	rewrite	K C4		ikinci okuma: Kim daha çok teşekkür ediyor kıyası (Neşter §2.5 açıkça dışarıda bırakıyor)
 v112_tm_wm_08	keep	K		sevimli
 v112_tm_wm_09	cut	C6		gülümseyip sonra teşekkür: bilgi taşımaz
 v112_tm_wm_10	keep	K		sevimli

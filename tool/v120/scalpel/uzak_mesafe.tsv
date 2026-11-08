@@ -1,4 +1,4 @@
-v105_ht_uzak_mesafe_01	rewrite	R4		"X ya da Y?" başlık kalıbı, büyük harf; doğal soruya
+v105_ht_uzak_mesafe_01	rewrite	R4		X ya da Y? başlık kalıbı, büyük harf; doğal soruya
 v105_ht_uzak_mesafe_02	rewrite	R4		başlık kalıbı; doğal soruya
 v105_ht_uzak_mesafe_03	rewrite	R4		başlık kalıbı; doğal soruya
 v105_ht_uzak_mesafe_04	rewrite	R4		başlık kalıbı; doğal soruya
@@ -13,7 +13,7 @@ v112_um_kk_02	keep	K		kendi hissi
 v112_um_kk_03	keep	K		kendi hissi
 v112_um_kk_04	retag	R6	construct=autonomy	kendi hayatını yaşamak: özerklik
 v112_um_kk_05	keep	K		kendi ihtiyacı
-v112_um_kk_06	retag	R6	construct=support	uzaktan destek: güvenli liman
+v112_um_kk_06	rewrite	R6 C2		"ikinci okuma: sesini duymak beni sakinleştiriyor az kalpte ""senin sesin bana iyi gelmiyor"" olur"
 gs_uzak_mesafe_01	cut	C7		yandaki eşya: trivia
 gs_uzak_mesafe_02	cut	C7		son fotoğraf: trivia
 gs_uzak_mesafe_03	cut	C7		içecek: trivia
@@ -35,7 +35,7 @@ rg_uzak_mesafe_03	rewrite	R3		kamerasız akşamlar → bize_gore
 rg_uzak_mesafe_04	rewrite	R3		ilk akşam plansız → bize_gore
 rg_uzak_mesafe_05	rewrite	R3		yol masrafını paylaşmak → bize_gore
 v108_rg_uzak_mesafe_01	rewrite	R3		her gün aynı saat ritüeli → bize_gore
-v108_rg_uzak_mesafe_02	rewrite	C6 R3		"sessizce kesmek" bariz; kırgın aramayı ertelemek normu olarak bize_gore
+v108_rg_uzak_mesafe_02	rewrite	C6 R3		sessizce kesmek bariz; kırgın aramayı ertelemek normu olarak bize_gore
 v108_rg_uzak_mesafe_03	rewrite	R3		sesli notlar → bize_gore
 v108_rg_uzak_mesafe_04	cut	C6		son dakika iptal: bariz
 v108_rg_uzak_mesafe_05	rewrite	R3		bir sonraki tarihi belirlemek → bize_gore
@@ -65,9 +65,9 @@ wwyd_uzak_mesafe_05	keep	K		makul seçenekler
 wwyd_uzak_mesafe_06	keep	K		makul seçenekler
 wwyd_uzak_mesafe_07	retag	R6	depth=2	bilet fiyatı R1/derinlik 3 değil
 wwyd_uzak_mesafe_08	keep	K		oyunlu
-v109_who_uzak_mesafe_01	rewrite	R4		"ekranı başında tutar" anlaşılmıyor
-v109_who_uzak_mesafe_02	cut	C4		ilk "özledim" yarışı: kim daha çok özlüyor
-v109_who_uzak_mesafe_03	keep	K		sevimli alışkanlık
+v109_who_uzak_mesafe_01	rewrite	R4		ekranı başında tutar anlaşılmıyor
+v109_who_uzak_mesafe_02	cut	C4		"ilk ""özledim"" yarışı: kim daha çok özlüyor"
+v109_who_uzak_mesafe_03	rewrite	K C4		ikinci okuma: Geri sayımı kim daha sık hatırlatıyor = kim daha çok özlüyor kıyası
 v109_who_uzak_mesafe_04	cut	C4		kim daha çok sürpriz gönderir: emek kıyası
 v109_who_uzak_mesafe_05	keep	K		sevimli
 who_uzak_mesafe_01	keep	K		sevimli

@@ -1,5 +1,5 @@
-v109_cgc_dl_01	rewrite	R5		"ipucu ver." emirle bitiyordu
-v109_cgc_dl_02	rewrite	R2		"sence" eşin sınırını tahmin ettiriyordu
+v109_cgc_dl_01	rewrite	R5		ipucu ver. emirle bitiyordu
+v109_cgc_dl_02	rewrite	R2		sence eşin sınırını tahmin ettiriyordu
 v109_cgc_dl_03	keep	K		
 v109_cgc_dl_04	keep	K		
 v109_cgc_dl_05	cut	C8		dl_04'ün aynası; kontrol fikri Yan Yana'da (pr_02)
@@ -23,24 +23,24 @@ v109_cgc_kk_03	cut	C8		kontrol fikri Yan Yana'da (pr_02)
 v109_cgc_kk_04	keep	K		
 v109_cgc_kk_05	keep	K		
 v109_cgc_kk_06	keep	K		
-v109_cgc_pr_01	keep	K		
-v109_cgc_pr_02	keep	K		
-v109_cgc_pr_03	keep	K		
+v109_cgc_pr_01	rewrite	K FORM		ikinci okuma: hissettiğim birinci tekil, tahmin kalıbı.
+v109_cgc_pr_02	rewrite	K FORM		"ikinci okuma: ben nasılım? tahmin kalıbı; ""Almayı/Vermeyi severim"" kontrolün yönünü belirsiz bırakıyor."
+v109_cgc_pr_03	rewrite	K FORM		ikinci okuma: Sınırlarımı … bana birinci tekil, tahmin kalıbı.
 v109_cgc_pr_04	cut	C8 C7		güvenli kelime adı trivia; günlükte (v112_cg2_dl_01)
-v109_cgc_pr_05	keep	K		
+v109_cgc_pr_05	rewrite	K FORM		"ikinci okuma: Beni birinci tekil; ""karşımdakinin"" eşe soğuk ve yabancı."
 v109_cgc_pr_06	cut	C8		denenecek oyun pr_01 ile aynı
 v109_cgc_rg_01	rewrite	C6 R3		Bize Göre: önce konuşup sonra karar vermek
-v109_cgc_rg_02	cut	C6		"dur" denince durmak tartışmaya açılmaz
+v109_cgc_rg_02	cut	C6		dur denince durmak tartışmaya açılmaz
 v109_cgc_rg_03	cut	C5		ısrar: rıza ihlali, norm değil
-v109_cgc_rg_04	rewrite	R3		Bize Göre: sonrasında "nasıldı" konuşması
+v109_cgc_rg_04	rewrite	R3		"Bize Göre: sonrasında ""nasıldı"" konuşması"
 v109_cgc_rg_05	cut	C6		bariz
 v109_cgc_rg_06	cut	C6 C8		bariz; küçük adım fikri rg_01'in yeni halinde
 v109_cgc_sr_01	cut	C8 R5		aynı liste Yan Yana'da (pr_01)
-v109_cgc_sr_02	rewrite	R5		"Sırala." emri
-v109_cgc_sr_03	rewrite	R5		"Sırala." emri
-v109_cgc_sr_04	rewrite	R3 R5		patron/asistan güç ilişkisi; "Sırala." emri
+v109_cgc_sr_02	rewrite	R5		Sırala. emri
+v109_cgc_sr_03	rewrite	R5		Sırala. emri
+v109_cgc_sr_04	rewrite	R3 R5		"patron/asistan güç ilişkisi; ""Sırala."" emri"
 v109_cgc_sr_05	cut	C8		sonrası Yakınlık'ta
-v109_cgc_sr_06	rewrite	R5		"Sırala." emri
+v109_cgc_sr_06	rewrite	R5		Sırala. emri
 v109_cgc_tt_01	cut	C8		kontrol Yan Yana'da (pr_02)
 v109_cgc_tt_02	keep	K		
 v109_cgc_tt_03	cut	C8		bekletilmek Hızlı Tur'da (hz_03)
@@ -51,12 +51,12 @@ v109_cgc_tt_07	keep	K
 v109_cgc_tt_08	keep	K		
 v109_cgc_ww_01	keep	K		
 v109_cgc_ww_02	keep	K		
-v109_cgc_ww_03	keep	K		
-v109_cgc_ww_04	keep	K		
+v109_cgc_ww_03	rewrite	K R3 C10		"ikinci okuma: Eş geri çekilince ""Hızımı keser, yumuşatırım"" devam etmeyi makul bir seçenek gibi sunuyor; rıza sinyalinde tek doğru yol durmak."
+v109_cgc_ww_04	rewrite	K VARSAYIM		"ikinci okuma: Kişinin göz bağlamayı istediğini varsayıyor; ""gözlerini"" kimin gözü belirsiz."
 v109_cgc_ww_05	keep	K		
-v109_cgc_ww_06	keep	K		
+v109_cgc_ww_06	rewrite	K R3		ikinci okuma: Önce neden gerektiğini konuşurum güvenli kelimenin gerekliliğini sorguluyor; rıza aracını zayıflatıyor.
 v109_cgc_wm_01	cut	C8		kontrol Yan Yana'da (pr_02)
-v109_cgc_wm_02	cut	C8		"şimdi değil" Yakınlık Hangimiz'de (v109_who_04)
+v109_cgc_wm_02	cut	C8		şimdi değil Yakınlık Hangimiz'de (v109_who_04)
 v109_cgc_wm_03	keep	K		
 v109_cgc_wm_04	cut	C8		bekletilmek Hızlı Tur'da (hz_03)
 v109_cgc_wm_05	keep	K		

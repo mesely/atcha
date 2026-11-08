@@ -193,3 +193,15 @@ tr: Hangimiz sarılıp yatınca önce uykuya dalar?
 
 # v120_ya_wm_06 who_more te=yakınlık
 tr: Hangimiz yakın bir anı yıllar sonra bile ayrıntısıyla hatırlar?
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=yakinlik
+
+# v120_rv_v108_yk_kk_05 kac_kalp pack=yakinlik tone=flirty depth=3 construct=sexual_communication te=merak fu=curiosity replaces=v108_yk_kk_05 risk=R1
+tr: Yakınlıkta nelerden hoşlandığımı söze dökmek bana kolay gelir.
+
+# v120_rv_v108_yk_sr_01 sirala pack=yakinlik tone=flirty depth=2 construct=sexual_communication te=merak fu=curiosity replaces=v108_yk_sr_01 risk=R1
+tr: Kendimi sana yakın hissetmem için en çok ne işe yarar? // Uzun bir sarılma // Baş başa sohbet // Birlikte güldüğümüz bir an // El ele yürüyüş
+
+# v120_rv_v108_yk_wwyd_03 what_would_you_do pack=yakinlik tone=flirty depth=3 construct=sexual_communication te=merak fu=curiosity replaces=v108_yk_wwyd_03 risk=R1
+tr: Yakınlık sıklığında beklentilerinizin farklı olduğunu fark ettin. Ne yaparsın? // Sakin bir saatte açıkça konuşurum // Ortada bir ritim öneririm // Önce onun neye ihtiyaç duyduğunu sorarım // Bir süre deneyip yeniden konuşmayı öneririm

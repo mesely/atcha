@@ -214,3 +214,27 @@ tr: Partnerinin bir dokunuşla seni sakinleştirdiği son an hangisiydi; bunu na
 
 # v120_do_fe_07 fark_ettim
 tr: Partnerinin seni karşılarken ya da uğurlarken yaptığı, sana kendini özel hissettiren şey ne?
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=dokunus
+
+# v120_rv_v110_dk_dl_01 daily pack=dokunus tone=light depth=2 construct=responsiveness te=merak fu=curiosity replaces=v110_dk_dl_01 risk=R0 pres=question fmt=text
+tr: Bu hafta seni en çok mutlu eden küçük bir dokunuş ya da an hangisiydi?
+
+# v120_rv_v110_dk_dl_04 daily pack=dokunus tone=light depth=2 construct=responsiveness te=merak fu=curiosity replaces=v110_dk_dl_04 risk=R0 pres=question fmt=text
+tr: Benden görmeyi çok seveceğin küçük bir dokunuş var mı?
+
+# v120_rv_v110_dk_hz_13 hizli_tur pack=dokunus tone=light depth=1 construct=play te=merak fu=curiosity replaces=v110_dk_hz_13 risk=R0
+tr: Ayrılırken: kapıda kısa bir öpücük mü, uzaktan son bir el sallama mı? // Kapıda öpücük // Son bir el sallama
+
+# v120_rv_v110_dk_kk_10 kac_kalp pack=dokunus tone=light depth=2 construct=responsiveness te=merak fu=curiosity replaces=v110_dk_kk_10 risk=R0
+tr: Stresli olduğumda dokunulmak beni hemen sakinleştiriyor.
+
+# v120_rv_v110_dk_wm_01 who_more pack=dokunus tone=light depth=1 construct=play te=merak fu=curiosity replaces=v110_dk_wm_01 risk=R0
+tr: Hangimiz sabahları sarılınca yeniden uykuya dalar?
+
+# v120_rv_v110_dk_wm_02 who_more pack=dokunus tone=light depth=1 construct=play te=merak fu=curiosity replaces=v110_dk_wm_02 risk=R0
+tr: Hangimiz el ele yürürken parmaklarla oynar?
+
+# v120_rv_v110_dk_ww_06 what_would_you_do pack=dokunus tone=light depth=2 construct=autonomy te=merak fu=curiosity replaces=v110_dk_ww_06 risk=R0
+tr: Partnerin sarılmak istiyor ama sen biraz yalnız kalmak istiyorsun. Ne yaparsın? // Nazikçe "biraz sonra" derim // Kısa bir sarılmayla yetinelim derim // Önce sarılır, sonra biraz çekilirim // Nedenini anlatırım

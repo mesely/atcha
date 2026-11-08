@@ -27,13 +27,13 @@ v107_d_05	keep	K		ihtiyaç türünü soruyor, alan seçeneği var
 v112_il_dl_01	keep	K		
 v112_il_dl_02	keep	K		
 v112_il_dl_03	keep	K		
-v112_il_dl_04	keep	K		
+v112_il_dl_04	cut	C2		ikinci okuma: Bu hafta anlaşıldığımı hissettim ölçeği eşi puanlıyor; yan yana düşük değer suçlama olur; check_in min/max yok. Anlaşılma fikri d_126'da var
 v105_kk_iletisim_01	keep	K		kendi eğilimi
 v105_kk_iletisim_02	rewrite	C2 R1		ilişkiyi puanlıyordu; kendi ihtiyacına çevrildi
 v105_kk_iletisim_03	keep	K		
 v105_kk_iletisim_04	cut	C8		norm cümlesi; wyr_iletisim_03 aynı fikri taşıyor
 v105_kk_iletisim_05	cut	C2		eşi puanlıyor (beni dinler)
-v105_kk_iletisim_06	keep	K		
+v105_kk_iletisim_06	rewrite	K C6		"ikinci okuma: Bazen susmak … iyidir genel özdeyiş; ""bazen"" yüzünden herkes katılır"
 v107_kk_03	cut	C2		yük paylaşımı adil mi: ilişkiye not
 v108_kk_iletisim_01	cut	C8		onarim v112_ob_kk_02 aynı fikir, daha iyi
 v108_kk_iletisim_02	rewrite	R7		“Partnerim” değiştirilemez; sevgilim
@@ -73,7 +73,7 @@ v108_sr_iletisim_02	cut	C8		v109_sr_02 ve derin v105_sr_02 ile aynı
 v108_sr_iletisim_03	retag	R6	construct=self_disclosure	
 v108_sr_iletisim_04	retag	R6	construct=self_disclosure	
 v108_sr_iletisim_05	cut	C8		onarim v112_ob_sr_02 aynı (iyi özür)
-v108_sr_iletisim_06	retag	R6	construct=curiosity	
+v108_sr_iletisim_06	rewrite	R6 Türkçe		"ikinci okuma: Seçenek ""En çok ne seni güldürdü?"" bozuk söz dizimi"
 v109_sr_iletisim_01	cut	C8		onarim v112_ob_sr_04 aynı
 v109_sr_iletisim_02	retag	R6	construct=responsiveness	
 v109_sr_iletisim_03	retag	R6	construct=capitalization	haber paylaşımı
@@ -94,8 +94,8 @@ wyr_iletisim_04	keep	K
 wyr_iletisim_05	keep	K		
 wyr_iletisim_06	keep	K		
 wyr_iletisim_07	cut	C8		onarim v103_11 aynı
-v109_wwyd_iletisim_01	retag	R6	construct=responsiveness	
-v109_wwyd_iletisim_02	retag	R6	construct=appreciation	
+v109_wwyd_iletisim_01	rewrite	R6 Türkçe		ikinci okuma: mesajına cevabı geciktirdin yapay
+v109_wwyd_iletisim_02	rewrite	R6 Türkçe		"ikinci okuma: Partnerinin … unutuyor bozuk yapı, ad gelince ""Hilal'in sana teşekkür etmeyi unutuyor"" okunur"
 wwyd_iletisim_01	keep	K		
 wwyd_iletisim_02	keep	K		
 wwyd_iletisim_03	keep	K		derin v108_wwyd_01'in evi bu

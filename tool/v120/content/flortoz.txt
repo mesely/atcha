@@ -105,3 +105,15 @@ tr: Hangimiz bir şarkının sözlerini ötekine bakarak söyler?
 
 # v120_fl_wm_04 who_more
 tr: Hangimiz takılınca daha tatlı bir cevapla karşılık verir?
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=flortoz
+
+# v120_rv_v108_pr_flortoz_05 predict pack=flortoz tone=flirty depth=2 construct=self_disclosure te=merak fu=curiosity replaces=v108_pr_flortoz_05 risk=R0
+tr: Romantik bir akşam senin için hangi anda başlar? // Kapıdan girerken // Yemek sırasında // Yürürken // Gün bittiğinde
+
+# v120_rv_v108_who_flortoz_01 who_more pack=flortoz tone=flirty depth=2 construct=play te=merak fu=curiosity replaces=v108_who_flortoz_01 risk=R0
+tr: Hangimiz buluşmaya giderken yolda şarkı mırıldanır?
+
+# v120_rv_wyr_flortoz_02 this_or_that pack=flortoz tone=flirty depth=1 construct=sexual_communication te=merak fu=curiosity replaces=wyr_flortoz_02 risk=R0
+tr: Flört ederken hangisi sana daha doğal gelir? // Biraz gizemli kalmak // Niyetimi açıkça belli etmek

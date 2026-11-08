@@ -229,3 +229,18 @@ tr: Bana söylemek için doğru anı beklediğin bir şey var mı?
 
 # v120_il_mr_12 merdiven depth=3 construct=responsiveness fu=validate
 tr: Benimle konuşurken kendini en çok “kendin” hissettiğin an hangisi?
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=iletisim
+
+# v120_rv_v105_kk_iletisim_06 kac_kalp pack=iletisim tone=deep depth=2 construct=repair te=merak fu=curiosity replaces=v105_kk_iletisim_06 risk=R1
+tr: Gerginken hemen cevap vermek yerine bir süre susmayı tercih ederim.
+
+# v120_rv_v108_sr_iletisim_06 sirala pack=iletisim tone=light depth=2 construct=curiosity te=merak fu=curiosity replaces=v108_sr_iletisim_06 risk=R0
+tr: Gün sonunda birbirimize ne sormak isterim? // Günün nasıldı? // Bugün seni en çok ne güldürdü? // Seni ne zorladı? // Yarın ne var?
+
+# v120_rv_v109_wwyd_iletisim_01 what_would_you_do pack=iletisim tone=deep depth=2 construct=responsiveness te=merak fu=curiosity replaces=v109_wwyd_iletisim_01 risk=R0
+tr: Partnerinin mesajına geç cevap verdin ve o biraz endişelendi. Ne yaparsın? // Hemen özür dilerim // Neden geciktiğimi anlatırım // Şakayla durumu yumuşatırım // Bir dahaki sefere kısa bir not bırakırım
+
+# v120_rv_v109_wwyd_iletisim_02 what_would_you_do pack=iletisim tone=deep depth=2 construct=appreciation te=merak fu=curiosity replaces=v109_wwyd_iletisim_02 risk=R0
+tr: Partnerin son günlerde teşekkür etmeyi unutuyor gibi ve bu sana dokunuyor. Ne yaparsın? // Nazikçe bunu konuşurum // Teşekkürü ben daha sık söylerim // Küçük bir şakayla fark ettiririm // Yoğun olduğunu düşünüp üstelemem

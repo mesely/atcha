@@ -1,12 +1,12 @@
-v105_ht_sosyal_hayat_01	keep	K		az ve yakın mı kalabalık mı; tot_05 ve wyr_07 eşleri çıkarıldı
+v105_ht_sosyal_hayat_01	rewrite	K Türkçe		ikinci okuma: … ya da Birkaç büyük harf; başlık gibi, bağlamsız
 v105_ht_sosyal_hayat_02	cut	C8		tot_sosyal_hayat_04 ile aynı
-v105_ht_sosyal_hayat_03	keep	K		ortak etkinlik seçimi
-v105_ht_sosyal_hayat_04	keep	K		doğum günü tarzı
-v105_ht_sosyal_hayat_05	keep	K		ortak mı ayrı mı arkadaşlık; wyr_04 eşi çıkarıldı
-v105_ht_sosyal_hayat_06	keep	K		ortak etkinlik seçimi
+v105_ht_sosyal_hayat_03	rewrite	K C7		ikinci okuma: Konser ya da Stand-up? büyük harf, bağlamsız trivia
+v105_ht_sosyal_hayat_04	rewrite	K Türkçe		ikinci okuma: ya da Doğum günü planı büyük harf, tekrarlı
+v105_ht_sosyal_hayat_05	rewrite	K Türkçe		ikinci okuma: Çift arkadaşlar ya da Ayrı arkadaşlar? büyük harf, yapay
+v105_ht_sosyal_hayat_06	rewrite	K C7		ikinci okuma: Festival ya da Müze? büyük harf, bağlamsız
 v105_ht_sosyal_hayat_07	cut	C8		who_sosyal_hayat_01 (geç saate kadar kalır) ile aynı
-v105_ht_sosyal_hayat_08	keep	K		ortak akşam seçimi
-v105_ht_sosyal_hayat_09	keep	K		buluşma ritmi
+v105_ht_sosyal_hayat_08	rewrite	K Türkçe		ikinci okuma: ya da Mekân keşfi büyük harf
+v105_ht_sosyal_hayat_09	rewrite	K Türkçe		ikinci okuma: ya da Hafta sonu buluşma büyük harf, tekrarlı
 v105_ht_sosyal_hayat_10	cut	C8		v109_who_sosyal_hayat_01 ve v112_ih_tt_12 ile aynı fikir
 gs_sosyal_hayat_01	retag	R6	construct=capitalization depth=1	ortak sevinç hikâyesi
 gs_sosyal_hayat_02	retag	R6	construct=play depth=1	veda cümlesi, oyunlu
@@ -14,7 +14,7 @@ gs_sosyal_hayat_03	cut	C7		trivia
 gs_sosyal_hayat_04	cut	C7		trivia
 gs_sosyal_hayat_05	cut	C7		trivia
 pr_sosyal_hayat_01	retag	R6	construct=self_disclosure	grupta önerdiği plan, hikâye
-pr_sosyal_hayat_02	retag	R6	construct=self_disclosure	"Sana" seçeneği ilişkisel kanca taşıyor
+pr_sosyal_hayat_02	rewrite	R6 C7		"ikinci okuma: Ayrılırken kime söylediğin trivia; birlikteyken cevap bariz ""Sana"""
 pr_sosyal_hayat_03	cut	C7		telefon yeri trivia
 pr_sosyal_hayat_04	retag	R6	construct=self_disclosure	sohbet açma tarzı
 pr_sosyal_hayat_05	cut	C7		konser trivia
@@ -53,11 +53,11 @@ wyr_sosyal_hayat_04	cut	C8		v105_ht_sosyal_hayat_05 ile aynı; istem başlık gi
 wyr_sosyal_hayat_05	cut	C8		v105_sr_sosyal_hayat_01 ile aynı
 wyr_sosyal_hayat_06	keep	K		iki grubu buluşturmak
 wyr_sosyal_hayat_07	cut	C8		ht_01 ve tot_06 ile aynı
-v108_wwyd_sosyal_hayat_01	rewrite	R7		"Partnerimle" yasak biçim
-v108_wwyd_sosyal_hayat_02	rewrite	R7		"yaparsınız" ve karışık kişi
-v108_wwyd_sosyal_hayat_03	rewrite	R7		"Partnerimle" yasak biçim
-v108_wwyd_sosyal_hayat_04	rewrite	R7		"Partnerimin" yasak biçim
-v108_wwyd_sosyal_hayat_05	rewrite	R3 R7		"yaparsınız", tuhaf hediye seçeneği
+v108_wwyd_sosyal_hayat_01	rewrite	R7		Partnerimle yasak biçim
+v108_wwyd_sosyal_hayat_02	rewrite	R7		yaparsınız ve karışık kişi
+v108_wwyd_sosyal_hayat_03	rewrite	R7		Partnerimle yasak biçim
+v108_wwyd_sosyal_hayat_04	rewrite	R7		Partnerimin yasak biçim
+v108_wwyd_sosyal_hayat_05	rewrite	R3 R7		yaparsınız, tuhaf hediye seçeneği
 wwyd_sosyal_hayat_01	keep	K		makul seçenekler
 wwyd_sosyal_hayat_02	keep	K		farklı enerji, makul seçenekler
 wwyd_sosyal_hayat_03	keep	K		ortak paylaşım uzlaşması

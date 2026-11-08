@@ -2,7 +2,7 @@ k_dn_d_01	keep	K		tuzlu kahve: kültürel, gülümseten
 k_dn_d_02	keep	K		akılda kalan düğün anı
 k_dn_d_03	keep	K		kına gecesi sahnesi
 k_dn_d_04	keep	K		çeyiz sandığına senden bir şey: güzel
-k_dn_d_05	keep	K		albümdeki kare
+k_dn_d_05	rewrite	K YASAK		"ikinci okuma: Yasak sözcük ""mutlaka""."
 k_dn_d_06	keep	K		ailenin düğün hikâyesi
 k_dn_d_07	keep	K		hayal edilen düğün nasıl değişti
 k_dn_d_08	keep	K		yaşatılacak / bırakılacak gelenek
@@ -21,18 +21,18 @@ k_dn_d_20	keep	K		fotoğraf mı takı töreni mi: sevimli
 v107_tr_03	keep	K		takı yerine liste/IBAN: güncel, seçenekler meşru
 v105_kk_dugun_nisan_01	cut	C8		k_dn_pr_14 aynı fikir (sade mi gösterişli mi)
 v105_kk_dugun_nisan_02	cut	C8		k_dn_pr_13 aynı fikir (ailelerin işi)
-v105_kk_dugun_nisan_03	keep	K		gelenekleri tarzımıza göre sadeleştirmek
+v105_kk_dugun_nisan_03	rewrite	K C6		ikinci okuma: sadeleşebilir: olasılık cümlesi, herkes katılır.
 v105_kk_dugun_nisan_04	rewrite	R1		'harcanmalıdır' buyurgan → kendi tercihi
 v105_kk_dugun_nisan_05	rewrite	R1		'olmalıdır' buyurgan → kendi hissi
 v109_kk_dugun_nisan_01	rewrite	C2 R1		'hazırlayabiliriz' ilişkiyi puanlıyor → kendi zorluğu
 v109_kk_dugun_nisan_02	rewrite	C6 R1		'konuşmak şart' bariz → rakamları açmanın rahatlatması
 v109_kk_dugun_nisan_03	keep	K		düğünden sonraki hayat
-v109_kk_dugun_nisan_04	keep	K		ikimizin hayalinden bir parça
+v109_kk_dugun_nisan_04	rewrite	K C6		ikinci okuma: olması gerekir normatif; herkes katılır, bilgi taşımıyor.
 v109_kk_dugun_nisan_05	cut	C2		ilişkinin sabrını puanlıyor
 k_dn_pr_01	retag	R6	construct=self_disclosure	kız istemede seni geren an
-k_dn_pr_02	keep	K		büyüğünden kalacak eşya: güzel
+k_dn_pr_02	rewrite	K TÜRKÇE		ikinci okuma: Bir büyüğünden ilk evine kalmasını istediğin yapay.
 k_dn_pr_03	retag	R6	construct=play	ilk kim ağlar: hikâye çağırıyor
-k_dn_pr_04	retag	R6	construct=self_disclosure	kınada olmazsa olmaz
+k_dn_pr_04	rewrite	R6 YASAK		"ikinci okuma: Yasak sözcük ""mutlaka""."
 k_dn_pr_05	retag	R6	construct=self_disclosure	masrafta kısılmayacak kalem
 k_dn_pr_06	retag	R6	construct=play	'evet' derken ses: oyun
 k_dn_pr_07	retag	R6	depth=3	aile katkısı; 'kararlar bizde kalırsa' ekseni iyi; derinlik 4 fazla
@@ -67,7 +67,7 @@ k_dn_tot_11	keep	K		kiralamak mı satın almak mı
 k_dn_tot_12	keep	K		balayı yurt içi mi dışı mı
 k_dn_tot_13	cut	C8		k_dn_pr_07 aynı fikir, daha iyi seçeneklerle
 k_dn_tot_14	keep	K		ilk ev eşyalı mı sıfırdan mı
-k_dn_wwyd_01	keep	K		tuzlu kahve anı
+k_dn_wwyd_01	rewrite	K SİMETRİ		ikinci okuma: Tuzlu kahveyi yalnız damat içer; eşlerden biri kendi adına cevaplayamaz.
 k_dn_wwyd_02	keep	K		büyükler gelenek tartışıyor
 k_dn_wwyd_03	keep	K		takıyı yorumlayan akraba
 k_dn_wwyd_04	keep	K		fazla çeyiz: 'önce sevgilimle konuşurum' ekseni

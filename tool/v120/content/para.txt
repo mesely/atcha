@@ -158,3 +158,12 @@ tr: Hangimiz bir hediyeyi aylar önceden alıp saklar?
 
 # v120_pa_wm_03 who_more
 tr: Hangimiz bozulan bir eşyayı tamir edip yeniden kullanmaya bayılır?
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=para
+
+# v120_rv_v112_pa_kk_05 kac_kalp pack=para tone=deep depth=3 construct=self_disclosure te=merak fu=curiosity replaces=v112_pa_kk_05 risk=R1
+tr: Para konusunda zorlandığımda önce kendi başıma çözmeye çalışırım.
+
+# v120_rv_v112_pa_kk_07 kac_kalp pack=para tone=deep depth=3 construct=family_boundaries te=merak fu=curiosity replaces=v112_pa_kk_07 risk=R1
+tr: Ailemle ilgili maddi bir konuyu, karar vermeden önce sevgilimle konuşmak isterim.

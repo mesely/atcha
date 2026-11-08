@@ -112,3 +112,15 @@ tr: Onun özür dileme biçiminde sevdiğin bir şey var mı?
 
 # v120_on_fe_06 fark_ettim depth=3 ev=algoe_2016
 tr: Zor bir konuşmada sabrını fark ettiğin bir an, sana onun hakkında ne anlattı?
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=onarim_baglanma
+
+# v120_rv_v103_onarim_baglanma_09 predict pack=onarim_baglanma tone=deep depth=2 construct=repair te=merak fu=validate replaces=v103_onarim_baglanma_09 risk=R1 fmt=text
+tr: Seni yanlış anladığımda, durumu düzeltmek için sana ne sormamı istersin?
+
+# v120_rv_v108_pr_onarim_baglanma_06 predict pack=onarim_baglanma tone=deep depth=3 construct=repair te=merak fu=curiosity replaces=v108_pr_onarim_baglanma_06 risk=R1
+tr: Bir sorun çözüldükten sonra konuyu nasıl kapatmayı seversin? // Bir daha açmadan // Kısa bir değerlendirmeyle // Birlikte güzel bir şey yaparak // Sarılarak
+
+# v120_rv_v112_ob_dl_06 daily pack=onarim_baglanma tone=deep depth=2 construct=responsiveness te=merak fu=validate replaces=v112_ob_dl_06 risk=R0 pres=check_in fmt=scale
+tr: Bu hafta içinde konuşmak istediğin ne kadar şey birikti? // Hiç birikmedi // Epey birikti

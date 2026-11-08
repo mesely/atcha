@@ -115,3 +115,21 @@ tr: Ailen hafta sonu planlarınızı sık sık aile grubunda soruyor. Ne yapars�
 
 # v120_ka_ww_02 what_would_you_do replaces=v105_sy_kayin_aile_06
 tr: Kayınpederin iş hayatın hakkında sık sık öğüt veriyor. Ne yaparsın? // Dinler, kendi bildiğimi yaparım // Teşekkür edip konuyu değiştiririm // Onun deneyimini sorarım, hoşuna gider // Sevgilimden destek isterim
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=kayin_aile
+
+# v120_rv_k_ka_d_16 daily pack=kayin_aile tone=light depth=3 construct=responsiveness te=merak fu=validate replaces=k_ka_d_16 risk=R1 pres=question fmt=text
+tr: Benim ailemin yanında kendini en çok evinde gibi hissettiğin an hangisiydi?
+
+# v120_rv_k_ka_wwyd_01 what_would_you_do pack=kayin_aile tone=light depth=4 construct=family_boundaries te=merak fu=validate replaces=k_ka_wwyd_01
+tr: Partnerinin ailesi seni kabul etmezse ne yaparsın? // Zaman tanır, sabırlı olurum // Önce sevgilimle aramızda konuşurum // Onlarla açık açık konuşmayı denerim // Mesafemi korurum
+
+# v120_rv_k_ka_wwyd_02 what_would_you_do pack=kayin_aile tone=light depth=4 construct=family_boundaries te=merak fu=validate replaces=k_ka_wwyd_02
+tr: Partnerinin ailesi senden hayat tarzını değiştirmeni istese ne yaparsın? // Neyi kastettiklerini anlamaya çalışırım // Sınırımı nazikçe ama net söylerim // Önce sevgilimin ne düşündüğünü sorarım // Küçük şeylerde uyarım, önemlilerde uymam
+
+# v120_rv_v107_d_10 daily pack=kayin_aile tone=light depth=1 construct=self_disclosure te=merak fu=curiosity replaces=v107_d_10 risk=R0 pres=question fmt=choice
+tr: Ailenle telefonda en sık neyi konuşursun? // Günün nasıl geçtiğini // Yemekleri, tarifleri // Akraba haberlerini // Bizi ve planlarımızı
+
+# v120_rv_v112_ky_pr_04 predict pack=kayin_aile tone=deep depth=3 construct=responsiveness te=merak fu=curiosity replaces=v112_ky_pr_04 risk=R1
+tr: Ailelerimizden biriyle gergin bir an olursa, benim ne yapmam sana en çok iyi gelir? // Yanında durmam // Önce seni dinlemem // Konuyu yumuşatmam // Aileyle benim konuşmam

@@ -156,3 +156,24 @@ tr: Senin için güven tek bir cümle olsa, o cümle ne olurdu?
 
 # v120_si_md_12 merdiven depth=3 construct=support te=destek
 tr: Kendine ait bir hayalin için benden nasıl bir destek görmek istersin?
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=sinirlar
+
+# v120_rv_k_sn_d_04 daily pack=sinirlar tone=light depth=2 construct=empathic_accuracy te=merak fu=curiosity replaces=k_sn_d_04 risk=R0 pres=question fmt=text
+tr: Arkadaş ortamında yanımda en rahat hissettiğin an hangisiydi?
+
+# v120_rv_k_sn_d_07 daily pack=sinirlar tone=deep depth=3 construct=shared_meaning te=merak fu=curiosity replaces=k_sn_d_07 risk=R1 pres=conversation fmt=text
+tr: Birbirimize güvenimizin büyüdüğü bir an aklına geliyor mu? Ne olmuştu, sende ne değişti?
+
+# v120_rv_k_sn_who_02 who_more pack=sinirlar tone=light depth=1 construct=play te=merak fu=none replaces=k_sn_who_02 risk=R1
+tr: Hangimiz bir anımızı paylaşmadan önce "bunu koyalım mı?" diye sorar?
+
+# v120_rv_k_sn_who_09 who_more pack=sinirlar tone=light depth=1 construct=play te=merak fu=none replaces=k_sn_who_09 risk=R0
+tr: Hangimiz 'Ne yapıyorsun?' mesajına yazmak yerine fotoğraf atar?
+
+# v120_rv_k_sn_wwyd_04 what_would_you_do pack=sinirlar tone=light depth=3 construct=repair te=merak fu=validate replaces=k_sn_wwyd_04
+tr: Bir saat içinde sevgilinden üç kez 'Neredesin?' mesajı geldi. Ne yaparsın? // Kısaca cevap verip geçerim // Bir şey mi oldu, diye sorarım // Akşam bunu konuşmak isterim // Bunaldığımı açıkça söylerim
+
+# v120_rv_v108_kk_sinirlar_01 kac_kalp pack=sinirlar tone=deep depth=2 construct=autonomy te=merak fu=curiosity replaces=v108_kk_sinirlar_01 risk=R1
+tr: Sevdiğim birine hayır demek bana kolay gelir.

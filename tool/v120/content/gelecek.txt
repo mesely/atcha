@@ -156,3 +156,30 @@ tr: Gerçekleşmez diye yüksek sesle söylemeye çekindiğin bir umudun var mı
 
 # v120_ge_md_13 merdiven depth=3 construct=shared_meaning te=yakınlık ev=kardas_2022
 tr: Yıllar sonra dönüp baktığında, hayatında neyin olmuş olmasını en çok isterdin?
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=gelecek
+
+# v120_rv_v108_sr_gelecek_02 sirala pack=gelecek tone=light depth=2 construct=shared_meaning te=merak fu=curiosity replaces=v108_sr_gelecek_02 risk=R0
+tr: Önümüzdeki yıl için en çok hangisini isterdin? // Yeni bir yer görmek // Bir hedefi tamamlamak // Daha çok dinlenmek // Birlikte yeni bir alışkanlık
+
+# v120_rv_v108_sr_gelecek_05 sirala pack=gelecek tone=light depth=2 construct=shared_meaning te=merak fu=curiosity replaces=v108_sr_gelecek_05 risk=R0
+tr: Hayatımızdaki bir sonraki büyük adım için önce neye hazır olmak isterdin? // Maddi hazırlık // Duygusal hazırlık // Aile desteği // Doğru zaman
+
+# v120_rv_v108_wwyd_gelecek_01 what_would_you_do pack=gelecek tone=light depth=2 construct=shared_meaning te=merak fu=curiosity replaces=v108_wwyd_gelecek_01 risk=R0
+tr: İkinize de aynı anda farklı şehirlerden iş teklifi geldi. Sen ne önerirsin? // Birlikte artı eksi listesi çıkaralım // Birimiz kariyerini bir süre öne alsın // İkisini de tutan üçüncü bir yol arayalım
+
+# v120_rv_v108_wwyd_gelecek_02 what_would_you_do pack=gelecek tone=light depth=2 construct=shared_meaning te=merak fu=curiosity replaces=v108_wwyd_gelecek_02 risk=R0
+tr: Bir yıllık tatil bütçeniz var; biriniz macera, öbürü dinlenmek istiyor. Sen ne önerirsin? // İki kısa tatile bölelim // Bu yıl biri, gelecek yıl öbürü // İkisini birleştiren bir yer bulalım
+
+# v120_rv_v108_wwyd_gelecek_04 what_would_you_do pack=gelecek tone=light depth=2 construct=shared_meaning te=merak fu=curiosity replaces=v108_wwyd_gelecek_04 risk=R0
+tr: Yeni yıl için hedef listesi yapıyorsunuz ve biriniz çok iddialı. Sen ne önerirsin? // Küçük adımlara bölelim // İddialı olan da listede kalsın // Her ay birlikte gözden geçirelim
+
+# v120_rv_v108_wwyd_gelecek_05 what_would_you_do pack=gelecek tone=light depth=2 construct=shared_meaning te=merak fu=curiosity replaces=v108_wwyd_gelecek_05 risk=R0
+tr: Uzun süredir hayalini kurduğunuz yolculuk için fırsat çıktı ama zamanlama kötü. Sen ne önerirsin? // Ayarlayıp gidelim // Uygun bir zamana kesin tarih koyalım // Küçük bir versiyonunu hemen yapalım
+
+# v120_rv_v109_kk_gelecek_04 kac_kalp pack=gelecek tone=light depth=2 construct=autonomy te=merak fu=curiosity replaces=v109_kk_gelecek_04 risk=R0
+tr: Ortak hayallerimizin yanında kendime ait bir hayalimin de olması bana iyi geliyor.
+
+# v120_rv_wyr_gelecek_04 this_or_that pack=gelecek tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity replaces=wyr_gelecek_04 risk=R0
+tr: Gelecek söz konusu olunca hangisi sana daha yakın? // Her şeyi önceden planlamak // Hayatın bizi şaşırtmasına izin vermek

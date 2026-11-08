@@ -135,3 +135,27 @@ tr: İnancın ya da değerlerin zor bir gününde sana nasıl yol gösterdi?
 
 # v120_gd_md_13 merdiven depth=3 tone=deep construct=autonomy
 tr: Değerlerimizin farklı olduğu bir konuda birbirimize nasıl alan açmak istersin?
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=gelenek_degerler
+
+# v120_rv_k_gd_d_17 daily pack=gelenek_degerler tone=light depth=1 construct=curiosity te=merak fu=curiosity replaces=k_gd_d_17 risk=R0 pres=check_in fmt=scale
+tr: Bu aralar komşuluk sana ne kadar iyi geliyor? // Pek değil // Çok
+
+# v120_rv_k_gd_d_18 daily pack=gelenek_degerler tone=light depth=1 construct=play te=merak fu=none replaces=k_gd_d_18 risk=R0 pres=check_in fmt=scale
+tr: Bu hafta misafir ağırlamaya ne kadar hevesin var? // Hiç yok // Kapı açık
+
+# v120_rv_k_gd_tot_13 this_or_that pack=gelenek_degerler tone=light depth=1 construct=play te=merak fu=none replaces=k_gd_tot_13 risk=R0
+tr: Komşuluk: kapı önü sohbeti mi, apartmanın mesaj grubu mu? // Kapı önü sohbeti // Apartmanın mesaj grubu
+
+# v120_rv_v105_kk_gelenek_degerler_02 kac_kalp pack=gelenek_degerler tone=light depth=2 construct=shared_meaning te=merak fu=curiosity replaces=v105_kk_gelenek_degerler_02 risk=R0
+tr: Büyüdüğüm evin geleneklerinden bazılarını kendi evimizde yaşatmak isterim.
+
+# v120_rv_v105_sy_gelenek_degerler_04 what_would_you_do pack=gelenek_degerler tone=light depth=2 construct=family_boundaries te=merak fu=curiosity replaces=v105_sy_gelenek_degerler_04 risk=R1
+tr: Komşunuz Ramazan'da iftara davet etti ama planınız vardı. Ne yaparsın? // Davete gitmeyi öneririm // Kısa bir uğramayı öneririm // Başka bir güne söz veririm // Komşuyu bize çağırırım
+
+# v120_rv_v105_sy_gelenek_degerler_05 what_would_you_do pack=gelenek_degerler tone=light depth=2 construct=family_boundaries te=merak fu=curiosity replaces=v105_sy_gelenek_degerler_05 risk=R1
+tr: Nişanda yüzükleri kimin takacağı tartışılıyor. Sen ne önerirsin? // En yaşlı büyüğümüz taksın // İki aileden birer büyük // Kendimiz takalım // Kura çekelim
+
+# v120_rv_v109_kk_gelenek_degerler_04 kac_kalp pack=gelenek_degerler tone=light depth=2 construct=shared_meaning te=merak fu=curiosity replaces=v109_kk_gelenek_degerler_04 risk=R0
+tr: Değerlerimizin farklı olduğu yerleri konuşmak bana ilginç geliyor.

@@ -111,3 +111,15 @@ tr: Partnerinin zorlandığı bir şeyi yine de denediğini gördüğün bir an 
 
 # v120_ih_fe_09 fark_ettim construct=responsiveness ev=gable_2004
 tr: Partnerinin senin bir iyi haberine verdiği hangi tepki sende iz bıraktı?
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=iyi_haber
+
+# v120_rv_v103_iyi_haber_09 predict pack=iyi_haber tone=light depth=2 construct=capitalization te=merak fu=capitalize replaces=v103_iyi_haber_09 risk=R0 fmt=text
+tr: Güzel bir haber aldığında bana ilk hangi ayrıntıyı anlatırsın?
+
+# v120_rv_v112_ih_dl_04 daily pack=iyi_haber tone=light depth=1 construct=capitalization te=merak fu=capitalize replaces=v112_ih_dl_04 risk=R0 pres=check_in fmt=scale
+tr: Bu hafta seni sevindiren ne kadar çok şey oldu? // Pek olmadı // Çok oldu
+
+# v120_rv_v112_ih_kk_07 kac_kalp pack=iyi_haber tone=light depth=2 construct=capitalization te=merak fu=capitalize replaces=v112_ih_kk_07 risk=R0
+tr: Birinin sevincine ortak olmak, bazen kendi sevincim kadar keyif verir.

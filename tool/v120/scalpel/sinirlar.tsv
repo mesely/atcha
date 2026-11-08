@@ -1,10 +1,10 @@
 k_sn_d_01	retag	R6	construct=autonomy	kendine ait akşam: özerklik
 k_sn_d_02	keep	K		güven veren küçük davranış, takdir
 k_sn_d_03	keep	K		'eve geldim' mesajının anlamı: kontrol değil anlam sorusu
-k_sn_d_04	keep	K		hafif, merak uyandırıyor
+k_sn_d_04	rewrite	K tahmin		ikinci okuma: yanında en rahat hissettiğim an sence eşin iç dünyasını tahmin ettiriyor
 k_sn_d_05	keep	K		hafif, gülümseten açılış
 k_sn_d_06	keep	K		sınır nasıl karşılansın: tam isabet
-k_sn_d_07	keep	K		güvenin büyüdüğü an
+k_sn_d_07	rewrite	K emir		ikinci okuma: …bir anı düşün. emir kipi
 k_sn_d_08	retag	R6	construct=autonomy	ilişkide 'ben' kalmak
 k_sn_d_09	keep	K		haber verme tarzı, seçenekler eşit ve makul
 k_sn_d_10	keep	K		paylaşım normu, tüm seçenekler meşru
@@ -31,7 +31,7 @@ v105_kk_sinirlar_05	rewrite	R7 R3		'partnerim' yasak biçim; iyi fikir → bize_
 v105_kk_sinirlar_06	cut	C2		eşi puanlıyor + 'partnerim'
 v107_kk_01	cut	C2 C8		ilişkiyi puanlıyor; v107_d_01 geç cevap fikrini taşıyor
 v107_kk_02	cut	C2 C5		ilişki puanı, telefona bakmayı ölçek ucu yapıyor
-v108_kk_sinirlar_01	retag	R6	construct=autonomy	hayır diyebilmek
+v108_kk_sinirlar_01	rewrite	R6 C2		"ikinci okuma: bu ilişkide ilişkiyi puanlıyor; az kalp ""bu ilişki bana suçluluk hissettiriyor"" diye okunur"
 v108_kk_sinirlar_02	cut	C2 C8		'karışmadan saygı duyarız' ilişki puanı; yeni özerklik kalpleri taşıyor
 v108_kk_sinirlar_03	retag	R6	construct=autonomy	tek başına zamanın iyi gelmesi
 v108_kk_sinirlar_04	rewrite	R1		'ortak paylaşımlar' belirsiz → hazır değilim diyebilmek
@@ -78,7 +78,7 @@ k_sn_tot_14	retag	R6	construct=autonomy	iş kutlamasına tek başına
 k_sn_wwyd_01	retag	R6	construct=autonomy	'karar onun' çerçevesi sağlıklı norm
 k_sn_wwyd_02	cut	C5		şifre isteğine 'saklayacak bir şeyim yok' / 'karşılıklı olursa' eşit seçenek
 k_sn_wwyd_03	cut	C8		k_sn_d_09 ile aynı seçenekler
-k_sn_wwyd_04	keep	K		art arda 'neredesin' alan tarafın tepkisi; bunaldım demek meşru
+k_sn_wwyd_04	rewrite	K C5		ikinci okuma: Konum atıp geçerim saatlik takibe uymayı eşit seçenek gibi sunuyor
 k_sn_wwyd_05	keep	K		eski sevgilinin düğünü: seçenekler makul
 k_sn_wwyd_06	keep	K		paylaşım farkı, orta yol
 k_sn_wwyd_07	retag	R6	construct=autonomy	kendi arkadaşının daveti
@@ -90,12 +90,12 @@ k_sn_wwyd_12	cut	C5		sürekli konum isteği; 'karşılıklı olursa açarım' ta
 k_sn_wwyd_13	keep	K		eşi korumak: seçenekler makul
 k_sn_wwyd_14	cut	C8		v108_wwyd_evlilik_05 aynı senaryo
 k_sn_who_01	keep	K		sevimli tuhaflık
-k_sn_who_02	keep	K		kendi story'si, eşi denetleme değil; sevimli
+k_sn_who_02	rewrite	K C3		ikinci okuma: Story'yi kimlerin gördüğüne bakmadan duramaz takıntı/kibir atfı
 k_sn_who_03	cut	C3		'unutur' olumsuz atıf ve rapor verme görevi çağrışımı
 k_sn_who_04	keep	K		sevimli
 k_sn_who_05	keep	K		sevimli
 k_sn_who_06	keep	K		sevimli
 k_sn_who_07	keep	K		sevimli
 k_sn_who_08	keep	K		sevimli
-k_sn_who_09	keep	K		sevimli
+k_sn_who_09	rewrite	K C5		"ikinci okuma: Sınırlar paketinde ""Neredesin?""e fotoğrafla kanıt göndermek"
 k_sn_who_10	cut	C3		'kim kıskanır' ima ediyor

@@ -1,8 +1,8 @@
 v112_by_kk_01	keep	K		kendi ihtiyacı: emeğin görülmesi
-v112_by_kk_02	keep	K		yan yana ayrı işler, sıcak
+v112_by_kk_02	rewrite	K C2		"ikinci okuma: birlikte olduğumuzu hissediyorum: az kalp ""yanındayken birlikte hissetmiyorum"" diye okunur; ilişkiyi puanlıyor."
 v112_by_kk_03	keep	K		farklara merak
 v112_by_kk_04	keep	K		somut ve sıcak jest
-v112_by_kk_05	keep	K		"nasıl yaparız" ekseni, tam hedef
+v112_by_kk_05	keep	K		nasıl yaparız ekseni, tam hedef
 v112_by_kk_06	keep	K		sıradan akşamın değeri
 gs_birlikte_yasam_01	cut	C7		eşya yeri trivia
 gs_birlikte_yasam_02	cut	C7		son alınan malzeme trivia
@@ -28,7 +28,7 @@ v112_by_sr_01	keep	K		eve dönüş, sıcak
 v112_by_sr_02	keep	K		yük paylaşımı için zemin, kıyas yok
 v112_by_sr_03	keep	K		birlikte vakit
 v112_by_sr_04	keep	K		ihtiyaç türü (destek)
-v112_by_sr_05	keep	K		evi "bizim" yapan
+v112_by_sr_05	keep	K		"evi ""bizim"" yapan"
 tot_birlikte_yasam_01	keep	K		iş tercihi: paylaşımın zemini
 tot_birlikte_yasam_02	cut	C8		v105_ht_bizim_evde_12 ile aynı
 tot_birlikte_yasam_03	keep	K		ortak yatak odası seçimi
@@ -43,23 +43,23 @@ wyr_birlikte_yasam_02	cut	C8		k_be_tot_11 (merkez mi bahçeli mi) ile aynı
 wyr_birlikte_yasam_03	keep	K		misafir ritmi
 wyr_birlikte_yasam_04	keep	K		ortak çalışma alanı
 wyr_birlikte_yasam_05	keep	K		alışveriş ritmi
-v108_wwyd_birlikte_yasam_01	rewrite	R7 R3		"Partnerime" yasak biçim; seçenekler genişletildi
-v108_wwyd_birlikte_yasam_02	rewrite	R3 R7		bozuk cümle, "izin veririm" kontrol dili
+v108_wwyd_birlikte_yasam_01	rewrite	R7 R3		Partnerime yasak biçim; seçenekler genişletildi
+v108_wwyd_birlikte_yasam_02	rewrite	R3 R7		"bozuk cümle, ""izin veririm"" kontrol dili"
 v108_wwyd_birlikte_yasam_03	keep	K		makul seçenekler
-v108_wwyd_birlikte_yasam_04	rewrite	R3		"yaparsınız" + karışık kişi; dört makul seçenek
-v108_wwyd_birlikte_yasam_05	rewrite	R3		"sınır koyarım" belirsiz → somut seçenekler
-wwyd_birlikte_yasam_01	keep	K		ritim farkı, makul seçenekler
-wwyd_birlikte_yasam_02	keep	K		makul seçenekler
+v108_wwyd_birlikte_yasam_04	rewrite	R3		yaparsınız + karışık kişi; dört makul seçenek
+v108_wwyd_birlikte_yasam_05	rewrite	R3		sınır koyarım belirsiz → somut seçenekler
+wwyd_birlikte_yasam_01	rewrite	K R5		ikinci okuma: Birlikte yaşadığınızı düşün. emir cümlesiyle açılıyor; zaten birlikte yaşayan çifte tuhaf.
+wwyd_birlikte_yasam_02	rewrite	K R5		ikinci okuma: Emir cümlesiyle açılıyor.
 wwyd_birlikte_yasam_03	keep	K		oyunlu uzlaşma
-wwyd_birlikte_yasam_04	keep	K		makul seçenekler
-wwyd_birlikte_yasam_05	keep	K		oyunlu
+wwyd_birlikte_yasam_04	rewrite	K R5		ikinci okuma: Emir cümlesiyle açılıyor.
+wwyd_birlikte_yasam_05	rewrite	K R5		ikinci okuma: Emir cümlesiyle açılıyor.
 v109_who_birlikte_yasam_01	keep	K		sevimli tuhaflık
 v109_who_birlikte_yasam_02	cut	C3		eşya biriktirme: olumsuz atıf
-who_birlikte_yasam_01	cut	C3		"kim daha düzenli" = kim daha dağınık; ev işi kıyası
+who_birlikte_yasam_01	cut	C3		kim daha düzenli = kim daha dağınık; ev işi kıyası
 who_birlikte_yasam_02	keep	K		sevimli tuhaflık
 who_birlikte_yasam_03	keep	K		sevimli tuhaflık
-who_birlikte_yasam_04	cut	C4		görünmez emek kıyası ("kim daha çok fark edip alır")
+who_birlikte_yasam_04	cut	C4		"görünmez emek kıyası (""kim daha çok fark edip alır"")"
 who_birlikte_yasam_05	keep	K		sevimli tuhaflık
 who_birlikte_yasam_06	keep	K		sevimli tuhaflık
-who_birlikte_yasam_07	keep	K		sevimli tuhaflık
+who_birlikte_yasam_07	rewrite	K C3		ikinci okuma: Sandalyeyi gardıroba çevirmek dağınıklık atfı (C3 listesinde açıkça var).
 who_birlikte_yasam_08	keep	K		sevimli tuhaflık

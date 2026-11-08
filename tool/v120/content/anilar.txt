@@ -208,3 +208,21 @@ tr: “O gün seni daha da çok sevdim” dediğin bir an var mı?
 // birleştirme incelemesi
 # v120_an_kk_90 kac_kalp pack=anilar tone=light depth=1 construct=shared_meaning te=yakınlık fu=curiosity replaces=v112_an_kk_07
 tr: Güzel bir günü bir fotoğrafla ya da küçük bir notla saklamak bana iyi geliyor.
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=anilar
+
+# v120_rv_v109_who_anilar_01 who_more pack=anilar tone=light depth=2 construct=play te=merak fu=curiosity replaces=v109_who_anilar_01 risk=R0
+tr: Hangimiz ilk buluşmamızı anlatırken ayrıntıları süsler?
+
+# v120_rv_v112_an_hz_05 hizli_tur pack=anilar tone=light depth=1 construct=shared_meaning te=merak fu=curiosity replaces=v112_an_hz_05 risk=R0
+tr: Hikâyemizi birine anlatırken: baştan mı başlarsın, en sevdiğin sahneden mi? // Baştan // En sevdiğim sahneden
+
+# v120_rv_v112_an_kk_01 kac_kalp pack=anilar tone=light depth=1 construct=shared_meaning te=merak fu=curiosity replaces=v112_an_kk_01 risk=R0
+tr: Tanışma hikâyemizi anlatırken gülmeden duramıyorum.
+
+# v120_rv_v112_an_kk_03 kac_kalp pack=anilar tone=light depth=2 construct=shared_meaning te=merak fu=curiosity replaces=v112_an_kk_03 risk=R0
+tr: Aynı anıyı birbirimizden farklı hatırladığımızı fark etmek hoşuma gidiyor.
+
+# v120_rv_v112_an_kk_10 kac_kalp pack=anilar tone=light depth=1 construct=play te=merak fu=curiosity replaces=v112_an_kk_10 risk=R0
+tr: İlk zamanlarımızdaki acemiliklerimize birlikte gülmek hoşuma gidiyor.

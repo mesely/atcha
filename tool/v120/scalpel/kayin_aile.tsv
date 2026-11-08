@@ -12,13 +12,13 @@ k_ka_d_11	keep	K		somut, iki aileyi birlikte taşıyan
 k_ka_d_13	keep	K		somut, iki aileyi birlikte taşıyan
 k_ka_d_14	keep	K		somut, iki aileyi birlikte taşıyan
 k_ka_d_15	keep	K		somut, iki aileyi birlikte taşıyan
-k_ka_d_16	keep	K		somut, iki aileyi birlikte taşıyan
+k_ka_d_16	rewrite	K C2		ikinci okuma: Eşin ailesini ölçekle puanlatıyor; düşük değer yan yana kırıcı
 k_ka_d_17	keep	K		somut, iki aileyi birlikte taşıyan
 k_ka_d_18	keep	K		somut, iki aileyi birlikte taşıyan
 k_ka_d_19	keep	K		somut, iki aileyi birlikte taşıyan
 k_ka_d_20	keep	K		somut, iki aileyi birlikte taşıyan
 v107_d_09	keep	K		somut, iki aileyi birlikte taşıyan
-v107_d_10	keep	K		somut, iki aileyi birlikte taşıyan
+v107_d_10	rewrite	K C7		ikinci okuma: Telefon sıklığı bilgi sorusu; k_ka_who_08 ile de örtüşüyor
 v107_d_24	keep	K		somut, iki aileyi birlikte taşıyan
 v107_tr_02	keep	K		somut, iki aileyi birlikte taşıyan
 k_ka_d_12	cut	C8		bayramda en sevdiğin an: gelenek k_gd_pr_07, k_gd_d_14 ile aynı
@@ -54,7 +54,7 @@ k_ka_pr_14	cut	C4		ailem onaylamasa da dönmem: aile mi biz mi ikilemi
 v112_ky_pr_01	rewrite	R1		soyut seçenekler (anlayış, güven); somut ilgilere çevrildi
 v112_ky_pr_02	keep	K		olumlu, hikâye çağırıyor
 v112_ky_pr_03	keep	K		ikisini birlikte taşıma seçeneği var
-v112_ky_pr_04	keep	K		destek türünü soruyor
+v112_ky_pr_04	rewrite	K Türkçe		"ikinci okuma: Son seçenek dilbilgisi olarak diğerlerine uymuyor (""benim ne yapmam"" → ""ben konuşurum"")"
 k_ka_rg_01	rewrite	R3		bayrak emekli → bize_gore
 k_ka_rg_02	rewrite	R3		"bayrak emekli → bize_gore (""her şeyi anlatmamak"")"
 k_ka_rg_03	rewrite	R3		bayrak emekli → bize_gore
@@ -84,8 +84,8 @@ k_ka_tot_13	keep	K		somut aile seçimi
 k_ka_tot_08	cut	C8		bulaşık: k_ka_who_05 ve k_ka_d_11 ile tekrar
 k_ka_tot_11	rewrite	R3		benim ailem mi seninki mi: iki aileyi yarıştırıyor; öğün seçimine çevrildi
 k_ka_tot_14	keep	K		neşter birleştirmesi: bayram ikilemi bankada kalsın
-k_ka_wwyd_01	keep	K		dört makul yol, iki aileyi birlikte taşıyor
-k_ka_wwyd_02	keep	K		dört makul yol, iki aileyi birlikte taşıyor
+k_ka_wwyd_01	rewrite	K partner		"ikinci okuma: Seçenekte ""partnerimle"" değiştirilemez, soğuk"
+k_ka_wwyd_02	rewrite	K partner		"ikinci okuma: Seçenekte ""partnerimin"" değiştirilemez"
 k_ka_wwyd_03	keep	K		dört makul yol, iki aileyi birlikte taşıyor
 k_ka_wwyd_04	keep	K		dört makul yol, iki aileyi birlikte taşıyor
 k_ka_wwyd_05	keep	K		dört makul yol, iki aileyi birlikte taşıyor

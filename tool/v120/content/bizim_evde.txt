@@ -173,3 +173,36 @@ tr: Bu hafta mutfakta ya da sofrada partnerinin gösterdiği bir özen hangisiyd
 
 # v120_be_fe_07 fark_ettim
 tr: Evi senin için daha rahat bir yer yapan, partnerinin hangi huyunu fark ettin?
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=bizim_evde
+
+# v120_rv_v105_ht_bizim_evde_05 hizli_tur pack=bizim_evde tone=light depth=1 construct=play te=merak fu=curiosity replaces=v105_ht_bizim_evde_05 risk=R0
+tr: Ortak evimiz: minimal mi, dolu dolu mu? // Minimal // Dolu dolu
+
+# v120_rv_v105_ht_bizim_evde_07 hizli_tur pack=bizim_evde tone=light depth=1 construct=play te=merak fu=curiosity replaces=v105_ht_bizim_evde_07 risk=R0
+tr: Yorgun bir akşam: ev yemeği mi, sipariş mi? // Ev yemeği // Sipariş
+
+# v120_rv_v105_ht_bizim_evde_10 hizli_tur pack=bizim_evde tone=light depth=1 construct=play te=merak fu=curiosity replaces=v105_ht_bizim_evde_10 risk=R0
+tr: Misafir gelecek: erkenden temizlik mi, son dakika telaşı mı? // Erkenden // Son dakika
+
+# v120_rv_v105_ht_bizim_evde_12 hizli_tur pack=bizim_evde tone=light depth=1 construct=play te=merak fu=curiosity replaces=v105_ht_bizim_evde_12 risk=R0
+tr: Duş: sabah mı, akşam mı? // Sabah // Akşam
+
+# v120_rv_v105_ht_bizim_evde_13 hizli_tur pack=bizim_evde tone=light depth=1 construct=play te=merak fu=curiosity replaces=v105_ht_bizim_evde_13 risk=R0
+tr: Kış hafta sonu: battaniye ve dizi mi, kayak kaçamağı mı? // Battaniye ve dizi // Kayak kaçamağı
+
+# v120_rv_v105_ht_bizim_evde_15 hizli_tur pack=bizim_evde tone=light depth=1 construct=play te=merak fu=curiosity replaces=v105_ht_bizim_evde_15 risk=R0
+tr: Bayram kahvaltısı: kendi evimizde mi, ailede mi? // Kendi evimizde // Ailede
+
+# v120_rv_v109_sr_bizim_evde_01 sirala pack=bizim_evde tone=light depth=2 construct=shared_meaning te=merak fu=curiosity replaces=v109_sr_bizim_evde_01 risk=R0
+tr: Evde en çok keyif aldığın an hangisi? // Sabah kahvesi // Akşam yemeği // Film gecesi // Hafta sonu kahvaltısı
+
+# v120_rv_v109_sr_bizim_evde_02 sirala pack=bizim_evde tone=light depth=2 construct=shared_meaning te=merak fu=curiosity replaces=v109_sr_bizim_evde_02 risk=R0
+tr: Ortak alanda en çok ne olsun isterdin? // Rahat bir koltuk // Güzel bir ışık // Bitkiler // Kitap ve müzik köşesi
+
+# v120_rv_v109_sr_bizim_evde_04 sirala pack=bizim_evde tone=light depth=2 construct=shared_meaning te=merak fu=curiosity replaces=v109_sr_bizim_evde_04 risk=R0
+tr: Evin hangi köşesinde en çok vakit geçirmek isterdin? // Mutfak // Oturma odası // Yatak odası // Balkon
+
+# v120_rv_v112_be_tt_01 this_or_that pack=bizim_evde tone=light depth=1 construct=play te=merak fu=curiosity replaces=v112_be_tt_01 risk=R0
+tr: Akşam yemeği: birlikte pişirmek mi, sırayla pişirmek mi? // Birlikte // Sırayla

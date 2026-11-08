@@ -8,7 +8,7 @@ d_047	retag	R6	construct=support	küçük dert: güvenli liman
 d_052	keep	K		
 d_059	keep	K		
 d_064	rewrite	R1		soyut “iyi hayat” → sıradan bir akşam
-d_068	retag	R6	construct=autonomy	ayrı uğraş = özerklik
+d_068	rewrite	R6 TÜRKÇE		ikinci okuma: ikimizin de ayrı ayrı sürdürmesini istediğin bir uğraş anlamı karışık.
 d_122	keep	K		
 d_123	keep	K		
 d_124	retag	R6	construct=support	yük hafifletme = destek
@@ -23,7 +23,7 @@ d_260	cut	C8		d_129 ile aynı fikir (evde farklı yapmak)
 d_262	cut	C8		kayin_aile k_ka_d_15 aynı
 d_264	keep	K		
 d_266	cut	C8		kutlama bütçesi evlilik/düğün konusunda var
-d_268	keep	K		
+d_268	rewrite	K TÜRKÇE		ikinci okuma: senden önce neyi anlamamı anlamsız dizilim.
 d_270	keep	K		
 v107_d_12	keep	K		
 v107_d_13	keep	K		
@@ -70,7 +70,7 @@ v105_sr_derin_03	rewrite	R4		“Hayatta öncelikler.” başlık
 v105_sr_derin_04	rewrite	R4		başlık gibi; tam cümle
 v105_sr_derin_05	rewrite	R4		“Mutluluğun kaynağı.” başlık
 v105_sr_derin_06	rewrite	R4		başlık gibi; tam cümle
-v108_sr_derin_01	retag	R6	construct=responsiveness	
+v108_sr_derin_01	rewrite	R6 R4		"ikinci okuma: Başlık gibi okunuyor (yüklemsiz ""en önemli şeyler?"")."
 v108_sr_derin_02	cut	C8 R7		v105_sr_derin_02 aynı; “partnerimden”
 v108_sr_derin_03	cut	C8 R1		soyut; v105_sr_01'in yeni hâli kapsıyor
 v108_sr_derin_04	cut	C8		onarim v112_ob_sr_01 aynı
@@ -95,16 +95,16 @@ wyr_derin_08	keep	K
 v108_wwyd_derin_01	cut	C8		wwyd_iletisim_03 aynı senaryo
 v108_wwyd_derin_02	retag	R6	construct=responsiveness	
 v108_wwyd_derin_03	rewrite	R7		seçenekte “Partnerime”
-v108_wwyd_derin_04	retag	R6	construct=repair	
+v108_wwyd_derin_04	rewrite	R6 FORM		ikinci okuma: Seçenek 48 karakteri aşıyor.
 v108_wwyd_derin_05	rewrite	R3 R7		“sizin için” bozuk; 4. seçenek
 wwyd_derin_01	keep	K		
 wwyd_derin_02	keep	K		
 wwyd_derin_03	keep	K		
-wwyd_derin_04	keep	K		
+wwyd_derin_04	rewrite	K FORM		"ikinci okuma: Ne yaparsın? ile ""giderdim"" zaman uyuşmuyor; eşi tamamen dışarıda bırakıyor."
 wwyd_derin_05	keep	K		
 v109_who_derin_01	keep	K		
 v109_who_derin_02	keep	K		
-who_derin_01	retag	R6	construct=self_disclosure	
+who_derin_01	rewrite	R6 C3		"ikinci okuma: Öteki ""duygularını gösteremeyen"" olarak etiketlenir; sık şikâyet noktası."
 who_derin_02	cut	C3 C8		kafada kurmak olumsuz; v109_who_01 kapsıyor
 who_derin_03	retag	R6	construct=self_disclosure	
 who_derin_04	retag	R6	construct=support	

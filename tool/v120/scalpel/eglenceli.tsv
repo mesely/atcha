@@ -2,7 +2,7 @@ d_095	retag	R6	construct=play	Ortamdaki tavır; oyunlu tercih, empatik isabet de
 d_096	cut	C8		Yol sorma üç yerde (pr_eglenceli_06, who_eglenceli_01).
 d_098	cut	C3		Seçenekler eşe yönelik şikâyete kapı açıyor (geç kalma, şapırdatma).
 d_100	retag	R6	construct=play	Dizi alışkanlığı; komik seçenekler.
-d_116	cut	C8		Birlikte öğrenme gunluk d_012 ile aynı; emir kipi ve "kim daha hızlı" karşılaştırması.
+d_116	cut	C8		"Birlikte öğrenme gunluk d_012 ile aynı; emir kipi ve ""kim daha hızlı"" karşılaştırması."
 d_118	cut	C8		Küçük sürpriz romantik v112_ro_dl_02 ile aynı; emir kipi.
 d_133	keep	K		Ortak takım hayali.
 d_137	keep	K		Ortak dükkân hayali, açık uçlu.
@@ -14,11 +14,11 @@ d_198	cut	C7		Manzara trivia.
 d_202	cut	C7		Şarkı trivia.
 d_206	cut	C7		Film seçimi trivia.
 d_210	cut	C7		Yeni semt trivia.
-v107_d_19	keep	K		Ortak mesajlaşma kültürü, eğlenceli.
+v107_d_19	rewrite	K C6 MARKA		"ikinci okuma: Marka adı (WhatsApp) ve ""sence"" ile ikisinin de aynı olgu hakkında tahmin yürütmesi; kendini anlatmıyor."
 v112_eg_dl_01	cut	C7		Mevsim tercihi bağlamsız.
 v112_eg_dl_02	cut	C8		Yağmurlu akşam sirala v108_sr_eglenceli_02 ile aynı.
 v112_eg_dl_03	keep	K		Şarkı paylaşma daveti, nedenini sorar.
-v112_eg_dl_04	keep	K		Haftanın ortak neşesi.
+v112_eg_dl_04	rewrite	K C2		"ikinci okuma: Check-in ölçeği ilişkiyi puanlıyor; eşin düşük puanı ""bu hafta seninle eğlenmedim"" diye okunur."
 v105_te_eglenceli_01	cut	C8		Guess emekli; parti tavrı d_095 ile aynı.
 v105_te_eglenceli_02	cut	C7 C8		Guess emekli; piyango başka konularda var.
 v105_te_eglenceli_03	rewrite	R2		Guess emekli; dizi karakteri iyi fikir, Yan Yana'ya.
@@ -54,19 +54,19 @@ v105_ht_eglenceli_20	rewrite	R4		Başlık gibi; yaz akşamına bağlandı.
 v105_ht_eglenceli_21	cut	C7		Bağlamsız.
 v108_hz_eglenceli_01	cut	C8		Çay/kahve tekrarı.
 v108_hz_eglenceli_02	cut	C8		Deniz/dağ tekrarı.
-v108_hz_eglenceli_03	keep	K		Ritim farkı; bu ikiliğin tek kalan kopyası.
-v108_hz_eglenceli_06	keep	K		Ortak buluşma tercihi.
-v108_hz_eglenceli_07	keep	K		Birlikte oyun tercihi.
-v105_kk_eglenceli_01	cut	C1		"Aynı esprilere gülmek ilişkinin yarısı": benzerlik ödülü, genel hüküm.
+v108_hz_eglenceli_03	rewrite	K C7		"ikinci okuma: Bağlamsız klasik ikilik (""Sabah insanı mı, gece insanı mı?"")."
+v108_hz_eglenceli_06	rewrite	K C7		ikinci okuma: Bağlamsız ikilik; birlikte bir plana bağlanmamış.
+v108_hz_eglenceli_07	rewrite	K C7		ikinci okuma: Bağlamsız ikilik.
+v105_kk_eglenceli_01	cut	C1		Aynı esprilere gülmek ilişkinin yarısı: benzerlik ödülü, genel hüküm.
 v105_kk_eglenceli_02	cut	C8		Plansız hafta sonu v108_kk_eglenceli_02 ile aynı.
 v105_kk_eglenceli_03	rewrite	C2 R1		İlişki hükmü; kendi hissine çevrildi.
 v105_kk_eglenceli_04	keep	K		Birinci tekil, eğlenceli itiraf.
-v105_kk_eglenceli_05	rewrite	C2 R1		"Şanslıyız" ilişkiyi puanlıyor; kendi ihtiyacına çevrildi.
+v105_kk_eglenceli_05	rewrite	C2 R1		Şanslıyız ilişkiyi puanlıyor; kendi ihtiyacına çevrildi.
 v107_kk_04	cut	C2		İlişkiyi puanlıyor.
-v108_kk_eglenceli_01	cut	C6		Herkes "evet" der; bilgi taşımıyor.
+v108_kk_eglenceli_01	cut	C6		"Herkes ""evet"" der; bilgi taşımıyor."
 v108_kk_eglenceli_02	retag	R6	construct=self_expansion	Plansız macera isteği: yenilik.
 v108_kk_eglenceli_03	retag	R6	construct=self_expansion	Yeni şey denemek: kendini genişletme.
-v108_kk_eglenceli_04	rewrite	R7		"partnerimle" biçimi yasak; birinci tekil his.
+v108_kk_eglenceli_04	rewrite	R7		partnerimle biçimi yasak; birinci tekil his.
 v108_kk_eglenceli_05	rewrite	C6 R1		Olgu cümlesi; kendi hissine çevrildi.
 v108_kk_eglenceli_06	cut	C2 C6		İlişkiyi puanlayan, bariz cümle.
 gs_eglenceli_01	cut	C7		Şarj paniği trivia.
@@ -83,13 +83,13 @@ pr_eglenceli_04	retag	R6	construct=self_disclosure	Neden o film/dizi: hikâye.
 pr_eglenceli_05	cut	C7		Bilet trivia.
 pr_eglenceli_06	cut	C8		Yol sorma who_eglenceli_01 ile aynı.
 pr_eglenceli_07	cut	C7 C8		Hayvan olsan: guess tekrarı.
-pr_eglenceli_08	cut	C6		Cevap çoğunlukla "sana"; bilgi taşımıyor.
+pr_eglenceli_08	cut	C6		"Cevap çoğunlukla ""sana""; bilgi taşımıyor."
 pr_eglenceli_09	retag	R6	construct=play	Komik hayal, gerekçe çağırır.
 pr_eglenceli_10	retag	R6	construct=play	Komik itiraf; who_eglenceli_05 yerine bu kalıyor.
 pr_eglenceli_11	cut	C7		Oyun adı bilgi sorusu.
 pr_eglenceli_12	rewrite	R2		Seçenekler (kediler/yemek/oyun) anlamsız; açık hikâyeye.
-v105_ct_eglenceli_01	retag	R6	construct=play	Kendine film adı: oyunlu açılma.
-v105_ct_eglenceli_02	keep	K		Saçma korku: sevimli açılma.
+v105_ct_eglenceli_01	rewrite	R6 FORM		ikinci okuma: Boşluk doldurma, birinci tekil; tek başına soru değil.
+v105_ct_eglenceli_02	rewrite	K FORM		ikinci okuma: Boşluk doldurma, noktalama yok, birinci tekil; istem tek başına soru değil.
 v105_ct_eglenceli_03	cut	C8		Tek başına gün gunluk d_015 ile aynı.
 rg_eglenceli_01	rewrite	R3		Bayrak emekli; dizi sadakati güzel ortak norm.
 rg_eglenceli_02	rewrite	R3		Bayrak emekli; tabaktan lokma ortak norm.
@@ -97,20 +97,20 @@ rg_eglenceli_03	rewrite	R3		Bayrak emekli; aynı yere tatil ortak norm.
 rg_eglenceli_04	rewrite	R3		Bayrak emekli; fotoğraf ısrarı ortak norm.
 rg_eglenceli_05	rewrite	R3		Bayrak emekli; rövanş ortak norm.
 rg_eglenceli_06	cut	C6		Bayrak emekli; bariz ve bağlamsız.
-v109_rg_eglenceli_01	cut	C6		Bayrak emekli; herkes "yeşil" der.
+v109_rg_eglenceli_01	cut	C6		"Bayrak emekli; herkes ""yeşil"" der."
 v109_rg_eglenceli_02	cut	C8 C6		Bayrak emekli; spoiler rg_eglenceli_01 normunda.
 v109_rg_eglenceli_03	cut	C6		Bayrak emekli; bilgi taşımıyor.
 v109_rg_eglenceli_04	cut	C8		Bayrak emekli; kural esnetme who_eglenceli_11 ile aynı.
 v105_sr_eglenceli_01	cut	C8		Tatil önceliği v108_sr_eglenceli_05 ile aynı.
-v105_sr_eglenceli_02	rewrite	R5		"Sıralayın" emir kipi.
+v105_sr_eglenceli_02	rewrite	R5		Sıralayın emir kipi.
 v105_sr_eglenceli_03	cut	C8		Sürpriz parti v108_sr_eglenceli_04 ile aynı.
 v105_sr_eglenceli_04	rewrite	R4		Başlık gibi; tam cümle.
 v105_sr_eglenceli_05	cut	C8		Yol olmazsa olmazları v112_eg_sr_01 ile aynı.
 v105_sr_eglenceli_06	cut	C8		Pazar planı v108_sr_eglenceli_01 ile aynı; emir kipi.
 v108_sr_eglenceli_01	keep	K		Hafta sonu sabahı öncelikleri, sohbet açar.
-v108_sr_eglenceli_02	rewrite	R5		"Sıralayın" emir kipi.
+v108_sr_eglenceli_02	rewrite	R5		Sıralayın emir kipi.
 v108_sr_eglenceli_03	cut	C8		Birlikte öğrenme gunluk d_012 ile aynı.
-v108_sr_eglenceli_04	keep	K		Kendi doğum günü tercihi: eşe yol gösterir.
+v108_sr_eglenceli_04	rewrite	K FORM		"ikinci okuma: Birinci tekil (""severim"")."
 v108_sr_eglenceli_05	rewrite	R4		Başlık gibi; tam cümle.
 v112_eg_sr_01	keep	K		Kaçamak öncelikleri.
 v112_eg_sr_02	keep	K		Oyundaki rol: kendini anlatır.
@@ -140,7 +140,7 @@ v109_wwyd_eglenceli_01	retag	R6	construct=play	Komik aksilik; anlam değil oyun.
 v109_wwyd_eglenceli_02	retag	R6	construct=play	Komik aksilik.
 v109_wwyd_eglenceli_03	retag	R6	construct=play	Komik aksilik.
 v112_eg_ww_01	keep	K		Oyunda kaybetmek, hepsi makul.
-v112_eg_ww_02	keep	K		Tatlı ilgi seçenekleri.
+v112_eg_ww_02	rewrite	K C8		ikinci okuma: v110_dk_ww_07 ile aynı senaryo (izlerken eş uyuyakaldı) ve aynı seçenek (battaniye örtmek).
 v112_eg_ww_03	keep	K		Ortak yenilik.
 v112_eg_ww_04	keep	K		Müzik pazarlığı.
 v112_eg_ww_05	keep	K		Küçük aksilik.

@@ -126,3 +126,24 @@ tr: Hafta sonu sabahları kimsenin kimseyi erkenden uyandırmaması.
 
 # v120_by_bg_10 bize_gore
 tr: Ev işlerini ayrı ayrı değil, aynı saatte birlikte yapmak.
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=birlikte_yasam
+
+# v120_rv_v112_by_kk_02 kac_kalp pack=birlikte_yasam tone=light depth=1 construct=shared_meaning te=merak fu=curiosity replaces=v112_by_kk_02 risk=R0
+tr: Aynı odada ayrı işlerle uğraşmak, bana yan yana olmanın en rahat hâli gibi geliyor.
+
+# v120_rv_who_birlikte_yasam_07 who_more pack=birlikte_yasam tone=light depth=1 construct=play te=merak fu=none replaces=who_birlikte_yasam_07 risk=R0
+tr: Hangimiz evde eşyaların yerini durmadan değiştirir?
+
+# v120_rv_wwyd_birlikte_yasam_01 what_would_you_do pack=birlikte_yasam tone=light depth=2 construct=responsiveness te=merak fu=curiosity replaces=wwyd_birlikte_yasam_01 risk=R1
+tr: Birlikte yaşasak ve biriniz erken, öbürü geç uyusa ne yapardın? // Sessiz saatler belirlerim // Kendime ayrı bir köşe düzenlerim // Hafta içi için ortak bir düzen denerim
+
+# v120_rv_wwyd_birlikte_yasam_02 what_would_you_do pack=birlikte_yasam tone=light depth=2 construct=responsiveness te=merak fu=curiosity replaces=wwyd_birlikte_yasam_02 risk=R1
+tr: Evde misafir kalacak ama senin sınav haftan. Ne yaparsın? // Ziyareti ertelemeyi sorarım // Kendime sessiz bir alan ayırırım // Daha kısa kalmasını öneririm
+
+# v120_rv_wwyd_birlikte_yasam_04 what_would_you_do pack=birlikte_yasam tone=light depth=2 construct=responsiveness te=merak fu=curiosity replaces=wwyd_birlikte_yasam_04 risk=R1
+tr: Evde ikiniz de aynı anda toplantıya gireceksiniz. Ne yaparsın? // Ayrı odalara geçmeyi öneririm // Bir toplantının saatini değiştirmeyi sorarım // Kulaklık takıp başka bir köşeye geçerim
+
+# v120_rv_wwyd_birlikte_yasam_05 what_would_you_do pack=birlikte_yasam tone=light depth=1 construct=play te=merak fu=none replaces=wwyd_birlikte_yasam_05 risk=R0
+tr: Evde küçük bir eşya kayboldu; ikiniz de farklı yere koyduğunuzu hatırlıyorsunuz. Ne yaparsın? // Sırayla iki yere de bakarım // En son kimin kullandığını düşünürüm // Bir süre aramayı bırakırım

@@ -137,6 +137,29 @@ void main() {
     expect(turkishCase('Bora', TurkishCase.accusative), "Bora'yı");
     expect(turkishCase('Emre', TurkishCase.comitative), "Emre'yle");
     expect(turkishCase('Selman', TurkishCase.dative), "Selman'a");
+    expect(turkishCase('Hilal', TurkishCase.locative), "Hilal'de");
+    expect(turkishCase('Selman', TurkishCase.ablative), "Selman'dan");
+    expect(turkishCase('Ahmet', TurkishCase.locative), "Ahmet'te");
+    expect(turkishCase('Burak', TurkishCase.ablative), "Burak'tan");
+  });
+
+  test('every "partnerin" form takes the name in its own case (1.2)', () {
+    expect(
+      personalizePrompt('Partnerinle en son ne zaman dans ettin?', 'Hilal', 'tr'),
+      "Hilal'le en son ne zaman dans ettin?",
+    );
+    expect(
+      personalizePrompt('Partnerinde en sevdiğin huy ne?', 'Selman', 'tr'),
+      "Selman'da en sevdiğin huy ne?",
+    );
+    expect(
+      personalizePrompt('Partnerinden duymak istediğin cümle?', 'Ahmet', 'tr'),
+      "Ahmet'ten duymak istediğin cümle?",
+    );
+    expect(
+      personalizePrompt('Partnerinin sesi ve partnerine bir not.', 'Hilal', 'tr'),
+      "Hilal'in sesi ve Hilal'e bir not.",
+    );
   });
 
   test('Today is complete only when both of you finished all three', () {

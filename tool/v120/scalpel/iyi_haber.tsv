@@ -3,11 +3,11 @@ v103_iyi_haber_02	keep	K		kendi karşılık biçimi, yan yana iyi okunur
 v103_iyi_haber_03	keep	K		henüz kutlanmamış başarı: tam capitalization
 v103_iyi_haber_04	keep	K		sevincin tekrar yaşanan kısmı
 v103_iyi_haber_05	cut	C8		v103_iyi_haber_07 ve v112_ih_tt_11 ile aynı (nasıl kutlayalım)
-v103_iyi_haber_06	keep	K		"ne sormamı istersin": aktif-yapıcı karşılığı öğrenmek
+v103_iyi_haber_06	keep	K		ne sormamı istersin: aktif-yapıcı karşılığı öğrenmek
 v112_ih_dl_01	keep	K		sevinç paylaşma daveti
 v112_ih_dl_02	keep	K		ortak anı
 v112_ih_dl_03	keep	K		küçük ortak davet
-v112_ih_dl_04	keep	K		kendi hissi, eşi puanlamıyor
+v112_ih_dl_04	rewrite	K C2		ikinci okuma: Sevincimi paylaşabildiğimi hissettim eşin ilgisini puanlıyor; check_in min/max yok
 v112_ih_dl_05	keep	K		kutlama biçimi konuşması
 v112_ih_dl_06	keep	K		haber verme tarzı; v103_iyi_haber_11 eşi çıkarıldı
 v112_ih_kk_01	keep	K		kendi hissi
@@ -15,18 +15,18 @@ v112_ih_kk_02	keep	K		sevinci yeniden yaşamak (Gable)
 v112_ih_kk_03	keep	K		aktif-yapıcı karşılık isteği
 v112_ih_kk_04	keep	K		kendi ihtiyacı
 v112_ih_kk_06	keep	K		öğüt değil sevinç: net ihtiyaç
-v112_ih_kk_07	keep	K		eşin sevincine sevinmek
+v112_ih_kk_07	rewrite	K C4		"ikinci okuma: Sevgilimin sevincini görmek… az kalpte ""senin sevincin umurumda değil"" diye okunur"
 v112_ih_kk_08	keep	K		saklama tercihi meşru
-v112_ih_kk_09	keep	K		"sırada ne var" öncesi kutlama
+v112_ih_kk_09	keep	K		sırada ne var öncesi kutlama
 v112_ih_kk_10	cut	C8		v112_ih_kk_01 (yüzündeki ilk tepki) ile aynı
 v112_ih_kk_11	keep	K		ortak gelenek isteği
 v103_iyi_haber_07	keep	K		kutlama tercihi, hikâye çağırıyor
 v103_iyi_haber_08	keep	K		beklenen sevinç, merak
-v103_iyi_haber_09	keep	K		hangi ayrıntı: anlatıyı açıyor
+v103_iyi_haber_09	rewrite	K R4		ikinci okuma: Beklediğin güzel haber önceki soruya dayanıyor, tek başına askıda
 v103_iyi_haber_10	keep	K		gurur, somut
 v103_iyi_haber_11	cut	C8		v112_ih_dl_06 (haberi nasıl verirsin) ile aynı
 v103_iyi_haber_12	keep	K		algılanan duyarlılığı somutluyor
-v108_pr_iyi_haber_01	rewrite	R7		"partnerime" yasak biçim
+v108_pr_iyi_haber_01	rewrite	R7		partnerime yasak biçim
 v108_pr_iyi_haber_02	retag	R6	construct=self_disclosure	kendi tepki tarzı
 v108_pr_iyi_haber_03	cut	C8		v103_iyi_haber_07 (nasıl kutlamak istersin) ile aynı
 v108_pr_iyi_haber_04	retag	R6	construct=self_disclosure	haftanın güzel anı

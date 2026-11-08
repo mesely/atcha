@@ -226,3 +226,27 @@ tr: Hangimiz yeni bir oyuna komik bir isim koymaya bayılır?
 
 # v120_cg_wm_08 who_more
 tr: Hangimiz bir meydan okumayı hiç düşünmeden kabul eder?
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=cesur_gece
+
+# v120_rv_v109_cgc_pr_01 predict pack=cesur_gece tone=flirty depth=3 construct=sexual_communication te=merak fu=curiosity replaces=v109_cgc_pr_01
+tr: Denemeye en yakın hissettiğin şey hangisi? // Gözlerimi bağlamak // Ellerimi bağlamak // Emir oyunu // Rol yapmak // Şimdilik hiçbiri
+
+# v120_rv_v109_cgc_pr_02 predict pack=cesur_gece tone=flirty depth=3 construct=sexual_communication te=merak fu=curiosity replaces=v109_cgc_pr_02 risk=R1
+tr: Yatakta kontrol konusunda sen nasılsın? // Kontrolü almayı severim // Kontrolü bırakmayı severim // İkisi de olur // Eşit kalmayı severim
+
+# v120_rv_v109_cgc_pr_03 predict pack=cesur_gece tone=flirty depth=3 construct=sexual_communication te=merak fu=curiosity replaces=v109_cgc_pr_03 risk=R1
+tr: Sınırlarını konuşmak sana nasıl gelir? // Rahatlatır // Biraz utandırır // Heyecanlandırır // Hâlâ zor
+
+# v120_rv_v109_cgc_pr_05 predict pack=cesur_gece tone=flirty depth=3 construct=sexual_communication te=merak fu=curiosity replaces=v109_cgc_pr_05 risk=R1
+tr: Seni daha cesur yapan şey ne? // Güven // Merak // Heyecan // İlk adımı sevgilimin atması
+
+# v120_rv_v109_cgc_ww_03 what_would_you_do pack=cesur_gece tone=flirty depth=3 construct=sexual_communication te=merak fu=curiosity replaces=v109_cgc_ww_03 risk=R1
+tr: Sevişirken partnerin hafifçe geri çekildi. Ne yaparsın? // Durup gözlerine bakar, sorarım // Hemen durur, sarılırım // Durur, biraz mola verelim derim // Durur, sonra konuşmayı öneririm
+
+# v120_rv_v109_cgc_ww_04 what_would_you_do pack=cesur_gece tone=flirty depth=3 construct=sexual_communication te=merak fu=curiosity replaces=v109_cgc_ww_04 risk=R1
+tr: Yeni bir fikri ilk kez açacak olsan nasıl söylerdin? // Şakayla karışık // Ciddi ve açık // Yazarak // Bir akşam yemeğinde
+
+# v120_rv_v109_cgc_ww_06 what_would_you_do pack=cesur_gece tone=flirty depth=3 construct=sexual_communication te=merak fu=curiosity replaces=v109_cgc_ww_06 risk=R1
+tr: Partnerin bir güvenli kelime önerdi. Ne yaparsın? // Hemen birini seçerim // Ne zaman kullanacağımızı konuşuruz // Komik bir kelime öneririm // Bir de el işareti ekleriz

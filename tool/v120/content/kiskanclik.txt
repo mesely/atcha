@@ -169,3 +169,36 @@ tr: Geçmişte yaşadığın bir kırgınlık bugünkü güvenine nasıl dokunuy
 
 # v120_ki_md_12 merdiven depth=3 construct=shared_meaning
 tr: Bizim ilişkimizde kıskançlığın nasıl bir yeri olsun isterdin?
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=kiskanclik
+
+# v120_rv_pr_kiskanclik_08 predict pack=kiskanclik tone=deep depth=3 construct=repair te=merak fu=validate replaces=pr_kiskanclik_08 risk=R1 fmt=text
+tr: Sosyal medyada aklına takılan bir şeyi bana nasıl sormak istersin?
+
+# v120_rv_v108_who_kiskanclik_04 who_more pack=kiskanclik tone=deep depth=2 construct=play te=merak fu=curiosity replaces=v108_who_kiskanclik_04 risk=R1
+tr: Hangimiz geçmişinden bir hikâyeyi daha rahat anlatır?
+
+# v120_rv_v112_ki_kk_06 kac_kalp pack=kiskanclik tone=deep depth=3 construct=shared_meaning te=merak fu=validate replaces=v112_ki_kk_06 risk=R1
+tr: İçime bir kurt düştüğünde, kendi kendime kurmak yerine doğrudan sormayı tercih ederim.
+
+# v120_rv_v112_ki_sr_04 sirala pack=kiskanclik tone=deep depth=2 construct=autonomy te=merak fu=validate replaces=v112_ki_sr_04 risk=R1
+tr: Birimiz arkadaşlarıyla vakit geçirirken ikimize de ne iyi gelir? // Birbirimize keyifli vakitler dilemek // Dönünce nasıl geçtiğini merakla sormak // Birbirimizin arkadaşlarını tanımak // Güvenip alan bırakmak // Planı önceden konuşmak
+
+# v120_rv_who_kiskanclik_01 who_more pack=kiskanclik tone=deep depth=1 construct=play te=merak fu=none replaces=who_kiskanclik_01 risk=R0
+tr: Hangimiz yeni tanıştığı birinin hikâyesini daha çok merak eder?
+
+# v120_rv_wwyd_kiskanclik_02 what_would_you_do pack=kiskanclik tone=deep depth=4 construct=responsiveness te=merak fu=validate replaces=wwyd_kiskanclik_02
+tr: Bir davette partnerin biriyle uzun uzun sohbet ediyor. Ne yaparsın? // Yanlarına gidip sohbete katılırım // Kendi sohbetime devam ederim // Göz göze gelince gülümserim // Dönüş yolunda şakayla takılırım
+
+# v120_rv_wwyd_kiskanclik_03 what_would_you_do pack=kiskanclik tone=light depth=4 construct=responsiveness te=merak fu=validate replaces=wwyd_kiskanclik_03
+tr: Akşam boyunca partnerinin telefonu durmadan titriyor. Ne yaparsın? // Kim olduğunu merak edip sorarım // Merak ederim ama sormam // Kendi işime devam ederim // Yoğun bir gün mü diye sorarım
+
+# v120_rv_wwyd_kiskanclik_07 what_would_you_do pack=kiskanclik tone=deep depth=2 construct=curiosity te=merak fu=curiosity replaces=wwyd_kiskanclik_07 risk=R1
+tr: Partnerinin yakın arkadaş grubundaki şakayı anlamadın. Ne yaparsın? // Hikâyesini sorarım // Sonra ona sorarım // Kendi sohbetime dönerim
+
+# v120_rv_wyr_kiskanclik_02 this_or_that pack=kiskanclik tone=deep depth=3 construct=repair te=merak fu=validate replaces=wyr_kiskanclik_02 risk=R1
+tr: İçini kıskançlık kemirdiğinde hangisi sana daha iyi gelir? // Hemen söylemek // Önce biraz kendi kendime düşünmek
+
+# v120_rv_wyr_kiskanclik_04 this_or_that pack=kiskanclik tone=deep depth=2 construct=autonomy te=merak fu=curiosity replaces=wyr_kiskanclik_04 risk=R1
+tr: Bir arkadaşımla ilk kez tanışırken hangisi sana uyar? // Ben de yanınızda olayım // Biraz baş başa sohbet edin

@@ -100,3 +100,24 @@ tr: Ailelerin beklentileriyle kendi isteklerin arasında kaldığında sana en �
 
 # v120_dn_md_12 merdiven depth=3 tone=deep construct=family_boundaries
 tr: Ailelerimizin birbirine kaynaşması senin için ne anlam taşıyor?
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=dugun_nisan
+
+# v120_rv_k_dn_d_05 daily pack=dugun_nisan tone=light depth=1 construct=shared_meaning te=merak fu=curiosity replaces=k_dn_d_05 risk=R0 pres=question fmt=text
+tr: Düğün albümünde olmadan olmaz dediğin kare hangisi?
+
+# v120_rv_k_dn_pr_02 predict pack=dugun_nisan tone=light depth=2 construct=self_disclosure te=merak fu=curiosity replaces=k_dn_pr_02 risk=R1 fmt=text
+tr: Bir büyüğünden ilk evinize kalsın istediğin bir eşya var mı?
+
+# v120_rv_k_dn_pr_04 predict pack=dugun_nisan tone=light depth=2 construct=self_disclosure te=merak fu=curiosity replaces=k_dn_pr_04 risk=R0 fmt=text
+tr: Kına gecesinde "bu olmadan olmaz" dediğin bir şey var mı?
+
+# v120_rv_k_dn_wwyd_01 what_would_you_do pack=dugun_nisan tone=light depth=1 construct=play te=merak fu=none replaces=k_dn_wwyd_01 risk=R0
+tr: Kız isteme gecesinde tuzlu kahve geleneği sırası geldi. Ne yaparsın? // Hiç bozmadan oyuna katılırım // Şakayla herkesi güldürürüm // Gülümseyip su isterim // Kahveyi hazırlayanı alkışlarım
+
+# v120_rv_v105_kk_dugun_nisan_03 kac_kalp pack=dugun_nisan tone=light depth=2 construct=shared_meaning te=merak fu=curiosity replaces=v105_kk_dugun_nisan_03 risk=R0
+tr: Nişan ve düğün geleneklerinin bazılarını sadeleştirmek isterim.
+
+# v120_rv_v109_kk_dugun_nisan_04 kac_kalp pack=dugun_nisan tone=light depth=2 construct=shared_meaning te=merak fu=curiosity replaces=v109_kk_dugun_nisan_04 risk=R0
+tr: Düğünde kendi hayalimden küçük de olsa bir ayrıntı görmek benim için önemli.

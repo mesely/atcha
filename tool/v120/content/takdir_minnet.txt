@@ -135,3 +135,12 @@ tr: Bugün birbirinize, bu hafta size iyi gelen bir şey için teşekkür etmeye
 
 # v120_tm_dl_04 daily pres=memory_prompt fmt=text depth=3 tone=deep construct=self_disclosure fu=curiosity
 tr: Çocukken teşekkür etmeyi kimden öğrendin? O nasıl biriydi?
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=takdir_minnet
+
+# v120_rv_v108_pr_takdir_minnet_04 predict pack=takdir_minnet tone=light depth=2 construct=appreciation te=merak fu=curiosity replaces=v108_pr_takdir_minnet_04 risk=R0
+tr: En çok hangi konudaki bir iltifat sana dokunur? // Dış görünüşüm // Zekâm // Emeğim // Mizah anlayışım
+
+# v120_rv_v112_tm_wm_07 who_more pack=takdir_minnet tone=light depth=2 construct=appreciation te=merak fu=curiosity replaces=v112_tm_wm_07 risk=R0
+tr: Hangimiz teşekkürünü bir not ya da mesajla yazmayı sever?

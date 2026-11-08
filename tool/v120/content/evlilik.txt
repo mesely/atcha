@@ -124,3 +124,21 @@ tr: Hangimiz uzun vadeli planlarda daha çok hayal kurar?
 
 # v120_ev_wm_06 who_more
 tr: Hangimiz yıllar sonra da birbirimize mektup yazmayı sürdürür?
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=evlilik
+
+# v120_rv_v108_pr_evlilik_04 predict pack=evlilik tone=deep depth=2 construct=family_boundaries te=merak fu=curiosity replaces=v108_pr_evlilik_04 risk=R0
+tr: Büyük bir kararda ilk kime danışırsın? // Önce sevgilime // Ailemden birine // Yakın bir arkadaşa // Önce kendi kendime düşünürüm
+
+# v120_rv_v108_wwyd_evlilik_03 what_would_you_do pack=evlilik tone=light depth=2 construct=shared_meaning te=merak fu=curiosity replaces=v108_wwyd_evlilik_03 risk=R0
+tr: Evliliğin ilk yılında ev işlerini nasıl paylaşacağınızı konuşuyorsunuz. Sen ne önerirsin? // Herkes sevdiği işi alsın // Haftalık nöbet sistemi kuralım // Hepsini yarı yarıya bölelim
+
+# v120_rv_v108_wwyd_evlilik_05 what_would_you_do pack=evlilik tone=light depth=2 construct=responsiveness te=merak fu=curiosity replaces=v108_wwyd_evlilik_05 risk=R0
+tr: Eşin bir akşam arkadaşlarıyla çok geç saate kadar kaldı ve telefonuna bakmadı. Ne yaparsın? // Geldiğinde nasıl geçtiğini sorarım // Endişelendiğimi sakin bir dille söylerim // Bir dahaki sefere dair birlikte konuşuruz
+
+# v120_rv_who_evlilik_01 who_more pack=evlilik tone=deep depth=1 construct=play te=merak fu=none replaces=who_evlilik_01 risk=R0
+tr: Hangimiz bir düğün çalma listesini daha önce hazırlamaya başlar?
+
+# v120_rv_who_evlilik_02 who_more pack=evlilik tone=deep depth=1 construct=play te=merak fu=none replaces=who_evlilik_02 risk=R0
+tr: Hangimiz bir nikâh hazırlığında evrak listesini daha çok kontrol eder?

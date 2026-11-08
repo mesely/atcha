@@ -70,7 +70,7 @@ v108_kk_romantik_03	cut	C2 C8		çekimi puanlıyor; v112_fl_kk_03 aynı fikir
 v108_kk_romantik_04	cut	C6		sosyal istenirlik; onarım konusu
 v108_kk_romantik_05	rewrite	C4 R1		"birleştirme incelemesi: eşin az kalbi ""beni özlemiyor"" diye okunur (Lemay & Clark 2008); kendi ritüel tercihine döndü"
 v108_kk_romantik_06	cut	C2		eşin yanında rahatlığı puanlıyor; d_045 olumlu hâli soruyor
-gs_romantik_01	retag	R6	construct=self_disclosure	yapı içerikten: kendini anlatma / tercih
+gs_romantik_01	rewrite	R6 C2		"ikinci okuma: İlk buluşmamızdan önce ne kadar heyecanlıydın? ölçeği; az değer ""bana heyecan duymamışsın"" diye okunur"
 gs_romantik_02	retag	R6	construct=play	oyun: emoji
 gs_romantik_03	retag	R6	construct=play	oyun: telefondaki kayıt adı
 gs_romantik_04	retag	R6	construct=self_disclosure	yapı içerikten: kendini anlatma / tercih
@@ -86,7 +86,7 @@ pr_romantik_06	retag	R6	construct=self_disclosure	yapı içerikten: kendini anla
 pr_romantik_07	cut	C7		atıştırmalık trivia
 pr_romantik_08	cut	C7		oturma yeri trivia
 pr_romantik_09	cut	C7		kahvaltı trivia
-pr_romantik_10	retag	R6	construct=appreciation	eşten gelen sözü saklamak: takdir
+pr_romantik_10	rewrite	R6 C2		"ikinci okuma: Hangi sesli mesajı tekrar tekrar dinledin? var sayıyor; ""hiçbiri"" cevabı kırıcı"
 pr_romantik_11	cut	C8		d_013 bizim şarkımız
 v105_ct_romantik_01	keep	K		
 v105_ct_romantik_02	keep	K		
@@ -129,7 +129,7 @@ wyr_romantik_05	keep	K
 wyr_romantik_06	keep	K		
 wyr_romantik_07	keep	K		
 wyr_romantik_08	keep	K		
-v108_wwyd_romantik_01	keep	K		
+v108_wwyd_romantik_01	rewrite	K C8		"ikinci okuma: wwyd_iletisim_01 (""önemli bir günü unuttu"") ile aynı senaryo"
 v108_wwyd_romantik_02	rewrite	R7		ne yaparsınız/ikinizin → tek kişiye sen
 v108_wwyd_romantik_03	rewrite	R3		üçüncü seçenek bozuk Türkçe; dört makul yol
 v108_wwyd_romantik_04	cut	C7		garson hatası: ilişkiye kanca yok
@@ -140,7 +140,7 @@ v112_ro_ww_03	keep	K
 v112_ro_ww_04	keep	K		
 v112_ro_ww_05	keep	K		
 wwyd_romantik_01	cut	C8		yağmurda buluşma v112_ro_ww_04
-wwyd_romantik_02	keep	K		
+wwyd_romantik_02	rewrite	K partner		"ikinci okuma: partnerinde ad gelince ""Hilalde"" olur; ""sürpriz … varmış"" da tuhaf"
 wwyd_romantik_03	cut	C7		unutulan not: sohbet bırakmıyor
 wwyd_romantik_04	keep	K		
 wwyd_romantik_05	keep	K		

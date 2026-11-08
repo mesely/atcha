@@ -203,3 +203,12 @@ tr: Ayrı olduğumuz günlerde benden duymak sana en çok iyi gelen cümle hangi
 
 # v120_um_mr_10 merdiven depth=3 tone=deep construct=shared_meaning
 tr: Bir gün aynı şehirde yaşadığımızda, bu uzak günlerden neyi yanımıza almak istersin?
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=uzak_mesafe
+
+# v120_rv_v109_who_uzak_mesafe_03 who_more pack=uzak_mesafe tone=light depth=2 construct=play te=merak fu=curiosity replaces=v109_who_uzak_mesafe_03 risk=R0
+tr: Hangimiz buluşma günü için daha ayrıntılı plan yapar?
+
+# v120_rv_v112_um_kk_06 kac_kalp pack=uzak_mesafe tone=light depth=2 construct=support te=merak fu=curiosity replaces=v112_um_kk_06 risk=R0
+tr: Zor bir günümde yazışmaktan çok sesli konuşmak bana iyi gelir.

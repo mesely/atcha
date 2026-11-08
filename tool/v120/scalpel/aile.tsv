@@ -22,7 +22,7 @@ v108_pr_aile_01	cut	C8		k_ka_pr_11 (aile yemeğinde bunalmak) ile aynı
 v108_pr_aile_02	retag	R6	construct=self_disclosure	kendi hissi
 v108_pr_aile_03	retag	R6	construct=play	oyunlu
 v108_pr_aile_04	cut	C8		k_ka_d_11 (aile yemeğinde hangi iş) ile aynı
-v108_pr_aile_05	rewrite	R7		"partnerimle" seçeneği
+v108_pr_aile_05	rewrite	R7		partnerimle seçeneği
 rg_aile_01	rewrite	R3		bayrak emekli → bize_gore
 rg_aile_02	cut	C8		kayin_aile v120_ka_bg_03 (kararlardan önce ailelerin fikri) ile aynı
 rg_aile_03	rewrite	R3		bayrak emekli → bize_gore
@@ -32,7 +32,7 @@ rg_aile_07	rewrite	R3		bayrak emekli → bize_gore
 rg_aile_08	rewrite	R3		bayrak emekli → bize_gore
 rg_aile_09	cut	C8		rg_aile_05 ile aynı fikir (dönüş saati)
 rg_aile_10	rewrite	R3		bayrak emekli → bize_gore
-rg_aile_11	rewrite	R1 R3		belirsiz ("ayrı değerlendirmek"); somut tatil normuna çevrildi
+rg_aile_11	rewrite	R1 R3		"belirsiz (""ayrı değerlendirmek""); somut tatil normuna çevrildi"
 v112_ai_sr_01	cut	C8		gelenek k_gd_d_02 (büyüdüğün yerden neyi özlüyorsun) ile aynı
 v112_ai_sr_02	keep	K		kökten gelen değer
 v112_ai_sr_03	keep	K		kendi tercihi
@@ -51,17 +51,17 @@ wyr_aile_02	cut	C8		k_ka_d_13 (ailelerin tanışması nerede) ile tekrar
 wyr_aile_03	keep	K		birlikte yapılacak
 wyr_aile_04	keep	K		eski hikâye mi yeni plan mı
 wyr_aile_05	cut	C8		v120_ai_bg_06 (tanışmayı acele etmeden) ile aynı
-v109_wwyd_aile_01	rewrite	R7		"partnerimin" seçeneği
+v109_wwyd_aile_01	rewrite	R7		partnerimin seçeneği
 v109_wwyd_aile_02	cut	C8		k_ka_wwyd_03 ve evlilik v108_wwyd_evlilik_04 ile aynı
 wwyd_aile_01	keep	K		makul yollar, önce birlikte konuşma seçeneği
-wwyd_aile_02	rewrite	R7		"partnerime" seçeneği
-wwyd_aile_03	rewrite	R7		"partnerim" seçeneği
-wwyd_aile_04	keep	K		makul yollar
+wwyd_aile_02	rewrite	R7		partnerime seçeneği
+wwyd_aile_03	rewrite	R7		partnerim seçeneği
+wwyd_aile_04	rewrite	K FORM		ikinci okuma: Seçenek 48 karakteri aşıyor.
 wwyd_aile_05	keep	K		makul yollar
 wwyd_aile_06	keep	K		makul yollar
-wwyd_aile_07	cut	C8		k_ka_wwyd_08 ("Eee, ne zaman?") ile aynı
+wwyd_aile_07	cut	C8		"k_ka_wwyd_08 (""Eee, ne zaman?"") ile aynı"
 wwyd_aile_08	keep	K		duyarlılık
-v108_who_aile_01	keep	K		alışkanlık
+v108_who_aile_01	rewrite	K C3		ikinci okuma: aile aramalarını daha çabuk geri döner: öteki ihmalkâr gibi; aile gerilimine dokunuyor.
 v108_who_aile_02	keep	K		alışkanlık
 v108_who_aile_04	keep	K		güçlü yan
 v108_who_aile_05	keep	K		güçlü yan

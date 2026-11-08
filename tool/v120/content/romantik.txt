@@ -274,3 +274,18 @@ tr: Birlikte yaşlandığımızı düşününce, aramızda hiç değişmesin ist
 // birleştirme incelemesi
 # v120_ro_kk_90 kac_kalp pack=romantik tone=light depth=1 construct=self_disclosure te=yakınlık fu=curiosity replaces=v108_kk_romantik_05
 tr: Ayrı geçen bir günün sonunda kavuşmayı küçük bir ritüelle karşılamak hoşuma gider.
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=romantik
+
+# v120_rv_gs_romantik_01 predict pack=romantik tone=light depth=2 construct=self_disclosure te=merak fu=curiosity replaces=gs_romantik_01 risk=R0 fmt=text
+tr: İlk buluşmamıza hazırlanırken neler yaptığını hatırlıyor musun?
+
+# v120_rv_pr_romantik_10 predict pack=romantik tone=light depth=2 construct=appreciation te=merak fu=capitalize replaces=pr_romantik_10 risk=R0 fmt=text
+tr: Benden gelen ve dönüp tekrar baktığın bir mesaj var mı?
+
+# v120_rv_v108_wwyd_romantik_01 what_would_you_do pack=romantik tone=light depth=2 construct=shared_meaning te=merak fu=curiosity replaces=v108_wwyd_romantik_01 risk=R0
+tr: Yıldönümünüz için ikiniz de gizlice sürpriz hazırlamışsınız ve planlar çakıştı. Ne yaparsın? // Önce onunkini yaşayalım derim // Benimkini başka güne saklarım // İkisini aynı akşama sığdırırım
+
+# v120_rv_wwyd_romantik_02 what_would_you_do pack=romantik tone=light depth=1 construct=appreciation te=merak fu=curiosity replaces=wwyd_romantik_02 risk=R0
+tr: Aldığın küçük hediyeden meğer partnerinin zaten bir tane varmış. Ne yaparsın? // Birlikte başka bir şeyle değiştirmeyi öneririm // Birlikte kullanmanın yolunu bulurum // Hediyenin hikâyesini anlatırım

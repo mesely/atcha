@@ -2,7 +2,7 @@ v112_ki_kk_01	keep	K		suçlamadan söylemek, kendi cümlesi
 v112_ki_kk_02	keep	K		söz ve davranış tutarlılığı
 v112_ki_kk_03	retag	R6	construct=autonomy	kendi arkadaşlarına zaman
 v112_ki_kk_04	keep	K		güvensizliği dile getirmek
-v112_ki_kk_06	keep	K		kontrol ihtiyacı duymamak, kendi hissi
+v112_ki_kk_06	rewrite	K C2		"ikinci okuma: Az kalp ""sana güvenmiyorum, kontrol etmem gerek"" diye okunur"
 gs_kiskanclik_01	cut	C7		bağlamsız bildirim trivia
 gs_kiskanclik_02	cut	C7 C8		fotoğraf ayırma trivia; d_204 aynı fikir
 gs_kiskanclik_03	cut	C7		yakın arkadaş listesi trivia
@@ -15,7 +15,7 @@ pr_kiskanclik_04	cut	R3		telefon açıklığı makul norm farkı → bize_gore (
 pr_kiskanclik_05	retag	R6	construct=self_disclosure depth=3	tanımadığın yakın arkadaş: kendi hissi
 pr_kiskanclik_06	cut	C7 C8		trivia; v107_d_02 aynı durum
 pr_kiskanclik_07	cut	C7 C8		belirsiz; wwyd/v112_an_ww_01 benzer
-pr_kiskanclik_08	keep	K		beğeniyi nasıl sorarsın: onarım cümlesi
+pr_kiskanclik_08	rewrite	K C5		ikinci okuma: Bir beğeniyi sormak eşin beğenilerini izlemeyi olağan sunuyor; ifade de belirsiz
 pr_kiskanclik_09	retag	R6	construct=autonomy	telefonda özel kalan şeyi söylemek
 pr_kiskanclik_10	cut	C8		wyr_kiskanclik_01 aynı fikir
 v108_pr_kiskanclik_01	cut	C8		wwyd_kiskanclik_04 aynı soru; seçenekte 'Partnerime'
@@ -36,7 +36,7 @@ rg_kiskanclik_11	cut	C5 C8		konum; sinirlar k_sn_d_14 aynı fikir
 v112_ki_sr_01	keep	K		güvenin öğeleri
 v112_ki_sr_02	keep	K		içimi sıkınca ne iyi gelir
 v112_ki_sr_03	keep	K		duymak istenen cümle
-v112_ki_sr_04	retag	R6	construct=autonomy	arkadaşlarla vakitte alan
+v112_ki_sr_04	rewrite	R6 Türkçe		"ikinci okuma: Biri arkadaşlarıyla… belirsiz; kastedilen ""birimiz"""
 v112_ki_sr_05	retag	R6	construct=autonomy	kendi zamanın güzel yanı
 v108_tot_kiskanclik_01	cut	C8		v112_de_hz_05 aynı ikilik
 v108_tot_kiskanclik_02	cut	C5 C7		rapor beklentisi, uzun ve tek kelimelik seçenek
@@ -45,26 +45,26 @@ v108_tot_kiskanclik_04	keep	K		sarılmak mı konuşmak mı
 v108_tot_kiskanclik_05	cut	C8		yeni bize_gore 'şakayla söylemek' aynı fikir
 v108_tot_kiskanclik_06	cut	C8		k_sn_tot_09 aynı ikilik
 wyr_kiskanclik_01	keep	K		arkadaşlarla tanışma tarzı
-wyr_kiskanclik_02	keep	K		takılan beğeniyi ne zaman konuşmak
+wyr_kiskanclik_02	rewrite	K C5		ikinci okuma: Aklına takılan bir beğeni beğeni takibini normalleştiriyor; pr_kiskanclik_08 ile aynı fikir
 wyr_kiskanclik_03	cut	C8		yeni bize_gore eski fotoğraf arşivi aynı fikir
-wyr_kiskanclik_04	retag	R6	construct=autonomy	arkadaşla tanışırken alan
+wyr_kiskanclik_04	rewrite	R6 Türkçe		ikinci okuma: Bir arkadaşımı tanırken hangisi? kimin konuştuğu belirsiz
 wyr_kiskanclik_05	cut	C7		soyut, sohbet bırakmıyor
 v109_wwyd_kiskanclik_01	keep	K		çağrılmadığı keyifli fotoğraf
 v109_wwyd_kiskanclik_02	keep	K		eşin övdüğü eski arkadaş
 wwyd_kiskanclik_01	keep	K		eski sevgiliden mesaj: seçenekler makul
-wwyd_kiskanclik_02	keep	K		davette uzun sohbet
-wwyd_kiskanclik_03	keep	K		titreyen telefon: hiçbir seçenek karıştırma değil
+wwyd_kiskanclik_02	rewrite	K partner		"ikinci okuma: partnerinle ad gelince ""Hilalle"" olur (kesme işareti yok)"
+wwyd_kiskanclik_03	rewrite	K C5		ikinci okuma: Kimden olduğunu söylemiyor sıradan telefonu şüpheli sunuyor, hesap sormayı çağırıyor
 wwyd_kiskanclik_04	keep	K		kıskandığını fark edince
 wwyd_kiskanclik_05	keep	K		eşin yeni yakın arkadaşı
 wwyd_kiskanclik_06	cut	C8		eski fotoğraf: yeni bize_gore ile aynı; 'Partnerime'
-wwyd_kiskanclik_07	keep	K		anlaşılmayan iç şaka
+wwyd_kiskanclik_07	rewrite	K partner		"ikinci okuma: Seçenekte ""partnerime"" değiştirilemez"
 wwyd_kiskanclik_08	keep	K		cevapsız mesaj, gelen video
 v108_who_kiskanclik_01	cut	C3		'daha kolay tedirgin olur' olumsuz atıf
 v108_who_kiskanclik_02	cut	C3 C5		'neredesin' sıklığı: suçlama ve kontrol çağrışımı
 v108_who_kiskanclik_03	retag	R6	construct=self_disclosure	güçlü yan: rahat söylemek
-v108_who_kiskanclik_04	keep	K		üslup, olumsuz değil
+v108_who_kiskanclik_04	rewrite	K C3		"ikinci okuma: Kıskançlık paketinde ""eski sevgililerden kim daha çok bahsediyor"" sitemi"
 v108_who_kiskanclik_05	cut	C4		'kim daha içten sevinir' yatırım karşılaştırması
-who_kiskanclik_01	keep	K		merak, sevimli
+who_kiskanclik_01	rewrite	K C5		"ikinci okuma: Kıskançlık bağlamında ""tanımadığı bir ismi görünce"" telefon kurcalamayı çağrıştırıyor"
 who_kiskanclik_02	keep	K		hafıza tuhaflığı
 who_kiskanclik_03	keep	K		iç şakayı çözmek
 who_kiskanclik_04	keep	K		doğrudan sormak, güçlü yan

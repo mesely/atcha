@@ -14,12 +14,12 @@ k_gd_d_13	cut	C8		nazar üç maddede; k_gd_pr_08 kalıyor
 k_gd_d_14	keep	K		çocukken bayram ziyaretinde beklenen
 k_gd_d_15	keep	K		memleket özlemi ölçeği
 k_gd_d_16	keep	K		ev yemeği isteği
-k_gd_d_17	keep	K		komşuluk ölçeği
-k_gd_d_18	keep	K		misafire hazır ev
+k_gd_d_17	rewrite	K C7		ikinci okuma: Komşularla tanışıklık ölçeği: aynı evde yaşayan çiftte bilgi, sohbet bırakmıyor.
+k_gd_d_18	rewrite	K C7		ikinci okuma: Evin misafire hazırlığı: ikisi aynı evi puanlıyor, bilgi taşımıyor.
 k_gd_d_19	cut	C8		k_ka_tot_14 aynı ikilik (memleket mi ikimiz mi)
 k_gd_d_20	keep	K		aynı gelenek mi yeni kutlama mı
 v105_kk_gelenek_degerler_01	cut	C9		'planları hep erkeğin yapması' cinsiyet kalıbı
-v105_kk_gelenek_degerler_02	keep	K		gelenek aktarma isteği
+v105_kk_gelenek_degerler_02	rewrite	K VARSAYIM		ikinci okuma: çocuklarımıza çocuk sahibi olmayı varsayıyor; çocuk istemeyen çift için cevaplanamaz.
 v105_kk_gelenek_degerler_03	keep	K		bayram sabahı el öpmek
 v105_kk_gelenek_degerler_04	cut	C9		'hesabı erkeğin ödemesi gerekir' cinsiyet kalıbı
 v105_kk_gelenek_degerler_05	cut	C8		v105_kk_kayin_aile_02 aynı fikir
@@ -27,7 +27,7 @@ v105_kk_gelenek_degerler_06	cut	C6		soyut, bariz
 v109_kk_gelenek_degerler_01	rewrite	R1		soyut 'yeniden yorumlayabiliriz' → somut kendi cümlesi
 v109_kk_gelenek_degerler_02	keep	K		özel günleri birbirine anlatmak
 v109_kk_gelenek_degerler_03	rewrite	C2 R1		'kararı kendimiz veririz' ilişkiyi puanlıyor → kendi hissi
-v109_kk_gelenek_degerler_04	keep	K		değerlere saygı > aynı değer (Dyrenforth 2010 çizgisi)
+v109_kk_gelenek_degerler_04	rewrite	K C6		ikinci okuma: Öğüt cümlesi; doğru cevap belli.
 k_gd_pr_01	retag	R6	construct=self_disclosure	kendi anısı, tahmin değil
 k_gd_pr_02	cut	C7 C8		tek kelime isim; çocuk adı wwyd_10'da
 k_gd_pr_03	retag	R6	construct=self_disclosure	misafir ağırlamanın olmazsa olmazı
@@ -64,7 +64,7 @@ k_gd_tot_09	cut	C7		bağlamsız pasta trivia
 k_gd_tot_10	rewrite	R3		nazar → evimize nazar boncuğu bize_gore
 k_gd_tot_11	cut	C8		k_gd_wwyd_10 aynı fikir
 k_gd_tot_12	keep	K		misafire kahve mi çay mı
-k_gd_tot_13	keep	K		kapı önü mü WhatsApp grubu mu
+k_gd_tot_13	rewrite	K MARKA		ikinci okuma: Marka adı (WhatsApp).
 k_gd_tot_14	keep	K		uzaktaki büyükle bayramlaşma
 k_gd_wwyd_01	keep	K		bayram sofrasında maaş soran büyük
 k_gd_wwyd_02	keep	K		uzak ve masraflı akraba düğünü: 'birimiz gidelim' dahil makul
@@ -83,8 +83,8 @@ k_gd_wwyd_14	keep	K		inanç farkını ilk kez konuşmak
 v105_sy_gelenek_degerler_01	cut	C8		tuzlu kahve dugun_nisan'da (k_dn_tot_02, k_dn_wwyd_01)
 v105_sy_gelenek_degerler_02	cut	C7		el öpme sırası zayıf; seçenekte 'partnerimin'
 v105_sy_gelenek_degerler_03	cut	C8		takı töreni dugun_nisan'da
-v105_sy_gelenek_degerler_04	keep	K		komşunun iftar daveti
-v105_sy_gelenek_degerler_05	keep	K		nişanda yüzüğü kim taksın: sevimli, kültürel
+v105_sy_gelenek_degerler_04	rewrite	K TÜRKÇE		ikinci okuma: Komşu … davet etti iyelik eksik; çoğul seçenekler tek kişinin cevabı değil.
+v105_sy_gelenek_degerler_05	rewrite	K TÜRKÇE		"ikinci okuma: hangi büyük takacak tartışması çıktı bozuk; seçenekler ""Ne yaparsın?"" sorusuna cevap değil."
 v105_sy_gelenek_degerler_06	cut	C8		yedek anahtar: rg_aile_06 ve k_ka_wwyd_05 aynı fikir; 'Partnerimle'
 k_gd_who_01	keep	K		sevimli
 k_gd_who_02	keep	K		sevimli

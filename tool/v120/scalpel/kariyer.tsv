@@ -1,14 +1,14 @@
 v112_ka_dl_01	keep	K		iş gururu, capitalization
 v112_ka_dl_03	keep	K		eşin gününü merak etme daveti
-v108_kk_kariyer_01	rewrite	C2 R7		"Partnerimin" yasak biçim, kendini puanlıyor; eşin hedefine sevinmek
+v108_kk_kariyer_01	rewrite	C2 R7		Partnerimin yasak biçim, kendini puanlıyor; eşin hedefine sevinmek
 v108_kk_kariyer_02	cut	C2		eşi puanlıyor
-v108_kk_kariyer_03	cut	C2		ilişkiyi puanlıyor; "zorunda"
+v108_kk_kariyer_03	cut	C2		"ilişkiyi puanlıyor; ""zorunda"""
 v108_kk_kariyer_04	cut	C2		ilişkiyi puanlıyor
 v108_kk_kariyer_05	cut	C8		başarıyı ilk kime söylediği pr_kariyer_10'da; yasak biçim
 v108_kk_kariyer_06	cut	C2		ilişkiyi puanlıyor
 v109_kk_kariyer_01	cut	C2		ilişkiyi puanlıyor; karar konuşması wwyd_kariyer_02'de
 v109_kk_kariyer_02	cut	C2		kendi anlayışını puanlıyor; yasak biçim
-v109_kk_kariyer_03	rewrite	R7		"partnerime" yasak biçim; hata anlatabilmek iyi fikir
+v109_kk_kariyer_03	rewrite	R7		partnerime yasak biçim; hata anlatabilmek iyi fikir
 v109_kk_kariyer_04	cut	C2		ilişkiyi puanlıyor
 gs_kariyer_01	cut	C7		mola trivia
 gs_kariyer_02	retag	R6	construct=self_expansion	öğrenme, kendini genişletme
@@ -34,7 +34,7 @@ v112_ka_sr_01	keep	K		iyi günü paylaşma
 v112_ka_sr_02	keep	K		eşin başarısına eşlik
 v112_ka_sr_03	keep	K		zor günü yoran şeyler
 v112_ka_sr_04	keep	K		iş-ilişki dengesi
-v112_ka_sr_05	keep	K		eşin iş hayatında gurur
+v112_ka_sr_05	rewrite	K C2		"ikinci okuma: Eşin niteliklerini sıralatıyor; ""Dürüstlüğü"" son sırada yan yana kırıcı"
 tot_kariyer_01	cut	C7		bağlamsız sessizlik/müzik
 tot_kariyer_02	cut	C7		bağlamsız sabah/akşam
 tot_kariyer_03	cut	C7		kâğıt/telefon trivia
@@ -51,8 +51,8 @@ wyr_kariyer_05	keep	K		yurt dışı mı sevdiklere yakın mı
 wyr_kariyer_06	keep	K		yoğun haftada buluşma
 wyr_kariyer_07	cut	C7		öğrenme ritmi trivia
 v109_wwyd_kariyer_01	retag	R6	construct=support	eşin yoğun dönemine destek, türünü soruyor
-v109_wwyd_kariyer_02	rewrite	R7		"Partnerimle" yasak biçim, bozuk cümle
-wwyd_kariyer_01	rewrite	R7		"partnerime" yasak biçim
+v109_wwyd_kariyer_02	rewrite	R7		Partnerimle yasak biçim, bozuk cümle
+wwyd_kariyer_01	rewrite	R7		partnerime yasak biçim
 wwyd_kariyer_02	keep	K		terfi ve boş zaman
 wwyd_kariyer_03	keep	K		yorgun akşam ve plan
 wwyd_kariyer_04	keep	K		alan değişikliği

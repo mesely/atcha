@@ -189,3 +189,33 @@ tr: Hangimiz bir oyunu kazanınca zafer dansı yapar?
 
 # v120_eg_wm_04 who_more
 tr: Hangimiz bir şarkıyı ilk iki notasından tanır?
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=eglenceli
+
+# v120_rv_v105_ct_eglenceli_01 predict pack=eglenceli tone=light depth=2 construct=play te=merak fu=curiosity replaces=v105_ct_eglenceli_01 risk=R0 fmt=text
+tr: Hayatının filmi çekilse adı ne olurdu?
+
+# v120_rv_v105_ct_eglenceli_02 predict pack=eglenceli tone=light depth=2 construct=self_disclosure te=merak fu=curiosity replaces=v105_ct_eglenceli_02 risk=R0 fmt=text
+tr: Kimseye pek söylemediğin en saçma korkun ne?
+
+# v120_rv_v107_d_19 daily pack=eglenceli tone=light depth=1 construct=play te=merak fu=none replaces=v107_d_19 risk=R0 pres=question fmt=choice
+tr: Gün içinde sana en çok neyle ulaşmamı seversin? // Sesli mesaj // Sticker ve emoji // Bir video ya da gönderi // Kısa bir yazı
+
+# v120_rv_v108_hz_eglenceli_03 hizli_tur pack=eglenceli tone=light depth=2 construct=play te=merak fu=curiosity replaces=v108_hz_eglenceli_03 risk=R0
+tr: Birlikte bir gün: erkenden yola çıkmak mı, gece geç saate kadar gezmek mi? // Erkenden yola // Gece geç saate kadar
+
+# v120_rv_v108_hz_eglenceli_06 hizli_tur pack=eglenceli tone=light depth=2 construct=play te=merak fu=curiosity replaces=v108_hz_eglenceli_06 risk=R0
+tr: Bu hafta sonu birlikte: piknik mi, kafe mi? // Piknik // Kafe
+
+# v120_rv_v108_hz_eglenceli_07 hizli_tur pack=eglenceli tone=light depth=2 construct=play te=merak fu=curiosity replaces=v108_hz_eglenceli_07 risk=R0
+tr: Birlikte bir oyun akşamı: kutu oyunu mu, video oyunu mu? // Kutu oyunu // Video oyunu
+
+# v120_rv_v108_sr_eglenceli_04 sirala pack=eglenceli tone=light depth=2 construct=shared_meaning te=merak fu=curiosity replaces=v108_sr_eglenceli_04 risk=R0
+tr: Bir doğum günü sürprizinde en çok neyi seversin? // Hediye // Pasta // Kalabalık bir kutlama // Sakin bir akşam yemeği
+
+# v120_rv_v112_eg_dl_04 daily pack=eglenceli tone=light depth=1 construct=play te=merak fu=curiosity replaces=v112_eg_dl_04 risk=R0 pres=check_in fmt=scale
+tr: Bu hafta biraz oyuna ve kahkahaya ne kadar ihtiyacın var? // Pek yok // Çok var
+
+# v120_rv_v112_eg_ww_02 what_would_you_do pack=eglenceli tone=light depth=1 construct=play te=merak fu=curiosity replaces=v112_eg_ww_02 risk=R0
+tr: Birlikte izlediğiniz diziden sevgilin gizlice bir bölüm önden gitmiş. Ne yaparsın? // Gülüp affederim // O bölümü birlikte tekrar izleriz // Ceza olarak bir sonraki diziyi ben seçerim // Ben de bir bölüm öne geçerim

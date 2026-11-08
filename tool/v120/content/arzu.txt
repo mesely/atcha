@@ -268,3 +268,18 @@ tr: Hangimiz “bu akşam erken mi yatsak?” cümlesini anlamlı bir gülümsem
 
 # v120_ar_wm_07 who_more
 tr: Hangimiz bir masajı yavaş yavaş başka yerlere kaydırır?
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=arzu
+
+# v120_rv_v109_arz_pr_03 predict pack=arzu tone=flirty depth=3 construct=sexual_communication te=merak fu=curiosity replaces=v109_arz_pr_03 risk=R1
+tr: Seni sevişmekten en çok ne uzaklaştırır? // Yorgunluk // Zihnimin meşgul olması // Evde başkalarının olması // Kendimi iyi hissetmemek
+
+# v120_rv_v109_arz_pr_05 predict pack=arzu tone=flirty depth=3 construct=sexual_communication te=merak fu=curiosity replaces=v109_arz_pr_05 risk=R1
+tr: Hangi fantezi sana daha yakın? // Bir otel odası // Yağmurlu bir gün evde // Tatilde bir plaj evi // Eski bir anımızı yeniden yaşamak
+
+# v120_rv_v109_arz_pr_06 predict pack=arzu tone=flirty depth=3 construct=sexual_communication te=merak fu=curiosity replaces=v109_arz_pr_06 risk=R1
+tr: Yatakta en çok neye değer verirsin? // Yakınlığa // Tutkuya // Merak ve oyuna // Güvene
+
+# v120_rv_v109_arz_wm_05 who_more pack=arzu tone=flirty depth=3 construct=sexual_communication te=merak fu=curiosity replaces=v109_arz_wm_05 risk=R1
+tr: Hangimiz yatakta bir isteğini daha kolay dile getirir?

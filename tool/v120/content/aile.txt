@@ -163,3 +163,12 @@ tr: Çocuk sahibi olmayı düşündüğünde kendi çocukluğundan aklına ilk n
 
 # v120_ai_md_12 merdiven depth=3 fu=validate
 tr: Ailenin seni en çok anladığını hissettiğin an hangisiydi?
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=aile
+
+# v120_rv_v108_who_aile_01 who_more pack=aile tone=light depth=2 construct=play te=merak fu=curiosity replaces=v108_who_aile_01 risk=R0
+tr: Hangimiz aile aramasında telefonu herkese sırayla dolaştırır?
+
+# v120_rv_wwyd_aile_04 what_would_you_do pack=aile tone=deep depth=3 construct=family_boundaries te=merak fu=curiosity replaces=wwyd_aile_04 risk=R1
+tr: Ailen haber vermeden kapıya geldi. Ne yaparsın? // Seve seve buyur ederim // Buyur eder, sonra haber vermelerini rica ederim // Planımız varsa nazikçe söylerim

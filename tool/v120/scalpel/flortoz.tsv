@@ -1,5 +1,5 @@
-v110_fl_dl_01	rewrite	R7		bakış açısı karışık ("söyleyemediğim … sence") → kendi anısı
-v110_fl_dl_02	rewrite	R5 R1		"O anı anlat." emir; "en son ne zaman" → en çekici an
+v110_fl_dl_01	rewrite	R7		"bakış açısı karışık (""söyleyemediğim … sence"") → kendi anısı"
+v110_fl_dl_02	rewrite	R5 R1		"O anı anlat. emir; ""en son ne zaman"" → en çekici an"
 v110_fl_dl_03	cut	C8		v112_fl_dl_03 film sahnesi gibi akşam; emir kipi
 v110_fl_dl_04	keep	K		
 v110_fl_dl_05	rewrite	R1		anlamı belirsiz → bakışların dili
@@ -10,7 +10,7 @@ v112_fl_dl_03	keep	K
 v112_fl_dl_04	keep	K		
 v112_fl_dl_05	keep	K		
 v112_fl_kk_01	keep	K		
-v112_fl_kk_02	rewrite	C2 R1		"hâlâ heyecanlandırıyor" çekimi puanlıyor → tercih
+v112_fl_kk_02	rewrite	C2 R1		hâlâ heyecanlandırıyor çekimi puanlıyor → tercih
 v112_fl_kk_03	keep	K		
 v112_fl_kk_04	keep	K		
 v112_fl_kk_05	keep	K		
@@ -26,9 +26,9 @@ pr_flortoz_03	retag	R6	construct=play	dans şarkısı: oyun
 pr_flortoz_04	cut	C8		iltifata tepki v112_fl_ww_03
 pr_flortoz_05	cut	C8		görünce ilk cümle v112_fl_dl_01
 v108_pr_flortoz_01	retag	R6	construct=self_disclosure	yapı içerikten: kendini anlatma / tercih
-v108_pr_flortoz_02	cut	C8		"Partnerim" seçeneği + ilk adım wyr_flortoz_05
+v108_pr_flortoz_02	cut	C8		Partnerim seçeneği + ilk adım wyr_flortoz_05
 v108_pr_flortoz_04	retag	R6	construct=self_disclosure	yapı içerikten: kendini anlatma / tercih
-v108_pr_flortoz_05	retag	R6	construct=self_disclosure	yapı içerikten: kendini anlatma / tercih
+v108_pr_flortoz_05	rewrite	R6 TÜRKÇE		ikinci okuma: en güzel anı … nerede başlar ile zaman bildiren seçenekler uyuşmuyor.
 v108_pr_flortoz_06	retag	R6	construct=self_disclosure	yapı içerikten: kendini anlatma / tercih
 v112_fl_sr_01	keep	K		
 v112_fl_sr_02	keep	K		
@@ -47,10 +47,10 @@ v108_tot_flortoz_01	keep	K
 v108_tot_flortoz_02	cut	C8		mum ışığı wyr_romantik_03
 v108_tot_flortoz_03	keep	K		
 v108_tot_flortoz_04	cut	C7		kapıda/mesajla sürpriz: flörtle bağı yok
-v108_tot_flortoz_05	rewrite	R4		"Başbaşa" yazım hatası
+v108_tot_flortoz_05	rewrite	R4		Başbaşa yazım hatası
 v108_tot_flortoz_06	cut	C8		sarılma/kahvaltı dokunus ve romantik içinde
 wyr_flortoz_01	keep	K		
-wyr_flortoz_02	keep	K		
+wyr_flortoz_02	rewrite	K TÜRKÇE		"ikinci okuma: Niyetini nasıl belli etmek sorusuna ""gizemli kalmak"" cevabı çelişiyor; ilk tanışma diline kayıyor."
 wyr_flortoz_03	keep	K		
 wyr_flortoz_04	keep	K		
 wyr_flortoz_05	keep	K		
@@ -61,7 +61,7 @@ v112_fl_ww_02	keep	K
 v112_fl_ww_03	keep	K		
 v112_fl_ww_04	keep	K		
 v112_fl_ww_05	keep	K		
-v108_who_flortoz_01	keep	K		
+v108_who_flortoz_01	rewrite	K C4		ikinci okuma: Hangimiz buluşmaya daha çok heyecanlanır bir yatırım kıyası: daha az heyecanlanan, daha az istiyor gibi okunur.
 v108_who_flortoz_03	cut	C8		ilk adım wyr_flortoz_05
 v108_who_flortoz_04	keep	K		
 v108_who_flortoz_05	keep	K		

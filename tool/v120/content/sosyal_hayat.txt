@@ -144,3 +144,30 @@ tr: Buluşmalarda telefonları masaya ters koymak.
 
 # v120_sh_bg_10 bize_gore construct=autonomy
 tr: Birimizin arasının bozulduğu bir arkadaşla, diğerimizin görüşmeye devam etmesi.
+
+// ikinci okuma (tut kararı alan eski sorular, 2026-11-08); the @ line resets the block defaults
+@ pack=sosyal_hayat
+
+# v120_rv_pr_sosyal_hayat_02 predict pack=sosyal_hayat tone=light depth=1 construct=self_disclosure te=merak fu=curiosity replaces=pr_sosyal_hayat_02 risk=R0
+tr: Bir davetten erken ayrılmak istediğinde bunu bana nasıl belli edersin? // Bir bakışla // Kulağına fısıldayarak // Mesaj atarak // Doğrudan "kalkalım mı?" diyerek
+
+# v120_rv_v105_ht_sosyal_hayat_01 hizli_tur pack=sosyal_hayat tone=light depth=1 construct=play te=merak fu=curiosity replaces=v105_ht_sosyal_hayat_01 risk=R0
+tr: Bir hafta sonu: kalabalık arkadaş grubu mu, birkaç yakın dost mu? // Kalabalık arkadaş grubu // Birkaç yakın dost
+
+# v120_rv_v105_ht_sosyal_hayat_03 hizli_tur pack=sosyal_hayat tone=light depth=1 construct=play te=merak fu=curiosity replaces=v105_ht_sosyal_hayat_03 risk=R0
+tr: Birlikte bir akşam: konser mi, stand-up mı? // Konser // Stand-up
+
+# v120_rv_v105_ht_sosyal_hayat_04 hizli_tur pack=sosyal_hayat tone=light depth=1 construct=play te=merak fu=curiosity replaces=v105_ht_sosyal_hayat_04 risk=R0
+tr: Doğum gününde: sürpriz mi, birlikte yapılmış bir plan mı? // Sürpriz // Birlikte plan
+
+# v120_rv_v105_ht_sosyal_hayat_05 hizli_tur pack=sosyal_hayat tone=light depth=1 construct=play te=merak fu=curiosity replaces=v105_ht_sosyal_hayat_05 risk=R0
+tr: Birlikte görüşmek için: başka çiftler mi, kendi arkadaşlarımız mı? // Başka çiftler // Kendi arkadaşlarımız
+
+# v120_rv_v105_ht_sosyal_hayat_06 hizli_tur pack=sosyal_hayat tone=light depth=1 construct=play te=merak fu=curiosity replaces=v105_ht_sosyal_hayat_06 risk=R0
+tr: Bir hafta sonu birlikte: festival mi, müze mi? // Festival // Müze
+
+# v120_rv_v105_ht_sosyal_hayat_08 hizli_tur pack=sosyal_hayat tone=light depth=1 construct=play te=merak fu=curiosity replaces=v105_ht_sosyal_hayat_08 risk=R0
+tr: Bu cumartesi: evde kutu oyunu mu, yeni bir mekân keşfi mi? // Kutu oyunu akşamı // Mekân keşfi
+
+# v120_rv_v105_ht_sosyal_hayat_09 hizli_tur pack=sosyal_hayat tone=light depth=1 construct=play te=merak fu=curiosity replaces=v105_ht_sosyal_hayat_09 risk=R0
+tr: Arkadaşlarla buluşma: hafta içi mi, hafta sonu mu? // Hafta içi // Hafta sonu

@@ -1,7 +1,7 @@
-v109_arz_dl_01	cut	C8 R5		Flörtöz günlükte birebir ("beni en son ne zaman çekici buldun"); "anlat." emri
+v109_arz_dl_01	cut	C8 R5		"Flörtöz günlükte birebir (""beni en son ne zaman çekici buldun""); ""anlat."" emri"
 v109_arz_dl_02	keep	K		
 v109_arz_dl_03	keep	K		
-v109_arz_dl_04	cut	C8 R5		dokunuş yeri Sırala'da (sr_03); "anlat." emri
+v109_arz_dl_04	cut	C8 R5		"dokunuş yeri Sırala'da (sr_03); ""anlat."" emri"
 v109_arz_dl_05	keep	K		
 v109_arz_dl_06	keep	K		
 v112_az_dl_01	keep	K		
@@ -20,27 +20,27 @@ v109_arz_hz_09	keep	K
 v109_arz_hz_10	cut	C8		sürpriz/planlı Yakınlık'ta (tot_06)
 v109_arz_kk_01	keep	K		
 v109_arz_kk_02	cut	C8		ne istediğini söyleyebilmek Yakınlık Kaç Kalp'te (kk_05)
-v109_arz_kk_03	rewrite	R7		"Partnerimin" değiştirilemiyor
+v109_arz_kk_03	rewrite	R7		Partnerimin değiştirilemiyor
 v109_arz_kk_04	keep	K		
 v109_arz_kk_05	keep	K		
 v109_arz_kk_06	keep	K		
 v109_arz_pr_01	cut	C8		saat tercihi Sırala'da (sr_02)
 v109_arz_pr_02	cut	C8		ısınma ihtiyacı Yan Yana'da (v112_az_pr_02)
-v109_arz_pr_03	keep	K		
+v109_arz_pr_03	rewrite	K FORM		"ikinci okuma: Yan Yana'da birinci tekil (""Beni""): eski tahmin kalıbı; iki eşe aynı metin gidince ""ben"" kim belirsiz."
 v109_arz_pr_04	cut	C8		sonrası isteği Yakınlık'ta (pr_06)
-v109_arz_pr_05	keep	K		
-v109_arz_pr_06	keep	K		
+v109_arz_pr_05	rewrite	K FORM		ikinci okuma: Hangi fanteziye en yakınım? eşin cevabını tahmin ettiren eski kalıp; Yan Yana kendini anlatır.
+v109_arz_pr_06	rewrite	K FORM		ikinci okuma: Neye değer veririm? tahmin kalıbı, birinci tekil.
 v112_az_pr_01	keep	K		
 v112_az_pr_02	keep	K		
-v109_arz_rg_01	cut	C6 C8		bariz; "canın ister mi" Yakınlık Bize Göre'de
+v109_arz_rg_01	cut	C6 C8		"bariz; ""canın ister mi"" Yakınlık Bize Göre'de"
 v109_arz_rg_02	cut	C6		bariz
 v109_arz_rg_03	rewrite	R3		Bize Göre: başlatmayı çoğunlukla birine bırakmak meşru bir düzen olabilir
 v109_arz_rg_04	rewrite	R3		Bize Göre: o an sözle mi, sonra mı
 v109_arz_rg_05	cut	C8		sonrası norm Yakınlık Bize Göre'de
 v109_arz_rg_06	cut	C6		bariz; fantezi dinleme Cesur Gece Sen Olsan'da
 v109_arz_sr_01	cut	C8 R5		boyun/fısıltı/masaj/öpüşme Hızlı Tur'da (hz_01, hz_02)
-v109_arz_sr_02	rewrite	R5		"Sırala." emri
-v109_arz_sr_03	rewrite	R5		"Sırala." emri
+v109_arz_sr_02	rewrite	R5		Sırala. emri
+v109_arz_sr_03	rewrite	R5		Sırala. emri
 v109_arz_sr_04	cut	C8 R5		hazırlık Yan Yana'da (v112_az_pr_02)
 v109_arz_sr_05	rewrite	R2 R5		eşin aklını tahmin ettiriyordu; kendini anlatsın
 v109_arz_sr_06	cut	C8 R5		sonrası Yakınlık'ta
@@ -53,7 +53,7 @@ v109_arz_tt_06	keep	K
 v109_arz_tt_07	keep	K		
 v109_arz_tt_08	cut	C8		soyunmak/soyulmak Cesur Gece Hızlı Tur'da
 v109_arz_ww_01	keep	K		
-v109_arz_ww_02	cut	C8 R3		Yakınlık'ta (wwyd_02, v109_pr_02); "yorgunluğu aşıp yine de denerim" kendine baskı
+v109_arz_ww_02	cut	C8 R3		"Yakınlık'ta (wwyd_02, v109_pr_02); ""yorgunluğu aşıp yine de denerim"" kendine baskı"
 v109_arz_ww_03	keep	K		
 v109_arz_ww_04	cut	C8		fantezi açılınca Cesur Gece'de (ww_02)
 v109_arz_ww_05	keep	K		
@@ -62,5 +62,5 @@ v109_arz_wm_01	cut	C4		kim daha sık başlatır: istek karşılaştırması
 v109_arz_wm_02	keep	K		
 v109_arz_wm_03	cut	C8		gün boyu mesaj Kaç Kalp'te (kk_06)
 v109_arz_wm_04	keep	K		
-v109_arz_wm_05	keep	K		
+v109_arz_wm_05	rewrite	K C4		"ikinci okuma: Cinsellikte ""kim daha çok istiyor"" kıyası; isteksiz görünen eşe baskı."
 v109_arz_wm_06	cut	C8		sonrası sarılma Yakınlık'ta
