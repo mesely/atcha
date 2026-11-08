@@ -7,7 +7,13 @@ import 'paper_bits.dart';
 
 /// The families that are quizzes (how well you know each other), as against
 /// games to play: a topic's page groups its families in these two decks.
-const quizFamilies = {'predict', 'who_more', 'kac_kalp', 'hizli_tur'};
+const quizFamilies = {
+  'predict',
+  'who_more',
+  'kac_kalp',
+  'hizli_tur',
+  'fark_ettim',
+};
 
 /// A deck on a topic's page: a few papers stacked, the top one saying what
 /// the deck is, which of its cards comes up this time, and one button that

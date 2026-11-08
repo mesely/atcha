@@ -256,5 +256,19 @@ AS $function$
               u.last_used nulls first, e.daily_rank, e.id
      limit 1))
 $function$;
+-- The weekday presentation follows the arc: Monday a check-in, Friday a conversation about the
+-- week's good news, Saturday a small invitation to try something new, Sunday a memory.
+create or replace function public.daily_presentation_for(p_day date) returns public.presentation_kind
+language sql immutable set search_path = public as $$
+  select (array['check_in', 'question', 'would_you_rather', 'question', 'conversation', 'tiny_challenge',
+                'memory_prompt']::public.presentation_kind[])[extract(isodow from p_day)::int]
+$$;
+
+-- "Bu soru neden burada?" for the new topic and the two new constructs.
+insert into public.content_set_evidence (set_type, set_id, evidence_id, applies) values
+  ('pack', 'yanimda', 'falconier_2015', '{"tr": "Bu konu, zor günlerde birbirinize en çok neyin iyi geldiğini konuşmanız için.", "en": "This topic is for talking about what helps each of you most on hard days."}'),
+  ('daily_construct', 'support', 'falconier_2015', '{"tr": "Bugünün sorusu, dışarıdan gelen yükü ve sana iyi gelen desteği konuşmaya davet ediyor.", "en": "Today''s question invites you to talk about outside pressure and the support that helps."}'),
+  ('daily_construct', 'autonomy', 'deci_2006', '{"tr": "Bugünün sorusu, birbirinizin kendi alanına duyduğu ihtiyacı konuşmaya davet ediyor.", "en": "Today''s question invites you to talk about each other''s need for space of your own."}')
+on conflict (set_type, set_id) do nothing;
 
 commit;

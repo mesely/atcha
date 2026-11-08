@@ -1,0 +1,135 @@
+// 1.2 Neşter check on PGlite: the whole migration chain, then the new formats and the daily pipeline.
+//   ATCHA_PGLITE=<path to node_modules/@electric-sql/pglite> node tool/v120/verify.mjs
+//
+// What it proves
+//   * game families: Yan Yana is predict renamed; red_green and guess are inactive and none of their questions
+//     is active; bize_gore / fark_ettim / merdiven exist with round sizes 5 / 3 / 5;
+//   * the construct check accepts support and autonomy; every evidence id an active question cites is in the ledger;
+//   * every active (pack, family) can fill at least one round, and Yanımda is a free, tier-0 topic;
+//   * a Merdiven round is stored in depth order, whatever order its items were added in;
+//   * Bizim Quizimiz only recalls light catalogue answers (quiz_safe_question);
+//   * 28 days for two couples: no Merdiven daily round, Fark Ettim only on Thursdays, a new couple's daily
+//     question stays at depth <= 2, the weekday arc is honoured on most days, consent and plan gates hold.
+import assert from 'node:assert/strict';
+import { db } from '../v108/pg.mjs';
+
+const q = async (sql, params = []) => (await db.query(sql, params)).rows;
+
+// ─── 1. families ─────────────────────────────────────────────────────────────────────────────────
+const games = Object.fromEntries((await q(`select id, title, is_active, round_size, category from game_types`)).map((g) => [g.id, g]));
+assert.equal(games.predict.title.tr, 'Yan Yana');
+assert.equal(games.red_green.is_active, false);
+assert.equal(games.guess.is_active, false);
+assert.deepEqual([games.bize_gore.round_size, games.fark_ettim.round_size, games.merdiven.round_size], [5, 3, 5]);
+const retiredLive = await q(`select count(*)::int n from questions where is_active and game_type_id in ('red_green', 'guess')`);
+assert.equal(retiredLive[0].n, 0, 'no active question in a retired family');
+
+// ─── 2. ledger and playability ───────────────────────────────────────────────────────────────────
+const missing = await q(`select q.id, e from questions q, unnest(q.evidence_ids) e
+  where q.is_active and not exists (select 1 from evidence_sources s where s.id = e)`);
+assert.equal(missing.length, 0, `evidence ids outside the ledger: ${missing.slice(0, 5).map((r) => r.id + ':' + r.e)}`);
+const thin = await q(`select q.pack_id, q.game_type_id, count(*)::int n, g.round_size from questions q join game_types g on g.id = q.game_type_id
+  where q.is_active and g.is_active group by 1, 2, g.round_size having count(*) < g.round_size`);
+assert.equal(thin.length, 0, `families that cannot fill a round: ${JSON.stringify(thin)}`);
+const yan = (await q(`select is_premium, intimacy_tier, requires_intimate from content_packs where id = 'yanimda'`))[0];
+assert.deepEqual([yan.is_premium, yan.intimacy_tier, yan.requires_intimate], [false, 0, false]);
+const yanN = (await q(`select count(*)::int n from questions where pack_id = 'yanimda' and is_active`))[0].n;
+console.log('Yanımda questions:', yanN);
+
+// ─── 3. couples ──────────────────────────────────────────────────────────────────────────────────
+const U = (n) => `30000000-0000-0000-0000-0000000002${String(n).padStart(2, '0')}`;
+const C = (n) => `40000000-0000-0000-0000-0000000002${String(n).padStart(2, '0')}`;
+const CONFIGS = {
+  premiumBoth: { n: 1, premium: true, flirty: true, intimate: true },
+  freeOff: { n: 2, premium: false, flirty: false, intimate: false },
+};
+for (const [name, c] of Object.entries(CONFIGS)) {
+  const a = U(c.n * 2), b = U(c.n * 2 + 1);
+  await db.exec(`
+    insert into auth.users (id, email) values ('${a}','${name}-a@v120.test'),('${b}','${name}-b@v120.test');
+    insert into public.profiles (id, display_name, locale) values ('${a}','A ${name}','tr'),('${b}','B ${name}','tr')
+      on conflict (id) do update set locale = 'tr';
+    insert into public.couples (id, status, connected_at, relationship_start) values ('${C(c.n)}', 'active', now() - interval '120 days', null);
+    insert into public.couple_members (couple_id, user_id) values ('${C(c.n)}','${a}'),('${C(c.n)}','${b}');
+    insert into public.tone_consents (user_id, couple_id, allow_flirty, allow_intimate) values
+      ('${a}','${C(c.n)}',${c.flirty},${c.intimate}),('${b}','${C(c.n)}',${c.flirty},${c.intimate})
+      on conflict (user_id) do update set couple_id = excluded.couple_id, allow_flirty = excluded.allow_flirty, allow_intimate = excluded.allow_intimate;
+    update public.couples set preview_started_at = now() - interval '30 days', preview_expires_at = now() - interval '20 days' where id = '${C(c.n)}';`);
+  if (c.premium) {
+    await db.exec(`insert into public.purchases (user_id, platform, product_id, store_ref, status, auto_renewing, expires_at, environment, store_payload, verified_at)
+      values ('${a}', 'play_store', 'atcha_plus_monthly', 'tok-v120-${name}', 'active', true, now() + interval '400 days', 'production', '{}', now())`);
+  }
+}
+
+// ─── 4. Merdiven climbs ──────────────────────────────────────────────────────────────────────────
+const ladderPack = (await q(`select pack_id from questions where is_active and game_type_id = 'merdiven' and pack_id not in ('yakinlik','arzu','cesur_gece')
+  group by 1 having count(distinct depth) >= 3 order by count(*) desc limit 1`))[0]?.pack_id;
+if (ladderPack) {
+  const picks = await q(`select id, depth from questions where is_active and game_type_id = 'merdiven' and pack_id = $1 order by depth desc, id limit 5`, [ladderPack]);
+  await db.exec(`begin;
+    insert into activities (id, couple_id, kind, game_type_id, pack_id) values ('50000000-0000-0000-0000-000000000001', '${C(1)}', 'game', 'merdiven', '${ladderPack}');
+    ${picks.map((p, i) => `select public.add_item('50000000-0000-0000-0000-000000000001', '${C(1)}', ${i}, '${p.id}', 'match', false);`).join('\n')}
+    commit;`);
+  const order = await q(`select i.position, q.depth from activity_items i join questions q on q.id = i.question_id
+    where i.activity_id = '50000000-0000-0000-0000-000000000001' order by i.position`);
+  const depths = order.map((r) => r.depth);
+  assert.deepEqual(depths, [...depths].sort((x, y) => x - y), `Merdiven not in depth order: ${depths}`);
+  assert.deepEqual(order.map((r) => r.position), [0, 1, 2, 3, 4]);
+  console.log('Merdiven', ladderPack, 'added', picks.map((p) => p.depth).join(','), '-> stored', depths.join(','));
+} else {
+  console.log('Merdiven: no topic has three depths yet (content not built)');
+}
+
+// ─── 5. Bizim Quizimiz only recalls light answers ────────────────────────────────────────────────
+const safe = await q(`select q.id, public.quiz_safe_question(q.id) ok, q.risk, q.depth, p.intimacy_tier tier
+  from questions q join content_packs p on p.id = q.pack_id where q.is_active order by q.id`);
+for (const s of safe) {
+  const expect = s.risk === 'R0' && (s.depth ?? 1) <= 2 && s.tier === 0;
+  if (s.ok && !expect) assert.fail(`${s.id} is quiz-safe but R=${s.risk} D=${s.depth} tier=${s.tier}`);
+}
+assert.equal((await q(`select public.quiz_safe_question(null) ok`))[0].ok, false);
+
+// ─── 6. four weeks ──────────────────────────────────────────────────────────────────────────────
+const ARC = { 1: ['support', 'responsiveness'], 2: ['curiosity', 'self_disclosure'], 3: ['play'], 4: ['appreciation'],
+  5: ['capitalization'], 6: ['self_expansion', 'autonomy'], 7: ['shared_meaning', 'repair'] };
+const start = new Date('2026-11-09T00:00:00Z'); // a Monday
+const dayOf = (i) => new Date(start.getTime() + i * 864e5).toISOString().slice(0, 10);
+for (const [name, c] of Object.entries(CONFIGS)) {
+  let arcHits = 0, deepDays = 0, roundArc = 0, rounds = 0;
+  for (let i = 0; i < 28; i++) {
+    const day = dayOf(i);
+    const dow = ((new Date(day).getUTCDay() + 6) % 7) + 1;
+    await db.query('select public.ensure_daily_rounds($1, $2::date)', [C(c.n), day]);
+    await db.query(`insert into public.activities (couple_id, kind, day) values ($1, 'daily', $2::date)`, [C(c.n), day]);
+    const qid = (await q(`select public.pick_daily_question($1, $2::date) id`, [C(c.n), day]))[0].id;
+    await db.query(`do $$ declare a uuid; begin
+      select id into a from public.activities where couple_id = '${C(c.n)}' and kind = 'daily' and day = '${day}';
+      perform public.add_item(a, '${C(c.n)}', 0, '${qid}', 'match', false); end $$;`);
+    const dq = (await q(`select construct, depth from questions where id = $1`, [qid]))[0];
+    if (ARC[dow].includes(dq.construct)) arcHits++;
+    if (i < 7 && dq.depth > 2) deepDays++;
+    const rs = await q(`select a.game_type_id g, array_agg(q.construct) cs from activities a join activity_items i on i.activity_id = a.id
+      join questions q on q.id = i.question_id where a.couple_id = $1 and a.daily_pick_day = $2::date group by a.id, a.game_type_id`, [C(c.n), day]);
+    for (const r of rs) {
+      assert.notEqual(r.g, 'merdiven', `${name} ${day}: Merdiven handed out as a daily round`);
+      if (r.g === 'fark_ettim') assert.equal(dow, 4, `${name} ${day}: Fark Ettim on a non-Thursday`);
+      rounds++;
+      if (r.cs.some((x) => ARC[dow].includes(x))) roundArc++;
+    }
+    // the couple opens everything of the day together (so the depth gate opens after ~30)
+    await db.query(`update activity_items set revealed_at = now() where couple_id = $1 and revealed_at is null`, [C(c.n)]);
+  }
+  const served = await q(`select distinct i.question_id id, q.tone, p.is_premium prem, p.requires_intimate adult, p.intimacy_tier tier
+    from activity_items i join activities a on a.id = i.activity_id join questions q on q.id = i.question_id join content_packs p on p.id = q.pack_id
+    where a.couple_id = $1`, [C(c.n)]);
+  for (const s of served) {
+    if (!c.premium) assert.ok(!s.prem, `${name}: Atcha+ item ${s.id} on the free plan`);
+    if (!c.flirty) assert.ok(s.tone !== 'flirty' && s.tier < 2, `${name}: flirty item ${s.id} without the switch`);
+    if (!c.intimate) assert.ok(!s.adult && s.tier < 3, `${name}: adult item ${s.id} without the mutual opt-in`);
+  }
+  console.log(`${name}: daily question on the weekday arc ${arcHits}/28, rounds touching the arc ${roundArc}/${rounds}, first-week daily deeper than 2: ${deepDays}`);
+  assert.equal(deepDays, 0, `${name}: a new couple met a depth-3 daily question in week one`);
+  assert.ok(arcHits >= 18, `${name}: the arc held only ${arcHits}/28 days`);
+}
+console.log('v120 ok');
+await db.close();
