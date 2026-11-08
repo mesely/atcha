@@ -424,7 +424,7 @@ void main() {
       final kit = SpaceKit()..memories.memories.clear();
       await pumpSpace(tester, kit, const MemoriesScreen());
       expect(
-        find.text('İlk anınızı birlikte saklayın.', findRichText: true),
+        find.text('İlk anınızı birlikte saklamak ister misiniz?', findRichText: true),
         findsOneWidget,
       );
       expect(find.text('İlk anıyı ekle'), findsOneWidget);

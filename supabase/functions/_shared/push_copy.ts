@@ -53,19 +53,19 @@ export type PushLocale = typeof PUSH_LOCALES[number];
 
 const COPY: Record<PushLocale, Record<PushKind, string>> = {
   tr: {
-    weekly_report: 'Haftalık raporunuz hazır. Geçen haftanıza birlikte bakın.',
-    capsule_ready: 'Zaman kapsülünüz bugün açılıyor. Birlikte açın.',
+    weekly_report: 'Haftalık raporunuz hazır. Geçen haftanıza birlikte bakmak ister misiniz?',
+    capsule_ready: 'Zaman kapsülünüz bugün açılıyor. Birlikte açmaya ne dersiniz?',
     game_nudge: '{name} seni dürttü — oyunda sıra sende.',
     guide_nudge: '{name} seni dürttü — yolculukta sıra sende.',
     question_nudge: '{name} seni dürttü — soruda sıra sende.',
     duel_invite: '{name} seni Haftanın Düellosu’na çağırıyor.',
-    daily_urgent: 'Bugünün sorusu hâlâ açık. Bir dakika yeter.',
+    daily_urgent: 'Bugünün sorusu duruyor; bir dakikan olursa.',
     discussion_message: '{name} sana bir mesaj yazdı.',
     memory_added: '{name} yeni bir anı ekledi.',
     memory_message: '{name} anınıza bir yorum yazdı.',
     daily_ready: 'Bugünün sorusu hazır.',
     partner_answered: '{name} cevabını bıraktı. Sen de cevaplayınca ikinizinki birlikte açılacak.',
-    reveal_ready: 'İkiniz de cevapladınız. Bakalım nerede buluştunuz.',
+    reveal_ready: 'İkiniz de cevapladınız. Cevaplarınız yan yana.',
     partner_reacted: '{name} cevabına tepki verdi.',
     game_started: '{name} oyunu cevaplamaya başladı.',
     game_turn: '{name} kendi turunu bitirdi. Sıra sende.',

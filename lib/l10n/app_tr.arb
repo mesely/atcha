@@ -668,7 +668,7 @@
   "commonBack": "Geri",
   "commonSave": "Kaydet",
   "ideasTitle": "Buluşma fikirleri",
-  "ideasLead": "Birlikte yapacak küçük şeyler. Yeri ve zamanı siz seçin.",
+  "ideasLead": "Birlikte yapacak küçük şeyler. Yeri ve zamanı siz seçersiniz.",
   "ideasPlaceAll": "Hepsi",
   "ideasSavedFilter": "Kaydedilenler",
   "ideasSave": "Kaydet",
@@ -929,7 +929,7 @@
   "faceActionMemory": "Anlat",
   "faceOr": "ya da",
   "faceChallengeThen": "Sonra yaz",
-  "faceConversationHint": "Önce yazın, sonra yüz yüze konuşun.",
+  "faceConversationHint": "Önce yazmak, sonra yüz yüze konuşmak iyi gelebilir.",
   "todayGreeting": "{greeting}, {name}",
   "@todayGreeting": {
     "placeholders": {
@@ -963,7 +963,7 @@
     }
   },
   "presenceAlmost": "Cevabın yolda; ulaşınca ikisi birlikte açılır",
-  "presenceBoth": "İkiniz de cevapladınız. Birlikte açın.",
+  "presenceBoth": "İkiniz de cevapladınız. Birlikte açmaya ne dersiniz?",
   "presenceRevealed": "Cevaplar açıldı. Bir tepki bırak.",
   "presenceSolo": "Partnerin katılınca birlikte açacaksınız",
   "presenceSoloSealed": "Mühürlü; partnerin katılınca birlikte açacaksınız",
@@ -1041,7 +1041,7 @@
   "answerSeal": "Gönder",
   "lockedYourCopy": "Senin cevabın",
   "readyMoment": "İki zarf da hazır.",
-  "readyLead": "İkiniz de cevapladınız. Birlikte açın; yan yanaysanız aynı anda.",
+  "readyLead": "İkiniz de cevapladınız. Yan yanaysanız aynı anda açmak güzel olur.",
   "askTitle": "Kendi sorunu sor",
   "introHowTitle": "Nasıl oynanır",
   "introWithPartner": "{name} ile birlikte",
@@ -1067,7 +1067,7 @@
       }
     }
   },
-  "introStepReveal": "Birlikte açın",
+  "introStepReveal": "Birlikte açılır",
   "askLead": "İkiniz de cevaplayınca birlikte açılır.",
   "askText": "Yazılı cevap",
   "askChoice": "Seçenekler",
@@ -1144,9 +1144,9 @@
   "guidesEmptyTitle": "Henüz yolculuk yok.",
   "guidesEmptyMessage": "Yeni yolculuklar eklendikçe burada görünecek.",
   "guideStepsTitle": "Adımlar",
-  "guideStepRead": "Birlikte okuyun",
-  "guideStepTogether": "Birlikte yapın",
-  "guideStepAnswer": "İkiniz de cevaplayın",
+  "guideStepRead": "Birlikte okumak için",
+  "guideStepTogether": "Birlikte",
+  "guideStepAnswer": "İkiniz de cevaplarsınız",
   "guideStepAnswerHint": "Cevaplar ikiniz de yazınca açılır.",
   "guideStart": "Yolculuğa başla",
   "guideContinue": "Devam et",
@@ -1180,7 +1180,7 @@
       }
     }
   },
-  "guideReadEyebrow": "Okuyun",
+  "guideReadEyebrow": "Okumak için",
   "guideTogetherEyebrow": "Birlikte",
   "guideAnswerEyebrow": "Sadece senin cevabın",
   "guideNext": "Devam",
@@ -1353,7 +1353,7 @@
   },
   "memoriesOnlyYou": "Sadece ikinize görünür",
   "memoriesAdd": "Anı ekle",
-  "memoriesEmptyTitle": "İlk anınızı birlikte saklayın.",
+  "memoriesEmptyTitle": "İlk anınızı birlikte saklamak ister misiniz?",
   "memoriesEmptyBody": "Bir fotoğraf, birkaç satır, küçük bir gün. Buraya koyduğunuz her şey yalnızca ikinize görünür.",
   "memoriesEmptyAction": "İlk anıyı ekle",
   "memoriesLoadErrorTitle": "Anılar yüklenemedi.",
@@ -1724,9 +1724,9 @@
   "todayRoundDone": "Sonuçlar açık",
   "todayRoundNeedsPartner": "Partnerin katılınca her gün bir quiz ve bir oyun burada sizi bekler.",
   "todayRoundNone": "Bugün için hazırlanamadı. Keşfet'te başka şeyler var.",
-  "introSideBySide": "İkiniz de kendiniz için cevaplayın; sonunda yan yana görün.",
+  "introSideBySide": "İkiniz de kendiniz için cevaplarsınız; sonunda yan yana görürsünüz.",
   "exploreQuizzesTitle": "Quiz'ler",
-  "exploreQuizzesSubtitle": "Her biri beş soru. Sonunda cevaplarınızı yan yana görün.",
+  "exploreQuizzesSubtitle": "Her biri beş soru. Sonunda cevaplarınızı yan yana görürsünüz.",
   "exploreGamesTitle": "Oyunlar",
   "exploreGamesSubtitle": "Beş hızlı seçim. Bakalım aynı tarafta mısınız?",
   "bizPremiumTitle": "Atcha+",
@@ -1739,7 +1739,7 @@
   "roundSkippedTitle": "Boş bıraktığın sorular var",
   "roundSkippedBody": "{count} soruyu boş bıraktın. Yine de bitirelim mi?",
   "roundReturn": "Geri dön",
-  "memoryConversation": "Bu anı üzerine konuşun",
+  "memoryConversation": "Bu anı üzerine konuşmak",
   "settingsNotifMessages": "Mesajlar",
   "settingsNotifMemories": "Anılar",
   "settingsNotifReactions": "Tepkiler",
@@ -1853,7 +1853,7 @@
     }
   },
   "ideasNoneTitle": "Şu an gösterilecek fikir yok.",
-  "ideasNoneMessage": "Fikirler birazdan burada olur. Biraz sonra tekrar bakın.",
+  "ideasNoneMessage": "Fikirler birazdan burada olur. Biraz sonra tekrar bakabilirsiniz.",
   "ideasShelfError": "Buluşma fikirleri yüklenemedi.",
   "ideasShelfEmpty": "Şu an gösterilecek buluşma fikri yok.",
   "planMake": "Planlayın",
@@ -2219,7 +2219,7 @@
       }
     }
   },
-  "askHintHearts": "Bir cümle yaz, ikiniz de kaç kalp verdiğinizi seçin.",
+  "askHintHearts": "Bir cümle yazarsın, ikiniz de kaç kalp verdiğinizi seçersiniz.",
   "askHintRank": "Neyi sıralayalım? Soruyu yaz, maddeleri aşağıya ekle.",
   "askKindQuestion": "Soru",
   "askKindHearts": "Kaç Kalp?",
@@ -2232,7 +2232,7 @@
       }
     }
   },
-  "todayExploreCta": "Daha fazla oyun için Keşfet’e göz atın",
+  "todayExploreCta": "Daha fazla oyun Keşfet’te",
   "historyAnswerLabel": "Cevap",
   "duelDuelWeek": "Haftanın Düellosu",
   "duelDuelWeek2": "HAFTANIN DÜELLOSU",
@@ -2264,7 +2264,7 @@
   "duelWaitingForBoth": "İkiniz de bekleniyor",
   "duelDuelStartsWhenAre": "Düello ikiniz de buradayken başlar. Her turda ikiniz de aynı seçeneği seçince ilerlersiniz.",
   "duelAgree": "Anlaştınız",
-  "duelDifferPickAgainUntil": "Farklı seçtiniz: sen “{value}”, {partner} “{value2}”. Anlaşana kadar yeniden seçin.",
+  "duelDifferPickAgainUntil": "Farklı seçtiniz: sen “{value}”, {partner} “{value2}”. Anlaşana kadar yeniden seçebilirsiniz.",
   "@duelDifferPickAgainUntil": {
     "placeholders": {
       "value": {
@@ -2294,7 +2294,7 @@
       }
     }
   },
-  "duelBothPick": "İkiniz de seçin",
+  "duelBothPick": "İkiniz de seçiyorsunuz",
   "duelLeaderStays": "Lider devam eder",
   "duelLeaderWins": "Lider · {count} galibiyet",
   "@duelLeaderWins": {
@@ -2310,7 +2310,7 @@
   "duelPick": "Senin seçimin",
   "duelSharedChampion": "Ortak şampiyonunuz",
   "duelNewDuelArrivesOn": "Yeni düello pazartesi geliyor.",
-  "duelNewTopicEveryWeek": "Her hafta yeni bir konu: seçenekleri birlikte eleyip ortak favorinizi bulun.",
+  "duelNewTopicEveryWeek": "Her hafta yeni bir konu: seçenekleri birlikte eleyip ortak favorinizi bulmaya ne dersiniz?",
   "duelNotificationSent": "{partnerDative} bildirim gönderildi",
   "@duelNotificationSent": {
     "placeholders": {
@@ -2336,7 +2336,7 @@
   "soloText": "Sen",
   "soloPartner": "Partnerin",
   "soloNoQuestionsYet": "Şimdilik soru yok",
-  "soloNothingLeftForThis": "Bu oyun için tek telefonda soru kalmadı. Başka bir oyun deneyin.",
+  "soloNothingLeftForThis": "Bu oyun için tek telefonda soru kalmadı. Başka bir oyun denemek ister misin?",
   "soloStart": "Başla",
   "soloOnOnePhone": "TEK TELEFONDA",
   "soloOneAnswersThenHands": "Önce biriniz cevaplar, telefonu öbürüne verir; ikiniz de bitirince cevaplarınız birlikte açılır.",
@@ -2457,7 +2457,7 @@
       }
     }
   },
-  "resultHeartsApartWorthTalking": "{gap} kalp fark var: bunu konuşun",
+  "resultHeartsApartWorthTalking": "{gap} kalp fark var: konuşmaya değer",
   "@resultHeartsApartWorthTalking": {
     "placeholders": {
       "gap": {
@@ -2902,8 +2902,8 @@
   "discussEdited": "düzenlendi",
   "discussMessageActions": "Mesaj",
   "weeklyAuctionName": "Haftanın Açık Artırması",
-  "weeklyEntryAuctionLine": "Bu hafta: aynı bütçeyle bir kadro kurun, sonra hangisinin daha iyi olduğuna oy verin.",
-  "weeklyEmpty": "Bu hafta için liste hazır değil. Birazdan tekrar bakın.",
+  "weeklyEntryAuctionLine": "Bu hafta: aynı bütçeyle birer kadro, sonra hangisi daha iyi diye bir oylama.",
+  "weeklyEmpty": "Bu hafta için liste hazır değil. Birazdan tekrar bakabilirsiniz.",
   "weeklyAnswerSealed": "Cevabın kilitlendi",
   "weeklyWaitingFor": "{name} henüz cevaplamadı. İkiniz de cevaplayınca birlikte görürsünüz.",
   "@weeklyWaitingFor": {
@@ -3061,7 +3061,7 @@
     }
   },
   "capsuleReadyTitle": "Açılmaya hazır",
-  "capsuleReadyBody": "Kapsülünün günü geldi. Birlikte açın.",
+  "capsuleReadyBody": "Kapsülünün günü geldi. Birlikte açmaya ne dersiniz?",
   "capsuleOpenMine": "Kapsülümü aç",
   "capsuleOpenPartner": "{name}: kapsülü aç",
   "@capsuleOpenPartner": {
@@ -3292,7 +3292,7 @@
   "todayClosureTitle": "Bugünün <i>sohbeti</i>",
   "todayClosureBody": "Üçünü de bitirdiniz. Asıl güzel kısım, cevaplarınız üzerine konuşmak.",
   "deepAnniversaryTitle": "Yıldönümünüz yaklaşıyor",
-  "deepAnniversaryBody": "Geleceğinize bir zaman kapsülü yazın; gün gelince birlikte açın.",
+  "deepAnniversaryBody": "Geleceğinize bir zaman kapsülü yazmak ister misiniz? Gün gelince birlikte açarsınız.",
   "deepYearTitle": "Bizim yılımız",
   "deepYearBody": "Bu yıl birlikte neler cevapladınız, neler yaşadınız.",
   "deepTimeTitle": "Birlikte biraz vaktiniz mi var?",
@@ -3716,7 +3716,7 @@
   "monthlyTopicContinue": "Devam",
   "monthlyPauseEyebrow": "Birlikte zaman",
   "monthlyPauseTitle": "Bir yere <i>oturup</i> konuşmak ister misiniz?",
-  "monthlyPauseLead": "Çözmek zorunda değilsiniz. Sadece birbirinizi duyun.",
+  "monthlyPauseLead": "Çözmek gerekmiyor. Birbirinizi duymak yeter.",
   "monthlyPauseTopic": "Konu: {topic}",
   "@monthlyPauseTopic": {
     "placeholders": {
@@ -4178,7 +4178,7 @@
   "todayDoneList": "Bugün tamamladıklarınız",
   "todaySealedTitle": "Senin cevabın mühürlendi",
   "todaySealedBody": "Yalnızca ikiniz açabilirsiniz",
-  "todayStartersEyebrow": "Konuşmaya bir yerden başlayın",
+  "todayStartersEyebrow": "Konuşmaya bir yerden başlamak için",
   "todayStarterRemind": "Bu bana bir şey hatırlattı",
   "settingsGroupForYou": "Sizin için",
   "settingsGroupData": "Verileriniz",

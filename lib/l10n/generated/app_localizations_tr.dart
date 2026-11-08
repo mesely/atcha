@@ -1051,7 +1051,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get ideasLead =>
-      'Birlikte yapacak küçük şeyler. Yeri ve zamanı siz seçin.';
+      'Birlikte yapacak küçük şeyler. Yeri ve zamanı siz seçersiniz.';
 
   @override
   String get ideasPlaceAll => 'Hepsi';
@@ -1643,7 +1643,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get faceChallengeThen => 'Sonra yaz';
 
   @override
-  String get faceConversationHint => 'Önce yazın, sonra yüz yüze konuşun.';
+  String get faceConversationHint => 'Önce yazmak, sonra yüz yüze konuşmak iyi gelebilir.';
 
   @override
   String todayGreeting(String greeting, String name) {
@@ -1679,7 +1679,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get presenceAlmost => 'Cevabın yolda; ulaşınca ikisi birlikte açılır';
 
   @override
-  String get presenceBoth => 'İkiniz de cevapladınız. Birlikte açın.';
+  String get presenceBoth => 'İkiniz de cevapladınız. Birlikte açmaya ne dersiniz?';
 
   @override
   String get presenceRevealed => 'Cevaplar açıldı. Bir tepki bırak.';
@@ -1789,7 +1789,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get readyLead =>
-      'İkiniz de cevapladınız. Birlikte açın; yan yanaysanız aynı anda.';
+      'İkiniz de cevapladınız. Yan yanaysanız aynı anda açmak güzel olur.';
 
   @override
   String get askTitle => 'Kendi sorunu sor';
@@ -1829,7 +1829,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get introStepReveal => 'Birlikte açın';
+  String get introStepReveal => 'Birlikte açılır';
 
   @override
   String get askLead => 'İkiniz de cevaplayınca birlikte açılır.';
@@ -2001,13 +2001,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get guideStepsTitle => 'Adımlar';
 
   @override
-  String get guideStepRead => 'Birlikte okuyun';
+  String get guideStepRead => 'Birlikte okumak için';
 
   @override
-  String get guideStepTogether => 'Birlikte yapın';
+  String get guideStepTogether => 'Birlikte';
 
   @override
-  String get guideStepAnswer => 'İkiniz de cevaplayın';
+  String get guideStepAnswer => 'İkiniz de cevaplarsınız';
 
   @override
   String get guideStepAnswerHint => 'Cevaplar ikiniz de yazınca açılır.';
@@ -2055,7 +2055,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get guideReadEyebrow => 'Okuyun';
+  String get guideReadEyebrow => 'Okumak için';
 
   @override
   String get guideTogetherEyebrow => 'Birlikte';
@@ -2302,7 +2302,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get memoriesAdd => 'Anı ekle';
 
   @override
-  String get memoriesEmptyTitle => 'İlk anınızı birlikte saklayın.';
+  String get memoriesEmptyTitle => 'İlk anınızı birlikte saklamak ister misiniz?';
 
   @override
   String get memoriesEmptyBody =>
@@ -2922,14 +2922,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get introSideBySide =>
-      'İkiniz de kendiniz için cevaplayın; sonunda yan yana görün.';
+      'İkiniz de kendiniz için cevaplarsınız; sonunda yan yana görürsünüz.';
 
   @override
   String get exploreQuizzesTitle => 'Quiz\'ler';
 
   @override
   String get exploreQuizzesSubtitle =>
-      'Her biri beş soru. Sonunda cevaplarınızı yan yana görün.';
+      'Her biri beş soru. Sonunda cevaplarınızı yan yana görürsünüz.';
 
   @override
   String get exploreGamesTitle => 'Oyunlar';
@@ -2971,7 +2971,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get roundReturn => 'Geri dön';
 
   @override
-  String get memoryConversation => 'Bu anı üzerine konuşun';
+  String get memoryConversation => 'Bu anı üzerine konuşmak';
 
   @override
   String get settingsNotifMessages => 'Mesajlar';
@@ -3164,7 +3164,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get ideasNoneMessage =>
-      'Fikirler birazdan burada olur. Biraz sonra tekrar bakın.';
+      'Fikirler birazdan burada olur. Biraz sonra tekrar bakabilirsiniz.';
 
   @override
   String get ideasShelfError => 'Buluşma fikirleri yüklenemedi.';
@@ -3660,7 +3660,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get askHintHearts =>
-      'Bir cümle yaz, ikiniz de kaç kalp verdiğinizi seçin.';
+      'Bir cümle yazarsın, ikiniz de kaç kalp verdiğinizi seçersiniz.';
 
   @override
   String get askHintRank =>
@@ -3681,7 +3681,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get todayExploreCta => 'Daha fazla oyun için Keşfet’e göz atın';
+  String get todayExploreCta => 'Daha fazla oyun Keşfet’te';
 
   @override
   String get historyAnswerLabel => 'Cevap';
@@ -3722,7 +3722,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String duelDifferPickAgainUntil(String value, String partner, String value2) {
-    return 'Farklı seçtiniz: sen “$value”, $partner “$value2”. Anlaşana kadar yeniden seçin.';
+    return 'Farklı seçtiniz: sen “$value”, $partner “$value2”. Anlaşana kadar yeniden seçebilirsiniz.';
   }
 
   @override
@@ -3736,7 +3736,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get duelBothPick => 'İkiniz de seçin';
+  String get duelBothPick => 'İkiniz de seçiyorsunuz';
 
   @override
   String get duelLeaderStays => 'Lider devam eder';
@@ -3766,7 +3766,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get duelNewTopicEveryWeek =>
-      'Her hafta yeni bir konu: seçenekleri birlikte eleyip ortak favorinizi bulun.';
+      'Her hafta yeni bir konu: seçenekleri birlikte eleyip ortak favorinizi bulmaya ne dersiniz?';
 
   @override
   String duelNotificationSent(String partner, String partnerDative) {
@@ -3789,7 +3789,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get soloNothingLeftForThis =>
-      'Bu oyun için tek telefonda soru kalmadı. Başka bir oyun deneyin.';
+      'Bu oyun için tek telefonda soru kalmadı. Başka bir oyun denemek ister misin?';
 
   @override
   String get soloStart => 'Başla';
@@ -3971,7 +3971,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String resultHeartsApartWorthTalking(int gap) {
-    return '$gap kalp fark var: bunu konuşun';
+    return '$gap kalp fark var: konuşmaya değer';
   }
 
   @override
@@ -4604,11 +4604,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get weeklyEntryAuctionLine =>
-      'Bu hafta: aynı bütçeyle bir kadro kurun, sonra hangisinin daha iyi olduğuna oy verin.';
+      'Bu hafta: aynı bütçeyle birer kadro, sonra hangisi daha iyi diye bir oylama.';
 
   @override
   String get weeklyEmpty =>
-      'Bu hafta için liste hazır değil. Birazdan tekrar bakın.';
+      'Bu hafta için liste hazır değil. Birazdan tekrar bakabilirsiniz.';
 
   @override
   String get weeklyAnswerSealed => 'Cevabın kilitlendi';
@@ -4762,7 +4762,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get capsuleReadyTitle => 'Açılmaya hazır';
 
   @override
-  String get capsuleReadyBody => 'Kapsülünün günü geldi. Birlikte açın.';
+  String get capsuleReadyBody => 'Kapsülünün günü geldi. Birlikte açmaya ne dersiniz?';
 
   @override
   String get capsuleOpenMine => 'Kapsülümü aç';
@@ -5114,7 +5114,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get deepAnniversaryBody =>
-      'Geleceğinize bir zaman kapsülü yazın; gün gelince birlikte açın.';
+      'Geleceğinize bir zaman kapsülü yazmak ister misiniz? Gün gelince birlikte açarsınız.';
 
   @override
   String get deepYearTitle => 'Bizim yılımız';
@@ -5794,7 +5794,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get monthlyPauseLead =>
-      'Çözmek zorunda değilsiniz. Sadece birbirinizi duyun.';
+      'Çözmek gerekmiyor. Birbirinizi duymak yeter.';
 
   @override
   String monthlyPauseTopic(String topic) {
@@ -6561,7 +6561,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get todaySealedBody => 'Yalnızca ikiniz açabilirsiniz';
 
   @override
-  String get todayStartersEyebrow => 'Konuşmaya bir yerden başlayın';
+  String get todayStartersEyebrow => 'Konuşmaya bir yerden başlamak için';
 
   @override
   String get todayStarterRemind => 'Bu bana bir şey hatırlattı';

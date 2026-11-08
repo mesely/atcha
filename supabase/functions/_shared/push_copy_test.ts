@@ -15,7 +15,7 @@ Deno.test('push copy: exact Turkish strings', () => {
     tr('partner_answered'),
     'Hilal cevabını bıraktı. Sen de cevaplayınca ikinizinki birlikte açılacak.',
   );
-  assertEquals(tr('reveal_ready'), 'İkiniz de cevapladınız. Bakalım nerede buluştunuz.');
+  assertEquals(tr('reveal_ready'), 'İkiniz de cevapladınız. Cevaplarınız yan yana.');
   assertEquals(tr('partner_reacted'), 'Hilal cevabına tepki verdi.');
   assertEquals(tr('game_started'), 'Hilal oyunu cevaplamaya başladı.');
   assertEquals(tr('game_turn'), 'Hilal kendi turunu bitirdi. Sıra sende.');
@@ -32,14 +32,14 @@ Deno.test('push copy: exact Turkish strings', () => {
   assertEquals(tr('gentle_reminder'), 'Bugünün sorusu hazır. Birkaç dakikan varsa başlayalım.');
   assertEquals(tr('premium_shared'), "Hilal Atcha+'ı ikiniz için açtı.");
   assertEquals(tr('date_plan_reminder'), 'Yarın birlikte bir planınız var.');
-  assertEquals(tr('weekly_report'), 'Haftalık raporunuz hazır. Geçen haftanıza birlikte bakın.');
+  assertEquals(tr('weekly_report'), 'Haftalık raporunuz hazır. Geçen haftanıza birlikte bakmak ister misiniz?');
   assertEquals(tr('important_date'), 'Bugün takviminizde özel bir gün var.');
   // The message card counts what it stands for; still no message text.
   assertEquals(renderPushCopy('discussion_message', 'Hilal', 'tr', 7), 'Hilal sana 7 yeni mesaj yazdı.');
   assertEquals(renderPushCopy('discussion_message', 'Hilal', 'tr', 1), 'Hilal sana bir mesaj yazdı.');
   assertEquals(
     renderPushCopy('reveal_ready', 'Hilal', 'tr', 5),
-    'İkiniz de cevapladınız. Bakalım nerede buluştunuz.',
+    'İkiniz de cevapladınız. Cevaplarınız yan yana.',
   );
 });
 

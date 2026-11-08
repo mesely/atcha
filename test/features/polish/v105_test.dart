@@ -365,7 +365,7 @@ void main() {
       );
       expect(
         resultInsight(ctx, hearts, 'Bora'),
-        '4 kalp fark var: bunu konuşun',
+        '4 kalp fark var: konuşmaya değer',
       );
     });
 

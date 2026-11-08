@@ -149,7 +149,7 @@ void main() {
       // ── A: resume → state 4 (both answered) → reveal ──────────────────
       await d.backgroundAndResume();
       await d.untilText('Cevapları aç');
-      expect(d.showsText('İkiniz de cevapladınız. Birlikte açın.'), isTrue);
+      expect(d.showsText('İkiniz de cevapladınız. Birlikte açmaya ne dersiniz?'), isTrue);
       if (bItem['format'] == 'text') {
         expect(
           d.showsText(bText),

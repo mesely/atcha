@@ -489,7 +489,7 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.text('Çözmek zorunda değilsiniz. Sadece birbirinizi duyun.'),
+        find.text('Çözmek gerekmiyor. Birbirinizi duymak yeter.'),
         findsOneWidget,
       );
     });
