@@ -6238,22 +6238,24 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String resultHeadlineSome(String total, String same) {
-    return '$total sorunun <i>$same</i>\naynı yerdeydiniz';
+    return '$total sorunun <i>$same</i> ortak zemin;\nfarklar konuşmaya değer';
   }
 
   @override
   String resultHeadlineAll(String total) {
-    return '$total sorunun <i>hepsinde</i>\naynı yerdeydiniz';
+    return '$total sorunun <i>hepsinde</i> aynı yerdeydiniz;\nnedenleriniz de aynı mı?';
   }
 
   @override
-  String get resultHeadlineNone => 'Bu turda <i>farklı yerlerdeydiniz</i>';
+  String get resultHeadlineNone =>
+      'Bu turda <i>hep farklı</i> yerlerdeydiniz:\nöğrenecek çok şey var';
 
   @override
   String get resultHeadlineOneSame => 'Bu soruda <i>aynı yerdeydiniz</i>';
 
   @override
-  String get resultHeadlineOneDiff => 'Bu soruda <i>farklı yerlerdeydiniz</i>';
+  String get resultHeadlineOneDiff =>
+      'Bu soruda <i>farklı yerlerdeydiniz</i>:\nkonuşmaya değer';
 
   @override
   String get resultHeadlineWaiting => 'Senin cevapların <i>hazır</i>';

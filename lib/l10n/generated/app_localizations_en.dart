@@ -6378,17 +6378,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String resultHeadlineSome(String total, String same) {
-    return 'On <i>$same</i> of $total questions you were in the same place';
+    return 'Common ground on <i>$same</i> of $total;\nthe differences are worth a talk';
   }
 
   @override
   String resultHeadlineAll(String total) {
-    return 'On <i>all</i> of $total questions you were in the same place';
+    return 'On <i>all</i> of $total you were in the same place;\nare your reasons the same too?';
   }
 
   @override
   String get resultHeadlineNone =>
-      'This round you were in <i>different places</i>';
+      'This round you were in <i>different places</i>:\nso much to learn';
 
   @override
   String get resultHeadlineOneSame =>
@@ -6396,7 +6396,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resultHeadlineOneDiff =>
-      'On this question you were in <i>different places</i>';
+      'On this question you were in <i>different places</i>:\nworth a talk';
 
   @override
   String get resultHeadlineWaiting => 'Your answers are <i>ready</i>';

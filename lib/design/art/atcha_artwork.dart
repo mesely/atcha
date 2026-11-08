@@ -206,7 +206,8 @@ enum AtchaArtwork {
     'gelecek' || 'kariyer' => const [topicFuture, invite, ideasHero],
     'sinirlar' ||
     'kiskanclik' ||
-    'onarim_baglanma' => const [topicTrust, answerSeparately, premiumSupport],
+    'onarim_baglanma' ||
+    'yanimda' => const [topicTrust, answerSeparately, premiumSupport],
     'gunluk' ||
     'bizim_evde' ||
     'birlikte_yasam' => const [topicHome, savedEmpty, dailyRitual],
@@ -250,6 +251,9 @@ enum AtchaArtwork {
     'what_would_you_do' => gameWhatWouldYouDo,
     'sirala' => gameSirala,
     'red_green' => gameRedGreen,
+    'bize_gore' => gameWouldYouRather,
+    'fark_ettim' => gameKacKalp,
+    'merdiven' => gameWhatWouldYouDo,
     'guess' => gameGuess,
     'bizim_quiz' => gameBizimQuiz,
     'duel' => gameDuel,

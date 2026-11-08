@@ -282,6 +282,7 @@ class _SealedStrip extends StatelessWidget {
     'romantik': ('ring', AtHue.rose),
     'iletisim': ('headphones', AtHue.cini),
     'derin': ('moon', AtHue.lav),
+    'yanimda': ('mug', AtHue.sage),
   };
   if (packId == null) return ('mug', AtHue.saffron);
   final k = known[packId];

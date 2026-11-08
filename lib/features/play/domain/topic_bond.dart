@@ -107,7 +107,7 @@ const bondKin = <String, List<String>>{
   'cesur_gece': ['arzu', 'yakinlik'],
   'derin': ['iletisim', 'onarim_baglanma', 'sinirlar', 'takdir_minnet'],
   'iletisim': ['derin', 'onarim_baglanma', 'sinirlar'],
-  'onarim_baglanma': ['iletisim', 'derin', 'takdir_minnet'],
+  'onarim_baglanma': ['iletisim', 'derin', 'takdir_minnet', 'yanimda'],
   'gelecek': ['kariyer', 'para', 'evlilik', 'birlikte_yasam', 'dugun_nisan'],
   'para': ['para_hayat', 'gelecek', 'kariyer'],
   'para_hayat': ['para', 'birlikte_yasam'],
@@ -125,6 +125,7 @@ const bondKin = <String, List<String>>{
   'kiskanclik': ['sinirlar', 'derin'],
   'takdir_minnet': ['romantik', 'iyi_haber'],
   'iyi_haber': ['takdir_minnet', 'eglenceli'],
+  'yanimda': ['iletisim', 'onarim_baglanma', 'takdir_minnet'],
   'dugun_nisan': ['evlilik', 'gelenek_degerler'],
   'gelenek_degerler': ['aile', 'dugun_nisan'],
 };

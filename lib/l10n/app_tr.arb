@@ -3964,7 +3964,7 @@
   "themeMoreLabel": "Diğer",
   "themesFilterTitle": "Neye bakmak istersiniz?",
   "themesFilterLabel": "Filtre",
-  "resultHeadlineSome": "{total} sorunun <i>{same}</i>\naynı yerdeydiniz",
+  "resultHeadlineSome": "{total} sorunun <i>{same}</i> ortak zemin;\nfarklar konuşmaya değer",
   "@resultHeadlineSome": {
     "placeholders": {
       "total": {
@@ -3975,7 +3975,7 @@
       }
     }
   },
-  "resultHeadlineAll": "{total} sorunun <i>hepsinde</i>\naynı yerdeydiniz",
+  "resultHeadlineAll": "{total} sorunun <i>hepsinde</i> aynı yerdeydiniz;\nnedenleriniz de aynı mı?",
   "@resultHeadlineAll": {
     "placeholders": {
       "total": {
@@ -3983,9 +3983,9 @@
       }
     }
   },
-  "resultHeadlineNone": "Bu turda <i>farklı yerlerdeydiniz</i>",
+  "resultHeadlineNone": "Bu turda <i>hep farklı</i> yerlerdeydiniz:\nöğrenecek çok şey var",
   "resultHeadlineOneSame": "Bu soruda <i>aynı yerdeydiniz</i>",
-  "resultHeadlineOneDiff": "Bu soruda <i>farklı yerlerdeydiniz</i>",
+  "resultHeadlineOneDiff": "Bu soruda <i>farklı yerlerdeydiniz</i>:\nkonuşmaya değer",
   "resultHeadlineWaiting": "Senin cevapların <i>hazır</i>",
   "resultHeadlineOpen": "İkinizin cevapları <i>yan yana</i>",
   "resultLead": "Bu bir uyum puanı değil; sadece bugün nerede buluştuğunuzun fotoğrafı.",

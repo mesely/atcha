@@ -449,6 +449,11 @@ enum AtchaFamily {
     'this_or_that' || 'hizli_tur' => thisOrThat,
     'what_would_you_do' || 'sirala' => whatWouldYouDo,
     'red_green' => redGreen,
+    // 1.2 families: Bize Göre sets a norm (the scenario world), Fark Ettim is
+    // warm (the hearts world), Merdiven is a guided climb (the journey world).
+    'bize_gore' => whatWouldYouDo,
+    'fark_ettim' => predict,
+    'merdiven' => guides,
     'guess' || 'bizim_quiz' => guess,
     'guides' || 'guide' => guides,
     _ => null,

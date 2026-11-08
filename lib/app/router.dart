@@ -785,7 +785,7 @@ class _ArtPrecacheState extends State<_ArtPrecache> {
             'would_you_rather',
             'this_or_that',
             'what_would_you_do',
-            'red_green',
+            'bize_gore',
           ])
             ?AtchaArtwork.forGameType(key),
           AtchaArtwork.miniQuiz,

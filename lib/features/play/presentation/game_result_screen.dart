@@ -242,10 +242,11 @@ class _Hero extends StatelessWidget {
     final lead = s.revealed
         ? l10n.resultLead
         : l10n.sessionWaitingBody(partnerName);
+    // 1.2: an all-same round is not celebrated over a mixed one (agreement is
+    // not compatibility; docs/release-1.2/ATCHA_1.2_NESTER.md §2.3): every
+    // round stands under its own game's scene.
     final love = s.gameTypeId == 'red_green'
         ? AtchaLove.flags
-        : (s.same != null && s.same!.total > 0 && s.same!.same == s.same!.total)
-        ? pickLove(LoveSpot.matched, loveClock())
         : loveForGame(s.gameTypeId);
     return Column(
       children: [

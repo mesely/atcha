@@ -443,6 +443,11 @@ AtchaLove loveForGame(String? gameTypeId) => switch (gameTypeId) {
   'what_would_you_do' => AtchaLove.whisper,
   'hizli_tur' => AtchaLove.piggy,
   'bizim_quiz' => AtchaLove.album,
+  // 1.2: agreeing on our own way, hand in hand; noticing each other; climbing
+  // a little deeper, foreheads together.
+  'bize_gore' => AtchaLove.handhold,
+  'fark_ettim' => AtchaLove.handkiss,
+  'merdiven' => AtchaLove.foreheads,
   // Tahmin Et, Sırala: heads together over the cards.
   _ => AtchaLove.think,
 };
@@ -482,6 +487,11 @@ AtchaLove? loveForTopic(String? topicId, {int salt = 0}) {
       AtchaLove.hugup,
     ],
     'iyi_haber' => const [AtchaLove.hugup],
+    'yanimda' => const [
+      AtchaLove.hugtight,
+      AtchaLove.couchsleep,
+      AtchaLove.foreheads,
+    ],
     _ => null,
   };
   if (pool == null || pool.isEmpty) return null;

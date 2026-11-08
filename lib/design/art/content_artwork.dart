@@ -94,6 +94,7 @@ AtchaArtwork topicArtwork(String id) => switch (id) {
   'birlikte_yasam' => AtchaArtwork.dateEvde,
   'uzak_mesafe' => AtchaArtwork.dateUzakMesafe,
   'takdir_minnet' => AtchaArtwork.sharedHistory,
+  'yanimda' => AtchaArtwork.guideOnarim,
   'onarim_baglanma' || 'kiskanclik' || 'sinirlar' => AtchaArtwork.guideOnarim,
   _ => AtchaArtwork.guideSohbet,
 };

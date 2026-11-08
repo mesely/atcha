@@ -80,6 +80,7 @@ const _topicMedals = <String, AtchaHue>{
   'onarim_baglanma': AtchaHue.journey,
   'takdir_minnet': AtchaHue.shared,
   'iyi_haber': AtchaHue.play,
+  'yanimda': AtchaHue.journey,
   'yakinlik': AtchaHue.talk,
   'arzu': AtchaHue.talk,
   'cesur_gece': AtchaHue.deep,

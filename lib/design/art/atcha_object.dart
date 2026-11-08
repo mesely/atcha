@@ -277,6 +277,9 @@ const _games = <String, AtchaObject>{
   'hizli_tur': AtchaObject.highVoltage,
   'sirala': AtchaObject.compass,
   'bizim_quiz': AtchaObject.magnifyingGlass,
+  'bize_gore': AtchaObject.balanceScale,
+  'fark_ettim': AtchaObject.bouquet,
+  'merdiven': AtchaObject.compass,
 };
 
 const _dateKinds = <String, AtchaObject>{
