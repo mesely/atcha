@@ -202,3 +202,9 @@ tr: İçini kıskançlık kemirdiğinde hangisi sana daha iyi gelir? // Hemen s�
 
 # v120_rv_wyr_kiskanclik_04 this_or_that pack=kiskanclik tone=deep depth=2 construct=autonomy te=merak fu=curiosity replaces=wyr_kiskanclik_04 risk=R1
 tr: Bir arkadaşımla ilk kez tanışırken hangisi sana uyar? // Ben de yanınızda olayım // Biraz baş başa sohbet edin
+
+// iki tur tamamlama (2026-11-08)
+@ pack=kiskanclik
+
+# v120_ki_bg_90 bize_gore construct=repair tone=deep depth=2 te=onarım fu=curiosity
+tr: Kıskançlığı önce bir şakayla dile getirip sonra sakin bir anda açıkça konuşmak.

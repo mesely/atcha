@@ -372,3 +372,9 @@ tr: Kötü bir gününde sana nasıl yaklaşmamı istersin? Bunu bana daha önce
 
 # v120_yn_mr_10 merdiven depth=3 construct=support te=destek fu=validate
 tr: Hayatında “yalnız değilim” dediğin bir an hangisiydi?
+
+// iki tur tamamlama (2026-11-08)
+@ pack=yanimda
+
+# v120_yn_tt_90 this_or_that construct=support tone=light depth=1 te=destek fu=action
+tr: Yorgun bir akşam yemeği: evde basit bir şey mi, sevdiğimiz yerden sipariş mi? // Evde basit bir şey // Sevdiğimiz yerden sipariş

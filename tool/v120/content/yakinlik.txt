@@ -205,3 +205,9 @@ tr: Kendimi sana yakın hissetmem için en çok ne işe yarar? // Uzun bir sarı
 
 # v120_rv_v108_yk_wwyd_03 what_would_you_do pack=yakinlik tone=flirty depth=3 construct=sexual_communication te=merak fu=curiosity replaces=v108_yk_wwyd_03 risk=R1
 tr: Yakınlık sıklığında beklentilerinizin farklı olduğunu fark ettin. Ne yaparsın? // Sakin bir saatte açıkça konuşurum // Ortada bir ritim öneririm // Önce onun neye ihtiyaç duyduğunu sorarım // Bir süre deneyip yeniden konuşmayı öneririm
+
+// iki tur tamamlama (2026-11-08)
+@ pack=yakinlik
+
+# v120_ya_wm_90 who_more construct=sexual_communication tone=flirty depth=2 te=flört fu=none
+tr: Hangimiz yatağa girmeden önce mumları yakmayı hiç unutmaz?
