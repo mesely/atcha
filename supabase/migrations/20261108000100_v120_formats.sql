@@ -77,6 +77,11 @@ where id = 'predict';
 
 update public.game_types set is_active = false where id in ('red_green', 'guess');
 
+-- Bizim Quizimiz is not a memory exam (Sened et al. 2017; Simpson et al. 2003): the subtitle stops asking
+-- "how much do you remember?".
+update public.game_types set subtitle = subtitle || '{"tr": "Sorular sizden: eski cevaplarınız ve anılarınız. Hatırladıklarınız da unuttuklarınız da yeni bir sohbet.", "en": "Made of you: your past answers and memories. What you remember and what you forgot both start a new conversation."}'::jsonb
+where id = 'bizim_quiz';
+
 insert into public.game_types (id, title, subtitle, mode, round_size, sort_order, is_active, category) values
   ('bize_gore', '{"tr": "Bize Göre", "en": "Our Way"}'::jsonb,
    '{"tr": "Beş durum. Her biri bize uyar mı, konuşalım mı, yoksa bize göre değil mi? Kuralları siz koyarsınız.", "en": "Five situations. Does each suit us, should we talk, or is it not for us? You set the rules."}'::jsonb,
