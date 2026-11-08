@@ -11,9 +11,10 @@ import 'round_choices.dart';
 import 'round_look.dart';
 import 'round_turn.dart';
 
-/// Kırmızı Bayrak / Yeşil Bayrak: the statement on taped paper, then two
-/// flags. Raising one plants it: the paper leans toward it and the flag
-/// stands on paper of its own.
+/// Hangi Bayrak?: the situation on taped paper, then the flags: red and
+/// green, and since 1.2 (Neşter II) a grey one between them for "it depends,
+/// we should talk". Raising one plants it: the paper leans toward it (grey
+/// keeps it upright) and the flag stands on paper of its own.
 class FlagsComposer extends StatelessWidget {
   const FlagsComposer({super.key, required this.turn});
 
@@ -25,6 +26,7 @@ class FlagsComposer extends StatelessWidget {
     final motion = context.motion;
     final at = context.at;
     final options = turn.item.options;
+    final three = options.length == 3;
     ItemOption? find(String id, int fallback) {
       for (final o in options) {
         if (o.id == id) return o;
@@ -33,16 +35,24 @@ class FlagsComposer extends StatelessWidget {
     }
 
     final red = find('red', 0);
-    final green = find('green', 1);
+    final grey = three ? find('grey', 1) : null;
+    final green = find('green', three ? 2 : 1);
+    final flags = [
+      if (red != null) (red, 'red', -1.0),
+      if (grey != null) (grey, 'grey', 0.0),
+      if (green != null) (green, 'green', 1.0),
+    ];
     final picked = turn.choice;
-    final redPicked = red != null && picked == red.id;
-    final greenPicked = green != null && picked == green.id;
+    double lean = 0;
+    for (final (o, _, l) in flags) {
+      if (o.id == picked) lean = l;
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         TweenAnimationBuilder<double>(
-          tween: Tween(end: redPicked ? -1 : (greenPicked ? 1 : 0)),
+          tween: Tween(end: lean),
           duration: motion.base,
           curve: motion.snapCurve,
           builder: (context, lean, child) => Transform.rotate(
@@ -73,29 +83,20 @@ class FlagsComposer extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (red != null)
+              for (final (i, (option, flag, l)) in flags.indexed) ...[
+                if (i > 0) SizedBox(width: three ? 8 : 12),
                 Expanded(
                   child: _FlagTile(
                     turn: turn,
-                    option: red,
-                    hue: AtHue.nar,
-                    selected: redPicked,
-                    dimmed: greenPicked,
-                    lean: -1,
+                    option: option,
+                    flag: flag,
+                    compact: three,
+                    selected: picked == option.id,
+                    dimmed: picked != null && picked != option.id,
+                    lean: l,
                   ),
                 ),
-              const SizedBox(width: 12),
-              if (green != null)
-                Expanded(
-                  child: _FlagTile(
-                    turn: turn,
-                    option: green,
-                    hue: AtHue.sage,
-                    selected: greenPicked,
-                    dimmed: redPicked,
-                    lean: 1,
-                  ),
-                ),
+              ],
             ],
           ),
         ),
@@ -108,15 +109,21 @@ class _FlagTile extends StatelessWidget {
   const _FlagTile({
     required this.turn,
     required this.option,
-    required this.hue,
+    required this.flag,
     required this.selected,
     required this.dimmed,
     required this.lean,
+    this.compact = false,
   });
 
   final RoundTurn turn;
   final ItemOption option;
-  final AtHue hue;
+
+  /// `red`, `grey` or `green`.
+  final String flag;
+
+  /// Three flags share the row: a smaller flag and label.
+  final bool compact;
   final bool selected;
   final bool dimmed;
   final double lean;
@@ -142,20 +149,26 @@ class _FlagTile extends StatelessWidget {
           duration: motion.base,
           curve: AtchaMotion.pop,
           turns: selected ? lean * 0.02 : 0,
-          child: AtFlag(green: hue == AtHue.sage, height: 92),
+          child: AtFlag(
+            green: flag == 'green',
+            grey: flag == 'grey',
+            height: compact ? 72 : 92,
+          ),
         ),
-        const SizedBox(height: 14),
+        SizedBox(height: compact ? 10 : 14),
         Text(
           label,
           textAlign: TextAlign.center,
           style: AtType.rowTitle.copyWith(
-            fontSize: 16,
+            fontSize: compact ? 14 : 16,
             color: selected ? at.ink : at.ivory,
           ),
         ),
       ],
     );
-    const pad = EdgeInsets.fromLTRB(10, 20, 10, 20);
+    final pad = compact
+        ? const EdgeInsets.fromLTRB(6, 16, 6, 16)
+        : const EdgeInsets.fromLTRB(10, 20, 10, 20);
     return AtchaPressable(
       onPressed: () => turn.onChanged(ChoiceAnswer(option.id)),
       selected: selected,

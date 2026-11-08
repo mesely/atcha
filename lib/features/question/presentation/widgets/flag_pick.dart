@@ -3,20 +3,22 @@ import 'package:flutter/material.dart';
 import '../../../../design/art/art.dart';
 import '../../domain/activity_item.dart';
 
-/// Which flag an answer on a Red/Green item raised: `'red'`, `'green'` or
-/// null (not a flag pick). Items carry the options `red` and `green`; for a
-/// round known to be Red/Green ([redGreen]) the first option is the red flag
-/// and the second the green one, whatever their ids.
+/// Which flag an answer on a flag item raised: `'red'`, `'grey'`, `'green'`
+/// or null (not a flag pick). Items carry the options `red`, `grey` (1.2
+/// Hangi Bayrak?) and `green`; for a round known to be a flag round
+/// ([redGreen]) the options are read in order: red, (grey,) green.
 String? flagOf(ActivityItem item, AnswerValue? value, {bool redGreen = false}) {
   if (value is! ChoiceAnswer) return null;
-  if (value.optionId == 'red' || value.optionId == 'green') {
+  if (const {'red', 'grey', 'green'}.contains(value.optionId)) {
     return value.optionId;
   }
   if (!redGreen) return null;
   final i = item.options.indexWhere((o) => o.id == value.optionId);
+  final three = item.options.length == 3;
   return switch (i) {
     0 => 'red',
-    1 => 'green',
+    1 => three ? 'grey' : 'green',
+    2 when three => 'green',
     _ => null,
   };
 }
@@ -39,6 +41,10 @@ class FlagPick extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     label: label,
     excludeSemantics: true,
-    child: FlagArt(green: flag == 'green', height: height),
+    child: FlagArt(
+      green: flag == 'green',
+      grey: flag == 'grey',
+      height: height,
+    ),
   );
 }

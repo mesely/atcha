@@ -27,7 +27,8 @@ class RoundComposer extends StatelessWidget {
       RoundGrammar.wouldYouRather || RoundGrammar.thisOrThat
           when turn.item.options.length != 2 =>
         RoundGrammar.predict,
-      RoundGrammar.flags when turn.item.options.length != 2 =>
+      RoundGrammar.flags
+          when turn.item.options.length != 2 && turn.item.options.length != 3 =>
         RoundGrammar.predict,
       RoundGrammar.whoMore when format != AnswerFormat.who =>
         RoundGrammar.predict,

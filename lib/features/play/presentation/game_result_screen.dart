@@ -22,6 +22,7 @@ import '../../question/domain/activity_item.dart';
 import '../../question/presentation/widgets/strengthen_link.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
+import '../../together/presentation/notes.dart';
 import '../domain/tr_numbers.dart';
 import 'hub/atolye_looks.dart';
 import 'hub/bond_blocks.dart';
@@ -424,6 +425,13 @@ class _Slip extends StatelessWidget {
                         key: ValueKey('insight-${item.id}'),
                         style: AtType.cap.copyWith(color: at.ink2),
                       ),
+                    ),
+                  // 1.2 Neşter II: the card's own conversation line, once
+                  // both answers are open (every Hangi Bayrak? card has one).
+                  if (entry.revealed && item.followUp != null)
+                    TalkLine(
+                      key: ValueKey('talk-${item.id}'),
+                      text: item.followUp!.resolve(lang),
                     ),
                 ],
               ),

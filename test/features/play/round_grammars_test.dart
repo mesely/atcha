@@ -141,6 +141,19 @@ List<_Case> _cases() => [
     heading: 'SENİN CEVABIN',
   ),
   (
+    // 1.2 Neşter II: Hangi Bayrak? with the grey flag between the two.
+    name: 'flags3',
+    session: custom(
+      'red_green',
+      options: ['Kırmızı bayrak', 'Gri bayrak', 'Yeşil bayrak'],
+      prompts: [
+        'Biri, sevgilisinin ailesine söylemediği bir derdini "sen de rahatla" diye kendi annesine anlatıyor.',
+      ],
+    ),
+    tap: 'Gri bayrak',
+    heading: 'SENİN CEVABIN',
+  ),
+  (
     name: 'scenario',
     session: custom(
       'what_would_you_do',

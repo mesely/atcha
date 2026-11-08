@@ -12,16 +12,18 @@ class FlagArt extends StatelessWidget {
     super.key,
     required this.green,
     required this.height,
+    this.grey = false,
     this.tilt = 0,
   });
 
   final bool green;
+  final bool grey;
   final double height;
   final double tilt;
 
   @override
   Widget build(BuildContext context) => Transform.rotate(
     angle: tilt * math.pi / 180,
-    child: AtFlag(green: green, height: height),
+    child: AtFlag(green: green, grey: grey, height: height),
   );
 }

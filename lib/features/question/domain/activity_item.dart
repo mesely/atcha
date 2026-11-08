@@ -237,11 +237,13 @@ class ActivityItem {
     this.key,
     this.myNote,
     this.partnerNote,
+    this.followUp,
   });
 
   factory ActivityItem.fromJson(Map<String, Object?> json) {
     final labels = json['scale_labels'];
     final other = json['prompt_other'];
+    final follow = json['follow_up'];
     return ActivityItem(
       id: json['id']! as String,
       activityId: (json['activity_id'] as String?) ?? '',
@@ -266,6 +268,7 @@ class ActivityItem {
       key: AnswerValue.fromJson(json['key']),
       myNote: json['mine_note'] as String?,
       partnerNote: json['partner_note'] as String?,
+      followUp: follow is Map ? LocalizedText.fromJson(follow) : null,
       status: ItemStatus.fromJson(json),
     );
   }
@@ -312,6 +315,10 @@ class ActivityItem {
   /// Your partner's note; the server sends it only once both answered.
   final String? partnerNote;
 
+  /// The conversation line under a revealed item (1.2 Neşter II: every
+  /// Hangi Bayrak? card has one); the server sends it only after the reveal.
+  final LocalizedText? followUp;
+
   /// The prompt this viewer should read: their own wording when the item is
   /// about them or about both, the wording about the partner otherwise.
   LocalizedText get promptForMe =>
@@ -347,6 +354,7 @@ class ActivityItem {
     key: key,
     myNote: myNote,
     partnerNote: partnerNote,
+    followUp: followUp,
     status: status,
   );
 }

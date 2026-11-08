@@ -307,3 +307,44 @@ class AnswerNoteLine extends StatelessWidget {
     );
   }
 }
+
+/// The card's own conversation line under a revealed item (1.2 Neşter II:
+/// every Hangi Bayrak? card has one). An invitation, never a task: it turns
+/// the two answers toward "us".
+class TalkLine extends StatelessWidget {
+  const TalkLine({super.key, required this.text, this.onGlass = false});
+
+  final String text;
+
+  /// Sits on the wine world (under a card), not on paper.
+  final bool onGlass;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final accent = onGlass ? colors.textSecondary : context.inkSecondary;
+    final body = onGlass ? colors.textPrimary : context.ink;
+    return Padding(
+      padding: const EdgeInsets.only(top: AtchaSpace.sm),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Icon(AtchaIcons.talk, size: 15, color: accent),
+          ),
+          const SizedBox(width: AtchaSpace.sm),
+          Expanded(
+            child: Text(
+              text,
+              style: context.type.subhead.copyWith(
+                color: body,
+                fontStyle: FontStyle.italic,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

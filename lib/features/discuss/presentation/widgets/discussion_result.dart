@@ -204,6 +204,14 @@ List<Widget> _notes(
       partner: true,
       onGlass: true,
     ),
+  if (entry.revealed && entry.item.followUp != null)
+    TalkLine(
+      key: ValueKey('talk-${entry.item.id}'),
+      text: entry.item.followUp!.resolve(
+        Localizations.localeOf(context).languageCode,
+      ),
+      onGlass: true,
+    ),
 ];
 
 /// One person's answer on a taped paper (the board's reveal): their face and
@@ -555,6 +563,13 @@ class _Slip extends StatelessWidget {
                   note,
                   key: ValueKey('insight-${item.id}'),
                   style: AtType.cap.copyWith(color: at.ink2),
+                ),
+              ),
+            if (entry.revealed && item.followUp != null)
+              TalkLine(
+                key: ValueKey('talk-${item.id}'),
+                text: item.followUp!.resolve(
+                  Localizations.localeOf(context).languageCode,
                 ),
               ),
           ],

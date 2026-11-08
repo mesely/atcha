@@ -8,11 +8,16 @@ class AtFlag extends StatelessWidget {
   const AtFlag({
     super.key,
     required this.green,
+    this.grey = false,
     this.height = 96,
     this.planted = true,
   });
 
   final bool green;
+
+  /// Hangi Bayrak?'s middle flag (1.2 Neşter II): "it depends, we should
+  /// talk". Wins over [green].
+  final bool grey;
 
   /// The flag's height; its width follows (0.88 of it).
   final double height;
@@ -26,6 +31,8 @@ class AtFlag extends StatelessWidget {
   static const Color redFold = Color(0xFFAA2440);
   static const Color greenCloth = Color(0xFF3FA66A);
   static const Color greenFold = Color(0xFF2C8052);
+  static const Color greyCloth = Color(0xFF9D958F);
+  static const Color greyFold = Color(0xFF746C67);
 
   @override
   Widget build(BuildContext context) {
@@ -33,8 +40,8 @@ class AtFlag extends StatelessWidget {
       child: CustomPaint(
         size: Size(height * .88, height),
         painter: _FlagPainter(
-          cloth: green ? greenCloth : redCloth,
-          fold: green ? greenFold : redFold,
+          cloth: grey ? greyCloth : (green ? greenCloth : redCloth),
+          fold: grey ? greyFold : (green ? greenFold : redFold),
           planted: planted,
         ),
       ),
