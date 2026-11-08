@@ -640,7 +640,7 @@ const Map<String, ReviewItem> reviewItems = {
     key: 'opn_01',
     modality: ReviewModality.word,
     construct: ReviewConstruct.reflection,
-    prompt: 'Bu ayı tek kelimeyle anlat.',
+    prompt: 'Bu ayı tek bir kelimeyle nasıl anlatırsın?',
     short: 'Ayın kelimesi',
     topic: 'Ayın kelimesi',
     medal: 'anilar',
