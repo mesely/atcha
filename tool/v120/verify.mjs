@@ -36,6 +36,18 @@ assert.deepEqual([yan.is_premium, yan.intimacy_tier, yan.requires_intimate], [fa
 const yanN = (await q(`select count(*)::int n from questions where pack_id = 'yanimda' and is_active`))[0].n;
 console.log('Yanımda questions:', yanN);
 
+// ─── 2b. guides, date ideas, duel ────────────────────────────────────────────────────────────────
+const timers = await q(`select g.id from guides g, jsonb_array_elements(g.steps) s where s ? 'timer_seconds'`);
+assert.equal(timers.length, 0, `guide steps still carry a timer: ${timers.map((r) => r.id)}`);
+assert.equal((await q(`select is_active from guides where id = 'g_telefon_molasi'`))[0].is_active, false);
+const commands = await q(`select g.id, s ->> 'kind' k, coalesce(s -> 'body' ->> 'tr', s -> 'prompt' ->> 'tr') t
+  from guides g, jsonb_array_elements(g.steps) s where g.is_active
+    and coalesce(s -> 'body' ->> 'tr', s -> 'prompt' ->> 'tr') ~* '(açın|seçin|anlatın|konuşun|yazın|başlayın|bakın|deneyin)[.!]'`);
+assert.equal(commands.length, 0, `guide steps still read as commands: ${JSON.stringify(commands.slice(0, 3))}`);
+assert.equal((await q(`select count(*)::int n from date_ideas where is_active`))[0].n, 98);
+const duel = await q(`select id, is_active, array_length(options, 1) n from duel_topics where id in ('sinir_bozucu_aliskanlik', 'iyi_gelen_davranis') order by id`);
+assert.deepEqual(duel.map((r) => [r.id, r.is_active, r.n]), [['iyi_gelen_davranis', true, 64], ['sinir_bozucu_aliskanlik', false, 64]]);
+
 // ─── 3. couples ──────────────────────────────────────────────────────────────────────────────────
 const U = (n) => `30000000-0000-0000-0000-0000000002${String(n).padStart(2, '0')}`;
 const C = (n) => `40000000-0000-0000-0000-0000000002${String(n).padStart(2, '0')}`;
