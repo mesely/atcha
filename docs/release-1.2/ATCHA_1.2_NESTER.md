@@ -349,7 +349,7 @@ Her konu × aile en az bir tur dolduruyor (doğrulayıcı kontrol eder); konular
 - **Prod'a hiçbir migration basılmadı** (`20261108000100`–`000500`). Basmadan önce: PGlite zinciri (yapıldı) → `supabase db push --dry-run` → sahibin onayı → push.
 - **Uygulamanın ad değiştirmesi düzeltildi:** "partnerinle/partnerinde/partnerinden" artık "Hilal'le/Selman'da/Ahmet'ten" (önce "Hilalle/Hilalde" çıkıyordu); testi eklendi.
 - **Flutter SDK bu makinede yok** (`~/development` silinmiş); istemci değişiklikleri (yeni ailelerin sahne/kutucuk eşlemeleri, sonuç cümlesi) okunarak yazıldı, derlenip test edilmedi. SDK geri gelince: `tool/v111/heavy.sh flutter gen-l10n`, `dart analyze`, ilgili golden'lar.
-- **Yeni ailelere ve Yanımda'ya özel Gemini sahneleri** henüz yok; mevcut Hilo & Selo sahneleri (el ele, elde öpücük, alın alına, sıkı sarılma) kullanıldı.
+- **Yeni ailelere ve Yanımda'ya özel sahneler aday olarak hazır, uygulamaya bağlanmadı:** `docs/release-1.2/art-candidates/` (Gemini, mevcut referans sohbeti; 1.1 hattıyla kesildi; `LOG.md` iki sahnede gömleğin içeride okunup okunmadığını sahibin bakmasına bırakıyor). Onaya kadar mevcut Hilo & Selo sahneleri (el ele, elde öpücük, alın alına, sıkı sarılma) kullanılıyor.
 - **İkimiz de Evet** (§8) tasarım olarak duruyor.
 - 1.1'deki diğer diller (en, es, pt-BR, de, fr, uk) için yeni içerik yok: 1.1 yalnızca Türkçe yayında.
 
