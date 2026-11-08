@@ -1,0 +1,116 @@
+k_ka_d_01	cut	C8		ailenden gelen gelenek: gelenek_degerler k_gd_d_07 ve aile v112_ai_sr_05 ile aynı
+k_ka_d_02	keep	K		somut, iki aileyi birlikte taşıyan
+k_ka_d_03	keep	K		somut, iki aileyi birlikte taşıyan
+k_ka_d_04	keep	K		somut, iki aileyi birlikte taşıyan
+k_ka_d_05	keep	K		somut, iki aileyi birlikte taşıyan
+k_ka_d_06	keep	K		somut, iki aileyi birlikte taşıyan
+k_ka_d_07	keep	K		somut, iki aileyi birlikte taşıyan
+k_ka_d_08	keep	K		somut, iki aileyi birlikte taşıyan
+k_ka_d_09	keep	K		somut, iki aileyi birlikte taşıyan
+k_ka_d_10	keep	K		somut, iki aileyi birlikte taşıyan
+k_ka_d_11	keep	K		somut, iki aileyi birlikte taşıyan
+k_ka_d_13	keep	K		somut, iki aileyi birlikte taşıyan
+k_ka_d_14	keep	K		somut, iki aileyi birlikte taşıyan
+k_ka_d_15	keep	K		somut, iki aileyi birlikte taşıyan
+k_ka_d_16	keep	K		somut, iki aileyi birlikte taşıyan
+k_ka_d_17	keep	K		somut, iki aileyi birlikte taşıyan
+k_ka_d_18	keep	K		somut, iki aileyi birlikte taşıyan
+k_ka_d_19	keep	K		somut, iki aileyi birlikte taşıyan
+k_ka_d_20	keep	K		somut, iki aileyi birlikte taşıyan
+v107_d_09	keep	K		somut, iki aileyi birlikte taşıyan
+v107_d_10	keep	K		somut, iki aileyi birlikte taşıyan
+v107_d_24	keep	K		somut, iki aileyi birlikte taşıyan
+v107_tr_02	keep	K		somut, iki aileyi birlikte taşıyan
+k_ka_d_12	cut	C8		bayramda en sevdiğin an: gelenek k_gd_pr_07, k_gd_d_14 ile aynı
+v107_d_11	cut	C8		"ailelerin fikrini almak bize_gore v120_ka_bg_03 oldu; ayrıca ""Mutlaka"" yasak"
+v107_tr_01	rewrite	R7		"partnerim seçeneği; ""karışsa"" yerine yumuşak öneri"
+v105_kk_kayin_aile_01	cut	C6 C8		herkes katılır; gelenek v109_kk_gelenek_degerler_03 aynı
+v105_kk_kayin_aile_02	keep	K		neşter birleştirmesi: ikizi de kesilmişti
+v105_kk_kayin_aile_03	cut	C8		"aile v112_ai_kk_02 ile aynı; ""partnerime"" biçimi"
+v105_kk_kayin_aile_04	cut	C8		kararlarda ailelerin görüşü bize_gore v120_ka_bg_03 oldu
+v105_kk_kayin_aile_05	rewrite	C2 R7		kayınları puanlıyordu; kendi isteğine çevrildi
+v105_kk_kayin_aile_06	rewrite	C6 R1		bariz norm; aile grubunun keyfine çevrildi
+v107_kk_05	cut	C2		dengeyi iyi kuruyoruz: ilişkiyi puanlıyor
+v108_kk_kayin_aile_01	rewrite	C6 R7		"bariz + ""partnerim""; kendi bağını kurma isteğine çevrildi"
+v108_kk_kayin_aile_02	cut	C2		o da taraf tutmaz: eşi puanlıyor
+v108_kk_kayin_aile_03	rewrite	C2 R7		eşi puanlıyordu; kendi ihtiyacına çevrildi
+v108_kk_kayin_aile_04	rewrite	R7		gerekir normu; kendi hissine çevrildi
+v108_kk_kayin_aile_05	cut	C6		herkesin katılacağı ideal cümle
+v108_kk_kayin_aile_06	rewrite	C3 R7		"iki aileyi kıyaslatıyor + ""partnerim""; rahatlık isteğine çevrildi"
+k_ka_pr_01	cut	C8		v107_d_24 (hâlâ çocukmuşsun gibi) ile aynı
+k_ka_pr_02	retag	R6	construct=self_disclosure	kendi deneyimi; empatik isabet değil
+k_ka_pr_03	cut	C7 C8		vazgeçilmez yemek: bizim_evde k_be_d_02, gelenek k_gd_d_03 ile tekrar
+k_ka_pr_04	retag	R6	construct=self_disclosure	kendi çocukluk kuralı
+k_ka_pr_05	cut	C8		evlilik v108_pr_evlilik_04 (ilk kime danışırsın) ile aynı
+k_ka_pr_06	retag	R6	construct=self_disclosure	kendi ailesini anlatıyor
+k_ka_pr_07	cut	C8		bayram sırası bize_gore v120_ka_bg_05 ve k_ka_wwyd_03 ile tekrar
+k_ka_pr_08	cut	C8		v107_tr_01 (evimizin düzenine yorum) ile aynı
+k_ka_pr_09	retag	R6	construct=self_disclosure	kendi kaygısı
+k_ka_pr_10	retag	R6	construct=self_disclosure	kendi hissi
+k_ka_pr_11	retag	R6	construct=self_disclosure	kendi hissi
+k_ka_pr_12	keep	K		hafif, oyunlu
+k_ka_pr_13	rewrite	R2		ne kadar karışır ölçeği aileyi puanlatıyor; ne olduğunu anlatan seçeneklere çevrildi
+k_ka_pr_14	cut	C4		ailem onaylamasa da dönmem: aile mi biz mi ikilemi
+v112_ky_pr_01	rewrite	R1		soyut seçenekler (anlayış, güven); somut ilgilere çevrildi
+v112_ky_pr_02	keep	K		olumlu, hikâye çağırıyor
+v112_ky_pr_03	keep	K		ikisini birlikte taşıma seçeneği var
+v112_ky_pr_04	keep	K		destek türünü soruyor
+k_ka_rg_01	rewrite	R3		bayrak emekli → bize_gore
+k_ka_rg_02	rewrite	R3		"bayrak emekli → bize_gore (""her şeyi anlatmamak"")"
+k_ka_rg_03	rewrite	R3		bayrak emekli → bize_gore
+k_ka_rg_04	rewrite	R3		bayrak emekli → bize_gore
+k_ka_rg_05	cut	C6		"herkes ""kırmızı"" der; bizim_evde k_be_rg_02 ve d_129 da var"
+k_ka_rg_06	rewrite	R3		bayrak emekli → bize_gore (dönüşümlü bayram)
+k_ka_rg_07	cut	C6		sohbete dahil etmemek: bariz
+k_ka_rg_08	rewrite	R3		bayrak emekli → bize_gore (her biri kendi ailesiyle konuşur)
+v109_rg_kayin_aile_01	cut	C6		bariz yeşil; v120_ka_bg_06 normu kapsıyor
+v109_rg_kayin_aile_02	cut	C6		bariz kırmızı; kayınları kötüleme
+v112_ky_sr_01	keep	K		öncelik farkı, kayınlarla rahatlık
+v112_ky_sr_02	keep	K		öncelik farkı, kayınlarla rahatlık
+v112_ky_sr_03	keep	K		öncelik farkı, kayınlarla rahatlık
+v112_ky_sr_04	keep	K		öncelik farkı, kayınlarla rahatlık
+v112_ky_sr_05	keep	K		öncelik farkı, kayınlarla rahatlık
+k_ka_tot_01	keep	K		somut aile seçimi
+k_ka_tot_02	keep	K		somut aile seçimi
+k_ka_tot_03	keep	K		somut aile seçimi
+k_ka_tot_04	keep	K		somut aile seçimi
+k_ka_tot_05	keep	K		somut aile seçimi
+k_ka_tot_06	keep	K		somut aile seçimi
+k_ka_tot_07	keep	K		somut aile seçimi
+k_ka_tot_09	keep	K		somut aile seçimi
+k_ka_tot_10	keep	K		somut aile seçimi
+k_ka_tot_12	keep	K		somut aile seçimi
+k_ka_tot_13	keep	K		somut aile seçimi
+k_ka_tot_08	cut	C8		bulaşık: k_ka_who_05 ve k_ka_d_11 ile tekrar
+k_ka_tot_11	rewrite	R3		benim ailem mi seninki mi: iki aileyi yarıştırıyor; öğün seçimine çevrildi
+k_ka_tot_14	keep	K		neşter birleştirmesi: bayram ikilemi bankada kalsın
+k_ka_wwyd_01	keep	K		dört makul yol, iki aileyi birlikte taşıyor
+k_ka_wwyd_02	keep	K		dört makul yol, iki aileyi birlikte taşıyor
+k_ka_wwyd_03	keep	K		dört makul yol, iki aileyi birlikte taşıyor
+k_ka_wwyd_04	keep	K		dört makul yol, iki aileyi birlikte taşıyor
+k_ka_wwyd_05	keep	K		dört makul yol, iki aileyi birlikte taşıyor
+k_ka_wwyd_06	keep	K		dört makul yol, iki aileyi birlikte taşıyor
+k_ka_wwyd_07	keep	K		dört makul yol, iki aileyi birlikte taşıyor
+k_ka_wwyd_08	keep	K		dört makul yol, iki aileyi birlikte taşıyor
+k_ka_wwyd_09	keep	K		dört makul yol, iki aileyi birlikte taşıyor
+k_ka_wwyd_10	keep	K		dört makul yol, iki aileyi birlikte taşıyor
+k_ka_wwyd_11	keep	K		dört makul yol, iki aileyi birlikte taşıyor
+k_ka_wwyd_12	keep	K		dört makul yol, iki aileyi birlikte taşıyor
+k_ka_wwyd_13	keep	K		dört makul yol, iki aileyi birlikte taşıyor
+k_ka_wwyd_14	keep	K		dört makul yol, iki aileyi birlikte taşıyor
+v105_sy_kayin_aile_01	cut	C8		k_ka_wwyd_03 (bayramın ilk günü iki aile) ile aynı
+v105_sy_kayin_aile_02	cut	C8		"bizim_evde k_be_wwyd_01 ile aynı; ""partnerime"" biçimi"
+v105_sy_kayin_aile_03	cut	C8		dugun_nisan k_dn_wwyd_10 ile aynı
+v105_sy_kayin_aile_04	cut	C8		"bizim_evde k_be_wwyd_07, aile wwyd_aile_04 ile tekrar; ""partnerime"""
+v105_sy_kayin_aile_05	rewrite	R7		"partnerimle seçeneği; ""sürekli"" yumuşatıldı"
+v105_sy_kayin_aile_06	rewrite	R7		"partnerimden seçeneği; ""sürekli"" yumuşatıldı"
+k_ka_who_01	keep	K		sevimli aile alışkanlığı
+k_ka_who_02	keep	K		sevimli aile alışkanlığı
+k_ka_who_03	keep	K		sevimli aile alışkanlığı
+k_ka_who_04	keep	K		sevimli aile alışkanlığı
+k_ka_who_05	keep	K		sevimli aile alışkanlığı
+k_ka_who_06	keep	K		sevimli aile alışkanlığı
+k_ka_who_07	keep	K		sevimli aile alışkanlığı
+k_ka_who_08	keep	K		sevimli aile alışkanlığı
+k_ka_who_09	keep	K		sevimli aile alışkanlığı
+k_ka_who_10	keep	K		sevimli aile alışkanlığı

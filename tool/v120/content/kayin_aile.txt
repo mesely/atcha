@@ -1,0 +1,117 @@
+// 1.2 Neşter — kayin_aile (Kayınlar ve iki aile, ücretsiz).
+// Kağıtçıbaşı 2005: özerklik ve ilişkisellik birlikte. "Aile mi biz mi" yok; "ikisini birlikte nasıl taşırız" var.
+// Kayınları puanlayan, iki aileyi kıyaslatan, "anneni mi beni mi" ikilemine sokan madde yok.
+
+@ pack=kayin_aile tone=deep depth=2 construct=family_boundaries te=yakınlık fu=curiosity
+
+// Günlük: yeniden yazım
+# v120_ka_dl_01 daily pres=question fmt=choice replaces=v107_tr_01
+tr: Kayınvalide ya da kayınpeder evimizin düzeni için bir öneride bulunsa nasıl karşılarsın? // Gülümser, geçerim // Kibarca kendi düzenimizi anlatırım // Kendi ailesi olduğu için sevgilime bırakırım // Dinlerim, mantıklıysa uygularım
+
+// Kaç Kalp: kendi his ve ihtiyaç
+# v120_ka_kk_01 kac_kalp replaces=v105_kk_kayin_aile_05
+tr: Sevgilimin ailesinin beni kendi çocukları gibi sahiplenmesi hoşuma gider.
+
+# v120_ka_kk_02 kac_kalp tone=light depth=1 construct=play te=neşe replaces=v105_kk_kayin_aile_06
+tr: Aile grubunda dönen tatlı kargaşayı izlemek beni eğlendiriyor.
+
+# v120_ka_kk_03 kac_kalp construct=autonomy replaces=v108_kk_kayin_aile_01
+tr: Sevgilimin ailesiyle onun aracılığı olmadan, kendi başıma da bir bağ kurmak istiyorum.
+
+# v120_ka_kk_04 kac_kalp construct=support te=destek fu=validate replaces=v108_kk_kayin_aile_03
+tr: Kalabalık aile toplantılarında sevgilimle arada bir göz göze gelmek bana güç veriyor.
+
+# v120_ka_kk_05 kac_kalp replaces=v108_kk_kayin_aile_04
+tr: Tatil planı yaparken ailelerimizi de hesaba katmak bana doğal geliyor.
+
+# v120_ka_kk_06 kac_kalp tone=light depth=1 construct=play te=neşe replaces=v108_kk_kayin_aile_06
+tr: Sevgilimin ailesinin yanında pijamayla dolaşacak kadar rahat olmak isterim.
+
+# v120_ka_kk_07 kac_kalp construct=curiosity te=merak
+tr: Sevgilimin ailesinden onun çocukluk hikâyelerini dinlemek, onu daha iyi anlamamı sağlıyor.
+
+# v120_ka_kk_08 kac_kalp tone=light construct=capitalization te=neşe fu=capitalize
+tr: Ailelerimiz bir sofrada buluşunca içimi tatlı bir heyecan kaplıyor.
+
+# v120_ka_kk_09 kac_kalp construct=autonomy
+tr: Bayram telaşının ortasında ikimize ait küçük bir an yakalamak bana çok iyi geliyor.
+
+# v120_ka_kk_10 kac_kalp construct=shared_meaning
+tr: Sevgilimin ailesinden bir tarif öğrenmek, kendimi o sofraya biraz daha ait hissettiriyor.
+
+# v120_ka_kk_11 kac_kalp construct=shared_meaning
+tr: Ailelerimizin birbirinden farklı olması bana bir zenginlik gibi geliyor.
+
+# v120_ka_kk_12 kac_kalp construct=shared_meaning
+tr: Sevgilimin ailesi bana bir konuda danıştığında kendimi ailenin bir parçası gibi hissediyorum.
+
+// Yan Yana: yeniden yazımlar
+# v120_ka_pr_01 predict depth=3 construct=self_disclosure replaces=k_ka_pr_13
+tr: Ailen bir kararını beğenmediğinde genelde ne olur? // Söylerler, sonra saygı duyarlar // Bir süre üzülür, sonra alışırlar // Israr ederler, ben yine kendi yolumu seçerim // Pek karışmazlar
+
+# v120_ka_pr_02 predict depth=1 construct=responsiveness replaces=v112_ky_pr_01
+tr: Partnerinin ailesinden hangi ilgiyi görmek seni en çok mutlu eder? // Arada bir arayıp hâlimi sormaları // En sevdiğim yemeği yapmaları // Kararlarımıza karışmadan destek olmaları // Beni de aile sohbetlerine katmaları
+
+// Bize Göre (bayrağın yerine)
+# v120_ka_bg_01 bize_gore replaces=k_ka_rg_01
+tr: İlişkimizle ilgili bir haberi aile grubunda paylaşmadan önce birbirimize sormak.
+
+# v120_ka_bg_02 bize_gore replaces=k_ka_rg_02
+tr: Ailelerimize ilişkimizle ilgili her şeyi anlatmamak.
+
+# v120_ka_bg_03 bize_gore replaces=k_ka_rg_03
+tr: Büyük kararlardan önce ailelerimizin de fikrini almak.
+
+# v120_ka_bg_04 bize_gore replaces=k_ka_rg_04
+tr: Birbirimizin aile WhatsApp grubunda biz de olmak.
+
+# v120_ka_bg_05 bize_gore fu=action replaces=k_ka_rg_06
+tr: Bayram ziyaretlerini her yıl dönüşümlü yapmak.
+
+# v120_ka_bg_06 bize_gore replaces=k_ka_rg_08
+tr: Ailelerden biriyle bir sorun çıkınca, o aileyle kendi çocuğunun konuşması.
+
+# v120_ka_bg_07 bize_gore construct=autonomy
+tr: Birimizin ailesine diğerimiz olmadan, tek başına da gidebilmek.
+
+# v120_ka_bg_08 bize_gore
+tr: Ailelerimizden gelen eleştirileri birbirimize aktarmamak.
+
+# v120_ka_bg_09 bize_gore
+tr: Ailelerimizin hediyelerine ve yardımlarına eşit karşılık vermeye çalışmak.
+
+# v120_ka_bg_10 bize_gore
+tr: Bir ailenin evinde kalırken o evin kurallarına tamamen uymak.
+
+# v120_ka_bg_11 bize_gore
+tr: Ailelerimizden biriyle aynı apartmanda ya da aynı sokakta yaşamak.
+
+# v120_ka_bg_12 bize_gore
+tr: Ailelerimizin bazı davetlerine nazikçe “bu sefer olmaz” diyebilmek.
+
+// Sırala
+# v120_ka_sr_01 sirala tone=light depth=1 construct=self_disclosure te=neşe
+tr: Bayram ziyaretlerinde seni en çok ne yorar? // Uzun yol // Kalabalık // Aynı soruların sorulması // Bitmeyen ikramlar // Erken kalkmak
+
+# v120_ka_sr_02 sirala depth=1 construct=curiosity te=merak
+tr: Partnerinin ailesinden en çok neyi öğrenmek isterdin? // Onun çocukluk hikâyelerini // Bir aile tarifini // Büyüklerin gençlik yıllarını // Memleketlerinin âdetlerini // Ailenin iç şakalarını
+
+# v120_ka_sr_03 sirala
+tr: Ailelerimizle ilgili bir kararda senin için hangisi önce gelir? // İkimizin rahatı // Büyüklerin gönlü // Bütçe // Yol ve zaman // Geleneklerin sürmesi
+
+# v120_ka_sr_04 sirala
+tr: Ailelerimiz bize misafir geldiğinde en çok neyi önemsersin? // Evin derli toplu olması // Sofranın zengin olması // Rahat bir sohbet // Kalış süresinin belli olması // Herkesin kendini evinde hissetmesi
+
+# v120_ka_sr_05 sirala
+tr: Ailelerimizin hangi konudaki tavsiyesini daha çok dikkate alırsın? // Para ve birikim // Ev ve düzen // Sağlık // İş ve kariyer // İlişkimiz
+
+// Bu mu, O mu?
+# v120_ka_tt_01 this_or_that tone=light depth=1 construct=play te=neşe replaces=k_ka_tot_11
+tr: Hafta sonu aile buluşması: uzun bir kahvaltı mı, akşam yemeği mi? // Uzun bir kahvaltı // Akşam yemeği
+
+// Sen Olsan Ne Yapardın?
+# v120_ka_ww_01 what_would_you_do replaces=v105_sy_kayin_aile_05
+tr: Ailen hafta sonu planlarınızı sık sık aile grubunda soruyor. Ne yaparsın? // Grupta kısa ve tatlı cevaplarım // Sevgilimle ortak bir cevap belirleriz // Bazı planları hiç paylaşmam // Bir hafta sonunu tamamen bize ayırırız
+
+# v120_ka_ww_02 what_would_you_do replaces=v105_sy_kayin_aile_06
+tr: Kayınpederin iş hayatın hakkında sık sık öğüt veriyor. Ne yaparsın? // Dinler, kendi bildiğimi yaparım // Teşekkür edip konuyu değiştiririm // Onun deneyimini sorarım, hoşuna gider // Sevgilimden destek isterim

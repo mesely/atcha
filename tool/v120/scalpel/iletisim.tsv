@@ -1,0 +1,126 @@
+d_021	keep	K		katılmama biçimini soruyor; doğrudan ama yumuşak
+d_030	keep	K		somut, iki yönlü
+d_039	keep	K		onarım sonrası yakınlaşma; onarim v103_07'nin evi bu
+d_048	keep	K		iyi açılış
+d_050	keep	K		4 meşru yol; hemen/sonra ikilemlerinin en zengini
+d_056	keep	K		
+d_067	keep	K		fark edilen dinleme işareti
+d_076	cut	C8		hemen mi sabah mı: d_050 ve onarim tt_07 aynı fikir
+d_088	keep	K		
+d_092	retag	R6	construct=support	stresli gün sonu: destek, eşi okuma değil
+d_113	rewrite	R5		emir kipi (paylaşın, yaz) davete çevrildi
+d_117	rewrite	R5		emir kipi davete çevrildi
+d_121	keep	K		
+d_125	cut	C8		çocuk konusu derin v107_d_12'de; iletişim dışı, D4
+d_126	keep	K		çok iyi: anlaşılmışlık anı
+d_251	keep	K		
+d_253	retag	R6	depth=3	aileye nasıl hayır deriz: D4 değil D3
+d_255	keep	K		
+d_257	keep	K		
+d_259	retag	R6	construct=autonomy	ayrı arkadaş alanı = özerklik
+d_261	retag	R6	construct=shared_meaning	plan yükü paylaşımı
+d_263	keep	K		
+d_265	keep	K		
+d_267	keep	K		
+d_269	keep	K		
+v107_d_05	keep	K		ihtiyaç türünü soruyor, alan seçeneği var
+v112_il_dl_01	keep	K		
+v112_il_dl_02	keep	K		
+v112_il_dl_03	keep	K		
+v112_il_dl_04	keep	K		
+v105_kk_iletisim_01	keep	K		kendi eğilimi
+v105_kk_iletisim_02	rewrite	C2 R1		ilişkiyi puanlıyordu; kendi ihtiyacına çevrildi
+v105_kk_iletisim_03	keep	K		
+v105_kk_iletisim_04	cut	C8		norm cümlesi; wyr_iletisim_03 aynı fikri taşıyor
+v105_kk_iletisim_05	cut	C2		eşi puanlıyor (beni dinler)
+v105_kk_iletisim_06	keep	K		
+v107_kk_03	cut	C2		yük paylaşımı adil mi: ilişkiye not
+v108_kk_iletisim_01	cut	C8		onarim v112_ob_kk_02 aynı fikir, daha iyi
+v108_kk_iletisim_02	rewrite	R7		“Partnerim” değiştirilemez; sevgilim
+v108_kk_iletisim_03	retag	R6	construct=self_disclosure	kendi deneyimi
+v108_kk_iletisim_04	rewrite	C2		“zaman buluruz” ilişkiyi puanlıyor
+v108_kk_iletisim_05	rewrite	R1		“haklı olsam bile” muğlak; somut an
+v108_kk_iletisim_06	rewrite	C2		“dönebiliriz” ilişkiyi puanlıyor
+gs_iletisim_01	cut	C7		eşi sınayan tahmin, sohbet bırakmıyor
+gs_iletisim_02	cut	C7		eşin hafızasını sınayan tahmin
+gs_iletisim_03	cut	C7		noktalama trivia; hafif hâli Hızlı Tur'da yeni madde
+gs_iletisim_04	rewrite	R2		zayıf seçenekler; açılış biçimleri
+gs_iletisim_05	cut	C7		telefon görüşmesi trivia
+pr_iletisim_01	retag	R6	construct=self_disclosure	kendini anlatıyor
+pr_iletisim_02	retag	R6	construct=repair	
+pr_iletisim_03	retag	R6	construct=support	destek türü
+pr_iletisim_04	retag	R6	construct=responsiveness	
+pr_iletisim_05	retag	R6	construct=self_disclosure	zor konu zamanlaması burada kalıyor
+pr_iletisim_06	retag	R6	construct=self_disclosure	
+pr_iletisim_07	cut	C7		sesli mesaj trivia
+pr_iletisim_08	cut	C7		sözü kesilince trivia
+pr_iletisim_09	retag	R6	construct=self_disclosure	kime danışırsın: hikâye çağırır
+pr_iletisim_10	cut	C8		pr_iletisim_05 ve wyr_iletisim_06 ile aynı
+pr_iletisim_11	cut	C8		onarim v103_11 (ara sonrası dönüş) aynı fikir
+rg_iletisim_01	rewrite	R3		bayrak emekli → bize_gore
+rg_iletisim_02	cut	C8		ara verme onarim Bize Göre'sinde
+rg_iletisim_03	rewrite	R3		bize_gore
+rg_iletisim_04	cut	C8		wyr_iletisim_03 aynı fikir
+rg_iletisim_05	rewrite	R3		bize_gore
+rg_iletisim_06	rewrite	R3		bize_gore: arkadaşa danışmak
+rg_iletisim_07	cut	C8		rg_01 ile aynı (geç cevap)
+rg_iletisim_08	cut	C6		herkes yeşil der
+rg_iletisim_09	rewrite	R3		bize_gore: dolaylı açılış
+rg_iletisim_10	rewrite	R3		bize_gore
+rg_iletisim_11	cut	C6		bariz
+v108_sr_iletisim_01	cut	C8		pr_iletisim_05 aynı
+v108_sr_iletisim_02	cut	C8		v109_sr_02 ve derin v105_sr_02 ile aynı
+v108_sr_iletisim_03	retag	R6	construct=self_disclosure	
+v108_sr_iletisim_04	retag	R6	construct=self_disclosure	
+v108_sr_iletisim_05	cut	C8		onarim v112_ob_sr_02 aynı (iyi özür)
+v108_sr_iletisim_06	retag	R6	construct=curiosity	
+v109_sr_iletisim_01	cut	C8		onarim v112_ob_sr_04 aynı
+v109_sr_iletisim_02	retag	R6	construct=responsiveness	
+v109_sr_iletisim_03	retag	R6	construct=capitalization	haber paylaşımı
+v109_sr_iletisim_04	cut	C8		onarim v112_ob_sr_01 aynı
+tot_iletisim_01	cut	C7 C8		bağlamsız; onarim tt_01 aynı
+tot_iletisim_02	cut	C8		d_050 aynı
+tot_iletisim_03	rewrite	C7 R2		bu akşamki sohbete bağlandı
+tot_iletisim_04	cut	C8		v112_il_hz_02 aynı
+tot_iletisim_05	cut	C8		onarim tt_03 / kk_03 aynı
+tot_iletisim_06	cut	C7		bağlamsız, üç oyunda var
+tot_iletisim_07	cut	C8		v112_il_hz_03 aynı
+tot_iletisim_08	cut	C8		onarim kk_08 aynı
+tot_iletisim_09	cut	C8		onarim tt_02 aynı
+wyr_iletisim_01	cut	C8		d_050 aynı
+wyr_iletisim_02	keep	K		
+wyr_iletisim_03	keep	K		
+wyr_iletisim_04	keep	K		
+wyr_iletisim_05	keep	K		
+wyr_iletisim_06	keep	K		
+wyr_iletisim_07	cut	C8		onarim v103_11 aynı
+v109_wwyd_iletisim_01	retag	R6	construct=responsiveness	
+v109_wwyd_iletisim_02	retag	R6	construct=appreciation	
+wwyd_iletisim_01	keep	K		
+wwyd_iletisim_02	keep	K		
+wwyd_iletisim_03	keep	K		derin v108_wwyd_01'in evi bu
+wwyd_iletisim_04	keep	K		
+wwyd_iletisim_05	keep	K		
+wwyd_iletisim_06	keep	K		
+wwyd_iletisim_07	cut	C7		ilişkiye kancası yok
+wwyd_iletisim_08	rewrite	R1 R3		somut: dinlerken gelen iş mesajı
+v109_who_iletisim_01	keep	K		
+v109_who_iletisim_02	cut	C3 C8		öbürünü ses yükselten yapar; onarim wm_11 olumlu hâli
+who_iletisim_01	cut	C4 C8		kim ilk adım atar = emek karşılaştırması; onarim wm_01
+who_iletisim_02	keep	K		
+who_iletisim_03	keep	K		
+who_iletisim_04	rewrite	C3		olumsuz özellik → fark etme gücü
+who_iletisim_05	keep	K		
+who_iletisim_06	cut	C3		kim daha hızlı özür diler: olumsuz karşılaştırma
+who_iletisim_07	keep	K		
+who_iletisim_08	keep	K		
+v112_il_hz_01	keep	K		
+v112_il_hz_02	keep	K		
+v112_il_hz_03	keep	K		
+v112_il_hz_04	cut	C8		pr_iletisim_03 aynı (dinle/çözüm)
+v112_il_hz_05	keep	K		
+v112_il_hz_06	keep	K		
+v112_il_hz_07	keep	K		
+v112_il_hz_08	keep	K		
+v112_il_hz_09	keep	K		
+v112_il_hz_10	keep	K		

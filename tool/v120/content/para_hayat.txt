@@ -1,0 +1,122 @@
+// 1.2 neşter — para_hayat (Para & Hayat): ev ekonomisi, hayat pahalılığı, aileye destek, birikim.
+// Para konuşmak utanç değil ortak plan; ekonomik zorlanmada ikili başa çıkma (Falconier & Epstein 2011).
+// "Kim daha çok kazanıyor/harcıyor" kıyası yok; eşin harcamasını denetleyen madde yok.
+
+@ pack=para_hayat tone=deep depth=2 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_ph_dl_01 daily pres=conversation depth=3 replaces=k_ph_d_08
+tr: Senin için “rahat bir hayat” nasıl bir gün? Rakamla değil, sabahından akşamına anlatır mısın?
+
+# v120_ph_pr_01 predict fmt=text depth=3 construct=family_boundaries replaces=k_ph_pr_03
+tr: Ailen için bir gün maddi olarak yapabilmeyi en çok istediğin şey ne?
+
+// Kaç Kalp: kendi his ve ihtiyacı; ilişkiyi puanlamaz.
+@ pack=para_hayat tone=deep depth=2 construct=support te=destek fu=validate
+
+# v120_ph_kk_01 kac_kalp ev=falconier_2015 replaces=v107_kk_06
+tr: Ekonomi belirsizken bile birlikte küçük planlar yapmak bana umut veriyor.
+
+# v120_ph_kk_02 kac_kalp depth=3 ev=falconier_2015 replaces=v108_kk_para_hayat_06
+tr: Para sıkıştığında en çok “birlikte bakarız” cümlesini duymaya ihtiyaç duyuyorum.
+
+# v120_ph_kk_03 kac_kalp
+tr: Fiyatlar her ay değişirken, elimizde bir planın olduğunu bilmek içimi rahatlatıyor.
+
+# v120_ph_kk_04 kac_kalp depth=1 construct=play te=neşe fu=curiosity ev=none
+tr: Pahalılıktan dert yanarken birlikte gülebilmek bana iyi geliyor.
+
+# v120_ph_kk_05 kac_kalp depth=3 construct=family_boundaries fu=curiosity
+tr: Ailemize destek olabilmek, kendi birikimimizden kısmayı gerektirse bile bana anlamlı geliyor.
+
+# v120_ph_kk_06 kac_kalp construct=self_disclosure fu=curiosity
+tr: Ev sahibi olmak bana ekonomik bir hedeften çok bir güven duygusu gibi geliyor.
+
+# v120_ph_kk_07 kac_kalp depth=1 construct=play te=neşe fu=action ev=none
+tr: Kemer sıkarak geçen bir ayın sonunda küçük bir kutlama yapmak bana çok iyi geliyor.
+
+# v120_ph_kk_08 kac_kalp depth=1 construct=play te=neşe fu=action ev=none
+tr: Pazar alışverişini birlikte yapmak bana küçük bir randevu gibi geliyor.
+
+# v120_ph_kk_09 kac_kalp depth=3 construct=family_boundaries fu=curiosity
+tr: İleride ailelerimize bakmanın maddi tarafını şimdiden düşünüyorum.
+
+# v120_ph_kk_10 kac_kalp construct=autonomy fu=curiosity
+tr: Kenara koyduğum her küçük miktar, kendi ayaklarımın üstünde durduğumu hissettiriyor.
+
+// Bize Göre: ortak norm; iki uç da makul bir çiftin cevabı olabilir.
+@ pack=para_hayat tone=deep depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_ph_bg_01 bize_gore construct=family_boundaries replaces=k_ph_rg_01
+tr: Ailelerimize yaptığımız maddi yardımı her seferinde birbirimize söylemek.
+
+# v120_ph_bg_02 bize_gore replaces=k_ph_rg_05
+tr: Dışarıdaki hesapları çoğunlukla aynı kişinin ödemesi.
+
+# v120_ph_bg_03 bize_gore depth=3 construct=family_boundaries
+tr: Hayat pahalılığı yüzünden bir süre ailelerimizden birinin yanında yaşamak.
+
+# v120_ph_bg_04 bize_gore replaces=k_ph_rg_07
+tr: Bir hedef için bir süre akşamlarımızdan feda edip ek iş yapmak.
+
+# v120_ph_bg_05 bize_gore replaces=k_ph_rg_08
+tr: Gençken biriktirmekten çok gezip görmeye öncelik vermek.
+
+# v120_ph_bg_06 bize_gore replaces=v109_rg_para_hayat_02
+tr: Belli bir tutarı aşan alışverişleri önceden birbirimize söylemek.
+
+# v120_ph_bg_07 bize_gore construct=family_boundaries
+tr: Düğün, bayram gibi aile masraflarını ortak bütçeden karşılamak.
+
+# v120_ph_bg_08 bize_gore construct=family_boundaries
+tr: Zor bir ayda ailelerimizden birinden borç istemek.
+
+# v120_ph_bg_09 bize_gore construct=support te=destek
+tr: Hayat pahalıyken bile ayda bir dışarıda yemeği bütçeden çıkarmamak.
+
+# v120_ph_bg_10 bize_gore construct=family_boundaries
+tr: Bir para sıkıntısını, çözene kadar ailelerimizden saklamak.
+
+# v120_ph_bg_11 bize_gore
+tr: Birikim ve yatırım işlerini, buna daha meraklı olanımızın üstlenmesi.
+
+// Sırala
+@ pack=para_hayat tone=deep depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_ph_sr_01 sirala replaces=v108_sr_para_hayat_02
+tr: Beklenmedik bir ek gelir gelse, önce nereye gitsin isterdin? // Birikime // Borç ve taksitlere // Birlikte bir deneyime // Birbirimize sürprize // Ailelerimize
+
+# v120_ph_sr_02 sirala replaces=v108_sr_para_hayat_03
+tr: Bütçe sıkışınca hangi kalemden en son kısmak isterdin? // Dışarıda yemek // Tatil // Hobiler // Abonelikler // Kıyafet
+
+# v120_ph_sr_03 sirala depth=1 construct=self_disclosure replaces=v108_sr_para_hayat_06
+tr: Büyük bir alışverişten önce en çok neye bakarsın? // Fiyatına // Kalitesine // Yorumlara // Sevgilimin fikrine // İçimin ısınmasına
+
+# v120_ph_sr_04 sirala construct=support te=destek fu=validate ev=falconier_2015
+tr: Zor geçen bir ayda sana en çok ne iyi gelir? // Birlikte bir plan yapmak // Yürüyüşte dertleşmek // Hiç konuşmadan bir film // “Hallederiz” cümlesi // Ucuz ama güzel bir keyif
+
+# v120_ph_sr_05 sirala construct=support te=destek fu=validate
+tr: Ev bütçesinde hangi kalem seni en çok düşündürüyor? // Kira ya da konut // Market // Faturalar // Ulaşım // Borç ve taksitler
+
+# v120_ph_sr_06 sirala depth=1 construct=family_boundaries
+tr: Bayramlarda ve özel günlerde para en çok nereye gitsin isterdin? // Büyüklere hediye // Çocuklara harçlık // Ev sofrası // Bir yardım derneği // Kendimize bir kaçamak
+
+# v120_ph_sr_07 sirala construct=responsiveness te=duyarlılık
+tr: Para konuşurken sana en çok ne iyi gelir? // Önce iyi giden şeyleri konuşmak // Rakamları önümüzde görmek // Kısa ve net tutmak // Sonunda bir ödül planlamak
+
+// Bu mu, O mu?
+@ pack=para_hayat tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_ph_tt_01 this_or_that construct=support
+tr: Bir şeyin fiyatı uçunca: o alışkanlığı bırakmak mı, daha ucuz bir yolunu bulmak mı? // Alışkanlığı bırakmak // Ucuz bir yolunu bulmak
+
+# v120_ph_tt_02 this_or_that construct=play te=neşe fu=action
+tr: Bu ayın keyfi: evde özenli bir akşam yemeği mi, dışarıda bir kahve mi? // Evde özenli bir yemek // Dışarıda bir kahve
+
+// Hangimiz
+@ pack=para_hayat tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_ph_wm_01 who_more replaces=k_ph_who_10
+tr: Hangimiz tatil için biriktirirken gideceğimiz yerin fotoğraflarına bakıp durur?
+
+# v120_ph_wm_02 who_more
+tr: Hangimiz pazarda esnafla sohbet edip bir de üstüne çeşni kapar?

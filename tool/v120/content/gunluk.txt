@@ -1,0 +1,219 @@
+// 1.2 Neşter — gunluk (Günlük): haftalık işlev yayı için günlük havuz.
+// Pzt destek · Sal merak · Çar oyun · Per takdir · Cum iyi haber · Cmt yenilik/güvenli üs · Paz anı-anlam-onarım.
+// Destek maddeleri desteğin türünü sorar; "biraz yalnız kalmak" her zaman meşru bir cevaptır.
+
+// ---- Yeniden yazımlar (emir kipi ve yasak sözcükler) ----
+@ pack=gunluk tone=light depth=1 construct=self_expansion te=hayal fu=action
+
+# v120_gu_dl_01 daily replaces=d_034
+tr: Hiç yemediğin ama bir gün birlikte denemek istediğin bir yemek var mı?
+
+# v120_gu_dl_02 daily pres=tiny_challenge construct=play te=neşe fu=curiosity replaces=d_111
+tr: Bugün aynı şarkıyı, birlikte ya da ayrı ayrı dinlemeye ne dersiniz? Hangi söz aklında kaldı?
+
+# v120_gu_dl_03 daily pres=tiny_challenge construct=self_disclosure te=yakınlık fu=curiosity replaces=d_112
+tr: Bugün gözünüze çarpan en güzel şeyin fotoğrafını birbirinize göndermeye ne dersiniz? Neden onu seçtin?
+
+# v120_gu_dl_04 daily pres=tiny_challenge construct=curiosity te=merak fu=curiosity replaces=d_114
+tr: Bugün birbirinize sevdiğiniz bir şeyi neden sevdiğinizi sormaya ne dersiniz: bir yemek, bir şarkı, bir huy? Ne öğrendin?
+
+# v120_gu_dl_05 daily pres=tiny_challenge depth=2 replaces=d_119
+tr: Gelecek hafta için birlikte küçük bir plan yapıp takvime yazmaya ne dersiniz: bir yürüyüş, bir yemek, bir film? Ne planladınız?
+
+# v120_gu_dl_06 daily pres=tiny_challenge construct=support te=destek fu=validate replaces=d_233
+tr: Bugün gününüzü birbirinize tek bir emojiyle anlatmaya ne dersiniz? Senin emojin neydi, neden o?
+
+# v120_gu_dl_07 daily pres=tiny_challenge construct=self_disclosure depth=2 te=yakınlık fu=curiosity replaces=d_234
+tr: Evdeki en eski eşyanın hikâyesini bugün birbirinize anlatmaya ne dersiniz? Sen hangi eşyayı seçtin?
+
+# v120_gu_dl_08 daily pres=tiny_challenge construct=play te=neşe fu=curiosity replaces=d_238
+tr: Bugün bulunduğunuz yerden gökyüzüne bakıp birbirinize birer cümleyle anlatmaya ne dersiniz? Senin gökyüzün nasıldı?
+
+# v120_gu_dl_09 daily pres=tiny_challenge construct=play te=neşe fu=none replaces=d_240
+tr: Bugün birbirinize küçük bir çizim yapıp göstermeye ne dersiniz? Yetenek hiç önemli değil. Sen ne çizdin?
+
+# v120_gu_dl_10 daily pres=tiny_challenge construct=shared_meaning te=yakınlık fu=curiosity replaces=d_243
+tr: İkinizin de sevdiği bir filmden birer replik seçip o sahneyi birlikte hatırlamaya ne dersiniz? Sen hangi repliği seçtin?
+
+# v120_gu_dl_11 daily pres=tiny_challenge construct=self_disclosure te=yakınlık fu=curiosity replaces=d_244
+tr: Bugün duyduğunuz en güzel sesi birbirinize anlatmaya ne dersiniz? Sesli mesaj da olur. Hangi sesti?
+
+# v120_gu_dl_12 daily pres=tiny_challenge replaces=d_245
+tr: Bu hafta sonu için para harcamadan yapılacak birer fikir bulmaya ne dersiniz? Senin fikrin ne?
+
+# v120_gu_dl_13 daily depth=2 replaces=v105_ct_gunluk_07
+tr: Bir gün birlikte yapmayı en çok istediğim şey ___
+
+# v120_gu_dl_14 daily pres=conversation construct=shared_meaning depth=2 risk=R1 te=yakınlık fu=curiosity replaces=v107_d_21
+tr: Bir süre farklı şehirlerde yaşasak, günlük hayatımızdan en çok neyi özlerdin?
+
+// ---- Pazartesi: güvenli liman (support) — desteğin türünü sorar ----
+@ pack=gunluk tone=light depth=1 construct=support te=destek fu=validate
+
+# v120_gu_dl_15 daily fmt=choice depth=2
+tr: Bu haftanın yükü en çok nereden geliyor? // İş ya da okul // Yol ve koşturma // Para ve faturalar // Aile ve misafir işleri // Pek bir yük yok
+
+# v120_gu_dl_16 daily fmt=choice ev=girme_2015
+tr: Bugün senin için ne yapsam daha çok işine yarar? // Sadece dinlemen yeter // Bir işimi üstlenmen // Beni biraz güldürmen // Bana biraz alan tanıman
+
+# v120_gu_dl_17 daily depth=2
+tr: Bu hafta önünde seni biraz geren bir gün var mı? O gün sana ne iyi gelir?
+
+# v120_gu_dl_18 daily pres=would_you_rather fmt=binary ev=girme_2015
+tr: Bir sıkıntını anlatırken hangisi daha iyi gelir? // Biraz akıl vermen // Sadece dinlemen
+
+# v120_gu_dl_19 daily pres=would_you_rather fmt=binary
+tr: Yoğun bir haftanın akşamlarında hangisi sana daha iyi gelir? // Birlikte bir şey yapmak // Biraz kendi başıma dinlenmek
+
+# v120_gu_dl_20 daily pres=check_in fmt=scale
+tr: Bu hafta önündeki işler için ne kadar desteğe ihtiyacın var? // Kendim hallederim // Bir el iyi olur
+
+# v120_gu_dl_21 daily pres=check_in fmt=scale
+tr: Bugün ne kadar konuşmak istiyorsun? // Biraz sessizlik lazım // Anlatacak çok şey var
+
+# v120_gu_dl_22 daily pres=tiny_challenge fu=action
+tr: Bu akşam birbirinizin küçük bir işini üstlenmeye ne dersiniz? Sen hangi işi aldın?
+
+# v120_gu_dl_23 daily
+tr: Bu hafta seni en çok ne rahatlattı: bir şarkı, bir yürüyüş, bir insan?
+
+# v120_gu_dl_24 daily pres=conversation depth=2 ev=falconier_2015
+tr: Yoğun bir dönemde birbirimize en çok neyin iyi geldiğini bugün konuşmak ister misiniz?
+
+# v120_gu_dl_25 daily depth=2 ev=girme_2015
+tr: Yorgun bir günde biraz yalnız kalmak istersen, bunu bana nasıl söylemek istersin?
+
+# v120_gu_dl_26 daily
+tr: Bu hafta kendine iyi bakmak için ne yaptın, ne yapmak isterdin?
+
+# v120_gu_dl_27 daily pres=memory_prompt depth=2 fu=curiosity
+tr: Zor bir haftayı birlikte atlattığımız bir zamanı hatırlıyor musun? Bizi o zaman ne taşımıştı?
+
+// ---- Salı: merak ----
+@ pack=gunluk tone=light depth=1 construct=curiosity te=merak fu=curiosity
+
+# v120_gu_dl_28 daily
+tr: Bu aralar kafanda dönüp duran bir soru var mı?
+
+# v120_gu_dl_29 daily construct=self_disclosure depth=2 te=yakınlık
+tr: Bu aralar hangi konuda kendini acemi hissediyorsun?
+
+// ---- Çarşamba: oyun ----
+@ pack=gunluk tone=light depth=1 construct=play te=neşe fu=curiosity ev=none
+
+# v120_gu_dl_30 daily
+tr: Bugün yaşadığın bir anı maç spikeri gibi anlatsan nasıl anlatırdın?
+
+# v120_gu_dl_31 daily pres=tiny_challenge
+tr: Bugün gördüğünüz en tuhaf şeyi birbirinize tek cümleyle yazmaya ne dersiniz? Sen ne gördün?
+
+# v120_gu_dl_32 daily
+tr: Evimizin bir maskotu olsa ne olurdu?
+
+// ---- Perşembe: takdir (eşi öven, somut) ----
+@ pack=gunluk tone=light depth=1 construct=appreciation te=takdir fu=curiosity
+
+# v120_gu_dl_33 daily
+tr: Arkadaşlarına benden bahsederken en çok neyi anlatıyorsun?
+
+# v120_gu_dl_34 daily depth=2 ev=algoe_2016
+tr: Benim hangi huyumu keşke herkes görse dersin?
+
+# v120_gu_dl_35 daily
+tr: Kalabalık bir ortamda beni izlerken hoşuna giden bir hâlim var mı?
+
+# v120_gu_dl_36 daily pres=memory_prompt depth=2 ev=algoe_2016
+tr: Zor bir anda nasıl davrandığımı görüp “iyi ki” dediğin bir an hatırlıyor musun?
+
+# v120_gu_dl_37 daily pres=tiny_challenge ev=algoe_2016
+tr: Bugün birbirinize, karşınızdakinin sevdiğiniz bir huyunu ve nedenini tek cümleyle yazmaya ne dersiniz? Hangi huyu seçtin?
+
+# v120_gu_dl_38 daily pres=memory_prompt depth=2
+tr: Benim birine iyi davrandığımı görüp etkilendiğin bir anı hatırlıyor musun?
+
+# v120_gu_dl_39 daily pres=conversation depth=2
+tr: Birbirinizde en çok güvendiğiniz özelliği bugün söylemek ister misiniz?
+
+# v120_gu_dl_40 daily te=neşe
+tr: Senin gözünden benim en komik yanım ne?
+
+# v120_gu_dl_41 daily
+tr: Benim yaptığım hangi yemeği ya da işi kimseninkine değişmezsin?
+
+# v120_gu_dl_42 daily
+tr: Benim hangi alışkanlığım evimizi daha güzel bir yer yapıyor?
+
+# v120_gu_dl_43 daily depth=2 te=yakınlık
+tr: Benimle tanıştıktan sonra hayatında güzelleşen küçük bir şey ne?
+
+// ---- Cuma: iyi haber (capitalization) ----
+@ pack=gunluk tone=light depth=1 construct=capitalization te=neşe fu=capitalize
+
+# v120_gu_dl_44 daily
+tr: Bu hafta “oh be” dediğin bir an oldu mu?
+
+# v120_gu_dl_45 daily
+tr: Bu hafta bir arkadaşından ya da ailenden gelen güzel bir haber oldu mu?
+
+# v120_gu_dl_46 daily pres=check_in fmt=scale
+tr: Bu hafta küçük şeylerden ne kadar keyif alabildin? // Pek alamadım // Bol bol aldım
+
+# v120_gu_dl_47 daily pres=tiny_challenge
+tr: Bu haftanın sevindiren bir anından birer fotoğrafı birbirinize göstermeye ne dersiniz? Sen hangi anı seçtin?
+
+# v120_gu_dl_48 daily pres=memory_prompt depth=2 te=yakınlık ev=gable_2004
+tr: Benim adıma en çok sevindiğin gün hangisiydi?
+
+# v120_gu_dl_49 daily
+tr: Bu hafta beklemediğin bir şey iyi gitti mi?
+
+# v120_gu_dl_50 daily
+tr: Bu hafta seni şaşırtan güzel bir rastlantı oldu mu?
+
+# v120_gu_dl_51 daily pres=conversation
+tr: Bu hafta ikinizin de “bugün şanslıydım” dediği bir an var mı? Birbirinize anlatmak ister misiniz?
+
+# v120_gu_dl_52 daily depth=2
+tr: Son zamanlarda daha iyiye giden bir şey var mı: bir alışkanlık, bir iş, bir dostluk?
+
+# v120_gu_dl_53 daily pres=check_in fmt=scale
+tr: Bu hafta iyi giden şeyler ne kadar çoktu? // Birkaç tane // Saymakla bitmez
+
+# v120_gu_dl_54 daily
+tr: Bu ay ilk kez yaptığın, küçük de olsa bir şey var mı?
+
+# v120_gu_dl_55 daily
+tr: Bugün yaptığın ve “bunu iyi yaptım” dediğin küçük bir iş var mı?
+
+// ---- Cumartesi: yenilik ve güvenli üs (self_expansion) ----
+@ pack=gunluk tone=light depth=1 construct=self_expansion te=hayal fu=action
+
+# v120_gu_dl_56 daily depth=2 te=destek ev=feeney_2004
+tr: Bu aralar peşinden gittiğin bir hedef var mı? Sana nasıl destek olabilirim?
+
+# v120_gu_dl_57 daily pres=tiny_challenge ev=aron_2000
+tr: Bu hafta sonu ikinizin de hiç gitmediği bir sokakta yarım saat yürümeye ne dersiniz? Nereyi seçtiniz?
+
+# v120_gu_dl_58 daily pres=would_you_rather fmt=binary
+tr: Bu ay birlikte hangisini deneyelim? // Bir atölye ya da kurs // Hiç gitmediğimiz bir şehir
+
+# v120_gu_dl_59 daily depth=2 te=takdir fu=curiosity ev=drigotas_1999
+tr: Bende son zamanlarda büyüdüğümü, değiştiğimi gördüğün bir şey var mı?
+
+# v120_gu_dl_60 daily pres=tiny_challenge depth=2 te=destek ev=feeney_2004
+tr: Bugün birbirinize bu ay yapmak istediğiniz bir şeyi sorup ilk küçük adımı bulmaya ne dersiniz? Ne çıktı?
+
+// ---- Pazar: anı, anlam, onarım (gün olumlu biter) ----
+@ pack=gunluk tone=light depth=1 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_gu_dl_61 daily pres=conversation depth=2 fu=capitalize
+tr: Bu haftayı kapatırken, ikinizin de “bunu iyi yaptık” dediği bir şey var mı? Konuşmak ister misiniz?
+
+# v120_gu_dl_62 daily construct=repair depth=2 risk=R1 te=onarım fu=validate
+tr: Bu hafta aramızda küçük bir aksilik olduysa, şimdi düşününce hangisine gülebiliyorsun?
+
+# v120_gu_dl_63 daily pres=memory_prompt
+tr: Geçen yıl bu zamanlar ne yapıyorduk, hatırlıyor musun?
+
+# v120_gu_dl_64 daily pres=memory_prompt
+tr: Birlikte ilk kez yaptığımız bir şeyi hatırlıyor musun? Aklında en çok ne kaldı?

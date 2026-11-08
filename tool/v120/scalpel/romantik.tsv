@@ -1,0 +1,156 @@
+d_008	keep	K		
+d_013	keep	K		
+d_019	keep	K		
+d_027	keep	K		
+d_035	keep	K		
+d_045	keep	K		
+d_057	retag	R6	construct=shared_meaning	ortak anıyı hatırlama: ortak anlam, iyi haber değil
+d_061	keep	K		
+d_070	keep	K		
+d_073	keep	K		
+d_078	keep	K		
+d_105	cut	C8		v112_ro_dl_04 aynı anı (beklenmedik iyilik/sürpriz); ifade de karışık
+d_109	rewrite	R5		emir kipi (söyleyin, sonra yaz) → davet
+d_110	cut	C8		teşekkür görevi takdir_minnet şeridinde; üstelik emir kipi
+d_115	cut	C8		not bırakma: v112_ro_dl_02 ve d_070 aynı fikir; emir kipi
+d_134	keep	K		
+d_138	keep	K		
+d_143	cut	C8		d_057 ile aynı fikir (sıradan ama güzel an)
+d_148	keep	K		
+d_192	cut	C7 C8		buluşma öncesi kontrol trivia; pr_flortoz_01 ile aynı
+d_199	cut	C7		"birinden" genel; ilişkiye kanca yok
+d_208	retag	R6	construct=responsiveness	ilgi çağrısına (video) karşılık beklentisi
+v107_d_17	cut	C8		dokunuş tercihleri dokunus konusunda (sirala/günlük)
+v107_d_18	rewrite	R1		"en son ne zaman" sayaç gibi okunuyor → olumlu anı
+v112_ro_dl_01	keep	K		
+v112_ro_dl_02	keep	K		
+v112_ro_dl_03	keep	K		
+v112_ro_dl_04	keep	K		
+v112_ro_dl_05	keep	K		
+v105_te_romantik_01	cut	C1		guess emekli: eşi tahmin sınavı
+v105_te_romantik_02	cut	C1		guess emekli: eşi tahmin sınavı
+v105_te_romantik_03	cut	C1		guess emekli: eşi tahmin sınavı
+v105_te_romantik_04	cut	C1		guess emekli: eşi tahmin sınavı
+v105_te_romantik_05	cut	C1		guess emekli: eşi tahmin sınavı
+v105_te_romantik_06	cut	C1		guess emekli: eşi tahmin sınavı
+v105_te_romantik_07	cut	C1		guess emekli: eşi tahmin sınavı
+v105_te_romantik_08	cut	C1		guess emekli: eşi tahmin sınavı
+v105_te_romantik_09	cut	C1		guess emekli: eşi tahmin sınavı
+v105_te_romantik_10	cut	C1		guess emekli: eşi tahmin sınavı
+v105_te_romantik_11	cut	C1		guess emekli: eşi tahmin sınavı
+v105_ht_romantik_01	cut	C8		mum ışığı/yıldız wyr_romantik_03 içinde
+v105_ht_romantik_02	cut	C8		el ele/sarılmak dokunus hızlı turunda
+v105_ht_romantik_03	cut	C8		mektup/sesli mesaj wyr_romantik_02 ve v108_hz_romantik_06
+v105_ht_romantik_04	cut	C7		bağlamsız çiçek/çikolata
+v105_ht_romantik_05	cut	C7		bağlamsız gün doğumu/batımı
+v105_ht_romantik_06	rewrite	R4		başlık gibi, büyük harfli ikilik → düğün dansı
+v105_ht_romantik_07	rewrite	R4		başlık gibi → doğum günü hediyesi bağlamı
+v105_ht_romantik_08	cut	C8		v108_hz_romantik_05 ile aynı
+v105_ht_romantik_09	cut	C8		takma ad tot_romantik_09 yeniden yazımında
+v105_ht_romantik_10	cut	C8		öpücük tercihleri dokunus konusunda
+v105_ht_romantik_11	rewrite	R4		başlık gibi → bizim şarkımız/filmimiz
+v105_ht_romantik_12	rewrite	R4		başlık gibi → yılbaşı gecesi seçimi
+v105_ht_romantik_13	cut	C6		yanlış ikilik; Sevgililer Günü gs_romantik_05 içinde
+v105_ht_romantik_14	cut	C8		kaçamak seçimi yeni sirala maddesinde
+v105_ht_romantik_15	rewrite	R4		başlık gibi → yaz akşamı seçimi
+v108_hz_romantik_01	keep	K		
+v108_hz_romantik_03	cut	C8		söz/davranış v105_kk_romantik_04 ile aynı
+v108_hz_romantik_04	cut	C8		yıldönümü planı sirala yeniden yazımında
+v108_hz_romantik_05	keep	K		
+v108_hz_romantik_06	keep	K		
+v105_kk_romantik_01	cut	C2		"Partnerim … hissettirir": eşi puanlıyor
+v105_kk_romantik_02	rewrite	R1		ilişki hakkında genel inanç → kendi tercihi
+v105_kk_romantik_03	rewrite	R3		"-malı" norm cümlesi → Bize Göre
+v105_kk_romantik_04	retag	R6	construct=self_disclosure	kendi ifade biçimi
+v105_kk_romantik_05	cut	C6		herkes katılır; bilgi taşımıyor
+v105_kk_romantik_06	cut	C8		"Partnerimin" + sarılma dokunus Kaç Kalp maddelerinde
+v108_kk_romantik_01	cut	C2		ilişkiyi puanlıyor ("hiç bırakmadık")
+v108_kk_romantik_02	keep	K		
+v108_kk_romantik_03	cut	C2 C8		çekimi puanlıyor; v112_fl_kk_03 aynı fikir
+v108_kk_romantik_04	cut	C6		sosyal istenirlik; onarım konusu
+v108_kk_romantik_05	keep	K		
+v108_kk_romantik_06	cut	C2		eşin yanında rahatlığı puanlıyor; d_045 olumlu hâli soruyor
+gs_romantik_01	retag	R6	construct=self_disclosure	yapı içerikten: kendini anlatma / tercih
+gs_romantik_02	retag	R6	construct=play	oyun: emoji
+gs_romantik_03	retag	R6	construct=play	oyun: telefondaki kayıt adı
+gs_romantik_04	retag	R6	construct=self_disclosure	yapı içerikten: kendini anlatma / tercih
+gs_romantik_05	retag	R6	construct=self_disclosure	yapı içerikten: kendini anlatma / tercih
+gs_romantik_06	cut	C7		son emoji: trivia
+gs_romantik_07	cut	C7		son koku: trivia
+pr_romantik_01	retag	R6	construct=self_disclosure	yapı içerikten: kendini anlatma / tercih
+pr_romantik_02	cut	C8		yıldönümü sürprizi wyr_romantik_01 ve sirala içinde
+pr_romantik_03	cut	C8		herkesin içinde sevgi: wyr_romantik_05
+pr_romantik_04	retag	R6	construct=self_disclosure	yapı içerikten: kendini anlatma / tercih
+pr_romantik_05	retag	R6	construct=appreciation	eşte şaşırtan güzel şey: takdir
+pr_romantik_06	retag	R6	construct=self_disclosure	yapı içerikten: kendini anlatma / tercih
+pr_romantik_07	cut	C7		atıştırmalık trivia
+pr_romantik_08	cut	C7		oturma yeri trivia
+pr_romantik_09	cut	C7		kahvaltı trivia
+pr_romantik_10	retag	R6	construct=appreciation	eşten gelen sözü saklamak: takdir
+pr_romantik_11	cut	C8		d_013 bizim şarkımız
+v105_ct_romantik_01	keep	K		
+v105_ct_romantik_02	keep	K		
+v105_ct_romantik_03	keep	K		
+rg_romantik_01	rewrite	C6 R3		üçüncü buluşma çiftte anlamsız → Bize Göre: "seni seviyorum" sıklığı
+rg_romantik_02	rewrite	R3		bayrak → Bize Göre (aylık anma)
+rg_romantik_03	rewrite	R3		bayrak → Bize Göre (ortak çalma listesi)
+rg_romantik_04	cut	C8		Sevgililer Günü bakışı gs_romantik_05
+rg_romantik_05	cut	C8		kalabalıkta sürpriz v108_wwyd_romantik_05
+rg_romantik_06	rewrite	R3		bayrak → Bize Göre (planı sırayla seçmek)
+rg_romantik_07	cut	C6		herkes yeşil der
+rg_romantik_08	cut	C6		herkes yeşil der
+v109_rg_romantik_01	cut	C6		herkes yeşil der
+v109_rg_romantik_02	cut	C6		herkes kırmızı der
+v105_sr_romantik_01	cut	C8		v108_sr_romantik_01 yeniden yazımıyla aynı
+v105_sr_romantik_02	cut	C9		sevgi dili kategorisi
+v105_sr_romantik_03	cut	C8		yıldönümü: v108_sr_romantik_05; ayrıca emir kipi
+v105_sr_romantik_04	cut	C8		jest tercihi pr_romantik_01
+v105_sr_romantik_05	cut	C8		v108_sr_romantik_01 ile aynı seçenekler
+v105_sr_romantik_06	rewrite	R4		başlık gibi istem → tam cümle
+v108_sr_romantik_01	rewrite	R4		başlık gibi istem → tam cümle
+v108_sr_romantik_02	cut	C9		sevgi dili kategorisi
+v108_sr_romantik_03	cut	C8		pr_romantik_06 aynı seçenekler
+v108_sr_romantik_04	rewrite	R4 R1		genel ilk buluşma → bizim ilk buluşmamız
+v108_sr_romantik_05	rewrite	R4		başlık gibi istem → tam cümle
+tot_romantik_01	cut	C7		bağlamsız çiçek/mektup; d_073 daha iyi
+tot_romantik_02	cut	C7		bağlamsız mum/gün batımı
+tot_romantik_03	cut	C8		sarılma/öpücük dokunus içinde; tier 1de yanlış yapı
+tot_romantik_04	cut	C7		bağlamsız müzik temposu
+tot_romantik_05	cut	C8		el ele yürüyüş dokunus v110_dk_tt_03
+tot_romantik_06	keep	K		
+tot_romantik_07	cut	C8		wyr_romantik_02 ve v108_hz_romantik_06
+tot_romantik_08	cut	C8		v108_hz_romantik_05
+tot_romantik_09	rewrite	R2		bağlamsız takma ad → hızlı turda seslenme tercihi
+wyr_romantik_01	keep	K		
+wyr_romantik_02	keep	K		
+wyr_romantik_03	keep	K		
+wyr_romantik_04	keep	K		
+wyr_romantik_05	keep	K		
+wyr_romantik_06	keep	K		
+wyr_romantik_07	keep	K		
+wyr_romantik_08	keep	K		
+v108_wwyd_romantik_01	keep	K		
+v108_wwyd_romantik_02	rewrite	R7		"ne yaparsınız/ikinizin" → tek kişiye sen
+v108_wwyd_romantik_03	rewrite	R3		üçüncü seçenek bozuk Türkçe; dört makul yol
+v108_wwyd_romantik_04	cut	C7		garson hatası: ilişkiye kanca yok
+v108_wwyd_romantik_05	keep	K		
+v112_ro_ww_01	keep	K		
+v112_ro_ww_02	retag	R6	construct=support	hasta eşe destek: güvenli liman
+v112_ro_ww_03	keep	K		
+v112_ro_ww_04	keep	K		
+v112_ro_ww_05	keep	K		
+wwyd_romantik_01	cut	C8		yağmurda buluşma v112_ro_ww_04
+wwyd_romantik_02	keep	K		
+wwyd_romantik_03	cut	C7		unutulan not: sohbet bırakmıyor
+wwyd_romantik_04	keep	K		
+wwyd_romantik_05	keep	K		
+v109_who_romantik_01	keep	K		
+v109_who_romantik_02	keep	K		
+who_romantik_01	cut	C4		kim daha çok beraber kalmak ister: yatırım karşılaştırması
+who_romantik_02	cut	C3 C8		öbürü unutur ima; v108_who_evlilik_01 aynı
+who_romantik_03	cut	C4		kim daha çok sarılmak ister
+who_romantik_04	rewrite	C4 R1		"daha iyi sürpriz yapar" yarışı → sevimli tuhaflık
+who_romantik_05	cut	C4		kim daha çok özlüyor
+who_romantik_06	retag	R6	construct=play	film zevki: oyun
+who_romantik_07	cut	C4		kim önce mesaj atar: yatırım karşılaştırması
+who_romantik_08	cut	C4		haberi kime önce söyler: sadakat yarışı

@@ -1,0 +1,92 @@
+v108_yk_d_01	rewrite	R2 R1		"sence" eşin anını tahmin ettiriyordu; artık kendi anını anlatıyor
+v108_yk_d_02	cut	C8		dokunuşla rahatlamak Dokunuş konusunda ve günlükte zaten var
+v108_yk_d_03	keep	K		
+v108_yk_d_04	cut	C7		yakınlık kancası yok; genel anı sorusu Anılar'ın işi
+v108_yk_d_05	keep	K		
+v108_yk_d_06	keep	K		
+v112_yk2_dl_01	keep	K		
+v112_yk2_dl_02	keep	K		
+v112_yk2_dl_03	keep	K		
+v112_yk2_dl_04	keep	K		
+v108_yk_ht_01	retag	R6	depth=2	tier 3 maddesi derinlik 1 olmaz
+v108_yk_ht_02	cut	C7		fotoğraf/mektup: yakınlıkla bağı yok
+v108_yk_ht_03	retag	R6	depth=2	tier 3 maddesi derinlik 1 olmaz
+v108_yk_ht_04	retag	R6	depth=2	tier 3 maddesi derinlik 1 olmaz
+v108_yk_ht_05	cut	C8		saç okşamak Dokunuş'ta var
+v108_yk_ht_06	cut	C7		şömine/yıldız: bağlamsız, yakınlık değil
+v108_yk_ht_07	cut	C8		sürpriz/planlı aynı konuda Bu mu O mu'da (tot_06)
+v108_yk_ht_08	cut	C8		yavaş/tutkulu Arzu'da (tt_01) daha iyi kurulmuş
+v108_yk_ht_09	cut	C8		konuşmak/sessizlik Dokunuş'ta var
+v108_yk_ht_10	cut	C7		evde/dışarıda: bağlamsız
+v108_yk_kk_01	rewrite	R7		"partnerimle" değiştirilemiyor; sevgilimle
+v108_yk_kk_02	rewrite	C2 R1		eşi puanlıyordu (saygı gösterir mi); kendi deneyimi: "bugün değil" güvenliği
+v108_yk_kk_03	rewrite	C2 R1		ilişkiyi puanlıyordu; somut güven anı
+v108_yk_kk_04	cut	C2		sıklıktan memnuniyet: sıklık sayacı + ilişkiye not
+v108_yk_kk_05	keep	K		
+v108_yk_kk_06	cut	C8		sonrasında sarılmak Yan Yana (pr_06) ve Bize Göre'de
+v109_kk_yakinlik_01	rewrite	C2 R1		"rahatça konuşabiliriz" ilişkiyi notluyordu; kendi bakışı
+v109_kk_yakinlik_02	cut	C2		"Partnerimin ilgisi": eşi puanlıyor, biçim de yasak
+v109_kk_yakinlik_03	rewrite	C2		bağ güçlü mü notu; kendi hissi
+v109_kk_yakinlik_04	cut	C2 C8		ilişkiyi puanlıyor; "yavaş gidelim" Yan Yana'da (v112_yk2_pr_01)
+v108_yk_pr_01	keep	K		
+v108_yk_pr_02	keep	K		
+v108_yk_pr_03	cut	C7 C8		genel sürpriz sorusu Flörtöz/Romantik'te
+v108_yk_pr_04	keep	K		
+v108_yk_pr_05	cut	C8 R4		istemi bağlamsız; aynı fikir Sırala v109_sr_03'te
+v108_yk_pr_06	keep	K		
+v109_pr_yakinlik_01	cut	C8		sakinleştiren dokunuş Dokunuş'ta
+v109_pr_yakinlik_02	retag	R6	construct=sexual_communication	"hayır" demenin yolu: cinsel iletişim
+v109_pr_yakinlik_03	cut	C8		akşamı özel kılan şey Romantik'te
+v109_pr_yakinlik_04	retag	R6	construct=sexual_communication	yakınlığı konuşma zamanı: cinsel iletişim
+v112_yk2_pr_01	keep	K		
+v112_yk2_pr_02	keep	K		
+v108_yk_rg_01	cut	C6		herkes "evet" der; rıza tartışmaya açılmaz
+v108_yk_rg_02	cut	C6		bariz
+v108_yk_rg_03	rewrite	C6 R3		Bize Göre: sormak mı akış mı, iki cevap da meşru
+v108_yk_rg_04	cut	C6		bariz
+v108_yk_rg_05	rewrite	R3		Bize Göre: sonrasında sarılıp konuşmak
+v108_yk_rg_06	cut	C6 C10		ikna etmek: baskı, norm değil
+v109_rg_yakinlik_01	cut	C6		bariz
+v109_rg_yakinlik_02	cut	C6 C8		bariz; ertesi gün söylemek Arzu Sen Olsan'da
+v109_rg_yakinlik_03	cut	C6		koz olarak kullanmak: bariz, norm değil
+v109_rg_yakinlik_04	cut	C6 C8		bariz; fikir Kaç Kalp'te (v109_kk_yakinlik_03 yeni hali)
+v108_yk_sr_01	keep	K		
+v108_yk_sr_02	rewrite	R4		başlık gibi; tam cümle
+v108_yk_sr_03	rewrite	R4		başlık gibi; tam cümle
+v108_yk_sr_04	rewrite	R4		başlık gibi; tam cümle
+v108_yk_sr_05	cut	C8		müzik/ışık/koku Arzu günlükte
+v109_sr_yakinlik_01	keep	K		
+v109_sr_yakinlik_02	cut	C9		söz/dokunuş/iş/zaman: sevgi dili kategorileri
+v109_sr_yakinlik_03	keep	K		
+v109_sr_yakinlik_04	retag	R6	construct=sexual_communication	"bugün değil" ihtiyacı: cinsel iletişim
+v109_sr_yakinlik_05	cut	C8		küçük jestler Dokunuş Sırala'da
+v108_yk_tot_01	cut	C7		mum/loş lamba: bilgi taşımıyor
+v108_yk_tot_02	retag	R6	depth=2	tier 3 maddesi derinlik 1 olmaz
+v108_yk_tot_03	keep	K		
+v108_yk_tot_04	cut	C8		müzik/sessizlik Flörtöz'de birebir
+v108_yk_tot_05	cut	C8		sabah/gece Arzu Sırala'da (sr_02)
+v108_yk_tot_06	keep	K		
+v108_yk_tot_07	cut	C8		fısıltı Hızlı Tur ve Flörtöz'de
+v108_yk_tot_08	retag	R6	depth=2	tier 3 maddesi derinlik 1 olmaz
+v109_tot_yakinlik_01	keep	K		
+v109_tot_yakinlik_02	keep	K		
+v108_yk_wwyd_01	keep	K		
+v108_yk_wwyd_02	keep	K		
+v108_yk_wwyd_03	keep	K		
+v108_yk_wwyd_04	keep	K		
+v108_yk_wwyd_05	keep	K		
+v109_wwyd_yakinlik_01	retag	R6	construct=sexual_communication	içerik cinsel iletişim, shared_meaning değil
+v109_wwyd_yakinlik_02	retag	R6	construct=sexual_communication	içerik cinsel iletişim
+v109_wwyd_yakinlik_03	retag	R6	construct=sexual_communication	içerik cinsel iletişim
+v109_wwyd_yakinlik_04	retag	R6	construct=sexual_communication	içerik cinsel iletişim
+v109_wwyd_yakinlik_05	retag	R6	construct=sexual_communication	içerik cinsel iletişim
+v108_yk_who_01	cut	C4		kim daha sık başlatır: istek karşılaştırması
+v108_yk_who_02	cut	C3		çekingenliği damgalıyor
+v108_yk_who_03	cut	C4		kim daha özenli: emek karşılaştırması
+v108_yk_who_04	cut	C8		sarılma Dokunuş'ta ve v109_who_01'de
+v108_yk_who_05	rewrite	R2		"daha iyi anlatır" beceri notu; ihtiyaç olarak
+v108_yk_who_06	cut	C8		sonrası sohbet Yan Yana'da
+v109_who_yakinlik_01	keep	K		
+v109_who_yakinlik_02	keep	K		
+v109_who_yakinlik_03	keep	K		
+v109_who_yakinlik_04	keep	K		

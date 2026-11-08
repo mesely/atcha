@@ -1,0 +1,270 @@
+// 1.2 neşter — arzu (Arzu, tier 3: iki eş de yakınlık içeriğini açtıysa görünür). Türkçe, yetişkin, zevkli, grafik değil.
+// Arzunun niteliği ve konuşulması; "daha çok her zaman daha iyi değil" (Muise 2016); kendiliğinden ve karşılık olarak uyanan arzu ikisi de normal.
+
+@ pack=arzu tone=flirty risk=R1 depth=3 construct=sexual_communication te=flört fu=curiosity
+
+// ---- yeniden yazımlar
+# v120_ar_ht_01 hizli_tur replaces=v109_arz_hz_03
+tr: Gece: çıplak uyumak mı, pijamayla mı? // Çıplak // Pijamayla
+
+# v120_ar_kk_01 kac_kalp replaces=v109_arz_kk_03 fu=validate
+tr: Sevgilimin bana arzuyla baktığını fark etmek beni çok heyecanlandırıyor.
+
+# v120_ar_sr_01 sirala replaces=v109_arz_sr_02
+tr: Sevişmek için sana en güzel gelen an hangisi? // Sabah uyanır uyanmaz // Duştan sonra // Akşam yemeğinden sonra // Gece yarısı // Tatilde
+
+# v120_ar_sr_02 sirala replaces=v109_arz_sr_03
+tr: Nereye dokunulması seni en çok eritir? // Ensem // Bel çukurum // İç kolum // Saçlarım // Kalçam
+
+# v120_ar_sr_03 sirala replaces=v109_arz_sr_05 construct=self_disclosure fu=validate
+tr: Kendinde en çekici bulduğun yanın hangisi? // Gözlerim // Ellerim // Sesim // Kokum // Gülüşüm
+
+# v120_ar_tt_01 this_or_that replaces=v109_arz_tt_04
+tr: Bu gece hangisi: baştan çıkaran olmak mı, baştan çıkarılmak mı? // Baştan çıkaran // Baştan çıkarılan
+
+// ---- Bize Göre
+@ pack=arzu tone=flirty risk=R1 depth=3 construct=sexual_communication te=flört fu=curiosity
+
+# v120_ar_bg_01 bize_gore replaces=v109_arz_rg_03
+tr: Yakınlığı başlatmayı çoğu zaman birimize bırakmak.
+
+# v120_ar_bg_02 bize_gore replaces=v109_arz_rg_04
+tr: Yatakta hoşumuza gideni o an, sözle söylemek.
+
+# v120_ar_bg_03 bize_gore
+tr: Canlarımız aynı anda istemediğinde, birimizin kendi başına keyif almasını doğal bulmak.
+
+# v120_ar_bg_04 bize_gore depth=2
+tr: Gün içinde birbirimize cesur, imalı mesajlar atmak.
+
+# v120_ar_bg_05 bize_gore fu=action
+tr: Birlikte erotik bir kitaptan bir bölüm okumak.
+
+# v120_ar_bg_06 bize_gore te=yakınlık
+tr: Bir dönem arzumuz azaldığında bunu saklamadan söylemek.
+
+# v120_ar_bg_07 bize_gore te=yakınlık
+tr: Yakınlık bir süre olmadığında bunu dert etmeyip akışına bırakmak.
+
+# v120_ar_bg_08 bize_gore
+tr: Sevişmeyi hep yatak odasıyla sınırlamamak.
+
+# v120_ar_bg_09 bize_gore depth=2
+tr: Gündüz, alışılmadık bir saatte yakınlaşmak.
+
+# v120_ar_bg_10 bize_gore
+tr: Eski ilişkilerimizdeki yakınlıkları hiç konuşmamak.
+
+# v120_ar_bg_11 bize_gore depth=2 fu=action
+tr: Tatile çıkınca yakınlığı da planın bir parçası saymak.
+
+// ---- Merdiven (5 kart; derinlik 2'den 3'e, arzu ve yakınlık üzerine kademeli açılma)
+@ pack=arzu tone=flirty risk=R1 depth=2 construct=sexual_communication te=yakınlık fu=curiosity
+
+# v120_ar_mr_01 merdiven depth=2
+tr: Bana ilk kez çekim hissettiğin an aklında nasıl kalmış?
+
+# v120_ar_mr_02 merdiven depth=2
+tr: Bende seni hâlâ şaşırtan çekici bir ayrıntı ne?
+
+# v120_ar_mr_03 merdiven depth=2 te=flört
+tr: Benimle flört etmenin en sevdiğin yolu hangisi?
+
+# v120_ar_mr_04 merdiven depth=2
+tr: Gün içinde seni bana doğru çeken küçük şeyler neler oluyor?
+
+# v120_ar_mr_05 merdiven depth=2
+tr: Hangi koku, şarkı ya da yer sana bizim yakın anlarımızı hatırlatıyor?
+
+# v120_ar_mr_06 merdiven depth=2 te=flört
+tr: Seni etkileyen bir film ya da dizi sahnesi var mı, neden o?
+
+# v120_ar_mr_07 merdiven depth=3
+tr: Arzunla ilgili kendinde yeni keşfettiğin bir şey var mı?
+
+# v120_ar_mr_08 merdiven depth=3 fu=validate
+tr: Yakınlıkta kendini en çok görülmüş hissettiğin an hangisiydi?
+
+# v120_ar_mr_09 merdiven depth=3 fu=validate ev=mallory_2022
+tr: Bir “hayır”ımı ya da “bugün değil”imi duyduğunda içinden neler geçiyor?
+
+# v120_ar_mr_10 merdiven depth=3 construct=self_disclosure
+tr: Arzu ve yakınlık hakkında konuşmayı kimden, nereden öğrendin?
+
+# v120_ar_mr_11 merdiven depth=3 te=hayal
+tr: Yıllar geçtikçe aramızdaki arzunun nasıl değişmesini isterdin?
+
+# v120_ar_mr_12 merdiven depth=3 fu=validate
+tr: Bedeninle ilgili, yakınken benden duymak istediğin bir cümle var mı?
+
+// ---- Hızlı Tur
+@ pack=arzu tone=flirty risk=R1 depth=2 construct=play te=flört fu=none
+
+# v120_ar_ht_02 hizli_tur
+tr: Baştan çıkarma: yavaş bir dans mı, cesur bir bakış mı? // Yavaş bir dans // Cesur bir bakış
+
+# v120_ar_ht_03 hizli_tur
+tr: Bir sürpriz: yeni bir iç çamaşırı mı, yeni bir parfüm mü? // Yeni iç çamaşırı // Yeni parfüm
+
+# v120_ar_ht_04 hizli_tur depth=3 construct=sexual_communication
+tr: Sevişirken: göz göze mi, gözler kapalı mı? // Göz göze // Gözler kapalı
+
+# v120_ar_ht_05 hizli_tur
+tr: Masaj yağı: kokulu mu, kokusuz mu? // Kokulu // Kokusuz
+
+# v120_ar_ht_06 hizli_tur depth=3 construct=sexual_communication
+tr: Sevişirken: adımı söylemen mi, ne hissettiğini söylemen mi? // Adımı söylemen // Ne hissettiğini söylemen
+
+# v120_ar_ht_07 hizli_tur construct=sexual_communication
+tr: Arzun: bir anda mı gelir, yavaş yavaş mı uyanır? // Bir anda // Yavaş yavaş
+
+# v120_ar_ht_08 hizli_tur
+tr: Sabah: alarmdan önce bir sarılma mı, alarmdan sonra bir kaçamak mı? // Alarmdan önce sarılma // Alarmdan sonra kaçamak
+
+# v120_ar_ht_09 hizli_tur
+tr: Sende en çekici bulduğum: şık hâlin mi, evdeki rahat hâlin mi? // Şık hâlin // Evdeki rahat hâlin
+
+# v120_ar_ht_10 hizli_tur
+tr: Dokunuş: parmak uçlarıyla mı, avuç içiyle mi? // Parmak uçlarıyla // Avuç içiyle
+
+# v120_ar_ht_11 hizli_tur
+tr: Kaçamak bir öpüşme: asansörde mi, arabada mı? // Asansörde // Arabada
+
+# v120_ar_ht_12 hizli_tur
+tr: Kulağına: tatlı bir söz mü, yaramaz bir söz mü? // Tatlı bir söz // Yaramaz bir söz
+
+# v120_ar_ht_13 hizli_tur depth=3
+tr: Bir dokunuş: kumaşın üstünden mi, ten tene mi? // Kumaşın üstünden // Ten tene
+
+# v120_ar_ht_14 hizli_tur
+tr: Öpüşme: duvara yaslanarak mı, yatağa uzanarak mı? // Duvara yaslanarak // Yatağa uzanarak
+
+# v120_ar_ht_15 hizli_tur
+tr: Duymak istediğin: “çok güzelsin” mi, “seni istiyorum” mu? // “Çok güzelsin” // “Seni istiyorum”
+
+// ---- Kaç Kalp
+@ pack=arzu tone=flirty risk=R1 depth=3 construct=sexual_communication te=yakınlık fu=validate
+
+# v120_ar_kk_02 kac_kalp ev=mallory_2022
+tr: Arzum çoğu zaman önceden değil, yakınlaşmaya başlayınca uyanıyor.
+
+# v120_ar_kk_03 kac_kalp depth=2 construct=self_expansion
+tr: Uzun zamandır birlikte olsak da sevgilimi yeniden keşfetmek beni heyecanlandırıyor.
+
+# v120_ar_kk_04 kac_kalp
+tr: “Hayır” dediğimde “peki ne istersin?” diye sorulması hoşuma gidiyor.
+
+# v120_ar_kk_05 kac_kalp depth=2 te=flört
+tr: Sevgilimi bir işe kendini kaptırmışken görmek bana çok çekici geliyor.
+
+# v120_ar_kk_06 kac_kalp
+tr: Sevişmenin bir “sona” varması gerekmiyor; yolun kendisi bana yetiyor.
+
+// ---- Yan Yana
+@ pack=arzu tone=flirty risk=R1 depth=3 construct=sexual_communication te=yakınlık fu=curiosity
+
+# v120_ar_pr_01 predict depth=2 te=flört
+tr: Uzun bir ayrılıktan sonraki ilk gece nasıl olsun isterdin? // Kapıdan girer girmez // Önce yemek, sonra yavaş yavaş // Önce uzun bir sohbet // Bir duş ve uzun bir sarılma
+
+# v120_ar_pr_02 predict fu=validate
+tr: Arzunun azaldığı günlerde sana en çok ne iyi gelir? // Baskısız bir sarılma // Konuşmak // Kendime biraz zaman // Birlikte gülmek // Hiçbir şey beklenmemesi
+
+# v120_ar_pr_03 predict
+tr: Bir fantezini paylaşmak sana nasıl gelir? // Çok heyecanlı // Biraz utandırıcı // Önce onun anlatmasını beklerim // Henüz zor
+
+# v120_ar_pr_04 predict
+tr: Seni bana çeken şey zamanla değişti mi? // Hep aynı şey // Çekimden yakınlığa kaydı // Yakınlıktan oyuna kaydı // Her yıl başka bir şey
+
+# v120_ar_pr_05 predict construct=repair
+tr: Bir tartışmadan sonra yakınlaşmak sana nasıl gelir? // Barıştıktan sonra çok güzel // Önce tam konuşmamız lazım // Bazen barışmanın yolu olur // Bir gün beklemek isterim
+
+// ---- Sırala
+# v120_ar_sr_04 sirala
+tr: Arzunu en çok hangi duygu besler? // Güven // Özlem // Merak // Hayranlık // Oyunbazlık
+
+# v120_ar_sr_05 sirala construct=self_expansion
+tr: Uzun bir ilişkide arzuyu en çok ne canlı tutar? // Yeni şeyler denemek // Birbirimize alan bırakmak // Flörtü hiç bırakmamak // Birlikte kaçamaklar // Açıkça konuşmak
+
+# v120_ar_sr_06 sirala depth=2 construct=self_expansion te=hayal fu=action
+tr: Birlikte hangi küçük maceraya en çok varsın? // Gece yarısı denize girmek // Bir otelde sürpriz gece // Arabada uzun bir öpüşme // Bir dans kursu // Sabaha kadar uyumamak
+
+# v120_ar_sr_07 sirala depth=2 te=flört fu=action
+tr: Birbirimizi baştan çıkarmak için hangisini denemek istersin? // Gün boyu süren bir mesaj oyunu // Bir randevu gecesi // Evde kostümlü bir akşam // Bir masaj gecesi // Birlikte banyo
+
+# v120_ar_sr_08 sirala
+tr: İlişkimizin hangi dönemi arzunu en çok besledi? // İlk aylar // Bir tatil // Uzun bir ayrılıktan sonrası // Zor bir dönemden sonrası // Şu an
+
+# v120_ar_sr_09 sirala depth=2 fu=action
+tr: Bir kaçamak gecenin en heyecanlı kısmı hangisi? // Planlamak // Yola çıkmak // Odaya ilk giriş // Gece // Ertesi sabah
+
+# v120_ar_sr_10 sirala construct=self_disclosure
+tr: Kendini en çok hangi hâlde arzulu hissedersin? // Dinlenmiş bir sabah // Spordan sonra // Bir başarıdan sonra // Tatilde // Biraz özlem birikince
+
+// ---- Bu mu, O mu?
+@ pack=arzu tone=flirty risk=R1 depth=3 construct=sexual_communication te=flört fu=curiosity
+
+# v120_ar_tt_02 this_or_that
+tr: Fantezi: anlatmak mı, gizemli bırakmak mı? // Anlatmak // Gizemli bırakmak
+
+# v120_ar_tt_03 this_or_that depth=2 construct=play
+tr: Bir akşam: şık bir yemekten sonra mı, evde pijamalarla mı? // Şık bir yemekten sonra // Evde pijamalarla
+
+# v120_ar_tt_04 this_or_that
+tr: Bir sevişme: sessizce başlamak mı, gülerek başlamak mı? // Sessizce // Gülerek
+
+# v120_ar_tt_05 this_or_that construct=self_expansion
+tr: Seni en çok yeni bir şey mi heyecanlandırır, en sevdiğimiz şeyi tekrar etmek mi? // Yeni bir şey // En sevdiğimiz şey
+
+# v120_ar_tt_06 this_or_that
+tr: Tutku: ani bir kaçamak mı, günlerce beklenen bir gece mi? // Ani bir kaçamak // Beklenen bir gece
+
+// ---- Sen Olsan Ne Yapardın? (seçeneklerin hepsi makul)
+@ pack=arzu tone=flirty risk=R1 depth=3 construct=sexual_communication te=flört fu=curiosity
+
+# v120_ar_ww_01 what_would_you_do depth=2
+tr: Sevgilin sana cesur bir mesaj attı ama sen toplantıdasın. Ne yaparsın? // Kısa bir emojiyle cevap veririm // “Akşama sakla” yazarım // Aynı cesaretle karşılık veririm // Toplantıdan sonra ararım
+
+# v120_ar_ww_02 what_would_you_do construct=responsiveness te=duyarlılık fu=validate
+tr: Sevgilin bugün kendini hiç çekici hissetmediğini söyledi. Ne yaparsın? // Onda neyi sevdiğimi tek tek söylerim // Sarılıp bir şey demem // Neden öyle hissettiğini sorarım // Onu güldürecek bir şey yaparım
+
+# v120_ar_ww_03 what_would_you_do
+tr: İkinizin de canı istiyor ama evde misafir kalıyor. Ne yaparsın? // Gece sessizce bir kaçamak yaparız // Yarına söz veririz // Gizlice öpüşüp yetiniriz // İlk boş akşamı planlarız
+
+# v120_ar_ww_04 what_would_you_do fu=validate
+tr: Uzun bir aradan sonra ilk kez yakınlaşıyorsunuz ve biraz tuhaf hissediyorsun. Ne yaparsın? // Bunu gülerek söylerim // Acele etmeden yavaşlarım // Sadece sarılarak başlarım // Akışa bırakıp sonra konuşuruz
+
+# v120_ar_ww_05 what_would_you_do construct=appreciation te=takdir
+tr: Sevgilin, sevişirken çok hoşuna giden bir şeyi ertesi gün sana anlattı. Ne yaparsın? // Teşekkür eder, aklımda tutarım // Ben de bir şey anlatırım // Ayrıntısını sorarım // Utanıp gülerim
+
+# v120_ar_ww_06 what_would_you_do depth=2
+tr: Bir film sahnesi ikinizi de etkiledi ve birbirinize baktınız. Ne yaparsın? // Filmi durdururum // Elini tutup filmin bitmesini beklerim // Şakayla laf atarım // Bir şey demeden yaklaşırım
+
+# v120_ar_ww_07 what_would_you_do depth=2
+tr: Sevgilin yeni aldığı bir şeyi giyip “Nasıl olmuş?” diye sordu. Ne yaparsın? // Gözlerimle cevap veririm // Uzun uzun iltifat ederim // Şakayla “çıkarmak lazım” derim // Yaklaşıp sarılırım
+
+# v120_ar_ww_08 what_would_you_do depth=2
+tr: Gün ortasında aklına sevgilinle ilgili çok çekici bir an geldi. Ne yaparsın? // Ona hemen yazarım // Akşama saklarım // Kendi kendime gülümserim // Sesli bir mesaj atarım
+
+// ---- Hangimiz?
+@ pack=arzu tone=flirty risk=R1 depth=2 construct=play te=neşe fu=none
+
+# v120_ar_wm_01 who_more
+tr: Hangimiz bir öpücüğü bilerek yarıda bırakıp bekletir?
+
+# v120_ar_wm_02 who_more
+tr: Hangimiz günün ortasında habersizce bir öpücük çalar?
+
+# v120_ar_wm_03 who_more
+tr: Hangimiz yakınlaşmadan önce saçını, kokusunu bir kez daha kontrol eder?
+
+# v120_ar_wm_04 who_more
+tr: Hangimiz yeni bir iç çamaşırıyla sürpriz yapmaya daha meraklı?
+
+# v120_ar_wm_05 who_more
+tr: Hangimiz güzel bir gecenin ertesi sabahı şarkı mırıldanır?
+
+# v120_ar_wm_06 who_more
+tr: Hangimiz “bu akşam erken mi yatsak?” cümlesini anlamlı bir gülümsemeyle söyler?
+
+# v120_ar_wm_07 who_more
+tr: Hangimiz bir masajı yavaş yavaş başka yerlere kaydırır?

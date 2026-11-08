@@ -1,0 +1,83 @@
+v112_ge_dl_01	keep	K		sıradan sabah hayali, sıcak
+v112_ge_dl_02	keep	K		küçük söz
+v112_ge_dl_03	keep	K		ortak hayale ilk adım daveti
+v112_ge_dl_04	keep	K		gerçekleşen hayal anısı
+v112_ge_dl_05	keep	K		bir yıl boş zaman ikilemi
+v108_kk_gelecek_01	cut	C2		bağlılığı puanlıyor; yasak biçim
+v108_kk_gelecek_02	cut	C2		ilişkiyi puanlıyor
+v108_kk_gelecek_03	cut	C1		"aynı şeyi düşünüyoruz" benzerlik puanı
+v108_kk_gelecek_04	cut	C8		gözden geçirme/liste fikri v108_kk_gelecek_06'da
+v108_kk_gelecek_05	cut	C2		ilişkinin geleceğini puanlıyor
+v108_kk_gelecek_06	keep	K		ortak liste, kendi hissi
+v109_kk_gelecek_01	cut	C2		birlikte yaşlanmayı puanlamak; az kalp yan yana yaralar
+v109_kk_gelecek_02	cut	C2		ilişkiyi puanlıyor
+v109_kk_gelecek_03	keep	K		ortak hedef heyecanı
+v109_kk_gelecek_04	retag	R6	construct=autonomy	kendi hayalleri ve ortak hayal
+gs_gelecek_01	keep	K		bir sonraki tatil, ortak plan
+gs_gelecek_02	cut	C7		semt araştırma ölçeği trivia
+gs_gelecek_03	keep	K		evcil hayvan adı, oyunlu
+gs_gelecek_04	cut	C8		k_be_d_04 "olmazsa olmaz" ev özelliği ile aynı
+gs_gelecek_05	retag	R6	depth=2	yetmiş yaşında pazar, hayal
+gs_gelecek_06	keep	K		gezi listesi
+gs_gelecek_07	cut	C7		not alınan fikir, sohbet bırakmıyor
+pr_gelecek_01	retag	R6	construct=shared_meaning	on yıl sonra nerede
+pr_gelecek_02	cut	C8		"bir gün mutlaka" kova listesi, günlükte ve başka konularda var
+pr_gelecek_03	cut	C8		plan sevgisi wyr_gelecek_04'te
+pr_gelecek_04	retag	R6	construct=shared_meaning	emeklilik günleri
+pr_gelecek_05	cut	C8		v112_ge_dl_03 ortak hayal ile aynı
+pr_gelecek_06	retag	R6	construct=self_disclosure	taşınmanın zorluğu
+pr_gelecek_07	cut	C7		market/kütüphane trivia
+pr_gelecek_08	retag	R6	construct=self_disclosure	gelecekte azaltmak istenen şey
+pr_gelecek_09	retag	R6	construct=self_expansion	bir yıl beceri
+pr_gelecek_10	cut	C8		yürünebilirlik tot_gelecek_07'de
+pr_gelecek_11	cut	C8		v112_ge_dl_02 küçük söz ile aynı
+v112_ge_rg_01	rewrite	R3		planı önce kendi içinde netleştirme bize_gore
+v112_ge_rg_02	rewrite	R3		hayali gerçekleşene kadar saklama (nazar) bize_gore
+v112_ge_rg_03	cut	C8		hayal listesi v108_kk_gelecek_06'da
+v112_ge_rg_04	rewrite	R3		hayale önce hesapla bakma bize_gore
+v112_ge_rg_05	rewrite	R3		küçük adımla başlama bize_gore
+v105_sr_gelecek_01	rewrite	R4		başlık gibi; "evlilik" seçeneği evli çiftlere uymuyor
+v105_sr_gelecek_02	cut	C8		yaşanacak yer başka maddelerde (pr_gelecek_01, tot_01)
+v105_sr_gelecek_03	cut	C8		emeklilik pr_gelecek_04 ile aynı
+v105_sr_gelecek_04	rewrite	R4		başlık gibi; birlikte öğrenme
+v105_sr_gelecek_05	rewrite	R4		başlık gibi; gelecekte öncelik
+v108_sr_gelecek_01	cut	C8		v105_sr_gelecek_05 öncelik sıralaması ile aynı
+v108_sr_gelecek_02	keep	K		önümüzdeki yıl dilekleri
+v108_sr_gelecek_03	cut	C8		yaşlılıkta yapılacaklar pr_gelecek_04 ile aynı
+v108_sr_gelecek_04	cut	C8		evde ihtiyaçlar k_be_d_04 ile aynı
+v108_sr_gelecek_05	keep	K		büyük adıma hazırlık
+tot_gelecek_01	keep	K		şehir mi doğa mı
+tot_gelecek_02	cut	C8		birlikte öğrenme sirala'da
+tot_gelecek_03	keep	K		deneme mi kalıcı mı
+tot_gelecek_04	keep	K		bahçe mi balkon mu, somut ev hayali
+tot_gelecek_05	keep	K		gezi ritmi
+tot_gelecek_06	keep	K		ortak proje mi ayrı uğraş mı
+tot_gelecek_07	keep	K		yürünebilirlik
+tot_gelecek_08	keep	K		esnek mi düzenli mi
+wyr_gelecek_01	cut	C8		kalabalık şehir/kasaba tot_gelecek_01 ile aynı
+wyr_gelecek_02	keep	K		erken mi geç emeklilik
+wyr_gelecek_03	rewrite	R4		"Bir gün hangisi?" çok kısa, bağlamsız
+wyr_gelecek_04	keep	K		plan mı sürpriz mi
+wyr_gelecek_05	keep	K		sıfırdan mı kök salmak mı
+wyr_gelecek_06	keep	K		yeni uğraş mı yeni şehir mi
+wyr_gelecek_07	cut	C8		tot_gelecek_07 ile aynı seçenek
+v108_wwyd_gelecek_01	keep	K		iki iş teklifi iki şehir
+v108_wwyd_gelecek_02	keep	K		macera mı dinlenme mi
+v108_wwyd_gelecek_03	keep	K		heyecan ve tereddüt, dinleme
+v108_wwyd_gelecek_04	keep	K		iddialı hedef listesi
+v108_wwyd_gelecek_05	keep	K		zamanlama ve yolculuk
+wwyd_gelecek_01	keep	K		farklı şehir hayalleri
+wwyd_gelecek_02	cut	C7		kurs saatleri, sohbet bırakmıyor
+wwyd_gelecek_03	cut	C7		program değişti, bağlamsız
+wwyd_gelecek_04	keep	K		semt farkı
+wwyd_gelecek_05	keep	K		hobi bütçesi
+v108_who_gelecek_01	keep	K		planlayan
+v108_who_gelecek_02	keep	K		taşınma hevesi
+v108_who_gelecek_03	keep	K		bahçe, sevimli
+v108_who_gelecek_04	keep	K		sabır, güçlü yan
+v108_who_gelecek_05	keep	K		iyimserlik
+who_gelecek_01	keep	K		sevimli
+who_gelecek_02	keep	K		sevimli
+who_gelecek_03	keep	K		sevimli
+who_gelecek_04	keep	K		sevimli
+who_gelecek_05	keep	K		sevimli

@@ -1,0 +1,228 @@
+// 1.2 neşter — cesur_gece (Cesur Gece, tier 3: iki eş de yakınlık içeriğini açtıysa görünür). Türkçe, yetişkin, oyunbaz.
+// Merak önce konuşulur; "belki" ve "hayır" meşrudur; ısrar norm değildir. Grafik değil, zevkli.
+
+@ pack=cesur_gece tone=flirty risk=R1 depth=3 construct=sexual_communication te=flört fu=curiosity
+
+// ---- yeniden yazımlar
+# v120_cg_dl_01 daily replaces=v109_cgc_dl_01
+tr: Birlikte denemeyi hiç düşünmediğin ama merak ettiğin bir şey var mı? Bir ipucu da yeter.
+
+# v120_cg_dl_02 daily replaces=v109_cgc_dl_02 te=yakınlık fu=validate
+tr: Bir sınırını bilmemi en çok istediğin konu hangisi?
+
+# v120_cg_sr_01 sirala replaces=v109_cgc_sr_02 te=yakınlık
+tr: Cesur bir gecede senin için en önemli olan hangisi? // Güvenli kelime // Önceden konuşmak // Her adımda onay // Durmak için bir işaret // Sonrasında sarılmak
+
+# v120_cg_sr_02 sirala replaces=v109_cgc_sr_03
+tr: Sevişirken hangi duyun seni en çok etkiler? // Dokunma // Duyma // Görme // Koku // Tat
+
+# v120_cg_sr_03 sirala replaces=v109_cgc_sr_04 te=hayal
+tr: Hangi rol oyunu sana daha çekici gelir? // Yeni tanışmış iki yabancı // Uzun ayrılıktan dönen sevgililer // Otel odasında gizli buluşma // Bir masaj seansı // İlk buluşmamızı yeniden oynamak
+
+# v120_cg_sr_04 sirala replaces=v109_cgc_sr_06
+tr: Hangi cümleyi duymak ya da söylemek seni daha çok heyecanlandırır? // Yavaş yavaş soyun // Gözlerini kapat // Dokunma, bekle // Yanıma gel // Bana ne istediğini anlat
+
+// ---- Bize Göre
+@ pack=cesur_gece tone=flirty risk=R1 depth=3 construct=sexual_communication te=flört fu=curiosity
+
+# v120_cg_bg_01 bize_gore replaces=v109_cgc_rg_01 ev=mallory_2022
+tr: Yeni bir şeyi önce sadece konuşup sonra denemeye karar vermek.
+
+# v120_cg_bg_02 bize_gore replaces=v109_cgc_rg_04 te=yakınlık
+tr: Cesur bir geceden sonra kısa bir “nasıldı?” konuşması yapmak.
+
+# v120_cg_bg_03 bize_gore te=neşe
+tr: Bir şeyi bir kez denedikten sonra beğenmezsek gülüp geçmek.
+
+# v120_cg_bg_04 bize_gore
+tr: Cesur gecelerimizi kimseye, en yakın arkadaşlarımıza bile anlatmamak.
+
+# v120_cg_bg_05 bize_gore
+tr: Oyuncak ya da aksesuar gibi şeyleri yakınlığımıza katmak.
+
+# v120_cg_bg_06 bize_gore
+tr: Cesur bir şeyi yalnızca tatilde ya da özel bir gecede denemek.
+
+# v120_cg_bg_07 bize_gore te=neşe
+tr: Denediğimiz yeni bir şeyi ertesi gün şakayla anmak.
+
+# v120_cg_bg_08 bize_gore fu=action
+tr: Cesur oyunları, ertesi gün erken işi olmayan gecelere saklamak.
+
+# v120_cg_bg_09 bize_gore
+tr: Cesur konuları mesajla değil, yalnızca yüz yüze konuşmak.
+
+# v120_cg_bg_10 bize_gore
+tr: Bir oyunun kurallarını her seferinde yeniden konuşmak.
+
+// ---- Hızlı Tur
+@ pack=cesur_gece tone=flirty risk=R1 depth=2 construct=play te=flört fu=none
+
+# v120_cg_ht_01 hizli_tur
+tr: Göz bağı: ipek bir eşarp mı, bir kravat mı? // İpek eşarp // Kravat
+
+# v120_cg_ht_02 hizli_tur
+tr: Cesur bir oyun: zar mı, kart destesi mi? // Zar // Kart destesi
+
+# v120_cg_ht_03 hizli_tur
+tr: Kıyafet: baştan sona bir kostüm mü, tek bir aksesuar mı? // Kostüm // Tek bir aksesuar
+
+# v120_cg_ht_04 hizli_tur
+tr: Bir kural: dokunmak yasak mı, konuşmak yasak mı? // Dokunmak yasak // Konuşmak yasak
+
+# v120_cg_ht_05 hizli_tur construct=sexual_communication
+tr: Yeni bir şeyi: konuşarak mı keşfetmek, oynayarak mı? // Konuşarak // Oynayarak
+
+# v120_cg_ht_06 hizli_tur
+tr: Teninde: ipek mi, kadife mi? // İpek // Kadife
+
+# v120_cg_ht_07 hizli_tur
+tr: Bir gece için ipucu: sabahtan bir mesaj mı, akşam yastıkta bir not mu? // Sabahtan bir mesaj // Yastıkta bir not
+
+# v120_cg_ht_08 hizli_tur depth=3 construct=sexual_communication
+tr: Bir itiraf: kulağa fısıltıyla mı, kâğıda yazılı mı? // Fısıltıyla // Kâğıda yazılı
+
+# v120_cg_ht_09 hizli_tur construct=sexual_communication
+tr: Yeni fikirler: hep ikimizden mi, sırayla birimizden mi? // İkimizden // Sırayla birimizden
+
+# v120_cg_ht_10 hizli_tur
+tr: Bir oyun: beş dakikalık bir meydan okuma mı, bütün gece süren bir oyun mu? // Beş dakikalık meydan okuma // Bütün gece süren oyun
+
+# v120_cg_ht_11 hizli_tur
+tr: Bu gece: doğruluk mu, cesaret mi? // Doğruluk // Cesaret
+
+# v120_cg_ht_12 hizli_tur
+tr: Rol oyununda: kendi adlarımız mı, uydurma adlar mı? // Kendi adlarımız // Uydurma adlar
+
+# v120_cg_ht_13 hizli_tur
+tr: Cesur bir geceye davet: bir göz kırpma mı, kulağa bir şifre mi? // Göz kırpma // Kulağa bir şifre
+
+# v120_cg_ht_14 hizli_tur
+tr: Bir oyunun ödülü: bir öpücük mü, bir dilek mi? // Bir öpücük // Bir dilek
+
+# v120_cg_ht_15 hizli_tur
+tr: Teninde: sıcak bir nefes mi, serin bir dokunuş mu? // Sıcak bir nefes // Serin bir dokunuş
+
+// ---- Kaç Kalp
+@ pack=cesur_gece tone=flirty risk=R1 depth=3 construct=sexual_communication te=yakınlık fu=validate
+
+# v120_cg_kk_01 kac_kalp
+tr: Bir fantezinin sadece konuşulması bile bazen bana yetiyor.
+
+# v120_cg_kk_02 kac_kalp te=neşe
+tr: Cesur bir şeyi denerken gülebilmek beni daha rahat bırakıyor.
+
+# v120_cg_kk_03 kac_kalp
+tr: Denedikten sonra “bir daha olmasın” diyebileceğimi bilmek bana cesaret veriyor.
+
+# v120_cg_kk_04 kac_kalp
+tr: Sevgilimin sınırlarını bilmek, cesur anlarda içimi rahatlatıyor.
+
+# v120_cg_kk_05 kac_kalp construct=self_expansion te=merak
+tr: Rol yapmak bana kendimin başka bir yanını keşfetmek gibi geliyor.
+
+# v120_cg_kk_06 kac_kalp te=flört
+tr: Güvendiğim biriyle, ne olacağını tam bilmediğim bir gece beni heyecanlandırıyor.
+
+// ---- Yan Yana
+@ pack=cesur_gece tone=flirty risk=R1 depth=3 construct=sexual_communication te=merak fu=curiosity
+
+# v120_cg_pr_01 predict depth=2 construct=self_disclosure
+tr: Bir rol oyununda en çok hangi yanın ortaya çıkar? // Oyunbaz // Gizemli // Kendinden emin // Utangaç // Komik
+
+# v120_cg_pr_02 predict depth=2 construct=self_disclosure
+tr: Cesur fikirlerin genelde nereden gelir? // Bir film ya da diziden // Okuduğum bir şeyden // Bir rüyadan // Sevgilimle konuşurken // Kendiliğinden
+
+# v120_cg_pr_03 predict construct=responsiveness te=duyarlılık fu=validate
+tr: Bir fantezini anlatınca en çok hangi karşılığı görmek istersin? // Merakla soru sorulmasını // Gülümseyip düşünülmesini // Onun da bir şey anlatmasını // Hemen “deneyelim” denmesini
+
+# v120_cg_pr_04 predict
+tr: “Belki” dediğin bir şeyi “evet”e çevirmek için neye ihtiyacın olur? // Daha çok konuşmak // Küçük bir deneme // Biraz zaman // Doğru bir an
+
+# v120_cg_pr_05 predict
+tr: Seni hem utandıran hem heyecanlandıran hangisi? // İzlenmek // İstediğimi yüksek sesle söylemek // Gözlerimin bağlı olması // Rol yapmak
+
+# v120_cg_pr_06 predict depth=2 te=flört
+tr: Cesur bir şeyi en çok nerede denemek istersin? // Kendi yatağımızda // Bir otel odasında // Tatilde // Hiç beklemediğimiz bir akşam
+
+// ---- Sırala
+# v120_cg_sr_05 sirala te=flört
+tr: Cesur bir gecede en çok hangi duyguyu yaşamak istersin? // Merak // Teslimiyet // Oyunbazlık // Güç // Şaşkınlık
+
+# v120_cg_sr_06 sirala depth=2 construct=play te=neşe
+tr: Bir meydan okuma oyununda hangisini seçerdin? // Bir itiraf // Bir dans // Bir dakika göz teması // Bir fısıltı // Bir masaj
+
+# v120_cg_sr_07 sirala depth=2 te=flört
+tr: Hangi aksesuar sana en çekici gelir? // İpek göz bandı // Tüy // Masaj mumu // Maske // Kurdele
+
+# v120_cg_sr_08 sirala fu=validate
+tr: Cesur bir şey denerken en çok neyden çekinirsin? // Komik duruma düşmekten // Hoşuma gitmemesinden // Onu kırmaktan // Sonrasında garip hissetmekten // Kontrolü kaybetmekten
+
+# v120_cg_sr_09 sirala te=yakınlık fu=validate
+tr: Seni en çok hangi söz cesaretlendirir? // “Ne istersen” // “İstemezsen sorun değil” // “Sana güveniyorum” // “Birlikte deneriz” // “Merak ediyorum”
+
+# v120_cg_sr_10 sirala te=hayal
+tr: Bir fantezinin hangi kısmı sana en çekici gelir? // Hikâyesi // Mekânı // Gizemi // Yasak hissi // İçindeki oyun
+
+// ---- Bu mu, O mu?
+@ pack=cesur_gece tone=flirty risk=R1 depth=3 construct=sexual_communication te=flört fu=curiosity
+
+# v120_cg_tt_01 this_or_that
+tr: Rol: bambaşka biri mi, biraz abartılmış kendimiz mi? // Bambaşka biri // Abartılmış kendimiz
+
+# v120_cg_tt_02 this_or_that
+tr: Bir oyun: kuralları önceden konuşulmuş mu, oyunda birlikte uydurulan mı? // Önceden konuşulmuş // Oyunda uydurulan
+
+# v120_cg_tt_03 this_or_that depth=2 construct=play
+tr: Göz göze: hiç ayırmadan mı, hiç bakmadan mı? // Hiç ayırmadan // Hiç bakmadan
+
+# v120_cg_tt_04 this_or_that
+tr: Bir gece: tek bir cesur adım mı, birkaç küçük oyun mu? // Tek bir cesur adım // Birkaç küçük oyun
+
+# v120_cg_tt_05 this_or_that depth=2 construct=play te=neşe
+tr: Bir meydan okuma: sen mi seçersin, zar mı seçsin? // Ben seçerim // Zar seçsin
+
+# v120_cg_tt_06 this_or_that depth=2 construct=play te=neşe
+tr: Bir oyunu bitiren: bir öpücük mü, bir kahkaha mı? // Bir öpücük // Bir kahkaha
+
+// ---- Sen Olsan Ne Yapardın?
+@ pack=cesur_gece tone=flirty risk=R1 depth=3 construct=sexual_communication te=duyarlılık fu=curiosity
+
+# v120_cg_ww_01 what_would_you_do depth=2 construct=play te=neşe
+tr: Bir oyunun tam ortasında ikiniz de gülme krizine girdiniz. Ne yaparsın? // Gülmeye devam eder, oyunu bırakırım // Gülüp kaldığımız yerden devam ederim // Sarılıp başka bir şeye geçerim // “Bir dahakine” diye not alırım
+
+# v120_cg_ww_02 what_would_you_do fu=validate ev=mallory_2022
+tr: Denemek istediğin bir şeye sevgilin “belki” dedi. Ne yaparsın? // Acele etmeden beklerim // Onu neyin düşündürdüğünü sorarım // Daha küçük bir adım öneririm // Konuyu ona bırakırım
+
+# v120_cg_ww_03 what_would_you_do construct=responsiveness
+tr: Bir gece için sürpriz bir oyun hazırladın ama sevgilin o akşam çok yorgun. Ne yaparsın? // Oyunu başka geceye saklarım // Sadece masaj kısmını yaparım // Planı anlatıp merakını kabartırım // Birlikte erkenden uyuruz
+
+# v120_cg_ww_04 what_would_you_do
+tr: Arkadaş ortamında cesur bir konu açıldı ve sevgilin aranızdan bir şeyi ima etti. Ne yaparsın? // Gülüp konuyu değiştiririm // Göz göze gelir, sonra konuşuruz // Ben de şakayla karşılık veririm // Eve dönünce sınırımı söylerim
+
+// ---- Hangimiz?
+@ pack=cesur_gece tone=flirty risk=R1 depth=2 construct=play te=neşe fu=none
+
+# v120_cg_wm_01 who_more
+tr: Hangimiz bir rol oyununda karakterden önce çıkıp güler?
+
+# v120_cg_wm_02 who_more
+tr: Hangimiz yeni bir şeyi denemeden önce internette araştırır?
+
+# v120_cg_wm_03 who_more
+tr: Hangimiz bir fanteziyi anlatırken daha çok kızarır?
+
+# v120_cg_wm_04 who_more
+tr: Hangimiz “belki” listesine daha çok şey yazar?
+
+# v120_cg_wm_05 who_more
+tr: Hangimiz cesur bir planı günler öncesinden ima etmeye başlar?
+
+# v120_cg_wm_06 who_more
+tr: Hangimiz gizemli kalmayı daha iyi becerir?
+
+# v120_cg_wm_07 who_more
+tr: Hangimiz yeni bir oyuna komik bir isim koymaya bayılır?
+
+# v120_cg_wm_08 who_more
+tr: Hangimiz bir meydan okumayı hiç düşünmeden kabul eder?

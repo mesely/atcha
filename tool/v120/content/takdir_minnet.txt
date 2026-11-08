@@ -1,0 +1,139 @@
+// 1.2 neşter — takdir_minnet (Takdir & Minnet): Fark Ettim (eşi öven takdir; Algoe, Kurtz & Hilaire 2016),
+// bayrak yerine Bize Göre, ince aileleri iki tura tamamlayan yeni maddeler. Kota, sayaç, "kim daha çok" yok.
+
+@ pack=takdir_minnet tone=light depth=2 construct=appreciation te=takdir fu=capitalize ev=algoe_2016
+
+# v120_tm_fe_01 fark_ettim replaces=v103_takdir_minnet_09
+tr: Çay demlemek, bir mesaj, bir plan… Onun hangi sıradan alışkanlığı bu hafta sana nasıl biri olduğunu hatırlattı?
+
+# v120_tm_fe_02 fark_ettim
+tr: Bu hafta onu başka biriyle konuşurken izleyip içinden “ne güzel insan” dediğin bir an oldu mu?
+
+# v120_tm_fe_03 fark_ettim
+tr: Yorgun olduğu hâlde senin için vazgeçmediği küçük bir şey hangisiydi?
+
+# v120_tm_fe_04 fark_ettim
+tr: Son günlerde onun sabrını, inceliğini ya da cesaretini gördüğün küçük bir an hangisiydi?
+
+# v120_tm_fe_05 fark_ettim
+tr: Bir işi kendi bildiği gibi yapışında sana hayranlık veren ayrıntı neydi?
+
+# v120_tm_fe_06 fark_ettim
+tr: Bu hafta partnerinin seni güldürdüğü bir an, onun hangi yanını gösteriyordu?
+
+# v120_tm_fe_07 fark_ettim depth=3 tone=deep ev=algoe_2016,park_2019
+tr: Bir hatasını sahiplendiği ya da özür dilediği bir anda ona saygının arttığı oldu mu? O an neydi?
+
+# v120_tm_fe_08 fark_ettim
+tr: Ailene ya da arkadaşlarına karşı tavrında bu aralar takdir ettiğin bir şey ne oldu?
+
+# v120_tm_fe_09 fark_ettim depth=3 tone=deep ev=algoe_2016,park_2019
+tr: Zor bir anda bile koruduğu ve sana “iyi ki onunla” dedirten bir huyu hangisi?
+
+# v120_tm_fe_10 fark_ettim
+tr: Bu hafta onu bir şeye dalmışken, gözleri parlarken gördüğün an hangisiydi?
+
+# v120_tm_fe_11 fark_ettim ev=algoe_2016,lambert_2011
+tr: Verdiği küçük bir sözü tuttuğunu gördüğün son an hangisiydi?
+
+# v120_tm_fe_12 fark_ettim
+tr: Bu hafta partnerinin bir seçiminde “tam ondan beklenir” diye gülümsediğin an neydi?
+
+# v120_tm_fe_13 fark_ettim
+tr: Cömertliğini, belki parayla değil de zamanıyla ya da sabrıyla gösterdiği bir an hangisiydi?
+
+# v120_tm_fe_14 fark_ettim depth=3 tone=deep ev=algoe_2016,lambert_2011
+tr: Onda yıllar içinde güzelleştiğini fark ettiğin bir yan var mı? Bu hafta onu nerede gördün?
+
+# v120_tm_fe_15 fark_ettim
+tr: Bu hafta senin için değil, başkası için yaptığı ve seni gururlandıran bir şey neydi?
+
+# v120_tm_fe_16 fark_ettim
+tr: Evde kimse görmezken yaptığı ve senin gözünden kaçmayan bir güzellik hangisiydi?
+
+@ pack=takdir_minnet tone=light depth=2 construct=appreciation te=takdir fu=curiosity
+
+# v120_tm_bg_01 bize_gore replaces=v112_tm_rg_01
+tr: Birimizin yaptığı küçük bir iyiliği arkadaşlarımızın yanında da anlatmak.
+
+# v120_tm_bg_02 bize_gore depth=1 replaces=v112_tm_rg_02
+tr: Her gün yapılan işlere bile her seferinde teşekkür etmek.
+
+# v120_tm_bg_03 bize_gore depth=1 replaces=v112_tm_rg_03
+tr: Duygusal bir teşekkürü bazen bir şakayla hafifletmek.
+
+# v120_tm_bg_04 bize_gore depth=1 replaces=v112_tm_rg_04
+tr: Gün içinde fark ettiğimiz güzel bir şeyi akşamı beklemeden mesajla söylemek.
+
+# v120_tm_bg_05 bize_gore fu=action ev=algoe_2010
+tr: Haftada bir akşam, o hafta birbirimizde sevdiğimiz bir şeyi söylemek.
+
+# v120_tm_bg_06 bize_gore
+tr: Teşekkürü ve iltifatı ailelerimizin yanında da saklamadan söylemek.
+
+# v120_tm_bg_07 bize_gore depth=1
+tr: Birbirimize yazdığımız güzel notları ve mesajları saklamak.
+
+# v120_tm_bg_08 bize_gore
+tr: Yapılan bir iyiliğe aynı gün küçük bir iyilikle karşılık vermek.
+
+# v120_tm_bg_09 bize_gore
+tr: Teşekkür edilince “ne demek, görevim” demek yerine teşekkürü olduğu gibi kabul etmek.
+
+# v120_tm_bg_10 bize_gore depth=1
+tr: Sosyal medyada birbirimizi övmek ve teşekkür etmek.
+
+# v120_tm_bg_11 bize_gore
+tr: Yanlış alınmış bir alışverişte bile önce “düşünmüşsün, sağ ol” demek.
+
+@ pack=takdir_minnet tone=light depth=2 construct=appreciation te=takdir fu=curiosity
+
+# v120_tm_kk_01 kac_kalp fu=validate ev=lambert_2011
+tr: Birine minnettar olduğumu söyledikten sonra kendimi de daha hafif hissediyorum.
+
+# v120_tm_kk_02 kac_kalp fu=validate ev=algoe_2016
+tr: Bir teşekkürde ne yaptığımdan çok nasıl biri olduğumun görülmesi bana daha çok dokunuyor.
+
+# v120_tm_sr_01 sirala
+tr: Bu aralar hayatında en çok neye minnettarsın? // Sağlığımız // Evimiz // Ailelerimiz // Arkadaşlarımız // Birlikte güldüğümüz anlar
+
+# v120_tm_sr_02 sirala construct=self_disclosure
+tr: Bir iyiliğe teşekkür etmeyi en çok ne geciktirir? // Yorgunluk // Utangaçlık // Unutkanlık // Uygun anı bulamamak // Zaten bildiğini sanmak
+
+# v120_tm_sr_03 sirala depth=1 construct=play te=neşe
+tr: Hangi teşekkür biçimi kulağına en sıcak gelir? // “Eline sağlık” // “Var ol” // “Emeğine sağlık” // Bir tabak tatlıyla karşılık // “Sen olmasan ne yapardım”
+
+# v120_tm_sr_04 sirala
+tr: Kimsenin pek görmediği emeklerden hangileri sence en çok takdiri hak eder? // Sabretmek // Doğum günlerini ve randevuları hatırlamak // Ortamı yumuşatmak // Plan yapmak // Bir şeyi dert etmemek
+
+# v120_tm_sr_05 sirala construct=self_disclosure
+tr: Minnetini en kolay kime gösterebiliyorsun? // Aileme // Arkadaşlarıma // Sevgilime // İş arkadaşlarıma // Kendime
+
+# v120_tm_tt_01 this_or_that depth=1 construct=play te=neşe fu=action
+tr: Bir teşekkür sürprizi: sabah kahvaltısı mı, akşam tatlısı mı? // Sabah kahvaltısı // Akşam tatlısı
+
+# v120_tm_tt_02 this_or_that depth=1 fu=action
+tr: Annene ya da babana teşekkür: telefonla mı, bir ziyaretle mi? // Telefonla // Bir ziyaretle
+
+# v120_tm_ww_01 what_would_you_do construct=family_boundaries
+tr: Annen ikinize bir tencere sarma göndermiş, partnerin bayılmış. Ne yaparsın? // Annemi birlikte arayalım derim // Teşekkürü ondan duymasını isterim // Tarifi isteyip birlikte yaparız // Anneme bir sonraki ziyarette anlatırım
+
+# v120_tm_wm_01 who_more depth=1 construct=play te=neşe
+tr: Hangimiz komşudan gelen kabı asla boş göndermez?
+
+# v120_tm_wm_02 who_more depth=1 construct=play te=neşe
+tr: Hangimiz eski bir teşekkür notunu yıllarca saklar?
+
+@ pack=takdir_minnet tone=light depth=2 construct=appreciation te=takdir fu=capitalize
+
+# v120_tm_dl_01 daily pres=question ev=algoe_2012
+tr: Bu hafta hayatında, adını koymadan minnettar olduğun küçük bir şey ne oldu?
+
+# v120_tm_dl_02 daily pres=check_in fmt=scale depth=1 fu=curiosity
+tr: Bugün içinde ne kadar minnet var? // Pek yok // Taşıyor
+
+# v120_tm_dl_03 daily pres=tiny_challenge fmt=text depth=1 fu=action ev=algoe_2016
+tr: Bugün birbirinize, sevdiğiniz bir huyunu adıyla söyleyen tek bir cümle kurmaya ne dersiniz? Buraya da yazabilirsiniz.
+
+# v120_tm_dl_04 daily pres=memory_prompt fmt=text depth=3 tone=deep construct=self_disclosure fu=curiosity
+tr: Çocukken teşekkür etmeyi kimden öğrendin? O nasıl biriydi?

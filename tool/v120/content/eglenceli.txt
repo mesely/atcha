@@ -1,0 +1,191 @@
+// 1.2 Neşter — eglenceli (Eğlenceli): bağlamsız trivia ayıklandı, ikilikler ortak bir sahneye bağlandı.
+// Kırmızı/Yeşil yerine Bize Göre: eğlenceli gündelik normlar; her cevap makul bir çiftin cevabı olabilir.
+
+// ---- Bize Göre (bayrak maddelerinin iyileri + yeni normlar) ----
+@ pack=eglenceli tone=light depth=1 construct=shared_meaning te=merak fu=curiosity ev=none
+
+# v120_eg_bg_01 bize_gore replaces=rg_eglenceli_01
+tr: Birlikte izlediğimiz diziden tek başına bölüm izlememek.
+
+# v120_eg_bg_02 bize_gore replaces=rg_eglenceli_02
+tr: Birbirimizin tabağından sormadan bir lokma almak.
+
+# v120_eg_bg_03 bize_gore replaces=rg_eglenceli_03
+tr: Her yaz aynı yere tatile gitmek.
+
+# v120_eg_bg_04 bize_gore replaces=rg_eglenceli_04
+tr: Güzel bir kare için birbirimizden “bir tane daha” istemek.
+
+# v120_eg_bg_05 bize_gore construct=play replaces=rg_eglenceli_05
+tr: Oyunda kaybeden rövanş isteyince, gece uzasa da bir el daha oynamak.
+
+# v120_eg_bg_06 bize_gore
+tr: Film ya da dizi seçimini sırayla yapmak.
+
+# v120_eg_bg_07 bize_gore construct=self_expansion
+tr: Tatilde planı tamamen akışa bırakmak.
+
+# v120_eg_bg_08 bize_gore construct=play
+tr: Arkadaşlarımızın yanında birbirimize şakayla takılmak.
+
+# v120_eg_bg_09 bize_gore
+tr: Komik bir anımızı başkalarına anlatmadan önce birbirimize sormak.
+
+# v120_eg_bg_10 bize_gore construct=self_expansion
+tr: Her ay ikimizin de daha önce yapmadığı bir şeyi denemek.
+
+# v120_eg_bg_11 bize_gore construct=play
+tr: Tartışmaya dönmeye başlayan bir oyunu orada bırakmak.
+
+// ---- Yan Yana (guess emekli; iyi fikirler buraya) ----
+@ pack=eglenceli tone=light depth=1 construct=play te=neşe fu=curiosity ev=none
+
+# v120_eg_pr_01 predict construct=self_disclosure replaces=v105_te_eglenceli_03
+tr: Bir dizide seni oynasalar, karakterin hangisi olurdu? // Herkesi güldüren // Her şeyi planlayan // Her olaya duygusal yaklaşan // Az konuşup çok gözleyen
+
+# v120_eg_pr_02 predict replaces=v105_te_eglenceli_05
+tr: Karaokede mikrofon sana gelse ne söylersin? // Arabesk bir klasik // Doksanlardan bir pop şarkısı // Avaz avaz bir rock şarkısı // Mikrofonu hemen paslarım
+
+# v120_eg_pr_03 predict fmt=text construct=self_disclosure replaces=pr_eglenceli_12
+tr: Küçükken evde ciddiye aldığın, şimdi seni gülümseten bir kural var mı?
+
+// ---- Hızlı Tur: ikilikler ortak bir sahneye bağlandı ----
+@ pack=eglenceli tone=light depth=1 construct=play te=neşe fu=none
+
+# v120_eg_hz_01 hizli_tur replaces=v105_ht_eglenceli_01
+tr: Akşam sohbetine: demlik çay mı, Türk kahvesi mi? // Demlik çay // Türk kahvesi
+
+# v120_eg_hz_02 hizli_tur construct=self_expansion replaces=v105_ht_eglenceli_02
+tr: Bir sonraki kaçamağımız: deniz mi, dağ mı? // Deniz // Dağ
+
+# v120_eg_hz_03 hizli_tur replaces=v105_ht_eglenceli_03
+tr: Bir gün evimize: kedi mi, köpek mi? // Kedi // Köpek
+
+# v120_eg_hz_04 hizli_tur replaces=v105_ht_eglenceli_05
+tr: Bu akşam birlikte: bir film mi, iki bölüm dizi mi? // Bir film // İki bölüm dizi
+
+# v120_eg_hz_05 hizli_tur replaces=v105_ht_eglenceli_06
+tr: Film gecesi atıştırmalığı: tatlı mı, tuzlu mu? // Tatlı // Tuzlu
+
+# v120_eg_hz_06 hizli_tur replaces=v105_ht_eglenceli_08
+tr: Eve söylüyoruz: pizza mı, lahmacun mu? // Pizza // Lahmacun
+
+# v120_eg_hz_07 hizli_tur replaces=v105_ht_eglenceli_11
+tr: Gün içinde bana: sesli mesaj mı, yazılı mesaj mı? // Sesli mesaj // Yazılı mesaj
+
+# v120_eg_hz_08 hizli_tur replaces=v105_ht_eglenceli_12
+tr: Hafta sonu: erken yatmak mı, geç kalkmak mı? // Erken yatmak // Geç kalkmak
+
+# v120_eg_hz_09 hizli_tur replaces=v105_ht_eglenceli_13
+tr: Dönerin yanında: ayran mı, şalgam mı? // Ayran // Şalgam
+
+# v120_eg_hz_10 hizli_tur
+tr: Pazar akşamı: erkenden pijama mı, son bir dışarı turu mu? // Erkenden pijama // Son bir dışarı turu
+
+# v120_eg_hz_11 hizli_tur replaces=v105_ht_eglenceli_15
+tr: Sabah yolda: simit mi, poğaça mı? // Simit // Poğaça
+
+# v120_eg_hz_12 hizli_tur replaces=v105_ht_eglenceli_16
+tr: Birlikte bir gece dışarıda: dans etmek mi, sohbet etmek mi? // Dans etmek // Sohbet etmek
+
+# v120_eg_hz_13 hizli_tur replaces=v105_ht_eglenceli_18
+tr: Kış akşamı elimizde: sahlep mi, sıcak çikolata mı? // Sahlep // Sıcak çikolata
+
+# v120_eg_hz_14 hizli_tur replaces=v105_ht_eglenceli_19
+tr: Sahilde yürürken: kestane mi, mısır mı? // Kestane // Mısır
+
+# v120_eg_hz_15 hizli_tur replaces=v105_ht_eglenceli_20
+tr: Yaz akşamı balkonda: karpuz mu, kavun mu? // Karpuz // Kavun
+
+# v120_eg_hz_16 hizli_tur
+tr: Bir hafta sonu: şehirde kalmak mı, kısa bir yol gezisi mi? // Şehirde kalmak // Kısa bir yol gezisi
+
+# v120_eg_hz_17 hizli_tur construct=self_expansion
+tr: Tatilde: her akşam yeni bir restoran mı, sevdiğimiz tek bir yer mi? // Her akşam yeni bir yer // Sevdiğimiz tek bir yer
+
+# v120_eg_hz_18 hizli_tur
+tr: Hafta sonu kahvaltısı: evde serpme mi, dışarıda menemen mi? // Evde serpme kahvaltı // Dışarıda menemen
+
+// ---- Bu mu, O mu? ----
+@ pack=eglenceli tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_eg_tt_01 this_or_that replaces=tot_eglenceli_10
+tr: Baş başa bir kutlama: uzun bir kahvaltı mı, geç bir akşam yemeği mi? // Uzun bir kahvaltı // Geç bir akşam yemeği
+
+# v120_eg_tt_02 this_or_that
+tr: Yaz akşamı birlikte: sahilde yürüyüş mü, balkonda çekirdek mi? // Sahilde yürüyüş // Balkonda çekirdek
+
+# v120_eg_tt_03 this_or_that construct=self_expansion
+tr: Birlikte bir gün kaçamağı: müze mi, botanik bahçesi mi? // Müze // Botanik bahçesi
+
+# v120_eg_tt_04 this_or_that construct=self_expansion
+tr: Uzun bir yolculuğa çıksak: arabayla mı, trenle mi? // Arabayla // Trenle
+
+# v120_eg_tt_05 this_or_that
+tr: Kamp ateşinin başında: hikâye anlatmak mı, şarkı söylemek mi? // Hikâye anlatmak // Şarkı söylemek
+
+# v120_eg_tt_06 this_or_that construct=self_expansion
+tr: Bir eğlence parkında ilk durağımız: hız treni mi, dönme dolap mı? // Hız treni // Dönme dolap
+
+# v120_eg_tt_07 this_or_that
+tr: Bir akşam birlikte: açık hava sineması mı, gece yürüyüşü mü? // Açık hava sineması // Gece yürüyüşü
+
+// ---- Kaç Kalp: kendi his ve tercihim ----
+@ pack=eglenceli tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_eg_kk_01 kac_kalp replaces=v105_kk_eglenceli_03
+tr: Sevgilimin bana tatlı tatlı takılması hoşuma gidiyor.
+
+# v120_eg_kk_02 kac_kalp depth=2 replaces=v105_kk_eglenceli_05
+tr: Bir ilişkide birlikte saçmalayabilmek benim için çok önemli.
+
+# v120_eg_kk_03 kac_kalp replaces=v108_kk_eglenceli_04
+tr: Bir oyunda sevgilime rakip olmak, onunla takım olmaktan daha eğlenceli geliyor.
+
+# v120_eg_kk_04 kac_kalp replaces=v108_kk_eglenceli_05
+tr: Birinin taklidimi yapması beni alındırmaz, güldürür.
+
+# v120_eg_kk_05 kac_kalp construct=support te=destek fu=validate
+tr: Yorgun bir günün sonunda saçma bir oyun, bana uzun bir sohbetten daha iyi geliyor.
+
+# v120_eg_kk_06 kac_kalp
+tr: Kendime gülebildiğim anlarda en rahat hâlimdeyim.
+
+# v120_eg_kk_07 kac_kalp construct=responsiveness te=yakınlık
+tr: Gün içinde gelen komik bir video, bana düşünüldüğümü hissettiriyor.
+
+# v120_eg_kk_08 kac_kalp
+tr: Bir şakanın ortasında gülmekten konuşamaz hâle gelmeyi çok seviyorum.
+
+// ---- Sırala ----
+@ pack=eglenceli tone=light depth=1 construct=play te=merak fu=curiosity
+
+# v120_eg_sr_01 sirala replaces=v105_sr_eglenceli_02
+tr: Planı olmayan bir akşamı hangisiyle doldurmak istersin? // Film gecesi // Dışarıda yemek // Arkadaşlarla buluşma // Kutu oyunu
+
+# v120_eg_sr_02 sirala replaces=v105_sr_eglenceli_04
+tr: Bir festivale gitsek ilk nereye koşarsın? // Sahne önü // Yemek standları // Atölyeler // Gölgede bir çimen
+
+# v120_eg_sr_03 sirala replaces=v108_sr_eglenceli_02
+tr: Yağmurlu bir akşam evdeyiz; hangisi önce gelsin? // Film maratonu // Sıcak bir yemek yapmak // Oyun oynamak // Uzun uzun sohbet
+
+# v120_eg_sr_04 sirala construct=self_expansion replaces=v108_sr_eglenceli_05
+tr: Tatilde bir günü senin için güzel yapan ne? // Güzel bir manzara // İyi yemek // Hiç plan olmaması // Yeni bir keşif
+
+# v120_eg_sr_05 sirala construct=self_expansion
+tr: Bir şehri bir günde gezsek önce nereye gidelim? // Eski bir çarşı // Bir müze // Sahil ya da nehir kenarı // Sokak lezzetleri // Manzaralı bir tepe
+
+// ---- Hangimiz: sevimli tuhaflıklar ----
+@ pack=eglenceli tone=light depth=1 construct=play te=neşe fu=none
+
+# v120_eg_wm_01 who_more
+tr: Hangimiz evde bir anda dans etmeye başlar?
+
+# v120_eg_wm_02 who_more
+tr: Hangimiz bir fıkrayı anlatırken sonuna gelmeden gülmeye başlar?
+
+# v120_eg_wm_03 who_more
+tr: Hangimiz bir oyunu kazanınca zafer dansı yapar?
+
+# v120_eg_wm_04 who_more
+tr: Hangimiz bir şarkıyı ilk iki notasından tanır?

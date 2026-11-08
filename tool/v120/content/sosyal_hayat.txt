@@ -1,0 +1,146 @@
+// 1.2 neşter — sosyal_hayat (Sosyal Hayat): arkadaşlar, davetler, komşular, paylaşım.
+// Kontrol yok (konum, telefon, kimle konuşulduğu); ortak normlar Bize Göre'de, özerklik meşru.
+
+// --- Yan Yana
+@ pack=sosyal_hayat tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_sh_pr_01 predict depth=2 construct=autonomy
+tr: Kalabalık bir akşamdan sonra kendine gelmek için neye ihtiyaç duyarsın? // Sessiz bir sabaha // Uzun bir uykuya // Olanları sana anlatmaya // Hiçbir şeye, enerjim yerinde
+
+# v120_sh_pr_02 predict
+tr: Uzun süre görmediğin bir arkadaşına ulaşmak için genelde ne yaparsın? // Ben ararım // Sesli mesaj atarım // Bir plan bahanesi bulurum // Onun aramasını beklerim
+
+# v120_sh_pr_03 predict
+tr: Seni en çok hangi tür buluşma dinlendirir? // Bir dostla uzun yürüyüş // Kalabalık bir sofra // Evde oyun ve sohbet // Konser ya da bir etkinlik
+
+# v120_sh_pr_04 predict depth=2 construct=support te=destek
+tr: Bir arkadaşının zor gününde ilk ne yaparsın? // Hemen ararım // Kapısına giderim // Mesaj atar, alan bırakırım // Kafasını dağıtacak bir plan yaparım
+
+# v120_sh_pr_05 predict depth=2
+tr: Arkadaşların seni anlatırken en çok hangi yanından bahseder? // Sözümün eri olmamdan // Esprilerimden // İyi dinlememden // Her şeyi organize etmemden
+
+// --- Sırala
+@ pack=sosyal_hayat tone=light depth=1 construct=shared_meaning te=merak fu=curiosity
+
+# v120_sh_sr_01 sirala construct=self_disclosure replaces=v105_sr_sosyal_hayat_01
+tr: Doğum gününü nasıl geçirmek istersin? // Sürpriz parti // İki kişilik yemek // Kısa bir kaçamak // Ailede kutlama
+
+# v120_sh_sr_02 sirala construct=self_disclosure replaces=v105_sr_sosyal_hayat_02
+tr: Bir davette sana en zor gelen hangisi? // Tanımadığım insanlar // Ne giyeceğime karar vermek // Sohbet başlatmak // Ne zaman kalkacağımızı bilmek
+
+# v120_sh_sr_03 sirala construct=autonomy replaces=v105_sr_sosyal_hayat_05
+tr: Hafta içi bir akşamı en çok neye ayırmak istersin? // Spor // Arkadaş buluşması // Ev keyfi // Bir kurs
+
+# v120_sh_sr_04 sirala replaces=v108_sr_sosyal_hayat_01
+tr: Arkadaşlarla güzel bir akşamda en çok ne önemli? // İyi sohbet // Yemek // Oyun // Müzik
+
+# v120_sh_sr_05 sirala construct=play te=neşe replaces=v108_sr_sosyal_hayat_03
+tr: Ev sahibi olduğumuz bir akşamın en sevdiğin kısmı hangisi? // Sofrayı hazırlamak // Gelenleri ağırlamak // Sohbetin ortasında olmak // Sonra birlikte toplamak
+
+# v120_sh_sr_06 sirala depth=2
+tr: Bir arkadaşlığı uzun ömürlü yapan şeyler hangileri? // Sık görüşmek // Zor günde orada olmak // Ortak espriler // Dürüstlük // Uzun aradan sonra kaldığı yerden devam
+
+# v120_sh_sr_07 sirala construct=self_expansion te=hayal fu=action
+tr: Arkadaşlarımızla birlikte yapmak istediğin şeyler hangileri? // Hafta sonu kaçamağı // Oyun turnuvası // Ortak bir kurs // Sırayla yemek akşamları // Konser ya da festival
+
+# v120_sh_sr_08 sirala construct=self_expansion te=hayal
+tr: Yeni bir şehirde arkadaş edinmek için önce hangisini denerdin? // Bir kursa yazılmak // İş arkadaşlarıyla çıkmak // Bir spor grubuna katılmak // Arkadaşların arkadaşlarıyla tanışmak // Komşularla tanışmak
+
+// --- Sen Olsan Ne Yapardın? (yasak biçimler düzeltildi)
+@ pack=sosyal_hayat tone=light depth=2 construct=responsiveness te=duyarlılık fu=curiosity
+
+# v120_sh_ww_01 what_would_you_do construct=support te=destek replaces=v108_wwyd_sosyal_hayat_01
+tr: Partnerinin arkadaşlarıyla bir akşamda kendini biraz yabancı hissediyorsun. Ne yaparsın? // Sohbete katılmak için sorular sorarım // Sevgilimle göz göze gelip destek isterim // Bir ara dışarı çıkıp nefes alırım // Ortak bir konu bulana kadar dinlerim
+
+# v120_sh_ww_02 what_would_you_do construct=shared_meaning replaces=v108_wwyd_sosyal_hayat_02
+tr: Aynı akşam iki farklı arkadaş grubundan davet geldi. Ne yaparsın? // İkisine de kısa kısa uğramayı öneririm // Uzun zamandır görmediğimizi seçerim // Bu kez ayrı gideriz, sonra anlatırız // Hangisine önce söz verdiysek ona giderim
+
+# v120_sh_ww_03 what_would_you_do replaces=v108_wwyd_sosyal_hayat_03
+tr: Bir arkadaşın, partnerin hakkında seni rahatsız eden bir şaka yaptı. Ne yaparsın? // O an gülümser, sonra arkadaşımla konuşurum // Hemen nazikçe sınır koyarım // Sevgilime ne hissettiğini sorarım // Şakayı tatlı bir şakayla geri çeviririm
+
+# v120_sh_ww_04 what_would_you_do construct=support te=destek replaces=v108_wwyd_sosyal_hayat_04
+tr: Bir davette tanıdığın kimse yok, partnerin ise herkesi tanıyor. Ne yaparsın? // Sevgilimin tanıştırdığı kişilerle sohbet ederim // Kendi başıma biriyle konuşmaya çalışırım // Yemek ya da müzikle ilgilenirim // Sevgilimden beni yanında tutmasını isterim
+
+# v120_sh_ww_05 what_would_you_do construct=autonomy replaces=v108_wwyd_sosyal_hayat_05
+tr: Komşular sık sık çaya çağırıyor ama bu ara çok yorgunsun. Ne yaparsın? // Kısaca uğrayıp kibarca kalkarım // Başka bir güne söz veririm // Onları bir gün bize çağırırım // Yorgun olduğumu içtenlikle söylerim
+
+// --- Hangimiz
+@ pack=sosyal_hayat tone=light depth=1 construct=play te=neşe fu=none ev=none
+
+# v120_sh_wm_01 who_more
+tr: Hangimiz bir davette herkesin adını ilk seferde aklında tutar?
+
+// --- Hızlı Tur: birlikte yaşanan sosyal seçimler
+@ pack=sosyal_hayat tone=light depth=1 construct=play te=neşe fu=none ev=none
+
+# v120_sh_hz_01 hizli_tur
+tr: Buluşma yeri: hep aynı mekân mı, her seferinde yeni bir yer mi? // Hep aynı mekân // Her seferinde yeni bir yer
+
+# v120_sh_hz_02 hizli_tur
+tr: Arkadaşın doğum günü: ortak hediye mi, ayrı hediye mi? // Ortak hediye // Ayrı hediye
+
+# v120_sh_hz_03 hizli_tur
+tr: Kalabalık masada: yan yana mı, karşılıklı mı? // Yan yana // Karşılıklı
+
+# v120_sh_hz_04 hizli_tur
+tr: Arkadaş ziyareti: habersiz uğramak mı, önceden aramak mı? // Habersiz uğramak // Önceden aramak
+
+# v120_sh_hz_05 hizli_tur
+tr: Arkadaşlarla hafta sonu: şehirde mi, şehir dışında mı? // Şehirde // Şehir dışında
+
+# v120_sh_hz_06 hizli_tur
+tr: Gece çıkışında: dans mı, sohbet mi? // Dans // Sohbet
+
+# v120_sh_hz_07 hizli_tur
+tr: Davete giderken: çiçek mi, tatlı mı? // Çiçek // Tatlı
+
+# v120_sh_hz_08 hizli_tur
+tr: Tatil: arkadaşlarla mı, sadece ikimiz mi? // Arkadaşlarla // Sadece ikimiz
+
+# v120_sh_hz_09 hizli_tur
+tr: Davette: ayakta kokteyl mi, oturmalı sofra mı? // Ayakta kokteyl // Oturmalı sofra
+
+# v120_sh_hz_10 hizli_tur
+tr: Sohbette sen: dinleyen mi, anlatan mı? // Dinleyen // Anlatan
+
+# v120_sh_hz_11 hizli_tur
+tr: Oyun gecesi: kelime oyunu mu, kart oyunu mu? // Kelime oyunu // Kart oyunu
+
+# v120_sh_hz_12 hizli_tur
+tr: Arkadaş sofrasında: yemeği yapan mı, müziği seçen mi? // Yemeği yapan // Müziği seçen
+
+# v120_sh_hz_13 hizli_tur
+tr: Yeni tanıştığımız bir çiftle: hemen ev daveti mi, önce dışarıda kahve mi? // Hemen ev daveti // Önce dışarıda kahve
+
+// --- Bize Göre: sosyal hayatın ortak normları (bayrak maddelerinin yerine)
+@ pack=sosyal_hayat tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_sh_bg_01 bize_gore replaces=rg_sosyal_hayat_01
+tr: İlişkimizi sosyal medyada hiç paylaşmamak.
+
+# v120_sh_bg_02 bize_gore depth=1 replaces=rg_sosyal_hayat_03
+tr: Hafta sonlarından en az birini arkadaşlarımıza ayırmak.
+
+# v120_sh_bg_03 bize_gore replaces=rg_sosyal_hayat_05
+tr: Bir davette ayrı ayrı dolaşıp, arada bir göz göze gelmek.
+
+# v120_sh_bg_04 bize_gore construct=autonomy replaces=rg_sosyal_hayat_07
+tr: Arkadaş buluşmalarına bazen tek başımıza gitmek.
+
+# v120_sh_bg_05 bize_gore replaces=rg_sosyal_hayat_10
+tr: Ayrı bir akşam planındayken eve dönmeden önce kısa bir mesaj atmak.
+
+# v120_sh_bg_06 bize_gore
+tr: Arkadaşlarımızla ilişkimizdeki küçük tartışmaları konuşmak.
+
+# v120_sh_bg_07 bize_gore depth=1
+tr: Hafta sonu planına, diğerimize sormadan bir arkadaşı eklemek.
+
+# v120_sh_bg_08 bize_gore depth=1 construct=play te=neşe
+tr: Ev davetlerine tam saatinde değil, biraz gecikmeli gitmek.
+
+# v120_sh_bg_09 bize_gore depth=1
+tr: Buluşmalarda telefonları masaya ters koymak.
+
+# v120_sh_bg_10 bize_gore construct=autonomy
+tr: Birimizin arasının bozulduğu bir arkadaşla, diğerimizin görüşmeye devam etmesi.

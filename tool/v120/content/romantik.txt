@@ -1,0 +1,272 @@
+// 1.2 neşter — romantik (Romantik): tier 1, tone light/deep (flörtöz değil).
+// Küçük jestler, ortak ritüeller, ilişkimizin hikâyesi. "Kim daha çok seviyor/özlüyor" yarışı yok; eşi puanlayan cümle yok.
+
+// ---- Günlük: yeniden yazımlar
+@ pack=romantik tone=light depth=2 construct=appreciation te=takdir fu=capitalize
+
+# v120_ro_dl_01 daily pres=tiny_challenge replaces=d_109
+tr: Bugün birbirinize fark ettiğiniz güzel bir ayrıntıyı söylemeye ne dersiniz? Söylediğin ayrıntıyı buraya da yazabilirsin.
+
+# v120_ro_dl_02 daily pres=memory_prompt construct=shared_meaning te=yakınlık replaces=v107_d_18
+tr: Telefonların hiç aklımıza gelmediği bir akşamımızı hatırlıyor musun? Ne yapıyorduk?
+
+// ---- Hızlı Tur: ikimizin yaşadığı somut seçimler
+@ pack=romantik tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_ro_hz_01 hizli_tur replaces=v105_ht_romantik_06
+tr: Bir düğünde dans: slow mu, halay mı? // Slow // Halay
+
+# v120_ro_hz_02 hizli_tur replaces=v105_ht_romantik_07
+tr: Doğum günü hediyesi: sürpriz mi, birlikte seçmek mi? // Sürpriz // Birlikte seçmek
+
+# v120_ro_hz_03 hizli_tur replaces=v105_ht_romantik_11
+tr: Bizim için: ortak bir şarkı mı, ortak bir film mi? // Ortak bir şarkı // Ortak bir film
+
+# v120_ro_hz_04 hizli_tur replaces=v105_ht_romantik_12
+tr: Yılbaşı gecesi: evde ikimiz mi, dışarıda kalabalık mı? // Evde ikimiz // Dışarıda kalabalık
+
+# v120_ro_hz_05 hizli_tur replaces=v105_ht_romantik_15
+tr: Yaz akşamı: balkonda çay mı, sahilde dondurma mı? // Balkonda çay // Sahilde dondurma
+
+# v120_ro_hz_06 hizli_tur replaces=tot_romantik_09
+tr: Sana seslenirken: tatlı bir lakap mı, kendi adın mı? // Tatlı bir lakap // Kendi adım
+
+# v120_ro_hz_07 hizli_tur
+tr: Cumartesi sabahı: yatakta kahvaltı mı, dışarıda simit çay mı? // Yatakta kahvaltı // Dışarıda simit çay
+
+# v120_ro_hz_08 hizli_tur
+tr: Yıldönümü fotoğrafı: her yıl aynı poz mu, her yıl yeni bir yer mi? // Her yıl aynı poz // Her yıl yeni bir yer
+
+# v120_ro_hz_09 hizli_tur
+tr: Bayram ziyaretlerinden dönüşte: hemen eve mi, ikimize küçük bir tur mu? // Hemen eve // İkimize küçük bir tur
+
+# v120_ro_hz_10 hizli_tur
+tr: Hafta içi kısa bir kaçamak: sinema mı, gece yürüyüşü mü? // Sinema // Gece yürüyüşü
+
+# v120_ro_hz_11 hizli_tur
+tr: Uzun yolda: avaz avaz şarkı mı, gece sohbeti mi? // Avaz avaz şarkı // Gece sohbeti
+
+# v120_ro_hz_12 hizli_tur
+tr: Kutlama pastası: evde yapmak mı, pastaneden almak mı? // Evde yapmak // Pastaneden almak
+
+# v120_ro_hz_13 hizli_tur
+tr: Birlikte aşk filmi: ağlatan mı, güldüren mi? // Ağlatan // Güldüren
+
+# v120_ro_hz_14 hizli_tur
+tr: Hediye paketi: kusursuz mu, sevimli derecede özensiz mi? // Kusursuz // Sevimli derecede özensiz
+
+# v120_ro_hz_15 hizli_tur
+tr: Evde romantik bir yemek: makarna mı, mantı mı? // Makarna // Mantı
+
+# v120_ro_hz_16 hizli_tur
+tr: Bizim fotoğraflar: basılı bir albüm mü, telefonda bir klasör mü? // Basılı bir albüm // Telefonda bir klasör
+
+# v120_ro_hz_17 hizli_tur
+tr: Sabah kahvesi: aynı fincandan mı, ikişer fincan mı? // Aynı fincandan // İkişer fincan
+
+// ---- Bu mu, O mu?
+@ pack=romantik tone=light depth=1 construct=self_expansion te=hayal fu=action
+
+# v120_ro_tt_01 this_or_that
+tr: Tatil seçerken: eski bir anımızın yeri mi, ikimizin de bilmediği bir yer mi? // Eski bir anımızın yeri // İkimizin de bilmediği bir yer
+
+# v120_ro_tt_02 this_or_that
+tr: Birlikte bir kurs: dans mı, yemek mi? // Dans kursu // Yemek kursu
+
+// ---- Kaç Kalp: kendi his ve tercihim; eşi ya da ilişkiyi puanlamaz
+@ pack=romantik tone=light depth=2 construct=self_disclosure te=yakınlık fu=curiosity
+
+# v120_ro_kk_01 kac_kalp replaces=v105_kk_romantik_02
+tr: Sürpriz yapmayı, sürpriz yaşamaktan daha çok seviyorum.
+
+# v120_ro_kk_02 kac_kalp
+tr: Sevgimi yazıya dökmek, yüz yüze söylemekten bana daha kolay geliyor.
+
+# v120_ro_kk_03 kac_kalp construct=self_expansion
+tr: Birlikte bir şey planlarken duyduğum heyecan, bazen planın kendisinden bile güzel.
+
+# v120_ro_kk_04 kac_kalp depth=1
+tr: Romantik sözleri yüksek sesle söylemek beni biraz utandırıyor.
+
+# v120_ro_kk_05 kac_kalp
+tr: Birinin beni düşünerek seçtiği küçük bir şeyi yıllarca saklarım.
+
+# v120_ro_kk_06 kac_kalp construct=shared_meaning
+tr: Bir şarkı, bir koku ya da bir yer bana bizi hatırlatınca içim ısınıyor.
+
+# v120_ro_kk_07 kac_kalp depth=1 construct=play
+tr: Birlikteyken açılan güzel bir şarkı, sıradan bir akşamı benim için hemen özel yapıyor.
+
+// ---- Sırala
+@ pack=romantik tone=light depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_ro_sr_01 sirala replaces=v108_sr_romantik_01
+tr: Romantik bir akşamda senin için en önemlisi hangisi? // Ortam // Müzik // Yemek // Baş başa sohbet
+
+# v120_ro_sr_02 sirala depth=1 construct=play te=neşe replaces=v105_sr_romantik_06
+tr: Bir aşk filminde seni en çok hangi sahne yakalar? // İlk karşılaşma // İlk öpücük // Ayrılık // Kavuşma
+
+# v120_ro_sr_03 sirala construct=shared_meaning fu=capitalize replaces=v108_sr_romantik_04
+tr: Bizim ilk buluşmamızı en iyi hangisi anlatır? // Heyecan // Merak // Rahatlık // Kahkaha
+
+# v120_ro_sr_04 sirala construct=shared_meaning replaces=v108_sr_romantik_05
+tr: Bir yıldönümünü nasıl geçirmek isterdin? // Bir yolculukta // Güzel bir akşam yemeğinde // Anılarımızla dolu bir günde // Evde sakin bir akşamda
+
+# v120_ro_sr_05 sirala
+tr: “Seni seviyorum”u hangi anda duymak sana en çok dokunur? // Sabah, uykulu bir sesle // Kalabalıkta, kulağıma // Hiç beklemediğim bir mesajda // Bir tartışmanın ardından // Gözlerime bakarak
+
+# v120_ro_sr_06 sirala depth=1 construct=play te=neşe
+tr: Sana bırakacağım bir sevgi notunu en çok nerede bulmak isterdin? // Yastığımın altında // Cüzdanımda // Banyo aynasında // Ayakkabımın içinde // Telefon kılıfımda
+
+# v120_ro_sr_07 sirala construct=self_expansion te=hayal fu=action
+tr: Bir hafta sonu kaçamağında seni en çok hangisi çeker? // Deniz kenarında bir kasaba // Şömineli bir dağ evi // Hiç görmediğimiz bir şehir // Termal bir otel // Sakin bir bağ evi
+
+# v120_ro_sr_08 sirala construct=self_expansion te=hayal fu=action
+tr: Hangisini benimle ilk kez yapmak isterdin? // Dağda gün doğumu izlemek // Dans dersi almak // Balon turu // Trenle bir şehre gitmek // Birlikte bir şey inşa etmek
+
+# v120_ro_sr_09 sirala
+tr: Sevgini göstermek sana en çok hangi anda kolay gelir? // Sabah, güne başlarken // Gün içinde, mesajla // Akşam, baş başayken // Bir kutlamada // Zor bir anda
+
+# v120_ro_sr_10 sirala construct=shared_meaning
+tr: Sence bizim romantizmimizi en çok ne canlı tutar? // Yeni deneyimler // Küçük gündelik jestler // Birbirimizi dinlemek // Baş başa zaman // Birlikte gülmek
+
+// ---- Sen Olsan Ne Yapardın?
+@ pack=romantik tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_ro_ww_01 what_would_you_do construct=self_expansion replaces=v108_wwyd_romantik_02
+tr: Bir akşam ikimizin de planı beklenmedik şekilde iptal oldu. Ne önerirsin? // Evdeki malzemeyle özel bir yemek // Son dakika dışarı çıkmak // Telefonsuz, uzun bir sohbet // Erkenden yatıp film açmak
+
+# v120_ro_ww_02 what_would_you_do construct=appreciation te=takdir replaces=v108_wwyd_romantik_03
+tr: Sevgilin sana bir şiir yazmış ama pek de iyi değil. Ne yaparsın? // İçtenliğini överim // Birlikte gülüp yüksek sesle okuruz // Saklarım, yıllar sonra birlikte okuruz // Ona bir şiirle karşılık veririm
+
+// ---- Hangimiz: sevimli tuhaflık ve güçlü yan; yatırım karşılaştırması yok
+@ pack=romantik tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_ro_wm_01 who_more replaces=who_romantik_04
+tr: Hangimiz bir sürpriz hazırlarken heyecandan kendini ele verir?
+
+# v120_ro_wm_02 who_more
+tr: Hangimiz romantik bir anın ortasında gülme krizine girer?
+
+# v120_ro_wm_03 who_more
+tr: Hangimiz bir hediyeyi paketlemekte daha marifetli?
+
+# v120_ro_wm_04 who_more
+tr: Hangimiz romantik bir planı son dakikada doğaçlar?
+
+# v120_ro_wm_05 who_more
+tr: Hangimiz bir aşk şarkısını sözlerini karıştırarak yüksek sesle söyler?
+
+# v120_ro_wm_06 who_more
+tr: Hangimiz sevdiğimiz bir mekânda hep aynı masayı ister?
+
+# v120_ro_wm_07 who_more
+tr: Hangimiz bir anımızı anlatırken ayrıntıları süsleyip büyütür?
+
+# v120_ro_wm_08 who_more
+tr: Hangimiz yolda gördüğü sevimli bir çifti dürterek öbürüne gösterir?
+
+// ---- Bize Göre: ortak romantik normlarımız (eski bayrak maddelerinin iyileri + yeni)
+@ pack=romantik tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_ro_bg_01 bize_gore replaces=rg_romantik_01 construct=self_disclosure
+tr: Günde birkaç kez “seni seviyorum” demek.
+
+# v120_ro_bg_02 bize_gore replaces=rg_romantik_02
+tr: Tanıştığımız günü her ay küçük bir şeyle anmak.
+
+# v120_ro_bg_03 bize_gore replaces=rg_romantik_03
+tr: Ortak bir çalma listesine arada birbirimiz için şarkı eklemek.
+
+# v120_ro_bg_04 bize_gore replaces=rg_romantik_06 construct=self_expansion
+tr: Akşam ya da hafta sonu planını sırayla birimizin seçmesi.
+
+# v120_ro_bg_05 bize_gore replaces=v105_kk_romantik_03 construct=responsiveness
+tr: Birlikte yemek yerken telefonları masaya hiç koymamak.
+
+# v120_ro_bg_06 bize_gore construct=play te=neşe
+tr: Birbirimize taktığımız lakapları başkalarının yanında da kullanmak.
+
+# v120_ro_bg_07 bize_gore construct=self_expansion
+tr: Yıllar geçse de arada randevuya çıkar gibi hazırlanıp dışarı çıkmak.
+
+# v120_ro_bg_08 bize_gore
+tr: Sevgimizi sosyal medyada değil, yalnızca aramızda göstermek.
+
+# v120_ro_bg_09 bize_gore construct=repair te=onarım
+tr: Tartıştığımız bir günde bile planladığımız akşamı iptal etmemek.
+
+# v120_ro_bg_10 bize_gore construct=appreciation
+tr: Önemli günlerde birbirimize el yazısıyla kart yazmak.
+
+# v120_ro_bg_11 bize_gore
+tr: Büyük bir sürprizden önce küçük bir ipucu vermek.
+
+// ---- Fark Ettim: romantik ilgi ve özen, "sen"i öne alan takdir (Algoe 2016)
+@ pack=romantik tone=light depth=2 construct=appreciation te=takdir fu=capitalize ev=algoe_2016
+
+# v120_ro_fe_01 fark_ettim
+tr: Bu hafta partnerinin sana karşı gösterdiği en sessiz incelik neydi?
+
+# v120_ro_fe_02 fark_ettim
+tr: Partnerinin seni düşündüğünü belli eden son küçük hareket neydi ve bu onun hakkında ne söylüyor?
+
+# v120_ro_fe_03 fark_ettim
+tr: Son zamanlarda partnerinin hangi hâlini görünce ona yeniden tutulduğunu hissettin?
+
+# v120_ro_fe_04 fark_ettim
+tr: Partnerinin senin için bir şeyi özenle hazırladığını fark ettiğin son an hangisiydi?
+
+# v120_ro_fe_05 fark_ettim construct=responsiveness
+tr: Partnerinin seni dinlerken yaptığı, sana kendini önemli hissettiren bir şey ne?
+
+# v120_ro_fe_06 fark_ettim
+tr: Bu hafta partnerinin gülüşünde, sesinde ya da bakışında seni gülümseten ne oldu?
+
+# v120_ro_fe_07 fark_ettim construct=responsiveness
+tr: Partnerinin aklında tuttuğu, senin söyleyip unuttuğun bir şey hangisiydi?
+
+# v120_ro_fe_08 fark_ettim
+tr: Partnerinin sıradan bir günü senin için güzelleştirdiği son an neydi?
+
+# v120_ro_fe_09 fark_ettim
+tr: Partnerinin sana sevgisini hiç söze dökmeden gösterdiği son an hangisiydi?
+
+// ---- Merdiven: ilişkimizin hikâyesi ve ihtiyaçları, derinlik 1 → 3
+@ pack=romantik tone=light depth=1 construct=self_disclosure te=yakınlık fu=curiosity ev=sprecher_2013,kardas_2022
+
+# v120_ro_md_01 merdiven depth=1
+tr: Gençken izleyip “aşk böyle bir şey olmalı” dediğin bir film sahnesi var mıydı?
+
+# v120_ro_md_02 merdiven depth=1 construct=shared_meaning
+tr: Telefonunda benimle ilgili sakladığın en eski fotoğraf hangisi?
+
+# v120_ro_md_03 merdiven depth=1
+tr: Bana ilk aldığın hediyeyi seçerken aklından neler geçmişti?
+
+# v120_ro_md_04 merdiven depth=1 construct=play
+tr: Sadece ikimizin anladığı iç esprilerden en sevdiğin hangisi?
+
+# v120_ro_md_05 merdiven depth=2
+tr: Çevrende sevgisini örnek aldığın bir çift var mı; onlarda seni etkileyen ne?
+
+# v120_ro_md_06 merdiven depth=2 construct=shared_meaning
+tr: İlişkimizin başında seni heyecanlandıran ve şimdi başka türlü sevdiğin bir şey ne?
+
+# v120_ro_md_07 merdiven depth=2
+tr: Romantizm hakkında büyürken öğrendiğin ama sonra fikrini değiştirdiğin bir şey var mı?
+
+# v120_ro_md_08 merdiven depth=2 construct=shared_meaning
+tr: Bizim ilişkimizi başkalarınınkinden ayıran küçük bir şey sence ne?
+
+# v120_ro_md_09 merdiven depth=3 tone=deep construct=responsiveness
+tr: Benimle sevildiğini en derinden hissettiğin an hangisiydi?
+
+# v120_ro_md_10 merdiven depth=3 tone=deep
+tr: Bu ilişkide söylemeye hâlâ çekindiğin bir ihtiyacın var mı?
+
+# v120_ro_md_11 merdiven depth=3 tone=deep construct=responsiveness te=destek
+tr: Kendini pek sevilesi bulmadığın günlerde, benden ne görmek sana iyi gelir?
+
+# v120_ro_md_12 merdiven depth=3 tone=deep construct=shared_meaning
+tr: Birlikte yaşlandığımızı düşününce, aramızda hiç değişmesin istediğin şey ne?

@@ -1,0 +1,162 @@
+d_001	keep	K		Eşi öven, somut üç kelime; perşembe takdir şeridi.
+d_002	keep	K		İlk görüş anısı; pazar anı şeridi (v105_ct_12 bunun tekrarı).
+d_003	keep	K		Ortak kaçamak hayali, seçenekler hikâye çağırıyor.
+d_004	keep	K		Fark edilmiş küçük alışkanlık; merak açar.
+d_005	keep	K		Heyecanı paylaşma daveti; cuma iyi haber.
+d_006	retag	R6	construct=play	Tercih/oyun maddesi; merak değil.
+d_007	keep	K		Somut çocukluk lezzeti, hikâye bırakır.
+d_009	retag	R6	construct=support	Desteğin türünü soruyor, "biraz yalnız kalmak" meşru: tam güvenli liman.
+d_010	keep	K		Hafif açılma, anlatı bırakır.
+d_011	keep	K		Günün gülüşünü paylaşmak.
+d_012	keep	K		Birlikte öğrenme: cumartesi yenilik.
+d_014	keep	K		Ortak gelecek anlamı, derinlik 3 yerinde.
+d_015	retag	R6	construct=autonomy	Kendi alanı hayali; özerklik.
+d_018	cut	C7 C8		Sabah tipi trivia; alarm/sabah fikri eglenceli'de üç yerde var.
+d_020	retag	R6	construct=self_expansion	Ertelenmiş hedef: güvenli üs sohbeti açar.
+d_022	retag	R6	construct=play	Planlama tercihi; oyun/tercih.
+d_025	keep	K		Yaratıcı açılma, anlatı bırakır.
+d_026	retag	R6	construct=play	Akşam yemeği tercihi; yenilik değil oyun.
+d_029	keep	K		Eşi öven gizli uzmanlık; takdir.
+d_032	retag	R6	construct=support	Haftalık enerji: pazartesi destek nabzı.
+d_034	rewrite	R4		"mutlaka" yasak; birlikte denemeye bağlandı.
+d_036	cut	C7 C8		Süper güç trivia; eglenceli guess'te aynısı.
+d_038	keep	K		Kendi iyi kararını paylaşmak; iyi haber.
+d_041	cut	C8		Flörtöz çekicilik sorusu flortoz günlüğünde var (v110_fl_dl_02); tier-0 havuzda flörtöz ton.
+d_042	keep	K		Çocukluk oyunu, hikâye.
+d_044	retag	R6	construct=self_disclosure	Kendi sosyal rahatlığı; açılma.
+d_046	retag	R6	construct=shared_meaning	Bayram anısı: pazar anlam/anı.
+d_049	cut	C8		iyi_haber v112_ih_dl_01 ile neredeyse aynı cümle.
+d_053	keep	K		Eşle sıkıcı işin eğlenceye dönmesi: takdir.
+d_054	retag	R6	construct=shared_meaning	Çekimin ilk fark edildiği an bir anı sorusu.
+d_055	retag	R6	depth=2	Ev hayali hafif; derinlik 3 değil.
+d_058	keep	K		Merak alanını paylaşmak.
+d_060	keep	K		Dış gözden kendini anlatmak; eğlenceli açılma.
+d_063	cut	C8		Bütçe keyfi para_hayat günlüğünde (k_ph_d_05) var.
+d_065	keep	K		Eşe güvenilen alan: takdir.
+d_066	cut	C8		Kıyafet/flört sorusu flortoz alanı; tier-0 günlükte flörtöz ton.
+d_071	cut	C7 C8		Kahvaltı/akşam yemeği eglenceli'de aynısı.
+d_072	cut	C8		Plansız/planlı eglenceli'de üç yerde.
+d_074	cut	C7		Bağlamsız mevsim tercihi.
+d_075	keep	K		Ortak film gecesine bağlı tercih.
+d_077	keep	K		Tatil tarzı: ortak yenilik.
+d_079	cut	C7 C8		Yetenek fantezisi; eglenceli wyr_04 tekrarı.
+d_081	cut	C8		Romantik/dokunuş alanı (dans, masaj); tier-0 günlükte flörtöz ton.
+d_082	retag	R6	construct=support	Günlük nabız: destek şeridi.
+d_083	retag	R6	construct=support	Koşturma yükü: dış stres.
+d_084	keep	K		Dinlenmişlik nabzı.
+d_085	retag	R6	construct=support	İş/okul yükü: dış stres.
+d_086	retag	R6	construct=support	Mola ihtiyacı: destek türü.
+d_087	retag	R6	construct=autonomy	Sosyallik/yalnızlık ihtiyacı.
+d_089	retag	R6	construct=support	Zihinsel yük.
+d_090	keep	K		Haftanın heyecanı: iyi haber.
+d_091	cut	C7		Kafe siparişi trivia.
+d_093	cut	C7		Telefon sıklığı trivia.
+d_094	cut	C7 C8		Piyango; para_hayat ve eglenceli'de var.
+d_097	retag	R6	construct=self_disclosure	Kendi sabah ritüeli; empatik isabet değil.
+d_111	rewrite	R5		Emir kipi; davet olarak yeniden.
+d_112	rewrite	R5		Emir kipi; güzel fikir davet olarak.
+d_114	rewrite	R5		Emir kipi ("sor", "yaz"); karşılıklı merak daveti.
+d_119	rewrite	R5		Emir kipi; ortak plan daveti.
+d_120	cut	C8		Kıyafet/flört; d_066 ile aynı fikir, flortoz alanı.
+d_130	keep	K		Ortak hikâyeye ad koymak: anlam.
+d_131	keep	K		Eşe saklanan şey; oyunlu.
+d_132	keep	K		Market oyunu, hafif.
+d_135	keep	K		Gündelik merak.
+d_136	retag	R6	construct=autonomy	Kendine zaman: özerklik.
+d_139	keep	K		Tatlı oyun.
+d_140	retag	R6	construct=play	Komik alışkanlık; oyun.
+d_142	retag	R6	construct=shared_meaning	Birbirinden kapılan alışkanlık: ortak kimlik.
+d_144	keep	K		Kolay ortak yenilik.
+d_146	retag	R6	construct=support	Karar yükünü almak: pratik destek türü.
+d_147	keep	K		Merak/sohbet açıcı.
+d_149	keep	K		Kendi dünyasını göstermek.
+d_151	retag	R6	construct=play	Oyunlu ikilik.
+d_152	keep	K		Yeni ortak akşam.
+d_153	keep	K		Bozulan plan, oyunlu.
+d_154	cut	C7		Bağlamsız telefon fantezisi.
+d_155	keep	K		Baş başa saat tercihi.
+d_156	keep	K		Hafta sonu yeniliği.
+d_157	keep	K		Ortak anı saklama.
+d_158	retag	R6	construct=autonomy	Sessizlik mi sohbet mi: kendi alanı.
+d_159	retag	R6	construct=shared_meaning	Ortak biriktirme: çift kültürü.
+d_160	keep	K		Buluşmayı uzatmak.
+d_161	retag	R6	construct=play	Oyunlu ikilik.
+d_162	keep	K		Birbirine öğretmek: yenilik.
+d_163	retag	R6	construct=self_expansion	Pazar keşfi.
+d_164	cut	C7		İki seçenek de aynı merak; sohbet bırakmıyor.
+d_165	cut	C8		Uzaktan aynı film/oyun uzak_mesafe alanı.
+d_166	keep	K		Ortak anı.
+d_167	retag	R6	construct=support	Bugün ne iyi gelir: destek türü.
+d_168	keep	K		Ortak plan rolleri.
+d_169	keep	K		Ortak akşam, fotoğraflar.
+d_170	keep	K		Sürpriz tercihi; takdir.
+d_171	cut	C7		d_174 ile aynı nabız; zayıf.
+d_172	retag	R6	construct=support	Ekrandan uzaklaşma ihtiyacı.
+d_173	retag	R6	construct=autonomy	Kendi zamanının bölünmesi: özerklik.
+d_174	retag	R6	construct=support	Tempo ihtiyacı.
+d_175	retag	R6	construct=support	Karar yorgunluğu: destek türü.
+d_176	retag	R6	construct=support	Sessizlik ihtiyacı.
+d_177	retag	R6	construct=self_expansion	Rutin hissi: yenilik ihtiyacını açar.
+d_178	cut	C7		Plan netliği sohbet üretmez.
+d_179	retag	R6	construct=support	Yarım işler: stres yükü.
+d_180	keep	K		Ev/dışarı ihtiyacı.
+d_181	cut	C7		Kalıcı sabah özelliği; bugünün nabzı değil.
+d_182	cut	C7		Sabır ölçeği bilgi taşımıyor.
+d_183	cut	C8		Sürprize açıklık d_006 ile aynı.
+d_184	cut	C8		Program değişimi d_083/d_173 ile aynı.
+d_185	retag	R6	construct=support	Dikkat dağıtma desteği.
+d_186	retag	R6	construct=support	Odak/zihinsel yük.
+d_187	cut	C7		Boş zaman öngörüsü sohbet bırakmıyor.
+d_188	cut	C8		d_176 ile aynı (kalabalık/sessizlik).
+d_189	retag	R6	construct=support	Yol yorgunluğu: dış stres.
+d_190	keep	K		Öğrenme merakı: yenilik.
+d_191	cut	C7		Mesaj alışkanlığı trivia.
+d_193	cut	C7		Market listesi trivia.
+d_195	cut	C7		Otobüs trivia.
+d_196	cut	C7		Tarif trivia.
+d_197	cut	C7		Çanta trivia.
+d_200	cut	C7		Boş akşam trivia.
+d_201	cut	C7		Paket sipariş trivia.
+d_203	cut	C7		Uykusuzluk trivia.
+d_204	cut	C7		Fotoğraf arşivi trivia.
+d_205	cut	C7		Kafe trivia.
+d_207	cut	C7		İptal sabahı trivia.
+d_209	cut	C7		Yolculuk atıştırmalığı trivia.
+d_231	cut	C7		Tabela; emir kipi, sohbet bırakmıyor.
+d_232	cut	C7		Atıştırmalık önerisi; zayıf.
+d_233	rewrite	R5		Emoji ile gün: iyi fikir, emir kipi.
+d_234	rewrite	R5		Eski eşyanın hikâyesi: güzel, emir kipi.
+d_235	cut	C7		Kelime çağrışımı bağlamsız.
+d_236	cut	C8		Şarkı gönderme eglenceli v112_eg_dl_03 ile aynı.
+d_237	cut	C6		İstenmemiş öneri; destek türünü sormuyor.
+d_238	rewrite	R5		Gökyüzü: uzaktan yakınlık, emir kipi.
+d_239	cut	C7		Sokak adı uydurmak bağlamsız.
+d_240	rewrite	R5		Küçük çizim: oyun, emir kipi.
+d_241	cut	C7		İçecek önerisi zayıf.
+d_242	cut	C8		Manzara fotoğrafı d_112 ile aynı.
+d_243	rewrite	R5		Ortak film repliği: anı, emir kipi.
+d_244	rewrite	R5		Günün sesi: güzel, emir kipi.
+d_245	rewrite	R5		Parasız hafta sonu fikri: yenilik, emir kipi.
+d_246	cut	C7		Beş dakika telefonsuz: bilgi bırakmıyor.
+d_247	cut	C8		Çocukluk oyunu d_042 ile aynı.
+d_248	cut	C7		Renk oyunu bağlamsız.
+d_249	cut	C7		Yeni kelime bağlamsız.
+d_250	cut	C6		Hatırlatma göndermek sohbet üretmiyor.
+v105_ct_gunluk_01	retag	R6	construct=shared_meaning	Pazar ritüeli: çift kültürü.
+v105_ct_gunluk_02	retag	R6	construct=appreciation	Eşi öven tamamlama: takdir.
+v105_ct_gunluk_03	retag	R6	construct=shared_meaning	İlişkinin şarkısı: ortak anlam.
+v105_ct_gunluk_04	retag	R6	construct=play	Ortak gülme: oyun.
+v105_ct_gunluk_05	cut	C8 R1		İlk tanışma d_002 ile aynı; boşluk çok belirsiz.
+v105_ct_gunluk_06	retag	R6	construct=support	Kötü günde ne iyi gelir: destek türü.
+v105_ct_gunluk_07	rewrite	R4		"mutlaka" yasak.
+v105_ct_gunluk_08	cut	C7 R1		Kimin hakkında olduğu belirsiz; sohbet yönü yok.
+v105_ct_gunluk_09	retag	R6	construct=shared_meaning	Evimizin köşesi: ortak yuva.
+v105_ct_gunluk_10	retag	R6	construct=shared_meaning	Ortak öğrenme yılı.
+v105_ct_gunluk_11	retag	R6	construct=appreciation	Teşekkür tamamlama: takdir.
+v105_ct_gunluk_12	cut	C8		d_002 ile aynı (ilk görüş).
+v107_d_06	cut	C7 C8		Uzaktan çalışma tercihi kariyer bilgisi; sohbet zayıf.
+v107_d_07	cut	C8		takdir_minnet v103_takdir_minnet_02 ile aynı.
+v107_d_08	cut	C4		"En çok kim hatırlıyor" ben/sen sayacı: yatırım karşılaştırması.
+v107_d_20	retag	R6	construct=autonomy	Kendi arkadaş zamanı: özerklik.
+v107_d_21	rewrite	R4		"zorunda" yasak; aynı fikir yumuşak.
+v107_d_22	retag	R6	construct=support	Yorucu hafta sonrası ne iyi gelir: destek türü.

@@ -1,0 +1,77 @@
+v105_ht_uzak_mesafe_01	rewrite	R4		"X ya da Y?" başlık kalıbı, büyük harf; doğal soruya
+v105_ht_uzak_mesafe_02	rewrite	R4		başlık kalıbı; doğal soruya
+v105_ht_uzak_mesafe_03	rewrite	R4		başlık kalıbı; doğal soruya
+v105_ht_uzak_mesafe_04	rewrite	R4		başlık kalıbı; doğal soruya
+v105_ht_uzak_mesafe_05	cut	C8		tot_uzak_mesafe_05 (uzun arama / kısa mesaj) ile aynı
+v105_ht_uzak_mesafe_06	cut	C6		saat farkını sevmek: bariz
+v105_ht_uzak_mesafe_07	cut	C8		tot_uzak_mesafe_07 (kavuşma yeri) ile aynı
+v105_ht_uzak_mesafe_08	rewrite	R4		başlık kalıbı; doğal soruya
+v105_ht_uzak_mesafe_09	cut	C8		wyr_uzak_mesafe_01 (sık kısa / seyrek uzun) ile aynı
+v105_ht_uzak_mesafe_10	rewrite	R4		başlık kalıbı; doğal soruya
+v112_um_kk_01	keep	K		kendi hissi
+v112_um_kk_02	keep	K		kendi hissi
+v112_um_kk_03	keep	K		kendi hissi
+v112_um_kk_04	retag	R6	construct=autonomy	kendi hayatını yaşamak: özerklik
+v112_um_kk_05	keep	K		kendi ihtiyacı
+v112_um_kk_06	retag	R6	construct=support	uzaktan destek: güvenli liman
+gs_uzak_mesafe_01	cut	C7		yandaki eşya: trivia
+gs_uzak_mesafe_02	cut	C7		son fotoğraf: trivia
+gs_uzak_mesafe_03	cut	C7		içecek: trivia
+gs_uzak_mesafe_04	cut	C7		yolda ilk bakılan: trivia
+gs_uzak_mesafe_05	rewrite	R2		aramadan sonra ne yaptığın yerine içinde ne kaldığı
+pr_uzak_mesafe_01	keep	K		somut, hikâye çağırır
+pr_uzak_mesafe_02	rewrite	R2		etiketsiz ölçek; haberleşme ritmini gerekçeli seçeneklere çevir
+pr_uzak_mesafe_03	cut	C8		v110_dk_pr_06 ve v112_um_sr_01 (kavuşunca ilk) ile aynı
+pr_uzak_mesafe_04	retag	R6	construct=self_disclosure	kendi veda hâli; tahmin değil
+pr_uzak_mesafe_05	keep	K		paylaşmayı unuttuğun ayrıntı: güzel merak
+pr_uzak_mesafe_06	cut	C7		arama köşesi: trivia
+pr_uzak_mesafe_07	rewrite	R2		ne çektiğin yerine ne görmek istediğin
+pr_uzak_mesafe_08	cut	C7		çantaya ilk giren: trivia
+pr_uzak_mesafe_09	cut	C7		sessizliği ne bozar: sohbet bırakmaz
+pr_uzak_mesafe_10	cut	C7		takvimde ilk bakılan: trivia
+rg_uzak_mesafe_01	rewrite	R3		arama ritmi meşru norm → bize_gore
+rg_uzak_mesafe_02	rewrite	R3		aramada kendi işine bakmak → bize_gore
+rg_uzak_mesafe_03	rewrite	R3		kamerasız akşamlar → bize_gore
+rg_uzak_mesafe_04	rewrite	R3		ilk akşam plansız → bize_gore
+rg_uzak_mesafe_05	rewrite	R3		yol masrafını paylaşmak → bize_gore
+v108_rg_uzak_mesafe_01	rewrite	R3		her gün aynı saat ritüeli → bize_gore
+v108_rg_uzak_mesafe_02	rewrite	C6 R3		"sessizce kesmek" bariz; kırgın aramayı ertelemek normu olarak bize_gore
+v108_rg_uzak_mesafe_03	rewrite	R3		sesli notlar → bize_gore
+v108_rg_uzak_mesafe_04	cut	C6		son dakika iptal: bariz
+v108_rg_uzak_mesafe_05	rewrite	R3		bir sonraki tarihi belirlemek → bize_gore
+v112_um_sr_01	keep	K		iyi sıralama
+v112_um_sr_02	keep	K		bekleyişi kolaylaştıran
+v112_um_sr_03	keep	K		paylaşım türleri
+v112_um_sr_04	keep	K		oyunlu
+v112_um_sr_05	keep	K		zor yan; derinlik doğru
+tot_uzak_mesafe_03	keep	K		somut
+tot_uzak_mesafe_04	keep	K		plan tarzı
+tot_uzak_mesafe_05	keep	K		haberleşme ritmi
+tot_uzak_mesafe_06	keep	K		ortak etkinlik
+tot_uzak_mesafe_07	keep	K		sevimli
+tot_uzak_mesafe_08	keep	K		bekleyiş tarzı
+wyr_uzak_mesafe_01	keep	K		gerçek ödünleşim
+wyr_uzak_mesafe_02	keep	K		aramada ortak etkinlik
+wyr_uzak_mesafe_03	cut	C8		ilk gün dinlenme: rg_uzak_mesafe_04'ün bize_gore yeni hâliyle aynı
+wyr_uzak_mesafe_04	keep	K		uzaktan birlikte pişirmek
+wyr_uzak_mesafe_05	keep	K		haberleşme biçimi
+v109_wwyd_uzak_mesafe_01	keep	K		seçeneklerin hepsi makul
+v109_wwyd_uzak_mesafe_02	keep	K		makul seçenekler
+wwyd_uzak_mesafe_01	keep	K		makul seçenekler
+wwyd_uzak_mesafe_02	keep	K		makul seçenekler
+wwyd_uzak_mesafe_03	retag	R6	construct=support	kötü güne uzaktan destek
+wwyd_uzak_mesafe_04	keep	K		makul seçenekler
+wwyd_uzak_mesafe_05	keep	K		makul seçenekler
+wwyd_uzak_mesafe_06	keep	K		makul seçenekler
+wwyd_uzak_mesafe_07	retag	R6	depth=2	bilet fiyatı R1/derinlik 3 değil
+wwyd_uzak_mesafe_08	keep	K		oyunlu
+v109_who_uzak_mesafe_01	rewrite	R4		"ekranı başında tutar" anlaşılmıyor
+v109_who_uzak_mesafe_02	cut	C4		ilk "özledim" yarışı: kim daha çok özlüyor
+v109_who_uzak_mesafe_03	keep	K		sevimli alışkanlık
+v109_who_uzak_mesafe_04	cut	C4		kim daha çok sürpriz gönderir: emek kıyası
+v109_who_uzak_mesafe_05	keep	K		sevimli
+who_uzak_mesafe_01	keep	K		sevimli
+who_uzak_mesafe_02	keep	K		sevimli
+who_uzak_mesafe_03	keep	K		sevimli
+who_uzak_mesafe_04	keep	K		sevimli
+who_uzak_mesafe_05	keep	K		sevimli

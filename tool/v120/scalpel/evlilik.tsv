@@ -1,0 +1,67 @@
+v112_ev_kk_01	keep	K		
+v112_ev_kk_02	retag	R6	construct=autonomy	kendine ait alan: özerklik
+v112_ev_kk_03	keep	K		
+v112_ev_kk_04	keep	K		
+v112_ev_kk_05	keep	K		
+gs_evlilik_01	cut	C8 C7		düğün şarkısı Düğün & Nişan'ın işi; "mutlaka"
+gs_evlilik_02	cut	C8		düğünde heyecan Düğün & Nişan günlükte
+gs_evlilik_03	cut	C7		ilk dans hazırlığı ölçeği: trivia
+gs_evlilik_04	cut	C8		balayı Düğün & Nişan'da
+gs_evlilik_05	keep	K		
+gs_evlilik_06	cut	C7		kutlama masası: trivia, "mutlaka"
+gs_evlilik_07	cut	C7		nikâh fotoğrafı kime: trivia
+pr_evlilik_01	cut	C8		düğün büyüklüğü Düğün & Nişan'da
+pr_evlilik_02	keep	K		
+pr_evlilik_03	retag	R6	construct=self_disclosure	çağrışım sorusu: kendini açma, empatik isabet değil
+pr_evlilik_04	cut	C8		Sırala v112_ev_sr_04 ile aynı fikir
+pr_evlilik_05	cut	C8		düğün masrafı Düğün & Nişan'da
+pr_evlilik_06	cut	C8		nikâhta yanında kim: Düğün & Nişan (şahit)
+pr_evlilik_07	cut	C7		kutlama yemeği: trivia
+pr_evlilik_08	keep	K		
+pr_evlilik_09	cut	C8		davetiye Düğün & Nişan'da
+pr_evlilik_10	retag	R6	construct=autonomy	kendine ayrılan zaman: özerklik
+v108_pr_evlilik_01	retag	R6	construct=shared_meaning	evlilik anlayışı: ortak anlam
+v108_pr_evlilik_02	cut	C8		yıldönümü Romantik'te; evli olmayı varsayıyor
+v108_pr_evlilik_03	cut	C8		ortak alışkanlık v108_pr_evlilik_05 ve Bizim Evde'de
+v108_pr_evlilik_04	retag	R6	construct=family_boundaries	ilk kime danışılır: aile sınırları
+v108_pr_evlilik_05	retag	R6	construct=shared_meaning	ritüel: ortak anlam
+v112_ev_sr_01	keep	K		
+v112_ev_sr_02	keep	K		
+v112_ev_sr_03	keep	K		
+v112_ev_sr_04	keep	K		
+v112_ev_sr_05	keep	K		
+tot_evlilik_01	cut	C7		nikâh saati: trivia
+tot_evlilik_02	cut	C7		davetiye türü: trivia
+tot_evlilik_03	cut	C7		pasta: trivia
+tot_evlilik_04	cut	C8		düğün müziği Düğün & Nişan'da
+tot_evlilik_05	cut	C8		pozlu/doğal kare Düğün & Nişan'da birebir
+tot_evlilik_06	cut	C8		konuşma Düğün & Nişan'da; wyr_05 ile aynı
+tot_evlilik_07	cut	C8		balayı zamanı Düğün & Nişan'da
+tot_evlilik_08	cut	C7		bahçe/içeri: trivia
+wyr_evlilik_01	cut	C8		düğün mü yolculuk mu Düğün & Nişan Kaç Kalp'te
+wyr_evlilik_02	rewrite	R4		"Ortak bir hayatta hangisi?" tek başına anlamsız
+wyr_evlilik_03	keep	K		
+wyr_evlilik_04	cut	C8		ailelere yakın ev Kayın & Aile günlükte
+wyr_evlilik_05	cut	C8		nikâhta konuşma Düğün & Nişan'da
+wyr_evlilik_06	cut	C7		kutlama günü: trivia
+wyr_evlilik_07	cut	C7		sofra mı yemek mi: bağlamsız
+v108_wwyd_evlilik_01	cut	C8		kalabalık davet Düğün & Nişan Sen Olsan'da
+v108_wwyd_evlilik_02	cut	C8		soyadı Düğün & Nişan Yan Yana'da
+v108_wwyd_evlilik_03	keep	K		
+v108_wwyd_evlilik_04	cut	C8		bayramda iki aile Aile ve Kayın & Aile'de üç kez
+v108_wwyd_evlilik_05	retag	R6	construct=responsiveness	endişeyi söylemek: duyarlılık
+wwyd_evlilik_01	cut	C8		davet listesi Düğün & Nişan'da
+wwyd_evlilik_02	cut	C7		mevsim seçimi: trivia, seçenekler soruya uymuyor
+wwyd_evlilik_03	cut	C7		şarkı listesi: trivia
+wwyd_evlilik_04	cut	C8		uzak misafirler Düğün & Nişan'ın işi
+wwyd_evlilik_05	cut	C7		yapılacaklar listesi: ilişkiye kancası zayıf
+v108_who_evlilik_01	cut	C3 C8		"daha önce hatırlar" diğerini unutkan yapıyor; Romantik'te
+v108_who_evlilik_02	keep	K		
+v108_who_evlilik_03	keep	K		
+v108_who_evlilik_04	cut	C4		kim daha çok ilgileniyor: yatırım karşılaştırması
+v108_who_evlilik_05	cut	C3		unutkanlık: olumsuz atıf
+who_evlilik_01	keep	K		
+who_evlilik_02	keep	K		
+who_evlilik_03	cut	C7		masa planı: trivia
+who_evlilik_04	cut	C7		tebrik cümlesi: trivia
+who_evlilik_05	cut	C8		düğünde dans Düğün & Nişan'da (halay)

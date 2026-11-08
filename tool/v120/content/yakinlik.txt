@@ -1,0 +1,195 @@
+// 1.2 neşter — yakinlik (Yakınlık, tier 3: iki eş de yakınlık içeriğini açtıysa görünür). Türkçe, yetişkin, zevkli.
+// Önce sevdiklerin; "bugün değil" saygısı; sıklık sayacı ve performans karşılaştırması yok (Mallory 2022; Impett 2005).
+
+@ pack=yakinlik tone=flirty risk=R1 depth=2 construct=sexual_communication te=yakınlık fu=curiosity
+
+// ---- yeniden yazımlar
+# v120_ya_dl_01 daily replaces=v108_yk_d_01 fu=validate
+tr: Son zamanlarda kendini bana en yakın hissettiğin an hangisiydi?
+
+# v120_ya_kk_01 kac_kalp replaces=v108_yk_kk_01
+tr: Fiziksel yakınlık hakkında sevgilimle konuşmak bana rahat geliyor.
+
+# v120_ya_kk_02 kac_kalp depth=3 replaces=v108_yk_kk_02 fu=validate
+tr: “Bugün değil” diyebildiğimi bilmek, başka bir gün “evet” dememi kolaylaştırıyor.
+
+# v120_ya_kk_03 kac_kalp depth=3 replaces=v108_yk_kk_03 fu=validate
+tr: Yakın olduğumuz anlarda gözlerimin içine bakılması bana güven veriyor.
+
+# v120_ya_kk_04 kac_kalp replaces=v109_kk_yakinlik_01
+tr: İsteklerimin zamanla değişmesini doğal buluyorum ve bunu konuşmak hoşuma gidiyor.
+
+# v120_ya_kk_05 kac_kalp replaces=v109_kk_yakinlik_03 fu=validate
+tr: Sevişmediğimiz dönemlerde de bir sarılma, bana hâlâ arzulandığımı hissettiriyor.
+
+# v120_ya_sr_01 sirala replaces=v108_yk_sr_02
+tr: Baş başa bir geceyi senin için güzel yapan en önemli şey hangisi? // Acele etmemek // Rahat bir ortam // Birbirimizi dinlemek // Samimi bir sohbet
+
+# v120_ya_sr_02 sirala depth=3 replaces=v108_yk_sr_03
+tr: Yakınlıkla ilgili bir konuyu açmanın sana en rahat gelen yolu hangisi? // Yürürken konuşmak // Yazarak anlatmak // Sakin bir akşam konuşmak // Şakayla başlamak
+
+# v120_ya_sr_03 sirala replaces=v108_yk_sr_04
+tr: Dokunuş sana en çok neyi anlatıyor? // Şefkat // Güven // Oyunculuk // Arzu
+
+# v120_ya_wm_01 who_more replaces=v108_yk_who_05
+tr: Hangimiz yakınlaşmadan önce biraz sohbete ihtiyaç duyar?
+
+// ---- Bize Göre (eski bayrak maddelerinden ve yeni): iki cevap da meşru normlar
+@ pack=yakinlik tone=flirty risk=R1 depth=2 construct=sexual_communication te=yakınlık fu=curiosity
+
+# v120_ya_bg_01 bize_gore replaces=v108_yk_rg_03
+tr: Yakınlaşmadan önce “bu akşam canın ne istiyor?” diye sormak.
+
+# v120_ya_bg_02 bize_gore replaces=v108_yk_rg_05 fu=action
+tr: Sevişmeden sonra bir süre sadece sarılıp konuşmak.
+
+# v120_ya_bg_03 bize_gore
+tr: Yorgun dönemlerde yakınlığı bir süre sadece sarılmaya bırakmak.
+
+# v120_ya_bg_04 bize_gore fu=action
+tr: Gün içinde, sıradan bir anda öpüşüp işimize devam etmek.
+
+# v120_ya_bg_05 bize_gore fu=action
+tr: Yatakta iş, dizi ve telefon olmaması; yatağın sadece ikimize kalması.
+
+# v120_ya_bg_06 bize_gore
+tr: Yakınlıkla ilgili şakalarımızı başkalarının yanında da yapmak.
+
+# v120_ya_bg_07 bize_gore fu=action
+tr: Ayda bir akşamı yalnızca ikimizin yakınlığına ayırmak.
+
+# v120_ya_bg_08 bize_gore
+tr: Hafta içi yorgunsak yakınlığı hafta sonuna saklamak.
+
+# v120_ya_bg_09 bize_gore depth=3
+tr: Birimiz hastayken ya da çok stresliyken yakınlığı hiç gündeme getirmemek.
+
+# v120_ya_bg_10 bize_gore depth=3
+tr: Yakınlıkla ilgili bir sorun uzarsa bir uzmandan destek almak.
+
+# v120_ya_bg_11 bize_gore fu=action
+tr: Yakınlaşmadan önce birlikte duş almayı küçük bir ritüel yapmak.
+
+// ---- Hızlı Tur (tur 10; ısınma, sıcak ve oyunbaz)
+@ pack=yakinlik tone=flirty risk=R1 depth=2 construct=play te=flört fu=none
+
+# v120_ya_ht_01 hizli_tur
+tr: Uykuya dalarken: kaşık gibi mi, yüz yüze mi? // Kaşık gibi // Yüz yüze
+
+# v120_ya_ht_02 hizli_tur
+tr: Öpücük: uzun ve yavaş mı, kısa ve sık mı? // Uzun ve yavaş // Kısa ve sık
+
+# v120_ya_ht_03 hizli_tur
+tr: Çarşaf: pamuk mu, saten mi? // Pamuk // Saten
+
+# v120_ya_ht_04 hizli_tur
+tr: Bir akşam: birlikte banyo mu, salonda dans mı? // Birlikte banyo // Salonda dans
+
+# v120_ya_ht_05 hizli_tur construct=sexual_communication
+tr: Kendini çekici hissetmek için: özenli bir hazırlık mı, en doğal hâlin mi? // Özenli bir hazırlık // En doğal hâlim
+
+# v120_ya_ht_06 hizli_tur
+tr: Romantik bir akşam: hazırlamak mı, hazırlanmış bulmak mı? // Hazırlamak // Hazırlanmış bulmak
+
+# v120_ya_ht_07 hizli_tur
+tr: İltifat: yatakta mı, sabah kahvaltıda mı? // Yatakta // Kahvaltıda
+
+# v120_ya_ht_08 hizli_tur
+tr: Habersiz bir öpücük: kapıda mı, mutfakta mı? // Kapıda // Mutfakta
+
+# v120_ya_ht_09 hizli_tur
+tr: Yakın bir an için: gün ışığı mı, gece lambası mı? // Gün ışığı // Gece lambası
+
+# v120_ya_ht_10 hizli_tur
+tr: Sabah notu: yastığın üstüne mi, banyo aynasına mı? // Yastığın üstüne // Banyo aynasına
+
+# v120_ya_ht_11 hizli_tur
+tr: Yakınken müzik: bizim şarkımız mı, yeni keşfettiğimiz bir liste mi? // Bizim şarkımız // Yeni bir liste
+
+# v120_ya_ht_12 hizli_tur
+tr: Uyanınca: sessizce izlemek mi, öpücükle uyandırmak mı? // Sessizce izlemek // Öpücükle uyandırmak
+
+# v120_ya_ht_13 hizli_tur
+tr: Bir sarılma: arkadan mı, karşıdan mı? // Arkadan // Karşıdan
+
+# v120_ya_ht_14 hizli_tur construct=sexual_communication
+tr: Yakınlık konuşması: karanlıkta mı, gün ışığında mı? // Karanlıkta // Gün ışığında
+
+# v120_ya_ht_15 hizli_tur
+tr: Yakınken eller: saçta mı, belde mi? // Saçta // Belde
+
+# v120_ya_ht_16 hizli_tur
+tr: Yatakta: sabah kahvaltısı mı, gece yarısı atıştırması mı? // Sabah kahvaltısı // Gece yarısı atıştırması
+
+# v120_ya_ht_17 hizli_tur
+tr: Bir hediye: ipek bir pijama mı, yumuşak bir sabahlık mı? // İpek pijama // Yumuşak sabahlık
+
+# v120_ya_ht_18 hizli_tur
+tr: Öpüşmek: yağmur altında mı, kar yağarken mi? // Yağmur altında // Kar yağarken
+
+// ---- Kaç Kalp (kendi his ve ihtiyaçlarım; eşi puanlamaz)
+@ pack=yakinlik tone=flirty risk=R1 depth=2 construct=sexual_communication te=yakınlık fu=validate
+
+# v120_ya_kk_06 kac_kalp
+tr: Gün içinde biraz ilgi görmek, akşam yakınlaşmamı çok kolaylaştırıyor.
+
+# v120_ya_kk_07 kac_kalp depth=3
+tr: Yakınlıkta ilk adımı atmak bana bazen cesaret istiyor.
+
+# v120_ya_kk_08 kac_kalp
+tr: Birlikte güldüğümüz bir günün akşamı yakınlık kendiliğinden geliyor.
+
+# v120_ya_kk_09 kac_kalp
+tr: Yakınlık hakkında konuşurken şakalaşabilmek utancımı azaltıyor.
+
+// ---- Yan Yana (ikisi de kendini anlatır)
+@ pack=yakinlik tone=flirty risk=R1 depth=2 construct=sexual_communication te=yakınlık fu=curiosity
+
+# v120_ya_pr_01 predict depth=3 fu=validate ev=mallory_2022
+tr: Yakınlıkla ilgili bir şeyi söylemeyi sana en çok ne zorlaştırır? // Kırarım diye korkmak // Doğru kelimeyi bulamamak // Utanmak // Zamanlamayı bilememek
+
+# v120_ya_pr_02 predict
+tr: Yakınlık konusunda kendini en çok ne zaman cesur hissedersin? // Tatildeyken // Biraz şakalaştıktan sonra // Kendimi güzel hissettiğimde // Uzun bir sohbetten sonra
+
+// ---- Sırala
+# v120_ya_sr_04 sirala fu=validate
+tr: Yakın bir anın ardından hangi cümleyi duymak sana en iyi gelir? // “Çok güzeldin” // “Seni seviyorum” // “İyi ki varsın” // Bir şaka // Hiçbir şey, sessizlik
+
+# v120_ya_sr_05 sirala fu=action
+tr: Yoğun bir haftada yakınlığı korumanın en güzel yolu hangisi? // Uyumadan önce on dakika sarılmak // Gün ortasında flörtöz bir mesaj // Cumartesi geç kalkmak // Birlikte duş // Kısa bir öpüşme molası
+
+# v120_ya_sr_06 sirala construct=self_expansion te=hayal fu=action
+tr: Romantik bir kaçamakta en çok hangisini istersin? // Geç kahvaltı // Uzun bir banyo // Bütün gün yatakta // Akşam yürüyüşü // Yeni bir şehirde kaybolmak
+
+// ---- Bu mu, O mu?
+@ pack=yakinlik tone=flirty risk=R1 depth=2 construct=sexual_communication te=flört fu=curiosity
+
+# v120_ya_tt_01 this_or_that construct=play
+tr: Romantik bir akşam: dışarıda başlayıp evde bitmek mi, baştan sona evde mi? // Dışarıda başlasın // Baştan sona evde
+
+# v120_ya_tt_02 this_or_that
+tr: Yakınlığa hazırlık: duş ve temiz çarşaf mı, müzik ve loş ışık mı? // Duş ve temiz çarşaf // Müzik ve loş ışık
+
+# v120_ya_tt_03 this_or_that depth=3 te=yakınlık
+tr: Yakınlıkla ilgili bir itirafta: önce sen mi açılırsın, onun açılmasını mı beklersin? // Önce ben açılırım // Onun açılmasını beklerim
+
+# v120_ya_tt_04 this_or_that construct=play
+tr: Gece yatarken: aynı anda yatağa girmek mi, herkes kendi saatinde mi? // Aynı anda // Herkes kendi saatinde
+
+// ---- Hangimiz? (sevimli tuhaflık; sayaç yok)
+@ pack=yakinlik tone=flirty risk=R1 depth=2 construct=play te=neşe fu=none
+
+# v120_ya_wm_02 who_more
+tr: Hangimiz birbirimize tatlı lakaplar uydurmakta daha yaratıcı?
+
+# v120_ya_wm_03 who_more
+tr: Hangimiz yakınlaşmadan önce müziği seçer?
+
+# v120_ya_wm_04 who_more
+tr: Hangimiz gece yorganı farkında olmadan kendine çeker?
+
+# v120_ya_wm_05 who_more
+tr: Hangimiz sarılıp yatınca önce uykuya dalar?
+
+# v120_ya_wm_06 who_more te=yakınlık
+tr: Hangimiz yakın bir anı yıllar sonra bile ayrıntısıyla hatırlar?

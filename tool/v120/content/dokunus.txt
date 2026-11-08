@@ -1,0 +1,218 @@
+// 1.2 neşter — dokunus (Dokunuş): tier 1, tone light. Sarılma, el tutma, küçük temas.
+// Rıza ve "şimdi değil" saygısı her zaman meşru bir seçenek; "kim daha çok sarılır" yarışı yok.
+
+// ---- Günlük
+@ pack=dokunus tone=light depth=2 construct=self_disclosure te=yakınlık fu=curiosity
+
+# v120_do_dl_01 daily pres=question replaces=v110_dk_dl_02
+tr: Sarıldığımızda içinde ilk beliren his ne oluyor?
+
+// ---- Hızlı Tur
+@ pack=dokunus tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_do_hz_01 hizli_tur
+tr: Bulaşıktan sonra: arkadan bir sarılma mı, omuz masajı mı? // Arkadan bir sarılma // Omuz masajı
+
+# v120_do_hz_02 hizli_tur
+tr: Kalabalık metroda: sarılıp durmak mı, el ele tutunmak mı? // Sarılıp durmak // El ele tutunmak
+
+# v120_do_hz_03 hizli_tur
+tr: Sarılırken: sarılan olmak mı, sarılınan olmak mı? // Sarılan // Sarılınan
+
+# v120_do_hz_04 hizli_tur
+tr: Soğuk havada: aynı cepte iki el mi, eldiveni paylaşmak mı? // Aynı cepte iki el // Eldiveni paylaşmak
+
+# v120_do_hz_05 hizli_tur
+tr: Yürürken: el ele mi, kolun omzumda mı? // El ele // Kolun omzumda
+
+# v120_do_hz_06 hizli_tur
+tr: Kar yağarken: dışarıda el ele yürüyüş mü, pencerede sarılıp izlemek mi? // El ele yürüyüş // Pencerede sarılıp izlemek
+
+# v120_do_hz_08 hizli_tur
+tr: Bir sarılmada: hafifçe sallanmak mı, hiç kıpırdamamak mı? // Hafifçe sallanmak // Hiç kıpırdamamak
+
+# v120_do_hz_09 hizli_tur
+tr: Kanepede: iç içe mi, karşılıklı uçlarda ayak ayağa mı? // İç içe // Ayak ayağa
+
+# v120_do_hz_10 hizli_tur
+tr: Selamlaşırken: iki yanaktan öpücük mü, sıkı bir sarılma mı? // İki yanaktan öpücük // Sıkı bir sarılma
+
+// ---- Kaç Kalp: kendi ihtiyacım; rıza ve alan da meşru
+@ pack=dokunus tone=light depth=2 construct=autonomy te=yakınlık fu=validate
+
+# v120_do_kk_01 kac_kalp construct=self_disclosure replaces=v110_dk_kk_07
+tr: Birkaç gün yeterince dokunamadığımızda, bunu içimde küçük bir eksiklik gibi hissediyorum.
+
+# v120_do_kk_02 kac_kalp
+tr: Habersiz bir dokunuşta irkilebiliyorum; önce göz göze gelmek bana daha iyi geliyor.
+
+# v120_do_kk_03 kac_kalp
+tr: Yorgun olduğum günlerde dokunulmaktan çok, sadece yanımda biri olsun istiyorum.
+
+// ---- Yan Yana: ikisi de kendini anlatır (eski birinci tekil sorular sen'e çevrildi)
+@ pack=dokunus tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_do_pr_01 predict construct=play replaces=v110_dk_pr_02
+tr: Sarılırken yüzünü en çok nereye gömmeyi seversin? // Boynuna // Göğsüne // Omzuna // Saçlarına
+
+# v120_do_pr_02 predict depth=2 construct=repair te=onarım replaces=v110_dk_pr_03
+tr: Bir tartışmadan sonra seni ilk ne yumuşatır? // Elimin tutulması // Sessiz bir sarılma // Küçük bir espri // Yan yana sessizce oturmak
+
+# v120_do_pr_03 predict replaces=v110_dk_pr_04
+tr: Sence bir öpücük en çok hangi ana yakışır? // Uyanır uyanmaz // Evden çıkarken // Hiç beklenmedik bir anda // Bir şeyi kutlarken
+
+# v120_do_pr_04 predict depth=2 replaces=v110_dk_pr_05
+tr: Kalabalık bir yerde birbirimize ne kadar yakın durmak sana iyi gelir? // El ele // Kol kola // Yan yana ama mesafeli // Ortama göre değişir
+
+# v120_do_pr_05 predict replaces=v110_dk_pr_07
+tr: Yağmurlu bir akşam eve kapanınca ilk ne istersin? // Battaniye altında sarılmak // Sıcak bir şeyler içmek // Bir film açmak // Müzik açıp dans etmek
+
+# v120_do_pr_06 predict replaces=v110_dk_pr_08
+tr: Sana bir masaj sözü verilse en çok nereye isterdin? // Omuzlarıma // Ayaklarıma // Saç dibime // Sırtıma
+
+# v120_do_pr_07 predict replaces=v110_dk_pr_10
+tr: Uyumadan önce son olarak ne yapmak istersin? // Sarılmak // Birkaç dakika sohbet // Sırt sırta dönüp iyi geceler demek // Birlikte bir şey okumak
+
+# v120_do_pr_08 predict
+tr: Sana en iyi gelen sarılma hangisi? // Arkadan, habersiz // Kapıda, uzun uzun // Yatakta, sessizce // Kalabalıkta, kısa ve sıkı
+
+# v120_do_pr_09 predict depth=2 construct=autonomy
+tr: Dokunulmak istemediğin anlarda bunu nasıl belli edersin? // Açıkça söylerim // Nazikçe geri çekilirim // Bir espriyle geçiştiririm // Sonra açıklarım
+
+# v120_do_pr_10 predict construct=play te=neşe
+tr: Bir sarılma sence ne zaman bitmeli? // İkimiz de gevşeyince // Biri hafifçe geri çekilince // Bir öpücükle // Hiç bitmesin
+
+// ---- Bize Göre: dokunuşla ilgili ortak normlarımız
+@ pack=dokunus tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_do_bg_01 bize_gore construct=autonomy replaces=v110_dk_rg_01
+tr: Sarılmadan önce “şimdi sarılabilir miyim?” diye sormak.
+
+# v120_do_bg_02 bize_gore construct=support te=destek replaces=v110_dk_rg_04
+tr: Kötü bir günün ardından hiçbir şey sormadan önce sarılmak.
+
+# v120_do_bg_03 bize_gore replaces=v110_dk_rg_05
+tr: Başkalarının yanında el ele bile tutuşmayıp sevgiyi baş başayken göstermek.
+
+# v120_do_bg_04 bize_gore construct=autonomy replaces=v110_dk_rg_06
+tr: Dokunulmak istemediğimiz anları gerekçe sunmadan söyleyebilmek.
+
+# v120_do_bg_05 bize_gore construct=play te=neşe replaces=v110_dk_rg_07
+tr: Bir şey rica etmeden önce biraz şirinlik yapmak.
+
+# v120_do_bg_06 bize_gore replaces=v110_dk_rg_08
+tr: Ne kadar acelemiz olsa da her vedada ve her kavuşmada sarılmak.
+
+# v120_do_bg_07 bize_gore construct=play te=neşe
+tr: Misafir varken mutfakta kaçamak bir öpücük çalmak.
+
+# v120_do_bg_08 bize_gore construct=play te=neşe
+tr: Gıdıklama oyunlarını aramızda serbest saymak.
+
+# v120_do_bg_09 bize_gore construct=repair te=onarım
+tr: Tartışmanın ortasında, konuşma bitmeden sarılmak.
+
+# v120_do_bg_10 bize_gore
+tr: Masajı sırayla yapmak: bir akşam biri, bir akşam öbürü.
+
+# v120_do_bg_11 bize_gore
+tr: Sokakta, herkesin içinde kısa bir öpücük vermek.
+
+# v120_do_bg_12 bize_gore construct=self_disclosure
+tr: Sarılmaya ihtiyacımız olduğunu bir işaretle değil, açıkça söyleyerek istemek.
+
+// ---- Sırala (eski "Sırala." emirleri çıkarıldı)
+@ pack=dokunus tone=light depth=1 construct=responsiveness te=yakınlık fu=curiosity
+
+# v120_do_sr_01 sirala construct=support te=destek replaces=v110_dk_sr_01
+tr: Zor bir günün sonunda hangi dokunuş sana en çok iyi gelir? // Uzun bir sarılma // Saçımın okşanması // Omuzlarıma bir masaj // Ayaklarımın ovulması // Kucağında uzanmak
+
+# v120_do_sr_02 sirala depth=2 construct=appreciation te=takdir replaces=v110_dk_sr_02
+tr: Bir iltifat en çok neyle ilgili olunca seni mutlu eder? // Görünüşümle // Zekâmla // Emeğimle // Kişiliğimle // Birlikte olduğumuz anlarla
+
+# v120_do_sr_03 sirala replaces=v110_dk_sr_03
+tr: Hangi öpücük sana en çok sevildiğini hissettirir? // Alnıma // Yanağıma // Elime // Dudaklarıma // Saçlarıma
+
+# v120_do_sr_04 sirala replaces=v110_dk_sr_04
+tr: Evden çıkarken hangi veda seni en çok mutlu eder? // Kapıda uzun bir sarılma // Yanağıma bir öpücük // Arkamdan el sallanması // Cebime konmuş küçük bir not // “Akşam görüşürüz” mesajı
+
+# v120_do_sr_05 sirala construct=play te=neşe replaces=v110_dk_sr_05
+tr: Pazar sabahı yatakta en çok ne yapmayı seversin? // Sarılıp uzun uzun konuşmak // Birbirimizin saçıyla oynamak // Kahveyi yatakta içmek // Birlikte bir şey izlemek // Biraz daha uyumak
+
+# v120_do_sr_06 sirala depth=2 replaces=v110_dk_sr_07
+tr: Sana en çok “buradayım” diyen dokunuş hangisi? // Elimin tutulması // Sırtımın sıvazlanması // Saçımın kulağımın arkasına atılması // Omzuma kol atılması // Yanağımın okşanması
+
+# v120_do_sr_07 sirala depth=2 construct=shared_meaning replaces=v110_dk_sr_08
+tr: Birlikte hangi küçük ritüeli en çok isterdin? // Her sabah bir öpücükle uyanmak // Her akşam telefonsuz beş dakika sarılmak // Haftada bir masaj gecesi // Yürürken hep el ele olmak // Haftada bir sadece ikimize ait akşam
+
+# v120_do_sr_08 sirala construct=play te=neşe
+tr: Hangi dokunuş seni en çok güldürür? // Gıdıklanmak // Burnuma dokunulması // Yanağımın sıkılması // Saçımın karıştırılması // Kulağıma üflenmesi
+
+# v120_do_sr_09 sirala construct=self_expansion te=hayal fu=action
+tr: Birbirimize dokunarak yapacağımız hangi şeyi denemek isterdin? // Çift masajı // Salsa ya da tango dersi // Birlikte yoga // Kumda yalınayak uzun yürüyüş // Birbirimizin saçını yapmak
+
+# v120_do_sr_11 sirala depth=2 construct=self_disclosure
+tr: Bir dokunuşa en çok hangi anda ihtiyaç duyarsın? // Kötü bir haber alınca // Kalabalıkta gerilince // Sabah uyanınca // Bir başarıdan sonra // Uykuya dalarken
+
+// ---- Bu mu, O mu?
+@ pack=dokunus tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_do_tt_01 this_or_that
+tr: Sabahları: sarılarak uyandırılmak mı, alarmla kendi kendine uyanmak mı? // Sarılarak uyandırılmak // Alarmla uyanmak
+
+# v120_do_tt_02 this_or_that
+tr: Misafirlikte: yan yana oturup el ele mi, karşılıklı oturup göz göze mi? // Yan yana, el ele // Karşılıklı, göz göze
+
+// ---- Sen Olsan Ne Yapardın?
+@ pack=dokunus tone=light depth=2 construct=responsiveness te=yakınlık fu=curiosity
+
+# v120_do_ww_01 what_would_you_do construct=autonomy
+tr: Sevgilin mutfakta bir işe dalmış, sen de arkadan sarılmak istiyorsun. Ne yaparsın? // Sarılırım, istemezse çekilirim // Önce “sarılabilir miyim?” derim // İşini bitirmesini beklerim // Yanına geçip yardım ederim
+
+# v120_do_ww_02 what_would_you_do construct=repair te=onarım
+tr: Bir tartışmadan sonra sevgilin hâlâ kırgın ama sen elini tutmak istiyorsun. Ne yaparsın? // Elimi uzatıp tutmasını beklerim // Önce kısa bir özür dilerim // Biraz zaman tanırım // “Sarılmak ister misin?” diye sorarım
+
+# v120_do_ww_03 what_would_you_do depth=1 construct=play te=neşe
+tr: Bir düğünde slow bir şarkı çaldı ama sevgilin dans etmeyi pek sevmez. Ne yaparsın? // Yine de nazikçe davet ederim // Masada elini tutarım // Kulağına şarkıyı mırıldanırım // Hareketli bir şarkıyı beklerim
+
+# v120_do_ww_04 what_would_you_do depth=1 construct=support te=destek
+tr: Sevgilin gece kâbusla uyandı. Ne yaparsın? // Hemen sarılırım // Ne gördüğünü sorarım // Bir bardak su getiririm // Elini tutup uyumasını beklerim
+
+// ---- Hangimiz: sevimli tuhaflık; kim daha çok sarılır/öper yarışı yok
+@ pack=dokunus tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_do_wm_01 who_more
+tr: Hangimiz gıdıklanınca kahkahadan nefessiz kalır?
+
+# v120_do_wm_02 who_more
+tr: Hangimiz yürürken farkında olmadan adımlarını ötekine uydurur?
+
+# v120_do_wm_03 who_more
+tr: Hangimiz film izlerken elini ya da ayağını ötekine değdirmeden duramaz?
+
+# v120_do_wm_04 who_more
+tr: Hangimiz kışın soğuk ayaklarını ötekine dayar?
+
+// ---- Fark Ettim: dokunuş, sarılma, küçük jest
+@ pack=dokunus tone=light depth=2 construct=appreciation te=takdir fu=capitalize ev=algoe_2016
+
+# v120_do_fe_01 fark_ettim
+tr: Bu hafta partnerinin sana dokunduğu hangi an, söze dökmediği bir şeyi anlatıyordu?
+
+# v120_do_fe_02 fark_ettim
+tr: Partnerinin sarılış biçiminde, onun nasıl biri olduğunu gösteren ne var?
+
+# v120_do_fe_03 fark_ettim
+tr: Partnerinin farkında olmadan yaptığı, sana iyi gelen küçük bir dokunuş hangisi?
+
+# v120_do_fe_04 fark_ettim construct=responsiveness
+tr: Son zamanlarda partnerinin elini tuttuğu ya da sarıldığı hangi an tam zamanında geldi?
+
+# v120_do_fe_05 fark_ettim
+tr: Partnerinin yorgunken bile sana uzandığı küçük bir jest neydi?
+
+# v120_do_fe_06 fark_ettim construct=responsiveness
+tr: Partnerinin bir dokunuşla seni sakinleştirdiği son an hangisiydi; bunu nasıl anladı sence?
+
+# v120_do_fe_07 fark_ettim
+tr: Partnerinin seni karşılarken ya da uğurlarken yaptığı, sana kendini özel hissettiren şey ne?

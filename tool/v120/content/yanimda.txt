@@ -1,0 +1,376 @@
+// 1.2 yeni konu — yanimda (Yanımda): destek, dış stres, zor günler; bağlanma kuramında güvenli liman.
+// Her madde desteğin TÜRÜNÜ sorar (Girme 2015); "biraz yalnız kalmak" ve "sadece yanımda dur" meşrudur.
+// Eşin destek becerisine not yok. Kanıt: Falconier 2015, Neff & Karney 2009, Maisel & Gable 2009, Feeney & Collins.
+
+@ pack=yanimda tone=deep depth=2 construct=support te=destek fu=validate
+
+// Günlük: çoğu pazartesi "haftaya başlarken"
+
+# v120_yn_dl_01 daily pres=question ev=neff_2009,falconier_2015
+tr: Bu hafta seni en çok ne yoruyor?
+
+# v120_yn_dl_02 daily pres=check_in fmt=scale depth=1 tone=light fu=curiosity
+tr: Bu hafta omzundaki yük ne kadar ağır? // Tüy gibi // Sırtımda dağ var
+
+# v120_yn_dl_03 daily pres=question fmt=choice depth=1 ev=girme_2015
+tr: Bu akşam nasıl bir destek istersin? // Dinlenmek // Bir akıl, bir fikir // Kafamı dağıtmak // Biraz yalnızlık // Sarılmak
+
+# v120_yn_dl_04 daily pres=question ev=neff_2009,falconier_2015
+tr: Bu hafta seni neler bekliyor, hangisinde biraz destek iyi gelir?
+
+# v120_yn_dl_05 daily pres=check_in fmt=scale depth=1 tone=light fu=curiosity
+tr: Bu haftaya ne kadar hazır hissediyorsun? // Hiç hazır değilim // Gel bakalım
+
+# v120_yn_dl_06 daily pres=check_in fmt=scale depth=1 tone=light fu=curiosity
+tr: Bugün kendine ne kadar nazik davranabiliyorsun? // Hiç // Epey
+
+# v120_yn_dl_07 daily pres=would_you_rather fmt=binary depth=1 tone=light fu=action
+tr: Bu akşam hangisi: haftayı birlikte konuşmak mı, hiç anmadan bir dizi açmak mı? // Haftayı konuşmak // Hiç anmadan dizi
+
+# v120_yn_dl_08 daily pres=tiny_challenge fmt=text depth=1 fu=action
+tr: Bugün birbirinize bu hafta için tek bir “yanındayım” mesajı göndermeye ne dersiniz? Buraya da yazabilirsiniz.
+
+# v120_yn_dl_09 daily pres=conversation fmt=text fu=action ev=falconier_2015
+tr: Bu hafta ikinizin de yükü ağırsa, birbirinizi hafifletecek küçük bir şeyi konuşmak ister misiniz?
+
+# v120_yn_dl_10 daily pres=question construct=responsiveness ev=girme_2015
+tr: Bu hafta sana “nasılsın?” dışında hangi soruyu sormam iyi gelir?
+
+# v120_yn_dl_11 daily pres=memory_prompt fmt=text depth=3 fu=curiosity ev=feeney_2004
+tr: Zor bir dönemde birinin sana yaptığı ve hiç unutmadığın küçük bir iyilik neydi?
+
+# v120_yn_dl_12 daily pres=question fmt=choice ev=girme_2015
+tr: Bu hafta en çok hangi desteğe ihtiyacın olabilir? // Bir işimi üstlenmen // Akşamları dinlemen // Beni biraz güldürmen // Bana biraz alan tanıman // Şimdilik hiçbiri, iyiyim
+
+# v120_yn_dl_13 daily pres=question tone=light fu=capitalize
+tr: Bu hafta seni bekleyen zor bir işten sonra kendine nasıl bir ödül vermek istersin?
+
+# v120_yn_dl_14 daily pres=would_you_rather fmt=binary depth=1 tone=light construct=play te=neşe fu=action
+tr: Yorgun bir pazartesi akşamı: dışarıdan yemek mi, birlikte basit bir makarna mı? // Dışarıdan yemek // Basit bir makarna
+
+# v120_yn_dl_15 daily pres=question
+tr: Geçen haftadan bu haftaya taşımak istemediğin bir şey var mı?
+
+# v120_yn_dl_16 daily pres=conversation fmt=text fu=action ev=falconier_2015
+tr: Bu haftanın en yoğun gününü birbirinize söyleyip o akşam ne iyi gelir diye konuşmak ister misiniz?
+
+# v120_yn_dl_17 daily pres=question fmt=choice depth=1 tone=light construct=self_disclosure fu=curiosity
+tr: Stres seni en çok nerede yakalar? // Omuzlarımda // Midemde // Uykumda // Sabrımda // Sesimde
+
+# v120_yn_dl_18 daily pres=question construct=autonomy
+tr: Bu hafta kendine tanımak istediğin küçük bir izin ne? Erken yatmak, bir işi ertelemek…
+
+# v120_yn_dl_19 daily pres=question construct=self_disclosure
+tr: Zor bir haftada kendi kendine söylediğin bir cümle var mı?
+
+# v120_yn_dl_20 daily pres=check_in fmt=scale depth=1 tone=light fu=curiosity
+tr: Bu hafta ne kadar “yetişemiyorum” hissi var? // Hiç yok // Her yerde
+
+# v120_yn_dl_21 daily pres=tiny_challenge fmt=text depth=1 fu=action
+tr: Bugün birbirinize günün en ağır anını tek cümleyle anlatıp karşılığında sadece bir sarılma almaya ne dersiniz?
+
+// Kaç Kalp: kendi ihtiyacım
+
+@ pack=yanimda tone=deep depth=2 construct=support te=destek fu=validate
+
+# v120_yn_kk_01 kac_kalp ev=girme_2015
+tr: Zor bir günde önce sadece anlatmak, çözümü sonra konuşmak istiyorum.
+
+# v120_yn_kk_02 kac_kalp construct=autonomy ev=girme_2015
+tr: Stresliyken biraz yalnız kalmak bana iyi geliyor; bu, uzaklaştığım anlamına gelmiyor.
+
+# v120_yn_kk_03 kac_kalp ev=maisel_2009
+tr: Yorgun olduğumda sorulmadan yapılan küçük bir yardım, uzun bir konuşmadan daha çok iyi geliyor.
+
+# v120_yn_kk_04 kac_kalp construct=responsiveness ev=maisel_2009
+tr: Bir derdimi anlattığımda, hemen iyi tarafına bakılmasından çok ne kadar zor olduğunun duyulmasını istiyorum.
+
+# v120_yn_kk_05 kac_kalp
+tr: Stresli dönemlerde sıradan rutinlerimizin aynı kalması bana güven veriyor.
+
+# v120_yn_kk_06 kac_kalp depth=1 tone=light te=neşe
+tr: Kötü bir günümde dikkatimi dağıtacak saçma bir şaka bana ilaç gibi geliyor.
+
+# v120_yn_kk_07 kac_kalp construct=autonomy ev=girme_2015
+tr: Bir sorunla uğraşırken çözümü kendim bulmak, bana yardım edilmesinden daha iyi hissettiriyor.
+
+# v120_yn_kk_08 kac_kalp ev=falconier_2015
+tr: Zor bir dönemde “birlikte hallederiz” cümlesi bana yalnız olmadığımı hissettiriyor.
+
+# v120_yn_kk_09 kac_kalp
+tr: Hastayken ilgilenilmeyi seviyorum ama başımda beklenmesini pek istemiyorum.
+
+# v120_yn_kk_10 kac_kalp construct=self_disclosure
+tr: Bir şey canımı sıktığında, anlatmaya hazır olmam biraz zaman alıyor.
+
+# v120_yn_kk_11 kac_kalp depth=1
+tr: Stresliyken yemek ve uyku gibi küçük şeylerin hatırlatılması bana iyi geliyor.
+
+// Sırala
+
+@ pack=yanimda tone=deep depth=2 construct=support te=destek fu=curiosity
+
+# v120_yn_sr_01 sirala ev=girme_2015
+tr: Bir sorunla boğuşurken hangi desteği önce isterdin? // Sessizce yanımda olunması // Bir fikir, bir akıl // Pratik bir yardım // Dikkatimin dağıtılması // Sarılmak
+
+# v120_yn_sr_02 sirala ev=neff_2009
+tr: Bu dönem hangi dış yük sende en çok yer kaplıyor? // İş ya da okul // Para // Aile // Sağlık // Yol ve trafik
+
+# v120_yn_sr_03 sirala depth=3 fu=validate
+tr: Kötü bir haber aldığında ilk saatlerde neye ihtiyacın olur? // Yalnız kalmaya // Hemen anlatmaya // Bir şeyle meşgul olmaya // Ağlamaya // Yürüyüşe çıkmaya
+
+# v120_yn_sr_04 sirala ev=maisel_2009
+tr: Stresli bir haftada evde hangi işin senden alınması en çok rahatlatır? // Yemek // Bulaşık // Market // Faturalar ve randevular // Ailelerle telefonlar
+
+# v120_yn_sr_05 sirala
+tr: Zor bir dönemde bir dosttan en çok neyi beklersin? // Aramasını // Sormadan gelmesini // Beni güldürmesini // Bana akıl vermesini // Beni biraz rahat bırakmasını
+
+# v120_yn_sr_06 sirala construct=autonomy
+tr: Zor bir haftada kendin için hangilerinden vazgeçmezsin? // Uyku // Spor // Arkadaşlarla bir kahve // Sevdiğim dizi // Yalnız bir yürüyüş
+
+# v120_yn_sr_07 sirala construct=self_disclosure
+tr: Destek isterken hangisi senin için daha kolay? // Açıkça söylemek // İma etmek // Mesajla yazmak // Sessiz kalıp fark edilmeyi beklemek // Şakayla söylemek
+
+# v120_yn_sr_08 sirala construct=shared_meaning
+tr: Zor bir dönemde hangi küçük ritüel sana en çok güven verir? // Sabah kahvemiz // Akşam yürüyüşü // Uyumadan önce konuşmak // Hafta sonu kahvaltısı // Aynı diziyi izlemek
+
+# v120_yn_sr_09 sirala ev=falconier_2015
+tr: Bir sorunu birlikte göğüslerken hangisi senin için en önemli? // Planı birlikte yapmak // İşleri bölüşmek // Birbirimize moral vermek // Kararı benim vermem // Birinin dışarıyla konuşması
+
+# v120_yn_sr_10 sirala construct=responsiveness
+tr: Stresliyken hangi cümleyi duymak sana en çok iyi gelir? // “Buradayım” // “Ne istersen” // “Hallederiz” // “Haklısın, çok zor” // “Hadi biraz çıkalım”
+
+// Sen Olsan Ne Yapardın? (hepsi makul)
+
+@ pack=yanimda tone=deep depth=2 construct=support te=destek fu=curiosity
+
+# v120_yn_ww_01 what_would_you_do ev=girme_2015
+tr: Partnerin telefonda ailesiyle gergin bir konuşma yapıp kapattı. Ne yaparsın? // Sormadan yanına oturup beklerim // “Anlatmak ister misin?” derim // Ona bir çay koyarım // Biraz yalnız kalmasına alan bırakırım
+
+# v120_yn_ww_02 what_would_you_do
+tr: Partnerinin yarın önemli bir sunumu var ve bu gece çok gergin. Ne yaparsın? // Son bir kez birlikte üstünden geçeriz // Konuyu tamamen değiştiririm // Erken uyuması için ortamı hazırlarım // “Ne iyi gelir?” diye sorarım
+
+# v120_yn_ww_03 what_would_you_do construct=responsiveness ev=girme_2015
+tr: Zor gününü anlatırken partnerin hemen çözüm önermeye başladı; sen önce sadece anlatmak istiyordun. Ne yaparsın? // “Şimdilik sadece dinler misin?” derim // Önerileri dinleyip sonra düşünürüm // Konuşmayı biraz sonraya bırakırım // Sarılmasını isterim
+
+# v120_yn_ww_04 what_would_you_do ev=neff_2009
+tr: Ay sonu geldi, kira ve faturalar sıkıştırıyor; ikiniz de gerginsiniz. Ne yaparsın? // Oturup birlikte bir plan yaparız // Bu akşam parayı hiç konuşmayız // Ucuz ama güzel bir akşam ayarlarım // İlk adımı atıp hesapları açarım
+
+# v120_yn_ww_05 what_would_you_do
+tr: Partnerin yakın bir arkadaşıyla küstü ve çok üzgün. Ne yaparsın? // Yorum yapmadan dinlerim // Onu oyalayacak bir plan yaparım // Ne yapmak istediğini sorarım // İki tarafı da anlamaya çalışırım
+
+# v120_yn_ww_06 what_would_you_do
+tr: Sen çok yorgunsun, partnerin de zor bir gün geçirmiş ve konuşmak istiyor. Ne yaparsın? // Dinlerim, yorgunluğumu sonra söylerim // “Yarım saat dinlenip konuşalım mı?” derim // Yan yana uzanıp öyle konuşuruz // Yorgun olduğumu söyleyip kısa tutarız
+
+# v120_yn_ww_07 what_would_you_do construct=family_boundaries
+tr: Bayram yaklaşıyor ve iki aile ziyareti partnerini şimdiden geriyor. Ne yaparsın? // Programı birlikte sadeleştiririz // Ziyaretlerde yanından ayrılmam // Aramızda bir kaçış işareti belirleriz // Dönüşe ikimize bir akşam ayırırız
+
+# v120_yn_ww_08 what_would_you_do ev=feeney_2004
+tr: Partnerin hasta ve yataktan çıkamıyor. Ne yaparsın? // Çorba yapıp başında beklerim // İhtiyacı olunca seslenmesini söylerim // Sevdiği diziyi açıp yanına uzanırım // Doktor ve ilaç işlerini hallederim
+
+# v120_yn_ww_09 what_would_you_do depth=3 fu=validate
+tr: Partnerin, kaybettiği birinin yıldönümünde sessiz. Ne yaparsın? // O kişiyi birlikte anarız // Gün boyu yanında olurum // “Bugün ne istersin?” diye sorarım // Ona kendi bildiği gibi bir gün bırakırım
+
+# v120_yn_ww_10 what_would_you_do construct=self_disclosure ev=falconier_2015
+tr: Önünde çok yoğun bir hafta var. Partnerine nasıl söylersin? // Pazartesi baştan söylerim // Zor günleri tek tek anlatırım // Pek bir şey demem, kendim hallederim // “Bu hafta biraz huysuz olabilirim” derim
+
+// Bu mu, O mu?
+
+@ pack=yanimda tone=light depth=1 construct=support te=destek fu=curiosity
+
+# v120_yn_tt_01 this_or_that fu=action
+tr: Kötü bir günün akşamı: dışarı çıkıp kafa dağıtmak mı, evde battaniye ve dizi mi? // Dışarı çıkmak // Battaniye ve dizi
+
+# v120_yn_tt_02 this_or_that depth=2
+tr: Bir derdi anlatırken: yan yana yürürken mi, karşılıklı otururken mi? // Yan yana yürürken // Karşılıklı otururken
+
+# v120_yn_tt_03 this_or_that depth=2
+tr: Stresli bir haftada: planları iptal etmek mi, planlara sıkı sıkı tutunmak mı? // Planları iptal etmek // Planlara tutunmak
+
+# v120_yn_tt_04 this_or_that depth=2
+tr: Teselli: güzel bir söz mü, sessiz bir sarılma mı? // Güzel bir söz // Sessiz bir sarılma
+
+# v120_yn_tt_05 this_or_that
+tr: Gergin bir sabah: konuşmadan bir kahve mi, kısa bir “kolay gelsin” mi? // Konuşmadan kahve // Kısa bir “kolay gelsin”
+
+# v120_yn_tt_06 this_or_that depth=2
+tr: Üzücü bir haberi duymak: hemen telefonda mı, akşam yüz yüze mi? // Hemen telefonda // Akşam yüz yüze
+
+# v120_yn_tt_07 this_or_that depth=2 ev=maisel_2009
+tr: Yardım: hiç sormadan yapılması mı, sorulup yapılması mı? // Sormadan yapılması // Sorulup yapılması
+
+# v120_yn_tt_08 this_or_that
+tr: Hastayken: herkes arasın mı, kimse rahatsız etmesin mi? // Herkes arasın // Kimse rahatsız etmesin
+
+# v120_yn_tt_09 this_or_that fu=action
+tr: Ağır bir haftanın sonunda: kısa bir kaçamak mı, iki gün evden çıkmamak mı? // Kısa bir kaçamak // Evden çıkmamak
+
+# v120_yn_tt_10 this_or_that construct=play te=neşe
+tr: Moral bozukken: güldüren bir film mi, ağlatan bir film mi? // Güldüren film // Ağlatan film
+
+// Hangimiz? (nötr ihtiyaç farkları)
+
+@ pack=yanimda tone=light depth=1 construct=support te=neşe fu=curiosity
+
+# v120_yn_wm_01 who_more depth=2
+tr: Hangimiz stresliyken daha çok konuşmak ister?
+
+# v120_yn_wm_02 who_more construct=play
+tr: Hangimiz stresliyken mutfağa kaçar?
+
+# v120_yn_wm_03 who_more depth=2 construct=autonomy
+tr: Hangimiz bir derdi önce kendi içinde çözmeye çalışır?
+
+# v120_yn_wm_04 who_more construct=play
+tr: Hangimiz kötü bir günü bir şakayla anlatmaya başlar?
+
+# v120_yn_wm_05 who_more construct=play
+tr: Hangimiz yorgunken uykuya sığınır?
+
+# v120_yn_wm_06 who_more construct=play
+tr: Hangimiz gergin bir günü yürüyüşle atar?
+
+# v120_yn_wm_07 who_more
+tr: Hangimiz hastayken biraz daha ilgi ister?
+
+# v120_yn_wm_08 who_more
+tr: Hangimiz bir derdi dinlerken önce sarılır?
+
+# v120_yn_wm_09 who_more construct=play
+tr: Hangimiz zor bir haftayı liste yaparak yönetir?
+
+# v120_yn_wm_10 who_more construct=play
+tr: Hangimiz stresliyken ortalığı toplamaya başlar?
+
+// Yan Yana
+
+@ pack=yanimda tone=deep depth=2 construct=self_disclosure te=destek fu=curiosity
+
+# v120_yn_pr_01 predict
+tr: Stres sende ilk nasıl görünür? // Susarım // Çok konuşurum // Kısa cevaplar veririm // Bir işe gömülürüm // Uykum değişir
+
+# v120_yn_pr_02 predict depth=1 tone=light
+tr: Zor bir günde sığındığın yer neresi? // Evde bir köşe // Bir kafe // Araba // Sahil ya da park // Yorganın altı
+
+# v120_yn_pr_03 predict construct=support ev=girme_2015
+tr: Biri sana “ne yapabilirim?” diye sorunca genelde ne dersin? // “Bir şey yok, iyiyim” // Açıkça söylerim // “Bilmiyorum ki” // “Sadece burada ol”
+
+# v120_yn_pr_04 predict
+tr: Stresli bir dönemde ilk neyi ihmal edersin? // Uykumu // Yemeğimi // Arkadaşlarımı // Kendi keyfimi // Hiçbirini, düzenim sağlam
+
+# v120_yn_pr_05 predict depth=3 fu=validate
+tr: Ağlamak sana nasıl gelir? // Rahatlatır // Utandırır // Pek ağlamam // Yalnızken olur
+
+# v120_yn_pr_06 predict
+tr: Çocukken üzüldüğünde seni en çok ne teselli ederdi? // Bir büyüğün sarılması // Bir oyuncak ya da battaniye // Tek başıma kalmak // Bir tatlı // Dışarıda bir gezinti
+
+# v120_yn_pr_07 predict depth=1 tone=light
+tr: Bir sorunu en iyi nerede düşünürsün? // Duşta // Yürürken // Yatakta tavana bakarak // Biriyle konuşurken // Yazarken
+
+# v120_yn_pr_08 predict fu=capitalize
+tr: Zor bir dönemden sonra toparlandığını nasıl anlarsın? // Yeniden plan yapmaya başlarım // İştahım yerine gelir // Yine şaka yapmaya başlarım // Müziği açarım
+
+# v120_yn_pr_09 predict depth=1 tone=light
+tr: Stres seni en çok günün hangi saatinde bulur? // Sabah uyanınca // İşin ortasında // Akşam eve dönerken // Gece yatağa girince
+
+# v120_yn_pr_10 predict
+tr: Senin için “kötü gün” en çok neye benzer? // Her şeyin üst üste gelmesi // Birinin kalbimi kırması // İşte bir aksilik // Hiçbir şeye yetişememek // Sebepsiz bir yorgunluk
+
+// Bize Göre
+
+@ pack=yanimda tone=deep depth=2 construct=support te=destek fu=curiosity
+
+# v120_yn_bg_01 bize_gore construct=autonomy ev=girme_2015
+tr: Kötü bir günde, sormadan önce biraz yalnız bırakılmak.
+
+# v120_yn_bg_02 bize_gore ev=maisel_2009
+tr: Birimiz stresliyken ev işlerini o hafta sormadan üstlenmek.
+
+# v120_yn_bg_03 bize_gore construct=family_boundaries
+tr: Birimizin zor bir dönemini ailelerimizle de paylaşmak.
+
+# v120_yn_bg_04 bize_gore
+tr: Kötü bir haberi iş gününün ortasında değil, akşam eve gelince söylemek.
+
+# v120_yn_bg_05 bize_gore depth=1
+tr: Yorgun olduğumuz akşamlarda planı son dakikada iptal edebilmek.
+
+# v120_yn_bg_06 bize_gore construct=repair te=onarım ev=neff_2009
+tr: Stresliyken birbirimize verdiğimiz ters bir cevabı üstüne gitmeden geçmek.
+
+# v120_yn_bg_07 bize_gore construct=shared_meaning
+tr: En zor haftada bile bir akşamı sadece keyfe ayırmak.
+
+# v120_yn_bg_08 bize_gore
+tr: Birimiz kötü bir gün geçirdiğinde, ötekinin o akşamki planını değiştirmesi.
+
+# v120_yn_bg_09 bize_gore construct=autonomy
+tr: Bir derdi önce bir arkadaşla konuşup sonra birbirimize anlatmak.
+
+# v120_yn_bg_10 bize_gore construct=family_boundaries depth=1
+tr: Hastalandığımızda annelerimizin gelip bakması.
+
+# v120_yn_bg_11 bize_gore depth=3
+tr: Zor bir dönemde bir uzmandan destek almayı birlikte konuşmak.
+
+// Fark Ettim
+
+@ pack=yanimda tone=deep depth=2 construct=appreciation te=takdir fu=capitalize ev=algoe_2016
+
+# v120_yn_fe_01 fark_ettim
+tr: Zor bir gününde onun sana iyi gelen hangi hâli, onun nasıl biri olduğunu gösterdi?
+
+# v120_yn_fe_02 fark_ettim
+tr: Bu aralar onun kendi yüküyle başa çıkışında takdir ettiğin bir şey ne?
+
+# v120_yn_fe_03 fark_ettim ev=maisel_2009
+tr: Onun sormadan, sessizce senin işini kolaylaştırdığı bir an hangisiydi?
+
+# v120_yn_fe_04 fark_ettim
+tr: Bu hafta onun başka birine destek olurken gösterdiği bir incelik neydi?
+
+# v120_yn_fe_05 fark_ettim tone=light
+tr: Stresli bir günde bile seni güldürmeyi başardığı bir an hangisiydi?
+
+# v120_yn_fe_06 fark_ettim depth=3
+tr: Zor bir dönemde onun sabrı ya da sakinliği sana nerede güç verdi?
+
+# v120_yn_fe_07 fark_ettim
+tr: Yorgunken bile sana “senin günün nasıldı?” diye sorduğu bir an aklında mı?
+
+# v120_yn_fe_08 fark_ettim
+tr: Onun zor bir şeyin üstesinden gelişini izlerken içinden ne geçti?
+
+// Merdiven
+
+@ pack=yanimda tone=deep depth=1 construct=self_disclosure te=yakınlık fu=curiosity
+
+# v120_yn_mr_01 merdiven tone=light
+tr: Çocukken hastalanınca evde sana ne yapılırdı?
+
+# v120_yn_mr_02 merdiven tone=light
+tr: Kafanı dağıtmak için bu aralar en çok neye sarılıyorsun?
+
+# v120_yn_mr_03 merdiven tone=light
+tr: Stresliyken açtığın bir şarkı ya da tekrar tekrar izlediğin bir sahne var mı?
+
+# v120_yn_mr_04 merdiven tone=light
+tr: Yorgun bir akşam sana en çok hangi yemek iyi gelir, kimin elinden olsun?
+
+# v120_yn_mr_05 merdiven depth=2 construct=support te=destek
+tr: Hayatında zor bir dönemden seni çıkaran küçük bir alışkanlık var mı?
+
+# v120_yn_mr_06 merdiven depth=2 construct=support te=destek
+tr: Birinin sana gerçekten destek olduğunu hissettiğin bir anı anlatır mısın?
+
+# v120_yn_mr_07 merdiven depth=2 construct=support te=destek
+tr: Ailende biri üzüldüğünde nasıl teselli edilirdi, bundan sende ne kaldı?
+
+# v120_yn_mr_08 merdiven depth=3 construct=support te=destek fu=validate
+tr: Yardım istemek sana neden kolay ya da zor geliyor?
+
+# v120_yn_mr_09 merdiven depth=3 construct=support te=destek fu=validate ev=girme_2015
+tr: Kötü bir gününde sana nasıl yaklaşmamı istersin, bana hiç söylemediğin bir şey var mı?
+
+# v120_yn_mr_10 merdiven depth=3 construct=support te=destek fu=validate
+tr: Hayatında “yalnız değilim” dediğin bir an hangisiydi?

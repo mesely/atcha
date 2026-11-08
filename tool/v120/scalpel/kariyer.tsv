@@ -1,0 +1,72 @@
+v112_ka_dl_01	keep	K		iş gururu, capitalization
+v112_ka_dl_03	keep	K		eşin gününü merak etme daveti
+v108_kk_kariyer_01	rewrite	C2 R7		"Partnerimin" yasak biçim, kendini puanlıyor; eşin hedefine sevinmek
+v108_kk_kariyer_02	cut	C2		eşi puanlıyor
+v108_kk_kariyer_03	cut	C2		ilişkiyi puanlıyor; "zorunda"
+v108_kk_kariyer_04	cut	C2		ilişkiyi puanlıyor
+v108_kk_kariyer_05	cut	C8		başarıyı ilk kime söylediği pr_kariyer_10'da; yasak biçim
+v108_kk_kariyer_06	cut	C2		ilişkiyi puanlıyor
+v109_kk_kariyer_01	cut	C2		ilişkiyi puanlıyor; karar konuşması wwyd_kariyer_02'de
+v109_kk_kariyer_02	cut	C2		kendi anlayışını puanlıyor; yasak biçim
+v109_kk_kariyer_03	rewrite	R7		"partnerime" yasak biçim; hata anlatabilmek iyi fikir
+v109_kk_kariyer_04	cut	C2		ilişkiyi puanlıyor
+gs_kariyer_01	cut	C7		mola trivia
+gs_kariyer_02	retag	R6	construct=self_expansion	öğrenme, kendini genişletme
+gs_kariyer_03	cut	C7		masa trivia
+gs_kariyer_04	cut	C7		liste işareti trivia
+gs_kariyer_05	cut	C7		öğrenme kaynağı trivia
+pr_kariyer_01	retag	R6	construct=self_disclosure	motivasyon, kendini anlatma
+pr_kariyer_02	rewrite	R2		işi eve taşıma; hikâye çağıran seçeneklere
+pr_kariyer_03	keep	K		hayal iş, iyi hikâye
+pr_kariyer_04	keep	K		şehir değiştirme, ortak karar
+pr_kariyer_05	retag	R6	construct=support	iş-özel hayat yükü, destek
+pr_kariyer_06	cut	C7		atıştırmalık trivia
+pr_kariyer_07	cut	C7		bilgisayar/bildirim trivia
+pr_kariyer_08	cut	C7		öğrenme saati trivia
+pr_kariyer_09	retag	R6	construct=support	desteğin türünü soruyor
+pr_kariyer_10	keep	K		başarıyı paylaşma
+v112_ka_rg_01	rewrite	R3		yorgun akşam anlatmayı erteleme normu bize_gore
+v112_ka_rg_02	rewrite	R3		iyi haberi anında paylaşma bize_gore
+v112_ka_rg_03	rewrite	R3		sorulmadan çözüm önerme bize_gore (desteğin türü)
+v112_ka_rg_04	rewrite	R3		iş derdini eve taşıma bize_gore
+v112_ka_rg_05	rewrite	C6 R3		bariz; kariyer için geri planda kalma bize_gore
+v112_ka_sr_01	keep	K		iyi günü paylaşma
+v112_ka_sr_02	keep	K		eşin başarısına eşlik
+v112_ka_sr_03	keep	K		zor günü yoran şeyler
+v112_ka_sr_04	keep	K		iş-ilişki dengesi
+v112_ka_sr_05	keep	K		eşin iş hayatında gurur
+tot_kariyer_01	cut	C7		bağlamsız sessizlik/müzik
+tot_kariyer_02	cut	C7		bağlamsız sabah/akşam
+tot_kariyer_03	cut	C7		kâğıt/telefon trivia
+tot_kariyer_04	cut	C7		mola trivia
+tot_kariyer_05	cut	C7		ders yeri trivia
+tot_kariyer_06	keep	K		iş tarzı, hafif
+tot_kariyer_07	keep	K		fikir geliştirme; konuşarak = eş dinleyici
+tot_kariyer_08	cut	C7		bağlamsız
+wyr_kariyer_01	keep	K		sevgi mi para mı, temel ikilem
+wyr_kariyer_02	keep	K		evden çalışmak, ortak ev hayatı
+wyr_kariyer_03	keep	K		girişim mi kariyer mi
+wyr_kariyer_04	keep	K		tatil mi maaş mı
+wyr_kariyer_05	keep	K		yurt dışı mı sevdiklere yakın mı
+wyr_kariyer_06	keep	K		yoğun haftada buluşma
+wyr_kariyer_07	cut	C7		öğrenme ritmi trivia
+v109_wwyd_kariyer_01	retag	R6	construct=support	eşin yoğun dönemine destek, türünü soruyor
+v109_wwyd_kariyer_02	rewrite	R7		"Partnerimle" yasak biçim, bozuk cümle
+wwyd_kariyer_01	rewrite	R7		"partnerime" yasak biçim
+wwyd_kariyer_02	keep	K		terfi ve boş zaman
+wwyd_kariyer_03	keep	K		yorgun akşam ve plan
+wwyd_kariyer_04	keep	K		alan değişikliği
+wwyd_kariyer_05	keep	K		fikir sahiplenme, değerler
+wwyd_kariyer_06	retag	R6	construct=support	eşin yetiştirme telaşına destek
+wwyd_kariyer_07	keep	K		sınav ve gezi çakışması
+wwyd_kariyer_08	retag	R6	construct=autonomy	kendi alanını kullanmak
+v108_who_kariyer_01	cut	C4		kim daha çok mesai yapıyor, emek kıyası
+v108_who_kariyer_02	keep	K		yenilik sevgisi, güçlü yan
+v108_who_kariyer_03	cut	C3		şikâyeti eve getiren, olumsuz atıf
+v108_who_kariyer_04	keep	K		sevimli tuhaflık
+v108_who_kariyer_05	cut	C3		iş bağımlılığı atfı; who_kariyer_01 ile yakın
+who_kariyer_01	keep	K		sevimli tuhaflık
+who_kariyer_02	keep	K		sevimli
+who_kariyer_03	keep	K		sevimli
+who_kariyer_04	keep	K		sevimli
+who_kariyer_05	keep	K		sevimli

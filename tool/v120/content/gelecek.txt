@@ -1,0 +1,158 @@
+// 1.2 neşter — gelecek (Gelecek): hayaller, planlar, yer, yaşlanmak. Merdiven: hayaller → değerler → korkular ve umutlar.
+// Benzerlik ödülü yok; geleceği puanlayan Kaç Kalp yok.
+
+// Kaç Kalp
+@ pack=gelecek tone=deep depth=2 construct=self_disclosure te=hayal fu=curiosity
+
+# v120_ge_kk_01 kac_kalp depth=1
+tr: Gelecek için büyük planlardan çok küçük alışkanlıklar kurmayı seviyorum.
+
+# v120_ge_kk_02 kac_kalp depth=1 construct=self_expansion
+tr: Küçük bir hayali hemen gerçekleştirmek, büyüğünü beklemekten daha çok mutlu ediyor beni.
+
+# v120_ge_kk_03 kac_kalp construct=shared_meaning
+tr: Gelecekte nerede yaşayacağımızdan çok, nasıl yaşayacağımız önemli bana.
+
+# v120_ge_kk_04 kac_kalp depth=1 construct=self_expansion
+tr: Yaşlandığımda bile yeni şeyler öğreniyor olmak istiyorum.
+
+# v120_ge_kk_05 kac_kalp construct=family_boundaries
+tr: Ailemin yanında olabilmek, gelecek planlarımda hep bir yer tutuyor.
+
+# v120_ge_kk_06 kac_kalp construct=autonomy
+tr: Hayallerimin zamanla değişmesine izin vermek bana özgürlük gibi geliyor.
+
+# v120_ge_kk_07 kac_kalp construct=shared_meaning te=yakınlık
+tr: En çok hayal ettiğim gelecek büyük olaylar değil, huzurlu sıradan günler.
+
+// Yan Yana
+@ pack=gelecek tone=deep depth=2 construct=shared_meaning te=hayal fu=curiosity
+
+# v120_ge_pr_01 predict tone=light
+tr: İleride birlikte kuracağımız bir gelenek olsa hangisi olurdu? // Her yıl aynı yere bir tatil // Her pazar uzun bir kahvaltı // Yılbaşında hayal listesi // Doğum günlerinde yeni bir şehir
+
+# v120_ge_pr_02 predict construct=support te=destek fu=validate
+tr: Geleceği düşününce içindeki his çoğunlukla hangisine yakın? // Heyecan // Merak // Hafif bir kaygı // Huzur
+
+// Bize Göre
+@ pack=gelecek tone=deep depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_ge_bg_01 bize_gore construct=autonomy replaces=v112_ge_rg_01
+tr: Büyük bir planı önce tek başına netleştirip sonra birbirimize açmak.
+
+# v120_ge_bg_02 bize_gore replaces=v112_ge_rg_02
+tr: Bir hayalimizi, nazar değmesin diye gerçekleşene kadar kimseye anlatmamak.
+
+# v120_ge_bg_03 bize_gore construct=responsiveness replaces=v112_ge_rg_04
+tr: Birimiz büyük bir hayalle geldiğinde, önce hesap kitaba oturmak.
+
+# v120_ge_bg_04 bize_gore construct=self_expansion replaces=v112_ge_rg_05
+tr: Bir hayale, her şeyin hazır olmasını beklemeden küçük bir adımla başlamak.
+
+# v120_ge_bg_05 bize_gore depth=3
+tr: Çocuk konusunu, ikimiz de hazır hissedene kadar açık bir soru olarak bırakmak.
+
+# v120_ge_bg_06 bize_gore depth=3 construct=family_boundaries
+tr: Yaşlandığımızda ailelerimizden biriyle aynı evde yaşamak.
+
+# v120_ge_bg_07 bize_gore construct=self_expansion
+tr: Bir gün bir yılımızı bambaşka bir ülkede yaşamaya ayırmak.
+
+# v120_ge_bg_08 bize_gore
+tr: Bir hayalimiz için bir süre daha küçük bir evde yaşamak.
+
+# v120_ge_bg_09 bize_gore construct=support te=destek ev=feeney_2004
+tr: Birbirimizin yeni yıl hedeflerinde küçük bir hatırlatıcı olmak.
+
+# v120_ge_bg_10 bize_gore tone=light construct=play te=neşe
+tr: Evcil bir hayvanı ileriye bırakmadan şimdi hayatımıza katmak.
+
+# v120_ge_bg_11 bize_gore tone=light
+tr: Gelecek planlarını özel bir akşam yerine sıradan bir yürüyüşte konuşmak.
+
+// Sırala
+@ pack=gelecek tone=deep depth=2 construct=shared_meaning te=hayal fu=curiosity
+
+# v120_ge_sr_01 sirala replaces=v105_sr_gelecek_01
+tr: Önümüzdeki beş yılda hangisinin önce olmasını isterdin? // Ev sahibi olmak // Uzun bir yolculuk // Kariyerde bir adım // Ailemizi büyütmek // Yeni bir şehir
+
+# v120_ge_sr_02 sirala depth=1 construct=self_expansion fu=action replaces=v105_sr_gelecek_04
+tr: Hangisini birlikte öğrenmeye başlamak isterdin? // Bir dil // Bir enstrüman // Dans // Yemek // Bir spor
+
+# v120_ge_sr_03 sirala replaces=v105_sr_gelecek_05
+tr: Geleceği düşünürken hangisi sana en ağır basar? // Güven // Macera // Konfor // Aile // Sağlık
+
+# v120_ge_sr_04 sirala depth=3
+tr: Bir hayali gerçekleştirmek için hangisinden en kolay vazgeçerdin? // Konfor // Zaman // Para // Bulunduğum şehir // Rutinim
+
+# v120_ge_sr_05 sirala
+tr: Gelecek planı yaparken hangi soru önce konuşulsun? // Nerede yaşayacağız? // Neyle uğraşacağız? // Ailemiz nasıl olacak? // Ne kadar çalışacağız? // Ne kadar gezeceğiz?
+
+# v120_ge_sr_06 sirala depth=3 construct=support te=destek fu=validate
+tr: Önümüzdeki on yılda hangi değişime en hazırlıklı olmak isterdin? // Taşınma // İş değişikliği // Ailemizin büyümesi // Ailelerimizin yaşlanması // Maddi dalgalanmalar
+
+# v120_ge_sr_07 sirala construct=self_expansion fu=action
+tr: Ortak bir hayale başlarken hangisi önce gelsin? // Birikim // Araştırma // Küçük bir deneme // Bir tarih koymak // Yakınlarımıza söylemek
+
+# v120_ge_sr_08 sirala depth=1 construct=self_expansion fu=action
+tr: İleride hangi alışkanlığı birlikte edinmek isterdin? // Düzenli spor // Haftalık plan sohbeti // Telefonsuz akşamlar // Birlikte yemek yapmak // Her ay yeni bir yer
+
+// Bu mu, O mu?
+@ pack=gelecek tone=deep depth=2 construct=shared_meaning te=hayal fu=curiosity
+
+# v120_ge_tt_01 this_or_that replaces=wyr_gelecek_03
+tr: Büyük bir birikimimiz olsa: kendi evimizi yaptırmak mı, dünyayı gezmek mi? // Kendi evimizi yaptırmak // Dünyayı gezmek
+
+// Sen Olsan Ne Yapardın?
+@ pack=gelecek tone=deep depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_ge_ww_01 what_would_you_do construct=support ev=falconier_2015
+tr: Uzun süredir biriktirdiğiniz bir hayal için fırsat çıktı ama ekonomi belirsiz. Ne yaparsın? // Plana sadık kalıp giderim // Bir yıl daha beklemeyi öneririm // Hayalin küçük bir hâlini öneririm // Birikimin yarısını kullanmayı öneririm
+
+# v120_ge_ww_02 what_would_you_do depth=3
+tr: Arkadaş bir çift, birlikte arsa almayı teklif etti. Ne yaparsın? // Ayrıntıları birlikte dinleriz // Arkadaşlıkla parayı karıştırmam // Küçük bir payla katılırız // Önce bir uzmana danışırız
+
+# v120_ge_ww_03 what_would_you_do construct=self_expansion
+tr: Gezdiğiniz bir şehre ikiniz de âşık oldunuz, orada yaşamak istiyorsunuz. Ne yaparsın? // Gerçekçi bir plan çıkarırız // Önce orada bir ay yaşamayı öneririm // Güzel bir hayal olarak kalsın derim // İş fırsatlarına bakmaya başlarım
+
+// Merdiven: 5 basamak, derinlik 1 → 3 sırayla gelir. Hayaller → değerler → korkular ve umutlar.
+@ pack=gelecek tone=deep depth=1 construct=self_disclosure te=hayal fu=curiosity ev=aron_1997,sprecher_2013
+
+# v120_ge_md_01 merdiven depth=1
+tr: Çocukken “büyüyünce ilk iş bunu yapacağım” dediğin bir şey var mıydı?
+
+# v120_ge_md_02 merdiven depth=1
+tr: Hayalindeki evin penceresinden baktığında ne görüyorsun?
+
+# v120_ge_md_03 merdiven depth=1
+tr: Önümüzdeki ay sabırsızlıkla beklediğin küçük bir şey var mı?
+
+# v120_ge_md_04 merdiven depth=1
+tr: Yıllar sonra bugünkü evimizden saklamak isteyeceğin eşya hangisi?
+
+# v120_ge_md_05 merdiven depth=2 te=yakınlık
+tr: Gerçekleşmeyen eski bir hayalin bugün sende nasıl bir iz bırakmış?
+
+# v120_ge_md_06 merdiven depth=2 te=yakınlık
+tr: Beş yıl önceki sen, bugünkü hayatına baksa en çok neye şaşırırdı?
+
+# v120_ge_md_07 merdiven depth=2 te=yakınlık
+tr: Yaşlandığında yeğenlerin ya da torunların senin hakkında hangi hikâyeyi anlatsın isterdin?
+
+# v120_ge_md_08 merdiven depth=2 construct=shared_meaning te=yakınlık
+tr: Birlikte yaşlandığımızı düşününce aklına gelen ilk sahne ne?
+
+# v120_ge_md_09 merdiven depth=2 construct=shared_meaning
+tr: Bugün yaptığın hangi küçük şeyin on yıl sonra fark yaratacağına inanıyorsun?
+
+# v120_ge_md_10 merdiven depth=3 construct=support te=destek fu=validate ev=kardas_2022
+tr: Gelecekle ilgili en çok neyden korkuyorsun? O korku geldiğinde yanında nasıl durmamı istersin?
+
+# v120_ge_md_11 merdiven depth=3 construct=shared_meaning te=yakınlık ev=kardas_2022
+tr: Ne olursa olsun geleceğimizde vazgeçmek istemediğin bir değer hangisi?
+
+# v120_ge_md_12 merdiven depth=3 te=yakınlık fu=validate ev=kardas_2022
+tr: Gerçekleşmez diye yüksek sesle söylemeye çekindiğin bir umudun var mı?
+
+# v120_ge_md_13 merdiven depth=3 construct=shared_meaning te=yakınlık ev=kardas_2022
+tr: Yıllar sonra dönüp baktığında, hayatında neyin olmuş olmasını en çok isterdin?

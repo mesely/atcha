@@ -1,0 +1,160 @@
+// 1.2 neşter — para (Para): parayla kişisel ilişki, harcama ve biriktirme alışkanlıkları, ortak düzen.
+// Utanç değil merak ve ortak plan; kazanç/harcama kıyası yok, eşin harcamasını denetleyen madde yok.
+
+@ pack=para tone=deep depth=2 construct=support te=destek fu=action
+
+# v120_pa_dl_01 daily pres=conversation ev=falconier_2015
+tr: Bu ay ikinizi de rahatlatacak tek bir küçük para kararını birlikte seçmek ister misiniz?
+
+# v120_pa_dl_02 daily pres=question depth=1 tone=light fu=capitalize
+tr: Bu hafta sana iyi gelen, ucuz ya da bedava bir şey ne oldu?
+
+// Kaç Kalp
+@ pack=para tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_pa_kk_01 kac_kalp depth=3 construct=responsiveness te=duyarlılık fu=validate
+tr: Paradan konuşurken rakamlardan önce ne hissettiğimin sorulması bana iyi geliyor.
+
+# v120_pa_kk_02 kac_kalp depth=1 construct=play te=neşe ev=none
+tr: Bir şeyi indirimde yakalamak bana küçük bir zafer gibi geliyor.
+
+# v120_pa_kk_03 kac_kalp depth=1
+tr: Bir şeye uzun süre biriktirip sonunda almak, hemen almaktan daha çok mutlu ediyor beni.
+
+# v120_pa_kk_04 kac_kalp depth=1
+tr: Faturaları ve ödemeleri düzenli tutmak, kafamın içindeki gürültüyü azaltıyor.
+
+// Yan Yana: ikisi de kendini anlatır; seçenekler bir hikâye çağırır.
+@ pack=para tone=light depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_pa_pr_01 predict
+tr: Kendine bir şey alırken içinden geçen ses en çok hangisine benzer? // “Hak ettim, alıyorum.” // “Bir gün daha düşüneyim.” // “Daha ucuzu vardır.” // “Bunu başkasına alsam?”
+
+# v120_pa_pr_02 predict depth=1
+tr: Bir şeyi alıp almamakta kararsız kalınca genelde ne olur? // Almadan çıkarım, sonra düşünürüm // Alırım, gerekirse iade ederim // Birine sorarım // İndirime girmesini beklerim
+
+# v120_pa_pr_03 predict depth=1 construct=self_expansion
+tr: Parayla ilgili en çok hangi konuda bilgili olmak isterdin? // Yatırım // Bütçe yapmak // Pazarlık // Vergi ve resmî işler
+
+# v120_pa_pr_04 predict
+tr: Parasına hiç acımadığın harcama hangisi? // Güzel bir yemek // Yolculuk // Sevdiklerime hediye // Kendimi geliştirmek // Evimiz için bir şey
+
+# v120_pa_pr_05 predict depth=1
+tr: Bir ay hiç gereksiz harcama yapmasan en çok neyi özlerdin? // Kahve molalarımı // Paket yemeği // İnternet alışverişini // Dışarıda geçen akşamları
+
+# v120_pa_pr_06 predict
+tr: Cömertliğin en çok nerede ortaya çıkar? // Hediye alırken // Yemek ısmarlarken // Ailem söz konusu olunca // Bahşişte ve yardımda
+
+// Bize Göre
+@ pack=para tone=deep depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_pa_bg_01 bize_gore replaces=rg_para_04
+tr: Birbirimizin maaşını tam olarak bilmek.
+
+# v120_pa_bg_02 bize_gore replaces=rg_para_05
+tr: Birbirimize alacağımız hediyelere önceden bir üst sınır koymak.
+
+# v120_pa_bg_03 bize_gore construct=self_expansion replaces=rg_para_07
+tr: Özel günlerde eşya yerine birlikte bir deneyim hediye etmek.
+
+# v120_pa_bg_04 bize_gore replaces=rg_para_08
+tr: Ortak masrafları kuruşu kuruşuna değil, kabaca bölüşmek.
+
+# v120_pa_bg_05 bize_gore construct=autonomy replaces=rg_para_09
+tr: Herkesin, kimseye açıklamadan harcayabileceği bir keyif payının olması.
+
+# v120_pa_bg_06 bize_gore tone=light construct=play te=neşe
+tr: İndirim günlerinde ihtiyaç olmayan bir şeyi de “fırsat” diye almak.
+
+# v120_pa_bg_07 bize_gore
+tr: Anlaşamadığımız bir harcamada bir gün bekleyip öyle karar vermek.
+
+# v120_pa_bg_08 bize_gore construct=support te=destek
+tr: Kısa süreli bir sıkıntıda birbirimize borç verip sonra geri almak.
+
+# v120_pa_bg_09 bize_gore
+tr: Bütçe sıkışık olsa da bahşişte ve yardımda cömert kalmak.
+
+# v120_pa_bg_10 bize_gore tone=light construct=self_expansion te=neşe fu=action
+tr: Pahalı bir şeye birlikte biriktirip onu aynı gün, birlikte almak.
+
+# v120_pa_bg_11 bize_gore tone=light construct=play te=neşe fu=action
+tr: Ara sıra hiç para harcamadan geçen bir hafta sonu denemek.
+
+// Sırala
+@ pack=para tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_pa_sr_01 sirala
+tr: Para harcarken sana en çok değer katan hangisi? // Bir anı biriktirmek // Kendime zaman kazanmak // Sevdiklerimi sevindirmek // Uzun ömürlü bir şey // Yeni bir şey öğrenmek
+
+# v120_pa_sr_02 sirala tone=light construct=appreciation te=takdir
+tr: Para konusunda birbirimizden en çok neyi öğrenebiliriz? // Biriktirmeyi // Keyfine harcamayı // Pazarlığı // Plan yapmayı // Cömert olmayı
+
+# v120_pa_sr_03 sirala depth=1 tone=light construct=play te=neşe ev=none
+tr: Kendine bir şey ısmarlamak için hangi bahane en çok işe yarar? // Zor bir haftayı bitirmek // İndirim // Maaş günü // Doğum günü // Sebepsiz, canım istedi
+
+# v120_pa_sr_04 sirala depth=3 construct=shared_meaning te=yakınlık
+tr: Para gerçekten neyi satın alabilir sence? // Zaman // Huzur // Özgürlük // Konfor // Deneyim
+
+# v120_pa_sr_05 sirala depth=3 construct=support te=destek fu=validate
+tr: Paraya dair en çok hangi kaygı aklını kurcalar? // Acil bir durum // Ailemin ihtiyaçları // Emeklilik // İşimi kaybetmek // Fiyatların artması
+
+// Bu mu, O mu?
+@ pack=para tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_pa_tt_01 this_or_that fu=action
+tr: Maaş günü: küçük bir kutlama mı, hiçbir şey olmamış gibi mi? // Küçük bir kutlama // Hiçbir şey olmamış gibi
+
+# v120_pa_tt_02 this_or_that construct=self_disclosure
+tr: Ufak bir para kazansan: kendine mi harcarsın, sevdiğine mi? // Kendime // Sevdiğime
+
+# v120_pa_tt_03 this_or_that
+tr: Birikim: göz önünde bir kumbara mı, unutulan bir hesap mı? // Göz önünde bir kumbara // Unutulan bir hesap
+
+# v120_pa_tt_04 this_or_that depth=2 construct=shared_meaning
+tr: Bir ay kemer sıkacaksak: ortak bir plan mı, herkes kendi bildiği gibi mi? // Ortak bir plan // Herkes kendi bildiği gibi
+
+# v120_pa_tt_05 this_or_that construct=shared_meaning
+tr: Paradan konuşmak: yürürken mi, masada kâğıt kalemle mi? // Yürürken // Masada kâğıt kalemle
+
+// Sen Olsan Ne Yapardın?
+@ pack=para tone=deep depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_pa_ww_01 what_would_you_do replaces=v108_wwyd_para_02
+tr: Partnerin sana söylemeden bir yere bağış yapmış, sonradan duydun. Ne yaparsın? // Neye bağış yaptığını merakla sorarım // Güzel bir şey, sevindiğimi söylerim // Büyük tutarlarda haberleşmeyi konuşuruz // Bir dahakine birlikte yapmayı öneririm
+
+# v120_pa_ww_02 what_would_you_do replaces=v108_wwyd_para_03
+tr: Büyük bir hedef için birlikte biriktirirken partnerin kendine küçük bir keyif aldı. Ne yaparsın? // Küçük keyiflere de yer olmalı derim // Neye aldığını sorup sevinirim // Bir sonraki ay dengeleriz derim // Hedefimize birlikte bir göz atmayı öneririm
+
+# v120_pa_ww_03 what_would_you_do construct=self_disclosure replaces=v108_wwyd_para_05
+tr: Yeni bir telefon almak istiyorsun ama eskisi hâlâ çalışıyor. Ne yaparsın? // Bozulana kadar beklerim // Sevgilimle konuşup karar veririm // Kampanyayı bekleyip alırım // Eskisini satıp farkı denkleştiririm
+
+# v120_pa_ww_04 what_would_you_do construct=support te=destek fu=validate ev=falconier_2015
+tr: Partnerin bu ay maaşının gecikeceğini söyledi ve morali bozuk. Ne yaparsın? // Bu ay ortak masrafları ben üstlenirim // Önce nasıl hissettiğini sorarım // Birlikte bu ayın planını yaparız // Bedava ama güzel bir akşam ayarlarım
+
+# v120_pa_ww_05 what_would_you_do
+tr: Arkadaşlar pahalı bir tatil planlıyor, bu yıl bütçemize uymuyor. Ne yaparsın? // Bütçemizi açıkça söylerim // Bir kısmına katılmayı öneririm // Bu sefer pas geçeriz // Daha uygun bir rota öneririm
+
+# v120_pa_ww_06 what_would_you_do construct=self_expansion te=destek ev=drigotas_1999
+tr: Partnerin çok istediği bir kursa yazılmak istiyor ama kurs pahalı. Ne yaparsın? // Önce hayalini anlatmasını isterim // Birlikte biriktirmeyi öneririm // Taksitle başlamasını öneririm // Daha uygun bir başlangıç ararız
+
+# v120_pa_ww_07 what_would_you_do depth=1 tone=light construct=play te=neşe
+tr: Aynı şeyi ikiniz de ayrı ayrı almışsınız, biri iade edilecek. Ne yaparsın? // Benimkini iade ederim // Yazı tura atarız // İkisini de tutarız, biri hediye olur // Hangisi daha iyiyse o kalır
+
+# v120_pa_ww_08 what_would_you_do construct=responsiveness te=duyarlılık
+tr: Partnerin para konusunu açmak istiyor ama senin hiç canın çekmiyor. Ne yaparsın? // Dürüstçe başka bir zamana alırım // Kısa tutmayı öneririm // Yine de dinlerim // Yürürken konuşmayı öneririm
+
+# v120_pa_ww_09 what_would_you_do depth=1 tone=light
+tr: Bir ayda iki düğün ve bir doğum günü çıktı, hediye bütçesi zorlanıyor. Ne yaparsın? // Hepsine küçük ama özenli şeyler // Birine büyük, diğerlerine sade // Ortak hediyelere katılırım // El emeği bir şey yaparım
+
+// Hangimiz
+@ pack=para tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_pa_wm_01 who_more
+tr: Hangimiz bozuk paraları bir kavanozda biriktirir?
+
+# v120_pa_wm_02 who_more
+tr: Hangimiz bir hediyeyi aylar önceden alıp saklar?
+
+# v120_pa_wm_03 who_more
+tr: Hangimiz bozulan bir eşyayı tamir edip yeniden kullanmaya bayılır?

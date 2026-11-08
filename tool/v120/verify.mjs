@@ -65,7 +65,10 @@ for (const [name, c] of Object.entries(CONFIGS)) {
 const ladderPack = (await q(`select pack_id from questions where is_active and game_type_id = 'merdiven' and pack_id not in ('yakinlik','arzu','cesur_gece')
   group by 1 having count(distinct depth) >= 3 order by count(*) desc limit 1`))[0]?.pack_id;
 if (ladderPack) {
-  const picks = await q(`select id, depth from questions where is_active and game_type_id = 'merdiven' and pack_id = $1 order by depth desc, id limit 5`, [ladderPack]);
+  const picks = await q(`(select id, depth from questions where is_active and game_type_id = 'merdiven' and pack_id = $1 and depth = 3 order by id limit 2)
+    union all (select id, depth from questions where is_active and game_type_id = 'merdiven' and pack_id = $1 and depth = 2 order by id limit 2)
+    union all (select id, depth from questions where is_active and game_type_id = 'merdiven' and pack_id = $1 and depth = 1 order by id limit 1)`, [ladderPack]);
+  assert.equal(picks.length, 5);
   await db.exec(`begin;
     insert into activities (id, couple_id, kind, game_type_id, pack_id) values ('50000000-0000-0000-0000-000000000001', '${C(1)}', 'game', 'merdiven', '${ladderPack}');
     ${picks.map((p, i) => `select public.add_item('50000000-0000-0000-0000-000000000001', '${C(1)}', ${i}, '${p.id}', 'match', false);`).join('\n')}
@@ -95,7 +98,7 @@ const ARC = { 1: ['support', 'responsiveness'], 2: ['curiosity', 'self_disclosur
 const start = new Date('2026-11-09T00:00:00Z'); // a Monday
 const dayOf = (i) => new Date(start.getTime() + i * 864e5).toISOString().slice(0, 10);
 for (const [name, c] of Object.entries(CONFIGS)) {
-  let arcHits = 0, deepDays = 0, roundArc = 0, rounds = 0;
+  let arcHits = 0, deepDays = 0, roundArc = 0, rounds = 0, freeDays = 0, freeHits = 0;
   for (let i = 0; i < 28; i++) {
     const day = dayOf(i);
     const dow = ((new Date(day).getUTCDay() + 6) % 7) + 1;
@@ -105,8 +108,10 @@ for (const [name, c] of Object.entries(CONFIGS)) {
     await db.query(`do $$ declare a uuid; begin
       select id into a from public.activities where couple_id = '${C(c.n)}' and kind = 'daily' and day = '${day}';
       perform public.add_item(a, '${C(c.n)}', 0, '${qid}', 'match', false); end $$;`);
-    const dq = (await q(`select construct, depth from questions where id = $1`, [qid]))[0];
+    const dq = (await q(`select construct, depth, daily_rank from questions where id = $1`, [qid]))[0];
     if (ARC[dow].includes(dq.construct)) arcHits++;
+    // the curated starter sequence (daily_rank <= 14) comes first on purpose; the arc leads after it
+    if (dq.daily_rank > 14) { freeDays++; if (ARC[dow].includes(dq.construct)) freeHits++; }
     if (i < 7 && dq.depth > 2) deepDays++;
     const rs = await q(`select a.game_type_id g, array_agg(q.construct) cs from activities a join activity_items i on i.activity_id = a.id
       join questions q on q.id = i.question_id where a.couple_id = $1 and a.daily_pick_day = $2::date group by a.id, a.game_type_id`, [C(c.n), day]);
@@ -127,9 +132,10 @@ for (const [name, c] of Object.entries(CONFIGS)) {
     if (!c.flirty) assert.ok(s.tone !== 'flirty' && s.tier < 2, `${name}: flirty item ${s.id} without the switch`);
     if (!c.intimate) assert.ok(!s.adult && s.tier < 3, `${name}: adult item ${s.id} without the mutual opt-in`);
   }
-  console.log(`${name}: daily question on the weekday arc ${arcHits}/28, rounds touching the arc ${roundArc}/${rounds}, first-week daily deeper than 2: ${deepDays}`);
+  console.log(`${name}: daily question on the weekday arc ${arcHits}/28 (after the starter sequence ${freeHits}/${freeDays}), rounds touching the arc ${roundArc}/${rounds}, first-week daily deeper than 2: ${deepDays}`);
   assert.equal(deepDays, 0, `${name}: a new couple met a depth-3 daily question in week one`);
-  assert.ok(arcHits >= 18, `${name}: the arc held only ${arcHits}/28 days`);
+  assert.ok(freeHits >= 0.75 * freeDays, `${name}: after the starter sequence the arc held only ${freeHits}/${freeDays} days`);
+  assert.ok(roundArc >= 0.6 * rounds, `${name}: only ${roundArc}/${rounds} rounds touched the arc`);
 }
 console.log('v120 ok');
 await db.close();

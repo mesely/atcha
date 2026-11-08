@@ -1,0 +1,107 @@
+// 1.2 neşter — flortoz (Flörtöz): tier 2, tone flirty. Cesur ama zarif; oyunbaz, rızalı.
+// "Şimdi değil" her zaman oyunun parçası; kim daha çok kur yapar yarışı yok; kıskandırma yok.
+
+// ---- Günlük
+@ pack=flortoz tone=flirty depth=1 construct=play te=flört fu=curiosity
+
+# v120_fl_dl_01 daily pres=memory_prompt construct=self_disclosure replaces=v110_fl_dl_01
+tr: İlk buluşmamızda söylemek isteyip de utandığın için söyleyemediğin bir şey var mıydı?
+
+# v120_fl_dl_02 daily depth=2 construct=appreciation replaces=v110_fl_dl_02,v110_fl_dl_06
+tr: Son zamanlarda beni en çekici bulduğun an hangisiydi?
+
+# v120_fl_dl_03 daily replaces=v110_fl_dl_05
+tr: Bakışlarımdan hangisinin ne anlama geldiğini hemen çözüyorsun?
+
+// ---- Kaç Kalp
+@ pack=flortoz tone=flirty depth=1 construct=play te=flört fu=curiosity
+
+# v120_fl_kk_01 kac_kalp construct=self_disclosure replaces=v112_fl_kk_02
+tr: Göz göze gelip gülümsemek, bana bir iltifattan daha çok şey anlatıyor.
+
+# v120_fl_kk_02 kac_kalp
+tr: Flörtün biraz oyun, biraz meydan okuma gibi olması hoşuma gidiyor.
+
+# v120_fl_kk_03 kac_kalp depth=2 construct=self_disclosure
+tr: Bir iltifatı olduğu gibi kabul etmek bana hâlâ biraz zor geliyor.
+
+# v120_fl_kk_04 kac_kalp
+tr: Utandığımda bunun fark edilip tatlı tatlı takılınması hoşuma gidiyor.
+
+# v120_fl_kk_05 kac_kalp depth=2 construct=sexual_communication
+tr: Rahatça “hayır” diyebileceğimi bilmek, flörtü benim için daha keyifli yapıyor.
+
+// ---- Yan Yana
+@ pack=flortoz tone=flirty depth=1 construct=self_disclosure te=flört fu=curiosity
+
+# v120_fl_pr_01 predict construct=play replaces=pr_flortoz_02
+tr: Bana flörtöz bir mesajı en çok ne zaman göndermek istersin? // Toplantının ortasında // Sabah ilk iş // Gece yatmadan // Aynı odadayken
+
+# v120_fl_pr_02 predict
+tr: Bir randevu davetini nasıl almak istersin? // Yüz yüze, gözlerime bakarak // El yazısı bir notla // Sürpriz bir mesajla // Hiç haber vermeden kapıda
+
+# v120_fl_pr_03 predict
+tr: Flörtte senin tarzın hangisine daha yakın? // Esprili ve takılan // Sessiz, bakışlarla // Açık ve cesur // Ağırdan alan, gizemli
+
+# v120_fl_pr_04 predict construct=play
+tr: Bir flörtte en sevdiğin an hangisi? // İlk bakışma // Karşılıklı takılma // İlk dokunuşun gelmesi // Beklemenin kendisi
+
+# v120_fl_pr_05 predict construct=play te=neşe
+tr: Beni ilk tanıdığında etkilemek için ne yapmıştın? // Özenle hazırlanmıştım // Bol bol güldürmeye çalıştım // Rahat görünmeye çalıştım // Hiçbir şey, kendim oldum
+
+// ---- Sırala
+@ pack=flortoz tone=flirty depth=1 construct=play te=flört fu=curiosity
+
+# v120_fl_sr_01 sirala
+tr: Kur yapmanın hangi biçimi sana daha çekici gelir? // Espriyle // Bakışla // Sözle // Küçük sürprizlerle // Dokunuşla
+
+# v120_fl_sr_02 sirala
+tr: Bir bakışmayı en heyecanlı yapan hangisi? // Kalabalıkta olması // Uzun sürmesi // Bir gülüşle bitmesi // Hiç beklenmedik anda gelmesi
+
+# v120_fl_sr_03 sirala te=neşe
+tr: Nerede flört etmek sana daha heyecanlı gelir? // Bir düğünde // Market sırasında // Kalabalık bir sofrada, gizlice // Uzun bir yolculukta // Mesajla, uzaktan
+
+# v120_fl_sr_04 sirala depth=2 construct=self_disclosure
+tr: Kendini en çekici hissettiğin an hangisi? // Yeni bir kıyafetle // Bir işi başarınca // Spordan sonra // İyi bir uykudan sonra // Kahkaha atarken
+
+# v120_fl_sr_05 sirala construct=self_expansion te=hayal fu=action
+tr: Birlikte hangisini denemek seni daha çok heyecanlandırır? // Tango dersi // Gece yarısı sinema // Mektupla bir randevu daveti // Yeniden tanışıyormuş gibi bir akşam // Bir otelde tek gecelik kaçamak
+
+// ---- Bu mu, O mu?
+@ pack=flortoz tone=flirty depth=1 construct=play te=flört fu=curiosity
+
+# v120_fl_tt_01 this_or_that depth=2 replaces=v108_tot_flortoz_05
+tr: Baş başa bir gece: müzik mi, sessizlik mi? // Müzik // Sessizlik
+
+// ---- Sen Olsan Ne Yapardın?
+@ pack=flortoz tone=flirty depth=1 construct=play te=flört fu=curiosity
+
+# v120_fl_ww_01 what_would_you_do construct=appreciation
+tr: Sevgilin uzun zamandır giymediği bir kıyafetle karşına çıktı. Ne yaparsın? // Gözümü alamam, söylerim // Islık çalarım // Bir şey demeden süzerim // “Nereye böyle?” diye takılırım
+
+# v120_fl_ww_02 what_would_you_do depth=2 construct=autonomy
+tr: Sevgiline flörtöz bir akşam önerdin; o gülümseyip “bugün değil” dedi. Ne yaparsın? // Gülerim, başka güne saklarım // Ne zaman uygun olduğunu sorarım // Kapısına küçük bir davetiye bırakırım // Sakin akşamın tadını çıkarırım
+
+# v120_fl_ww_03 what_would_you_do te=neşe
+tr: Sevgilin sana flörtöz bir mesaj attı ama o sırada yanında annen var. Ne yaparsın? // Telefonu çevirip gülümserim // Hemen kısa bir cevap yazarım // Sonra uzun uzun cevaplarım // Bir emojiyle idare ederim
+
+# v120_fl_ww_04 what_would_you_do
+tr: Bir düğünde sevgilin dans ederken seni karşıdan süzüyor. Ne yaparsın? // Dans ederek yanına giderim // Göz kırpıp dansa devam ederim // Elimle “gel” işareti yaparım // Utanıp gülerim
+
+# v120_fl_ww_05 what_would_you_do
+tr: Sevgilin gece yarısı “uyudun mu?” diye yazdı. Ne yaparsın? // Hemen ararım // Flörtöz bir cevap yazarım // Sesli mesaj gönderirim // Sabah tatlı bir cevapla dönerim
+
+// ---- Hangimiz
+@ pack=flortoz tone=flirty depth=1 construct=play te=neşe fu=curiosity
+
+# v120_fl_wm_01 who_more
+tr: Hangimiz flörtöz bir mesajı yazıp silip yeniden yazar?
+
+# v120_fl_wm_02 who_more
+tr: Hangimiz bir iltifatı duyunca “bir daha söyle” der?
+
+# v120_fl_wm_03 who_more
+tr: Hangimiz bir şarkının sözlerini ötekine bakarak söyler?
+
+# v120_fl_wm_04 who_more
+tr: Hangimiz takılınca daha tatlı bir cevapla karşılık verir?

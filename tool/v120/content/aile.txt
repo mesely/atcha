@@ -1,0 +1,165 @@
+// 1.2 Neşter — aile (Atcha+): kendi ailen, kökler, çocukluk, aileden gelen değerler, çocuk düşüncesi.
+// Kağıtçıbaşı 2005: özerklik ve ilişkisellik birlikte. Kendi ailesini kötületen değil, anlatan ve anlaşılan sorular.
+
+@ pack=aile tone=deep depth=2 construct=self_disclosure te=yakınlık fu=curiosity
+
+// Kaç Kalp
+# v120_ai_kk_01 kac_kalp construct=autonomy
+tr: Aileme yakın olmakla kendi yolumu çizmek bende yan yana durabiliyor.
+
+# v120_ai_kk_02 kac_kalp construct=responsiveness fu=validate
+tr: Çocukluğumdan bir anıyı anlatırken sevgilimin merakla soru sorması hoşuma gidiyor.
+
+# v120_ai_kk_03 kac_kalp construct=support te=destek fu=validate
+tr: Ailemin zor zamanlarda birbirine nasıl sahip çıktığını hatırlamak bana güç veriyor.
+
+# v120_ai_kk_04 kac_kalp construct=shared_meaning
+tr: Büyüklerimden dinlediğim eski hikâyeler bana nereden geldiğimi hatırlatıyor.
+
+# v120_ai_kk_05 kac_kalp construct=support te=destek fu=validate
+tr: Ailemi özlediğimde bunu sevgilime söyleyebilmek içimi hafifletiyor.
+
+// Yan Yana
+# v120_ai_pr_01 predict construct=family_boundaries replaces=v108_pr_aile_05
+tr: Aileden birinin tavsiyesi sana yersiz geldiğinde ne yaparsın? // Dinler, kendi bildiğimi yaparım // Nazikçe sınır çizerim // Önce sevgilimle konuşurum // Konuyu değiştiririm
+
+# v120_ai_pr_02 predict
+tr: Çocukken ailende senin rolün hangisiydi? // Uslu olan // Şakacı olan // Arabulucu // Biraz asi olan // Herkesin derdini dinleyen
+
+# v120_ai_pr_03 predict depth=3 construct=shared_meaning te=hayal
+tr: Bir gün çocuğumuz olursa, onu büyütürken neyi kendi ailenden farklı yapmak isterdin? // Daha çok konuşmak // Daha az kaygılanmak // Daha çok birlikte oynamak // Kararlara onu da katmak // Henüz hiç düşünmedim
+
+// Bize Göre (bayrağın yerine)
+@ pack=aile tone=deep depth=2 construct=family_boundaries te=yakınlık fu=curiosity
+
+# v120_ai_bg_01 bize_gore replaces=rg_aile_01
+tr: Her pazar ailelerimizden biriyle kahvaltı etmek.
+
+# v120_ai_bg_02 bize_gore replaces=rg_aile_03
+tr: Bayramlarda iki aileyi aynı sofrada buluşturmak.
+
+# v120_ai_bg_03 bize_gore replaces=rg_aile_05
+tr: Bir aile ziyaretine gitmeden önce ne zaman kalkacağımızı aramızda konuşmak.
+
+# v120_ai_bg_04 bize_gore construct=autonomy replaces=rg_aile_07
+tr: Bayram tatilinin bir gününü yalnızca ikimize ayırmak.
+
+# v120_ai_bg_05 bize_gore replaces=rg_aile_08
+tr: Aile grubundaki her mesaja hemen cevap yetiştirmemek.
+
+# v120_ai_bg_06 bize_gore replaces=rg_aile_10
+tr: Ailelerimizle tanışmayı acele etmeden, ikimiz hazır hissedince yapmak.
+
+# v120_ai_bg_07 bize_gore replaces=rg_aile_11
+tr: Ailelerimizle her yıl birlikte bir tatile çıkmak.
+
+# v120_ai_bg_08 bize_gore construct=shared_meaning fu=action
+tr: Ailemizden kalan tarifleri bir defterde toplamak.
+
+# v120_ai_bg_09 bize_gore construct=shared_meaning fu=action
+tr: Aile büyüklerimizin hikâyelerini kaydedip saklamak.
+
+# v120_ai_bg_10 bize_gore depth=3 construct=self_disclosure
+tr: Kendi ailemizin kusurlarını birbirimize rahatça anlatabilmek.
+
+# v120_ai_bg_11 bize_gore construct=shared_meaning fu=action
+tr: Her yıl bir kez büyüdüğümüz yerlere birlikte gitmek.
+
+# v120_ai_bg_12 bize_gore construct=shared_meaning
+tr: Ailemizden gelen bir âdeti, anlamını tam bilmesek de sürdürmek.
+
+// Sırala
+@ pack=aile tone=deep depth=2 construct=self_disclosure te=yakınlık fu=curiosity
+
+# v120_ai_sr_01 sirala depth=1
+tr: Çocukluk evinde seni en çok ne mutlu ederdi? // Kalabalık sofralar // Akşam herkesin eve dönmesi // Kardeş ya da kuzenlerle oyunlar // Misafirli geceler // Kendi küçük köşem
+
+# v120_ai_sr_02 sirala
+tr: Ailende en çok kimden bir şey öğrendin? // Annemden // Babamdan // Bir büyükanne ya da büyükbabadan // Bir kardeş ya da kuzenden // Bir teyze, hala, dayı ya da amcadan
+
+# v120_ai_sr_03 sirala depth=1
+tr: Çocukken evinizde en çok ne konuşulurdu? // Geçim ve para // Akrabalar // Okul ve dersler // Haberler ve siyaset // Yemek
+
+# v120_ai_sr_04 sirala depth=3 fu=validate
+tr: Kendi ailenle ilgili en çok neyi bilmemi isterdin? // Çocukluk hikâyelerimi // Ailemin zor dönemlerini // Aile içi şakalarımızı // Bazı konularda neden hassas olduğumu // Büyüklerimin gençliğini
+
+# v120_ai_sr_05 sirala construct=support te=destek fu=validate
+tr: Zor bir dönemde ailende sana en çok ne iyi gelirdi? // Birinin sessizce yanımda oturması // Sıcak bir ev yemeği // Bir büyüğün öğüdü // Kardeşimle ya da bir yakınla dertleşmek // Kendi odama çekilmek
+
+# v120_ai_sr_06 sirala depth=1 construct=shared_meaning tone=light
+tr: Bayram dışında ailende hangi günler özel sayılırdı? // Doğum günleri // Yılbaşı // Kandil geceleri // Karne günü // Uzaktan biri gelince
+
+// Bu mu, O mu?
+# v120_ai_tt_01 this_or_that depth=1 construct=curiosity te=merak
+tr: Büyüklerden dinlemek: gençlik aşk hikâyeleri mi, zor yılların hikâyeleri mi? // Gençlik aşk hikâyeleri // Zor yılların hikâyeleri
+
+# v120_ai_tt_02 this_or_that depth=1 construct=shared_meaning
+tr: Ailemizden kalan bir eşya: evde kullanmak mı, özenle saklamak mı? // Evde kullanmak // Özenle saklamak
+
+# v120_ai_tt_03 this_or_that depth=1 construct=autonomy
+tr: Aile tarifini: birebir aynı yapmak mı, kendimize göre değiştirmek mi? // Birebir aynı // Kendimize göre
+
+// Sen Olsan Ne Yapardın?
+# v120_ai_ww_01 what_would_you_do construct=responsiveness te=duyarlılık replaces=v109_wwyd_aile_01
+tr: Ailenden biri bir espri yaptı ve partnerin buna biraz kırıldı. Ne yaparsın? // Hemen yanında dururum // Sonra aileme nazikçe söylerim // Önce sevgilime ne istediğini sorarım // Konuyu oracıkta yumuşatırım
+
+# v120_ai_ww_02 what_would_you_do construct=family_boundaries replaces=wwyd_aile_02
+tr: Partnerinin ailesiyle ilk kez tanışacaksın. Ne yaparsın? // Günler öncesinden hazırlanırım // Olduğum gibi, doğal davranırım // Güzel bir hediyeyle giderim // Sevgilime aile hakkında yüz soru sorarım
+
+# v120_ai_ww_03 what_would_you_do depth=3 construct=family_boundaries replaces=wwyd_aile_03
+tr: Bir aile büyüğü, ilişkiniz hakkında kimsenin sormadığı bir yorum yaptı. Ne yaparsın? // Gülümseyip konuyu değiştiririm // Saygıyla ama net bir cevap veririm // O an susar, sonra sevgilimle konuşurum // Kendi ailemse ben konuşurum, değilse o konuşur
+
+# v120_ai_ww_04 what_would_you_do depth=1 construct=play te=neşe tone=light
+tr: Annen ya da baban, çocukluğundan utandırıcı bir anıyı partnerinin yanında anlatmaya başladı. Ne yaparsın? // Gülerek ben de eklerim // Utanıp konuyu değiştiririm // Sevgilimin tepkisine bakarım // Sonra tamamını kendim anlatırım
+
+# v120_ai_ww_05 what_would_you_do construct=family_boundaries
+tr: Kardeşin, aile içindeki bir meselede tarafını tutmanı istiyor. Ne yaparsın? // İki tarafı da dinlerim // Arabulucu olmaya çalışırım // Karışmam, aralarında çözsünler // Önce sevgilimle konuşurum
+
+# v120_ai_ww_06 what_would_you_do
+tr: Ailende herkesin bildiği ama partnerine hiç anlatmadığın bir hikâye sofrada açıldı. Ne yaparsın? // Oracıkta anlatırım // Eve dönünce baştan anlatırım // Ne kadarını anlatacağımı düşünürüm // Ailemden birinin anlatmasına izin veririm
+
+// Hangimiz?
+# v120_ai_wm_01 who_more depth=1 construct=play te=neşe tone=light
+tr: Hangimiz çocukluk hikâyelerini anlatırken taklit yapmaya başlar?
+
+# v120_ai_wm_02 who_more depth=1 construct=play te=neşe tone=light
+tr: Hangimiz çocukken ailesini daha çok güldürürdü?
+
+// Merdiven: kökler, çocukluk, aileden gelen değerler, 1 → 3
+@ pack=aile tone=deep depth=2 construct=self_disclosure te=yakınlık fu=curiosity ev=laurenceau_1998
+
+# v120_ai_md_01 merdiven depth=1 tone=light
+tr: Çocukken hafta sonları evinizde nasıl bir hava olurdu?
+
+# v120_ai_md_02 merdiven depth=1 tone=light
+tr: Çocukken seni en çok kim şımartırdı, nasıl?
+
+# v120_ai_md_03 merdiven depth=1 tone=light construct=play te=neşe
+tr: Ailende en çok anlatılan komik olay hangisi?
+
+# v120_ai_md_04 merdiven depth=1 tone=light
+tr: Adını kim koymuş, adının bir hikâyesi var mı?
+
+# v120_ai_md_05 merdiven depth=2
+tr: Ailende kendine en çok benzettiğin kişi kim, nerede benziyorsunuz?
+
+# v120_ai_md_06 merdiven depth=2 construct=shared_meaning
+tr: Büyüklerinden dinlediğin, bugün hâlâ aklında olan bir hayat hikâyesi hangisi?
+
+# v120_ai_md_07 merdiven depth=2 construct=shared_meaning replaces=pr_aile_03
+tr: Seni büyütenlerden sana kalan en güzel şey ne, onu en çok ne zaman hissediyorsun?
+
+# v120_ai_md_08 merdiven depth=2
+tr: Çocukken ailende bir şeylerin değiştiğini hissettiğin bir dönem oldu mu?
+
+# v120_ai_md_09 merdiven depth=3 construct=appreciation te=takdir
+tr: Ailene hiç söyleyemediğin ama söylemek istediğin bir teşekkür var mı?
+
+# v120_ai_md_10 merdiven depth=3 construct=support te=destek fu=validate
+tr: Çocukken ailende ihtiyaç duyup bulamadığın bir şeyi bugün benden nasıl isteyebilirsin?
+
+# v120_ai_md_11 merdiven depth=3 te=hayal
+tr: Çocuk sahibi olmayı düşündüğünde kendi çocukluğundan aklına ilk ne geliyor?
+
+# v120_ai_md_12 merdiven depth=3 fu=validate
+tr: Ailenin seni en çok anladığını hissettiğin an hangisiydi?

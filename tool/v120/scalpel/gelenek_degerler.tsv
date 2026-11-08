@@ -1,0 +1,98 @@
+k_gd_d_01	keep	K		asker uğurlaması: kültürel hikâye çağırıyor
+k_gd_d_02	keep	K		neşter birleştirmesi: ikizi de kesilmişti, fikir bankada kalsın
+k_gd_d_03	keep	K		memleket tadı
+k_gd_d_04	rewrite	R5		'Biraz anlatsana' emir kipi → soru
+k_gd_d_05	keep	K		komik batıl inanç
+k_gd_d_06	keep	K		çocukluk doğum günleri
+k_gd_d_07	keep	K		ailenden sürdürmek istediğin değer
+k_gd_d_08	keep	K		evimizde hep ... olsun: ortak anlam
+k_gd_d_09	keep	K		bayram şekeri: hafif, kültürel
+k_gd_d_10	keep	K		yılbaşı nerede
+k_gd_d_11	keep	K		misafir uğurlama: sevimli
+k_gd_d_12	keep	K		komşuyla tanışma ilk adımı
+k_gd_d_13	cut	C8		nazar üç maddede; k_gd_pr_08 kalıyor
+k_gd_d_14	keep	K		çocukken bayram ziyaretinde beklenen
+k_gd_d_15	keep	K		memleket özlemi ölçeği
+k_gd_d_16	keep	K		ev yemeği isteği
+k_gd_d_17	keep	K		komşuluk ölçeği
+k_gd_d_18	keep	K		misafire hazır ev
+k_gd_d_19	cut	C8		k_ka_tot_14 aynı ikilik (memleket mi ikimiz mi)
+k_gd_d_20	keep	K		aynı gelenek mi yeni kutlama mı
+v105_kk_gelenek_degerler_01	cut	C9		'planları hep erkeğin yapması' cinsiyet kalıbı
+v105_kk_gelenek_degerler_02	keep	K		gelenek aktarma isteği
+v105_kk_gelenek_degerler_03	keep	K		bayram sabahı el öpmek
+v105_kk_gelenek_degerler_04	cut	C9		'hesabı erkeğin ödemesi gerekir' cinsiyet kalıbı
+v105_kk_gelenek_degerler_05	cut	C8		v105_kk_kayin_aile_02 aynı fikir
+v105_kk_gelenek_degerler_06	cut	C6		soyut, bariz
+v109_kk_gelenek_degerler_01	rewrite	R1		soyut 'yeniden yorumlayabiliriz' → somut kendi cümlesi
+v109_kk_gelenek_degerler_02	keep	K		özel günleri birbirine anlatmak
+v109_kk_gelenek_degerler_03	rewrite	C2 R1		'kararı kendimiz veririz' ilişkiyi puanlıyor → kendi hissi
+v109_kk_gelenek_degerler_04	keep	K		değerlere saygı > aynı değer (Dyrenforth 2010 çizgisi)
+k_gd_pr_01	retag	R6	construct=self_disclosure	kendi anısı, tahmin değil
+k_gd_pr_02	cut	C7 C8		tek kelime isim; çocuk adı wwyd_10'da
+k_gd_pr_03	retag	R6	construct=self_disclosure	misafir ağırlamanın olmazsa olmazı
+k_gd_pr_04	retag	R6	construct=self_disclosure	yılbaşı ritüeli
+k_gd_pr_05	retag	R6	construct=self_disclosure	vazgeçilmez değer
+k_gd_pr_06	retag	R6	construct=self_disclosure	çocukken harçlık: hikâye çağırıyor
+k_gd_pr_07	retag	R6	construct=self_disclosure	bayram sabahı
+k_gd_pr_08	retag	R6	construct=play	nazar tepkisi: hafif
+k_gd_pr_09	retag	R6	construct=self_disclosure	komşuluk anlayışı
+k_gd_pr_10	retag	R6	construct=self_disclosure	doğum günü tarzı
+k_gd_pr_11	retag	R6	construct=self_disclosure	farklı inançtan davete açıklık
+k_gd_pr_12	retag	R6	construct=self_disclosure	bayram ziyaretinin yeri
+k_gd_pr_13	cut	C8		v105_kk_gelenek_degerler_02 ve k_gd_d_07 aynı fikir
+k_gd_pr_14	cut	C8 R1		inanç farkını 'aşılacak sorun' gibi koyuyor; wwyd_14 konuyu daha iyi açıyor
+k_gd_rg_01	rewrite	C6 R3		→ herkes kendi büyüklerini arasın mı: bize_gore
+k_gd_rg_02	cut	C6		bariz
+k_gd_rg_03	rewrite	C6 R3		→ dini günlere eşlik: bize_gore
+k_gd_rg_04	cut	C6		bariz
+k_gd_rg_05	rewrite	C6 R3		→ misafirde iş bölümü: bize_gore
+k_gd_rg_06	cut	C6		bariz
+k_gd_rg_07	cut	C6		bariz
+k_gd_rg_08	rewrite	R3		büyüklerin yanında el ele tutuşmamak gerçek norm farkı → bize_gore
+v109_rg_gelenek_degerler_01	cut	C6		bariz
+v109_rg_gelenek_degerler_02	cut	C6		bariz; bir tarafın geleneğini küçümseten örnek
+k_gd_tot_01	keep	K		bayram kahvaltısı: ortak sofraya bağlı
+k_gd_tot_02	keep	K		bayram tatlısı
+k_gd_tot_03	keep	K		harçlık: zarf mı avuç mu
+k_gd_tot_04	keep	K		iftar: kalabalık mı baş başa mı
+k_gd_tot_05	cut	C7		bağlamsız pide trivia
+k_gd_tot_06	cut	C7		bağlamsız yılbaşı yemeği
+k_gd_tot_07	cut	C8		k_gd_d_10 aynı fikir
+k_gd_tot_08	keep	K		memleketten bagaj: çok bizden
+k_gd_tot_09	cut	C7		bağlamsız pasta trivia
+k_gd_tot_10	rewrite	R3		nazar → evimize nazar boncuğu bize_gore
+k_gd_tot_11	cut	C8		k_gd_wwyd_10 aynı fikir
+k_gd_tot_12	keep	K		misafire kahve mi çay mı
+k_gd_tot_13	keep	K		kapı önü mü WhatsApp grubu mu
+k_gd_tot_14	keep	K		uzaktaki büyükle bayramlaşma
+k_gd_wwyd_01	keep	K		bayram sofrasında maaş soran büyük
+k_gd_wwyd_02	keep	K		uzak ve masraflı akraba düğünü: 'birimiz gidelim' dahil makul
+k_gd_wwyd_03	keep	K		el öpme âdeti farkı
+k_gd_wwyd_04	keep	K		çalışırken harçlık
+k_gd_wwyd_05	keep	K		oruç tutan eşle gün
+k_gd_wwyd_06	keep	K		kandil daveti
+k_gd_wwyd_07	keep	K		komşu tabağı
+k_gd_wwyd_08	keep	K		habersiz misafir
+k_gd_wwyd_09	keep	K		misafirlikte ısrar
+k_gd_wwyd_10	keep	K		çocuğa büyüğün adı
+k_gd_wwyd_11	keep	K		askerlik anıları
+k_gd_wwyd_12	keep	K		yılbaşı: arkadaş mı aile mi
+k_gd_wwyd_13	keep	K		tanıyamadığın büyük
+k_gd_wwyd_14	keep	K		inanç farkını ilk kez konuşmak
+v105_sy_gelenek_degerler_01	cut	C8		tuzlu kahve dugun_nisan'da (k_dn_tot_02, k_dn_wwyd_01)
+v105_sy_gelenek_degerler_02	cut	C7		el öpme sırası zayıf; seçenekte 'partnerimin'
+v105_sy_gelenek_degerler_03	cut	C8		takı töreni dugun_nisan'da
+v105_sy_gelenek_degerler_04	keep	K		komşunun iftar daveti
+v105_sy_gelenek_degerler_05	keep	K		nişanda yüzüğü kim taksın: sevimli, kültürel
+v105_sy_gelenek_degerler_06	cut	C8		yedek anahtar: rg_aile_06 ve k_ka_wwyd_05 aynı fikir; 'Partnerimle'
+k_gd_who_01	keep	K		sevimli
+k_gd_who_02	keep	K		sevimli
+k_gd_who_03	keep	K		sevimli
+k_gd_who_04	keep	K		sevimli
+k_gd_who_05	keep	K		sevimli
+k_gd_who_06	keep	K		güçlü yan
+k_gd_who_07	keep	K		evrensel, kendine gülen tuhaflık
+k_gd_who_08	keep	K		güçlü yan
+k_gd_who_09	keep	K		sevimli cömertlik
+k_gd_who_10	keep	K		sevimli

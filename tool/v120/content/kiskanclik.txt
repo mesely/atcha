@@ -1,0 +1,173 @@
+// 1.2 neşter — kiskanclik: kıskançlık sevgi kanıtı değildir (C10); kuşku konuşulur, denetlenmez.
+// Güven, söz ve davranışın tutarlılığından ve özerkliğe saygıdan büyür.
+
+@ pack=kiskanclik tone=deep depth=2 construct=shared_meaning te=yakınlık fu=curiosity
+
+// Bize Göre
+# v120_ki_bg_01 bize_gore replaces=rg_kiskanclik_01
+tr: Eski sevgiliyle arkadaş kalmak.
+
+# v120_ki_bg_02 bize_gore construct=autonomy replaces=pr_kiskanclik_04
+tr: Müzik açmak ya da fotoğraf göstermek için birbirimizin telefonunu sormadan alabilmek.
+
+# v120_ki_bg_03 bize_gore construct=autonomy replaces=rg_kiskanclik_05
+tr: Bir iş arkadaşıyla mesai dışında baş başa yemeğe çıkmak.
+
+# v120_ki_bg_04 bize_gore replaces=rg_kiskanclik_09
+tr: Eski ilişkilerden kalan fotoğrafları silmeyip bir arşivde saklamak.
+
+# v120_ki_bg_05 bize_gore tone=light
+tr: Başkalarından aldığımız iltifatları birbirimize gülerek anlatmak.
+
+# v120_ki_bg_06 bize_gore construct=self_disclosure replaces=rg_kiskanclik_06
+tr: Eski ilişkilerimizden anıları birbirimize rahatça anlatmak.
+
+# v120_ki_bg_07 bize_gore tone=light replaces=rg_kiskanclik_04
+tr: Biraz kıskandığımızda bunu şakayla karışık söylemek.
+
+# v120_ki_bg_08 bize_gore tone=light
+tr: Bir dizideki oyuncuya hayranlığımızı birbirimize rahatça söylemek.
+
+# v120_ki_bg_09 bize_gore construct=autonomy
+tr: Paylaşımlarımızı birbirimizin beğenip beğenmediğini hiç dert etmemek.
+
+# v120_ki_bg_10 bize_gore
+tr: Arkadaş ortamında başkalarıyla hafif şakalaşıp takılmak.
+
+// Kaç Kalp
+# v120_ki_kk_01 kac_kalp construct=autonomy
+tr: Kıskandığım anlarda bile sevgilimin özgür hissetmesini önemsiyorum.
+
+# v120_ki_kk_02 kac_kalp construct=self_disclosure fu=validate
+tr: İçime bir kuşku düştüğünde önce kendi duygumu anlamaya çalışıyorum.
+
+# v120_ki_kk_03 kac_kalp construct=self_disclosure depth=3 fu=validate
+tr: Geçmiş ilişkilerimden kalan bazı kaygıları bu ilişkiye taşımamaya çalışıyorum.
+
+# v120_ki_kk_04 kac_kalp construct=responsiveness fu=validate
+tr: Kuşku duyduğumda bana uzun açıklamalardan çok, sakin bir ses iyi geliyor.
+
+# v120_ki_kk_05 kac_kalp construct=self_disclosure
+tr: Kendimi iyi hissettiğim günlerde kıskançlık bana neredeyse hiç uğramıyor.
+
+// Yan Yana
+# v120_ki_pr_01 predict construct=self_disclosure depth=3
+tr: Kıskançlık içinde kıpırdadığında bu genelde neyi haber veriyor? // Biraz ilgiye ihtiyacım olduğunu // Kendimi yetersiz hissettiğimi // Bir şeyin belirsiz kaldığını // Yorgun ya da gergin olduğumu
+
+# v120_ki_pr_02 predict construct=repair te=onarım
+tr: Bir kuşkunu sevgiline söylemeden önce kendine ne sorarsın? // Bu his nereden geliyor? // Neye dayanarak düşünüyorum? // Şimdi mi konuşmalı, sonra mı? // Pek sormam, hemen söylerim
+
+# v120_ki_pr_03 predict construct=self_disclosure tone=light
+tr: Yeni bir ortamda sevgilin herkesle hemen kaynaşınca ne hissedersin? // Gurur duyarım // Ben de rahatlarım // Biraz geride kalmış hissederim // Fark etmem bile
+
+# v120_ki_pr_04 predict construct=self_disclosure depth=3
+tr: Büyürken evinde kıskançlık nasıl yaşanırdı? // Hiç konuşulmazdı // Şakayla geçiştirilirdi // Açık açık konuşulurdu // Tartışmaya dönerdi
+
+// Sırala
+# v120_ki_sr_01 sirala construct=repair te=onarım
+tr: Bir kuşkuyu konuşurken en çok neye dikkat etmek isterim? // Suçlamadan konuşmaya // Doğru zamanı seçmeye // Ses tonuma // Önce dinlemeye // Konuyu büyütmemeye
+
+# v120_ki_sr_02 sirala construct=self_disclosure
+tr: Kendime güvenimi en çok ne besler? // İşimde iyi olmak // Arkadaşlarımın yanımda olması // Bedenime iyi bakmak // Sevildiğimi duymak // Kendime vakit ayırmak
+
+# v120_ki_sr_03 sirala construct=repair depth=3 te=onarım
+tr: Sarsılan bir güvenin yeniden kurulması için en çok ne gerekir? // İçten bir özür // Zaman // Tutarlı davranış // Açık bir konuşma // Birlikte yeni bir başlangıç
+
+# v120_ki_sr_04 sirala construct=autonomy tone=light
+tr: Bir arkadaşlıkta bana en değerli gelen ne? // Sadakat // Birlikte gülmek // Dertleşebilmek // Yıllar geçse de değişmemek // Fikir alışverişi
+
+# v120_ki_sr_05 sirala construct=autonomy
+tr: Sevgilimin hayatında en çok hangi alanlarda yer almak isterim? // Arkadaş ortamında // İş hayatında // Ailesinde // Hobilerinde // Geçmişinde
+
+// Bu mu, O mu?
+# v120_ki_tt_01 this_or_that construct=repair
+tr: Kıskançlık geçtikten sonra: üstüne konuşmak mı, gülüp geçmek mi? // Üstüne konuşmak // Gülüp geçmek
+
+# v120_ki_tt_02 this_or_that construct=responsiveness
+tr: Kuşkulu bir günde: bir 'Seni seviyorum' mu, birlikte yapılan bir plan mı? // Bir 'Seni seviyorum' // Birlikte bir plan
+
+# v120_ki_tt_03 this_or_that construct=play tone=light depth=1 te=neşe
+tr: Düğünde sevgilin piste kalktı: yanına gitmek mi, masadan izleyip keyfini çıkarmak mı? // Yanına gitmek // Masadan izlemek
+
+# v120_ki_tt_04 this_or_that construct=autonomy tone=light
+tr: Arkadaş buluşmasından dönen sevgiline: 'Nasıldı?' diye sormak mı, onun anlatmasını beklemek mi? // 'Nasıldı?' diye sormak // Anlatmasını beklemek
+
+# v120_ki_tt_05 this_or_that construct=self_disclosure
+tr: İçine bir kuşku düşünce: önce bir arkadaşa danışmak mı, doğrudan sevgiline gelmek mi? // Önce bir arkadaşa // Doğrudan sevgilime
+
+// Sen Olsan Ne Yapardın?
+# v120_ki_ww_01 what_would_you_do construct=autonomy
+tr: Sevgilin, senin bir arkadaşının mesajlarından biraz rahatsız olduğunu söyledi. Ne yaparsın? // Neyin rahatsız ettiğini merakla sorarım // Arkadaşlığımızı anlatıp içini rahatlatırım // Onu da arkadaşımla tanıştırmak isterim // Anlarım ama arkadaşlığımı sürdürürüm
+
+# v120_ki_ww_02 what_would_you_do construct=responsiveness
+tr: Eski sevgilinle ortak bir arkadaşın düğününde karşılaşacaksın. Ne yaparsın? // Sevgilime önceden söylerim // Sevgilimle gider, rahat takılırız // Selamlaşıp kendi masama dönerim // O düğüne gitmemeyi seçerim
+
+// Hangimiz?
+# v120_ki_wm_01 who_more construct=play tone=light depth=1 te=neşe ev=none
+tr: Hangimiz bir kuşkuyu tatlı bir şakayla dağıtmayı daha iyi bilir?
+
+# v120_ki_wm_02 who_more construct=play tone=light depth=1 te=neşe ev=none
+tr: Hangimiz dizideki kıskanç bir sahneye ekrandan laf yetiştirir?
+
+# v120_ki_wm_03 who_more construct=play tone=light depth=1 te=neşe ev=none
+tr: Hangimiz bir arkadaş buluşmasından dönünce her şeyi en ince ayrıntısıyla anlatır?
+
+// Fark Ettim: güven veren küçük davranışları görmek
+@ pack=kiskanclik tone=light depth=2 construct=appreciation te=takdir fu=capitalize
+
+# v120_ki_fe_01 fark_ettim ev=algoe_2016
+tr: Bu aralar onun sana güven veren, belki kendisinin bile fark etmediği bir davranışı ne oldu?
+
+# v120_ki_fe_02 fark_ettim construct=responsiveness te=duyarlılık
+tr: Bir kuşkunu anlattığında onun seni sakinleştirdiği bir an hangisiydi?
+
+# v120_ki_fe_03 fark_ettim
+tr: Son zamanlarda onun verdiği küçük bir sözü tuttuğunu fark ettiğin an hangisiydi?
+
+# v120_ki_fe_04 fark_ettim
+tr: Kalabalık bir ortamda sana bakıp seni yanına çağırdığı bir an aklına geliyor mu?
+
+# v120_ki_fe_05 fark_ettim
+tr: Onun arkadaşlarına seni anlatışında hoşuna giden ne fark ettin?
+
+# v120_ki_fe_06 fark_ettim
+tr: Onun başkalarına gösterdiği hangi incelik sana 'iyi ki' dedirtti?
+
+// Merdiven
+@ pack=kiskanclik tone=deep depth=2 construct=self_disclosure te=yakınlık fu=curiosity
+
+# v120_ki_md_01 merdiven depth=1 tone=light
+tr: Çocukken kardeşini ya da bir arkadaşını kıskandığın komik bir an var mı?
+
+# v120_ki_md_02 merdiven depth=1 tone=light
+tr: İlk 'en yakın arkadaşın' kimdi, nasıl bir çocuktu?
+
+# v120_ki_md_03 merdiven depth=1 tone=light
+tr: Okulda herkesin imrendiği bir eşya ya da oyuncak hatırlıyor musun?
+
+# v120_ki_md_04 merdiven depth=1 tone=light
+tr: Bir dizide ya da filmde 'bu kıskançlık fazla' dediğin bir sahne hangisiydi?
+
+# v120_ki_md_05 merdiven depth=2
+tr: Geçmişte bir kıskançlığın sana kendinle ilgili bir şey öğrettiği oldu mu?
+
+# v120_ki_md_06 merdiven depth=2
+tr: Kıskançlığını şakayla gizlediğin bir an hatırlıyor musun?
+
+# v120_ki_md_07 merdiven depth=2 fu=validate
+tr: Birine güvenmenin zor geldiği bir dönem oldu mu, sana ne iyi gelmişti?
+
+# v120_ki_md_08 merdiven depth=2 construct=autonomy
+tr: Bir arkadaşını başka biriyle paylaşmak sana hiç zor geldi mi?
+
+# v120_ki_md_09 merdiven depth=3 fu=validate
+tr: Kıskançlığının altında çoğu zaman hangi korku yatıyor sence?
+
+# v120_ki_md_10 merdiven depth=3 fu=validate
+tr: Kendini 'yeterli' hissetmediğin bir anda sana en çok ne iyi gelmişti?
+
+# v120_ki_md_11 merdiven depth=3 fu=validate
+tr: Geçmişte yaşadığın bir kırgınlık bugünkü güvenine nasıl dokunuyor?
+
+# v120_ki_md_12 merdiven depth=3 construct=shared_meaning
+tr: Bizim ilişkimizde kıskançlığın nasıl bir yeri olsun isterdin?

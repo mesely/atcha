@@ -1,0 +1,77 @@
+v103_takdir_minnet_02	cut	C8		v103_takdir_minnet_07 ile aynı fikir; "fark etmediğimi" çerçevesi eşe sitem gibi okunur
+v103_takdir_minnet_03	keep	K		somut, eşi öven gündelik takdir
+v103_takdir_minnet_04	cut	C8		v107_d_15 ile aynı fikir (benim yaptığım küçük şey)
+v103_takdir_minnet_05	keep	K		teşekkürün ayrıntısı, iyi sohbet açar
+v103_takdir_minnet_06	keep	K		ortak işte eşin payını övmek (Algoe 2016)
+v107_d_15	keep	K		somut, haftalık
+v112_tm_dl_01	keep	K		söylenmemiş "iyi ki"
+v112_tm_dl_02	keep	K		küçük, davet eden görev
+v112_tm_dl_03	keep	K		anı; derinlik doğru
+v112_tm_dl_04	cut	C2		eşin takdirini ölçeğe döküyor; yan yana "pek hissetmedim" not gibi okunur
+v112_tm_dl_05	keep	K		davet, sohbet
+v112_tm_dl_06	keep	K		seçenekler hikâye çağırıyor
+v112_tm_kk_01	keep	K		kendi tercihi
+v112_tm_kk_02	keep	K		kendi hissi, yoğunluk farkı konuşturur
+v112_tm_kk_03	keep	K		kıyas ilginç
+v112_tm_kk_05	keep	K		kendi tarzı
+v112_tm_kk_06	cut	C8 C6		kk_02 ile aynı; herkes tam kalp verir
+v112_tm_kk_07	keep	K		kendi ihtiyacı, sıcak
+v112_tm_kk_08	keep	K		kendi motivasyonu
+v112_tm_kk_09	keep	K		kendi hâli
+v112_tm_kk_10	keep	K		kendi tercihi
+v112_tm_kk_11	keep	K		eşin niyetini duymak; iyi
+v103_takdir_minnet_07	keep	K		kendi ihtiyacını söyletiyor
+v103_takdir_minnet_08	cut	C8		v112_tm_pr_03 ile aynı (teşekkür etme yolu)
+v103_takdir_minnet_09	rewrite	R1		alışkanlık yerine alışkanlığın söylediği nitelik → fark_ettim
+v103_takdir_minnet_10	cut	C8		d_107 (zor günümde yanında olduğun an) ile aynı
+v103_takdir_minnet_11	retag	R6	construct=responsiveness	sorulmak istenen şey: duyarlılık
+v103_takdir_minnet_12	keep	K		ortak sıradanlık için "iyi ki"
+v108_pr_takdir_minnet_01	retag	R6	construct=appreciation	tercih, empatik isabet değil
+v108_pr_takdir_minnet_02	retag	R6	construct=responsiveness	gün sonu jesti: duyarlılık
+v108_pr_takdir_minnet_03	cut	C8		v103_iyi_haber_07 (başarı kutlama) ile aynı; konusu iyi haber
+v108_pr_takdir_minnet_04	retag	R6	construct=appreciation	tercih, empatik isabet değil
+v108_pr_takdir_minnet_05	retag	R6	construct=self_disclosure	kendi tepkisini anlatma
+v108_pr_takdir_minnet_06	retag	R6	construct=appreciation	verilen takdir; tahmin değil
+v112_tm_pr_01	keep	K		seçenekler iyi hikâye çağırıyor
+v112_tm_pr_02	cut	C7 C8		saat trivia; tt_07 ile aynı eksen
+v112_tm_pr_03	keep	K		kendi teşekkür tarzı
+v112_tm_rg_01	rewrite	R3		başkalarının yanında anmak meşru norm → bize_gore
+v112_tm_rg_02	rewrite	R3		her seferinde teşekkür: iki taraf da makul → bize_gore
+v112_tm_rg_03	rewrite	R3		şakayla hafifletmek: ortak norm → bize_gore
+v112_tm_rg_04	rewrite	R3		akşamı beklemeden mesaj → bize_gore
+v112_tm_rg_05	cut	C6		bariz cevap (hazır cümle kötü)
+v112_tm_sr_01	keep	K		iyi sıralama
+v112_tm_sr_02	keep	K		oyunlu, tarz farkı
+v112_tm_sr_03	keep	K		görülmek istenen emek
+v112_tm_sr_04	keep	K		iyilik türleri
+v112_tm_sr_05	keep	K		karşılık biçimleri
+v112_tm_tt_01	keep	K		somut tercih
+v112_tm_tt_02	keep	K		somut tercih
+v112_tm_tt_03	keep	K		mahrem/açık takdir farkı konuşturur
+v112_tm_tt_04	cut	C8		sr_02 (not: tek satır / çizim) ile aynı
+v112_tm_tt_05	keep	K		en iyi madde: nitelik mi eylem mi (Algoe 2016)
+v112_tm_tt_06	keep	K		somut
+v112_tm_tt_07	keep	K		somut
+v112_tm_tt_08	keep	K		zamanlama tercihi
+v112_tm_tt_10	cut	C7		cep mi masa mı: sohbet bırakmaz
+v112_tm_tt_11	keep	K		ortak bir şeye bağlı
+v112_tm_ww_01	keep	K		seçeneklerin hepsi makul
+v112_tm_ww_02	keep	K		makul seçenekler
+v112_tm_ww_03	keep	K		makul seçenekler
+v112_tm_ww_04	keep	K		makul seçenekler
+v112_tm_ww_05	keep	K		takdiri almak; iyi
+v112_tm_ww_06	keep	K		makul seçenekler
+v112_tm_ww_07	keep	K		duyarlılık, türünü soran seçenek var
+v112_tm_ww_09	cut	C8		ww_05 ile aynı senaryo (teşekkürü almak)
+v112_tm_ww_10	keep	K		paylaşılan emek
+v112_tm_ww_11	keep	K		makul seçenekler
+v112_tm_wm_01	cut	C4		"kim daha çabuk teşekkür eder" teşekkür yarışı
+v112_tm_wm_02	keep	K		güçlü yan
+v112_tm_wm_03	keep	K		sevimli
+v112_tm_wm_04	keep	K		güçlü yan
+v112_tm_wm_05	keep	K		sevimli alışkanlık
+v112_tm_wm_06	keep	K		sevimli
+v112_tm_wm_07	keep	K		sevimli alışkanlık
+v112_tm_wm_08	keep	K		sevimli
+v112_tm_wm_09	cut	C6		gülümseyip sonra teşekkür: bilgi taşımaz
+v112_tm_wm_10	keep	K		sevimli

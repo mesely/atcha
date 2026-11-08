@@ -16,7 +16,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { db, repo } from '../v108/pg.mjs';
+// The 1.2 Neşter (20261108000200) retires some v112 rows on purpose: this check replays the chain up to the v112 wave.
+process.env.ATCHA_MAX_MIGRATION ??= '20261029001200';
+const { db, repo } = await import('../v108/pg.mjs');
 
 const q = async (sql, params = []) => (await db.query(sql, params)).rows;
 const norm = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();

@@ -1,0 +1,74 @@
+v112_pa_dl_01	keep	K		aileden gelen söz, derin ve somut
+v112_pa_dl_02	keep	K		ortak keyif payı daveti
+v112_pa_dl_03	cut	C8		k_ph_d_15 bütçe rahatlığı check-in ile aynı
+v112_pa_kk_01	keep	K		yargılanmama ihtiyacı, kendi sesi
+v112_pa_kk_02	keep	K		şeffaflığın huzuru
+v112_pa_kk_03	keep	K		küçük ortak hedef
+v112_pa_kk_04	keep	K		kazanç kıyası yerine ortak değer
+v112_pa_kk_05	keep	K		zorlanmayı açabilmek
+v112_pa_kk_06	keep	K		bütçe = güven çerçevesi
+v112_pa_kk_07	keep	K		aileye destek konuşulabilirliği
+gs_para_01	retag	R6	construct=self_disclosure	pahalılık hikâyesi; empathic_accuracy değil
+gs_para_02	retag	R6	construct=self_disclosure	küçük keyif, kendini anlatma
+gs_para_03	cut	C7		fiş trivia
+gs_para_04	cut	C8		v108_sr_para_hayat_06 ile aynı; trivia
+gs_para_05	cut	C7		ödeme hatırlatma trivia
+pr_para_01	cut	C8		ek gelir sıralaması para_hayat sirala'da
+pr_para_02	cut	C8		alışveriş planı tot_para_01 ile aynı
+pr_para_03	cut	C8		hesap ödeme k_ph_d_11 ve bize_gore'de
+pr_para_04	keep	K		kıyamadığın şey, iyi hikâye
+pr_para_05	retag	R6	construct=self_disclosure	para konuşma rahatlığı, kendi
+pr_para_06	cut	C8		birikim önceliği v109_sr_para_hayat_01'de
+pr_para_07	cut	C7		karşılaştırma ölçütü trivia
+pr_para_08	cut	C7		hediye bütçesi trivia; fikir k_ph_d_14'te
+pr_para_09	cut	C7		abonelik trivia
+pr_para_10	retag	R6	construct=self_disclosure	ucuzunu aramadığın ürün, neye değer verdiğini anlatır
+pr_para_11	cut	C8		kısma kalemi para_hayat sirala'da
+rg_para_01	cut	C8		ilk buluşma eleme dili; hesap düzeni para_hayat bize_gore'de
+rg_para_02	cut	C8		harcama takibi v109_sr_para_hayat_02'de
+rg_para_03	cut	C8		büyük alışveriş haberleşmesi para_hayat bize_gore'de
+rg_para_04	rewrite	R3		maaş şeffaflığı bize_gore
+rg_para_05	rewrite	R3		hediye üst sınırı bize_gore
+rg_para_06	cut	C8		gelire göre katkı k_ph_wwyd_09'da
+rg_para_07	rewrite	R3		deneyim hediyesi bize_gore
+rg_para_08	rewrite	R3		kabaca bölüşme bize_gore
+rg_para_09	rewrite	R3		kişisel keyif payı (özerklik) bize_gore
+rg_para_10	cut	C7		önemsiz ayrıntı
+v112_pa_sr_01	keep	K		ortak düzen ilkeleri
+v112_pa_sr_02	keep	K		huzur kaynakları
+v112_pa_sr_03	keep	K		para konuşma zamanı
+v112_pa_sr_04	keep	K		birlikte harcama keyfi
+v112_pa_sr_05	keep	K		aileden gelen alışkanlıklar
+tot_para_01	keep	K		alışveriş kişiliği, hafif
+tot_para_02	keep	K		hediye tarzı
+tot_para_03	cut	C8		harcama takibi v109_sr_para_hayat_02'de
+tot_para_04	cut	C7		kargo trivia
+tot_para_05	cut	C7		bağlamsız, eksik ikilik
+tot_para_06	keep	K		birikimin amacı
+tot_para_07	cut	C7		haftalık/aylık bütçe trivia
+tot_para_08	cut	C8		hesap ödeme düzeni bize_gore'de
+wyr_para_01	keep	K		tatil önceliği, ortak plan
+wyr_para_02	keep	K		ortak harcama düzeni
+wyr_para_03	keep	K		ikinci el mi yeni mi
+wyr_para_04	keep	K		küçük keyiflerin ritmi
+wyr_para_05	cut	C7		hediye bütçesi trivia
+v108_wwyd_para_01	cut	C3		eşin "hep pahalısını seçmesi" olumsuz atıf, harcama denetimi
+v108_wwyd_para_02	rewrite	R3		seçenekler hep haber verme beklentisi; merak ve sevinç eklendi
+v108_wwyd_para_03	rewrite	R7		"biri" belirsiz, siz dili; eşin keyfine sevinç seçeneği
+v108_wwyd_para_04	cut	C8		k_ph_wwyd_01 borç senaryosu; "Partnerimle"
+v108_wwyd_para_05	rewrite	R7		"Partnerimle" yasak biçim
+wwyd_para_01	keep	K		bütçeyi aşan plan
+wwyd_para_02	keep	K		tatilde farklı öncelikler
+wwyd_para_03	cut	C7		abonelik zammı, sohbet bırakmıyor
+wwyd_para_04	cut	C7		önemsiz senaryo
+wwyd_para_05	cut	C7		kargo ücreti, önemsiz
+v109_who_para_01	keep	K		konuşmayı açan, güçlü yan
+v109_who_para_02	cut	C8		k_ph_who_10 tatil birikimi ile aynı; birikim kıyası
+who_para_01	keep	K		düşünüp almak, güçlü yan
+who_para_02	cut	C3		"kim daha çok harcıyor" kıyası
+who_para_03	cut	C4		kim daha çok ödüyor kıyası
+who_para_04	keep	K		düzen, sevimli
+who_para_05	keep	K		fiyat karşılaştırma tuhaflığı
+who_para_06	keep	K		paket özeni, sevimli
+who_para_07	keep	K		kargo tuhaflığı, sevimli
+who_para_08	keep	K		abonelik dedektifi

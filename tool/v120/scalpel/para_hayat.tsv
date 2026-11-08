@@ -1,0 +1,105 @@
+k_ph_d_01	keep	K		ilk maaş hikâyesi, yan yana güzel açılır
+k_ph_d_02	keep	K		somut, hafif, hikâye çağırıyor
+k_ph_d_03	keep	K		birikimin anlamını anla bağlıyor
+k_ph_d_04	keep	K		hayal + yer, iyi günlük
+k_ph_d_05	keep	K		bugünkü keyif, yargısız
+k_ph_d_06	keep	K		hayat pahalılığını gülerek konuşturuyor
+k_ph_d_07	keep	K		aileden gelen para mirası, ortak ev kültürü
+k_ph_d_08	rewrite	R5		"anlat." emirle bitiyor
+k_ph_d_09	keep	K		esprili ve gerçek seçenekler
+k_ph_d_10	keep	K		Türk birikim kültürü, zengin seçenek
+k_ph_d_11	keep	K		hesap faslı, kültürel ve eğlenceli
+k_ph_d_12	keep	K		hayat pahalılığı taktikleri, utançsız
+k_ph_d_13	keep	K		ev işi devri, hafif
+k_ph_d_14	keep	K		hediye ve bütçe, iyi seçenekler
+k_ph_d_15	keep	K		bütçe rahatlığı check-in
+k_ph_d_16	cut	C8		d_15 ile aynı ölçek; birikim memnuniyeti utanç tetikleyebilir
+k_ph_d_17	retag	R6	construct=shared_meaning	ev düzeni, duyarlılık değil
+k_ph_d_18	keep	K		ortak hayallere umut check-in
+k_ph_d_19	cut	C8		kariyer wyr_kariyer_01 ile aynı ikilem
+k_ph_d_20	keep	K		oyunlu, piyango hayali
+v107_tr_04	cut	C8		k_ph_d_10 ile aynı fikir
+v107_tr_05	cut	C8		k_ph_pr_10 kredi kartı ile aynı fikir
+v105_kk_para_hayat_01	cut	C8		ortak hesap fikri k_ph_pr_06'da; "olmalı" kalıbı
+v105_kk_para_hayat_02	cut	C2		ilişkiyi puanlıyor; fikir bize_gore'ye taşındı
+v105_kk_para_hayat_03	cut	C8		birikim/bugün ikilemi k_ph_tot_05'te
+v105_kk_para_hayat_04	cut	C8		gelire göre bölüşme k_ph_wwyd_09'da
+v105_kk_para_hayat_05	cut	C2		ilişkiyi puanlıyor
+v107_kk_06	rewrite	C2 R7		ilişkiyi puanlıyor; kendi umudu olarak
+v108_kk_para_hayat_01	cut	C2		ilişkiyi puanlıyor, kk_05 tekrarı
+v108_kk_para_hayat_03	cut	C1		"aynı hedefler" benzerlik puanı
+v108_kk_para_hayat_04	cut	C2		ilişkiyi puanlıyor; "zorunda"; özerk pay fikri para bize_gore'de
+v108_kk_para_hayat_05	cut	C2		ev işi dağılımını puanlıyor, konu dışı
+v108_kk_para_hayat_06	rewrite	C2 R7		ilişkiyi puanlıyor; ikili başa çıkma ihtiyacı olarak
+k_ph_pr_01	cut	C7		tek kelimelik bilgi, hikâye çağırmıyor
+k_ph_pr_02	retag	R6	construct=self_disclosure	iyi hikâye; empathic_accuracy değil
+k_ph_pr_03	rewrite	R7		"mutlaka" yasak sözcük; aile için anlamlı fikir
+k_ph_pr_04	retag	R6	construct=self_disclosure	borç anısı, kendini anlatma
+k_ph_pr_05	retag	R6	construct=self_disclosure depth=1	esprili kendini anlatma
+k_ph_pr_06	retag	R6	construct=shared_meaning	hesap düzeni, ortak norm
+k_ph_pr_07	retag	R6	construct=shared_meaning	takı ve aidiyet, kültürel değer
+k_ph_pr_08	keep	K		aileye destek, gerçek gündem
+k_ph_pr_09	retag	R6	construct=shared_meaning	ev planı, ortak hayat
+k_ph_pr_10	retag	R6	construct=self_disclosure	kredi kartı ilişkisi
+k_ph_pr_11	retag	R6	construct=self_expansion	yan gelir hayali
+k_ph_pr_12	cut	C8		k_ph_pr_06 ile aynı fikir
+k_ph_pr_13	retag	R6	construct=support	hayat pahalılığı stresi, ikili başa çıkma
+k_ph_pr_14	retag	R6	construct=self_disclosure	birikimsiz ay kaygısı, kendini anlatma
+k_ph_rg_01	rewrite	C6 R3		bariz (saklamak); aile yardımında şeffaflık normu olarak bize_gore
+k_ph_rg_02	cut	C6		bariz, herkes yeşil der
+k_ph_rg_03	cut	C5		eşin harcamasını denetlemek
+k_ph_rg_04	cut	C8		borç verme kararı k_ph_wwyd_01'de
+k_ph_rg_05	rewrite	R3		hesap ödeme düzeni bize_gore
+k_ph_rg_06	cut	C6 C8		bariz; aile fikri normu kayin_aile bize_gore'de
+k_ph_rg_07	rewrite	R3		yan iş için zamandan fedakârlık bize_gore
+k_ph_rg_08	rewrite	R3		birikim mi deneyim mi bize_gore
+v109_rg_para_hayat_01	cut	C8		gelire göre katkı k_ph_wwyd_09'da
+v109_rg_para_hayat_02	rewrite	C6 R3		büyük alışverişte haberleşme normu bize_gore
+v108_sr_para_hayat_01	cut	C8		v112_pa_sr_01 ile aynı sıralama; başlık gibi
+v108_sr_para_hayat_02	rewrite	R4		ek gelir sıralaması, tam cümle
+v108_sr_para_hayat_03	rewrite	R4		başlık gibi; kısma önceliği
+v108_sr_para_hayat_04	cut	C8		para dışı, ev düzeni bizim_evde/birlikte_yasam alanı
+v108_sr_para_hayat_05	keep	K		hediyede neye önem, iyi sohbet
+v108_sr_para_hayat_06	rewrite	R7		"Partnerimin" seçeneği yasak biçim
+v109_sr_para_hayat_01	keep	K		birikim önceliği, iyi
+v109_sr_para_hayat_02	keep	K		harcama takip yolu
+v109_sr_para_hayat_03	cut	C8		k_ph_d_13 ile aynı fikir
+v109_sr_para_hayat_04	cut	C8		v112_pa_sr_01 ile neredeyse aynı
+k_ph_tot_01	keep	K		pazarlık kişiliği, hikâyeli
+k_ph_tot_02	keep	K		ortak ev seçimi
+k_ph_tot_03	keep	K		birikim tarzı
+k_ph_tot_04	keep	K		ilk büyük alım, ortak plan
+k_ph_tot_05	keep	K		birikim mi keyif mi
+k_ph_tot_06	keep	K		taksit kültürü
+k_ph_tot_07	keep	K		tatil tarzı
+k_ph_tot_08	cut	C8		para konuşma zamanı v112_pa_sr_03'te
+k_ph_tot_09	keep	K		bayram harçlığı, kültürel
+k_ph_tot_10	cut	C8		şehir/maaş ikilemi kariyerde
+k_ph_tot_11	keep	K		fatura alışkanlığı, hafif
+k_ph_tot_12	keep	K		emeklilik hayali, oyunlu
+k_ph_tot_13	cut	C8		aile desteği k_ph_pr_08'de
+k_ph_tot_14	cut	C8		kısma kalemi sirala'da
+k_ph_wwyd_01	keep	K		borç ikilemi, dört makul yol
+k_ph_wwyd_02	keep	K		kefillik, gerçek gündem
+k_ph_wwyd_03	keep	K		takı ve aile büyüğü, makul seçenekler
+k_ph_wwyd_04	keep	K		aileye destek ve sıkışık bütçe
+k_ph_wwyd_05	keep	K		iki aile hesap kapışması
+k_ph_wwyd_06	keep	K		eşin işi ve ortak birikim
+k_ph_wwyd_07	keep	K		kira zammı, hayat pahalılığı
+k_ph_wwyd_08	keep	K		merakla başlayan seçenekler
+k_ph_wwyd_09	keep	K		gelir farkı ve ortak hesap
+k_ph_wwyd_10	keep	K		tatil parası gitti, onarım
+k_ph_wwyd_11	keep	K		temizlik desteği uzlaşması
+k_ph_wwyd_12	keep	K		altın fiyatı ve düğün
+k_ph_wwyd_13	keep	K		aile yardımı teklifi
+k_ph_wwyd_14	keep	K		ay sonu sıkışması
+k_ph_who_01	keep	K		sevimli
+k_ph_who_02	cut	C3		"kim daha çok harcıyor" kıyası
+k_ph_who_03	keep	K		sevimli nostalji
+k_ph_who_04	keep	K		cömertlik, güçlü yan
+k_ph_who_05	keep	K		sevimli tuhaflık
+k_ph_who_06	keep	K		sevimli tuhaflık
+k_ph_who_07	keep	K		hayalcilik
+k_ph_who_08	keep	K		sevimli tuhaflık
+k_ph_who_09	keep	K		girişimcilik, güçlü yan
+k_ph_who_10	rewrite	C4 R3		"kim daha düzenli biriktiriyor" kıyası; sevimli hayale çevrildi

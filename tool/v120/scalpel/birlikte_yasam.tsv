@@ -1,0 +1,65 @@
+v112_by_kk_01	keep	K		kendi ihtiyacı: emeğin görülmesi
+v112_by_kk_02	keep	K		yan yana ayrı işler, sıcak
+v112_by_kk_03	keep	K		farklara merak
+v112_by_kk_04	keep	K		somut ve sıcak jest
+v112_by_kk_05	keep	K		"nasıl yaparız" ekseni, tam hedef
+v112_by_kk_06	keep	K		sıradan akşamın değeri
+gs_birlikte_yasam_01	cut	C7		eşya yeri trivia
+gs_birlikte_yasam_02	cut	C7		son alınan malzeme trivia
+gs_birlikte_yasam_03	cut	C7		bardak/şişe trivia
+gs_birlikte_yasam_04	cut	C7		trivia
+gs_birlikte_yasam_05	rewrite	R2 C8		pr_birlikte_yasam_04 ile ikiz; sıkıcı ev işini ne kolaylaştırır → gerekçe
+pr_birlikte_yasam_01	rewrite	R2		müzik/sessizlik trivia → evde tek başına akşam (özerklik)
+pr_birlikte_yasam_02	retag	R6	construct=self_disclosure	kendi rafı: hikâye çağırıyor
+pr_birlikte_yasam_03	cut	C8		v120_be_sr_04 (misafir öncesi saat) ile aynı fikir
+pr_birlikte_yasam_04	cut	C8		gs_birlikte_yasam_05 ile ikiz
+pr_birlikte_yasam_05	cut	C7		çalışma köşesi trivia
+rg_birlikte_yasam_01	rewrite	R3		iyi norm → Bize Göre
+rg_birlikte_yasam_02	rewrite	R3		özerklik normu → Bize Göre
+rg_birlikte_yasam_03	rewrite	R3		paylaşım biçimi → Bize Göre
+rg_birlikte_yasam_04	rewrite	C6 R3		bariz → meşru iki uçlu norm (son dakika davet)
+rg_birlikte_yasam_05	cut	C7		banyo süresi, sohbet bırakmıyor
+rg_birlikte_yasam_06	rewrite	R3		uyku ritmi → Bize Göre
+rg_birlikte_yasam_07	rewrite	R3		yatılı misafir → Bize Göre
+rg_birlikte_yasam_08	rewrite	R3		oyunlu norm → Bize Göre
+rg_birlikte_yasam_09	cut	C8		rg_birlikte_yasam_03 (çizelge) ile aynı fikir
+rg_birlikte_yasam_10	rewrite	R3		ayrı odada akşam → Bize Göre (özerklik)
+v112_by_sr_01	keep	K		eve dönüş, sıcak
+v112_by_sr_02	keep	K		yük paylaşımı için zemin, kıyas yok
+v112_by_sr_03	keep	K		birlikte vakit
+v112_by_sr_04	keep	K		ihtiyaç türü (destek)
+v112_by_sr_05	keep	K		evi "bizim" yapan
+tot_birlikte_yasam_01	keep	K		iş tercihi: paylaşımın zemini
+tot_birlikte_yasam_02	cut	C8		v105_ht_bizim_evde_12 ile aynı
+tot_birlikte_yasam_03	keep	K		ortak yatak odası seçimi
+tot_birlikte_yasam_04	cut	C8		v105_ht_bizim_evde_05 ile aynı
+tot_birlikte_yasam_05	keep	K		ev ısısı, klasik çift konusu
+tot_birlikte_yasam_06	keep	K		yatağın tarafı, sevimli
+tot_birlikte_yasam_07	keep	K		temizlik ritmi
+tot_birlikte_yasam_08	cut	C7		terlik/çorap; k_be_pr_08 zaten ev kuralını soruyor
+tot_birlikte_yasam_09	keep	K		iş tercihi
+wyr_birlikte_yasam_01	keep	K		sabah ritmi
+wyr_birlikte_yasam_02	cut	C8		k_be_tot_11 (merkez mi bahçeli mi) ile aynı
+wyr_birlikte_yasam_03	keep	K		misafir ritmi
+wyr_birlikte_yasam_04	keep	K		ortak çalışma alanı
+wyr_birlikte_yasam_05	keep	K		alışveriş ritmi
+v108_wwyd_birlikte_yasam_01	rewrite	R7 R3		"Partnerime" yasak biçim; seçenekler genişletildi
+v108_wwyd_birlikte_yasam_02	rewrite	R3 R7		bozuk cümle, "izin veririm" kontrol dili
+v108_wwyd_birlikte_yasam_03	keep	K		makul seçenekler
+v108_wwyd_birlikte_yasam_04	rewrite	R3		"yaparsınız" + karışık kişi; dört makul seçenek
+v108_wwyd_birlikte_yasam_05	rewrite	R3		"sınır koyarım" belirsiz → somut seçenekler
+wwyd_birlikte_yasam_01	keep	K		ritim farkı, makul seçenekler
+wwyd_birlikte_yasam_02	keep	K		makul seçenekler
+wwyd_birlikte_yasam_03	keep	K		oyunlu uzlaşma
+wwyd_birlikte_yasam_04	keep	K		makul seçenekler
+wwyd_birlikte_yasam_05	keep	K		oyunlu
+v109_who_birlikte_yasam_01	keep	K		sevimli tuhaflık
+v109_who_birlikte_yasam_02	cut	C3		eşya biriktirme: olumsuz atıf
+who_birlikte_yasam_01	cut	C3		"kim daha düzenli" = kim daha dağınık; ev işi kıyası
+who_birlikte_yasam_02	keep	K		sevimli tuhaflık
+who_birlikte_yasam_03	keep	K		sevimli tuhaflık
+who_birlikte_yasam_04	cut	C4		görünmez emek kıyası ("kim daha çok fark edip alır")
+who_birlikte_yasam_05	keep	K		sevimli tuhaflık
+who_birlikte_yasam_06	keep	K		sevimli tuhaflık
+who_birlikte_yasam_07	keep	K		sevimli tuhaflık
+who_birlikte_yasam_08	keep	K		sevimli tuhaflık

@@ -1,0 +1,93 @@
+k_dn_d_01	keep	K		tuzlu kahve: kültürel, gülümseten
+k_dn_d_02	keep	K		akılda kalan düğün anı
+k_dn_d_03	keep	K		kına gecesi sahnesi
+k_dn_d_04	keep	K		çeyiz sandığına senden bir şey: güzel
+k_dn_d_05	keep	K		albümdeki kare
+k_dn_d_06	keep	K		ailenin düğün hikâyesi
+k_dn_d_07	keep	K		hayal edilen düğün nasıl değişti
+k_dn_d_08	keep	K		yaşatılacak / bırakılacak gelenek
+k_dn_d_09	keep	K		düğün yemeği: bölgesel zenginlik
+k_dn_d_10	keep	K		hangi havada piste
+k_dn_d_11	keep	K		düğünde neyi merak edersin
+k_dn_d_12	keep	K		takı töreninde sen
+k_dn_d_13	keep	K		balayı tarzı
+k_dn_d_14	keep	K		ilk evin olmazsa olmazı
+k_dn_d_15	keep	K		kalabalık düğün keyfi
+k_dn_d_16	keep	K		söz, nişan, kına ne kadar yaşasın
+k_dn_d_17	keep	K		halay öz puanı: oyun
+k_dn_d_18	keep	K		hazırlık hissi
+k_dn_d_19	keep	K		sürpriz dans mı konuşma mı
+k_dn_d_20	keep	K		fotoğraf mı takı töreni mi: sevimli
+v107_tr_03	keep	K		takı yerine liste/IBAN: güncel, seçenekler meşru
+v105_kk_dugun_nisan_01	cut	C8		k_dn_pr_14 aynı fikir (sade mi gösterişli mi)
+v105_kk_dugun_nisan_02	cut	C8		k_dn_pr_13 aynı fikir (ailelerin işi)
+v105_kk_dugun_nisan_03	keep	K		gelenekleri tarzımıza göre sadeleştirmek
+v105_kk_dugun_nisan_04	rewrite	R1		'harcanmalıdır' buyurgan → kendi tercihi
+v105_kk_dugun_nisan_05	rewrite	R1		'olmalıdır' buyurgan → kendi hissi
+v109_kk_dugun_nisan_01	rewrite	C2 R1		'hazırlayabiliriz' ilişkiyi puanlıyor → kendi zorluğu
+v109_kk_dugun_nisan_02	rewrite	C6 R1		'konuşmak şart' bariz → rakamları açmanın rahatlatması
+v109_kk_dugun_nisan_03	keep	K		düğünden sonraki hayat
+v109_kk_dugun_nisan_04	keep	K		ikimizin hayalinden bir parça
+v109_kk_dugun_nisan_05	cut	C2		ilişkinin sabrını puanlıyor
+k_dn_pr_01	retag	R6	construct=self_disclosure	kız istemede seni geren an
+k_dn_pr_02	keep	K		büyüğünden kalacak eşya: güzel
+k_dn_pr_03	retag	R6	construct=play	ilk kim ağlar: hikâye çağırıyor
+k_dn_pr_04	retag	R6	construct=self_disclosure	kınada olmazsa olmaz
+k_dn_pr_05	retag	R6	construct=self_disclosure	masrafta kısılmayacak kalem
+k_dn_pr_06	retag	R6	construct=play	'evet' derken ses: oyun
+k_dn_pr_07	retag	R6	depth=3	aile katkısı; 'kararlar bizde kalırsa' ekseni iyi; derinlik 4 fazla
+k_dn_pr_08	retag	R6	construct=self_disclosure	gelinlik/damatlıkta kimin fikri
+k_dn_pr_09	retag	R6	depth=3	altınlar neye gitmeli: 'birlikte karar veririz' var
+k_dn_pr_10	retag	R6	construct=self_disclosure	davetli sayısı tercihi
+k_dn_pr_11	keep	K		soyadı: güncel, saygılı seçenekler
+k_dn_pr_12	cut	C7		fotoğrafçıya önem: sohbet bırakmıyor
+k_dn_pr_13	retag	R6	depth=3	düğün iki ailenin işi mi: gerçek kültürel eksen
+k_dn_pr_14	retag	R6	construct=self_disclosure	sade–gösterişli ölçeği
+k_dn_rg_01	cut	C6		bariz
+k_dn_rg_02	cut	C6 C8		bariz; k_ph_wwyd_03 takı bozdurma
+k_dn_rg_03	rewrite	R3		iki aileyi önceden tanıştırmak makul norm farkı → bize_gore
+k_dn_rg_04	cut	C6 C8		bariz; k_dn_d_19 sürpriz konuşma
+k_dn_rg_05	cut	C6		bariz; fikir yeni kaç kalp maddesinde
+k_dn_rg_06	cut	C6		bariz
+k_dn_rg_07	cut	C6 C8		bariz; sinirlar bize_gore 'paylaşmadan önce sormak'
+k_dn_rg_08	cut	C6		bariz
+v109_rg_dugun_nisan_01	cut	C6		bariz
+v109_rg_dugun_nisan_02	rewrite	C6 R3		→ masrafı imkâna göre paylaşmak: bize_gore
+k_dn_tot_01	keep	K		kız istemeye çikolata mı çiçek mi
+k_dn_tot_02	keep	K		tuz mu biber mi
+k_dn_tot_03	keep	K		söz ve nişan birleşsin mi
+k_dn_tot_04	keep	K		çeyiz: el emeği mi birlikte seçmek mi
+k_dn_tot_05	keep	K		kına tarzı
+k_dn_tot_06	keep	K		düğün yeri
+k_dn_tot_07	keep	K		nikâh şekeri
+k_dn_tot_08	keep	K		davul zurna mı DJ mi
+k_dn_tot_09	keep	K		halayda yerin
+k_dn_tot_10	keep	K		fotoğraf tarzı
+k_dn_tot_11	keep	K		kiralamak mı satın almak mı
+k_dn_tot_12	keep	K		balayı yurt içi mi dışı mı
+k_dn_tot_13	cut	C8		k_dn_pr_07 aynı fikir, daha iyi seçeneklerle
+k_dn_tot_14	keep	K		ilk ev eşyalı mı sıfırdan mı
+k_dn_wwyd_01	keep	K		tuzlu kahve anı
+k_dn_wwyd_02	keep	K		büyükler gelenek tartışıyor
+k_dn_wwyd_03	keep	K		takıyı yorumlayan akraba
+k_dn_wwyd_04	keep	K		fazla çeyiz: 'önce sevgilimle konuşurum' ekseni
+k_dn_wwyd_05	keep	K		kına: ailen mi sevgilin mi, seçenekler makul
+k_dn_wwyd_06	keep	K		iki aile iki şehir
+k_dn_wwyd_07	keep	K		küçük nikâh, aile baskısı: ikimiz nasıl karar veririz
+k_dn_wwyd_08	keep	K		halaya kaldırılmak
+k_dn_wwyd_09	keep	K		masraf aştı
+k_dn_wwyd_10	keep	K		tanımadığın davetliler; v105_sy_kayin_aile_03 ile yakın, düğün konusu burada evinde
+k_dn_wwyd_11	keep	K		nikâh şahidi
+k_dn_wwyd_12	keep	K		bütçeyi aşan gelinlik/damatlık
+k_dn_wwyd_13	keep	K		balayı farkı
+k_dn_wwyd_14	keep	K		eksik fotoğraf
+k_dn_who_01	keep	K		sevimli
+k_dn_who_02	keep	K		sevimli
+k_dn_who_03	keep	K		sevimli
+k_dn_who_04	keep	K		sevimli
+k_dn_who_05	keep	K		sevimli titizlik
+k_dn_who_06	keep	K		sevimli
+k_dn_who_07	keep	K		sevimli
+k_dn_who_08	keep	K		güçlü yan
+k_dn_who_09	keep	K		sevimli
+k_dn_who_10	keep	K		güçlü yan

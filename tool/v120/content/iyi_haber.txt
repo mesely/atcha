@@ -1,0 +1,113 @@
+// 1.2 neşter — iyi_haber (İyi Haber): sevinci paylaşmak ve aktif-yapıcı karşılık (Gable 2004, 2006).
+// Kutlama davettir, kota değil; eşin karşılığını puanlayan madde yok.
+
+// --- Yan Yana
+@ pack=iyi_haber tone=light depth=2 construct=capitalization te=merak fu=capitalize
+
+# v120_ih_pr_01 predict replaces=v108_pr_iyi_haber_01
+tr: Güzel bir haberi önce kime vermek istersin? // Önce sana // Ailemden birine // En yakın arkadaşıma // Kimseye, bir süre saklarım
+
+// --- Kaç Kalp
+@ pack=iyi_haber tone=light depth=1 construct=capitalization te=yakınlık fu=capitalize
+
+# v120_ih_kk_01 kac_kalp ev=gable_2004
+tr: Sevindiğim bir şeyin günler sonra bile hatırlanması beni çok mutlu ediyor.
+
+# v120_ih_kk_02 kac_kalp depth=2 construct=appreciation te=takdir
+tr: Bir başarımı anlatırken emeğimin de görülmesi, sonucun kendisinden çok sevindiriyor.
+
+// --- Bu mu, O mu?
+@ pack=iyi_haber tone=light depth=1 construct=capitalization te=neşe fu=action
+
+# v120_ih_tt_01 this_or_that
+tr: Bir başarıyı kutlamak: hemen bu akşam mı, hafta sonu planlı bir gün mü? // Hemen bu akşam // Hafta sonu, planlı
+
+// --- Hangimiz
+@ pack=iyi_haber tone=light depth=1 construct=play te=neşe fu=none ev=none
+
+# v120_ih_wm_01 who_more
+tr: Hangimiz güzel bir haberi en yaratıcı şekilde verir?
+
+# v120_ih_wm_02 who_more construct=capitalization
+tr: Hangimiz bir arkadaşının başarısını duyunca herkesten önce tebrik eder?
+
+// --- Sırala
+@ pack=iyi_haber tone=light depth=1 construct=capitalization te=merak fu=capitalize
+
+# v120_ih_sr_01 sirala depth=2
+tr: Son bir yılda seni en çok sevindiren haberler nereden geldi? // İş ya da okul // Aile // Arkadaşlar // Kendi gelişimim // İkimiz
+
+# v120_ih_sr_02 sirala construct=play te=neşe
+tr: Küçük sevinçlerden hangileri senin günü kurtarır? // Beklenmedik bir mesaj // İşte bir teşekkür // Sevdiğim bir şarkı // Güzel bir hava // Ufak bir indirim
+
+# v120_ih_sr_03 sirala depth=2 construct=self_disclosure
+tr: Senin için hangisi bir başarı sayılır? // Bir işi zamanında bitirmek // Korktuğum bir şeyi yapmak // Birine yardım edebilmek // Yeni bir şey öğrenmek // Kendime vakit ayırabilmek
+
+# v120_ih_sr_04 sirala
+tr: Başkasının sevincine ortak olmanın en sevdiğin yolu hangisi? // Arayıp tebrik etmek // Küçük bir hediye // Bir kutlama düzenlemek // İçten bir mesaj // Sıkıca sarılmak
+
+# v120_ih_sr_05 sirala depth=2 construct=self_expansion te=hayal
+tr: Bir hayaline yaklaştığını sana en çok ne hissettirir? // Somut bir ilerleme // Birinin bana inanması // Kendime verdiğim sözü tutmak // Yeni bir kapının açılması // İçimdeki korkunun azalması
+
+// --- Bize Göre: sevinci paylaşmanın ortak normları (bayrak maddelerinin yerine)
+@ pack=iyi_haber tone=light depth=2 construct=capitalization te=yakınlık fu=curiosity
+
+# v120_ih_bg_01 bize_gore replaces=v112_ih_rg_02
+tr: Güzel bir habere ilk anda kısa bir “hayırlı olsun” deyip, ayrıntıları akşam sakin sakin konuşmak.
+
+# v120_ih_bg_02 bize_gore replaces=v112_ih_rg_03
+tr: Birimizin başarısını, o yanımızda yokken arkadaşlarımıza gururla anlatmak.
+
+# v120_ih_bg_03 bize_gore depth=1 construct=play te=neşe replaces=v112_ih_rg_04
+tr: Birimizin güzel haberine, kalabalık bir yerde bile yüksek sesle sevinmek.
+
+# v120_ih_bg_04 bize_gore construct=responsiveness te=duyarlılık replaces=v112_ih_rg_06
+tr: Birimizin kutlama gününde, diğerimizin kendi güzel haberini ertesi güne saklaması.
+
+# v120_ih_bg_05 bize_gore
+tr: Bir başarıyı sosyal medyada paylaşmadan önce birbirimize sormak.
+
+# v120_ih_bg_06 bize_gore depth=1
+tr: Nazar değmesin diye güzel haberleri bir süre sadece ikimizin arasında tutmak.
+
+# v120_ih_bg_07 bize_gore
+tr: Birimizin terfi ya da zam haberini, rakamıyla birlikte arkadaşlarla paylaşmak.
+
+# v120_ih_bg_08 bize_gore depth=1 fu=action
+tr: Güzel bir haber gelince o akşamki planları bırakıp kutlamaya ayırmak.
+
+# v120_ih_bg_09 bize_gore construct=support te=destek
+tr: Birimiz sevinirken diğerimiz kötü bir gün geçiriyorsa, kutlamayı biraz ertelemek.
+
+# v120_ih_bg_10 bize_gore construct=family_boundaries
+tr: Büyük güzel haberleri ailelerimizle birlikte kutlamak.
+
+// --- Fark Ettim: eşin başarısını ve sevincini görmek (aktif-yapıcı karşılık)
+@ pack=iyi_haber tone=light depth=2 construct=capitalization te=takdir fu=capitalize ev=gable_2004,algoe_2016
+
+# v120_ih_fe_01 fark_ettim
+tr: Bu hafta partnerinin küçük ama önemli bir başarısı neydi? Bu başarı onun hakkında ne söylüyor?
+
+# v120_ih_fe_02 fark_ettim depth=1
+tr: Son zamanlarda partnerinin yüzünde gördüğün en içten sevinç anı hangisiydi?
+
+# v120_ih_fe_03 fark_ettim
+tr: Partnerinin bir hedefine doğru sessizce attığı hangi adımı fark ettin?
+
+# v120_ih_fe_04 fark_ettim
+tr: Partnerinin başkalarının sevincine ortak olma biçiminde seni etkileyen ne oldu?
+
+# v120_ih_fe_05 fark_ettim
+tr: Partnerinin bu ay emek verip bitirdiği bir şey hangisi? Bunu yaparken onda neyi gördün?
+
+# v120_ih_fe_06 fark_ettim
+tr: Partnerinin bir haberini anlatırken gözlerinin parladığı an hangisiydi? O an sence neden önemliydi?
+
+# v120_ih_fe_07 fark_ettim depth=3 ev=drigotas_1999,algoe_2016
+tr: Partnerinin geçen yıla göre büyüdüğünü gördüğün bir yanı hangisi?
+
+# v120_ih_fe_08 fark_ettim depth=3
+tr: Partnerinin zorlandığı bir şeyi yine de denediğini gördüğün bir an oldu mu?
+
+# v120_ih_fe_09 fark_ettim construct=responsiveness ev=gable_2004
+tr: Partnerinin senin bir iyi haberine verdiği hangi tepki sende iz bıraktı?

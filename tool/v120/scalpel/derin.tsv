@@ -1,0 +1,124 @@
+d_017	keep	K		
+d_024	keep	K		
+d_028	keep	K		
+d_033	keep	K		
+d_037	keep	K		
+d_043	keep	K		
+d_047	retag	R6	construct=support	küçük dert: güvenli liman
+d_052	keep	K		
+d_059	keep	K		
+d_064	rewrite	R1		soyut “iyi hayat” → sıradan bir akşam
+d_068	retag	R6	construct=autonomy	ayrı uğraş = özerklik
+d_122	keep	K		
+d_123	keep	K		
+d_124	retag	R6	construct=support	yük hafifletme = destek
+d_127	keep	K		
+d_128	keep	K		pr_derin_12'nin evi bu
+d_129	keep	K		
+d_252	cut	C8		ortak bütçe para konusunun işi; orada benzerleri var
+d_254	retag	R6	construct=autonomy	kendi köşesi
+d_256	keep	K		
+d_258	retag	R6	construct=autonomy	kendine kalan harcama
+d_260	cut	C8		d_129 ile aynı fikir (evde farklı yapmak)
+d_262	cut	C8		kayin_aile k_ka_d_15 aynı
+d_264	keep	K		
+d_266	cut	C8		kutlama bütçesi evlilik/düğün konusunda var
+d_268	keep	K		
+d_270	keep	K		
+v107_d_12	keep	K		
+v107_d_13	keep	K		
+v107_d_14	keep	K		
+v112_de_dl_01	keep	K		
+v112_de_dl_02	keep	K		
+v112_de_dl_03	keep	K		
+v112_de_dl_04	keep	K		
+v112_de_dl_06	keep	K		
+v105_kk_derin_01	rewrite	C2		eşi puanlıyordu; kendi hissine çevrildi
+v105_kk_derin_02	cut	C2		ilişkiyi puanlıyor
+v105_kk_derin_03	rewrite	R7		“partnerime” + kısmen puan; kendi cesareti
+v105_kk_derin_04	cut	C1 C2		beklenti örtüşmesi = uyum puanı
+v105_kk_derin_05	cut	C2		ilişkiyi puanlıyor
+v105_kk_derin_06	rewrite	C2		“bu ilişkide” puanı → kendi değişimi
+v108_kk_derin_01	cut	C2		eşi puanlıyor, “partnerime”
+v108_kk_derin_02	cut	C2		eşi puanlıyor
+v108_kk_derin_03	cut	C2		eşi puanlıyor
+v108_kk_derin_04	cut	C2		ilişkiyi puanlıyor
+v108_kk_derin_05	cut	C2		eşi puanlıyor
+v108_kk_derin_06	cut	C2		ilişkiyi puanlıyor
+gs_derin_01	retag	R6	construct=autonomy	kendine vakit
+gs_derin_02	retag	R6	construct=self_disclosure	
+gs_derin_03	retag	R6	construct=self_disclosure	
+gs_derin_04	retag	R6	construct=self_disclosure	
+gs_derin_05	cut	C8		onarim v112_ob_sr_04 aynı (kendini toparlama)
+gs_derin_06	retag	R6	construct=self_disclosure	
+gs_derin_07	retag	R6	construct=self_disclosure	
+pr_derin_01	retag	R6	construct=support	
+pr_derin_02	retag	R6	construct=self_disclosure	
+pr_derin_03	retag	R6	construct=autonomy	yalnız kalma ihtiyacı
+pr_derin_04	retag	R6	construct=self_disclosure	
+pr_derin_05	retag	R6	construct=self_disclosure	
+pr_derin_06	keep	K		
+pr_derin_07	retag	R6	construct=self_disclosure	
+pr_derin_08	rewrite	R3		“Sen” seçeneği seçilmezse kırar; dört eşit kaynak
+pr_derin_09	retag	R6	construct=autonomy	
+pr_derin_10	retag	R6	construct=self_disclosure	
+pr_derin_11	retag	R6	construct=self_disclosure	
+pr_derin_12	cut	C8		d_128 aynı fikir
+v105_sr_derin_01	rewrite	C6 R1 R4		güven/saygı bariz birinci; somut “ne katmak isterim”
+v105_sr_derin_02	retag	R6	construct=support	zor günde ihtiyaç türü
+v105_sr_derin_03	rewrite	R4		“Hayatta öncelikler.” başlık
+v105_sr_derin_04	rewrite	R4		başlık gibi; tam cümle
+v105_sr_derin_05	rewrite	R4		“Mutluluğun kaynağı.” başlık
+v105_sr_derin_06	rewrite	R4		başlık gibi; tam cümle
+v108_sr_derin_01	retag	R6	construct=responsiveness	
+v108_sr_derin_02	cut	C8 R7		v105_sr_derin_02 aynı; “partnerimden”
+v108_sr_derin_03	cut	C8 R1		soyut; v105_sr_01'in yeni hâli kapsıyor
+v108_sr_derin_04	cut	C8		onarim v112_ob_sr_01 aynı
+v108_sr_derin_05	cut	C2		eşin özelliklerini sıralatıyor; “partnerimde”
+tot_derin_01	cut	C7		bağlamsız
+tot_derin_02	rewrite	C7 R2		bu akşamki sohbete bağlandı
+tot_derin_03	cut	C8		pr_derin_02 aynı (liste/içgüdü)
+tot_derin_04	rewrite	C7 R2		yılın geri kalanına bağlandı
+tot_derin_05	cut	C7 C8		bağlamsız; pr_derin_03 kapsıyor
+tot_derin_06	cut	C7		bağlamsız, başka oyunlarda var
+tot_derin_07	cut	C8		onarim tt_01 aynı
+tot_derin_08	cut	C7		bağlamsız
+tot_derin_09	cut	C7		derinle ilgisiz trivia
+wyr_derin_01	keep	K		
+wyr_derin_02	keep	K		
+wyr_derin_03	keep	K		
+wyr_derin_04	keep	K		
+wyr_derin_05	keep	K		
+wyr_derin_06	retag	R6	construct=support	
+wyr_derin_07	keep	K		
+wyr_derin_08	keep	K		
+v108_wwyd_derin_01	cut	C8		wwyd_iletisim_03 aynı senaryo
+v108_wwyd_derin_02	retag	R6	construct=responsiveness	
+v108_wwyd_derin_03	rewrite	R7		seçenekte “Partnerime”
+v108_wwyd_derin_04	retag	R6	construct=repair	
+v108_wwyd_derin_05	rewrite	R3 R7		“sizin için” bozuk; 4. seçenek
+wwyd_derin_01	keep	K		
+wwyd_derin_02	keep	K		
+wwyd_derin_03	keep	K		
+wwyd_derin_04	keep	K		
+wwyd_derin_05	keep	K		
+v109_who_derin_01	keep	K		
+v109_who_derin_02	keep	K		
+who_derin_01	retag	R6	construct=self_disclosure	
+who_derin_02	cut	C3 C8		kafada kurmak olumsuz; v109_who_01 kapsıyor
+who_derin_03	retag	R6	construct=self_disclosure	
+who_derin_04	retag	R6	construct=support	
+who_derin_05	cut	C3		kim yardım istemekte zorlanır: olumsuz atıf
+who_derin_06	retag	R6	construct=self_disclosure	
+who_derin_07	cut	C8		v109_who_derin_01 aynı
+who_derin_08	keep	K		
+v112_de_hz_01	keep	K		
+v112_de_hz_02	keep	K		
+v112_de_hz_03	keep	K		
+v112_de_hz_04	keep	K		
+v112_de_hz_05	keep	K		
+v112_de_hz_06	keep	K		
+v112_de_hz_07	keep	K		
+v112_de_hz_08	keep	K		
+v112_de_hz_09	keep	K		
+v112_de_hz_10	keep	K		

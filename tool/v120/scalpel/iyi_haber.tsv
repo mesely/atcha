@@ -1,0 +1,75 @@
+v103_iyi_haber_01	cut	C8		v112_ih_dl_01 (bu hafta seni sevindiren küçük şey) ile aynı
+v103_iyi_haber_02	keep	K		kendi karşılık biçimi, yan yana iyi okunur
+v103_iyi_haber_03	keep	K		henüz kutlanmamış başarı: tam capitalization
+v103_iyi_haber_04	keep	K		sevincin tekrar yaşanan kısmı
+v103_iyi_haber_05	cut	C8		v103_iyi_haber_07 ve v112_ih_tt_11 ile aynı (nasıl kutlayalım)
+v103_iyi_haber_06	keep	K		"ne sormamı istersin": aktif-yapıcı karşılığı öğrenmek
+v112_ih_dl_01	keep	K		sevinç paylaşma daveti
+v112_ih_dl_02	keep	K		ortak anı
+v112_ih_dl_03	keep	K		küçük ortak davet
+v112_ih_dl_04	keep	K		kendi hissi, eşi puanlamıyor
+v112_ih_dl_05	keep	K		kutlama biçimi konuşması
+v112_ih_dl_06	keep	K		haber verme tarzı; v103_iyi_haber_11 eşi çıkarıldı
+v112_ih_kk_01	keep	K		kendi hissi
+v112_ih_kk_02	keep	K		sevinci yeniden yaşamak (Gable)
+v112_ih_kk_03	keep	K		aktif-yapıcı karşılık isteği
+v112_ih_kk_04	keep	K		kendi ihtiyacı
+v112_ih_kk_06	keep	K		öğüt değil sevinç: net ihtiyaç
+v112_ih_kk_07	keep	K		eşin sevincine sevinmek
+v112_ih_kk_08	keep	K		saklama tercihi meşru
+v112_ih_kk_09	keep	K		"sırada ne var" öncesi kutlama
+v112_ih_kk_10	cut	C8		v112_ih_kk_01 (yüzündeki ilk tepki) ile aynı
+v112_ih_kk_11	keep	K		ortak gelenek isteği
+v103_iyi_haber_07	keep	K		kutlama tercihi, hikâye çağırıyor
+v103_iyi_haber_08	keep	K		beklenen sevinç, merak
+v103_iyi_haber_09	keep	K		hangi ayrıntı: anlatıyı açıyor
+v103_iyi_haber_10	keep	K		gurur, somut
+v103_iyi_haber_11	cut	C8		v112_ih_dl_06 (haberi nasıl verirsin) ile aynı
+v103_iyi_haber_12	keep	K		algılanan duyarlılığı somutluyor
+v108_pr_iyi_haber_01	rewrite	R7		"partnerime" yasak biçim
+v108_pr_iyi_haber_02	retag	R6	construct=self_disclosure	kendi tepki tarzı
+v108_pr_iyi_haber_03	cut	C8		v103_iyi_haber_07 (nasıl kutlamak istersin) ile aynı
+v108_pr_iyi_haber_04	retag	R6	construct=self_disclosure	haftanın güzel anı
+v108_pr_iyi_haber_05	retag	R6	construct=curiosity	istenen haber: hayal ve merak
+v108_pr_iyi_haber_06	cut	C8		v108_pr_iyi_haber_02 ile aynı
+v112_ih_pr_02	keep	K		oyunlu, iyi seçenekler
+v112_ih_rg_02	rewrite	R3		iki uçlu meşru norm → Bize Göre
+v112_ih_rg_03	rewrite	R3		gururla anlatmak → Bize Göre
+v112_ih_rg_04	rewrite	R3		coşku tarzı → Bize Göre
+v112_ih_rg_05	cut	C6		bariz
+v112_ih_rg_06	rewrite	R3		aynı gün iki haber → Bize Göre
+v112_ih_sr_01	keep	K		aktif-yapıcı karşılığın parçaları
+v112_ih_sr_02	keep	K		kutlamanın öğeleri
+v112_ih_sr_03	keep	K		anlatının anları
+v112_ih_sr_04	keep	K		küçük kutlama, oyunlu
+v112_ih_sr_05	keep	K		haber türleri
+v112_ih_tt_02	keep	K		kutlama ölçeği
+v112_ih_tt_04	keep	K		kutlama yeri
+v112_ih_tt_05	keep	K		sevinç ifadesi
+v112_ih_tt_06	keep	K		hediye mi akşam mı
+v112_ih_tt_07	keep	K		sessiz an mı kutlama mı
+v112_ih_tt_08	keep	K		paylaşma kanalı
+v112_ih_tt_09	cut	C7		kutlamadan sonra uyku saati, sohbet bırakmıyor
+v112_ih_tt_10	keep	K		tanıdık mı yeni mi
+v112_ih_tt_11	keep	K		küçük kutlama
+v112_ih_tt_12	keep	K		fotoğraf mı sohbet mi
+v112_ih_ww_01	keep	K		yorgunken aktif-yapıcı karşılık
+v112_ih_ww_02	keep	K		makul seçenekler
+v112_ih_ww_03	keep	K		zor gün + iyi haber
+v112_ih_ww_04	keep	K		eşin isteğine duyarlılık
+v112_ih_ww_05	keep	K		pasif karşılık sonrası, makul seçenekler
+v112_ih_ww_06	keep	K		oyunlu
+v112_ih_ww_07	keep	K		eşin yeni becerisi
+v112_ih_ww_08	keep	K		buruk sevinç, duyarlı seçenekler
+v112_ih_ww_09	keep	K		oyunlu
+v112_ih_ww_10	keep	K		duygulanma
+v112_ih_wm_01	keep	K		sevimli tuhaflık
+v112_ih_wm_02	keep	K		güçlü yan
+v112_ih_wm_03	cut	C8		v112_ih_wm_08 (yerinde duramaz) ile aynı
+v112_ih_wm_04	cut	C8		v112_ih_kk_08 (haberi içimde saklamak) ile aynı
+v112_ih_wm_05	keep	K		sevimli tuhaflık
+v112_ih_wm_06	keep	K		sevimli tuhaflık
+v112_ih_wm_07	keep	K		sevimli tuhaflık
+v112_ih_wm_08	keep	K		sevimli tuhaflık
+v112_ih_wm_09	keep	K		sevimli tuhaflık
+v112_ih_wm_10	keep	K		sevimli tuhaflık

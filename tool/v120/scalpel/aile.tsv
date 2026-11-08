@@ -1,0 +1,73 @@
+v112_ai_kk_01	keep	K		kendi hissi, özerklik ve bağ birlikte
+v112_ai_kk_02	keep	K		kendi hissi, özerklik ve bağ birlikte
+v112_ai_kk_03	keep	K		kendi hissi, özerklik ve bağ birlikte
+v112_ai_kk_04	keep	K		kendi hissi, özerklik ve bağ birlikte
+v112_ai_kk_05	keep	K		kendi hissi, özerklik ve bağ birlikte
+gs_aile_01	cut	C7		en son kimin hikâyesi: bilgi
+gs_aile_02	retag	R6	construct=self_disclosure	kökten gelen söz: kendini anlatma
+gs_aile_03	cut	C7		ziyarete nasıl haber verirsin: bilgi
+gs_aile_04	cut	C7		hangi içecek: trivia
+gs_aile_05	cut	C7		fotoğrafa bakınca ne sorarsın: sohbet bırakmıyor
+pr_aile_01	cut	C8		bayram planı kayin_aile bize_gore ve k_ka_wwyd_03 ile tekrar
+pr_aile_02	cut	C8		ailenin fikrini sormak kayin_aile v120_ka_bg_03 ile aynı
+pr_aile_03	rewrite	R6		güçlü kök sorusu; merdiven 2. basamağa taşındı
+pr_aile_04	retag	R6	depth=2	tercih sorusu, derinlik 3 değil
+pr_aile_05	keep	K		kendi mutluluğu, hikâye çağırıyor
+pr_aile_06	keep	K		pratik ama sohbet açıyor
+pr_aile_07	retag	R6	construct=self_disclosure	kendini anlatma
+pr_aile_08	keep	K		makul yollar
+pr_aile_09	retag	R6	construct=self_disclosure	kökten gelen tarif
+pr_aile_10	cut	C7		dinler misin sorar mısın: bilgi taşımıyor
+v108_pr_aile_01	cut	C8		k_ka_pr_11 (aile yemeğinde bunalmak) ile aynı
+v108_pr_aile_02	retag	R6	construct=self_disclosure	kendi hissi
+v108_pr_aile_03	retag	R6	construct=play	oyunlu
+v108_pr_aile_04	cut	C8		k_ka_d_11 (aile yemeğinde hangi iş) ile aynı
+v108_pr_aile_05	rewrite	R7		"partnerimle" seçeneği
+rg_aile_01	rewrite	R3		bayrak emekli → bize_gore
+rg_aile_02	cut	C8		kayin_aile v120_ka_bg_03 (kararlardan önce ailelerin fikri) ile aynı
+rg_aile_03	rewrite	R3		bayrak emekli → bize_gore
+rg_aile_05	rewrite	R3		bayrak emekli → bize_gore
+rg_aile_06	cut	C8		yedek anahtar: gelenek v105_sy_gelenek_degerler_06 ve k_ka_wwyd_05 ile tekrar
+rg_aile_07	rewrite	R3		bayrak emekli → bize_gore
+rg_aile_08	rewrite	R3		bayrak emekli → bize_gore
+rg_aile_09	cut	C8		rg_aile_05 ile aynı fikir (dönüş saati)
+rg_aile_10	rewrite	R3		bayrak emekli → bize_gore
+rg_aile_11	rewrite	R1 R3		belirsiz ("ayrı değerlendirmek"); somut tatil normuna çevrildi
+v112_ai_sr_01	cut	C8		gelenek k_gd_d_02 (büyüdüğün yerden neyi özlüyorsun) ile aynı
+v112_ai_sr_02	keep	K		kökten gelen değer
+v112_ai_sr_03	keep	K		kendi tercihi
+v112_ai_sr_04	keep	K		öncelik farkı
+v112_ai_sr_05	keep	K		birlikte sürdürme
+tot_aile_01	keep	K		kendi tercihi
+tot_aile_02	cut	C7		evde mi dışarıda mı: bağlamsız
+tot_aile_03	cut	C7		bayramdan önce mi sonra mı: anlam taşımıyor
+tot_aile_04	keep	K		kökler: tarif mi fotoğraf mı
+tot_aile_05	keep	K		gelenek mi yenilik mi
+tot_aile_06	keep	K		somut
+tot_aile_07	keep	K		plan tercihi
+tot_aile_08	keep	K		somut
+wyr_aile_01	cut	C8		k_ka_tot_06 (her ay kısa mı yılda iki uzun mu) ile aynı
+wyr_aile_02	cut	C8		k_ka_d_13 (ailelerin tanışması nerede) ile tekrar
+wyr_aile_03	keep	K		birlikte yapılacak
+wyr_aile_04	keep	K		eski hikâye mi yeni plan mı
+wyr_aile_05	cut	C8		v120_ai_bg_06 (tanışmayı acele etmeden) ile aynı
+v109_wwyd_aile_01	rewrite	R7		"partnerimin" seçeneği
+v109_wwyd_aile_02	cut	C8		k_ka_wwyd_03 ve evlilik v108_wwyd_evlilik_04 ile aynı
+wwyd_aile_01	keep	K		makul yollar, önce birlikte konuşma seçeneği
+wwyd_aile_02	rewrite	R7		"partnerime" seçeneği
+wwyd_aile_03	rewrite	R7		"partnerim" seçeneği
+wwyd_aile_04	keep	K		makul yollar
+wwyd_aile_05	keep	K		makul yollar
+wwyd_aile_06	keep	K		makul yollar
+wwyd_aile_07	cut	C8		k_ka_wwyd_08 ("Eee, ne zaman?") ile aynı
+wwyd_aile_08	keep	K		duyarlılık
+v108_who_aile_01	keep	K		alışkanlık
+v108_who_aile_02	keep	K		alışkanlık
+v108_who_aile_04	keep	K		güçlü yan
+v108_who_aile_05	keep	K		güçlü yan
+v109_who_aile_01	keep	K		sevimli
+who_aile_01	keep	K		sevimli
+who_aile_02	keep	K		sevimli
+who_aile_03	keep	K		güçlü yan
+who_aile_04	keep	K		sevimli
+who_aile_05	cut	C8		dokunus v110_dk_wm_07 (veda ederken kapıda oyalanmak) ile aynı

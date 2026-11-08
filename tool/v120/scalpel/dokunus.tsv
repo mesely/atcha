@@ -1,0 +1,104 @@
+v110_dk_dl_01	keep	K		
+v110_dk_dl_02	rewrite	R5		"Bir cümleyle anlat." emir kipi
+v110_dk_dl_03	cut	C8		d_061 aynı soru (en sevdiğin cümle/iltifat)
+v110_dk_dl_04	keep	K		
+v110_dk_dl_05	cut	C8		d_027 gelenek ve v110_dk_sr_08 ritüel
+v110_dk_dl_06	keep	K		
+v110_dk_dl_07	cut	C8		gizli işaret v112_fl_sr_05 ve wyr_romantik_05
+v110_dk_dl_08	cut	C9		sevgi dili kategorileri
+v110_dk_dl_09	cut	C8		v110_dk_dl_01 aynı (daha somut olan kaldı)
+v110_dk_dl_10	keep	K		
+v112_dk_dl_01	keep	K		
+v112_dk_dl_02	keep	K		
+v112_dk_dl_03	keep	K		
+v112_dk_dl_04	keep	K		
+v110_dk_hz_01	keep	K		
+v110_dk_hz_02	cut	C8		v110_dk_tt_01 sıkı/uzun sarılma
+v110_dk_hz_03	cut	C8		not/çiçek dokunuş değil; romantik içinde
+v110_dk_hz_04	keep	K		
+v110_dk_hz_05	keep	K		
+v110_dk_hz_06	cut	C8		v110_dk_tt_02 uykuda sarılmak
+v110_dk_hz_07	keep	K		
+v110_dk_hz_08	keep	K		
+v110_dk_hz_09	keep	K		
+v110_dk_hz_10	keep	K		
+v110_dk_hz_11	cut	C8		mesaj/kalp dokunuş değil; wyr_romantik_08
+v110_dk_hz_12	keep	K		
+v110_dk_hz_13	keep	K		
+v110_dk_hz_14	cut	C8		v110_dk_tt_09 sarılıp anlatmak
+v110_dk_hz_15	cut	C7 C8		bağlamsız hafif/sıkı; tt_01 içinde
+v110_dk_hz_16	cut	C7		ayakta/oturarak: sohbet bırakmıyor
+v110_dk_hz_17	keep	K		
+v110_dk_hz_18	cut	C8		v110_dk_hz_10 fotoğraf pozu
+v110_dk_hz_19	keep	K		
+v110_dk_hz_20	keep	K		
+v110_dk_kk_01	keep	K		
+v110_dk_kk_02	keep	K		
+v110_dk_kk_03	keep	K		
+v110_dk_kk_04	keep	K		
+v110_dk_kk_05	keep	K		
+v110_dk_kk_06	keep	K		
+v110_dk_kk_07	rewrite	C2 R7		ikimiz adına konuşup ilişkiyi puanlıyor → kendi hissi
+v110_dk_kk_08	keep	K		
+v110_dk_kk_09	keep	K		
+v110_dk_kk_10	keep	K		
+v110_dk_pr_01	cut	C8		gün ortası mesaj: pr_romantik_01, wyr_romantik_08
+v110_dk_pr_02	rewrite	R7		birinci tekil "severim?" → Yan Yana: sen
+v110_dk_pr_03	rewrite	R7		birinci tekil → sen; seçenekler ad öbeği
+v110_dk_pr_04	rewrite	R7		birinci tekil → sen
+v110_dk_pr_05	rewrite	R7		birinci tekil → sen
+v110_dk_pr_06	cut	C8		kavuşma anı v110_dk_ww_04
+v110_dk_pr_07	rewrite	R7		birinci tekil → sen
+v110_dk_pr_08	rewrite	R7		birinci tekil → sen
+v110_dk_pr_09	cut	C8		sürpriz tercihi romantik içinde; dokunuş değil
+v110_dk_pr_10	rewrite	R7		birinci tekil → sen
+v110_dk_rg_01	rewrite	R3		bayrak → Bize Göre (sarılmadan önce sormak)
+v110_dk_rg_02	cut	C6		herkes kırmızı der
+v110_dk_rg_03	cut	C6		herkes kırmızı der
+v110_dk_rg_04	rewrite	R3		bayrak → Bize Göre (sormadan sarılmak)
+v110_dk_rg_05	rewrite	R3		bayrak → Bize Göre (başkalarının yanında mesafe)
+v110_dk_rg_06	rewrite	R3		bayrak → Bize Göre (gerekçesiz "şimdi değil")
+v110_dk_rg_07	rewrite	R3		bayrak → Bize Göre (şirinlik yapmak, oyunlu)
+v110_dk_rg_08	rewrite	R3		bayrak → Bize Göre (veda/kavuşma sarılması)
+v110_dk_rg_09	cut	C6		herkes yeşil der; dokunuş değil
+v110_dk_rg_10	cut	C6		herkes kırmızı der
+v110_dk_sr_01	rewrite	R5		"Sırala." emir kipi
+v110_dk_sr_02	rewrite	R5		"Sırala." emir kipi
+v110_dk_sr_03	rewrite	R5		"Sırala." emir kipi
+v110_dk_sr_04	rewrite	R5		"Sırala." emir kipi
+v110_dk_sr_05	rewrite	R5		"Sırala." emir kipi
+v110_dk_sr_06	cut	C8		flört hareketleri flortoz konusunda (v112_fl_sr_05, wyr_flortoz_03)
+v110_dk_sr_07	rewrite	R5		"Sırala." emir kipi
+v110_dk_sr_08	rewrite	R5		"Sırala." emir kipi
+v110_dk_sr_09	cut	C8		iltifat yolu v110_dk_kk_09 ve v108_tot_flortoz_03
+v110_dk_sr_10	cut	C8		v110_dk_sr_07 ile neredeyse aynı seçenekler
+v110_dk_tt_01	keep	K		
+v110_dk_tt_02	keep	K		
+v110_dk_tt_03	keep	K		
+v110_dk_tt_04	cut	C8		v110_dk_kk_09 kalabalıkta/baş başa iltifat
+v110_dk_tt_05	keep	K		
+v110_dk_tt_06	keep	K		
+v110_dk_tt_07	keep	K		
+v110_dk_tt_08	keep	K		
+v110_dk_tt_09	keep	K		
+v110_dk_tt_10	keep	K		
+v110_dk_ww_01	retag	R6	construct=support	zor günden dönen eş: destek
+v110_dk_ww_02	cut	C8		kalabalıkta göz göze: v112_fl_ww_01
+v110_dk_ww_03	keep	K		
+v110_dk_ww_04	keep	K		
+v110_dk_ww_05	cut	C8		iltifata tepki: v112_fl_ww_03
+v110_dk_ww_06	retag	R6	construct=autonomy	yalnız kalma isteği ve sarılma: özerklik
+v110_dk_ww_07	keep	K		
+v110_dk_ww_08	cut	C8		telefonsuz akşam: v108_wwyd_romantik_02
+v110_dk_ww_09	keep	K		
+v110_dk_ww_10	keep	K		
+v110_dk_wm_01	keep	K		
+v110_dk_wm_02	keep	K		
+v110_dk_wm_03	cut	C4		kim daha cömert iltifat eder: yatırım karşılaştırması
+v110_dk_wm_04	keep	K		
+v110_dk_wm_05	keep	K		
+v110_dk_wm_06	cut	C4		kim masaj önerir: emek karşılaştırması
+v110_dk_wm_07	keep	K		
+v110_dk_wm_08	cut	C4		kim daha çok sarılır: yatırım karşılaştırması
+v110_dk_wm_09	keep	K		
+v110_dk_wm_10	keep	K		

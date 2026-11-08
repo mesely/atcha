@@ -1,0 +1,78 @@
+v103_onarim_baglanma_01	keep	K		
+v103_onarim_baglanma_02	keep	K		onarım girişimini soruyor
+v103_onarim_baglanma_03	keep	K		ara vermek meşru
+v103_onarim_baglanma_04	rewrite	R5		“düşün.” emri; soruya çevrildi
+v103_onarim_baglanma_05	keep	K		
+v103_onarim_baglanma_06	keep	K		
+v107_d_16	keep	K		yalnız kalmak seçeneği var
+v112_ob_dl_01	keep	K		
+v112_ob_dl_02	keep	K		
+v112_ob_dl_03	keep	K		
+v112_ob_dl_04	keep	K		
+v112_ob_dl_05	keep	K		onarım sonrası yakınlaşma
+v112_ob_dl_06	keep	K		
+v112_ob_kk_01	keep	K		
+v112_ob_kk_02	keep	K		
+v112_ob_kk_03	keep	K		
+v112_ob_kk_04	keep	K		
+v112_ob_kk_05	keep	K		
+v112_ob_kk_06	keep	K		
+v112_ob_kk_07	keep	K		
+v112_ob_kk_08	keep	K		
+v112_ob_kk_09	keep	K		
+v112_ob_kk_10	keep	K		kim haklı değil ne işe yarar
+v103_onarim_baglanma_07	cut	C8		iletisim d_039 aynı
+v103_onarim_baglanma_08	cut	C8		pr_iletisim_05 aynı
+v103_onarim_baglanma_09	keep	K		
+v103_onarim_baglanma_10	cut	C8		iletisim d_050 / pr_02 aynı
+v103_onarim_baglanma_11	keep	K		aradan dönüşü konuşturuyor (Gottman)
+v103_onarim_baglanma_12	rewrite	R2		seçenekler istemin içindeydi → seçenekli, alan dahil
+v108_pr_onarim_baglanma_01	retag	R6	construct=repair	
+v108_pr_onarim_baglanma_02	cut	C8		“biri üzgünken” genel; v103_12'nin yeni hâli kapsıyor
+v108_pr_onarim_baglanma_03	retag	R6	construct=repair	
+v108_pr_onarim_baglanma_04	cut	C8		pr_iletisim_01 aynı (kırılınca ne yaparsın)
+v108_pr_onarim_baglanma_05	retag	R6	construct=repair	
+v108_pr_onarim_baglanma_06	retag	R6	construct=repair	
+v112_ob_pr_01	keep	K		
+v112_ob_pr_02	cut	C8		v112_ob_pr_01 aynı (iyi gelen cümle)
+v112_ob_rg_01	rewrite	R3		bariz yeşil; ara verme normu bize_gore
+v112_ob_rg_02	rewrite	R3		bize_gore: ertesi sabaha bırakmak
+v112_ob_rg_03	rewrite	R3		bize_gore
+v112_ob_rg_04	cut	C6		bariz
+v112_ob_rg_05	rewrite	R3		rg_01 ile birleşti (ara verip çıkmak)
+v112_ob_rg_06	rewrite	R3		bize_gore
+v112_ob_sr_01	keep	K		
+v112_ob_sr_02	keep	K		
+v112_ob_sr_03	keep	K		
+v112_ob_sr_04	keep	K		
+v112_ob_sr_05	keep	K		
+v112_ob_tt_01	keep	K		
+v112_ob_tt_02	keep	K		
+v112_ob_tt_03	keep	K		
+v112_ob_tt_04	keep	K		
+v112_ob_tt_05	keep	K		
+v112_ob_tt_06	keep	K		yalnızlık meşru seçenek
+v112_ob_tt_07	keep	K		
+v112_ob_tt_08	keep	K		
+v112_ob_tt_09	cut	C8		pr_iletisim_05 aynı (zor konunun saati)
+v112_ob_tt_10	keep	K		
+v112_ob_ww_01	keep	K		
+v112_ob_ww_02	keep	K		
+v112_ob_ww_03	keep	K		
+v112_ob_ww_04	keep	K		
+v112_ob_ww_05	keep	K		
+v112_ob_ww_06	keep	K		
+v112_ob_ww_07	keep	K		
+v112_ob_ww_08	keep	K		
+v112_ob_ww_09	keep	K		
+v112_ob_ww_10	keep	K		
+v112_ob_wm_01	keep	K		
+v112_ob_wm_02	keep	K		
+v112_ob_wm_03	keep	K		
+v112_ob_wm_04	keep	K		
+v112_ob_wm_06	keep	K		
+v112_ob_wm_07	keep	K		
+v112_ob_wm_08	keep	K		
+v112_ob_wm_09	keep	K		
+v112_ob_wm_10	keep	K		
+v112_ob_wm_11	keep	K		

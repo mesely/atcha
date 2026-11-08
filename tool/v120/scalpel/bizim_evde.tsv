@@ -1,0 +1,144 @@
+k_be_d_01	keep	K		büyüdüğü evden somut bir sahne, hikâye çağırıyor
+k_be_d_02	keep	K		çocukluk yemeği, anlatı çağırıyor
+k_be_d_03	keep	K		aile alışkanlığı, hikâye
+k_be_d_04	keep	K		ortak hayal, gerekçe çağırıyor
+k_be_d_05	keep	K		küçük bir köken hikâyesi
+k_be_d_06	keep	K		eve dönüş ritüeli, yan yana iyi okunur
+k_be_d_07	keep	K		derin ve somut: neyi getirir, neyi bırakır
+k_be_d_08	rewrite	R1 C8		soyut "yuvayı ne yapar" + v112_by_sr_05 tekrarı → somut an
+k_be_d_09	rewrite	R2		yasak "mutlaka" ve bilgi sorusu → tercih
+k_be_d_10	keep	K		fal kültürü, oyunlu
+k_be_d_11	cut	C8		k_gd_tot_12 (misafire ikram çay mı kahve mi) ile aynı fikir
+k_be_d_12	keep	K		evdeki sevilen hâl, iyi seçenekler
+k_be_d_13	cut	C7		yatma saati bilgi sorusu, sohbet bırakmıyor
+k_be_d_14	keep	K		semt pazarı, oyunlu
+k_be_d_15	retag	R6	construct=support	kendi dinlenme hâli: destek
+k_be_d_16	rewrite	C4 R2		"işlerin ne kadarını sen üstlendin" puan tutma → kendi yükü
+k_be_d_17	cut	C8		k_gd_d_18 (ev misafire ne kadar hazır) ile aynı
+k_be_d_18	keep	K		akşam modu, ortak plan
+k_be_d_19	keep	K		ev sahibi/misafir; hızlı turdaki eşi çıkarıldı
+k_be_d_20	keep	K		yazlık/yayla hayali
+v112_be_dl_01	keep	K		birlikte izlemenin anlamı
+v112_be_dl_02	keep	K		küçük ortak davet
+v112_be_dl_03	keep	K		ortak anı
+v112_be_dl_04	keep	K		evin sesi, duyusal ve sıcak
+v112_be_dl_05	keep	K		ritüel kurma daveti
+v105_te_bizim_evde_01	cut	C8		guess pasif; v112_by_sr_04 ile aynı fikir
+v105_te_bizim_evde_02	cut	C7		guess pasif; trivia
+v105_te_bizim_evde_03	cut	C7		guess pasif; trivia
+v105_te_bizim_evde_04	rewrite	R2		guess pasif; hasta günü desteği iyi fikir → Yan Yana (support)
+v105_te_bizim_evde_05	cut	C7		guess pasif; trivia
+v105_te_bizim_evde_06	cut	C8		guess pasif; k_be_pr_02 ile aynı
+v105_te_bizim_evde_07	cut	C7		guess pasif; trivia
+v105_te_bizim_evde_08	cut	C7		guess pasif; film türü trivia
+v105_te_bizim_evde_09	cut	C7		guess pasif; "Partnere" yasak biçim
+v105_te_bizim_evde_10	cut	C7		guess pasif; trivia
+v105_te_bizim_evde_11	cut	C7		guess pasif; trivia
+v105_te_bizim_evde_12	cut	C7		guess pasif; trivia
+v105_ht_bizim_evde_01	cut	C8		tot_birlikte_yasam_01 (bulaşık mı çamaşır mı) ile aynı
+v105_ht_bizim_evde_02	cut	C7		kahvaltı/brunch ayrımı sohbet bırakmıyor
+v105_ht_bizim_evde_03	cut	C8		tot_birlikte_yasam_05 (serin mi sıcak mı) ile aynı
+v105_ht_bizim_evde_04	cut	C8		k_be_tot_12 ile aynı
+v105_ht_bizim_evde_05	keep	K		ev zevki, hızlı tur için iyi
+v105_ht_bizim_evde_06	cut	C8		v108_yk_tot_01 (mum mu loş lamba mı) ile aynı
+v105_ht_bizim_evde_07	keep	K		akşam yemeği seçimi
+v105_ht_bizim_evde_08	cut	C7		bağlamsız
+v105_ht_bizim_evde_09	cut	C8		müzik/sessizlik bankada 5 kez var
+v105_ht_bizim_evde_10	keep	K		temizlik tarzı, ortak düzen
+v105_ht_bizim_evde_11	cut	C8		k_be_d_19 ile aynı
+v105_ht_bizim_evde_12	keep	K		duş saati; birlikte_yasam'daki eşi çıkarıldı
+v105_ht_bizim_evde_13	keep	K		ev keyfi mi macera mı
+v105_ht_bizim_evde_14	cut	C8		tot_gelecek_04 (bahçe mi balkon mu) ile aynı
+v105_ht_bizim_evde_15	keep	K		bayram sabahı, kültürel ve ortak karar
+v105_kk_bizim_evde_01	rewrite	C4 R1		"tam eşit" sayaç dili → nasıl paylaşalım
+v105_kk_bizim_evde_02	keep	K		kendi ihtiyacı
+v105_kk_bizim_evde_03	cut	C8		v112_by_kk_06 ile aynı fikir
+v105_kk_bizim_evde_04	rewrite	C2 R3		ilişki hakkında hüküm → Bize Göre normu
+v105_kk_bizim_evde_05	keep	K		kendi tercihi
+v109_kk_bizim_evde_01	rewrite	C2 R1		"fark ederiz" ilişkiyi puanlıyor → kendi sessizlik ihtiyacı
+v109_kk_bizim_evde_02	keep	K		kendi tercihi, sıcak
+v109_kk_bizim_evde_03	cut	C2		ilişkiyi puanlıyor; ritüel fikri v112_be_dl_05'te
+v109_kk_bizim_evde_04	cut	C8		v105_kk_bizim_evde_02 ve k_be_pr_10 ile aynı
+v109_kk_bizim_evde_05	cut	C2		ilişkiyi puanlıyor
+k_be_pr_01	retag	R6	construct=self_disclosure	gurur hikâyesi, iç dünya tahmini değil
+k_be_pr_02	retag	R6	construct=self_disclosure	sevilen ev işi: paylaşımın iyi zemini
+k_be_pr_03	cut	C7		atıştırmalık trivia
+k_be_pr_04	retag	R6	construct=self_disclosure	çocukluk evi, hikâye
+k_be_pr_05	keep	K		oyunlu hayal
+k_be_pr_06	cut	C7		kahve şekeri bilgi sorusu
+k_be_pr_07	cut	C7		çay kıvamı bilgi sorusu
+k_be_pr_08	retag	R6	construct=self_disclosure	ev kuralı, seçenekler gerekçe çağırıyor
+k_be_pr_09	retag	R6	construct=play	kış hazırlığı, kültürel oyun
+k_be_pr_10	retag	R6	construct=self_disclosure	düzen anlayışı
+k_be_pr_11	retag	R6	construct=play	maç hâli, oyunlu
+k_be_pr_12	retag	R6	construct=self_disclosure	misafir normu
+k_be_pr_13	retag	R6	construct=self_disclosure	uyku hassasiyeti, birlikte yaşam için değerli
+k_be_pr_14	cut	C7		kendine puan, sohbet bırakmıyor
+k_be_rg_01	cut	C6		bariz; puan tutma
+k_be_rg_02	rewrite	C6 R3		bariz bayrak → "kendi usulümüz" normu
+k_be_rg_03	rewrite	R3		iyi gelenek → Bize Göre
+k_be_rg_04	cut	C6		bariz; fikir k_be_wwyd_04'te
+k_be_rg_05	cut	C6		bariz; dekorasyon normu kk_04 yeniden yazımında
+k_be_rg_06	cut	C6		bariz
+k_be_rg_07	rewrite	C6 R3		→ oyunlu "dolaba tıkıştırma" normu
+k_be_rg_08	cut	C6		bariz; fikir k_be_wwyd_14'te
+v109_rg_bizim_evde_01	cut	C6		bariz
+v109_rg_bizim_evde_02	rewrite	C6 R3		bariz dağınıklık suçlaması → birlikte toplama normu
+v105_sr_bizim_evde_01	cut	C8		v112_by_sr_02 (en ağır ev işi) ile aynı
+v105_sr_bizim_evde_02	rewrite	R4		başlık gibi istem
+v105_sr_bizim_evde_03	rewrite	R4		başlık gibi istem
+v105_sr_bizim_evde_04	rewrite	R4 R5		"sırala." emir kipi
+v105_sr_bizim_evde_05	rewrite	R4		başlık gibi istem
+v105_sr_bizim_evde_06	cut	C8		v112_be_sr_04 ile aynı
+v109_sr_bizim_evde_01	keep	K		evdeki sevilen an
+v109_sr_bizim_evde_02	keep	K		ortak alan zevki
+v109_sr_bizim_evde_03	keep	K		birlikte iş, keyif ekseninde
+v109_sr_bizim_evde_04	keep	K		evin köşeleri
+v112_be_sr_01	keep	K		akşam öncelikleri
+v112_be_sr_02	keep	K		kahve molası
+v112_be_sr_03	keep	K		mutfakta roller, oyunlu paylaşım
+v112_be_sr_04	keep	K		yağmurlu pazar
+v112_be_sr_05	cut	C8		v112_be_dl_01 (birlikte izlemenin en güzel yanı) ile aynı
+k_be_tot_01	cut	C7		bardak trivia
+k_be_tot_02	cut	C8		fal üçüncü kez (k_be_d_10, k_be_who_03)
+k_be_tot_03	keep	K		ortak pazar planı
+k_be_tot_04	keep	K		menemen tartışması, oyunlu
+k_be_tot_05	keep	K		misafir sofrası, kültürel
+k_be_tot_06	keep	K		ikram tarzı
+k_be_tot_07	keep	K		ütü tarzı
+k_be_tot_08	cut	C8		k_be_wwyd_05 (dizi finali mi maç mı) ile aynı
+k_be_tot_09	keep	K		kumanda normu, oyunlu
+k_be_tot_10	cut	C8		rg_eglenceli_03 ve k_gd_d_20 ile aynı
+k_be_tot_11	keep	K		ev seçimi; wyr_birlikte_yasam_02 eşi çıkarıldı
+k_be_tot_12	keep	K		yeşillik mi evcil hayvan mı
+k_be_tot_13	cut	C7		turşu suyu trivia
+k_be_tot_14	keep	K		ortak yatak odası seçimi
+v112_be_tt_01	keep	K		birlikte pişirmek
+v112_be_tt_02	keep	K		sabah kahvesi
+v112_be_tt_03	cut	C7		bağlamsız müzik tercihi
+v112_be_tt_04	cut	C8		d_075 (klasik mi keşif mi) ile aynı
+v112_be_tt_05	keep	K		oyun tarzı
+k_be_wwyd_01	keep	K		dört seçenek de makul
+k_be_wwyd_02	keep	K		oyunlu, makul seçenekler
+k_be_wwyd_03	rewrite	R3		misilleme seçeneği ("ben de bekletirim") → nasıl paylaşalım
+k_be_wwyd_04	keep	K		destek türü seçenekleri
+k_be_wwyd_05	keep	K		oyunlu pazarlık
+k_be_wwyd_06	keep	K		eşyanın anlamı
+k_be_wwyd_07	keep	K		makul seçenekler
+k_be_wwyd_08	keep	K		aile ziyareti, beklenti konuşması
+k_be_wwyd_09	keep	K		ortak alan kararı
+k_be_wwyd_10	keep	K		uyku uyumu
+k_be_wwyd_11	keep	K		evcil hayvan sınırı
+k_be_wwyd_12	keep	K		kayın aileyle yenilik
+k_be_wwyd_13	keep	K		oyunlu
+k_be_wwyd_14	keep	K		duyarlı karşılık, iyi seçenekler
+k_be_who_01	keep	K		sevimli tuhaflık
+k_be_who_02	keep	K		sevimli tuhaflık
+k_be_who_03	keep	K		sevimli tuhaflık
+k_be_who_04	keep	K		sevimli tuhaflık
+k_be_who_05	keep	K		sevimli tuhaflık
+k_be_who_06	keep	K		sevimli tuhaflık
+k_be_who_07	keep	K		sevimli tuhaflık
+k_be_who_08	cut	C3		ev işi erteleme: olumsuz atıf, iş kıyası
+k_be_who_09	keep	K		sevimli tuhaflık
+k_be_who_10	keep	K		sevimli tuhaflık

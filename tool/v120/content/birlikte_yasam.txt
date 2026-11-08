@@ -1,0 +1,128 @@
+// 1.2 neşter — birlikte_yasam (Birlikte Yaşam): aynı evi paylaşmanın ritmi, alanı ve uzlaşması.
+// Kim daha çok iş yapıyor kıyası yok; paylaşım "nasıl yaparız" ekseninde, özerklik meşru.
+
+// --- Yan Yana
+@ pack=birlikte_yasam tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_by_pr_01 predict replaces=gs_birlikte_yasam_05
+tr: Sıkıcı bir ev işini yaparken seni ne oyalar? // Bir podcast ya da müzik // Biriyle telefonda konuşmak // Yanımda birinin olması // Hiçbir şey, hızlıca bitiririm
+
+# v120_by_pr_02 predict depth=2 construct=autonomy replaces=pr_birlikte_yasam_01
+tr: Evde tek başına kaldığın bir akşam en çok ne yaparsın? // Kendi müziğimi sonuna kadar açarım // Sadece benim sevdiğim bir şeyi izlerim // Hiçbir şey yapmadan dinlenirim // Ertelediğim bir işe girişirim
+
+# v120_by_pr_03 predict
+tr: Sabah evden çıkmadan önceki yarım saat nasıl geçsin istersin? // Sessiz, kendi hâlimde // Birlikte kahve içerek // Radyo ya da haber açıkken // Koşturarak, son dakikada
+
+# v120_by_pr_04 predict depth=2
+tr: Evde bir şey canını sıktığında genelde ne yaparsın? // Hemen söylerim // Biraz bekleyip sonra konuşurum // Kendim düzeltirim, geçer // Kafama takmamaya çalışırım
+
+# v120_by_pr_05 predict construct=shared_meaning te=yakınlık
+tr: Birlikte yaşamanın seni en çok ısıtan küçük yanı hangisi? // Eve gelince birinin olması // Ortak sofralar // Sessizce yan yana durmak // Her şeyi hemen anlatabilmek
+
+# v120_by_pr_06 predict depth=2
+tr: Evde hangi konuda söz sahibi olmak senin için önemli? // Dekorasyon // Mutfak düzeni // Isı ve ışık // Eşyaların yerleşimi
+
+# v120_by_pr_07 predict depth=2
+tr: Biriyle aynı evi paylaşmayı en çok kimden öğrendin? // Annemden ya da babamdan // Kardeşlerimden // Ev ya da yurt arkadaşlarımdan // Deneye yanıla, kendi başıma
+
+# v120_by_pr_08 predict construct=play te=neşe
+tr: Taşınma günü sen hangisisin? // Kolileri etiketleyen // Ağır eşyaları taşıyan // Herkese çay demleyen // Kaybolan şeyleri arayan
+
+# v120_by_pr_09 predict construct=play te=neşe
+tr: Önceki evlerinde hangi alışkanlığın en çok şakalara konu olurdu? // Gece mutfağa inmem // Her şeyi biriktirmem // Müziği yüksek açmam // Herkesi erkenden uyandırmam
+
+// --- Kaç Kalp
+@ pack=birlikte_yasam tone=light depth=1 construct=self_disclosure te=yakınlık fu=curiosity
+
+# v120_by_kk_01 kac_kalp depth=2
+tr: Birlikte yaşarken kendi alışkanlıklarımdan bazılarını değiştirmek bana kolay geliyor.
+
+# v120_by_kk_02 kac_kalp depth=2 construct=shared_meaning
+tr: Evdeki küçük kuralları baştan konuşmak içimi rahatlatıyor.
+
+# v120_by_kk_03 kac_kalp depth=2 construct=self_expansion te=merak
+tr: Biriyle aynı evi paylaşmak bana kendimle ilgili yeni şeyler öğretiyor.
+
+# v120_by_kk_04 kac_kalp construct=play te=neşe
+tr: Evi birlikte düzenlerken çıkan küçük tartışmalar bile bana eğlenceli geliyor.
+
+# v120_by_kk_05 kac_kalp construct=shared_meaning
+tr: Eve dönerken birinin beni beklediğini bilmek adımlarımı hızlandırıyor.
+
+// --- Sırala
+@ pack=birlikte_yasam tone=light depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_by_sr_01 sirala
+tr: Birlikte yaşarken hangisi senin için daha önemli? // Ortak alanların toplu olması // Uyku saatlerine saygı // Misafirden önce haber // Kendi köşeme karışılmaması // Akşam yemeğini birlikte yemek
+
+# v120_by_sr_02 sirala depth=1 construct=self_disclosure
+tr: Eve bir eşya alırken en çok neye bakarsın? // Fiyatına // Rahatlığına // Görüntüsüne // Ne kadar dayanacağına // İkimizin de sevmesine
+
+# v120_by_sr_03 sirala fu=action
+tr: Ev işlerini bölüşürken neye göre karar verelim? // Kimin hangi işi sevdiğine // Kimin ne kadar vakti olduğuna // Sırayla, değişerek // O gün kimin daha yorgun olduğuna // Bazılarını birlikte yaparak
+
+# v120_by_sr_04 sirala construct=repair te=onarım
+tr: Evdeki küçük anlaşmazlıkları en çok ne çözer? // Hemen konuşmak // Biraz bekleyip konuşmak // Bir espri // Bir fincan çay eşliğinde sohbet // Kısa bir not ya da mesaj
+
+# v120_by_sr_05 sirala depth=1 te=hayal
+tr: Birlikte yaşamakta seni en çok ne heyecanlandırır? // Ortak sofralar // Evi birlikte düzenlemek // Gece vedalaşmamak // Birlikte uyanmak // Ortak bir rutin
+
+// --- Sen Olsan Ne Yapardın?
+@ pack=birlikte_yasam tone=light depth=2 construct=responsiveness te=duyarlılık fu=curiosity
+
+# v120_by_ww_01 what_would_you_do construct=shared_meaning replaces=v108_wwyd_birlikte_yasam_01
+tr: Eve geldin, sabahki bulaşıklar hâlâ lavaboda duruyor. Ne yaparsın? // Yıkarım, hiç dert etmem // Akşam nasıl bölüşeceğimizi konuşurum // Birlikte yıkamayı öneririm // Bir gece kalsın, bir şey olmaz derim
+
+# v120_by_ww_02 what_would_you_do replaces=v108_wwyd_birlikte_yasam_02
+tr: Partnerin salonu baştan düzenlemek istiyor, sen şimdiki hâlini seviyorsun. Ne yaparsın? // Bir deneyelim, olmazsa geri döneriz derim // Önce birlikte bir plan çizmeyi öneririm // Sevdiğim bir köşeye dokunulmamasını isterim // Bu sefer ona bırakırım
+
+# v120_by_ww_03 what_would_you_do construct=shared_meaning replaces=v108_wwyd_birlikte_yasam_04
+tr: Evde bir şey bozuldu ve tamiri pahalı görünüyor. Ne yaparsın? // Fiyat sorar, birlikte karar vermeyi öneririm // Önce kendim tamir etmeyi denerim // Bütçeye bakıp biraz ertelemeyi öneririm // Hemen bir usta çağırırım
+
+# v120_by_ww_04 what_would_you_do replaces=v108_wwyd_birlikte_yasam_05
+tr: Bu hafta sonu sen misafir ağırlamak istiyorsun, partnerin dinlenmek. Ne yaparsın? // Ziyareti kısa tutarım // Misafiri başka bir hafta sonuna ertelerim // Dışarıda buluşmayı öneririm // Misafiri ben ağırlarım, o dinlenir
+
+// --- Hangimiz
+@ pack=birlikte_yasam tone=light depth=1 construct=play te=neşe fu=none ev=none
+
+# v120_by_wm_01 who_more
+tr: Hangimiz eve girer girmez ayakkabıları çıkarıp derin bir “oh” çeker?
+
+# v120_by_wm_02 who_more
+tr: Hangimiz bir şey ararken bütün evi seferber eder?
+
+# v120_by_wm_03 who_more
+tr: Hangimiz gece evin son ışığını kapatan olur?
+
+// --- Bize Göre: aynı evin ortak normları (bayrak maddelerinin yerine)
+@ pack=birlikte_yasam tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_by_bg_01 bize_gore depth=1 replaces=rg_birlikte_yasam_01
+tr: Yorgun olduğumuz akşamlarda bulaşığı sabaha bırakmak.
+
+# v120_by_bg_02 bize_gore construct=autonomy replaces=rg_birlikte_yasam_02
+tr: Evde ikimizin de kendine ait, diğerinin karışmadığı bir köşesi olması.
+
+# v120_by_bg_03 bize_gore replaces=rg_birlikte_yasam_03
+tr: Ev işlerini yazılı bir çizelgeyle bölüşmek.
+
+# v120_by_bg_04 bize_gore replaces=rg_birlikte_yasam_04
+tr: Bir arkadaşı son dakika haber vererek akşam yemeğine çağırabilmek.
+
+# v120_by_bg_05 bize_gore construct=autonomy replaces=rg_birlikte_yasam_06
+tr: Hafta içi farklı saatlerde yatağa girmek.
+
+# v120_by_bg_06 bize_gore replaces=rg_birlikte_yasam_07
+tr: Yatılı misafir kalacaksa bunu en az bir hafta önceden konuşmak.
+
+# v120_by_bg_07 bize_gore depth=1 construct=play te=neşe replaces=rg_birlikte_yasam_08
+tr: Buzdolabında ikimizin de kendine ait, dokunulmayan bir rafı olması.
+
+# v120_by_bg_08 bize_gore construct=autonomy replaces=rg_birlikte_yasam_10
+tr: Bazı akşamları aynı evde ama ayrı odalarda, kendi işimizle geçirmek.
+
+# v120_by_bg_09 bize_gore depth=1
+tr: Hafta sonu sabahları kimsenin kimseyi erkenden uyandırmaması.
+
+# v120_by_bg_10 bize_gore
+tr: Ev işlerini ayrı ayrı değil, aynı saatte birlikte yapmak.

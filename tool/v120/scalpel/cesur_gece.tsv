@@ -1,0 +1,63 @@
+v109_cgc_dl_01	rewrite	R5		"ipucu ver." emirle bitiyordu
+v109_cgc_dl_02	rewrite	R2		"sence" eşin sınırını tahmin ettiriyordu
+v109_cgc_dl_03	keep	K		
+v109_cgc_dl_04	keep	K		
+v109_cgc_dl_05	cut	C8		dl_04'ün aynası; kontrol fikri Yan Yana'da (pr_02)
+v109_cgc_dl_06	keep	K		
+v112_cg2_dl_01	keep	K		
+v112_cg2_dl_02	keep	K		
+v112_cg2_dl_03	keep	K		
+v109_cgc_hz_01	cut	C8		göz bağı/tüy Bu mu O mu'da (tt_02, tt_07)
+v109_cgc_hz_02	keep	K		
+v109_cgc_hz_03	keep	K		
+v109_cgc_hz_04	cut	C8		tempo Arzu'da (tt_01)
+v109_cgc_hz_05	cut	C8		fısıltı/bakış Yakınlık Hızlı Tur'da
+v109_cgc_hz_06	cut	C8		saç tutmak Kaç Kalp'te (kk_05, izin çerçevesiyle)
+v109_cgc_hz_07	keep	K		
+v109_cgc_hz_08	keep	K		
+v109_cgc_hz_09	keep	K		
+v109_cgc_hz_10	cut	C8		güvenli kelime altı maddede; günlük + Kaç Kalp + Sen Olsan yeter
+v109_cgc_kk_01	keep	K		
+v109_cgc_kk_02	cut	C8		kontrol fikri Yan Yana'da (pr_02)
+v109_cgc_kk_03	cut	C8		kontrol fikri Yan Yana'da (pr_02)
+v109_cgc_kk_04	keep	K		
+v109_cgc_kk_05	keep	K		
+v109_cgc_kk_06	keep	K		
+v109_cgc_pr_01	keep	K		
+v109_cgc_pr_02	keep	K		
+v109_cgc_pr_03	keep	K		
+v109_cgc_pr_04	cut	C8 C7		güvenli kelime adı trivia; günlükte (v112_cg2_dl_01)
+v109_cgc_pr_05	keep	K		
+v109_cgc_pr_06	cut	C8		denenecek oyun pr_01 ile aynı
+v109_cgc_rg_01	rewrite	C6 R3		Bize Göre: önce konuşup sonra karar vermek
+v109_cgc_rg_02	cut	C6		"dur" denince durmak tartışmaya açılmaz
+v109_cgc_rg_03	cut	C5		ısrar: rıza ihlali, norm değil
+v109_cgc_rg_04	rewrite	R3		Bize Göre: sonrasında "nasıldı" konuşması
+v109_cgc_rg_05	cut	C6		bariz
+v109_cgc_rg_06	cut	C6 C8		bariz; küçük adım fikri rg_01'in yeni halinde
+v109_cgc_sr_01	cut	C8 R5		aynı liste Yan Yana'da (pr_01)
+v109_cgc_sr_02	rewrite	R5		"Sırala." emri
+v109_cgc_sr_03	rewrite	R5		"Sırala." emri
+v109_cgc_sr_04	rewrite	R3 R5		patron/asistan güç ilişkisi; "Sırala." emri
+v109_cgc_sr_05	cut	C8		sonrası Yakınlık'ta
+v109_cgc_sr_06	rewrite	R5		"Sırala." emri
+v109_cgc_tt_01	cut	C8		kontrol Yan Yana'da (pr_02)
+v109_cgc_tt_02	keep	K		
+v109_cgc_tt_03	cut	C8		bekletilmek Hızlı Tur'da (hz_03)
+v109_cgc_tt_04	cut	C8		emir vermek/almak Yan Yana (pr_02) ve Sırala (sr_06)
+v109_cgc_tt_05	keep	K		
+v109_cgc_tt_06	cut	C8		bağlanma Kaç Kalp (kk_04) ve tt_02'de
+v109_cgc_tt_07	keep	K		
+v109_cgc_tt_08	keep	K		
+v109_cgc_ww_01	keep	K		
+v109_cgc_ww_02	keep	K		
+v109_cgc_ww_03	keep	K		
+v109_cgc_ww_04	keep	K		
+v109_cgc_ww_05	keep	K		
+v109_cgc_ww_06	keep	K		
+v109_cgc_wm_01	cut	C8		kontrol Yan Yana'da (pr_02)
+v109_cgc_wm_02	cut	C8		"şimdi değil" Yakınlık Hangimiz'de (v109_who_04)
+v109_cgc_wm_03	keep	K		
+v109_cgc_wm_04	cut	C8		bekletilmek Hızlı Tur'da (hz_03)
+v109_cgc_wm_05	keep	K		
+v109_cgc_wm_06	cut	C8 C4		sonrası ilgi: Yakınlık'ta; ihtiyaç karşılaştırması

@@ -1,0 +1,158 @@
+// 1.2 neşter — sinirlar (Sınırlar & Kıskançlık): güven ve özerklik dili.
+// Kontrol davranışları (şifre, konum takibi, kıyafete karışma, telefon karıştırma) hiçbir formatta seçenek değildir.
+// Yeni yapı autonomy: kendi arkadaşlıkları, kendi zamanı, kendi alanı (Deci 2006).
+
+@ pack=sinirlar tone=deep depth=2 construct=autonomy te=yakınlık fu=curiosity
+
+// Bize Göre: makul çiftlerin farklı karar verebileceği normlar
+# v120_si_bg_01 bize_gore replaces=k_sn_rg_07
+tr: Haftada bir akşamı herkesin kendi başına ya da kendi arkadaşlarıyla geçirmesi.
+
+# v120_si_bg_02 bize_gore replaces=k_sn_rg_08
+tr: Birbirimizin arkadaşlarıyla, diğerimiz olmadan da görüşüp arkadaşlık etmek.
+
+# v120_si_bg_03 bize_gore construct=shared_meaning replaces=v105_kk_sinirlar_03
+tr: Eski sevgililerle sosyal medyada takipleşmeye devam etmek.
+
+# v120_si_bg_04 bize_gore replaces=v105_kk_sinirlar_05
+tr: Birimizin kendi arkadaşlarıyla birkaç günlük bir tatile gitmesi.
+
+# v120_si_bg_05 bize_gore construct=shared_meaning replaces=k_sn_tot_06
+tr: Gece dışarı çıkan birimizin aşağı yukarı ne zaman döneceğini söylemesi.
+
+# v120_si_bg_06 bize_gore construct=shared_meaning replaces=k_sn_tot_11
+tr: Ortak bir fotoğrafımızı paylaşmadan önce her seferinde birbirimize sormak.
+
+# v120_si_bg_07 bize_gore
+tr: Birimiz çok yorgunsa, plan olsa bile evde tek başına kalmayı seçebilmek.
+
+# v120_si_bg_08 bize_gore
+tr: Ayrı hobilerimize, bazı haftalar ortak vakitten daha fazla zaman ayırmak.
+
+# v120_si_bg_09 bize_gore
+tr: Ayrı yaptığımız planlar için birbirimizden izin değil, yalnızca haber beklemek.
+
+# v120_si_bg_10 bize_gore tone=light
+tr: Sabahları birimizin bir süre kimseyle konuşmadan kendi hâlinde takılması.
+
+// Kaç Kalp: kendi his ve ihtiyacım; eşi ya da ilişkiyi puanlamaz
+# v120_si_kk_01 kac_kalp replaces=v105_kk_sinirlar_01
+tr: Telefonumun bana özel kalması, bir şey sakladığım anlamına gelmiyor.
+
+# v120_si_kk_02 kac_kalp construct=self_disclosure fu=validate replaces=v108_kk_sinirlar_04
+tr: Bir konuyu konuşmaya henüz hazır olmadığımda bunu söyleyebiliyorum.
+
+# v120_si_kk_03 kac_kalp
+tr: Kendime ait bir hobimin olması, ilişkimize taze bir şeyler taşımamı sağlıyor.
+
+# v120_si_kk_04 kac_kalp fu=validate
+tr: Bir akşamı kendime ayırmak istediğimde bunu rahatça söyleyebiliyorum.
+
+# v120_si_kk_05 kac_kalp
+tr: Sevgilimin ben yokken de keyifli vakit geçirdiğini bilmek içimi rahatlatıyor.
+
+# v120_si_kk_06 kac_kalp
+tr: Fikrim sorulduğunda son kararın yine bende olduğunu bilmek hoşuma gidiyor.
+
+# v120_si_kk_07 kac_kalp depth=3 fu=validate
+tr: Bazen 'bugün olmaz' diyebilmek, 'evet'lerimi daha içten yapıyor.
+
+# v120_si_kk_08 kac_kalp construct=support fu=validate
+tr: Kendi kararlarımı verirken sevgilimin arkamda durduğunu hissetmek bana cesaret veriyor.
+
+# v120_si_kk_09 kac_kalp tone=light
+tr: Kendi başıma geçirdiğim bir günün sonunda sevgilime daha çok özlemle dönüyorum.
+
+// Yan Yana
+# v120_si_pr_01 predict construct=self_disclosure
+tr: Bir şeye 'hayır' demen gerektiğinde seni en çok ne zorlar? // Karşımdakini kırmaktan korkmak // Sonradan suçluluk duymak // Ne istediğimi o an bilmemek // Pek zorlanmam
+
+# v120_si_pr_02 predict
+tr: Kendine ait bir alan dendiğinde aklına ilk ne geliyor? // Kendi odam ya da köşem // Kendi zamanım // Kendi arkadaşlarım // Kendi param
+
+// Sen Olsan Ne Yapardın?
+# v120_si_ww_01 what_would_you_do
+tr: Sevgilin yıllardır istediği bir kursa haftada iki akşam gidecek; o akşamlar hep birlikte geçerdi. Ne yaparsın? // Sevinir, o akşamlara kendi planımı yaparım // Başka bir akşamı ikimize ayırmayı öneririm // Biraz buruk olduğumu da söylerim // İlk derse onu ben bırakırım
+
+# v120_si_ww_02 what_would_you_do
+tr: Bir arkadaşın derdini açıp 'Kimseye söyleme' dedi; akşam sevgilin neden düşünceli olduğunu soruyor. Ne yaparsın? // Arkadaşımın sırrı olduğunu söylerim // Ayrıntı vermeden genel hatlarıyla anlatırım // Önce arkadaşıma sorarım // Sadece kendi hissettiklerimi anlatırım
+
+// Bu mu, O mu?
+# v120_si_tt_01 this_or_that tone=light depth=1
+tr: Yeni bir hobi: ikimiz birlikte mi, herkes kendine bir tane mi? // İkimiz birlikte // Herkes kendine
+
+# v120_si_tt_02 this_or_that tone=light depth=1
+tr: Tatilde bir gün: hep birlikte mi, birkaç saat herkes kendi rotasında mı? // Hep birlikte // Birkaç saat ayrı rota
+
+# v120_si_tt_03 this_or_that tone=light depth=1
+tr: Arkadaşınla uzun bir telefon konuşması: aynı odada mı, başka odada mı? // Aynı odada // Başka odada
+
+// Hangimiz?
+# v120_si_wm_01 who_more construct=play tone=light depth=1 te=neşe ev=none
+tr: Hangimiz tek başına bir kafeye oturup saatlerce takılabilir?
+
+# v120_si_wm_02 who_more construct=play tone=light depth=1 te=neşe ev=none
+tr: Hangimiz arkadaşıyla telefonda konuşurken balkona çıkar?
+
+# v120_si_wm_03 who_more construct=play tone=light depth=1 te=neşe ev=none
+tr: Hangimiz kendine ayırdığı akşamı herkesten önce planlar?
+
+// Fark Ettim: özerkliğe saygıyı görmek (Algoe 2016)
+@ pack=sinirlar tone=light depth=2 construct=appreciation te=takdir fu=capitalize
+
+# v120_si_fe_01 fark_ettim ev=algoe_2016
+tr: Son zamanlarda onun senin alanına saygı gösterdiği küçük bir an hangisiydi?
+
+# v120_si_fe_02 fark_ettim
+tr: Kendi arkadaşlarıyla vakit geçirip döndüğünde onda fark ettiğin güzel bir şey ne oldu?
+
+# v120_si_fe_03 fark_ettim
+tr: Senin bir 'hayır'ını kırılmadan karşıladığı bir an aklına geliyor mu?
+
+# v120_si_fe_04 fark_ettim
+tr: Onun kendine ait bir uğraşında gözünün parladığını gördüğün son an hangisiydi?
+
+# v120_si_fe_05 fark_ettim
+tr: Bu aralar onun bir isteğini açık açık söylediği ve buna hayran kaldığın bir an oldu mu?
+
+# v120_si_fe_06 fark_ettim depth=3 te=yakınlık
+tr: Ona güvenmenin sana iyi geldiğini hissettiğin son an hangisiydi?
+
+// Merdiven: D1 → D3, kendi alanı ve güven
+@ pack=sinirlar tone=deep depth=2 construct=self_disclosure te=yakınlık fu=curiosity
+
+# v120_si_md_01 merdiven depth=1 tone=light construct=autonomy
+tr: Çocukken evde sana ait olan, kimsenin dokunmadığı bir köşe ya da eşya var mıydı?
+
+# v120_si_md_02 merdiven depth=1 tone=light
+tr: Ergenlikte odanın duvarına ya da kapısına neler asardın?
+
+# v120_si_md_03 merdiven depth=1 tone=light construct=autonomy
+tr: En uzun yıllardır görüştüğün arkadaşınla nasıl tanışmıştınız?
+
+# v120_si_md_04 merdiven depth=1 tone=light
+tr: Çocukken kimseyle paylaşmak istemediğin oyuncağın hangisiydi?
+
+# v120_si_md_05 merdiven depth=2 construct=autonomy
+tr: Hangi arkadaşınla görüşünce kendini en çok 'eski sen' gibi hissediyorsun?
+
+# v120_si_md_06 merdiven depth=2
+tr: 'Hayır' demeyi öğrendiğin, aklında kalan bir an var mı?
+
+# v120_si_md_07 merdiven depth=2 construct=autonomy
+tr: Kendine ait bir alanın olmadığını hissettiğin bir dönem oldu mu, nasıl geçmişti?
+
+# v120_si_md_08 merdiven depth=2
+tr: Hayatına girip seni biraz değiştiren bir arkadaşlık hangisiydi?
+
+# v120_si_md_09 merdiven depth=3 construct=autonomy
+tr: Yanımdayken de 'kendin' kalabildiğini en çok hangi anlarda hissediyorsun?
+
+# v120_si_md_10 merdiven depth=3 fu=validate
+tr: Benden alan istemek sana hiç zor geldi mi, neyden çekindin?
+
+# v120_si_md_11 merdiven depth=3
+tr: Senin için güven tek bir cümle olsa, o cümle ne olurdu?
+
+# v120_si_md_12 merdiven depth=3 construct=support te=destek
+tr: Kendine ait bir hayalin için benden nasıl bir destek duymak istersin?

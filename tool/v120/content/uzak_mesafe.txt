@@ -1,0 +1,205 @@
+// 1.2 neşter — uzak_mesafe (Uzak Mesafe): Hızlı Tur doğal dile, trivia Yan Yana yerine hikâye çağıran seçenekler,
+// bayrak yerine Bize Göre, yeni Merdiven. Uzakta güven denetimle değil, ritim ve açıklıkla kurulur.
+
+@ pack=uzak_mesafe tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_um_hz_01 hizli_tur replaces=v105_ht_uzak_mesafe_01
+tr: Akşam araması: görüntülü mü, sesli mi? // Görüntülü // Sesli
+
+# v120_um_hz_02 hizli_tur replaces=v105_ht_uzak_mesafe_02
+tr: Uzaktayken hangisi daha tatlı: günaydın mesajı mı, iyi geceler mesajı mı? // Günaydın mesajı // İyi geceler mesajı
+
+# v120_um_hz_03 hizli_tur replaces=v105_ht_uzak_mesafe_03
+tr: Sürpriz: kapına gelen bir kargo mu, habersiz bir ziyaret mi? // Kargo // Habersiz ziyaret
+
+# v120_um_hz_04 hizli_tur replaces=v105_ht_uzak_mesafe_04
+tr: Uzaktan birlikte: aynı filmi izlemek mi, aynı anda yemek mi? // Aynı film // Aynı anda yemek
+
+# v120_um_hz_05 hizli_tur replaces=v105_ht_uzak_mesafe_08
+tr: Uzaktan ortak bir şey: çalma listesi mi, aynı kitap mı? // Ortak çalma listesi // Aynı kitap
+
+# v120_um_hz_06 hizli_tur replaces=v105_ht_uzak_mesafe_10
+tr: Gününden bir kare: fotoğraf mı, kısa video mu? // Fotoğraf // Kısa video
+
+# v120_um_hz_07 hizli_tur
+tr: Özlem gelince: eski fotoğraflarımız mı, eski mesajlarımız mı? // Eski fotoğraflar // Eski mesajlar
+
+# v120_um_hz_08 hizli_tur
+tr: Yolculuk: gece otobüsü mü, sabah uçağı mı? // Gece otobüsü // Sabah uçağı
+
+# v120_um_hz_09 hizli_tur
+tr: Ziyarette: şehri gezmek mi, evde pijamayla film mi? // Şehri gezmek // Pijamayla film
+
+# v120_um_hz_10 hizli_tur
+tr: Uyumadan önce: sesli mesaj mı, kısa bir arama mı? // Sesli mesaj // Kısa bir arama
+
+# v120_um_hz_11 hizli_tur
+tr: Kargoyla gidecek: el yapımı bir şey mi, sevdiği bir atıştırmalık mı? // El yapımı bir şey // Sevdiği atıştırmalık
+
+# v120_um_hz_12 hizli_tur
+tr: Saat farkında: onun sabahına uyanmak mı, onun gecesine kalmak mı? // Sabahına uyanmak // Gecesine kalmak
+
+# v120_um_hz_13 hizli_tur
+tr: Ziyaretten döndükten sonra: hemen aramak mı, bir gün sindirmek mi? // Hemen aramak // Bir gün sindirmek
+
+# v120_um_hz_14 hizli_tur
+tr: Özlemini anlatmak: sözle mi, bir şarkıyla mı? // Sözle // Bir şarkıyla
+
+# v120_um_hz_15 hizli_tur
+tr: Kavuşma günü: süslenip hazırlanmak mı, olduğun gibi koşmak mı? // Süslenip hazırlanmak // Olduğum gibi koşmak
+
+# v120_um_hz_16 hizli_tur
+tr: Buluşma tarihleri: ortak bir takvimde mi, kafamızda mı? // Ortak takvimde // Kafamızda
+
+# v120_um_hz_17 hizli_tur construct=support te=destek
+tr: Hastayken: telefonda başında beklemesi mi, kapına çorba göndermesi mi? // Telefonda beklemesi // Kapıma çorba
+
+# v120_um_hz_18 hizli_tur
+tr: Ondan yanında kalacak: kokulu bir tişört mü, el yazısı bir not mu? // Kokulu bir tişört // El yazısı bir not
+
+# v120_um_hz_19 hizli_tur construct=self_expansion
+tr: Bir sonraki buluşma: onun şehri mi, ikimize de yeni bir şehir mi? // Onun şehri // Yeni bir şehir
+
+# v120_um_hz_20 hizli_tur
+tr: Hafta sonu araması: sabah kahvesiyle mi, gece çayıyla mı? // Sabah kahvesiyle // Gece çayıyla
+
+# v120_um_hz_21 hizli_tur
+tr: Uzun bir aramada: durmadan konuşmak mı, aynı odadaymış gibi sessizce durmak mı? // Konuşmak // Sessizce durmak
+
+@ pack=uzak_mesafe tone=light depth=2 construct=responsiveness te=yakınlık fu=validate
+
+# v120_um_kk_01 kac_kalp construct=shared_meaning
+tr: Ayrılık günü yaklaşırken son günü hüzünle değil keyifle geçirmek istiyorum.
+
+# v120_um_kk_02 kac_kalp construct=support te=destek ev=feeney_2004
+tr: Uzaktayken üzgün olduğumu saklamak yerine söylemek bana daha iyi geliyor.
+
+# v120_um_kk_03 kac_kalp depth=1
+tr: Sessiz bir aramada sadece birbirimizin sesini duymak bana yetiyor.
+
+# v120_um_kk_04 kac_kalp construct=self_expansion te=merak fu=curiosity
+tr: Onun şehrindeki küçük yerleri kendi şehrim gibi tanımak hoşuma gidiyor.
+
+@ pack=uzak_mesafe tone=light depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_um_pr_01 predict replaces=gs_uzak_mesafe_05
+tr: Uzun bir aramadan sonra içinde en çok ne kalır? // Bir sıcaklık // Biraz özlem // Söyleyemediklerim // Bir sonraki aramanın heyecanı
+
+# v120_um_pr_02 predict construct=responsiveness replaces=pr_uzak_mesafe_02
+tr: Uzaktayken gün içinde ne kadar haberleşmek sana iyi gelir? // Birkaç saatte bir küçük mesaj // Sabah ve akşam birer kez // Gün sonunda uzun bir sohbet // Günüme göre değişir
+
+# v120_um_pr_03 predict construct=responsiveness replaces=pr_uzak_mesafe_07
+tr: Sana günümden bir kare göndersem en çok neyi görmek istersin? // Ne yediğimi // Penceremden manzarayı // Çalıştığım masayı // En çok yüzümü
+
+# v120_um_pr_04 predict
+tr: Uzaktayken özlem sana en çok hangi saatte gelir? // Sabah uyanınca // Öğle arası yalnızken // Akşam eve dönünce // Yatmadan hemen önce
+
+# v120_um_pr_05 predict depth=1
+tr: Ziyaret bitip yola çıkınca ilk ne yaparsın? // Kulaklığı takıp müzik açarım // Hemen mesaj yazarım // Fotoğraflara bakarım // Uyurum, en iyisi bu
+
+# v120_um_pr_06 predict construct=self_expansion
+tr: Uzak olmanın sana kattığı bir şey varsa hangisi? // Kendime ayırdığım vakit // Yazarak daha iyi anlatmak // Kavuşmanın kıymeti // Daha sabırlı olmak // Henüz bulamadım
+
+# v120_um_pr_07 predict depth=1 construct=curiosity
+tr: Benim yaşadığım şehirde en çok neyi seviyorsun? // Bir kafeyi ya da sokağı // Yemeklerini // Havasını, denizini // Orada seninle olmayı
+
+@ pack=uzak_mesafe tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_um_bg_01 bize_gore replaces=rg_uzak_mesafe_01
+tr: Her gün aramak yerine haftada birkaç uzun arama yapmak.
+
+# v120_um_bg_02 bize_gore construct=autonomy replaces=rg_uzak_mesafe_02
+tr: Görüntülü konuşurken arada kendi işimize de bakmak.
+
+# v120_um_bg_03 bize_gore depth=1 replaces=rg_uzak_mesafe_03
+tr: Bazı akşamlar kamerayı kapatıp sadece sesle konuşmak.
+
+# v120_um_bg_04 bize_gore depth=1 replaces=rg_uzak_mesafe_04
+tr: Ziyaretin ilk akşamına hiçbir plan koymamak.
+
+# v120_um_bg_05 bize_gore replaces=rg_uzak_mesafe_05
+tr: Yol masraflarını, kim gelirse gelsin, ikimizin paylaşması.
+
+# v120_um_bg_06 bize_gore depth=1 replaces=v108_rg_uzak_mesafe_01
+tr: Her gün aynı saatte, kısa da olsa bir arama yapmak.
+
+# v120_um_bg_07 bize_gore construct=repair te=onarım replaces=v108_rg_uzak_mesafe_02
+tr: Kırgın bittiğimiz bir aramadan sonra konuşmayı bir sonraki aramaya bırakmak.
+
+# v120_um_bg_08 bize_gore depth=1 replaces=v108_rg_uzak_mesafe_03
+tr: Günümüzü uzun mesajlar yerine kısa sesli notlarla paylaşmak.
+
+# v120_um_bg_09 bize_gore replaces=v108_rg_uzak_mesafe_05
+tr: Ayrılmadan önce bir sonraki buluşmanın tarihini belirlemiş olmak.
+
+# v120_um_bg_10 bize_gore construct=autonomy
+tr: Bazı hafta sonlarını aramasız, kendi hayatımıza ayırmak.
+
+# v120_um_bg_11 bize_gore
+tr: Doğum günlerini uzaktan değil, kavuşunca kutlamak.
+
+# v120_um_bg_12 bize_gore depth=3 tone=deep construct=support te=destek
+tr: Kötü bir haberi telefonda değil, yüz yüze söylemek için beklemek.
+
+# v120_um_bg_13 bize_gore depth=1
+tr: Uyumadan önce aramayı açık bırakıp birlikte uykuya dalmak.
+
+@ pack=uzak_mesafe tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_um_sr_01 sirala depth=3 tone=deep construct=support te=destek fu=validate
+tr: Uzaktayken hangi günler sana en zor geçer? // Pazar akşamları // Doğum günleri // Bayramlar // Hasta olduğum günler // İyi bir haber aldığım gün
+
+# v120_um_sr_02 sirala
+tr: Bir ziyaret için en çok neye para ayırmak istersin? // Yol // Birlikte güzel bir yemek // Küçük bir hediye // Gezmek // Kalacak güzel bir yer
+
+# v120_um_sr_03 sirala depth=1
+tr: Uzaktayken hangi küçük ritüel sana en çok iyi gelir? // Sabah günaydını // Gece sesli mesajı // Haftalık uzun arama // Aynı anda çay molası // Haftanın fotoğrafı
+
+# v120_um_sr_04 sirala construct=repair te=onarım
+tr: Uzaktan bir anlaşmazlıkta hangisi en çok işe yarar? // Sesli konuşmak // Yazıyla, düşünerek anlatmak // Görüntülü bakışarak konuşmak // Bir gece ara vermek // Bir sonraki buluşmaya saklamak
+
+# v120_um_sr_05 sirala depth=1 construct=play te=neşe
+tr: Uzaktan seni en çok hangisi güldürür? // Saçma bir selfie // Bir sesli mesaj taklidi // Sadece ikimizin bildiği bir şaka // Gönderilen bir video // Kameraya gösterilen bir kedi
+
+@ pack=uzak_mesafe tone=light depth=1 construct=play te=neşe fu=none
+
+# v120_um_wm_01 who_more replaces=v109_who_uzak_mesafe_01
+tr: Hangimiz görüntülü aramada yemeğini kameraya gösterir?
+
+# v120_um_wm_02 who_more
+tr: Hangimiz kavuşma gününde ne giyeceğini haftalar önceden düşünür?
+
+# v120_um_wm_03 who_more
+tr: Hangimiz aramayı kapatırken “sen kapat”, “yok sen kapat” oyununu uzatır?
+
+@ pack=uzak_mesafe tone=light depth=1 construct=self_disclosure te=yakınlık fu=curiosity
+
+# v120_um_mr_01 merdiven
+tr: Benim şehrime ilk geldiğinde aklında kalan ilk şey neydi?
+
+# v120_um_mr_02 merdiven construct=play te=neşe
+tr: Bana göndermeyi düşünüp sonra vazgeçtiğin bir fotoğraf oldu mu? Neydi?
+
+# v120_um_mr_03 merdiven
+tr: Bana gelirken yolda genelde ne dinliyorsun ya da ne düşünüyorsun?
+
+# v120_um_mr_04 merdiven construct=curiosity te=merak
+tr: Benim şehrimde merak ettiğin ama henüz birlikte görmediğimiz bir yer var mı?
+
+# v120_um_mr_05 merdiven depth=2
+tr: Vedalaşmalarımızdan aklında kalan ve hâlâ seni gülümseten bir an hangisi?
+
+# v120_um_mr_06 merdiven depth=2 construct=self_expansion
+tr: Uzak olduğumuz bu dönemde kendinde değişen bir şey var mı?
+
+# v120_um_mr_07 merdiven depth=2
+tr: Uzak olmaya ilk başladığımız günlerden aklında kalan bir an hangisi?
+
+# v120_um_mr_08 merdiven depth=3 tone=deep construct=support te=destek fu=validate
+tr: Uzaktayken seni en çok ne korkutuyor? Bunu benimle konuşmak sana nasıl gelir?
+
+# v120_um_mr_09 merdiven depth=3 tone=deep construct=responsiveness fu=validate
+tr: Ayrı olduğumuz günlerde benden duymak sana en çok iyi gelen cümle hangisi?
+
+# v120_um_mr_10 merdiven depth=3 tone=deep construct=shared_meaning
+tr: Bir gün aynı şehirde yaşadığımızda, bu uzak günlerden neyi yanımıza almak istersin?

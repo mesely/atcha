@@ -1,0 +1,206 @@
+// 1.2 Neşter — anilar (Anılar): ilişkimizin hikâyesini birlikte anlatmak.
+// Alea & Bluck 2007: ortak anıyı birlikte anlatmak yakınlık işlevi görür. Trivia ("ilk buluşma hangi mevsimdeydi?") yok; her madde bir sahne çağırır.
+
+@ pack=anilar tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity
+
+// Günlük: yeniden yazımlar
+# v120_an_dl_01 daily pres=memory_prompt construct=play te=neşe depth=1 replaces=d_212
+tr: Birbirimize bir şey öğretmeye çalışırken en çok güldüğümüz an hangisiydi?
+
+# v120_an_dl_02 daily pres=memory_prompt replaces=d_214
+tr: Bir kuyrukta, trafikte ya da bekleme salonunda birlikte beklerken güzelleşen bir anımız var mı?
+
+// Yan Yana
+# v120_an_pr_01 predict depth=1 construct=self_disclosure replaces=gs_anilar_04
+tr: Tanıştığımız ilk haftalarda aklına en çok hangi anlarda düşerdim? // Sabah uyanır uyanmaz // İşte ya da derste dalınca // Gece yatmadan önce // Bir şarkı çalınca
+
+# v120_an_pr_02 predict depth=1 construct=play te=neşe replaces=gs_anilar_06
+tr: İlk zamanlarda mesajlarımı en çok nerede okuyup gülümserdin? // Yatakta, yorganın altında // İşte ya da derste, gizlice // Yolda, otobüste // Arkadaşlarımın yanında, belli etmeden
+
+# v120_an_pr_03 predict depth=1 construct=self_disclosure
+tr: Beni ilk gördüğünde aklından geçen şey hangisine yakındı? // Ne kadar sıcak biri // Biraz mesafeli galiba // Bu kişi çok komik // Açıkçası pek dikkat etmemiştim
+
+# v120_an_pr_04 predict depth=1 construct=self_disclosure
+tr: İlk buluşmamızdan sonra eve dönerken nasıl hissediyordun? // Uçuyordum // Kafam biraz karışıktı // Hemen yazmak istiyordum // Sakindim, “görelim” diyordum
+
+// Bize Göre (bayrağın yerine)
+# v120_an_bg_01 bize_gore replaces=v112_an_rg_01
+tr: Bir anımızı başkalarına anlatırken, ayrıntıyı yanlış hatırlayanı oracıkta düzeltmek.
+
+# v120_an_bg_02 bize_gore construct=play te=neşe replaces=v112_an_rg_03
+tr: Hikâyemizi anlatırken birimizin utandığı komik kısmı da anlatmak.
+
+# v120_an_bg_03 bize_gore replaces=v112_an_rg_04
+tr: Yıldönümlerimizi büyük kutlamalar yerine küçük, sade bir akşamla geçirmek.
+
+# v120_an_bg_04 bize_gore construct=play te=neşe replaces=v112_an_rg_05
+tr: Tanışma hikâyemizi anlatırken biraz süsleyip daha eğlenceli hâle getirmek.
+
+# v120_an_bg_05 bize_gore ev=alea_2007
+tr: Aynı anıyı farklı hatırladığımızda, iki versiyonu da doğru saymak.
+
+# v120_an_bg_06 bize_gore fu=action ev=alea_2007
+tr: Her yılın sonunda o yıl birlikte yaşadıklarımızı baştan anlatmak.
+
+# v120_an_bg_07 bize_gore depth=3 construct=repair te=onarım
+tr: Zor bir dönemimizi, üstünden zaman geçince şakaya vurabilmek.
+
+# v120_an_bg_08 bize_gore
+tr: Anılarımızı sosyal medyada değil, yalnızca kendi aramızda biriktirmek.
+
+# v120_an_bg_09 bize_gore
+tr: Eski mesajlaşmalarımızı silmeden yıllarca saklamak.
+
+# v120_an_bg_10 bize_gore fu=action
+tr: Tanıştığımız günü, yıldönümümüzden ayrı olarak da kutlamak.
+
+# v120_an_bg_11 bize_gore fu=action
+tr: “Bizim yer” dediğimiz bir mekân seçip özel günlerde hep oraya gitmek.
+
+// Sırala
+# v120_an_sr_01 sirala
+tr: Hangi “ilk”imiz senin için daha kıymetli? // İlk mesaj // İlk buluşma // İlk “seni seviyorum” // İlk birlikte yolculuk // İlk kez ailelerle tanışma
+
+# v120_an_sr_02 sirala depth=1 construct=play te=neşe
+tr: Hangi tür anılarımız seni daha çok güldürüyor? // Yolda kaybolduklarımız // Mutfak felaketlerimiz // Yanlış anlaşılmalar // Aile yanındaki tuhaf anlar // Uykusuz gece sohbetleri
+
+# v120_an_sr_03 sirala
+tr: Bir anıyı senin için en çok ne değerli kılar? // Kiminle yaşandığı // Nerede yaşandığı // Beklenmedik olması // Zor bir zamana denk gelmesi // Çok gülmüş olmamız
+
+# v120_an_sr_04 sirala depth=1 construct=self_expansion te=hayal fu=action
+tr: Anılarımızda neyin biraz daha fazla olmasını isterdin? // Yolculuklar // Fotoğraflar // Arkadaş sofraları // Sakin akşamlar // Küçük çılgınlıklar
+
+# v120_an_sr_05 sirala depth=1 construct=play te=neşe
+tr: Bir anımızı birlikte anlatırken hangi rolü daha çok seversin? // Baştan anlatan // Komik ayrıntıları ekleyen // Tarihleri, yerleri düzelten // Sessizce gülümseyen // Sonunu bağlayan
+
+// Sen Olsan Ne Yapardın?
+# v120_an_ww_01 what_would_you_do depth=1 construct=play te=neşe
+tr: Yıllar önce birbirinize yazdığınız mesajlar karşına çıktı ve biraz utandın. Ne yaparsın? // Ekran görüntüsü atar, birlikte güleriz // Akşam yüksek sesle okumayı öneririm // Kendime saklar, gülümserim // Hemen kapatırım, fazla utanç verici
+
+# v120_an_ww_02 what_would_you_do depth=1 construct=play te=neşe
+tr: Yeni tanıştığınız bir çift “Nasıl tanıştınız?” diye sordu. Ne yaparsın? // Hikâyeyi ben anlatırım // Sözü sevgilime bırakırım // Sırayla, birbirimizi düzelterek anlatırız // Kısa keser, gülümserim
+
+# v120_an_ww_03 what_would_you_do depth=1 construct=play te=neşe fu=action
+tr: Telefonun doldu, eski fotoğraflarınızdan bazılarını silmen gerekiyor. Ne yaparsın? // Sevgilimle birlikte seçeriz // Hepsini bir yere yedeklerim // En güzellerini bastırırım // Yalnızca birbirine benzeyenleri silerim
+
+# v120_an_ww_04 what_would_you_do depth=3 tone=deep construct=support te=destek fu=validate
+tr: Zor bir dönemden kalma bir fotoğrafınız karşına çıktı. Ne yaparsın? // O dönemi konuşmayı öneririm // “İyi ki geçti” diye mesaj atarım // Bir süre kendi içimde düşünürüm // Bugünden bir fotoğrafla yan yana koyarım
+
+# v120_an_ww_05 what_would_you_do construct=curiosity te=merak
+tr: Sevgilin bir anınızı anlatırken o günle ilgili hiç bilmediğin bir duygusunu söyledi. Ne yaparsın? // Akşam baş başa ona sorarım // Oracıkta “Bunu bilmiyordum” derim // Gülümseyip dinlerim // Ben de o günkü hissimi anlatırım
+
+// Bu mu, O mu?
+# v120_an_tt_01 this_or_that construct=self_expansion te=hayal fu=action replaces=tot_anilar_05
+tr: Bu hafta sonu: ilk zamanlarımızdan bir yere dönmek mi, hiç gitmediğimiz bir yere gitmek mi? // Eski bir yerimize dönmek // Hiç gitmediğimiz bir yer
+
+# v120_an_tt_02 this_or_that fu=action
+tr: Bir yıl sonra açmak için: birbirimize birer mektup mu, birlikte doldurduğumuz bir ses kaydı mı? // Birer mektup // Ortak bir ses kaydı
+
+# v120_an_tt_03 this_or_that depth=1 construct=play te=neşe
+tr: Bizim şarkımız: tanıştığımız dönemin şarkısı mı, sonradan birlikte bulduğumuz bir şarkı mı? // O dönemin şarkısı // Sonradan bulduğumuz
+
+// Hangimiz?
+# v120_an_wm_01 who_more depth=1 construct=play te=neşe
+tr: Hangimiz eski bir mesajımızı neredeyse ezbere bilir?
+
+# v120_an_wm_02 who_more depth=1 construct=play te=neşe
+tr: Hangimiz bir yerden geçerken “Burada şunu yapmıştık” diye başlar?
+
+# v120_an_wm_03 who_more depth=1 construct=play te=neşe
+tr: Hangimiz telefonun “bir yıl önce bugün” hatırlatmasını hemen öbürüne gönderir?
+
+// Hızlı Tur
+@ pack=anilar tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_an_hz_01 hizli_tur
+tr: Eski fotoğraflarımıza bakınca önce: yüzlerimize mi, arkadaki yere mi? // Yüzlerimize // Arkadaki yere
+
+# v120_an_hz_02 hizli_tur construct=self_disclosure
+tr: İlk zamanlardaki ben: daha çekingen mi, daha cesur mu? // Daha çekingen // Daha cesur
+
+# v120_an_hz_03 hizli_tur
+tr: Hikâyemizin türü: romantik komedi mi, yol filmi mi? // Romantik komedi // Yol filmi
+
+# v120_an_hz_04 hizli_tur
+tr: İlk zamanlardaki mesajlarım: uzun uzun mu, kısa ve sık mı? // Uzun uzun // Kısa ve sık
+
+# v120_an_hz_05 hizli_tur
+tr: En sevdiğim anılarımız: planlı olanlar mı, kendiliğinden olanlar mı? // Planlı olanlar // Kendiliğinden olanlar
+
+# v120_an_hz_06 hizli_tur construct=shared_meaning
+tr: Hikâyemizin en güzel yanı: tesadüfler mi, verdiğimiz kararlar mı? // Tesadüfler // Verdiğimiz kararlar
+
+# v120_an_hz_07 hizli_tur
+tr: Bir yılımızın özeti: tek bir fotoğraf mı, tek bir şarkı mı? // Tek bir fotoğraf // Tek bir şarkı
+
+# v120_an_hz_08 hizli_tur
+tr: Senden aklımda ilk kalan: sesin mi, gülüşün mü? // Sesin // Gülüşün
+
+# v120_an_hz_09 hizli_tur
+tr: Anılarımızın geçtiği yer: şehir sokakları mı, doğa mı? // Şehir sokakları // Doğa
+
+# v120_an_hz_10 hizli_tur
+tr: İlk zamanlarda en sevdiğim buluşma: akşam yemeği mi, uzun bir yürüyüş mü? // Akşam yemeği // Uzun bir yürüyüş
+
+// Fark Ettim: o gün onda fark ettiğim şey (Algoe 2016: "sen"i teşekküre koy)
+@ pack=anilar tone=light depth=2 construct=appreciation te=takdir fu=capitalize ev=algoe_2016
+
+# v120_an_fe_01 fark_ettim
+tr: Tanıştığımız ilk günlerde onda fark ettiğin ve bugün de hâlâ duran bir güzellik ne?
+
+# v120_an_fe_02 fark_ettim fu=validate
+tr: Birlikte yaşadığımız zor bir günde onda fark ettiğin, sana güç veren şey neydi?
+
+# v120_an_fe_03 fark_ettim
+tr: Bir yolculuğumuzda onda fark ettiğin ve sana “iyi ki” dedirten an hangisiydi?
+
+# v120_an_fe_04 fark_ettim
+tr: Onu ilk kez ailenle ya da arkadaşlarınla gördüğün gün, onda neyi fark edip içten içe sevindin?
+
+# v120_an_fe_05 fark_ettim
+tr: Birlikte bir şeyi ilk kez denediğimiz bir günde onda gördüğün cesaret ya da merak neydi?
+
+# v120_an_fe_06 fark_ettim
+tr: Geçmişte sana söylediği bir cümle, onun nasıl biri olduğunu sana nasıl göstermişti?
+
+# v120_an_fe_07 fark_ettim depth=1
+tr: Eski bir fotoğrafımıza baktığında, o karede onda fark ettiğin şey ne?
+
+// Merdiven: ilişkimizin hikâyesi, 1 → 3
+@ pack=anilar tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity ev=alea_2007
+
+# v120_an_md_01 merdiven depth=1 construct=self_disclosure
+tr: Tanıştığımız dönemde hayatında neler oluyordu, günlerin nasıl geçiyordu?
+
+# v120_an_md_02 merdiven depth=1 construct=play te=neşe
+tr: Bizi ilk kez yan yana gören biri sence ne düşünmüştü?
+
+# v120_an_md_03 merdiven depth=1 construct=self_disclosure
+tr: İlk zamanlarda benimle buluşmaya giderken nasıl hazırlanırdın?
+
+# v120_an_md_04 merdiven depth=1
+tr: İlk zamanlarımızdan kalan ve hâlâ sürdürdüğümüz küçük bir alışkanlığımız hangisi?
+
+# v120_an_md_05 merdiven depth=2 te=hayal
+tr: Hikâyemizi bölümlere ayırsak, şu an hangi bölümdeyiz ve bu bölümün adı ne olurdu?
+
+# v120_an_md_06 merdiven depth=2
+tr: Dışarıdan küçük görünen ama bizim için dönüm noktası olan bir gün hangisi?
+
+# v120_an_md_07 merdiven depth=2
+tr: İlk zamanlarımızdan neyi özlüyorsun, neyin geride kaldığına seviniyorsun?
+
+# v120_an_md_08 merdiven depth=2 construct=repair te=onarım
+tr: İlk kez birbirimize gerçekten kırıldığımız günü şimdi nasıl hatırlıyorsun?
+
+# v120_an_md_09 merdiven depth=3 tone=deep construct=self_disclosure
+tr: Hikâyemizde seni en çok değiştiren an hangisiydi?
+
+# v120_an_md_10 merdiven depth=3 tone=deep construct=support te=destek fu=validate
+tr: Birlikte yaşadığımız zor bir günde, aslında benden neye ihtiyacın vardı?
+
+# v120_an_md_11 merdiven depth=3 tone=deep
+tr: Yıllar sonra bu dönemimizi anlatırken neyi unutmamamızı isterdin?
+
+# v120_an_md_12 merdiven depth=3 tone=deep construct=appreciation te=takdir fu=validate
+tr: “O gün seni daha da çok sevdim” dediğin bir an var mı?

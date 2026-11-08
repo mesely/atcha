@@ -1,0 +1,126 @@
+// 1.2 neşter — evlilik (Evlilik, tier 0). Düğün planı Düğün & Nişan'ın işi; burada ortak hayat, beklentiler, korkular ve "biz".
+// Evlilik tek doğru yol ya da şart değil: evli, nişanlı, düşünen ya da düşünmeyen her çift kendini bulabilmeli.
+
+@ pack=evlilik tone=deep depth=2 construct=shared_meaning te=merak fu=curiosity
+
+// ---- yeniden yazım
+# v120_ev_tt_01 this_or_that depth=3 replaces=wyr_evlilik_02
+tr: Ortak hayatta para: tek bir hesap mı, ayrı hesaplar ve ortak bir kumbara mı? // Tek bir ortak hesap // Ayrı hesaplar, bir de kumbara
+
+// ---- Kaç Kalp (kendi his ve beklentilerim)
+@ pack=evlilik tone=deep depth=2 construct=shared_meaning te=yakınlık fu=validate
+
+# v120_ev_kk_01 kac_kalp construct=autonomy
+tr: Evlilik bir yarış değil; kendimizi çevremizdeki çiftlerle kıyaslamak istemiyorum.
+
+# v120_ev_kk_02 kac_kalp depth=3
+tr: Resmî bir imzadan çok, her gün yeniden seçilmek bana önemli geliyor.
+
+# v120_ev_kk_03 kac_kalp tone=light construct=play te=neşe fu=capitalize
+tr: Evlilikte de flörtün, şakanın ve oyunun hiç bitmemesini istiyorum.
+
+# v120_ev_kk_04 kac_kalp depth=3
+tr: Evlilikte romantizmin azalmasından çok, arkadaşlığın azalmasından korkarım.
+
+# v120_ev_kk_05 kac_kalp tone=light te=neşe
+tr: Ortak hayatın ilk yıllarında birlikte bolca acemilik yapmayı göze alıyorum.
+
+// ---- Yan Yana
+@ pack=evlilik tone=deep depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_ev_pr_01 predict
+tr: Sence bir evliliğin ilk yılını en çok ne zorlar? // Alışkanlıkları birleştirmek // Ailelerin beklentileri // Para // Romantizmi korumak // Kendine alan bulmak
+
+# v120_ev_pr_02 predict tone=light construct=appreciation te=takdir
+tr: Uzun yıllardır evli çiftlerde en çok neye imrenirsin? // Birbirlerine şakalarına // Zor günde yan yana durmalarına // Hâlâ el ele yürümelerine // Birbirlerine saygılarına
+
+// ---- Sırala
+# v120_ev_sr_01 sirala depth=3 fu=validate
+tr: Evlilik fikrinde seni en çok ne tedirgin eder? // Özgürlüğümü kaybetmek // Ailelerin araya girmesi // Rutine düşmek // Para kaygıları // Zamanla uzaklaşmak
+
+# v120_ev_sr_02 sirala construct=family_boundaries
+tr: Ailelerimizin evliliklerinden hangisini kendi hayatımıza taşımak isterdin? // Birbirlerine bağlılıklarını // Sofra kültürlerini // Tartışmayı kapatma biçimlerini // Bayram ve misafir geleneklerini // Birbirleriyle şakalaşmalarını
+
+# v120_ev_sr_03 sirala te=yakınlık
+tr: Evlilikte “biz” olmanın en güzel yanı sence hangisi? // Yalnız olmadığını bilmek // Birlikte büyümek // Bir ev, bir sofra // Aynı esprilere gülmek // Zor günde bir omuz
+
+# v120_ev_sr_04 sirala construct=self_disclosure
+tr: Evlilik konusunda fikirlerini en çok ne etkiledi? // Ailemin evliliği // Arkadaşlarımın deneyimleri // Kendi hayallerim // Dizi ve filmler // Ekonomik koşullar
+
+# v120_ev_sr_05 sirala construct=appreciation te=takdir
+tr: Bir evlilikte en çok hangi sözü sık duymak istersin? // “İyi ki” // “Teşekkür ederim” // “Haklısın” // “Özür dilerim” // “Seninleyim”
+
+// ---- Bu mu, O mu? (birlikte kuracağımız hayattan somut seçimler)
+@ pack=evlilik tone=light depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_ev_tt_02 this_or_that
+tr: Evlilikte akşamlar: her akşam aynı sofrada mı, bazı akşamlar herkes kendi düzeninde mi? // Her akşam aynı sofrada // Bazen kendi düzenimiz
+
+# v120_ev_tt_03 this_or_that construct=autonomy
+tr: Evlilikte tatiller: hep ikimiz mi, arada arkadaşlarla da mı? // Hep ikimiz // Arada arkadaşlarla da
+
+# v120_ev_tt_04 this_or_that
+tr: Evliliğin ilk yılı: hemen bir düzen kurmak mı, acele etmeden alışmak mı? // Hemen bir düzen // Acele etmeden alışmak
+
+# v120_ev_tt_05 this_or_that tone=deep depth=3 construct=repair
+tr: Zor bir dönemde: önce kendi aramızda çözmek mi, erkenden bir çift terapistine gitmek mi? // Önce kendi aramızda // Erkenden bir terapiste
+
+# v120_ev_tt_06 this_or_that construct=play te=neşe
+tr: Evlilik yüzüğü: hep parmakta mı, canımız istedikçe mi? // Hep parmakta // Canımız istedikçe
+
+# v120_ev_tt_07 this_or_that
+tr: Evlilikte büyük kararlar: sezgiyle hızlıca mı, uzun uzun konuşarak mı? // Sezgiyle hızlıca // Uzun uzun konuşarak
+
+# v120_ev_tt_08 this_or_that te=hayal
+tr: Evlilik sözü: kendi yazdığımız cümleler mi, sade bir “evet” mi? // Kendi cümlelerimiz // Sade bir “evet”
+
+# v120_ev_tt_09 this_or_that construct=autonomy
+tr: Evlilikte hobiler: ortak bir hobi mi, herkesin kendi hobisi mi? // Ortak bir hobi // Herkesin kendi hobisi
+
+// ---- Sen Olsan Ne Yapardın? (seçeneklerin hepsi makul)
+@ pack=evlilik tone=deep depth=2 construct=responsiveness te=duyarlılık fu=curiosity
+
+# v120_ev_ww_01 what_would_you_do depth=3 construct=shared_meaning fu=validate
+tr: Evlilik konusu açıldı; sen biraz daha zaman istiyorsun, sevgilin daha hazır. Ne yaparsın? // Hislerimi açıkça anlatırım // Onun neyi hayal ettiğini sorarım // Birlikte bir zaman aralığı konuşuruz // Beni neyin durdurduğunu anlamaya çalışırım
+
+# v120_ev_ww_02 what_would_you_do depth=3 construct=support te=destek fu=validate
+tr: Yakın bir arkadaşınız boşanıyor ve bu seni de düşündürdü. Ne yaparsın? // Bunu sevgilimle açıkça konuşurum // Bizi neyin güçlü tuttuğunu düşünürüm // Arkadaşıma destek olmaya odaklanırım // Bir süre kendi içimde taşırım
+
+# v120_ev_ww_03 what_would_you_do construct=family_boundaries
+tr: Evlenmeyi şimdilik düşünmüyorsunuz ama çevreniz sürekli soruyor. Ne yaparsın? // Gülüp geçerim // “Bu bizim kararımız” derim // Sevgilimle ortak bir cevap buluruz // Yakın olanlara içtenlikle anlatırım
+
+# v120_ev_ww_04 what_would_you_do construct=shared_meaning fu=action
+tr: Kendinize söz verdiğiniz haftalık baş başa akşamı bir süredir yapamıyorsunuz. Ne yaparsın? // Takvime yeniden koyarım // Daha kısa bir ritüele çeviririz // Neden kaçtığını konuşuruz // Bu hafta sürpriz bir akşam hazırlarım
+
+# v120_ev_ww_05 what_would_you_do depth=3 fu=validate ev=laurenceau_1998
+tr: Evlilik hakkında konuşurken sevgilin, senin hiç düşünmediğin bir korkusunu anlattı. Ne yaparsın? // Sözünü kesmeden dinlerim // Bu korkunun nereden geldiğini sorarım // Kendi korkumu da anlatırım // Ona sarılıp teşekkür ederim
+
+# v120_ev_ww_06 what_would_you_do construct=repair te=onarım
+tr: Sevgilin kalabalıkta evlilikle ilgili bir şaka yaptı ve sen biraz kırıldın. Ne yaparsın? // Eve dönünce sakince söylerim // O an gülüp geçer, sonra konuşurum // Nazikçe orada düzeltirim // Hangi şakaların bize kalacağını konuşuruz
+
+# v120_ev_ww_07 what_would_you_do construct=autonomy
+tr: Sevgilin, ortak hayatta kendine ait zamanının azaldığını söyledi. Ne yaparsın? // Haftada bir akşamı ona bırakırız // Neyi özlediğini sorarım // Ben de kendime zaman ayırırım // Birlikte yeni bir düzen kurarız
+
+# v120_ev_ww_08 what_would_you_do construct=shared_meaning te=hayal
+tr: Bir düğünden dönerken sevgilin “Biz nasıl bir evlilik isteriz?” diye sordu. Ne yaparsın? // Hemen hayal kurmaya başlarım // Önce onun ne düşündüğünü sorarım // Ailelerimizden örnekler veririm // Şakayla başlayıp ciddileşirim
+
+// ---- Hangimiz? (sevimli tuhaflık, güçlü yan)
+@ pack=evlilik tone=light depth=1 construct=play te=neşe fu=none
+
+# v120_ev_wm_01 who_more
+tr: Hangimiz yaşlandığımızda da el ele yürümekte ısrar eder?
+
+# v120_ev_wm_02 who_more
+tr: Hangimiz evdeki küçük ritüellere yenisini eklemeye daha meraklı?
+
+# v120_ev_wm_03 who_more
+tr: Hangimiz ortak kararlarda “bir gece düşünelim” der?
+
+# v120_ev_wm_04 who_more depth=2
+tr: Hangimiz “biz” diye konuşmaya daha erken başladı?
+
+# v120_ev_wm_05 who_more te=hayal
+tr: Hangimiz uzun vadeli planlarda daha çok hayal kurar?
+
+# v120_ev_wm_06 who_more
+tr: Hangimiz yıllar sonra da birbirimize mektup yazmayı sürdürür?

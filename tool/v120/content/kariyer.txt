@@ -1,0 +1,178 @@
+// 1.2 neşter — kariyer (Kariyer): iş, okul, hedefler. Güvenli üs: eşin hedefine doğru desteklemek
+// (Feeney & Collins 2015; Drigotas 1999 Michelangelo; Overall 2010). Kıskançlık, rekabet ve emek kıyası yok.
+
+@ pack=kariyer tone=deep depth=2 construct=support te=destek fu=action
+
+# v120_ka2_dl_01 daily pres=question ev=feeney_2004,drigotas_1999
+tr: Şu sıralar işte peşinden koştuğun bir hedef var mı? O yolda sana nasıl eşlik etmemi istersin?
+
+# v120_ka2_dl_02 daily pres=tiny_challenge depth=1 tone=light construct=curiosity te=merak fu=curiosity
+tr: Bugün birbirinize, işinizde ötekinin hiç bilmediği küçük bir rutini anlatmaya ne dersiniz?
+
+// Kaç Kalp
+@ pack=kariyer tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_ka2_kk_01 kac_kalp construct=capitalization te=takdir fu=capitalize replaces=v108_kk_kariyer_01
+tr: Sevgilimin işinde bir hedefe yaklaştığını görmek beni de heyecanlandırıyor.
+
+# v120_ka2_kk_02 kac_kalp depth=3 construct=support te=destek fu=validate replaces=v109_kk_kariyer_03
+tr: İşte bir hata yaptığım gün, bunu eve gelip anlatabilmek bana iyi geliyor.
+
+# v120_ka2_kk_03 kac_kalp construct=responsiveness te=duyarlılık fu=validate
+tr: İşimde neyle uğraştığımın gerçekten merak edilmesi bana çok iyi geliyor.
+
+# v120_ka2_kk_04 kac_kalp construct=support te=destek fu=validate ev=feeney_2004,drigotas_1999
+tr: Bir hedefim için cesaretlendirilmek, bana tavsiyeden daha çok güç veriyor.
+
+# v120_ka2_kk_05 kac_kalp depth=1 construct=capitalization te=takdir fu=capitalize
+tr: İşte öğrendiğim yeni bir şeyi eve gelip anlatmak beni keyiflendiriyor.
+
+# v120_ka2_kk_06 kac_kalp construct=autonomy
+tr: İşimle ilgili bir kararı önce kendim verip sonra paylaşmak bana daha iyi geliyor.
+
+# v120_ka2_kk_07 kac_kalp
+tr: Kendime bir hedef koyduğumda bunu yüksek sesle söylemek beni daha kararlı yapıyor.
+
+# v120_ka2_kk_08 kac_kalp construct=support te=destek fu=validate
+tr: Pazar akşamı yeni haftayı düşünmek içimi daraltıyor.
+
+# v120_ka2_kk_09 kac_kalp depth=1
+tr: İşte duyduğum küçük bir övgüyü günlerce hatırlarım.
+
+# v120_ka2_kk_10 kac_kalp depth=1
+tr: Benim için iyi bir iş günü, iyi insanlarla geçen bir gündür.
+
+// Yan Yana
+@ pack=kariyer tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_ka2_pr_01 predict replaces=pr_kariyer_02
+tr: İş bitince kafanı işten çıkarmak sana nasıl gelir? // Kapıdan çıkınca biter // Yolda yavaş yavaş çözülürüm // Akşam yemeğine kadar sürer // Gece yatarken bile aklımdadır
+
+# v120_ka2_pr_02 predict
+tr: İşte en çok hangi anlarda zamanın nasıl geçtiğini unutursun? // Bir sorunu çözerken // İnsanlarla çalışırken // Yeni bir şey öğrenirken // Bir işi bitirip teslim ederken
+
+# v120_ka2_pr_03 predict
+tr: Bir gün işini bıraksan en çok neyini özlerdin? // İnsanlarını // Bir şey üretmeyi // Düzenini // Kendi paramı kazanmayı
+
+# v120_ka2_pr_04 predict construct=support te=destek fu=validate ev=feeney_2004
+tr: İş hayatında şu an en çok neye ihtiyacın var? // Bir yol göstericiye // Biraz cesarete // Daha çok zamana // Yeni bir ortama // Emeğimin görülmesine
+
+// Bize Göre
+@ pack=kariyer tone=deep depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_ka2_bg_01 bize_gore construct=responsiveness replaces=v112_ka_rg_01
+tr: Birimiz işten çok yorgun geldiğinde, günü anlatmayı ertesi güne bırakmak.
+
+# v120_ka2_bg_02 bize_gore construct=capitalization replaces=v112_ka_rg_02
+tr: İşteki küçük iyi haberleri gün içinde hemen mesajla paylaşmak.
+
+# v120_ka2_bg_03 bize_gore construct=support te=destek ev=girme_2015 replaces=v112_ka_rg_03
+tr: İşten bir dert anlatıldığında, sorulmadan çözüm önermek.
+
+# v120_ka2_bg_04 bize_gore construct=self_disclosure replaces=v112_ka_rg_04
+tr: İşteki her sıkıntıyı eve getirmeyip bazılarını kendi içinde halletmek.
+
+# v120_ka2_bg_05 bize_gore construct=support te=destek replaces=v112_ka_rg_05
+tr: Birimizin kariyeri için diğerimizin bir süre geri planda kalması.
+
+# v120_ka2_bg_06 bize_gore
+tr: Akşam yemeğinde iş konuşmamak.
+
+# v120_ka2_bg_07 bize_gore construct=autonomy
+tr: Hafta sonu iş mesajlarına hiç bakmamak.
+
+# v120_ka2_bg_08 bize_gore tone=light construct=curiosity
+tr: İş yerinde edindiğimiz arkadaşları ortak çevremize de katmak.
+
+# v120_ka2_bg_09 bize_gore tone=light
+tr: Bir gün aynı yerde ya da aynı işte birlikte çalışmak.
+
+# v120_ka2_bg_10 bize_gore construct=support te=destek
+tr: Birimiz iş değiştirirken bir süre tek maaşla idare etmek.
+
+# v120_ka2_bg_11 bize_gore construct=autonomy
+tr: Evden çalışırken mesai bitene kadar birbirimizi işte sayıp bölmemek.
+
+// Sırala
+@ pack=kariyer tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_ka2_sr_01 sirala construct=support te=destek fu=validate ev=feeney_2004,drigotas_1999
+tr: Bir hedefin için benden hangi destek sana en iyi gelir? // Fikirlerimi dinlemen // Bana inandığını söylemen // Pratik yardım // Bana zaman ve alan açman // Zorlanınca yanımda olman
+
+# v120_ka2_sr_02 sirala construct=self_expansion te=hayal
+tr: Beş yıl sonra iş hayatında hangisine sahip olmak isterdin? // Daha çok sorumluluk // Daha çok boş zaman // Kendi işim // Alanımda derinlik // Daha iyi bir gelir
+
+# v120_ka2_sr_03 sirala construct=capitalization te=takdir fu=capitalize
+tr: İşte en çok hangi yanınla gurur duyuyorsun? // Çalışkanlığım // İnsanlarla iletişimim // Sorun çözmem // Öğrenme hızım // Güvenilirliğim
+
+# v120_ka2_sr_04 sirala depth=1 construct=curiosity
+tr: Partnerinin iş hayatında en çok neyi merak ediyorsun? // Bir gününün nasıl geçtiği // İş arkadaşları // Tam olarak neyle uğraştığı // Hayalindeki iş // Neden zorlandığı
+
+# v120_ka2_sr_05 sirala depth=1 construct=self_expansion
+tr: Yeni bir beceri öğrenecek olsan hangisi önce gelir? // Yabancı dil // Teknik bir beceri // Sunum ve konuşma // Ekip yönetmek // El becerisi isteyen bir uğraş
+
+// Bu mu, O mu?
+@ pack=kariyer tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_ka2_tt_01 this_or_that construct=capitalization te=takdir fu=capitalize
+tr: Partnerinin iş başarısı: aynı akşam kutlamak mı, hafta sonu büyük kutlama mı? // Aynı akşam kutlamak // Hafta sonu büyük kutlama
+
+# v120_ka2_tt_02 this_or_that depth=2
+tr: Hayalindeki iş için: maaştan mı vazgeçersin, şehirden mi? // Maaştan // Şehirden
+
+# v120_ka2_tt_03 this_or_that construct=support te=destek
+tr: Partnerinin önemli bir sunumundan önce: prova dinlemek mi, kafasını dağıtmak mı? // Prova dinlemek // Kafasını dağıtmak
+
+# v120_ka2_tt_04 this_or_that
+tr: Bir iş kararında: hemen karar vermek mi, birkaç gün demlendirmek mi? // Hemen karar vermek // Birkaç gün demlendirmek
+
+// Sen Olsan Ne Yapardın?
+@ pack=kariyer tone=deep depth=2 construct=support te=destek fu=curiosity
+
+# v120_ka2_ww_01 what_would_you_do construct=capitalization replaces=v109_wwyd_kariyer_02
+tr: İş görüşmesinden yeni döndün ve sonucu bekliyorsun. Ne yaparsın? // Sevgilime anlatıp heyecanı paylaşırım // Sonuç gelene kadar kimseye anlatmam // Kendimi bir işle oyalarım // Bir arkadaşımı arayıp konuşurum
+
+# v120_ka2_ww_02 what_would_you_do depth=3 construct=responsiveness replaces=wwyd_kariyer_01
+tr: Cuma akşamı acil bir iş geldi ama birlikte bir planınız var. Ne yaparsın? // İşi hallederim, plan bekleyebilir // Planı bozmam, iş pazartesiye kalır // Plana giderim, işi gece bitiririm // Önce sevgilime sorarım
+
+# v120_ka2_ww_03 what_would_you_do ev=feeney_2004
+tr: Partnerin yıllardır ertelediği bir sınava hazırlanmak istiyor ama vakit bulamıyor. Ne yaparsın? // Çalışma saatlerini birlikte planlarız // O çalışırken evdeki işleri üstlenirim // Neye ihtiyacı olduğunu sorarım // Ona çalışma arkadaşı olurum
+
+# v120_ka2_ww_04 what_would_you_do ev=drigotas_1999
+tr: Partnerin işinde yeni bir role aday olmak istiyor ama kendinden emin değil. Ne yaparsın? // Neden iyi bir aday olduğunu hatırlatırım // Başvuruya birlikte hazırlanırız // Önce kaygılarını dinlerim // Kararı ona bırakıp yanında olurum
+
+// Hangimiz
+@ pack=kariyer tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_ka2_wm_01 who_more
+tr: Hangimiz önemli bir sunumdan önce aynanın karşısında prova yapar?
+
+# v120_ka2_wm_02 who_more
+tr: Hangimiz iş yerinde doğum günü pastasını organize eden kişidir?
+
+# v120_ka2_wm_03 who_more
+tr: Hangimiz en gergin müşteriyi ya da hastayı bile güldürmeyi başarır?
+
+// Fark Ettim: eşin işteki emeğini ve yetkinliğini görmek (Algoe 2016: "sen"i teşekküre koy).
+@ pack=kariyer tone=light depth=2 construct=appreciation te=takdir fu=capitalize ev=algoe_2016
+
+# v120_ka2_fe_01 fark_ettim
+tr: Bu hafta onun işine gösterdiği özende seni etkileyen bir ayrıntı ne oldu?
+
+# v120_ka2_fe_02 fark_ettim
+tr: Onu işinden bahsederken dinlediğinde, hangi yeteneğini hayranlıkla fark ettin?
+
+# v120_ka2_fe_03 fark_ettim
+tr: Yorgun olduğu bir günde bile işini nasıl taşıdığını gördüğün bir an hangisiydi?
+
+# v120_ka2_fe_04 fark_ettim
+tr: Onun işinde kendisinin küçümsediği ama senin çok değerli bulduğun bir emek ne?
+
+# v120_ka2_fe_05 fark_ettim
+tr: Zor bir iş durumunu çözme biçiminde sana ilham veren ne oldu?
+
+# v120_ka2_fe_06 fark_ettim
+tr: Son zamanlarda onun bir şey öğrenmek için harcadığı çabayı nerede gördün?
+
+# v120_ka2_fe_07 fark_ettim
+tr: İnsanlarla çalışırken onda hangi tavrı görünce “iyi ki böyle biri” dedin?

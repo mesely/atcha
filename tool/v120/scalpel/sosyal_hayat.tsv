@@ -1,0 +1,75 @@
+v105_ht_sosyal_hayat_01	keep	K		az ve yakın mı kalabalık mı; tot_05 ve wyr_07 eşleri çıkarıldı
+v105_ht_sosyal_hayat_02	cut	C8		tot_sosyal_hayat_04 ile aynı
+v105_ht_sosyal_hayat_03	keep	K		ortak etkinlik seçimi
+v105_ht_sosyal_hayat_04	keep	K		doğum günü tarzı
+v105_ht_sosyal_hayat_05	keep	K		ortak mı ayrı mı arkadaşlık; wyr_04 eşi çıkarıldı
+v105_ht_sosyal_hayat_06	keep	K		ortak etkinlik seçimi
+v105_ht_sosyal_hayat_07	cut	C8		who_sosyal_hayat_01 (geç saate kadar kalır) ile aynı
+v105_ht_sosyal_hayat_08	keep	K		ortak akşam seçimi
+v105_ht_sosyal_hayat_09	keep	K		buluşma ritmi
+v105_ht_sosyal_hayat_10	cut	C8		v109_who_sosyal_hayat_01 ve v112_ih_tt_12 ile aynı fikir
+gs_sosyal_hayat_01	retag	R6	construct=capitalization depth=1	ortak sevinç hikâyesi
+gs_sosyal_hayat_02	retag	R6	construct=play depth=1	veda cümlesi, oyunlu
+gs_sosyal_hayat_03	cut	C7		trivia
+gs_sosyal_hayat_04	cut	C7		trivia
+gs_sosyal_hayat_05	cut	C7		trivia
+pr_sosyal_hayat_01	retag	R6	construct=self_disclosure	grupta önerdiği plan, hikâye
+pr_sosyal_hayat_02	retag	R6	construct=self_disclosure	"Sana" seçeneği ilişkisel kanca taşıyor
+pr_sosyal_hayat_03	cut	C7		telefon yeri trivia
+pr_sosyal_hayat_04	retag	R6	construct=self_disclosure	sohbet açma tarzı
+pr_sosyal_hayat_05	cut	C7		konser trivia
+rg_sosyal_hayat_01	rewrite	R3		paylaşım normu → Bize Göre; wyr_03 eşi çıkarıldı
+rg_sosyal_hayat_02	cut	C8		wwyd_sosyal_hayat_03 (farklı kareyi seviyorsunuz) ile aynı
+rg_sosyal_hayat_03	rewrite	R3		arkadaş zamanı normu → Bize Göre
+rg_sosyal_hayat_04	cut	C8		kıskançlık konusu; rg_kiskanclik ve k_sn maddeleriyle aynı
+rg_sosyal_hayat_05	rewrite	C6 R3		bariz suçlama → davette ayrı dolaşma normu
+rg_sosyal_hayat_06	cut	C8		tot_sosyal_hayat_03 ile aynı
+rg_sosyal_hayat_07	rewrite	R3		özerklik normu → Bize Göre
+rg_sosyal_hayat_08	cut	C7		belirsiz, sohbet bırakmıyor
+rg_sosyal_hayat_09	cut	C8		sosyal medya normu rg_01 yeniden yazımında
+rg_sosyal_hayat_10	rewrite	R3		haber verme normu → Bize Göre (takip değil, kısa mesaj)
+v105_sr_sosyal_hayat_01	rewrite	R4		başlık gibi istem; wyr_05 eşi çıkarıldı
+v105_sr_sosyal_hayat_02	rewrite	R4		başlık gibi istem; garip seçenek düzeltildi
+v105_sr_sosyal_hayat_03	cut	C8		v108_sr_sosyal_hayat_01 ve tot_02 ile aynı
+v105_sr_sosyal_hayat_04	cut	C7		paylaşım trivia
+v105_sr_sosyal_hayat_05	rewrite	R4		başlık gibi istem
+v108_sr_sosyal_hayat_01	rewrite	R4		eksik cümle
+v108_sr_sosyal_hayat_02	cut	C8		v120_sh_bg_03 (davette ayrı dolaşmak) ile aynı fikir
+v108_sr_sosyal_hayat_03	rewrite	R4		eksik cümle
+v108_sr_sosyal_hayat_04	keep	K		çift arkadaşlığı, ortak plan
+v108_sr_sosyal_hayat_05	keep	K		öncelik farkı sohbet çağırıyor
+tot_sosyal_hayat_01	keep	K		etkinlik tarzı
+tot_sosyal_hayat_02	keep	K		ortak akşam
+tot_sosyal_hayat_03	keep	K		paylaşım tarzı
+tot_sosyal_hayat_04	keep	K		ev mi dışarı mı
+tot_sosyal_hayat_05	cut	C8		v105_ht_sosyal_hayat_01 ile aynı
+tot_sosyal_hayat_06	keep	K		buluşma biçimi
+tot_sosyal_hayat_07	keep	K		yeni mi eski mi
+tot_sosyal_hayat_08	keep	K		etkinlik mi sohbet mi
+wyr_sosyal_hayat_01	keep	K		arkadaş sofrası mı ikimiz mi
+wyr_sosyal_hayat_02	keep	K		davet tarzı
+wyr_sosyal_hayat_03	cut	C8		rg_sosyal_hayat_01 yeniden yazımıyla aynı
+wyr_sosyal_hayat_04	cut	C8		v105_ht_sosyal_hayat_05 ile aynı; istem başlık gibi
+wyr_sosyal_hayat_05	cut	C8		v105_sr_sosyal_hayat_01 ile aynı
+wyr_sosyal_hayat_06	keep	K		iki grubu buluşturmak
+wyr_sosyal_hayat_07	cut	C8		ht_01 ve tot_06 ile aynı
+v108_wwyd_sosyal_hayat_01	rewrite	R7		"Partnerimle" yasak biçim
+v108_wwyd_sosyal_hayat_02	rewrite	R7		"yaparsınız" ve karışık kişi
+v108_wwyd_sosyal_hayat_03	rewrite	R7		"Partnerimle" yasak biçim
+v108_wwyd_sosyal_hayat_04	rewrite	R7		"Partnerimin" yasak biçim
+v108_wwyd_sosyal_hayat_05	rewrite	R3 R7		"yaparsınız", tuhaf hediye seçeneği
+wwyd_sosyal_hayat_01	keep	K		makul seçenekler
+wwyd_sosyal_hayat_02	keep	K		farklı enerji, makul seçenekler
+wwyd_sosyal_hayat_03	keep	K		ortak paylaşım uzlaşması
+wwyd_sosyal_hayat_04	keep	K		makul seçenekler
+wwyd_sosyal_hayat_05	keep	K		makul seçenekler
+v109_who_sosyal_hayat_01	keep	K		sevimli tuhaflık
+v109_who_sosyal_hayat_02	keep	K		sevimli tuhaflık
+v109_who_sosyal_hayat_03	keep	K		güçlü yan
+who_sosyal_hayat_01	keep	K		sevimli tuhaflık
+who_sosyal_hayat_02	keep	K		güçlü yan
+who_sosyal_hayat_03	cut	C3		sosyal medyada vakit: olumsuz atıf
+who_sosyal_hayat_04	keep	K		sevimli tuhaflık
+who_sosyal_hayat_05	keep	K		güçlü yan
+who_sosyal_hayat_06	keep	K		sevimli tuhaflık
+who_sosyal_hayat_07	keep	K		sevimli tuhaflık

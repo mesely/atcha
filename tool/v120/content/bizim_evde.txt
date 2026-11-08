@@ -1,0 +1,175 @@
+// 1.2 neşter — bizim_evde (Bizim Evde): ev hayatı, misafir, mutfak, ortak düzen.
+// Ev işi maddelerinde puan tutma ya da kıyas yok; adalet konuşması "nasıl paylaşalım" ekseninde.
+
+// --- günlük yeniden yazımlar
+@ pack=bizim_evde tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_be_dl_01 daily tone=deep pres=memory_prompt replaces=k_be_d_08
+tr: Bir evin sana ilk kez “yuva” gibi geldiği an hangisiydi?
+
+# v120_be_dl_02 daily depth=1 construct=play te=neşe fu=none pres=question fmt=choice replaces=k_be_d_09 ev=none
+tr: Pazar kahvaltısında hangisi yoksa sofra sana eksik gelir? // Menemen // Sucuklu yumurta // Bal kaymak // Sıcak simit
+
+# v120_be_dl_03 daily depth=1 construct=support te=destek fu=validate pres=check_in fmt=scale replaces=k_be_d_16
+tr: Bu hafta ev işleri sana ne kadar ağır geldi? // Hafif geçti // Epey yordu
+
+// --- Yan Yana
+# v120_be_pr_01 predict depth=2 construct=support te=destek fu=action replaces=v105_te_bizim_evde_04
+tr: Hasta olduğunda evde sana en çok ne iyi gelir? // Sessizce kendi hâlime bırakılmak // Bir kâse çorba ve biraz ilgi // İşlerin bir süre benden alınması // Battaniye, film ve yanımda biri
+
+// --- Kaç Kalp
+@ pack=bizim_evde tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_be_kk_01 kac_kalp replaces=v105_kk_bizim_evde_01
+tr: Ev işlerini kimin hangi işten hoşlandığına göre bölüşmek bana daha doğru geliyor.
+
+# v120_be_kk_02 kac_kalp construct=autonomy fu=validate replaces=v109_kk_bizim_evde_01
+tr: Evde bazen kimseyle konuşmadan biraz sessiz kalmaya ihtiyaç duyuyorum.
+
+# v120_be_kk_03 kac_kalp depth=1 construct=autonomy
+tr: Evde bir işi kendi bildiğim usulle yapmak bana iyi geliyor.
+
+# v120_be_kk_04 kac_kalp depth=1 construct=play te=neşe
+tr: Ev işlerini müzik eşliğinde yapınca neredeyse hiç yorulmuyorum.
+
+# v120_be_kk_05 kac_kalp depth=1
+tr: Misafir gittikten sonra evi birlikte toplarken yapılan sohbeti çok seviyorum.
+
+# v120_be_kk_06 kac_kalp depth=1 construct=self_expansion te=hayal
+tr: Evde yeni bir tarif denemek bana küçük bir macera gibi geliyor.
+
+# v120_be_kk_07 kac_kalp construct=support te=destek fu=validate
+tr: Yorgun olduğum bir günde, bir işin ben söylemeden devralınması bana çok iyi geliyor.
+
+// --- Sırala (başlık gibi istemler cümleye çevrildi)
+@ pack=bizim_evde tone=light depth=1 construct=shared_meaning te=merak fu=curiosity
+
+# v120_be_sr_01 sirala replaces=v105_sr_bizim_evde_02
+tr: Evde huzurlu hissetmen için en çok ne gerekir? // Düzen // Sessizlik // Güzel koku // Işık
+
+# v120_be_sr_02 sirala construct=self_expansion te=hayal replaces=v105_sr_bizim_evde_03
+tr: Yeni bir eve taşınsak önce hangisini alırdın? // Yatak // Koltuk // Kahve makinesi // Bitkiler
+
+# v120_be_sr_03 sirala replaces=v105_sr_bizim_evde_04
+tr: Evde geçen bir hafta içi akşamında hangisi önce gelsin? // Yemek // Dizi // Sohbet // Erken uyku
+
+# v120_be_sr_04 sirala construct=play te=neşe replaces=v105_sr_bizim_evde_05
+tr: Misafir gelmeden önceki saatte önce neyle uğraşırsın? // Temizlik // Yemek // Üstümü başımı hazırlamak // Müzik ve ışık
+
+// --- Sen Olsan Ne Yapardın?
+# v120_be_ww_01 what_would_you_do depth=2 construct=repair te=onarım fu=curiosity replaces=k_be_wwyd_03
+tr: Ev işlerini bölüştünüz ama sevgilin kendi payını bir süredir erteliyor. Ne yaparsın? // Sakin bir anda neyin zorladığını sorarım // İşleri yeniden bölüşmeyi öneririm // O işi bir süre birlikte yapmayı teklif ederim // Biraz beklerim, sonra konuşurum
+
+// --- Hangimiz
+@ pack=bizim_evde tone=light depth=1 construct=play te=neşe fu=none ev=none
+
+# v120_be_wm_01 who_more
+tr: Hangimiz evde akşam müziğini açan taraftır?
+
+# v120_be_wm_02 who_more
+tr: Hangimiz bir şey bozulunca hemen tamir videosu açar?
+
+// --- Hızlı Tur: ev hayatından somut ortak seçimler
+@ pack=bizim_evde tone=light depth=1 construct=play te=neşe fu=none ev=none
+
+# v120_be_hz_01 hizli_tur
+tr: Akşam yemeği: sofrada mı, kanepede mi? // Sofrada // Kanepede
+
+# v120_be_hz_02 hizli_tur
+tr: Yemekten sonra: hemen bulaşık mı, önce bir çay mı? // Hemen bulaşık // Önce bir çay
+
+# v120_be_hz_03 hizli_tur
+tr: Çamaşır: kurutma makinesi mi, balkonda ip mi? // Kurutma makinesi // Balkonda ip
+
+# v120_be_hz_04 hizli_tur
+tr: Evin kokusu: temizlik kokusu mu, fırından kek kokusu mu? // Temizlik kokusu // Fırından kek kokusu
+
+# v120_be_hz_05 hizli_tur
+tr: Salonun merkezi: televizyon mu, kitaplık mı? // Televizyon // Kitaplık
+
+# v120_be_hz_06 hizli_tur
+tr: Duvarlar: bembeyaz mı, renkli mi? // Bembeyaz // Renkli
+
+# v120_be_hz_07 hizli_tur
+tr: Mutfak tezgâhı: boş ve derli toplu mu, her şey el altında mı? // Boş ve derli toplu // Her şey el altında
+
+# v120_be_hz_08 hizli_tur
+tr: Yatak: sabah hemen toplanır mı, akşama kadar öyle kalır mı? // Hemen toplanır // Akşama kadar kalır
+
+# v120_be_hz_09 hizli_tur
+tr: Fincanlar: takım mı, her biri başka mı? // Takım // Her biri başka
+
+# v120_be_hz_10 hizli_tur
+tr: Buzdolabı kapağı: magnet dolu mu, tertemiz mi? // Magnet dolu // Tertemiz
+
+# v120_be_hz_11 hizli_tur
+tr: Yemek: bir tencere yapıp üç gün mü, her gün taze mi? // Bir tencere, üç gün // Her gün taze
+
+# v120_be_hz_12 hizli_tur
+tr: Bayram temizliği: baştan aşağı mı, göründüğü kadar mı? // Baştan aşağı // Göründüğü kadar
+
+# v120_be_hz_13 hizli_tur
+tr: Gündüz perdeler: ardına kadar açık mı, tül çekili mi? // Ardına kadar açık // Tül çekili
+
+# v120_be_hz_14 hizli_tur
+tr: Yatılı misafire: salonda kanepe mi, ayrı bir oda mı? // Salonda kanepe // Ayrı bir oda
+
+// --- Bize Göre: evin ortak normları (bayrak maddelerinin yerine)
+@ pack=bizim_evde tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_be_bg_01 bize_gore replaces=k_be_rg_02
+tr: Evde bazı işleri büyüdüğümüz evlerdeki gibi değil, kendi usulümüzle yapmak.
+
+# v120_be_bg_02 bize_gore construct=family_boundaries replaces=k_be_rg_03
+tr: Ailelerimizi ziyarete giderken her seferinde elimizde bir şeyle gitmek.
+
+# v120_be_bg_03 bize_gore depth=1 construct=play te=neşe replaces=k_be_rg_07
+tr: Misafir gelmeden önce ortadaki her şeyi aceleyle bir dolaba tıkıştırmak.
+
+# v120_be_bg_04 bize_gore depth=1 replaces=v109_rg_bizim_evde_02
+tr: Yatmadan önce salonu beş dakikada birlikte toplamak.
+
+# v120_be_bg_05 bize_gore replaces=v105_kk_bizim_evde_04
+tr: Eve büyük bir eşya alırken ikimizin de “evet” demesini beklemek.
+
+# v120_be_bg_06 bize_gore
+tr: Ev işlerini ayda bir oturup, o ay kimin neye vakti olduğuna göre yeniden bölüşmek.
+
+# v120_be_bg_07 bize_gore depth=1
+tr: Yemek yerken televizyonun kapalı olması.
+
+# v120_be_bg_08 bize_gore depth=1
+tr: Birimiz yemeği yaptıysa bulaşığı diğerimizin yıkaması.
+
+# v120_be_bg_09 bize_gore depth=1
+tr: Pazar günlerini ev işinden tamamen arındırmak.
+
+# v120_be_bg_10 bize_gore depth=1
+tr: Eve yeni bir şey girince, eski bir şeyi evden çıkarmak.
+
+# v120_be_bg_11 bize_gore depth=1
+tr: Hafta içi akşam yemeğini bir gün önceden planlamak.
+
+// --- Fark Ettim: evdeki görünmez emeği görmek (kıyas yok, sayaç yok)
+@ pack=bizim_evde tone=light depth=2 construct=appreciation te=takdir fu=capitalize ev=algoe_2016
+
+# v120_be_fe_01 fark_ettim
+tr: Bu hafta partnerinin evde sessizce hallettiği, belki kimsenin görmediği bir iş hangisiydi?
+
+# v120_be_fe_02 fark_ettim
+tr: Partnerinin evde yaptığı hangi küçük şey sana “burada düşünülüyorum” dedirtti?
+
+# v120_be_fe_03 fark_ettim
+tr: Partnerinin evde hatırlayıp sessizce hallettiği bir şey sana nasıl iyi geldi?
+
+# v120_be_fe_04 fark_ettim
+tr: Yorgun olduğu bir gün bile partnerinin evde senin için yaptığı bir şey hangisiydi?
+
+# v120_be_fe_05 fark_ettim
+tr: Evin hangi köşesinde partnerinin dokunuşunu görüyorsun? Bu sana onun hakkında ne söylüyor?
+
+# v120_be_fe_06 fark_ettim
+tr: Bu hafta mutfakta ya da sofrada partnerinin gösterdiği bir özen hangisiydi?
+
+# v120_be_fe_07 fark_ettim
+tr: Evi senin için daha rahat bir yer yapan, partnerinin hangi huyunu fark ettin?

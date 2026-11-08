@@ -1,0 +1,233 @@
+// 1.2 Neşter — iletisim: nasıl konuştuğumuz. Çatışmada "kim haklı" değil "ne işe yarıyor";
+// yumuşak başlangıç ve onarım girişimi (Gottman fikirleri, sayıları değil), doğrudan ama yumuşak (Overall 2009, McNulty & Russell 2010).
+
+// Günlük: emir kipindeki iki küçük görev davete çevrildi
+@ pack=iletisim tone=light depth=1 construct=self_disclosure te=yakınlık fu=curiosity
+
+# v120_il_dl_01 daily pres=tiny_challenge replaces=d_113
+tr: Bugün gününden sıradan bir ayrıntıyı birbirinize anlatmaya ne dersiniz? Konuşarak ya da mesajla olur; sen ne anlattın?
+
+# v120_il_dl_02 daily pres=tiny_challenge depth=2 fu=validate replaces=d_117
+tr: Bugün gününüzün iyi ve zor birer anını birbirinize anlatmak ister misiniz? Anlatmak sana nasıl geldi?
+
+// Kaç Kalp: kendi his ve ihtiyacı; ilişkiye not yok
+@ pack=iletisim tone=deep depth=2 construct=repair te=onarım fu=validate
+
+# v120_il_kk_01 kac_kalp replaces=v105_kk_iletisim_02
+tr: Tartışırken sözümü sonuna kadar bitirebildiğimi bilmek beni çok sakinleştiriyor.
+
+# v120_il_kk_02 kac_kalp construct=responsiveness te=duyarlılık replaces=v108_kk_iletisim_02
+tr: Sevgilim bir şey anlatırken, ne demek istediğini tam anlamadan cevap vermemeye çalışıyorum.
+
+# v120_il_kk_03 kac_kalp depth=1 tone=light construct=self_disclosure te=yakınlık fu=curiosity replaces=v108_kk_iletisim_04
+tr: Gün içinde başıma gelen küçük şeyleri akşam sevgilime anlatmayı iple çekiyorum.
+
+# v120_il_kk_04 kac_kalp replaces=v108_kk_iletisim_05
+tr: Haklı olduğumu düşündüğüm bir tartışmada bile, sesimi yükselttiysem özür dilemek bana zor gelmiyor.
+
+# v120_il_kk_05 kac_kalp replaces=v108_kk_iletisim_06
+tr: Tartışma dağılınca “asıl derdimiz neydi?” diye sorulması beni rahatlatıyor.
+
+# v120_il_kk_06 kac_kalp ev=gottman_1998
+tr: Zor bir konuyu suçlamadan açabildiğimde konuşmanın bambaşka aktığını görüyorum.
+
+# v120_il_kk_07 kac_kalp ev=gottman_1998
+tr: Tartışırken küçük bir “orada haklısın” duymak bütün tonumu değiştiriyor.
+
+// Yan Yana: ikisi de kendini anlatır
+@ pack=iletisim tone=light depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_il_pr_01 predict replaces=gs_iletisim_04
+tr: Bir derdini anlatmaya genelde nasıl başlarsın? // Lafı biraz dolandırıp sonra gelirim // Direkt konuya girerim // Önce nasıl hissettiğimi söylerim // Önce yazar, sonra konuşurum
+
+# v120_il_pr_02 predict tone=deep
+tr: Bir ricanı söylemenin senin için en rahat yolu hangisi? // Açık açık söylerim // Şakayla karışık söylerim // Önce nabız yoklarım // Yazarak söylerim
+
+# v120_il_pr_03 predict depth=1 construct=play te=neşe ev=none
+tr: Seninle sohbet açmanın en garanti yolu hangisi? // Bir dedikodu getirmek // Merak ettiğim bir şeyi sormak // Bir yemek teklif etmek // Eski bir anıyı hatırlatmak
+
+# v120_il_pr_04 predict depth=1 construct=curiosity
+tr: İyi bir sohbetin ardından sende en çok ne kalır? // Bir cümle // Bir kahkaha // Yeni bir fikir // Hafiflemiş bir kafa
+
+// Bize Göre: bayrak maddelerinin yerine ortak norm
+@ pack=iletisim tone=deep depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_il_bg_01 bize_gore replaces=rg_iletisim_01
+tr: Gün içinde mesajlara geç ama uzun uzun cevap vermek.
+
+# v120_il_bg_02 bize_gore construct=repair te=onarım replaces=rg_iletisim_03
+tr: Kırgınlığımızı söylemeden önce yazıp toparlamak.
+
+# v120_il_bg_03 bize_gore depth=1 tone=light replaces=rg_iletisim_05
+tr: Bazı mesajlara yalnızca bir emojiyle cevap vermek.
+
+# v120_il_bg_04 bize_gore construct=autonomy replaces=rg_iletisim_06
+tr: Aramızdaki bir tartışmayı yakın bir arkadaşa danışmak.
+
+# v120_il_bg_05 bize_gore replaces=rg_iletisim_09
+tr: Bir konuyu açmak için önce ilgili bir video ya da gönderi paylaşmak.
+
+# v120_il_bg_06 bize_gore depth=1 construct=autonomy replaces=rg_iletisim_10
+tr: Mesajlarda “görüldü” bilgisini kapalı tutmak.
+
+# v120_il_bg_07 bize_gore construct=repair te=onarım
+tr: Kırıldığımızı, ortam çok sakin olmasa da aynı gün söylemek.
+
+# v120_il_bg_08 bize_gore construct=repair te=onarım
+tr: Yatmadan önce zor bir konu açmamak.
+
+# v120_il_bg_09 bize_gore construct=support te=destek
+tr: Bir derdi anlatırken baştan “sadece dinle” ya da “fikrini istiyorum” demek.
+
+# v120_il_bg_10 bize_gore construct=repair te=onarım
+tr: Kırgınlığı şakayla karışık söylemek.
+
+# v120_il_bg_11 bize_gore depth=1 tone=light construct=responsiveness te=yakınlık
+tr: Eve gelince ilk on dakikayı günümüzü anlatmaya ayırmak.
+
+# v120_il_bg_12 bize_gore construct=capitalization te=yakınlık
+tr: Önemli bir haberi önce birbirimize, sonra başkalarına anlatmak.
+
+// Sırala: kendi önceliğini sıralar
+@ pack=iletisim tone=light depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_il_sr_01 sirala construct=responsiveness te=duyarlılık
+tr: Bir sohbetten beni en çok ne koparır? // Telefona bakılması // Sözümün kesilmesi // Hemen çözüm söylenmesi // Konunun başka yere kayması
+
+# v120_il_sr_02 sirala tone=deep construct=repair te=onarım
+tr: Zor bir konu açılırken bana en çok ne yardım eder? // Önceden haber verilmesi // Yürürken açılması // Konunun tek cümleyle söylenmesi // Elimin tutulması // Bir çözüm önerisiyle gelinmesi
+
+# v120_il_sr_03 sirala depth=1 construct=responsiveness te=yakınlık
+tr: Gün içinde sevgilimden en çok hangi mesajı almayı severim? // Bir fotoğraf // “Aklımdasın” // Komik bir video // Akşam için bir plan // Bir sesli mesaj
+
+# v120_il_sr_04 sirala tone=deep
+tr: Bir şeyi açıkça istemek bana en çok hangi konuda zor gelir? // Ev işlerinde // Para konusunda // Ailelerle ilgili konularda // Kendime zaman isterken // Yakınlık isterken
+
+# v120_il_sr_05 sirala depth=1 construct=curiosity
+tr: Akşam sohbetimizde en çok neyi konuşmayı severim? // Günün komik anlarını // İşteki dertleri // Haftanın planlarını // Ortak tanıdıkları // Hayallerimizi
+
+// Bu mu, O mu?: birlikte yaşanan somut seçim
+@ pack=iletisim tone=light depth=1 construct=responsiveness te=yakınlık fu=action
+
+# v120_il_tt_01 this_or_that construct=self_disclosure fu=curiosity replaces=tot_iletisim_03
+tr: Bu akşamki sohbette: anlatan olmak mı, dinleyen olmak mı? // Anlatan olmak // Dinleyen olmak
+
+# v120_il_tt_02 this_or_that
+tr: Bu akşam telefonlar: masada yüzü aşağı mı, başka odada mı? // Masada yüzü aşağı // Başka odada
+
+# v120_il_tt_03 this_or_that
+tr: Akşam sohbeti: kanepede yan yana mı, mutfakta yemek yaparken mi? // Kanepede yan yana // Mutfakta yemek yaparken
+
+# v120_il_tt_04 this_or_that construct=shared_meaning
+tr: Hafta sonu kahvaltısında: haftanın planını konuşmak mı, hiç plan konuşmamak mı? // Planı konuşalım // Hiç plan konuşmayalım
+
+# v120_il_tt_05 this_or_that construct=self_expansion
+tr: Bu hafta bir akşam: dertleşme yürüyüşü mü, telefonsuz bir yemek mi? // Dertleşme yürüyüşü // Telefonsuz bir yemek
+
+# v120_il_tt_06 this_or_that depth=2 tone=deep construct=shared_meaning fu=curiosity
+tr: Önemli bir kararı konuşurken: bir akşamda bitirmek mi, birkaç güne yaymak mı? // Bir akşamda bitirelim // Birkaç güne yayalım
+
+// Sen Olsan Ne Yapardın?: dört makul yol
+@ pack=iletisim tone=deep depth=2 construct=repair te=onarım fu=curiosity
+
+# v120_il_ww_01 what_would_you_do construct=responsiveness te=duyarlılık replaces=wwyd_iletisim_08
+tr: Partnerin heyecanla bir şey anlatırken telefonuna bir iş mesajı düştü. Ne yaparsın? // Sonra okurum, dinlemeye devam ederim // “Bir saniye” deyip hızlıca bakarım // Ona da gösterip kısaca açıklarım // Kısa bir ara isteyip sonra dinlerim
+
+# v120_il_ww_02 what_would_you_do ev=gottman_1998
+tr: Partnerinin bir alışkanlığı bir süredir canını sıkıyor ve bunu söylemek istiyorsun. Ne yaparsın? // Önce iyi giden bir şeyi söyler, sonra açarım // Sakin bir anda dolandırmadan söylerim // Şakayla karışık değinirim // Neye ihtiyacım olduğunu anlatarak açarım
+
+# v120_il_ww_03 what_would_you_do depth=3
+tr: Bir tartışma “kim haklı” yarışına döndü. Ne yaparsın? // “Aslında ne istiyoruz?” diye sorarım // Kısa bir ara öneririm // Onun haklı olduğu yeri söylerim // Konuyu yarına bırakmayı öneririm
+
+// Hangimiz: güçlü yan ve sevimli tuhaflık
+@ pack=iletisim tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_il_wm_01 who_more depth=2 construct=empathic_accuracy te=duyarlılık replaces=who_iletisim_04
+tr: Hangimiz “bir şey yok” dense bile bir şey olduğunu hemen anlar?
+
+# v120_il_wm_02 who_more
+tr: Hangimiz bir hikâyeyi anlatırken daha çok el kol hareketi yapar?
+
+# v120_il_wm_03 who_more
+tr: Hangimiz bir derdi anlatmaya “Sana bir şey diyeceğim” diye başlar?
+
+# v120_il_wm_04 who_more construct=curiosity te=merak
+tr: Hangimiz sönen bir sohbeti güzel bir soruyla yeniden canlandırır?
+
+# v120_il_wm_05 who_more
+tr: Hangimiz telefonda vedalaşmayı daha çok uzatır?
+
+// Hızlı Tur: iletişimden hafif ikilikler
+@ pack=iletisim tone=light depth=1 construct=play te=neşe fu=none
+
+# v120_il_hz_01 hizli_tur
+tr: Komik bir şey görünce: hemen atmak mı, akşam göstermek mi? // Hemen atarım // Akşama saklarım
+
+# v120_il_hz_02 hizli_tur
+tr: Telefonda: arayan olmak mı, aranan olmak mı? // Arayan // Aranan
+
+# v120_il_hz_03 hizli_tur construct=self_disclosure
+tr: Bir olayı anlatırken: kısa ve öz mü, bol ayrıntılı mı? // Kısa ve öz // Bol ayrıntılı
+
+# v120_il_hz_04 hizli_tur
+tr: Mesajın sonunda: emoji mi, nokta mı? // Emoji // Nokta
+
+# v120_il_hz_05 hizli_tur construct=self_disclosure
+tr: Bir haberi anlatırken: önce iyisi mi, önce kötüsü mü? // Önce iyisi // Önce kötüsü
+
+# v120_il_hz_06 hizli_tur construct=self_disclosure
+tr: Yan yana sessizlik: rahatlatır mı, tedirgin eder mi? // Rahatlatır // Tedirgin eder
+
+# v120_il_hz_07 hizli_tur
+tr: Sesli mesajlarım: bir dakikayı geçer mi, kısa mı kalır? // Bir dakikayı geçer // Kısa kalır
+
+# v120_il_hz_08 hizli_tur construct=self_disclosure
+tr: Bir konuya takılınca: hemen sormak mı, önce kendim çözmeye çalışmak mı? // Hemen sormak // Önce kendim çözmek
+
+# v120_il_hz_09 hizli_tur depth=2 construct=repair
+tr: Bir tartışmada önce: ne hissettiğimi mi söylerim, ne istediğimi mi? // Ne hissettiğimi // Ne istediğimi
+
+# v120_il_hz_10 hizli_tur construct=self_expansion
+tr: Uzun bir araba yolunda: çalma listesi mi, uzun bir sohbet mi? // Çalma listesi // Uzun bir sohbet
+
+# v120_il_hz_11 hizli_tur construct=self_disclosure
+tr: Bir şeye kırılınca: yüzümden mi belli olur, sesimden mi? // Yüzümden // Sesimden
+
+// Merdiven: konuşmanın kendisi üzerine, D1 → D3
+@ pack=iletisim tone=deep depth=1 construct=self_disclosure te=yakınlık fu=curiosity
+
+# v120_il_mr_01 merdiven depth=1 tone=light
+tr: Çocukken evde en çok kiminle sohbet ederdin?
+
+# v120_il_mr_02 merdiven depth=1 tone=light
+tr: Telefonda saatlerce konuştuğun ilk kişi kimdi, neler konuşurdunuz?
+
+# v120_il_mr_03 merdiven depth=1 tone=light
+tr: Bir arkadaşınla sadece ikinizin anladığı bir iç şakanız var mı?
+
+# v120_il_mr_04 merdiven depth=1 tone=light
+tr: Büyürken evde sofrada en çok hangi konular konuşulurdu?
+
+# v120_il_mr_05 merdiven depth=2
+tr: Büyürken kendini en çok dinlenmiş hissettiğin büyüğün kimdi?
+
+# v120_il_mr_06 merdiven depth=2 construct=repair
+tr: Biriyle zor bir konuşmayı yapıp sonunda ona daha yakın hissettiğin oldu mu?
+
+# v120_il_mr_07 merdiven depth=2 construct=family_boundaries
+tr: Ailende kırgınlıklar nasıl konuşulurdu, ya da hiç konuşulmaz mıydı?
+
+# v120_il_mr_08 merdiven depth=2
+tr: Bir şeyi söylemekten vazgeçip sonradan “keşke” dediğin bir an var mı?
+
+# v120_il_mr_09 merdiven depth=3 fu=validate
+tr: Benimle konuşurken hangi konuda biraz daha cesur olmak isterdin?
+
+# v120_il_mr_10 merdiven depth=3 fu=validate
+tr: Hangi konuda yanlış anlaşılmak seni en çok yorar?
+
+# v120_il_mr_11 merdiven depth=3 fu=validate
+tr: Bana söylemek için doğru anı beklediğin bir şey var mı?
+
+# v120_il_mr_12 merdiven depth=3 construct=responsiveness fu=validate
+tr: Benimle konuşurken kendini en çok “kendin” hissettiğin an hangisi?

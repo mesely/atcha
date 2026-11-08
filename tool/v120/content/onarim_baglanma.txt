@@ -1,0 +1,116 @@
+// 1.2 Neşter — onarim_baglanma: "kim haklı" değil "ne işe yarıyor". Tarafsız bir arkadaşın gözünden bakmak (Finkel 2013;
+// ledger'da yok, bu yüzden ev=none), onarım sonrası yakınlaşma, ve kaçınmacı eş için biraz zaman/alan meşru (Girme 2015; Overall 2013).
+
+// Günlük
+@ pack=onarim_baglanma tone=deep depth=2 construct=repair te=onarım fu=curiosity
+
+# v120_on_dl_01 daily pres=conversation replaces=v103_onarim_baglanma_04
+tr: Son zamanlarda yanlış anlaşılan bir mesajın oldu mu? Aslında ne demek istemiştin?
+
+// Kaç Kalp
+@ pack=onarim_baglanma tone=deep depth=2 construct=repair te=onarım fu=validate
+
+# v120_on_kk_01 kac_kalp ev=none
+tr: Bir tartışmaya sonradan dışarıdan bakabildiğimde, çoğu zaman o kadar da büyük olmadığını görüyorum.
+
+// Yan Yana
+@ pack=onarim_baglanma tone=deep depth=2 construct=repair te=onarım fu=curiosity
+
+# v120_on_pr_01 predict ev=girme_2015 replaces=v103_onarim_baglanma_12
+tr: Aramız biraz gerginken benden en çok hangisi sana iyi gelir? // Bir çay koymam // Kısa bir mesaj atmam // Sessizce yanına oturmam // Seni biraz kendi hâline bırakmam
+
+# v120_on_pr_02 predict depth=3 ev=none
+tr: Bir tartışmamızı ikimizi de seven bir arkadaşın gözüyle izlesen, ilk neyi fark ederdin? // İkimizin de yorgun olduğunu // Aslında aynı şeyi istediğimizi // Ses tonunun konuyu büyüttüğünü // Asıl derdin başka olduğunu
+
+# v120_on_pr_03 predict depth=3 construct=self_disclosure fu=validate
+tr: Bir kırgınlıktan sonra güvenin yerine gelmesi sende genelde ne kadar sürer? // Konuştuğumuz an // Bir gece uyuyunca // Birkaç gün // Bir şeyin değiştiğini görene kadar
+
+// Bize Göre: bayrak maddelerinin yerine ortak norm
+@ pack=onarim_baglanma tone=deep depth=2 construct=repair te=onarım fu=curiosity
+
+# v120_on_bg_01 bize_gore ev=girme_2015 replaces=v112_ob_rg_01,v112_ob_rg_05
+tr: Tartışma kızışınca birimizin “yirmi dakika ara” deyip başka odaya geçmesi.
+
+# v120_on_bg_02 bize_gore replaces=v112_ob_rg_02
+tr: Tartışmayı aynı gece bitirmeyip ertesi sabaha bırakmak.
+
+# v120_on_bg_03 bize_gore replaces=v112_ob_rg_03
+tr: Özür dilerken kendi tarafımızı da kısaca anlatmak.
+
+# v120_on_bg_04 bize_gore replaces=v112_ob_rg_06
+tr: Barıştıktan sonra konuyu kapatıp bir daha açmamak.
+
+# v120_on_bg_05 bize_gore ev=none
+tr: Bir tartışmayı ertesi gün, ikimizi de seven bir arkadaşın gözüyle yeniden düşünmek.
+
+# v120_on_bg_06 bize_gore tone=light construct=self_expansion te=yakınlık fu=action
+tr: Barıştıktan sonra birlikte dışarı çıkıp küçük bir şey yemek.
+
+# v120_on_bg_07 bize_gore construct=autonomy ev=girme_2015
+tr: Birimiz ara istediğinde, öbürünün peşinden gitmeden beklemesi.
+
+# v120_on_bg_08 bize_gore
+tr: Küs olsak bile yatmadan önce “iyi geceler” demek.
+
+# v120_on_bg_09 bize_gore tone=light
+tr: Kızgınken bile birbirimize lakaplarımızla seslenmek.
+
+# v120_on_bg_10 bize_gore depth=3
+tr: Bir kırgınlığı aylar sonra bile yeniden açabilmek.
+
+# v120_on_bg_11 bize_gore
+tr: Tartışmadan sonra ilk adımı, kim haksızsa onun atması.
+
+// Sırala
+@ pack=onarim_baglanma tone=deep depth=2 construct=repair te=onarım fu=curiosity
+
+# v120_on_sr_01 sirala tone=light te=yakınlık fu=action
+tr: Barıştıktan sonraki gün bizi en çok ne yakınlaştırır? // Birlikte kahvaltı // Gün içinde tatlı bir mesaj // Akşam kısa bir yürüyüş // Konuyu bir kez daha sakince konuşmak // Hiç konuyu açmadan güzel bir akşam
+
+# v120_on_sr_02 sirala
+tr: Aynı tartışmanın tekrar etmemesi için en çok neye ihtiyacımız var? // Asıl derdi bulmaya // Küçük bir anlaşmaya // Yorgunken konuşmamaya // Arada bir hâl hatır sormaya // Biraz sabra
+
+# v120_on_sr_03 sirala tone=light
+tr: Aramızdaki bir tartışmayı en çok ne büyütür? // Yorgunluk // Açlık // Yanlış zamanlama // Telefon ya da ekran // Araya giren başka bir dert
+
+# v120_on_sr_04 sirala depth=3
+tr: Bir kırgınlıktan sonra güveni en çok ne onarır? // Sözlerin tutulması // Açık bir konuşma // Biraz zaman // Küçük ama düzenli jestler // Bir şeyin gerçekten değiştiğini görmek
+
+# v120_on_sr_05 sirala depth=3 construct=responsiveness te=duyarlılık fu=validate
+tr: Kırgın olduğumu söylerken en çok neye ihtiyaç duyarım? // Sözümün kesilmemesi // Hemen savunmaya geçilmemesi // Bir soru sorulması // Biraz zaman tanınması // Elimin tutulması
+
+// Bu mu, O mu?
+@ pack=onarim_baglanma tone=light depth=1 construct=repair te=onarım fu=curiosity
+
+# v120_on_tt_01 this_or_that construct=play te=neşe
+tr: Barışma şakası: bir iç şakamız mı, kendimle dalga geçmek mi? // Bir iç şakamız // Kendimle dalga geçmek
+
+# v120_on_tt_02 this_or_that depth=2 construct=autonomy
+tr: Ara verdiğimizde: evde ayrı odalarda mı, dışarıda kısa bir yürüyüş mü? // Evde ayrı odalarda // Dışarıda kısa bir yürüyüş
+
+// Sen Olsan Ne Yapardın?
+@ pack=onarim_baglanma tone=deep depth=2 construct=repair te=onarım fu=curiosity
+
+# v120_on_ww_01 what_would_you_do depth=3 ev=none
+tr: Aynı konuda yine tartıştınız. Ertesi gün ne yaparsın? // Olanı tarafsız birinin gözüyle düşünürüm // Konuyu sakin bir anda yeniden açarım // Kalıbı bozacak yeni bir yol öneririm // Biraz zaman geçmesine izin veririm
+
+// Fark Ettim: onarımda eşi görmek (Algoe 2016: "sen"i teşekküre koy)
+@ pack=onarim_baglanma tone=deep depth=2 construct=appreciation te=takdir fu=capitalize
+
+# v120_on_fe_01 fark_ettim
+tr: Son bir gerginlikte ortamı yumuşatmak için yaptığı küçük bir şey neydi?
+
+# v120_on_fe_02 fark_ettim construct=responsiveness te=duyarlılık
+tr: Bir anlaşmazlıkta seni gerçekten dinlemeye çalıştığını fark ettiğin bir an oldu mu?
+
+# v120_on_fe_03 fark_ettim depth=3
+tr: Kırgınken bile sana nazik kaldığı bir an hangisiydi?
+
+# v120_on_fe_04 fark_ettim tone=light depth=1
+tr: Barıştıktan sonra yaptığı ve seni gülümseten bir şey neydi?
+
+# v120_on_fe_05 fark_ettim
+tr: Onun özür dileme biçiminde sevdiğin bir şey var mı?
+
+# v120_on_fe_06 fark_ettim depth=3 ev=algoe_2016
+tr: Zor bir konuşmada sabrını fark ettiğin bir an, sana onun hakkında ne anlattı?

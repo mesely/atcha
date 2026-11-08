@@ -1,0 +1,102 @@
+// 1.2 neşter — dugun_nisan: kız isteme, kına, takı, nikâh; kültürel zenginlik korunur.
+// Masraf ve aile baskısı maddeleri "ikimiz nasıl karar veririz" ekseninde.
+
+@ pack=dugun_nisan tone=light depth=2 construct=shared_meaning te=merak fu=curiosity
+
+// Bize Göre
+# v120_dn_bg_01 bize_gore construct=family_boundaries replaces=k_dn_rg_03
+tr: Kız istemeden önce iki aileyi resmî olmayan küçük bir buluşmada tanıştırmak.
+
+# v120_dn_bg_02 bize_gore construct=family_boundaries replaces=v109_rg_dugun_nisan_02
+tr: Düğün masrafını iki ailenin, imkânlarına göre farklı oranlarda paylaşması.
+
+# v120_dn_bg_03 bize_gore construct=play te=neşe depth=1
+tr: Kız isteme gecesinde tuzlu kahve şakasını yaşatmak.
+
+# v120_dn_bg_04 bize_gore
+tr: Kına gecesini gelin ve damat tarafının birlikte yapması.
+
+# v120_dn_bg_05 bize_gore construct=play te=neşe depth=1
+tr: Nikâhta 'evet' derken ayağa basma geleneğini yaşatmak.
+
+# v120_dn_bg_06 bize_gore construct=family_boundaries
+tr: Düğünde bir geleneği sırf büyükler istiyor diye yaşatmak.
+
+# v120_dn_bg_07 bize_gore construct=family_boundaries
+tr: Düğün tarihini aile büyüklerinin en uygun olduğu güne göre seçmek.
+
+# v120_dn_bg_08 bize_gore construct=play te=neşe depth=1
+tr: Gelin alırken kapıyı tutan kardeşe bahşiş vermek.
+
+# v120_dn_bg_09 bize_gore
+tr: Düğünden önce birbirimizi gelinlik ya da damatlıkla görmemek.
+
+# v120_dn_bg_10 bize_gore depth=1
+tr: Nişan yüzüğünü düğünden sonra da takmaya devam etmek.
+
+# v120_dn_bg_11 bize_gore
+tr: Hayalimizdeki düğün için kredi çekmeyi göze almak.
+
+// Kaç Kalp
+# v120_dn_kk_01 kac_kalp construct=self_disclosure replaces=v105_kk_dugun_nisan_04
+tr: Büyük bir düğün yerine uzun bir balayı bana daha cazip geliyor.
+
+# v120_dn_kk_02 kac_kalp construct=self_disclosure replaces=v105_kk_dugun_nisan_05
+tr: Sürpriz bir evlilik teklifi fikri bana çok romantik geliyor.
+
+# v120_dn_kk_03 kac_kalp construct=self_disclosure fu=validate replaces=v109_kk_dugun_nisan_01
+tr: Davetli listesinden birini çıkarmak bana çok zor geliyor.
+
+# v120_dn_kk_04 kac_kalp replaces=v109_kk_dugun_nisan_02
+tr: Düğün bütçesini konuşurken rakamları açık açık masaya koymak beni rahatlatıyor.
+
+# v120_dn_kk_05 kac_kalp construct=self_disclosure
+tr: Kına gecesinin o buruk havası beni her seferinde duygulandırıyor.
+
+# v120_dn_kk_06 kac_kalp construct=family_boundaries
+tr: Takı töreni gibi geleneklerin iki aileyi yakınlaştırdığını düşünüyorum.
+
+# v120_dn_kk_07 kac_kalp
+tr: Düğünde herkesten önce ikimizin keyif almasını önemsiyorum.
+
+# v120_dn_kk_08 kac_kalp construct=support
+tr: Düğün telaşında bile birbirimize küçük molalar ayırmak bana iyi gelir.
+
+// Merdiven
+@ pack=dugun_nisan tone=light depth=2 construct=self_disclosure te=yakınlık fu=curiosity
+
+# v120_dn_md_01 merdiven depth=1 te=neşe
+tr: Çocukken bir düğünde yaptığın bir yaramazlık hatırlıyor musun?
+
+# v120_dn_md_02 merdiven depth=1
+tr: Ailende düğün fotoğrafına bakmayı en çok sevdiğin kişi kim?
+
+# v120_dn_md_03 merdiven depth=1
+tr: Nikâh şekeri, davetiye gibi sakladığın küçük bir düğün hatırası var mı?
+
+# v120_dn_md_04 merdiven depth=1 te=neşe
+tr: Gördüğün en sıra dışı düğün eğlencesi neydi?
+
+# v120_dn_md_05 merdiven depth=2
+tr: Annenle babanın nasıl evlendiğini ilk kimden, nasıl duymuştun?
+
+# v120_dn_md_06 merdiven depth=2
+tr: Kına gecesinde okunan türkülerden hangisi sana dokunuyor?
+
+# v120_dn_md_07 merdiven depth=2
+tr: Bir düğünde 'ben de böyle bir an isterdim' dediğin oldu mu?
+
+# v120_dn_md_08 merdiven depth=2
+tr: Bir aile büyüğünün evlilik hakkında sana söylediği, aklında kalan bir söz var mı?
+
+# v120_dn_md_09 merdiven depth=3 tone=deep fu=validate
+tr: Bir düğünde ailenden kimin yanında olmasını en çok isterdin, neden?
+
+# v120_dn_md_10 merdiven depth=3 tone=deep construct=shared_meaning
+tr: Evlilik sözü senin için en çok neyi ifade ediyor?
+
+# v120_dn_md_11 merdiven depth=3 tone=deep construct=family_boundaries fu=validate
+tr: Ailelerin beklentileriyle kendi isteklerin arasında kaldığında sana en çok ne iyi gelir?
+
+# v120_dn_md_12 merdiven depth=3 tone=deep construct=family_boundaries
+tr: Ailelerimizin birbirine kaynaşması senin için ne anlam taşıyor?

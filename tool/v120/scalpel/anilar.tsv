@@ -1,0 +1,118 @@
+d_016	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_023	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_031	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_040	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_051	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_062	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_069	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_080	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_101	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_102	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_104	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_106	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_108	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_211	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_213	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_215	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_216	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_217	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_218	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_220	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_221	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_222	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_223	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_225	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_226	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_227	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_228	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_230	keep	K		somut ortak anı, iki cevap yan yana sohbet açıyor
+d_099	cut	C8		d_017 (çocukken olmak istediğin kişi) aynı fikri daha derin soruyor
+d_103	cut	C8 R5		d_016 ile aynı an; ayrıca "anlat." emriyle bitiyor
+d_107	retag	R6	construct=support	zor günde yanında olmak: güvenli liman
+d_212	rewrite	R1		bakış açısı karışık ("güldüğüm anı" kimin?); ikimizin anına çevrildi
+d_214	rewrite	R1		"ne konuşmuştuk" hatırlanamaz bilgi; bekleme anına çevrildi
+d_219	cut	C7		ilk sesli mesajın içeriği hatırlanmaz, "bilmiyorum" üretir
+d_224	cut	C8		d_215 ve d_102 ile aynı (ilk yemek önerileri)
+d_229	cut	C7		çok dar; çoğu çift için cevapsız
+v112_an_hz_02	keep	K		hikâyemize bağlı hızlı seçim
+v112_an_hz_04	keep	K		hikâyemize bağlı hızlı seçim
+v112_an_hz_05	keep	K		hikâyemize bağlı hızlı seçim
+v112_an_hz_07	keep	K		hikâyemize bağlı hızlı seçim
+v112_an_hz_01	retag	R6	construct=play	hızlı tercih; ortak anlam değil oyun
+v112_an_hz_03	retag	R6	construct=play	hızlı tercih; ortak anlam değil oyun
+v112_an_hz_06	retag	R6	construct=play	hızlı tercih; ortak anlam değil oyun
+v112_an_hz_08	retag	R6	construct=play	hızlı tercih; ortak anlam değil oyun
+v112_an_hz_09	retag	R6	construct=play	hızlı tercih; ortak anlam değil oyun
+v112_an_hz_10	retag	R6	construct=play	hızlı tercih; ortak anlam değil oyun
+v112_an_hz_11	retag	R6	construct=play	hızlı tercih; ortak anlam değil oyun
+v112_an_kk_01	keep	K		kendi hissi, puanlama yok
+v112_an_kk_02	keep	K		kendi hissi, puanlama yok
+v112_an_kk_03	keep	K		kendi hissi, puanlama yok
+v112_an_kk_04	keep	K		kendi hissi, puanlama yok
+v112_an_kk_05	keep	K		kendi hissi, puanlama yok
+v112_an_kk_06	keep	K		kendi hissi, puanlama yok
+v112_an_kk_07	keep	K		kendi hissi, puanlama yok
+v112_an_kk_08	keep	K		kendi hissi, puanlama yok
+v112_an_kk_09	keep	K		kendi hissi, puanlama yok
+v112_an_kk_10	keep	K		kendi hissi, puanlama yok
+gs_anilar_01	cut	C7		ne giydin: tek kelimelik bilgi
+gs_anilar_02	retag	R6	construct=play	eğlenceli yan yana; empatik isabet değil
+gs_anilar_03	cut	C8		d_106 (ilk mesajlaşmalardan bir cümle) ile aynı
+gs_anilar_04	rewrite	C4 R3		"beni ne kadar sık düşünüyordun" yatırım ölçüsü; somut anlara çevrildi
+gs_anilar_05	cut	C7		ilk fotoğrafta ne yapıyordun: trivia
+gs_anilar_06	rewrite	R2		metin bilgi sorusu; gülümseten seçenekli hikâyeye çevrildi
+gs_anilar_07	cut	C7		çocukluk hikâyesinde kim vardı: hafıza sınavı
+pr_anilar_01	cut	C7		mesajlaşma saati: bilgi
+pr_anilar_02	cut	C1 C7		ilk buluşmanın mevsimi: aynı cevap sınavı
+pr_anilar_03	keep	K		güvenin ilk anı: güçlü, kişisel
+pr_anilar_04	retag	R6	construct=self_disclosure	kendi heyecanını anlatıyor
+pr_anilar_05	retag	R6	construct=shared_meaning	birlikte gülünen aksilik: ortak hikâye
+pr_anilar_06	cut	C7		anıları ne kadar iyi hatırlarsın: sohbet bırakmıyor
+pr_anilar_07	retag	R6	construct=self_disclosure	kendi çekingenliğini anlatıyor
+pr_anilar_08	cut	C8		gs_anilar_06 yeniden yazımıyla aynı (ilk konuşmalarda neredeydin)
+pr_anilar_09	cut	C7		ilk önerilen dizi: trivia
+pr_anilar_10	cut	C7		arkadaş tanışmasında kim vardı: trivia
+pr_anilar_11	cut	C7		ilk gönderilen şarkı: trivia ("ilk X" yığını)
+v112_an_pr_01	keep	K		hikâyenin hangi bölümü: hikâye çağırıyor
+v112_an_pr_02	keep	K		tek cümlelik hikâye: güçlü
+v112_an_pr_03	keep	K		davranış + gerekçe
+v112_an_rg_01	rewrite	R3		bayrak emekli → bize_gore (anıyı düzeltmek)
+v112_an_rg_02	cut	C8		ortak fotoğrafı sormadan paylaşmak sinirlar/sosyal_hayatta var (k_sn_tot_11, d_255)
+v112_an_rg_03	rewrite	R3		bayrak emekli → bize_gore
+v112_an_rg_04	rewrite	R3		bayrak emekli → bize_gore
+v112_an_rg_05	rewrite	R3		bayrak emekli → bize_gore
+v112_an_sr_01	keep	K		öncelik farkı sohbet açıyor
+v112_an_sr_02	keep	K		öncelik farkı sohbet açıyor
+v112_an_sr_03	keep	K		öncelik farkı sohbet açıyor
+v112_an_sr_04	keep	K		öncelik farkı sohbet açıyor
+v112_an_sr_05	keep	K		öncelik farkı sohbet açıyor
+tot_anilar_01	keep	K		hikâyemize bağlı ikilik
+tot_anilar_02	cut	C7		fotoğraf mı video mu: bağlamsız
+tot_anilar_03	cut	C7		eski/yeni şarkı: bağlamsız
+tot_anilar_04	cut	C8		anı saklama yolu v112_an_sr_03, v112_an_pr_03, hz_01 ile tekrar
+tot_anilar_05	rewrite	R1 C7		soyut "nostalji mi"; birlikte yapılacak somut seçime bağlandı
+tot_anilar_06	keep	K		kişisel geçmiş, gerekçe çağırıyor
+tot_anilar_07	cut	C7		bayram mı yılbaşı mı: bağlamsız, gelenek konusunun işi
+tot_anilar_08	cut	C7		yaz/kış anıları: bilgi taşımıyor
+wyr_anilar_01	keep	K		iki anlamlı gün arasında seçim
+wyr_anilar_02	keep	K		somut
+wyr_anilar_03	cut	C8		d_080 (eski fotoğraflar mı mesajlar mı) ile aynı
+wyr_anilar_04	cut	C8		v112_an_sr_01 (bir anıyı ne canlandırır) ile aynı
+wyr_anilar_05	keep	K		büyük macera mı sıradan gün mü: anlamlı
+wyr_anilar_06	keep	K		birlikte yapılacak bir şey
+wyr_anilar_07	keep	K		ortak anlatım fikri
+v112_an_ww_01	keep	K		dört makul yol
+v112_an_ww_03	keep	K		dört makul yol
+v112_an_ww_04	keep	K		dört makul yol
+v112_an_ww_05	keep	K		dört makul yol
+v112_an_ww_06	keep	K		dört makul yol
+v109_who_anilar_01	keep	K		sevimli hafıza farkı
+v109_who_anilar_02	keep	K		sevimli
+who_anilar_01	cut	C8		v109_who_anilar_01 ile aynı
+who_anilar_02	keep	K		alışkanlık
+who_anilar_03	keep	K		sevimli
+who_anilar_04	cut	C4		kim daha heyecanlıydı: yatırım karşılaştırması
+who_anilar_05	keep	K		alışkanlık
+who_anilar_06	keep	K		alışkanlık
+who_anilar_07	keep	K		sevimli tuhaflık
+who_anilar_08	keep	K		sevimli

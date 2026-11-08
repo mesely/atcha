@@ -1,0 +1,101 @@
+k_sn_d_01	retag	R6	construct=autonomy	kendine ait akşam: özerklik
+k_sn_d_02	keep	K		güven veren küçük davranış, takdir
+k_sn_d_03	keep	K		'eve geldim' mesajının anlamı: kontrol değil anlam sorusu
+k_sn_d_04	keep	K		hafif, merak uyandırıyor
+k_sn_d_05	keep	K		hafif, gülümseten açılış
+k_sn_d_06	keep	K		sınır nasıl karşılansın: tam isabet
+k_sn_d_07	keep	K		güvenin büyüdüğü an
+k_sn_d_08	retag	R6	construct=autonomy	ilişkide 'ben' kalmak
+k_sn_d_09	keep	K		haber verme tarzı, seçenekler eşit ve makul
+k_sn_d_10	keep	K		paylaşım normu, tüm seçenekler meşru
+k_sn_d_11	cut	C8		pr_birlikte_yasam_01 ile aynı fikir (tek başına ne iyi gelir)
+k_sn_d_12	retag	R6	construct=self_disclosure	fikir sorma, 'kendi zevkim' meşru; merak değil açılma
+k_sn_d_13	keep	K		'Neredesin?' nasıl gelir: his sorusu, kontrolü normalleştirmiyor
+k_sn_d_14	keep	K		durumsal, gönüllü konum paylaşımı; 'gerek görmem' açık; sürekli takip değil
+k_sn_d_15	retag	R6	construct=autonomy	kendi kafana göre takılmak
+k_sn_d_16	cut	C2 C8		eşi örtük puanlıyor; v108_kk_sinirlar_01 aynı fikir
+k_sn_d_17	cut	C2		ilişkiyi puanlıyor
+k_sn_d_18	retag	R6	construct=autonomy	kendi arkadaşlarına vakit
+k_sn_d_19	keep	K		haberleşme ritmi tercihi
+k_sn_d_20	retag	R6	construct=autonomy	tek başına mı arkadaşlarla mı
+v107_d_01	keep	K		geç cevap: içten açılma, seçenekler makul
+v107_d_02	keep	K		dışarıdan ilgi: seçeneklerin hepsi meşru
+v107_d_03	keep	K		masada telefon normu
+v107_d_04	keep	K		eski sevgili düşündürür mü: kendi hissi
+v107_d_23	cut	C8		k_sn_d_08 ile aynı fikir (benim alanım)
+v105_kk_sinirlar_01	rewrite	C5 R1		'telefonu karıştırmak doğru değil' karıştırmayı tartışmaya açıyor → telefonun özel kalması kendi cümlesi
+v105_kk_sinirlar_02	cut	C6 C8		bariz norm; v108_kk_sinirlar_03 aynı fikir
+v105_kk_sinirlar_03	rewrite	R3		makul çiftler farklı düşünür → bize_gore
+v105_kk_sinirlar_04	cut	C8		k_sn_d_10 paylaşım normunu zaten soruyor
+v105_kk_sinirlar_05	rewrite	R7 R3		'partnerim' yasak biçim; iyi fikir → bize_gore
+v105_kk_sinirlar_06	cut	C2		eşi puanlıyor + 'partnerim'
+v107_kk_01	cut	C2 C8		ilişkiyi puanlıyor; v107_d_01 geç cevap fikrini taşıyor
+v107_kk_02	cut	C2 C5		ilişki puanı, telefona bakmayı ölçek ucu yapıyor
+v108_kk_sinirlar_01	retag	R6	construct=autonomy	hayır diyebilmek
+v108_kk_sinirlar_02	cut	C2 C8		'karışmadan saygı duyarız' ilişki puanı; yeni özerklik kalpleri taşıyor
+v108_kk_sinirlar_03	retag	R6	construct=autonomy	tek başına zamanın iyi gelmesi
+v108_kk_sinirlar_04	rewrite	R1		'ortak paylaşımlar' belirsiz → hazır değilim diyebilmek
+v108_kk_sinirlar_05	cut	C2 C8		'birlikte konuşuruz' ilişki puanı; k_sn_d_10 aynı fikir
+v108_kk_sinirlar_06	cut	C8		v112_ki_kk_01 aynı fikir; 'partnerim' yasak
+k_sn_pr_01	cut	C5		kıyafete karışmayı veri kabul ediyor, 'bu seferlik değiştiririm' boyun eğmeyi eşit seçenek yapıyor
+k_sn_pr_02	cut	C5		kıyafete karışmayı tartışılır gösteriyor; 'partnerim'
+k_sn_pr_03	retag	R6	construct=self_disclosure depth=3	eski sevgili sınırı: kendi açılması
+k_sn_pr_04	cut	C8		kiskanclik/pr_kiskanclik_02 aynı fikir
+k_sn_pr_05	cut	C5 C8		'makul dönüş saati' sokağa çıkma saati çağrışımı; yeni bize_gore 'ne zaman döneceğini söylemek'
+k_sn_pr_06	retag	R6	construct=autonomy	paylaşılmasını istemediğin şey: mahremiyet
+k_sn_pr_07	retag	R6	construct=autonomy	yalnızlık ihtiyacının işareti
+k_sn_pr_08	cut	C5		şifre bilmeyi eşit tercih gibi sunuyor
+k_sn_pr_09	retag	R6	construct=autonomy	kendi arkadaşlıkların
+k_sn_pr_10	retag	R6	construct=autonomy	ayrıyken evde ne yaparsın
+k_sn_pr_11	retag	R6	construct=self_disclosure	kendini anlatma, tahmin değil
+k_sn_pr_12	retag	R6	construct=self_disclosure	kendi tutumun
+k_sn_pr_13	retag	R6	construct=self_disclosure	haberleşmeme hissi
+k_sn_pr_14	retag	R6	construct=autonomy	arkadaş buluşmasında alan
+k_sn_rg_01	cut	C5		kıyafete karışma: norm değil ihlal
+k_sn_rg_02	cut	C6		bariz
+k_sn_rg_03	cut	C5		story izleyenlerini kontrol: ihlal
+k_sn_rg_04	cut	C5		şifre: kontrol davranışı
+k_sn_rg_05	cut	C5 C6		saat başı 'neredesin': kontrol
+k_sn_rg_06	cut	C5		arkadaşıyla görüşmeyi bırakma isteği: kontrol
+k_sn_rg_07	rewrite	C6 R3		bariz yeşil → haftada bir kendi akşamı bize_gore
+k_sn_rg_08	rewrite	C6 R3		→ eşin arkadaşlarıyla ayrıca arkadaşlık bize_gore
+v109_rg_sinirlar_01	cut	C6		bariz
+v109_rg_sinirlar_02	cut	C5		telefonu karıştırma: ihlal
+k_sn_tot_01	cut	C7 C8		haber verme fikri d_09'da; bağlamsız
+k_sn_tot_02	retag	R6	construct=support	zor gün sonrası ihtiyaç
+k_sn_tot_03	retag	R6	construct=autonomy depth=1	ayrı profil: küçük, somut alan
+k_sn_tot_04	cut	C8		wwyd_kiskanclik_04 aynı fikir
+k_sn_tot_05	keep	K		arkadaş ortamında yan yana mı
+k_sn_tot_06	rewrite	C5 R3		'dönüş saati' kural gibi → bilgi paylaşma normu bize_gore
+k_sn_tot_07	retag	R6	construct=autonomy	kendine ayrılan zamanın ritmi
+k_sn_tot_08	cut	C8		konum: k_sn_d_14 aynı fikir
+k_sn_tot_09	retag	R6	construct=autonomy	ortak/ayrı arkadaş çevresi
+k_sn_tot_10	cut	C5		eski sevgiliden mesajı 'göstermek' raporlama yükümlülüğü gibi
+k_sn_tot_11	rewrite	R3		paylaşmadan önce sormak gerçek bir norm → bize_gore
+k_sn_tot_12	cut	C8		v108_tot_kiskanclik_04 aynı ikilik
+k_sn_tot_13	keep	K		güven inancı: yan yana iyi sohbet
+k_sn_tot_14	retag	R6	construct=autonomy	iş kutlamasına tek başına
+k_sn_wwyd_01	retag	R6	construct=autonomy	'karar onun' çerçevesi sağlıklı norm
+k_sn_wwyd_02	cut	C5		şifre isteğine 'saklayacak bir şeyim yok' / 'karşılıklı olursa' eşit seçenek
+k_sn_wwyd_03	cut	C8		k_sn_d_09 ile aynı seçenekler
+k_sn_wwyd_04	keep	K		art arda 'neredesin' alan tarafın tepkisi; bunaldım demek meşru
+k_sn_wwyd_05	keep	K		eski sevgilinin düğünü: seçenekler makul
+k_sn_wwyd_06	keep	K		paylaşım farkı, orta yol
+k_sn_wwyd_07	retag	R6	construct=autonomy	kendi arkadaşının daveti
+k_sn_wwyd_08	retag	R6	construct=autonomy	eşin kendi hafta sonu
+k_sn_wwyd_09	keep	K		üçüncü kişiye sınır
+k_sn_wwyd_10	keep	K		küçük batma, önce kendine sormak
+k_sn_wwyd_11	cut	C5		'göz ucuyla bakarım' telefona bakmayı eşit seçenek yapıyor
+k_sn_wwyd_12	cut	C5		sürekli konum isteği; 'karşılıklı olursa açarım' takibi normalleştiriyor
+k_sn_wwyd_13	keep	K		eşi korumak: seçenekler makul
+k_sn_wwyd_14	cut	C8		v108_wwyd_evlilik_05 aynı senaryo
+k_sn_who_01	keep	K		sevimli tuhaflık
+k_sn_who_02	keep	K		kendi story'si, eşi denetleme değil; sevimli
+k_sn_who_03	cut	C3		'unutur' olumsuz atıf ve rapor verme görevi çağrışımı
+k_sn_who_04	keep	K		sevimli
+k_sn_who_05	keep	K		sevimli
+k_sn_who_06	keep	K		sevimli
+k_sn_who_07	keep	K		sevimli
+k_sn_who_08	keep	K		sevimli
+k_sn_who_09	keep	K		sevimli
+k_sn_who_10	cut	C3		'kim kıskanır' ima ediyor

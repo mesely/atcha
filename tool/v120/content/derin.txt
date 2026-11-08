@@ -1,0 +1,215 @@
+// 1.2 Neşter — derin: kendini anlatmak. İnsanlar derin sohbetin ne kadar iyi geleceğini küçümser (Kardas 2022);
+// sırayla açılmak tek taraflı açılmadan daha çok yakınlık doğurur (Sprecher 2013). Aron'un 36 sorusu kopyalanmadı.
+
+// Günlük
+@ pack=derin tone=deep depth=2 construct=shared_meaning te=hayal fu=curiosity
+
+# v120_de_dl_01 daily pres=conversation replaces=d_064
+tr: Sıradan bir salı akşamını sana “işte iyi bir hayat bu” dedirtecek ne olurdu?
+
+// Kaç Kalp: kendi hissi; eşe ya da ilişkiye not yok
+@ pack=derin tone=deep depth=2 construct=self_disclosure te=yakınlık fu=validate
+
+# v120_de_kk_01 kac_kalp replaces=v105_kk_derin_01
+tr: Kusurlarımı saklamadığım yerde kendimi evimde hissediyorum.
+
+# v120_de_kk_02 kac_kalp depth=3 replaces=v105_kk_derin_03
+tr: Kırılgan bir hâlimi göstermek benim için hâlâ cesaret isteyen bir şey.
+
+# v120_de_kk_03 kac_kalp construct=self_expansion fu=capitalize replaces=v105_kk_derin_06
+tr: Son zamanlarda kendimde sevdiğim bir değişimi fark ediyorum.
+
+# v120_de_kk_04 kac_kalp construct=curiosity ev=kardas_2022
+tr: Derin bir sohbete başlarken biraz çekinsem de, sonunda hep “iyi ki konuşmuşuz” diyorum.
+
+# v120_de_kk_05 kac_kalp ev=sprecher_2013
+tr: Bir şeyi anlatırken karşımdakinin de kendinden bir şey anlatması beni daha rahat açıyor.
+
+# v120_de_kk_06 kac_kalp depth=1 tone=light construct=curiosity fu=curiosity
+tr: Bana sorulan iyi bir soru, günümü güzelleştirmeye yetiyor.
+
+# v120_de_kk_07 kac_kalp fu=curiosity
+tr: Kendimle ilgili yeni bir şeyi sesli düşünürken keşfetmeyi seviyorum.
+
+# v120_de_kk_08 kac_kalp
+tr: Çocukluğumdan bir şey anlatırken bazen kendimi yeniden tanıyorum.
+
+# v120_de_kk_09 kac_kalp depth=3 construct=support te=destek
+tr: Geleceğe dair bir korkumu söyleyince, o korku biraz küçülüyor.
+
+# v120_de_kk_10 kac_kalp construct=curiosity ev=kardas_2022
+tr: Ciddi bir konuyu konuştuğumuz bir akşam, eğlenceli bir akşam kadar aklımda kalıyor.
+
+# v120_de_kk_11 kac_kalp construct=responsiveness te=duyarlılık
+tr: Bir derdimi anlatmadan önce, karşımdakinin gerçekten merak ettiğini görmek istiyorum.
+
+// Yan Yana
+@ pack=derin tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_de_pr_01 predict replaces=pr_derin_08
+tr: Bir şeyi yapamayacağını düşündüğünde cesareti en çok nereden bulursun? // Yakın bir arkadaşımdan // Beni büyütenlerden // Kendi kendime konuşarak // Daha önce başardığım bir şeyden
+
+// Sırala
+@ pack=derin tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_de_sr_01 sirala construct=self_expansion fu=action replaces=v105_sr_derin_01
+tr: Önümüzdeki ay ilişkimize en çok ne katmak isterim? // Daha çok kahkaha // Daha çok baş başa vakit // Daha çok yenilik // Daha çok derin sohbet // Daha çok dokunuş
+
+# v120_de_sr_02 sirala construct=shared_meaning te=hayal replaces=v105_sr_derin_03
+tr: Önümüzdeki birkaç yılda hayatımda en çok neye yer açmak isterim? // Aileme // İşime // Sağlığıma // Arkadaşlarıma // Kendime ait bir uğraşa
+
+# v120_de_sr_03 sirala construct=repair te=onarım fu=validate replaces=v105_sr_derin_04
+tr: Bir tartışmada beni en çok ne yaralar? // Sesin yükselmesi // Cevapsız kalmak // Alaycı bir ton // Geçmişin açılması
+
+# v120_de_sr_04 sirala tone=light replaces=v105_sr_derin_05
+tr: Sıradan bir günü benim için güzel yapan ne? // Sevdiğim insanlar // Küçük bir başarı // Biraz huzur // Yeni bir şey denemek
+
+# v120_de_sr_05 sirala construct=shared_meaning te=hayal replaces=v105_sr_derin_06
+tr: Gelecekte beni en çok ne heyecanlandırıyor? // Yeni bir şehir // Büyüyen bir aile // Bir hayali gerçekleştirmek // Sakin bir hayat
+
+# v120_de_sr_06 sirala construct=curiosity ev=kardas_2022,sprecher_2013
+tr: Bir sohbeti benim için derin yapan ne? // Acele edilmemesi // Karşılıklı açılmak // İyi bir takip sorusu // Gece saatleri // Telefonların uzakta olması
+
+# v120_de_sr_07 sirala depth=3
+tr: Kendimle ilgili en kolay hangisini anlatırım? // Hayallerimi // Korkularımı // Çocukluğumu // Pişmanlıklarımı // Gurur duyduklarımı
+
+# v120_de_sr_08 sirala
+tr: Zor bir kararda en çok neye kulak veririm? // İçimdeki sese // Mantığıma // Geçmiş tecrübelerime // Güvendiğim birinin fikrine
+
+// Bu mu, O mu?
+@ pack=derin tone=light depth=1 construct=curiosity te=merak fu=curiosity
+
+# v120_de_tt_01 this_or_that replaces=tot_derin_02
+tr: Bu akşamki sohbet: eski anılarımız mı, gelecek hayallerimiz mi? // Eski anılarımız // Gelecek hayallerimiz
+
+# v120_de_tt_02 this_or_that depth=2 construct=self_disclosure replaces=tot_derin_04
+tr: Yılın geri kalanından: biraz daha huzur mu, biraz daha heyecan mı? // Biraz daha huzur // Biraz daha heyecan
+
+# v120_de_tt_03 this_or_that construct=self_expansion fu=action
+tr: Bu hafta sonu: yeni bir yerde uzun bir yürüyüş mü, evde gece yarısına kadar sohbet mi? // Yeni bir yerde yürüyüş // Evde gece yarısı sohbeti
+
+# v120_de_tt_04 this_or_that depth=2 construct=self_disclosure
+tr: Bir mektup: on yıl önceki kendine mi, on yıl sonraki kendine mi? // On yıl önceki kendime // On yıl sonraki kendime
+
+// Sen Olsan Ne Yapardın?
+@ pack=derin tone=deep depth=2 construct=responsiveness te=duyarlılık fu=curiosity
+
+# v120_de_ww_01 what_would_you_do construct=autonomy replaces=v108_wwyd_derin_03
+tr: Eski bir arkadaşın aniden hayatına geri döndü ve partnerin bundan biraz tedirgin. Ne yaparsın? // Ona nedenini sorar, dinlerim // Arkadaşımla sınırları açıkça konuşurum // Birlikte buluşmayı teklif ederim // Biraz zaman geçince yeniden konuşuruz
+
+# v120_de_ww_02 what_would_you_do depth=3 construct=support te=destek ev=drigotas_1999 replaces=v108_wwyd_derin_05
+tr: Partnerin, onun için çok önemli bir hayalinden vazgeçmeyi düşündüğünü söyledi. Ne yaparsın? // Neden vazgeçmek istediğini sorarım // Birlikte başka bir yol ararız // Düşünmesi için ona zaman tanırım // Önce küçük bir deneme öneririm
+
+# v120_de_ww_03 what_would_you_do depth=3 ev=sprecher_2013
+tr: Gece geç saatte partnerin, hiç anlatmadığı bir çocukluk anısını açtı. Ne yaparsın? // Sessizce dinlerim, araya girmem // Bir soru sorup devam etmesini isterim // Ben de kendimden benzer bir şey anlatırım // Elini tutar, sözü ona bırakırım
+
+# v120_de_ww_04 what_would_you_do construct=curiosity te=merak ev=kardas_2022
+tr: Bir akşam derin bir sohbet açmak istiyorsun ama tuhaf kaçar diye çekiniyorsun. Ne yaparsın? // Yine de açarım, gerisi gelir // Hafif bir soruyla başlarım // Uygun bir anı beklerim // Önce bir yürüyüş öneririm
+
+// Hangimiz
+@ pack=derin tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_de_wm_01 who_more
+tr: Hangimiz gece yarısı sohbetlerini daha çok uzatır?
+
+# v120_de_wm_02 who_more construct=curiosity te=merak
+tr: Hangimiz bir soruya cevap verince aynı soruyu hemen geri sorar?
+
+# v120_de_wm_03 who_more
+tr: Hangimiz bir filmden sonra saatlerce onu konuşmak ister?
+
+# v120_de_wm_04 who_more construct=curiosity te=merak
+tr: Hangimiz bir yabancıyla beş dakikada derin bir sohbete dalar?
+
+// Hızlı Tur
+@ pack=derin tone=light depth=1 construct=self_disclosure te=merak fu=none
+
+# v120_de_hz_01 hizli_tur construct=curiosity
+tr: Bir soru: cevabı kolay olan mı, düşündüren mi? // Cevabı kolay olan // Düşündüren
+
+# v120_de_hz_02 hizli_tur construct=play
+tr: Uzun bir sohbet: mutfak masasında mı, yatakta tavana bakarak mı? // Mutfak masasında // Tavana bakarak
+
+# v120_de_hz_03 hizli_tur
+tr: Gelecek hayalleri: ayrıntılı mı, hayal meyal mi? // Ayrıntılı // Hayal meyal
+
+# v120_de_hz_04 hizli_tur
+tr: Kendini anlatmak: sorulunca mı, kendiliğinden mi? // Sorulunca // Kendiliğinden
+
+# v120_de_hz_05 hizli_tur
+tr: Eski bir günlüğün olsa: okumak mı, hiç açmamak mı? // Okurum // Hiç açmam
+
+# v120_de_hz_06 hizli_tur
+tr: Bir hatıra: fotoğrafla mı canlanır, bir şarkıyla mı? // Fotoğrafla // Bir şarkıyla
+
+# v120_de_hz_07 hizli_tur depth=2
+tr: Uzun bir sohbetin sonunda: hafiflik mi, tatlı bir yorgunluk mu? // Hafiflik // Tatlı bir yorgunluk
+
+# v120_de_hz_08 hizli_tur construct=curiosity ev=kardas_2022
+tr: Yeni tanıştığın biriyle: havadan sudan mı, hemen derin bir konu mu? // Havadan sudan // Derin bir konu
+
+# v120_de_hz_09 hizli_tur depth=2
+tr: Hangisini dinlemek daha zor: övgü mü, eleştiri mi? // Övgü // Eleştiri
+
+# v120_de_hz_10 hizli_tur depth=2
+tr: İç sesin: daha çok cesaretlendirir mi, eleştirir mi? // Cesaretlendirir // Eleştirir
+
+# v120_de_hz_11 hizli_tur construct=play
+tr: Bir anıyı anlatırken: olduğu gibi mi, biraz süsleyerek mi? // Olduğu gibi // Biraz süsleyerek
+
+// Merdiven: 5 basamak, D1 → D3, sırayla açılma
+@ pack=derin tone=deep depth=1 construct=self_disclosure te=yakınlık fu=curiosity ev=kardas_2022,sprecher_2013
+
+# v120_de_mr_01 merdiven depth=1 tone=light
+tr: Çocukken odanın duvarında neler asılıydı?
+
+# v120_de_mr_02 merdiven depth=1 tone=light
+tr: Çocukken saatlerce oynayıp hiç sıkılmadığın oyun hangisiydi?
+
+# v120_de_mr_03 merdiven depth=1 tone=light
+tr: Okul yıllarından hâlâ aklında olan bir öğretmen var mı, neden o?
+
+# v120_de_mr_04 merdiven depth=1 tone=light
+tr: Bu aralar tekrar tekrar dinlediğin bir şarkı hangisi, sana neyi hatırlatıyor?
+
+# v120_de_mr_05 merdiven depth=1 tone=light
+tr: Bu hafta seni şaşırtan küçük bir şey oldu mu?
+
+# v120_de_mr_06 merdiven depth=1 tone=light
+tr: Bir yeri “burası tam bana göre” diye hissettiğin oldu mu, neresiydi?
+
+# v120_de_mr_07 merdiven depth=2
+tr: Bir dönem çok inandığın ama sonra bıraktığın bir hayalin var mı?
+
+# v120_de_mr_08 merdiven depth=2
+tr: Kendinle ilgili geç fark ettiğin bir şey ne?
+
+# v120_de_mr_09 merdiven depth=2
+tr: Sana “tam da sen” dedirten bir alışkanlığın sence nereden geliyor?
+
+# v120_de_mr_10 merdiven depth=2
+tr: Hayatında seni en çok cesaretlendiren kişi kimdi, bunu nasıl yapmıştı?
+
+# v120_de_mr_11 merdiven depth=2
+tr: En son ne zaman kendini gerçekten özgür hissettin?
+
+# v120_de_mr_12 merdiven depth=2 construct=support
+tr: Zor bir dönemden çıkarken sana en çok ne iyi gelmişti?
+
+# v120_de_mr_13 merdiven depth=3 fu=validate
+tr: Kimsenin pek görmediği ama görülmesini istediğin bir yanın var mı?
+
+# v120_de_mr_14 merdiven depth=3 construct=responsiveness fu=validate
+tr: Benden duymaya en çok ihtiyaç duyduğun cümle ne?
+
+# v120_de_mr_15 merdiven depth=3 fu=validate
+tr: Hangi konuda kendine hâlâ fazla sert davranıyorsun?
+
+# v120_de_mr_16 merdiven depth=3 fu=validate
+tr: Seni gerçekten tanıyan biri, senin hakkında neyi bilir?
+
+# v120_de_mr_17 merdiven depth=3 construct=self_expansion
+tr: Bu ilişkide kendinle ilgili yeni öğrendiğin bir şey ne?
+
+# v120_de_mr_18 merdiven depth=3 fu=validate
+tr: Yüksek sesle söylemeye hâlâ çekindiğin bir isteğin var mı?
