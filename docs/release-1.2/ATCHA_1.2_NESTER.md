@@ -247,8 +247,8 @@ Her gün, günün sorusu ve iki turdan **en az biri** o günün işlevinden geli
 ### 6.2 Derinlik kapısı
 
 - Çiftin **birlikte açtığı** madde sayısı < 30 → günlük akışta en çok D2.
-- < 120 → en çok D3. Daha fazlası → D3 (D4–D5 hiçbir zaman rastgele günlük akışta yok; yalnızca seçilen konular ve rehberler).
-- Bir gün içinde **en fazla bir** R1+ madde; R2 zaten tur başına bir.
+- Daha fazlası → en çok D3. D4–D5 rastgele günlük akışta sona sıralanır (bankada artık yalnızca 24 D4 madde var; seçilen konularda ve rehberlerde yaşarlar).
+- R2 (dikkat isteyen) madde tur başına en fazla bir (1.0.8'den beri). Gün başına tek R1 sınırı **uygulanmadı**: Derin gibi maddelerinin çoğu R1 olan konularda turlar dolamazdı; derinlik kapısı aynı işi daha yumuşak görüyor.
 - Günün sorusu "bize uygun değil" diye atlanırsa (atlama tablosu), ertesi gün derinlik bir basamak iner.
 
 ### 6.3 Neden bu sıra
