@@ -150,7 +150,7 @@ void main() {
           TodayFlowKind.question,
           TodayFlowKind.together,
         ]);
-        expect(card.meta, '3 adım · kendi hızınızda');
+        expect(card.meta, '3 adım · acele yok');
         final tonight = find.byKey(const ValueKey('today-together'));
         final before = tester.getTopLeft(tonight).dy;
         await tester.tap(

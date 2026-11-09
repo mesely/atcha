@@ -6760,7 +6760,7 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count adım · kendi hızınızda',
+      other: '$count adım · acele yok',
     );
     return '$_temp0';
   }
@@ -6966,13 +6966,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get togetherOnCall => 'telefonda da olur';
 
   @override
-  String get flagHintRed => 'olmaz';
+  String get flagHintRed => 'Olmaz';
 
   @override
-  String get flagHintGrey => 'duruma göre';
+  String get flagHintGrey => 'Duruma göre';
 
   @override
-  String get flagHintGreen => 'çok iyi';
+  String get flagHintGreen => 'Çok iyi';
 
   @override
   String get stageLivesApart => 'Ayrı evlerde yaşıyoruz';

@@ -29,12 +29,6 @@ tr: Kalabalıkta gizli işaretimiz: göz kırpmak mı, ele dokunmak mı? // Göz
 
 
 
-# v120_n3_fl_ht_09 hizli_tur construct=shared_meaning te=yakınlık ev=alea_2007
-tr: Hangisi daha heyecanlıydı: ilk el tutuşma mı, ilk “seni özledim” mi? // İlk el tutuşma // İlk “seni özledim”
-// skor D92 M94 B93 K92 G93 min84
-
-
-
 // ---- Hangimiz Daha...?
 @ pack=flortoz tone=flirty depth=1 construct=play te=neşe fu=curiosity
 

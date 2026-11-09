@@ -1,0 +1,10 @@
+// Neşter III — eglenceli ısınma eki
+@ pack=eglenceli tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_eg_wh_04 hizli_tur construct=play
+tr: Hafta sonu öğle uykusu: tam keyif mi, vakit kaybı mı? // Tam keyif // Vakit kaybı
+// skor D95 M92 B90 K98 G96 min85
+
+# v120_n3_eg_wh_06 hizli_tur construct=play
+tr: Arkadaşlarla otururken: anlatan mı olursun, gülen mi? // Anlatan olurum // Gülen olurum
+// skor D94 M93 B91 K96 G96 min85

@@ -19,10 +19,6 @@ tr: Bir oyunda seninle: aynı takımda mı, karşı karşıya mı? // Aynı tak�
 tr: Gülme krizine girince: durdurabilir misin, herkese bulaştırır mısın? // Durdurabilirim // Herkese bulaştırırım
 // skor D93 M91 B90 K96 G96 min85
 
-# v120_n3_eg_ht_04 hizli_tur from=v120_n2_eg_ht_07
-tr: Bir sürprizi: sonuna kadar saklar mısın, ağzından mı kaçırırsın? // Sonuna kadar saklarım // Ağzımdan kaçırırım
-// skor D95 M93 B90 K96 G96 min86
-
 # v120_n3_eg_ht_06 hizli_tur from=v120_n2_eg_ht_12
 tr: Bir planın son dakikada değişmesi: heyecan mı, kriz mi? // Heyecan // Kriz
 // skor D94 M94 B93 K97 G94 min85
@@ -42,10 +38,6 @@ tr: İddiayı kazanınca: bir ay hatırlatır mısın, ertesi gün unutur musun?
 # v120_n3_eg_ht_10 hizli_tur from=v120_n2_eg_yy_07
 tr: Bir şakaya kanınca: gülüp geçer misin, intikam mı planlarsın? // Gülüp geçerim // İntikam planlarım
 // skor D94 M93 B90 K96 G95 min85
-
-# v120_n3_eg_ht_12 hizli_tur from=v120_rv_v112_eg_ww_02
-tr: Ortak dizimizden gizlice bir bölüm izlemek: affedilir mi, ihanet mi? // Affedilir // Düpedüz ihanet
-// skor D93 M95 B90 K96 G93 min82
 
 // ---- Hangimiz Daha...?
 @ pack=eglenceli tone=light depth=1 construct=play te=neşe fu=curiosity

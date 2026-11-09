@@ -1,0 +1,15 @@
+// Neşter III — takdir_minnet ısınma eki
+@ pack=takdir_minnet tone=light depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_tm_wh_05 hizli_tur construct=support
+tr: Arkadaşın taşınırken: kolilere mi girişirsin, yemekle mi gelirsin? // Kolilere koşarım // Yemekle gelirim
+// skor D95 M92 B90 K96 G96 min86
+
+# v120_n3_tm_wh_08 hizli_tur construct=play
+tr: Hediye paketini: özenle mi açarsın, yırtarak mı? // Özenle açarım // Yırtarak açarım
+// skor D96 M93 B90 K98 G97 min87
+
+# v120_n3_tm_wb_01 red_green construct=appreciation
+tr: Biri, doğum günü hediyesi almadan önce “ne istediğini söyle, onu alayım” diye soruyor.
+talk: Birbirimize verdiğimiz hediyelerden hangisi sence tam bize göreydi?
+// skor D96 M95 B93 K93 G94 min85

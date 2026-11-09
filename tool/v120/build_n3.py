@@ -250,8 +250,11 @@ def main():
         sys.exit(1)
     if '--check' in sys.argv or '--stats' in sys.argv:
         return
-    OUT.write_text(build_sql(cat, kept, tg))
-    print('written', OUT.relative_to(ROOT))
+    out = OUT
+    if '--out' in sys.argv:
+        out = ROOT / sys.argv[sys.argv.index('--out') + 1]
+    out.write_text(build_sql(cat, kept, tg))
+    print('written', out.relative_to(ROOT))
 
 
 def build_sql(cat, kept, tg):
@@ -262,7 +265,10 @@ def build_sql(cat, kept, tg):
 -- keep pointing at it; activity_items carry their own copy of the text).
 begin;
 ''']
-    off = sorted(q['id'] for q in cat['questions'] if q['is_active'])
+    # Against the catalogue as it stands (after earlier banks): what is active and not kept goes off; what is
+    # kept is upserted below, so a later bank can also rewrite or bring back a question.
+    kept_ids = {q['id'] for q in kept}
+    off = sorted(q['id'] for q in cat['questions'] if q['is_active'] and q['id'] not in kept_ids)
     out.append(f'-- {len(off)} questions leave the active catalogue')
     for k in range(0, len(off), 200):
         chunk = off[k:k + 200]
@@ -309,7 +315,11 @@ begin;
             B.lit({'tr': q['fu']}) if q.get('fu') else 'null', "array['tr']", "'low'" if tone == 'flirty' else 'null']) + ')')
     out.append(f'\n-- {len(kept)} questions ({len(starters)} of them the starter sequence)')
     for k in range(0, len(vals), 300):
-        out.append(f'insert into public.questions ({cols}) values\n' + ',\n'.join(vals[k:k + 300]) + '\non conflict (id) do nothing;')
+        out.append(f'insert into public.questions ({cols}) values\n' + ',\n'.join(vals[k:k + 300])
+                   + '\non conflict (id) do update set pack_id = excluded.pack_id, game_type_id = excluded.game_type_id,\n'
+                   '  format = excluded.format, prompt = excluded.prompt, options = excluded.options, tone = excluded.tone,\n'
+                   '  daily_rank = excluded.daily_rank, is_active = true, construct = excluded.construct, depth = excluded.depth,\n'
+                   '  follow_up = excluded.follow_up, content_version = public.questions.content_version + 1;')
     out.append(f'\n-- {len(tg)} things to do together tonight')
     tv = []
     for i, r in enumerate(tg):
@@ -317,12 +327,15 @@ begin;
         tv.append('  (' + ', '.join([B.s_(r['id']), B.lit({'tr': r['title']}), B.lit({'tr': r['body']}), m['minutes'],
                                      B.s_(m['setting']), 'true' if m['photo'] == 'yes' else 'false',
                                      B.s_(m.get('construct')), B.s_(m.get('kind', 'konus')),
-                                     'true' if m.get('remote') == 'yes' else 'false', str(i + 1)]) + ')')
+                                     'true' if m.get('remote') == 'yes' else 'false', B.s_(m.get('motif', 'diger')),
+                                     str(i + 1)]) + ')')
     if tv:
-        out.append('insert into public.together_ideas (id, title, body, minutes, setting, photo, construct, kind, remote, sort_order) values\n'
+        out.append('insert into public.together_ideas (id, title, body, minutes, setting, photo, construct, kind, remote, motif, sort_order) values\n'
                    + ',\n'.join(tv) + '\non conflict (id) do update set title = excluded.title, body = excluded.body,\n'
                    '  minutes = excluded.minutes, setting = excluded.setting, photo = excluded.photo, kind = excluded.kind,\n'
-                   '  remote = excluded.remote, is_active = true;')
+                   '  remote = excluded.remote, motif = excluded.motif, sort_order = excluded.sort_order, is_active = true;')
+        out.append('update public.together_ideas set is_active = false where is_active and id not in ('
+                   + ', '.join(B.s_(r['id']) for r in tg) + ');')
     out.append('\ncommit;\n')
     return '\n'.join(out)
 

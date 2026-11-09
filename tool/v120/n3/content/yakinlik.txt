@@ -17,10 +17,6 @@ tr: Beni özlediğinde daha çok neyimi özlersin: sesimi mi, dokunuşumu mu? //
 tr: Gün içinde benden: tatlı bir mesaj mı, sürpriz bir arama mı? // Tatlı bir mesaj // Sürpriz bir arama
 // skor D94 M92 B91 K95 G93 min85
 
-# v120_n3_yk_ht_05 hizli_tur construct=sexual_communication te=merak ev=laurenceau_1998 from=v120_ya_sr_02
-tr: Yakınlıkla ilgili bir isteği söylemek: yüz yüze mi, yazarak mı? // Yüz yüze // Yazarak
-// skor D92 M95 B93 K93 G91 min83
-
 # v120_n3_yk_ht_06 hizli_tur construct=autonomy from=v120_n2_yk_yy_04
 tr: Uyurken: sarmaş dolaş mı, herkes kendi yarısında mı? // Sarmaş dolaş // Herkes kendi yarısında
 // skor D95 M91 B90 K97 G91 min83
@@ -47,10 +43,6 @@ tr: Hangimiz yakınlaşmadan önce biraz sohbete ihtiyaç duyar?
 # v120_n3_yk_hg_06 who_more te=flört
 tr: Hangimiz göz göze gelince önce bakışını kaçırır?
 // skor D95 M93 B91 K97 G95 min87
-
-# v120_n3_yk_hg_07 who_more te=flört
-tr: Hangimiz ötekine "erken mi yatsak?" diye göz kırpar?
-// skor D94 M95 B91 K96 G90 min82
 
 // ---- Hangi Bayrak?
 @ pack=yakinlik tone=flirty depth=2 construct=sexual_communication te=merak fu=curiosity

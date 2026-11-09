@@ -61,3 +61,46 @@
   - "Biraz yalnız kalman gerektiğini"
 - Şu ısınma kartları çıkarıldı: ilk buluşma, telefon karıştırma, yakınlaşmayı başlatma, fotoğraf paylaşmama, kavgayı arkadaşa anlatma, zorlama ikilikler.
 - Isınma satırı adetleri "kart" diye sayar (ör. "4 kart"). Ekran görüntülerindeki "Birbirimizi tanıyalım" test verisidir.
+
+# Altıncı turdan sonra değişenler
+
+- Isınmaya yeni kartlar eklendi: her çifte uygun 16 konuya ısınma jürisinden geçen 137 yeni gerçek ikilik ve bayrak kartı. Hızlı Tur artık tükenmiyor. Üç oyun dönüşümlü geliyor; aynı oyun art arda gelmiyor ve bir oyun haftada en fazla üç kez geliyor.
+- Hangi Bayrak takvim haftasında (Pazartesi–Pazar) en fazla iki kez gelir. Yakınlık konuları yedi günde en fazla iki kez gelir.
+- Akşam fikirlerine motif etiketi verildi (masaj, saklama, loş ışık, mutfak, oyun…). Aynı motif iki hafta bekler.
+- Uzak mesafedeki çiftin Cumartesisi görüntülü randevudur.
+- Yeni akşam fikirleri eklendi:
+  - Cuma için evde flörtöz akşamlar,
+  - ayrı evlerdeki çiftler için kısa buluşmalar,
+  - uzak mesafe için hafta sonu görüntülü randevular.
+- "Yarın bulunacak bir not" fikrinin metni somutlaştı. "Bir yıl sonraya not" fikrinden vaat cümlesi çıkarıldı. Öpücük cezaları çeşitlendi.
+
+# Yedinci turdan sonra değişenler
+
+- Isınmadan 83 kart çıkarıldı:
+  - konular arası tekrarlar ("gülme krizi", "kim çok konuşur", "iltifat" eksenleri),
+  - ilk buluşma ve ilk öpüşme kartları,
+  - bizimle ilgisi olmayan çocukluk kartları,
+  - herkesin aynı cevap verdiği bayraklar,
+  - ortak ev, para ya da iş varsayan kartlar.
+  "Dertleşince çözüm mü, dinleme mi" ekseninde en fazla iki kart kaldı.
+- Akşam fikirleri:
+  - Dışarıda geçenler "dışarı" türüne çekildi; hafta içi gelmezler.
+  - Uzak mesafe için yazılanlar artık ayrı evlerdeki çiftlere gelmez.
+  - Flört dışındaki fikirlerde öpücüklü ödül veya ceza kalmadı.
+  - Zayıf fikirler çıkarıldı: dükkân hayali, çekilecek kare, ayak masajı, karanlıkta üç şarkı, yazı tura.
+  - Aynı motif (dans, harita, çizim dahil) üç hafta bekler.
+- Kart başlığı: "3 adım · acele yok".
+
+# Sekizinci turdan sonra değişenler
+
+- Ayrı evlerde yaşayan çift:
+  - Hafta içi ya telefonda yapılabilen (görüntülü yemek ya da mutfak değil) ya da 20 dakikalık kısa buluşma fikirleri gelir.
+  - Yan yana olmayı gerektiren fikirler "dışarıda" etiketine çekildi.
+  - Havuz bittiğinde en uzun süredir gelmeyen fikir gelir, aynı fikir art arda dönmez.
+- Bir ısınma konusu on gün bekler (oyundan bağımsız). Hangi Bayrak hem takvim haftasında hem kayan yedi günde en fazla iki kez gelir.
+- Bayrak seçeneklerinin ana metni "Olmaz / Duruma göre / Çok iyi"; bayrağın adı altında küçük yazı.
+- Yeniden yazılan sorular:
+  - "Bizim hikâyemiz bir dizi olsa" → "Bizim bir dizimiz olsa, en çok konuşulan bölüm hangi günümüz olurdu?"
+  - "Kimse görmüyorken yaptığın komik şey" → "Kimse yokken evde kendine yaptığın küçük bir keyif ne?"
+  - "Mesajla söylemesi kolay..." → "Bana söylemek isteyip de hep son anda vazgeçtiğin şey ne?"
+  - Çeviri gibi duran birkaç Hangimiz kartı.

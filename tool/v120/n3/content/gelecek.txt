@@ -19,12 +19,6 @@ tr: Eskiden hayalini kurduğun ve sonunda gerçek olan küçük bir şey ne?
 tr: Bir hayali yıllarca bekleyip büyük mü yaşarsın, hemen küçük mü? // Bekler, büyük yaşarım // Hemen, küçük yaşarım
 // skor D92 M91 B91 K92 G94 min85
 
-# v120_n3_gl_ht_04 hizli_tur from=v120_n2_gl_sr_05
-tr: Hayalimizdeki ev: şehrin ortasında mı, doğanın içinde mi? // Şehrin ortasında // Doğanın içinde
-// skor D96 M92 B91 K97 G93 min84
-
-
-
 # v120_n3_gl_ht_14 hizli_tur construct=self_disclosure te=merak
 tr: Gelecek yıl hayatına bir şey eklemek mi istersin, bir şey çıkarmak mı? // Bir şey eklemek // Bir şey çıkarmak
 // skor D93 M94 B92 K92 G93 min85
@@ -64,17 +58,8 @@ tr: Hangimiz on yıl sonra da aynı şarkıları dinliyor olur?
 tr: Hangimiz yeni bir hevese kapılıp ertesi gün malzemesini almış olur?
 // skor D95 M93 B90 K95 G93 min86
 
-# v120_n3_gl_hg_07 who_more
-tr: Hangimiz bir ev ilanına bakıp “şurada yaşasak” diye hayale dalar?
-// skor D94 M93 B90 K96 G93 min83
-
 // ---- Hangi Bayrak?
 @ pack=gelecek tone=deep depth=2 construct=shared_meaning te=merak fu=curiosity
-
-# v120_n3_gl_by_03 red_green construct=self_expansion ev=aron_2000 from=v120_n2_gl_by_04
-tr: Biri, sevgilisiyle ev için biriktirdikleri parayı bir yıl dünyayı gezmeye harcamayı öneriyor.
-talk: Elimizde bir birikim olsa: bir eve mi giderdi, büyük bir maceraya mı?
-// skor D94 M95 B91 K93 G91 min82
 
 # v120_n3_gl_by_04 red_green construct=capitalization te=destek ev=gable_2004 from=v120_n2_gl_by_06
 tr: Biri, sevgilisinin “bir gün kendi kafemi açacağım” hayalini her seferinde “önce hesabı yapalım” diye karşılıyor.

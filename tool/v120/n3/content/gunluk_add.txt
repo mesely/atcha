@@ -14,7 +14,7 @@ tr: En çok hangi konuda biraz şımartılmak hoşuna gider?
 // skor D94 M93 B92 K93 G94 min85
 
 # v120_n3_gn_gx_28 daily construct=play depth=1 te=neşe fu=curiosity
-tr: Bizim hikâyemiz bir dizi olsa, türü ne olurdu?
+tr: Hayatımız bir dizi olsa, hangi günümüz sezon finali olurdu?
 // skor D94 M94 B92 K92 G95 min85
 
 # v120_n3_gn_gx_39 daily construct=appreciation depth=1 te=takdir fu=validate ev=algoe_2016

@@ -1,0 +1,22 @@
+// Neşter III — dokunus ısınma eki
+@ pack=dokunus tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_n3_dk_wh_02 hizli_tur construct=play depth=1
+tr: Yürürken: el ele mi, kol kola mı? // El ele // Kol kola
+// skor D97 M91 B90 K98 G95 min86
+
+# v120_n3_dk_wh_03 hizli_tur construct=play depth=1
+tr: Uzun yolda: omzumda mı uyursun, cama yaslanıp mı? // Omzunda uyurum // Cama yaslanırım
+// skor D95 M92 B91 K97 G96 min87
+
+# v120_n3_dk_wh_04 hizli_tur construct=play depth=1
+tr: Toplu fotoğrafta: sarılarak mı, yan yana mı? // Sarılarak // Yan yana
+// skor D95 M90 B90 K98 G94 min85
+
+# v120_n3_dk_wh_05 hizli_tur construct=play depth=1 te=neşe
+tr: Ateşin var mı diye: elimle mi bakayım, dudağımla mı? // Elinle bak // Dudağınla bak
+// skor D95 M92 B91 K97 G95 min86
+
+# v120_n3_dk_wh_06 hizli_tur construct=play depth=1
+tr: Yağmurda: tek şemsiyede sıkışmak mı, iki ayrı şemsiye mi? // Tek şemsiye // İki ayrı şemsiye
+// skor D95 M91 B91 K97 G96 min87

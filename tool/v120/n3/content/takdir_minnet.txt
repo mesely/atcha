@@ -33,10 +33,6 @@ tr: Takdir edilmek: herkesin önünde mi, baş başayken mi? // Herkesin önünd
 tr: Beğenmediğin bir hediye alınca: söyler misin, idare eder misin? // Söylerim // İdare ederim
 // skor D96 M95 B90 K96 G93 min83
 
-# v120_n3_tm_ht_04 hizli_tur
-tr: Benden bir iyilik: bir işini halletmem mi, seni şımartmam mı? // İşimi halletmen // Beni şımartman
-// skor D95 M94 B92 K96 G94 min85
-
 # v120_n3_tm_ht_05 hizli_tur
 tr: Teşekkürümü nasıl seversin: kısa ve net mi, uzun ve duygusal mı? // Kısa ve net // Uzun ve duygusal
 // skor D93 M91 B91 K96 G94 min86
@@ -64,35 +60,17 @@ tr: Hangimiz teşekkür ederken daha çabuk duygulanır?
 tr: Hangimiz bir iyiliğin karşılığını vermeden rahat edemez?
 // skor D95 M92 B90 K95 G94 min84
 
-# v120_n3_tm_hg_05 who_more
-tr: Hangimiz teşekkür edilince “ne demek, lafı mı olur” deyip geçiştirir?
-// skor D95 M92 B90 K96 G95 min85
-
 # v120_n3_tm_hg_06 who_more construct=appreciation
 tr: Hangimiz yeni bir saç kesimini daha önce fark eder?
 // skor D96 M93 B90 K97 G93 min84
 
-# v120_n3_tm_hg_07 who_more te=yakınlık
-tr: Hangimiz eski bir notu, bileti ya da küçük bir hediyeyi yıllarca saklar?
-// skor D96 M93 B92 K96 G95 min86
-
 // ---- Hangi Bayrak?
 @ pack=takdir_minnet tone=deep depth=2 construct=appreciation te=merak fu=curiosity
-
-# v120_n3_tm_by_02 red_green construct=self_disclosure
-tr: Biri, sevgilisi için yaptığı iyilikleri hiç söylemiyor; sevgilisi çoğunu sonradan başkalarından duyuyor.
-talk: Birbirimiz için yaptığımız bir şeyi söylemek mi bize daha iyi gelir, kendiliğinden fark edilmesi mi?
-// skor D93 M93 B92 K92 G93 min84
 
 # v120_n3_tm_by_03 red_green construct=responsiveness from=v120_n2_tm_by_03
 tr: Biri, sevgilisi duygulanıp uzun uzun teşekkür ederken araya hep bir espri sıkıştırıyor.
 talk: Duygusal bir anda espri yapmak bizi rahatlatır mı, yoksa anı kaçırır mı?
 // skor D94 M94 B92 K92 G92 min83
-
-# v120_n3_tm_by_07 red_green construct=shared_meaning ev=fiese_2002 from=v120_n2_tm_by_09
-tr: Biri, sevgilisiyle her pazar akşamı o hafta birbirlerinde sevdikleri bir şeyi söylemeyi kural yapmış.
-talk: Böyle bir alışkanlık bize sıcak mı gelir, zorlama mı?
-// skor D93 M94 B93 K92 G92 min83
 
 // ---- Fark Ettim
 @ pack=takdir_minnet tone=light depth=2 construct=appreciation te=takdir fu=validate

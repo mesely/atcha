@@ -11241,7 +11241,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayFlowMeta.
   ///
   /// In tr, this message translates to:
-  /// **'{count, plural, other{{count} adım · kendi hızınızda}}'**
+  /// **'{count, plural, other{{count} adım · acele yok}}'**
   String todayFlowMeta(int count);
 
   /// No description provided for @todayFlowWarmup.
@@ -11571,19 +11571,19 @@ abstract class AppLocalizations {
   /// No description provided for @flagHintRed.
   ///
   /// In tr, this message translates to:
-  /// **'olmaz'**
+  /// **'Olmaz'**
   String get flagHintRed;
 
   /// No description provided for @flagHintGrey.
   ///
   /// In tr, this message translates to:
-  /// **'duruma göre'**
+  /// **'Duruma göre'**
   String get flagHintGrey;
 
   /// No description provided for @flagHintGreen.
   ///
   /// In tr, this message translates to:
-  /// **'çok iyi'**
+  /// **'Çok iyi'**
   String get flagHintGreen;
 
   /// No description provided for @stageLivesApart.

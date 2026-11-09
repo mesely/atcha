@@ -1,0 +1,45 @@
+// Neşter III — yakinlik ısınma eki
+@ pack=yakinlik tone=flirty depth=2 construct=responsiveness te=yakınlık fu=curiosity
+
+# v120_n3_yk_wh_02 hizli_tur construct=self_expansion depth=1 ev=aron_2000
+tr: Tatilde: tek şezlong mu, iki şezlong mu? // Tek şezlong // İki şezlong
+// skor D94 M93 B90 K97 G95 min86
+
+# v120_n3_yk_wh_03 hizli_tur construct=shared_meaning depth=1
+tr: Bir davetten dönünce: uzun uzun dedikodu mu, sessizlik mi? // Uzun uzun dedikodu // Sessizlik
+// skor D96 M94 B91 K97 G92 min84
+
+# v120_n3_yk_wh_04 hizli_tur construct=play depth=1
+tr: Seni görünce ilk ne: bir sarılma mı, bir öpücük mü? // Bir sarılma // Bir öpücük
+// skor D95 M92 B91 K98 G94 min85
+
+# v120_n3_yk_wh_05 hizli_tur construct=self_disclosure depth=1
+tr: Seninle en güzel sohbet: gece yarısı mı, uzun bir yolda mı? // Gece yarısı // Uzun bir yolda
+// skor D94 M93 B92 K95 G96 min87
+
+# v120_n3_yk_wh_07 hizli_tur construct=responsiveness depth=1
+tr: Üşüdüğümde sen: montunu mu verirsin, ellerimi mi ısıtırsın? // Montumu veririm // Ellerini ısıtırım
+// skor D95 M95 B92 K96 G95 min86
+
+# v120_n3_yk_wh_08 hizli_tur construct=self_disclosure depth=1 ev=laurenceau_1998
+tr: Bir sırrını bana: kendiliğinden mi açarsın, ben sorunca mı? // Kendiliğimden // Sen sorunca
+// skor D93 M94 B92 K94 G91 min83
+
+# v120_n3_yk_wh_10 hizli_tur construct=appreciation depth=1 ev=algoe_2016
+tr: Benden hangisi: “seni özledim” mi, “gurur duyuyorum” mu? // “Seni özledim” // “Gurur duyuyorum”
+// skor D93 M95 B94 K95 G96 min87
+
+# v120_n3_yk_wb_01 red_green construct=shared_meaning
+tr: Biri, sevdiği kişiyle yaşadığı en özel anları en yakın arkadaşına ayrıntısıyla anlatıyor.
+talk: Yalnızca ikimizin bilmesini istediğin bir anımız var mı?
+// skor D94 M95 B94 K92 G93 min84
+
+# v120_n3_yk_wb_02 red_green construct=responsiveness ev=laurenceau_1998
+tr: Biri, yıllar geçse de sevdiği kişiye sarılmadan önce “sarılabilir miyim?” diye soruyor.
+talk: Hangi anlarda sormadan sarılmam sana iyi gelir?
+// skor D94 M94 B93 K94 G94 min85
+
+# v120_n3_yk_wb_03 red_green construct=autonomy
+tr: Biri, misafir varken bile kanepede ayaklarını sevdiği kişinin kucağına uzatıyor.
+talk: Başkalarının yanındayken birbirimize ne kadar yakın durmayı severiz?
+// skor D95 M93 B91 K95 G92 min83

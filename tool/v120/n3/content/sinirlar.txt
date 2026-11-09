@@ -7,7 +7,7 @@ tr: Hiç konuşmadığımız ama ikimizin de uyduğu kuralımız hangisi?
 // skor D94 M95 B93 K91 G93 min84
 
 # v120_n3_si_gs_02 daily construct=play te=neşe from=v120_n2_si_gs_01
-tr: Evde tek başına kalınca, kimse görmüyorken yaptığın komik şey ne?
+tr: Kimse yokken evde kendine yaptığın küçük bir keyif ne?
 // skor D95 M96 B91 K93 G92 min83
 
 

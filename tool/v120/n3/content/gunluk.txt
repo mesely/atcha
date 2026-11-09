@@ -35,7 +35,7 @@ tr: Son günlerde seni en çok ne sevindirdi?
 // skor D96 M92 B91 K95 G96 min86
 
 # v120_n3_gn_gs_19 daily construct=appreciation te=takdir fu=validate ev=algoe_2016 from=d_029
-tr: Sence ben hangi konuda gizli bir uzmanım?
+tr: Sence ben neyi kimsenin bilmediği kadar iyi yapıyorum?
 // skor D95 M95 B92 K91 G96 min85
 
 # v120_n3_gn_gs_26 daily construct=capitalization te=yakınlık fu=capitalize ev=reis_2010 from=v120_gu_dl_48

@@ -1,0 +1,7 @@
+// Neşter III — gelecek ısınma eki
+@ pack=gelecek tone=light depth=1 construct=shared_meaning te=hayal fu=curiosity
+
+# v120_n3_gl_wb_04 red_green construct=self_expansion ev=aron_2000
+tr: Biri, hayallerini hep sevdiği kişininkilere göre ayarlıyor; "onun mutlu olduğu yer benim yerim" diyor.
+talk: Benim hayallerimden hangisinin içinde kendini en çok görüyorsun?
+// skor D92 M92 B93 K91 G92 min83

@@ -1,0 +1,44 @@
+// Neşter III — uzak_mesafe ısınma eki
+@ pack=uzak_mesafe tone=light depth=1 construct=self_disclosure te=yakınlık fu=curiosity
+
+# v120_n3_um_wh_01 hizli_tur construct=play
+tr: Saat farkı olsa: erken mi kalkarsın, geç mi yatarsın? // Erken kalkarım // Geç yatarım
+// skor D94 M91 B90 K96 G95 min86
+
+# v120_n3_um_wh_02 hizli_tur construct=self_disclosure
+tr: Ayrıyken günümü: sesli mesajla mı anlatayım, fotoğrafla mı? // Sesli mesajla // Fotoğrafla
+// skor D95 M91 B91 K97 G95 min86
+
+# v120_n3_um_wh_03 hizli_tur construct=shared_meaning ev=fiese_2002
+tr: Uzaktan akşam yemeği: aynı tarif mi, birbirimize sipariş mi? // Aynı tarif // Birbirimize sipariş
+// skor D92 M92 B92 K94 G94 min85
+
+# v120_n3_um_wh_04 hizli_tur construct=autonomy
+tr: Ayrı bir pazar: kendini oyalamak mı, gün boyu yazışmak mı? // Kendimi oyalamak // Gün boyu yazışmak
+// skor D94 M91 B91 K96 G95 min85
+
+# v120_n3_um_wh_06 hizli_tur construct=shared_meaning
+tr: Arkadaş masasından görüntülü arasan: tatlı mı, garip mi? // Tatlı // Biraz garip
+// skor D93 M93 B90 K96 G93 min84
+
+# v120_n3_um_wh_08 hizli_tur construct=shared_meaning
+tr: Ayrılmadan önceki son gün: dolu dolu mu, sakin sakin mi? // Dolu dolu // Sakin sakin
+// skor D94 M91 B92 K96 G96 min86
+
+# v120_n3_um_wh_09 hizli_tur construct=play
+tr: Kavuşma günü: önceden belli mi olsun, sürpriz mi? // Belli olsun // Sürpriz olsun
+// skor D96 M93 B91 K97 G96 min87
+
+# v120_n3_um_wh_10 hizli_tur construct=self_disclosure ev=alea_2007
+tr: Özlem bastırınca: eski fotoğraflar mı, eski mesajlar mı? // Eski fotoğraflar // Eski mesajlar
+// skor D94 M92 B92 K96 G96 min86
+
+# v120_n3_um_wb_01 red_green construct=curiosity tone=deep depth=2
+tr: Biri, uzaktaki sevdiği kişiyle konuşacak şey bitmesin diye her aramadan önce aklında bir konu listesi hazırlıyor.
+talk: Aramalarımızda en çok hangi konuya dalıp saati unutuyoruz?
+// skor D93 M91 B92 K94 G95 min85
+
+# v120_n3_um_wb_03 red_green construct=responsiveness tone=deep depth=2
+tr: Biri, kavuşmadan önceki son hafta görüntülü aramaları bilerek azaltıyor; "özlem biraz büyüsün" diyor.
+talk: Seni özlediğimi en çok hangi hâlimden anlıyorsun?
+// skor D94 M93 B93 K93 G93 min84

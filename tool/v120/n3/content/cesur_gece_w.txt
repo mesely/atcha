@@ -1,0 +1,22 @@
+// Neşter III — cesur_gece ısınma eki
+@ pack=cesur_gece tone=flirty depth=2 construct=sexual_communication te=flört fu=curiosity
+
+# v120_n3_cg_wh_01 hizli_tur construct=play depth=1
+tr: Baş başa bir oyunda: doğruluk mu, cesaret mi? // Doğruluk // Cesaret
+// skor D96 M94 B90 K98 G95 min86
+
+# v120_n3_cg_wh_04 hizli_tur construct=play depth=1
+tr: Kostüm partisine: eşleşen kostümle mi, habersiz mi? // Eşleşen kostümle // Birbirimizden habersiz
+// skor D93 M93 B90 K95 G95 min85
+
+# v120_n3_cg_wh_05 hizli_tur construct=self_expansion depth=1 ev=aron_2000
+tr: Tatilde bir gece: denize girmek mi, yıldız izlemek mi? // Denize girmek // Yıldız izlemek
+// skor D95 M92 B91 K97 G96 min87
+
+# v120_n3_cg_wh_07 hizli_tur construct=self_expansion depth=1
+tr: Gece yarısı bir fikir: hemen kalkalım mı, sabaha mı kalsın? // Hemen kalkalım // Sabaha kalsın
+// skor D94 M92 B90 K96 G95 min86
+
+# v120_n3_cg_wh_08 hizli_tur construct=self_disclosure depth=1
+tr: Hangisi daha korkutucu: paraşüt mü, sahnede şarkı mı? // Paraşütle atlamak // Sahnede şarkı
+// skor D95 M95 B90 K97 G96 min86

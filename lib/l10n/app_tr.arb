@@ -4295,7 +4295,7 @@
   "flowBridgeNext": "Soruya geç",
   "flowBridgeLater": "Sonra",
   "todayFlowEyebrow": "Bugünün turu",
-  "todayFlowMeta": "{count, plural, other{{count} adım · kendi hızınızda}}",
+  "todayFlowMeta": "{count, plural, other{{count} adım · acele yok}}",
   "@todayFlowMeta": {
     "placeholders": {
       "count": {
@@ -4416,9 +4416,9 @@
   "todayMonthDays": "Bu ay birlikte {count} gün",
   "@todayMonthDays": {"placeholders": {"count": {"type": "int"}}},
   "togetherOnCall": "telefonda da olur",
-  "flagHintRed": "olmaz",
-  "flagHintGrey": "duruma göre",
-  "flagHintGreen": "çok iyi",
+  "flagHintRed": "Olmaz",
+  "flagHintGrey": "Duruma göre",
+  "flagHintGreen": "Çok iyi",
   "stageLivesApart": "Ayrı evlerde yaşıyoruz",
   "todayThemeTonight": "Bugün {theme} günü. Bu akşam: {title}.",
   "@todayThemeTonight": {"placeholders": {"theme": {"type": "String"}, "title": {"type": "String"}}},

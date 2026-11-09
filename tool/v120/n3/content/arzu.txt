@@ -48,19 +48,11 @@ tr: Hangimiz mesajlaşırken daha cesur olur?
 tr: Hangimiz "erken yatalım mı?" derken aslında başka bir şey kasteder?
 // skor D96 M95 B92 K96 G91 min82
 
-# v120_n3_ar_hg_04 who_more
-tr: Hangimiz en romantik anda gülme krizine girer?
-// skor D95 M93 B92 K97 G95 min87
-
 # v120_n3_ar_hg_05 who_more from=v120_n2_ar_so_04
 tr: Hangimiz "bu gece uyumayalım" deyip ilk uyuyakalır?
 // skor D96 M94 B91 K97 G95 min87
 
 
-
-# v120_n3_ar_hg_07 who_more construct=shared_meaning te=yakınlık ev=alea_2007
-tr: Hangimiz ilk öpüşmemizi daha ayrıntılı hatırlar?
-// skor D95 M95 B94 K95 G92 min84
 
 # v120_n3_ar_hg_08 who_more construct=appreciation te=takdir
 tr: Hangimiz ötekini hazırlanırken izlemeye doyamaz?

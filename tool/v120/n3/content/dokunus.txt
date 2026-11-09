@@ -34,10 +34,6 @@ tr: Kanepede baş kimin kucağında olsun? // Benim başım sende // Senin baş�
 tr: Hangimiz bir sarılmayı "bir dakika daha" diye uzatır?
 // skor D96 M94 B93 K97 G95 min87
 
-# v120_n3_dk_hg_02 who_more from=v110_dk_wm_07
-tr: Hangimiz veda ederken kapıda daha çok oyalanır?
-// skor D95 M92 B92 K97 G93 min85
-
 # v120_n3_dk_hg_03 who_more from=v120_do_wm_03
 tr: Hangimiz film izlerken ötekine dokunmadan duramaz?
 // skor D95 M93 B91 K97 G93 min85
@@ -45,12 +41,6 @@ tr: Hangimiz film izlerken ötekine dokunmadan duramaz?
 # v120_n3_dk_hg_04 who_more from=v120_do_wm_04
 tr: Hangimiz üşüyünce soğuk ellerini ötekinin boynuna koyar?
 // skor D94 M93 B90 K97 G94 min86
-
-# v120_n3_dk_hg_06 who_more construct=responsiveness te=yakınlık from=v110_dk_ww_09
-tr: Hangimiz kalabalıkta ötekini gözüyle arar?
-// skor D94 M93 B93 K96 G94 min86
-
-
 
 # v120_n3_dk_hg_08 who_more
 tr: Hangimiz durduk yere sarılmaya gelir?
@@ -62,11 +52,6 @@ tr: Hangimiz gıdıklama savaşını ilk başlatır?
 
 // ---- Hangi Bayrak?
 @ pack=dokunus tone=deep depth=2 construct=autonomy te=merak fu=curiosity
-
-# v120_n3_dk_by_05 red_green construct=repair te=onarım from=v120_n2_dk_by_05
-tr: Biri, tartışma tam kızışmışken lafı kesip sevgilisine sarılıyor.
-talk: Gergin bir anda sarılmak bizde işe yarıyor mu, yoksa ters mi tepiyor?
-// skor D94 M96 B94 K92 G91 min83
 
 // ---- Fark Ettim
 @ pack=dokunus tone=light depth=2 construct=appreciation te=takdir fu=validate

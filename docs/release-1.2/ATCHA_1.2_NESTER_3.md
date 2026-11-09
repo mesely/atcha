@@ -74,6 +74,31 @@
 - **Isınma kartlarının sayısı ve çeşitliliği:** zorlama ikilikler çıkarıldıkça Hızlı Tur havuzu küçüldü.
 - **Akşam fikirlerinin sayısı:** özellikle kış akşamına uyan dışarı fikirleri az; etkinlik jürisi yazılanların yalnızca %20–30'unu geçirdi.
 
+### Yedinci – dokuzuncu tur (1.2.0+52; migration'lar 20261109000400 ve 000500)
+
+| Tur | Aralık | Öne çıkan düzeltme |
+|---|---|---|
+| 7 | 73 – 91 | Isınmaya 137 yeni kart eklendi (Hızlı Tur 37 → ~170). Akşam fikirlerine motif etiketi verildi. Uzak mesafe çiftine Cumartesi randevusu, ısınmada takvim haftasına göre bayrak sınırı ve yakınlık sınırı geldi. |
+| 8 | 56 – 90 | Konular arası tekrar eden 83 ısınma kartı silindi, akşam fikirlerinin tür ve ortam etiketleri düzeltildi. Ayrı evlerdeki çiftin havuzu daraldığı için puanı 56'ya düştü. |
+| 9 | 77 – 91 | Ayrı evler kuralı (telefon ya da 20 dakikalık buluşma) ve en uzun süredir gelmeyen fikri seçme eklendi. Konu bekleme kuralı oyun dönüşümünün önüne alındı. Bayrakların ana metni "Olmaz / Duruma göre / Çok iyi" oldu. |
+
+**Dokuzuncu turun ortalamaları:**
+
+| Ölçüt | Ortalama |
+|---|---|
+| Baskısız başarı | 89,2 |
+| Akış netliği | 86,4 |
+| Bağ | 85,9 |
+| Değerli zaman | 85,2 |
+| Soru kalitesi | 85,2 |
+| Geri dönüş | 85 |
+| Isınma keyfi | 82,6 |
+| Birlikte etkinliği | 80,9 |
+
+64 hücreden 3'ü 90 ve üstünde, en düşük hücre 77.
+
+**Plato.** Son üç turun genel ortalaması 84,5 → 84 → 85. Her tur 15–20 yeni ve giderek ince kusur buluyor (ör. "dizimiz" kelimesinin iki anlamı, bir ödülün mantığı). Her turun bulguları düzeltildi. Ama yapay personaların her ölçütte 90 vermesi bu yöntemle yakınsamıyor. Bundan sonraki doğru veri gerçek kullanım: "Yaptık" oranı, tam gün oranı, ritim uzunluğu, "Başka bir fikir" ve "Başka bir soru" kullanımı.
+
 ## 4. Bilinen sınırlar ve sonraki işler
 
 - **Hilo & Selo bir kadın ve bir erkek.** İki kadından oluşan persona her akşam kartın üstünde kendini görmediğini söyledi. Uygulama çiftin cinsiyetlerini bilmiyor. Sahneyi kapatma ya da cinsiyetsiz sahne seçeneği ayrı bir iş.

@@ -1,0 +1,35 @@
+id	D	M	B	K	G	min	pass	reason
+tg_cikista_iki_cay	92	88	90	87	95	80	0	P1,P2,P5,P7: gündelik bir çay, isteği zayıf; kasım akşamı açık çay bahçesi soğuk, P1 için sıradan.
+tg_kapida_on_dakika	91	84	91	82	90	72	0	P1,P2,P5,P7: yalnızca ayrı evde yaşayana uyuyor; P1 ve P7 birlikte yaşıyor, kasımda kapıda dikilmek de soğuk.
+tg_ayni_otobusle_eve	88	82	87	86	93	74	0	P1,P2,P5,P7: otobüse binmek bir etkinlik gibi istenmiyor; birlikte yaşayana anlamsız.
+tg_yarim_simit_bir_durak	92	88	87	92	95	83	0	P1,P2,P5,P7: sevimli ama çok küçük; bağ ve istek ortalaması 90'ın altında.
+tg_bankta_tek_kulaklik	90	89	91	83	94	76	0	P1,P2,P5,P7: kasım akşamı bankta oturmak soğuk; P1 bunu evde yapar.
+tg_markette_birer_secim	93	93	90	95	95	85	1	P1,P2,P5,P7: kapalı mekânda, her çifte uyan küçük bir tanıma oyunu; kasada açılış merak yaratıyor.
+tg_hergun_gectigim_yol	90	88	91	84	93	78	0	P1,P2,P5,P7: ötekinin okul/iş çevresine gitmeyi gerektiriyor; karanlık kasım akşamında zahmetli.
+tg_cay_bahcesinde_tavla	93	89	88	88	92	82	0	P1,P2,P5,P7: tanıdık ama istek ve bağ sınırda; soğuk çay bahçesi K'yı düşürüyor.
+tg_kutuphanede_yan_yana	88	83	87	88	94	78	0	P1,P2,P5,P7: ders çalışmak bir akşam keyfi değil; çalışan P1 için isteksiz.
+tg_her_vitrinde_bir_secim	92	92	90	92	93	84	1	P1,P2,P5,P7: aydınlık bir caddede eğlenceli ve masrafsız; ötekinin seni nasıl gördüğünü gösteriyor.
+tg_ailesine_kucuk_bir_kutu	88	84	88	90	80	68	0	P1,P2,P5,P7: aile her çifte açık değil; P7'nin ailesiyle mesafesi olabilir, P5'te aile baskısını çağırıyor.
+tg_ayni_sehre_kartpostal	89	90	92	82	92	76	0	P1,P2,P5,P7: akşam postane ve kartpostal bulmak zor; birlikte yaşayana 'kapınızda' tuhaf.
+tg_ayni_renkte_randevu	91	90	88	90	94	84	0	P4,P2,P5: eğlenceli ama yüzeysel; bağ ortalaması 90'ın altında.
+tg_bir_sehrin_aksami	92	93	94	90	94	86	1	P4,P2,P5: birlikte hayal kurdurur, müzik ve harita kolay; uzak mesafeye özlem taşıyor.
+tg_birbirinize_siparis	90	91	91	80	92	74	0	P4,P2,P5: Berlin'den Ankara'ya sipariş farklı uygulama ve ödeme ister; P4 için yapılamaz.
+tg_biletli_film_gecesi	91	89	89	92	94	84	0	P4,P2,P5: bilinen film gecesine küçük bir süs; istek ve bağ sınırda.
+tg_evden_kahveci	85	88	88	87	93	78	0	P4,P2,P5: ekrandan garsonluk mantıksız, sipariş verilen şey ulaşmıyor; P2 için cringe.
+tg_bir_yilin_aksami	90	91	90	86	93	80	0	P4,P2,P5: o yılın kıyafetini bulmak zahmetli; K 90'ın altında.
+tg_iki_sokakta_yuruyus	91	88	91	90	94	83	0	P4,P2,P5: aynı şehirdeki P2 ve P5 ayrı sokakta görüntülü yürümeyi pek seçmez; istek sınırda.
+tg_randevuya_mektupla	90	91	94	89	93	83	0	P4,P2,P5: bağ güçlü ama mektubu yazmak hazırlık ister, P2 sesli okumayı utanç verici bulabilir.
+tg_ona_ozel_icecek	92	92	90	93	95	85	1	P1,P7,P2: mutfakta sıcak ve şakacı; isim koymak ötekini düşündürüyor.
+tg_en_kotu_dans_hareketi	93	91	90	94	93	85	1	P1,P7,P2: kahkaha garantili, malzemesiz; esprili çiftlere tam uyuyor.
+tg_ayna_oyunu	86	87	90	91	91	80	0	P1,P7,P2: tiyatro egzersizi gibi; P1 ve P2 için doğal değil.
+tg_ikinizin_film_afisi	90	92	93	91	93	84	1	P1,P7,P2: ortak hikâyeyi eğlenceyle anlatıyor; çizim yeteneği gerekmiyor.
+tg_battaniyeden_cadir	92	92	91	90	94	84	1	P1,P7,P2: kasım akşamına çok uygun, oyuncu ve romantik; fener yerine telefon yeter.
+tg_ilk_bulusma_evde	91	93	95	90	92	84	1	P1,P7,P2: anıyı canlandırıyor, uydurma serbestliği kolaylaştırıyor.
+tg_duvarda_golge_oyunu	88	85	87	93	93	80	0	P1,P7,P2: çocukça kaçıyor; P1 ve P2 isteksiz.
+tg_zarfta_gizli_randevu	92	94	93	90	93	85	1	P1,P7,P2: merak çok yüksek; plan yapmak biraz düşündürse de akşama sığıyor.
+tg_tezgahta_tarcinli_sut	94	90	92	96	96	86	1	P1,P3,P6,P7,P8: sessiz, sıcak, baskısız; P6 için rahat yakınlık, kasıma uygun.
+tg_bulasikta_sarki_sirasi	93	88	89	94	95	84	0	P1,P3,P6,P7,P8: hâlâ bir ev işi; istek ortalaması 90'ın altında.
+tg_bes_yil_onceki_bu_ay	93	90	91	91	93	85	1	P1,P3,P6,P7,P8: hafif nostalji, kolay ve sıcak; P8 için telefon galerisi yeterli.
+tg_iki_el_pisti	94	88	87	93	95	83	0	P1,P3,P6,P7,P8: tanıdık oyun ama bağ katkısı düşük; P1 için sıradan.
+tg_sirayla_bir_cizgi	87	86	88	93	92	80	0	P1,P3,P6,P7,P8: P3 ve P8 için çocuksu ve garip.
+tg_haftanin_tek_keyfi	93	87	89	95	95	84	0	P1,P3,P6,P7,P8: bir planlama işi, bu akşam yapılacak bir etkinlik gibi istek yaratmıyor.

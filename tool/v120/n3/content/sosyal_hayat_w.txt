@@ -1,0 +1,29 @@
+// Neşter III — sosyal_hayat ısınma eki
+@ pack=sosyal_hayat tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_sh_wh_04 hizli_tur construct=autonomy
+tr: Plansız cumartesi: birini arar mısın, keyfine mi bakarsın? // Birini ararım // Keyfime bakarım
+// skor D95 M92 B90 K96 G95 min85
+
+# v120_n3_sh_wh_08 hizli_tur construct=play
+tr: Adını unuttuğun biri gelince: sorar mısın, geçiştirir misin? // Sorarım // Geçiştiririm
+// skor D96 M94 B90 K97 G97 min87
+
+# v120_n3_sh_wh_09 hizli_tur construct=play
+tr: Müzik açılınca: dansa ilk kalkan mı, kenardan izleyen mi? // Dansa ilk kalkan // Kenardan izleyen
+// skor D95 M93 B90 K97 G94 min85
+
+# v120_n3_sh_wb_01 red_green construct=autonomy
+tr: Biri, kalabalık bir akşamda kimseyle vedalaşmadan, sessizce çıkıp gidiyor.
+talk: Bir ortamdan çıkmak istediğinde bunu bana nasıl belli edersin?
+// skor D95 M95 B92 K94 G95 min86
+
+# v120_n3_sh_wb_03 red_green construct=autonomy
+tr: Biri, farklı çevrelerinden arkadaşlarını birbiriyle hiç tanıştırmıyor; “her biri ayrı bir dünya” diyor.
+talk: Senin ve benim arkadaşlarımızdan hangi ikisi tanışsa çok iyi anlaşırdı sence?
+// skor D94 M95 B92 K92 G93 min84
+
+# v120_n3_sh_wb_04 red_green construct=shared_meaning
+tr: Biri, uzun zamandır görmediği arkadaşlarına “bir ara kahve içelim” deyip hiç aramıyor.
+talk: Bizim de “bir ara yaparız” deyip hep ertelediğimiz bir şey var mı?
+// skor D96 M94 B93 K94 G94 min85

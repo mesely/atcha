@@ -99,11 +99,6 @@ tr: Biri, sevgilisiyle arası bozulan yakın arkadaşıyla görüşmeye devam ed
 talk: Birimizin arası bozulduğu biriyle öbürü görüşmeye devam etse, bu sana nasıl gelir?
 // skor D93 M94 B92 K92 G91 min83
 
-# v120_n3_sh_by_07 red_green from=v120_sh_ww_05
-tr: Biri, habersiz gelen komşusuna kapıda “bugün çok yorgunum, başka gün gelin” diyor.
-talk: Yorgun bir akşam kapına habersiz misafir gelse sen ne yaparsın?
-// skor D95 M94 B90 K95 G92 min83
-
 // ---- Fark Ettim
 @ pack=sosyal_hayat tone=light depth=2 construct=appreciation te=takdir fu=validate
 

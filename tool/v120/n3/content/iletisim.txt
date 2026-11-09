@@ -7,7 +7,7 @@ tr: Bugün aklına gelip bana anlatmak istediğin küçük bir şey ne?
 // skor D93 M92 B91 K92 G94 min85
 
 # v120_n3_il_gs_03 daily te=yakınlık ev=laurenceau_1998 from=d_048
-tr: Mesajla söylemesi kolay ama yüz yüze zor gelen şey ne?
+tr: Bana söylemek isteyip de hep son anda vazgeçtiğin şey ne?
 // skor D94 M94 B92 K91 G91 min82
 
 # v120_n3_il_gs_05 daily depth=1 tone=light construct=shared_meaning te=yakınlık ev=alea_2007
@@ -45,36 +45,16 @@ tr: Yanlış anlaşıldığında: hemen düzeltmek mi, biraz beklemek mi? // Hem
 tr: Uzun bir yolculukta: bol sohbet mi, müzik ve sessizlik mi? // Bol sohbet // Müzik ve sessizlik
 // skor D95 M91 B90 K96 G96 min85
 
-# v120_n3_il_ht_15 hizli_tur construct=appreciation te=takdir ev=algoe_2016 from=v120_n2_il_ht_10
-tr: Bir iltifat gelince: “teşekkürler” mi dersin, “yok canım” mı? // “Teşekkürler” // “Yok canım”
-// skor D95 M92 B90 K97 G96 min86
-
 // ---- Hangimiz Daha...?
 @ pack=iletisim tone=light depth=1 construct=play te=neşe fu=curiosity
-
-# v120_n3_il_hg_01 who_more ev=alea_2007 from=v120_n2_il_so_01
-tr: Hangimiz aynı hikâyeyi daha çok anlatır?
-// skor D96 M93 B90 K97 G94 min85
 
 # v120_n3_il_hg_02 who_more ev=kardas_2022
 tr: Hangimiz bir şey anlatırken elleriyle daha çok konuşur?
 // skor D95 M92 B90 K97 G96 min86
 
-# v120_n3_il_hg_03 who_more ev=kardas_2022
-tr: Hangimiz sesli mesajı daha uzun tutar?
-// skor D95 M92 B90 K97 G94 min84
-
 # v120_n3_il_hg_04 who_more te=yakınlık ev=kardas_2022
 tr: Hangimiz telefonu kapatmadan önce “bir şey daha” der?
 // skor D95 M93 B92 K96 G96 min86
-
-# v120_n3_il_hg_05 who_more ev=kardas_2022
-tr: Hangimiz lafın arasına bambaşka bir konu sokar?
-// skor D94 M92 B90 K96 G95 min85
-
-# v120_n3_il_hg_08 who_more ev=kardas_2022
-tr: Hangimiz “kısaca anlatıyorum” deyip yarım saat anlatır?
-// skor D96 M93 B90 K97 G96 min86
 
 // ---- Hangi Bayrak?
 @ pack=iletisim tone=deep depth=2 construct=repair te=onarım fu=curiosity

@@ -36,17 +36,9 @@ tr: Vedalaşırken: uzun uzun mu, arkana bakmadan mı? // Uzun uzun // Arkama ba
 // ---- Hangimiz Daha...?
 @ pack=derin tone=light depth=1 construct=play te=neşe fu=curiosity
 
-# v120_n3_dr_hg_01 who_more ev=kardas_2022
-tr: Hangimiz sohbet ederken konudan konuya atlayıp bambaşka bir yere varır?
-// skor D94 M92 B90 K96 G96 min87
-
 # v120_n3_dr_hg_02 who_more construct=curiosity ev=kardas_2022 from=v120_de_wm_04
 tr: Hangimiz bir yabancıyla beş dakikada derin bir sohbete dalar?
 // skor D94 M92 B90 K96 G96 min86
-
-# v120_n3_dr_hg_03 who_more ev=kardas_2022 from=v120_n2_dr_hg_01
-tr: Hangimiz bir karar vermeden önce kafasında iki saatlik bir toplantı yapar?
-// skor D95 M93 B90 K96 G93 min85
 
 # v120_n3_dr_hg_04 who_more ev=alea_2007 from=v120_n2_dr_hg_02
 tr: Hangimiz gördüğü bir rüyayı sabah en ince ayrıntısıyla anlatır?
@@ -64,10 +56,6 @@ tr: Hangimiz "Ya şöyle olsaydı" diye başlayan hayallere daha kolay kapılır
 tr: Hangimiz gece yarısı en derin konuları açar?
 // skor D95 M93 B92 K96 G95 min86
 
-# v120_n3_dr_hg_08 who_more ev=laurenceau_1998 from=v120_n2_dr_hg_07
-tr: Hangimiz bir sohbet bittikten sonra "Aslında şunu da diyecektim" diye geri döner?
-// skor D95 M93 B91 K96 G96 min86
-
 // ---- Hangi Bayrak?
 @ pack=derin tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
 
@@ -75,13 +63,6 @@ tr: Hangimiz bir sohbet bittikten sonra "Aslında şunu da diyecektim" diye geri
 tr: Biri, zor geçen bir dönemini sevgilisine ancak her şey yoluna girdikten sonra anlatıyor.
 talk: Sen zor bir şeyi bana olurken mi anlatmak istersin, geçtikten sonra mı?
 // skor D93 M94 B94 K92 G92 min83
-
-# v120_n3_dr_by_03 red_green construct=responsiveness te=duyarlılık fu=validate ev=reis_2010
-tr: Biri, sevgilisi bir derdini anlatmaya başlar başlamaz hemen çözüm önermeye girişiyor.
-talk: Derdini anlatırken benden çözüm mü beklersin, yoksa sadece dinlememi mi?
-// skor D94 M93 B94 K94 G93 min84
-
-
 
 // ---- Fark Ettim: kapalı (0 madde; bu konuda eşiği geçen altın madde çıkmadı)
 

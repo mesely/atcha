@@ -1,0 +1,32 @@
+// Neşter III — derin ısınma eki
+@ pack=derin tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_dr_wh_01 hizli_tur construct=self_disclosure
+tr: En çok kendin gibisin: sabahları mı, geceleri mi? // Sabahları // Geceleri
+// skor D94 M93 B92 K97 G97 min86
+
+# v120_n3_dr_wh_04 hizli_tur construct=self_disclosure
+tr: Dinlenmek: bir şeyle uğraşmak mı, hiçbir şey yapmamak mı? // Bir şeyle uğraşmak // Hiçbir şey yapmamak
+// skor D94 M92 B92 K97 G96 min85
+
+# v120_n3_dr_wh_05 hizli_tur construct=self_disclosure
+tr: Bir yolculukta en çok: insanları mı izlersin, manzarayı mı? // İnsanları // Manzarayı
+// skor D94 M93 B91 K97 G97 min85
+
+# v120_n3_dr_wh_08 hizli_tur construct=self_disclosure
+tr: Uyumadan önce: yarını mı düşünürsün, bugünü mü? // Yarını // Bugünü
+// skor D95 M92 B92 K98 G97 min86
+
+# v120_n3_dr_wh_09 hizli_tur construct=self_disclosure
+tr: Yaş almak: seni heyecanlandırır mı, düşündürür mü? // Heyecanlandırır // Düşündürür
+// skor D93 M93 B92 K96 G94 min84
+
+# v120_n3_dr_wb_03 red_green construct=curiosity
+tr: Biri, sevdiği kişinin “ne düşünüyorsun?” sorusuna çoğu zaman “hiç” diyor; gerçekten de hiçbir şey düşünmüyor.
+talk: Yan yana sessiz kaldığımızda aklından genelde neler geçiyor?
+// skor D95 M95 B92 K94 G94 min85
+
+# v120_n3_dr_wb_04 red_green construct=self_expansion
+tr: Biri, her yeni hobisine sevdiği kişiyi de katmak istiyor; “tek başıma yaparsam yarım kalıyor” diyor.
+talk: Birlikte denesek ikimize de iyi gelecek bir şey var mı aklında?
+// skor D94 M93 B93 K94 G93 min84

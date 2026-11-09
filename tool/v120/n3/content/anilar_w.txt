@@ -1,0 +1,17 @@
+// Neşter III — anilar ısınma eki
+@ pack=anilar tone=light depth=1 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_n3_an_wh_10 hizli_tur construct=play
+tr: Eski fotoğraflarına bakınca: gülümser misin, utanır mısın? // Gülümserim // Utanırım
+// skor D95 M93 B90 K97 G96 min85
+
+# v120_n3_an_wb_02 red_green construct=play
+tr: Biri, sevdiği kişinin ilk zamanlarda yaptığı komik bir gafı yıllardır her fırsatta hatırlatıyor.
+talk: İlk zamanlarımızdan şimdi ikimizi de güldüren bir an hangisi?
+// skor D95 M94 B93 K95 G93 min84
+
+# v120_n3_an_wb_03 red_green construct=shared_meaning
+tr: Biri, sevdiği kişiyle yıllardır biriken mesajlarını ara ara siliyor; “anı kalpte durur, telefonda değil” diyor.
+talk: Bizden hiç silinmesin istediğin bir mesaj ya da söz var mı?
+// skor D93 M94 B93 K93 G93 min84
+

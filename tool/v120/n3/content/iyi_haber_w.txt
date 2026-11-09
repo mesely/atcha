@@ -1,0 +1,20 @@
+// Neşter III — iyi_haber ısınma eki
+@ pack=iyi_haber tone=light depth=1 construct=capitalization te=neşe fu=capitalize
+
+# v120_n3_ih_wh_04 hizli_tur construct=self_disclosure
+tr: Pazar akşamı yeni haftaya: umutla mı, iç çekerek mi? // Umutla // İç çekerek
+// skor D95 M92 B90 K97 G96 min86
+
+# v120_n3_ih_wh_05 hizli_tur construct=capitalization
+tr: Bir yolculukta heyecan: bilet alınca mı, yola çıkınca mı? // Bilet alınca // Yola çıkınca
+// skor D96 M93 B90 K97 G97 min87
+
+# v120_n3_ih_wb_01 red_green construct=capitalization
+tr: Biri, güzel bir haberini önce sosyal medyada paylaşıyor; en yakınları da oradan öğreniyor.
+talk: Benim güzel bir haberimi başkasından duysan, bu sana nasıl gelir?
+// skor D95 M95 B92 K94 G93 min84
+
+# v120_n3_ih_wb_02 red_green construct=capitalization
+tr: Biri, güzel bir gelişme kesinleşmeden kimseye söylemiyor; “nazar değmesin” diyor.
+talk: Henüz kesinleşmemiş bir heyecanını benimle ne zaman paylaşmak istersin?
+// skor D95 M94 B93 K93 G94 min85

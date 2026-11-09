@@ -1,0 +1,54 @@
+# tg_markette_birer_secim minutes=10 setting=disarida photo=no construct=responsiveness kind=disari remote=no motif=secim
+title: Markette birer seçim
+tr: Markette ayrı reyonlara dağılıp birbirinize beş dakikada birer atıştırmalık seçmeye var mısınız? Kasada açılır, kimin iyi tanıdığı orada belli.
+// skor D94 M93 B91 K96 G95 min84
+
+# tg_her_vitrinde_bir_secim minutes=20 setting=disarida photo=no construct=curiosity kind=disari remote=no motif=secim
+title: Her vitrinde bir seçim
+tr: Bir caddede yürürken her vitrinde ötekine alacağınız tek şeyi göstermeye var mısınız? Bütçe düşünmeden; en komik seçim akılda kalır.
+// skor D93 M93 B91 K94 G94 min83
+
+# tg_bir_sehrin_aksami minutes=45 setting=uzaktan photo=no construct=self_expansion kind=flort remote=yes motif=harita
+title: Bir şehrin akşamı
+tr: Birlikte gitmek istediğiniz bir şehrin müziği ve bir atıştırmalığıyla görüntülü bir akşama var mısınız? Sokakları da haritadan gezilir.
+// skor D93 M94 B94 K92 G93 min83
+
+# tg_ona_ozel_icecek minutes=20 setting=evde photo=no construct=play kind=flort remote=no motif=mutfak
+title: Ona özel bir içecek
+tr: Mutfakta ötekine özel bir içecek uydurup adını da ona göre koymaya var mısınız? Sıcak çikolata, baharatlı süt ya da limonata; ilk yudum onun.
+// skor D94 M93 B92 K95 G94 min84
+
+# tg_en_kotu_dans_hareketi minutes=20 setting=evde photo=no construct=play kind=flort remote=no motif=dans
+title: En kötü dans hareketi
+tr: Sırayla birer şarkı açıp salonun ortasında en kötü dans hareketinizi sergilemeye ne dersiniz? Gülmeden dayanan bir sonraki şarkıyı seçer.
+// skor D95 M92 B92 K95 G94 min84
+
+# tg_ikinizin_film_afisi minutes=30 setting=evde photo=no construct=shared_meaning kind=flort remote=no motif=cizim
+title: İkinizin film afişi
+tr: Bir kâğıda ikinizin hikâyesinin film afişini çizmeye ne dersiniz? Adı, başrolleri, sloganı; buzdolabının kapağına yakışır.
+// skor D93 M94 B94 K93 G92 min83
+
+# tg_battaniyeden_cadir minutes=30 setting=evde photo=no construct=play kind=flort remote=no motif=diger
+title: Battaniyeden çadır
+tr: Salonda iki sandalye ve bir battaniyeyle çadır kurup içine bir fener, iki kupa sığdırmak nasıl olur? Çocukken kurulanlardan biraz daha romantik.
+// skor D94 M93 B93 K94 G93 min84
+
+# tg_ilk_bulusma_evde minutes=30 setting=evde photo=no construct=shared_meaning kind=flort remote=no motif=ani
+title: İlk buluşma, evde yeniden
+tr: İlk buluşmanızda içtiğinizi, giydiğinizi, dinlediğinizi bu akşam evde yeniden kurmaya var mısınız? Hatırlanmayan yeri uydurmak serbest.
+// skor D93 M94 B95 K93 G92 min83
+
+# tg_zarfta_gizli_randevu minutes=20 setting=evde photo=no construct=self_expansion kind=flort remote=no motif=saklama
+title: Zarfta gizli randevu
+tr: Birbirinize hafta sonu için iki saatlik gizli bir randevu planlayıp zarfa koymaya ne dersiniz? Zarfta yalnızca saat ve kıyafet yazar, gerisi o gün.
+// skor D93 M94 B93 K92 G93 min83
+
+# tg_tezgahta_tarcinli_sut minutes=10 setting=evde photo=no construct=support kind=yap remote=no motif=sicak_icecek
+title: Tezgâhta tarçınlı süt
+tr: Ev sessizleşince iki kupa tarçınlı süt ısıtıp mutfak tezgâhına yaslanarak içmek nasıl olur? Bulaşık biraz bekleyebilir.
+// skor D95 M90 B93 K97 G96 min85
+
+# tg_bes_yil_onceki_bu_ay minutes=10 setting=evde photo=no construct=shared_meaning kind=yap remote=no motif=ani
+title: Beş yıl önceki bu ay
+tr: Telefonda tam beş yıl önceki bu aydan birkaç fotoğrafa birlikte bakmaya var mısınız? Kim nerede, ne giymiş, ne kadar uykusuz.
+// skor D94 M92 B93 K96 G94 min84

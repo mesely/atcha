@@ -1,29 +1,29 @@
-# tg_eski_muhallebici minutes=45 setting=disarida photo=no construct=shared_meaning kind=disari remote=no
+# tg_eski_muhallebici minutes=45 setting=disarida photo=no construct=shared_meaning kind=disari remote=no motif=mekan
 title: Eski bir muhallebici
 tr: Hiç oturmadığınız eski bir muhallebicide iki sıcak salep ve iki kaşıkla tek bir kazandibi ısmarlamaya ne dersiniz? Kışın en tatlı yarım saati.
 // skor D95 M90 B90 K93 G96 min84
 
-# tg_bir_kulah_kestane minutes=20 setting=disarida photo=no construct=responsiveness kind=disari remote=no
+# tg_bir_kulah_kestane minutes=20 setting=disarida photo=no construct=responsiveness kind=disari remote=no motif=yuruyus
 title: Bir külah kestane
 tr: Kestaneciden bir külah sıcak kestane alıp o bitene kadar mahallede yürümeye ne dersiniz? Soyup birbirinize uzatmak işin yarısı.
 // skor D96 M90 B91 K94 G96 min84
 
-# tg_goruntulu_randevu minutes=45 setting=uzaktan photo=no construct=responsiveness kind=flort remote=yes
+# tg_goruntulu_randevu minutes=45 setting=uzaktan photo=no construct=responsiveness kind=flort remote=yes motif=goruntulu
 title: Görüntülü randevu
 tr: İkiniz de gerçek bir randevuya çıkar gibi hazırlanıp masaya bir mum koyarak görüntülü akşam yemeğine ne dersiniz? Ekran açılınca ilk bakış sizin.
 // skor D93 M92 B93 K90 G94 min84
 
-# tg_bu_geceye_uc_satir minutes=20 setting=uzaktan photo=no construct=play kind=flort remote=yes
+# tg_bu_geceye_uc_satir minutes=20 setting=uzaktan photo=no construct=play kind=flort remote=yes motif=soz
 title: Bu geceye üç satır
 tr: Birbirinize bu gece için üç satırlık bir davet yazıp aynı anda göndermeye ne dersiniz? Saat, kıyafet ve küçük bir sır.
 // skor D93 M95 B92 K92 G93 min85
 
-# tg_yastik_basi_arama minutes=30 setting=uzaktan photo=no construct=responsiveness kind=flort remote=yes
+# tg_yastik_basi_arama minutes=30 setting=uzaktan photo=no construct=responsiveness kind=flort remote=yes motif=soz
 title: Yastık başı arama
 tr: Işıklar kapandıktan sonra aramayı açıp uyku gelene kadar fısıltıyla konuşmaya ne dersiniz? Önce uyuyana öteki iyi geceler der.
 // skor D95 M90 B94 K95 G95 min86
 
-# tg_onun_kazagiyla minutes=20 setting=uzaktan photo=no construct=responsiveness kind=flort remote=yes
+# tg_onun_kazagiyla minutes=20 setting=uzaktan photo=no construct=responsiveness kind=flort remote=yes motif=goruntulu
 title: Onun kazağıyla
 tr: Sizde kalan bir kazağını ya da en sevdiği renkte bir şeyi giyip aramayı öyle açmaya ne dersiniz? Fark ettiği anki yüzü görülmeye değer.
 // skor D92 M91 B92 K92 G93 min84

@@ -61,11 +61,11 @@ tr: Hangimiz bir fanteziyi anlatırken daha çok kızarır?
 // skor D95 M95 B92 K96 G91 min81
 
 # v120_n3_cg_hg_04 who_more from=v120_cg_wm_04
-tr: Hangimiz önce “belki” deyip sonra daha hevesli çıkar?
+tr: Hangimiz önce “bilmem ki” deyip sonra en hevesli olan çıkar?
 // skor D92 M93 B91 K94 G94 min87
 
 # v120_n3_cg_hg_05 who_more te=flört from=v120_cg_wm_05
-tr: Hangimiz cesur bir planı günler öncesinden ima etmeye başlar?
+tr: Hangimiz aklındaki cesur bir planı günler önceden çaktırmaya başlar?
 // skor D94 M95 B92 K96 G93 min84
 
 // ---- Hangi Bayrak?
@@ -90,11 +90,6 @@ talk: Birimiz bir şeyi sevmediğini söylediğinde öteki nasıl karşılarsa i
 tr: Biri, yakınken birkaç dakikada bir durup sevgilisine “iyi misin?” diye soruyor.
 talk: Yakınken arada sorulmasını mı severiz, bakışlardan anlaşılmasını mı?
 // skor D95 M95 B94 K95 G94 min85
-
-# v120_n3_cg_by_07 red_green construct=repair te=onarım ev=gottman_1998 from=v120_n2_cg_by_09
-tr: Biri, sevgilisi tam ortasında “dur” deyince hemen duruyor ama bozulduğu yüzünden okunuyor.
-talk: Böyle bir anda hayal kırıklığını belli etmek bizce dürüstlük mü, baskı mı?
-// skor D93 M94 B93 K92 G90 min82
 
 # v120_n3_cg_by_08 red_green construct=self_expansion ev=aron_2000 from=v120_n2_cg_so_05
 tr: Biri, sevgilisinin yıllar önce “asla” dediği bir şeyi aradan zaman geçince şakayla yeniden soruyor.

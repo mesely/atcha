@@ -1,0 +1,34 @@
+// Neşter III — flortoz ısınma eki
+@ pack=flortoz tone=flirty depth=1 construct=play te=flört fu=curiosity
+
+# v120_n3_fl_wh_02 hizli_tur construct=play
+tr: Benden flörtöz bir mesaj: yazılı mı, sesli mi? // Yazılı olsun // Sesli olsun
+// skor D94 M91 B90 K97 G95 min86
+
+# v120_n3_fl_wh_03 hizli_tur construct=appreciation
+tr: En sevdiğin fotoğrafım: pozlu mu, habersiz çekilen mi? // Pozlu olan // Habersiz çekilen
+// skor D95 M94 B91 K96 G96 min87
+
+# v120_n3_fl_wh_04 hizli_tur construct=play
+tr: Sana bir şarkı ithaf etsem: utanır mısın, bayılır mısın? // Utanırım // Bayılırım
+// skor D94 M95 B90 K96 G94 min85
+
+# v120_n3_fl_wh_06 hizli_tur construct=self_disclosure
+tr: Flörtte sen: ilk adımı atan mı, bekleyen mi? // İlk adımı atan // Bekleyen
+// skor D94 M94 B91 K96 G92 min84
+
+# v120_n3_fl_wh_07 hizli_tur construct=sexual_communication
+tr: Sesim en çekici: gülerken mi, fısıldarken mi? // Gülerken // Fısıldarken
+// skor D93 M95 B91 K95 G93 min85
+
+# v120_n3_fl_wh_08 hizli_tur construct=self_expansion ev=aron_2000
+tr: Yeni bir şehirde: el ele kaybolmak mı, haritayla gezmek mi? // El ele kaybolmak // Haritayla gezmek
+// skor D94 M92 B91 K96 G96 min87
+
+# v120_n3_fl_wh_09 hizli_tur construct=play
+tr: Sana çiçek alsam: tek bir gül mü, kocaman bir buket mi? // Tek bir gül // Kocaman bir buket
+// skor D95 M92 B90 K97 G95 min86
+
+# v120_n3_fl_wh_10 hizli_tur construct=shared_meaning
+tr: Dışarıdan biz: hâlâ flörtleşen mi, tam bir ekip mi? // Hâlâ flörtleşen // Tam bir ekip
+// skor D93 M95 B93 K95 G94 min85

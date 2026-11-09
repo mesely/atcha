@@ -1,0 +1,36 @@
+// Neşter III — iletisim ısınma eki
+@ pack=iletisim tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_il_wh_01 hizli_tur construct=play
+tr: Sabah uyanınca ilk sesin: “günaydın” mı, homurtu mu? // “Günaydın” // Bir homurtu
+// skor D95 M93 B90 K97 G95 min86
+
+# v120_n3_il_wh_03 hizli_tur construct=self_disclosure
+tr: Yemekte: konuşa konuşa mı, önce doyup sonra mı? // Konuşa konuşa // Önce doyup sonra
+// skor D95 M91 B90 K97 G96 min86
+
+# v120_n3_il_wh_06 hizli_tur construct=self_disclosure
+tr: Mesaj gruplarında: hep yazan mısın, sessiz okuyan mı? // Hep yazan // Sessiz okuyan
+// skor D95 M93 B90 K97 G96 min86
+
+# v120_n3_il_wh_08 hizli_tur construct=play
+tr: Yol tarif ederken: sokak adıyla mı, “fırının yanı” diye mi? // Sokak adıyla // “Fırının yanı” diye
+// skor D96 M94 B90 K97 G97 min87
+
+# v120_n3_il_wh_09 hizli_tur construct=play
+tr: Espri yapınca: önce sen mi gülersin, ciddi surat mı? // Önce ben gülerim // Ciddi surat
+// skor D95 M94 B91 K97 G96 min87
+
+# v120_n3_il_wh_10 hizli_tur construct=play
+tr: Bir filmi anlatırken: sonunu söyler misin, saklar mısın? // Sonunu söylerim // Sonunu saklarım
+// skor D96 M93 B90 K98 G97 min87
+
+# v120_n3_il_wb_01 red_green construct=self_disclosure
+tr: Biri, en yakın arkadaşı yeni saçını sorunca “açıkçası eskisi daha iyiydi” diyor.
+talk: Birbirimize karşı dobra olmak bizde nasıl işliyor sence?
+// skor D94 M95 B92 K93 G93 min84
+
+# v120_n3_il_wb_04 red_green construct=repair
+tr: Biri, zor bir konuşmaya girmeden önce söyleyeceklerini telefonuna madde madde not alıyor.
+talk: Önemli bir şey konuşacağımız zaman sana en çok ne iyi gelir?
+// skor D93 M93 B93 K92 G92 min83

@@ -23,7 +23,7 @@ Bu belge yalnızca Bugün'ü tarif eder. Ekran görüntüleri:
    - Boş gün yalnızca boş: çarpı, "kaçırdınız" ya da sayı yok.
    - Altında: "★ Ritminiz: N gün". Arka arkaya birlikte bir şey yaptığınız günler; tek boş gün affedilir. Ritim 2 günün altına düşünce sayı küçülmez, yerine "★ Bu ay birlikte N gün" yazar (yalnızca büyüyen bir sayı). Kayıp mesajı hiç gösterilmez.
 3. **Bugünün turu kartı.** Kağıt kart. Üstünde Hilo & Selo'dan bir sahne; öpüşme sahneleri yalnızca flörtöz içeriği açmış çiftlere çıkar, diğerlerinde sarılma, el ele, çay gibi sahneler. Küçük ekranda sahne gizlenir, buton ilk ekranda kalır.
-   - En üstte "BUGÜNÜN TURU · 3 adım · kendi hızınızda", altında **günün sorusu** büyük serif yazıyla.
+   - En üstte "BUGÜNÜN TURU · 3 adım · acele yok", altında **günün sorusu** büyük serif yazıyla.
    - Altında üç adımlı yol: **Isınma**, **Soru**, **Bu akşam**. Bu üçü aynı zamanda "tam gün"ün üç parçasıdır. Açılış ayrı bir adım değil, Sorunun durumu: "Senin cevabın mühürlendi · Hilal bekleniyor", "Açılmaya hazır". Adımlara dokunulabilir: Isınma oyunu açar, Soru soruyu, Bu akşam sayfayı akşam kartına kaydırır.
    - Tek buton, sıradaki adıma götürür: "Başla", "Devam et", "Soruya geç", "Cevapları aç".
    - Altında "Başka bir soru" bağlantısı (soruyu değiştirir).

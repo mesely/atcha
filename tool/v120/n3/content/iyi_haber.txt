@@ -41,7 +41,7 @@ tr: Hangisi seni daha çok sevindirir: beklediğin haber mi, ani sürpriz mi? //
 @ pack=iyi_haber tone=light depth=1 construct=play te=neşe fu=curiosity
 
 # v120_n3_ih_hg_01 who_more
-tr: Hangimiz bir müjdeyi verirken karşısındakini daha çok merakta bırakır?
+tr: Hangimiz bir müjdeyi söylemeden önce ötekini meraktan çatlatır?
 // skor D94 M92 B90 K96 G95 min85
 
 # v120_n3_ih_hg_02 who_more
@@ -64,12 +64,8 @@ tr: Hangimiz arkadaşlarının iyi haberine neredeyse onlardan çok sevinir?
 tr: Hangimiz bir şeyi başarınca kendine daha çabuk ödül alır?
 // skor D95 M93 B90 K96 G95 min85
 
-# v120_n3_ih_hg_07 who_more
-tr: Hangimiz bir sürprizi son ana kadar daha iyi saklar?
-// skor D96 M92 B90 K97 G96 min86
-
 # v120_n3_ih_hg_08 who_more from=v103_iyi_haber_04
-tr: Hangimiz sevindiği bir şeyi daha çok kez baştan anlatır?
+tr: Hangimiz sevindiği bir şeyi üç kez anlatmadan duramaz?
 // skor D95 M93 B91 K96 G95 min85
 
 // ---- Hangi Bayrak?

@@ -48,10 +48,6 @@ tr: Hangimiz romantik bir anın ortasında gülme krizine girer?
 tr: Hangimiz bir şarkıya hemen "bizim şarkımız" der?
 // skor D95 M92 B91 K96 G95 min85
 
-# v120_n3_ro_hg_04 who_more from=v120_n2_ro_hg_01
-tr: Hangimiz öbürüne durduk yere iltifat eder?
-// skor D95 M92 B92 K96 G92 min85
-
 # v120_n3_ro_hg_05 who_more from=v120_n2_ro_hg_02
 tr: Hangimiz öbürünün komik fotoğraflarını telefonunda biriktirir?
 // skor D95 M93 B91 K96 G95 min85
@@ -78,11 +74,6 @@ talk: Bize özel lakaplardan hangisi kalabalıkta da söylenebilir sence?
 // skor D93 M94 B91 K94 G91 min82
 
 
-
-# v120_n3_ro_by_05 red_green construct=repair te=onarım ev=gottman_1998 from=v120_n2_ro_by_05
-tr: Biri, sabah sevgilisiyle tartışmış; akşamki yıldönümü yemeğinde konuyu hiç açmamayı seçiyor.
-talk: Kırgınken özel bir gün gelse, sen önce konuşmayı mı seçersin, günün tadını çıkarmayı mı?
-// skor D91 M94 B92 K91 G90 min80
 
 # v120_n3_ro_by_06 red_green construct=self_disclosure
 tr: Biri, yıllardır birlikte olduğu sevgilisinin yanında hâlâ hep özenli görünmek istiyor; eşofmanla bile görünmüyor.

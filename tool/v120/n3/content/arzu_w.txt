@@ -1,0 +1,49 @@
+// Neşter III — arzu ısınma eki
+@ pack=arzu tone=flirty depth=2 construct=sexual_communication te=flört fu=curiosity
+
+# v120_n3_ar_wh_01 hizli_tur construct=play depth=1
+tr: Sabah öpücüğü: diş fırçalamadan mı, sonra mı? // Fırçalamadan da olur // Fırçaladıktan sonra
+// skor D95 M93 B90 K97 G93 min85
+
+# v120_n3_ar_wh_02 hizli_tur construct=play depth=1
+tr: Gece yarısı “uyudun mu?” mesajı: tatlı mı, tehlikeli mi? // Tatlı // Tehlikeli
+// skor D94 M95 B90 K96 G91 min83
+
+# v120_n3_ar_wh_03 hizli_tur construct=sexual_communication depth=1
+tr: Birkaç gün ayrı kalınca: hemen eve mi, önce bir yemeğe mi? // Hemen eve // Önce bir yemeğe
+// skor D94 M95 B91 K96 G92 min84
+
+# v120_n3_ar_wh_04 hizli_tur construct=appreciation depth=1 ev=algoe_2016
+tr: En çekici hâlim: işime dalmışken mi, şakalaşırken mi? // İşine dalmışken // Şakalaşırken
+// skor D93 M96 B93 K94 G94 min85
+
+# v120_n3_ar_wh_05 hizli_tur construct=self_expansion depth=1 ev=aron_2000
+tr: Baş başa bir kaçamak: deniz kenarı mı, karlı bir dağ evi mi? // Deniz kenarı // Karlı bir dağ evi
+// skor D95 M92 B90 K97 G96 min87
+
+# v120_n3_ar_wh_06 hizli_tur construct=sexual_communication depth=1
+tr: Öpüşmek: herkesin önünde de mi, sadece baş başayken mi? // Herkesin önünde de // Sadece baş başayken
+// skor D93 M94 B91 K96 G92 min84
+
+# v120_n3_ar_wh_08 hizli_tur construct=play depth=1
+tr: Tembel bir pazar: kanepede mi, yatakta mı? // Kanepede // Yatakta
+// skor D94 M93 B90 K97 G92 min84
+
+# v120_n3_ar_wh_10 hizli_tur construct=sexual_communication depth=1
+tr: Yakın bir geceden sonra: biraz sohbet mi, hemen uyku mu? // Biraz sohbet // Hemen uyku
+// skor D93 M95 B92 K95 G92 min84
+
+# v120_n3_ar_wb_01 red_green construct=autonomy
+tr: Biri, sevdiği kişiyle baş başa kalınca telefonunu tamamen kapatıyor; acil bir arama gelebilecek olsa bile.
+talk: Baş başayken bizi dünyadan en iyi ne koparıyor?
+// skor D94 M93 B92 K94 G93 min84
+
+# v120_n3_ar_wb_03 red_green construct=shared_meaning ev=alea_2007
+tr: Biri, sevdiği kişiyle en güzel gecelerini tarihleriyle bir deftere yazıyor; arada açıp birlikte okuyorlar.
+talk: Bizim defterimize yazılacak ilk gece hangisi olurdu?
+// skor D93 M96 B94 K93 G92 min83
+
+# v120_n3_ar_wb_04 red_green construct=appreciation ev=algoe_2016
+tr: Biri, sevdiği kişiyi çekici bulduğunu anında söylüyor; markette, otobüste, hatta ailesinin yanında bile.
+talk: Seni en beklenmedik hangi anda çekici bulduğumu tahmin edersin?
+// skor D95 M96 B93 K94 G92 min84

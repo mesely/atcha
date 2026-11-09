@@ -1,0 +1,21 @@
+// Yedinci tur: ayrı evlerde aynı şehir, hafta içi kısa buluşmalar (12)
+# tg_kafede_iki_kartpostal minutes=20 setting=disarida photo=no construct=appreciation kind=disari remote=no motif=saklama
+title: Kafede iki kartpostal
+tr: Kırtasiyeden iki kartpostal alıp kafede birbirinize birer cümle yazmaya ne dersiniz? Kartlar takas edilir ama ancak eve varınca okunur.
+// skor D93 M93 B94 K92 G95 min84
+
+// Yedinci tur: ayrı evlerdeki çiftlere cuma flörtü, buluşunca (6)
+# tg_siparisi_o_verir minutes=30 setting=disarida photo=no construct=empathic_accuracy kind=flort remote=no motif=menu
+title: Siparişi o verir
+tr: Bu akşam birbirinizin siparişini vermeye ne dersiniz? Menüde onu en iyi anlatanı seçip nedenini yalnızca kulağına fısıldamak dahil.
+// skor D93 M94 B92 K93 G93 min83
+
+# tg_aksamin_gizli_isareti minutes=20 setting=disarida photo=no construct=play kind=flort remote=no motif=bakis
+title: Akşamın gizli işareti
+tr: Bu akşama yalnızca ikinizin bildiği bir işaret uydurmak nasıl olur? Kulağa dokunmak "şu an çok güzelsin" demek; akşam boyunca kaç kez görülecek?
+// skor D93 M94 B93 K94 G94 min84
+
+# tg_avucta_bir_kelime minutes=20 setting=evde photo=no construct=play kind=flort remote=no motif=dokunus
+title: Avuçta bir kelime
+tr: Masanın altında parmağınızla ötekinin avucuna bir kelime yazmaya var mısınız? Üç denemede bilirse sıra ona geçer; kelimeler yavaş yavaş cesurlaşır.
+// skor D93 M94 B93 K94 G92 min82

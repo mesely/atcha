@@ -1,0 +1,6 @@
+// Neşter III — yanimda ısınma eki
+@ pack=yanimda tone=deep depth=2 construct=support te=destek fu=curiosity
+
+# v120_n3_ym_wh_05 hizli_tur construct=play tone=light depth=1
+tr: Yolda işler ters gidince: hemen çözmek mi, önce gülmek mi? // Hemen çözmek // Önce gülmek
+// skor D95 M92 B90 K96 G96 min86

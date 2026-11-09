@@ -156,23 +156,23 @@ class _FlagTile extends StatelessWidget {
           ),
         ),
         SizedBox(height: compact ? 10 : 14),
-        Text(
-          label,
-          textAlign: TextAlign.center,
-          style: AtType.rowTitle.copyWith(
-            fontSize: compact ? 14 : 16,
-            color: selected ? at.ink : at.ivory,
-          ),
-        ),
-        // What the flag means, in everyday words (the panel's 50s couple
-        // did not know a "gri bayrak").
-        const SizedBox(height: 3),
+        // The everyday words first, the flag's name under them (the panel's
+        // 50s couple did not know a "gri bayrak").
         Text(
           switch (flag) {
             'red' => context.l10n.flagHintRed,
             'grey' => context.l10n.flagHintGrey,
             _ => context.l10n.flagHintGreen,
           },
+          textAlign: TextAlign.center,
+          style: AtType.rowTitle.copyWith(
+            fontSize: compact ? 14 : 16,
+            color: selected ? at.ink : at.ivory,
+          ),
+        ),
+        const SizedBox(height: 3),
+        Text(
+          label,
           textAlign: TextAlign.center,
           style: AtType.cap.copyWith(color: selected ? at.ink2 : at.ivory3),
         ),
