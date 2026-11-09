@@ -4,6 +4,7 @@
 // on the rows, a light tick only when a step completes in front of you.
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/monthly_review/presentation/review_entry.dart';
+import 'package:atcha/features/today/data/together_repository.dart';
 import 'package:atcha/features/today/domain/today_payload.dart';
 import 'package:atcha/features/today/presentation/today_controller.dart';
 import 'package:atcha/features/today/presentation/today_screen.dart';
@@ -21,7 +22,7 @@ import '../../fakes/activity_fixtures.dart';
 import '../../fakes/daily_ritual_harness.dart';
 import '../../fakes/fake_today_repository.dart';
 import '../../helpers/pump.dart';
-import 'today_menu_test.dart' show rounds;
+import 'today_menu_test.dart' show rounds, together;
 
 TodayPayload _day(TodayPayload payload, Map<String, Object?> rounds) {
   final json = payload.toJson();
@@ -110,10 +111,11 @@ void main() {
   });
 
   group('the day\'s path', () {
-    testWidgets('a fresh day: one card, the warm-up first, the encore a row', (
-      tester,
-    ) async {
-      final env = await _env(_day(Fixtures.todayPayload(), rounds()));
+    testWidgets('a fresh day: one card, the warm-up first, tonight\'s thing '
+        'under it', (tester) async {
+      final raw = _day(Fixtures.todayPayload(), rounds()).toJson();
+      (raw['today']! as Map)['together'] = together();
+      final env = await _env(TodayPayload.fromJson(raw));
       await pumpScreen(tester, env.scope(const TodayScreen()));
       await tester.pump(const Duration(seconds: 1));
       expect(_path(tester), [
@@ -123,31 +125,42 @@ void main() {
       ]);
       expect(find.byKey(const ValueKey('today-flow-cta')), findsOne);
       expect(find.text('Başla'), findsOne);
-      // The card above, the encore under it with its own eyebrow.
       final card = tester.getTopLeft(find.byKey(const ValueKey('today-flow')));
-      final encore = tester.getTopLeft(
-        find.byKey(const ValueKey('today-row-game')),
+      final tonight = tester.getTopLeft(
+        find.byKey(const ValueKey('today-together')),
       );
-      expect(card.dy, lessThan(encore.dy));
-      expect(find.text('İSTERSENİZ BİR TUR DAHA'), findsOne);
-      // No task language anywhere.
+      expect(card.dy, lessThan(tonight.dy));
+      expect(find.text('Akşam yürüyüşü'), findsOne);
+      // No task language, and nothing on the page is owed.
       expect(find.textContaining('GÖREV'), findsNothing);
+      expect(find.textContaining('kaçır'), findsNothing);
     });
 
-    testWidgets('my answer is sealed but the warm-up is left: the card offers '
-        'the warm-up back, not the envelope', (tester) async {
-      final env = await _env(_day(_questionDone(), rounds()));
-      await pumpScreen(tester, env.scope(const TodayScreen()));
-      await tester.pump(const Duration(seconds: 1));
-      expect(_path(tester), [
-        RailState.current,
-        RailState.mine,
-        RailState.upcoming,
-      ]);
-      expect(find.text('Isınmaya dön'), findsOne);
-      expect(find.byKey(const ValueKey('today-flow-sealed')), findsNothing);
-      expect(find.text('Cevabınız kapalı zarfta'), findsOne);
-    });
+    testWidgets(
+      'the path\'s third step is tonight: a tap brings it into view',
+      (tester) async {
+        final raw = _day(Fixtures.todayPayload(), rounds()).toJson();
+        (raw['today']! as Map)['together'] = together();
+        final env = await _env(TodayPayload.fromJson(raw));
+        await pumpScreen(tester, env.scope(const TodayScreen()));
+        await tester.pump(const Duration(seconds: 1));
+        final card = tester.widget<TodayFlowCard>(find.byType(TodayFlowCard));
+        expect(card.steps.map((s) => s.kind), [
+          TodayFlowKind.warmup,
+          TodayFlowKind.question,
+          TodayFlowKind.together,
+        ]);
+        expect(card.meta, '3 adım · kendi hızınızda');
+        final tonight = find.byKey(const ValueKey('today-together'));
+        final before = tester.getTopLeft(tonight).dy;
+        await tester.tap(
+          find.byKey(const ValueKey('today-flow-step-together')),
+          warnIfMissed: false,
+        );
+        await tester.pumpAndSettle();
+        expect(tester.getTopLeft(tonight).dy, lessThan(before));
+      },
+    );
 
     testWidgets('my whole part is done: the sealed envelope, no button', (
       tester,
@@ -155,11 +168,7 @@ void main() {
       final env = await _env(_day(_questionDone(), rounds(quizMine: 5)));
       await pumpScreen(tester, env.scope(const TodayScreen()));
       await tester.pump(const Duration(seconds: 1));
-      expect(_path(tester), [
-        RailState.mine,
-        RailState.mine,
-        RailState.upcoming,
-      ]);
+      expect(_path(tester), [RailState.mine, RailState.mine]);
       expect(find.byKey(const ValueKey('today-flow-cta')), findsNothing);
       expect(find.byKey(const ValueKey('today-flow-sealed')), findsOne);
       // The step says plainly who it waits on.
@@ -200,7 +209,7 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       expect(find.byKey(const ValueKey('today-reveal')), findsOne);
       expect(find.byKey(const ValueKey('today-flow')), findsNothing);
-      expect(find.text('Bugünün sohbeti'), findsOne);
+      expect(find.text('Bugün tam gün'), findsOne);
       expect(_rail(tester), everyElement(RailState.both));
       expect(find.byKey(const ValueKey('today-tomorrow')), findsOne);
       expect(find.byType(MonthlyReviewTodayLine), findsOne);
@@ -230,7 +239,7 @@ void main() {
   });
 
   group('free plan', () {
-    testWidgets('the whole path is open; only the encore asks for Atcha+', (
+    testWidgets('everything on Today is open; nothing asks for Atcha+', (
       tester,
     ) async {
       final raw = Fixtures.todayPayload().toJson();
@@ -239,12 +248,13 @@ void main() {
         'today': {
           ...(raw['today'] as Map),
           'rounds': rounds(),
+          'together': together(),
           'access': const {
             'state': 'free',
             'order': ['quiz', 'question', 'game'],
             'free_slot': 'question',
-            'free_slots': ['quiz', 'question'],
-            'locked': ['game'],
+            'free_slots': ['quiz', 'question', 'together'],
+            'locked': <String>[],
           },
         },
       });
@@ -253,30 +263,25 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       expect(_path(tester).first, RailState.current);
       expect(find.text('Başla'), findsOne);
-      final game = find.byKey(const ValueKey('today-row-game'));
-      expect(
-        find.descendant(of: game, matching: find.textContaining('Romantik')),
-        findsOne,
-      );
-      expect(find.textContaining('Atcha+ ile açılır'), findsOne);
+      expect(find.text('Yaptık'), findsOne);
+      expect(find.textContaining('Atcha+ ile açılır'), findsNothing);
     });
   });
 
   group('topic labels', () {
-    testWidgets('the warm-up and the encore say their topic before they open', (
-      tester,
-    ) async {
+    testWidgets('the warm-up says its topic before it opens', (tester) async {
       final env = await _env(_day(Fixtures.todayPayload(), rounds()));
       await pumpScreen(tester, env.scope(const TodayScreen()));
       await tester.pump(const Duration(seconds: 1));
       // The fixture's topic is Romantik; the family names are the titles.
       // Below a Pro Max the path is one line with the next step's words.
-      expect(find.textContaining('Romantik · 5 soru'), findsNWidgets(2));
+      expect(find.textContaining('Romantik · 4 kart'), findsOne);
       expect(
-        find.text('Isınma · Birbirimizi tanıyalım · Romantik · 5 soru'),
+        find.text('Birbirimizi tanıyalım · Romantik · 4 kart'),
         findsOneWidget,
       );
-      expect(find.text('Bu mu, o mu?'), findsOneWidget);
+      // The day's game is not on Today any more.
+      expect(find.text('Bu mu, o mu?'), findsNothing);
     });
 
     testWidgets('a title that already says the topic is not labelled twice', (
@@ -287,14 +292,7 @@ void main() {
       final env = await _env(_day(Fixtures.todayPayload(), r));
       await pumpScreen(tester, env.scope(const TodayScreen()));
       await tester.pump(const Duration(seconds: 1));
-      expect(find.text('Isınma · Romantik tur · 5 soru'), findsOne);
-      expect(
-        find.descendant(
-          of: find.byKey(const ValueKey('today-row-game')),
-          matching: find.text('Romantik · 5 soru'),
-        ),
-        findsOne,
-      );
+      expect(find.text('Romantik tur · 4 kart'), findsOne);
     });
 
     testWidgets('the first prompt of a round is never shown', (tester) async {
@@ -355,6 +353,88 @@ void main() {
     });
   });
 
+  group('tonight together', () {
+    TodayPayload withTogether({bool done = false, int? rhythm}) {
+      final raw = _day(Fixtures.todayPayload(), rounds()).toJson();
+      final today = (raw['today']! as Map).cast<String, Object?>();
+      today['together'] = together(done: done);
+      if (rhythm != null) today['rhythm'] = rhythm;
+      if (done) {
+        today['week'] = const {
+          'start': '2026-09-28',
+          'days': [true, true, false, true, false, false, false],
+          'full': [false, true, false, false, false, false, false],
+        };
+      }
+      return TodayPayload.fromJson({...raw, 'today': today});
+    }
+
+    testWidgets('"Yaptık" marks it for both; the day counts and says so', (
+      tester,
+    ) async {
+      final repo = _FakeTogether();
+      final env = RitualEnv(
+        today: FakeTodayRepository(payload: withTogether()),
+        extra: [togetherRepositoryProvider.overrideWithValue(repo)],
+      );
+      await env.init();
+      repo.onMark = (done) =>
+          env.today.payload = withTogether(done: done, rhythm: 4);
+      await pumpScreen(tester, env.scope(const TodayScreen()));
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text('Bugün takdir günü. Bu akşam: Akşam yürüyüşü.'), findsOne);
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('today-together-done')),
+      );
+      await tester.tap(find.byKey(const ValueKey('today-together-done')));
+      await tester.pump(const Duration(seconds: 1));
+      expect(repo.marks, [true]);
+      expect(find.byKey(const ValueKey('today-together-did')), findsOne);
+      // One thing done together is enough for the day to count.
+      expect(
+        find.text(
+          'Bugün birlikte bir şey yaptınız, ritminiz sürüyor. Gerisi '
+          'isterseniz burada.',
+        ),
+        findsOne,
+      );
+      expect(find.text('Ritminiz: 4 gün'), findsOne);
+      // It ends in a photo: Geçmiş is one tap away, and taking it back too.
+      expect(find.byKey(const ValueKey('today-together-photo')), findsOne);
+      expect(find.byKey(const ValueKey('today-together-undo')), findsOne);
+      final strip = tester.widget<TodayWeekStrip>(find.byType(TodayWeekStrip));
+      expect(strip.full[1], isTrue, reason: 'Tuesday was a full day');
+    });
+
+    testWidgets('"Başka bir fikir" asks for another idea', (tester) async {
+      final repo = _FakeTogether();
+      final env = RitualEnv(
+        today: FakeTodayRepository(payload: withTogether()),
+        extra: [togetherRepositoryProvider.overrideWithValue(repo)],
+      );
+      await env.init();
+      await pumpScreen(tester, env.scope(const TodayScreen()));
+      await tester.pump(const Duration(seconds: 1));
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('today-together-swap')),
+      );
+      await tester.tap(find.byKey(const ValueKey('today-together-swap')));
+      await tester.pump(const Duration(seconds: 1));
+      expect(repo.swaps, 1);
+    });
+
+    test('the payload reads tonight\'s idea, the rhythm and the full days', () {
+      final p = withTogether(done: true, rhythm: 6);
+      expect(p.together!.title.resolve('tr'), 'Akşam yürüyüşü');
+      expect(p.together!.done, isTrue);
+      expect(p.together!.photo, isTrue);
+      expect(p.together!.swapsLeft, 2);
+      expect(p.rhythm, 6);
+      expect(p.week!.fullOn(1), isTrue);
+      expect(p.week!.fullOn(9), isFalse);
+    });
+  });
+
   group('haptics', () {
     testWidgets('one light tick when a step completes in front of you', (
       tester,
@@ -395,4 +475,19 @@ void main() {
       expect(_path(tester)[1], RailState.mine);
     });
   });
+}
+
+class _FakeTogether implements TogetherRepository {
+  final marks = <bool>[];
+  var swaps = 0;
+  void Function(bool done)? onMark;
+
+  @override
+  Future<void> mark({required bool done}) async {
+    marks.add(done);
+    onMark?.call(done);
+  }
+
+  @override
+  Future<void> swap() async => swaps++;
 }

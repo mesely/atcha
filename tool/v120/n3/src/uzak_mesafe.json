@@ -1,0 +1,905 @@
+{
+ "pack": "uzak_mesafe",
+ "title": "Uzak Mesafe",
+ "description": "Aradaki kilometreler ve onları kısaltan küçük şeyler.",
+ "tone": "light",
+ "intimacy_tier": 0,
+ "is_premium": true,
+ "requires_intimate": false,
+ "questions": [
+  {
+   "id": "pr_uzak_mesafe_04",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Vedalaşırken hangisisin?",
+   "options": [
+    "Vedayı uzattıkça uzatırım",
+    "Çabucak vedalaşıp giderim",
+    "Ağlamamak için şaka yaparım",
+    "Bir sonraki tarihi hemen planlarım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_um_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, uzaktaki sevgilisiyle her gece uykuya dalana kadar görüntülü aramada kalmak istiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_um_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, uzaktaki sevgilisi üzülmesin diye kötü haberlerini bir sonraki ziyarete kadar saklıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_um_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, uzaktaki sevgilisiyle görüntülü konuşurken başka bir pencerede iş yazışmalarına devam ediyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_um_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, uzaktaki sevgilisiyle tartıştıktan sonra telefonu kapatıp iki gün yazmıyor; “Sakinleşiyorum” diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_um_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, uzaktaki sevgilisine haber vermeden arkadaşlarıyla gece geç saate kadar dışarıda kalıyor, ertesi sabah her şeyi anlatıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_um_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin şehrinde bir iş teklifini kabul ediyor; sevgilisine ancak imzadan sonra söylüyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_um_by_07",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift iki yıldır uzak ilişkide; kimin nereye taşınacağını hiç konuşmamışlar, “Zamanı gelince” diyorlar.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_um_by_08",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, uzaktaki sevgilisine her ay özenle bir kargo gönderiyor ve içten içe aynısını bekliyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_um_by_09",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, uzaktaki sevgilisinin orada yeni arkadaşlar edinip mutlu olmasını “Orada kök salıyor” diye endişeyle izliyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_um_by_10",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisi ziyarete geldiğinde de her sabah iki saatlik spor rutinini bozmuyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_um_by_11",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, uzaktaki sevgilisine gün içinde sık sık “Ne yedin, nereye gittin?” diye soruyor; “Merak ediyorum” diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_um_by_12",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, bir yıllık uzak ilişkisini ailesine hâlâ anlatmamış; “Önce aynı şehre geçelim” diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_um_ht_01",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Ziyaret sırası: yola çıkan olmak mı, evinde ağırlayan olmak mı?",
+   "options": [
+    "Yola çıkan",
+    "Evinde ağırlayan"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_um_ht_02",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Kavuşmaya kalan günler: tek tek saymak mı, hiç saymamak mı?",
+   "options": [
+    "Tek tek sayarım",
+    "Hiç saymam"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_um_ht_03",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Aynı toplam süre: sık ve kısa ziyaretler mi, seyrek ve uzun mu?",
+   "options": [
+    "Sık ve kısa",
+    "Seyrek ve uzun"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_um_ht_04",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Kavuşma anı: havalimanında koşarak mı, kapıda sakin bir sarılmayla mı?",
+   "options": [
+    "Havalimanında koşarak",
+    "Kapıda sakin bir sarılma"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_um_ht_05",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Uzaktan aynı yemek: aramada birlikte pişirmek mi, ayrı pişirip birlikte yemek mi?",
+   "options": [
+    "Birlikte pişirmek",
+    "Birlikte yemek"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_um_ht_06",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Uzaktan bir kırgınlıkta: hemen sesli konuşmak mı, önce yazıyla düşünerek anlatmak mı?",
+   "options": [
+    "Hemen sesli konuşmak",
+    "Önce yazıyla anlatmak"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_um_ht_07",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Ziyaretin son günü: dolu dolu bir plan mı, evden hiç çıkmamak mı?",
+   "options": [
+    "Dolu dolu plan",
+    "Evden hiç çıkmamak"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_um_ht_08",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Arama düzeni: her gün kısa mı, haftada birkaç uzun mu?",
+   "options": [
+    "Her gün kısa",
+    "Haftada birkaç uzun"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_um_ht_09",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Moralin bozukken: onun sesi mi, ondan gelen komik bir video mu?",
+   "options": [
+    "Onun sesi",
+    "Komik bir video"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "support",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_um_ht_10",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Kavuşmadan önceki gece: heyecandan uykusuzluk mu, mışıl mışıl uyku mu?",
+   "options": [
+    "Heyecandan uykusuzluk",
+    "Mışıl mışıl uyku"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_um_ht_11",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Arama kapanırken: bir “seni seviyorum” mu, son bir saçma şaka mı?",
+   "options": [
+    "“Seni seviyorum”",
+    "Son bir saçma şaka"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_um_md_01",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Uzak bir ilişkiye başlarken “bu iş yürür mü” diye düşündüğün oldu mu, sana ne cesaret verdi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_um_md_02",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Ayrı geçen günlerde aklından geçip de bana söylemediğin bir korku var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_um_md_03",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Uzaktayken bir anda “keşke şu an burada olsa” dediğin, bana hiç anlatmadığın bir an var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_um_md_04",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Ayrıyken benim hakkımda öğrendiğin, yan yana olsak belki hiç fark etmeyeceğin bir şey ne?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_um_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Haftalardır beklenen buluşma son gün iş yüzünden iptal oldu, bilet de yandı. Ne yaparsın?",
+   "options": [
+    "Önce bir saat üzülmeme izin veririm",
+    "Hemen yeni tarihi bulurum",
+    "O akşam buluşmayı görüntülüde yine yaparız",
+    "Kızgınlığımı söylerim, sonra geçer"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_um_so_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin uzaktayken çok kötü bir gün geçirdi ve sadece “İyiyim, takma” yazdı. Ne yaparsın?",
+   "options": [
+    "İnanmam, hemen ararım",
+    "“Tamam” der, gece bir sesli mesaj bırakırım",
+    "Kapısına sevdiği bir yemek gönderirim",
+    "Sorarım: konuşalım mı, oyalayayım mı?"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_um_so_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Her akşamki arama saatinde ikimizin de pili bitik. Ne yaparsın?",
+   "options": [
+    "On dakikalık bir “iyi geceler” araması",
+    "Sesli mesajla idare ederiz",
+    "Arama açık, konuşmadan dizi izleriz",
+    "Atlarız, yarın uzun konuşuruz"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_um_so_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bu ay gelme sırası sende ama bilet pahalı, bütçen de dar. Ne yaparsın?",
+   "options": [
+    "Söylerim, bu sefer o gelsin",
+    "Masrafı bölüşmeyi öneririm",
+    "Ziyareti bir ay ertelemeyi öneririm",
+    "Bir yolunu bulup gelirim, dert etmem"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_um_so_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin senin olmadığın bir düğünde; “Herkes çift, ben tekim” diye mesaj attı. Ne yaparsın?",
+   "options": [
+    "Görüntülüde bir şarkılık dans ederiz",
+    "“Benim yerime de oyna” derim",
+    "Ertesi gün her şeyi anlattırırım",
+    "Bir sonraki düğüne birlikte gitmeyi planlarız"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_um_so_06",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin yeni şehrinde yalnız hissediyor ve “Keşke hiç gelmeseydim” dedi. Ne yaparsın?",
+   "options": [
+    "Dinlerim, çözüm önermem",
+    "Oradaki güzel şeyleri hatırlatırım",
+    "Gelme nedenini birlikte hatırlarız",
+    "Bir sonraki ziyareti öne çekerim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_um_so_07",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Akşam aradın; partnerin arkadaş ortamında, sesin ona kesik kesik gidiyor. Ne yaparsın?",
+   "options": [
+    "“Sonra konuşuruz” der, kapatırım",
+    "Herkese selam verir, ben de eğlenirim",
+    "Biraz bozulurum ama belli etmem",
+    "Eve dönünce aramasını isterim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_um_so_08",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "İki ay sonra kavuşacaksın; partnerinin ailesi ilk akşam için yemek daveti yaptı. Ne yaparsın?",
+   "options": [
+    "Seve seve gideriz",
+    "İlk akşamı ikimize, aileyi ertesi güne isterim",
+    "Kısa bir uğrar, erkenden kaçarız",
+    "Ona sorarım, ne isterse"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_um_so_09",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Görüntülü aramada partnerinin odasını yeniden düzenlediğini görüyorsun; senin hediyen ortalıkta yok. Ne yaparsın?",
+   "options": [
+    "Gülerek sorarım, nerede o?",
+    "Bir sonraki kargoda yenisini yollarım",
+    "Hiç fark etmemiş gibi yaparım",
+    "Biraz bozulurum, söylerim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_um_yy_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Uzaktayken seni en çok hangisi yanımdaymışım gibi hissettirir?",
+   "options": [
+    "Gün içinde gelen rastgele bir fotoğraf",
+    "Uyumadan önceki sesli mesaj",
+    "Kapına gelen küçük bir kargo",
+    "Aynı anda başlattığımız bir film",
+    "Ortak listemize eklenen bir şarkı"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_um_yy_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Uzaktayken hangi gün sana en ağır gelir?",
+   "options": [
+    "Pazar akşamları",
+    "Hasta olduğum günler",
+    "Bayramlar",
+    "Doğum günleri",
+    "İyi bir haber alıp sarılamadığım gün"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_um_yy_03",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Kavuştuğumuz ilk bir saatte en çok ne istersin?",
+   "options": [
+    "Hiç konuşmadan uzun bir sarılma",
+    "Birikmiş her şeyi bir solukta anlatmak",
+    "Doğruca sevdiğimiz yere yemeğe",
+    "Duş, pijama, sessizlik"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_um_yy_04",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Uzaktayken doğum gününde ondan en çok ne isterdin?",
+   "options": [
+    "Gece yarısı ilk aramanın ondan gelmesi",
+    "Arkadaşlarımla kurduğu bir sürpriz",
+    "Kargoyla gelen el yazısı bir mektup",
+    "Kavuşunca baştan bir kutlama"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_um_yy_05",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Uzaktayken en çok neyimi özlersin?",
+   "options": [
+    "Sesini",
+    "Kokunu",
+    "Ellerini",
+    "Gülüşünü",
+    "Yanımdaki ağırlığını"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_um_hz_03",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Sürpriz: kapına gelen bir kargo mu, habersiz bir ziyaret mi?",
+   "options": [
+    "Kargo",
+    "Habersiz ziyaret"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_um_hz_09",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Ziyarette: şehri gezmek mi, evde pijamayla film mi?",
+   "options": [
+    "Şehri gezmek",
+    "Pijamayla film"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_um_hz_12",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Saat farkında: onun sabahına uyanmak mı, onun gecesine kalmak mı?",
+   "options": [
+    "Sabahına uyanmak",
+    "Gecesine kalmak"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_um_hz_13",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Ziyaretten döndükten sonra: hemen aramak mı, bir gün sindirmek mi?",
+   "options": [
+    "Hemen aramak",
+    "Bir gün sindirmek"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_um_hz_15",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Kavuşma günü: süslenip hazırlanmak mı, olduğun gibi koşmak mı?",
+   "options": [
+    "Süslenip hazırlanmak",
+    "Olduğum gibi koşmak"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_um_hz_17",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Hastayken: telefonda başında beklemesi mi, kapına çorba göndermesi mi?",
+   "options": [
+    "Telefonda beklemesi",
+    "Kapıma çorba"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "support",
+   "tone": "light"
+  },
+  {
+   "id": "v120_um_hz_18",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Ondan yanında kalacak bir şey: kokusu sinmiş bir tişört mü, el yazısı bir not mu?",
+   "options": [
+    "Kokusu sinmiş bir tişört",
+    "El yazısı bir not"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_um_hz_19",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Bir sonraki buluşma: onun şehri mi, ikimize de yeni bir şehir mi?",
+   "options": [
+    "Onun şehri",
+    "Yeni bir şehir"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_expansion",
+   "tone": "light"
+  },
+  {
+   "id": "v120_um_hz_21",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Uzun bir aramada: durmadan konuşmak mı, aynı odadaymış gibi sessizce durmak mı?",
+   "options": [
+    "Konuşmak",
+    "Sessizce durmak"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_um_mr_01",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Benim şehrime ilk geldiğinde aklında kalan ilk şey neydi?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_um_mr_02",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Bana göndermeyi düşünüp sonra vazgeçtiğin bir fotoğraf oldu mu? Neydi?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_um_mr_03",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Bana gelirken yolda genelde ne dinliyorsun ya da ne düşünüyorsun?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_um_mr_05",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Vedalaşmalarımızdan aklında kalan ve hâlâ seni gülümseten bir an hangisi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_um_mr_09",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Ayrı olduğumuz günlerde benden duymak sana en çok iyi gelen cümle hangisi?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_um_mr_10",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Bir gün aynı şehirde yaşadığımızda, bu uzak günlerden neyi yanımıza almak istersin?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_um_pr_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Uzun bir aramadan sonra içinde en çok ne kalır?",
+   "options": [
+    "Bir sıcaklık",
+    "Biraz özlem",
+    "Söyleyemediklerim",
+    "Bir sonraki aramanın heyecanı"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_um_pr_03",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Sana günümden bir kare göndersem en çok neyi görmek istersin?",
+   "options": [
+    "Ne yediğimi",
+    "Penceremden manzarayı",
+    "Çalıştığım masayı",
+    "En çok yüzümü"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_um_pr_04",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Uzaktayken özlem sana en çok hangi saatte gelir?",
+   "options": [
+    "Sabah uyanınca",
+    "Öğle arası yalnızken",
+    "Akşam eve dönünce",
+    "Yatmadan hemen önce"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_um_pr_06",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Uzak olmanın sana kattığı bir şey varsa hangisi?",
+   "options": [
+    "Kendime ayırdığım vakit",
+    "Yazarak daha iyi anlatmak",
+    "Kavuşmanın kıymeti",
+    "Daha sabırlı olmak",
+    "Henüz bulamadım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_expansion",
+   "tone": "light"
+  },
+  {
+   "id": "wwyd_uzak_mesafe_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Arkadaşların sürekli \"Bu iş nasıl yürüyor?\" diye soruyor. Ne yaparsın?",
+   "options": [
+    "Gülüp geçerim",
+    "Uzun uzun anlatırım",
+    "Konuyu değiştiririm",
+    "\"Gayet iyi\" deyip bir fotoğrafımızı gösteririm"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  }
+ ]
+}

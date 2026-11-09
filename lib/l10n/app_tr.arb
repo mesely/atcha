@@ -824,7 +824,7 @@
   },
   "premiumEyebrow": "Atcha+",
   "premiumTitle": "Birlikte daha fazlası.",
-  "premiumLead": "Bugünün turu, Anılar, Konuş ve Haftanın oyunu hep ücretsiz. Atcha+ her gün bir tur daha ve Keşfet’in tamamını ikinize birden açar.",
+  "premiumLead": "Bugün'ün tamamı, Anılar, Konuş ve Haftanın oyunu hep ücretsiz. Atcha+ Keşfet'in tamamını ikinize birden açar.",
   "premiumPlansTitle": "Planını seç",
   "premiumMonthly": "Aylık",
   "premiumYearly": "Yıllık",
@@ -1581,7 +1581,7 @@
   "settingsFlirtyStateHidden": "Gizli",
   "settingsLicenses": "Lisanslar ve teşekkürler",
   "settingsLicensesDetail": "Yazı tipleri, çizimler ve açık kaynak",
-  "settingsPremiumTeaser": "Her gün bir tur daha, tüm oyunlar ve yolculuklar",
+  "settingsPremiumTeaser": "Keşfet'in tamamı, tüm oyunlar ve yolculuklar",
   "settingsPremiumActiveDetail": "İkiniz için açık",
   "profileTitle": "Profilin",
   "profileAddPhoto": "Fotoğraf ekle",
@@ -1728,10 +1728,10 @@
   "exploreQuizzesTitle": "Quiz'ler",
   "exploreQuizzesSubtitle": "Her biri beş soru. Sonunda cevaplarınızı yan yana görürsünüz.",
   "exploreGamesTitle": "Oyunlar",
-  "exploreGamesSubtitle": "Beş hızlı seçim. Bakalım aynı tarafta mısınız?",
+  "exploreGamesSubtitle": "Hızlı seçimler. Bakalım aynı tarafta mısınız?",
   "bizPremiumTitle": "Atcha+",
   "bizPremiumActive": "İkiniz için açık.",
-  "bizPremiumUpsell": "Her gün bir tur daha, Keşfet'in tamamı.",
+  "bizPremiumUpsell": "Keşfet'in tamamı, tüm yolculuklar.",
   "todayQuestionLabel": "Günün Sorusu",
   "roundPrevious": "Önceki",
   "roundSkip": "Atla",
@@ -1792,7 +1792,7 @@
       }
     }
   },
-  "dailySkip": "Bu soruyu geç",
+  "dailySkip": "Başka bir soru",
   "dailySkipTitle": "Bu soruyu geçelim mi?",
   "dailySkipBody": "Yerine yeni bir soru gelir; ikiniz de onu görürsünüz. Günde bir soru geçebilirsiniz.",
   "dailySkipAnother": "Başka bir soru göster",
@@ -1990,8 +1990,8 @@
     }
   },
   "discussUnreadSemantics": "Yeni mesaj var",
-  "premiumFeatToday": "Her gün bir tur daha",
-  "premiumFeatTodayDetail": "Bugünün turundan sonra Hangi Bayrak?, Sırala ya da Sen Olsan",
+  "premiumFeatToday": "Keşfet'te sınırsız",
+  "premiumFeatTodayDetail": "Tüm konular, oyunlar ve yolculuklar, istediğiniz kadar",
   "premiumFeatExplore": "Keşfet'in tamamı",
   "premiumFeatExploreDetail": "Tüm oyunlar, quizler ve yolculuklar; kendi sorularınız ve özel paketler",
   "premiumFeatNew": "Yeni Atcha+ içerikleri",
@@ -2006,7 +2006,7 @@
       }
     }
   },
-  "todayFreeNote": "Bugünün turu her gün sizin. Bir tur daha ve Keşfet'in tamamı Atcha+ ile.",
+  "todayFreeNote": "Bugün'ün hepsi her gün sizin. Keşfet'in tamamı Atcha+ ile.",
   "exploreLockedTitle": "Keşfet, Atcha+ ile açılıyor",
   "exploreLockedBody": "Oyunlar, quizler, yolculuklar ve buluşma fikirleri Atcha+ ile ikinize açılır. Neler olduğuna buradan göz atabilirsiniz.",
   "previewPaywallNote": "Üç günlük tanışma erişiminiz {date} bitiyor. Ardından Bugün'den biri açık kalır; Atcha+ ile her şey açık kalır.",
@@ -3214,7 +3214,7 @@
   "settingsIntimateDetail": "Arzu, dokunuş ve cesur oyunlar üzerine açık sorular; her şey rıza ile. İkiniz de açarsanız görünür; diğerinin seçimini görmezsiniz.",
   "settingsIntimateWaiting": "Senin tarafın açık. Paket, partnerin de açtığında görünür.",
   "settingsIntimateMutual": "İkiniz de açtınız. Paket Keşfet ve Bugün’de görünür; kapatırsanız hemen kalkar.",
-  "premiumFreeToday": "Bugünün turu her gün: ısınma, günün sorusu ve birlikte açılış",
+  "premiumFreeToday": "Bugün'ün tamamı her gün: ısınma, günün sorusu ve bu akşam birlikte",
   "premiumFreeWeekly": "Haftanın oyunu: düello, sıralama ve açık artırma",
   "premiumFreeTalk": "Konuş ve bütün sohbetleriniz",
   "premiumFreeMemories": "Anılar ve fotoğraflar, Geçen yıl bugün",
@@ -3277,7 +3277,7 @@
       }
     }
   },
-  "todayRoundYourProgress": "Sen {done}/{total}",
+  "todayRoundYourProgress": "{done}/{total} kart",
   "@todayRoundYourProgress": {
     "placeholders": {
       "done": {
@@ -3299,7 +3299,7 @@
   "deepTimeBody": "Uzun bir oyun, bir yolculuk ya da bir buluşma planı.",
   "exploreLead": "Bugünün üçü bittiyse ya da birlikte vaktiniz varsa.",
   "exploreQuickTitle": "Etkinlik seç",
-  "exploreQuickSubtitle": "Beş soru, birkaç dakika.",
+  "exploreQuickSubtitle": "Üç dört soru, birkaç dakika.",
   "exploreAllGames": "Tüm oyunlar ({count})",
   "@exploreAllGames": {
     "placeholders": {
@@ -3504,7 +3504,7 @@
       }
     }
   },
-  "todayRoundSize": "{count} soru",
+  "todayRoundSize": "{count} kart",
   "@todayRoundSize": {
     "placeholders": {
       "count": {
@@ -3912,7 +3912,7 @@
       }
     }
   },
-  "exploreQuickMeta": "Beş soru, birkaç dakika",
+  "exploreQuickMeta": "Üç dört soru, birkaç dakika",
   "exploreQuickMore": "Tüm oyunlar",
   "exploreTogetherTitle": "Birlikte",
   "exploreTogetherLead": "Acele etmeden; canınız isteyince.",
@@ -4153,7 +4153,7 @@
       }
     }
   },
-  "todayHeadWaiting": "Cevabınız <i>kapalı zarfta</i>",
+  "todayHeadWaiting": "Cevabın <i>zarfta</i>",
   "todayHeadWaitingBody": "{name} de cevaplayınca ikiniz birlikte açarsınız. Acele yok.",
   "@todayHeadWaitingBody": {
     "placeholders": {
@@ -4295,7 +4295,7 @@
   "flowBridgeNext": "Soruya geç",
   "flowBridgeLater": "Sonra",
   "todayFlowEyebrow": "Bugünün turu",
-  "todayFlowMeta": "{count, plural, other{{count} adım · birkaç dakika}}",
+  "todayFlowMeta": "{count, plural, other{{count} adım · kendi hızınızda}}",
   "@todayFlowMeta": {
     "placeholders": {
       "count": {
@@ -4376,5 +4376,51 @@
       }
     }
   },
-  "exploreContinueMeta": "Bu konuda bir tur daha ister misiniz?"
+  "exploreContinueMeta": "Bu konuda bir tur daha ister misiniz?",
+  "todayFullTitle": "Bugün <i>tam gün</i>",
+  "todayFullBody": "Üçünü de birlikte yaptınız. Bugün ikiniz için güzel bir gündü.",
+  "todayCountedBody": "Bugün birlikte bir şey yaptınız, ritminiz sürüyor. Gerisi isterseniz burada.",
+  "todayRhythm": "{count, plural, other{Ritminiz: {count} gün}}",
+  "@todayRhythm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "togetherEyebrow": "Bu akşam birlikte",
+  "togetherMinutes": "{minutes} dk",
+  "@togetherMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "togetherAtHome": "evde",
+  "togetherOutside": "dışarıda",
+  "togetherRemote": "uzaktan da olur",
+  "togetherAnywhere": "her yerde",
+  "togetherDone": "Yaptık",
+  "togetherSwap": "Başka bir fikir",
+  "togetherDidLine": "Yaptınız. Bugün birlikte bir şey daha biriktirdiniz.",
+  "togetherPhoto": "Fotoğrafını Geçmiş'e ekle",
+  "togetherUndo": "Geri al",
+  "todayFlowShortTogether": "Bu akşam",
+  "todayFlowTogether": "Bu akşam · {title}",
+  "@todayFlowTogether": {"placeholders": {"title": {"type": "String"}}},
+  "togetherDoneShort": "Yaptınız",
+  "todayFlowQuestionSealed": "Senin cevabın mühürlendi · {name} bekleniyor",
+  "@todayFlowQuestionSealed": {"placeholders": {"name": {"type": "String"}}},
+  "todayFlowWarmupOptional": "Isınmayı bitir, istersen",
+  "todayMonthDays": "Bu ay birlikte {count} gün",
+  "@todayMonthDays": {"placeholders": {"count": {"type": "int"}}},
+  "togetherOnCall": "telefonda da olur",
+  "flagHintRed": "olmaz",
+  "flagHintGrey": "duruma göre",
+  "flagHintGreen": "çok iyi",
+  "stageLivesApart": "Ayrı evlerde yaşıyoruz",
+  "todayThemeTonight": "Bugün {theme} günü. Bu akşam: {title}.",
+  "@todayThemeTonight": {"placeholders": {"theme": {"type": "String"}, "title": {"type": "String"}}},
+  "todayFlowSeeTonight": "Bu arada bu akşama göz at"
 }

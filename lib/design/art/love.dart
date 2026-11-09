@@ -352,11 +352,22 @@ void loveResetRolls() {
   _dice = null;
 }
 
+/// Whether the decorations may show a kiss or the two of them in bed. Off for
+/// a couple that has not opened flirty content (a family phone, a quiet
+/// couple): the app sets it from the session (see `app.dart`).
+bool loveIntimateScenes = true;
+
+const _intimateScenes = {AtchaLove.kiss, AtchaLove.lipkiss, AtchaLove.spoon};
+
 /// Every scene that may decorate a place that holds [fit]: all of them but the
-/// one that only tells red and green flags.
+/// one that only tells red and green flags (and the kisses, while
+/// [loveIntimateScenes] is off).
 List<AtchaLove> decorScenes([LoveFit fit = LoveFit.any]) => [
   for (final scene in AtchaLove.values)
-    if (scene != AtchaLove.flags && scene.fits(fit)) scene,
+    if (scene != AtchaLove.flags &&
+        scene.fits(fit) &&
+        (loveIntimateScenes || !_intimateScenes.contains(scene)))
+      scene,
 ];
 
 AtchaLove _roll(LoveSpot spot) {

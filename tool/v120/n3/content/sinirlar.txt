@@ -1,0 +1,166 @@
+// Neşter III — sinirlar
+// ---- Günün sorusu
+@ pack=sinirlar tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_si_gs_01 daily construct=shared_meaning te=yakınlık ev=fiese_2002 from=v120_n2_si_gs_06
+tr: Hiç konuşmadığımız ama ikimizin de uyduğu kuralımız hangisi?
+// skor D94 M95 B93 K91 G93 min84
+
+# v120_n3_si_gs_02 daily construct=play te=neşe from=v120_n2_si_gs_01
+tr: Evde tek başına kalınca, kimse görmüyorken yaptığın komik şey ne?
+// skor D95 M96 B91 K93 G92 min83
+
+
+
+
+
+
+
+// ---- Hızlı Tur
+@ pack=sinirlar tone=light depth=1 construct=autonomy te=merak fu=curiosity
+
+# v120_n3_si_ht_02 hizli_tur construct=self_disclosure te=duyarlılık from=v107_d_01
+tr: Mesajına geç cevap gelince aklından ilk ne geçer? // “Meşguldür” // “Bir şey mi oldu?”
+// skor D95 M94 B92 K96 G91 min82
+
+# v120_n3_si_ht_05 hizli_tur construct=play te=neşe
+tr: Sen ortalıkta yokken telefonun çalsa: açayım mı, çalsın mı? // Aç tabii // Bırak çalsın
+// skor D94 M92 B90 K97 G92 min83
+
+# v120_n3_si_ht_07 hizli_tur
+tr: Birbirimizin konumunu görmek: içini rahatlatır mı, gereksiz mi? // İçimi rahatlatır // Gereksiz
+// skor D93 M93 B91 K95 G90 min81
+
+# v120_n3_si_ht_09 hizli_tur construct=play te=neşe
+tr: İşe dalmışken gelip sarılsam: tatlı sürpriz mi, kötü zamanlama mı? // Tatlı sürpriz // Kötü zamanlama
+// skor D94 M93 B91 K96 G91 min82
+
+# v120_n3_si_ht_10 hizli_tur construct=play te=neşe
+tr: Telefonsuz geçen bir gün: kurtuluş mu, ceza mı? // Kurtuluş // Ceza
+// skor D96 M92 B90 K98 G94 min84
+
+# v120_n3_si_ht_12 hizli_tur construct=play te=neşe
+tr: Birbirimizin tabağından bir lokma almak: serbest mi, sormak şart mı? // Serbest // Sormak şart
+// skor D95 M92 B90 K97 G94 min84
+
+# v120_n3_si_ht_13 hizli_tur construct=self_disclosure te=yakınlık
+tr: Birbirimiz hakkında: her şeyi bilmek mi, biraz gizem kalsın mı? // Her şeyi bileyim // Biraz gizem kalsın
+// skor D94 M95 B93 K94 G92 min83
+
+# v120_n3_si_ht_14 hizli_tur construct=shared_meaning
+tr: Arkadaşlar: çoğu ortak mı olsun, ikimizin de kendi çevresi mi? // Çoğu ortak // Kendi çevremiz de
+// skor D93 M92 B91 K95 G93 min83
+
+// ---- Hangimiz Daha...?
+@ pack=sinirlar tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_si_hg_01 who_more from=k_sn_who_04
+tr: Hangimiz “Ne giyeyim?” diye sorup sonunda yine kendi seçtiğini giyer?
+// skor D96 M93 B90 K97 G95 min85
+
+# v120_n3_si_hg_02 who_more from=v120_n2_si_hg_01
+tr: Hangimiz bir sır saklarken yüzünden hemen belli eder?
+// skor D96 M94 B91 K97 G94 min85
+
+# v120_n3_si_hg_03 who_more from=v120_n2_si_hg_02
+tr: Hangimiz “hayır” diyemediği için kendini olmadık işlerin içinde bulur?
+// skor D95 M93 B90 K96 G92 min83
+
+# v120_n3_si_hg_04 who_more te=yakınlık from=v120_n2_si_hg_03
+tr: Hangimiz tek başına geçirdiği bir akşamın sonunda “Çok iyiydi ama özledim” der?
+// skor D94 M95 B94 K95 G93 min84
+
+# v120_n3_si_hg_05 who_more from=v120_n2_si_hg_05
+tr: Hangimiz bir davete “Belki uğrarım” deyip gitmeyeceğini baştan bilir?
+// skor D96 M93 B90 K97 G94 min85
+
+# v120_n3_si_hg_06 who_more from=v120_n2_si_hg_06
+tr: Hangimiz kalabalık bir ortamda bir ara kendine sessiz bir köşe bulur?
+// skor D94 M91 B90 K94 G93 min83
+
+# v120_n3_si_hg_07 who_more from=v120_si_wm_02
+tr: Hangimiz arkadaşıyla telefonda konuşurken odadan çıkıp volta atar?
+// skor D95 M92 B90 K97 G93 min84
+
+// ---- Hangi Bayrak?
+@ pack=sinirlar tone=deep depth=2 construct=autonomy te=merak fu=curiosity
+
+# v120_n3_si_by_01 red_green from=v120_n2_si_by_01
+tr: Biri, sevgilisiyle haftada bir akşamı “herkes kendine” ilan etmiş; o akşam birbirlerine mesaj bile atmıyorlar.
+talk: Haftada bir “herkes kendine” akşamı bize iyi gelir miydi sence?
+// skor D93 M95 B92 K93 G92 min83
+
+# v120_n3_si_by_03 red_green construct=shared_meaning from=v120_n2_si_by_03
+tr: Biri, sevgilisinin uykulu çıktığı bir fotoğrafını “Çok tatlı” diyerek ona sormadan sosyal medyada paylaşıyor.
+talk: Benim bir fotoğrafımı paylaşmadan önce bana sorman gerekir mi sence?
+// skor D94 M94 B91 K95 G93 min84
+
+
+
+
+
+# v120_n3_si_by_07 red_green
+tr: Biri, sevgilisini sosyal medyada takip etmiyor; “Zaten her gün görüyorum, ekrandan da mı bakayım?” diyor.
+talk: Birbirimizi sosyal medyada takip etmek sence bir şey ifade ediyor mu?
+// skor D94 M93 B90 K95 G93 min83
+
+# v120_n3_si_by_08 red_green construct=responsiveness
+tr: Biri, sevgilisinin bir arkadaşından hiç hoşlanmıyor ama söylemiyor; o arkadaş gelince sessizce başka odaya geçiyor.
+talk: Benim bir arkadaşımdan hoşlanmasan bunu bana söyler miydin?
+// skor D94 M95 B92 K92 G90 min81
+
+// ---- Fark Ettim
+@ pack=sinirlar tone=light depth=2 construct=appreciation te=takdir fu=validate ev=algoe_2016
+
+# v120_n3_si_fe_01 fark_ettim construct=appreciation te=takdir
+tr: Partnerinin “kim ne der” diye düşünmeden tamamen kendisi olduğu hangi hâlini seviyorsun?
+// skor D92 M94 B94 K91 G93 min83
+
+# v120_n3_si_fe_02 fark_ettim from=v120_si_fe_02
+tr: Partnerinin arkadaşlarıyla buluşup döndüğündeki hangi hâlini seviyorsun?
+// skor D92 M92 B94 K92 G93 min83
+
+# v120_n3_si_fe_05 fark_ettim te=destek from=v120_n2_si_fe_02
+tr: Bir kararında partnerinin hiç sorgulamadan arkanda durduğu hangi an aklında kaldı?
+// skor D92 M92 B95 K90 G92 min82
+
+# v120_n3_si_fe_06 fark_ettim te=duyarlılık
+tr: Partnerinin kendine iyi gelsin diye yaptığı hangi küçük şeyi görmek hoşuna gidiyor?
+// skor D93 M91 B93 K92 G94 min84
+
+// ---- Merdiven
+@ pack=sinirlar tone=light depth=1 construct=self_disclosure te=merak fu=curiosity ev=aron_1997
+
+# v120_n3_si_md_01 merdiven depth=1 construct=autonomy te=neşe from=v120_n2_si_md_01
+tr: Çocukken evinizde “bu benim yerim” denen bir koltuk ya da sandalye var mıydı, kimindi?
+// skor D95 M93 B91 K95 G93 min84
+
+# v120_n3_si_md_02 merdiven depth=1 construct=play te=neşe from=v120_si_md_02
+tr: Ergenlikte kapına “Girmeden önce çal” yazacak türden biri miydin?
+// skor D94 M94 B90 K95 G92 min82
+
+# v120_n3_si_md_03 merdiven depth=1 te=neşe
+tr: İlk cep telefonun hangisiydi, onunla en çok ne yapardın?
+// skor D96 M93 B90 K96 G94 min84
+
+# v120_n3_si_md_04 merdiven depth=2 tone=deep construct=autonomy from=v120_si_md_05
+tr: Hangi arkadaşınla görüşünce kendini en çok “eski sen” gibi hissediyorsun?
+// skor D93 M94 B92 K92 G93 min84
+
+# v120_n3_si_md_05 merdiven depth=2 tone=deep from=v120_si_md_06
+tr: Kime “hayır” demek sana hâlâ zor geliyor?
+// skor D93 M93 B92 K91 G91 min82
+
+# v120_n3_si_md_06 merdiven depth=2 tone=deep construct=autonomy from=v120_n2_si_md_02
+tr: Hayatının kalabalık bir döneminde nefes almak için nereye kaçardın?
+// skor D93 M94 B93 K91 G93 min83
+
+# v120_n3_si_md_08 merdiven depth=3 tone=deep construct=autonomy te=yakınlık ev=laurenceau_1998 from=v120_si_md_09
+tr: Yanımdayken de tam “kendin” olabildiğini en çok ne zaman hissediyorsun?
+// skor D92 M95 B96 K90 G92 min82
+
+# v120_n3_si_md_09 merdiven depth=3 tone=deep construct=responsiveness te=duyarlılık fu=validate ev=laurenceau_1998 from=v120_n2_si_gs_02
+tr: Bir şeyin sana iyi gelmediğini söylediğinde, benden ilk ne duymak istersin?
+// skor D91 M94 B96 K90 G91 min81
+
+// ÖZET: kaynak 58 madde; tutulan (aynen) 9, yeniden yazılan 20, yeni 15, atılan 29; aile başına sayılar: daily 6, hizli_tur 11, who_more 7, red_green 8, fark_ettim 4, merdiven 8 (depth1 3, depth2 3, depth3 2); predict, what_would_you_do ve sirala kapandı

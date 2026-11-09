@@ -1,0 +1,166 @@
+// Neşter III — iletisim
+// ---- Günün sorusu
+@ pack=iletisim tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_il_gs_02 daily depth=1 tone=light construct=capitalization te=merak fu=capitalize ev=gable_2004 from=v120_n2_il_gs_08
+tr: Bugün aklına gelip bana anlatmak istediğin küçük bir şey ne?
+// skor D93 M92 B91 K92 G94 min85
+
+# v120_n3_il_gs_03 daily te=yakınlık ev=laurenceau_1998 from=d_048
+tr: Mesajla söylemesi kolay ama yüz yüze zor gelen şey ne?
+// skor D94 M94 B92 K91 G91 min82
+
+# v120_n3_il_gs_05 daily depth=1 tone=light construct=shared_meaning te=yakınlık ev=alea_2007
+tr: Aklında kalan en uzun sohbetimiz hangisi, neler konuşmuştuk?
+// skor D95 M94 B94 K91 G94 min84
+
+
+
+// ---- Hızlı Tur
+@ pack=iletisim tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_il_ht_03 hizli_tur construct=self_disclosure ev=kardas_2022 from=v120_il_hz_03
+tr: Bir olayı anlatırken: kısa ve öz mü, bol ayrıntılı mı? // Kısa ve öz // Bol ayrıntılı
+// skor D96 M92 B90 K97 G96 min86
+
+# v120_n3_il_ht_05 hizli_tur construct=capitalization ev=gable_2004
+tr: Önemli bir haberi: arayıp mı verirsin, yazıp mı? // Arayıp // Yazıp
+// skor D95 M91 B90 K97 G96 min86
+
+# v120_n3_il_ht_06 hizli_tur ev=kardas_2022 from=v120_n2_il_ht_02
+tr: Önemli bir mesaj: bir çırpıda mı, üç kez baştan yazarak mı? // Bir çırpıda // Üç kez baştan
+// skor D94 M92 B90 K96 G96 min86
+
+
+
+# v120_n3_il_ht_08 hizli_tur depth=2 construct=self_disclosure ev=laurenceau_1998 from=v120_n2_il_ht_06
+tr: Bir şey isterken: ima mı edersin, açık açık mı söylersin? // İma ederim // Açık açık söylerim
+// skor D95 M93 B92 K95 G94 min85
+
+# v120_n3_il_ht_11 hizli_tur depth=2 construct=repair te=onarım ev=gottman_1998 from=v112_il_hz_09
+tr: Yanlış anlaşıldığında: hemen düzeltmek mi, biraz beklemek mi? // Hemen düzeltmek // Biraz beklemek
+// skor D94 M91 B91 K95 G94 min85
+
+# v120_n3_il_ht_14 hizli_tur construct=self_disclosure te=yakınlık ev=laurenceau_1998 from=v120_il_hz_06
+tr: Uzun bir yolculukta: bol sohbet mi, müzik ve sessizlik mi? // Bol sohbet // Müzik ve sessizlik
+// skor D95 M91 B90 K96 G96 min85
+
+# v120_n3_il_ht_15 hizli_tur construct=appreciation te=takdir ev=algoe_2016 from=v120_n2_il_ht_10
+tr: Bir iltifat gelince: “teşekkürler” mi dersin, “yok canım” mı? // “Teşekkürler” // “Yok canım”
+// skor D95 M92 B90 K97 G96 min86
+
+// ---- Hangimiz Daha...?
+@ pack=iletisim tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_il_hg_01 who_more ev=alea_2007 from=v120_n2_il_so_01
+tr: Hangimiz aynı hikâyeyi daha çok anlatır?
+// skor D96 M93 B90 K97 G94 min85
+
+# v120_n3_il_hg_02 who_more ev=kardas_2022
+tr: Hangimiz bir şey anlatırken elleriyle daha çok konuşur?
+// skor D95 M92 B90 K97 G96 min86
+
+# v120_n3_il_hg_03 who_more ev=kardas_2022
+tr: Hangimiz sesli mesajı daha uzun tutar?
+// skor D95 M92 B90 K97 G94 min84
+
+# v120_n3_il_hg_04 who_more te=yakınlık ev=kardas_2022
+tr: Hangimiz telefonu kapatmadan önce “bir şey daha” der?
+// skor D95 M93 B92 K96 G96 min86
+
+# v120_n3_il_hg_05 who_more ev=kardas_2022
+tr: Hangimiz lafın arasına bambaşka bir konu sokar?
+// skor D94 M92 B90 K96 G95 min85
+
+# v120_n3_il_hg_08 who_more ev=kardas_2022
+tr: Hangimiz “kısaca anlatıyorum” deyip yarım saat anlatır?
+// skor D96 M93 B90 K97 G96 min86
+
+// ---- Hangi Bayrak?
+@ pack=iletisim tone=deep depth=2 construct=repair te=onarım fu=curiosity
+
+
+
+# v120_n3_il_by_03 red_green ev=gottman_1998 from=v120_n2_il_by_03
+tr: Biri, kırıldığı şeyleri hep şakaya sarıp söylüyor; "ciddi misin?" diye sorulunca gülüp geçiyor.
+talk: Sen kırıldığında bunu bana şakayla mı söylersin, dümdüz mü?
+// skor D93 M94 B94 K92 G93 min84
+
+# v120_n3_il_by_04 red_green ev=gottman_1998 from=v120_n2_il_by_06
+tr: Biri, sevgilisine doğrudan söyleyemediği bir şeyi ilişkilerle ilgili bir video göndererek anlatmaya çalışıyor.
+talk: Söylemesi zor bir şeyi bana en rahat hangi yoldan anlatırdın?
+// skor D94 M95 B93 K92 G93 min84
+
+# v120_n3_il_by_05 red_green te=neşe ev=gottman_1998 from=v120_n2_il_by_07
+tr: Biri, mesai ortasında sevgilisine "akşam konuşmamız lazım" yazıyor ve başka hiçbir şey eklemiyor.
+talk: “Akşam konuşmamız lazım” diye bir mesaj gelse ilk aklından ne geçer?
+// skor D95 M95 B92 K94 G94 min85
+
+# v120_n3_il_by_06 red_green ev=gottman_1998 from=v120_n2_il_by_08
+tr: Biri, kırıldığı bir şeyi o gün söylemiyor; üç gün sonra "aklıma takıldı" diye açıyor.
+talk: Kırıldığın bir şeyi açabilmek için sana genelde ne kadar zaman lazım?
+// skor D94 M93 B94 K92 G93 min84
+
+// ---- Fark Ettim
+@ pack=iletisim tone=light depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_il_fe_01 fark_ettim ev=algoe_2016
+tr: Partnerinin bir şey anlatırken en sevdiğin hâli ne?
+// skor D95 M94 B95 K92 G95 min85
+
+# v120_n3_il_fe_02 fark_ettim depth=1 te=yakınlık ev=algoe_2016
+tr: Partnerinin sana seslenişinde en sevdiğin şey ne?
+// skor D93 M93 B93 K91 G95 min85
+
+# v120_n3_il_fe_03 fark_ettim construct=self_expansion ev=aron_2000
+tr: Partnerinin anlata anlata sana da sevdirdiği bir şey ne?
+// skor D95 M95 B95 K91 G95 min85
+
+# v120_n3_il_fe_04 fark_ettim depth=1 ev=algoe_2016
+tr: Partnerinin mesajlarında seni gülümseten bir alışkanlığı ne?
+// skor D94 M93 B93 K93 G94 min84
+
+// ---- Merdiven
+@ pack=iletisim tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_il_md_01 merdiven depth=1 tone=light construct=play te=neşe ev=aron_1997
+tr: Ağzından düşürmediğin bir laf var mı, kimden kapmıştın?
+// skor D94 M92 B90 K93 G95 min85
+
+# v120_n3_il_md_12 merdiven depth=1 tone=light construct=play te=neşe ev=aron_1997
+tr: Hangi konu açılınca kendini tutamayıp hemen söze girersin?
+// skor D95 M92 B90 K95 G95 min85
+
+# v120_n3_il_md_03 merdiven depth=2 construct=responsiveness te=yakınlık ev=laurenceau_1998 from=v120_il_mr_05
+tr: Büyürken seni en çok dinleyen büyüğün kimdi?
+// skor D95 M92 B92 K92 G93 min83
+
+# v120_n3_il_md_04 merdiven depth=2 ev=aron_1997 from=v120_il_mr_08
+tr: Bir şeyi söylemekten vazgeçip sonradan “keşke” dediğin bir an var mı?
+// skor D93 M94 B92 K90 G93 min83
+
+# v120_n3_il_md_05 merdiven depth=2 construct=repair te=onarım fu=action ev=gottman_1998 from=v120_n2_il_gs_01
+tr: Bir konuda sana katılmadığımda, nasıl söylersem kulağına daha iyi gelir?
+// skor D92 M93 B95 K90 G93 min83
+
+# v120_n3_il_md_06 merdiven depth=2 construct=repair te=onarım fu=action ev=gottman_1998 from=v120_il_ww_03
+tr: Bir tartışmadan sonra seni en çabuk ne yumuşatır?
+// skor D95 M94 B95 K92 G92 min83
+
+# v120_n3_il_md_07 merdiven depth=2 construct=empathic_accuracy te=duyarlılık ev=laurenceau_1998 from=v120_n2_il_so_07
+tr: “Sen nasıl istersen” dediğinde çoğu zaman aklından ne geçiyor?
+// skor D93 M95 B93 K90 G93 min83
+
+# v120_n3_il_md_09 merdiven depth=3 construct=responsiveness te=duyarlılık fu=validate ev=laurenceau_1998 from=v120_il_mr_10
+tr: Hangi konuda yanlış anlaşılmak seni en çok yorar?
+// skor D94 M94 B94 K91 G93 min83
+
+# v120_n3_il_md_10 merdiven depth=3 construct=support te=destek fu=validate ev=reis_2010 from=v120_n2_il_gs_05
+tr: “Neyse, boş ver” dediğinde seni genelde ne vazgeçirir?
+// skor D93 M93 B93 K90 G91 min82
+
+# v120_n3_il_md_11 merdiven depth=3 construct=empathic_accuracy te=duyarlılık fu=action ev=laurenceau_1998 from=v120_n2_il_so_02
+tr: “Bir şey yok” dediğinde aslında bir şey varsa, benden ne yapmamı istersin?
+// skor D93 M95 B96 K90 G93 min83
+
+// ÖZET: kaynak 73 madde; tutulan (aynen) 16, yeniden yazılan 16, yeni 16, atılan 41; aile başına sayılar: daily 7, hizli_tur 13, who_more 7, red_green 7, fark_ettim 4, merdiven 10 (depth1 2, depth2 5, depth3 3); predict, what_would_you_do ve sirala kapandı; toplam 48

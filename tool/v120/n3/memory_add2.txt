@@ -1,0 +1,8 @@
+Belki onun seni çektiği bir fotoğraf?
+// skor D94 M95 B93 K93 G95 min85
+Belki ikinizin de çocuk gibi eğlendiği bir gün?
+// skor D94 M94 B94 K92 G95 min85
+Belki bir şeyi ilk kez birlikte denediğiniz gün?
+// skor D93 M93 B94 K91 G95 min84
+Belki onunla gurur duyduğun bir an?
+// skor D93 M94 B96 K89 G94 min82

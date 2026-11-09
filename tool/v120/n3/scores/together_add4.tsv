@@ -1,0 +1,51 @@
+id	D	M	B	K	G	min	pass	reason
+tg_adini_koydugunuz_tabak	90	86	88	88	95	80	0	Tabağa ad koymak zorlama kaçıyor; P3 ve P8 için istek düşük.
+tg_mutfakta_iki_sarki	92	88	91	90	92	80	0	Güzel klasik ama yorgun P3 ve çekingen Tolga (P6) için istek 90'ın altında.
+tg_on_dakikalik_bulmaca	88	82	85	92	96	76	0	P2 için gazete bulmacası sıkıcı; istek ve bağ zayıf.
+tg_uc_el_tavla	95	89	87	95	93	82	0	P3 ve P8 sever ama paralel rekabet; P1, P2, P6 için bağ 90'ın altında.
+tg_saksiya_bir_tohum	90	85	88	80	96	72	0	Tohum, toprak, saksı evde hazır değil; P3 ve P1 için kolaylık düşük.
+tg_battaniyeden_cadir	90	84	88	82	92	76	0	P8 ve yorgun P3 için çadır kurmak zahmetli; istek ve kolaylık düşük.
+tg_iki_cay_telefonsuz	95	91	92	96	97	84	1	P1-P8 jürisi: yorgun çiftlere de uyan sıcak, telefonsuz on dakika; P2 bile razı.
+tg_gozu_kapali_tadim	93	90	90	95	92	84	1	P1, P2, P3, P5, P6, P7, P8: güldüren, kolay bir oyun; P3 ve P8 biraz çekingen ama rahat.
+tg_yarinin_kahvaltisi	92	80	86	90	97	74	0	Yarının kahvaltısını hazırlamak ev işi gibi; P2 ve P1 için istek düşük.
+tg_eski_sarkiya_eslik	93	88	88	95	93	80	0	P8 sever ama şarkı söylemek P6'daki Tolga'yı ve P3'ü çekindirir; istek 90'ın altında.
+tg_sirayla_bir_resim	90	86	87	94	94	80	0	P8 ve P3 için çizim oyunu çocuksu; istek ve bağ eşiğin altında.
+tg_bir_tencere_corba	94	83	89	85	96	78	0	Yarım saat çorba pişirmek akşam işi gibi; P2 ve P1 için istek düşük.
+tg_yer_sofrasi	94	88	89	92	93	80	0	Hoş bir değişiklik ama P8 için yer sofrası diz derdi, P1 ve P6 için istek 90'ın altında.
+tg_misir_ve_kisa_film	93	90	84	95	95	78	0	İstenen bir akşam ama ekran karşısı; jürinin tamamında bağ 90'ın altında.
+tg_kagit_ucak_yarisi	89	83	85	93	92	76	0	P8 ve P3 için kâğıt uçak çocuksu; istek düşük.
+tg_aklimdan_bir_sey_tuttum	93	84	84	96	96	78	0	Bilinen bir oyun; P1 ve P2 için klişe, bağ zayıf.
+tg_ellere_iki_dakika	93	90	94	96	92	84	1	P1, P2, P3, P5, P6, P7, P8: yorgun ellere şefkatli dokunuş; P6'daki Tolga için de sözsüz ve rahat.
+tg_kagittan_turna	90	82	86	85	96	76	0	Video izleyip turna katlamak P2, P3, P8 için ödev gibi.
+tg_hic_girmediginiz_sokak	93	88	90	84	95	78	0	Hoş yürüyüş ama çocuklu P3 için akşam çıkmak zor; kolaylık ve istek eşiğin altında.
+tg_denenmemis_tatlici	95	92	91	90	96	82	1	P1, P2, P3, P5, P6, P7, P8: iki kaşıkla bir tatlı herkese tatlı geliyor; P3 için çıkmak biraz zor.
+tg_yazi_tura_yuruyusu	91	87	88	86	94	78	0	P8 ve P3 için yazı tura yürüyüşü fazla oyunbaz; çocuklu çift için çıkmak zor.
+tg_renk_avi	88	82	84	88	94	74	0	Renk avı P8 ve P1 için çocuk oyunu gibi.
+tg_cay_bahcesi_kacamagi	96	90	90	90	97	82	1	P1, P2, P3, P5, P6, P7, P8: kısa, tanıdık ve sıcak bir kaçamak; P3 için çıkmak biraz zor.
+tg_hic_pisirmediginiz_sebze	90	84	86	84	95	76	0	Pazar alışverişi ve ardından yemek işi; P2 ve P1 için istek düşük.
+tg_hic_inmediginiz_durak	92	88	90	74	93	66	0	Kırk beş dakikalık otobüs-vapur gezisi yorgun P3 ve P8 için akşam ağır.
+tg_gun_batimina_yetismek	93	88	91	76	96	66	0	19-22 arası oynayan çiftler için gün batımı çoğu zaman kaçmış; kolaylık düşük.
+tg_kucuk_butceli_aksam	91	86	88	82	88	74	0	Bütçe kurmak P6 ve P5 için para gerginliği açabilir; kırk beş dakika planlama ağır.
+tg_sergide_tek_eser	91	86	90	70	94	60	0	Müzeler akşam kapalı, P3 ve P8 için uzak; kolaylık çok düşük.
+tg_bir_sarkilik_yavas_dans	94	90	95	95	93	86	1	P1, P2, P7: ışıklar kısık bir yavaş dans klişe ama gerçekten güzel.
+tg_iltifat_avi	90	91	93	86	92	80	0	P1, P2, P7: tatlı ama yazıp saklamak yorgun P1 için zahmetli; kolaylık eşiğin altında.
+tg_ikiser_dakika_omuz	95	92	94	96	94	88	1	P1, P2, P7: kolay, sıcak, saati uzatma esprisi gülümsetiyor.
+tg_tek_tabak_tek_catal	90	86	91	92	90	80	0	P1 klişeden sıkılır, P2 için birbirine yedirmek biraz cringe; istek düşük.
+tg_bir_dakika_goz_goze	92	92	95	95	92	86	1	P1, P2, P7: bir dakikalık bakış gülüşe ve öpücüğe dönüyor.
+tg_birbiriniz_icin_hazirlanmak	91	90	92	84	93	78	0	P1, P2, P7: güzel fikir ama yorgun bir akşam için yarım saat hazırlık ağır.
+tg_gun_boyu_uc_ipucu	86	90	91	76	93	70	0	Akşam gösterilen bir öneri için gün boyu ipucu yollamak mümkün değil; kolaylık düşük.
+tg_battaniye_altinda_gokyuzu	94	91	95	93	94	86	1	P1, P2, P7: battaniye altında sarılmak kolay ve sıcak.
+tg_ayni_saniyede_film	94	90	93	92	95	86	1	P4 ve haftalığına ayrı P2, P7: uzak ilişkinin sevilen ritüeli; kolay ve ortak.
+tg_ayni_tarif_iki_mutfak	93	91	93	85	95	80	0	P4 için iki ülkede aynı malzeme ve telefonu tutarak pişirmek zahmetli; kolaylık eşiğin altında.
+tg_sabaha_sesli_mesaj	95	91	94	97	96	86	1	P4 ve P2, P7: bir dakikalık sesli mesaj kolay ve sabaha sıcaklık taşıyor.
+tg_uzaktan_kelime_oyunu	91	85	84	90	95	78	0	P4, P2, P7: telefonda kelime oyunu yakınlık getirmiyor, istek düşük.
+tg_kapiya_surpriz_atistirmalik	92	90	92	74	90	62	0	Berlin ile Ankara arasında başka ülkeye sipariş vermek P4 için neredeyse imkânsız.
+tg_telefonda_yuruyus	93	87	90	86	95	80	0	P4 için akşam karanlığında ikisinin de çıkması zor; P2 için istek eşiğin altında.
+tg_ayni_kitaptan_on_sayfa	90	83	90	82	95	74	0	Aynı kitap ikisinde yok olabilir; P2 için sesli okumak ödev gibi.
+tg_ciz_ben_bileyim	90	88	86	85	95	80	0	Ortak çizim uygulaması kurulum ister; bağ ve istek eşiğin altında.
+tg_ayni_anda_ilk_yudum	93	87	91	96	96	80	0	P4 sever ama P2 ve P7 için görüntülüde sessiz durmak fazla durgun; istek düşük.
+tg_bulusmanin_ilk_saati	93	92	95	91	94	86	1	P4 ve P2, P7: buluşmanın ilk saatini planlamak özlemi tatlı bir beklentiye çeviriyor.
+tg_ortak_calma_listesi	94	91	94	93	96	86	1	P4 ve P2, P7: kolay, sıcak, her dinlemede ötekini hatırlatıyor.
+tg_ayni_gokyuzu_iki_kare	92	86	90	88	96	78	0	Akşam gökyüzü karanlık çıkar; P2 ve P7 için istek zayıf.
+tg_postayla_bir_mektup	93	90	95	72	96	64	0	Akşam postane kapalı, yurt dışı pul gerekir; bu akşam yapılacak bir şey değil.
+tg_goruntulude_yavas_dans	88	84	90	90	88	76	0	Kamerada tek başına sallanmak P2 ve P1 için cringe; doğallık ve istek düşük.

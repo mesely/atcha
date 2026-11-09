@@ -27,7 +27,7 @@ Map<String, Object?> rounds({int gamePartner = 0, int quizMine = 0}) => {
         'id': 'romantik',
         'title': {'tr': 'Romantik'},
       },
-      'total': 5,
+      'total': slot == 'quiz' ? 4 : 5,
       'my_answered': slot == 'quiz' ? quizMine : 0,
       'partner_answered': slot == 'game' ? gamePartner : 0,
       'revealed': 0,
@@ -35,10 +35,24 @@ Map<String, Object?> rounds({int gamePartner = 0, int quizMine = 0}) => {
     },
 };
 
+/// Tonight's thing to do together, as `together_json` sends it.
+Map<String, Object?> together({bool done = false}) => {
+  'id': 'tg_aksam_yuruyusu',
+  'title': {'tr': 'Akşam yürüyüşü'},
+  'body': {'tr': 'Yemekten sonra kısa bir yürüyüşe çıkmak ister misiniz?'},
+  'minutes': 20,
+  'setting': 'disarida',
+  'photo': true,
+  'done': done,
+  'done_by_me': done,
+  'swaps_left': 2,
+};
+
 Future<RitualEnv> _env({Map<String, Object?>? withRounds}) async {
   final payload = Fixtures.todayPayload().toJson();
   final today = (payload['today'] as Map).cast<String, Object?>();
   today['rounds'] = withRounds ?? rounds();
+  today['together'] = together();
   final env = RitualEnv(
     today: FakeTodayRepository(
       payload: TodayPayload.fromJson({...payload, 'today': today}),
@@ -53,14 +67,13 @@ void main() {
     final r = TodayRounds.fromJson(rounds());
     expect(r.quiz!.state, DailyRoundState.yourTurn);
     expect(r.game!.state, DailyRoundState.yourTurn);
-    expect(r.quiz!.total, 5);
+    expect(r.quiz!.total, 4);
     expect(r.game!.total, 5);
   });
 
   for (final scale in [1.0, 2.0]) {
-    testWidgets('the path card and the encore row coexist at ${scale}x', (
-      tester,
-    ) async {
+    testWidgets('the path card and tonight\'s together card coexist at '
+        '${scale}x', (tester) async {
       final env = await _env();
       await pumpScreen(
         tester,
@@ -70,7 +83,9 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       expect(find.byKey(const ValueKey('today-flow')), findsOne);
       expect(find.byKey(const ValueKey('today-flow-step-warmup')), findsOne);
-      expect(find.byKey(const ValueKey('today-row-game')), findsOne);
+      expect(find.byKey(const ValueKey('today-together')), findsOne);
+      // The day's game is not on Today any more (Keşfet has the rounds).
+      expect(find.byKey(const ValueKey('today-row-game')), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }
@@ -92,29 +107,15 @@ void main() {
     });
   }
 
-  testWidgets('your partner already played the encore: its row says so, the '
-      'path still leads', (tester) async {
-    final env = await _env(withRounds: rounds(gamePartner: 3));
-    await pumpScreen(tester, env.scope(const TodayScreen()));
-    await tester.pump(const Duration(seconds: 1));
-    expect(find.byKey(const ValueKey('today-flow')), findsOne);
-    expect(find.text('Romantik · Hilal cevapladı, sıra sende'), findsOneWidget);
-  });
-
-  testWidgets('Başla opens the warm-up; the encore opens from its row, before '
-      'the daily question is answered', (tester) async {
+  testWidgets('Başla opens the warm-up, which hands over to the question', (
+    tester,
+  ) async {
     final env = await _env();
-    final router = await pumpRitualApp(tester, env);
+    await pumpRitualApp(tester, env);
     await tester.tap(find.byKey(const ValueKey('today-flow-cta')));
     await tester.pumpAndSettle();
     // The warm-up hands over to the day's question when it ends.
     expect(find.text('session activity-quiz then item-1'), findsOneWidget);
-    router.pop();
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Bu mu, o mu?'));
-    await tester.tap(find.text('Bu mu, o mu?'));
-    await tester.pumpAndSettle();
-    expect(find.text('session activity-game'), findsOneWidget);
     expect(env.server.calls, isEmpty);
   });
 }

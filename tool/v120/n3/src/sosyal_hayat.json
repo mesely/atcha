@@ -1,0 +1,571 @@
+{
+ "pack": "sosyal_hayat",
+ "title": "Sosyal Hayat",
+ "description": "Arkadaşlar, davetler, sosyal medya ve evde kalmanın keyfi.",
+ "tone": "light",
+ "intimacy_tier": 0,
+ "is_premium": true,
+ "requires_intimate": false,
+ "questions": [
+  {
+   "id": "gs_sosyal_hayat_02",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Bir buluşmadan ayrılırken genelde hangi cümleyi söylersin?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v109_who_sosyal_hayat_02",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz tanımadığı bir kalabalıkta daha çabuk sessiz bir köşe bulur?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, arkadaş buluşmalarının çoğuna sevgilisini çağırmadan tek başına gidiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, arkadaşlarıyla dışarıdayken sevgilisine gece boyunca hiç yazmıyor; eve gelince her şeyi anlatıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, en yakın arkadaşının “aramızda kalsın” dediği ilişki derdini o akşam sevgilisine anlatıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_sh_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, baş başa planladıkları hafta sonuna sevgilisine sormadan bir arkadaş çiftini de çağırıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, ev davetlerine bilerek yarım saat geç gidiyor; “ev sahibine hazırlanma payı” diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin arası bozulduğu bir arkadaşla görüşmeye devam ediyor ama bunu hiç açmıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_by_07",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, arkadaş grubundaki bir çiftin kavgasında açıkça taraf tutuyor ve sevgilisinin de aynı tarafta durmasını bekliyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_by_08",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, arkadaş grubunun ortak tatil planına sevgilisine sormadan ikisi adına “biz de varız” diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_by_09",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çiftin her hafta sonu arkadaş planlarıyla dolu; baş başa geçen bir akşamları neredeyse hiç olmuyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_hg_01",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir davette ev sahibinin kedisiyle ya da çocuğuyla arkadaş olur?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_hg_02",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir buluşmada herkesin derdini ilk dinleyen olur?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_hg_03",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir yemek davetinden tarifi almadan kalkamaz?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_hg_04",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz yeni tanıştığı birine beş dakikada lakap takar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_hg_05",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz kalabalıkta öbürünü gözüyle bulup göz kırpar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Yakın bir arkadaşın, sevgilinle ilgili “bir şey diyeceğim ama kızma” diye söze başladı. Ne yaparsın?",
+   "options": [
+    "Dinler, sonra sevgilimle konuşurum",
+    "Önce ne olduğunu sorarım",
+    "“Onu ona sor” derim",
+    "Dedikoduya girmem, keserim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_so_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Arkadaş sofrasında “Eee, sıra kimde?” esprileri hep ikinize dönüyor. Ne yaparsın?",
+   "options": [
+    "Gülerek geçiştiririm",
+    "Esprili bir cevabım hazırdır",
+    "Sevgilime bakıp sözü ona bırakırım",
+    "Konuyu nazikçe değiştiririm"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_so_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir arkadaşının sevgilisi her buluşmada bütün masayı kendi konusuna çekiyor. Ne yaparsın?",
+   "options": [
+    "Sabırla dinlerim",
+    "Sohbete herkesi katmaya çalışırım",
+    "Sevgilimle göz göze gelip sonra güleriz",
+    "Daha az görüşmeyi düşünürüm"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_so_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Çok sevdiğin bir arkadaşınla sevgilin bir türlü ısınamıyor. Ne yaparsın?",
+   "options": [
+    "Onları yan yana getiririm",
+    "Arkadaşımla ayrı görüşürüm",
+    "İkisine de ne hissettiğini sorarım",
+    "Zamana bırakırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_so_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Arkadaşların bu ayki buluşma için çok pahalı bir mekân seçti; senin bütçen dar. Ne yaparsın?",
+   "options": [
+    "Açıkça söyler, başka yer öneririm",
+    "Giderim, az sipariş veririm",
+    "Bu sefer katılmam",
+    "Bir sonrakini evde yapmayı öneririm"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_so_06",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir doğum gününde sevgilin herkesin önünde senin için beklemediğin duygusal bir konuşma yaptı. Ne yaparsın?",
+   "options": [
+    "Gözlerim dolar, sarılırım",
+    "Utanırım, şakayla kapatırım",
+    "Ben de kısa bir şey söylerim",
+    "Sonra baş başa teşekkür ederim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_so_07",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir arkadaşın, aranızdaki eski bir kırgınlığı yıllar sonra bir düğünde açtı. Ne yaparsın?",
+   "options": [
+    "Orada kısaca özür dilerim",
+    "Sonra baş başa konuşmayı öneririm",
+    "Gülümseyip konuyu değiştiririm",
+    "Kendi tarafımı da anlatırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_yy_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bir davette en çok hangi anı seversin?",
+   "options": [
+    "Kapıda karşılandığımız an",
+    "Sofranın en kalabalık hâli",
+    "Herkes gidince kalan üç beş kişi",
+    "Eve dönüş yolundaki dedikodu"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_yy_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Yeni biriyle tanışırken seni en çok ne yorar?",
+   "options": [
+    "“Ne iş yapıyorsun?” sorusu",
+    "Uzayan sessizlikler",
+    "Kendimi anlatmak",
+    "Herkesin aynı anda konuşması"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_yy_03",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bir arkadaşlığın bittiğini en çok ne zaman anlarsın?",
+   "options": [
+    "Arayan hep ben olunca",
+    "Sevincimi paylaşamayınca",
+    "Konuşacak bir şey kalmayınca",
+    "Zor günümde yokluğunda"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_yy_04",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bir dostunla küsünce barışmayı genelde nasıl başlatırsın?",
+   "options": [
+    "Hiçbir şey olmamış gibi yazarım",
+    "Açıkça konuşmak isterim",
+    "Bir bahaneyle ararım",
+    "Onun başlatmasını beklerim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_yy_05",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bir dostunun düğününde senden bir konuşma yapmanı isteseler ne olurdu?",
+   "options": [
+    "Hemen kabul eder, döktürürüm",
+    "Kısa ve duygusal tutarım",
+    "Komik bir anıyla açarım",
+    "Kibarca reddederim"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_yy_06",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Uzun zamandır görmediğin bir arkadaşınla buluşunca ilk ne olur?",
+   "options": [
+    "Kaldığımız yerden devam ederiz",
+    "İlk yarım saat biraz yabancılık",
+    "Hemen eski anılara dalarız",
+    "Hayatlarımızı özetleriz"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_sh_yy_07",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bir arkadaş grubunda “artık buradanım” dediğin an hangisidir?",
+   "options": [
+    "İlk iç şakaya dahil olunca",
+    "Bana bir sır anlatılınca",
+    "Gruba ilk planı ben yazınca",
+    "Yokluğum fark edilince"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_rv_pr_sosyal_hayat_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bir davetten erken ayrılmak istediğinde bunu bana nasıl belli edersin?",
+   "options": [
+    "Bir bakışla",
+    "Kulağına fısıldayarak",
+    "Mesaj atarak",
+    "Doğrudan \"kalkalım mı?\" diyerek"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_sh_pr_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Kalabalık bir akşamdan sonra kendine gelmek için neye ihtiyaç duyarsın?",
+   "options": [
+    "Sessiz bir sabaha",
+    "Uzun bir uykuya",
+    "Olanları sana anlatmaya",
+    "Hiçbir şeye, enerjim yerinde"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_sh_wm_01",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir davette herkesin adını ilk seferde aklında tutar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_sh_ww_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerinin arkadaşlarıyla bir akşamda kendini biraz yabancı hissediyorsun. Ne yaparsın?",
+   "options": [
+    "Sohbete katılmak için sorular sorarım",
+    "Sevgilimle göz göze gelip destek isterim",
+    "Bir ara dışarı çıkıp nefes alırım",
+    "Ortak bir konu bulana kadar dinlerim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "light"
+  },
+  {
+   "id": "v120_sh_ww_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir arkadaşın, partnerin hakkında seni rahatsız eden bir şaka yaptı. Ne yaparsın?",
+   "options": [
+    "O an gülümser, sonra arkadaşımla konuşurum",
+    "Hemen nazikçe sınır koyarım",
+    "Sevgilime ne hissettiğini sorarım",
+    "Şakayı tatlı bir şakayla geri çeviririm"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_sh_ww_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Komşular sık sık çaya çağırıyor ama bu ara çok yorgunsun. Ne yaparsın?",
+   "options": [
+    "Kısaca uğrayıp kibarca kalkarım",
+    "Başka bir güne söz veririm",
+    "Onları bir gün bize çağırırım",
+    "Yorgun olduğumu içtenlikle söylerim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "who_sosyal_hayat_04",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz plan iptal olunca gizliden sevinir?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "who_sosyal_hayat_06",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz arkadaş grubunda mekânın kapanış saatini sorar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "who_sosyal_hayat_07",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz buluşma fotoğrafını göndermeden önce herkese gösterir?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  }
+ ]
+}

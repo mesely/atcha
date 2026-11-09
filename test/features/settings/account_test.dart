@@ -253,7 +253,7 @@ void main() {
       // What never costs anything is said plainly.
       final free = find.byKey(const ValueKey('premium_always_free'));
       for (final line in [
-        'Bugünün turu her gün',
+        "Bugün'ün tamamı her gün",
         'Haftanın oyunu',
         'Konuş',
         'Anılar',

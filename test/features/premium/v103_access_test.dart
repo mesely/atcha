@@ -148,7 +148,7 @@ void main() {
   }
   testWidgets(
     'Today on an older server\'s free plan (game open, question and quiz '
-    'closed): the path says what is closed, the open game stays one tap away',
+    'closed): the path says what is closed',
     (tester) async {
       final raw = Fixtures.todayPayload().toJson();
       final payload = TodayPayload.fromJson({
@@ -173,7 +173,7 @@ void main() {
       final steps = tester
           .widget<TodayFlowCard>(find.byType(TodayFlowCard))
           .steps;
-      expect([for (final s in steps) s.locked], [true, true, false]);
+      expect([for (final s in steps) s.locked], [true, true]);
       // The one action says why: the next open step needs Atcha+.
       expect(
         find.descendant(
@@ -182,13 +182,8 @@ void main() {
         ),
         findsOne,
       );
-      // The open game is the encore row, without a lock.
-      final game = find.byKey(const ValueKey('today-row-game'));
-      expect(game, findsOne);
-      expect(
-        find.descendant(of: game, matching: find.textContaining('Atcha+')),
-        findsNothing,
-      );
+      // The day's game is not on Today any more.
+      expect(find.byKey(const ValueKey('today-row-game')), findsNothing);
       expect(tester.takeException(), isNull);
     },
   );

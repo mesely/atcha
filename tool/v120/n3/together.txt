@@ -1,0 +1,43 @@
+# tg_sakli_not minutes=10 setting=evde photo=no construct=appreciation kind=yap remote=no
+title: Yarın bulunacak bir not
+tr: Birbirinize yarın bulunacak küçük bir not saklamaya ne dersiniz?
+// skor D93 M92 B93 K96 G92 min83
+
+# tg_bakmadan_portre minutes=10 setting=her_yerde photo=yes construct=play kind=yap remote=yes
+title: Bakmadan portre
+tr: Kâğıda hiç bakmadan birbirinizin portresini çizmeye ne dersiniz? Ne kadar komik çıkarsa o kadar güzel.
+// skor D94 M93 B91 K97 G94 min84
+
+
+
+# tg_kucuk_bir_ders minutes=20 setting=her_yerde photo=no construct=self_expansion kind=yap remote=yes
+title: Birbirinize küçük bir ders
+tr: Birinizin iyi bildiği küçük bir şeyi diğerine öğretmesine ne dersiniz? Bir düğüm, bir kelime, bir numara.
+// skor D92 M90 B93 K93 G94 min84
+
+# tg_bir_yil_sonraya_not minutes=20 setting=her_yerde photo=yes construct=shared_meaning kind=yap remote=yes
+title: Bir yıl sonraya not
+tr: Birbirinize bir yıl sonra açılacak birkaç satır yazıp saklamaya ne dersiniz? Bugünkü hâliniz o gün çok tatlı gelecek.
+// skor D93 M93 B94 K93 G92 min83
+
+
+
+# tg_ikinizin_sozlugu minutes=20 setting=her_yerde photo=yes construct=shared_meaning kind=yap remote=yes
+title: İkinizin sözlüğü
+tr: Yalnızca ikinizin anladığı kelimelerden, lakaplardan küçük bir sözlük yazmaya ne dersiniz? Sandığınızdan uzun çıkabilir.
+// skor D93 M93 B95 K93 G94 min84
+
+# tg_haftanin_fotograflari minutes=10 setting=uzaktan photo=no construct=curiosity kind=foto remote=yes
+title: Bu haftanın fotoğrafları
+tr: Bu haftadan birkaç fotoğrafı birbirinize gösterip arkasındaki küçük hikâyeyi anlatmaya ne dersiniz?
+// skor D94 M91 B92 K97 G96 min85
+
+# tg_ayni_ani_iki_kalem minutes=20 setting=uzaktan photo=no construct=curiosity kind=yap remote=yes
+title: Aynı anı, iki kalem
+tr: Ortak bir anınızı ikiniz ayrı ayrı yazıp sonra okumaya ne dersiniz? Kimin neyi hatırladığı çok şaşırtır.
+// skor D92 M94 B93 K93 G93 min83
+
+# tg_cocukluk_jenerikleri minutes=20 setting=uzaktan photo=no construct=shared_meaning kind=yap remote=yes
+title: Çocukluğun jenerikleri
+tr: Çocukken izlediğiniz dizilerin, çizgi filmlerin jeneriklerini açıp birlikte dinlemeye ne dersiniz?
+// skor D94 M93 B91 K95 G95 min84

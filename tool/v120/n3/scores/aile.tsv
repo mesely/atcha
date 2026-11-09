@@ -1,0 +1,46 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_ai_gs_01	93	90	91	94	93	84	1	Doğal, kısa, gülümseten; "aynı annen gibi konuşuyorsun" sohbetini açar. Uzun evlilerde (P8) cevap biliniyor, M sınıra yakın ama geçer.
+v120_n3_ai_gs_02	96	94	92	94	93	88	1	Çok doğal ve merak ettiren; eşin çocukluk hikâyesi her dinamikte keyifli ve güvenli.
+v120_n3_ai_gs_03	94	93	91	90	91	86	1	Eğlenceli "bizde böyle" sorusu, eş dışarıdan bakan olarak da katkı verir. "var mı?" kapanabilir, P3/P8 için akla gelmesi biraz sürer; K sınırda geçer.
+v120_n3_ai_gs_05	93	88	89	92	91	86	0	Cevap tahmin edilir (ayakkabıyla girilmez, sofraya birlikte oturulur), "kural" P2'ye ebeveyn dili gibi gelir; M/B 90 altı, gs_03 ile aynı "evin alışkanlıkları" alanında. Geçmesi için bugüne bağlanmalı ya da atılmalı.
+v120_n3_ai_gs_06	91	90	92	93	92	86	1	Sıcak ve kolay; "hangi anı" yazıda bir an "anı (hatıra)" diye okunuyor, D sınırda. "en çok neyi dört gözle beklerdin?" daha temiz olur. Geçer.
+v120_n3_ai_ht_01	92	92	91	90	91	85	1	Ailedeki rolü eğlenceli bir ikilikle açıyor; ortada kalanlar için hafif zorlama, ailesiyle mesafeli olan P7 için "en son duyan" burukluk taşır. Sınırda geçer.
+v120_n3_ai_ht_02	93	92	90	95	94	88	1	Gerçek ikilik, iki taraf da çekici; tek çocuklar da hayal ederek cevaplar, kardeşlik hikâyelerini açar.
+v120_n3_ai_ht_03	89	88	89	93	92	86	0	"Önce kendin mi denersin" çeviri gibi duruyor; cevap çoğu çiftte biliniyor, M/B/D 90 altı; by_01 (aile onayı) ile aynı alan. Geçmesi için: "Ailen bir tavsiye verince: // Dinlerim // Bildiğimi yaparım" gibi daha konuşma diline yakın ve by_01'den ayrışan bir sahne.
+v120_n3_ai_ht_04	94	89	88	95	94	85	0	Birlikte aile fotoğrafına girmiş çiftlerde cevap zaten biliniyor, M/B 90 altı; ht_11 (misafir gelince ortalıkta mı odada mı) ile aynı içe/dışa dönüklük ekseni, neredeyse tekrar. Atılmalı ya da başka bir eksene geçmeli.
+v120_n3_ai_ht_05	93	93	93	94	91	87	1	Gerçek ikilik, onarım üslubunu aile üzerinden suçlamasız gösteriyor; P6 için de güvenli ve öğretici.
+v120_n3_ai_ht_06	89	93	91	94	89	80	0	"Tıpkı ailen gibisin" kavgada söylenen iğneli bir cümle ("aynı annen gibisin"); P6 için tetikleyici (80), ağzımızdaki hâli "aynı annen/baban"dır, D ve G 90 altı. Geçmesi için suçlama çağrışımı kalkmalı: "Ailene benzediğini fark edince: // Gurur duyarım // Biraz panik olurum".
+v120_n3_ai_ht_07	94	93	90	93	94	88	1	Esprili, gerçek ikilik; "Hâlâ anlamadım" güldürüyor, aileye bugünkü bakışı hafifçe açıyor.
+v120_n3_ai_ht_08	93	92	92	91	92	88	1	Duygulu, gerçek bir ikilik; P4 için çok anlamlı, aileye yakın yaşayanlar da hayal ederek cevaplar.
+v120_n3_ai_ht_09	92	88	89	92	89	83	0	Aile sofrasında kimin nerede olduğu çoğu çiftte zaten görülmüş, cevap tahmin edilir (M 88); "mutfak / sofra" Türk aile sofrasında cinsiyet rolü çağrıştırıyor, P7 için rahatsız. Atılmalı.
+v120_n3_ai_ht_10	91	92	93	91	91	86	1	Ortak anlam için güzel bir ikilik, P5 için çok canlı; 7 aylık P2'ye "geleneklerimiz" biraz erken gelse de geçer.
+v120_n3_ai_ht_11	95	92	91	95	94	88	1	Çok tanıdık ve sevimli bir sahne, içe/dışa dönüklüğü açıyor ("hâlâ odana kaçıyorsun"); her dinamikte güvenli.
+v120_n3_ai_hg_01	95	90	91	92	94	87	1	Çok tanıdık Türk aile sahnesi, şakacı ve suçlamasız; uzak mesafe ve yeni çiftlerde biraz tahmine dayalı ama geçer.
+v120_n3_ai_hg_02	96	93	90	96	96	88	1	Kısa, sevimli, ikisi de gülerek tartışır; çocukluk hikâyelerini açar.
+v120_n3_ai_hg_03	95	89	89	91	93	85	0	Komik deyim ama cevap birlikte aile ziyaretine gitmiş her çiftte belli, sohbet bir gülüşte bitiyor (B 89); md_04 (ailenin yanındaki hâlin) ile aynı fikir; P8'in büyükleri artık olmayabilir. Atılmalı.
+v120_n3_ai_hg_04	95	92	92	95	94	89	1	Sıcak, yumuşak bir itirafa kapı açıyor; her dinamikte güvenli.
+v120_n3_ai_hg_05	94	89	91	89	94	86	0	Eşin çocukluk alışkanlığını bilmeyi gerektiriyor, çoğu çift sadece tahmin eder (K 90 altı); hg_02 ile aynı "çocukken hangimiz" kalıbı, ikincisi daha zayıf (M 90 altı). Atılmalı ya da bugüne taşınmalı.
+v120_n3_ai_hg_06	96	90	91	95	92	87	1	Çok tanıdık ve sıcak, övgüye açık; P8 kendileri "büyük" yaşına yaklaşsa da gülerek cevaplar.
+v120_n3_ai_hg_07	95	90	91	93	94	88	1	Doğal ve sıcak, eşi övmeye kapı açıyor; aile buluşmasını birlikte görmemiş çiftler tahminle cevaplar, geçer.
+v120_n3_ai_hg_08	96	92	90	96	95	88	1	Çok doğal deyim, eğlenceli ve suçlamasız; aile kültürünü hafifçe açar.
+v120_n3_ai_by_01	91	93	92	91	90	82	1	Kuşaklar arasında gerçekten tartışmalı (P3 yeşile, P2 kırmızıya yakın); talk biraz resmî, "onay" P5/P7 için hassas. Sınırda geçer.
+v120_n3_ai_by_02	94	92	91	93	92	88	1	Gerçekten tartışmalı (P3/P8 kırmızı, P1/P2 yeşil); talk yumuşak ve "biz"e iyi çeviriyor.
+v120_n3_ai_by_03	89	93	92	92	91	84	0	Durum iyi ve tartışmalı ama talk sendeliyor: "bu bize nasıl gelir" iki kişinin ayrı hislerini tek "biz"e sıkıştırıyor, D 90 altı. Geçmesi için talk: "Birimiz ailesinden yakınırken öbürümüz de katılsa, ne hissederdik?"
+v120_n3_ai_by_04	93	94	92	91	90	86	1	Kendi parası mı, gizlilik mi: gerçekten tartışmalı; talk suçlamıyor. Ortak bütçeli evlilerde (P3, P8) hassas ama geçer.
+v120_n3_ai_by_05	92	93	92	90	91	86	1	Sadakat mi, kontrol mü: tartışmalı; talk beklentiyi suçlamadan soruyor. Durum biraz uzun ve evli çift sahnesi, P2'ye uzak ama geçer.
+v120_n3_ai_by_06	94	90	92	93	92	86	1	Çoğunluk yeşile yakın (P3/P5/P8 "aile içi dışarı çıkmaz" der), bariz olmaya yakın; ama annesiyle her şeyi konuşanlar itiraz eder ve talk zengin bir konuşma açıyor. Sınırda geçer.
+v120_n3_ai_by_07	92	94	93	90	90	85	1	"O an mı, sonra mı" gerçekten tartışmalı; talk beklentiyi suçlamadan soruyor. P6 için hassas nokta ama "ne yapsın isterdik" çerçevesi güvenli.
+v120_n3_ai_by_08	94	93	92	91	90	84	1	Konunun tam kalbi (bayram planı), gerçekten tartışmalı, talk adil çerçeveli. Ailesiyle mesafeli P7 için hassas ama geçer.
+v120_n3_ai_fe_01	93	93	93	90	91	84	1	Algoe çizgisinde sıcak ve doğal; eşin hangi huyumu gördüğünü çok merak ettiriyor. Aileyi az tanıyan P2/P4 için biraz tahmin, K sınırda geçer.
+v120_n3_ai_fe_02	87	91	93	88	93	85	0	Ad yerleşince "Hilal çocukluğundan bir şey anlatırken yüzünde en çok neyi seviyorsun?" oluyor: yüzündeki bir ifadeyi hatırlamak fazla özgül ve zor (K 88), "yüzünde neyi seviyorsun" sakil (D 88), "onun hakkında ne söylüyor" yok. Geçmesi için: "Partnerin ailesinden söz ederken onda en çok neyi seviyorsun?"
+v120_n3_ai_fe_03	93	92	93	91	92	87	1	Doğal, Algoe çizgisinde güçlü bir karakter takdiri (sadakat, koruyuculuk); her dinamikte güvenli.
+v120_n3_ai_fe_04	90	90	92	91	93	86	1	Eşin şefkatini görmek klasik bir takdir anı; "büyüklerle ya da çocuklarla" ikilemesi biraz yazı dili, D sınırda. Geçer.
+v120_n3_ai_md_01	95	92	92	94	92	88	1	Sıcak, kolay, gülümseten bir ilk basamak.
+v120_n3_ai_md_02	96	88	88	96	93	84	0	Çoğu kişinin cevabı adı ya da sıradan bir "kuzum"; uzun ilişkide biliniyor, sohbet tek kelimede bitiyor (M/B 89). Geçmesi için hikâye istemeli: "Çocukken sana takılan bir lakap var mıydı, nereden geliyordu?"
+v120_n3_ai_md_03	95	92	92	93	92	89	1	Doğal, kısa; eşin kendini nasıl gördüğünü açıyor. fe_01'in ters açısı, birlikte iyi çalışır.
+v120_n3_ai_md_04	93	95	95	90	90	82	1	Çok merak ettiren, kendi verimizdeki en iyi "fark" sorusuna benziyor; ailesine açık olmayan P7 için ağır (82) ama depth 2'de yerinde.
+v120_n3_ai_md_05	94	94	95	91	90	86	1	Bağ çok güçlü (sevgi dili nereden geliyor); soğuk evden gelenler için ağırlaşabilir ama depth 2'de yerinde.
+v120_n3_ai_md_06	94	93	95	92	91	87	1	Eşin bugün nasıl teselli edileceğini de öğretiyor; bağ çok güçlü, dil sade.
+v120_n3_ai_md_07	93	93	95	90	92	87	1	Derin ama olumlu (teşekkür); depth 3'te sıcak ve güvenli, akla gelmesi biraz sürer, K sınırda geçer.
+v120_n3_ai_md_08	92	92	94	88	89	83	0	Ailenin zor günde güç veren bir söz söylediğini varsayıyor; soğuk ya da mesafeli evden gelenlerde (P6, P7) boş ve acıtıcı, K/G 90 altı; gs_01 (ailede sık duyulan laf) ile aynı "aileden bir söz" kalıbı. Atılmalı ya da varsayımsız başka bir derin soruyla değişmeli.
+v120_n3_ai_md_09	93	93	94	90	92	86	1	Büyüklerden dinlenen hikâye neredeyse evrensel, ortak anlam için güçlü; gençler için akla gelmesi biraz sürer, K sınırda geçer.

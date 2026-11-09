@@ -1,0 +1,170 @@
+// Neşter III — para_hayat
+// ---- Günün sorusu
+@ pack=para_hayat tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_ph_gs_01 daily ev=aron_1997 from=k_ph_d_02
+tr: Bugüne kadar en iyi harcadığın para neye gitti?
+// skor D95 M93 B91 K92 G94 min84
+
+# v120_n3_ph_gs_03 daily te=hayal ev=aron_2000 from=v120_ph_dl_01
+tr: Para hiç dert olmasaydı sıradan bir salı günün nasıl geçerdi?
+// skor D94 M95 B91 K93 G94 min84
+
+# v120_n3_ph_gs_04 daily construct=self_expansion te=hayal ev=aron_2000
+tr: Başka bir hayatın olsa hangi işi yapıyor olmak isterdin?
+// skor D95 M94 B91 K93 G95 min86
+
+// ---- Hızlı Tur
+@ pack=para_hayat tone=light depth=1 construct=shared_meaning te=merak fu=curiosity
+
+# v120_n3_ph_ht_01 hizli_tur from=k_ph_pr_09
+tr: Ev için: kirada rahat yaşamak mı, borçlansan da kendi evin mi? // Kirada rahat // Kendi evim
+// skor D94 M93 B91 K95 G92 min83
+
+# v120_n3_ph_ht_02 hizli_tur
+tr: Çiftlerde para: tek ortak kasa mı, herkesin kendi cebi mi? // Tek ortak kasa // Herkesin kendi cebi
+// skor D94 M95 B92 K95 G92 min82
+
+# v120_n3_ph_ht_03 hizli_tur from=k_ph_wwyd_09
+tr: Ortak masraflar: yarı yarıya mı, kazanca göre mi? // Yarı yarıya // Kazanca göre
+// skor D95 M95 B92 K96 G92 min82
+
+# v120_n3_ph_ht_09 hizli_tur te=hayal
+tr: Ev seçerken: geniş ama uzak mı, küçük ama merkezde mi? // Geniş ama uzak // Küçük ama merkezde
+// skor D95 M93 B90 K96 G94 min84
+
+# v120_n3_ph_ht_10 hizli_tur construct=self_expansion te=hayal ev=aron_2000
+tr: Tatil: her yıl kısa kısa mı, arada bir ama büyük mü? // Her yıl kısa kısa // Arada bir büyük
+// skor D95 M93 B91 K96 G95 min85
+
+# v120_n3_ph_ht_12 hizli_tur construct=self_disclosure
+tr: Yakın bir arkadaşın borç isterse: vermek mi, nazikçe hayır demek mi? // Veririm // Nazikçe hayır derim
+// skor D95 M93 B91 K93 G94 min86
+
+# v120_n3_ph_ht_13 hizli_tur construct=play te=neşe
+tr: Bir yıl hangisinden vazgeçersin: yeni kıyafet mi, dışarıda yemek mi? // Yeni kıyafetten // Dışarıda yemekten
+// skor D94 M93 B91 K95 G95 min87
+
+# v120_n3_ph_ht_14 hizli_tur construct=play te=neşe
+tr: Harcamalarını: tek tek not mu alırsın, kafadan mı hesaplarsın? // Tek tek not alırım // Kafadan hesaplarım
+// skor D94 M92 B90 K96 G95 min86
+
+// ---- Hangimiz Daha...?
+@ pack=para_hayat tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_ph_hg_01 who_more te=hayal from=k_ph_who_07
+tr: Hangimiz piyango çıksa ne yapacağını çoktan planlamıştır?
+// skor D96 M93 B90 K97 G92 min82
+
+# v120_n3_ph_hg_02 who_more from=k_ph_who_09
+tr: Hangimiz “bundan iş çıkar” diye daha sık yeni bir fikirle gelir?
+// skor D95 M93 B90 K96 G95 min85
+
+# v120_n3_ph_hg_03 who_more from=v120_n2_ph_hg_02
+tr: Hangimiz restoranda hesabı görünce “evde bunun üç katını yapardık” der?
+// skor D96 M94 B90 K97 G95 min85
+
+# v120_n3_ph_hg_04 who_more
+tr: Hangimiz “bu ay kemerleri sıkıyoruz” deyip kemeri ilk gevşetir?
+// skor D95 M94 B91 K96 G94 min86
+
+# v120_n3_ph_hg_05 who_more from=v120_n2_ph_hg_06
+tr: Hangimiz fatura gelince “bu ay neden bu kadar?” diye dedektifliğe girişir?
+// skor D96 M93 B90 K96 G94 min84
+
+# v120_n3_ph_hg_06 who_more from=v120_ph_wm_02
+tr: Hangimiz pazarda esnafla sohbet edip üstüne bir de tadımlık kapar?
+// skor D95 M93 B91 K95 G95 min84
+
+# v120_n3_ph_hg_07 who_more
+tr: Hangimiz bir şey bozulunca “dur, ben tamir ederim” deyip kolları sıvar?
+// skor D95 M93 B91 K96 G94 min86
+
+// ---- Hangi Bayrak?
+@ pack=para_hayat tone=deep depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_n3_ph_by_01 red_green from=v120_n2_ph_by_01
+tr: Biri, sevgilisiyle her market fişini ikiye bölüp kuruşu kuruşuna hesaplıyor.
+talk: Sence ortak harcamalarda hesap tutmak çifti rahatlatır mı, uzaklaştırır mı?
+// skor D94 M94 B91 K94 G92 min82
+
+# v120_n3_ph_by_02 red_green tone=light
+tr: Biri, yoğun çalıştığı için evine haftada bir temizlik yardımcısı çağırıyor; arkadaşları “o parayla neler yapılır” diyor.
+talk: Vakit kazanmak için para ödemek sana israf mı gelir, akıllıca mı?
+// skor D94 M93 B91 K93 G94 min86
+
+# v120_n3_ph_by_03 red_green construct=family_boundaries from=v120_n2_ph_by_03
+tr: Biri, zor geçen bir ayı ailesinden saklamak için bayram ziyaretinde yine pahalı hediyeler alıyor.
+talk: Zor bir dönemi ailelerimizden saklamak sence onları korumak mı, kendimize yük mü?
+// skor D93 M94 B92 K92 G91 min81
+
+# v120_n3_ph_by_04 red_green tone=light construct=autonomy from=v120_n2_ph_by_04
+tr: Biri, bütçe sıkışıkken bile her sabah “bu benim tek keyfim” deyip dışarıdan kahve alıyor.
+talk: Sıkışık bir ayda bile hangi küçük keyfimize dokunmayalım?
+// skor D95 M94 B91 K95 G95 min85
+
+# v120_n3_ph_by_05 red_green construct=support te=destek ev=laurenceau_1998 from=v120_n2_ph_by_05
+tr: Biri, ay sonu sıkışınca sevgilisinden değil, arkadaşlarından borç almayı tercih ediyor.
+talk: Sıkıştığında benden yardım istemek sana kolay gelir mi?
+// skor D94 M95 B93 K92 G90 min81
+
+# v120_n3_ph_by_07 red_green tone=light te=neşe from=v120_n2_ph_by_08
+tr: Biri, arkadaş masasında hesap eşit bölünecekken yalnızca kendi yediğini ödemek istiyor.
+talk: Arkadaş sofrasında hesap bölünürken biz hangi taraftayız?
+// skor D95 M94 B90 K95 G94 min84
+
+// ---- Fark Ettim
+@ pack=para_hayat tone=light depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_ph_fe_01 fark_ettim ev=algoe_2016
+tr: Partnerinin hangi tavsiyesi için sonradan “iyi ki dinlemişim” dedin?
+// skor D94 M94 B95 K90 G94 min83
+
+# v120_n3_ph_fe_02 fark_ettim ev=algoe_2016
+tr: Partnerinin parayla değil, emekle yaptığı hangi jest seni en çok mutlu etti?
+// skor D94 M95 B96 K92 G94 min84
+
+# v120_n3_ph_fe_03 fark_ettim ev=algoe_2016
+tr: Partnerinin bir aksilik çıkınca sakin kalıp çözdüğü hangi an aklında kaldı?
+// skor D94 M92 B93 K92 G94 min86
+
+# v120_n3_ph_fe_04 fark_ettim ev=algoe_2016
+tr: Partnerinin başkalarının emeğine gösterdiği saygıyı en çok nerede fark ettin?
+// skor D93 M92 B93 K91 G95 min86
+
+# v120_n3_ph_fe_05 fark_ettim ev=algoe_2016
+tr: Partnerinin zor bir dönemde pes etmediğini en çok hangi anda gördün?
+// skor D94 M92 B94 K91 G93 min85
+
+// ---- Merdiven
+@ pack=para_hayat tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_ph_md_01 merdiven depth=1 te=neşe
+tr: İlk kez “galiba büyüdüm” dediğin harcama hangisiydi?
+// skor D95 M95 B91 K93 G95 min85
+
+# v120_n3_ph_md_02 merdiven depth=1 te=neşe
+tr: Paran olsa bile “bu kadar da olmaz” deyip almayacağın şey ne?
+// skor D95 M94 B90 K95 G95 min85
+
+# v120_n3_ph_md_03 merdiven depth=2 construct=family_boundaries te=yakınlık ev=aron_1997 from=v120_ph_pr_01
+tr: Bir gün imkânın olsa ailen ya da sevdiklerin için ne yapmak isterdin?
+// skor D95 M93 B94 K92 G93 min86
+
+# v120_n3_ph_md_04 merdiven depth=2 ev=aron_1997
+tr: Hangi harcamada “ben buna değil, huzuruma para veriyorum” dersin?
+// skor D93 M93 B91 K92 G94 min86
+
+# v120_n3_ph_md_05 merdiven depth=2 construct=support te=duyarlılık ev=laurenceau_1998 from=v120_n2_ph_yy_03
+tr: Pahalılık yüzünden vazgeçtiğin şeylerden en çok hangisini özlüyorsun?
+// skor D95 M93 B92 K93 G91 min81
+
+# v120_n3_ph_md_06 merdiven depth=3 tone=deep construct=support te=destek fu=validate ev=laurenceau_1998 from=v120_n2_ph_gs_01
+tr: Bu aralar para ya da iş konusunda aklını en çok ne meşgul ediyor?
+// skor D94 M93 B94 K91 G91 min81
+
+# v120_n3_ph_md_07 merdiven depth=3 tone=deep construct=support te=destek fu=action ev=laurenceau_1998 from=v120_n2_ph_yy_02
+tr: Para sıkıştığında benden ne duymak sana iyi gelir?
+// skor D93 M94 B95 K91 G91 min81
+
+// ÖZET: kaynak 48 madde; tutulan (aynen) 8, yeniden yazılan 12, yeni 22, atılan 28; aile başına sayılar: daily 5, hizli_tur 11, who_more 7, red_green 7, fark_ettim 5, merdiven 7 (depth1 2, depth2 3, depth3 2); predict, what_would_you_do ve sirala kapandı

@@ -1,0 +1,45 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_ih_gs_01	94	90	91	90	94	82	1	Sade, konunun özü; eşin gurur anı merak ettirir. K sınırda: P3 ve P6-Tolga bir an düşünür ama bulur.
+v120_n3_ih_gs_02	94	94	92	92	94	85	1	Doğal ve umut taşıyan soru; eşin beklediği haberi öğrenmek merak ve bağ yaratır, P4 için özlem taşır.
+v120_n3_ih_gs_03	93	91	89	88	93	80	0	Evet/hayır kalıbı ve 'bu hafta' darlığı: hafta başında ya da yorgun çiftte (P3, P8) 'yok' diye kapanır; md_08 ile aynı 'paylaşılmamış sevinç' alanı. Geçmesi için: 'Son günlerde seni sessizce sevindiren küçük şey neydi?' gibi açık uçlu ve md_08'den ayrışan bir hâl.
+v120_n3_ih_gs_05	93	95	95	90	93	82	1	Ortak anı + eşe dair; cevaplar yan yana gelince sıcak. Kısa ilişkide (P2) K biraz düşük ama geçer.
+v120_n3_ih_gs_06	95	93	91	90	92	83	1	Çok doğal, hikâye çağırıyor; 'iyi ki olmuş' eşi merak ettirir. Konuya bağı dolaylı ama yeterli.
+v120_n3_ih_ht_01	93	93	91	96	95	84	1	Gerçek ikilik (nazar kültürü ve heyecan); çiftler gerçekten ayrışır, sohbet açar.
+v120_n3_ih_ht_02	94	88	89	96	94	78	0	Klişe ve tahmin edilebilir: çoğu çift eşinin cevabını zaten bilir (P1, P8 merakı 78-82); ht_07 aynı 'kutlama tarzı' alanını daha taze kapıyor. Geçmesi için konuya özgü, beklenmedik bir ikilik (ör. 'Kutlama: önceden planlı mı, o an aklımıza eseni mi?') ya da at.
+v120_n3_ih_ht_03	92	92	91	94	93	84	1	Gerçek ve şaşırtıcı ikilik; eşin yanında olunmak isteyip istemediğini öğretir.
+v120_n3_ih_ht_04	89	89	90	93	95	80	0	'Büyüğüne saklarım' ilk okumada bulanık (P8, P2); ht_09 ile aynı 'tadını çıkar mı, geç mi' eksenine düşüyor, merak düşük. Geçmesi için ht_09'dan net ayrışan bir ikilik yaz ya da at.
+v120_n3_ih_ht_05	92	93	92	95	94	85	1	Eğlenceli, eşe doğrudan yol gösteren ikilik; 'kulağıma fısıltıyla' sıcak, P3 için bile rahat.
+v120_n3_ih_ht_06	93	95	94	95	92	84	1	Gable çizgisinde en iyi madde; P4 uzaktan sarılamasa da tercih olarak cevaplar.
+v120_n3_ih_ht_07	93	91	90	95	94	84	1	Gerçek ikilik, nesiller arası ayrışıyor (P2 vs P8); hafif ama keyifli.
+v120_n3_ih_ht_08	92	95	92	93	94	85	1	Kendini açmaya davet eden, merak uyandıran ikilik; cevaplar konuşma açar.
+v120_n3_ih_ht_09	93	92	91	94	95	85	1	Net ve eşit çekici iki taraf; eşin başarıyla ilişkisini gösterir.
+v120_n3_ih_ht_10	94	91	91	96	93	84	1	Pratik ve gerçek; çiftin günlük iletişim ritmine dokunuyor. ht_01 ile yakın ama farklı eksen (zamanlama/kanal).
+v120_n3_ih_ht_11	93	89	88	95	95	80	0	Soyut ve dengesiz: çoğu kişi refleksle 'sürpriz' der, iki taraf eşit çekici değil; cevaplar yan yana gelince az şey öğretiyor. Geçmesi için somut bir an (ör. 'Doğum gününde: bildiğin bir plan mı, habersiz bir sürpriz mi?') ya da at.
+v120_n3_ih_hg_01	92	92	90	94	95	85	1	Şakacı ve sevimli; 'müjde' P2 için biraz eski ama doğal.
+v120_n3_ih_hg_02	95	91	90	97	96	86	1	Kısa, gülümseten, kimseyi suçlamıyor.
+v120_n3_ih_hg_03	95	93	92	95	92	82	1	Sıcak ve tatlı; P3-Murat gibi biri hafif takılabilir ama gülümseyerek.
+v120_n3_ih_hg_04	95	91	90	96	95	85	1	Eğlenceli, ikisini de güldürür.
+v120_n3_ih_hg_05	92	91	90	94	95	85	1	Sıcak, cömertliği öne çıkarıyor; kusur avı yok.
+v120_n3_ih_hg_06	93	91	90	95	93	83	1	Şakacı; harcama imasını hafif taşıyor ama suçlamıyor.
+v120_n3_ih_hg_07	96	91	90	96	96	86	1	Doğal ve eğlenceli; konuya bağı genel ama 'sürpriz' iyi haber alanında duruyor.
+v120_n3_ih_hg_08	93	91	90	95	93	83	1	Sevimli takılma; kusur gibi değil, sevinç gibi okunuyor.
+v120_n3_ih_by_01	94	94	93	93	93	85	1	Gerçekten tartışmalı (meşgul vs ilgisiz); talk iyi çeviriyor.
+v120_n3_ih_by_02	94	93	91	95	94	85	1	Coşku mu utanç mı: gerçekten tartışmalı ve eğlenceli.
+v120_n3_ih_by_03	91	93	92	91	92	83	1	Nazar kültürü ve mahremiyet, tartışmalı; talk soruyu ikiye güzel çeviriyor. Ev alma P2 için uzak ama üçüncü kişi.
+v120_n3_ih_by_04	90	95	93	90	91	82	1	Çok tartışmalı ve değerli; cümle bazılarına (P8) ikinci okumada oturuyor, D ve K sınırda.
+v120_n3_ih_by_05	94	94	92	94	91	82	1	Tam konu, P5 için hassas ama suçlamıyor; talk ikiye doğru çeviriyor.
+v120_n3_ih_by_06	93	92	92	93	93	84	1	İlgi mi soğukluk mu: tartışmalı, bariz değil.
+v120_n3_ih_by_07	96	95	92	95	95	86	1	İltifat mı küçümseme mi: kısa, net, çok tartışmalı.
+v120_n3_ih_by_08	92	93	92	93	93	84	1	Özerklik vs sevgi gösterisi; bariz değil, sohbet açar.
+v120_n3_ih_fe_02	91	93	94	91	94	84	1	Eşteki güzel anı fark ettiriyor; isim yerine gelince doğal. fe_05 ile yakın ama an vs hâl ayrımı yeterli.
+v120_n3_ih_fe_03	94	94	95	91	94	85	1	'Helal olsun' çok doğal; Algoe çizgisinde, emeği görünür kılar.
+v120_n3_ih_fe_04	92	93	95	90	92	80	1	Değerli; P6-Burcu için eşin iyi tepkisini bulmak zor (K 80), sınırda geçer.
+v120_n3_ih_fe_05	93	95	95	92	95	85	1	Sıcak, eşin hâlini görmek çok merak ettirir.
+v120_n3_ih_md_01	95	93	91	94	90	82	1	Nostaljik, kolay giriş basamağı; karne günü bazıları için gergin anı ama hafif kalıyor.
+v120_n3_ih_md_02	89	91	91	89	94	82	0	'Bir şeyi kutlasak, nasıl kutlamak isterdin' hem belirsiz ('neyi?') hem kelime tekrarlı; konuşma dili gibi değil. Geçmesi için: 'Hiç para harcamadan kutlasak ne yapardık?'
+v120_n3_ih_md_04	93	95	96	90	94	84	1	Gable'ın özü, eşe doğrudan; cevaplar yan yana gelince somut öğretici.
+v120_n3_ih_md_05	96	94	95	91	94	85	1	Bizim verideki en iyi sorunun akrabası; ortak anı, sıcak.
+v120_n3_ih_md_06	92	93	94	90	94	83	1	İçgörü açan, eşi de dolaylı kapsıyor; biraz düşündürüyor ama zor değil.
+v120_n3_ih_md_07	93	94	96	90	90	80	1	Derin ve dokunaklı (kayıp, özlem); depth=3 için yerinde, P8 ve P6 için ağır ama nazik.
+v120_n3_ih_md_08	93	93	93	90	93	83	1	'İçinde kalmış' doğal deyim; derin ama utandırmıyor.
+v120_n3_ih_md_09	92	92	92	88	88	76	0	md_08 ile neredeyse aynı (yaşanamamış/bastırılmış sevinç); ayrıca 'saklamak zorunda kaldığın' P7 (aileden saklanan ilişki) ve P5 (aile baskısı) için istenmeyen kapı açabilir. Geçmesi için md_08'den ayrışan başka bir derin alan seç ya da at.

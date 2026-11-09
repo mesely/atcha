@@ -1,0 +1,36 @@
+# tg_surpriz_malzemeli_tost minutes=20 setting=evde photo=no construct=play kind=yap remote=no
+title: Sürpriz malzemeli tost
+tr: Birbirinize birer tost yapıp içine ötekinin tahmin edemeyeceği küçük bir malzeme koymaya ne dersiniz? İlk ısırıktaki yüz görülmeye değer.
+// skor D93 M93 B90 K93 G93 min83
+
+# tg_kagitta_amiral_batti minutes=20 setting=evde photo=no construct=play kind=yap remote=no
+title: Kâğıtta amiral battı
+tr: Kâğıt kalemle birkaç el amiral battı oynamaya ne dersiniz? Kaybeden akşamın tatlısını hazırlar, kazanan da biraz fazla sevinir.
+// skor D94 M91 B90 K94 G95 min84
+
+# tg_karanlikta_uc_sarki minutes=20 setting=evde photo=no construct=shared_meaning kind=yap remote=no
+title: Karanlıkta üç şarkı
+tr: Işıkları kapatıp yan yana uzanarak hiç konuşmadan üç şarkı dinlemeye ne dersiniz? Birer şarkı siz seçin, üçüncüsü sürpriz olsun.
+// skor D93 M90 B93 K96 G94 min83
+
+
+
+# tg_kitapcida_on_dakika minutes=30 setting=disarida photo=no construct=responsiveness kind=disari remote=no
+title: Kitapçıda on dakika
+tr: Bir kitapçıya girip on dakikada birbirinize birer kitap seçmeye ne dersiniz? Almasanız da seçimin hikâyesi kalır.
+// skor D94 M94 B93 K92 G94 min83
+
+# tg_ayni_sey_iki_cizim minutes=10 setting=uzaktan photo=yes construct=play kind=yap remote=yes
+title: Aynı şey, iki çizim
+tr: Aramada aynı şeyi üç dakikada çizip aynı anda kameraya tutmaya ne dersiniz? İlk buluşmanız, bir kedi ya da en sevdiğiniz yemek olabilir.
+// skor D92 M93 B90 K94 G94 min82
+
+# tg_haritada_eski_sokaklar minutes=20 setting=uzaktan photo=no construct=shared_meaning kind=yap remote=yes
+title: Haritada eski sokaklar
+tr: Haritanın sokak görünümünde birbirinizi çocukluğunuzun ya da okul yıllarınızın sokaklarında gezdirmeye ne dersiniz? Köşedeki bakkal bile hikâye.
+// skor D92 M94 B94 K91 G91 min82
+
+# tg_fragmanlarla_film_secimi minutes=20 setting=uzaktan photo=no construct=play kind=yap remote=yes
+title: Fragmanlarla film seçimi
+tr: Sırayla birer fragman açıp bir sonraki film geceniz için filmi seçmeye ne dersiniz? Seçim bazen fragmanlardan uzun sürer.
+// skor D94 M91 B90 K94 G96 min84

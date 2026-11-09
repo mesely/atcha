@@ -1,0 +1,22 @@
+Belki onu düşününce aklına ilk gelen kare?
+// skor D94 M95 B94 K94 G95 min85
+Belki "işte biz" dedirten bir fotoğraf?
+// skor D93 M95 B95 K90 G94 min84
+Belki kötü çıkmış ama silemediğin bir kare?
+// skor D94 M95 B92 K93 G93 min84
+Belki sana attığı ve sakladığın bir fotoğraf?
+// skor D93 M92 B91 K93 G93 min84
+Belki her bakışta "iyi ki" dediğin bir fotoğraf?
+// skor D93 M95 B96 K91 G95 min84
+Belki yeniden yaşamak istediğin bir gün?
+// skor D93 M94 B94 K91 G94 min84
+Belki ona hiç göstermediğin bir fotoğraf?
+// skor D93 M96 B91 K91 G90 min80
+Belki sıradan bir günden ama çok sevdiğin bir kare?
+// skor D92 M92 B93 K92 G95 min84
+Belki onun çok mutlu olduğu bir an?
+// skor D93 M92 B94 K92 G95 min84
+Belki onun seni çok mutlu ettiği bir gün?
+// skor D93 M94 B95 K91 G94 min83
+Belki çekmek için ısrar ettiğin bir fotoğraf?
+// skor D92 M93 B91 K90 G94 min81

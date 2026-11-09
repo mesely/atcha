@@ -7,7 +7,7 @@ import '../../../../core/supabase/failure.dart';
 import '../../../../design/design.dart';
 import '../../../question/data/question_trust_repository.dart';
 
-/// "Bu soruyu geç" under today's question, while nobody has answered it
+/// "Başka bir soru" under today's question, while nobody has answered it
 /// (report 6, Agapé's skip). A sheet offers another question or "Bize
 /// uygun değil"; the server swaps the item for both partners, once a day.
 class DailySkipLink extends ConsumerStatefulWidget {

@@ -1,0 +1,46 @@
+id	D	M	B	K	G	min	pass	reason
+tg_yuruyuste_yeni_sorular	88	88	90	82	88	74	0	Hangi sorular sorulacağı belirsiz; P8 otuz yıl sonra soru bulamaz, P3 çocuklarla dışarı çıkamaz, P6 Tolga için sorguya döner.
+tg_seni_anlatan_sarki	92	94	92	88	93	80	0	Merak yüksek ama eşi anlatan şarkıyı bulmak hemen gelmiyor (P8, P3'te K düşük); paketteki şarkı etkinliğiyle de örtüşüyor.
+tg_isminizin_hikayesi	92	86	87	93	91	78	0	Uzun çiftler (P3, P8) hikâyeyi zaten biliyor; merak ve bağ 90 altı.
+tg_ilk_izlenim	94	85	92	93	90	78	0	Günün sorusundaki "Beni ilk gördüğünde aklından ne geçmişti?" ile aynı; tekrar merakı düşürüyor.
+tg_bu_baska_dedigin_an	93	86	93	91	90	78	0	Günlük sorulardaki "bu iş ciddi dediğin ilk an" ile neredeyse aynı; tekrar.
+tg_en_eski_hatira	93	90	87	90	88	80	0	"Biz" değil yalnızca geçmiş; bağ 90 altı, zor çocukluğu olan için G sınırda.
+tg_cocukken_inandiklarimiz	95	84	87	94	94	76	0	Günlükteki "Çocukken gerçek sandığın en komik yanlış bilgi" sorusunun aynısı; tekrar.
+tg_ilk_kazanilan_para	94	83	86	93	91	76	0	Günlükteki "İlk kazandığın parayla ne yapmıştın?" ile aynı; merak ve bağ düşük.
+tg_yarina_kucuk_oneri	89	90	88	90	92	80	0	"Denemesi için seçmek" dili yapay; bağ zayıf, P6 Tolga'ya görev gibi gelebilir.
+tg_bombos_bir_pazar	92	90	90	89	92	80	0	Keyifli hayal ama "saat saat" planlamak emek istiyor; P3 ve P8'de K 90 altı, sınırda kalıyor.
+tg_onun_o_bakisi	88	90	88	90	86	74	0	Taklit P6 Tolga'ya alay gibi gelebilir, P8'e çocukça; G ve B 90 altı.
+tg_cocuklugun_oyunlari	93	88	87	92	93	80	0	Tatlı nostalji ama konuşma ikinize dönmüyor; merak ve bağ 90 altı.
+tg_baskasinin_gormedigi	94	86	94	92	94	78	0	Günün en iyi sorusu "Bende başkasının fark etmeyeceği hangi ayrıntıyı seviyorsun?" ile aynı; tekrar.
+tg_sevdigim_sahne	92	91	89	87	93	78	0	Sahneyi bulup açmak P8'de zor; bağ 90 altı, K sınırda.
+tg_hikayenizin_filmi	89	91	91	86	88	76	0	Afiş ve sahne kurgusu P3 ve P8'e etkinlik gibi; kavgalı dönemde P6 için yüklü, "ilk buluşmamız film olsa" ile örtüşüyor.
+tg_en_tuhaf_ruyalar	93	88	84	88	94	76	0	Eğlenceli ama bağ zayıf; P8 rüyalarını hatırlamaz, Hangimiz'deki rüya maddesiyle örtüşüyor.
+tg_buyudugunuz_evin_krokisi	86	90	91	82	85	72	0	Çizim ve kamera P8'e ağır, zor çocukluğu olan için G riskli; K ve G 90 altı.
+tg_okuldan_bir_ani	94	88	86	93	93	80	0	Hafif okul anısı; konuşma kısa sürüyor, merak ve bağ 90 altı.
+tg_olmak_istediginiz_meslek	94	84	89	94	93	78	0	Günlükteki "büyüyünce ne olacaksın" sorusunun tekrarı.
+tg_en_sevdiginiz_kose	90	85	86	92	93	76	0	Aynı evde yaşayanlar (P1, P3, P8) köşeyi zaten biliyor; merak ve bağ 90 altı.
+tg_buyuklerden_sozler	94	89	89	91	92	80	0	Sıcak ve çok bizden ama konuşma büyüklere kayıyor; merak ve bağ az farkla 90 altı.
+tg_yarina_uc_tahmin	88	91	88	88	87	76	0	Tahmin bir sınava dönüyor; tutmayınca P6 Burcu "beni tanımıyorsun" diye kırılabilir.
+tg_aniyi_getiren_koku	93	90	89	91	94	81	0	Güzel ama Hızlı Tur'daki koku sorularıyla örtüşüyor; bağ az farkla 90 altı.
+tg_gururla_izledigim_an	91	93	95	91	94	82	1	Takdirin içine "sen"i koyuyor, eşin hangi anı seçtiği merak ettiriyor; P6'da da onarıcı.
+tg_aklinizda_kalan_cumle	91	87	89	87	90	78	0	Günlükteki "aklından çıkmayan söz" sorularıyla örtüşüyor; kırıcı bir cümle çıkarsa ağırlaşır.
+tg_sevdiginiz_kucuk_seyler	90	91	91	87	94	79	0	On madde yazmak P3 ve P8 için uzun; K 90 altı.
+tg_ozlediginiz_aliskanlik	92	88	90	91	93	80	0	Yumuşak ama eşin cevabını merak ettirmiyor; M 90 altı.
+tg_ikinizin_ilkleri	93	87	93	90	92	80	0	Paketteki "ilk zamanlar" ve "en çok güldüklerimiz" listeleriyle örtüşüyor; tekrar merakı düşürüyor.
+tg_hayali_bir_hediye	89	91	89	85	90	76	0	Çizim emeği P3 ve P8'e ağır; ürün sahibinin doğal bulmadığı "hediye" çizgisine yakın.
+tg_ayni_kelime_iki_cizim	88	92	88	89	92	78	0	Meraklı bir oyun ama bağ oyunda kalıyor, P8 çizimde zorlanır.
+tg_cocukken_biriktirdikleriniz	93	86	85	92	94	78	0	Hafif nostalji; bağ ve merak 90 altı.
+tg_bayram_sabahlari	94	87	89	93	89	78	0	Bayram konulu pek çok soruyla örtüşüyor; zor aile geçmişi olan için G sınırda.
+tg_iki_dakikalik_sunum	86	90	87	84	88	72	0	"Sunum" P3 ve P8'e yabancı, P6 Tolga'ya performans baskısı.
+tg_masum_bir_huy	91	88	88	85	89	76	0	Günlükteki "sende pek görmediği huy" sorusuyla örtüşüyor; uzun çiftler bulamaz.
+tg_kotu_gunde_iyi_gelen	91	86	93	92	93	80	0	Destek için değerli ama Hızlı Tur'daki "kötü bir günün sonunda" ve "ne iyi gelir" sorularının tekrarı; M 90 altı.
+tg_baska_bir_hayatta	92	90	87	90	89	78	0	"Ben o hayatta var mıyım?" P6 Burcu'da kaygı açar; bağ 90 altı.
+tg_iz_birakan_ogretmen	94	87	88	92	94	80	0	Sıcak ama konuşma üçüncü kişide kalıyor; merak ve bağ 90 altı.
+tg_bir_gunlugune_o_yas	93	83	86	93	93	76	0	Günlükteki "Bir günlüğüne hangi yaşına geri dönmek isterdin?" sorusunun aynısı.
+tg_ilk_kime_anlattiniz	92	93	92	87	87	76	0	P8 hatırlamakta zorlanır; P5 aile baskısı ve P7 açılma süreci için ağırlaşabilir.
+tg_keske_bitmeseydi	93	92	94	91	92	82	1	Ortak anı yakınlık kuruyor, eşin hangi günü seçtiği merak ettiriyor; 7 aylık da 30 yıllık da bulur.
+tg_henuz_yapmadiklariniz	92	89	92	90	91	80	0	Ortak liste olduğu için eşin cevabına merak az; P6 Tolga'ya taahhüt gibi gelebilir.
+tg_on_dakikada_hediye	89	92	89	87	89	78	0	Hediye hazırlamak P6 Tolga ve P8'e baskı; "hediye" çizgisi ve K 90 altı.
+tg_cocukken_yasak_olanlar	94	86	87	93	92	78	0	Günlükteki "büyüyünce ilk iş bunu yapacağım" sorusuyla neredeyse aynı.
+tg_on_yasinizdaki_haliniz	92	84	90	90	92	78	0	Günlükteki "On yaşındaki sen bugünkü hâlini görse" sorusunun aynısı.
+tg_ilk_bulusma_yeniden	91	90	90	87	86	76	0	"Neyi değiştirirdiniz" P6'da eleştiriye döner; P5 ve P3 için klasik ilk buluşma varsayımı.

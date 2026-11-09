@@ -1,0 +1,161 @@
+// Neşter III — arzu
+// ---- Günün sorusu
+@ pack=arzu tone=flirty depth=2 construct=sexual_communication te=flört fu=curiosity
+
+# v120_n3_ar_gs_02 daily depth=1 from=v120_n2_ar_sr_01
+tr: En son ne zaman içinden "keşke şimdi baş başa olsak" dedin?
+// skor D95 M95 B92 K94 G92 min84
+
+// ---- Hızlı Tur
+@ pack=arzu tone=flirty depth=1 construct=sexual_communication te=flört fu=curiosity
+
+# v120_n3_ar_ht_01 hizli_tur
+tr: Baş başa kalmak için en güzel saat: sabah mı, gece mi? // Sabahın tembelliği // Gecenin sessizliği
+// skor D94 M92 B90 K97 G93 min85
+
+# v120_n3_ar_ht_03 hizli_tur ev=sprecher_2013 from=v120_n2_ar_yy_03
+tr: Canın çoğu zaman nasıl çeker: birden mi, yakınlaştıkça mı? // Birden, durup dururken // Yakınlaştıkça ısınarak
+// skor D92 M94 B93 K93 G92 min84
+
+# v120_n3_ar_ht_05 hizli_tur from=v120_n2_ar_so_02
+tr: Hangisi daha güzel: uzun bir öpüşme mi, gün boyu küçük öpücükler mi? // Uzun bir öpüşme // Gün boyu öpücükler
+// skor D94 M93 B92 K96 G92 min84
+
+# v120_n3_ar_ht_06 hizli_tur
+tr: Canın istediğini nasıl belli edersin: söyleyerek mi, dokunarak mı? // Söyleyerek // Dokunarak
+// skor D93 M96 B94 K94 G91 min83
+
+# v120_n3_ar_ht_07 hizli_tur construct=play from=v120_n2_ar_sr_05
+tr: Güzel bir gecenin ertesi günü: takılalım mı, sessizce gülümseyelim mi? // Lafını edip takılalım // Sessizce gülümseyelim
+// skor D92 M92 B91 K93 G93 min85
+
+# v120_n3_ar_ht_12 hizli_tur from=v120_n2_ar_yy_06
+tr: Hangi gece daha güzel geçer: günlerdir beklenen mi, plansız olan mı? // Günlerdir beklenen // Hiç plansız olan
+// skor D93 M92 B91 K94 G93 min85
+
+// ---- Hangimiz Daha...?
+@ pack=arzu tone=flirty depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_ar_hg_01 who_more
+tr: Hangimiz öpüşmeyi daha çok uzatır?
+// skor D95 M93 B92 K97 G92 min84
+
+# v120_n3_ar_hg_02 who_more construct=sexual_communication te=flört from=v120_ar_ww_01
+tr: Hangimiz mesajlaşırken daha cesur olur?
+// skor D95 M94 B91 K97 G92 min84
+
+# v120_n3_ar_hg_03 who_more te=flört
+tr: Hangimiz "erken yatalım mı?" derken aslında başka bir şey kasteder?
+// skor D96 M95 B92 K96 G91 min82
+
+# v120_n3_ar_hg_04 who_more
+tr: Hangimiz en romantik anda gülme krizine girer?
+// skor D95 M93 B92 K97 G95 min87
+
+# v120_n3_ar_hg_05 who_more from=v120_n2_ar_so_04
+tr: Hangimiz "bu gece uyumayalım" deyip ilk uyuyakalır?
+// skor D96 M94 B91 K97 G95 min87
+
+
+
+# v120_n3_ar_hg_07 who_more construct=shared_meaning te=yakınlık ev=alea_2007
+tr: Hangimiz ilk öpüşmemizi daha ayrıntılı hatırlar?
+// skor D95 M95 B94 K95 G92 min84
+
+# v120_n3_ar_hg_08 who_more construct=appreciation te=takdir
+tr: Hangimiz ötekini hazırlanırken izlemeye doyamaz?
+// skor D93 M93 B92 K96 G94 min86
+
+// ---- Hangi Bayrak?
+@ pack=arzu tone=flirty depth=3 construct=sexual_communication te=merak fu=curiosity
+
+
+
+# v120_n3_ar_by_02 red_green from=v120_n2_ar_by_04
+tr: Biri, yakınlıkla ilgili okuduğu bir kitabı sevgilisine hediye edip "birlikte okuyalım mı?" diyor.
+talk: Birbirimize yeni bir şey önermenin en rahat yolu ne olurdu?
+// skor D92 M92 B92 K91 G91 min83
+
+# v120_n3_ar_by_03 red_green construct=autonomy from=v120_n2_ar_by_05
+tr: Biri, sevgilisine yakınlığı takvime yazmayı öneriyor: "Perşembe akşamı bizim, başka plan yok."
+talk: Yoğun haftalarda baş başa kalabilmek için bize ne işe yarıyor?
+// skor D93 M95 B93 K93 G93 min84
+
+# v120_n3_ar_by_04 red_green from=v120_n2_ar_by_07
+tr: Biri, yakınlaşmadan önce hep duş almak istiyor; sevgilisi bu yüzden anın hep kaçtığını söylüyor.
+talk: Bizde güzel bir anı en çok ne kaçırıyor?
+// skor D93 M94 B92 K93 G91 min83
+
+# v120_n3_ar_by_06 red_green te=duyarlılık from=v120_n2_ar_by_09
+tr: Biri, canı istemediği akşamlarda "hayır" demek yerine erkenden uyuyor numarası yapıyor.
+talk: Canımız istemediğinde bunu birbirimize söylemek ne kadar kolay geliyor?
+// skor D95 M95 B94 K92 G90 min81
+
+# v120_n3_ar_by_07 red_green
+tr: Biri, yakın anlarda neyi sevdiğini hiç söylemiyor; "konuşunca büyüsü bozuluyor" diyor.
+talk: Yakınlık hakkında konuşmak bizde büyüyü bozar mı, artırır mı?
+// skor D94 M96 B95 K92 G92 min83
+
+// ---- Fark Ettim
+@ pack=arzu tone=flirty depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_ar_fe_01 fark_ettim ev=algoe_2016 from=v120_ar_mr_02
+tr: Partnerinin farkında olmadan yaptığı hangi küçük hareket seni hep etkiliyor?
+// skor D93 M94 B93 K91 G93 min85
+
+# v120_n3_ar_fe_02 fark_ettim construct=responsiveness te=duyarlılık ev=laurenceau_1998
+tr: Partnerinin yakın anlarda gösterdiği hangi incelik aklında kaldı?
+// skor D93 M95 B96 K90 G92 min83
+
+# v120_n3_ar_fe_03 fark_ettim ev=algoe_2016
+tr: Partnerinin rahatladığında ortaya çıkan hangi hâline bayılıyorsun?
+// skor D92 M94 B94 K91 G94 min85
+
+# v120_n3_ar_fe_04 fark_ettim ev=algoe_2016 from=v120_ar_pr_04
+tr: Partnerinin zamanla sana daha da çekici gelen bir yanı ne?
+// skor D94 M96 B96 K91 G93 min84
+
+// ---- Merdiven
+@ pack=arzu tone=flirty depth=2 construct=sexual_communication te=yakınlık fu=curiosity
+
+# v120_n3_ar_md_01 merdiven depth=1 te=flört
+tr: Gün içinde hangi anlarda içinden beni öpmek geçiyor?
+// skor D94 M95 B92 K93 G92 min84
+
+# v120_n3_ar_md_02 merdiven depth=1 te=flört
+tr: Seni en çabuk ne romantik havaya sokar?
+// skor D95 M94 B92 K94 G93 min86
+
+# v120_n3_ar_md_03 merdiven depth=2 ev=laurenceau_1998 from=v120_n2_ar_yy_02
+tr: Canın istediği hâlde seni en çok ne frenliyor?
+// skor D94 M95 B94 K92 G91 min83
+
+# v120_n3_ar_md_04 merdiven depth=2 from=v120_n2_ar_yy_04
+tr: Bir geceyi senin için "çok güzeldi" yapan şey genelde ne oluyor?
+// skor D93 M96 B95 K91 G91 min82
+
+# v120_n3_ar_md_05 merdiven depth=2 construct=responsiveness te=duyarlılık fu=validate ev=laurenceau_1998 from=v120_ar_ww_02
+tr: Kendini hiç çekici hissetmediğin bir günde benden ne duymak isterdin?
+// skor D94 M95 B96 K91 G93 min84
+
+# v120_n3_ar_md_06 merdiven depth=2 construct=shared_meaning te=hayal ev=fiese_2002 from=v120_n2_ar_md_02
+tr: Yıllar geçse de baş başayken aramızda neyin hiç değişmemesini isterdin?
+// skor D92 M93 B95 K91 G93 min85
+
+# v120_n3_ar_md_07 merdiven depth=3 construct=self_disclosure ev=aron_1997 from=v120_ar_mr_07
+tr: Baş başa anlarımızda başta değil de sonradan sevmeye başladığın şey ne?
+// skor D92 M95 B95 K90 G91 min82
+
+# v120_n3_ar_md_08 merdiven depth=3 construct=self_disclosure ev=aron_1997
+tr: Benimle baş başayken kendini en çok ne zaman özgür hissettin?
+// skor D92 M95 B95 K90 G91 min83
+
+# v120_n3_ar_md_10 merdiven depth=3 construct=responsiveness te=duyarlılık fu=validate ev=laurenceau_1998 from=v120_ar_pr_02
+tr: Arzunun azaldığı günlerde sana en çok ne iyi gelir?
+// skor D94 M94 B96 K91 G92 min83
+
+# v120_n3_ar_md_11 merdiven depth=1 construct=play te=flört
+tr: Baş başa dans etsek hangi şarkıyı açardın?
+// skor D95 M94 B91 K95 G94 min87
+
+// ÖZET: kaynak 54 madde; tutulan (aynen) 5, yeniden yazılan 19, yeni 17, atılan 30; aile başına sayılar daily 2, hizli_tur 11, who_more 8, red_green 6, fark_ettim 4, merdiven 10 (depth1 3, depth2 4, depth3 3); emekli aileler (predict, what_would_you_do, sirala) kapandı

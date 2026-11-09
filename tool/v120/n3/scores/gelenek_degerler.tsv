@@ -1,0 +1,42 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_gd_gs_01	95	91	90	93	94	86	1	Doğal ve gülümseten; eşin aile kültürünü merak ettirir. 30 yıllık çift (P8) cevabı bildiği için M/B sınırda; hg_01 ile aynı tema ama farklı biçim.
+v120_n3_gd_gs_02	93	92	91	90	95	89	1	Aile içi dil çok merak ettirir, çift o lafı sahiplenebilir. 'var mı?' bazılarında 'yok'la kapanabilir; K sınırda geçer.
+v120_n3_gd_gs_03	95	90	90	95	95	87	1	Çok tanıdık ve komik (misafir takımı, salon). Cevap tahmin edilebilir, M/B tam sınırda geçer; 'Büyüdüğün evde' açılışı dosyada tekrar ediyor.
+v120_n3_gd_gs_04	95	90	90	93	95	88	1	Kısa, nostaljik, hikâye çağırıyor. Tek isimle cevaplanabilir, M/B sınırda geçer.
+v120_n3_gd_gs_05	94	88	89	94	92	85	0	Cevap çoğunlukla 'anneme' ve eş bunu tahmin eder; M 88, B 89.5. Çocukluğu zor geçen için (P6) hafif hassas. Geçmesi için haberin kendisini sormalı: 'Çocukken eve koşa koşa getirdiğin en güzel haber neydi?'
+v120_n3_gd_gs_06	91	92	92	91	91	88	1	Ritüel ve özlem taşıyor, uzak mesafeye çok uyar. 'bir sofrayı ... yapan şey' kurgusu biraz yazı dili; D ve K sınırda geçer.
+v120_n3_gd_gs_07	95	92	91	93	94	90	1	Doğal, somut, hemen akla gelir; memleket özlemi ve 'bir gün birlikte gidelim' konuşması açar. md_02 ile yakın alan ama kopya değil.
+v120_n3_gd_gs_08	93	93	94	90	93	88	1	'Biz' hakkında sıcak, en güçlü günlük sorulardan. Kavgalı dönemde (P6) akla gelmesi biraz sürer; K sınırda geçer.
+v120_n3_gd_ht_02	94	91	91	95	92	88	1	Gerçek bir ikilik, iki taraf da savunulur; bayram planı konuşmasını açar. Genç çift (P2) için biraz ebeveyn işi.
+v120_n3_gd_ht_05	89	87	86	85	94	80	0	Sahte ikilik: en yaygın gerçek cevap ('yanlarında durmaz, oynamaya kaçardım') yok, seçim dayatılıyor (K 86). 'Pür dikkat' kitabi; M/B 88 altı. Geçmesi için iki gerçek uç seçilmeli ya da atılmalı.
+v120_n3_gd_ht_07	94	90	90	91	91	85	1	Gerçek ikilik, uzak mesafeli çift (P4) için çok anlamlı. Memleketinde yaşayan (P3) için 'memleket' seçeneği boşa düşer, sözlülerde (P5) 'kimin memleketi' hassas; sınırda geçer.
+v120_n3_gd_ht_08	95	91	91	96	95	89	1	Saklamak mı kullanmak mı: gerçek bir değer ikiliği, iki taraf da çekici, tartışma açar.
+v120_n3_gd_ht_10	96	90	90	96	94	89	1	Eğlenceli, nostaljik, anında cevaplanır. Cevap çoğunlukla 'sevinç'e kayıyor; M/B tam sınırda geçer.
+v120_n3_gd_ht_12	96	91	90	96	94	89	1	Çok doğal, iki taraf da gerçek; gülerek tartışılır.
+v120_n3_gd_ht_13	90	91	90	95	94	89	1	Para huyuna eğlenceli bir pencere. Edilgen 'harcanır mıydı / biriktirilir miydi' biraz yapay ('harcar mıydın' daha doğal); D sınırda geçer.
+v120_n3_gd_ht_14	93	92	91	95	94	90	1	Her ailede olan bir an, iki seçenek de sevimli; eş birbirini tanır, güldürür.
+v120_n3_gd_ht_15	93	87	87	93	94	82	0	Aynı evde yaşayan çiftler (P1, P3, P8) eşin komşulukla ilişkisini zaten görüyor; cevap merak ettirmiyor (M 87, B 87.5). gs_04 ile aynı komşu alanı. Geçmesi için çocukluk ya da hayal ekseninde sorulmalı ya da atılmalı.
+v120_n3_gd_ht_16	95	92	90	95	94	90	1	Komik, görsel, gerçek ikilik; çocukluk fotoğraflarına kadar uzayan bir sohbet açar.
+v120_n3_gd_hg_01	95	92	90	96	94	89	1	Şakacı, 'gizliden gizliye' iyi bir dokunuş. gs_01 ile aynı tema; B sınırda geçer.
+v120_n3_gd_hg_02	95	93	90	96	94	90	1	Sevimli, kimseyi suçlamıyor, iki taraf da gülerek tartışır.
+v120_n3_gd_hg_03	95	92	90	95	91	86	1	Tatlı bir takılma; aynı memleketten çiftlerde (P3) biraz sönük, kavgalı dönemde (P6) 'abartır' hafif iğne gibi. Geçer.
+v120_n3_gd_hg_05	95	90	90	93	96	84	1	Olgun çiftlerde (P8) çok keyifli. Gen Z çiftte (P2) 'ikimiz de değil' riski var; M tam sınırda geçer.
+v120_n3_gd_hg_06	92	91	91	93	94	90	1	Kendini genişletmeye dair sıcak bir soru. 'ilk denemeye atılır' biraz yamalı, konuya bağı zayıf; geçer.
+v120_n3_gd_hg_07	96	92	90	94	95	88	1	Çok sevimli, suçlamasız. Uzak mesafede (P4) ortak şeker kutusu yok, K biraz düşer; geçer.
+v120_n3_gd_hg_08	95	90	91	95	90	85	1	Değerler konuşmasını açar. Cevap çoğu çiftte belli (M sınırda); aile baskısı yaşayan (P5) ve kavgalı (P6) çiftte hassas ama suçlayıcı değil. Geçer.
+v120_n3_gd_by_01	93	94	92	92	90	86	1	Gerçekten tartışmalı; talk satırı 'içimizden gelmeyen âdet' değer konuşmasını güzel açar. Sözlülerde (P5) hassas ama yapıcı.
+v120_n3_gd_by_05	93	93	92	92	92	88	1	Kuşaklar arasında gerçekten tartışmalı; talk satırı eğlenceli bir 'ayıp' anısı çağırır.
+v120_n3_gd_by_06	92	93	92	91	90	87	1	Tek taraflı karar mı, değerini söylemek mi: tartışmalı. Çocuk konusu kapsamda ama çocuk istemeyen ya da isteyemeyen çiftlerde ve sözlülerde (P5) hassas; G tam sınırda geçer. Talk satırı (adının hikâyesi) çok sıcak.
+v120_n3_gd_by_07	93	93	93	91	91	89	1	Görev mi, özgürlük mü: kuşaklar arasında tartışmalı. Talk satırı ortak gelecek ritüeli konuşmasını açar.
+v120_n3_gd_by_08	94	92	91	93	93	90	1	Herkesin tanıdığı, gülerek tartışılan bir durum, bariz değil. Talk satırı sıcak.
+v120_n3_gd_by_09	93	92	91	93	92	88	1	Aile yadigârı ile sevgili arasında gerçek bir gerilim. Talk satırı kavgalı çiftte (P6) 'benim hediyem değil mi' kırgınlığına hafif açık; geçer.
+v120_n3_gd_fe_01	90	93	94	93	94	89	1	Sıcak takdir, kavgalı çifte (P6) iyi gelir. 'insanlara davranışında' biraz kaba bir kurgu ('insanlara karşı tavrında' daha akıcı); D sınırda geçer.
+v120_n3_gd_fe_02	92	93	93	90	93	85	1	Algoe çizgisinde güzel bir takdir. Uzak mesafede (P4) 'kimse görmese de' alışkanlığı görmek zor; K sınırda geçer.
+v120_n3_gd_fe_03	92	91	92	89	90	84	0	Eşin ailesini iyi tanımayı varsayıyor: 7 aylık (P2) ve uzak mesafeli (P4) çift zorlanır (K 89.5). Ailesiyle arası kötü olan ya da ailesi ilişkiyi kabul etmeyen çiftte (P7, P6) buruk; G 90.0 tam sınırda. Geçmesi için aileye bağlamadan, eşin eskiden beri taşıdığı bir huyu sormalı.
+v120_n3_gd_fe_05	94	93	95	92	94	90	1	Sade, değerler konusuna oturuyor, eş cevabı çok merak eder; her dinamikte güvenli.
+v120_n3_gd_md_01	95	91	90	93	95	89	1	Komik, hafif, iyi bir ilk basamak (bakkala gönderilmek vb.).
+v120_n3_gd_md_02	94	91	91	95	94	90	1	Duyusal ve nostaljik, anında cevaplanır; uzak mesafede özlemi taşır. gs_07 ile yakın alan.
+v120_n3_gd_md_05	93	92	92	90	91	84	1	Duygusal ve hikâye çağıran iyi bir orta basamak. Genç çiftte (P2) akla gelmesi zaman alır; iki kadın çiftte (P7) düğün teması buruk olabilir. Sınırda geçer.
+v120_n3_gd_md_06	95	93	95	92	91	86	1	Çok güçlü: sevgi dillerinin kökeni, yan yana gelince çifti gerçekten tanıştırır. Bağlanma yarası olan için (P6) hassas ama suçlamıyor.
+v120_n3_gd_md_07	89	94	95	90	94	84	0	Fikir çok iyi ama 'Senin için ... olmanın ölçüsünü kimden öğrendin' röportaj gibi ve mantığı karışık (D 89.4; P2 84, P1 88). Geçmesi için sadeleşmeli: 'İyi insan olmayı en çok kimden öğrendin?'
+v120_n3_gd_md_10	92	93	95	90	92	87	1	Derin, destek ve değer konuşmasını açar; 'inanç ya da söz' dindar ve seküler çiftlerin ikisine de alan bırakıyor. 'oldu mu?' ve zor dönem araması K'yi sınırda tutuyor; geçer.

@@ -1,0 +1,41 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_eg_gs_01	92	90	90	89	94	85	0	Düştü (K 89): şakacı 'biz' sorusu ama yarışma kurgusu P3/P8'de duraksatıyor, P6'da hafif kalıyor. Geçmesi için kurguyu kaldır: 'İkimiz hangi işte rakipsiz bir ekibiz?'
+v120_n3_eg_gs_02	93	91	93	90	95	87	1	Geçti: birlikte genişleme, plan konuşması açıyor. 'Eğlenceli şey' biraz genel, P1'de merak düşüyor ama herkes hemen bir şey bulur.
+v120_n3_eg_gs_03	95	92	94	90	93	84	1	Geçti: verimizde en çok konuşma açan soruya çok yakın. 'Son zamanlarda' kavgalı dönemdeki P6'ya yük bindiriyor; fe_03 ile tema komşu, ikisi aynı oturuma düşmesin.
+v120_n3_eg_ht_01	91	92	91	96	96	87	1	Geçti: gerçek ikilik, ikinize dair, hem romantik hem rekabetçi cevap makul. 'Bir oyunda seninle:' girişi P8 için biraz kopuk.
+v120_n3_eg_ht_02	94	92	92	96	95	91	1	Geçti: yorgun akşam herkesin gerçeği; iki seçenek de çekici, P6'da Burcu/Tolga farkını tatlı biçimde açığa çıkarır.
+v120_n3_eg_ht_03	91	90	89	95	96	85	0	Düştü (B 89): kişisel bir huy, ilişkiye dönmüyor; istemin iki yarısı (durdurabilir misin / bulaştırır mısın) paralel değil. Geçmesi için ikinize çevir: 'Birlikte gülme krizine girince: önce sen mi toparlarsın, ben mi?' gibi.
+v120_n3_eg_ht_04	95	93	90	96	96	87	1	Geçti: sürpriz eşe dönük bir davranış, cevaplar yan yana gelince gülüştürüyor, gerçek ikilik.
+v120_n3_eg_ht_05	93	89	87	95	90	84	0	Düştü (B 87, M 89): kişisel huy, ikinize dair bir şey söylemiyor; düğün/halay çerçevesi P2'ye eski, düğün hazırlığındaki P5'e ve P7'ye hassas. Geçmesi için düğünsüz ve ikinize dair bir dans anı: 'Bir yerde müzik açılınca: ilk sen mi kalkarsın, beni mi kaldırırsın?'
+v120_n3_eg_ht_06	94	93	92	97	94	91	1	Geçti: gerçek ve konuşmaya değer bir fark (Joel 2020), iki uç da makul; 'kriz' esprili kalıyor.
+v120_n3_eg_ht_07	96	92	90	97	96	87	1	Geçti: klasik ama gerçek bir sürtünme noktası, cevaplar hemen gülüşme ve takışma doğuruyor.
+v120_n3_eg_ht_08	93	92	92	94	92	85	1	Geçti: ikinize dair, mizah dilinizi açığa çıkarır. 'Sana takılırım' kavgalı P6'da biraz batabilir, sınırın üstünde.
+v120_n3_eg_ht_09	94	92	89	96	92	84	0	Düştü (B 89): takışma tatlı ama 'bir ay hatırlatırım' hesap tutma tınısı veriyor, P6'yı geriyor; bağa katkısı sınırlı. Geçmesi için ödüle çevir: 'Aramızdaki bir iddiayı kazanınca: ödülü hemen mi istersin, saklar mısın?'
+v120_n3_eg_ht_10	94	89	88	96	94	85	0	Düştü (M 89, B 88): hg_07 ('Hangimiz bir şakaya daha kolay kanar?') ile aynı öncül, by_06 ile üçüncü şaka maddesi; tekrar merakı düşürüyor. Geçmesi için ikinize çevir ve hg_07'den ayrıştır: 'Sana bir şaka yapsam: gülüp geçer misin, intikam mı alırsın?'
+v120_n3_eg_ht_12	94	95	91	95	93	89	1	Geçti: gerçekten tartışmalı, esprili 'ihanet' sohbeti uzatıyor; ortak dizisi olmayan P3 için biraz zor ama yeterli.
+v120_n3_eg_ht_13	94	94	94	96	96	93	1	Geçti: ikinize dair gerçek ikilik, yenilik (Aron 2000), uzak mesafede (P4) özlemi taşıyor.
+v120_n3_eg_hg_01	95	92	90	97	97	86	1	Geçti: sevimli, iki taraf da gülerek tartışır. 'Fıkra' Gen Z (P2) için biraz eski, sınırın üstünde.
+v120_n3_eg_hg_02	95	95	92	95	91	84	1	Geçti: birbirini dikkatle izlemeyi gösteren eğlenceli soru; P6'da taklit alaya kayabilir, sınırın üstünde.
+v120_n3_eg_hg_03	96	94	93	97	96	90	1	Geçti: canlı, sıcak ve çok doğal bir sahne; şefkatli takışma.
+v120_n3_eg_hg_04	94	93	90	96	96	87	1	Geçti: komik, herkesin tanıdığı bir sahne; uzak mesafede de ortak anılardan cevaplanır.
+v120_n3_eg_hg_05	95	92	90	96	95	87	1	Geçti: sevimli, kimseyi suçlamıyor; evcil hayvanı olmayan çift de sokak kedisinden cevaplar.
+v120_n3_eg_hg_06	94	90	89	92	94	86	0	Düştü (B 89): lakap takmayan çiftte boşa düşüyor, 'her şeye' kime/neye belli değil (insana lakap alaya kayabilir). Geçmesi için somutlaştır: 'Hangimiz eşyalarına bile isim koyar?'
+v120_n3_eg_hg_07	96	93	89	97	93	86	0	Düştü (B 89): 'kolay kanmak' saflığa işaret eden hafif bir kusur, P6'da batıyor; ht_10 ile aynı öncül. Geçmesi için sevimli yöne çevir: 'Hangimiz bir şakayı gülmeden daha uzun sürdürebilir?'
+v120_n3_eg_by_01	93	93	92	93	94	91	1	Geçti: gerçekten tartışmalı (kimine heyecan, kimine kaygı); talk satırı farkı yargısız konuşturuyor.
+v120_n3_eg_by_02	89	92	91	89	91	83	0	Düştü (D 89, K 89): durum tartışmalı ve talk satırı iyi, ama 'Biri, sevgilisi ortak bir anılarını...' iç içe yapı ikinci okumada oturuyor; P6'da düzeltme hassas. Geçmesi için sadeleştir: 'Biri, sevgilisi bir anılarını anlatırken herkesin önünde gülerek düzeltiyor: “Öyle olmadı.”'
+v120_n3_eg_by_03	94	93	91	95	95	89	1	Geçti: herkesin yaşadığı gri durum; talk satırı doğal ve esprili.
+v120_n3_eg_by_04	94	92	91	95	95	89	1	Geçti: tartışmalı ve gerçek bir fark; ama by_01 ve ht_06 ile plan/akış teması üçüncü kez geliyor, aynı oturumda dağıtılmalı.
+v120_n3_eg_by_05	90	89	91	87	93	83	0	Düştü (K 87, M 89): talk satırı durumdan (espri çalmak) başka bir konuya (mahremiyet) atlıyor ve by_07'nin talk'ıyla ('bizim esprimiz') neredeyse aynı; P8'e sosyal medya uzak. Geçmesi için talk durumla bağlansın: 'Bizim esprilerimiz kimin hanesine yazılıyor?'
+v120_n3_eg_by_06	92	90	90	90	91	86	1	Geçti, sınırda: gerçekten gri (şaka mı, fazla mı); talk satırı iyi bir sınır sohbeti. 1 Nisan geleneği P3/P8'e uzak, merak sınırda.
+v120_n3_eg_by_07	92	92	93	93	94	91	1	Geçti: gri durum, talk satırı ortak mizahınıza ve sıcaklığa dönüyor.
+v120_n3_eg_fe_01	93	95	95	90	92	89	1	Geçti: Algoe çizgisinde, 'tuhaflık'ı sevgiyle çerçeveliyor; eş ne yazdı diye çok merak edilir.
+v120_n3_eg_fe_02	95	93	95	92	95	91	1	Geçti: sade, sıcak, hemen cevaplanır; biraz genel ama takdiri tam hedefliyor.
+v120_n3_eg_fe_03	92	93	94	89	94	87	0	Düştü (K 89): belirli bir günü bulmak dakikayı aşıyor, kavgalı P6'da zor; cevaplar gs_03 ile çakışıyor. Geçmesi için anı yerine hâl sor: 'Partnerinin sıkıcı bir işi oyuna çevirme hâlinde en çok neyi seviyorsun?'
+v120_n3_eg_fe_04	92	94	94	91	94	90	1	Geçti: sıcak ve oyunbaz; 'ele veren' doğal bir deyim. md_06 ile 'çocuk' teması komşu.
+v120_n3_eg_md_01	95	92	87	89	97	84	0	Düştü (B 87, K 89): eğlenceli ama tek kişilik bir bilgi kırıntısı, sizi birbirinize yaklaştırmıyor; çoğu kişi aklına hemen bir örnek getiremiyor. Geçmesi için çocukluk anısına bağlanabilir: 'Çocukken seni en çok ne güldürürdü?'
+v120_n3_eg_md_02	93	93	91	91	94	89	1	Geçti: çocukluk ve aile kültürü hakkında hafif bir kapı, hikâye çağırıyor.
+v120_n3_eg_md_04	92	96	95	91	90	88	1	Geçti: çok merak ettiren, 'sadece benim yanımda' sıcaklık yaratıyor; P3'te 'tuhaf şey' biraz mahrem algılanabilir ama sınırın üstünde.
+v120_n3_eg_md_05	93	94	93	90	89	86	0	Düştü (G 89): utanç anı P3 ve P8'de çekingenlik yaratıyor, G ortalaması sınırın altında. Geçmesi için yumuşat: 'Bir zamanlar çok dert ettiğin hangi şeye artık gülüp geçiyorsun?'
+v120_n3_eg_md_06	92	95	96	89	93	88	0	Düştü (K 89): sıcak ve suçlamasız, ama 'en rahat, en çocuk gibi' çift üstünlük tek bir an seçmeyi zorlaştırıyor (P4, P6); fe_04 ile 'çocuk' teması çakışıyor. Geçmesi için tek ölçüt: 'Yanımda en çok ne zaman çocuk gibi oluyorsun?'
+v120_n3_eg_md_07	92	94	93	90	92	87	1	Geçti: derin ama hafif bir dil, eşin cevabı gerçekten merak ediliyor; 'bu kadar' bir varsayım taşıyor, P6'da öğüt gibi okunabilir.
+v120_n3_eg_md_08	89	92	92	85	88	84	0	Düştü (K 85, G 88): iki soru bir arada; 'kimdi' geçmiş zamanı vefat etmiş birini ya da eski sevgiliyi çağırabiliyor (P5/P6 kıskançlık riski), cevap eşin kendisiyse kurgu bozuluyor. Geçmesi için tek soru: 'Senin mizahın en çok kimden geçmiş?'

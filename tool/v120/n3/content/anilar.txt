@@ -1,0 +1,138 @@
+// Neşter III — anilar
+// ---- Günün sorusu
+@ pack=anilar tone=light depth=1 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_n3_an_gs_01 daily depth=2 ev=alea_2007 from=d_051
+tr: Fotoğrafını hiç çekmediğimiz ama unutmadığın an hangisi?
+// skor D95 M94 B95 K91 G95 min85
+
+# v120_n3_an_gs_02 daily depth=2 ev=alea_2007 from=d_101
+tr: İçinden "bu iş ciddi" dediğin ilk an hangisiydi?
+// skor D96 M96 B95 K93 G94 min86
+
+
+
+# v120_n3_an_gs_11 daily depth=2 construct=responsiveness te=destek ev=laurenceau_1998 from=d_107
+tr: Yanında olduğumu en çok hissettiğin küçük bir an hangisiydi?
+// skor D93 M92 B96 K90 G91 min81
+
+// ---- Hızlı Tur
+@ pack=anilar tone=light depth=1 construct=play te=neşe fu=curiosity
+
+// ---- Hangimiz Daha...?
+@ pack=anilar tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_an_hg_01 who_more from=v120_an_wm_02
+tr: Hangimiz bir yerden geçerken “Burada şunu yapmıştık” diye başlar?
+// skor D97 M92 B92 K97 G97 min87
+
+# v120_n3_an_hg_02 who_more from=v120_n2_an_hg_01
+tr: Hangimiz ilk zamanlarda şimdi olduğundan çok daha çekingendi?
+// skor D95 M93 B91 K96 G95 min86
+
+# v120_n3_an_hg_04 who_more construct=shared_meaning te=yakınlık from=v120_n2_an_hg_03
+tr: Hangimiz bir anımızı başkasına anlatırken gözleri dolar?
+// skor D94 M91 B93 K95 G95 min85
+
+# v120_n3_an_hg_05 who_more from=v120_n2_an_hg_04
+tr: Hangimiz bir eşyayı “onun anısı var” diye bir türlü atamaz?
+// skor D96 M92 B90 K97 G97 min86
+
+# v120_n3_an_hg_06 who_more from=v120_n2_an_hg_05
+tr: Hangimiz sıradan bir günü bile “bunu hatırlayalım” diye fotoğraflar?
+// skor D95 M91 B90 K96 G96 min85
+
+# v120_n3_an_hg_07 who_more from=v120_rv_v109_who_anilar_01
+tr: Hangimiz ilk buluşmamızı anlatırken ayrıntıları süsler?
+// skor D95 M93 B90 K96 G93 min84
+
+# v120_n3_an_hg_08 who_more from=v120_an_wm_01
+tr: Hangimiz eski bir konuşmamızı kelimesi kelimesine hatırlar?
+// skor D94 M91 B90 K95 G96 min85
+
+// ---- Hangi Bayrak?
+@ pack=anilar tone=light depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_n3_an_by_01 red_green from=v120_n2_an_by_01
+tr: Biri, sevgilisi ortak bir anılarını anlatırken yanlış hatırladığı yerleri herkesin önünde gülerek düzeltiyor.
+talk: Bir anımızı yanlış anlatsam o an düzeltir misin, yoksa akışına mı bırakırsın?
+// skor D93 M93 B91 K93 G93 min84
+
+# v120_n3_an_by_04 red_green te=neşe ev=fiese_2002 from=v120_n2_an_by_06
+tr: Biri, yıldönümünün yanında tanışma gününü ve ilk buluşma gününü de ayrı ayrı kutlamak istiyor.
+talk: Bizim için hangi tarihler gerçekten kutlanmaya değer?
+// skor D94 M92 B92 K94 G94 min84
+
+# v120_n3_an_by_05 red_green construct=curiosity ev=aron_1997
+tr: Biri, sevgilisinin kendisiyle tanışmadan önceki hayatını hiç sormuyor; “beni ilgilendiren bizim hikâyemiz” diyor.
+talk: Tanışmadan önceki hayatımdan en çok neyi merak ediyorsun?
+// skor D92 M93 B92 K92 G93 min85
+
+# v120_n3_an_by_06 red_green construct=self_disclosure te=neşe from=v120_n2_an_by_09
+tr: Biri, ilişkinin ilk aylarında tuttuğu günlüğü sevgilisine okutuyor; içindeki ilk izlenimler pek de övgü dolu değil.
+talk: Birbirimiz hakkındaki ilk izlenimlerimizi duymak bizi güldürür mü, düşündürür mü?
+// skor D92 M95 B91 K92 G91 min82
+
+// ---- Fark Ettim
+@ pack=anilar tone=light depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_an_fe_01 fark_ettim ev=algoe_2016 from=v120_an_fe_01
+tr: Partnerinin ilk günlerden beri hiç değişmeyen güzel bir yanı ne?
+// skor D94 M93 B95 K92 G95 min85
+
+# v120_n3_an_fe_02 fark_ettim ev=algoe_2016 from=v120_an_fe_05
+tr: Partnerinle en çok gurur duyduğun an hangisiydi?
+// skor D94 M93 B95 K91 G95 min84
+
+# v120_n3_an_fe_03 fark_ettim ev=algoe_2016 from=v120_an_fe_06
+tr: Partnerinin seni en güzel şaşırttığı an hangisiydi?
+// skor D94 M93 B92 K92 G95 min84
+
+# v120_n3_an_fe_04 fark_ettim depth=1 ev=algoe_2016 from=v120_an_fe_07
+tr: Eski bir fotoğrafınızda partnerinin seni hâlâ gülümseten hâli ne?
+// skor D92 M92 B93 K92 G95 min84
+
+# v120_n3_an_fe_05 fark_ettim ev=algoe_2016
+tr: Partnerinin seni ne kadar iyi tanıdığını gösteren bir an hangisiydi?
+// skor D93 M92 B94 K90 G95 min84
+
+// ---- Merdiven
+@ pack=anilar tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_an_md_01 merdiven depth=1 ev=sprecher_2013 from=v120_an_md_01
+tr: Tanıştığımızda hayatında benim pek bilmediğim neler oluyordu?
+// skor D93 M92 B92 K91 G95 min85
+
+# v120_n3_an_md_02 merdiven depth=1 construct=play te=neşe from=v120_an_md_03
+tr: İlk zamanlarda benimle buluşmaya giderken nasıl hazırlanırdın?
+// skor D95 M95 B91 K94 G94 min84
+
+# v120_n3_an_md_03 merdiven depth=1 from=v120_an_pr_04
+tr: İlk buluşmamızdan sonra eve dönerken aklından neler geçiyordu?
+// skor D95 M96 B93 K91 G95 min84
+
+# v120_n3_an_md_04 merdiven depth=2 construct=shared_meaning te=yakınlık ev=alea_2007 from=v120_an_md_06
+tr: Dışarıdan küçük görünen ama bizim için dönüm noktası olan bir gün hangisi?
+// skor D93 M94 B95 K90 G95 min83
+
+# v120_n3_an_md_05 merdiven depth=2 construct=shared_meaning te=yakınlık from=v120_an_md_07
+tr: Zamanla aramızda daha da güzelleşen bir şey ne?
+// skor D94 M94 B95 K91 G95 min84
+
+# v120_n3_an_md_06 merdiven depth=2 te=yakınlık ev=aron_1997 from=v120_an_ww_05
+tr: Bizim ilk günlerimizde seni en çok heyecanlandıran şey neydi?
+// skor D95 M92 B92 K93 G95 min86
+
+# v120_n3_an_md_07 merdiven depth=3 construct=shared_meaning tone=deep te=yakınlık ev=fiese_2002 from=v120_an_md_11
+tr: Bu aralar yaşadığımız hangi şeyi yıllar sonra da hatırlamak isterdin?
+// skor D93 M93 B95 K91 G93 min84
+
+# v120_n3_an_md_08 merdiven depth=3 construct=appreciation tone=deep te=takdir ev=algoe_2016 from=v120_an_md_12
+tr: “O gün seni daha da çok sevdim” dediğin bir an var mı?
+// skor D95 M97 B97 K91 G93 min83
+
+# v120_n3_an_md_09 merdiven depth=3 construct=self_expansion tone=deep te=yakınlık ev=aron_2000
+tr: Birlikte yaşadıklarımızdan hangisi seni en çok değiştirdi?
+// skor D93 M95 B95 K90 G93 min83
+
+// ÖZET: kaynak 74 madde; tutulan (aynen) 17, yeniden yazılan 20, yeni 11, atılan 37; aile başına sayılar: daily 9, hizli_tur 10, who_more 8, red_green 7, fark_ettim 5, merdiven 9 (depth1 3, depth2 3, depth3 3); predict, what_would_you_do ve sirala kapandı; jüri sonrası 8 madde yeniden yazıldı, 3 madde atıldı; ikinci jüri sonrası 11 madde yeniden yazıldı (ht_03, ht_04, by_05, by_08 yeni içerik), 0 madde atıldı

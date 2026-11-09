@@ -1,0 +1,43 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_fl_gs_01	93	93	91	90	94	84	1	Sade, oyunbaz ve "biz"e ait; eşin hangi bakışı seçtiği gerçekten merak ediliyor. Bakışı kelimeye dökmek bir an düşündürüyor ama zorlamıyor.
+v120_n3_fl_gs_03	92	94	94	90	94	84	1	Ortak anı çağırıyor (Alea), eşin hangi akşamı seçtiği çok merak edilir; uzak mesafe ve uzun evlilikte de cevaplanır.
+v120_n3_fl_ht_01	91	90	90	96	94	84	1	Gerçek ikilik, iki taraf da makul; mesaj/yüz yüze farkı kısa bir sohbet açıyor.
+v120_n3_fl_ht_02	92	91	91	96	94	85	1	Sıcak ve kişisel ("adını söylemem"), taraflar denk; eşin cevabı merak ediliyor.
+v120_n3_fl_ht_03	94	87	87	97	95	80	0	Klişe ve sahipsiz: "bir bakış mı, bir gülüş mü" kimin bakışı belli değil, eşin cevabı sürpriz taşımıyor; gs_01 (bakış) ve fe_03 (gülüş) ile örtüşüyor. Geçmesi için bize bağlanmalı ve diğerlerinden ayrışmalı: örn. "Uzaktan seni hangisi daha çok çeker: sesim mi, yürüyüşüm mü?"
+v120_n3_fl_ht_04	92	91	90	96	93	84	1	Oyunbaz, "gizli işaretimiz" bize ait bir ritüel kuruyor; iki seçenek de çekici.
+v120_n3_fl_ht_05	93	92	91	95	95	86	1	Flörtün iki gerçek tarzı, doğru cevap yok; farklı cevaplar güzel konuşma açar.
+v120_n3_fl_ht_06	94	93	92	96	94	86	1	Özlemi taşıyor, uzak mesafede (P4) çok iyi; denk iki duyu, eşin seçimi merak ediliyor.
+v120_n3_fl_ht_07	93	93	90	96	92	83	1	Eğlenceli ve iltifat taşıyor, puanlama değil tercih; "salaş" seçeneği çekici kılınmış.
+v120_n3_fl_ht_08	92	93	91	95	90	82	1	Tatlı ve somut; "sabah uykulu ses" uzak mesafede telefondan da bilinir. Ses temasının ht_06 ile yakınlığı sınırda ama ayrışıyor.
+v120_n3_fl_ht_09	90	93	92	91	92	82	1	Ortak ilkleri çağırıyor, eşin seçimi merak edilir; uzun evlilikte "ilk seni özledim"i hatırlamak biraz zor ama hisle cevaplanır.
+v120_n3_fl_ht_10	92	93	90	94	90	81	1	Gerçek ikilik ve kahkaha garantili; muhafazakâr ve yaşlı çift (P3, P8) için rol oyunu biraz yabancı ama varsayımsal olduğu için rahat.
+v120_n3_fl_ht_11	86	87	88	95	93	78	0	Türkçe aksıyor: "son dakika sürpriz mi" / "Son dakika sürpriz" tamlama eki eksik ("sürprizi" olmalı); ayrıca romantik paketlerde sık görülen bayat bir ikilik, flörtle bağı zayıf. Geçmesi için: "Hangisi daha romantik: planlı bir akşam mı, son dakika sürprizi mi? // Planlı akşam // Son dakika sürprizi" ve flörte bağlanması.
+v120_n3_fl_ht_12	93	94	92	96	95	87	1	Paket ruhunu ("biraz cesur, biraz utangaç") yakalıyor; iki taraf da çekici, cevaplar konuşma açar.
+v120_n3_fl_hg_01	94	93	90	97	95	86	1	Sevimli, herkesin tanıdığı bir an; kimsenin kusuru değil, gülümsetiyor.
+v120_n3_fl_hg_02	94	93	91	97	95	86	1	Şakacı ve sıcak, iltifat dili; ikisi de gülerek tartışır.
+v120_n3_fl_hg_03	92	91	90	95	93	83	1	Tatlı bir sahne; muhafazakâr çift için hafif ama rahatsız edici değil.
+v120_n3_fl_hg_04	93	92	91	96	94	85	1	Flörtöz ve masum; uzak mesafede buluşma anlarına uyar.
+v120_n3_fl_hg_05	92	90	90	95	94	83	1	Oyunbaz ve hafif; flörtle bağı zayıf ama bakışma yarışını herkes hayal edebilir.
+v120_n3_fl_hg_06	94	94	92	96	94	86	1	Gizli bir alışkanlığı ortaya çıkarıyor, eşin cevabı çok merak edilir; uzak mesafede (P4) özellikle sıcak.
+v120_n3_fl_hg_07	93	94	91	96	93	84	1	"Süzerken yakalanmak" zarif bir flört imgesi; suçlama yok, gülümseterek tartışılır.
+v120_n3_fl_hg_08	91	91	90	96	94	84	1	"İki tatlı laf" doğal bir deyim; utangaç bir sevgiyi şefkatle gösteriyor.
+v120_n3_fl_by_01	83	88	86	84	86	72	0	Fazla özgül ve teknoloji jargonlu: "toplantıda ekranını paylaşırken" ofis/görüntülü toplantı yaşamayan P3 ve P8 için yabancı; kötü sonuç bir kaza olduğu için bayrak sorusu (davranış mı, şanssızlık mı) bulanık. Geçmesi için kazayı çıkarıp tartışmayı davranışa taşımak: örn. "Biri, sevgilisine iş saatinde sık sık flörtöz mesajlar atıyor; cevap gelmese de bir tane daha gönderiyor."
+v120_n3_fl_by_02	87	88	89	92	93	80	0	talk satırı aksak: "Beğenildiğini söylenince mi daha iyi anlarsın" çift edilgen, çeviri gibi; durum da çoğunluk için bariz yeşil (tatlı bakış), tartışma zayıf. Geçmesi için: durumu gerçek ikilemle kurmak (örn. "hiç iltifat etmiyor ama sevgilisi sorunca 'belli değil mi?' diyor") ve talk: "Beğendiğimi söylemem mi sana daha çok geçer, bakışlarım mı?"
+v120_n3_fl_by_03	92	92	91	93	91	83	1	Gerçekten tartışmalı (üslup mu, ilgisizlik mi); talk satırı suçlamadan "neyle ısınıyoruz"a çeviriyor, P6 için de güvenli.
+v120_n3_fl_by_04	91	93	90	93	90	81	1	Arkadaş önünde flört gerçekten ikiye bölen bir konu; P3 için "imalı şakalar" biraz rahatsız edici ama talk satırı yumuşatıyor.
+v120_n3_fl_by_05	93	94	93	91	92	84	1	Onarımı (Gottman) zarifçe getiriyor; "erken mi kaçar" kim haklı değil ne işe yarar sorusu; P6 dinamiğine dokunuyor ama suçlamıyor.
+v120_n3_fl_by_06	92	94	90	93	91	82	1	"Biraz naz" tatlı bir tartışma açıyor, uzak mesafede (P4) çok gerçek; by_03 ile mesaj teması yakın ama farklı ikilem.
+v120_n3_fl_by_07	90	92	93	90	90	81	1	Rıza ekseninde gerçekten tartışmalı (bir kez daha sormak oyun mu baskı mı); talk satırı saygıya ve "ikimize iyi gelen"e yönlendiriyor. Cümle uzun ama sınırda.
+v120_n3_fl_fe_01	89	91	88	87	86	76	0	Fark Ettim'e uymuyor: eşte fark edilen güzel bir şey değil, senin kızardığın an; "kızarmak" utanma/mahcubiyet anısına da kayabiliyor (P3, P6'da kusur avı riski), "hangisiydi" bir an olduğunu varsayıyor. Geçmesi için eşe ve övgüye çevir: örn. "Partnerinin hangi iltifatı hâlâ aklından çıkmıyor?"
+v120_n3_fl_fe_02	91	94	93	91	94	85	1	Ekibin en iyi sorusu gibi "başkasının fark etmeyeceği" ayrıntıya gidiyor; eş kendini nasıl göründüğünü öğreniyor (Algoe).
+v120_n3_fl_fe_03	93	93	92	90	94	84	1	Sıcak, flörtöz ve somut; gülüşleri ayırt etmek bir an düşündürüyor ama keyifli.
+v120_n3_fl_fe_04	92	94	94	90	93	84	1	Klasik ama işleyen bir takdir sorusu; uzun evliliklerde (P8) çok güçlü; fe_02'den an odaklı olduğu için ayrışıyor.
+v120_n3_fl_fe_05	93	92	92	93	94	86	1	Flört kadar neşe de taşıyor; eşin emeğini görünür kılıyor, herkese uyar.
+v120_n3_fl_md_01	93	95	91	90	94	85	1	Oyunbaz ve merak uyandırıcı; "içinden" kelimesi sırrı açıyor, depth=1'e uygun.
+v120_n3_fl_md_02	94	89	88	97	93	84	0	Düz ve bayat; cevap kolay ama sohbet açmıyor (P1 ve P6'da Bağ düşük), ht_07 (şık/salaş hâlim) ile örtüşüyor. Geçmesi için bir an ya da his eklenmeli: örn. "Üzerimde hangi kıyafeti görünce bana bir kez daha bakıyorsun?"
+v120_n3_fl_md_03	93	95	94	91	93	84	1	Ortak anı ve hikâye çağırıyor (Alea), eşin cevabı çok merak edilir; uzun ilişkilerde de işler.
+v120_n3_fl_md_04	91	90	90	92	92	82	1	"Havaya sokar" zarif bir çift anlam taşıyor; eşe uygulanabilir bir bilgi veriyor. Biraz "sen"e odaklı, depth=2 için sınırda.
+v120_n3_fl_md_05	92	94	94	90	93	84	1	Yenilik ve canlanma (Aron 2000); şimdiki zamanda olduğu için md_03'ten ayrışıyor.
+v120_n3_fl_md_06	92	95	92	90	90	80	1	Paketin ruhuna tam uyuyor, baskısız ve varsayımsal; P3 için mahrem sınırda ama depth=3 etiketinde kabul.
+v120_n3_fl_md_07	93	94	93	92	92	84	1	Doğal ("kur yapmak"), uygulanabilir ve sıcak; uzun evlilikte (P8) çok hoş karşılanır.
+v120_n3_fl_md_08	92	94	94	90	92	83	1	Derin ama zarif; eş neyin onu çekici hissettirdiğini öğreniyor, P6'da Burcu'yu doyurur, Tolga'yı kaçırmaz.

@@ -1,0 +1,164 @@
+// Neşter III — sosyal_hayat
+// ---- Günün sorusu
+@ pack=sosyal_hayat tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_sh_gs_01 daily construct=shared_meaning te=yakınlık ev=alea_2007 from=v120_n2_sh_yy_06
+tr: Hangi arkadaşınla aylarca görüşmesen de buluşunca hiç ara vermemiş gibi olursunuz?
+// skor D94 M91 B91 K93 G94 min85
+
+# v120_n3_sh_gs_03 daily ev=kardas_2022 from=v120_n2_sh_yy_07
+tr: Bir arkadaş grubuna “tamam, artık ben de bunlardanım” dediğin an hangisiydi?
+// skor D93 M93 B91 K91 G93 min83
+
+// ---- Hızlı Tur
+@ pack=sosyal_hayat tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_sh_ht_03 hizli_tur from=v120_n2_sh_yy_05
+tr: Düğünde mikrofon sana uzatılsa: döktürür müsün, kaçar mısın? // Döktürürüm // Kaçarım
+// skor D95 M94 B90 K96 G93 min84
+
+# v120_n3_sh_ht_06 hizli_tur
+tr: Arkadaş buluşması: kalabalık bir masa mı, üç kişilik bir sohbet mi? // Kalabalık masa // Üç kişilik sohbet
+// skor D94 M91 B90 K96 G95 min85
+
+# v120_n3_sh_ht_07 hizli_tur
+tr: Bir akşam yemeğinde: ev sahibi olmak mı, misafir olmak mı? // Ev sahibi // Misafir
+// skor D94 M91 B90 K97 G95 min85
+
+# v120_n3_sh_ht_09 hizli_tur
+tr: Kalabalık bir ortamda: yeni insanlarla tanışmak mı, bildik yüzler mi? // Yeni insanlar // Bildik yüzler
+// skor D93 M91 B90 K96 G95 min85
+
+# v120_n3_sh_ht_11 hizli_tur construct=autonomy
+tr: Arkadaşlarla buluşma: haftalar önceden plan mı, son dakika mı? // Önceden plan // Son dakika
+// skor D94 M91 B90 K97 G96 min85
+
+# v120_n3_sh_ht_12 hizli_tur
+tr: Bir davette: ilk kalkan mı olursun, son çıkan mı? // İlk kalkan // Son çıkan
+// skor D96 M93 B90 K97 G96 min86
+
+# v120_n3_sh_ht_13 hizli_tur
+tr: Arkadaşlarla bir akşam: derin bir sohbet mi, bol kahkaha mı? // Derin sohbet // Bol kahkaha
+// skor D95 M92 B91 K96 G96 min86
+
+// ---- Hangimiz Daha...?
+@ pack=sosyal_hayat tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_sh_hg_01 who_more from=v109_who_sosyal_hayat_02
+tr: Hangimiz tanımadığı bir kalabalıkta daha çabuk sessiz bir köşe bulur?
+// skor D93 M92 B91 K95 G95 min85
+
+# v120_n3_sh_hg_02 who_more from=v120_n2_sh_hg_01
+tr: Hangimiz bir davette ev sahibinin kedisiyle ya da çocuğuyla arkadaş olur?
+// skor D95 M93 B90 K96 G96 min86
+
+# v120_n3_sh_hg_03 who_more construct=appreciation te=takdir from=v120_n2_sh_hg_02
+tr: Hangimiz bir buluşmada herkesin dert ortağı olur?
+// skor D95 M92 B92 K96 G95 min86
+
+# v120_n3_sh_hg_06 who_more from=v120_sh_wm_01
+tr: Hangimiz bir davette herkesin adını ilk seferde aklında tutar?
+// skor D94 M91 B90 K96 G96 min86
+
+# v120_n3_sh_hg_07 who_more construct=autonomy from=who_sosyal_hayat_04
+tr: Hangimiz plan iptal olunca gizliden sevinir?
+// skor D97 M95 B91 K97 G93 min84
+
+# v120_n3_sh_hg_08 who_more from=who_sosyal_hayat_07
+tr: Hangimiz grup fotoğrafında kendini beğenmeyip bir daha çektirir?
+// skor D95 M93 B90 K97 G93 min84
+
+# v120_n3_sh_hg_09 who_more from=gs_sosyal_hayat_02
+tr: Hangimiz “kalkıyoruz” dedikten sonra kapıda yarım saat daha konuşur?
+// skor D97 M94 B91 K97 G96 min86
+
+# v120_n3_sh_hg_10 who_more construct=responsiveness from=v120_n2_sh_so_03
+tr: Hangimiz sıkıcı bir sohbette öbürüne “kurtar beni” bakışı atar?
+// skor D96 M94 B92 K96 G95 min86
+
+// ---- Hangi Bayrak?
+@ pack=sosyal_hayat tone=light depth=2 construct=autonomy te=merak fu=curiosity
+
+# v120_n3_sh_by_01 red_green from=v120_n2_sh_by_01
+tr: Biri, arkadaş buluşmalarının çoğuna sevgilisini çağırmadan tek başına gidiyor.
+talk: Hangi buluşmalara birlikte, hangilerine ayrı gitmek sana iyi gelir?
+// skor D93 M95 B93 K92 G92 min83
+
+# v120_n3_sh_by_03 red_green construct=family_boundaries tone=deep from=v120_n2_sh_by_03
+tr: Biri, en yakın arkadaşının “aramızda kalsın” dediği ilişki derdini o akşam sevgilisine anlatıyor.
+talk: Bir arkadaşın sana sır verse, o sır bana anlatılabilir mi sence?
+// skor D93 M96 B92 K92 G91 min82
+
+# v120_n3_sh_by_04 red_green construct=shared_meaning from=v120_n2_sh_by_05
+tr: Biri, ev davetlerine bilerek yarım saat geç gidiyor; “ev sahibine hazırlanma payı” diyor.
+talk: Bir davete giderken saat konusunda biz nasıl bir ikiliyiz sence?
+// skor D92 M92 B91 K93 G93 min84
+
+# v120_n3_sh_by_05 red_green from=v120_n2_sh_by_06
+tr: Biri, sevgilisiyle arası bozulan yakın arkadaşıyla görüşmeye devam ediyor; sevgilisinin de bundan haberi var.
+talk: Birimizin arası bozulduğu biriyle öbürü görüşmeye devam etse, bu sana nasıl gelir?
+// skor D93 M94 B92 K92 G91 min83
+
+# v120_n3_sh_by_07 red_green from=v120_sh_ww_05
+tr: Biri, habersiz gelen komşusuna kapıda “bugün çok yorgunum, başka gün gelin” diyor.
+talk: Yorgun bir akşam kapına habersiz misafir gelse sen ne yaparsın?
+// skor D95 M94 B90 K95 G92 min83
+
+// ---- Fark Ettim
+@ pack=sosyal_hayat tone=light depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_sh_fe_01 fark_ettim ev=algoe_2016
+tr: Partnerinin kalabalık bir ortamda seni gururlandırdığı son an neydi?
+// skor D93 M95 B95 K91 G93 min83
+
+# v120_n3_sh_fe_02 fark_ettim ev=algoe_2016
+tr: Partnerinin bir arkadaşı için yaptığı ve sana “ne iyi kalpli” dedirten şey neydi?
+// skor D92 M94 B94 K90 G94 min83
+
+# v120_n3_sh_fe_03 fark_ettim ev=algoe_2016
+tr: Partnerinin insanlar arasındayken kendisinin bile fark etmediği hangi hâlini seviyorsun?
+// skor D92 M95 B94 K90 G93 min83
+
+# v120_n3_sh_fe_04 fark_ettim construct=responsiveness te=yakınlık ev=algoe_2016
+tr: Partnerinin arkadaş ortamındayken sana yaptığı hangi küçük şey hoşuna gidiyor?
+// skor D93 M94 B95 K92 G93 min84
+
+// ---- Merdiven
+@ pack=sosyal_hayat tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_sh_md_01 merdiven depth=1 construct=shared_meaning ev=alea_2007
+tr: Çocukluğundaki en yakın arkadaşınla en çok ne yapardınız?
+// skor D95 M93 B91 K94 G95 min85
+
+# v120_n3_sh_md_02 merdiven depth=1
+tr: Arkadaş grubunda sen genelde nasıl biri olarak bilinirsin?
+// skor D93 M94 B91 K92 G95 min84
+
+# v120_n3_sh_md_03 merdiven depth=1 construct=play te=neşe ev=kardas_2022
+tr: Arkadaşlarınla en son neye gözlerinden yaş gelene kadar güldün?
+// skor D95 M93 B90 K93 G96 min86
+
+# v120_n3_sh_md_04 merdiven depth=2 construct=shared_meaning te=yakınlık from=v120_n2_sh_so_04
+tr: Arkadaşlarından hangisiyle benim daha çok vakit geçirmemi isterdin?
+// skor D93 M95 B94 K92 G92 min83
+
+# v120_n3_sh_md_05 merdiven depth=2 construct=repair te=onarım ev=gottman_1998 from=v120_n2_sh_yy_04
+tr: Bir arkadaşınla yaşadığın en uzun küslük nasıl bitmişti?
+// skor D94 M95 B91 K91 G92 min82
+
+# v120_n3_sh_md_06 merdiven depth=2 construct=support te=destek fu=validate ev=laurenceau_1998
+tr: Zor bir dönemde bir arkadaşın sana nasıl iyi gelmişti?
+// skor D93 M93 B94 K91 G93 min84
+
+# v120_n3_sh_md_07 merdiven depth=3 tone=deep construct=shared_meaning te=yakınlık ev=alea_2007 from=v120_n2_sh_yy_03
+tr: Zamanla uzaklaştığın bir arkadaşını düşününce en çok neyini özlüyorsun?
+// skor D93 M94 B93 K90 G91 min81
+
+# v120_n3_sh_md_08 merdiven depth=3 tone=deep construct=support te=destek fu=validate ev=laurenceau_1998 from=v120_sh_ww_01
+tr: Kalabalıkta kendini yabancı hissettiğinde benim ne yapmam hoşuna gider?
+// skor D93 M92 B95 K91 G93 min83
+
+// Atılanlar: v120_n2_sh_hg_04 (lakap takmak bazı çiftlerde alay gibi okunuyor), who_sosyal_hayat_06 (doğal değil, merak yok), v120_n2_sh_by_04 ve v120_n2_sh_by_08 (sormadan karar vermek bariz kırmızı, tartışmalı değil), v120_n2_sh_by_07 (beklenti kısmı bariz), v120_n2_sh_so_01 (ağır giriş), v120_n2_sh_so_02 ("sıra kimde" baskısı P5 ve P7 için hassas), v120_n2_sh_so_05 (para konusuna kayıyor), v120_n2_sh_so_07 (fazla özgül, ağır), v120_rv_pr_sosyal_hayat_02 (fikir hg_09 ve hg_10'da var), v120_sh_ww_03 (eşe yönelik şaka, P6 için suçlayıcı okunabiliyor); jüri turunda: v120_n2_sh_hg_03 (fazla özgül), v120_n2_sh_hg_05 (hg_10 ile yakın tekrar), v120_n2_sh_yy_02 (kip karışık, tahmin edilir), v120_n2_sh_yy_01 (ht_01 ile çakışıyor, "dedikodu" etiketi).
+// Günün sorusu: kaynakta daily yok; 3 madde yazıldı (0-6 aralığı).
+
+// ÖZET: kaynak 39 madde; tutulan (aynen) 7, yeniden yazılan 17, yeni 16, atılan 15; aile başına sayılar daily 3, hizli_tur 10, who_more 8, red_green 7, fark_ettim 4, merdiven 8 (depth1 3, depth2 3, depth3 2)

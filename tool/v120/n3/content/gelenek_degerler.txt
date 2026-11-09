@@ -1,0 +1,162 @@
+// Neşter III — gelenek_degerler
+// ---- Günün sorusu
+@ pack=gelenek_degerler tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_gd_gs_06 daily construct=shared_meaning te=yakınlık ev=fiese_2002 from=v120_n2_gd_yy_05
+tr: Senin için bir sofrayı “bayram sofrası” yapan şey ne?
+// skor D94 M92 B92 K92 G92 min82
+
+// ---- Hızlı Tur
+@ pack=gelenek_degerler tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_gd_ht_02 hizli_tur construct=shared_meaning
+tr: Bayram ziyaretleri: çok eve kısa kısa mı, az eve uzun uzun mu? // Çok eve kısa kısa // Az eve uzun uzun
+// skor D95 M91 B91 K95 G93 min85
+
+# v120_n3_gd_ht_05 hizli_tur
+tr: Çocukken büyükler sohbet ederken: lafa karışır mıydın, dinler miydin? // Lafa karışırdım // Pür dikkat dinlerdim
+// skor D95 M93 B91 K95 G95 min86
+
+# v120_n3_gd_ht_07 hizli_tur construct=self_expansion
+tr: Bayram tatilinde içinden geçen: memleket mi, yeni bir yer mi? // Memleket // Yeni bir yer
+// skor D94 M93 B91 K94 G91 min81
+
+# v120_n3_gd_ht_08 hizli_tur construct=shared_meaning
+tr: Büyüklerden kalma bir eşya: vitrinde mi durur, kullanılır mı? // Vitrinde durur // Kullanılır
+// skor D95 M91 B90 K96 G95 min84
+
+# v120_n3_gd_ht_10 hizli_tur
+tr: Çocukken bayramlık giymek: sevinç mi, eziyet mi? // Büyük sevinç // Tam bir eziyet
+// skor D96 M93 B90 K97 G95 min85
+
+# v120_n3_gd_ht_12 hizli_tur
+tr: Çat kapı gelen misafir: tatlı bir sürpriz mi, küçük bir panik mi? // Tatlı sürpriz // Küçük panik
+// skor D96 M92 B90 K96 G94 min84
+
+# v120_n3_gd_ht_13 hizli_tur
+tr: Çocukken bayram harçlığı: hemen harcanır mıydı, biriktirilir miydi? // Hemen harcanırdı // Kumbaraya girerdi
+// skor D95 M92 B90 K96 G94 min84
+
+# v120_n3_gd_ht_14 hizli_tur
+tr: O bildik aile hikâyesi yine anlatılırken sen ne yaparsın? // Keyifle dinlerim // Sonunu ben getiririm
+// skor D94 M92 B91 K95 G94 min86
+
+# v120_n3_gd_ht_15 hizli_tur construct=shared_meaning
+tr: Kapı komşunla: çaya gidecek kadar yakın mı, bir selam yeter mi? // Çaya gidecek kadar // Bir selam yeter
+// skor D94 M91 B90 K95 G94 min85
+
+# v120_n3_gd_ht_16 hizli_tur
+tr: Çocukken düğünlerde: pistten inmeyen mi, masada uyuyakalan mı? // Pistten inmezdim // Masada uyuyakalırdım
+// skor D96 M93 B90 K95 G94 min85
+
+// ---- Hangimiz Daha...?
+@ pack=gelenek_degerler tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_gd_hg_01 who_more
+tr: Hangimiz batıl inançlara gizliden gizliye daha çok inanır?
+// skor D96 M94 B90 K96 G95 min85
+
+# v120_n3_gd_hg_02 who_more
+tr: Hangimiz büyüklerin yanında birden daha uslu birine dönüşür?
+// skor D95 M94 B90 K96 G94 min84
+
+# v120_n3_gd_hg_03 who_more
+tr: Hangimiz memleketini anlatırken daha çok abartır?
+// skor D96 M93 B90 K96 G93 min83
+
+# v120_n3_gd_hg_05 who_more
+tr: Hangimiz lafın arasına daha çok atasözü sıkıştırır?
+// skor D96 M92 B90 K96 G96 min86
+
+# v120_n3_gd_hg_06 who_more construct=self_expansion ev=aron_2000
+tr: Hangimiz gittiğimiz bir yerde yöresel bir yemeği ilk denemeye atılır?
+// skor D95 M91 B90 K94 G95 min86
+
+# v120_n3_gd_hg_07 who_more
+tr: Hangimiz bayram şekerlerini kutudan gizlice daha çok aşırır?
+// skor D96 M93 B90 K96 G96 min86
+
+# v120_n3_gd_hg_08 who_more construct=shared_meaning
+tr: Hangimiz eski âdetleri daha çok önemser?
+// skor D95 M92 B91 K95 G92 min82
+
+// ---- Hangi Bayrak?
+@ pack=gelenek_degerler tone=light depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_n3_gd_by_01 red_green construct=family_boundaries from=k_gd_wwyd_03
+tr: Biri, bayramda büyüklerinin elini öpmüyor, sarılmakla yetiniyor; ailesi bunu soğukluk sayıyor.
+talk: Bir âdet içimizden gelmediğinde onu yine de yapmalı mıyız?
+// skor D94 M94 B92 K92 G91 min82
+
+# v120_n3_gd_by_05 red_green
+tr: Biri, büyüklerin yanında da rahatça bacak bacak üstüne atıyor; “artık kimse buna takılmıyor” diyor.
+talk: Senin ailende “ayıp” sayılan ama bugün sana komik gelen bir kural var mı?
+// skor D93 M93 B92 K92 G92 min84
+
+# v120_n3_gd_by_06 red_green ev=fiese_2002 from=k_gd_wwyd_10
+tr: Biri, ileride bir çocuğu olursa ona dedesinin adını vermekte kararlı; sevgilisine “bu benim için çok önemli” diyor.
+talk: Senin adının bir hikâyesi var mı, kim koymuş?
+// skor D93 M93 B92 K91 G91 min82
+
+# v120_n3_gd_by_07 red_green ev=fiese_2002 from=v120_n2_gd_so_03
+tr: Biri, dedesinin her bayram topladığı büyük aile buluşmasını devralmak istemiyor; “o gelenek onunla güzeldi” diyor.
+talk: Ailelerimizden hangi geleneği bir gün biz sürdürmek isteriz?
+// skor D93 M94 B94 K91 G92 min82
+
+# v120_n3_gd_by_08 red_green
+tr: Biri, bayram mesajlarına herkese aynı hazır görselle cevap veriyor; teyzesi bunu üşengeçlik sayıyor.
+talk: Bayramda mesajla yetinmeyip sesini duymak istediğin kim?
+// skor D94 M92 B91 K93 G93 min83
+
+# v120_n3_gd_by_09 red_green construct=family_boundaries ev=fiese_2002
+tr: Biri, babaannesinden kalan yüzüğü sevgilisine hediye ediyor; ailesi “o ailede kalmalıydı” diye kırılıyor.
+talk: Sana verilen hediyelerden hangisini asla elden çıkarmazsın?
+// skor D93 M92 B91 K93 G93 min84
+
+// ---- Fark Ettim
+@ pack=gelenek_degerler tone=light depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_gd_fe_01 fark_ettim ev=algoe_2016 from=v120_gd_fe_01
+tr: Partnerinin insanlara davranışında en çok hoşuna giden ne?
+// skor D94 M92 B94 K93 G93 min85
+
+# v120_n3_gd_fe_02 fark_ettim ev=algoe_2016 from=v120_gd_fe_06
+tr: Partnerinin kimse görmese de bırakmadığı güzel bir alışkanlığı ne?
+// skor D94 M92 B93 K91 G93 min83
+
+# v120_n3_gd_fe_03 fark_ettim ev=algoe_2016
+tr: Partnerinin ailesinden kalma hangi huyunu seviyorsun?
+// skor D93 M92 B93 K91 G92 min84
+
+# v120_n3_gd_fe_05 fark_ettim ev=algoe_2016
+tr: Partnerinin en çok saygı duyduğun yanı hangisi?
+// skor D95 M93 B95 K92 G94 min86
+
+// ---- Merdiven
+@ pack=gelenek_degerler tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_gd_md_01 merdiven depth=1 te=neşe ev=sprecher_2013 from=v120_n2_gd_md_01
+tr: Çocukken büyüklerin sana yaptırdığı en komik ayak işi neydi?
+// skor D95 M92 B90 K93 G95 min84
+
+# v120_n3_gd_md_02 merdiven depth=1 te=yakınlık ev=sprecher_2013 from=v120_gd_md_08
+tr: Büyüdüğün yeri düşününce burnuna gelen ilk koku ne?
+// skor D94 M92 B91 K95 G94 min84
+
+# v120_n3_gd_md_05 merdiven depth=2 construct=shared_meaning te=yakınlık ev=fiese_2002 from=v120_n2_gd_yy_03
+tr: Bir düğünde ya da bayramda seni en çok duygulandıran an hangisiydi?
+// skor D93 M92 B92 K91 G93 min83
+
+# v120_n3_gd_md_06 merdiven depth=2 construct=self_disclosure te=yakınlık ev=laurenceau_1998
+tr: Büyüdüğün evde sevgi en çok nasıl gösterilirdi?
+// skor D95 M93 B95 K92 G92 min84
+
+# v120_n3_gd_md_07 merdiven depth=3 tone=deep te=yakınlık ev=aron_1997 from=v120_gd_md_11
+tr: Senin için “iyi insan” olmanın ölçüsünü kimden öğrendin?
+// skor D93 M95 B96 K90 G94 min83
+
+# v120_n3_gd_md_10 merdiven depth=3 tone=deep construct=support te=destek ev=laurenceau_1998 from=v120_gd_md_12
+tr: Zor bir dönemde seni ayakta tutan bir inanç ya da söz oldu mu?
+// skor D93 M94 B96 K90 G92 min82
+
+// ÖZET: kaynak 54 madde; tutulan (aynen) 3, yeniden yazılan 14, yeni 24, atılan 37; aile başına sayılar: daily 8, hizli_tur 10, who_more 7, red_green 6, fark_ettim 4, merdiven 6 (depth1 2, depth2 2, depth3 2); predict, what_would_you_do ve sirala kapandı

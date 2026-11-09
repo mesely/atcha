@@ -1,0 +1,12 @@
+Belki ilk birlikte çektiğiniz fotoğraf?
+// skor D95 M96 B95 K92 G96 min85
+Belki birlikte çıktığınız ilk yolculuk?
+// skor D94 M94 B94 K91 G92 min82
+Belki onun haberi olmadan çektiğin bir fotoğraf?
+// skor D93 M95 B94 K93 G92 min84
+Belki bir tatilden aklınızda kalan o kare?
+// skor D92 M93 B92 K92 G92 min82
+Belki kahkahalar içinde yakalandığınız bir kare?
+// skor D92 M94 B94 K91 G95 min84
+Belki onun en sevdiğin fotoğrafı?
+// skor D92 M94 B95 K96 G94 min84

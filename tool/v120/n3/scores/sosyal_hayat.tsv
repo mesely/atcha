@@ -1,0 +1,41 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_sh_gs_01	92	86	87	91	93	80	0	Doğal ama cevap çoğu çiftte eşin zaten bildiği bir isim; uzun ilişkilerde (P1, P3, P8) merak ve bağ düşük (M/B<90). Geçmesi için 'neden o' ya da o arkadaşla eşin bilmediği bir hikâyeye bağla.
+v120_n3_sh_gs_03	91	91	90	88	92	84	0	Merak ettiren fikir ama 'dediğin an' tek bir net an istiyor; çoğu kişide böyle bir an yok, P3/P8 için arkadaş grubu da uzak (K<90). Geçmesi için anı değil işareti sor: 'Bir arkadaş grubunda kendini ilk neyle bizden hissettin?'
+v120_n3_sh_gs_05	87	92	90	88	91	85	0	'sana söyleyip hâlâ aklında kalan' özne kayması, kulağa çeviri gibi geliyor; 'söz ne?' de tek söz dayatıyor (D/K<90). Öneri: 'Bir arkadaşının sana söylediği hangi söz hâlâ aklından çıkmıyor?'
+v120_n3_sh_ht_01	88	90	90	94	94	85	0	İkilik değerli ama 'anlatmak' nesnesiz kalıyor (neyi, kime?), isimle (sessizlik) yan yana tökezliyor (D<90). Öneri: 'Kalabalık bir akşamdan sonra: hemen olanları konuşmak mı, biraz sessizlik mi?'
+v120_n3_sh_ht_03	94	92	90	96	92	88	1	Eğlenceli, iki taraf da çekici; 'ne söylerdin?' sohbetini açıyor. Bağ sınırda ama geçiyor.
+v120_n3_sh_ht_04	87	92	92	94	94	84	0	İçerik çok iyi ama istem telgraf gibi: 'sana güzel sözler:' fiilsiz, kimse böyle konuşmaz (D<90). Öneri: 'Sana güzel sözler söylenecekse: herkesin önünde mi, baş başa mı?'
+v120_n3_sh_ht_06	93	90	90	96	95	88	1	Temiz ve dengeli bir ikilik; arkadaş planlarını doğrudan ilgilendiriyor. Merak kıl payı geçiyor.
+v120_n3_sh_ht_07	94	91	90	96	95	89	1	Ev sahibi/misafir gerçek bir ikilik; P3 ve P8 için de sıcak, herkes hemen cevaplar.
+v120_n3_sh_ht_09	90	88	88	95	94	85	0	ht_06 (kalabalık masa / küçük sohbet) ve ht_01 ile aynı içe/dışa dönüklük ekseni, yakın tekrar; cevap tahmin edilir, istemde fiil/isim karışık (M/B<90). Ya at ya da başka bir eksen seç (ör. davete eli boş gitmemek: çiçek mi tatlı mı).
+v120_n3_sh_ht_10	92	92	91	95	93	89	1	Çiftlerde gerçek bir sürtünme noktası, iki taraf da makul; 'Telefon cepte' güzel seçenek.
+v120_n3_sh_ht_11	93	91	91	96	95	89	1	Plan / son dakika gerçek, konuşma açan bir ikilik; yorgun ebeveynler bile tercih olarak cevaplar.
+v120_n3_sh_ht_12	95	93	90	96	95	89	1	Kısa, esprili; birlikte gidilen davetlerdeki 'ne zaman kalkıyoruz' meselesini sevimli açıyor. hg_09'a komşu ama farklı soru.
+v120_n3_sh_ht_13	94	92	91	95	96	90	1	İki taraf da gerçekten çekici; iyi ikilik.
+v120_n3_sh_hg_01	91	90	90	94	94	89	1	Şakacı ve suçlamasız; içe dönük tarafı sevimli gösteriyor. ht_01/ht_06 ile aynı eksene yakın ama farklı ailede, geçer.
+v120_n3_sh_hg_02	94	92	90	95	95	89	1	Sevimli bir sahne, herkes gülerek tartışır; ev sahibinin çocuğu olduğu için çocuk varsayımı yok.
+v120_n3_sh_hg_03	93	91	92	94	94	90	1	Sıcak ve takdir içeren bir 'hangimiz'.
+v120_n3_sh_hg_06	93	89	88	95	95	87	0	Hafif bir hafıza becerisi; cevap çoğu çiftte apaçık, sonrası konuşma açmıyor (M/B<90). Geçmesi için ortak bir ana bağla, ör. 'Hangimiz bir davette öbürünün kulağına "şu kimdi?" diye fısıldar?'
+v120_n3_sh_hg_07	96	95	91	97	92	85	1	Çok tanıdık ve komik; P6'da kaçıngan taraf için hafif ifşa edici ama şaka tonunda kalıyor.
+v120_n3_sh_hg_08	94	92	89	96	91	86	0	Görünüşe dair küçük bir güvensizliği hedef alıyor, bazı çiftlerde takılma gibi okunur; ortaya bir 'biz' anı da çıkmıyor (B<90). Geçmesi için fotoğrafı ortak sahneye çevir, ör. 'Hangimiz grup fotoğrafını çeken kişi olmayı üstlenir?'
+v120_n3_sh_hg_09	97	94	91	97	96	90	1	Çok doğal, çok tanıdık; her yaştan çift güler.
+v120_n3_sh_hg_10	95	94	92	94	94	87	1	Ortak bir iç şakayı çağırıyor, bağ güçlü; uzak mesafede hatırlamak biraz daha zor.
+v120_n3_sh_by_01	92	93	93	90	90	82	1	Gerçekten tartışmalı (özerklik / dışlanma); talk eyleme dönük ve doğal. P6 için hassas ama üçüncü kişi çerçevesi koruyor.
+v120_n3_sh_by_02	92	93	92	93	90	80	1	Çiftlerin gerçek konusu, tartışmalı; uzak mesafede çok canlı. P6'nın tam yarası olduğu için G sınırda (80).
+v120_n3_sh_by_03	93	95	92	92	92	91	1	Sırrı sevgiliye anlatmak gerçekten bölünen bir konu; talk doğal ve merak ettiriyor. (construct=family_boundaries etiketi konuya uymuyor, puanı etkilemiyor.)
+v120_n3_sh_by_04	89	92	89	90	90	82	0	Durum eğlenceli ve tartışmalı ama talk belirsiz ('saat konusunda nasıl bir ikiliyiz?'), 'hep sen geç kalıyorsun' suçlamasına açık (D/B<90). Öneri: 'Bir davete tam saatinde gitmek mi, biraz geç gitmek mi sana doğru geliyor?'
+v120_n3_sh_by_05	87	92	90	86	89	84	0	Durum iyi ama iki satır da ağır: 'sevgilisiyle arası bozulan yakın arkadaşıyla' ve talk'taki 'Birimizin arası bozulduğu biriyle öbürü' dolambaçlı (D/K<90). Öneri talk: 'Arası bozuk olduğun biriyle ben görüşmeye devam etsem, sana nasıl gelir?'
+v120_n3_sh_by_06	92	88	89	91	90	85	0	'hep' ve 'baş başa akşam pek olmuyor' durumu bariz kırmızıya itiyor, P3/P8 tartışmadan karar verir; by_01 ile aynı eksen (M/B<90). 'hep'i kaldırıp sevgilinin de bazılarına katıldığı dengeli bir sahne kur.
+v120_n3_sh_by_07	95	93	90	94	92	88	1	Misafirperverlik ile sınır arasında gerçek bir tartışma, kültürel olarak çok canlı; talk doğal.
+v120_n3_sh_fe_01	93	94	94	88	93	82	0	Sıcak ve takdir dolu ama 'son an' en yakın anı zorunlu kılıyor; uzak mesafede ya da az dışarı çıkan yorgun ebeveynlerde akla hemen gelmiyor (K<90, P4 82). Geçmesi için 'son an' yerine 'bir an' yeter.
+v120_n3_sh_fe_02	92	93	93	90	94	87	1	Eşin iyiliğini görünür kılıyor, Algoe çizgisinde; doğal ve kolay.
+v120_n3_sh_fe_03	92	95	95	90	93	88	1	Verideki en iyi sorunun sosyal ortam hâli; çok merak ettiriyor. K sınırda (biraz düşündürüyor) ama geçiyor.
+v120_n3_sh_fe_04	93	93	94	91	93	85	1	Somut ve sıcak; fe_03'ten farklı (hâl değil, sana yapılan jest). Uzak mesafede biraz daha zor ama cevaplanır.
+v120_n3_sh_md_01	95	92	90	94	95	90	1	Hafif, nostaljik, her yaşa uyan iyi bir ilk basamak.
+v120_n3_sh_md_02	92	88	89	89	92	85	0	Kendini etiketleme sorusu; cevap kısa ve eşin zaten bildiği bir sıfat, 'arkadaş grubu' P3/P8'e uzak (M/B<90). Öneri: arkadaşlarının seninle ilgili hep anlattığı bir hikâyeye bağla.
+v120_n3_sh_md_03	94	93	90	90	96	86	1	Verideki 'ne güldürdü' çizgisinde, keyifli; 'en son' yorgun ebeveynlerde biraz zorlasa da geçiyor.
+v120_n3_sh_md_04	92	94	94	90	90	86	1	Merak ettiren, yakınlaştıran ve eyleme dönük; suçlama yok.
+v120_n3_sh_md_05	94	93	91	90	91	89	1	Hikâye çağırıyor, onarıma dair bir şey öğretiyor.
+v120_n3_sh_md_06	93	92	94	90	93	90	1	Destek dilini öğreten iyi bir orta basamak; doğal.
+v120_n3_sh_md_07	93	93	93	90	92	89	1	Hüzünlü ama nazik; arkadaşı kendisi seçtiği için 'özlüyorsun' varsayımı sorun değil. depth=3'e uygun.
+v120_n3_sh_md_08	92	92	95	90	93	86	1	Doğrudan işe yarayan, P6 için çok değerli; aslında depth=2 ağırlığında, uzak mesafede biraz daha zor.

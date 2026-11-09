@@ -1,0 +1,161 @@
+// Neşter III — kayin_aile
+// ---- Günün sorusu
+@ pack=kayin_aile tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_ka_gs_02 daily construct=play te=neşe from=v107_d_24
+tr: Ailenin sana hâlâ küçük bir çocukmuşsun gibi davrandığı konu hangisi?
+// skor D95 M94 B90 K92 G92 min83
+
+# v120_n3_ka_gs_03 daily construct=play te=neşe from=v120_n2_ka_yy_03
+tr: Ailenden biri hakkında kulağıma tatlı bir uyarı fısıldasan ne derdin?
+// skor D93 M94 B91 K91 G91 min85
+
+// ---- Hızlı Tur
+@ pack=kayin_aile tone=light depth=1 construct=family_boundaries te=neşe fu=curiosity
+
+# v120_n3_ka_ht_01 hizli_tur
+tr: Bayram ziyaretleri nasıl olsun? // İlk gün hepsi bitsin // Bayrama yayılsın
+// skor D95 M91 B90 K96 G93 min84
+
+# v120_n3_ka_ht_02 hizli_tur
+tr: Ailelerden biri başka şehirde olsa, ziyarette nerede kalırız? // Onların evinde // Yakında bir otelde
+// skor D93 M93 B90 K94 G92 min83
+
+# v120_n3_ka_ht_03 hizli_tur
+tr: Aile sofrasında siyaset açılırsa biz? // Konuyu değiştirelim // Biz de katılalım
+// skor D93 M92 B91 K95 G91 min85
+
+# v120_n3_ka_ht_11 hizli_tur
+tr: Ailelerimiz bize bir hediye almak istese? // Sürpriz yapsınlar // Önce bize sorsunlar
+// skor D93 M92 B91 K95 G92 min85
+
+# v120_n3_ka_ht_14 hizli_tur
+tr: Ailelerden biri ortak bir tatil teklif etse? // Hep birlikte gidelim // Biz ikimiz gidelim
+// skor D94 M93 B92 K95 G92 min85
+
+# v120_n3_ka_ht_16 hizli_tur
+tr: Ailelerden biri “bu akşam bize gelin” dese? // Hemen gidelim // Başka gün diyelim
+// skor D95 M92 B91 K96 G93 min86
+
+# v120_n3_ka_ht_17 hizli_tur construct=shared_meaning ev=fiese_2002
+tr: Ailelerimizin geleneklerini biz nasıl sürdürelim? // Olduğu gibi // Kendi usulümüzce
+// skor D92 M92 B93 K93 G92 min85
+
+# v120_n3_ka_ht_18 hizli_tur
+tr: Ailelerimizi bir gün aynı sofrada toplasak? // Evde, ev yemeğiyle // Güzel bir restoranda
+// skor D93 M92 B91 K95 G91 min84
+
+// ---- Hangimiz Daha...?
+@ pack=kayin_aile tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_ka_hg_01 who_more
+tr: Hangimiz ailesinin evine girer girmez buzdolabını açar?
+// skor D96 M92 B90 K97 G96 min86
+
+# v120_n3_ka_hg_02 who_more
+tr: Hangimiz aile sofrasında “yeter, doydum” demeyi bir türlü beceremez?
+// skor D96 M92 B90 K97 G96 min86
+
+# v120_n3_ka_hg_03 who_more
+tr: Hangimiz eski aile fotoğraflarına bakınca daha çabuk duygulanır?
+// skor D94 M91 B91 K95 G94 min84
+
+# v120_n3_ka_hg_04 who_more
+tr: Hangimiz aile ziyaretinden önce “eli boş gitmeyelim” telaşına daha çok düşer?
+// skor D95 M92 B91 K96 G95 min87
+
+# v120_n3_ka_hg_06 who_more construct=curiosity
+tr: Hangimiz büyüklerin aynı hikâyesini yüzüncü kez de ilk kez duyar gibi dinler?
+// skor D95 M92 B91 K95 G94 min87
+
+# v120_n3_ka_hg_07 who_more
+tr: Hangimiz aile ziyaretinden poşet poşet yiyecekle döner?
+// skor D95 M92 B90 K96 G94 min84
+
+# v120_n3_ka_hg_08 who_more
+tr: Hangimiz aile toplanınca çocuklarla oynamaya kaçar?
+// skor D95 M91 B90 K95 G93 min84
+
+// ---- Hangi Bayrak?
+@ pack=kayin_aile tone=deep depth=2 construct=family_boundaries te=merak fu=curiosity
+
+# v120_n3_ka_by_02 red_green construct=autonomy from=v120_n2_ka_by_02
+tr: Biri, her pazar ailesinin kahvaltısına gidiyor; sevgilisinin gelmek istemediği haftalarda tek başına gidiyor.
+talk: Aile ziyaretlerine hep birlikte mi gitmeliyiz, yoksa arada ayrı gitmek de olur mu?
+// skor D93 M91 B91 K93 G92 min86
+
+# v120_n3_ka_by_03 red_green tone=light te=neşe from=v120_n2_ka_by_03
+tr: Biri, sevgilisinin annesinin hediye ettiği yemek takımını hiç kullanmıyor; “bizim tarzımız değil” deyip dolaba kaldırıyor.
+talk: Ailelerimizden gelen ama sevmediğimiz bir hediyeyi ne yaparız?
+// skor D94 M92 B90 K94 G93 min84
+
+# v120_n3_ka_by_04 red_green construct=capitalization ev=gable_2004 from=v120_n2_ka_by_05
+tr: Biri, sevgilisiyle birlikte vermeyi planladıkları güzel bir haberi heyecana dayanamayıp önce kendi ailesine söyleyiveriyor.
+talk: Güzel bir haberimiz olsa, ailelere birlikte mi söyleriz, herkes kendi ailesine mi?
+// skor D92 M92 B91 K92 G92 min82
+
+# v120_n3_ka_by_06 red_green construct=repair te=onarım ev=gottman_1998 from=v120_n2_ka_by_08
+tr: Biri, sevgilisinin annesiyle yaşadığı bir kırgınlığı, sevgilisini araya sokmadan doğrudan onunla konuşmaya gidiyor.
+talk: Birimizin ailesiyle bir kırgınlık olsa, onlarla kim konuşmalı?
+// skor D93 M93 B92 K92 G91 min82
+
+# v120_n3_ka_by_09 red_green from=k_ka_wwyd_05
+tr: Biri, ailesine evin yedek anahtarını vermiş; annesi ara sıra haber vermeden gelip buzdolabını dolduruyor.
+talk: Ailelerimizin habersiz uğraması bize sıcak mı gelir, yoksa fazla mı?
+// skor D95 M94 B91 K94 G92 min83
+
+// ---- Fark Ettim
+@ pack=kayin_aile tone=light depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_ka_fe_01 fark_ettim ev=algoe_2016
+tr: Partnerinin ailesinden aldığını düşündüğün güzel bir huy ne?
+// skor D93 M95 B95 K90 G92 min82
+
+# v120_n3_ka_fe_02 fark_ettim ev=algoe_2016
+tr: Partnerinin ailesiyle konuşurken en sevdiğin hâli ne?
+// skor D93 M93 B93 K90 G91 min81
+
+# v120_n3_ka_fe_03 fark_ettim ev=algoe_2016
+tr: Partnerinin büyüklere gösterdiği hangi incelik dikkatini çekti?
+// skor D92 M91 B93 K91 G94 min83
+
+# v120_n3_ka_fe_04 fark_ettim ev=algoe_2016
+tr: Ailesini anlatırken partnerinin gözleri en çok ne zaman parlıyor?
+// skor D92 M92 B93 K91 G92 min82
+
+// ---- Merdiven
+@ pack=kayin_aile tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_ka_md_01 merdiven depth=1 construct=shared_meaning te=yakınlık ev=alea_2007
+tr: Ailenle geçen çocukluk günlerinden hangisine bir günlüğüne dönmek isterdin?
+// skor D93 M92 B92 K92 G92 min85
+
+# v120_n3_ka_md_02 merdiven depth=1 construct=self_expansion te=yakınlık ev=aron_2000
+tr: Ailenin hangi yemeğini bir gün birlikte pişirmeyi öğrenmek isterdin?
+// skor D93 M92 B93 K94 G93 min86
+
+# v120_n3_ka_md_03 merdiven depth=1 construct=play te=neşe
+tr: Ailendekiler seni hiç tanımayan birine nasıl anlatır sence?
+// skor D94 M95 B92 K92 G94 min84
+
+# v120_n3_ka_md_04 merdiven depth=2 te=yakınlık ev=sprecher_2013 from=k_ka_pr_02
+tr: Ailende sana en yakın kişi kim, onu bu kadar özel yapan ne?
+// skor D93 M93 B94 K91 G90 min81
+
+# v120_n3_ka_md_05 merdiven depth=2 construct=empathic_accuracy te=duyarlılık ev=laurenceau_1998 from=v112_ky_sr_04
+tr: Kalabalık bir aile ortamında “hadi kalkalım” demek istediğini ben nereden anlarım?
+// skor D93 M93 B92 K91 G92 min82
+
+# v120_n3_ka_md_07 merdiven depth=3 construct=responsiveness tone=deep te=destek ev=laurenceau_1998 from=v120_rv_v112_ky_pr_04
+tr: Ailelerimizden biriyle gergin bir an olursa, benim ne yapmam sana en çok iyi gelir?
+// skor D93 M94 B97 K90 G92 min82
+
+# v120_n3_ka_md_08 merdiven depth=3 tone=deep te=yakınlık ev=aron_1997 from=v107_tr_02
+tr: Ailen ne der diye ertelediğin ya da hiç yapmadığın bir şey oldu mu?
+// skor D94 M96 B94 K90 G90 min80
+
+# v120_n3_ka_md_09 merdiven depth=2 construct=self_disclosure te=yakınlık ev=aron_1997
+tr: Ailenden öğrenip zamanla bilerek bıraktığın bir alışkanlık var mı?
+// skor D93 M92 B92 K91 G92 min86
+
+// ÖZET: kaynak 51 madde; tutulan (aynen) 3, yeniden yazılan 16, yeni 24, atılan 32; aile başına sayılar: daily 6, hizli_tur 10, who_more 7, red_green 8, fark_ettim 4, merdiven 8 (depth1 3, depth2 3, depth3 2); predict, what_would_you_do ve sirala kapandı

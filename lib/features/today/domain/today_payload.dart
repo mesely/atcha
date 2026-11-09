@@ -26,6 +26,9 @@ class TodayPayload {
     this.talkTopics = const [],
     this.habitHour,
     this.week,
+    this.rhythm,
+    this.monthDays,
+    this.together,
   });
 
   /// Parses the cache/transport document produced by [toJson].
@@ -67,6 +70,11 @@ class TodayPayload {
       habitHour: (today['habit_hour'] as num?)?.toInt(),
       week: today['week'] is Map
           ? TodayWeek.fromJson((today['week']! as Map).cast())
+          : null,
+      rhythm: (today['rhythm'] as num?)?.toInt(),
+      monthDays: (today['month_days'] as num?)?.toInt(),
+      together: today['together'] is Map
+          ? TodayTogether.fromJson((today['together']! as Map).cast())
           : null,
     );
   }
@@ -116,6 +124,18 @@ class TodayPayload {
   /// This week, Monday first: the days the two of you both took part in
   /// something. Null from an older server or cache (the strip is hidden).
   final TodayWeek? week;
+
+  /// Days in a row the two of you did something together (one quiet day in
+  /// between is forgiven). Null from an older server.
+  final int? rhythm;
+
+  /// Days this month you did something together: a number that only grows,
+  /// shown while the rhythm is short. Null from an older server.
+  final int? monthDays;
+
+  /// Tonight's small thing to do together. Null from an older server or
+  /// before the partner joined.
+  final TodayTogether? together;
 
   /// Whether Today's [slot] (`question`, `quiz`, `game`) is locked.
   bool locked(String slot) => access?.locked.contains(slot) ?? false;
@@ -187,13 +207,71 @@ class TodayAccess {
 /// count and no "missed" state: an empty day is just an empty day.
 @immutable
 class TodayWeek {
-  const TodayWeek({required this.start, required this.days});
+  const TodayWeek({
+    required this.start,
+    required this.days,
+    this.full = const [],
+  });
 
   factory TodayWeek.fromJson(Map<String, Object?> json) => TodayWeek(
     start: DateTime.tryParse('${json['start']}'),
     days: [for (final d in (json['days'] as List?) ?? const []) d == true],
+    full: [for (final d in (json['full'] as List?) ?? const []) d == true],
   );
 
   final DateTime? start;
   final List<bool> days;
+
+  /// The days you did all three (warm-up, question, the evening's thing).
+  final List<bool> full;
+
+  bool fullOn(int i) => i < full.length && full[i];
+}
+
+/// "Bu akşam birlikte": one small thing to do together tonight (1.2,
+/// `together_json`). Either of you marks it done; it is done for both.
+@immutable
+class TodayTogether {
+  const TodayTogether({
+    required this.id,
+    required this.title,
+    required this.body,
+    required this.minutes,
+    required this.setting,
+    this.photo = false,
+    this.remote = false,
+    this.done = false,
+    this.doneByMe = false,
+    this.swapsLeft = 0,
+  });
+
+  factory TodayTogether.fromJson(Map<String, Object?> json) => TodayTogether(
+    id: '${json['id']}',
+    title: LocalizedText.fromJson(json['title']),
+    body: LocalizedText.fromJson(json['body']),
+    minutes: (json['minutes'] as num?)?.toInt() ?? 20,
+    setting: (json['setting'] as String?) ?? 'her_yerde',
+    photo: json['photo'] == true,
+    remote: json['remote'] == true,
+    done: json['done'] == true,
+    doneByMe: json['done_by_me'] == true,
+    swapsLeft: (json['swaps_left'] as num?)?.toInt() ?? 0,
+  );
+
+  final String id;
+  final LocalizedText title;
+  final LocalizedText body;
+  final int minutes;
+
+  /// `evde`, `disarida`, `uzaktan` or `her_yerde`.
+  final String setting;
+
+  /// It tends to end in something worth a photo.
+  final bool photo;
+
+  /// It works on a call, as written (a long-distance couple only gets these).
+  final bool remote;
+  final bool done;
+  final bool doneByMe;
+  final int swapsLeft;
 }

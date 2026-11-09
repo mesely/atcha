@@ -2278,7 +2278,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumLead.
   ///
   /// In tr, this message translates to:
-  /// **'Bugünün turu, Anılar, Konuş ve Haftanın oyunu hep ücretsiz. Atcha+ her gün bir tur daha ve Keşfet’in tamamını ikinize birden açar.'**
+  /// **'Bugün\'ün tamamı, Anılar, Konuş ve Haftanın oyunu hep ücretsiz. Atcha+ Keşfet\'in tamamını ikinize birden açar.'**
   String get premiumLead;
 
   /// No description provided for @premiumPlansTitle.
@@ -4258,7 +4258,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsPremiumTeaser.
   ///
   /// In tr, this message translates to:
-  /// **'Her gün bir tur daha, tüm oyunlar ve yolculuklar'**
+  /// **'Keşfet\'in tamamı, tüm oyunlar ve yolculuklar'**
   String get settingsPremiumTeaser;
 
   /// No description provided for @settingsPremiumActiveDetail.
@@ -4852,7 +4852,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreGamesSubtitle.
   ///
   /// In tr, this message translates to:
-  /// **'Beş hızlı seçim. Bakalım aynı tarafta mısınız?'**
+  /// **'Hızlı seçimler. Bakalım aynı tarafta mısınız?'**
   String get exploreGamesSubtitle;
 
   /// No description provided for @bizPremiumTitle.
@@ -4870,7 +4870,7 @@ abstract class AppLocalizations {
   /// No description provided for @bizPremiumUpsell.
   ///
   /// In tr, this message translates to:
-  /// **'Her gün bir tur daha, Keşfet\'in tamamı.'**
+  /// **'Keşfet\'in tamamı, tüm yolculuklar.'**
   String get bizPremiumUpsell;
 
   /// No description provided for @todayQuestionLabel.
@@ -5026,7 +5026,7 @@ abstract class AppLocalizations {
   /// No description provided for @dailySkip.
   ///
   /// In tr, this message translates to:
-  /// **'Bu soruyu geç'**
+  /// **'Başka bir soru'**
   String get dailySkip;
 
   /// No description provided for @dailySkipTitle.
@@ -5500,13 +5500,13 @@ abstract class AppLocalizations {
   /// No description provided for @premiumFeatToday.
   ///
   /// In tr, this message translates to:
-  /// **'Her gün bir tur daha'**
+  /// **'Keşfet\'te sınırsız'**
   String get premiumFeatToday;
 
   /// No description provided for @premiumFeatTodayDetail.
   ///
   /// In tr, this message translates to:
-  /// **'Bugünün turundan sonra Hangi Bayrak?, Sırala ya da Sen Olsan'**
+  /// **'Tüm konular, oyunlar ve yolculuklar, istediğiniz kadar'**
   String get premiumFeatTodayDetail;
 
   /// No description provided for @premiumFeatExplore.
@@ -5554,7 +5554,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayFreeNote.
   ///
   /// In tr, this message translates to:
-  /// **'Bugünün turu her gün sizin. Bir tur daha ve Keşfet\'in tamamı Atcha+ ile.'**
+  /// **'Bugün\'ün hepsi her gün sizin. Keşfet\'in tamamı Atcha+ ile.'**
   String get todayFreeNote;
 
   /// No description provided for @exploreLockedTitle.
@@ -8127,7 +8127,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumFreeToday.
   ///
   /// In tr, this message translates to:
-  /// **'Bugünün turu her gün: ısınma, günün sorusu ve birlikte açılış'**
+  /// **'Bugün\'ün tamamı her gün: ısınma, günün sorusu ve bu akşam birlikte'**
   String get premiumFreeToday;
 
   /// No description provided for @premiumFreeWeekly.
@@ -8385,7 +8385,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayRoundYourProgress.
   ///
   /// In tr, this message translates to:
-  /// **'Sen {done}/{total}'**
+  /// **'{done}/{total} kart'**
   String todayRoundYourProgress(int done, int total);
 
   /// No description provided for @todayOpenConversation.
@@ -8457,7 +8457,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreQuickSubtitle.
   ///
   /// In tr, this message translates to:
-  /// **'Beş soru, birkaç dakika.'**
+  /// **'Üç dört soru, birkaç dakika.'**
   String get exploreQuickSubtitle;
 
   /// No description provided for @exploreAllGames.
@@ -8925,7 +8925,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayRoundSize.
   ///
   /// In tr, this message translates to:
-  /// **'{count} soru'**
+  /// **'{count} kart'**
   String todayRoundSize(int count);
 
   /// No description provided for @todayAnswerKept.
@@ -10227,7 +10227,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreQuickMeta.
   ///
   /// In tr, this message translates to:
-  /// **'Beş soru, birkaç dakika'**
+  /// **'Üç dört soru, birkaç dakika'**
   String get exploreQuickMeta;
 
   /// No description provided for @exploreQuickMore.
@@ -10827,7 +10827,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayHeadWaiting.
   ///
   /// In tr, this message translates to:
-  /// **'Cevabınız <i>kapalı zarfta</i>'**
+  /// **'Cevabın <i>zarfta</i>'**
   String get todayHeadWaiting;
 
   /// No description provided for @todayHeadWaitingBody.
@@ -11241,7 +11241,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayFlowMeta.
   ///
   /// In tr, this message translates to:
-  /// **'{count, plural, other{{count} adım · birkaç dakika}}'**
+  /// **'{count, plural, other{{count} adım · kendi hızınızda}}'**
   String todayFlowMeta(int count);
 
   /// No description provided for @todayFlowWarmup.
@@ -11435,6 +11435,174 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bu konuda bir tur daha ister misiniz?'**
   String get exploreContinueMeta;
+
+  /// No description provided for @todayFullTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün <i>tam gün</i>'**
+  String get todayFullTitle;
+
+  /// No description provided for @todayFullBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Üçünü de birlikte yaptınız. Bugün ikiniz için güzel bir gündü.'**
+  String get todayFullBody;
+
+  /// No description provided for @todayCountedBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün birlikte bir şey yaptınız, ritminiz sürüyor. Gerisi isterseniz burada.'**
+  String get todayCountedBody;
+
+  /// No description provided for @todayRhythm.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{Ritminiz: {count} gün}}'**
+  String todayRhythm(int count);
+
+  /// No description provided for @togetherEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu akşam birlikte'**
+  String get togetherEyebrow;
+
+  /// No description provided for @togetherMinutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'{minutes} dk'**
+  String togetherMinutes(int minutes);
+
+  /// No description provided for @togetherAtHome.
+  ///
+  /// In tr, this message translates to:
+  /// **'evde'**
+  String get togetherAtHome;
+
+  /// No description provided for @togetherOutside.
+  ///
+  /// In tr, this message translates to:
+  /// **'dışarıda'**
+  String get togetherOutside;
+
+  /// No description provided for @togetherRemote.
+  ///
+  /// In tr, this message translates to:
+  /// **'uzaktan da olur'**
+  String get togetherRemote;
+
+  /// No description provided for @togetherAnywhere.
+  ///
+  /// In tr, this message translates to:
+  /// **'her yerde'**
+  String get togetherAnywhere;
+
+  /// No description provided for @togetherDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaptık'**
+  String get togetherDone;
+
+  /// No description provided for @togetherSwap.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka bir fikir'**
+  String get togetherSwap;
+
+  /// No description provided for @togetherDidLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaptınız. Bugün birlikte bir şey daha biriktirdiniz.'**
+  String get togetherDidLine;
+
+  /// No description provided for @togetherPhoto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafını Geçmiş\'e ekle'**
+  String get togetherPhoto;
+
+  /// No description provided for @togetherUndo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri al'**
+  String get togetherUndo;
+
+  /// No description provided for @todayFlowShortTogether.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu akşam'**
+  String get todayFlowShortTogether;
+
+  /// No description provided for @todayFlowTogether.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu akşam · {title}'**
+  String todayFlowTogether(String title);
+
+  /// No description provided for @togetherDoneShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaptınız'**
+  String get togetherDoneShort;
+
+  /// No description provided for @todayFlowQuestionSealed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin cevabın mühürlendi · {name} bekleniyor'**
+  String todayFlowQuestionSealed(String name);
+
+  /// No description provided for @todayFlowWarmupOptional.
+  ///
+  /// In tr, this message translates to:
+  /// **'Isınmayı bitir, istersen'**
+  String get todayFlowWarmupOptional;
+
+  /// No description provided for @todayMonthDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ay birlikte {count} gün'**
+  String todayMonthDays(int count);
+
+  /// No description provided for @togetherOnCall.
+  ///
+  /// In tr, this message translates to:
+  /// **'telefonda da olur'**
+  String get togetherOnCall;
+
+  /// No description provided for @flagHintRed.
+  ///
+  /// In tr, this message translates to:
+  /// **'olmaz'**
+  String get flagHintRed;
+
+  /// No description provided for @flagHintGrey.
+  ///
+  /// In tr, this message translates to:
+  /// **'duruma göre'**
+  String get flagHintGrey;
+
+  /// No description provided for @flagHintGreen.
+  ///
+  /// In tr, this message translates to:
+  /// **'çok iyi'**
+  String get flagHintGreen;
+
+  /// No description provided for @stageLivesApart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayrı evlerde yaşıyoruz'**
+  String get stageLivesApart;
+
+  /// No description provided for @todayThemeTonight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün {theme} günü. Bu akşam: {title}.'**
+  String todayThemeTonight(String theme, String title);
+
+  /// No description provided for @todayFlowSeeTonight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu arada bu akşama göz at'**
+  String get todayFlowSeeTonight;
 }
 
 class _AppLocalizationsDelegate

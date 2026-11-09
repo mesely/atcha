@@ -108,6 +108,8 @@ abstract final class Routes {
   static const newMemory = '/memories/new';
   static String newMemoryFromPlan(String planId) =>
       Uri(path: newMemory, queryParameters: {'plan': planId}).toString();
+  static String newMemoryTitled(String title) =>
+      Uri(path: newMemory, queryParameters: {'title': title}).toString();
   static const memories = '/memories';
   static const themes = '/play/themes';
   static const duel = '/play/duel';
@@ -572,7 +574,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.newMemory,
         pageBuilder: (context, state) => _page(
           state,
-          MemoryEditorScreen(initialPlanId: state.uri.queryParameters['plan']),
+          MemoryEditorScreen(
+            initialPlanId: state.uri.queryParameters['plan'],
+            initialTitle: state.uri.queryParameters['title'],
+          ),
         ),
       ),
       GoRoute(

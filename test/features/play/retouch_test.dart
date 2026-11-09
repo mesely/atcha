@@ -4,9 +4,7 @@
 // start in one tap.
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/guides/presentation/guides_screen.dart';
-import 'package:atcha/features/play/domain/explore_time.dart';
 import 'package:atcha/features/play/presentation/hub/atolye_looks.dart';
-import 'package:atcha/features/play/presentation/hub/explore_time_chips.dart';
 import 'package:atcha/features/play/presentation/hub/hub_cards.dart';
 import 'package:atcha/features/play/presentation/hub/hub_sections.dart';
 import 'package:atcha/features/play/presentation/hub/topic_decks.dart';
@@ -15,7 +13,6 @@ import 'package:atcha/features/play/presentation/play_screen.dart';
 import 'package:atcha/features/play/presentation/theme_screen.dart';
 import 'package:atcha/features/play/presentation/together_places_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/board_shot.dart';
@@ -38,48 +35,6 @@ void main() {
     );
     await settle(tester);
   }
-
-  group('the time question', () {
-    testWidgets('is asked for the day and answered by three full-width rows', (
-      tester,
-    ) async {
-      await pumpHub(tester);
-      expect(
-        find.text('Bugün birbiriniz için ne kadar vaktiniz var?'),
-        findsOneWidget,
-      );
-      for (final t in ExploreTime.values) {
-        expect(find.byKey(ValueKey('explore-time-${t.name}')), findsOneWidget);
-      }
-      expect(find.text('Bugün yoğunum'), findsOneWidget);
-      expect(find.text('Dengeli bir gün'), findsOneWidget);
-      expect(find.text('Bugün tamamen partnerimin olabilirim'), findsOneWidget);
-      // Rows, not chips: each takes the width of the page between its gutters.
-      final widths = {
-        for (final t in ExploreTime.values)
-          tester.getSize(find.byKey(ValueKey('explore-time-${t.name}'))).width,
-      };
-      expect(widths, hasLength(1));
-      expect(widths.single, greaterThan(300));
-      expect(tester.takeException(), isNull);
-    });
-
-    testWidgets('a row is chosen with one tap and stays chosen', (
-      tester,
-    ) async {
-      await pumpHub(tester);
-      final container = ProviderScope.containerOf(
-        tester.element(find.byType(PlayScreen)),
-      );
-      expect(container.read(exploreTimeProvider), ExploreTime.balanced);
-      await tester.tap(find.byKey(const ValueKey('explore-time-free')));
-      await tester.pump(const Duration(milliseconds: 300));
-      expect(container.read(exploreTimeProvider), ExploreTime.free);
-      await tester.tap(find.byKey(const ValueKey('explore-time-busy')));
-      await tester.pump(const Duration(milliseconds: 300));
-      expect(container.read(exploreTimeProvider), ExploreTime.busy);
-    });
-  });
 
   group('Keşfet shows the suggested thing, not shelves', () {
     testWidgets('one suggestion in full and one button to the page', (

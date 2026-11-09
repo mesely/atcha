@@ -1,0 +1,174 @@
+// Neşter III — bizim_evde
+// ---- Günün sorusu
+@ pack=bizim_evde tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_be_gs_01 daily ev=fiese_2002 from=k_be_d_01
+tr: Evde günün en sevdiğin anı hangisi?
+// skor D95 M92 B91 K94 G95 min84
+
+# v120_n3_be_gs_03 daily construct=play te=neşe from=v120_n2_be_gs_03
+tr: Evindeki eşyalardan biri dile gelse, senin hakkında ilk neyi ispiyonlardı?
+// skor D92 M95 B90 K90 G94 min82
+
+// ---- Hızlı Tur
+@ pack=bizim_evde tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_be_ht_01 hizli_tur
+tr: Çay: tavşan kanı mı, açık mı? // Tavşan kanı // Açık
+// skor D96 M91 B90 K97 G95 min86
+
+# v120_n3_be_ht_03 hizli_tur
+tr: Menemen: soğanlı mı, soğansız mı? // Soğanlı // Soğansız
+// skor D97 M94 B90 K98 G96 min86
+
+# v120_n3_be_ht_04 hizli_tur
+tr: Kahvaltıya tatlıyla mı başlarsın, tuzluyla mı? // Tatlıyla // Tuzluyla
+// skor D95 M91 B90 K97 G96 min88
+
+# v120_n3_be_ht_05 hizli_tur construct=shared_meaning
+tr: Hafta sonu kahvaltısı: evde uzun uzun mu, dışarıda bir yerde mi? // Evde uzun uzun // Dışarıda
+// skor D95 M91 B91 K96 G95 min85
+
+# v120_n3_be_ht_06 hizli_tur construct=shared_meaning
+tr: Akşam yemeği: sofra kurulsun mu, kanepede tepside mi? // Sofra kurulsun // Kanepede tepside
+// skor D95 M92 B91 K96 G94 min84
+
+# v120_n3_be_ht_08 hizli_tur from=v120_n2_be_yy_04
+tr: Evde bir şey bozulunca: önce kendin mi denersin, hemen usta mı? // Önce ben denerim // Hemen usta
+// skor D94 M92 B90 K96 G95 min85
+
+# v120_n3_be_ht_09 hizli_tur
+tr: Hangisi daha çekilir: çamaşır asmak mı, katlamak mı? // Asmak // Katlamak
+// skor D95 M91 B90 K97 G95 min85
+
+# v120_n3_be_ht_10 hizli_tur
+tr: Ömür boyu birini sen yapacaksın: ütü mü, bulaşık mı? // Ütü // Bulaşık
+// skor D94 M93 B90 K96 G94 min84
+
+# v120_n3_be_ht_12 hizli_tur
+tr: Dizi: bölüm bölüm mü, bir oturuşta hepsi mi? // Bölüm bölüm // Bir oturuşta hepsi
+// skor D95 M91 B90 K97 G94 min85
+
+// ---- Hangimiz Daha...?
+@ pack=bizim_evde tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_be_hg_01 who_more from=k_be_who_01
+tr: Hangimiz çayı demlemeyi unutup suyu üçüncü kez kaynatır?
+// skor D95 M93 B90 K96 G96 min86
+
+# v120_n3_be_hg_02 who_more from=k_be_who_04
+tr: Hangimiz misafir kapıdan çıkar çıkmaz pijamaya geçer?
+// skor D97 M93 B90 K97 G96 min86
+
+# v120_n3_be_hg_04 who_more from=v120_n2_be_hg_01
+tr: Hangimiz yeni bir tarifi ilk denemede misafire yapacak kadar cesurdur?
+// skor D94 M93 B90 K95 G95 min85
+
+# v120_n3_be_hg_05 who_more from=v120_n2_be_hg_02
+tr: Hangimiz evde telefonla konuşurken odadan odaya tur atar?
+// skor D96 M92 B90 K97 G96 min86
+
+# v120_n3_be_hg_06 who_more from=v120_n2_be_hg_05
+tr: Hangimiz bir şeyi monte ettikten sonra artan vidaya bakıp "bu nereden çıktı" der?
+// skor D95 M94 B90 K96 G95 min85
+
+# v120_n3_be_hg_07 who_more construct=capitalization te=takdir from=v120_n2_be_hg_06
+tr: Hangimiz bir ev işini bitirince "gel bak" diye diğerini çağırıp gösterir?
+// skor D95 M93 B92 K96 G96 min86
+
+# v120_n3_be_hg_08 who_more from=v120_n2_be_hg_07
+tr: Hangimiz bulaşık makinesini yerleştirmenin tek doğru yolunu bildiğine inanır?
+// skor D95 M93 B90 K96 G94 min84
+
+# v120_n3_be_hg_09 who_more
+tr: Hangimiz kumanda elindeyken ne izleneceğine bir türlü karar veremez?
+// skor D96 M93 B90 K97 G96 min86
+
+# v120_n3_be_hg_10 who_more
+tr: Hangimiz kumandayı kaybedip bütün koltuğun altını arar?
+// skor D96 M92 B90 K97 G96 min86
+
+# v120_n3_be_hg_11 who_more
+tr: Hangimiz kahvaltı sofrasına sığmayacak kadar tabak çıkarır?
+// skor D96 M93 B90 K97 G96 min86
+
+// ---- Hangi Bayrak?
+@ pack=bizim_evde tone=light depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_n3_be_by_01 red_green from=v120_n2_be_by_01
+tr: Biri, sevgilisiyle yaşadığı eve ona sormadan yeni bir halı alıyor; "beğenmezsen değiştiririz" diyor.
+talk: Eve senden habersiz güzel bir eşya alınsa sevinir misin, yoksa sorulmasını mı isterdin?
+// skor D93 M94 B91 K94 G93 min84
+
+# v120_n3_be_by_02 red_green construct=play te=neşe from=v120_n2_be_by_02
+tr: Biri, "yemeği yapan bulaşık yıkamaz" deyip yemek yaparken mutfağı savaş alanına çeviriyor.
+talk: Yemeği yapan mutfağı ne kadar dağıtırsa hâlâ kabul edilir sence?
+// skor D93 M93 B90 K94 G94 min83
+
+# v120_n3_be_by_03 red_green construct=play te=neşe from=v120_n2_be_by_03
+tr: Biri, misafire ikram ettiği tatlıyı pastaneden alıp tabağa diziyor; "ellerine sağlık" denince sesini çıkarmıyor.
+talk: Misafire pastaneden aldığın bir tatlıyı ikram etsen bunu söyler miydin?
+// skor D94 M95 B90 K95 G95 min85
+
+# v120_n3_be_by_04 red_green from=v120_n2_be_by_06
+tr: Biri, misafir ağırlarken bütün işi tek başına yapıyor ve sevgilisinin mutfağa girmesini istemiyor.
+talk: Misafir varken mutfakta yardım mı istersin, kendi düzeninde tek başına mı?
+// skor D93 M93 B91 K94 G94 min84
+
+# v120_n3_be_by_05 red_green construct=autonomy from=v120_n2_be_by_07
+tr: Biri, ev toplanmadan yatamıyor; yatmaya giden sevgilisini de "beş dakika" deyip toplamaya çağırıyor.
+talk: Gece yatarken ev dağınıksa rahat uyur musun, yoksa aklın salonda mı kalır?
+// skor D93 M92 B90 K94 G93 min82
+
+# v120_n3_be_by_07 red_green from=v120_n2_be_by_09
+tr: Biri, sevgilisiyle her ev kararını birlikte vermek istiyor; salon perdesini seçmeleri iki ay sürüyor.
+talk: Ev için bir şey seçerken çabuk mu karar verirsin, uzun uzun mu düşünürsün?
+// skor D93 M92 B91 K94 G95 min84
+
+// ---- Fark Ettim
+@ pack=bizim_evde tone=light depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_be_fe_01 fark_ettim ev=algoe_2016
+tr: Partnerinin evde farkında olmadan yaptığı hangi şey seni gülümsetiyor?
+// skor D93 M93 B93 K91 G92 min84
+
+# v120_n3_be_fe_02 fark_ettim ev=algoe_2016 from=v120_be_fe_02
+tr: Partnerinin evde seni düşündüğünü gösteren hangi küçük hareketi aklında kaldı?
+// skor D92 M93 B95 K90 G90 min80
+
+# v120_n3_be_fe_03 fark_ettim depth=1 ev=algoe_2016 from=v120_be_fe_05
+tr: Evde hangi eşya sana hemen partnerini hatırlatır?
+// skor D94 M92 B92 K93 G93 min85
+
+# v120_n3_be_fe_04 fark_ettim depth=1 ev=algoe_2016
+tr: Partnerinin seni karşılarken yaptığı hangi şey hep hoşuna gider?
+// skor D93 M91 B93 K92 G92 min84
+
+// ---- Merdiven
+@ pack=bizim_evde tone=light depth=1 construct=self_disclosure te=yakınlık fu=curiosity
+
+# v120_n3_be_md_01 merdiven depth=1 te=neşe ev=alea_2007 from=v120_n2_be_yy_06
+tr: Çocukken evde sana verilen ilk “büyük” görev neydi?
+// skor D95 M93 B90 K94 G94 min84
+
+# v120_n3_be_md_02 merdiven depth=1 te=neşe ev=alea_2007
+tr: Çocukken evinize gelen misafirlerden en çok kimi beklerdin?
+// skor D94 M93 B91 K93 G93 min83
+
+# v120_n3_be_md_03 merdiven depth=2 construct=shared_meaning ev=fiese_2002 from=v120_be_dl_01
+tr: Bir yer sana ilk kez ne zaman gerçekten “evim” gibi geldi?
+// skor D93 M94 B93 K90 G92 min81
+
+# v120_n3_be_md_04 merdiven depth=2 construct=self_expansion ev=aron_2000 from=v120_n2_be_yy_08
+tr: Çocukluğundaki sen bugünkü evini görse en çok neye şaşırırdı?
+// skor D93 M95 B92 K90 G93 min82
+
+# v120_n3_be_md_05 merdiven depth=3 tone=deep construct=responsiveness ev=laurenceau_1998
+tr: Benim yanımda kendini en çok ne zaman “evde” gibi hissediyorsun?
+// skor D93 M95 B96 K91 G92 min84
+
+# v120_n3_be_md_06 merdiven depth=3 tone=deep te=yakınlık ev=alea_2007
+tr: Hayatında eve dönmeyi en çok özlediğin zaman hangisiydi?
+// skor D93 M94 B93 K90 G91 min80
+
+// ÖZET: kaynak 56 madde; tutulan (aynen) 9, yeniden yazılan 16, yeni 18, atılan 31; aile başına sayılar: daily 6, hizli_tur 10, who_more 10, red_green 7, fark_ettim 4, merdiven 6 (depth1 2, depth2 2, depth3 2); emekli aileler (predict, what_would_you_do, sirala) kapandı; toplam 43

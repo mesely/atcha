@@ -347,7 +347,7 @@ class _RankComposerState extends State<RankComposer> {
               Padding(
                 key: ValueKey('rank-$id'),
                 padding: const EdgeInsets.only(bottom: 10),
-                child: ReorderableDelayedDragStartListener(
+                child: QuickDragStartListener(
                   index: i,
                   child: DecoratedBox(
                     decoration: BoxDecoration(

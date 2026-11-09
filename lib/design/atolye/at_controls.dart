@@ -13,6 +13,11 @@ import 'at_type.dart';
 /// (paper on the canvas), [hue] (a section colour), [ghost] (an outline).
 enum AtButtonKind { ink, canvas, hue, ghost }
 
+/// The daylight main action: honey gold, and the dark brown that reads on it
+/// (contrast about 6.6:1).
+const sunGold = Color(0xFFE0A02A);
+const sunGoldInk = Color(0xFF3B1D06);
+
 class AtButton extends StatelessWidget {
   const AtButton({
     super.key,
@@ -53,6 +58,23 @@ class AtButton extends StatelessWidget {
       List<BoxShadow> shadow,
       Border? border,
     ) = switch (kind) {
+      // Daylight: the main action is honey gold with a dark brown label, so
+      // it belongs to the yellow palette instead of carrying the wine of the
+      // night look onto it (1.2, owner review).
+      AtButtonKind.ink || AtButtonKind.canvas when at.sun => (
+        sunGold,
+        sunGoldInk,
+        const [
+          BoxShadow(color: Color(0xFF9C6510), offset: Offset(0, 3)),
+          BoxShadow(
+            color: Color(0x40000000),
+            offset: Offset(0, 10),
+            blurRadius: 16,
+            spreadRadius: -8,
+          ),
+        ],
+        null,
+      ),
       AtButtonKind.ink => (
         at.ink,
         const Color(0xFFFFEFE4),
@@ -65,12 +87,6 @@ class AtButton extends StatelessWidget {
             spreadRadius: -8,
           ),
         ],
-        null,
-      ),
-      AtButtonKind.canvas when at.sun => (
-        at.ink,
-        const Color(0xFFFFEFE4),
-        const [BoxShadow(color: Color(0xFF1D0510), offset: Offset(0, 3))],
         null,
       ),
       AtButtonKind.canvas => (

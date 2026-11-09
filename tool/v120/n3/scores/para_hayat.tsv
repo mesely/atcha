@@ -1,0 +1,43 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_ph_gs_01	94	91	90	92	95	85	1	Sade, hikâye çağırıyor; eşin neye "en iyi" dediği değerlerini gösteriyor. Bağ sınırda. md_01 ve md_04 de harcama ekseninde; aynı haftaya düşmesin.
+v120_n3_ph_gs_02	95	94	95	90	93	84	1	Parasız mutluluk üzerine ortak anı, "biz" sorusu; eşin hangi günü seçtiği gerçekten merak edilir. P2 (7 ay) ve P4 (uzak) için anı bulmak biraz zor ama geçer.
+v120_n3_ph_gs_03	93	93	90	91	94	85	1	"Sıradan bir salı" piyango klişesini tazeliyor; çalışır mıydın, nerede uyanırdın sohbeti açıyor. Geçer.
+v120_n3_ph_gs_04	94	93	90	92	96	86	1	Doğal, keyifli, herkes cevaplar; eşin gizli hayalini merak ettirir. Biraz bilinen bir soru ama konunun "iş" ayağına oturuyor. Geçer.
+v120_n3_ph_gs_05	88	90	91	88	90	81	0	"o parayla" neyi kastediyor belli değil (ne kadar, ne zaman?); cevap havada kalıyor. P3/P8 zaten birlikte biriktiriyor, "biriktirsek" onlara tuhaf geliyor; gs_03 ile aynı hayal ekseni. Geçmesi için: "Birlikte bir kumbara açsak, ilk hangi hayalimiz için biriktirirdik?"
+v120_n3_ph_ht_01	92	91	90	93	91	84	1	Türkiye'de gerçek ve canlı bir ikilik; "borçlansan da" iki tarafı dengeliyor. P3/P8 için karar verilmiş ama yine konuşulur. Geçer.
+v120_n3_ph_ht_02	90	92	91	90	91	83	1	Çift parasının asıl ikiliği, değer konuşması açıyor. "Çiftlerde para:" anket başlığı gibi, karma modeli olanlar zorlanıyor; "Bizde para:" daha sıcak olurdu. Sınırda geçer.
+v120_n3_ph_ht_03	93	91	90	93	90	82	1	İki taraf da makul, adalet üzerine gerçek konuşma; P1/P5 için çok canlı. P3/P8 kasayı birleştirmiş, merakları düşük. by_01 ile aynı eksen; aynı haftaya düşmesin.
+v120_n3_ph_ht_05	93	91	90	93	94	84	1	Gerçek hayat ikiliği; P8 için çok güncel, P2 için esprili bir hayal. Geçer.
+v120_n3_ph_ht_06	94	91	90	94	94	85	1	Klasik ama gerçek ikilik, öncelikleri açığa çıkarıyor. Geçer.
+v120_n3_ph_ht_09	94	91	90	94	93	84	1	Yaşam tarzı ikiliği, iki taraf da çekici; P4 için ortak ev hayali. Geçer.
+v120_n3_ph_ht_10	90	91	90	93	92	84	1	Eğlenceli, birlikte genişleme konuşması; "her yıl kısa kısa" ile "arada bir" biraz tutuk ama konuşma dilinde kabul görür. Sınırda geçer; "Sık sık kısa mı, arada bir ama uzun mu?" daha akıcı olurdu.
+v120_n3_ph_ht_12	92	91	90	91	93	84	1	"Arkadaşa borç verilmez" Türkiye'de gerçek bir duruş; iki taraf da savunuluyor, "nazikçe" iki tarafı dengeliyor. Miktar belirsiz diye bazıları duraksar. Geçer.
+v120_n3_ph_ht_13	93	92	90	93	94	86	1	Somut, eğlenceli, gerçek ikilik; eşin cevabı gülümsetir. Geçer.
+v120_n3_ph_ht_14	86	86	85	90	94	80	0	"Harcamalarını:" dilbilgisi olarak aksak; çoğu kişi ne not alıyor ne kafadan hesaplıyor (uygulamaya bakıyor ya da hiç bakmıyor), üçüncü seçenek eksik. Eş bu alışkanlığı zaten biliyor, merak ve bağ düşük. Atılmalı.
+v120_n3_ph_ht_15	92	90	90	91	90	82	1	Dürüstlük gerilimi eğlenceli ("prim" demek de meşru); motivasyonu açığa çıkarıyor. P2 (öğrenci) ve emekliliğe yakın P8 için "işte" uzak. Sınırda geçer.
+v120_n3_ph_hg_01	95	91	90	96	90	82	1	Şakacı, hayal sohbeti açıyor. Muhafazakâr P3 için piyango hafif mesafeli ama yaygın deyim. Geçer.
+v120_n3_ph_hg_02	94	91	90	93	95	86	1	Sıcak ve sevimli, hayalleri gülerek konuşturuyor. Geçer.
+v120_n3_ph_hg_03	95	92	90	95	91	83	1	Tanıdık, komik replik; suçlamıyor. "yapardık" aynı mutfağı ima ediyor, P2/P4 için hafif uzak ama genel "biz" olarak okunuyor. Geçer.
+v120_n3_ph_hg_04	94	93	90	94	90	82	1	Kelime oyunu sevimli, gülerek tartışılır; P6'da hafif "bütçeyi kim deliyor" iğnesi var ama şakacı kalıyor. Geçer.
+v120_n3_ph_hg_05	95	92	90	95	94	85	1	Komik ve evrensel, P8 dahil herkes tanıyor; suçlamıyor. Geçer.
+v120_n3_ph_hg_06	94	90	90	92	93	82	1	Sıcak, tanıdık görüntü; P3/P8 bayılır, P2 için pazar biraz uzak. Konuya gevşek bağlı ama geçer.
+v120_n3_ph_hg_07	94	90	90	95	92	83	1	Sevimli ve tanıdık; heteroseksüel çiftlerde cevap biraz öngörülebilir, merak sınırda. Soru cinsiyetsiz kurulmuş, P7 rahat. Geçer.
+v120_n3_ph_by_01	91	90	88	92	90	80	0	Durum gerçekten tartışmalı ama talk "çifti" diyerek genel kalıyor, soruyu ikinize çevirmiyor (kural); ht_02/ht_03 ile aynı eksen. P3/P8 için bağ zayıf. Geçmesi için talk: "Biz ortak harcamalarda hesap tutsak rahatlar mıyız, uzaklaşır mıyız?"
+v120_n3_ph_by_02	92	91	90	92	92	83	1	Gerçek gri alan: modern çiftler yeşil, P3/P8 israf diyebilir; talk somut ve ikinize dönüyor. Geçer.
+v120_n3_ph_by_03	90	91	91	90	90	80	1	Gurur mu koruma mı, gerçek bir gri alan; konu aileyi kapsadığı için "ailelerimiz" kabul edilir. P7 için aileden saklamak hassas, senaryo iki katmanlı. Sınırda geçer.
+v120_n3_ph_by_04	94	93	92	93	94	86	1	Hafif, gerçekten tartışmalı; talk küçük keyifleri koruyan sıcak bir "biz" sorusuna çeviriyor. Güçlü geçer.
+v120_n3_ph_by_05	93	93	93	90	90	80	1	Bağımsızlık ile güven çatışması gerçek; talk nazik ve karşılık odaklı. P6'da Tolga'ya dokunuyor ama suçlamıyor. md_07 ile aynı "sıkışınca yardım" alanı. Sınırda geçer.
+v120_n3_ph_by_06	93	92	92	91	92	84	1	Gerçek bir fedakârlık tartışması; talk öncelikleri birlikte konuşturuyor. Geçer.
+v120_n3_ph_by_07	93	91	90	94	93	85	1	Arkadaş masasının bilinen tartışması, herkesin farklı fikri var; talk "biz" takımını kuruyor. Geçer.
+v120_n3_ph_fe_01	93	93	92	90	93	83	1	Sıcak takdir, eşin hangi tavsiyeyi seçtiği merak ediliyor. P2 (7 ay) için örnek bulmak biraz zor. Geçer.
+v120_n3_ph_fe_02	90	93	95	91	93	83	1	Algoe çizgisinde, konuya tam oturuyor; "emekle yaptığı jest" biraz yazı dili ama anlaşılır. Geçer.
+v120_n3_ph_fe_03	93	90	92	90	90	80	1	Doğal, gündelik bir aksilik herkeste var. P6'da (kaygılı eş için) "sakin kaldığı an" bulmak zor. Sınırda geçer.
+v120_n3_ph_fe_04	88	89	91	88	92	80	0	"başkalarının emeğine gösterdiği saygı" soyut ve vaaz gibi; isimle birlikte iki iyelik zinciri ağır, akla hemen bir an gelmiyor. P2 için didaktik. Geçmesi için somutlaştır: "Partnerinin garsona, kuryeye ya da ustaya davranışında seni en çok ne etkiledi?"
+v120_n3_ph_fe_05	92	91	94	88	89	80	0	"Zor bir dönem" yaşanmış olmasını varsayıyor; P2 (7 ay) için yok, P6'da son ayların kavgasına dokunup ağırlaşıyor. Konuyla bağı zayıf. Geçmesi için hafiflet ve konuya bağla: "Partnerinin iş ya da para konusunda vazgeçmediği hangi şey seni gururlandırdı?"
+v120_n3_ph_md_01	94	93	90	90	95	85	1	Eğlenceli bir anı (ilk maaş, ilk büyük alışveriş), eşin hikâyesi merak ediliyor; depth 1 için ideal. Geçer.
+v120_n3_ph_md_02	94	93	90	93	94	86	1	Komik, değerleri ele veriyor; hafif ve hızlı bir giriş. Geçer.
+v120_n3_ph_md_03	93	92	93	91	93	85	1	Sıcak, "ailen ya da sevdiklerin" kapsayıcı; eşin kimi düşündüğü merak ediliyor. Geçer.
+v120_n3_ph_md_04	91	91	90	90	94	84	1	Konuşma diline uygun, kaygıları ve konfor alanını açıyor. gs_01 ile aynı harcama ekseni; aynı haftaya düşmesin. Sınırda geçer.
+v120_n3_ph_md_05	94	91	91	92	90	82	1	Bugün neredeyse herkesin cevabı var; özlem üzerinden yakınlaştırıyor. P3 için biraz iç karartıcı olabilir. Geçer.
+v120_n3_ph_md_06	94	91	92	90	90	83	1	Doğal ve destekleyici, eşin derdini merak ettiriyor. Depth 3 için hafif (aslında depth 2 ağırlığında) ama geçer.
+v120_n3_ph_md_07	88	92	94	89	89	80	0	"benden ne duymak sana iyi gelir" terapist dili (kural 1); P2 cringe der, P3/P8 yadırgar. by_05 talk'ı ile neredeyse aynı alan. Geçmesi için: "Paran sıkışınca ben ne desem sana iyi gelir?"

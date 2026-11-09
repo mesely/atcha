@@ -1,0 +1,945 @@
+{
+ "pack": "yanimda",
+ "title": "Yanımda",
+ "description": "Zor günler, yorgun haftalar, dışarıdan gelen stres: birbirinize en çok neyin iyi geldiğini bulmak için.",
+ "tone": "deep",
+ "intimacy_tier": 0,
+ "is_premium": false,
+ "requires_intimate": false,
+ "questions": [
+  {
+   "id": "v120_n2_ym_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisi kötü bir gün geçirdiğinde \"ne oldu?\" diye hiç sormuyor; anlatmak isterse anlatır diye bekliyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisi stresli bir hafta geçirirken hiç sormadan bütün ev işlerini üstleniyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, zor bir dönemden geçen sevgilisine sormadan kendi ailesinden maddi destek istiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin iş gününü bozmamak için aldığı kötü bir haberi akşama kadar saklıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, stresli bir haftasında sevgilisine ters cevaplar veriyor ve \"bu hafta beni idare et\" diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin zor bir günü olduğu için arkadaşlarıyla haftalardır planladığı akşamı son anda iptal ediyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_by_07",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, kötü geçen gününü önce en yakın arkadaşına uzun uzun anlatıyor, sevgilisine ise akşam kısaca.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_by_08",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri hastalanınca annesi gelip bir haftalığına evlerine yerleşiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_by_09",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, zor bir dönemden geçen sevgilisine \"bir uzmanla konuşsan iyi gelir\" diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_gs_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bu haftanın hangi gününe şimdiden biraz kaşlarını çatarak bakıyorsun?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_gs_02",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bu haftanın en yoğun akşamında eve geldiğinde seni ne karşılasın isterdin?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_gs_03",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Zor bir haftanın sonunda \"yine de şunu başardım\" diyebileceğin küçük bir şey var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_gs_04",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Zor zamanlarda ikimizin \"biz böyle atlatırız\" diyebileceği bir şey var mı, ya da olsun ister misin?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_md_01",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Bir hastane koridorunda ya da bir sınav kapısında beklerken yanında olan biri oldu mu? Ne yapmıştı?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_md_02",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Güçlü görünmeye çalıştığın bir dönemde içinden aslında ne geçiyordu?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin hasta; sen başında beklemek istiyorsun ama o \"yalnız uyusam iyi olur\" diyor. Ne yaparsın?",
+   "options": [
+    "Kapıyı aralık bırakıp çıkarım",
+    "Arada bir sessizce bakarım",
+    "Telefonu yanına koyup \"seslen\" derim",
+    "Biraz alınırım ama saygı duyarım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_so_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin, zor bir dönemdeki ortak bir arkadaşınıza çok vakit ayırıyor; sen biraz geride kalmış hissediyorsun. Ne yaparsın?",
+   "options": [
+    "Söylemem, bu dönem geçer",
+    "Nazikçe kendi ihtiyacımı söylerim",
+    "Ben de arkadaşa destek olurum",
+    "Üçümüz için bir akşam planlarım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_sr_01",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Ani bir kötü haber aldığımızda ilk saatte hangisini önce yapmak isterdin?",
+   "options": [
+    "Önce sakinleşmek",
+    "Hemen bir plan yapmak",
+    "Ailelere haber vermek",
+    "Birbirimize sarılmak",
+    "Bilgi toplamak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_sr_02",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Birine destek olmaya çalışırken en çok hangisinde zorlanırsın?",
+   "options": [
+    "Akıl vermemekte",
+    "Sabırlı kalmakta",
+    "Ne diyeceğimi bilmekte",
+    "Kendi işlerimi bırakmakta",
+    "Ağlayan birinin yanında durmakta"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Kafan doluyken hangisi en hızlı boşaltır?",
+   "options": [
+    "Bir yürüyüş",
+    "Bir liste",
+    "Bir duş",
+    "Sesli düşünmek",
+    "Ortalığı toplamak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ym_sr_04",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Zor bir dönemde ikimiz için en önemli kural hangisi olmalı?",
+   "options": [
+    "Her şeyi birbirimize söylemek",
+    "Stresi birbirimize çıkarmamak",
+    "Kararları birlikte vermek",
+    "Haftada bir akşam dertsiz geçirmek",
+    "Yardım istemekten çekinmemek"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_sr_05",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Biri sana destek olduğunda en çok hangisi akılda kalır?",
+   "options": [
+    "Gelip gelmediği",
+    "Ne söylediği",
+    "Ne yaptığı",
+    "Ne kadar kaldığı",
+    "Sonra yeniden sorması"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_yy_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Biri sana akıl vermeye başladığında içinden genelde ne geçer?",
+   "options": [
+    "\"Tam da buna ihtiyacım vardı\"",
+    "\"Önce bir dinlesen\"",
+    "\"Bunu zaten düşündüm\"",
+    "\"Bir de buradan bakayım\""
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_yy_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Zor bir dönemden geçerken sana en çok ne güç verir?",
+   "options": [
+    "Bir hedefimin olması",
+    "Rutinlerimin sürmesi",
+    "Sevdiklerimin yakınlığı",
+    "İnancım",
+    "Bunun da geçeceğini bilmek"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_yy_03",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "\"Geçmiş olsun\" mesajı yerine sana en çok ne iyi gelir?",
+   "options": [
+    "Bir telefon",
+    "Kapıda bir tas çorba",
+    "Sorusuz bir sarılma",
+    "Komik bir video",
+    "Biraz sessizlik"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_yy_04",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Biri seni teselli ederken hangi cümle en çok sinirini bozar?",
+   "options": [
+    "\"Daha kötüsü de olabilirdi\"",
+    "\"Her şeyde bir hayır vardır\"",
+    "\"Takma kafana\"",
+    "\"Ben de aynısını yaşadım\"",
+    "\"Geçer, geçer\""
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ym_yy_05",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Senin için gerçek bir mola neye benzer?",
+   "options": [
+    "Telefonsuz bir gün",
+    "Kısa bir şehir dışı kaçamağı",
+    "Hiçbir şey yapmadan bir pazar",
+    "Bir arkadaşla uzun bir kahvaltı",
+    "Tek başıma bir film"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ym_yy_06",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Kötü bir günün ertesi sabahı genelde nasıl uyanırsın?",
+   "options": [
+    "Her şey sıfırlanmış",
+    "Hâlâ biraz ağır",
+    "\"Neden o kadar dert ettim?\" diye",
+    "Kararlı, bir planla",
+    "Dünü hatırlamadan"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_dl_10",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bu hafta sana “nasılsın?” dışında hangi soruyu sormam iyi gelir?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_dl_11",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Zor bir dönemde birinin sana yaptığı ve hiç unutmadığın küçük bir iyilik neydi?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_dl_15",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Geçen haftadan bu haftaya taşımak istemediğin bir şey var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_dl_17",
+   "family": "daily",
+   "format": "choice",
+   "prompt": "Stres seni en çok nerede yakalar?",
+   "options": [
+    "Omuzlarımda",
+    "Midemde",
+    "Uykumda",
+    "Sabrımda",
+    "Sesimde"
+   ],
+   "daily": true,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_yn_dl_18",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bu hafta kendine tanımak istediğin küçük bir izin ne? Erken yatmak, bir işi ertelemek…",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_dl_19",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Zor bir haftada kendi kendine söylediğin bir cümle var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_dl_21",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bugün birbirinize günün en ağır anını tek cümleyle anlatıp karşılığında sadece bir sarılma almaya ne dersiniz?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_fe_02",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Bu aralar onun kendi yüküyle başa çıkışında takdir ettiğin bir şey ne?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_fe_03",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Onun sormadan, sessizce senin işini kolaylaştırdığı bir an hangisiydi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_fe_04",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Bu hafta onun başka birine destek olurken gösterdiği bir incelik neydi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_fe_05",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Stresli bir günde bile seni güldürmeyi başardığı bir an hangisiydi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_yn_fe_07",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Yorgunken bile sana “senin günün nasıldı?” diye sorduğu bir an aklında mı?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_fe_08",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Onun zor bir şeyin üstesinden gelişini izlerken içinden ne geçti?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_mr_01",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Çocukken hastalanınca evde sana ne yapılırdı?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_yn_mr_03",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Stresliyken açtığın bir şarkı ya da tekrar tekrar izlediğin bir sahne var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_yn_mr_04",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Yorgun bir akşam sana en çok hangi yemek iyi gelir, kimin elinden olsun?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_yn_mr_05",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Hayatında zor bir dönemden seni çıkaran küçük bir alışkanlık var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_mr_07",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Ailende biri üzüldüğünde nasıl teselli edilirdi, bundan sende ne kaldı?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_mr_08",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Yardım istemek sana neden kolay ya da zor geliyor?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_mr_09",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Kötü bir gününde sana nasıl yaklaşmamı istersin? Bunu bana daha önce hiç söylemiş miydin?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_mr_10",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Hayatında “yalnız değilim” dediğin bir an hangisiydi?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_pr_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Stres sende ilk nasıl görünür?",
+   "options": [
+    "Susarım",
+    "Çok konuşurum",
+    "Kısa cevaplar veririm",
+    "Bir işe gömülürüm",
+    "Uykum değişir"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_pr_03",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Biri sana “ne yapabilirim?” diye sorunca genelde ne dersin?",
+   "options": [
+    "“Bir şey yok, iyiyim”",
+    "Açıkça söylerim",
+    "“Bilmiyorum ki”",
+    "“Sadece burada ol”"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_pr_05",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Ağlamak sana nasıl gelir?",
+   "options": [
+    "Rahatlatır",
+    "Utandırır",
+    "Pek ağlamam",
+    "Yalnızken olur"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_pr_08",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Zor bir dönemden sonra toparlandığını nasıl anlarsın?",
+   "options": [
+    "Yeniden plan yapmaya başlarım",
+    "İştahım yerine gelir",
+    "Yine şaka yapmaya başlarım",
+    "Müziği açarım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_sr_01",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir sorunla boğuşurken hangi desteği önce isterdin?",
+   "options": [
+    "Sessizce yanımda olunması",
+    "Bir fikir, bir akıl",
+    "Pratik bir yardım",
+    "Dikkatimin dağıtılması",
+    "Sarılmak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_sr_02",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bu dönem hangi dış yük sende en çok yer kaplıyor?",
+   "options": [
+    "İş ya da okul",
+    "Para",
+    "Aile",
+    "Sağlık",
+    "Yol ve trafik"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_sr_04",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Stresli bir haftada evde hangi işin senden alınması en çok rahatlatır?",
+   "options": [
+    "Yemek",
+    "Bulaşık",
+    "Market",
+    "Faturalar ve randevular",
+    "Ailelerle telefonlar"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_sr_07",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Destek isterken hangisi senin için en kolay?",
+   "options": [
+    "Açıkça söylemek",
+    "İma etmek",
+    "Mesajla yazmak",
+    "Sessiz kalıp fark edilmeyi beklemek",
+    "Şakayla söylemek"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_sr_10",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Stresliyken hangi cümleyi duymak sana en çok iyi gelir?",
+   "options": [
+    "“Buradayım”",
+    "“Ne istersen”",
+    "“Hallederiz”",
+    "“Haklısın, çok zor”",
+    "“Hadi biraz çıkalım”"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_ww_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin telefonda ailesiyle gergin bir konuşma yapıp kapattı. Ne yaparsın?",
+   "options": [
+    "Sormadan yanına oturup beklerim",
+    "“Anlatmak ister misin?” derim",
+    "Ona bir çay koyarım",
+    "Biraz yalnız kalmasına alan bırakırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_ww_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerinin yarın önemli bir sunumu var ve bu gece çok gergin. Ne yaparsın?",
+   "options": [
+    "Son bir kez birlikte üstünden geçeriz",
+    "Konuyu tamamen değiştiririm",
+    "Erken uyuması için ortamı hazırlarım",
+    "“Ne iyi gelir?” diye sorarım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_ww_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Zor gününü anlatırken partnerin hemen çözüm önermeye başladı; sen önce sadece anlatmak istiyordun. Ne yaparsın?",
+   "options": [
+    "“Şimdilik sadece dinler misin?” derim",
+    "Önerileri dinleyip sonra düşünürüm",
+    "Konuşmayı biraz sonraya bırakırım",
+    "Sarılmasını isterim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_ww_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Ay sonu geldi, kira ve faturalar sıkıştırıyor; ikiniz de gerginsiniz. Ne yaparsın?",
+   "options": [
+    "Oturup birlikte bir plan yaparız",
+    "Bu akşam parayı hiç konuşmayız",
+    "Ucuz ama güzel bir akşam ayarlarım",
+    "İlk adımı atıp hesapları açarım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_ww_06",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sen çok yorgunsun, partnerin de zor bir gün geçirmiş ve konuşmak istiyor. Ne yaparsın?",
+   "options": [
+    "Dinlerim, yorgunluğumu sonra söylerim",
+    "“Yarım saat dinlenip konuşalım mı?” derim",
+    "Yan yana uzanıp öyle konuşuruz",
+    "Yorgun olduğumu söyleyip kısa tutarız"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_ww_07",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bayram yaklaşıyor ve iki aile ziyareti partnerini şimdiden geriyor. Ne yaparsın?",
+   "options": [
+    "Programı birlikte sadeleştiririz",
+    "Ziyaretlerde yanından ayrılmam",
+    "Aramızda bir kaçış işareti belirleriz",
+    "Dönüşe ikimize bir akşam ayırırız"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_ww_09",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin, kaybettiği birinin yıldönümünde sessiz. Ne yaparsın?",
+   "options": [
+    "O kişiyi birlikte anarız",
+    "Gün boyu yanında olurum",
+    "“Bugün ne istersin?” diye sorarım",
+    "Ona kendi bildiği gibi bir gün bırakırım"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_yn_ww_10",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Önünde çok yoğun bir hafta var. Partnerine nasıl söylersin?",
+   "options": [
+    "Pazartesi baştan söylerim",
+    "Zor günleri tek tek anlatırım",
+    "Pek bir şey demem, kendim hallederim",
+    "“Bu hafta biraz huysuz olabilirim” derim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  }
+ ]
+}

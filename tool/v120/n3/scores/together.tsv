@@ -1,0 +1,77 @@
+id	D	M	B	K	G	min	pass	reason
+tg_aksama_kahvalti	93	87	85	92	86	70	0	Keyifli ama sıradan bir öğün; B ortalaması 90 altı. Uzak alternatif yok, P4 (Deniz-Can) K/G'de 80 altı.
+tg_cocukluk_tadi	92	90	93	84	86	70	0	Hikâyeli güzel fikir ama 45 dk birlikte pişirme; P4 için uzak seçenek yok, P3 yorgun ebeveyn K düşük, zor çocukluğu olan için G sınırda.
+tg_ilk_kez_tarif	88	89	90	86	90	78	0	"Evdekilerle" belirsiz (malzeme mi, ev halkı mı); tarif bulmak + 45 dk pişirme P3'te K 80 altı.
+tg_mum_isiginda_yemek	91	83	88	94	88	72	0	Klişe; P1 ve P2 M'de 80 altı, eşin ne yapacağına dair merak yok. P4 için uzak seçenek yazılmamış.
+tg_yer_sofrasi	92	85	85	92	87	72	0	Sevimli ama yemekten öteye geçmiyor; M ve B 90 altı, P4 uzak seçenek yok.
+tg_pencere_onunde_ihlamur	92	80	85	95	90	72	0	Sakin ama merak yaratmıyor; P2 "ıhlamur"a uzak, P1 sıkılır; M ve B 90 altı.
+tg_mercimek_filizi	88	82	82	94	88	72	0	Nostaljik ama bağdan çok çocuk etkinliği; P1/P8 M'de 80 altı, B ortalaması düşük, P4 paylaşamaz.
+tg_ani_kavanozu	88	85	90	90	88	76	0	Pinterest klişesi; P1 ve P2 M'de 80 altı, P4 tek kavanozu paylaşamaz.
+tg_sekilli_kurabiye	92	88	87	82	85	68	0	45 dk mutfak; P4 yapamaz, P3 ve P8 için K düşük, B 90 altı.
+tg_icecek_icadi	88	87	85	88	87	74	0	Eğlenceli ama "isim koymak" yapay; M ve B 90 altı, P4 ortak içecek yapamaz.
+tg_bir_el_tavla	95	86	85	88	87	70	0	Doğal ama oyun ötesine geçmiyor, B 90 altı; P4 uzaktan tavla için seçenek yok, P7/P2'de M düşük.
+tg_eski_kutu	91	91	92	84	86	70	0	Hikâye çıkaran güzel fikir; ama P4 birlikte karıştıramaz, P2 yurtta/kirada eski kutu yok; K ve G 90 altı.
+tg_uydurma_kahve_fali	94	92	90	90	90	82	1	Çok Türk ve eğlenceli; uydurarak güzel dilekler söylemek sıcaklık yaratır. P3 fala mesafeli (G 82), P4 fincan fotoğrafıyla yapar; sınırda geçer.
+tg_sakli_not	92	92	93	94	93	82	1	Küçük, sürprizli, eşin ne yazdığı merak ettiriyor; uzak seçenek var. P6 Tolga yazmaya biraz zorlanır ama kısa.
+tg_esyaya_reklam	87	88	86	84	86	72	0	Telefonla film çekmek P8'e yabancı, P3'e garip; P4 birlikte çekemez. D, M, B, K 90 altı.
+tg_bakmadan_portre	93	93	90	95	94	82	1	Kısa, komik, ekranda da olur; uzun uzun yüzüne bakmak sıcaklık katar. P8 çizimde biraz çekingen.
+tg_ilk_zamanlar	95	91	94	95	93	83	1	Her çiftin karşılığı var, hatırlamak sıcaklık yaratır; P2 için 7 ay bile yeterli, P4 ekranda paylaşır.
+tg_bir_sarkilik_dans	91	84	88	93	86	74	0	Tatlı ama merak yok; P6 Tolga ve P3 için utandırıcı olabilir, P4 ekranda dans zayıf; M ve G 90 altı.
+tg_isim_sehir	95	85	84	96	95	76	0	Bildik bir oyun; konuşmayı uzatmıyor, B ve M 90 altı, P6 Burcu için boşlukta kalır.
+tg_sessiz_sinema	93	86	84	90	93	76	0	İki kişiyle sessiz sinema zayıf; B ve M 90 altı.
+tg_kucuk_bir_ders	91	90	92	90	93	82	1	Birlikte genişleme; her çiftin öğretecek bir şeyi var, ekranda da olur. P6'da öğretmen-öğrenci gerilimi küçük risk.
+tg_bir_yil_sonraya_not	92	93	93	91	90	80	1	Merak ve sıcaklık yüksek; P6 için "bir yıl sonra" yükü ve P2 için erken sayılabilir, G sınırda geçer.
+tg_sirayla_sarki	94	93	94	92	95	84	1	Sırayla açılma ve hikâye; her yaşa ve uzak çifte uyar. Bizim verideki en iyi sorularla aynı çizgide.
+tg_ikinizin_armasi	86	87	89	86	90	76	0	"Arma" kitabi, P8 ve P3'e yabancı, P1'e etkinlik kokuyor; D, M, K 90 altı.
+tg_zaman_cizginiz	91	90	94	84	88	74	0	Bağ yüksek ama 45 dk; P3 yorgun, P8 30 yıl çok uzun, P6 kavgaları hatırlatabilir; K ve G 90 altı.
+tg_haftanin_zaferi	93	90	92	95	94	82	1	Kısa, sıcak, iyi haberi kutlama (Gable); çay bardağı tokuşturmak çok Türk. P1 için "zafer" biraz süslü.
+tg_kisa_mektup	91	93	94	87	88	76	0	Bağ yüksek ama P6 Tolga için aynı anda okunan mektup baskı yaratır, P2 cringe riski; K ve G 90 altı.
+tg_onun_ugrasi	87	88	91	85	90	78	0	Cümle hantal; P3'ün uğraşı yok, "bu akşam" bir hobiye katılmak her zaman mümkün değil; D, M, K 90 altı.
+tg_cocukluk_pozu	93	94	91	90	93	82	1	Çok eğlenceli, yan yana kare uzaktan da olur; P2/P4 fotoğrafı aileden istemek zorunda, K sınırda.
+tg_birlikte_masal	88	87	87	88	91	76	0	"Saçma masal" P3 ve P8'e çocukça; D, M, B 90 altı.
+tg_avaz_avaz	93	85	86	92	87	74	0	Eğlenceli ama bağ zayıf; P6 Tolga ve P3 (uyuyan çocuklar) için utanç/zor, M ve B 90 altı.
+tg_kagittan_kus	88	84	85	86	92	76	0	Video izleyip katlamak bir el işi; merak ve bağ zayıf, P1 sıkılır.
+tg_yeni_bir_dilde	88	84	86	92	92	74	0	Klişe ("seni seviyorum" çevirileri); P1 ve P2 M'de 80 altı.
+tg_bir_gun_gidilecek	93	93	93	93	94	84	1	Hayal ve "neden orası" sohbeti; her bütçeye ve uzak çifte uyar.
+tg_hayalinizdeki_ev	91	90	90	88	84	74	0	Birlikte yaşamayı varsayıyor (kural 5); P2 için erken, P6 kavgalı dönemde yüklü; G 90 altı.
+tg_ellerinizin_resmi	86	82	88	92	90	74	0	El işi klişesi; P2 cringe, P1 sıkılır; D ve M 90 altı.
+tg_kucuk_bir_gelenek	89	88	94	87	91	78	0	Ortak ritüel güçlü ama "haftanın bir akşamına ait" kitabi; P6 Tolga için bağlayıcı taahhüt; D, M, K 90 altı.
+tg_gizli_yetenek	93	88	87	86	93	76	0	Uzun çiftlerde (P8, P3) "kimsenin bilmediği" yetenek yok; K, M, B 90 altı.
+tg_hayali_lokanta	90	88	87	85	93	78	0	Yaratıcı ama yazma emeği; P3 ve P8 için K düşük, B 90 altı.
+tg_ikinizin_sozlugu	93	92	95	91	94	84	1	İç şakalar ve lakaplar tam bağ malzemesi; 7 aylık da 30 yıllık da bulur.
+tg_tanisma_cizgi_roman	89	89	91	85	89	78	0	Çizim emeği P8 ve P3'e ağır; K, D, M 90 altı.
+tg_ne_iyi_gelir	88	87	94	93	93	80	0	Ürün sahibinin doğal bulmadığı "beş dakikalık sevgi hediyesi" çizgisine yakın; M ve D 90 altı.
+tg_su_siralar_heyecan	93	93	94	95	95	85	1	Verimizde en çok konuşma açan sorulardan; dinleyenin soruları vurgusu güzel.
+tg_sarkiyi_uyarlamak	88	88	87	84	91	76	0	Yaratıcı emek ister; P3 ve P8 için K ve D düşük.
+tg_guzel_bir_fotograf	90	88	90	85	85	72	0	P4 birbirini çekemez; fotoğraf çekilmekten hoşlanmayanlar (P6 Tolga) rahatsız; K ve G 90 altı.
+tg_en_cok_gulduklerimiz	95	93	95	94	94	85	1	Verimizdeki en iyi sorulardan; P6 için de onarıcı, herkesin cevabı var.
+tg_tarif_defteri	88	84	88	90	90	76	0	Başlatma işi, merak az; P2 öğrenci için uzak; M ve D 90 altı.
+tg_ikinizin_gazetesi	88	90	89	83	91	76	0	30 dk yazı; P3 ve P8 için K düşük, D 90 altı.
+tg_ayna_oyunu	85	86	85	94	89	72	0	P3 ve P8'e çocukça, P6 Tolga'ya garip; D, M, B 90 altı.
+tg_seni_dusundum	92	93	95	90	92	80	1	Algılanan karşılık ve "seni düşündüm" sıcaklığı; P8 için K sınırda ama geçer.
+tg_anlatilani_cizmek	89	92	87	87	94	78	0	Eğlenceli ama oyun ötesine geçmiyor; B ve K 90 altı, P8 çizimde zorlanır.
+tg_haftanin_fotograflari	94	91	92	95	95	82	1	Kısa, uzaktan ve yakından olur, hikâye merak ettirir; P8 az fotoğraf çeker.
+tg_cocukluk_sokagi	92	93	94	87	89	76	0	Merak yüksek ama haritada sokak bulmak P8'e zor (K 80 altı); zor çocukluk için G sınırda.
+tg_esyanin_hikayesi	91	87	87	95	95	80	0	Sıradan eşya çoğu zaman hikâyesiz; M ve B 90 altı.
+tg_ortak_sarki_listesi	92	87	90	88	92	78	0	Uygulama gerektirir, P8 için K 80 altı; M 90 altı.
+tg_sabaha_sesli_mesaj	87	90	91	92	92	78	0	Aynı evde yaşayanlara (P1, P3, P8) yapay gelir, D 90 altı.
+tg_en_komigi	94	90	87	96	94	80	0	Hafif; bağ kısa sürer, P6 Burcu boşlukta kalır; B 90 altı.
+tg_bugunden_uc_an	90	86	92	96	95	78	0	"Küçük şeyler çok şey söyler" genel; P1 sıkılır, M 90 altı.
+tg_tanistiginiz_yil	93	88	90	94	92	76	0	P2 için tanıştıkları yıl bu yıl, nostalji yok; M 90 altı, P2'de 80 altı.
+tg_ilk_mesajlar	93	94	94	87	90	76	0	Güçlü ama P8'in mektubu, P3'ün eski mesajları büyük ihtimalle yok; K 90 altı, P8 80 altı.
+tg_ayni_ani_iki_kalem	91	94	93	90	90	82	1	Ortak anı ve farklı hatırlama gerçekten merak ettirir; P6 için "yanlış hatırlıyorsun" riski küçük.
+tg_iki_dogru_bir_yalan	92	90	87	93	88	78	0	Oyun düzeyinde kalıyor; güven sorunu yaşayan P6 için "yalan" çerçevesi rahatsız; B ve G 90 altı.
+tg_haritada_rastgele	88	89	86	85	92	74	0	Sokak görünümü P8'e yabancı; B, K, D 90 altı.
+tg_mirildanilan_sarki	93	88	84	96	95	76	0	Eğlenceli bilmece ama bağ zayıf; B ve M 90 altı.
+tg_yillar_once_bugun	90	88	88	87	92	76	0	Telefon özelliğine bağlı, P8 ve P3'te K düşük; M ve B 90 altı.
+tg_cocukluk_jenerikleri	94	92	90	92	95	84	1	Nostalji kahkaha ve hikâye açar; her yaş kuşağının jeneriği var, uzaktan da olur.
+tg_bu_aksamin_gokyuzu	90	83	88	94	94	76	0	Klişe; P1 ve P2 M'de 80 altı.
+tg_mahallede_turist	92	92	90	86	88	78	0	Eğlenceli genişleme ama P3 çocuklarla 30 dk zor, P4 için uzak seçenek yok; K ve G 90 altı.
+tg_sokaktan_sicak	95	86	86	90	86	72	0	Doğal ama sıradan bir yürüyüş; P4 yapamaz, M ve B 90 altı.
+tg_yeni_pastane	93	90	87	85	89	78	0	45 dk dışarı; P3 için K düşük, B 90 altı.
+tg_banktan_hikayeler	90	92	88	88	87	72	0	Eğlenceli ama P4 için uzak seçenek yok, P3 başkaları hakkında konuşmayı dedikodu sayar; B, K, G 90 altı.
+tg_bir_rengin_pesinde	88	87	86	90	92	76	0	Fotoğraf oyunu; merak ve bağ zayıf, P8 için anlamsız.
+tg_ilk_zamanlarin_yeri	91	91	95	84	88	74	0	Bağ çok yüksek ama 45 dk; P3 çocuklarla, P8 için yer uzak ya da yok; K 90 altı.
+tg_vitrinden_hediye	92	92	91	88	85	72	0	Merak güzel ama P4 birlikte yürüyemez, P3 için para çağrışımı; K ve G 90 altı.
+tg_marketten_surpriz	93	87	86	91	87	74	0	Sevimli ama hafif; P4 uzak seçenek yok, M ve B 90 altı.
+tg_tek_kulaklik	88	84	88	90	86	74	0	Film klişesi; P8 tek kulaklığa yabancı, P2 cringe; D, M, G 90 altı.

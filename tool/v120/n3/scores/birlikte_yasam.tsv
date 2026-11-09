@@ -1,0 +1,43 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_bl_gs_01	92	90	90	93	92	86	1	Geçti: sade akşam sorusu, eşin eve dönüş ihtiyacı merak edilir; P2/P4'te merak sınırda (ortak ev yok).
+v120_n3_bl_gs_02	92	86	84	94	90	80	0	Kaldı: cevap tek kelimede biter ('bulaşık'), eşin cevabı merak ettirmez, bağ zayıf (M86 B84); P3'te ev işi yükü/cinsiyet rolü açar. İşe değil kişiye bağlanırsa geçebilir, yoksa at.
+v120_n3_bl_gs_03	92	93	94	91	92	86	1	Geçti: sevildiğini hissettiren küçük şey; eşin cevabı hem merak edilir hem işe yarar. P4'te 'evde' biraz zorlar.
+v120_n3_bl_gs_04	92	92	90	91	92	88	1	Geçti: 'takılmak' çok doğal, çocukluktan sevimli bir hikâye çıkarır. 'Var mıydı?' evet/hayır kapısı küçük bir zayıflık.
+v120_n3_bl_gs_05	94	92	90	94	93	89	1	Geçti: gizli küçük keyifleri açığa çıkarır, herkes hemen cevaplar.
+v120_n3_bl_ht_01	89	90	89	96	90	84	0	Kaldı: 'ikimize ayrı yorgan' yamuk Türkçe (D89); P5'te evlilik öncesi aynı yatak hassas. 'Uyurken: tek yorgan mı, ayrı ayrı yorgan mı?' diye düzeltilirse geçebilir.
+v120_n3_bl_ht_03	93	91	91	95	92	90	1	Geçti: gerçek ikilik (romantik ritüel / pratiklik), birlikte yatma alışkanlığını konuşturur.
+v120_n3_bl_ht_04	95	91	90	96	92	88	1	Geçti: misafirlik kültüründe gerçekten iki tarafı olan ikilik; P3/P5'te aile ziyaretine dokunur ama hafif.
+v120_n3_bl_ht_06	95	90	91	96	94	89	1	Geçti (sınırda): sofra ritüeli üzerine gerçek ikilik; uzun süredir birlikte yaşayanlar cevabı kısmen biliyor (M90).
+v120_n3_bl_ht_08	94	93	92	94	92	90	1	Geçti: iki tarafı da çekici, hayal kurduran ikilik; istem tam 70 karakter sınırında.
+v120_n3_bl_ht_09	92	91	91	95	92	88	1	Geçti: yakınlık / kendine alan dengesini hafifçe açar; by_05 ile aynı tema, temiz olan bu.
+v120_n3_bl_ht_11	92	87	88	96	94	85	0	Kaldı: klişe kış tablosu, 'çay eşliğinde' kitap dili; 'sohbet' tarafı doğru cevap gibi; ht_06 ile aynı akşam ritüeli alanı (M87 B88.5). Daha az beklenen bir ikiliğe çevrilmeli ya da at.
+v120_n3_bl_ht_13	92	90	90	96	92	86	1	Geçti (sınırda): 'biraz dağınıklık daha mı sıcak' iki tarafı da çekici kılar; P6'da düzen kavgasına hafif dokunur.
+v120_n3_bl_ht_14	94	92	91	94	91	86	1	Geçti: gelecek hayali açar; P4'te 'kim taşınacak' gerginliğine değdiği için G sınırda.
+v120_n3_bl_ht_15	94	88	89	96	94	85	0	Kaldı: dekor zevki; birlikte yaşayanlar cevabı biliyor, gençlere sönük (M87.6 B88.6). At.
+v120_n3_bl_ht_16	92	94	94	94	94	92	1	Geçti: bakım ihtiyacını hafifçe açan gerçek ikilik; eşin seçimi gerçekten merak edilir.
+v120_n3_bl_hg_01	96	91	90	97	94	88	1	Geçti: sevimli, suçlamasız; P3'te ev işi cinsiyet rolüne hafif dokunur.
+v120_n3_bl_hg_02	96	92	91	97	96	90	1	Geçti: tatlı, gülümseten bir an.
+v120_n3_bl_hg_03	95	89	88	96	93	86	0	Kaldı: konuşma tek cümlede biter, ortak evi olmayan P2/P4 için gözlem yok (M88.6 B88). Daha hikâye çıkaran bir ev anına çevrilmeli ya da at.
+v120_n3_bl_hg_04	96	93	91	97	96	90	1	Geçti: alıntı cümle çok doğal; gülerek tartışılır.
+v120_n3_bl_hg_06	96	91	90	97	94	89	1	Geçti (sınırda): şakacı, suçlamasız; bağ tam 90.
+v120_n3_bl_hg_07	95	92	92	96	94	90	1	Geçti: çok yerli ve sıcak bir misafirlik anı.
+v120_n3_bl_hg_08	96	92	90	97	94	89	1	Geçti: sevimli bir huy; kusur avından çok şaka.
+v120_n3_bl_by_01	93	92	91	94	92	88	1	Geçti: düzenli mi kontrolcü mü, gerçekten tartışmalı; talk ikinize çeviriyor.
+v120_n3_bl_by_03	92	92	90	92	90	85	1	Geçti (sınırda): 'ayrı odada uyumak' gerçekten tartışmalı, talk yargısız; P3/P5 muhafazakâr, P6 terk kaygısı yüzünden G 90.1.
+v120_n3_bl_by_04	93	93	91	94	94	90	1	Geçti: komik ve tartışmalı; talk 'kendi köşem' sohbetini sıcak açar.
+v120_n3_bl_by_05	93	91	89	91	90	80	0	Kaldı: talk ('aynı evde ayrı vakit: huzur mu uzaklık mı') ht_09 ile neredeyse aynı soru; P6'nın (Tolga geri çekilir) yarasına birebir basar (G80, B88.9). Başka bir gri alana çevrilmeli ya da at.
+v120_n3_bl_by_06	92	93	92	93	91	84	1	Geçti: özen mi kontrol mü, gerçekten tartışmalı; talk suçlamıyor. P6'da hassas (84).
+v120_n3_bl_by_07	93	92	91	93	94	90	1	Geçti: rahatlık mı ilgisizlik mi; talk 'vazgeçilmez' ile güzel kapanıyor.
+v120_n3_bl_by_08	95	92	91	95	95	90	1	Geçti: çalışkanlık mı düşüncesizlik mi; talk sabah ritüelini konuşturur.
+v120_n3_bl_by_09	93	92	91	94	94	89	1	Geçti: titizlik mi pasif eleştiri mi, gerçekten tartışmalı; talk eğlenceli.
+v120_n3_bl_fe_01	92	92	94	91	91	85	1	Geçti: yorgunluk anındaki şefkati takdir ettirir; kavgalı P6'da bir şey bulamama riski.
+v120_n3_bl_fe_02	94	91	91	92	92	87	1	Geçti: küçük ev huyuna sıcak takdir; P4 'evdeki' kısmında zorlanır.
+v120_n3_bl_fe_03	93	93	94	90	91	86	1	Geçti (sınırda): tam Algoe tarzı, merak yüksek; K tam 90 (bir örneği hatırlamak birkaç saniye alır, P4/P6 zorlanır).
+v120_n3_bl_fe_04	95	93	93	94	92	86	1	Geçti: tatlı, hemen akla gelen ayrıntı; uzaktan da (uykulu ses) cevaplanır.
+v120_n3_bl_md_01	96	92	92	94	93	91	1	Geçti (depth 1): sade, anı çağıran, eşi tanıtan başlangıç.
+v120_n3_bl_md_02	94	91	91	92	93	90	1	Geçti (depth 1, sınırda): nostaljik, hikâye çıkarır; md_01'e yakın ama daha geniş.
+v120_n3_bl_md_03	95	88	90	93	94	87	0	Kaldı: fe_01 (yorgunken iyi gelen), gs_01 (eve gelince ilk on dakika) ve gs_03 ile aynı cevabı çağırır ('sarılma, duş, çay'); yakın tekrar, M88.5; depth 2 kadar derin de değil. Kendine özgü bir depth 2 sorusuyla değiştirilmeli.
+v120_n3_bl_md_04	90	91	93	90	91	86	1	Geçti (sınırda): aile ritüellerini konuşturur (Fiese); P3/P8 için 'sürdürmek isterdin' kipi geç kalmış ('sürdürüyorsun' daha iyi), K tam 90.
+v120_n3_bl_md_05	93	91	91	91	94	89	1	Geçti (depth 2): somut ve kişisel; taşınma hayali kuranlarda çok iyi, P8'de varsayımsal.
+v120_n3_bl_md_06	92	93	94	90	90	84	1	Geçti (depth 3): alan ihtiyacını suçlamadan açar; 'kolay mı gelir' evet/hayır kapısı ve P6 hassasiyeti yüzünden sınırda.
+v120_n3_bl_md_07	92	93	94	90	90	84	1	Geçti (depth 3, sınırda): sessizliği yargısız konuşturur; uzaktan da cevaplanır; G tam 90.

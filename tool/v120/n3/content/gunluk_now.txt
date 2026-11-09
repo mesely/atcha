@@ -1,0 +1,30 @@
+// Neşter III — şimdi ve bu hafta
+@ pack=gunluk tone=light depth=1 construct=curiosity te=merak fu=curiosity
+
+# v120_n3_gn_gz_06 daily construct=responsiveness depth=2 te=duyarlılık fu=validate
+tr: Bu aralar biri sana “nasılsın” dese, dürüst cevabın ne olurdu?
+// skor D95 M95 B95 K91 G93 min85
+
+# v120_n3_gn_gz_15 daily construct=play depth=1 te=neşe fu=curiosity
+tr: Yarın bir günlüğüne yer değiştirsek, benim günümde en çok neyi zor bulurdun?
+// skor D94 M95 B93 K92 G94 min85
+
+# v120_n3_gn_gz_25 daily construct=capitalization depth=1 te=neşe fu=capitalize
+tr: Bu haftanın en güzel beş dakikası hangisiydi?
+// skor D95 M94 B93 K93 G96 min87
+
+# v120_n3_gn_gz_49 daily construct=self_disclosure depth=1 te=hayal fu=curiosity ev=aron_1997
+tr: Bu aralar en çok neyin hayalini kuruyorsun?
+// skor D95 M93 B91 K92 G95 min85
+
+# v120_n3_gn_gz_57 daily construct=play depth=1 te=neşe fu=curiosity
+tr: Bu aralar hangi konuda hâlâ çocuk gibisin?
+// skor D94 M93 B90 K92 G94 min84
+
+# v120_n3_gn_gz_63 daily construct=appreciation depth=1 te=takdir fu=validate ev=algoe_2016
+tr: Şu sıralar bende tatlı tatlı kıskandığın şey ne?
+// skor D93 M95 B93 K91 G92 min83
+
+# v120_n3_gn_gz_75 daily construct=self_expansion depth=1 te=hayal fu=action ev=aron_2000
+tr: Yarın ikimizin de hiçbir işi olmasa, ilk nereye giderdik?
+// skor D94 M93 B93 K93 G94 min84

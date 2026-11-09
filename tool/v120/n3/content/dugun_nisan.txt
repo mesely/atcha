@@ -1,0 +1,178 @@
+// Neşter III — dugun_nisan
+// ---- Günün sorusu
+@ pack=dugun_nisan tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_dn_gs_02 daily construct=play te=neşe from=k_dn_pr_03
+tr: Bir düğünde ailenden ilk kim ağlar?
+// skor D97 M94 B90 K97 G93 min84
+
+# v120_n3_dn_gs_06 daily depth=2 construct=shared_meaning ev=fiese_2002 from=k_dn_d_08
+tr: Düğün geleneklerinden hangisini yaşatmak, hangisini geride bırakmak isterdin?
+// skor D93 M95 B93 K91 G91 min82
+
+// ---- Hızlı Tur
+@ pack=dugun_nisan tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_dn_ht_01 hizli_tur construct=shared_meaning te=merak
+tr: Düğün dediğin: gelenler için mi, evlenenler için mi? // Gelenler için // Evlenenler için
+// skor D95 M94 B92 K96 G93 min84
+
+# v120_n3_dn_ht_02 hizli_tur construct=self_expansion te=hayal ev=aron_2000
+tr: Aynı parayla: kalabalık bir düğün mü, uzun bir yolculuk mu? // Kalabalık bir düğün // Uzun bir yolculuk
+// skor D96 M95 B92 K96 G92 min83
+
+# v120_n3_dn_ht_03 hizli_tur construct=shared_meaning te=yakınlık
+tr: Düğün günü: ömrün en güzel günü mü, güzel günlerden biri mi? // Ömrün en güzel günü // Güzel günlerden biri
+// skor D94 M93 B93 K95 G92 min83
+
+# v120_n3_dn_ht_04 hizli_tur construct=self_disclosure te=yakınlık
+tr: Nikâhta “evet” derken: gözlerin mi dolar, gülmeye mi başlarsın? // Gözlerim dolar // Gülmeye başlarım
+// skor D95 M92 B91 K95 G92 min83
+
+# v120_n3_dn_ht_06 hizli_tur construct=self_disclosure te=yakınlık
+tr: Evlilik kararı: sürpriz bir teklifle mi, birlikte konuşarak mı? // Sürpriz teklifle // Konuşarak
+// skor D94 M93 B92 K95 G92 min83
+
+# v120_n3_dn_ht_07 hizli_tur construct=shared_meaning te=merak ev=fiese_2002
+tr: Nikâh şahidi: en eski dostun mu, aileden biri mi? // En eski dostum // Aileden biri
+// skor D95 M93 B92 K95 G92 min83
+
+# v120_n3_dn_ht_08 hizli_tur construct=shared_meaning from=v107_tr_03
+tr: Düğünde takı yerine IBAN paylaşmak: gayet mantıklı mı, biraz garip mi? // Gayet mantıklı // Biraz garip
+// skor D95 M95 B90 K96 G91 min82
+
+# v120_n3_dn_ht_09 hizli_tur te=yakınlık
+tr: İlk dans: provalı bir koreografi mi, sarılıp sallanmak mı? // Provalı koreografi // Sarılıp sallanmak
+// skor D95 M93 B91 K96 G91 min82
+
+# v120_n3_dn_ht_10 hizli_tur construct=shared_meaning ev=fiese_2002
+tr: Söz, nişan, düğün: üçü de olsun mu, biri yeter mi? // Üçü de olsun // Biri yeter
+// skor D95 M94 B91 K95 G90 min80
+
+# v120_n3_dn_ht_12 hizli_tur construct=self_disclosure
+tr: Düğün günü: her şey dakikası dakikasına mı, biraz doğaçlama mı? // Dakikası dakikasına // Biraz doğaçlama
+// skor D95 M92 B90 K96 G96 min86
+
+// ---- Hangimiz Daha...?
+@ pack=dugun_nisan tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_dn_hg_01 who_more from=v120_n2_dn_hg_01
+tr: Hangimiz bir düğünde pistten çok yemek masasını sever?
+// skor D97 M92 B90 K98 G96 min86
+
+# v120_n3_dn_hg_02 who_more from=v120_n2_dn_hg_02
+tr: Hangimiz bir düğün masasında kimin kimin nesi olduğunu ilk çözer?
+// skor D97 M93 B90 K97 G96 min86
+
+# v120_n3_dn_hg_03 who_more ev=alea_2007 from=v120_n2_dn_hg_04
+tr: Hangimiz düğünden dönüş yolunda bütün gecenin özetini çıkarır?
+// skor D96 M94 B92 K97 G96 min86
+
+# v120_n3_dn_hg_04 who_more te=yakınlık from=v120_n2_dn_hg_06
+tr: Hangimiz bir düğünde çocuk masasına kaçıp çocuklarla oynar?
+// skor D96 M93 B91 K97 G95 min85
+
+# v120_n3_dn_hg_07 who_more
+tr: Hangimiz bir düğüne ne giyeceğine son dakikada karar verir?
+// skor D97 M92 B90 K98 G94 min84
+
+# v120_n3_dn_hg_08 who_more te=yakınlık
+tr: Hangimiz bir nikâhta çiftten bile çok heyecanlanır?
+// skor D95 M93 B91 K96 G94 min84
+
+# v120_n3_dn_hg_09 who_more
+tr: Hangimiz nikâh şekerini cebine atıp eve getirir?
+// skor D96 M92 B90 K98 G96 min86
+
+// ---- Hangi Bayrak?
+@ pack=dugun_nisan tone=deep depth=2 construct=family_boundaries te=merak fu=curiosity
+
+# v120_n3_dn_by_01 red_green from=v120_n2_dn_by_01
+tr: Biri, düğün masrafının çoğunu kendi ailesi karşıladığı için salonu ve menüyü ailesinin seçmesini doğal buluyor.
+talk: Biri bize maddi destek olsa, kararlarda ne kadar söz hakkı olmalı sence?
+// skor D94 M95 B91 K91 G90 min80
+
+# v120_n3_dn_by_03 red_green construct=shared_meaning from=v120_n2_dn_by_03
+tr: Biri, hayalindeki düğün için kredi çekiyor; “hayatta bir kez olacak” diyor.
+talk: Hayatta bir kez olan bir gün için ne kadar harcamak sana doğru gelir?
+// skor D95 M95 B90 K93 G92 min83
+
+# v120_n3_dn_by_05 red_green tone=light construct=shared_meaning from=v120_n2_dn_by_06
+tr: Biri, düğününde misafirlerden telefonlarını cepte tutmalarını rica ediyor; fotoğrafları yalnızca fotoğrafçı çekecek.
+talk: Güzel bir anı yaşarken fotoğrafını çekmek mi, sadece o anda kalmak mı sana daha iyi gelir?
+// skor D93 M93 B90 K94 G95 min86
+
+# v120_n3_dn_by_06 red_green construct=support te=destek from=v120_n2_dn_by_07
+tr: Biri, düğün hazırlığındaki bütün kararları “sen daha iyi bilirsin” diyerek sevgilisine bırakıyor.
+talk: Ortak bir işte kararları bölüşmek mi, birimize bırakmak mı bize daha iyi gelir?
+// skor D95 M94 B92 K92 G90 min80
+
+# v120_n3_dn_by_07 red_green from=v120_n2_dn_by_08
+tr: Biri, kız isteme yerine iki aileyi bir restoranda, tuzlu kahvesiz, sade bir akşam yemeğinde tanıştırıyor.
+talk: Aileler ilk kez tanışırken sence en güzel ortam nasıl olur?
+// skor D94 M95 B91 K92 G90 min80
+
+# v120_n3_dn_by_08 red_green tone=light construct=self_disclosure te=neşe from=v120_n2_dn_by_09
+tr: Biri, nikâh şahidi olduğu arkadaşının düğününde mikrofonu alıp çiftin tanışmasıyla ilgili utandırıcı bir anıyı anlatıyor.
+talk: Kalabalıkta biri bize takılsa, nasıl bir şaka seni güldürür, nasıl bir şaka utandırır?
+// skor D94 M93 B91 K92 G91 min82
+
+// ---- Fark Ettim
+@ pack=dugun_nisan tone=light depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_dn_fe_01 fark_ettim ev=algoe_2016 from=v120_n2_dn_gs_05
+tr: Partnerinin kalabalık bir davette seni gururlandıran hangi hâlini hatırlıyorsun?
+// skor D93 M93 B95 K90 G93 min82
+
+# v120_n3_dn_fe_02 fark_ettim construct=responsiveness ev=algoe_2016
+tr: Partnerinin senin sevdiklerine gösterdiği hangi incelik gözünden kaçmadı?
+// skor D94 M92 B94 K91 G92 min82
+
+# v120_n3_dn_fe_03 fark_ettim te=neşe ev=algoe_2016
+tr: Partnerinin gönülden eğlendiği anlarda en çok neyini seviyorsun?
+// skor D95 M92 B93 K93 G94 min84
+
+# v120_n3_dn_fe_04 fark_ettim ev=algoe_2016
+tr: Partnerinin “hallederim” deyip gerçekten hallettiği son şey neydi?
+// skor D94 M91 B93 K94 G93 min84
+
+# v120_n3_dn_fe_05 fark_ettim construct=responsiveness ev=algoe_2016
+tr: Önemli bir günden önce partnerinin yaptığı hangi küçük şey seni çok mutlu etti?
+// skor D94 M92 B94 K91 G93 min83
+
+// ---- Merdiven
+@ pack=dugun_nisan tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_dn_md_01 merdiven depth=1 te=neşe ev=sprecher_2013 from=v120_dn_md_01
+tr: Çocukken bir düğünde yaptığın bir yaramazlığı hatırlıyor musun?
+// skor D96 M94 B91 K93 G96 min85
+
+# v120_n3_dn_md_02 merdiven depth=1 te=neşe ev=sprecher_2013 from=v120_dn_md_02
+tr: Düğünlerde hep dört gözle beklediğin an hangisi?
+// skor D95 M91 B90 K95 G95 min84
+
+# v120_n3_dn_md_04 merdiven depth=2 te=hayal ev=sprecher_2013 from=v120_dn_md_07
+tr: Bir düğünde “ben de böyle bir an isterdim” dediğin oldu mu?
+// skor D95 M95 B93 K91 G90 min80
+
+# v120_n3_dn_md_05 merdiven depth=2 te=yakınlık ev=sprecher_2013 from=v120_dn_md_06
+tr: Düğünlerde çalınca seni hep duygulandıran bir şarkı var mı?
+// skor D96 M93 B91 K93 G96 min86
+
+# v120_n3_dn_md_06 merdiven depth=2 construct=shared_meaning te=yakınlık ev=alea_2007
+tr: Bir düğün konuşmasında bizim hikâyemiz anlatılsa, hangi an kesin geçsin isterdin?
+// skor D93 M97 B96 K90 G91 min81
+
+# v120_n3_dn_md_07 merdiven depth=3 tone=deep te=yakınlık ev=aron_1997 from=v120_dn_md_09
+tr: Bir düğünde “keşke o da burada olsaydı” dediğin biri oldu mu?
+// skor D95 M93 B95 K90 G91 min82
+
+# v120_n3_dn_md_08 merdiven depth=3 tone=deep construct=support te=destek ev=laurenceau_1998 from=v120_n2_dn_md_02
+tr: Düğün gibi büyük bir konuda ailenle ters düşsen, nasıl yanında olmamı isterdin?
+// skor D94 M93 B95 K90 G90 min81
+
+# v120_n3_dn_md_10 merdiven depth=3 tone=deep construct=shared_meaning te=yakınlık ev=aron_1997
+tr: Yıllar sonra bize bakanlar “onlar hâlâ…” diye ne desin isterdin?
+// skor D94 M95 B96 K91 G93 min84
+
+// ÖZET: kaynak 62 madde; tutulan (aynen) 7, yeniden yazılan 16, yeni 21, atılan 39; aile başına sayılar: daily 5, hizli_tur 11, who_more 7, red_green 8, fark_ettim 5, merdiven 8 (depth1 2, depth2 3, depth3 3); predict, what_would_you_do ve sirala kapandı; toplam 44

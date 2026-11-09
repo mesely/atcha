@@ -1,0 +1,51 @@
+# tg_iki_cay_telefonsuz minutes=10 setting=evde photo=no construct=responsiveness kind=yap remote=no
+title: İki çay, telefonsuz
+tr: Çayı demleyip balkonda ya da pencere önünde, telefonlar içeride, on dakika yan yana oturmaya ne dersiniz?
+// skor D95 M90 B93 K96 G97 min86
+
+# tg_gozu_kapali_tadim minutes=10 setting=evde photo=no construct=play kind=yap remote=no
+title: Gözü kapalı tadım
+tr: Mutfaktan üç küçük şey seçip birbirinize gözü kapalı tattırmaya ne dersiniz? Bilemeyen bir sonraki çayı demler.
+// skor D93 M93 B90 K95 G93 min84
+
+# tg_ellere_iki_dakika minutes=10 setting=evde photo=no construct=support kind=yap remote=no
+title: Ellere iki dakika
+tr: Gün boyu çalışan ellerinize biraz krem sürüp birbirinize ikişer dakika el masajı yapmaya ne dersiniz?
+// skor D93 M90 B94 K96 G91 min82
+
+
+
+# tg_bir_sarkilik_yavas_dans minutes=10 setting=evde photo=no construct=responsiveness kind=flort remote=no
+title: Bir şarkılık yavaş dans
+tr: Işıkları kısıp sevdiğiniz bir şarkıda salonun ortasında yavaş bir dans etmeye ne dersiniz? Adımları bilmek gerekmiyor.
+// skor D95 M91 B95 K95 G92 min84
+
+# tg_bir_dakika_goz_goze minutes=10 setting=evde photo=no construct=responsiveness kind=flort remote=no
+title: Bir dakika göz göze
+tr: Saati bir dakikaya kurup hiç konuşmadan göz göze bakmaya ne dersiniz? Önce gülen ötekine bir öpücük borçlu kalır.
+// skor D92 M93 B95 K94 G91 min82
+
+
+
+# tg_ayni_saniyede_film minutes=45 setting=uzaktan photo=no construct=play kind=yap remote=yes
+title: Aynı saniyede film
+tr: Aynı filmi ya da dizi bölümünü seçip "üç, iki, bir" diyerek aynı saniyede başlatmaya ne dersiniz? Arama açık kalırsa gülüşler de duyulur.
+// skor D94 M91 B94 K92 G95 min85
+
+# tg_sabaha_sesli_mesaj minutes=10 setting=uzaktan photo=no construct=responsiveness kind=yap remote=yes
+title: Sabaha bir sesli mesaj
+tr: Uyumadan önce birbirinize, sabah ilk iş dinlenecek bir dakikalık sesli mesaj bırakmaya ne dersiniz? Günaydının en güzeli olabilir.
+// skor D95 M92 B95 K97 G96 min86
+
+# tg_bulusmanin_ilk_saati minutes=20 setting=uzaktan photo=no construct=shared_meaning kind=yap remote=yes
+title: Buluşmanın ilk saati
+tr: Bir sonraki buluşmanızın ilk saatini ortak bir notta dakika dakika planlamaya ne dersiniz? Kapıda ilk ne olacağı bile yazılabilir.
+// skor D93 M93 B95 K92 G94 min84
+
+# tg_ortak_calma_listesi minutes=20 setting=uzaktan photo=no construct=responsiveness kind=yap remote=yes
+title: Ortak çalma listesi
+tr: Ortak bir çalma listesi açıp sırayla, ötekini düşündüren birer şarkı eklemeye ne dersiniz? Yolda dinlerken biraz yanınızda olur.
+// skor D94 M92 B94 K93 G96 min85
+
+id	D	M	B	K	G	min	pass	reason
+tg_seni_seviyorum_yerine	92	91	95	91	94	84	1	İkinize ait küçük sevgi dilini bulduruyor; sıcak ve her çifte uyuyor.

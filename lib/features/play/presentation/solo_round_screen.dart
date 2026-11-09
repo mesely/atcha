@@ -26,11 +26,8 @@ import 'widgets/rounds/round_choices.dart' show roundLargeText;
 
 /// Families that work on one phone: both answer for themselves.
 const soloFamilies = [
-  'this_or_that',
-  'kac_kalp',
+  // 1.2 Neşter III: only the unforced quick games remain (no option sets).
   'hizli_tur',
-  'predict',
-  'sirala',
   'who_more',
 ];
 

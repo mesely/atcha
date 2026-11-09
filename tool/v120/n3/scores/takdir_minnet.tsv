@@ -1,0 +1,42 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_tm_gs_01	91	94	93	88	91	82	0	Merak güçlü ama "bir 'iyi ki'" adlaştırması P3/P8'e yapay geliyor; "henüz söylemediğin" saklıyormuşsun imâsı taşıyor, "var mı?" ile "yok" diye kapanabiliyor (P6 Tolga). K ortalaması 90 altı. Geçmesi için: "Bu hafta benimle ilgili içinden 'iyi ki' dediğin bir an hangisiydi?"
+v120_n3_tm_gs_02	88	94	94	87	92	80	0	"benim sandığımdan çok daha iyi" eşin ne düşündüğünü tahmin etmeyi gerektiriyor; iç içe yapı P3/P8'de okunmuyor, D ve K düşük. Geçmesi için karşılaştırma çıkarılmalı: "Yaptığım hangi küçük şey sana en çok iyi geliyor?"
+v120_n3_tm_gs_03	93	92	92	90	91	83	1	Doğal ve merak ettiren; eş görünmeyen emeği öğreniyor. P6'da ev işi sitemine kayma riski var, K sınırda geçer.
+v120_n3_tm_gs_04	94	94	94	90	91	82	1	Sıcak, kısa, eşin cevabı gerçekten merak edilir. Kavgalı dönemde (P6) akla gelmeyebilir, K/G sınırda geçer.
+v120_n3_tm_gs_05	95	93	92	94	94	86	1	Kısa, eğlenceli, her çifte uyar; cevap doğrudan ne söyleneceğini öğretiyor.
+v120_n3_tm_gs_06	91	89	90	89	90	80	0	Cevaplayan kendi yaptıklarını sayıyor; hesap tutma hissi (P6) ve gs_02 ile aynı "senin için yaptıklarım" alanı. M ve K 90 altı. Geçmesi için odak eşe çevrilmeli ya da atılmalı.
+v120_n3_tm_ht_01	93	92	91	96	94	85	1	Gerçek ikilik, iki taraf da makul, sohbet açıyor.
+v120_n3_tm_ht_02	91	91	91	94	94	84	1	Gerçek ikilik (sürpriz mi danışmak mı), cevap eşe somut bilgi veriyor.
+v120_n3_tm_ht_03	91	93	90	95	93	83	1	Eğlenceli ve dürüst bir ikilik; "alınca" alan mı alınan mı hafif belirsiz ama bağlamdan anlaşılıyor.
+v120_n3_tm_ht_04	92	92	91	95	94	85	1	İki taraf da çekici, eşe nasıl iyilik yapılacağını öğretiyor.
+v120_n3_tm_ht_05	87	88	89	95	94	82	0	"Teşekkürümü nasıl seversin" kulağa çeviri gibi geliyor; ht_09 ve ht_06 ile aynı "teşekkürün biçimi" alanında, bir turda tekrar hissi verir. Geçmesi için ht_09 ile birleştirilmeli ya da atılmalı.
+v120_n3_tm_ht_06	91	91	90	94	94	84	1	Zamanlama ikiliği gerçekten bölünüyor, sınırda geçer.
+v120_n3_tm_ht_07	95	92	90	96	95	84	1	Doğal ve sevimli; uzak mesafede (P4) çay kısmı soyut kalsa da cevaplanıyor.
+v120_n3_tm_ht_08	92	86	85	96	89	78	0	Sığ bir tercih, konuşma açmıyor; P3/P8 erkekleri için "çiçek" gerçek seçenek değil (tatlı bariz), cinsiyet eğilimi taşıyor. Geçmesi için ikilik değerlere dayanmalı ya da atılmalı.
+v120_n3_tm_ht_09	91	90	90	95	93	83	1	Not mu sesli mesaj mı gerçek bir ikilik; uzak mesafeye de uyuyor. Sınırda geçer.
+v120_n3_tm_ht_10	90	92	92	93	94	84	1	Değerleri açan güzel ikilik; "hangisi övülsün" biraz resmî, D sınırda.
+v120_n3_tm_hg_01	94	92	92	95	95	85	1	Sıcak, suçlamasız, ikisi de gülümseyerek tartışır.
+v120_n3_tm_hg_03	94	92	91	95	94	84	1	Sevimli, her dinamiğe uyar.
+v120_n3_tm_hg_04	93	91	90	94	92	83	1	Kusur değil özen olarak okunuyor; sınırda geçer.
+v120_n3_tm_hg_05	94	92	90	96	95	84	1	Çok Türkçe, gülümseten bir alıntı; P2 için biraz eski usul ama sevimli.
+v120_n3_tm_hg_06	95	92	90	97	93	83	1	Hafif ve eğlenceli, fark etme temasına bağlı.
+v120_n3_tm_hg_07	95	93	92	96	95	86	1	Anı çağıran, sıcak, her yaşta çalışan bir soru.
+v120_n3_tm_hg_08	95	91	90	97	95	84	1	Kısa ve gülümseten; B sınırda geçer.
+v120_n3_tm_by_01	93	93	92	92	92	83	1	Gerçekten tartışmalı (gurur mu mahremiyet mi), talk iyi kuruluyor.
+v120_n3_tm_by_02	90	90	91	91	93	82	1	Yeşile yakın ama gri okuyan da çıkar; talk biraz uzun ve kitabi, sınırda geçer.
+v120_n3_tm_by_03	93	93	91	92	92	83	1	Gerçek bir gri bölge, talk doğal.
+v120_n3_tm_by_04	93	92	90	91	90	81	1	Kültürel olarak zengin ve tartışmalı; aileye açık olmayan çiftler (P7) için hafif hassas, G sınırda geçer.
+v120_n3_tm_by_06	92	90	91	91	92	84	1	Tartışmalı ve tanıdık; durum cümlesi uzun ama sınırın içinde.
+v120_n3_tm_by_07	92	93	92	92	92	82	1	Sıcak mı zorlama mı gerçekten bölünüyor; egzersiz göndermesi değil, üçüncü kişi durumu.
+v120_n3_tm_fe_01	91	93	94	90	92	82	1	Algoe çizgisinde, eşin başkasıyla hâlini görmek güzel; "izleyip" hafif tuhaf, sınırda geçer.
+v120_n3_tm_fe_02	92	92	94	90	91	81	1	Fedakârlığı fark ettiriyor; kavgalı dönemde (P6) zorlanabilir, K sınırda.
+v120_n3_tm_fe_03	93	92	93	91	93	83	1	Eşin karakterine dair güzel bir fark ediş, her çifte uyar.
+v120_n3_tm_fe_04	88	91	93	88	91	80	0	"laf arasında söylediğin bir şeyi bile hatırladığını fark ettiğin" iç içe ve ağır; "bile" yapay. D ve K 90 altı. Geçmesi için: "Partnerin, laf arasında söylediğin bir şeyi hatırlayıp seni şaşırttı mı hiç?"
+v120_n3_tm_fe_05	95	93	92	94	95	85	1	Doğal, kısa, sıcak; ekibin en güçlü fark ettim maddesi.
+v120_n3_tm_md_01	94	88	88	93	95	82	0	Doğal ve kolay ama cevap üçüncü kişiyle ilgili bir rapor; eşin cevabını merak ettirmiyor, yan yana gelince bağ kurmuyor. M ve B 90 altı. Geçmesi için çifte bağlanmalı, ör. "Son zamanlarda kimin teşekkürü seni en çok şaşırttı?" gibi bir his çağırmalı.
+v120_n3_tm_md_02	94	93	93	92	95	84	1	Somut, sıcak, eşe ne yapacağını öğretiyor.
+v120_n3_tm_md_03	94	93	92	90	93	82	1	Hikâye çağıran güzel bir orta basamak; hatırlamayan için K sınırda.
+v120_n3_tm_md_04	89	91	92	88	93	81	0	"emeğinin gerçekten görüldüğünü hissettiğin" kitabi; gs_03 (görülmeyen emek) ile aynı alanın tersi, yakın tekrar. D ve K 90 altı. Geçmesi için gs_03'ten ayrışmalı ya da atılmalı.
+v120_n3_tm_md_05	92	94	94	90	90	80	1	Merak ve bağ yüksek; "cesur" soyut, kavgalı çiftte (P6) "yok" riski var. Takdir konusuna dolaylı bağlı, sınırda geçer.
+v120_n3_tm_md_06	93	95	93	90	93	82	1	Çok merak ettiren, derin ama ağır değil.
+v120_n3_tm_md_07	94	94	95	90	93	83	1	Öz-şefkat üzerine güzel bir derin basamak, her kimliğe uyar.

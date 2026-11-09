@@ -1,0 +1,145 @@
+// Neşter III — flortoz
+// ---- Günün sorusu
+@ pack=flortoz tone=flirty depth=1 construct=play te=flört fu=curiosity
+
+# v120_n3_fl_gs_01 daily from=v120_fl_dl_03
+tr: Hangi bakışımı görünce ne demek istediğimi hemen anlıyorsun?
+// skor D95 M95 B93 K94 G95 min86
+
+# v120_n3_fl_gs_03 daily depth=2 construct=shared_meaning te=yakınlık ev=alea_2007 from=v112_fl_dl_03
+tr: Birlikte hangi akşamı bir film sahnesi gibi hatırlıyorsun?
+// skor D94 M94 B94 K91 G94 min84
+
+// ---- Hızlı Tur
+@ pack=flortoz tone=flirty depth=1 construct=play te=flört fu=curiosity
+
+
+
+# v120_n3_fl_ht_02 hizli_tur
+tr: Hangisi seni daha çok eritir: adını söylemem mi, “canım” demem mi? // Adımı söylemen // “Canım” demen
+// skor D93 M92 B91 K96 G94 min85
+
+# v120_n3_fl_ht_03 hizli_tur
+tr: Seni hangisi daha çok etkiler: bir bakış mı, bir gülüş mü? // Bir bakış // Bir gülüş
+// skor D95 M93 B91 K97 G96 min87
+
+# v120_n3_fl_ht_04 hizli_tur from=v112_fl_sr_05
+tr: Kalabalıkta gizli işaretimiz: göz kırpmak mı, ele dokunmak mı? // Göz kırpmak // Ele dokunmak
+// skor D93 M92 B91 K96 G93 min84
+
+
+
+# v120_n3_fl_ht_09 hizli_tur construct=shared_meaning te=yakınlık ev=alea_2007
+tr: Hangisi daha heyecanlıydı: ilk el tutuşma mı, ilk “seni özledim” mi? // İlk el tutuşma // İlk “seni özledim”
+// skor D92 M94 B93 K92 G93 min84
+
+
+
+// ---- Hangimiz Daha...?
+@ pack=flortoz tone=flirty depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_fl_hg_01 who_more from=v120_fl_wm_01
+tr: Hangimiz flörtöz bir mesajı yazıp silip yeniden yazar?
+// skor D95 M94 B91 K97 G95 min86
+
+# v120_n3_fl_hg_02 who_more from=v120_fl_wm_02
+tr: Hangimiz bir iltifatı duyunca “bir daha söyle” der?
+// skor D95 M94 B92 K97 G96 min87
+
+# v120_n3_fl_hg_03 who_more from=v120_fl_wm_03
+tr: Hangimiz bir şarkının sözlerini ötekine bakarak söyler?
+// skor D94 M93 B92 K96 G95 min86
+
+# v120_n3_fl_hg_05 who_more from=v120_n2_fl_hg_02
+tr: Hangimiz bir bakışma yarışında önce gülmeye başlar?
+// skor D95 M93 B91 K97 G96 min87
+
+# v120_n3_fl_hg_06 who_more te=yakınlık from=v120_n2_fl_hg_03
+tr: Hangimiz ötekinin sesli mesajını birkaç kez dinler?
+// skor D95 M94 B93 K97 G95 min86
+
+# v120_n3_fl_hg_07 who_more te=flört from=v120_n2_fl_hg_04
+tr: Hangimiz kalabalıkta ötekini uzaktan süzerken yakalanır?
+// skor D94 M95 B92 K96 G94 min85
+
+# v120_n3_fl_hg_08 who_more
+tr: Hangimiz tatlı bir laf edip hemen konuyu değiştirir?
+// skor D94 M93 B91 K96 G95 min86
+
+// ---- Hangi Bayrak?
+@ pack=flortoz tone=flirty depth=2 construct=responsiveness te=merak fu=curiosity
+
+# v120_n3_fl_by_01 red_green construct=play from=v120_fl_pr_01
+tr: Biri, sevgilisine mesai saatinde flörtöz mesajlar atıyor; bir gün mesajı, sevgilisi toplantıda ekranını paylaşırken beliriyor.
+talk: Gün içinde flörtöz bir mesaj bizde ne zaman iyi gider, ne zaman fazla kaçar?
+// skor D93 M95 B91 K92 G92 min84
+
+# v120_n3_fl_by_03 red_green ev=laurenceau_1998 from=v112_fl_ww_04
+tr: Biri, sevgilisinin uzun ve flörtöz mesajlarına hep tek bir emojiyle cevap veriyor; "anladı işte" diyor.
+talk: Flörtöz bir mesaja nasıl bir cevap gelince içimiz ısınıyor?
+// skor D95 M94 B92 K94 G93 min84
+
+# v120_n3_fl_by_04 red_green construct=play from=v120_n2_fl_so_06
+tr: Biri, arkadaş sofrasında sevgilisine göz kırpıp imalı şakalar yapıyor; arkadaşları gülüp "bir ara verin" diyor.
+talk: Arkadaşlarımızın yanında flörtleşmek sana eğlenceli mi gelir, utandırır mı?
+// skor D94 M95 B91 K94 G91 min82
+
+// ---- Fark Ettim
+@ pack=flortoz tone=flirty depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_fl_fe_01 fark_ettim te=flört ev=algoe_2016
+tr: Partnerinin bir lafıyla yüzünün kızardığı bir an hangisiydi?
+// skor D93 M94 B93 K92 G93 min85
+
+# v120_n3_fl_fe_02 fark_ettim ev=algoe_2016 from=v112_fl_sr_04
+tr: Partnerinin, kendisi farkında olmadan seni etkileyen hangi hâli var?
+// skor D93 M95 B94 K92 G94 min86
+
+# v120_n3_fl_fe_03 fark_ettim te=flört ev=algoe_2016
+tr: Partnerinin hangi gülüşünü görünce içinden "işte bu" diyorsun?
+// skor D94 M94 B93 K93 G94 min86
+
+# v120_n3_fl_fe_04 fark_ettim ev=algoe_2016
+tr: Partnerinin hangi küçük hareketi seni ona yeniden âşık etti?
+// skor D94 M95 B95 K91 G93 min84
+
+# v120_n3_fl_fe_05 fark_ettim te=neşe ev=algoe_2016
+tr: Partnerinin seni güldürmek için yaptığı hangi şeye her seferinde gülüyorsun?
+// skor D94 M93 B93 K94 G95 min87
+
+// ---- Merdiven
+@ pack=flortoz tone=flirty depth=2 construct=self_disclosure te=flört fu=curiosity
+
+# v120_n3_fl_md_01 merdiven depth=1 construct=play te=neşe
+tr: Bana içinden bir lakap taksan ne olurdu?
+// skor D94 M96 B92 K92 G95 min86
+
+# v120_n3_fl_md_02 merdiven depth=1 construct=appreciation te=takdir
+tr: Üzerimde en çok sevdiğin kıyafet hangisi?
+// skor D96 M93 B90 K97 G95 min86
+
+# v120_n3_fl_md_03 merdiven depth=2 construct=shared_meaning te=yakınlık ev=alea_2007 from=v120_n2_fl_yy_06
+tr: Sence aramızdaki ilk kıvılcım ne zaman çaktı?
+// skor D94 M96 B94 K91 G93 min84
+
+# v120_n3_fl_md_04 merdiven depth=2 construct=responsiveness ev=laurenceau_1998 from=v120_n2_fl_sr_05
+tr: Yorucu bir günün sonunda seni en hızlı ne havaya sokar?
+// skor D94 M93 B92 K93 G93 min85
+
+# v120_n3_fl_md_05 merdiven depth=2 construct=self_expansion te=yakınlık ev=aron_2000 from=v120_n2_fl_sr_01
+tr: Aramızda "ilk günler" hissini en çok ne geri getiriyor?
+// skor D93 M95 B95 K91 G94 min85
+
+# v120_n3_fl_md_06 merdiven depth=3 construct=sexual_communication ev=aron_1997
+tr: Benimle flörtleşirken biraz daha cesur olsan ne yapardın?
+// skor D94 M95 B93 K91 G92 min84
+
+# v120_n3_fl_md_07 merdiven depth=2 construct=sexual_communication te=yakınlık ev=laurenceau_1998
+tr: Sana kur yapmamı en çok hangi anlarda istersin?
+// skor D94 M95 B94 K92 G92 min84
+
+# v120_n3_fl_md_08 merdiven depth=3 construct=sexual_communication te=yakınlık ev=aron_1997
+tr: Benim yanımda kendini en çekici ne zaman hissediyorsun?
+// skor D94 M95 B94 K91 G92 min84
+
+// ÖZET: kaynak 45 madde; tutulan (aynen) 10, yeniden yazılan 10, yeni 22, atılan 25; aile başına sayılar daily 2, hizli_tur 12, who_more 8, red_green 7, fark_ettim 5, merdiven 8 (depth1 2, depth2 4, depth3 2); emekli aileler (predict, what_would_you_do, sirala) kapandı

@@ -1,0 +1,641 @@
+{
+ "pack": "iyi_haber",
+ "title": "İyi Haber / Birlikte Sevinme",
+ "description": "Küçük başarıları ve iyi haberleri merakla paylaşmak, birlikte sevinmek üzerine.",
+ "tone": "light",
+ "intimacy_tier": 0,
+ "is_premium": false,
+ "requires_intimate": false,
+ "questions": [
+  {
+   "id": "v103_iyi_haber_03",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Yakın zamanda başardığın ama henüz kutlamadığımız küçük bir şey var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v103_iyi_haber_04",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Güzel bir haberini anlatırken hangi kısmını tekrar tekrar anlatmak istersin?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v103_iyi_haber_06",
+   "family": "daily",
+   "format": "text",
+   "prompt": "İşte ya da okulda iyi geçen bir gününü anlatırken sana ne sormamı istersin?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v112_ih_dl_02",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bana verdiğin en güzel haberi hatırlıyor musun? O gün neredeydik?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v112_ih_sr_01",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Sevindiğin bir haberi anlatırken karşındakinden en çok ne beklersin?",
+   "options": [
+    "Ayrıntıları sorması",
+    "Sevincini göstermesi",
+    "Dikkatle dinlemesi",
+    "Hemen bir kutlama önermesi",
+    "Beni övmesi"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v112_ih_ww_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin heyecanla bir haber verecek ama sen çok yorgunsun. Ne yaparsın?",
+   "options": [
+    "Yorgunluğu bırakıp ayrıntıları sorarım",
+    "Sarılıp kutlama için söz veririm",
+    "Çay yapıp dinlerim",
+    "Önce kutlarım, ayrıntıları sonra isterim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v112_ih_ww_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin zor bir günün ortasındayken sana güzel bir haber verdi. Ne yaparsın?",
+   "options": [
+    "Hem sevinir hem de nasıl olduğunu sorarım",
+    "Önce haberini kutlarım",
+    "Akşama güzel bir şey planlarım",
+    "Haberi konuşarak gününü hafifletmeye çalışırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v112_ih_ww_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilinin başarısını herkese anlatmak istiyorsun ama o utanıyor. Ne yaparsın?",
+   "options": [
+    "Sadece ikimiz kutlarız",
+    "Ne istediğini sorarım",
+    "Gururumu yalnızca ona söylerim",
+    "Onun istediği kadarıyla yetinirim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v112_ih_ww_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevinçle anlattığın bir şeye sevgilin “güzel, tamam” deyip geçti. Ne yaparsın?",
+   "options": [
+    "Biraz daha ayrıntı verip tekrar denerim",
+    "Akşam sakin bir anda yeniden açarım",
+    "Nasıl hissettiğimi nazikçe söylerim",
+    "Belki yorgundur diye üstelemem"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v112_ih_ww_08",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin bir arkadaşının başarısına sevinirken biraz buruk görünüyor. Ne yaparsın?",
+   "options": [
+    "“Hem sevinmen hem buruk olman çok normal” derim",
+    "Ona kendi küçük başarılarını hatırlatırım",
+    "Konuşmak ister mi diye sorarım",
+    "Yanında sessizce otururum"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ih_fe_01",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Bu hafta partnerinin küçük ama önemli bir başarısı neydi? Bu başarı onun hakkında ne söylüyor?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ih_fe_02",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Son zamanlarda partnerinin yüzünde gördüğün en içten sevinç anı hangisiydi?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ih_fe_03",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Partnerinin bir hedefine doğru sessizce attığı hangi adımı fark ettin?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ih_fe_04",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Partnerinin başkalarının sevincine ortak olma biçiminde seni etkileyen ne oldu?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ih_fe_08",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Partnerinin zorlandığı bir şeyi yine de denediğini gördüğün bir an oldu mu?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ih_fe_09",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Partnerinin senin bir iyi haberine verdiği hangi tepki sende iz bıraktı?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ih_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Senin için hangisi bir başarı sayılır?",
+   "options": [
+    "Bir işi zamanında bitirmek",
+    "Korktuğum bir şeyi yapmak",
+    "Birine yardım edebilmek",
+    "Yeni bir şey öğrenmek",
+    "Kendime vakit ayırabilmek"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ih_sr_05",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir hayaline yaklaştığını sana en çok ne hissettirir?",
+   "options": [
+    "Somut bir ilerleme",
+    "Birinin bana inanması",
+    "Kendime verdiğim sözü tutmak",
+    "Yeni bir kapının açılması",
+    "İçimdeki korkunun azalması"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_expansion",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ih_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin heyecanlı terfi mesajına iş arasında yalnızca \"süper, akşam konuşuruz\" diye cevap veriyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ih_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin henüz kimseye söylemediği iş teklifini arkadaş sofrasında gururla anlatıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ih_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin iyi haberini duyunca kalabalık bir restoranda çığlık atıp ayağa fırlıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ih_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, ev aldıklarını \"nazar değmesin\" diye aileleri dâhil aylarca kimseye söylemiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ih_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin aldığı zammı rakamıyla birlikte kendi ailesine anlatıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ih_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin işten çıkarıldığı hafta kendi terfisini arkadaşlarıyla dışarıda kutluyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ih_by_07",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, terfi haberini önce annesine veriyor; sevgilisi akşam eve gelince öğreniyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ih_by_08",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin iş haberine hemen \"maaş ne kadar, yol nasıl olacak?\" diye sorularla karşılık veriyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ih_by_09",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sınavını geçen sevgilisine \"zaten geçeceğini biliyordum\" diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ih_fe_01",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Onun iyi haberlerini sana verme biçiminde en sevdiğin ne? Bu hafta bunu gördün mü?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ih_gs_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Şu sıralar gelmesini sabırsızlıkla beklediğin bir haber var mı? Gelince nasıl kutlayalım?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ih_gs_02",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bu hafta küçük olduğu için kimseye söylemediğin bir sevinç oldu mu? Bana anlatır mısın?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ih_gs_03",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Çocukken evinizde iyi bir haber nasıl kutlanırdı? Tatlı mı yapılırdı, telefonlar mı açılırdı?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ih_gs_04",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bu ay geriye bakınca \"aslında iyi bir haberdi\" dediğin, o an fark etmediğin bir şey oldu mu?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ih_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin çok istediği işi aldı ama bu, bir yıl başka şehirde yaşamak demek. Ne yaparsın?",
+   "options": [
+    "Önce bütün kalbimle kutlarım",
+    "Sevinirken burukluğumu da söylerim",
+    "Hemen planlamaya başlarım",
+    "Bugün kutlar, yarın konuşuruz derim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ih_so_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin küçük bir başarısını anlatırken \"aslında önemli bir şey değil\" diye küçümsüyor. Ne yaparsın?",
+   "options": [
+    "\"Bence önemli\" deyip ayrıntıları sorarım",
+    "Akşam küçük bir kutlama yaparım",
+    "Eski bir başarısını hatırlatırım",
+    "Onun istediği kadar sevinirim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ih_so_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir arkadaşın, sevgilinin başarısını \"şanslıymış\" diye küçümseyen bir yorum yaptı. Ne yaparsın?",
+   "options": [
+    "O an kibarca düzeltirim",
+    "Arkadaşımla sonra baş başa konuşurum",
+    "Başarıyı daha da çok överim",
+    "Sevgilime hiç anlatmam"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ih_so_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin aylardır uğraştığı işi başardı ama \"sıradaki işe bakmalıyım\" deyip kutlamak istemiyor. Ne yaparsın?",
+   "options": [
+    "Küçük de olsa ısrarla kutlarım",
+    "Onun ritmine uyarım",
+    "Sonraya bir kutlama sözü alırım",
+    "Başardıklarını yüksek sesle sayarım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ih_so_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "İkinize aynı gün iki ayrı güzel haber geldi. Ne yaparsın?",
+   "options": [
+    "İki ayrı akşam kutlarız",
+    "Tek bir büyük kutlama yaparız",
+    "Önce onunkini kutlarız",
+    "Haberleri yarıştırıp şakalaşırız"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ih_sr_01",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir haber ne zaman sende \"gerçekten oldu\" hissi verir?",
+   "options": [
+    "Resmî yazı gelince",
+    "İlk kişiye anlatınca",
+    "Sana anlatınca",
+    "Kutlayınca",
+    "Ancak birkaç gün sonra"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ih_sr_02",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir sevinci uzatmanın en sevdiğin yolu hangisi?",
+   "options": [
+    "Defalarca anlatmak",
+    "Fotoğraflarına bakmak",
+    "Küçük bir hatıra eşyası",
+    "Yıllar sonra yeniden anmak",
+    "Ona bir isim vermek"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ih_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Sende iz bırakan sevinç en çok nereden gelir?",
+   "options": [
+    "Çok uğraştığım bir şeyden",
+    "Hiç beklemediğim bir şeyden",
+    "Sevdiğim birinin başına gelenden",
+    "Birlikte başardığımız bir şeyden",
+    "Küçük ama tam zamanında gelenden"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ih_sr_04",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir hayalin gerçekleştiğinde ilk ne yapmak istersin?",
+   "options": [
+    "Ağlamak",
+    "Birine sarılmak",
+    "Hemen yeni bir hayal kurmak",
+    "Sessizce yürümek",
+    "Herkese anlatmak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ih_sr_05",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Hangi güzel haber sana en çok \"biz\" hissini verir?",
+   "options": [
+    "Ortak bir planın tutması",
+    "Birimizin başarısı",
+    "Ailelerimizden bir haber",
+    "Bir arkadaşımızın mutluluğu",
+    "Bir borcun bitmesi"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ih_sr_06",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Başkasının iyi haberi sende en çok hangi duyguyu uyandırır?",
+   "options": [
+    "Saf sevinç",
+    "Biraz kıyas",
+    "İlham",
+    "\"Benim de olur\" umudu",
+    "Ona karşı bir sevgi dalgası"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ih_sr_07",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Sıfır lirayla bir kutlamada hangisi en çok işe yarar?",
+   "options": [
+    "Sevdiğimiz şarkıyla dans",
+    "Balkonda iki çay",
+    "Telefonsuz uzun bir yürüyüş",
+    "Eski fotoğraflara bakmak",
+    "Kendi elimizle yapılmış bir tatlı"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "light"
+  }
+ ]
+}

@@ -1,0 +1,880 @@
+{
+ "pack": "dokunus",
+ "title": "Dokunuş",
+ "description": "Sarılmak, öpmek, iltifat etmek, küçük ritüeller: birbirinize yakın olmanın sıcak, hafif hâli.",
+ "tone": "light",
+ "intimacy_tier": 1,
+ "is_premium": false,
+ "requires_intimate": false,
+ "questions": [
+  {
+   "id": "v110_dk_dl_10",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bu akşam sana verebileceğim beş dakikalık bir sevgi hediyem olsa, ne olmasını isterdin?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v110_dk_wm_04",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz uykuda ötekine daha çok sokulur?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v110_dk_wm_07",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz veda ederken kapıda daha çok oyalanır?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v110_dk_ww_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sabah erkenden çıkıyorsun, partnerin hâlâ uyuyor. Ne yaparsın?",
+   "options": [
+    "Alnına hafif bir öpücük bırakırım",
+    "Yastığının üstüne küçük bir not koyarım",
+    "Uyandırmadan çıkarım, sonra mesaj atarım",
+    "Bir an durup uyuyan yüzüne bakarım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v110_dk_ww_09",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin bir arkadaş buluşmasında seni gözleriyle arıyor. Ne yaparsın?",
+   "options": [
+    "Yanına gidip elini tutarım",
+    "Uzaktan göz kırparım",
+    "Ona mesaj atarım",
+    "Bir bahaneyle yanına otururum"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_do_dl_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Sarıldığımızda içinde ilk beliren his ne oluyor?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_do_fe_01",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Bu hafta partnerinin sana dokunduğu hangi an, söze dökmediği bir şeyi anlatıyordu?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_do_fe_02",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Partnerinin sarılış biçiminde, onun nasıl biri olduğunu gösteren ne var?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_do_fe_03",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Partnerinin farkında olmadan yaptığı, sana iyi gelen küçük bir dokunuş hangisi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_do_fe_04",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Son zamanlarda partnerinin elini tuttuğu ya da sarıldığı hangi an tam zamanında geldi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_do_fe_06",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Partnerinin bir dokunuşla seni sakinleştirdiği son an hangisiydi; bunu nasıl anladı sence?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_do_pr_04",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Kalabalık bir yerde birbirimize ne kadar yakın durmak sana iyi gelir?",
+   "options": [
+    "El ele",
+    "Kol kola",
+    "Yan yana ama mesafeli",
+    "Ortama göre değişir"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_do_pr_09",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Dokunulmak istemediğin anlarda bunu nasıl belli edersin?",
+   "options": [
+    "Açıkça söylerim",
+    "Nazikçe geri çekilirim",
+    "Bir espriyle geçiştiririm",
+    "Sonra açıklarım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_do_pr_10",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bir sarılma sence ne zaman bitmeli?",
+   "options": [
+    "İkimiz de gevşeyince",
+    "Biri hafifçe geri çekilince",
+    "Bir öpücükle",
+    "Hiç bitmesin"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_do_sr_06",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Sana en çok “buradayım” diyen dokunuş hangisi?",
+   "options": [
+    "Elimin tutulması",
+    "Sırtımın sıvazlanması",
+    "Saçımın kulağımın arkasına atılması",
+    "Omzuma kol atılması",
+    "Yanağımın okşanması"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_do_sr_11",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir dokunuşa en çok hangi anda ihtiyaç duyarsın?",
+   "options": [
+    "Kötü bir haber alınca",
+    "Kalabalıkta gerilince",
+    "Sabah uyanınca",
+    "Bir başarıdan sonra",
+    "Uykuya dalarken"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_do_wm_02",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz yürürken farkında olmadan adımlarını ötekine uydurur?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_do_wm_03",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz film izlerken elini ya da ayağını ötekine değdirmeden duramaz?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_do_wm_04",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz kışın soğuk ayaklarını ötekine dayar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_do_ww_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin mutfakta bir işe dalmış, sen de arkadan sarılmak istiyorsun. Ne yaparsın?",
+   "options": [
+    "Sarılırım, istemezse çekilirim",
+    "Önce “sarılabilir miyim?” derim",
+    "İşini bitirmesini beklerim",
+    "Yanına geçip yardım ederim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_do_ww_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir tartışmadan sonra sevgilin hâlâ kırgın ama sen elini tutmak istiyorsun. Ne yaparsın?",
+   "options": [
+    "Elimi uzatıp tutmasını beklerim",
+    "Önce kısa bir özür dilerim",
+    "Biraz zaman tanırım",
+    "“Sarılmak ister misin?” diye sorarım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "v120_do_ww_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir düğünde slow bir şarkı çaldı ama sevgilin dans etmeyi pek sevmez. Ne yaparsın?",
+   "options": [
+    "Yine de nazikçe davet ederim",
+    "Masada elini tutarım",
+    "Kulağına şarkıyı mırıldanırım",
+    "Hareketli bir şarkıyı beklerim"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, beş yıllık sevgilisine her sarılmadan önce \"şimdi sarılabilir miyim?\" diye soruyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dk_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisi sarılmak isteyince \"şu an olmaz\" deyip hiçbir açıklama yapmıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dk_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çiftte biri, sabah aceleyle sarılmadan evden çıkınca öbürü bütün gün buna takılıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dk_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, ailesi salondayken mutfakta sevgilisine sarılıp kaçamak bir öpücük çalıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dk_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çiftte biri, tartışma tam kızışmışken lafı kesip öbürüne sarılıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dk_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sarılmak istediğinde hiç söylemiyor; sevgilisinin yanına gelip sessizce bekliyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dk_by_07",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çiftte hep aynı kişi masaj yapıyor, öbürü hep alıyor; ikisi de bu düzenden memnun görünüyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dk_by_08",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, uyurken kimsenin ona değmesini istemiyor; sevgilisi ise sarılarak uyumanın hayalini kurmuştu.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dk_by_09",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, arkadaşlarıyla otururken elini bütün akşam sevgilisinin dizinde tutuyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dk_fe_01",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Onun sana dokunma biçimi ilk zamanlardan bu yana nasıl değişti? Bu değişim sana onun hakkında ne söylüyor?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_gs_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "İlk öpüşmemizden aklında kalan, benim büyük ihtimalle hiç hatırlamadığım ayrıntı ne?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_gs_02",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Çocukken senin evinde sevgi nasıl gösterilirdi: sarılarak mı, sözle mi, yoksa soyulup getirilen bir tabak meyveyle mi?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_gs_03",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bugün sana bir sarılma borçlu olsam, hangi saatte gelmesini isterdin? Neden o saat?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "support",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_gs_04",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Ben yanında yokken bir dokunuşumu hatırladığın oldu mu? Hangisiydi?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_hg_01",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz sarılırken önce bırakan taraftır?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_hg_02",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz ötekinin saçıyla farkında olmadan oynar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_hg_03",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir sarılmayı \"bir dakika daha\" diye uzatır?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_hg_04",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz yolda yürürken ötekini hep kaldırımın iç tarafına alır?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_hg_05",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz misafirlik dönüşü arabaya biner binmez ötekinin elini tutar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin eve sinirli geldi; sarılmak için kollarını açtın ama yanından geçip gitti. Ne yaparsın?",
+   "options": [
+    "Bir süre kendi hâline bırakırım",
+    "Peşinden gidip ne olduğunu sorarım",
+    "Biraz alınırım, söylerim",
+    "Sonra bir çay götürürüm"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_so_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin bir öneriyle geldi: her akşam yatmadan beş dakika telefonsuz sarılmak. Ne yaparsın?",
+   "options": [
+    "Hemen varım derim",
+    "Denerim ama beş dakika uzun gelir",
+    "Bir hafta deneyip sonra konuşalım derim",
+    "Önce gülerim, sonra kabul ederim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_so_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Kalabalık bir otobüste ayakta duruyorsunuz; sevgilin sana yaslanıp gözlerini kapattı. Ne yaparsın?",
+   "options": [
+    "Kıpırdamadan dururum",
+    "Belinden tutarım",
+    "Kulağına bir şey fısıldarım",
+    "Yer açılınca onu oturturum"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_so_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin hasta ve sana bulaştırmamak için sarılmak istemiyor. Ne yaparsın?",
+   "options": [
+    "Yine de sarılırım",
+    "Uzaktan bir öpücük atarım",
+    "Battaniyesini düzeltip yanında otururum",
+    "Ayaklarına masaj öneririm"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "support",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_sr_01",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Dokunuş bizde en çok hangi işe yarıyor?",
+   "options": [
+    "Barışmaya",
+    "Sakinleşmeye",
+    "Uykuya dalmaya",
+    "\"Seni gördüm\" demeye",
+    "Gülmeye"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_sr_02",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "El ele tutuşmak en çok nerede güzel?",
+   "options": [
+    "Sahilde",
+    "Kalabalık bir çarşıda",
+    "Arabada, vitesin üstünde",
+    "Hastane koridorunda",
+    "Sinemanın karanlığında"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Hangi dokunuşla kendini çocuk gibi sevilmiş hissedersin?",
+   "options": [
+    "Saçımın okşanması",
+    "Üstümün örtülmesi",
+    "Alnımdan öpülmek",
+    "Yanağımın sıkılması",
+    "Karşıdan karşıya elimden tutulmak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_sr_04",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir kırgınlıktan sonra hangisi sana en çok \"özür\" gibi gelir?",
+   "options": [
+    "Elimin sıkıca tutulması",
+    "Alnımdan öpülmek",
+    "Arkadan sarılmak",
+    "Saçımın okşanması",
+    "Yanıma usulca oturulması"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_sr_05",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir başarını kutlarken hangi dokunuşu istersin?",
+   "options": [
+    "Havaya kaldırılmak",
+    "Sıkı bir sarılma",
+    "Bir çak",
+    "Alnımdan öpülmek",
+    "Elimin bırakılmaması"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_sr_06",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Hangisi sana en çok \"yuva\" hissi verir?",
+   "options": [
+    "Kapıda karşılanmak",
+    "Kanepede ayaklarımın kucağa alınması",
+    "Sofrada dizlerimizin değmesi",
+    "Uyurken sırtıma el konması",
+    "Mutfakta arkadan sarılmak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_sr_07",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Uzun bir yolculukta hangisi en güzel?",
+   "options": [
+    "Omzuna yaslanıp uyumak",
+    "Vitesin üstünde el ele",
+    "Kulaklığın bir tekini paylaşmak",
+    "Kol dayanağını paylaşmak",
+    "Battaniyeyi bölüşmek"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_sr_08",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Hangi mevsimin dokunuşunu en çok seversin?",
+   "options": [
+    "Kışın soğuk elleri ısıtmak",
+    "Yazın serin çarşafta ayak ayağa",
+    "Sonbaharda yağmurda tek şemsiye",
+    "Baharda çimde başımı dizine koymak"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_yy_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Birkaç gün yeterince dokunamayınca bu sende nasıl belli olur?",
+   "options": [
+    "Huysuzlanırım",
+    "Daha çok yanına sokulurum",
+    "Fark etmem bile",
+    "Açıkça söylerim",
+    "Gereksiz şeylere alınırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_yy_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Dokunuşta hangisi sana daha iyi gelir?",
+   "options": [
+    "Veren olmak",
+    "Alan olmak",
+    "İkisi aynı anda",
+    "Güne göre değişir"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_yy_03",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bir sarılmanın \"iyi\" olduğunu sana en çok ne söyler?",
+   "options": [
+    "Ne kadar sürdüğü",
+    "Ne kadar sıkı olduğu",
+    "Önce kimin bıraktığı",
+    "Nefeslerimizin yavaşlaması"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_yy_04",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bir davette elini tuttuğumda bu sana en çok ne anlatır?",
+   "options": [
+    "\"Buradayım\"",
+    "\"Sakin ol\"",
+    "\"Seninle gurur duyuyorum\"",
+    "\"Hadi kalkalım artık\""
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_yy_05",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Sabah ilk dokunuş senin için nasıl olmalı?",
+   "options": [
+    "Hiç dokunulmasın, önce kahve",
+    "Kısa bir öpücük",
+    "Uzun, uykulu bir sarılma",
+    "Saçımın okşanması"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_yy_06",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Seni en hızlı uyutan dokunuş hangisi?",
+   "options": [
+    "Saçımın okşanması",
+    "Sırtımın kaşınması",
+    "Elimin tutulması",
+    "Ayaklarımızın değmesi",
+    "Kolunun üstümde olması"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dk_yy_07",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Hangi durumda dokunulmak sana yük gibi gelir?",
+   "options": [
+    "Kalabalıkta",
+    "Çok yorgunken",
+    "Habersiz gelince",
+    "Bir işe dalmışken",
+    "Neredeyse hiçbir zaman"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_rv_v110_dk_ww_06",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin sarılmak istiyor ama sen biraz yalnız kalmak istiyorsun. Ne yaparsın?",
+   "options": [
+    "Nazikçe \"biraz sonra\" derim",
+    "Kısa bir sarılmayla yetinelim derim",
+    "Önce sarılır, sonra biraz çekilirim",
+    "Nedenini anlatırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  }
+ ]
+}

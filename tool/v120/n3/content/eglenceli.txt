@@ -1,0 +1,154 @@
+// Neşter III — eglenceli
+// ---- Günün sorusu
+@ pack=eglenceli tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_eg_gs_01 daily construct=shared_meaning from=d_133
+tr: İkimiz bir yarışmaya katılsak hangi konuda şansımız olurdu?
+// skor D93 M91 B91 K91 G95 min84
+
+
+
+// ---- Hızlı Tur
+@ pack=eglenceli tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_eg_ht_01 hizli_tur from=v120_n2_eg_ht_01
+tr: Bir oyunda seninle: aynı takımda mı, karşı karşıya mı? // Aynı takımda // Karşı karşıya
+// skor D94 M94 B91 K97 G96 min86
+
+# v120_n3_eg_ht_03 hizli_tur from=v120_n2_eg_ht_06
+tr: Gülme krizine girince: durdurabilir misin, herkese bulaştırır mısın? // Durdurabilirim // Herkese bulaştırırım
+// skor D93 M91 B90 K96 G96 min85
+
+# v120_n3_eg_ht_04 hizli_tur from=v120_n2_eg_ht_07
+tr: Bir sürprizi: sonuna kadar saklar mısın, ağzından mı kaçırırsın? // Sonuna kadar saklarım // Ağzımdan kaçırırım
+// skor D95 M93 B90 K96 G96 min86
+
+# v120_n3_eg_ht_06 hizli_tur from=v120_n2_eg_ht_12
+tr: Bir planın son dakikada değişmesi: heyecan mı, kriz mi? // Heyecan // Kriz
+// skor D94 M94 B93 K97 G94 min85
+
+# v120_n3_eg_ht_07 hizli_tur from=v120_n2_eg_ht_13
+tr: Birlikte film izlerken: yorum yaparak mı, tek kelime etmeden mi? // Yorum yaparak // Tek kelime etmeden
+// skor D96 M93 B92 K98 G96 min87
+
+# v120_n3_eg_ht_08 hizli_tur from=v120_n2_eg_ht_17
+tr: Beni güldürmek için: kendine mi takılırsın, bana mı? // Kendime takılırım // Sana takılırım
+// skor D93 M92 B90 K95 G93 min83
+
+# v120_n3_eg_ht_09 hizli_tur from=v120_n2_eg_ht_18
+tr: İddiayı kazanınca: bir ay hatırlatır mısın, ertesi gün unutur musun? // Bir ay hatırlatırım // Ertesi gün unuturum
+// skor D94 M93 B90 K96 G94 min84
+
+# v120_n3_eg_ht_10 hizli_tur from=v120_n2_eg_yy_07
+tr: Bir şakaya kanınca: gülüp geçer misin, intikam mı planlarsın? // Gülüp geçerim // İntikam planlarım
+// skor D94 M93 B90 K96 G95 min85
+
+# v120_n3_eg_ht_12 hizli_tur from=v120_rv_v112_eg_ww_02
+tr: Ortak dizimizden gizlice bir bölüm izlemek: affedilir mi, ihanet mi? // Affedilir // Düpedüz ihanet
+// skor D93 M95 B90 K96 G93 min82
+
+// ---- Hangimiz Daha...?
+@ pack=eglenceli tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_eg_hg_01 who_more from=v120_eg_wm_02
+tr: Hangimiz bir fıkrayı anlatırken sonuna gelmeden gülmeye başlar?
+// skor D96 M93 B91 K97 G97 min87
+
+# v120_n3_eg_hg_02 who_more from=v120_n2_eg_hg_01
+tr: Hangimiz öbürünün taklidini daha iyi yapar?
+// skor D95 M95 B92 K95 G93 min85
+
+# v120_n3_eg_hg_03 who_more
+tr: Hangimiz son lokmayı “sen ye” deyip gözüyle takip eder?
+// skor D95 M94 B91 K97 G96 min86
+
+# v120_n3_eg_hg_04 who_more from=v120_n2_eg_hg_02
+tr: Hangimiz kimse duymuyor sanıp avazı çıktığı kadar şarkı söyler?
+// skor D94 M93 B90 K96 G96 min85
+
+# v120_n3_eg_hg_05 who_more from=v120_n2_eg_hg_03
+tr: Hangimiz bir hayvanla konuşurken sesini tamamen değiştirir?
+// skor D95 M92 B90 K96 G95 min84
+
+# v120_n3_eg_hg_06 who_more from=v120_n2_eg_hg_07
+tr: Hangimiz her şeye bir lakap takar?
+// skor D94 M91 B90 K93 G95 min83
+
+# v120_n3_eg_hg_07 who_more
+tr: Hangimiz bir şakaya daha kolay kanar?
+// skor D96 M94 B90 K97 G93 min84
+
+// ---- Hangi Bayrak?
+@ pack=eglenceli tone=light depth=2 construct=play te=neşe fu=curiosity
+
+# v120_n3_eg_by_01 red_green construct=self_expansion from=v120_n2_eg_by_03
+tr: Biri, hafta sonu planlarını hep sürpriz yapıyor; sevgilisi nereye gittiklerini ancak yolda öğreniyor.
+talk: Bizde böyle sürprizli bir hafta sonu seni sevindirir mi, gerer mi?
+// skor D93 M93 B92 K93 G94 min85
+
+# v120_n3_eg_by_03 red_green construct=shared_meaning from=v120_n2_eg_by_05
+tr: Biri, tatilde her manzarada sevgilisinden “bir tane daha” diyerek onlarca fotoğraf istiyor.
+talk: Fotoğraf konusunda bizde sabır kimde, ısrar kimde?
+// skor D94 M93 B91 K95 G95 min86
+
+# v120_n3_eg_by_04 red_green construct=self_expansion from=v120_n2_eg_by_06
+tr: Biri, birlikte gidecekleri tatilin her saatini önceden bir tabloya döküyor.
+talk: Bizim gezilerimizde plancı kim, akışına bırakan kim?
+// skor D94 M93 B91 K95 G95 min86
+
+# v120_n3_eg_by_06 red_green from=v120_n2_eg_by_08
+tr: Biri, her 1 Nisan'da sevgilisine inandırıcı bir şaka yapıyor; geçen yılki şaka bütün gün sürdü.
+talk: Bizde bir şakanın tadı ne zaman kaçar?
+// skor D93 M92 B90 K93 G93 min84
+
+// ---- Fark Ettim
+@ pack=eglenceli tone=light depth=1 construct=appreciation te=takdir fu=validate
+
+# v120_n3_eg_fe_01 fark_ettim ev=algoe_2016
+tr: Partnerinin hangi tuhaflığına önce şaşırdın, sonra bayılmaya başladın?
+// skor D93 M96 B95 K91 G93 min84
+
+# v120_n3_eg_fe_02 fark_ettim ev=algoe_2016
+tr: Partnerinin espri anlayışında en çok neyi seviyorsun?
+// skor D95 M94 B95 K92 G95 min85
+
+# v120_n3_eg_fe_03 fark_ettim ev=algoe_2016
+tr: Partnerinin sıradan bir günü eğlenceye çevirdiği hangi an aklında kaldı?
+// skor D92 M93 B94 K90 G94 min84
+
+# v120_n3_eg_fe_04 fark_ettim ev=algoe_2016
+tr: Partnerinin içindeki çocuğu ele veren hangi hâlini seviyorsun?
+// skor D91 M94 B94 K91 G94 min83
+
+// ---- Merdiven
+@ pack=eglenceli tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_eg_md_01 merdiven depth=1 from=pr_eglenceli_10
+tr: Yıllarca yanlış söylediğin bir şarkı sözü ya da kelime hangisi?
+// skor D95 M93 B90 K92 G97 min85
+
+# v120_n3_eg_md_02 merdiven depth=1 from=v120_eg_pr_03
+tr: Küçükken ciddiye aldığın hangi kural bugün seni gülümsetiyor?
+// skor D93 M93 B91 K92 G94 min84
+
+# v120_n3_eg_md_04 merdiven depth=2 te=yakınlık ev=aron_1997
+tr: Kimsenin yanında yapmayıp sadece benim yanımda yaptığın tuhaf şey ne?
+// skor D92 M97 B96 K90 G91 min82
+
+# v120_n3_eg_md_05 merdiven depth=2 ev=aron_1997
+tr: Bir zamanlar seni utandıran hangi anına artık sen de gülebiliyorsun?
+// skor D93 M95 B93 K90 G90 min81
+
+# v120_n3_eg_md_06 merdiven depth=3 tone=deep construct=responsiveness te=yakınlık ev=laurenceau_1998
+tr: Yanımda kendini en rahat, en çocuk gibi hissettiğin an hangisiydi?
+// skor D92 M95 B97 K90 G93 min84
+
+# v120_n3_eg_md_07 merdiven depth=3 tone=deep te=yakınlık ev=aron_1997
+tr: Neyi bu kadar ciddiye almasan daha mutlu olurdun sence?
+// skor D93 M94 B93 K91 G94 min84
+
+# v120_n3_eg_md_08 merdiven depth=3 tone=deep te=yakınlık ev=aron_1997
+tr: Seni hayatında en çok güldüren insan kimdi, ondan sende ne kaldı?
+// skor D92 M94 B94 K91 G94 min83
+
+// ÖZET: kaynak 64 madde; tutulan (aynen) 14, yeniden yazılan 11, yeni 15, atılan 39; aile başına sayılar: daily 3, hizli_tur 12, who_more 7, red_green 7, fark_ettim 4, merdiven 7 (depth1 2, depth2 2, depth3 3)

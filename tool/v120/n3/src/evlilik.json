@@ -1,0 +1,541 @@
+{
+ "pack": "evlilik",
+ "title": "Evlilik",
+ "description": "Beklentiler, düğün hayalleri ve \"bir gün\" soruları.",
+ "tone": "deep",
+ "intimacy_tier": 0,
+ "is_premium": true,
+ "requires_intimate": false,
+ "questions": [
+  {
+   "id": "v112_ev_sr_05",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Ortak bir kararda hangisi seni rahatlatır?",
+   "options": [
+    "Birlikte liste yapmak",
+    "Önce ayrı ayrı düşünüp sonra buluşmak",
+    "Küçük bir deneme yapmak",
+    "Artıları ve eksileri sesli konuşmak",
+    "Birbirimizin ne düşündüğünü önce dinlemek"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ev_sr_01",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Evlilik fikrinde seni en çok ne tedirgin eder?",
+   "options": [
+    "Özgürlüğümü kaybetmek",
+    "Ailelerin araya girmesi",
+    "Rutine düşmek",
+    "Para kaygıları",
+    "Zamanla uzaklaşmak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ev_sr_02",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Büyüdüğün evden kendi evimize en çok neyi taşımak isterdin?",
+   "options": [
+    "Sofra kültürünü",
+    "Tartışmayı kapatma biçimini",
+    "Bayram ve misafir geleneklerini",
+    "Evdeki şakalaşmayı",
+    "Birbirine sahip çıkmayı"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ev_sr_04",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Evlilik konusunda fikirlerini en çok ne etkiledi?",
+   "options": [
+    "Ailemin evliliği",
+    "Arkadaşlarımın deneyimleri",
+    "Kendi hayallerim",
+    "Dizi ve filmler",
+    "Ekonomik koşullar"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ev_sr_05",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Evlilikte hangi sözü daha sık duymak istersin?",
+   "options": [
+    "“İyi ki”",
+    "“Teşekkür ederim”",
+    "“Haklısın”",
+    "“Özür dilerim”",
+    "“Seninleyim”"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ev_wm_03",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz ortak kararlarda “bir gece düşünelim” der?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ev_wm_04",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz başkalarına bizden söz ederken daha çok gülümser?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ev_ww_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Evlilik konusu açıldı; sen biraz daha zaman istiyorsun, sevgilin daha hazır. Ne yaparsın?",
+   "options": [
+    "Hislerimi açıkça anlatırım",
+    "Onun neyi hayal ettiğini sorarım",
+    "Birlikte bir zaman aralığı konuşuruz",
+    "Beni neyin durdurduğunu anlamaya çalışırım"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ev_ww_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Yakın bir arkadaşınız boşanıyor ve bu seni de düşündürdü. Ne yaparsın?",
+   "options": [
+    "Bunu sevgilimle açıkça konuşurum",
+    "Bizi neyin güçlü tuttuğunu düşünürüm",
+    "Arkadaşıma destek olmaya odaklanırım",
+    "Bir süre kendi içimde taşırım"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ev_ww_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Evlenmeyi şimdilik düşünmüyorsunuz ama çevreniz sürekli soruyor. Ne yaparsın?",
+   "options": [
+    "Gülüp geçerim",
+    "“Bu bizim kararımız” derim",
+    "Sevgilimle ortak bir cevap buluruz",
+    "Yakın olanlara içtenlikle anlatırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ev_ww_06",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin kalabalıkta evlilikle ilgili bir şaka yaptı ve sen biraz kırıldın. Ne yaparsın?",
+   "options": [
+    "Eve dönünce sakince söylerim",
+    "O an gülüp geçer, sonra konuşurum",
+    "Nazikçe orada düzeltirim",
+    "Hangi şakaların bize kalacağını konuşuruz"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ev_ww_08",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir düğünden dönerken sevgilin “Biz nasıl bir evlilik isteriz?” diye sordu. Ne yaparsın?",
+   "options": [
+    "Hemen hayal kurmaya başlarım",
+    "Önce onun ne düşündüğünü sorarım",
+    "Ailelerimizden örnekler veririm",
+    "Şakayla başlayıp ciddileşirim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ev_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, evlendikten sonraki ilk bayramı ailelerinden birinde değil, baş başa bir tatilde geçiriyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ev_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, eşinin ailesinin her pazarki yemek davetini “artık iki haftada bir” diye seyreltmek istiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ev_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift maaşlarını tek hesapta topluyor ama ikisi de kendi ailesine ayrıca, sormadan para gönderiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ev_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, evlendikten sonra da yılda bir kez ayrı ayrı, kendi arkadaşlarıyla tatile çıkıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ev_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, evlenmeden önce bir yıl aynı evde yaşamaya karar veriyor; aileler bunu henüz bilmiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ev_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, zor bir dönemde ailelerine danışmak yerine önce bir çift terapistine gidiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ev_hg_01",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir aile toplantısında iki tarafın arasını tatlı dille bulur?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ev_hg_02",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bayram ziyaret programını kafasında çoktan yapmıştır?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ev_hg_03",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz yaşlanınca bahçeli bir köy evi hayal eder?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ev_hg_04",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir tartışmanın ortasında gülmeye başlayıp her şeyi dağıtır?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ev_hg_05",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz annesinin bir tarifini bizim mutfakta yaşatmaya çalışır?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ev_hg_06",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz evdeki bir eşyanın hikâyesini misafirlere anlatmaya bayılır?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ev_hg_07",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz yıllar sonra tanışma hikâyemizi anlatırken biraz abartır?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ev_hg_08",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz evin dışişleri bakanıdır, kim aranacaksa o arar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ev_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Yorgun bir pazartesi akşamı sevgilin yarı şaka “Hayalini kurduğumuz ortak hayat bu muydu?” dedi. Ne yaparsın?",
+   "options": [
+    "Gülüp ben de bir itiraf eklerim",
+    "“Nasıl hayal etmiştik?” diye sorarım",
+    "O hafta küçük bir kaçamak planlarım",
+    "Ciddiye alıp neyin değiştiğini konuşuruz"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ev_so_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Yeni evli arkadaşlarınız ilk yılın “en zor yıl” olduğunu anlatıp duruyor. Ne yaparsın?",
+   "options": [
+    "“Bize de öyle mi olacak?” diye düşünürüm",
+    "Neyin zorladığını merakla sorarım",
+    "Gülüp “her çift başka” derim",
+    "Eve dönünce sevgilimle konuşurum"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ev_so_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir aile büyüğü sofrada “Artık bir torun görelim” dedi ve herkes ikinize döndü. Ne yaparsın?",
+   "options": [
+    "Gülüp “İnşallah” derim",
+    "Nazikçe “Zamanı gelince” derim",
+    "Sevgilime bakar, sözü ona bırakırım",
+    "Tatlı bir şakayla konuyu değiştiririm"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ev_so_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Ev ya da araba gibi büyük bir kararda ikiniz de kendi seçeneğinizde ısrarlısınız; konu haftalardır kapanmıyor. Ne yaparsın?",
+   "options": [
+    "Üçüncü bir seçenek ararım",
+    "Benim için neden önemli olduğunu anlatırım",
+    "Konuyu bir süre rafa kaldırırız",
+    "Yazı tura atmayı öneririm"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ev_so_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilinin ailesi, ikinizin bir kararını sizden değil başkasından duymuş ve kırılmış. Ne yaparsın?",
+   "options": [
+    "Arayıp kendim anlatırım",
+    "Sevgilimin konuşmasını isterim",
+    "Kırgınlıklarını dinler, özür dilerim",
+    "Kime ne zaman söyleyeceğimizi konuşuruz"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ev_sr_01",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Büyüdüğün evdeki evlilikten hangisini bilerek farklı yapmak isterdin?",
+   "options": [
+    "Tartışmaların çocukların önünde olması",
+    "Kararların tek kişide olması",
+    "Duyguların hiç konuşulmaması",
+    "Paranın sır gibi saklanması",
+    "Baş başa hiç vakit geçirilmemesi"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ev_sr_02",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Ortak hayatta hangi konuda karar vermek sana en zor gelir?",
+   "options": [
+    "Nerede yaşayacağımız",
+    "Paranın nereye gideceği",
+    "Bayramların nasıl bölüneceği",
+    "Çocuk konusu",
+    "İş için taşınmak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ev_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Hangisi sana en çok “artık bir aileyiz” dedirtir?",
+   "options": [
+    "Kendi evimizde ilk bayram sofrası",
+    "Aynı soyadını taşımak",
+    "Hastane koridorunda yan yana beklemek",
+    "Ortak bir hesap açmak",
+    "Onun annesine “anne” demek"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ev_sr_04",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Ortak hayatta en çok hangisini kendine saklamak istersin?",
+   "options": [
+    "Arkadaşlarımla kendi zamanımı",
+    "Kendi paramın bir kısmını",
+    "Ailemle ayrı vakitleri",
+    "Tek başıma bir hobimi",
+    "Evde kendime ait bir köşeyi"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ev_sr_05",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Uzun yıllardır evli çiftlerde en çok neye imrenirsin?",
+   "options": [
+    "Hâlâ birbirleriyle şakalaşmalarına",
+    "Zor günde yan yana durmalarına",
+    "Hâlâ el ele yürümelerine",
+    "Birbirlerine saygılarına",
+    "Birbirinin cümlesini tamamlamalarına"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "deep"
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+// Neşter III — gunluk ek
+@ pack=gunluk tone=light depth=1 construct=curiosity te=merak fu=curiosity
+
+# v120_n3_gn_gx_03 daily construct=support depth=1 te=destek fu=action
+tr: Kafan doluyken senin için yapabileceğim en küçük ama en işe yarar şey ne?
+// skor D93 M93 B94 K91 G95 min85
+
+# v120_n3_gn_gx_04 daily construct=support depth=1 te=destek fu=action
+tr: Hastalandığında sana nasıl bakılmasını seversin?
+// skor D96 M92 B93 K94 G96 min87
+
+# v120_n3_gn_gx_05 daily construct=support depth=1 te=destek fu=action
+tr: En çok hangi konuda biraz şımartılmak hoşuna gider?
+// skor D94 M93 B92 K93 G94 min85
+
+# v120_n3_gn_gx_28 daily construct=play depth=1 te=neşe fu=curiosity
+tr: Bizim hikâyemiz bir dizi olsa, türü ne olurdu?
+// skor D94 M94 B92 K92 G95 min85
+
+# v120_n3_gn_gx_39 daily construct=appreciation depth=1 te=takdir fu=validate ev=algoe_2016
+tr: Bende sana en çok güven veren huy hangisi?
+// skor D93 M95 B95 K90 G94 min84
+
+# v120_n3_gn_gx_41 daily construct=appreciation depth=1 te=takdir fu=validate
+tr: Birine benden bahsederken en çok neyi anlatıyorsun?
+// skor D95 M96 B93 K91 G93 min84
+
+# v120_n3_gn_gx_43 daily construct=appreciation depth=1 te=neşe fu=validate
+tr: Seni en çok hangi tuhaflığım güldürüyor?
+// skor D94 M95 B93 K92 G92 min83
+
+# v120_n3_gn_gx_49 daily construct=appreciation depth=1 te=takdir fu=validate
+tr: Hangi konuda ilk benim fikrimi almak istersin?
+// skor D94 M93 B94 K91 G95 min85
+
+# v120_n3_gn_gx_54 daily construct=capitalization depth=1 te=yakınlık fu=capitalize ev=alea_2007
+tr: Birlikte kutladığımız en güzel şey neydi?
+// skor D95 M94 B95 K91 G94 min84
+
+# v120_n3_gn_gx_74 daily construct=shared_meaning depth=1 te=yakınlık fu=validate ev=alea_2007
+tr: “Bizim yerimiz” dediğin yer neresi?
+// skor D95 M94 B95 K91 G94 min84
+
+# v120_n3_gn_gx_75 daily construct=shared_meaning depth=1 te=yakınlık fu=validate ev=fiese_2002
+tr: Birlikte aldığımız en iyi karar hangisiydi?
+// skor D94 M94 B95 K90 G94 min84
+
+# v120_n3_gn_gx_78 daily construct=shared_meaning depth=1 te=neşe fu=curiosity ev=alea_2007
+tr: Birlikte yediğimiz en unutulmaz yemek hangisiydi?
+// skor D96 M92 B91 K94 G96 min86
+
+# v120_n3_gn_gx_80 daily construct=responsiveness depth=1 te=duyarlılık fu=action ev=laurenceau_1998
+tr: Zor bir günün sonunda benden duymak istediğin tek cümle ne?
+// skor D94 M95 B95 K91 G94 min85
+
+# v120_n3_gn_gx_81 daily construct=shared_meaning depth=1 te=hayal fu=action ev=alea_2007
+tr: Birlikte gittiğimiz yerlerden hangisine tekrar gitmek isterdin?
+// skor D96 M92 B93 K93 G95 min85
+
+# v120_n3_gn_gx_82 daily construct=self_expansion depth=1 te=yakınlık fu=curiosity ev=aron_2000
+tr: Hayatında ilk kez benimle yaptığın bir şey hangisi?
+// skor D94 M94 B94 K90 G94 min84
+
+# v120_n3_gn_gx_86 daily construct=empathic_accuracy depth=1 te=merak fu=validate
+tr: Sence bu aralar beni en çok ne mutlu ediyor?
+// skor D95 M96 B94 K91 G92 min83
+
+# v120_n3_gn_gx_89 daily construct=curiosity depth=1 te=merak fu=curiosity
+tr: Bu aralar bana göstermek istediğin şey ne? Bir video, bir yer, bir şarkı…
+// skor D95 M94 B91 K92 G96 min85
+
+# v120_n3_gn_gx_90 daily construct=self_expansion depth=1 te=takdir fu=validate ev=aron_2000
+tr: Benden öğrendiğin en işe yarar şey ne?
+// skor D95 M95 B93 K91 G95 min85
+
+# v120_n3_gn_gx_92 daily construct=appreciation depth=1 te=takdir fu=validate
+tr: Aramızdaki hangi farkı seviyorsun?
+// skor D94 M95 B95 K90 G93 min83
+
+# v120_n3_gn_gx_93 daily construct=support depth=1 te=destek fu=validate
+tr: Yanımdayken seni en çok ne sakinleştiriyor?
+// skor D94 M92 B95 K91 G94 min84
+
+
+
+
+
+# v120_n3_gn_gx_99 daily construct=empathic_accuracy depth=1 te=duyarlılık fu=validate ev=laurenceau_1998
+tr: Canın sıkkın olduğunda bunu en kolay neyinden anlayabilirim?
+// skor D92 M93 B95 K90 G93 min83
+
+# v120_n3_gn_gy_01 daily construct=play depth=1 te=neşe fu=curiosity ev=alea_2007
+tr: Birlikte yaptığımız en güzel plansız şey neydi?
+// skor D95 M93 B93 K92 G95 min85
+
+# v120_n3_gn_gy_03 daily construct=appreciation depth=1 te=neşe fu=validate
+tr: Hangi hikâyemi dinlemekten hiç sıkılmıyorsun?
+// skor D93 M95 B93 K90 G94 min84
+
+// ÖZET (ek 2): jüriden sağ çıkan 15 madde aynen; yeni 30 daily (gx_76–gx_99, gy_01–gy_06), ağırlık curiosity/play, shared_meaning, appreciation ve responsiveness/empathic_accuracy'de.

@@ -17,6 +17,7 @@ import '../../celebration/celebration.dart';
 import '../../discuss/presentation/discussion_providers.dart';
 import '../../monthly_review/presentation/review_entry.dart';
 import '../../notifications/presentation/push_prompt.dart';
+import '../../personalization/personalization_screen.dart';
 import '../../play/presentation/play_format.dart';
 import '../../question/data/answer_outbox.dart';
 import '../../question/domain/activity_item.dart';
@@ -27,6 +28,7 @@ import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
 import '../../together/data/presence.dart';
 import '../../together/presentation/couple_faces.dart';
+import '../data/together_repository.dart';
 import '../domain/daily_round.dart';
 import '../domain/today_card_state.dart';
 import '../domain/today_payload.dart';
@@ -67,6 +69,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   /// The day's steps as last seen, to tell when one completes in front of
   /// you (a soft tick; the rail does the rest).
   List<TodayStep>? _seenSteps;
+  final _togetherKey = GlobalKey(debugLabel: 'today-together');
   (DateTime?, bool, bool)? _seenFor;
 
   TodayController get _today => ref.read(todayControllerProvider.notifier);
@@ -125,17 +128,34 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final sameDay = _seenFor == key;
     _seenSteps = steps;
     _seenFor = key;
-    if (steps == null || before == null || !sameDay) return;
+    if (steps == null ||
+        before == null ||
+        !sameDay ||
+        steps.length != before.length) {
+      return;
+    }
     final advanced = [
       for (var i = 0; i < steps.length; i++)
         if (steps[i].index > before[i].index) i,
     ];
     if (advanced.isNotEmpty && _visible) unawaited(AtchaHaptics.light());
-    // The day's path (warm-up and question) just closed in front of you.
-    final hasAll = key != null && key.$2 && key.$3;
-    if (hasAll && todayAllDone(steps) && !todayAllDone(before) && _visible) {
-      final day = key.$1?.toIso8601String().substring(0, 10) ?? 'today';
-      unawaited(celebrateStreak(context, ref, key: 'today:$day'));
+  }
+
+  /// The day as last seen: counted (one thing done together) and full (all
+  /// three), so the moment it changes in front of you is felt once.
+  (DateTime?, bool, bool)? _seenDay;
+
+  /// One thing done together marks the day (a firm tick); all three make it
+  /// a full day (the celebration, once a day).
+  void _noteDay(DateTime? day, {required bool counted, required bool full}) {
+    final before = _seenDay;
+    _seenDay = (day, counted, full);
+    if (before == null || before.$1 != day || !_visible) return;
+    if (full && !before.$3) {
+      final key = day?.toIso8601String().substring(0, 10) ?? 'today';
+      unawaited(celebrateStreak(context, ref, key: 'today-full:$key'));
+    } else if (counted && !before.$2) {
+      unawaited(AtchaHaptics.medium());
     }
   }
 
@@ -272,15 +292,16 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final stepsFor = view == null
         ? null
         : (view.payload.day, view.payload.item != null, true);
+    final content = _content(context, today, card, pending, session);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _syncPolling(card?.stage);
       _noteSteps(stepsNow, stepsFor);
+      _noteDay(view?.payload.day, counted: content.counted, full: content.full);
     });
 
     final offline = !online || (view?.offline ?? false);
     final inset = MediaQuery.paddingOf(context);
-    final content = _content(context, today, card, pending, session);
 
     return Scaffold(
       body: SafeArea(
@@ -347,7 +368,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   }
 
   /// What the page is made of, and whether the pair stands on the shelf.
-  ({List<Widget> children, bool standing}) _content(
+  ({List<Widget> children, bool standing, bool counted, bool full}) _content(
     BuildContext context,
     AsyncValue<TodayView> today,
     TodayCardState? card,
@@ -357,8 +378,9 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final l10n = context.l10n;
     final view = today.value;
     const top = TodayTopRow();
-    ({List<Widget> children, bool standing}) page(List<Widget> c) =>
-        (children: c, standing: false);
+    ({List<Widget> children, bool standing, bool counted, bool full}) page(
+      List<Widget> c,
+    ) => (children: c, standing: false, counted: false, full: false);
 
     if (view == null) {
       if (today.hasError && !today.isLoading) {
@@ -448,7 +470,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     // warm-up leads into the day's question, the two of you open it together
     // and talk; the game is an optional "bir tur daha" after it.
     final quiz = payload.rounds?.quiz;
-    final game = payload.rounds?.game;
     final qEntry = item != null && card != null
         ? _questionEntry(context, payload, item, card, partnerName, presence)
         : null;
@@ -462,16 +483,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             partnerName,
             presence,
           );
-    final gEntry = game == null
-        ? null
-        : _roundEntry(
-            context,
-            payload,
-            TodaySlot.game,
-            game,
-            partnerName,
-            presence,
-          );
 
     final revealed =
         card?.stage == TodayStage.revealed || card?.stage == TodayStage.reacted;
@@ -482,9 +493,27 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final warmMineDone =
         quiz == null || (quiz.total > 0 && quiz.myAnswered >= quiz.total);
     final questionLocked = qEntry?.locked ?? false;
-    // The path is done once the question is open and the warm-up finished by
-    // both (or there was none): the day closes on the conversation.
-    final closing = revealed && (quiz == null || wEntry!.locked || wEntry.done);
+    final together = payload.together;
+    final dayOf = payload.day ?? ref.read(clockProvider)();
+    final todayIdx = dayOf.weekday - 1;
+    final week = payload.week;
+    // 1.2 Neşter III: any one thing the two of you did today marks the day
+    // (the rhythm goes on); all three make it a full day. Nothing on the page
+    // says the rest is owed.
+    final warmBoth = wEntry != null && wEntry.done;
+    final counted =
+        (week != null && todayIdx < week.days.length && week.days[todayIdx]) ||
+        revealed ||
+        warmBoth ||
+        (together?.done ?? false);
+    final full =
+        (week?.fullOn(todayIdx) ?? false) ||
+        (revealed &&
+            (quiz == null || wEntry!.locked || warmBoth) &&
+            (together == null || together.done));
+    final closing = full;
+
+    final waiting = myQuestionDone && !partnerQuestionDone && !revealed;
 
     // Where each step stands, on the thread that fills as the day goes.
     final pathSteps = [
@@ -503,6 +532,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           short: l10n.todayFlowShortWarmup,
           title: l10n.todayFlowWarmup(wEntry.title),
           status: TodayRow.metaOf(context, wEntry),
+          line: '${wEntry.title} · ${TodayRow.metaOf(context, wEntry)}',
           state: pathRail[railAt++],
           locked: wEntry.locked,
           onOpen: wEntry.locked || !warmMineDone
@@ -521,24 +551,36 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           kind: TodayFlowKind.question,
           short: l10n.todayFlowShortQuestion,
           title: l10n.todayFlowQuestion,
-          status: questionLocked ? l10n.todayLockedStatus : qEntry.status,
-          state: pathRail[railAt++],
+          // The opening is part of the question: sealed, ready, or opened.
+          status: questionLocked
+              ? l10n.todayLockedStatus
+              : ready
+              ? l10n.todayFlowRevealReady
+              : (myQuestionDone && !partnerQuestionDone)
+              ? l10n.todayFlowQuestionSealed(partnerName)
+              : qEntry.status,
+          // Both answered but not opened: the opening is still this step's.
+          state: ready ? RailState.current : pathRail[railAt++],
           locked: questionLocked,
           onOpen: qEntry.onOpen,
         ),
-      if (qEntry != null)
+      if (together != null)
         TodayFlowStep(
-          kind: TodayFlowKind.reveal,
-          short: l10n.todayFlowShortReveal,
-          title: l10n.todayFlowReveal,
-          status: ready
-              ? l10n.todayFlowRevealReady
-              : l10n.todayFlowRevealWaiting,
-          state: revealed
+          kind: TodayFlowKind.together,
+          short: l10n.todayFlowShortTogether,
+          title: l10n.todayFlowTogether(together.title.resolve(lang)),
+          status: together.done
+              ? l10n.togetherDoneShort
+              : '${l10n.togetherMinutes(together.minutes)} · ${_settingOf(context, together.setting)}',
+          // One step is highlighted at a time: tonight's only once the rest of
+          // your part is done (the panel could not tell which step was next).
+          state: together.done
               ? RailState.both
-              : ready
+              : ((revealed || waiting || qEntry == null) &&
+                    (!warmUsable || warmMineDone))
               ? RailState.current
               : RailState.upcoming,
+          onOpen: _showTogether,
         ),
     ];
 
@@ -558,11 +600,16 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           : (wEntry == null ? l10n.todayAnswer : l10n.todayFlowToQuestion);
       ctaLocked = questionLocked;
       onCta = qEntry.onOpen;
-    } else if (warmUsable && !warmMineDone) {
-      cta = l10n.todayFlowBackToWarmup;
-      onCta = () => unawaited(_openRound(quiz));
     }
-    final waiting = myQuestionDone && !partnerQuestionDone && !revealed;
+    // Your question is sealed and the warm-up is not finished: the envelope
+    // stays the card's main thing; the warm-up is offered, never owed.
+    final warmOffer = cta == null && warmUsable && !warmMineDone
+        ? AtLink(
+            l10n.todayFlowWarmupOptional,
+            key: const ValueKey('today-flow-warmup-offer'),
+            onPressed: () => unawaited(_openRound(quiz)),
+          )
+        : null;
 
     // The skip link, while nobody has touched the question; a line when your
     // partner is on the path right now.
@@ -575,7 +622,17 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         (quiz == null || quiz.myAnswered == 0);
     final partnerHere =
         (qEntry?.partnerHere ?? false) || (wEntry?.partnerHere ?? false);
-    Widget? footer;
+    // While you wait: the warm-up if it is left, else tonight's idea.
+    Widget? footer = waiting
+        ? (warmOffer ??
+              (together != null && !together.done
+                  ? AtLink(
+                      l10n.todayFlowSeeTonight,
+                      key: const ValueKey('today-flow-see-tonight'),
+                      onPressed: _showTogether,
+                    )
+                  : null))
+        : null;
     if (cta != null && questionFresh) {
       footer = DailySkipLink(itemId: item.id, onSkipped: _today.refresh);
     } else if (cta != null && partnerHere) {
@@ -591,13 +648,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     }
 
     // Which headline the day wears.
-    final dayOf = payload.day ?? ref.read(clockProvider)();
     String headline = greeting;
     String? sub;
     var subWidth = 300.0;
     if (closing) {
-      headline = l10n.todayClosureTitle;
-      sub = l10n.todayFlowClosureBody;
+      headline = l10n.todayFullTitle;
+      sub = l10n.todayFullBody;
     } else if (ready) {
       headline = l10n.todayHeadReady;
       sub = l10n.todayHeadReadyBody;
@@ -609,33 +665,35 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       headline = l10n.todayHeadPartner(partnerName);
       sub = l10n.todayHeadPartnerBody;
     }
+    if (sub == null && counted) {
+      sub = l10n.todayCountedBody;
+    }
     final here = session?.isConnected == true && (presence?.inApp ?? false);
     if (sub == null && here && !closing) {
       sub = l10n.presenceHere(partnerName);
     }
     final short = MediaQuery.sizeOf(context).height < 760;
     if (sub == null && !(short && payload.week != null)) {
-      sub = l10n.todayThemeLine(_theme(context, dayOf));
+      // Tonight's idea is named on the first screen (the panel did not find
+      // the card below the fold).
+      sub = together != null && !together.done
+          ? l10n.todayThemeTonight(
+              _theme(context, dayOf),
+              together.title.resolve(lang),
+            )
+          : l10n.todayThemeLine(_theme(context, dayOf));
     }
 
     // After the path: what is left of the day, then what you finished.
-    final rest = [
-      if (revealed && wEntry != null && !wEntry.done) wEntry,
-      if (gEntry != null && !gEntry.done) gEntry,
-    ];
-    final finished = [
-      if (revealed && wEntry != null && wEntry.done) wEntry,
-      if (gEntry != null && gEntry.done) gEntry,
-    ];
+    final rest = [if (revealed && wEntry != null && !wEntry.done) wEntry];
+    final finished = [if (revealed && wEntry != null && wEntry.done) wEntry];
     final railOf = <TodaySlot, RailState>{
       if (wEntry != null) TodaySlot.quiz: _railOf(_roundStep(quiz), wEntry),
-      if (gEntry != null) TodaySlot.game: _railOf(_roundStep(game), gEntry),
     };
     List<RailState> statesOf(List<TodayEntry> list) => [
       for (final e in list) railOf[e.slot]!,
     ];
-    final allDone = closing && (gEntry == null || gEntry.done || gEntry.locked);
-    final deep = _deepTime(context, session, allDone);
+    final deep = _deepTime(context, session, closing);
     // At large text the pair steps off the shelf: the rows take the width.
     // The pair also stays home on a short screen, where it would reach the
     // paper above it.
@@ -646,8 +704,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     // answers fill the page (they would stand on the paper).
     final standing = closing && room && !revealed;
     final stand = standing ? 104.0 : 0.0;
-    final empty = item == null && wEntry == null && gEntry == null;
-    final week = payload.week;
+    final empty = item == null && wEntry == null && together == null;
 
     // The reveal on Today itself: both answers, the question's own line.
     Widget? revealPaper;
@@ -697,7 +754,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       ),
       if (week != null && week.days.length == 7) ...[
         const SizedBox(height: 18),
-        _weekStrip(context, week, dayOf),
+        _weekStrip(context, week, dayOf, counted: counted, full: full),
       ],
       if (empty)
         TodayNotice(title: l10n.todayEmptyTitle, message: l10n.todayEmptyBody),
@@ -706,9 +763,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         revealPaper,
       ] else if (qEntry != null) ...[
         SizedBox(
-          height: TodayPeek.reserve(pickLove(LoveSpot.today, loveClock())),
+          height: short
+              ? 22
+              : TodayPeek.reserve(pickLove(LoveSpot.today, loveClock())),
         ),
         TodayFlowCard(
+          peek: !short,
           eyebrow: l10n.todayFlowEyebrow,
           meta: l10n.todayFlowMeta(flow.length),
           prompt: item!.prompt.resolve(lang),
@@ -717,14 +777,22 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           onCta: onCta,
           ctaLocked: ctaLocked,
           sealedTitle: waiting ? l10n.todaySealedTitle : null,
-          sealedBody: waiting ? l10n.todayHeadWaitingBody(partnerName) : null,
+          // The header already says who opens it next; the envelope says how.
+          sealedBody: waiting ? l10n.todaySealedBody : null,
           footer: footer,
           topicId: item.packId,
         ),
       ],
+      if (together != null) ...[
+        const SizedBox(height: 26),
+        KeyedSubtree(
+          key: _togetherKey,
+          child: _togetherCard(context, together),
+        ),
+      ],
       if (rest.isNotEmpty) ...[
         SizedBox(height: closing ? 22 : 28),
-        AtEyebrow(l10n.todayEncore),
+        AtEyebrow(l10n.todayNext),
         TodayRows(entries: rest, states: statesOf(rest), endPadding: stand),
       ],
       if (finished.isNotEmpty) ...[
@@ -748,7 +816,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           child: deep,
         ),
       ],
-      if (closing) ...[
+      if (counted) ...[
         const SizedBox(height: 22),
         Padding(
           padding: EdgeInsetsDirectional.only(end: stand),
@@ -758,7 +826,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             ),
           ),
         ),
-        if (room)
+        if (room && closing)
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Center(
@@ -790,7 +858,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       ],
       PushPromptOnFirstReveal(revealed: revealed),
     ];
-    return (children: children, standing: standing);
+    return (
+      children: children,
+      standing: standing,
+      counted: counted,
+      full: full,
+    );
   }
 
   /// A row's place on the thread: both done, your part done, or open.
@@ -814,8 +887,106 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     };
   }
 
-  Widget _weekStrip(BuildContext context, TodayWeek week, DateTime today) {
+  /// Where tonight's idea happens, in a few words.
+  static String _settingOf(BuildContext context, String setting) {
     final l10n = context.l10n;
+    return switch (setting) {
+      'evde' => l10n.togetherAtHome,
+      'disarida' => l10n.togetherOutside,
+      'uzaktan' => l10n.togetherRemote,
+      _ => l10n.togetherAnywhere,
+    };
+  }
+
+  /// The path's third step: brings tonight's card into view.
+  void _showTogether() {
+    final target = _togetherKey.currentContext;
+    if (target == null) return;
+    unawaited(
+      Scrollable.ensureVisible(
+        target,
+        duration: const Duration(milliseconds: 420),
+        curve: Curves.easeOutCubic,
+        alignment: .1,
+      ),
+    );
+  }
+
+  /// Tonight's thing to do together, with its actions.
+  Widget _togetherCard(BuildContext context, TodayTogether t) {
+    final l10n = context.l10n;
+    final lang = Localizations.localeOf(context).languageCode;
+    final title = t.title.resolve(lang);
+    // A long-distance couple reads that it works on a call.
+    final far =
+        (ref.read(sessionProvider).value?.couple?.longDistance ?? false) ||
+        (ref.watch(livesApartProvider).value ?? false);
+    final where = far && t.remote
+        ? l10n.togetherOnCall
+        : _settingOf(context, t.setting);
+    return TodayTogetherCard(
+      eyebrow:
+          '${l10n.togetherEyebrow} · ${l10n.togetherMinutes(t.minutes)} · $where',
+      title: title,
+      body: t.body.resolve(lang),
+      setting: t.setting,
+      done: t.done,
+      doneLabel: l10n.togetherDone,
+      onDone: () => unawaited(_markTogether(done: true)),
+      doneLine: l10n.togetherDidLine,
+      onSwap: t.swapsLeft > 0 ? () => unawaited(_swapTogether()) : null,
+      swapLabel: l10n.togetherSwap,
+      onPhoto: t.photo
+          ? () => unawaited(context.push(Routes.newMemoryTitled(title)))
+          : null,
+      photoLabel: l10n.togetherPhoto,
+      onUndo: t.doneByMe ? () => unawaited(_markTogether(done: false)) : null,
+      undoLabel: l10n.togetherUndo,
+    );
+  }
+
+  Future<void> _markTogether({required bool done}) async {
+    try {
+      await ref.read(togetherRepositoryProvider).mark(done: done);
+      if (done) unawaited(AtchaHaptics.medium());
+    } on Object catch (e) {
+      if (mounted) _say(mapError(e).message(context.l10n));
+    }
+    if (mounted) await _today.refresh();
+  }
+
+  void _say(String message) =>
+      ScaffoldMessenger.maybeOf(context)
+          ?.showSnackBar(SnackBar(content: Text(message)));
+
+  Future<void> _swapTogether() async {
+    try {
+      await ref.read(togetherRepositoryProvider).swap();
+    } on Object catch (e) {
+      if (mounted) _say(mapError(e).message(context.l10n));
+    }
+    if (mounted) await _today.refresh();
+  }
+
+  Widget _weekStrip(
+    BuildContext context,
+    TodayWeek server,
+    DateTime today, {
+    required bool counted,
+    required bool full,
+  }) {
+    final l10n = context.l10n;
+    // Today as this screen knows it (the server's week lags a refresh behind
+    // a step just finished in front of you).
+    final at = today.weekday - 1;
+    final week = TodayWeek(
+      start: server.start,
+      days: [
+        for (var i = 0; i < server.days.length; i++)
+          server.days[i] || (i == at && counted),
+      ],
+      full: [for (var i = 0; i < 7; i++) server.fullOn(i) || (i == at && full)],
+    );
     final locale = Localizations.localeOf(context).toLanguageTag();
     final start =
         week.start ?? today.subtract(Duration(days: today.weekday - 1));
@@ -824,8 +995,26 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         if (week.days[i])
           DateFormat.EEEE(locale).format(start.add(Duration(days: i))),
     ];
+    final payload = ref.read(todayControllerProvider).value?.payload;
+    final rhythm = payload?.rhythm;
+    final month = payload?.monthDays;
+    // The run while it is a run; otherwise this month's days, a number that
+    // only grows (two quiet days never read as a loss).
+    // Today joins the run the moment it counts (the server's number follows
+    // on the next refresh).
+    final run = rhythm == null
+        ? null
+        : rhythm +
+              (counted && !(at < server.days.length && server.days[at])
+                  ? 1
+                  : 0);
+    final line = run != null && run >= 2
+        ? l10n.todayRhythm(run)
+        : (month != null && month >= 2 ? l10n.todayMonthDays(month) : null);
     return TodayWeekStrip(
       days: week.days,
+      full: week.full,
+      rhythm: line,
       todayIndex: today.weekday - 1,
       labels: l10n.todayWeekDays.split(','),
       semanticLabel: names.isEmpty

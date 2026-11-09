@@ -1,0 +1,157 @@
+// Neşter III — evlilik
+// ---- Günün sorusu
+@ pack=evlilik tone=light depth=1 construct=shared_meaning te=hayal fu=curiosity
+
+# v120_n3_ev_gs_04 daily construct=self_expansion te=hayal ev=aron_2000
+tr: Ellinci yıl dönümümüzü nasıl kutlamak isterdin?
+// skor D93 M95 B93 K92 G92 min82
+
+// ---- Hızlı Tur
+@ pack=evlilik tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_ev_ht_01 hizli_tur construct=shared_meaning te=hayal ev=alea_2007
+tr: Yıllar sonra baş başa bir akşam: eski fotoğraflar mı, yeni planlar mı? // Eski fotoğraflar // Yeni planlar
+// skor D93 M92 B92 K94 G94 min86
+
+# v120_n3_ev_ht_02 hizli_tur construct=shared_meaning te=merak
+tr: Mutlu bir evliliğin sırrı: çok konuşmak mı, rahat susabilmek mi? // Çok konuşmak // Rahat susabilmek
+// skor D94 M93 B92 K95 G91 min83
+
+# v120_n3_ev_ht_04 hizli_tur construct=shared_meaning ev=fiese_2002
+tr: Evimiz: misafirle dolup taşan mı, ikimize sakin bir sığınak mı? // Misafirle dolu // Sakin bir sığınak
+// skor D93 M92 B91 K95 G92 min84
+
+# v120_n3_ev_ht_05 hizli_tur construct=shared_meaning
+tr: Uzun bir evliliği canlı tutan: tatlı alışkanlıklar mı, sürprizler mi? // Tatlı alışkanlıklar // Sürprizler
+// skor D92 M91 B91 K93 G95 min86
+
+# v120_n3_ev_ht_06 hizli_tur construct=autonomy te=merak
+tr: Yıllar geçtikçe: birbirimize benzemek mi, farklı kalmak mı? // Birbirimize benzemek // Farklı kalmak
+// skor D93 M93 B92 K93 G94 min84
+
+# v120_n3_ev_ht_07 hizli_tur construct=repair te=onarım ev=gottman_1998
+tr: “Küs yatılmaz” sözü: hep geçerli mi, bazen bir gece iyi gelir mi? // Hep geçerli // Bir gece iyi gelir
+// skor D96 M95 B92 K95 G92 min83
+
+# v120_n3_ev_ht_08 hizli_tur construct=autonomy from=v120_n2_ev_sr_04
+tr: Hafta sonları: hep birlikte mi, biraz da kendi başımıza mı? // Hep birlikte // Biraz kendi başımıza
+// skor D93 M91 B91 K92 G92 min84
+
+# v120_n3_ev_ht_09 hizli_tur construct=shared_meaning te=hayal ev=alea_2007
+tr: Bizi neyle hatırlasınlar: sofralarımızla mı, maceralarımızla mı? // Sofralarımızla // Maceralarımızla
+// skor D92 M93 B93 K94 G93 min84
+
+# v120_n3_ev_ht_10 hizli_tur construct=self_disclosure te=merak
+tr: Özel günlerde hediye: saklanacak bir eşya mı, birlikte bir deneyim mi? // Saklanacak bir eşya // Birlikte bir deneyim
+// skor D93 M92 B91 K94 G95 min87
+
+// ---- Hangimiz Daha...?
+@ pack=evlilik tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_ev_hg_01 who_more from=v120_ev_wm_03
+tr: Hangimiz ortak kararlarda “bir gece düşünelim” der?
+// skor D96 M92 B90 K97 G96 min86
+
+# v120_n3_ev_hg_03 who_more te=hayal from=v120_n2_ev_hg_03
+tr: Hangimiz yaşlılığımız hakkında daha çok hayal kurar?
+// skor D94 M92 B92 K95 G94 min85
+
+# v120_n3_ev_hg_04 who_more from=v120_n2_ev_hg_04
+tr: Hangimiz bir tartışmanın ortasında gülmeye başlayıp her şeyi dağıtır?
+// skor D95 M94 B92 K96 G92 min82
+
+# v120_n3_ev_hg_06 who_more ev=alea_2007 from=v120_n2_ev_hg_07
+tr: Hangimiz yıllar sonra tanışma hikâyemizi anlatırken biraz abartır?
+// skor D97 M95 B93 K97 G96 min87
+
+# v120_n3_ev_hg_07 who_more from=v120_n2_ev_hg_08
+tr: Hangimiz evin dışişleri bakanıdır?
+// skor D96 M92 B90 K97 G94 min85
+
+# v120_n3_ev_hg_09 who_more te=yakınlık
+tr: Hangimiz bir düğünde ilk gözleri dolan olur?
+// skor D96 M94 B92 K97 G95 min85
+
+// ---- Hangi Bayrak?
+@ pack=evlilik tone=deep depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_n3_ev_by_01 red_green construct=family_boundaries from=v120_n2_ev_by_01
+tr: Biri, evlendikten sonraki ilk bayramı aileleri ziyaret etmek yerine eşiyle baş başa bir tatilde geçirmek istiyor.
+talk: Bayramlar bizim için daha çok aile zamanı mı, daha çok ikimizin zamanı mı?
+// skor D94 M95 B92 K92 G90 min81
+
+# v120_n3_ev_by_02 red_green construct=autonomy from=v120_n2_ev_by_04
+tr: Biri, evlendikten sonra da yılda bir kez eşi olmadan, kendi arkadaşlarıyla tatile çıkmak istiyor.
+talk: Evlenince sadece sana ait kalsın dediğin bir şey var mı?
+// skor D94 M94 B91 K92 G91 min83
+
+# v120_n3_ev_by_03 red_green construct=family_boundaries from=v120_n2_ev_by_03
+tr: Biri, kendi payından ailesine düzenli olarak para gönderiyor; eşine her seferinde sormuyor.
+talk: Hangi harcamalarda birbirimize haber vermek sana iyi gelir?
+// skor D93 M93 B91 K92 G91 min85
+
+# v120_n3_ev_by_04 red_green tone=light te=yakınlık
+tr: Biri, evlilik yüzüğünü günlük hayatta takmıyor: “Rahat edemiyorum, bağlılık parmakta değil” diyor.
+talk: İkimizin bir çift olduğunu gösteren hangi küçük şey sana önemli geliyor?
+// skor D93 M94 B92 K92 G92 min84
+
+# v120_n3_ev_by_05 red_green construct=family_boundaries
+tr: Biri, evlendikten sonra eşinin annesine “anne” demek yerine adıyla seslenmeyi tercih ediyor.
+talk: Birbirimizin ailesine nasıl seslenmek sana doğal gelir?
+// skor D95 M95 B91 K93 G91 min83
+
+// ---- Fark Ettim
+@ pack=evlilik tone=light depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_ev_fe_01 fark_ettim ev=algoe_2016
+tr: Partnerinin sana güven veren küçük bir hâli ne?
+// skor D94 M92 B94 K93 G93 min85
+
+# v120_n3_ev_fe_02 fark_ettim construct=responsiveness ev=algoe_2016
+tr: Partnerinin sevdiklerine gösterdiği hangi incelik seni duygulandırdı?
+// skor D93 M92 B94 K92 G95 min85
+
+# v120_n3_ev_fe_03 fark_ettim te=neşe ev=algoe_2016
+tr: Partnerinin seni güldürmek için yaptığı hangi şey içini ısıtıyor?
+// skor D95 M93 B93 K94 G95 min86
+
+# v120_n3_ev_fe_04 fark_ettim ev=algoe_2016
+tr: Partnerinin hangi küçük alışkanlığını yıllarca izlesen sıkılmazsın?
+// skor D94 M94 B94 K93 G96 min86
+
+// ---- Merdiven
+@ pack=evlilik tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_ev_md_01 merdiven depth=1 construct=shared_meaning te=neşe ev=sprecher_2013
+tr: Evlilikle ilgili duyduğun en tuhaf öğüt neydi?
+// skor D96 M93 B90 K93 G95 min85
+
+# v120_n3_ev_md_02 merdiven depth=1 construct=shared_meaning ev=fiese_2002 from=v120_ev_sr_02
+tr: Büyüdüğün evden bizim hayatımıza taşımak istediğin güzel bir alışkanlık var mı?
+// skor D93 M94 B94 K92 G93 min83
+
+# v120_n3_ev_md_03 merdiven depth=2 te=yakınlık ev=aron_1997
+tr: Bizim için “bu iş ciddi” dediğin ilk an hangisiydi?
+// skor D95 M96 B95 K92 G92 min84
+
+# v120_n3_ev_md_04 merdiven depth=2 ev=sprecher_2013 from=v120_ev_sr_04
+tr: Çocukken evliliği nasıl bir şey sanıyordun?
+// skor D95 M94 B91 K93 G93 min85
+
+# v120_n3_ev_md_05 merdiven depth=2 construct=responsiveness te=yakınlık ev=laurenceau_1998 from=v120_ev_sr_05
+tr: Benden duyduğunda içini ısıtan söz hangisi?
+// skor D95 M95 B95 K93 G94 min86
+
+# v120_n3_ev_md_06 merdiven depth=3 tone=deep construct=family_boundaries te=yakınlık ev=aron_1997 from=v120_n2_ev_sr_01
+tr: Gördüğün evliliklerden bizde bilerek farklı olsun istediğin bir şey var mı?
+// skor D92 M94 B94 K91 G93 min85
+
+# v120_n3_ev_md_07 merdiven depth=3 tone=deep construct=support te=destek ev=laurenceau_1998 from=v120_ev_sr_01
+tr: Hayat zorlaştığında benim nasıl yanında olmamı istersin?
+// skor D95 M93 B96 K91 G94 min85
+
+# v120_n3_ev_md_08 merdiven depth=3 tone=deep construct=shared_meaning te=yakınlık ev=aron_1997
+tr: Yıllar geçse de aramızda hiç kaybolmasın dediğin şey ne?
+// skor D94 M95 B97 K91 G95 min85
+
+// ÖZET: kaynak 36 madde; tutulan (aynen) 4, yeniden yazılan 11, yeni 21, atılan 21; aile başına sayılar: daily 2, hizli_tur 10, who_more 6, red_green 6, fark_ettim 4, merdiven 8 (depth1 2, depth2 3, depth3 3); predict, what_would_you_do ve sirala kapandı

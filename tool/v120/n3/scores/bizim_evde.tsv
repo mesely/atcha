@@ -1,0 +1,44 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_be_gs_01	93	87	88	94	94	80	0	Doğal ama sade/tahmin edilebilir; uzun çiftler eşin cevabını zaten biliyor, M ve B 90 altı. Geçmesi için cevabı eşe bağlayan bir açı gerek (örn. 'Evde günün hangi anını en çok benimle geçirmek istersin?').
+v120_n3_be_gs_02	92	90	90	92	93	88	1	Sıcak, kolay; cevap çoğu zaman eşe dokunuyor, merak ettiriyor.
+v120_n3_be_gs_03	89	91	88	87	91	80	0	Eğlenceli ama hayal kurdurduğu için P3/P8'de zorlaşıyor (K 87), 'ispiyon' sonrası konuşma derinleşmiyor (B 88). Daha somut bir soruya indirilirse geçebilir.
+v120_n3_be_gs_04	94	91	90	93	93	88	1	Evrensel, nostaljik, eşin ailesini tanıtan güzel bir soru.
+v120_n3_be_gs_05	91	87	87	91	91	84	0	Uyum anketi gibi duruyor, iki parçalı; merak ve bağ 90 altı, P6'da dağınıklık kavgasına kayabilir. Atılmalı ya da tek parçalı ve sıcak bir anı sorusuna dönmeli.
+v120_n3_be_gs_08	95	93	92	90	93	88	1	Çok doğal ve merak ettirici; not: ev konusundan biraz kopuk, başka pakette tekrar etmemeli.
+v120_n3_be_ht_01	95	80	79	97	95	70	0	Uzun çiftler eşin çay tercihini zaten biliyor (P3/P8 M 70-74); cevaplar yan yana bağ kurmuyor. Atılmalı.
+v120_n3_be_ht_03	97	84	81	97	95	74	0	Klasik menemen tartışması eğlenceli ama tercih bilinen bilgi; P3/P8 merakı 80 altı, bağ zayıf.
+v120_n3_be_ht_04	95	80	77	97	95	72	0	Önemsiz bir zevk tercihi; sohbet açmıyor, uzun çiftler cevabı biliyor. Atılmalı.
+v120_n3_be_ht_05	93	87	87	96	92	82	0	Makul ikilik ama ritüeli zaten bilen çiftlerde merak düşük (M 88, B 88).
+v120_n3_be_ht_06	94	90	90	95	93	84	1	Gerçek ikilik; aile sofrası ritüelini ve rahatlık anlayışını açıyor.
+v120_n3_be_ht_07	95	86	85	96	94	82	0	Dengesiz ikilik: 'çat kapı' seçeneği çoğu kişi için daha az çekici, doğru cevap hissi var; bağ zayıf.
+v120_n3_be_ht_08	94	84	83	95	91	76	0	Uzun çiftler cevabı biliyor (P8 M 76); hafif cinsiyet kodlu çağrışım ('usta'). Atılmalı.
+v120_n3_be_ht_09	92	84	83	96	94	80	0	ht_10 ile aynı mantık (hangi ev işi daha çekilir); ondan zayıf, bağ ve merak 90 altı. Yakın tekrar.
+v120_n3_be_ht_10	93	91	90	95	93	88	1	Şakacı, gerçek ikilik; ev işi paylaşımını tatlı bir dille açıyor.
+v120_n3_be_ht_12	93	83	80	96	94	74	0	Konu dışı (ev değil) ve önemsiz tercih; P8 için yabancı, bağ yok. Atılmalı.
+v120_n3_be_hg_01	92	86	85	85	93	78	0	Fazla özgül (demlik, üçüncü kez kaynatma); çoğu çiftte ikisi de yapmıyor, uzak mesafede bilinmez (P4 K 78). 'Hangimiz mutfakta bir şeyi ocakta unutur?' gibi genişletilirse geçebilir.
+v120_n3_be_hg_02	95	90	90	92	93	84	1	Herkesin tanıdığı komik an; gülümseyerek tartışılır.
+v120_n3_be_hg_04	91	88	87	87	93	82	0	Misafire yemek yapmayı varsayıyor; öğrenci ve uzak mesafe çiftlerinde zor (K 88), bağ 88. Daha genel bir 'cesaret' anına çevrilebilir.
+v120_n3_be_hg_05	95	91	90	95	96	88	1	Evrensel, sevimli, uzak mesafede bile birbirini görmüş olunan bir alışkanlık.
+v120_n3_be_hg_06	94	91	90	91	95	88	1	Klasik ve komik ortak an; şakacı tartışma açıyor.
+v120_n3_be_hg_07	92	90	92	91	94	82	1	Sıcak; takdir ve paylaşma isteğini görünür kılıyor.
+v120_n3_be_hg_08	93	88	85	87	90	76	0	Bulaşık makinesi ve ortak ev varsayıyor (P2 K 76); 'tek doğru yol' kontrolcülüğe takılma hissi veriyor, P6'da batabilir. Atılmalı.
+v120_n3_be_hg_09	95	90	90	95	96	88	1	Her çiftin yaşadığı 'ne izlesek' anı; sevimli ve evrensel.
+v120_n3_be_hg_10	95	85	83	91	96	80	0	hg_09 ile aynı kumanda sahnesi, ondan zayıf; Gen Z ve uzak mesafede kumanda pek yok (P2 K 82, B 80). Yakın tekrar, atılmalı.
+v120_n3_be_hg_11	95	91	90	92	95	86	1	Sıcak, Türk kahvaltı kültürüne oturan, cömertliği seven bir soru.
+v120_n3_be_by_01	92	91	90	91	91	86	1	Gerçekten tartışmalı; talk satırı beklentileri güzel açıyor.
+v120_n3_be_by_02	89	90	88	93	92	86	0	talk cümlesi biraz devrik ('ne kadar dağıtırsa hâlâ kabul edilir'), D 89 ve B 88. 'Yemeği yapan mutfağı ne kadar dağıtabilir sence?' gibi sadeleşirse geçebilir.
+v120_n3_be_by_03	94	94	90	95	95	90	1	Kültürel, gerçekten gri; dürüstlük üzerine keyifli konuşma açıyor.
+v120_n3_be_by_04	93	87	87	92	94	86	0	Gerilim düşük, çoğu kişi 'kendi bilir' der; merak 87. by_02 ile mutfak teması da örtüşüyor. Atılmalı.
+v120_n3_be_by_05	91	90	90	92	90	84	1	Tartışmalı ve gerçek bir ev farkı; sınırda geçiyor.
+v120_n3_be_by_07	92	87	87	93	95	86	0	Bayrak tartışması zayıf (herkes 'yeşil ama yorucu' der); talk satırı sıradan bir tercih sorusu, M ve B 88.
+v120_n3_be_by_08	92	93	90	91	92	90	1	Gerçekten tartışmalı, kültürel; talk satırı ilişki aşamalarını sevimli biçimde açıyor.
+v120_n3_be_fe_01	92	91	92	90	91	85	1	Sıcak takdir sorusu; sınırda kolay.
+v120_n3_be_fe_02	90	90	92	85	90	80	0	fe_01 ile çok yakın (eşin evdeki küçük jesti); 'aklında kaldı' belirsiz, hatırlaması zor (K 85). Yakın tekrar, atılmalı.
+v120_n3_be_fe_03	94	89	89	92	93	88	0	Aile biçimine uymuyor: eşte fark edilen bir davranış ve onun hakkında ne söylediği değil, bir eşyanın çağrışımı. Daily'ye taşınabilir; ayrıca M 89.
+v120_n3_be_fe_04	92	90	92	90	91	86	1	Sıcak ve somut; uzak mesafede havaalanı karşılamasıyla da çalışıyor.
+v120_n3_be_md_01	94	90	90	90	93	88	1	Nostaljik, hafif, iyi bir ilk basamak.
+v120_n3_be_md_02	94	91	90	91	92	88	1	Sıcak çocukluk anısı, eşin ailesini tanıtıyor.
+v120_n3_be_md_03	91	93	92	90	91	87	1	İyi bir orta basamak; sınırda kolay.
+v120_n3_be_md_04	92	93	90	87	93	84	0	Hayali karşı-olgusal; P3/P8 için zor (K 87). Ayrıca depth=2'den çok oyun sorusu. Daha somut bir anıya bağlanırsa geçebilir.
+v120_n3_be_md_05	91	93	95	90	91	86	1	Çok güçlü bir derin basamak; bağ yüksek.
+v120_n3_be_md_06	92	91	91	89	90	84	0	depth=3 için ilişkiyle bağı zayıf, daha çok depth=2 anısı; 'eve dönmeyi özlemek' iyi bir ev varsayıyor, K 89.5. Atılmalı ya da ilişkiye bağlanmalı.

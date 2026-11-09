@@ -54,21 +54,44 @@ class SessionFace extends ConsumerWidget {
     final photo = ref.watch(
       partner ? partnerAvatarImageProvider : myAvatarImageProvider,
     );
+    // Without a photo, the name's initial: Hilo and Selo would guess who is
+    // the woman and who the man, and a wrong face on an answer breaks trust.
+    final session = ref.watch(sessionProvider).value;
+    final name = partner ? session?.partner?.firstName : session?.me.firstName;
+    final initial = (name == null || name.isEmpty)
+        ? null
+        : name.characters.first.toUpperCase();
+    final fallback = photo == null && initial == null
+        ? (partner ? _selo : _hilo)
+        : null;
     return Container(
       width: size,
       height: size,
+      alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: at.felt,
+        color: photo == null && initial != null
+            ? (partner ? at.ink2 : at.ink)
+            : at.felt,
         border: Border.all(
           color: onPaper ? at.ink : at.wine1,
           width: ringWidth,
         ),
-        image: DecorationImage(
-          image: photo ?? (partner ? _selo : _hilo),
-          fit: BoxFit.cover,
-        ),
+        image: photo != null || fallback != null
+            ? DecorationImage(image: photo ?? fallback!, fit: BoxFit.cover)
+            : null,
       ),
+      child: photo == null && initial != null
+          ? Text(
+              initial,
+              style: AtType.cap.copyWith(
+                color: at.paper,
+                fontWeight: FontWeight.w700,
+                fontSize: size * 0.44,
+                height: 1,
+              ),
+            )
+          : null,
     );
   }
 }

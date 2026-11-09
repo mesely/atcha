@@ -1,0 +1,50 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_ro_gs_01	95	97	96	92	95	87	1	Kendi verimizin en çok konuşma açan sorusu; sade, evrensel, eşin cevabı çok merak ediliyor. Kavgalı P6'da cevap bulmak biraz zor ama güvenli.
+v120_n3_ro_gs_02	94	94	95	91	95	87	1	Ortak anı çağırıyor, her yaşta ve dinamikte işliyor; 'sıradan ama güzel' çok doğal bir kalıp.
+v120_n3_ro_gs_04	94	95	92	92	92	82	1	Kısa, doğal, P4 ve P2 bayılır. 'Hâlâ aklında' P6'da kırıcı bir mesajı da çağırabilir, P8 için mesajlaşma ikincil; yine de geçer.
+v120_n3_ro_gs_06	93	94	93	91	94	86	1	Eğlenceli, eşin cevabı gerçekten merak ediliyor; örnek listesi 'var mı'nın 'yok' ile kapanmasını önlüyor. 7 aylık P2'de geçen alışkanlık az.
+v120_n3_ro_gs_07	94	95	92	93	92	83	1	Doğal ve tatlı, uzak mesafede çok güçlü. Kavgalı P6'da küçük bir 'beni düşündün mü' yoklaması gibi okunabilir; sınırda geçer.
+v120_n3_ro_gs_08	93	91	94	91	93	84	1	Ritüel sorusu, bağ yüksek; iki eş aynı şeyi yazsa bile sıcak bir an. 7 aylık P2 için alışkanlık az.
+v120_n3_ro_gs_09	96	92	91	94	95	84	1	Klasik ama her yaşta işliyor; P8 için nostalji, P1 için hafif klişe.
+v120_n3_ro_ht_01	95	91	91	96	95	87	1	Gerçek ikilik; beklentiyi konuşturuyor.
+v120_n3_ro_ht_02	94	91	90	96	94	86	1	Ritüel mi yenilik mi, dengeli; P2 henüz yıldönümü yaşamamış, P3 için 'yer' biraz uzak ama hayal edilir.
+v120_n3_ro_ht_03	94	92	91	96	94	89	1	Gerçek ikilik, eşin hediyeden ne beklediğini açığa çıkarıyor.
+v120_n3_ro_ht_04	93	93	91	96	93	89	1	Yeni ve sevimli bir ikilik; 'sen oku' cevabı gülümsetiyor, eşin tercihi merak ediliyor. P3 için aşk mektubu biraz utangaç ama dışlamıyor.
+v120_n3_ro_ht_05	92	92	92	96	93	89	1	Gerçek ikilik; 'sadece ikimize ait' P3 için bile özlem dolu. İstem tam 70 karakter.
+v120_n3_ro_ht_06	96	92	91	97	92	86	1	Gerçekten ayrışan bir değer sorusu; muhafazakâr P3'te de tartışma açıyor.
+v120_n3_ro_ht_07	93	89	87	96	93	81	0	Klişe görüntü (mum ışığı) ve taraflar dengesiz: yorgun ve genç çiftlerin çoğu filmi seçer, cevap tahmin edilir (M ve B 90 altı); ht_10 ve ht_05 ile aynı 'akşam nasıl geçsin' ekseni. Geçmesi için klişe olmayan, eşit çekici iki romantizm tanımı gerekir.
+v120_n3_ro_ht_08	94	92	93	94	94	89	1	Sevgi dili ikiliği; yan yana gelince konuşma uzuyor.
+v120_n3_ro_ht_09	95	90	91	96	94	86	1	Klasik bir tartışma ama kendi hikâyelerini çağırıyor; doğal ve dengeli.
+v120_n3_ro_ht_10	90	91	92	96	92	81	1	Gerçek ikilik, dinamiği iyi açığa çıkarıyor; 'Benimle bir akşam:' biraz kekre. P6'nın tam yarası ama suçlamıyor, sınırda geçer.
+v120_n3_ro_ht_11	92	94	92	95	91	82	1	Eğlenceli itiraf ikiliği, eşin cevabı merak ediliyor; P6'da hafif sızlatır.
+v120_n3_ro_hg_01	96	92	92	97	96	91	1	Sevimli, gülümseterek tartışılır.
+v120_n3_ro_hg_02	96	94	93	97	94	92	1	Eğlenceli, her çiftte bir anı çağırır.
+v120_n3_ro_hg_03	95	91	91	96	95	89	1	Şakacı ve sıcak; şarkısı olmayan çift de cevaplayabilir.
+v120_n3_ro_hg_04	95	92	91	94	92	81	1	Önceki turun önerisiyle düzelmiş; sıcak ve kolay. P6'da 'hiç iltifat etmiyorsun' karnesine dönme riski var, sınırda geçer.
+v120_n3_ro_hg_05	95	93	91	95	95	90	1	Tatlı, herkesin telefonunda var.
+v120_n3_ro_hg_06	94	92	91	93	94	89	1	Sevimli; P4 uzaktan zorlanır ama birlikte geçen anlar hatırlanır.
+v120_n3_ro_hg_08	94	91	90	96	95	88	1	Tatlı, somut, her çiftte olur.
+v120_n3_ro_hg_09	95	92	91	94	93	88	1	P4 bayılır; P8'in eski mesajı az ama soru güler yüzlü.
+v120_n3_ro_by_01	93	94	93	92	93	88	1	Gerçekten tartışmalı; talk sıcak ve kişisel.
+v120_n3_ro_by_02	92	88	91	92	91	84	0	'Ay dönümü' paneli yaşa göre bölüyor: P3 ve P8 için bariz bir abartı, gerçek tartışma yalnız genç çiftlerde (M 90 altı); 'özel gün' teması ht_02 ve ht_06 ile üçüncü kez. Talk iyi; durum herkeste bölünen bir gerilime çevrilirse geçebilir.
+v120_n3_ro_by_03	92	93	91	93	91	86	1	Sevimli mi utandırıcı mı, iyi ayrışıyor; talk lakap varsayıyor ama çoğu çiftte var.
+v120_n3_ro_by_04	92	93	92	93	91	84	1	Mahremiyet ekseninde gerçek bir bölünme; P7 için hassas ama dışlamıyor.
+v120_n3_ro_by_05	92	94	92	90	90	80	1	Gerçekten tartışmalı onarım durumu, talk suçlamadan tercih soruyor; P6 için tam yara, sınırda geçer.
+v120_n3_ro_by_06	93	92	92	93	92	88	1	Özen mi rahatlık mı, gerçek bir bölünme; talk ikisini de çekici kılıyor.
+v120_n3_ro_by_07	93	92	91	95	94	90	1	Pratik hediye romantik mi: iyi bölünme, talk kısa ve kişisel.
+v120_n3_ro_by_08	92	94	90	96	92	85	1	Telefon karıştırma mı sevimli şaka mı, ayrışıyor; talk çok merak ettiriyor. Durum biraz hafif, bağ sınırda.
+v120_n3_ro_fe_01	94	93	94	91	94	88	1	Önceki turun önerisiyle tek cümleye inmiş; doğal, Algoe çizgisinde, eşin cevabı merak ediliyor.
+v120_n3_ro_fe_02	93	96	96	90	93	84	1	'Yeniden tutuldun' çok doğal ve sıcak; P6'da 'son zamanlarda' zorlar ama kırmaz.
+v120_n3_ro_fe_03	87	89	93	88	92	83	0	'Kaybetmediği hangi hâline' kitabi ve tutuk (hâl kaybedilmez); fe_01 ('hayran') ve fe_02 ('hâlini') ile neredeyse aynı kalıp. D ve K 90 altı. Geçmesi için 'hâl' yerine somut bir güç sorsun ve fe_01/fe_02 kalıbından ayrışsın, ör. 'Zor bir günde partnerinin seni en çok şaşırtan gücü neydi?'
+v120_n3_ro_fe_04	94	95	96	90	93	86	1	Sıcak, kolay, eşin cevabı çok merak ediliyor.
+v120_n3_ro_fe_05	94	94	94	92	95	90	1	Sevimli, evrensel, eşi gözünde canlandırıyor.
+v120_n3_ro_md_01	94	92	90	92	95	86	1	Kolay ve eğlenceli; romantizm idealini konuşturuyor, P3 için akla gelmesi biraz zor.
+v120_n3_ro_md_02	95	93	92	92	95	90	1	Doğal, sıcak, herkesin bir fotoğrafı var.
+v120_n3_ro_md_03	93	94	92	92	95	88	1	Kolay, doğal, eşin şarkısı merak ediliyor; hg_03 ile komşu ama farklı.
+v120_n3_ro_md_04	93	93	94	91	92	85	1	Güzel; 'seni seviyorum'u az söyleyen P3/P8'de biraz zorlar, sınırda geçer.
+v120_n3_ro_md_05	93	95	95	90	93	82	1	P2 hâlâ ilk aylarında, biraz garip; diğerleri için çok sıcak.
+v120_n3_ro_md_06	95	96	95	92	93	90	1	Çok doğal, çok merak uyandırıcı.
+v120_n3_ro_md_07	91	92	93	91	94	88	1	Doğal; fe_04'e komşu ama tercih sorusu olarak farklı.
+v120_n3_ro_md_08	95	95	97	90	93	85	1	Derin ve güvenli, depth 3'e uygun; güzel bir anı hızla geliyor.
+v120_n3_ro_md_09	92	93	96	91	91	87	1	Derin ve güvenli destek sorusu; 'benden ne görmek' doğal.
+v120_n3_ro_md_10	90	93	95	88	92	82	0	Hâlâ soyut bir öz-değerlendirme; P3, P6 ve P8 bir dakikada cevap bulamıyor (K 90 altı) ve md_08 ile 'Yanımda kendini...' kalıbı çakışıyor. Somut bir ana bağlanırsa geçer.

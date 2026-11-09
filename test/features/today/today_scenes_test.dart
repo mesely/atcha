@@ -127,6 +127,24 @@ void main() {
                   w.image is AssetImage &&
                   (w.image as AssetImage).assetName == scene.asset,
             );
+            // Neşter III: a short phone keeps the action on the first screen;
+            // the card stands without the scene over it.
+            if (device == AtchaDevice.small) {
+              expect(figure, findsNothing, reason: reason);
+              final action = find.byKey(const ValueKey('today-flow-cta'));
+              final sealed = find.byKey(const ValueKey('today-flow-sealed'));
+              final first = action.evaluate().isNotEmpty ? action : sealed;
+              expect(
+                tester.getBottomLeft(first).dy,
+                lessThan(
+                  tester.view.physicalSize.height /
+                          tester.view.devicePixelRatio -
+                      90,
+                ),
+                reason: '$reason: the action is above the tab bar',
+              );
+              break;
+            }
             expect(figure, findsOneWidget, reason: reason);
             final rect = tester.getRect(figure);
             final screen =

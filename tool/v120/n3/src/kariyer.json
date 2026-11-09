@@ -1,0 +1,768 @@
+{
+ "pack": "kariyer",
+ "title": "Kariyer",
+ "description": "İş, okul, yoğun haftalar ve planları birbirine uydurmak.",
+ "tone": "deep",
+ "intimacy_tier": 0,
+ "is_premium": true,
+ "requires_intimate": false,
+ "questions": [
+  {
+   "id": "pr_kariyer_09",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Yoğun haftanda benden hangi küçük yardımı istemek kolay gelir?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v112_ka_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Zor bir günde seni en çok ne yorar?",
+   "options": [
+    "Belirsizlik",
+    "Yoğunluk",
+    "Takdir edilmemek",
+    "Sürekli bölünmek",
+    "Yalnızlık"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ka2_dl_02",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bugün birbirinize, işinizde ötekinin hiç bilmediği küçük bir rutini anlatmaya ne dersiniz?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "curiosity",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ka2_fe_01",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Bu hafta onun işine gösterdiği özende seni etkileyen bir ayrıntı ne oldu?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ka2_fe_02",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Onu işinden bahsederken dinlediğinde, hangi yeteneğini hayranlıkla fark ettin?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ka2_fe_03",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Yorgun olduğu bir günde bile işini nasıl taşıdığını gördüğün bir an hangisiydi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ka2_fe_04",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Onun işinde kendisinin küçümsediği ama senin çok değerli bulduğun bir emek ne?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ka2_fe_07",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "İnsanlarla çalışırken onda hangi tavrı görünce “iyi ki böyle biri” dedin?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ka2_pr_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "İş bitince kafanı işten çıkarmak sana nasıl gelir?",
+   "options": [
+    "Kapıdan çıkınca biter",
+    "Yolda yavaş yavaş çözülürüm",
+    "Akşam yemeğine kadar sürer",
+    "Gece yatarken bile aklımdadır"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ka2_pr_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "İşte en çok hangi anlarda zamanın nasıl geçtiğini unutursun?",
+   "options": [
+    "Bir sorunu çözerken",
+    "İnsanlarla çalışırken",
+    "Yeni bir şey öğrenirken",
+    "Bir işi bitirip teslim ederken"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ka2_sr_01",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir hedefin için benden hangi destek sana en iyi gelir?",
+   "options": [
+    "Fikirlerimi dinlemen",
+    "Bana inandığını söylemen",
+    "Pratik yardım",
+    "Bana zaman ve alan açman",
+    "Zorlanınca yanımda olman"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ka2_sr_04",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Partnerinin iş hayatında en çok neyi merak ediyorsun?",
+   "options": [
+    "Bir gününün nasıl geçtiği",
+    "İş arkadaşları",
+    "Tam olarak neyle uğraştığı",
+    "Hayalindeki iş",
+    "Neden zorlandığı"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "curiosity",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ka2_ww_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "İş görüşmesinden yeni döndün ve sonucu bekliyorsun. Ne yaparsın?",
+   "options": [
+    "Sevgilime anlatıp heyecanı paylaşırım",
+    "Sonuç gelene kadar kimseye anlatmam",
+    "Kendimi bir işle oyalarım",
+    "Bir arkadaşımı arayıp konuşurum"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ka2_ww_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin işinde yeni bir role aday olmak istiyor ama kendinden emin değil. Ne yaparsın?",
+   "options": [
+    "Neden iyi bir aday olduğunu hatırlatırım",
+    "Başvuruya birlikte hazırlanırız",
+    "Önce kaygılarını dinlerim",
+    "Kararı ona bırakıp yanında olurum"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisi işinde mutsuz olduğu için ona her gün yeni iş ilanları gönderiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin önemli sunumuna habersiz gidip arka sıraya oturuyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_kr_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, gününü anlatmayı hep ertesi sabaha bırakıyor; akşamları evde iş hiç konuşulmuyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, terfi teklifini sevgilisine danışmadan kabul ediyor; “nasılsa evet diyeceğini biliyordum” diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin iş yerindeki bir sorununu, onun haberi olmadan kendi iş arkadaşlarına danışıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisi işten çıkarıldığı daha ilk akşam “bu bir fırsat” deyip yeni planlar kurmaya başlıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_by_07",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, hafta sonu planının ortasında işten gelen her telefona çıkıyor; “işim bunu gerektiriyor” diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_by_08",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin kendisinden daha çok kazandığını arkadaş ortamında şakayla sık sık anıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_by_09",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çiftte biri, öbürünün kariyeri için iki yıl boyunca kendi işini yarı zamana indiriyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_fe_01",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "İşinden anlattığı bir hikâyede, kendini değil de başkasını kolladığı an hangisiydi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_kr_fe_02",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "İşten dönünce anlattıklarında onun hangi değerini tekrar tekrar duyuyorsun?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_kr_fe_03",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Onun işinde, senin asla bu kadar kolay yapamayacağın ama onun yaptığı şey ne?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_kr_fe_04",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "İşi yoğunken bile sana zaman açtığını gördüğün küçük bir an oldu mu?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_kr_gs_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bu hafta işte birine iyi gelen bir şey yaptın mı? Küçük de olsa anlatır mısın?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "capitalization",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_gs_02",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bu hafta işte seni en çok zorlayacak gün hangisi? O gün sana nasıl bir mesaj atayım?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin, toplantıda fikrini bir iş arkadaşının sahiplendiğini anlatıyor; sen olaya biraz farklı bakıyorsun. Ne yaparsın?",
+   "options": [
+    "Önce tamamen onun yanında olurum",
+    "Dinler, sonra kendi bakışımı nazikçe söylerim",
+    "Sorular sorup birlikte düşünürüz",
+    "O akşam yorum yapmam, sadece dinlerim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_so_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin işten ayrılmayı düşündüğünü ama henüz yeni bir iş bulmadığını söyledi. Ne yaparsın?",
+   "options": [
+    "Önce neden bu kadar yorulduğunu sorarım",
+    "Birlikte birkaç aylık bütçe çıkarırız",
+    "Biraz daha dayanmasını öneririm",
+    "Kararı ona bırakır, yanında dururum"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_so_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin işinde bir ödül aldı ama ilk tepkisi “abartılacak bir şey değil” oldu. Ne yaparsın?",
+   "options": [
+    "Yine de küçük bir kutlama yaparım",
+    "Neden küçümsediğini merak ederim",
+    "Ailesine ve arkadaşlarına ben anlatırım",
+    "Onun istediği kadar sevinirim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_so_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin akşam yemeğinde işini anlatıyor ama terimlerin yarısını anlamıyorsun. Ne yaparsın?",
+   "options": [
+    "Durdurup her terimi sorarım",
+    "Anladığım kadarıyla eşlik ederim",
+    "“Bana beş yaşındaymışım gibi anlat” derim",
+    "Bir gün işini yerinde görmek isterim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_kr_so_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin yeni iş yerinde kendini biraz yalnız hissettiğini söyledi. Ne yaparsın?",
+   "options": [
+    "Öğle arası ona küçük mesajlar atarım",
+    "Biriyle kahveye çıkmasını öneririm",
+    "İlk zamanların hep böyle olduğunu anlatırım",
+    "Her akşam gününü merakla sorarım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_so_06",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilinin işi yüzünden bu bayram ailelere gidemeyeceksiniz. Ne yaparsın?",
+   "options": [
+    "Ailelere durumu ben anlatırım",
+    "Bayramdan sonra birlikte ziyarete gideriz",
+    "Ben tek başıma giderim",
+    "Evde ikimize küçük bir bayram sofrası kurarım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_so_07",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Arkadaş ortamında biri, sevgilinin mesleği hakkında ona bilmiş bilmiş akıl veriyor. Ne yaparsın?",
+   "options": [
+    "Onun cevap vermesini beklerim",
+    "Lafı alıp onu överim",
+    "Göz göze gelip güleriz",
+    "Konuyu tatlılıkla değiştiririm"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_kr_so_08",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin bir iş yemeğine seni de çağırdı; orada kimseyi tanımıyorsun. Ne yaparsın?",
+   "options": [
+    "Onun yanından ayrılmam",
+    "Kendi başıma insanlarla tanışırım",
+    "Önceden kim kimdir diye çalışırım",
+    "Bir saat kalıp kibarca kaçarım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_kr_sr_01",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "İşle ilgili iyi bir haberin olduğunda benden en çok hangisini beklersin?",
+   "options": [
+    "Hemen arayıp seninle sevinmemi",
+    "Akşam ayrıntıları sormamı",
+    "Küçük bir kutlama",
+    "Başkalarına da anlatmamı",
+    "Sadece sarılmamı"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_sr_02",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "İş hayatında hangi kararı verirken benim fikrimi en çok duymak istersin?",
+   "options": [
+    "İş değiştirmek",
+    "Zam ya da terfi istemek",
+    "Zor bir konuşma yapmak",
+    "Yeni bir şey öğrenmeye başlamak",
+    "Bir teklifi geri çevirmek"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Hangi iş arkadaşı tipiyle çalışmak sana en çok enerji verir?",
+   "options": [
+    "Her şeye şaka katan",
+    "Sessizce işi bitiren",
+    "Toplantıyı kısa tutan",
+    "Herkesi kollayan",
+    "Fikirleriyle şaşırtan"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_kr_sr_04",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "İş hayatında hangi yanını benim daha çok görmemi isterdin?",
+   "options": [
+    "Cesaretimi",
+    "Emeğimi",
+    "Yaratıcılığımı",
+    "İnsanlara yaklaşımımı",
+    "Sabrımı"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_sr_05",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Pazar akşamı yeni hafta içini daraltırsa en çok hangisi iyi gelir?",
+   "options": [
+    "Haftayı birlikte planlamak",
+    "Hiç iş konuşmamak",
+    "Erkenden yatmak",
+    "Kısa bir akşam yürüyüşü",
+    "Pazartesiye küçük bir keyif ayarlamak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_sr_06",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Hangi iş alışkanlığın eve de taşınıyor?",
+   "options": [
+    "Liste yapmak",
+    "Her şeyi planlamak",
+    "Her soruna çözüm aramak",
+    "Herkesi idare etmek",
+    "Hızlı karar vermek"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_kr_sr_07",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "İşin sana hayatın geri kalanında en çok hangi beceriyi kazandırdı?",
+   "options": [
+    "Sabır",
+    "İnsanları okumak",
+    "Kriz anında sakin kalmak",
+    "Pazarlık",
+    "Plan yapmak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_yy_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bir günlüğüne işlerimizi değiş tokuş etsek, benim işimde en çok neye şaşırırdın?",
+   "options": [
+    "Ne kadar insanla konuştuğuma",
+    "Ne kadar sessiz geçtiğine",
+    "Kaç kez bölündüğüme",
+    "Ne kadar yorduğuna",
+    "Aslında ne kadar keyifli olduğuna"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_kr_yy_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Sence işinin dışarıdan en az anlaşılan yanı hangisi?",
+   "options": [
+    "Ne kadar yorduğu",
+    "Aslında ne yaptığım",
+    "Ne kadar insanla uğraştığım",
+    "Neden hâlâ sevdiğim",
+    "Ne kadar kafa yorduğum"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_yy_03",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "İşte duyduğunda gün boyu aklından çıkmayan cümle hangisi olur?",
+   "options": [
+    "“Sensiz olmazdı.”",
+    "“Bunu nasıl çözdün?”",
+    "“Seninle çalışmak çok rahat.”",
+    "“Bugün erken çık.”",
+    "“Bir dahakini de sen yap.”"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_yy_04",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Şu sıralar iş hikâyelerinin baş karakteri kim?",
+   "options": [
+    "Yöneticim",
+    "Bir iş arkadaşım",
+    "Bir müşteri ya da hasta",
+    "Ben, kendi maceralarımla",
+    "Kimse, iş kapıda kalıyor"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_kr_yy_05",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bugünkü işinin, çocukken hayal ettiğin işle nasıl bir akrabalığı var?",
+   "options": [
+    "Neredeyse aynısı",
+    "Uzak bir kuzen",
+    "Hiç alakası yok",
+    "Hayalimi hâlâ yan yoldan yapıyorum"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_expansion",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_yy_06",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "İş stresi sende ilk nerede belli olur?",
+   "options": [
+    "Uykumda",
+    "İştahımda",
+    "Sabrımda",
+    "Sessizleşmemde",
+    "Telefonu elimden bırakamamamda"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kr_yy_07",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "İşte bir hata yaptığın gün akşam benden hangisini duymak iyi gelir?",
+   "options": [
+    "“Herkesin başına gelir.”",
+    "“Ne oldu, baştan anlat.”",
+    "“Yarın nasıl düzeltirsin, bakalım.”",
+    "“Bugün işi bırak, sana çay koyayım.”"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  }
+ ]
+}

@@ -1,0 +1,175 @@
+// Neşter III — kiskanclik
+// ---- Günün sorusu
+@ pack=kiskanclik tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_kk_gs_01 daily depth=2 construct=empathic_accuracy from=v120_n2_kk_yy_01
+tr: Biri yanında bana iltifat etse içinden ilk ne geçer?
+// skor D94 M96 B91 K93 G91 min82
+
+# v120_n3_kk_gs_02 daily construct=self_disclosure
+tr: Seni azıcık kıskandığımı fark edip için için sevindiğin bir an oldu mu?
+// skor D92 M93 B91 K90 G91 min84
+
+// ---- Hızlı Tur
+@ pack=kiskanclik tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_kk_ht_01 hizli_tur construct=self_disclosure
+tr: Kıskançlıkta hangisi daha zor? // Kıskanmak // Kıskanılmak
+// skor D94 M93 B90 K95 G94 min84
+
+# v120_n3_kk_ht_03 hizli_tur construct=autonomy from=v120_n2_kk_yy_04
+tr: Arkadaşlarımdan dönünce: her şeyi mi duymak istersin, kısa özet mi? // Her şeyi duyayım // Kısa özet yeter
+// skor D93 M91 B91 K95 G95 min87
+
+# v120_n3_kk_ht_04 hizli_tur construct=responsiveness from=v120_n2_kk_so_05
+tr: Biri bana fazla ilgi gösterse: bilmek mi istersin, duymasan mı? // Bilmek isterim // Duymasam da olur
+// skor D93 M93 B91 K93 G92 min85
+
+# v120_n3_kk_ht_06 hizli_tur construct=responsiveness te=yakınlık ev=laurenceau_1998 from=v120_n2_kk_yy_02
+tr: İçine bir kurt düştüğünde sana hangisi iyi gelir? // Bir sarılma // Biraz konuşmak
+// skor D94 M93 B95 K95 G94 min85
+
+# v120_n3_kk_ht_07 hizli_tur construct=shared_meaning from=v120_n2_kk_so_07
+tr: İkimize ait bir şakayı başkasıyla da yapsam ne dersin? // Gülüp geçerim // “O bizimdi!” derim
+// skor D93 M93 B92 K93 G95 min86
+
+# v120_n3_kk_ht_09 hizli_tur construct=autonomy
+tr: Birlikte gittiğimiz bir davette: hep yan yana mı, ayrı ayrı mı? // Hep yan yana // Ayrı ayrı takılırız
+// skor D93 M91 B90 K95 G95 min84
+
+# v120_n3_kk_ht_12 hizli_tur construct=shared_meaning te=merak
+tr: Arkadaşa “aşkım” demek: tatlı bir alışkanlık mı, biraz fazla mı? // Tatlı bir alışkanlık // Biraz fazla
+// skor D93 M94 B90 K94 G91 min85
+
+# v120_n3_kk_ht_14 hizli_tur construct=shared_meaning te=merak
+tr: Bir ilişkide kıskançlık: biraz tuz biber mi, hiç olmasın mı? // Biraz tuz biber // Hiç olmasın
+// skor D94 M94 B91 K95 G92 min84
+
+// ---- Hangimiz Daha...?
+@ pack=kiskanclik tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_kk_hg_01 who_more
+tr: Hangimiz kıskandığını daha kötü saklar?
+// skor D95 M94 B91 K95 G91 min82
+
+# v120_n3_kk_hg_02 who_more
+tr: Hangimiz kıskanınca daha sevimli olur?
+// skor D94 M95 B92 K94 G93 min84
+
+# v120_n3_kk_hg_04 who_more construct=curiosity te=merak
+tr: Hangimiz diğerinin eski hikâyelerini daha çok merak eder?
+// skor D93 M92 B91 K93 G94 min84
+
+# v120_n3_kk_hg_05 who_more construct=appreciation te=takdir ev=algoe_2016
+tr: Hangimiz diğeriyle daha çok övünür?
+// skor D95 M94 B95 K94 G96 min87
+
+# v120_n3_kk_hg_06 who_more construct=responsiveness te=yakınlık
+tr: Hangimiz kalabalık bir ortamda diğerini gözüyle daha çok arar?
+// skor D93 M93 B94 K93 G95 min85
+
+# v120_n3_kk_hg_07 who_more construct=curiosity te=neşe
+tr: Hangimiz diğerinin arkadaşlarıyla daha çabuk kaynaşır?
+// skor D95 M93 B92 K95 G94 min87
+
+// ---- Hangi Bayrak?
+@ pack=kiskanclik tone=deep depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_n3_kk_by_01 red_green from=v120_n2_kk_by_01
+tr: Biri, ayrıldığı sevgilisiyle hâlâ ayda bir kahve içiyor ve her seferinde yeni sevgilisine anlatıyor.
+talk: Eski sevgiliyle ara sıra görüşmek sence nereye kadar olur?
+// skor D94 M96 B92 K92 G91 min82
+
+# v120_n3_kk_by_02 red_green construct=autonomy from=v120_n2_kk_by_02
+tr: Biri, proje bitince iş arkadaşıyla baş başa kutlama yemeğine çıkıyor; sevgilisine ertesi gün söylüyor.
+talk: Böyle bir yemeği sen önceden mi duymak isterdin, sonradan da olur mu?
+// skor D93 M94 B92 K93 G92 min83
+
+# v120_n3_kk_by_03 red_green from=v120_n2_kk_by_03
+tr: Biri, eski ilişkisinden kalan fotoğrafları silmemiş; hepsi telefonunda “Arşiv” adlı bir klasörde duruyor.
+talk: Eski fotoğraflar sence silinmeli mi, bir köşede durabilir mi?
+// skor D94 M95 B91 K93 G91 min82
+
+# v120_n3_kk_by_04 red_green construct=play te=neşe from=v120_n2_kk_by_05
+tr: Biri, sevgilisinin yanında bir oyuncu için “Bununla evlenirdim” diyor; telefonunun ekranında da o oyuncu var.
+talk: Benim bir ünlüye hayranlığım seni güldürür mü, azıcık gıcık eder mi?
+// skor D94 M95 B90 K95 G93 min84
+
+# v120_n3_kk_by_05 red_green from=v120_n2_kk_by_07
+tr: Biri, arkadaş ortamında herkesle flörtöz bir dille şakalaşıyor; “Ben herkese böyleyim” diyor.
+talk: Sence şakalaşmak nerede biter, flört nerede başlar?
+// skor D95 M96 B92 K92 G91 min82
+
+# v120_n3_kk_by_07 red_green construct=autonomy
+tr: Biri, sevgilisine “Aramızda gizli bir şey olmasın” deyip telefon şifrelerini paylaşmayı teklif ediyor.
+talk: Telefon şifremi bilmek ister miydin, yoksa hiç gerek yok mu?
+// skor D93 M95 B92 K93 G91 min84
+
+# v120_n3_kk_by_08 red_green construct=self_disclosure ev=laurenceau_1998 from=v120_n2_kk_by_12
+tr: Biri, sevgilisine anlatacağı bir derdi önce en yakın arkadaşına anlatmış; sevgilisi bunu sonradan öğreniyor.
+talk: Bir derdini ilk kime anlatırsın, sırası sence önemli mi?
+// skor D93 M94 B93 K93 G92 min83
+
+// ---- Fark Ettim
+@ pack=kiskanclik tone=light depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_kk_fe_01 fark_ettim ev=algoe_2016 from=v120_ki_fe_01
+tr: Partnerinin sana güven veren küçük bir alışkanlığı ne?
+// skor D94 M93 B94 K92 G95 min87
+
+# v120_n3_kk_fe_03 fark_ettim ev=algoe_2016 from=v120_n2_kk_fe_02
+tr: Partnerinin seninle gurur duyduğunu en çok ne zaman fark ediyorsun?
+// skor D94 M95 B96 K91 G94 min84
+
+# v120_n3_kk_fe_04 fark_ettim ev=algoe_2016
+tr: Partnerinin kalabalık bir ortamda seni iyi hissettiren küçük bir hâli ne?
+// skor D93 M92 B94 K92 G94 min86
+
+# v120_n3_kk_fe_05 fark_ettim ev=algoe_2016
+tr: Partnerinin dürüstlüğünü en çok nerede görüyorsun?
+// skor D93 M92 B93 K91 G91 min84
+
+# v120_n3_kk_fe_06 fark_ettim construct=appreciation ev=algoe_2016
+tr: Partnerinin bir dostu zor gündeyken yaptığı hangi şey seni etkiledi?
+// skor D93 M92 B93 K91 G95 min86
+
+// ---- Merdiven
+@ pack=kiskanclik tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_kk_md_01 merdiven depth=1 tone=light te=neşe ev=aron_1997 from=v120_ki_md_01
+tr: Çocukken kardeşini ya da bir arkadaşını kıskandığın komik bir an var mı?
+// skor D95 M93 B90 K92 G93 min83
+
+# v120_n3_kk_md_02 merdiven depth=1 tone=light te=neşe ev=aron_1997 from=v120_ki_md_03
+tr: Çocukken bir arkadaşında olan ve senin de çok istediğin şey neydi?
+// skor D94 M92 B90 K94 G94 min84
+
+# v120_n3_kk_md_03 merdiven depth=2 construct=autonomy ev=aron_1997 from=v120_ki_md_08
+tr: Bir arkadaşını başka biriyle paylaşmak sana hiç zor geldi mi?
+// skor D94 M92 B91 K92 G94 min84
+
+# v120_n3_kk_md_04 merdiven depth=2 ev=aron_1997 from=v120_n2_kk_md_01
+tr: Bir arkadaşının başarısına hem sevinip hem içten içe imrendiğin bir an oldu mu?
+// skor D93 M94 B92 K90 G92 min82
+
+# v120_n3_kk_md_05 merdiven depth=2 ev=aron_1997 from=v120_n2_kk_md_03
+tr: Sence insanlar bizde en çok neye imrenir?
+// skor D94 M94 B93 K92 G95 min86
+
+# v120_n3_kk_md_07 merdiven depth=3 ev=aron_1997 from=v120_ki_pr_04
+tr: Büyürken evde biri kıskanınca ne olurdu?
+// skor D93 M93 B94 K91 G91 min85
+
+# v120_n3_kk_md_08 merdiven depth=3 te=yakınlık ev=laurenceau_1998 from=v120_n2_kk_md_02
+tr: İşte ya da bir arkadaşlıkta, yerine kolayca biri konabilir gibi hissettiğin bir an oldu mu?
+// skor D92 M93 B94 K90 G91 min85
+
+# v120_n3_kk_md_09 merdiven depth=3 construct=repair te=onarım fu=action ev=gottman_1998
+tr: İçinde bir kıskançlık kıpırdasa, bunu bana söylemeni ne kolaylaştırırdı?
+// skor D92 M94 B96 K90 G93 min83
+
+# v120_n3_kk_md_10 merdiven depth=3 construct=curiosity te=yakınlık from=v120_n2_kk_yy_06
+tr: Geçmişimden neyi bilmek isterdin, neyi hiç bilmesen de olur?
+// skor D93 M94 B92 K91 G92 min85
+
+// ÖZET: kaynak 48 madde; tutulan (aynen) 10, yeniden yazılan 14, yeni 18, atılan 24; aile başına sayılar: daily 2, hizli_tur 11, who_more 7, red_green 8, fark_ettim 5, merdiven 9 (depth1 2, depth2 3, depth3 4); predict ve what_would_you_do kapandı; toplam 42

@@ -1,0 +1,44 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_ka_gs_01	93	90	90	90	92	84	1	Doğal, sıcak, hikâye çağırıyor; uzun evli çiftte merak biraz düşük ama eşik üstü.
+v120_n3_ka_gs_02	93	90	90	90	91	82	1	Esprili ve evrensel; 50'li yaşlardaki çiftte daha zayıf ama geçiyor.
+v120_n3_ka_gs_03	85	86	85	86	88	76	0	'Kulağıma tatlı bir uyarı fısıldasan' kurgusal, kitap dili; uzun evli çiftler aileyi zaten tanıyor, merak düşük. Örn. 'Ailende kimi tanırken beni önceden uyarmak isterdin?' gibi sadeleşirse geçebilir.
+v120_n3_ka_gs_04	91	91	91	90	91	86	1	Eşin merakını gösteriyor, cevabı görmek heyecan verici; kolaylık sınırda ama geçiyor.
+v120_n3_ka_gs_06	92	91	94	90	91	88	1	Ortak anlam (Fiese); 'var mı' ile zor çocukluğu olanı da zorlamıyor. Geçer.
+v120_n3_ka_gs_08	93	90	90	91	92	84	1	Sade, anı çağıran, güldüren bir soru. Geçer.
+v120_n3_ka_ht_01	90	91	90	95	92	88	1	Gerçek bir bayram ikiliği; 'Bayrama yayılsın' biraz sıkışık ama anlaşılır. Geçer.
+v120_n3_ka_ht_02	92	92	90	94	91	86	1	Türkiye'de gerçek bir gerilim (otel ayıp mı?); iki taraf da makul. Geçer.
+v120_n3_ka_ht_03	92	92	90	95	91	88	1	Sıcak bir ikilik, iki taraf da savunulur. Geçer.
+v120_n3_ka_ht_05	93	92	92	95	93	90	1	Ziyaret sonrası boşalma ihtiyacını konuşturuyor, gerçek ikilik. Geçer.
+v120_n3_ka_ht_11	89	87	87	91	91	84	0	İkilik dengeli ama düşük gerilimli, sohbet açmıyor; 7 aylık çifte 'ailelerimiz bize hediye' uzak. Hediye teması by_03'te zaten var. Daha merak uyandıran bir aile ikiliğiyle değiştirilmeli.
+v120_n3_ka_ht_14	92	92	91	94	91	90	1	Gerçek bir ikilik, çiftin özerkliğini konuşturuyor. Geçer.
+v120_n3_ka_ht_15	91	86	87	94	89	82	0	Gerçek ikilik değil: genç ve uzak mesafe çiftleri için 'İkimiz baş başa' bariz cevap, aile seçeneği çekici değil; P7 için aile kalabalığı hassas. Seçenekler eşit çekici hâle getirilmeli (ör. aile kutlaması aynı gün mü, başka gün mü).
+v120_n3_ka_ht_16	94	91	90	95	92	88	1	Gündelik ve gerçek bir an, iki taraf da makul. Geçer.
+v120_n3_ka_ht_17	86	83	86	88	89	78	0	Soyut ve tek taraflı: 'Kendi usulümüzce' çoğu çift için bariz doğru cevap; 'geleneklerini biz nasıl sürdürelim' kitap dili, eğlence yok. Somut bir gelenek üzerinden gerçek ikilik kurulmalı ya da atılmalı.
+v120_n3_ka_ht_18	92	90	90	93	90	84	1	Eğlenceli ve dengeli; P7 ve uzun evli çiftte biraz düşüyor ama eşik üstü.
+v120_n3_ka_hg_01	95	91	90	96	94	88	1	Şakacı, tanıdık bir an. Geçer.
+v120_n3_ka_hg_02	95	91	90	96	95	90	1	Çok doğal, gülümseten bir Türk sofrası anı. Geçer.
+v120_n3_ka_hg_03	93	90	91	95	94	89	1	Sıcak ve kapsayıcı. Geçer.
+v120_n3_ka_hg_04	95	92	90	95	94	89	1	Kültürel olarak tam yerinde, şakacı. Geçer.
+v120_n3_ka_hg_06	94	91	91	95	94	90	1	Sevimli, takdir içeriyor. Geçer.
+v120_n3_ka_hg_07	95	91	90	95	94	89	1	Komik ve tanıdık; uzak mesafe çiftine de uyuyor. Geçer.
+v120_n3_ka_hg_08	94	90	90	94	93	90	1	Şakacı ve sıcak. Geçer.
+v120_n3_ka_by_01	93	92	92	92	90	88	1	Gerçekten tartışmalı (gri) bir bayram meselesi; talk satırı ikiyi buluşturuyor. Geçer.
+v120_n3_ka_by_02	92	91	90	92	91	89	1	Kırmızı da yeşil de savunulabilir; özerklik konuşması açıyor. Geçer.
+v120_n3_ka_by_03	93	91	90	93	92	90	1	Tartışmalı ve gülümseten bir durum. Geçer.
+v120_n3_ka_by_04	92	91	90	92	92	90	1	Gri bir durum, iyi haber paylaşımını konuşturuyor (Gable). Geçer.
+v120_n3_ka_by_06	92	92	92	91	90	88	1	Gerçekten bölünen bir durum; talk 'kim haklı' değil 'kim konuşmalı' diye soruyor. Geçer.
+v120_n3_ka_by_07	92	93	92	92	90	90	1	Kültürel olarak gerçekten tartışmalı; geleneksel ve modern çift farklı bayrak verir. Geçer.
+v120_n3_ka_by_08	93	94	92	92	91	91	1	Sadakat ikilemi, çok merak ettiren bir gri durum. Geçer.
+v120_n3_ka_by_09	94	93	91	93	92	90	1	Çok tanıdık ve gerçekten bölünen bir durum. Geçer.
+v120_n3_ka_fe_01	92	94	94	90	91	84	1	Takdiri aileyle bağlıyor, sıcak; yeni çiftte kolaylık biraz düşük ama geçiyor.
+v120_n3_ka_fe_02	92	93	93	90	90	84	1	Eşin aile içindeki hâlini takdir ettiriyor. Geçer.
+v120_n3_ka_fe_03	92	91	93	90	93	86	1	Somut bir incelik çağırıyor, sıcak. Geçer.
+v120_n3_ka_fe_04	91	92	93	91	91	90	1	Sevgiyle bakmayı teşvik ediyor; fe_02'ye yakın ama farklı açı. Geçer.
+v120_n3_ka_md_01	92	92	92	90	91	89	1	Ortak anı, nostalji; birinci basamak için uygun. Geçer.
+v120_n3_ka_md_02	93	92	93	93	93	91	1	Kolay, sıcak, birlikte genişleme. Geçer.
+v120_n3_ka_md_03	94	94	92	92	93	92	1	Eğlenceli ve çok merak ettiren. Geçer.
+v120_n3_ka_md_04	93	92	93	90	90	86	1	İkili soru ama doğal akıyor; uzun evli çiftte merak düşük. Geçer.
+v120_n3_ka_md_05	87	91	91	89	90	80	0	'Ben nereden anlarım?' Türkçede 'nereden bileyim' gibi savunmacı okunabiliyor (P6 Tolga için dokundurma); uzak mesafe çiftinde kalabalık aile ortamı seyrek. 'Hadi kalkalım dediğini ben hangi işaretinden anlarım?' gibi netleşirse geçebilir.
+v120_n3_ka_md_07	93	94	96	90	91	88	1	Karşılık (Laurenceau), çok bağ kuruyor, suçlamıyor. Geçer.
+v120_n3_ka_md_08	94	95	94	90	90	82	1	Derin ve anlamlı, depth=3'e uygun; P7 için hassas olabilir ama zorlamıyor. Geçer.
+v120_n3_ka_md_09	93	92	92	91	91	90	1	Bilinçli değişimi konuşturuyor; gs_06'nın aynası ama farklı açı. Geçer.

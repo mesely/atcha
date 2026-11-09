@@ -1,0 +1,798 @@
+{
+ "pack": "gelecek",
+ "title": "Gelecek",
+ "description": "Hayaller, planlar ve bir gün yapacaklarınız.",
+ "tone": "deep",
+ "intimacy_tier": 0,
+ "is_premium": true,
+ "requires_intimate": false,
+ "questions": [
+  {
+   "id": "pr_gelecek_06",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Şehir değiştirmemiz gerekse seni en çok ne zorlar?",
+   "options": [
+    "Ailemden uzak olmak",
+    "Arkadaşlarımı geride bırakmak",
+    "Yeni bir iş düzeni kurmak",
+    "Hiçbiri, değişim bana iyi gelir"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v112_ge_dl_04",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Eskiden hayal edip sonradan gerçek olan küçük bir şey var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "capitalization",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ge_md_01",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Çocukken “büyüyünce ilk iş bunu yapacağım” dediğin bir şey var mıydı?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ge_md_02",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Hayalindeki evin penceresinden baktığında ne görüyorsun?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ge_md_04",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Yıllar sonra bugünkü evimizden saklamak isteyeceğin eşya hangisi?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ge_md_05",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Gerçekleşmeyen eski bir hayalin bugün sende nasıl bir iz bırakmış?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ge_md_06",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Beş yıl önceki sen, bugünkü hayatına baksa en çok neye şaşırırdı?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ge_md_07",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Yaşlandığında yeğenlerin ya da torunların senin hakkında hangi hikâyeyi anlatsın isterdin?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ge_md_08",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Birlikte yaşlandığımızı düşününce aklına gelen ilk sahne ne?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ge_md_10",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Gelecekle ilgili en çok neyden korkuyorsun? O korku geldiğinde yanında nasıl durmamı istersin?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ge_md_12",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Gerçekleşmez diye yüksek sesle söylemeye çekindiğin bir umudun var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ge_pr_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "İleride birlikte kuracağımız bir gelenek olsa hangisi olurdu?",
+   "options": [
+    "Her yıl aynı yere bir tatil",
+    "Her pazar uzun bir kahvaltı",
+    "Yılbaşında hayal listesi",
+    "Doğum günlerinde yeni bir şehir"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ge_sr_04",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir hayali gerçekleştirmek için hangisinden en kolay vazgeçerdin?",
+   "options": [
+    "Konfor",
+    "Zaman",
+    "Para",
+    "Bulunduğum şehir",
+    "Rutinim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ge_sr_06",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Önümüzdeki on yılda hangi değişime en hazırlıklı olmak isterdin?",
+   "options": [
+    "Taşınma",
+    "İş değişikliği",
+    "Ailemizin büyümesi",
+    "Ailelerimizin yaşlanması",
+    "Maddi dalgalanmalar"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ge_ww_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Uzun süredir para biriktirdiğiniz bir hayal için fırsat çıktı ama ekonomi belirsiz. Ne yaparsın?",
+   "options": [
+    "Plana sadık kalıp giderim",
+    "Bir yıl daha beklemeyi öneririm",
+    "Hayalin küçük bir hâlini öneririm",
+    "Birikimin yarısını kullanmayı öneririm"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ge_ww_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Arkadaş bir çift, birlikte arsa almayı teklif etti. Ne yaparsın?",
+   "options": [
+    "Ayrıntıları birlikte dinleriz",
+    "Arkadaşlıkla parayı karıştırmam",
+    "Küçük bir payla katılırız",
+    "Önce bir uzmana danışırız"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ge_ww_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Gezdiğiniz bir şehre ikiniz de âşık oldunuz, orada yaşamak istiyorsunuz. Ne yaparsın?",
+   "options": [
+    "Gerçekçi bir plan çıkarırız",
+    "Önce orada bir ay yaşamayı öneririm",
+    "Güzel bir hayal olarak kalsın derim",
+    "İş fırsatlarına bakmaya başlarım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_expansion",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisine danışmadan yurt dışında bir yüksek lisansa başvuruyor; “kabul edilirsem konuşuruz” diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, şehir değiştirme hayalini yıllardır her yılbaşı yeniden açıyor ama hiç adım atmıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_expansion",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gl_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, ilişkinin ikinci yılında çocuk isteyip istemediği sorusuna hâlâ “bilmiyorum” diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, ev peşinatı için biriktirdiği parayı bir yıl dünyayı gezmeye harcıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_expansion",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin spor hedefini hatırlatmak için ona her sabah mesaj atıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gl_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin “bir gün kendi kafemi açacağım” hayalini her seferinde “önce hesabı yapalım” diye karşılıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_by_07",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, her doğum gününde sevgilisinden “bir yıl sonra bugün nerede olacağız?” sorusuna bir cevap bekliyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gl_by_08",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, yeni sevgilisiyle daha üçüncü ayda ileride çocuklarına koyacağı isimleri konuşuyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gl_by_09",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisiyle kurduğu gelecek planlarını her aile yemeğinde ayrıntısıyla anlatıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_gs_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "“Bir gün yaparız” dediğimiz şeylerden en küçüğünü bu hafta sonu yapmaya ne dersiniz? Hangisi olurdu?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "self_expansion",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_gs_02",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bu hafta küçük bir an oldu mu ki içinden “yaşlanınca da böyle olsun” dedin?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_md_01",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Benim bir hayalim için senin de bir şeyden vazgeçmen gerekse, en zor neyden vazgeçerdin?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_md_02",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Yetmiş yaşındaki sen bugünkü sana tek bir cümle fısıldasa ne derdi?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "İkinize aynı hafta başka şehirlerden teklif geldi; ikisi de hayalinizdeki iş. Ne önerirsin?",
+   "options": [
+    "Bu sefer seninki, sonraki benimki",
+    "Hangisi daha çok heyecanlandırıyorsa o",
+    "İkimizi de tutan üçüncü bir şehir",
+    "Bir süre ayrı şehirlerde yaşarız"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_so_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin bir akşam, bir gün bambaşka bir mesleğe geçme hayalini ilk kez anlattı. Ne yaparsın?",
+   "options": [
+    "Heyecanla ayrıntıları sorarım",
+    "Neden şimdi aklına geldiğini sorarım",
+    "Hesabını birlikte yapmayı öneririm",
+    "Gülümser, “neden olmasın” derim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_expansion",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_so_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Birlikte bir hayal panosu yapıyorsunuz; sevgilin hiç düşünmediğin bir şey ekledi. Ne yaparsın?",
+   "options": [
+    "Neden eklediğini merakla sorarım",
+    "Hemen benimkinin yanına koyarım",
+    "Biraz düşünmem gerektiğini söylerim",
+    "Karşılığında ben de sürpriz bir şey eklerim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gl_so_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Yılbaşında geçen yılın hedef listesini buldunuz; çoğu yapılmamış. Ne yaparsın?",
+   "options": [
+    "Gülüp yenisini yazarız",
+    "Önce yapılanları kutlarız",
+    "Birini bu ay yapalım derim",
+    "Listeyi bırakıp akışa güveniriz"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gl_so_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin, yıllardır biriktirdiği parayla tek başına uzun bir yolculuğa çıkmak istediğini söyledi. Ne yaparsın?",
+   "options": [
+    "Sevinir, rotasını birlikte çizeriz",
+    "Bir kısmına katılıp katılamayacağımı sorarım",
+    "Biraz buruk olduğumu saklamam",
+    "Ben de kendime bir hayal seçerim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_so_06",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir aile büyüğünüz “yaşlanınca bizim yanımıza taşınırsınız” diye şimdiden söz istedi. Ne yaparsın?",
+   "options": [
+    "Şimdiden söz vermem, zamanı gelince bakarız",
+    "Seve seve derim",
+    "Önce baş başa konuşuruz",
+    "Yakın bir eve taşınmayı öneririm"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_so_07",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Uzun süredir konuştuğunuz bir hayalde ilk adım günü geldi; sevgilin son anda “bekleyelim” dedi. Ne yaparsın?",
+   "options": [
+    "Neden çekindiğini sorarım",
+    "Daha küçük bir ilk adım öneririm",
+    "Bir tarih koyup bekleriz",
+    "Hayal kırıklığımı saklamadan söylerim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_sr_01",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Önümüzdeki beş yılda hangisi gecikirse en çok içine dert olur?",
+   "options": [
+    "Ev sahibi olmak",
+    "Uzun bir yolculuk",
+    "Kariyerde bir adım",
+    "Ailemizi büyütmek",
+    "Yeni bir şehir"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_sr_02",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Geleceğe dair hangi konuşmayı en çok ertelersin?",
+   "options": [
+    "Çocuk",
+    "Emeklilik",
+    "Ailelerimizin yaşlılığı",
+    "Nerede yaşayacağımız",
+    "Ev ve kredi"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir hayale başlarken seni en çok ne durdurur?",
+   "options": [
+    "Para",
+    "Zaman",
+    "“Ya olmazsa?” korkusu",
+    "Başkalarının ne diyeceği",
+    "Nereden başlayacağımı bilmemek"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_expansion",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_sr_04",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Hangisini kutlamak için en büyük sofrayı kurardık?",
+   "options": [
+    "Borçsuz ilk ay",
+    "Yeni evin anahtarı",
+    "Bir terfi",
+    "Bir hayalin gerçekleşmesi",
+    "Onuncu yılımız"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gl_sr_05",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Yeni bir eve taşınsak hangisi olmazsa olmaz?",
+   "options": [
+    "Güneş alan bir mutfak",
+    "Balkon ya da bahçe",
+    "Bir çalışma köşesi",
+    "Misafir odası",
+    "Yürüme mesafesinde bir fırın"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gl_sr_06",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Hangisini “emekli olunca” diye ertelemeyip şimdi yapalım?",
+   "options": [
+    "Uzun bir yolculuk",
+    "Balkonda bir bostan",
+    "Bir enstrüman",
+    "Her ay bir sergi ya da konser",
+    "Bir yazı sahil kasabasında geçirmek"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_expansion",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_sr_07",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Hayal kurarken sen en çok hangi roldesin?",
+   "options": [
+    "Fikri ilk atan",
+    "Hesabı yapan",
+    "“Neden olmasın?” diyen",
+    "Ayakları yere bastıran",
+    "İlk adımı atan"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gl_sr_08",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Önümüzdeki beş yılımız bir film olsa en çok hangi türde geçsin?",
+   "options": [
+    "Yol filmi",
+    "Romantik komedi",
+    "Sakin bir aile filmi",
+    "Macera",
+    "Biraz da belgesel"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gl_yy_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Birlikte acemisi olacağımız bir şey seçsek hangisi olsun?",
+   "options": [
+    "Bir enstrüman",
+    "Halk oyunu ya da tango",
+    "Çömlek",
+    "Dalış",
+    "Yeni bir dil"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_expansion",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gl_yy_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "En uzun süredir “bir gün” dediğin hayal hangisine benziyor?",
+   "options": [
+    "Bir yolculuk",
+    "Bir beceri",
+    "Bir iş fikri",
+    "Başka bir şehirde yaşamak",
+    "Bir sağlık ya da spor hedefi"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_yy_03",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Yaşlanınca nasıl bir “tatlı yaşlı” olmak isterdin?",
+   "options": [
+    "Her sabah yürüyüşe çıkan",
+    "Mahallenin haber merkezi",
+    "Torunlara masal anlatan",
+    "Hâlâ yeni şey öğrenen",
+    "Dünyayı gezen emekli"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gl_yy_04",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bir hayalin en çok hangi aşamasını seversin?",
+   "options": [
+    "İlk aklıma düştüğü anı",
+    "Plan yapmayı",
+    "Hazırlık telaşını",
+    "Gerçekleştiği günü",
+    "Sonradan anlatmayı"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_yy_05",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "İleride evimizin kapısı en çok kime açık olsun isterdin?",
+   "options": [
+    "Ailelerimize",
+    "Arkadaşlarımıza",
+    "Komşulara",
+    "Yeğenlere, çocuklara",
+    "En çok ikimize"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_yy_06",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Beş yıl sonra sıradan bir salı akşamımız nasıl geçsin isterdin?",
+   "options": [
+    "Sofrada misafirlerle",
+    "Bir kursta yeni bir şey öğrenirken",
+    "Kanepede, dizimizin başında",
+    "Sahilde yürürken",
+    "Çocuklarla ödev başında"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_yy_07",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Yalnızca sana ait bir hayal hangisine benziyor?",
+   "options": [
+    "Bir kitap ya da blog yazmak",
+    "Kendi işim",
+    "Bir sanat ya da zanaat",
+    "Bir spor hedefi",
+    "Yeni bir dil"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gl_yy_08",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Birlikte ilk kez yapacağımız şeylerden hangisi önce gelsin?",
+   "options": [
+    "Kamp",
+    "Bir dağa tırmanmak",
+    "Gönüllü bir iş",
+    "Bir festival",
+    "Bir köyde bir hafta"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_expansion",
+   "tone": "deep"
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+// Neşter III — iyi_haber
+// ---- Günün sorusu
+@ pack=iyi_haber tone=light depth=1 construct=capitalization te=neşe fu=capitalize
+
+# v120_n3_ih_gs_02 daily construct=self_expansion te=hayal ev=reis_2010 from=v120_n2_ih_gs_01
+tr: Şu sıralar hangi haber gelse seni en çok sevindirirdi?
+// skor D95 M94 B91 K92 G93 min83
+
+# v120_n3_ih_gs_06 daily construct=self_disclosure te=merak from=v120_n2_ih_gs_04
+tr: Önce kötü sandığın ama sonradan “iyi ki olmuş” dediğin şey ne?
+// skor D94 M95 B91 K91 G93 min83
+
+// ---- Hızlı Tur
+@ pack=iyi_haber tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_ih_ht_02 hizli_tur
+tr: Kutlama: kalabalık bir sofra mı, baş başa bir akşam mı? // Kalabalık sofra // Baş başa akşam
+// skor D95 M92 B91 K96 G94 min84
+
+# v120_n3_ih_ht_03 hizli_tur
+tr: Önemli bir sonucu açarken: tek başına mı, yanında biriyle mi? // Tek başıma // Yanımda biriyle
+// skor D93 M93 B92 K95 G94 min84
+
+# v120_n3_ih_ht_04 hizli_tur construct=capitalization
+tr: Küçük bir başarında: hemen kutlar mısın, büyüğüne mi saklarsın? // Hemen kutlarım // Büyüğüne saklarım
+// skor D94 M92 B91 K95 G95 min85
+
+# v120_n3_ih_ht_09 hizli_tur construct=self_expansion
+tr: Bir hedefe ulaşınca: hemen yenisi mi, önce biraz tadını çıkarmak mı? // Hemen yenisi // Önce tadını çıkarmak
+// skor D93 M93 B91 K95 G95 min84
+
+# v120_n3_ih_ht_10 hizli_tur construct=capitalization
+tr: Gün içinde güzel bir şey olunca: hemen mesaj mı, akşam anlatmak mı? // Hemen mesaj atarım // Akşam anlatırım
+// skor D95 M92 B92 K96 G94 min84
+
+# v120_n3_ih_ht_11 hizli_tur construct=self_disclosure
+tr: Hangisi seni daha çok sevindirir: beklediğin haber mi, ani sürpriz mi? // Beklediğim haber // Ani bir sürpriz
+// skor D94 M92 B91 K95 G95 min85
+
+// ---- Hangimiz Daha...?
+@ pack=iyi_haber tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_ih_hg_01 who_more
+tr: Hangimiz bir müjdeyi verirken karşısındakini daha çok merakta bırakır?
+// skor D94 M92 B90 K96 G95 min85
+
+# v120_n3_ih_hg_02 who_more
+tr: Hangimiz sevinince daha çok ses çıkarır?
+// skor D96 M92 B90 K97 G96 min86
+
+# v120_n3_ih_hg_03 who_more te=yakınlık
+tr: Hangimiz sevinçten daha kolay ağlar?
+// skor D96 M93 B92 K96 G94 min84
+
+# v120_n3_ih_hg_04 who_more
+tr: Hangimiz kutlamak için daha çabuk bahane bulur?
+// skor D96 M92 B91 K97 G96 min86
+
+# v120_n3_ih_hg_05 who_more construct=capitalization
+tr: Hangimiz arkadaşlarının iyi haberine neredeyse onlardan çok sevinir?
+// skor D94 M92 B91 K95 G95 min85
+
+# v120_n3_ih_hg_06 who_more
+tr: Hangimiz bir şeyi başarınca kendine daha çabuk ödül alır?
+// skor D95 M93 B90 K96 G95 min85
+
+# v120_n3_ih_hg_07 who_more
+tr: Hangimiz bir sürprizi son ana kadar daha iyi saklar?
+// skor D96 M92 B90 K97 G96 min86
+
+# v120_n3_ih_hg_08 who_more from=v103_iyi_haber_04
+tr: Hangimiz sevindiği bir şeyi daha çok kez baştan anlatır?
+// skor D95 M93 B91 K96 G95 min85
+
+// ---- Hangi Bayrak?
+@ pack=iyi_haber tone=deep depth=2 construct=capitalization te=merak fu=curiosity
+
+# v120_n3_ih_by_02 red_green tone=light construct=play te=neşe from=v120_n2_ih_by_03
+tr: Biri, sevgilisinin iyi haberini duyunca kalabalık bir restoranda çığlık atıp ayağa fırlıyor.
+talk: Birimiz kalabalık bir yerde güzel bir haber verse, nasıl sevinmemizi isteriz?
+// skor D95 M94 B91 K95 G95 min86
+
+# v120_n3_ih_by_08 red_green construct=autonomy from=v120_n2_ih_so_04
+tr: Biri, aylardır uğraştığı işi bitiren ama kutlamak istemeyen sevgilisine yine de küçük bir sürpriz kutlama hazırlıyor.
+talk: Birimiz kutlamak istemese, diğerimiz yine de kutlamalı mı?
+// skor D94 M94 B92 K93 G94 min84
+
+// ---- Fark Ettim
+@ pack=iyi_haber tone=light depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_ih_fe_02 fark_ettim te=yakınlık ev=algoe_2016 from=v120_ih_fe_02
+tr: Son zamanlarda partnerinin yüzünde gördüğün en içten sevinç anı hangisiydi?
+// skor D93 M94 B95 K92 G94 min84
+
+# v120_n3_ih_fe_03 fark_ettim ev=algoe_2016 from=v120_ih_fe_03
+tr: Partnerinin son zamanlarda hangi emeğini görüp içinden “helal olsun” dedin?
+// skor D94 M93 B95 K91 G94 min84
+
+# v120_n3_ih_fe_04 fark_ettim construct=responsiveness ev=gable_2004 from=v120_ih_fe_09
+tr: Partnerinin senin iyi bir haberine verdiği hangi tepki seni çok mutlu etti?
+// skor D93 M93 B95 K91 G93 min83
+
+# v120_n3_ih_fe_05 fark_ettim construct=capitalization te=yakınlık ev=algoe_2016 from=v120_n2_ih_fe_01
+tr: Partnerinin sana iyi bir haber verirken en sevdiğin hâli ne?
+// skor D94 M95 B95 K92 G95 min85
+
+// ---- Merdiven
+@ pack=iyi_haber tone=light depth=1 construct=capitalization te=merak fu=curiosity
+
+# v120_n3_ih_md_01 merdiven depth=1 construct=self_disclosure te=neşe ev=sprecher_2013
+tr: Çocukken karne günü sende nasıl geçerdi?
+// skor D96 M94 B91 K95 G92 min83
+
+# v120_n3_ih_md_02 merdiven depth=1 construct=play te=neşe ev=aron_2000 from=v120_n2_ih_sr_07
+tr: Hiç para harcamadan bir şeyi kutlasak, nasıl kutlamak isterdin?
+// skor D94 M93 B92 K93 G95 min84
+
+# v120_n3_ih_md_04 merdiven depth=2 tone=deep construct=responsiveness te=duyarlılık ev=gable_2004 from=v103_iyi_haber_06
+tr: İyi bir haber verdiğinde benden en çok ne duymak istersin?
+// skor D94 M95 B96 K91 G94 min84
+
+# v120_n3_ih_md_05 merdiven depth=2 tone=deep construct=shared_meaning te=yakınlık ev=alea_2007 from=v120_n2_ih_sr_05
+tr: Birlikte en çok sevindiğimiz an hangisiydi?
+// skor D96 M94 B95 K92 G94 min85
+
+# v120_n3_ih_md_06 merdiven depth=2 tone=deep construct=responsiveness te=duyarlılık ev=reis_2010
+tr: Biri seninle gerçekten sevindiğinde bunu en çok nereden anlarsın?
+// skor D93 M94 B94 K90 G94 min83
+
+# v120_n3_ih_md_07 merdiven depth=3 tone=deep construct=self_disclosure te=yakınlık ev=aron_1997
+tr: Bir sevincini yaşarken “keşke o da görseydi” dediğin biri oldu mu?
+// skor D94 M95 B96 K90 G90 min81
+
+# v120_n3_ih_md_08 merdiven depth=3 tone=deep construct=self_disclosure te=yakınlık ev=kardas_2022
+tr: Yeterince kutlayamadığın için içinde kalmış bir sevinç var mı?
+// skor D93 M94 B94 K91 G93 min84
+
+# v120_n3_ih_md_09 merdiven depth=3 tone=deep construct=self_disclosure te=yakınlık ev=laurenceau_1998
+tr: Çok sevindiğin hâlde sevincini saklamak zorunda kaldığın bir an oldu mu?
+// skor D93 M94 B94 K90 G92 min84
+
+// ÖZET: kaynak 44 madde; tutulan (aynen) 8, yeniden yazılan 13, yeni 23, atılan 23; aile başına sayılar: daily 5, hizli_tur 11, who_more 8, red_green 8, fark_ettim 4, merdiven 8 (depth1 2, depth2 3, depth3 3); predict, what_would_you_do ve sirala kapandı; toplam 44

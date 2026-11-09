@@ -1,0 +1,150 @@
+// Neşter III — kariyer
+// ---- Günün sorusu
+@ pack=kariyer tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_kr_gs_01 daily te=neşe
+tr: Bu aralar işte ya da okulda seni en çok ne güldürdü?
+// skor D96 M93 B91 K95 G93 min84
+
+// ---- Hızlı Tur
+@ pack=kariyer tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_kr_ht_02 hizli_tur construct=empathic_accuracy te=duyarlılık from=v120_ka2_pr_01
+tr: Yoğun bir günün akşamı: hemen anlatmak mı, önce biraz sessizlik mi? // Hemen anlatırım // Önce biraz sessizlik
+// skor D94 M94 B93 K95 G95 min85
+
+# v120_n3_kr_ht_04 hizli_tur construct=shared_meaning te=hayal
+tr: Yeni bir iş teklifi: daha yüksek maaş mı, daha çok boş zaman mı? // Daha yüksek maaş // Daha çok boş zaman
+// skor D94 M92 B91 K95 G94 min85
+
+# v120_n3_kr_ht_11 hizli_tur construct=shared_meaning te=yakınlık ev=fiese_2002
+tr: Yoğun bir haftada: her akşam biraz birlikte mi, hafta sonu bolca mı? // Her akşam biraz // Hafta sonu bolca
+// skor D92 M92 B93 K95 G93 min84
+
+# v120_n3_kr_ht_12 hizli_tur construct=self_expansion te=hayal ev=aron_2000
+tr: Hayalindeki iş: kendi işinin patronu mu, sevdiğin bir ekip mi? // Kendi işim // Sevdiğim bir ekip
+// skor D94 M93 B91 K95 G94 min84
+
+# v120_n3_kr_ht_14 hizli_tur construct=curiosity
+tr: Bir günlüğüne benim yerime işe ya da okula gitsen: keyif mi, kâbus mu? // Keyifli olurdu // Tam bir kâbus
+// skor D93 M94 B91 K94 G92 min84
+
+# v120_n3_kr_ht_15 hizli_tur construct=self_expansion te=hayal ev=aron_2000
+tr: İş hayatında: bir işte ustalaşmak mı, hep yeni şeyler denemek mi? // Bir işte ustalaşmak // Yeni şeyler denemek
+// skor D92 M91 B90 K94 G95 min84
+
+// ---- Hangimiz Daha...?
+@ pack=kariyer tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_kr_hg_01 who_more
+tr: Hangimiz iş gününü anlatırken daha çok ayrıntıya girer?
+// skor D95 M93 B91 K97 G94 min84
+
+# v120_n3_kr_hg_03 who_more te=duyarlılık
+tr: Hangimiz önemli bir günün öncesinde daha çok heyecanlanır?
+// skor D95 M93 B92 K96 G96 min86
+
+# v120_n3_kr_hg_04 who_more construct=appreciation te=takdir
+tr: Hangimiz işte herkesin dert ortağı olur?
+// skor D95 M94 B92 K96 G95 min85
+
+# v120_n3_kr_hg_05 who_more
+tr: Hangimiz son dakikada mucize yaratır?
+// skor D95 M94 B90 K97 G96 min85
+
+# v120_n3_kr_hg_06 who_more
+tr: Hangimiz yeni bir işe ya da yeni bir ortama daha çabuk ısınır?
+// skor D94 M92 B91 K95 G95 min85
+
+# v120_n3_kr_hg_09 who_more te=hayal
+tr: Hangimiz emekli olunca daha çabuk sıkılır?
+// skor D95 M93 B91 K96 G95 min85
+
+// ---- Hangi Bayrak?
+@ pack=kariyer tone=deep depth=2 construct=support te=merak fu=curiosity
+
+# v120_n3_kr_by_01 red_green te=destek from=v120_n2_kr_by_01
+tr: Biri, sevgilisi işinde mutsuz olduğu için ona her gün yeni iş ilanları gönderiyor.
+talk: Sen işinde mutsuz olsan, benden ilk ne görmek isterdin?
+// skor D94 M95 B93 K93 G92 min83
+
+# v120_n3_kr_by_02 red_green tone=light construct=curiosity te=neşe from=v120_n2_kr_by_02
+tr: Biri, sevgilisinin önemli sunumuna habersiz gidip arka sıraya oturuyor.
+talk: Önemli bir gününde seni izlemeye gelsem sevinir misin, gerilir misin?
+// skor D94 M96 B92 K95 G94 min85
+
+# v120_n3_kr_by_03 red_green construct=responsiveness te=destek
+tr: Biri, sevgilisi işte ya da okulda biriyle tartıştığında, kim haklı diye bakmadan hep onun tarafını tutuyor.
+talk: Biriyle aran bozulsa, önce yanında durmamı mı istersin, dürüst fikrimi mi?
+// skor D93 M94 B93 K92 G92 min84
+
+# v120_n3_kr_by_05 red_green construct=shared_meaning from=v120_n2_kr_by_09
+tr: Biri, sevgilisinin kariyeri için iki yıl boyunca kendi işini yarı zamana indiriyor.
+talk: Senin için işimden fedakârlık yapsam, sevinir misin, yoksa yük mü hissedersin?
+// skor D92 M94 B93 K91 G91 min83
+
+# v120_n3_kr_by_06 red_green tone=light construct=autonomy
+tr: Biri, tatildeyken de her sabah yarım saat iş e-postalarına bakıyor; “yoksa dönüşte boğulurum” diyor.
+talk: Tatilde işe hiç bakmamak sana iyi gelir mi, yoksa için mi rahat etmez?
+// skor D94 M93 B91 K94 G94 min84
+
+# v120_n3_kr_by_07 red_green construct=empathic_accuracy te=duyarlılık
+tr: Biri, sevgilisi işten yorgun döndüğü akşamlarda ona sormadan bütün planları iptal ediyor.
+talk: Yorgun bir günün akşamında sana plan iptali mi iyi gelir, küçük bir plan mı?
+// skor D93 M93 B93 K93 G93 min83
+
+// ---- Fark Ettim
+@ pack=kariyer tone=light depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_kr_fe_01 fark_ettim ev=algoe_2016 from=v120_n2_kr_fe_03
+tr: Partnerinin işinde, senin kolay kolay yapamayacağın ama onun hallettiği şey ne?
+// skor D93 M95 B94 K91 G92 min82
+
+# v120_n3_kr_fe_02 fark_ettim ev=algoe_2016 from=v120_ka2_fe_07
+tr: Partnerinin yaptığı işte seni en çok ne gururlandırıyor?
+// skor D94 M93 B94 K92 G93 min84
+
+# v120_n3_kr_fe_03 fark_ettim ev=algoe_2016 from=v120_ka2_fe_02
+tr: Partnerinin işinden ya da derslerinden bahsederken gözlerinin parladığı bir konu var mı?
+// skor D94 M94 B94 K93 G94 min84
+
+# v120_n3_kr_fe_04 fark_ettim ev=algoe_2016 from=v120_n2_kr_fe_04
+tr: Partnerinin en yoğun günlerinde bile kaybolmayan, en sevdiğin huyu ne?
+// skor D93 M93 B95 K91 G93 min84
+
+# v120_n3_kr_fe_05 fark_ettim ev=algoe_2016 from=v120_ka2_fe_03
+tr: Partnerinin bir işe dalınca hangi hâli seni gülümsetiyor?
+// skor D93 M94 B93 K92 G94 min85
+
+// ---- Merdiven
+@ pack=kariyer tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_kr_md_01 merdiven depth=1 construct=curiosity te=neşe from=v120_n2_kr_yy_04
+tr: Şu sıralar iş hikâyelerinin baş karakteri kim?
+// skor D94 M94 B91 K94 G92 min84
+
+# v120_n3_kr_md_02 merdiven depth=1 te=neşe ev=alea_2007 from=v120_n2_kr_yy_05
+tr: Çocukken “büyüyünce ne olacaksın” diye sorulunca ne derdin?
+// skor D96 M95 B92 K96 G96 min86
+
+# v120_n3_kr_md_03 merdiven depth=1 construct=curiosity te=neşe from=v120_ka2_dl_02
+tr: Yoğun bir günün ortasında kendine ayırdığın küçük keyif ne?
+// skor D94 M92 B91 K94 G95 min85
+
+# v120_n3_kr_md_04 merdiven depth=2 construct=empathic_accuracy ev=aron_1997 from=v120_n2_kr_yy_02
+tr: Sence işinin dışarıdan en az anlaşılan yanı ne?
+// skor D94 M95 B93 K91 G92 min82
+
+# v120_n3_kr_md_06 merdiven depth=2 construct=capitalization te=neşe fu=capitalize ev=gable_2004 from=v120_n2_kr_yy_03
+tr: İşte biri sana ne dese bütün gün keyfin yerine gelir?
+// skor D95 M94 B92 K93 G95 min85
+
+# v120_n3_kr_md_08 merdiven depth=3 tone=deep construct=capitalization te=takdir fu=capitalize ev=reis_2010
+tr: İşinde gurur duyduğun ama kimseye pek anlatmadığın bir şey var mı?
+// skor D93 M96 B95 K90 G93 min82
+
+# v120_n3_kr_md_09 merdiven depth=3 tone=deep construct=self_expansion te=hayal ev=aron_1997
+tr: Hiçbir kaygın olmasa hayatını hangi işle kazanmak isterdin?
+// skor D94 M96 B93 K91 G92 min82
+
+// ÖZET: kaynak 51 madde; tutulan (aynen) 3, yeniden yazılan 15, yeni 21, atılan 33; aile başına sayılar: daily 3, hizli_tur 11, who_more 6, red_green 7, fark_ettim 5, merdiven 7 (depth1 3, depth2 2, depth3 2); predict, what_would_you_do ve sirala kapandı; jüri 2 sonrası: hg_02 atıldı, 10 madde yeniden yazıldı (gs_02, ht_01, ht_04, ht_07, by_03, by_05, fe_02, fe_05, md_01, md_03)

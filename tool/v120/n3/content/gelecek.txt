@@ -1,0 +1,156 @@
+// Neşter III — gelecek
+// ---- Günün sorusu
+@ pack=gelecek tone=light depth=1 construct=shared_meaning te=hayal fu=curiosity
+
+
+
+# v120_n3_gl_gs_02 daily te=yakınlık ev=fiese_2002 from=v120_n2_gl_gs_02
+tr: Son zamanlarda içinden “yaşlanınca da hep böyle olsun” dediğin bir an oldu mu?
+// skor D94 M95 B96 K91 G93 min83
+
+# v120_n3_gl_gs_03 daily construct=capitalization ev=gable_2004 from=v112_ge_dl_04
+tr: Eskiden hayalini kurduğun ve sonunda gerçek olan küçük bir şey ne?
+// skor D94 M93 B91 K92 G95 min85
+
+// ---- Hızlı Tur
+@ pack=gelecek tone=light depth=1 construct=play te=hayal fu=curiosity
+
+# v120_n3_gl_ht_03 hizli_tur construct=self_expansion from=v120_ge_ww_01
+tr: Bir hayali yıllarca bekleyip büyük mü yaşarsın, hemen küçük mü? // Bekler, büyük yaşarım // Hemen, küçük yaşarım
+// skor D92 M91 B91 K92 G94 min85
+
+# v120_n3_gl_ht_04 hizli_tur from=v120_n2_gl_sr_05
+tr: Hayalimizdeki ev: şehrin ortasında mı, doğanın içinde mi? // Şehrin ortasında // Doğanın içinde
+// skor D96 M92 B91 K97 G93 min84
+
+
+
+# v120_n3_gl_ht_14 hizli_tur construct=self_disclosure te=merak
+tr: Gelecek yıl hayatına bir şey eklemek mi istersin, bir şey çıkarmak mı? // Bir şey eklemek // Bir şey çıkarmak
+// skor D93 M94 B92 K92 G93 min85
+
+# v120_n3_gl_ht_15 hizli_tur construct=self_disclosure
+tr: Bir yıl hiç sorumluluğun olmasa: öğrenir misin, dinlenir misin? // Yeni bir şey öğrenirim // Doya doya dinlenirim
+// skor D93 M92 B91 K94 G94 min86
+
+# v120_n3_gl_ht_17 hizli_tur construct=shared_meaning te=merak
+tr: Sence on yıl sonra çok mu değişmiş oluruz, hep aynı mı kalırız? // Çok değişmiş oluruz // Hep aynı kalırız
+// skor D92 M94 B93 K91 G90 min83
+
+// ---- Hangimiz Daha...?
+@ pack=gelecek tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_gl_hg_01 who_more
+tr: Hangimiz “bir gün şunu da yapalım” cümlesini daha sık kurar?
+// skor D95 M93 B91 K96 G95 min85
+
+# v120_n3_gl_hg_02 who_more from=v120_n2_gl_sr_07
+tr: Hangimiz bir hayal anlatılırken hemen “peki nasıl yaparız?” diye sorar?
+// skor D94 M92 B91 K95 G93 min84
+
+# v120_n3_gl_hg_03 who_more
+tr: Hangimiz yaşlanınca mahallenin haber merkezi olur?
+// skor D96 M95 B90 K97 G92 min83
+
+# v120_n3_gl_hg_04 who_more
+tr: Hangimiz bir tatil bitmeden bir sonrakini planlamaya başlar?
+// skor D97 M92 B90 K97 G95 min85
+
+# v120_n3_gl_hg_05 who_more
+tr: Hangimiz on yıl sonra da aynı şarkıları dinliyor olur?
+// skor D94 M91 B90 K95 G95 min87
+
+# v120_n3_gl_hg_06 who_more construct=self_expansion
+tr: Hangimiz yeni bir hevese kapılıp ertesi gün malzemesini almış olur?
+// skor D95 M93 B90 K95 G93 min86
+
+# v120_n3_gl_hg_07 who_more
+tr: Hangimiz bir ev ilanına bakıp “şurada yaşasak” diye hayale dalar?
+// skor D94 M93 B90 K96 G93 min83
+
+// ---- Hangi Bayrak?
+@ pack=gelecek tone=deep depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_n3_gl_by_03 red_green construct=self_expansion ev=aron_2000 from=v120_n2_gl_by_04
+tr: Biri, sevgilisiyle ev için biriktirdikleri parayı bir yıl dünyayı gezmeye harcamayı öneriyor.
+talk: Elimizde bir birikim olsa: bir eve mi giderdi, büyük bir maceraya mı?
+// skor D94 M95 B91 K93 G91 min82
+
+# v120_n3_gl_by_04 red_green construct=capitalization te=destek ev=gable_2004 from=v120_n2_gl_by_06
+tr: Biri, sevgilisinin “bir gün kendi kafemi açacağım” hayalini her seferinde “önce hesabı yapalım” diye karşılıyor.
+talk: Uçuk bir hayalini anlattığında benden önce heves mi duymak istersin, gerçekçi bir soru mu?
+// skor D93 M95 B94 K92 G92 min83
+
+# v120_n3_gl_by_07 red_green construct=family_boundaries from=v120_n2_gl_by_09
+tr: Biri, sevgilisiyle kurduğu gelecek planlarını daha netleşmeden herkese ayrıntısıyla anlatıyor.
+talk: Bir hayalimiz netleşince ilk kime anlatmak isterdin?
+// skor D93 M91 B91 K93 G93 min85
+
+# v120_n3_gl_by_08 red_green construct=autonomy from=v120_n2_gl_so_05
+tr: Biri, yıllardır biriktirdiği parayla sevgilisi olmadan, tek başına uzun bir yolculuğa çıkmak istiyor.
+talk: Hiç tek başına yapmayı hayal ettiğin bir şey var mı?
+// skor D94 M93 B91 K92 G92 min85
+
+// ---- Fark Ettim
+@ pack=gelecek tone=light depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_gl_fe_01 fark_ettim ev=algoe_2016 from=v120_n2_gl_so_02
+tr: Partnerinin bir hayalinden söz ederken en sevdiğin hâli ne?
+// skor D94 M94 B95 K92 G95 min85
+
+# v120_n3_gl_fe_02 fark_ettim ev=algoe_2016
+tr: Partnerinin bir hedefi için uğraşırken seni en çok etkileyen yanı ne?
+// skor D93 M92 B94 K92 G94 min84
+
+# v120_n3_gl_fe_03 fark_ettim construct=responsiveness ev=laurenceau_1998
+tr: Partnerinin bir plan yaparken seni de düşündüğünü ne zaman fark ettin?
+// skor D93 M91 B94 K90 G92 min84
+
+# v120_n3_gl_fe_04 fark_ettim ev=algoe_2016
+tr: Partnerinin hayallerinden hangisi sence ona en çok yakışıyor?
+// skor D94 M95 B94 K91 G94 min86
+
+# v120_n3_gl_fe_05 fark_ettim construct=appreciation ev=algoe_2016
+tr: Partnerinin geleceğe bakışında seni en çok rahatlatan şey ne?
+// skor D93 M93 B94 K92 G94 min84
+
+// ---- Merdiven
+@ pack=gelecek tone=light depth=1 construct=self_disclosure te=hayal fu=curiosity
+
+# v120_n3_gl_md_01 merdiven depth=1 ev=sprecher_2013 from=v120_ge_md_01
+tr: Çocukken “büyüyünce ilk iş bunu yapacağım” dediğin bir şey var mıydı?
+// skor D95 M94 B91 K93 G96 min86
+
+# v120_n3_gl_md_02 merdiven depth=2 construct=self_expansion ev=aron_2000
+tr: Önümüzdeki yıllarda gerçekten iyi olmak istediğin bir şey var mı?
+// skor D93 M91 B91 K91 G94 min85
+
+# v120_n3_gl_md_03 merdiven depth=1 construct=shared_meaning ev=fiese_2002 from=v120_ge_pr_01
+tr: Birlikte başlatmak istediğin küçük bir gelenek var mı?
+// skor D95 M93 B95 K91 G95 min84
+
+# v120_n3_gl_md_04 merdiven depth=1 construct=self_expansion ev=aron_2000 from=v120_n2_gl_yy_08
+tr: Önümüzdeki yıl birlikte ilk kez yapmak istediğin bir şey var mı?
+// skor D96 M93 B94 K93 G94 min84
+
+# v120_n3_gl_md_05 merdiven depth=2 construct=shared_meaning te=yakınlık ev=aron_1997 from=v120_ge_md_08
+tr: Birlikte yaşlandığımızı düşününce aklına gelen ilk sahne ne?
+// skor D95 M96 B97 K91 G92 min82
+
+# v120_n3_gl_md_07 merdiven depth=2 construct=support te=destek fu=action ev=sprecher_2013 from=v120_n2_gl_sr_03
+tr: Yapmak istediğin bir şeye başlarken seni en çok ne durduruyor?
+// skor D94 M93 B93 K91 G93 min83
+
+# v120_n3_gl_md_08 merdiven depth=3 tone=deep te=yakınlık ev=aron_1997 from=v120_ge_md_12
+tr: Gerçekleşmez diye yüksek sesle söylemeye çekindiğin bir umudun var mı?
+// skor D93 M97 B96 K90 G92 min82
+
+# v120_n3_gl_md_09 merdiven depth=3 construct=support tone=deep te=destek fu=validate ev=laurenceau_1998 from=v120_ge_md_10
+tr: Gelecekle ilgili seni en çok ne kaygılandırıyor?
+// skor D95 M93 B94 K91 G92 min83
+
+# v120_n3_gl_md_10 merdiven depth=3 tone=deep te=yakınlık ev=aron_1997 from=v120_n2_gl_sr_01
+tr: Önümüzdeki yıllarda yapmazsan içinde ukde kalacak şey ne?
+// skor D93 M94 B93 K91 G93 min83
+
+// ÖZET: kaynak 53 madde; tutulan (aynen) 7, yeniden yazılan 17, yeni 18, atılan 29; aile başına sayılar: daily 3, hizli_tur 10, who_more 8, red_green 7, fark_ettim 5, merdiven 9 (depth1 3, depth2 3, depth3 3); predict, what_would_you_do ve sirala kapandı

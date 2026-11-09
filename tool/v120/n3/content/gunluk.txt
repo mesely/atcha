@@ -1,0 +1,91 @@
+// Neşter III — gunluk
+// ---- Günün sorusu
+@ pack=gunluk tone=light depth=1 construct=curiosity te=merak fu=curiosity
+
+# v120_n3_gn_gs_01 daily construct=capitalization te=neşe fu=capitalize ev=gable_2004
+tr: Şu sıralar hayatında seni en çok heyecanlandıran şey ne?
+// skor D96 M94 B92 K94 G95 min86
+
+# v120_n3_gn_gs_03 daily from=v120_n2_gn_gs_13
+tr: Hangi konu açılsa saatlerce konuşursun ama kimse pek açmıyor?
+// skor D95 M93 B91 K94 G96 min87
+
+# v120_n3_gn_gs_08 daily construct=self_expansion te=hayal ev=aron_2000 from=v120_n2_gn_gs_36
+tr: Hep denemek isteyip bir türlü başlamadığın bir şey ne?
+// skor D94 M92 B91 K92 G95 min85
+
+# v120_n3_gn_gs_09 daily construct=self_disclosure te=yakınlık from=v120_gu_dl_07
+tr: Hâlâ sakladığın en eski eşyan hangisi, neden hiç atmadın?
+// skor D93 M93 B91 K92 G95 min85
+
+# v120_n3_gn_gs_11 daily construct=responsiveness te=yakınlık fu=validate from=d_131
+tr: Son zamanlarda neyi görünce aklına ben geldim?
+// skor D94 M95 B93 K91 G95 min85
+
+# v120_n3_gn_gs_12 daily construct=self_disclosure te=yakınlık
+tr: Hangi şarkı seni bir anda yıllar öncesine götürüyor?
+// skor D95 M92 B90 K91 G96 min85
+
+# v120_n3_gn_gs_13 daily construct=support te=destek fu=action from=v120_n2_gn_gs_04
+tr: Bu haftaki yapılacaklarından birini sihirle silebilsen, hangisi olurdu?
+// skor D93 M90 B90 K95 G96 min85
+
+# v120_n3_gn_gs_16 daily construct=capitalization te=neşe fu=capitalize ev=gable_2004 from=v120_n2_gn_gs_30
+tr: Son günlerde seni en çok ne sevindirdi?
+// skor D96 M92 B91 K95 G96 min86
+
+# v120_n3_gn_gs_19 daily construct=appreciation te=takdir fu=validate ev=algoe_2016 from=d_029
+tr: Sence ben hangi konuda gizli bir uzmanım?
+// skor D95 M95 B92 K91 G96 min85
+
+# v120_n3_gn_gs_26 daily construct=capitalization te=yakınlık fu=capitalize ev=reis_2010 from=v120_gu_dl_48
+tr: Benim adıma en çok sevindiğin gün hangisiydi?
+// skor D93 M94 B96 K90 G94 min84
+
+# v120_n3_gn_gs_39 daily construct=responsiveness te=yakınlık fu=validate
+tr: Benimle konuşmayı en çok sevdiğin konu hangisi?
+// skor D93 M94 B93 K91 G95 min85
+
+# v120_n3_gn_gs_40 daily construct=self_disclosure te=yakınlık
+tr: Hangi yemek sana hep çocukluğunu hatırlatıyor?
+// skor D96 M91 B90 K95 G97 min86
+
+# v120_n3_gn_gs_41 daily construct=self_expansion te=hayal fu=action ev=aron_2000
+tr: Eskiden çok sevip artık yapmadığın bir şey ne?
+// skor D93 M92 B91 K91 G95 min85
+
+# v120_n3_gn_gs_44 daily construct=self_disclosure te=merak
+tr: İnsanlar seni ilk tanıdığında hakkında neyi yanlış tahmin ediyor?
+// skor D93 M93 B90 K90 G95 min84
+
+# v120_n3_gn_gs_46 daily construct=self_disclosure te=merak
+tr: Son zamanlarda birinin söylediği hangi söz aklından çıkmıyor?
+// skor D94 M94 B91 K90 G93 min84
+
+# v120_n3_gn_gs_47 daily construct=self_disclosure te=merak
+tr: Eskiden çok emin olduğun ama artık öyle düşünmediğin bir şey ne?
+// skor D93 M94 B91 K90 G95 min84
+
+# v120_n3_gn_gs_48 daily construct=self_expansion te=hayal fu=action ev=aron_2000
+tr: Bize çok yakışacağını düşündüğün ama hiç yapmadığımız bir şey ne?
+// skor D93 M95 B94 K90 G94 min84
+
+# v120_n3_gn_gs_49 daily construct=curiosity te=merak ev=aron_1997
+tr: Hakkımda merak edip de hiç sormadığın bir şey ne?
+// skor D94 M97 B94 K90 G92 min83
+
+# v120_n3_gn_gs_51 daily construct=self_expansion te=hayal ev=aron_2000
+tr: Bir haftalığına başka bir şehirde yaşayabilsek, neresi olurdu?
+// skor D94 M93 B91 K92 G95 min85
+
+# v120_n3_gn_gs_53 daily construct=appreciation te=takdir
+tr: Son zamanlarda kime içinden “iyi ki varsın” dedin?
+// skor D93 M93 B91 K90 G95 min84
+
+# v120_n3_gn_gs_54 daily construct=shared_meaning te=hayal fu=capitalize
+tr: Bu aralar ikimiz için en çok neyi dört gözle bekliyorsun?
+// skor D94 M94 B94 K91 G94 min84
+
+// Kapatılan aileler: hizli_tur, who_more, red_green, fark_ettim, merdiven (0 madde). Konu bir günlük soru havuzu; bu ailelerdeki gündelik fikirler eglenceli, bizim_evde, derin ve iletisim paketlerinde zaten var, burada tekrar olurdu.
+
+// ÖZET: kaynak 78 madde; tutulan (aynen) 5, yeniden yazılan 10, yeni 17, atılan 63; aile başına sayılar daily 32, hizli_tur 0, who_more 0, red_green 0, fark_ettim 0, merdiven 0

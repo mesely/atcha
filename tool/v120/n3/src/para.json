@@ -1,0 +1,675 @@
+{
+ "pack": "para",
+ "title": "Para",
+ "description": "Küçük keyifler, farklı bütçeler ve birlikte yapılan harcamalar.",
+ "tone": "deep",
+ "intimacy_tier": 0,
+ "is_premium": true,
+ "requires_intimate": false,
+ "questions": [
+  {
+   "id": "v112_pa_dl_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Küçükken para hakkında duyduğun ve hâlâ aklında olan bir söz var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v112_pa_sr_05",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Aileden gelen para alışkanlıklarından hangisi sende iz bırakmış?",
+   "options": [
+    "Biriktirmek",
+    "Harcamayı ertelemek",
+    "Hediye almak",
+    "Borç almamak",
+    "Para konuşmamak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, ilişkiden önceki birikimini “bu benim güvencem” deyip evlendikten sonra da ortak paraya katmıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin harcamalarını sık sık “bizim evde buna para verilmezdi” diye yorumluyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisine aldığı pahalı hediyenin fiyat etiketini bilerek kutunun içinde bırakıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_pa_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, ilk buluşmalarda hesabın hep kendisi tarafından ödenmesini bir saygı göstergesi sayıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, ilişkiyi ciddiye almadan önce sevgilisinin ailesinin maddi durumunu öğrenmek istiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, yeni sevgilisine daha ilk aylarda bütün borçlarını ve kart ekstresini gösteriyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_by_07",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, ilk ikramiyesiyle sevgilisine danışmadan anne babasını tatile gönderiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_by_08",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisine verdiği küçük borçları bir deftere yazıp zamanı gelince nazikçe hatırlatıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_by_09",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, maaşının tam rakamını sevgilisine söylemiyor ama ortak masrafların hep fazlasını üstleniyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_gs_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Büyüdüğün evden paraya dair hangi alışkanlık bizim hayatımıza da girsin, hangisi kapıda kalsın?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_gs_02",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Çocukken harçlığın eline geçince ilk nereye koşardın?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "curiosity",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_pa_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin sana pahalı bir hediye aldı; içinden “bu paraya yazık” geçti. Ne yaparsın?",
+   "options": [
+    "Çok sevindiğimi söyler, gerisini içimde tutarım",
+    "Teşekkür eder, bir dahakine sade olsun derim",
+    "Neden bunu seçtiğini merakla sorarım",
+    "Hediyeden çok düşüncesine odaklanırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_so_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Çocukken çok istediğin ama alınamayan oyuncağı bir vitrinde gördün; artık alabilirsin. Ne yaparsın?",
+   "options": [
+    "Hemen alırım, içimdeki çocuk için",
+    "Gülümser, fotoğrafını çekerim",
+    "Bir çocuğa hediye ederim",
+    "Alırım ama kimseye söylemem"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_so_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin, ailesinin para yüzünden yaşadığı zor bir dönemi ilk kez anlatıyor. Ne yaparsın?",
+   "options": [
+    "Sözünü kesmeden sonuna kadar dinlerim",
+    "Bunun onu nasıl etkilediğini sorarım",
+    "Kendi ailemden benzer bir an anlatırım",
+    "Sarılırım, sözden çok yanında olurum"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_so_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin, senin ailenin parayı konuşma biçimini biraz rahatsız edici bulduğunu söyledi. Ne yaparsın?",
+   "options": [
+    "Neyin rahatsız ettiğini merakla sorarım",
+    "Ailemi anlatırım, öyle büyüdük derim",
+    "Hak veririm, ben de bazen bunalıyorum",
+    "Bizim evde nasıl olsun, onu konuşuruz"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_so_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir arkadaşın, sofrada ikinizin ne kadar kazandığını soruverdi. Ne yaparsın?",
+   "options": [
+    "Açık açık söylerim",
+    "Şakayla geçiştiririm",
+    "“Bize yetiyor” deyip gülerim",
+    "Sevgilime bakıp onun cevabını beklerim"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_pa_so_06",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Doğum gününde sevgilin “ne istersen al, benden” dedi. Ne yaparsın?",
+   "options": [
+    "Gerçekten istediğim pahalı şeyi seçerim",
+    "Küçük bir şey seçip gerisini sakla derim",
+    "Birlikte yaşayacağımız bir şey seçerim",
+    "Seçmeyi ona bırakırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_so_07",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Kafede yan masadaki çift hesap yüzünden tartışıyor ve her kelimesini duyuyorsunuz. Ne yaparsın?",
+   "options": [
+    "Göz göze gelip gülümseriz",
+    "Kimin haklı olduğunu fısıldaşırız",
+    "“Bize benziyorlar mı?” diye konuyu açarım",
+    "Duymazdan gelip sohbete dönerim"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_pa_so_08",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir tanıdığın sürekli yeni araba, yeni ev paylaşıyor; bu akşam içinde bir sızı var. Ne yaparsın?",
+   "options": [
+    "Sevgilime açıkça söylerim",
+    "Bir süre paylaşımlarını sessize alırım",
+    "Bizim küçük keyiflerimizi hatırlarım",
+    "Gülüp geçerim, vitrin bu"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_sr_01",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Paraya bakışta partnerinin hangi yanını biraz kapmak isterdin?",
+   "options": [
+    "Keyfine harcamayı bilmesini",
+    "Planlı olmasını",
+    "Pazarlıktaki rahatlığını",
+    "Hayır diyebilmesini",
+    "Cömertliğini"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_sr_02",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Birlikte yaptığımız hangi harcama sana en çok “biz” hissettirir?",
+   "options": [
+    "Bir yolculuk",
+    "Ev için bir eşya",
+    "Bir aile büyüğüne hediye",
+    "Bir yardım ya da bağış",
+    "Güzel bir akşam yemeği"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Para konusunda hangisi sana en zor gelir?",
+   "options": [
+    "Kendime para harcamak",
+    "Birinden borç istemek",
+    "Pazarlık etmek",
+    "Birine hayır demek",
+    "Bir fiyatı yüksek sesle sormak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_sr_04",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Paraya dair bu sözlerden hangisi sende hâlâ en çok çalışıyor?",
+   "options": [
+    "Ayağını yorganına göre uzat",
+    "Ak akçe kara gün içindir",
+    "Damlaya damlaya göl olur",
+    "Para elin kiridir",
+    "Borç yiğidin kamçısıdır"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_pa_sr_05",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Senin için “yeterince para” en çok hangisini karşılayabilmek demek?",
+   "options": [
+    "Kirayı ve faturaları düşünmeden ödemek",
+    "Ailemize destek olabilmek",
+    "Yılda bir tatil",
+    "Her ay biraz birikim",
+    "Küçük keyiflere izin vermek"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_sr_06",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Parayla ilgili bir gerginliğin altında sende çoğu zaman ne yatar?",
+   "options": [
+    "Güvende olma ihtiyacı",
+    "Özgürlüğümün kısılması",
+    "Adalet duygusu",
+    "Aileden gelen alışkanlıklar",
+    "Gelecek kaygısı"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_sr_07",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Çocukken sana hangisi en büyük lüks gibi gelirdi?",
+   "options": [
+    "Dışarıda yemek yemek",
+    "Tatile gitmek",
+    "Markalı bir ayakkabı",
+    "Paket paket çikolata",
+    "Yepyeni bir okul çantası"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_pa_sr_08",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Parayla ilgili hangi deneyim seni en çok büyüttü?",
+   "options": [
+    "İlk maaşım",
+    "İlk borcum",
+    "Bir şeyi kaybetmek",
+    "Birine yardım edebilmek",
+    "Ailemin zor bir dönemi"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_yy_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Kendine almaya kıyamadığın bir şeyi başkası için hiç düşünmeden aldığın olur mu?",
+   "options": [
+    "Sık sık, kendime hep en son sıra gelir",
+    "Ara sıra, özel günlerde",
+    "Pek değil, kendime de cömertimdir",
+    "Tam tersi, kendime daha kolay alırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_yy_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Çocukken evde para sıkışınca bunu en çok nereden anlardın?",
+   "options": [
+    "Sofradan",
+    "Annemle babamın sesinden",
+    "Bir şey istediğimde aldığım cevaptan",
+    "Anlamazdım, bizden saklanırdı",
+    "Hiç sıkışmazdı ya da ben öyle sanırdım"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_yy_03",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Parayla ilgili en çok hangisiyle gurur duyarsın?",
+   "options": [
+    "Kimseden almadan ayakta durmakla",
+    "Borçlanmadan büyük bir şey almakla",
+    "Aileme destek olabilmekle",
+    "Biriktirip bir hayali gerçekleştirmekle",
+    "Birine sessizce yardım etmekle"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_yy_04",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Senin için “zengin hissetmek” en çok hangisine benzer?",
+   "options": [
+    "Menüde fiyata bakmadan sipariş vermek",
+    "Faturayı açarken içimin sıkılmaması",
+    "Sevdiklerime hesapsız hediye alabilmek",
+    "Bir ay çalışmasam da paniğe kapılmamak",
+    "İşimi sırf para için yapmamak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_yy_05",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bir şeyi “çok pahalı” bulduğunda içinden en çok neyle kıyaslarsın?",
+   "options": [
+    "Kaç saatlik emeğime denk geldiğiyle",
+    "Eskiden kaça olduğuyla",
+    "Onunla başka neler alınabileceğiyle",
+    "Beni ne kadar mutlu edeceğiyle"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_yy_06",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Hangi harcamayı yaparken içinden “annem görse ne derdi” diye geçer?",
+   "options": [
+    "Pahalı bir kahve",
+    "Kargo ücreti",
+    "Taksi",
+    "Bir bakım ürünü",
+    "Bir oyun ya da uygulama"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_pa_yy_07",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Çok paran olsa bile hayatında neyi aynen bırakırdın?",
+   "options": [
+    "Oturduğum semti",
+    "İşimi",
+    "Sabah rutinimi",
+    "Arkadaş çevremi",
+    "Eski ama sevdiğim eşyalarımı"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_yy_08",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Birinin sana parayla yaptığı, hiç unutmadığın iyilik hangisine benziyor?",
+   "options": [
+    "Zor bir anda sessizce borç vermesi",
+    "Bir okul ya da kurs masrafını üstlenmesi",
+    "Hiç beklemediğim bir anda harçlık vermesi",
+    "Geri istemeyeceğini söyleyerek yardım etmesi"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_pa_yy_09",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bir çocuğa paraya dair tek bir şey öğretebilsen hangisi olurdu?",
+   "options": [
+    "Biriktirmeyi",
+    "Paylaşmayı",
+    "Emeğin değerini",
+    "Pazarlık etmeyi",
+    "Harcamaktan korkmamayı"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_pa_pr_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Kendine bir şey alırken içinden geçen ses en çok hangisine benzer?",
+   "options": [
+    "“Hak ettim, alıyorum.”",
+    "“Bir gün daha düşüneyim.”",
+    "“Daha ucuzu vardır.”",
+    "“Bunu başkasına alsam?”"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_pa_sr_04",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Para gerçekten neyi satın alabilir sence?",
+   "options": [
+    "Zaman",
+    "Huzur",
+    "Özgürlük",
+    "Konfor",
+    "Deneyim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_pa_ww_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Arkadaşlar pahalı bir tatil planlıyor, bu yıl bütçemize uymuyor. Ne yaparsın?",
+   "options": [
+    "Bütçemizi açıkça söylerim",
+    "Bir kısmına katılmayı öneririm",
+    "Bu sefer pas geçeriz",
+    "Daha uygun bir rota öneririm"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_pa_ww_08",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin para konusunu açmak istiyor ama senin hiç canın çekmiyor. Ne yaparsın?",
+   "options": [
+    "Dürüstçe başka bir zamana alırım",
+    "Kısa tutmayı öneririm",
+    "Yine de dinlerim",
+    "Yürürken konuşmayı öneririm"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  }
+ ]
+}

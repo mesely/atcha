@@ -1,0 +1,43 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_dk_gs_01	93	92	93	91	93	88	1	Sade, anı çağıran, eşin hangi sarılmayı seçtiği gerçekten merak ediliyor; yorgun ebeveynde hatırlamak birkaç saniye alıyor ama geçer.
+v120_n3_dk_gs_03	92	92	92	90	91	86	1	Özlemi taşıyan sıcak soru; uzak mesafede çok güçlü, aynı evdekiler iş günü üzerinden cevaplar. P3 ve P6 için hafif mahrem ama geçer.
+v120_n3_dk_gs_05	93	93	93	90	92	85	1	Eşin hangi iltifatı sakladığını görmek çok merak ettiriyor (Algoe). İltifatın seyreldiği kavgalı çiftte (P6) hafif risk; geçer.
+v120_n3_dk_gs_06	88	88	87	90	88	82	0	D, M, B 90 altı: "şu an yanında olsam" aynı odada oturan çiftte tuhaf, cevap çoğunda "sarılmanı" diye öngörülebilir, P3 için ima riski. Geçmesi için: "Bu hafta en çok hangi anda bir sarılmaya ihtiyaç duydun?"
+v120_n3_dk_ht_01	91	89	88	95	92	86	0	M, B 90 altı ve yakın tekrar: ht_03 ve ht_11 ile aynı "hangi sarılma" ekseni, bir turda üst üste düşer; tercih eşe az şey söylüyor. Atılmalı; ht_03 bu ekseni zaten taşıyor.
+v120_n3_dk_ht_02	92	91	91	93	92	85	1	Hemen yakınlık mı önce alan mı: gerçek ve suçlamasız ikilik, P6 için çok değerli. "Geldiğinde" uzak mesafede (P4) zayıf; ht_09 ile aynı sahne ama farklı eksen. Geçer.
+v120_n3_dk_ht_03	93	91	90	96	94	88	1	Konuşur gibi ("sarılma dediğin"), gerçek bir ritim farkını açıyor, ayrışırsa tatlı bir şaka çıkar. Sarılma ikiliklerinin en iyisi; geçer.
+v120_n3_dk_ht_04	93	92	92	93	93	90	1	Klasik ama gerçek ikilik; eşin sevildiğini nasıl duyduğunu açıyor, P6 için özellikle işe yarar. Geçer.
+v120_n3_dk_ht_05	94	90	90	96	93	88	1	Komik, yerli, herkes anında cevaplar ve öğrendiğini o akşam kullanabilir. Derinliği az; M ve B sınırda geçer.
+v120_n3_dk_ht_06	85	87	87	87	89	82	0	D 90 altı: "Benim başım sende // Senin başın bende" yapay ve belirsiz ("başım sende" başka anlama kayıyor); aslında gizli bir "hangimiz". Geçmesi için seçenekler: "Ben sana yaslanırım // Sen bana yaslanırsın".
+v120_n3_dk_ht_07	94	92	92	96	92	90	1	Gerçekten bölünen tercih; eş iltifatı nasıl duymak istediğini öğreniyor. P3/P8 baş başaya yatkın ama öbür taraf da çekici; geçer.
+v120_n3_dk_ht_09	94	94	94	93	94	90	1	Destek ihtiyacının biçimini açan çok iyi ikilik; kaygılı/kaçıngan çift için birebir. Güçlü geçer.
+v120_n3_dk_ht_10	93	93	92	92	92	88	1	Onarımı hafif tonla, "ne işe yarıyor" ekseninde açıyor; kavgalı çiftte bile suçlamıyor. Geçer.
+v120_n3_dk_ht_11	89	86	87	93	91	84	0	M, B 90 altı: yarı sahte ikilik (çoğu "kavuşunca" der, ayrılış hüzünlü) ve ht_01/ht_03 ile aynı "hangi sarılma" ekseni. Atılmalı.
+v120_n3_dk_hg_01	95	93	92	96	94	91	1	Sevimli, gülümseten; ikisi de tartışarak cevaplar. Güçlü geçer.
+v120_n3_dk_hg_02	93	92	92	96	93	90	1	Kaynaktan aynen; tatlı bir veda ritüeli, uzak mesafede havalimanı kapısına dönüşüyor. Geçer.
+v120_n3_dk_hg_03	92	90	90	94	92	86	1	Şakacı ve sıcak, herkesin bir film akşamı var; uzak mesafede (P4) ve çocuklu evde (P3) biraz zayıf. Sınırda geçer.
+v120_n3_dk_hg_04	92	91	88	92	92	86	0	B 90 altı, fazla özgül: "soğuk ellerini boynuna koymak" pek çok çiftte hiç yok, "hiçbirimiz" cevabına itiyor; bağdan çok şaka. Geçmesi için: "Hangimiz üşüyünce hemen ötekine sokulur?"
+v120_n3_dk_hg_06	94	93	93	94	94	86	1	Sıcak, bağlanmaya dair güzel bir ipucu; uzak mesafede anıdan cevaplanır. Geçer.
+v120_n3_dk_hg_07	94	93	91	96	94	91	1	Sevimli, şakacı; iltifat üzerine tatlı bir takılma açıyor. Geçer.
+v120_n3_dk_hg_08	95	93	93	96	92	86	1	Sade, sıcak; kim yakınlık arıyor sorusunu suçlamadan açıyor. P6 için kovalayan/kaçan eksenine değiyor ama şakacı kalıyor; geçer.
+v120_n3_dk_hg_09	91	86	87	90	91	80	0	M ve B 90 altı, P4/P8 M 80: yorgun ebeveyn, uzak mesafe ve 30 yıllık çiftte "gıdıklama savaşı" yok (fazla özgül). Geçmesi için: "Hangimiz ötekini durduk yere güldürmeye çalışır?"
+v120_n3_dk_by_01	92	92	91	93	92	90	1	Gerçekten bölünen durum (rıza mı, mesafe mi); talk satırı somut ve güvenli. Geçer.
+v120_n3_dk_by_02	92	93	92	90	91	86	1	Açıklama borcu var mı yok mu: gerçekten tartışmalı; P6 için çok kıymetli. Talk biraz kitabi ("öteki ne duymak ister") ama geçer.
+v120_n3_dk_by_03	92	92	92	91	91	88	1	Abartı mı tatlı bağlılık mı, bölünüyor; talk her çifte uyan ritüel sorusu. Geçer.
+v120_n3_dk_by_04	92	93	92	90	90	86	1	Aileyle sınır açısından gerçekten bölünüyor (P3/P5 yeşil, P2 kırmızı der). P7 için görünürlük meselesine değiyor, ağır ama dışlamıyor; sınırda geçer.
+v120_n3_dk_by_05	92	94	93	90	91	85	1	Onarımda "ne işe yarıyor" sorusunu güzelce açıyor, durum iki yönlü. Kavgalı çiftte hassas ama talk suçlamıyor; geçer.
+v120_n3_dk_by_06	92	92	93	91	91	88	1	Söylemek mi fark edilmeyi beklemek mi: tartışmalı; talk hafif ve hemen cevaplanıyor. Geçer.
+v120_n3_dk_by_07	92	92	92	90	91	88	1	Dürüstlük mü geç kalmış itiraf mı, bölünüyor; talk dokunuşa "hayır" demenin kolaylığını güvenle açıyor. Geçer.
+v120_n3_dk_by_08	87	88	87	88	88	84	0	D ve B 90 altı, yakın tekrar: by_04 ile aynı konuşmaya varıyor (başkalarının yanında ne kadar dokunuş); talk "ne kadar dokunuş ... iyi geliyor" yamuk. Ayrışan bir talk ile geçebilir, ör. "Başkalarının yanındayken birbirimize dokunmamız hiç birimizi rahatsız etti mi?"
+v120_n3_dk_fe_01	92	93	93	90	93	86	1	Eşin farkında olmadığı güzel bir şeyi görünür kılıyor (Algoe); cevap çok merak ediliyor. K sınırda ama geçer.
+v120_n3_dk_fe_02	92	92	93	92	92	90	1	Eşin nasıl bir destek verdiğini görünür kılıyor; fe_05 ile aynı nesne (sarılma) ama ayrı soru (an / nitelik). Geçer.
+v120_n3_dk_fe_03	92	92	93	90	92	88	1	Kollanma anını takdirle görünür kılıyor, hemen bir an akla geliyor. Geçer.
+v120_n3_dk_fe_04	86	88	89	85	90	80	0	D ve K 90 altı: "ellerini izlemeyi seviyorsun" edebi ve fazla özgül, çoğunun hazır cevabı yok; P2 için cringe, P3 zorlanır. Geçmesi için: "Partnerinin hangi küçük hareketi sana hâlâ çok tatlı geliyor?"
+v120_n3_dk_fe_05	94	93	93	92	93	90	1	Sade ve sıcak; eşin sarılışında neyi sevdiğini duymak çok tatlı. Geçer.
+v120_n3_dk_md_01	93	90	90	95	92	88	1	Hafif, eğlenceli ilk basamak; eş öğrendiğini hemen kullanabilir. M ve B sınırda geçer.
+v120_n3_dk_md_02	89	89	89	88	91	82	0	D ve K 90 altı: "elimi tutmak sana en çok nerede güzel geldi" kurgusu pürüzlü; dışarıda el ele pek tutuşmayan P3/P8 zorlanıyor. Geçmesi için: "Elimi tuttuğun anlardan hangisi hâlâ aklında?"
+v120_n3_dk_md_03	93	93	94	90	90	86	1	Aileden gelen sevgi dilini açıyor, farkları anlamaya çok yarıyor (Sprecher). Soğuk bir evde büyüyen için hafif ağır ama depth 2 için uygun; geçer.
+v120_n3_dk_md_04	92	93	94	90	91	87	1	Onarım için somut ve sıcak: eş kırgınlıktan sonra neyin işe yaradığını öğreniyor (Gottman). Uzak mesafede K biraz düşük; geçer.
+v120_n3_dk_md_05	90	87	89	88	91	84	0	M ve K 90 altı: aynı şehirdeki çiftte "uzun süre sarılamamak" pek yaşanmıyor, cevap "özlüyorum" diye öngörülebilir; gs_03 ile aynı özlem alanı. Atılmalı ya da somut bir ana bağlanmalı.
+v120_n3_dk_md_06	91	92	94	89	91	86	0	K 90 altı (89,6): fikir değerli ve P6 için çok kıymetli, ama "bunu en kolay nasıl anlayabilirim" cevaplayana eşin yerine düşünme yükü bindiriyor, P3 ve P8 takılıyor. Kendi davranışına çevrilirse geçer: "Dokunulmak istemediğin bir anda bunu bana nasıl belli edersin?"
+v120_n3_dk_md_07	89	89	91	85	91	82	0	K 90 altı ve depth=3 hak etmiyor: hafif bir anı sorusu, "hiç değişmeyen" dokunuşu bulmak zor, 7 aylık P2 için "ilk zamanlar" yamuk. Gerçek bir depth 3 ile değişmeli, ör. "Dokunulmakla ilgili bana henüz söylemediğin bir şey var mı?"

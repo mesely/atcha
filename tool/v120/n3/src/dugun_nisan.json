@@ -1,0 +1,815 @@
+{
+ "pack": "dugun_nisan",
+ "title": "Söz, Nişan, Düğün",
+ "description": "Kız istemeden halaya, hayalinizdeki ya da yaşadığınız düğün üzerine.",
+ "tone": "light",
+ "intimacy_tier": 0,
+ "is_premium": true,
+ "requires_intimate": false,
+ "questions": [
+  {
+   "id": "k_dn_d_04",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bir çeyiz sandığına senden tek bir şey girecek olsa ne olurdu?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "k_dn_d_06",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Ailende anlatıla anlatıla bitmeyen bir düğün hikâyesi var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "k_dn_d_07",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Çocukken hayal ettiğin düğünle bugün gönlünden geçen arasında ne değişti?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "k_dn_d_08",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Ailende gördüğün hangi düğün geleneğini yaşatmak isterdin, hangisini geride bırakırdın?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "k_dn_d_12",
+   "family": "daily",
+   "format": "choice",
+   "prompt": "Takı töreninde sıra sana gelince genelde ne yaparsın?",
+   "options": [
+    "Takıp hızlıca çekilirim",
+    "Sarılıp bir de fotoğraf çektiririm",
+    "Zarfı uzatıp kalabalığa karışırım",
+    "Sıranın sonuna kaçarım"
+   ],
+   "daily": true,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "k_dn_pr_01",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Kız isteme gecesinde en çok hangi an seni gerer?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "k_dn_pr_03",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Bir düğünde ailenden ilk kim ağlar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "k_dn_pr_05",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Bir düğünün masrafında asla kısmam dediğin tek kalem ne olurdu?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "k_dn_pr_06",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Nikâh masasında “Evet” derken sesin nasıl çıkar?",
+   "options": [
+    "Gür, herkes duysun",
+    "Kısık, utana sıkıla",
+    "Gülmekten zor çıkar",
+    "Titrek, ağlamaklı"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "k_dn_pr_07",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Aileler düğün masrafını üstlenmek isterse ne dersin?",
+   "options": [
+    "Teşekkür eder, kabul ederim",
+    "Bir kısmını kabul ederim",
+    "Kendimiz karşılarız derim",
+    "Kararlar bizde kalırsa kabul ederim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "k_dn_pr_09",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Düğünde takılan altınlar sence neye gitmeli?",
+   "options": [
+    "Yeni evin birikimine",
+    "Düğün masrafını kapatmaya",
+    "Bir kenarda dursun, dokunulmasın",
+    "Zamanı gelince birlikte karar veririz"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "k_dn_pr_11",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Evlilikte soyadı konusunda sana en yakın görüş hangisi?",
+   "options": [
+    "Herkes kendi soyadını korusun",
+    "Çiftin ortak bir soyadı olsun",
+    "İki soyadı birlikte kullanılsın",
+    "Pek düşünmedim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "k_dn_pr_13",
+   "family": "predict",
+   "format": "scale",
+   "prompt": "“Düğün iki kişinin değil, iki ailenin işidir.” Ne kadar katılıyorsun?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "k_dn_who_02",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz takı töreninde kimin ne taktığını aklında tutar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "k_dn_who_05",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz düğün davetiyesinin yazı tipine bile saatlerce takılır?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "k_dn_who_06",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz davetli listesine “o da gelsin” diye durmadan isim ekler?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "k_dn_who_10",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz akrabaların imalı sorularına daha tatlı bir cevap verir?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "k_dn_wwyd_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "İsteme gecesinde iki aile büyüğü, hangi geleneğe göre yapılacağını tartışmaya başladı. Ne yaparsın?",
+   "options": [
+    "Gülerek araya girip konuyu değiştiririm",
+    "Sessizce bekleyip sonra konuşurum",
+    "İki geleneği de yaparız derim",
+    "Sevgilimle göz göze gelip ona bırakırım"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "k_dn_wwyd_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Takı töreninde bir akraban kimin ne taktığını yüksek sesle yorumlamaya başladı. Ne yaparsın?",
+   "options": [
+    "Duymazdan gelirim",
+    "Gülümseyip nazikçe uyarırım",
+    "Müziği açtırıp konuyu kapatırım",
+    "O an susar, sonra ailemle konuşurum"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "k_dn_wwyd_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Ailen, ilk eve sığmayacak kadar çok çeyiz hazırlamış. Ne yaparsın?",
+   "options": [
+    "Teşekkür edip hepsini kabul ederim",
+    "Seçip bir kısmını alırım",
+    "Nazikçe ihtiyacımız olmadığını söylerim",
+    "Önce sevgilimle konuşurum"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "family_boundaries",
+   "tone": "light"
+  },
+  {
+   "id": "k_dn_wwyd_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Kına gecesi için ailen geleneksel bir program, sevgilin parti havasında bir gece istiyor. Ne yaparsın?",
+   "options": [
+    "İkisini aynı gecede birleştiririm",
+    "Ailemi ikna etmeye çalışırım",
+    "Kınada ailemin dediği olsun derim",
+    "Sevgilimin isteğini öne alırım"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "k_dn_wwyd_06",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "İki aile de düğünün kendi şehrinde olmasını istiyor. Ne yaparsın?",
+   "options": [
+    "İki şehirde iki kutlama öneririm",
+    "Yaşadığımız şehri öneririm",
+    "Bütçeye göre karar verelim derim",
+    "Önce sevgilimle baş başa konuşurum"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "k_dn_wwyd_07",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Siz küçük bir nikâh istiyorsunuz ama aileler “Düğünsüz olmaz” diyor. Ne yaparsın?",
+   "options": [
+    "Kararımızın arkasında dururum",
+    "Küçük bir düğünle orta yolu bulurum",
+    "Ailelerin isteğine uyarım",
+    "Neden bu kadar istediklerini sorarım"
+   ],
+   "daily": false,
+   "depth": 4,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "k_dn_wwyd_10",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Ailen, senin hiç tanımadığın onlarca kişiyi davetli listesine eklemek istiyor. Ne yaparsın?",
+   "options": [
+    "Mutlu olsunlar diye eklerim",
+    "Bir üst sınır belirlerim",
+    "Masrafı kimin karşılayacağını konuşurum",
+    "Sevgilimle birlikte karar veririm"
+   ],
+   "daily": false,
+   "depth": 4,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "k_dn_wwyd_11",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "İki yakın arkadaşın da nikâh şahidin olmak istiyor ama tek yer kaldı. Ne yaparsın?",
+   "options": [
+    "Kura çekerim",
+    "Daha eski arkadaşımı seçerim",
+    "İkisiyle de açık açık konuşurum",
+    "Birine başka özel bir görev veririm"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "k_dn_wwyd_14",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Düğün fotoğrafları geldi ama en sevdiğin anın tek bir karesi yok. Ne yaparsın?",
+   "options": [
+    "Misafirlerden fotoğraf isterim",
+    "Fotoğrafçıyı arayıp sorarım",
+    "O anı yazıya döküp saklarım",
+    "Aklımda olması yeter derim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v107_tr_03",
+   "family": "daily",
+   "format": "choice",
+   "prompt": "Düğünde takı yerine hediye listesi ya da IBAN paylaşmak sana nasıl geliyor?",
+   "options": [
+    "Gayet mantıklı",
+    "Takı da olsun, liste de",
+    "Büyükler ayıp sayar",
+    "Hiç düşünmedim"
+   ],
+   "daily": true,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_dn_md_01",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Çocukken bir düğünde yaptığın bir yaramazlığı hatırlıyor musun?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_dn_md_02",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Ailende düğün fotoğraflarına bakmaya doyamadığın çift hangisi?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_dn_md_05",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Annenle babanın nasıl evlendiğini ilk kimden, nasıl duymuştun?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_dn_md_06",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Kına gecesinde okunan türkülerden hangisi sana dokunuyor?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_dn_md_07",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Bir düğünde “ben de böyle bir an isterdim” dediğin oldu mu?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_dn_md_08",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Bir aile büyüğünün evlilik hakkında sana söylediği, aklında kalan bir söz var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_dn_md_09",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Bir düğünde ailenden kimin yanında olmasını en çok isterdin, neden?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dn_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "İki aile düğün masrafını imkânlarına göre farklı oranda paylaşıyor; fazla ödeyen taraf kararlarda da biraz daha söz istiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dn_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, hiç sevmedikleri bir geleneği yalnızca babaanne üzülmesin diye düğünlerinde yaşatıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dn_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, hayallerindeki düğün için kredi çekiyor; “hayatta bir kez” diyorlar.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dn_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, düğün davetli listesine eski sevgilisini de “artık sadece arkadaşız” diye yazıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dn_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, düğünde kendi yazdıkları evlilik sözlerini herkesin önünde mikrofonla okuyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dn_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Gelin ve damat, misafirlerden düğün boyunca telefonlarını cepte tutmalarını rica ediyor; fotoğrafı yalnızca fotoğrafçı çekecek.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dn_by_07",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çiftte biri, düğün hazırlığındaki bütün kararları “sen daha iyi bilirsin” diyerek ötekine bırakıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dn_by_08",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, kız isteme yerine iki aileyi bir restoranda, tuzlu kahvesiz, sade bir akşam yemeğinde buluşturuyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dn_by_09",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Nikâh şahidi, düğün konuşmasında çiftin ilk tanışmasıyla ilgili utandırıcı bir anıyı anlatıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dn_gs_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Gittiğin bir düğünde kimsenin fark etmediği ama senin hiç unutmadığın küçük bir an var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "curiosity",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dn_gs_02",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bir düğünde seni piste ancak hangi şarkı kaldırır, neden o?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dn_gs_03",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Balayı için kimsenin aklına gelmeyecek bir yer seçsek neresi olurdu?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "self_expansion",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dn_gs_04",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Düğün ya da nişan konuşulurken içini en çok ne daraltıyor?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dn_gs_05",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bir düğünde ya da aile toplantısında benimle gurur duyduğun bir an oldu mu?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dn_gs_06",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Düğünümüzde yalnızca ikimizin bileceği gizli bir ayrıntı olsa ne olurdu?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dn_hg_01",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir düğünde pistten çok yemek masasını sever?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dn_hg_02",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir düğün masasında tanımadığı akrabaların soy ağacını çözer?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dn_hg_03",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir düğünde mikrofon eline geçse kolay kolay bırakmaz?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dn_hg_04",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz düğünden eve dönerken bütün gecenin özetini arabada çıkarır?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dn_hg_05",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz salon, fotoğrafçı, kuyumcu pazarlığında daha cesurdur?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dn_hg_06",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir düğünde çocuk masasına kaçıp çocuklarla oynar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dn_md_01",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Nikâhta “evet” derken aklından geçmesini istediğin tek bir cümle olsa ne olurdu?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dn_md_02",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Ailenin beklentisiyle kendi isteğin arasında kaldığın bir an oldu mu; o gün yanında ne olsun isterdin?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dn_md_03",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "İki ailemizi aynı sofrada düşününce gözünün önüne ilk hangi sahne geliyor?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dn_md_04",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Çocukken evcilik oynarken düğün de yapar mıydınız; kim gelin, kim damat olurdu?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dn_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Hazırlığın ortasında ikiniz de çok gerginsiniz ve küçük bir şey için tartıştınız. Ne yaparsın?",
+   "options": [
+    "Bir akşamı tamamen düğünsüz geçirmeyi öneririm",
+    "Sarılıp gülerim, konuyu bırakırım",
+    "Listeyi bölüşüp yükü azaltırız",
+    "Ertesi gün sakinken konuşuruz"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dn_yy_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Davetli listesinden birini çıkarmak gerekse en çok kimde zorlanırsın?",
+   "options": [
+    "Çocukluk arkadaşımda",
+    "Annemin ısrar ettiği bir akrabada",
+    "İş yerinden birinde",
+    "Yıllardır görmediğim bir kuzende",
+    "Komşumuzda"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "light"
+  },
+  {
+   "id": "v120_rv_k_dn_pr_02",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Bir büyüğünden ilk evinize kalsın istediğin bir eşya var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  }
+ ]
+}

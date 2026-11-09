@@ -1,0 +1,737 @@
+{
+ "pack": "bizim_evde",
+ "title": "Bizim Evde",
+ "description": "Çay, kahvaltı, misafir, ev işleri ve kumanda: ev hayatının küçük meseleleri.",
+ "tone": "light",
+ "intimacy_tier": 0,
+ "is_premium": false,
+ "requires_intimate": false,
+ "questions": [
+  {
+   "id": "k_be_d_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Senin evinde çay nasıl demlenirdi? Demliğin başında kim dururdu?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "k_be_d_05",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Tuttuğun takımı nasıl tutmaya başladın? Yoksa hiç takım tutmadın mı?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "curiosity",
+   "tone": "light"
+  },
+  {
+   "id": "k_be_d_07",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Kendi evimiz olsa, büyüdüğün evden neyi yanında getirmek, neyi kapıda bırakmak isterdin?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "k_be_pr_02",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Evde hangi işi yapmaktan gizliden gizliye keyif alırsın?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "k_be_pr_04",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Büyürken evde en çok duyduğun uyarı neydi? (\"Kapıyı kapat, sıcak kaçıyor!\" gibi)",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "k_be_who_01",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz çayı demlemeyi unutup suyu üçüncü kez kaynatır?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "k_be_who_04",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz misafir kapıdan çıkar çıkmaz pijamaya geçer?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "k_be_who_09",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz ev partisinde bütün gece mutfaktan çıkmaz?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "k_be_wwyd_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilinin ailesi senin için özenle bir yemek yapmış ama sen o yemeği hiç sevmezsin. Ne yaparsın?",
+   "options": [
+    "Sevmesem de bir tabak bitiririm",
+    "Az alır, diğer yemeklerle doyarım",
+    "Pek yiyemediğimi nazikçe söylerim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "light"
+  },
+  {
+   "id": "k_be_wwyd_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Pazar sabahı daha yeni uyanmışken kapı çaldı; komşu habersiz çaya gelmiş. Ne yaparsın?",
+   "options": [
+    "Kalkar, hemen çayı demlerim",
+    "Kapıda kısa bir sohbetle uğurlarım",
+    "Başka bir gün gelmesini rica ederim",
+    "Duymamış gibi yaparım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "k_be_wwyd_06",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Yeni eve taşınıyorsunuz; sevgilin eski koltuğunu da getirmek istiyor, sen o koltuğu hiç sevmiyorsun. Ne yaparsın?",
+   "options": [
+    "Onun için önemliyse itiraz etmem",
+    "Yeni bir kılıf geçirmeyi öneririm",
+    "Göze batmayan bir köşe ararım",
+    "Sevmediğimi açıkça söylerim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "k_be_wwyd_08",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilinin ailesi sizi yazlığa çağırdı; iki hafta hep birlikte kalınacak. Ne yaparsın?",
+   "options": [
+    "Seve seve giderim",
+    "Birkaç gün kalmayı öneririm",
+    "Önce sevgilimle beklentileri konuşurum",
+    "Nazikçe başka bir zamana bırakırım"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "family_boundaries",
+   "tone": "light"
+  },
+  {
+   "id": "k_be_wwyd_09",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Evdeki boş oda için sevgilin misafir odası istiyor, sen çalışma odası. Ne yaparsın?",
+   "options": [
+    "İkisine de uyan bir düzen ararım",
+    "Ne sıklıkla misafir geldiğine bakarım",
+    "Bu sefer onun dediği olsun derim",
+    "Benim için neden önemli olduğunu anlatırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "k_be_wwyd_12",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilinin ailesi seni turşu kurmaya çağırdı; sen hayatında hiç turşu kurmadın. Ne yaparsın?",
+   "options": [
+    "Seve seve gider, öğrenirim",
+    "Gitmeden önce videodan çalışırım",
+    "Sevgilimi de yanımda götürürüm",
+    "Kavanozları yıkamayı üstlenirim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_expansion",
+   "tone": "light"
+  },
+  {
+   "id": "k_be_wwyd_14",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin annesinin tarifini denedi ama \"Anneminki gibi olmadı\" diye üzgün. Ne yaparsın?",
+   "options": [
+    "Bence çok güzel olmuş derim",
+    "Annesine püf noktasını sormayı öneririm",
+    "Bir dahakine birlikte yapalım derim",
+    "Bu da bizim tarifimiz olsun derim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v112_be_dl_04",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Eve girdiğinde seni en çok hangi ses mutlu eder?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_be_dl_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bir evin sana ilk kez “yuva” gibi geldiği an hangisiydi?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_be_fe_01",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Bu hafta partnerinin evde sessizce hallettiği, belki kimsenin görmediği bir iş hangisiydi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_be_fe_02",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Partnerinin evde yaptığı hangi küçük şey sana “burada düşünülüyorum” dedirtti?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_be_fe_03",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Partnerinin evde senin bir alışkanlığını hesaba kattığını fark ettiğin bir an hangisiydi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_be_fe_05",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Evin hangi köşesinde partnerinin dokunuşunu görüyorsun? Bu sana onun hakkında ne söylüyor?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisiyle yaşadığı eve ona sormadan yeni bir halı alıyor; \"beğenmezsen değiştiririz\" diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, akşam yemeğini hep kendisi pişirdiği için bulaşığa hiç girmiyor; \"işi böyle bölüştük\" diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, misafire ikram ettiği tatlıyı pastaneden alıp tabağa diziyor; \"ellerine sağlık\" denince sesini çıkarmıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, evin yedek anahtarını en yakın arkadaşına veriyor; \"acil bir durumda lazım olur\" diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, yeni eve taşınırken eski sevgilisinden kalan, çok sevdiği bir lambayı da getiriyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, misafir ağırlarken bütün işi tek başına yapıyor ve sevgilisinin mutfağa girmesini istemiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_by_07",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, ev baştan sona toplanmadan yatamıyor; gece yarısı tek başına bulaşık ve çamaşırla uğraşıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_by_08",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, yatılı misafir geldiğinde yatak odasını misafire verip kendileri salonda yatıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_by_09",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, evle ilgili her kararı birlikte vermeye o kadar önem veriyor ki salon perdesini seçmeleri iki ay sürüyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_fe_01",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Bu hafta onun evle ilgili senin yerine aklında tuttuğu bir şey oldu mu? Biten bir şey, bir fatura, bir randevu…",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_fe_02",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Ev işlerinden birini artık onun yaptığı gibi yaptığını fark ettin mi? Ondan hangi usulü kaptın?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_gs_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Evde sadece ikimize ait, adı bile konmuş küçük bir alışkanlığımız var mı? Yoksa bugün bir tane uydurmaya ne dersiniz?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_gs_02",
+   "family": "daily",
+   "format": "choice",
+   "prompt": "Bu hafta evle ilgili seni en çok ne yordu?",
+   "options": [
+    "İşlerin kendisi",
+    "Hepsini aklımda tutmak",
+    "Yorgunken bir de evle uğraşmak",
+    "Hiçbiri, hafif bir haftaydı"
+   ],
+   "daily": true,
+   "depth": 2,
+   "construct": "support",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_gs_03",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Evdeki eşyalardan biri bir gün dile gelse, ikimiz hakkında ilk neyi ispiyonlardı?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_gs_04",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bu evde kutladığımız en küçük ama en tatlı şey neydi?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_gs_05",
+   "family": "daily",
+   "format": "choice",
+   "prompt": "Bu hafta sonu evin içinde hiç denemediğimiz hangisini yapalım?",
+   "options": [
+    "Salonda yer sofrası, ev içi piknik",
+    "Pencere önünde film gecesi",
+    "Hiç bilmediğimiz bir mutfaktan yemek",
+    "Mobilyaların yerini değiştirmek"
+   ],
+   "daily": true,
+   "depth": 1,
+   "construct": "self_expansion",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_gs_06",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Evde en çok hangi küçük şey yüzünden atıştık? Şimdi düşününce sana komik geliyor mu?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_hg_01",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz yeni bir tarifi ilk denemede misafire yapacak kadar cesurdur?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_hg_02",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz evde telefonla konuşurken odadan odaya tur atar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_hg_03",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz evdeki bir eşyaya isim takmıştır?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_hg_04",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz gece yarısı ışığı yakmadan, buzdolabının ışığında bir şey atıştırırken yakalanır?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_hg_05",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir şeyi monte ettikten sonra artan vidaya bakıp \"bu nereden çıktı\" der?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_hg_06",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir ev işini bitirince \"gel bak\" diye diğerini çağırıp gösterir?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_hg_07",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bulaşık makinesini yerleştirmenin tek doğru yolunu bildiğine inanır?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Ev işlerini bölüşmüştünüz ama son haftalarda işin yoğun ve senin payın sürekli kayıyor. Ne yaparsın?",
+   "options": [
+    "Açıkça söyler, bir süre yardım isterim",
+    "Geç de olsa kendi payımı yetiştiririm",
+    "Bir işi bir süre dışarıya yaptırmayı öneririm",
+    "Sonraki hafta fazlasıyla telafi ederim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_so_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin, yıllardır senin yaptığın bir ev işini \"böylesi daha kolay\" diyerek başka türlü yapmaya başladı. Ne yaparsın?",
+   "options": [
+    "Denerim, belki haklıdır",
+    "Bu iş benim usulümle kalsın derim",
+    "O kendi usulüyle, ben kendiminkiyle",
+    "Neden öyle yaptığını merak edip sorarım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_so_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Taşınırken bir koli ailenden kalma eşyalarla dolu çıktı; sevgilin \"bunlar nereye sığacak?\" diyor. Ne yaparsın?",
+   "options": [
+    "Birkaçını seçer, gerisini aileme bırakırım",
+    "Hepsine evde bir yer bulurum",
+    "Önce hikâyelerini anlatır, birlikte seçeriz",
+    "Bir kutuda saklarım, açılmasa da olur"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_yy_01",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Evde hangi dağınıklık seni hiç rahatsız etmez, hangisi bir anda geriyor?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_yy_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Evde kimse yokken ilk hangi kuralı bozarsın?",
+   "options": [
+    "Yemeği ayakta, tezgâhın başında yerim",
+    "Yatağı toplamam",
+    "Müziği sonuna kadar açarım",
+    "Kanepede yemek yerim"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_yy_03",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Evimize ilk kez giren biri, sadece etrafa bakarak ikimiz hakkında neyi anlar?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_yy_04",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Evde bir şey bozulunca içinden geçen ilk cümle hangisi?",
+   "options": [
+    "Ben hallederim",
+    "Hemen bir usta bulalım",
+    "Bir süre böyle de idare eder",
+    "Önce bir video açayım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_yy_05",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Misafir gidip kapı kapanınca ilk cümlen genelde hangisi olur?",
+   "options": [
+    "Ne güzel geçti, değil mi?",
+    "Şunu fark ettin mi?",
+    "Çok yoruldum",
+    "Keşke biraz daha kalsalardı"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_yy_06",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Çocukken evde sana verilen ilk büyük görev neydi: ekmek almak mı, misafire çay taşımak mı, başka bir şey mi?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_yy_07",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Evinde misafire hiç göstermediğin, her şeyin tıkıldığı bir köşe var mı; orada neler saklı?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_be_yy_08",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Bizim evde bir gün geçirse, çocukluğundaki sen en çok neye şaşırırdı?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  }
+ ]
+}

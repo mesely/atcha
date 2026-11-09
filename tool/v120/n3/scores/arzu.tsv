@@ -1,0 +1,42 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_ar_gs_01	94	95	94	90	92	88	1	Sade, doğal; ortak bir anı çağırıyor, eşin hangi geceyi seçtiği gerçekten merak ediliyor. "Gece" muğlak kaldığı için P3/P8 de rahat.
+v120_n3_ar_gs_02	94	93	92	93	91	84	1	Konuşur gibi, özlem taşıyor (P4 bayılır). Kavgalı çiftte "uzun zamandır demedim" cevabı hafif acıtabilir ama suçlamıyor; geçer.
+v120_n3_ar_ht_01	93	88	88	96	92	84	0	Gerçek ikilik ama merak zayıf: uzun süreli çiftler (P3, P8, P1) cevabı zaten biliyor, "sabırsızlanırım" etkisi yok (M 88, B 88). Geçmesi için bilinmeyeni sormalı; ör. sabah/gece yerine eşin pek söylemediği bir tercih.
+v120_n3_ar_ht_02	92	95	94	91	90	84	1	Güçlü, gerçek ikilik; eşin sevilmek mi arzulanmak mı seçtiği çok merak ediliyor. P6'da ağırlaşabilir ama suçlayıcı değil; geçer.
+v120_n3_ar_ht_03	91	94	93	90	91	88	1	Kendiliğinden / tepkisel arzu ayrımını oyunlaştırıyor; iki taraf da makul, cevaplar çok şey anlatıyor. "Canın nasıl çeker" biraz eliptik ama bağlamda doğal; sınırda geçer.
+v120_n3_ar_ht_04	93	94	91	95	90	84	1	Eğlenceli, gerçek ikilik; P4 için altın. "Kapıdan girer girmez" zarif bir ima, kaba değil; P3'te hafif kızartır ama geçer.
+v120_n3_ar_ht_05	93	88	88	96	92	85	0	Tatlı ama merak ve bağ zayıf (M 89, B 89): uzun süreli çift cevabı biliyor, P1 için klişe; cevaplar yan yana gelince konuşma uzamıyor. Ayrıca hg_01 (öpüşmeyi uzatmak) ile aynı damar. Atılması ya da eşin bilmediği bir yöne çevrilmesi gerek.
+v120_n3_ar_ht_06	93	95	94	94	91	86	1	Başlatma dilini ortaya çıkaran gerçek bir ikilik; cevaplar yan yana gelince "demek ki o dokunuş buymuş" sohbeti açar. Geçer.
+v120_n3_ar_ht_07	90	87	87	92	91	85	0	Sahne dar (güzel gecenin ertesi günü) ve iki şıkkın farkı küçük; eşin cevabını merak ettirmiyor (M 88), konuşmayı da uzatmıyor (B 88). "Lafını edip takılmak" P3/P8'de tuhaf duruyor. Atılmalı.
+v120_n3_ar_ht_08	91	95	93	93	90	86	1	Yenilik ile tanıdık güzel arasında dürüst bir ikilik (Aron 2000); eşin seçimi gerçekten merak ediliyor. "Bildiğimiz güzel şey" biraz kesik ama doğal; geçer.
+v120_n3_ar_ht_10	93	90	87	96	89	80	0	Doğal ama bağ zayıf (B 87): uzun süreli çift cevabı biliyor; beden kaygısına dokunduğu için P3'te utandırıcı (G 80), P8'de de rahatsız. Daha yumuşak ve bilinmeyeni soran bir ikilik gerekir; aksi hâlde at.
+v120_n3_ar_ht_11	94	93	94	95	93	90	1	Sıcak, gerçek bir ikilik; "sonrası" konuşması bağ kuruyor, P3/P8 de rahat. Geçer.
+v120_n3_ar_ht_12	93	90	90	94	93	87	1	Plan / plansızlık yoğun çiftler için (P1, P3, P4) anlamlı bir fark; klişeye yakın ama sohbet açıyor. Sınırda geçer.
+v120_n3_ar_hg_01	95	93	91	97	92	87	1	Kısa, sevimli, gülümseterek tartışılır. Geçer.
+v120_n3_ar_hg_02	95	92	91	96	91	85	1	Doğal ve şakacı; uzak mesafe ve genç çiftlerde çok iyi. P8 ve P3 için mesajlaşma ekseni zayıf kalıyor ama 80 üstünde; geçer.
+v120_n3_ar_hg_03	96	94	92	95	91	88	1	Çok doğal, tam Türkçe bir ima; gülümseterek tartışılır. Uzak mesafede ve birlikte yaşamayan sözlülerde biraz zorlanır ama geçer.
+v120_n3_ar_hg_04	95	93	92	96	95	92	1	Evrensel, sıcak, komik; herkes rahat. Geçer.
+v120_n3_ar_hg_05	96	92	91	95	94	89	1	Komik ve tanıdık; yorgun ebeveynler bayılır. P4/P5'te birlikte yatma sahnesi seyrek ama hayal edilebilir; geçer.
+v120_n3_ar_hg_06	94	93	91	95	92	90	1	Doğal, flörtöz ve gülümseten bir tartışma. Geçer.
+v120_n3_ar_hg_07	95	95	93	94	91	84	1	Ortak anıyı çağırıyor, eşin ne hatırladığı merak ediliyor. P6'da "sen hatırlamıyorsun" tonuna kayabilir ama sınav değil; geçer.
+v120_n3_ar_hg_08	93	93	93	95	94	91	1	Sıcak bir takdir sorusu, kimseyi dışlamıyor. Geçer.
+v120_n3_ar_by_01	92	93	93	91	90	84	1	Gerçekten tartışmalı bir durum; talk satırı suçlamadan destek soruyor. P6'da başlatma dengesizliği hassas ama geçer.
+v120_n3_ar_by_02	90	87	90	90	86	80	0	Senaryo fazla özgül (yakınlık kitabı hediye etmek) ve P2'ye cringe, P3/P8'e yabancı; bayrak tartışması zayıf, merak düşük (M 88). P6'da "kendini düzelt" mesajı gibi okunur (G 80). Atılmalı ya da daha yaygın bir öneri sahnesine çevrilmeli.
+v120_n3_ar_by_03	93	95	93	93	92	90	1	Klasik ve gerçekten bölen bir tartışma; talk satırı "ne işe yarıyor" diye soruyor (Gottman). Yoğun çiftlere çok iyi. Geçer.
+v120_n3_ar_by_04	93	94	92	93	91	87	1	Hijyen / kendiliğindenlik gerçekten bölen bir durum; talk satırı yumuşak ve "biz"e dönüyor. Geçer.
+v120_n3_ar_by_06	93	92	93	87	86	78	0	Değerli bir rıza konusu ama yan yana cevaplarda "sen de bunu yapıyorsun" ithamına açık; kaçıngan eş (P6) kendini hedefte hisseder (G 78), dürüst cevap bir dakikada kolay gelmiyor (K 89). "Hayır demenin kolay yolu" gibi suçlamasız bir talk ile ya da durumu yumuşatarak geçebilir.
+v120_n3_ar_by_07	94	95	95	92	91	88	1	Gerçekten tartışmalı ve meta: konuşmak büyüyü bozar mı? Talk satırı çiftin kendi tavrını açıyor. Geçer.
+v120_n3_ar_fe_01	93	94	93	92	94	90	1	Doğal, takdir odaklı (Algoe); eşin hangi hareketi seçtiği merak ediliyor. Geçer.
+v120_n3_ar_fe_02	92	94	95	91	91	88	1	Karşılık görülme hissini (Laurenceau) yakın anlara taşıyor; sıcak, suçlamasız. Geçer.
+v120_n3_ar_fe_03	92	94	94	91	94	89	1	Doğal ve sıcak; eşin hangi hâli seçtiği merak ediliyor. Geçer.
+v120_n3_ar_fe_04	94	95	95	92	94	89	1	"Zamanla daha çekici" uzun süreli çiftler için altın; sıcak ve takdir dolu. Geçer.
+v120_n3_ar_md_01	94	94	92	93	93	90	1	Hafif, flörtöz, doğal bir ilk basamak; eşin cevabı tatlı bir merak yaratır. Geçer.
+v120_n3_ar_md_02	95	92	91	94	94	90	1	Doğal, kolay, herkes rahat. Biraz bilindik ama ilk basamakta işe yarar; geçer.
+v120_n3_ar_md_03	94	95	94	92	91	89	1	"Fren" sorusu bilime dayanıyor ve suçlamıyor; yorgun ebeveynler de kolay cevaplar. Geçer.
+v120_n3_ar_md_04	92	95	94	90	91	88	1	Bir geceyi neyin güzel kıldığı çok merak ediliyor; "genelde ne oluyor" biraz kalabalık ama doğal. Performans dili yok; geçer.
+v120_n3_ar_md_05	94	95	96	91	92	90	1	Destek ve karşılık sorusu; cevaplar yan yana gelince sıcaklık artıyor. Geçer. (md_10 ile aynı "zor gün" kalıbı, aradaki fark yeterli.)
+v120_n3_ar_md_06	92	93	95	91	94	89	1	Ortak anlam ve ritüel; uzun süreli çiftler için çok iyi. Geçer.
+v120_n3_ar_md_07	88	93	93	87	90	84	0	İçerik güzel ama cümle sendeliyor: "Baş başa anlarımızda başta değil de sonradan" başa/başta yankısı doğal değil (D 89); 7 aylık çiftte geçmiş az, hatırlamak zaman alıyor (K 88). "Yakın anlarımızda zamanla sevmeye başladığın bir şey var mı?" gibi sade bir hâli geçebilir.
+v120_n3_ar_md_08	91	95	95	89	90	87	0	Niyet güzel ama "özgür hissetmek" soyut kalıyor; P3/P8 ve 7 aylık P2 bir dakikada somut bir an bulmakta zorlanır (K 89). Dosyada sekizinci "baş başa" kullanımı. Somut bir anı çağıran sade bir hâli (ör. "Yanımda en çok ne zaman hiç çekinmeden kendin oldun?") geçebilir.
+v120_n3_ar_md_10	93	94	96	91	91	89	1	Arzunun azaldığı günleri suçlamadan konuşmaya açıyor; destek odaklı. Geçer.
+v120_n3_ar_md_11	95	94	91	95	94	91	1	Hafif, eğlenceli, kolay; eşin şarkısı merak ediliyor. Geçer.

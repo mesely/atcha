@@ -20,20 +20,28 @@ import '../../fakes/fake_today_repository.dart';
 import '../../helpers/board_shot.dart';
 import '../../helpers/pump.dart';
 import 'today_frame.dart';
-import 'today_menu_test.dart' show rounds;
+import 'today_menu_test.dart' show rounds, together;
 
 /// Today, every state of the card machine, rendered with real fonts inside
 /// the shell's frame (the board's nav shelf).
 /// Output: test/features/today/goldens/today_*.png
 /// A day with the quiz and the game: [payload] plus [rounds].
-TodayPayload _day(TodayPayload payload, Map<String, Object?> rounds) {
+TodayPayload _day(
+  TodayPayload payload,
+  Map<String, Object?> rounds, {
+  bool togetherDone = false,
+}) {
   final json = payload.toJson();
   final today = (json['today'] as Map).cast<String, Object?>();
   today['rounds'] = rounds;
   today['week'] = const {
     'start': '2026-09-28',
     'days': [true, true, false, false, false, false, false],
+    'full': [false, true, false, false, false, false, false],
   };
+  today['rhythm'] = 2;
+  today['month_days'] = 2;
+  today['together'] = together(done: togetherDone);
   return TodayPayload.fromJson({...json, 'today': today});
 }
 
@@ -173,6 +181,18 @@ void main() {
         ),
       ),
     ),
+    // Both answered, not opened yet: the path keeps its three steps.
+    'today_day_ready': () => RitualEnv(
+      today: FakeTodayRepository(
+        payload: _day(
+          Fixtures.todayPayload(
+            item: Fixtures.itemJson(status: s(my: true, partner: true)),
+            answers: [Fixtures.myTextAnswerJson()],
+          ),
+          _finished(),
+        ),
+      ),
+    ),
     'today_day_done': () => RitualEnv(
       extra: [
         weeklyOverviewProvider.overrideWith(
@@ -214,6 +234,8 @@ void main() {
             ],
           ),
           _finished(),
+          // All three: a full day (Neşter III).
+          togetherDone: true,
         ),
       ),
     ),

@@ -1,0 +1,738 @@
+{
+ "pack": "gelenek_degerler",
+ "title": "Gelenekler & Değerler",
+ "description": "Bayramlar, memleket, inançlar ve çocuklarımıza aktarmak istediklerimiz.",
+ "tone": "light",
+ "intimacy_tier": 0,
+ "is_premium": true,
+ "requires_intimate": false,
+ "questions": [
+  {
+   "id": "k_gd_d_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Ailende asker uğurlaması ya da asker dönüşüyle ilgili hep anlatılan bir hikâye var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "k_gd_d_05",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Ailende duyduğun en komik batıl inanç hangisi?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "k_gd_d_08",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Yıllar sonra insanlar “Onların evinde hep … olurdu” dese, o şey ne olsun isterdin?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "k_gd_d_11",
+   "family": "daily",
+   "format": "choice",
+   "prompt": "Misafir “Biz kalkalım artık” deyince sen genelde ne yaparsın?",
+   "options": [
+    "“Daha erken, nereye?” derim",
+    "Bir çay daha koymaya kalkarım",
+    "“Yine bekleriz” deyip uğurlarım",
+    "Sessizce montları getiririm"
+   ],
+   "daily": true,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "k_gd_pr_01",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Ramazan denince aklına gelen ilk anı ya da tat ne?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "k_gd_pr_06",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Çocukken bayram harçlığını genelde ne yapardın?",
+   "options": [
+    "Hemen bakkalda harcardım",
+    "Kumbaraya atardım",
+    "Büyüklere emanet ederdim",
+    "Biriktirip büyük bir şey alırdım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "k_gd_pr_09",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Komşuluk anlayışın hangisine daha yakın?",
+   "options": [
+    "Selam verip geçmek",
+    "Bayramda tatlı götürmek",
+    "Kapımı her an açık tutmak",
+    "Yedek anahtar bırakacak kadar yakın olmak"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "k_gd_pr_11",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Farklı inançtan bir arkadaşın seni kendi bayramına davet etse ne yaparsın?",
+   "options": [
+    "Seve seve giderim",
+    "Önce nasıl yapıldığını sorarım",
+    "Giderim ama kenarda dururum",
+    "Teşekkür eder, gitmem"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "k_gd_wwyd_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Memlekette bir akraba düğünü var; bütün aile sizi de bekliyor ama yol uzun ve masraflı. Ne yaparsın?",
+   "options": [
+    "Gider, aileyi sevindiririm",
+    "Hediyemi gönderip görüntülü ararım",
+    "Bütçeye bakıp öyle karar veririm",
+    "Sadece birimiz gidelim derim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "family_boundaries",
+   "tone": "light"
+  },
+  {
+   "id": "k_gd_wwyd_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilinin ailesinde bayramda el öpülüyor ama sizde bu âdet yok. Ne yaparsın?",
+   "options": [
+    "Onlara uyar, ben de öperim",
+    "Önce nasıl yapıldığını sorarım",
+    "Tokalaşıp bayramlarını kutlarım",
+    "Sevgilimin yaptığına bakarım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "light"
+  },
+  {
+   "id": "k_gd_wwyd_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Artık çalışıyorsun ama bir büyüğün bayramda yine eline harçlık sıkıştırıyor. Ne yaparsın?",
+   "options": [
+    "Teşekkür edip alırım",
+    "Nazikçe geri çeviririm",
+    "Alıp çocuklara dağıtırım",
+    "Alır, bir kenara ayırırım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "k_gd_wwyd_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin oruç tutuyor, sen tutmuyorsun; gün boyu birlikte olacaksınız. Ne yaparsın?",
+   "options": [
+    "Yanında bir şey yiyip içmem",
+    "Ona rahatsız olur mu diye sorarım",
+    "Günü iftara göre planlarım",
+    "O gün ben de denemek isterim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "k_gd_wwyd_10",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "İleride çocuğunuz olursa sevgilin ona bir aile büyüğünün adını koymak istiyor. Ne yaparsın?",
+   "options": [
+    "Neden önemli olduğunu sorarım",
+    "İkinci isim olarak öneririm",
+    "Kendi önerimi de masaya koyarım",
+    "Anlamlı bulur, kabul ederim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "k_gd_wwyd_13",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bayram ziyaretinde bir büyüğün seni hemen tanıyor ama sen onu bir türlü çıkaramıyorsun. Ne yaparsın?",
+   "options": [
+    "Tanıyormuş gibi sohbet ederim",
+    "Kibarca kim olduğunu sorarım",
+    "Göz ucuyla aileden yardım isterim",
+    "Hâl hatır sorup zaman kazanırım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "k_gd_wwyd_14",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilinle inanç konusunda farklı yerlerdesiniz ve bunu ilk kez enine boyuna konuşacaksınız. Ne yaparsın?",
+   "options": [
+    "Önce onu dinlerim",
+    "Kendi hikâyemi anlatarak başlarım",
+    "Ortak değerlerimizi bulmaya çalışırım",
+    "Acele etmeden zamana yayarım"
+   ],
+   "daily": false,
+   "depth": 4,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_gd_dl_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Çocukluğunda kapısı herkese açık bir komşunuz var mıydı, nasıl biriydi?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_gd_fe_01",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Bir aile ziyaretinde onun büyüklere gösterdiği hangi incelik dikkatini çekti?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_gd_fe_02",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Onun ailesinden getirdiği bir alışkanlık sana ne zaman iyi geldi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_gd_fe_04",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Misafir ağırlarken onun hangi hâli sana “iyi ki” dedirtti?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_gd_fe_05",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Senin bir geleneğine merakla katıldığı bir an hatırlıyor musun?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_gd_fe_06",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Onun değerlerinden birini bir davranışında gördüğün son an hangisiydi?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_gd_md_01",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Çocukken bayram arifesinde evde nasıl bir telaş olurdu?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_gd_md_02",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Büyüdüğün evde misafir gelince hangi tabaklar ya da fincanlar çıkarılırdı?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_gd_md_06",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Bir geleneği ilk kez sorguladığın an hangisiydi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_gd_md_07",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Ailende sana en çok “biz” duygusunu yaşatan gün hangisiydi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_gd_md_08",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Memleketine her gidişinde seni karşılayan tanıdık bir ses, koku ya da yer var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_gd_md_09",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Benim ailemde ya da geleneklerimde seni en çok şaşırtan ne oldu?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "light"
+  },
+  {
+   "id": "v120_gd_md_10",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Ailenden aldığın değerlerden hangisini bırakmak sana zor geldi?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_gd_md_11",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Senin için “iyi insan” olmanın ölçüsünü kimden öğrendin?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_gd_md_12",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "İnancın ya da değerlerin zor bir gününde sana nasıl yol gösterdi?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gd_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, bayramda yalnızca kendi büyüklerini arıyor; sevgilisinin ailesini aramayı sevgilisine bırakıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gd_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, pek inançlı olmadığı hâlde kandil gecesi sevgilisiyle camiye gidiyor; \"onun için önemli\" diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gd_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, büyüklerin yanında el ele tutuşmuyor, birbirine \"aşkım\" demiyor; evde ise hiç ayrılmıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gd_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, habersiz gelen akrabalarına kapıda \"şu an müsait değiliz, yarın bekleriz\" diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gd_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, komşudan dolu gelen tabağı yıkayıp boş geri veriyor; \"bu devirde kim bakar\" diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gd_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, bayram tatilini baş başa bir otelde geçiriyor ve ailelerine \"izin alamadık\" diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gd_by_07",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, yeni evlerine taşındıktan sonra \"hayırlı olsun\" ziyaretlerini kabul etmiyor, kimseyi çağırmıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gd_by_08",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, doğum gününün hiç kutlanmasını istemiyor; sevgilisinin hazırladığı sürpriz partiye bozuluyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gd_by_09",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, davetlere eli boş gidiyor; \"çağıran ağırlasın, biz sohbete gidiyoruz\" diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gd_fe_01",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Kalabalık bir aile gününde onun, ortamda yalnız kalmış birine yöneldiğini gördüğün bir an oldu mu?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gd_gs_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Ailende iyi bir haber gelince nasıl kutlanırdı: lokma mı dökülürdü, telefon trafiği mi başlardı?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gd_gs_02",
+   "family": "daily",
+   "format": "choice",
+   "prompt": "Hiç kutlamadığımız bir geleneği bu yıl birlikte denesek hangisi olsun?",
+   "options": [
+    "Hıdrellez'de dilek ağacı",
+    "Aşure pişirip dağıtmak",
+    "Nevruz'da ateşten atlamak",
+    "Kandilde komşulara simit götürmek"
+   ],
+   "daily": true,
+   "depth": 1,
+   "construct": "self_expansion",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gd_gs_03",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Gelenek gereği yapman beklenen ama içinden gelmeyen bir şey bu aralar seni yoruyor mu?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "support",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gd_gs_04",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Büyüdüğün yerde \"bizde böyle denir\" dediğin, başka yerde kimsenin anlamadığı bir söz var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "curiosity",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gd_md_01",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Çocukken kapı kapı bir şey dağıtmaya gönderildiğin oldu mu? Aşure, kandil simidi, bayram şekeri… Başına neler geldi?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gd_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Yılbaşında eve çam ağacı koymak istiyorsun; sevgilinin ailesi bunu \"bize ait değil\" diye tuhaf karşılıyor. Ne yaparsın?",
+   "options": [
+    "Kendi evimizde istediğimizi yaparız derim",
+    "Ailemiz gelince ağacı kaldırırım",
+    "Neden bizim için anlamlı olduğunu anlatırım",
+    "Tartışmaya değmez, ağaçsız kutlarız"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gd_so_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Annen yeni evinize nazar boncuğu ve kapıya at nalı asmak istiyor; sen bu tür şeylere pek inanmıyorsun. Ne yaparsın?",
+   "options": [
+    "Asarım, gönlü olsun",
+    "Göze batmayan bir yere asarım",
+    "Nazikçe istemediğimi söylerim",
+    "Sevgilimle birlikte karar veririz"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gd_so_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Dedenin yıllardır topladığı büyük aile buluşmasını artık o yapamıyor; herkes bu işi senden bekliyor. Ne yaparsın?",
+   "options": [
+    "Seve seve üstlenirim",
+    "Kardeşlerimle sırayla yaparız",
+    "Daha küçük, kendi usulümle sürdürürüm",
+    "Bırakmanın zamanı gelmiş derim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gd_yy_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bir gelenekte seni en çok ne tutar?",
+   "options": [
+    "Tadı ve kokusu",
+    "Herkesin bir araya gelmesi",
+    "Anlamı ve inancı",
+    "Çocukluğumu hatırlatması",
+    "Hiçbiri, alışkanlıktan"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gd_yy_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Sana göre hangisi daha büyük ayıp?",
+   "options": [
+    "Misafire bir şey ikram etmemek",
+    "Büyükler konuşurken lafa girmek",
+    "Bayramda büyükleri aramamak",
+    "Komşuya selam vermemek",
+    "Yaşlıya yer vermemek"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gd_yy_03",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Bir düğünde, bir bayramda ya da bir taziyede \"işte bu bizim kültürümüz\" dediğin bir an hangisiydi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gd_yy_04",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "İnanç senin hayatında nerede duruyor?",
+   "options": [
+    "Gündelik hayatımın içinde",
+    "Daha çok zor günlerde",
+    "Kültür ve gelenek olarak",
+    "Pek yer kaplamıyor"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_gd_yy_05",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Senin için bir sofrayı \"bayram sofrası\" yapan tek şey ne?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_gd_yy_06",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Seni ilk kez \"büyüdüm\" diye hissettiren gelenek anı hangisiydi?",
+   "options": [
+    "Elimin ilk kez öpülmesi",
+    "İlk kez harçlık vermek",
+    "Bayram sofrasını ilk kez kendim kurmak",
+    "Bir düğünde ilk kez takı takmak"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  }
+ ]
+}

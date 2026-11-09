@@ -1,0 +1,125 @@
+// Neşter III — dokunus
+// ---- Günün sorusu
+@ pack=dokunus tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity
+
+
+
+// ---- Hızlı Tur
+@ pack=dokunus tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_dk_ht_01 hizli_tur
+tr: Hangisi daha güzel: yüz yüze sarılmak mı, arkadan sarılmak mı? // Yüz yüze sarılma // Arkadan sarılma
+// skor D93 M91 B90 K96 G92 min85
+
+# v120_n3_dk_ht_03 hizli_tur from=v120_n2_dk_yy_03
+tr: Sarılma dediğin: kısa ve sıkı mı, uzun uzun mu? // Kısa ve sıkı // Uzun uzun
+// skor D94 M91 B90 K96 G94 min86
+
+# v120_n3_dk_ht_04 hizli_tur construct=responsiveness te=yakınlık
+tr: Sevildiğini daha çok ne hissettirir: bir sarılma mı, güzel bir söz mü? // Bir sarılma // Güzel bir söz
+// skor D94 M93 B94 K94 G93 min87
+
+# v120_n3_dk_ht_05 hizli_tur
+tr: Hangisi daha iyi gelir: saç okşamak mı, sırt kaşımak mı? // Saç okşamak // Sırt kaşımak
+// skor D95 M91 B90 K97 G94 min85
+
+# v120_n3_dk_ht_06 hizli_tur
+tr: Kanepede baş kimin kucağında olsun? // Benim başım sende // Senin başın bende
+// skor D93 M92 B91 K95 G92 min84
+
+// ---- Hangimiz Daha...?
+@ pack=dokunus tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_dk_hg_01 who_more from=v120_n2_dk_hg_03
+tr: Hangimiz bir sarılmayı "bir dakika daha" diye uzatır?
+// skor D96 M94 B93 K97 G95 min87
+
+# v120_n3_dk_hg_02 who_more from=v110_dk_wm_07
+tr: Hangimiz veda ederken kapıda daha çok oyalanır?
+// skor D95 M92 B92 K97 G93 min85
+
+# v120_n3_dk_hg_03 who_more from=v120_do_wm_03
+tr: Hangimiz film izlerken ötekine dokunmadan duramaz?
+// skor D95 M93 B91 K97 G93 min85
+
+# v120_n3_dk_hg_04 who_more from=v120_do_wm_04
+tr: Hangimiz üşüyünce soğuk ellerini ötekinin boynuna koyar?
+// skor D94 M93 B90 K97 G94 min86
+
+# v120_n3_dk_hg_06 who_more construct=responsiveness te=yakınlık from=v110_dk_ww_09
+tr: Hangimiz kalabalıkta ötekini gözüyle arar?
+// skor D94 M93 B93 K96 G94 min86
+
+
+
+# v120_n3_dk_hg_08 who_more
+tr: Hangimiz durduk yere sarılmaya gelir?
+// skor D96 M94 B93 K97 G93 min85
+
+# v120_n3_dk_hg_09 who_more
+tr: Hangimiz gıdıklama savaşını ilk başlatır?
+// skor D95 M92 B91 K97 G94 min86
+
+// ---- Hangi Bayrak?
+@ pack=dokunus tone=deep depth=2 construct=autonomy te=merak fu=curiosity
+
+# v120_n3_dk_by_05 red_green construct=repair te=onarım from=v120_n2_dk_by_05
+tr: Biri, tartışma tam kızışmışken lafı kesip sevgilisine sarılıyor.
+talk: Gergin bir anda sarılmak bizde işe yarıyor mu, yoksa ters mi tepiyor?
+// skor D94 M96 B94 K92 G91 min83
+
+// ---- Fark Ettim
+@ pack=dokunus tone=light depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_dk_fe_01 fark_ettim ev=algoe_2016 from=v120_do_fe_03
+tr: Partnerinin farkında olmadan yaptığı, sana iyi gelen küçük bir dokunuş hangisi?
+// skor D93 M95 B95 K92 G94 min86
+
+# v120_n3_dk_fe_02 fark_ettim construct=responsiveness te=duyarlılık ev=laurenceau_1998 from=v120_do_fe_04
+tr: Partnerinin sarılması seni en çok hangi anlarda rahatlatıyor?
+// skor D94 M93 B95 K93 G93 min86
+
+# v120_n3_dk_fe_03 fark_ettim construct=responsiveness ev=algoe_2016 from=v120_do_fe_06
+tr: Partnerinin seni kolladığını en çok hangi küçük hareketinde hissediyorsun?
+// skor D93 M93 B94 K91 G93 min85
+
+# v120_n3_dk_fe_04 fark_ettim ev=algoe_2016
+tr: Partnerinin ellerini en çok ne yaparken izlemeyi seviyorsun?
+// skor D93 M94 B93 K92 G93 min86
+
+# v120_n3_dk_fe_05 fark_ettim ev=algoe_2016 from=v120_do_fe_02
+tr: Partnerinin sarılışında en sevdiğin şey ne?
+// skor D96 M95 B94 K94 G94 min86
+
+// ---- Merdiven
+@ pack=dokunus tone=light depth=2 construct=self_disclosure te=yakınlık fu=curiosity
+
+# v120_n3_dk_md_01 merdiven depth=1 construct=play te=neşe from=v120_n2_dk_yy_06
+tr: Hangi dokunuşla en çabuk uykun gelir?
+// skor D95 M92 B90 K97 G93 min85
+
+# v120_n3_dk_md_02 merdiven depth=1 construct=play te=neşe from=v120_n2_dk_sr_02
+tr: Elimi tutmak sana en çok nerede güzel geldi?
+// skor D93 M92 B92 K92 G91 min84
+
+# v120_n3_dk_md_03 merdiven depth=2 ev=sprecher_2013 from=v120_n2_dk_gs_02
+tr: Çocukken evinizde sevgi en çok nasıl gösterilirdi?
+// skor D94 M94 B94 K92 G91 min84
+
+# v120_n3_dk_md_04 merdiven depth=2 construct=repair te=onarım ev=gottman_1998 from=v120_n2_dk_sr_04
+tr: Bir kırgınlıktan sonra hangi dokunuş sana "özür dilerim" gibi gelir?
+// skor D93 M95 B95 K91 G92 min84
+
+# v120_n3_dk_md_05 merdiven depth=2 te=duyarlılık ev=laurenceau_1998 from=v120_n2_dk_yy_01
+tr: Uzun süre sarılamayınca nasıl hissediyorsun?
+// skor D94 M92 B93 K92 G93 min86
+
+# v120_n3_dk_md_06 merdiven depth=3 tone=deep construct=autonomy te=duyarlılık fu=validate ev=laurenceau_1998 from=v120_do_pr_09
+tr: Dokunulmak istemediğin anlarda bunu en kolay nasıl anlayabilirim?
+// skor D92 M93 B95 K91 G92 min85
+
+# v120_n3_dk_md_07 merdiven depth=3 tone=deep construct=shared_meaning te=yakınlık fu=curiosity ev=alea_2007
+tr: İlk zamanlarımızdan beri hiç değişmeyen dokunuşumuz hangisi?
+// skor D93 M94 B95 K91 G93 min86
+
+// ÖZET: kaynak 61 madde; tutulan (aynen) 6, yeniden yazılan 21, yeni 14, atılan 34; aile başına sayılar daily 4, hizli_tur 10, who_more 8, red_green 8, fark_ettim 5, merdiven 7 (depth1 2, depth2 3, depth3 2); emekli aileler (predict, what_would_you_do, sirala) kapandı

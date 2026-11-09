@@ -1,0 +1,43 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_cg_gs_01	92	92	90	90	93	88	1	Doğal ve hafif; 'gece' hem romantik hem cesur okunabiliyor, herkes kendi ölçüsünde cevaplar; eşin planı çok merak edilir.
+v120_n3_cg_gs_03	93	94	92	90	90	86	1	Ortak anı çağırıyor (Alea); eşin hangi geceyi seçtiği çok merak edilir. 'Cesur' göreli olduğu için her çift bir gece bulur; K sınırda ama geçer.
+v120_n3_cg_ht_01	91	93	90	93	91	87	1	Gerçek ikilik, oyunbaz ve kısa; iki taraf da eşit çekici, eşin seçimi merak edilir.
+v120_n3_cg_ht_02	91	91	91	94	91	86	1	Denk iki taraf, zarif ve duyusal; mahrem ama kaba değil, herkes bir saniyede seçer.
+v120_n3_cg_ht_03	90	92	90	93	90	84	1	Gerçek ikilik; 'ilk buluşmamız' P8'de bile tatlı bir anı açıyor. Rol oyunu P3/P8'e biraz uzak ama paket bunu bekliyor; sınırda geçer.
+v120_n3_cg_ht_04	89	92	91	91	91	88	0	Kalış: Doğallık sınırın altında. Seçenek 'Onun isteğini duymak' eşe üçüncü tekil gibi soğuk kalıyor, istemdeki 'duymak' da kimin isteği olduğunu ilk okumada belirsiz bırakıyor (D<90). Geçmesi için: '... istediğini söylemek mi, benimkini duymak mı? // Söylemek // Duymak' ya da 'Senin isteğini duymak'.
+v120_n3_cg_ht_05	90	92	89	90	90	84	0	Kalış: 'hangi yasak daha heyecanlı: konuşmak mı' kuruluşu eğreti, P3/P8 için soyut bir oyun kurgusu; cevaplar yan yana gelince az şey söylüyor (B<90). Geçmesi için daha düz: 'Bir gece için hangisi daha heyecanlı: hiç konuşmamak mı, hiç dokunmamak mı?'
+v120_n3_cg_ht_06	92	92	90	94	92	89	1	Beklenti mi sürpriz mi: denk iki taraf, eşin tercihi merak edilir, plan konuşmasını açar.
+v120_n3_cg_ht_07	93	90	90	96	95	88	1	Herkesin rahat cevaplayacağı sıcak, kapsayıcı bir ikilik; 'hangi şarkı' sohbetini açar. Merak sınırda ama geçer.
+v120_n3_cg_ht_08	90	90	90	94	93	88	1	Yenilik mi alışılmış mı: klasik ama gerçek ikilik. 'Cesur gece' çerçevesi 'yeni'ye hafif yatırıyor; sınırda geçer.
+v120_n3_cg_ht_09	91	93	92	94	91	89	1	Konuşmak mı sessiz gülümseme mi: P6 dinamiğini sıcakça görünür kılar; çok bağ kuran bir ikilik.
+v120_n3_cg_ht_10	90	90	91	93	94	88	1	Rıza odaklı, denk iki taraf; P6 için çok aydınlatıcı. Konuşma-odaklı paketin içinde 'önce konuşmak' hafif 'doğru cevap' gibi ama geçer.
+v120_n3_cg_ht_11	93	88	87	96	91	85	0	Kalış: Bağ ölçütü düşük. Ev mi otel mi lojistik bir tercih; yan yana gelince birbirinizi pek tanıtmıyor, cevap da kolay tahmin ediliyor (B<90, P3/P8 86). Geçmesi için ortamın hissine bağlanmalı (ör. 'Cesur bir gece: loş ışık mı, gün ışığı mı?').
+v120_n3_cg_hg_01	91	92	90	89	91	85	0	Kalış: rol oyunu yapmış olmayı varsayıyor; yapmamış çiftler (P3, P5, P8) için 'karakterden çıkmak' boşta kalıyor (K<90). Geçmesi için deneyimsiz çifte de açık: 'Hangimiz ciddi bir anda gülmeye ilk başlar?'
+v120_n3_cg_hg_02	94	90	90	96	94	88	1	Şakacı ve suçlamasız tatlı bir takılma; bağ ve merak hafif ama 90 çizgisinde, sınırda geçer.
+v120_n3_cg_hg_03	93	93	91	95	90	84	1	Tatlı, gülümseten bir 'hangimiz'; P3 için 'fantezi' kelimesi cesur ama paket bunu bekliyor, geçer.
+v120_n3_cg_hg_04	91	92	90	93	91	89	1	İyi gözlem, sevimli; 'belki'den hevese geçişi baskısız anlatıyor. P6'da hafif hassas ama suçlamıyor, geçer.
+v120_n3_cg_hg_05	92	93	91	95	92	90	1	Oyunbaz, iki taraf da gülerek tartışır; beklenti üzerine sıcak bir takılma.
+v120_n3_cg_hg_06	93	94	92	94	92	89	1	Sıcak ve tanıdık; Tolga'yı işaret edebilir ama sevgiyle, suçlamadan. hg_05 ile 'günler önce' yapısı yakın ama içerik farklı.
+v120_n3_cg_hg_07	91	94	90	94	90	86	1	Zarif bir ima; masum okuyan da cesur okuyan da gülerek tartışır, merak çok yüksek.
+v120_n3_cg_by_01	93	91	91	92	90	88	1	Çoğu için kırmızıya yakın ama 'ondan hiçbir şey saklamam' gerçek bir gri alan açıyor; talk satırı ikinize güzel dönüyor. Merak sınırda, geçer.
+v120_n3_cg_by_02	92	93	91	92	91	88	1	Sürpriz mi önce sormak mı: gerçek gri alan, iyi konuşma satırı.
+v120_n3_cg_by_03	91	92	91	91	88	80	0	Kalış: Güven ölçütü düşük. Alkol + yakınlık sahnesi içki içmeyen/muhafazakâr çiftleri (P3, P5, P8) dışarıda bırakıyor ve sarhoşken rıza gibi ağır bir alana kayıyor (G ort. 88). Geçmesi için içki yerine nötr bir ritüel ya da 'önce uzun uzun konuşmak' gibi tartışmalı ama kapsayıcı bir koşul konmalı.
+v120_n3_cg_by_04	92	94	92	91	91	88	1	Tatlı mı fazla mı: güzel tartışma; talk satırı merak ettirici ve karşılık odaklı.
+v120_n3_cg_by_05	92	92	93	91	90	88	1	Baskı mı istek mi, gerçekten tartışmalı; talk satırı onarım ve karşılık odaklı, geçer.
+v120_n3_cg_by_06	94	94	93	94	94	92	1	Özen mi büyü bozan mı: gerçek tartışma, talk satırı çok iyi; her çifte uyar.
+v120_n3_cg_by_07	92	93	92	91	90	87	1	İnce ve tartışmalı; talk satırı dürüstlük/baskı ayrımını iyi açıyor. P6 için hassas ama suçlamıyor, geçer.
+v120_n3_cg_by_08	91	85	88	91	90	84	0	Kalış: talk satırı ('bakışımız zamanla değişebilir mi?') herkesin 'evet' diyeceği kapalı bir soru, merak düşük (M<90); sahne by_05 ile aynı eksende (reddedilen şeyi yeniden sormak). Geçmesi için talk açık uçlu olmalı ('Hangi konuda fikrimiz zamanla değişti?') ve by_05'ten ayrışmalı.
+v120_n3_cg_fe_01	89	91	94	89	92	88	0	Kalış: bağ değeri yüksek ama 'en çok güven veren hâli ne' yazı dili; ad yerine konunca ('Birlikte yeni bir şey denerken Selman'ın sana en çok güven veren hâli ne?') cümle uzayıp ağırlaşıyor (D<90), yeni bir şey denememiş çift için cevap zor (K<90). Geçmesi için: 'Partnerinin yanında seni en çok rahatlatan küçük hareketi ne?'
+v120_n3_cg_fe_02	93	93	94	91	93	90	1	Sıcak, güldüren, her çifte uyar; eşin hangi anı seçtiği merak edilir.
+v120_n3_cg_fe_03	92	94	94	91	91	89	1	Güçlü takdir sorusu, çok merak ettiriyor; 'kendini' özneyi netleştiriyor, geçer.
+v120_n3_cg_fe_04	87	87	91	86	91	84	0	Kalış: fe_02 ile aynı kalıp ('Partnerinin yakınken seni ___ bir an hangisiydi?') ve md_04 ile aynı içerik (yakınken beklenmedik hoş şey); yakın tekrar. 'tatlı bir şekilde' çeviri kokuyor (D<90), belirli bir şaşırtma anı bulmak zor (K<90). Geçmesi için farklı bir takdir ekseni: 'Partnerinin sana kendini güvende hissettirdiği küçük bir hareketi ne?' gibi.
+v120_n3_cg_md_02	93	90	91	93	94	88	1	Kolay ve kişisel bir açılış basamağı; cevap eşe somut ipucu veriyor, geçer.
+v120_n3_cg_md_10	93	91	92	92	92	89	1	Sade, sıcak, doğal bir depth=1; herkes hemen bir an bulur.
+v120_n3_cg_md_01	90	94	91	90	90	84	1	Çok merak ettiren, zarif bir flört; 'fısıldansa' kuruluşu biraz kişisiz ama doğal okunuyor, depth=2'de geçer.
+v120_n3_cg_md_03	91	93	94	90	92	89	1	Karşılık odaklı (Laurenceau), güvenli ve derinleştiren; P6 için çok değerli.
+v120_n3_cg_md_04	90	93	92	90	91	88	1	Merak ettiren, anı çağıran bir depth=2; 'beklemediğin hâlde' biraz uzun ama doğal, geçer.
+v120_n3_cg_md_09	94	94	95	90	93	89	1	Sıcak ve kapsayıcı; her çifte uyar, çok bağ kurar.
+v120_n3_cg_md_05	92	95	93	90	90	85	1	Çok merak ettiren, zorlamayan bir depth=3; 'şimdilik belki' baskıyı kaldırıyor. K sınırda ama geçer.
+v120_n3_cg_md_06	93	95	95	90	91	88	1	Kendi eksiğini üstlenen, suçlamayan bir dil; çok bağ kurar. 'var mı' 'yok'a kapanabilir ama merak buna izin vermez, geçer.
+v120_n3_cg_md_07	93	94	94	91	92	90	1	Doğal, kırılganlığı güvenle açıyor; depth=3 için ideal.
+v120_n3_cg_md_08	87	88	93	88	92	86	0	Kalış: değerli bir rıza sorusu ama 'rahatça hayır diyebilmeni ne kolaylaştırır' terapist dili (D<90; P2'de 'cringe'), cevap da tahmin edilir (M<90). Geçmesi için konuşur gibi: 'Bir şeyi istemediğinde bunu bana en rahat nasıl söylersin?'

@@ -1,0 +1,151 @@
+// Neşter III — takdir_minnet
+// ---- Günün sorusu
+@ pack=takdir_minnet tone=light depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_tm_gs_01 daily ev=algoe_2016 from=v112_tm_dl_01
+tr: Bu hafta aklından geçen ama bana henüz söylemediğin bir “iyi ki” var mı?
+// skor D93 M96 B95 K91 G93 min84
+
+# v120_n3_tm_gs_02 daily ev=algoe_2016 from=v112_tm_dl_03
+tr: Yaptığım hangi küçük şey sana benim sandığımdan çok daha iyi geliyor?
+// skor D94 M96 B96 K91 G93 min85
+
+# v120_n3_tm_gs_03 daily construct=responsiveness te=duyarlılık fu=capitalize ev=laurenceau_1998 from=v120_n2_tm_gs_02
+tr: Bu aralar emek verdiğin ama pek kimsenin görmediği şey ne?
+// skor D94 M94 B94 K91 G94 min84
+
+# v120_n3_tm_gs_04 daily ev=algoe_2016 from=v120_n2_tm_gs_01
+tr: Benden duyduğun hangi güzel söz hâlâ aklında?
+// skor D95 M96 B95 K91 G93 min84
+
+# v120_n3_tm_gs_06 daily te=yakınlık fu=curiosity from=v120_n2_tm_gs_04
+tr: Benim için yaptığın şeylerden hangisi sana en çok keyif veriyor?
+// skor D93 M95 B94 K91 G92 min83
+
+// ---- Hızlı Tur
+@ pack=takdir_minnet tone=light depth=1 construct=appreciation te=neşe fu=curiosity
+
+# v120_n3_tm_ht_01 hizli_tur from=v112_tm_ww_03
+tr: Takdir edilmek: herkesin önünde mi, baş başayken mi? // Herkesin önünde // Baş başayken
+// skor D94 M93 B91 K96 G94 min84
+
+# v120_n3_tm_ht_03 hizli_tur from=v120_n2_tm_by_07
+tr: Beğenmediğin bir hediye alınca: söyler misin, idare eder misin? // Söylerim // İdare ederim
+// skor D96 M95 B90 K96 G93 min83
+
+# v120_n3_tm_ht_04 hizli_tur
+tr: Benden bir iyilik: bir işini halletmem mi, seni şımartmam mı? // İşimi halletmen // Beni şımartman
+// skor D95 M94 B92 K96 G94 min85
+
+# v120_n3_tm_ht_05 hizli_tur
+tr: Teşekkürümü nasıl seversin: kısa ve net mi, uzun ve duygusal mı? // Kısa ve net // Uzun ve duygusal
+// skor D93 M91 B91 K96 G94 min86
+
+# v120_n3_tm_ht_06 hizli_tur
+tr: Hangi teşekkür daha çok dokunur: o anki mi, günler sonra gelen mi? // O anki // Günler sonra gelen
+// skor D93 M93 B91 K95 G95 min85
+
+# v120_n3_tm_ht_08 hizli_tur
+tr: Sana teşekkür için bir şey alsam: çiçek mi, sevdiğin bir tatlı mı? // Çiçek // Tatlı
+// skor D94 M91 B90 K97 G94 min86
+
+// ---- Hangimiz Daha...?
+@ pack=takdir_minnet tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_tm_hg_01 who_more construct=appreciation te=takdir
+tr: Hangimiz küçük bir iyiliği daha uzun süre hatırlar?
+// skor D95 M93 B92 K95 G95 min85
+
+# v120_n3_tm_hg_03 who_more te=yakınlık
+tr: Hangimiz teşekkür ederken daha çabuk duygulanır?
+// skor D95 M93 B92 K95 G94 min84
+
+# v120_n3_tm_hg_04 who_more
+tr: Hangimiz bir iyiliğin karşılığını vermeden rahat edemez?
+// skor D95 M92 B90 K95 G94 min84
+
+# v120_n3_tm_hg_05 who_more
+tr: Hangimiz teşekkür edilince “ne demek, lafı mı olur” deyip geçiştirir?
+// skor D95 M92 B90 K96 G95 min85
+
+# v120_n3_tm_hg_06 who_more construct=appreciation
+tr: Hangimiz yeni bir saç kesimini daha önce fark eder?
+// skor D96 M93 B90 K97 G93 min84
+
+# v120_n3_tm_hg_07 who_more te=yakınlık
+tr: Hangimiz eski bir notu, bileti ya da küçük bir hediyeyi yıllarca saklar?
+// skor D96 M93 B92 K96 G95 min86
+
+// ---- Hangi Bayrak?
+@ pack=takdir_minnet tone=deep depth=2 construct=appreciation te=merak fu=curiosity
+
+# v120_n3_tm_by_02 red_green construct=self_disclosure
+tr: Biri, sevgilisi için yaptığı iyilikleri hiç söylemiyor; sevgilisi çoğunu sonradan başkalarından duyuyor.
+talk: Birbirimiz için yaptığımız bir şeyi söylemek mi bize daha iyi gelir, kendiliğinden fark edilmesi mi?
+// skor D93 M93 B92 K92 G93 min84
+
+# v120_n3_tm_by_03 red_green construct=responsiveness from=v120_n2_tm_by_03
+tr: Biri, sevgilisi duygulanıp uzun uzun teşekkür ederken araya hep bir espri sıkıştırıyor.
+talk: Duygusal bir anda espri yapmak bizi rahatlatır mı, yoksa anı kaçırır mı?
+// skor D94 M94 B92 K92 G92 min83
+
+# v120_n3_tm_by_07 red_green construct=shared_meaning ev=fiese_2002 from=v120_n2_tm_by_09
+tr: Biri, sevgilisiyle her pazar akşamı o hafta birbirlerinde sevdikleri bir şeyi söylemeyi kural yapmış.
+talk: Böyle bir alışkanlık bize sıcak mı gelir, zorlama mı?
+// skor D93 M94 B93 K92 G92 min83
+
+// ---- Fark Ettim
+@ pack=takdir_minnet tone=light depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_tm_fe_01 fark_ettim ev=algoe_2016 from=v120_tm_fe_02
+tr: Partnerini başkasıyla konuşurken izleyip içinden “ne güzel insan” dediğin bir an oldu mu?
+// skor D93 M94 B95 K91 G93 min83
+
+# v120_n3_tm_fe_02 fark_ettim ev=algoe_2016 from=v120_tm_fe_03
+tr: Partnerinin yorgunken bile senin için yapmaktan vazgeçmediği küçük bir şey ne?
+// skor D93 M93 B95 K91 G92 min82
+
+# v120_n3_tm_fe_03 fark_ettim ev=algoe_2016 from=v120_tm_fe_15
+tr: Partnerinin başkası için yaptığı ve seni gururlandıran son şey neydi?
+// skor D93 M93 B94 K91 G94 min83
+
+# v120_n3_tm_fe_04 fark_ettim ev=algoe_2016 from=v120_n2_tm_fe_01
+tr: Partnerinin, laf arasında söylediğin bir şeyi bile hatırladığını fark ettiğin bir an oldu mu?
+// skor D93 M92 B94 K91 G93 min86
+
+# v120_n3_tm_fe_05 fark_ettim ev=algoe_2016 from=v120_tm_fe_01
+tr: Partnerinin hangi küçük alışkanlığını görünce içinden gülümsersin?
+// skor D96 M94 B93 K94 G95 min86
+
+// ---- Merdiven
+@ pack=takdir_minnet tone=light depth=1 construct=appreciation te=takdir fu=curiosity
+
+# v120_n3_tm_md_01 merdiven depth=1 te=yakınlık
+tr: En son kim sana içten teşekkür etti, ne için?
+// skor D95 M92 B91 K92 G95 min86
+
+# v120_n3_tm_md_02 merdiven depth=1 te=yakınlık from=v120_n2_tm_sr_05
+tr: Hangi küçük jest sana “bu insan beni düşünmüş” dedirtir?
+// skor D94 M94 B93 K92 G95 min84
+
+# v120_n3_tm_md_03 merdiven depth=2 tone=deep construct=self_disclosure te=merak ev=aron_1997
+tr: Çocukken duyup hâlâ unutmadığın bir övgü var mı?
+// skor D95 M94 B93 K91 G93 min85
+
+# v120_n3_tm_md_04 merdiven depth=2 tone=deep construct=capitalization ev=gable_2004 from=v112_tm_ww_10
+tr: Bir emeğinin gerçekten görüldüğünü hissettiğin bir an hangisiydi?
+// skor D93 M94 B93 K90 G94 min83
+
+# v120_n3_tm_md_05 merdiven depth=2 tone=deep te=yakınlık ev=aron_2000 from=v120_n2_tm_gs_06
+tr: Yanımdayken kendini daha cesur hissettiğin bir şey var mı?
+// skor D93 M95 B95 K90 G91 min81
+
+# v120_n3_tm_md_06 merdiven depth=3 tone=deep ev=algoe_2010 from=v120_n2_tm_gs_05
+tr: Hayatında sana çok iyi gelen ama bunu hiç bilmeyen biri var mı?
+// skor D93 M96 B94 K90 G93 min83
+
+# v120_n3_tm_md_07 merdiven depth=3 tone=deep construct=self_disclosure te=yakınlık fu=validate ev=aron_1997
+tr: Kendinde zamanla sevmeyi öğrendiğin bir yanın var mı?
+// skor D94 M95 B95 K90 G94 min84
+
+// ÖZET: kaynak 54 madde; tutulan (aynen) 3, yeniden yazılan 19, yeni 19, atılan 30; aile başına sayılar: daily 6, hizli_tur 10, who_more 7, red_green 6, fark_ettim 5, merdiven 7 (depth1 2, depth2 3, depth3 2); predict, what_would_you_do ve sirala kapandı; toplam 41

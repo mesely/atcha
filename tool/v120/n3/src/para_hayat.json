@@ -1,0 +1,678 @@
+{
+ "pack": "para_hayat",
+ "title": "Para & Hayat Düzeni",
+ "description": "Hesap, birikim, ev, iş ve aile: suçlamadan, birlikte konuşmak için.",
+ "tone": "deep",
+ "intimacy_tier": 0,
+ "is_premium": true,
+ "requires_intimate": false,
+ "questions": [
+  {
+   "id": "k_ph_d_02",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bugüne kadar aldığın en iyi ikinci el şey ne?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "k_ph_d_06",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Eskiden üç kuruşa aldığın, şimdi fiyatını duyunca acı acı güldüğün şey ne?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "k_ph_d_09",
+   "family": "daily",
+   "format": "choice",
+   "prompt": "Maaş yattığı gün ilk ne yaparsın?",
+   "options": [
+    "Faturaları öderim",
+    "Bir kısmını kenara ayırırım",
+    "Kendime küçük bir şey alırım",
+    "Bakiyeye bakıp derin bir nefes alırım"
+   ],
+   "daily": true,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "k_ph_d_10",
+   "family": "daily",
+   "format": "choice",
+   "prompt": "Kenara biraz para koyacak olsan içini en çok hangisi rahatlatır?",
+   "options": [
+    "Altın: bilezik, çeyrek, gram",
+    "Döviz",
+    "Bankada vadeli hesap",
+    "Yastık altı, elimin altında nakit"
+   ],
+   "daily": true,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "k_ph_pr_04",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Birine verdiğin borcu geri alamadığın oldu mu? Şimdi dönüp bakınca ne hissediyorsun?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "k_ph_pr_07",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Düğünde takılan takılar sence kime aittir?",
+   "options": [
+    "Çiftin ortak birikimidir",
+    "Kime takıldıysa onundur",
+    "Geleneğe göre gelinin güvencesidir",
+    "Çift birlikte karar verir"
+   ],
+   "daily": false,
+   "depth": 4,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "k_ph_pr_08",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Ailene düzenli maddi destek gerekse nasıl yapmak istersin?",
+   "options": [
+    "Kendi payımdan öderim",
+    "Ortak bütçeden, birlikte karar vererek",
+    "Kardeşlerimle bölüşürüm",
+    "Önce konuşur, imkâna göre bakarız"
+   ],
+   "daily": false,
+   "depth": 4,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "k_ph_pr_09",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Ev konusunda sana en yakın plan hangisi?",
+   "options": [
+    "Kirada kalıp rahat yaşamak",
+    "Krediyle bir an önce ev almak",
+    "Biriktirip peşin almak",
+    "Aile desteğiyle ev almak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "k_ph_pr_10",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Kredi kartı senin için daha çok ne?",
+   "options": [
+    "Sadece acil durumlar için",
+    "Taksit ve puan fırsatı",
+    "Her şey kartla, ay sonu öderim",
+    "Elimden alınsa daha iyi olur"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "k_ph_who_07",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz piyango çıksa ne yapacağını en ince ayrıntısına kadar planlamıştır?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "k_ph_who_08",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz emlak ilanlarına sırf bakmak için girer?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "k_ph_who_09",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz “bundan iş çıkar” diye daha sık yeni bir fikirle gelir?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "k_ph_wwyd_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir akraban kredi çekecek ve senden kefil olmanı istiyor. Ne yaparsın?",
+   "options": [
+    "Kefil olmam, başka türlü yardım ederim",
+    "Önce sevgilimle konuşurum",
+    "Ayrıntıları öğrenip karar veririm",
+    "Aile için kefil olurum"
+   ],
+   "daily": false,
+   "depth": 4,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "k_ph_wwyd_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Düğün takılarını ev için bozdurmak istiyorsunuz ama bir aile büyüğünüz buna karşı. Ne yaparsın?",
+   "options": [
+    "Kararın bizde olduğunu söylerim",
+    "Nedenini dinler, orta yol ararım",
+    "Bir kısmını saklar, gerisini bozdururum",
+    "Biraz bekler, sonra yeniden konuşurum"
+   ],
+   "daily": false,
+   "depth": 4,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "k_ph_wwyd_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "İki aile birlikte yemeğe çıktınız; hesap gelince ikisi de ödemek için atıldı. Ne yaparsın?",
+   "options": [
+    "“Bu sefer bizden” deyip öderim",
+    "İki aileye bölüşmeyi öneririm",
+    "Bu sefer birine, sonrakini diğerine bırakırım",
+    "Karışmam, büyükler halletsin"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "light"
+  },
+  {
+   "id": "k_ph_wwyd_06",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin kendi işini kurmak istiyor ve ortak birikiminizin bir kısmı gerekecek. Ne yaparsın?",
+   "options": [
+    "Planını ayrıntısıyla dinlerim",
+    "Önce yan iş olarak denemesini öneririm",
+    "Bir üst sınır koyup destek olurum",
+    "Birikime dokunmak istemediğimi söylerim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "k_ph_wwyd_07",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Ev sahibi kiraya beklediğinden çok daha yüksek bir zam yaptı. Ne yaparsın?",
+   "options": [
+    "Pazarlık etmeyi denerim",
+    "Daha uygun bir ev bakmaya başlarım",
+    "Başka yerden kısar, kalırım",
+    "Ev almak için hesap yapmaya başlarım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "k_ph_wwyd_08",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin pahalı bir şeyi taksitle almış, sana sonradan söyledi. Ne yaparsın?",
+   "options": [
+    "Neden istediğini merakla sorarım",
+    "Büyük alımlarda haberleşmeyi öneririm",
+    "Bütçeye etkisine birlikte bakarım",
+    "Kendi parası, karışmam"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "k_ph_wwyd_09",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Ortak bir ev hesabı açıyorsunuz ama maaşlarınız arasında fark var. Ne yaparsın?",
+   "options": [
+    "Gelire oranla katkı öneririm",
+    "Yarı yarıya koymayı öneririm",
+    "Sadece ortak masraf kadarını yatırırım",
+    "Bütün maaşımı ortak hesaba yatırırım"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "k_ph_wwyd_12",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Yakın bir arkadaşın evleniyor ve altın fiyatları çok yükselmiş. Ne yaparsın?",
+   "options": [
+    "Yine de çeyrek takarım",
+    "Gram altın takarım",
+    "Zarfa uygun bir miktar koyarım",
+    "Arkadaşlarla ortak hediye alırım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "curiosity",
+   "tone": "light"
+  },
+  {
+   "id": "k_ph_wwyd_13",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilinin ailesi ev alırken size para yardımı teklif etti. Ne yaparsın?",
+   "options": [
+    "Teşekkür edip kibarca geri çeviririm",
+    "Borç olarak kabul ederim",
+    "Önce sevgilimle baş başa konuşurum",
+    "Şartsızsa minnetle kabul ederim"
+   ],
+   "daily": false,
+   "depth": 4,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ph_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisiyle her market fişini ikiye bölüp kuruşu kuruşuna hesaplıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ph_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, kira artınca birkaç yıllığına ailelerinden birinin yanına taşınmaya karar veriyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ph_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, zor geçen bir ayı ailelerinden saklamak için bayram ziyaretinde yine pahalı hediyeler alıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ph_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, bütçe sıkışıkken bile her sabah “bu benim tek keyfim” deyip dışarıdan kahve alıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ph_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, ay sonu sıkışınca sevgilisinden değil, arkadaşlarından borç almayı tercih ediyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ph_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, ev sahibi olmak için beş yıl boyunca hiç tatile çıkmamaya karar veriyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ph_by_07",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, ev alırken ailesinin verdiği parayla tapuyu yalnızca kendi adına yaptırıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ph_by_08",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, arkadaş masasında hesap eşit bölünecekken yalnızca kendi yediğini ödemek istiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ph_by_09",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, birikim ve yatırım işlerini meraklı olduğu için üstleniyor; sevgilisi ayda bir yalnızca özet alıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ph_gs_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bu hafta parayla ilgili seni en çok yoran düşünce ne? Birlikte bakmamı mı istersin, yoksa sadece dinlememi mi?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ph_gs_02",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bu aralar evin hesabını tutarken onda gördüğün, belki kimsenin fark etmediği bir emek var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ph_gs_03",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Şehirde bedava olduğu hâlde hiç gitmediğiniz bir yer var mı? Bu hafta oraya gitmeye ne dersiniz?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "self_expansion",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ph_gs_04",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bu ay parayla ilgili küçük bir zafer yaşadın mı? Bir pazarlık, bir indirim, bir birikim…",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ph_hg_01",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz eski telefonları, şarj aletlerini “lazım olur” diye bir çekmecede saklar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ph_hg_02",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz restoranda hesabı görünce “evde bunun üç katını yapardık” der?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ph_hg_03",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir arkadaş tavsiyesiyle yatırım uygulaması indirip bir hafta sonra unutur?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ph_hg_04",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bedava bir etkinlik bulunca ikimizin takvimini anında doldurur?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_expansion",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ph_hg_05",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz beğendiği bir şeyi sepette günlerce bekletip fiyatını kollar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ph_hg_06",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz fatura gelince “bu ay neden bu kadar?” diye kalem kalem dedektifliğe girişir?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ph_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin bu ay ortak masraflardaki payını ödeyemeyeceği için mahcup olduğunu söyledi. Ne yaparsın?",
+   "options": [
+    "Bu ay benden olsun, dert etme derim",
+    "Sonra dengeleriz, not bile tutmayız derim",
+    "Birlikte daha ucuz bir ay planlarız",
+    "Önce nasıl hissettiğini dinlerim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ph_yy_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bütçe sıkışınca en son neden kısarsın?",
+   "options": [
+    "Dışarıda kahveden",
+    "Kitaptan ya da hobimden",
+    "Arkadaş buluşmalarından",
+    "Kıyafetten",
+    "Tatil hayalinden"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ph_yy_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Ay sonu sıkışınca sana en çok hangisi iyi gelir?",
+   "options": [
+    "Oturup birlikte bir plan yapmak",
+    "“Hallederiz” diye duymak",
+    "Ucuz ama güzel bir keyif",
+    "Hiç para konuşmadan bir akşam",
+    "Biraz yalnız kalıp kafamı toplamak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ph_yy_03",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Pahalılık yüzünden vazgeçtiğin şeylerden en çok hangisini özlüyorsun?",
+   "options": [
+    "Sık sık dışarıda yemeyi",
+    "Yıllık tatili",
+    "Hobime para ayırmayı",
+    "Arkadaşlarla rahat buluşmaları",
+    "Sevdiğim bir markayı"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ph_yy_04",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Fiyatlar arttıkça birlikte vakit geçirme biçimimiz nasıl değişsin isterdin?",
+   "options": [
+    "Evde daha özenli sofralar kuralım",
+    "Bedava etkinlikleri kovalayalım",
+    "Ayda bir, ama gerçekten güzel bir yere",
+    "Arkadaşları bize çağıralım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_expansion",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ph_dl_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Senin için “rahat bir hayat” nasıl bir gün? Rakamla değil, sabahından akşamına anlatır mısın?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ph_pr_01",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Ailen için bir gün maddi olarak yapabilmeyi en çok istediğin şey ne?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ph_wm_02",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz pazarda esnafla sohbet edip üstüne bir de tadımlık kapar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  }
+ ]
+}

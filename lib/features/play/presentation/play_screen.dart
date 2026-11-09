@@ -236,9 +236,11 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
           // next step: a topic, where you are in it, one tap to play.
           padded(const MonthlyReviewEntryCard()),
           const SizedBox(height: 12),
+          // 1.2: the "how much time do you have?" chips are gone (owner
+          // review): the shelves keep the balanced order and the couple finds
+          // the longer things themselves.
           padded(const TodayTopicContinue()),
-          padded(const ExploreTimeChips()),
-          const SizedBox(height: 21),
+          const SizedBox(height: 9),
           padded(BondHero(locked: locked)),
           _TopicsShelf(side: side),
           _quick(context, games: games, side: side, locked: locked, time: time),

@@ -1,0 +1,808 @@
+{
+ "pack": "arzu",
+ "title": "Arzu",
+ "description": "Açık, sıcak ve yalnızca ikinize özel sorular: arzu, dokunuş, yatak sohbeti. İkiniz de yakınlığı açtıysanız.",
+ "tone": "flirty",
+ "intimacy_tier": 3,
+ "is_premium": false,
+ "requires_intimate": true,
+ "questions": [
+  {
+   "id": "v109_arz_dl_03",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bu hafta bana yapmak isteyip yapmadığın bir şey var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_ar_mr_02",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Bende seni hâlâ şaşırtan çekici bir ayrıntı ne?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_ar_mr_05",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Hangi koku, şarkı ya da yer sana bizim yakın anlarımızı hatırlatıyor?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_ar_mr_07",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Arzunla ilgili kendinde yeni keşfettiğin bir şey var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_ar_mr_08",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Yakınlıkta kendini en çok görülmüş hissettiğin an hangisiydi?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_ar_mr_09",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Bir “hayır”ımı ya da “bugün değil”imi duyduğunda içinden neler geçiyor?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_ar_mr_10",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Arzu ve yakınlık hakkında konuşmayı kimden, nereden öğrendin?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_ar_mr_12",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Bedeninle ilgili, yakınken benden duymak istediğin bir cümle var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_ar_pr_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Uzun süre ayrı kaldıktan sonraki ilk gece nasıl olsun isterdin?",
+   "options": [
+    "Kapıdan girer girmez",
+    "Önce yemek, sonra yavaş yavaş",
+    "Önce uzun bir sohbet",
+    "Bir duş ve uzun bir sarılma"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_ar_pr_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Arzunun azaldığı günlerde sana en çok ne iyi gelir?",
+   "options": [
+    "Baskısız bir sarılma",
+    "Konuşmak",
+    "Kendime biraz zaman",
+    "Birlikte gülmek",
+    "Hiçbir şey beklenmemesi"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_ar_pr_04",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Seni bana çeken şey zamanla nasıl değişti?",
+   "options": [
+    "Hep aynı şey",
+    "Bakışlardan sohbetlere kaydı",
+    "Heyecandan güvene kaydı",
+    "Her yıl başka bir şey"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_ar_pr_05",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bir tartışmadan sonra yakınlaşmak sana nasıl gelir?",
+   "options": [
+    "Barıştıktan sonra çok güzel",
+    "Önce tam konuşmamız lazım",
+    "Bazen barışmanın yolu olur",
+    "Bir gün beklemek isterim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "repair",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_ar_sr_04",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Arzunu en çok hangi duygu besler?",
+   "options": [
+    "Güven",
+    "Özlem",
+    "Merak",
+    "Hayranlık",
+    "Oyunbazlık"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_ar_sr_06",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Birlikte hangi küçük maceraya en çok varsın?",
+   "options": [
+    "Gece yarısı denize girmek",
+    "Bir otelde sürpriz gece",
+    "Arabada uzun bir öpüşme",
+    "Bir dans kursu",
+    "Sabaha kadar uyumamak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_expansion",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_ar_sr_08",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "İlişkimizin hangi dönemi arzunu en çok besledi?",
+   "options": [
+    "İlk aylar",
+    "Bir tatil",
+    "Uzun bir ayrılıktan sonrası",
+    "Zor bir dönemden sonrası",
+    "Şu an"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_ar_sr_09",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir kaçamak gecenin en heyecanlı kısmı hangisi?",
+   "options": [
+    "Planlamak",
+    "Yola çıkmak",
+    "Odaya ilk giriş",
+    "Gece",
+    "Ertesi sabah"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_ar_sr_10",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Kendini en çok hangi hâlde arzulu hissedersin?",
+   "options": [
+    "Dinlenmiş bir sabah",
+    "Spordan sonra",
+    "Bir başarıdan sonra",
+    "Tatilde",
+    "Biraz özlem birikince"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_ar_ww_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin sana cesur bir mesaj attı ama sen toplantıdasın. Ne yaparsın?",
+   "options": [
+    "Kısa bir emojiyle cevap veririm",
+    "“Akşama sakla” yazarım",
+    "Aynı cesaretle karşılık veririm",
+    "Toplantıdan sonra ararım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_ar_ww_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin bugün kendini hiç çekici hissetmediğini söyledi. Ne yaparsın?",
+   "options": [
+    "Onda neyi sevdiğimi tek tek söylerim",
+    "Sarılıp bir şey demem",
+    "Neden öyle hissettiğini sorarım",
+    "Onu güldürecek bir şey yaparım"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "responsiveness",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_ar_ww_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "İkinizin de canı istiyor ama evde misafir kalıyor. Ne yaparsın?",
+   "options": [
+    "Gece sessizce bir kaçamak yaparız",
+    "Yarına söz veririz",
+    "Gizlice öpüşüp yetiniriz",
+    "İlk boş akşamı planlarız"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_ar_ww_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Uzun bir aradan sonra ilk kez yakınlaşıyorsunuz ve biraz tuhaf hissediyorsun. Ne yaparsın?",
+   "options": [
+    "Bunu gülerek söylerim",
+    "Acele etmeden yavaşlarım",
+    "Sadece sarılarak başlarım",
+    "Akışa bırakıp sonra konuşuruz"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_ar_ww_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin, sevişirken çok hoşuna giden bir şeyi ertesi gün sana anlattı. Ne yaparsın?",
+   "options": [
+    "Teşekkür eder, aklımda tutarım",
+    "Ben de bir şey anlatırım",
+    "Ayrıntısını sorarım",
+    "Utanıp gülerim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "appreciation",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_ar_ww_06",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir film sahnesi ikinizi de etkiledi ve birbirinize baktınız. Ne yaparsın?",
+   "options": [
+    "Filmi durdururum",
+    "Elini tutup filmin bitmesini beklerim",
+    "Şakayla laf atarım",
+    "Bir şey demeden yaklaşırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çiftte yakınlaşmayı hep aynı kişi başlatıyor; öteki “ben de istiyorum ama ilk adım bana göre değil” diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, kendi başına yetişkin içerikler izlediğini sevgilisinden saklamıyor; “bunun seninle bir ilgisi yok” diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, arzusunun bir süredir azaldığını sevgilisine açıkça söylüyor ama nedenini kendisi de bilmiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, eski ilişkisinde yatakta sevdiği bir şeyi sevgilisine anlatıyor: “Belki biz de deneriz.”",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift yakınlığı takvime yazıyor: “Perşembe akşamı bizim, başka plan yok.”",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, yıldönümünde sevgilisine hediye olarak iddialı bir iç çamaşırı alıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_by_07",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çiftte biri, yakınlaşmadan önce duş almadan rahat edemiyor; öteki bu yüzden anın hep kaçtığını söylüyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_by_08",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin birkaç yıl önceki fotoğraflarına bakıp “o zamanki hâline bayılıyordum” diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_by_09",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, canı istemediği akşamlarda “hayır” demek yerine erkenden uyuyor numarası yapıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_gs_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Birlikte geçirdiğimiz gecelerden hangisi, hiç söylemesen de arada bir aklından geçiyor?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_gs_02",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bugün kendini çekici hissettiğin bir an oldu mu? Neredeydin?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_gs_03",
+   "family": "daily",
+   "format": "binary",
+   "prompt": "Bugün hangisine daha çok ihtiyacın var?",
+   "options": [
+    "Sevilmeye",
+    "Arzulanmaya"
+   ],
+   "daily": true,
+   "depth": 2,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_md_01",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Bana ilk kez “eyvah, bu iş ciddi” diye baktığın anda ben ne yapıyordum?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_md_02",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Yetmiş yaşında bir akşam, aramızda hâlâ nasıl bir kıvılcım olsun isterdin?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_md_03",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Yakın bir anımızın ortasında ikimizi de güldüren bir aksilik hatırlıyor musun?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_md_04",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Arzunu benden sakladığın bir dönem oldu mu; o zaman seni ne durdurmuştu?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Yakınken yaptığımız bir şey sana pek iyi gelmiyor. Ne yaparsın?",
+   "options": [
+    "O an nazikçe söylerim",
+    "Elimle yavaşça başka yöne çekerim",
+    "Sonra, sakin bir anda anlatırım",
+    "Bir şey demem, geçmesini beklerim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_so_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin, eskisi gibi sebepsiz, uzun öpüşmeleri özlediğini söyledi. Ne yaparsın?",
+   "options": [
+    "Hemen orada bir tane başlatırım",
+    "Neyin değiştiğini konuşuruz",
+    "Ben de özlediğim bir şeyi söylerim",
+    "Gün içine küçük öpüşme molaları koyarız"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_so_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Arkadaş sohbetinde başka bir çiftin ne kadar “ateşli” olduğu konuşuldu; eve dönerken aklın orada. Ne yaparsın?",
+   "options": [
+    "Sevgilime gülerek anlatırım",
+    "Bizi kıyaslamamaya çalışırım",
+    "“Bizde en çok neyi seviyorsun?” diye sorarım",
+    "Bir şey demem, kendi içimde düşünürüm"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_so_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Yoğun bir haftanın sonunda nihayet baş başasınız ama ikiniz de esniyorsunuz. Ne yaparsın?",
+   "options": [
+    "Gülüp sarılır, uyuruz",
+    "Sabaha randevu veririz",
+    "Bir duşla canlanmayı denerim",
+    "Uzanıp uykuya kadar konuşuruz"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_sr_01",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Hangi an sana en çok “keşke şimdi baş başa olsak” dedirtir?",
+   "options": [
+    "Pazar sabahı geç uyanınca",
+    "Cuma akşamı eve girince",
+    "Bir düğünden dönerken",
+    "Yağmurlu bir öğleden sonra",
+    "Uzun bir telefon konuşmasından sonra"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_sr_02",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Seni bana yeniden çeken anlar hangileri?",
+   "options": [
+    "Seni kendi işinde, ustalıkla izlemek",
+    "Bir süre ayrı kalmak",
+    "Yeni bir şehirde birlikte olmak",
+    "Seni başkalarıyla gülerken görmek",
+    "Birlikte bir şeyi başarmak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_expansion",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Hangisini söylemek sana daha zor gelir?",
+   "options": [
+    "“Bunu daha çok yap”",
+    "“Bunu artık yapmayalım”",
+    "“Bu gece istemiyorum”",
+    "“Yeni bir şey denesek mi?”",
+    "“Bu gece ben başlatmak istiyorum”"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_sr_04",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Hangi “ilk”imizi bir kez daha yaşamak isterdin?",
+   "options": [
+    "İlk öpüşmemiz",
+    "Aynı evdeki ilk gecemiz",
+    "İlk tatilimizdeki otel odası",
+    "Birbirimize ilk açıldığımız gece",
+    "İlk kavgadan sonraki barışma"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_sr_05",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Güzel bir gecenin ertesi günü sana en çok hangisi iyi gelir?",
+   "options": [
+    "Gün içinde bir göz kırpma",
+    "Öğlen gelen bir mesaj",
+    "Sabah yatağa gelen bir kahve",
+    "“Dün gece…” diye başlayan bir cümle",
+    "Hiç konuşulmaması, bizde kalması"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_yy_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Arzulandığını en çok hangi anda hissedersin?",
+   "options": [
+    "Kalabalıkta uzaktan bana bakılınca",
+    "Masanın altında elim tutulunca",
+    "Kulağıma alçak sesle bir şey söylenince",
+    "Sıradan bir anda durup beni izleyince"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_yy_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Canın isterken bile seni en çok ne frenler?",
+   "options": [
+    "Yarının işleri kafamda dönerken",
+    "Bulaşık, çamaşır göz önündeyken",
+    "Duvarın öbür yanında biri varken",
+    "Kendimi hantal hissederken",
+    "Az önce tartışmışsak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_yy_03",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Arzun çoğu zaman nasıl uyanır?",
+   "options": [
+    "Gün içinde, bir anda",
+    "Sarılmaya başlayınca, yavaş yavaş",
+    "Biraz özlem birikince",
+    "Güzel bir sohbetten sonra",
+    "Önce kafam rahatlayınca"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_yy_04",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bir yakınlığı senin için “güzeldi” yapan çoğu zaman hangisi olur?",
+   "options": [
+    "Hiç acele etmememiz",
+    "Arada gülmemiz",
+    "Sonrasındaki sohbet",
+    "Ne istediğimizi söylememiz",
+    "Bir yere varmanın hedeflenmemesi"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_yy_05",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Hangi iltifat seni en çok şaşırtır?",
+   "options": [
+    "Hiç beğenmediğim bir yanıma yapılanı",
+    "Sabah, en dağınık hâlime yapılanı",
+    "Bir işi iyi yaptığım anda yapılanı",
+    "Kalabalıkta kulağıma fısıldananı"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_ar_yy_06",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Hangisi sana en çok “işte bizim gecemiz” dedirtir?",
+   "options": [
+    "Telefonların başka odada kaldığı",
+    "Gülmekten başlayamadığımız",
+    "Hiç plansız, birden olan",
+    "Günler öncesinden ima ettiğimiz"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  }
+ ]
+}

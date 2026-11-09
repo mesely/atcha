@@ -61,16 +61,13 @@ void main() {
     return env;
   }
 
-  testWidgets('the path is done, the encore still waits on Hilal: the day '
-      'closes on the conversation, the encore stays a quiet row', (
-    tester,
-  ) async {
+  testWidgets('the warm-up and the question done (no idea tonight): a full '
+      'day that closes on the conversation', (tester) async {
     await pumpRitualApp(tester, await doneDay(partnerDone: false));
     expect(find.byKey(const ValueKey('today-reveal')), findsOneWidget);
-    expect(find.text('Bugünün sohbeti'), findsOneWidget);
-    // The encore waits on Hilal, who has done two of five: a row.
-    expect(find.textContaining('Hilal 2/5 cevapladı'), findsOneWidget);
-    expect(find.byKey(const ValueKey('today-row-game')), findsOne);
+    expect(find.text('Bugün tam gün'), findsOneWidget);
+    // The day's game is not on Today any more, whoever played it.
+    expect(find.byKey(const ValueKey('today-row-game')), findsNothing);
     expect(find.byKey(const ValueKey('today-explore-cta')), findsNothing);
   });
 
@@ -78,11 +75,10 @@ void main() {
       'away', (tester) async {
     await pumpRitualApp(tester, await doneDay(partnerDone: true));
     expect(find.byKey(const ValueKey('today-reveal')), findsOneWidget);
-    expect(find.text('Bugünün sohbeti'), findsOneWidget);
+    expect(find.text('Bugün tam gün'), findsOneWidget);
     expect(find.byKey(const ValueKey('today-flow')), findsNothing);
-    // What you finished: the warm-up and the encore, as rows.
+    // What you finished: the warm-up, as a row.
     expect(find.byKey(const ValueKey('today-row-quiz')), findsOne);
-    expect(find.byKey(const ValueKey('today-row-game')), findsOne);
     // The opened question is the day's conversation.
     await tester.ensureVisible(find.byKey(const ValueKey('today-reveal-open')));
     await tester.tap(find.byKey(const ValueKey('today-reveal-open')));
@@ -132,8 +128,8 @@ void main() {
     await pumpRitualApp(tester, env);
     final fetches = env.today.fetchCount;
 
-    await tester.ensureVisible(find.text('Bu soruyu geç'));
-    await tester.tap(find.text('Bu soruyu geç'));
+    await tester.ensureVisible(find.text('Başka bir soru'));
+    await tester.tap(find.text('Başka bir soru'));
     await tester.pumpAndSettle();
     expect(find.text('Bu soruyu geçelim mi?'), findsOneWidget);
     await tester.tap(find.text('Bize göre değil'));
@@ -143,8 +139,8 @@ void main() {
 
     // A second skip the same day is refused in words.
     env.trust.skipError = BackendCode.skipLimit;
-    await tester.ensureVisible(find.text('Bu soruyu geç'));
-    await tester.tap(find.text('Bu soruyu geç'));
+    await tester.ensureVisible(find.text('Başka bir soru'));
+    await tester.tap(find.text('Başka bir soru'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Başka bir soru göster'));
     await tester.pumpAndSettle();
@@ -166,7 +162,7 @@ void main() {
     );
     await env.init();
     await pumpRitualApp(tester, env);
-    expect(find.text('Bu soruyu geç'), findsNothing);
+    expect(find.text('Başka bir soru'), findsNothing);
   });
 
   testWidgets('offline: the cached page stays, with the offline banner', (

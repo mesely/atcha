@@ -1,0 +1,963 @@
+{
+ "pack": "anilar",
+ "title": "Anılar",
+ "description": "Birlikte biriktirdikleriniz; ilk mesajdan bugüne.",
+ "tone": "light",
+ "intimacy_tier": 0,
+ "is_premium": false,
+ "requires_intimate": false,
+ "questions": [
+  {
+   "id": "d_051",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Fotoğrafını hiç çekmediğimiz ama unutmadığın bir an var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "d_101",
+   "family": "daily",
+   "format": "text",
+   "prompt": "İçinden \"bu iş ciddi\" dediğin ilk an hangisiydi?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "d_107",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Zor bir gününde yanında olduğumu hissettiğin küçük bir an neydi?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "d_108",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Birbirimize taktığımız ilk isim ya da aramızdaki ilk şaka neydi?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "d_215",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bana kendi zevkini ilk hangi yemek ya da şarkıyla göstermiştin?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "d_222",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bir konuşmamızdan sonra fikrini değiştirdiğin küçük bir şey neydi?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "d_225",
+   "family": "daily",
+   "format": "text",
+   "prompt": "İlk zamanlarda benim hakkımda yanıldığın komik bir şey neydi?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "d_226",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Benden duyup sonra kendin de kullanmaya başladığın bir söz var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "d_228",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Birbirimize gönderdiğimiz hangi video aramızda şakaya dönüştü?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "d_230",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Benden gelen kısa bir mesajın gününü değiştirdiği bir anı hatırlıyor musun?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "gs_anilar_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "İlk buluşmamıza ne kadar erken ya da geç gelmiştin?",
+   "options": [
+    "Erkenden oradaydım",
+    "Tam vaktinde",
+    "Biraz geç",
+    "Epey geç"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "pr_anilar_07",
+   "family": "predict",
+   "format": "text",
+   "prompt": "İlk zamanlarda bana sormaya çekindiğin sıradan bir soru neydi?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v112_an_ww_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin hikâyenizi anlatırken senin hatırlamadığın bir ayrıntı ekledi. Ne yaparsın?",
+   "options": [
+    "Gülüp “öyle miydi?” derim",
+    "Benim hatırladığımı da eklerim",
+    "Hatırlamaya çalışırım",
+    "Sonra baş başayken tekrar anlatmasını isterim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v112_an_ww_06",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Birlikte sevdiğiniz bir yer kapanmış. Ne yaparsın?",
+   "options": [
+    "Anısını konuşuruz",
+    "Yeni bir yer ararız",
+    "Fotoğraflara bakarız",
+    "O mekânın yemeğini evde yaparız"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_dl_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Birbirimize bir şey öğretmeye çalışırken en çok güldüğümüz an hangisiydi?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_dl_02",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bir kuyrukta, trafikte ya da bekleme salonunda birlikte beklerken güzelleşen bir anımız var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_fe_01",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Tanıştığımız ilk günlerde onda fark ettiğin ve bugün de hâlâ duran bir güzellik ne?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_fe_02",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Birlikte yaşadığımız zor bir günde onda fark ettiğin, sana güç veren şey neydi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_fe_04",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Onu ilk kez ailenle ya da arkadaşlarınla gördüğün gün, onda neyi fark edip içten içe sevindin?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_fe_05",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Birlikte bir şeyi ilk kez denediğimiz bir günde onda gördüğün cesaret ya da merak neydi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_fe_06",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Geçmişte sana söylediği bir cümle, onun nasıl biri olduğunu sana nasıl göstermişti?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_fe_07",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Eski bir fotoğrafımıza baktığında, o karede onda fark ettiğin şey ne?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_md_01",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Tanıştığımız dönemde hayatında neler oluyordu, günlerin nasıl geçiyordu?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_md_02",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Bizi ilk kez yan yana gören biri sence ne düşünmüştü?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_md_03",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "İlk zamanlarda benimle buluşmaya giderken nasıl hazırlanırdın?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_md_04",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "İlk zamanlarımızdan kalan ve hâlâ sürdürdüğümüz küçük bir alışkanlığımız hangisi?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_md_05",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Hikâyemizi bölümlere ayırsak, şu an hangi bölümdeyiz ve bu bölümün adı ne olurdu?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_md_06",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Dışarıdan küçük görünen ama bizim için dönüm noktası olan bir gün hangisi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_md_07",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "İlk zamanlarımızdan neyi özlüyorsun, neyin geride kaldığına seviniyorsun?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_md_08",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "İlk kez birbirimize gerçekten kırıldığımız günü şimdi nasıl hatırlıyorsun?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_md_10",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Birlikte yaşadığımız zor bir günde, aslında benden neye ihtiyacın vardı?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_an_md_11",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Yıllar sonra bu dönemimizi anlatırken neyi unutmamamızı isterdin?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_an_md_12",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "“O gün seni daha da çok sevdim” dediğin bir an var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_an_pr_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Tanıştığımız ilk haftalarda aklına en çok hangi anlarda düşerdim?",
+   "options": [
+    "Sabah uyanır uyanmaz",
+    "İşte ya da derste dalınca",
+    "Gece yatmadan önce",
+    "Bir şarkı çalınca"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_pr_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "İlk zamanlarda mesajlarımı en çok nerede okuyup gülümserdin?",
+   "options": [
+    "Yatakta, yorganın altında",
+    "İşte ya da derste, gizlice",
+    "Yolda, otobüste",
+    "Arkadaşlarımın yanında, belli etmeden"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_pr_04",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "İlk buluşmamızdan sonra eve dönerken nasıl hissediyordun?",
+   "options": [
+    "Uçuyordum",
+    "Kafam biraz karışıktı",
+    "Hemen yazmak istiyordum",
+    "Sakindim, “görelim” diyordum"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_wm_01",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz eski bir mesajımızı neredeyse ezbere bilir?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_wm_02",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir yerden geçerken “Burada şunu yapmıştık” diye başlar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_wm_03",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz telefonun “bir yıl önce bugün” hatırlatmasını hemen öbürüne gönderir?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_ww_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Yıllar önce birbirinize yazdığınız mesajlar karşına çıktı ve biraz utandın. Ne yaparsın?",
+   "options": [
+    "Ekran görüntüsü atar, birlikte güleriz",
+    "Akşam yüksek sesle okumayı öneririm",
+    "Kendime saklar, gülümserim",
+    "Hemen kapatırım, fazla utanç verici"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_ww_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Yeni tanıştığınız bir çift “Nasıl tanıştınız?” diye sordu. Ne yaparsın?",
+   "options": [
+    "Hikâyeyi ben anlatırım",
+    "Sözü sevgilime bırakırım",
+    "Sırayla, birbirimizi düzelterek anlatırız",
+    "Kısa keser, gülümserim"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_an_ww_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Zor bir dönemden kalma bir fotoğrafınız karşına çıktı. Ne yaparsın?",
+   "options": [
+    "O dönemi konuşmayı öneririm",
+    "“İyi ki geçti” diye mesaj atarım",
+    "Bir süre kendi içimde düşünürüm",
+    "Bugünden bir fotoğrafla yan yana koyarım"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_an_ww_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin bir anınızı anlatırken o günle ilgili hiç bilmediğin bir duygusunu söyledi. Ne yaparsın?",
+   "options": [
+    "Akşam baş başa ona sorarım",
+    "Oracıkta “Bunu bilmiyordum” derim",
+    "Gülümseyip dinlerim",
+    "Ben de o günkü hissimi anlatırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, ortak anılarını anlatan sevgilisini arkadaşlarının önünde her yanlış ayrıntıda oracıkta düzeltiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, aynı tartışmayı ikisi de bambaşka hatırlıyor; kimin haklı olduğunu bulmak için eski mesajları açıyorlar.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, çiftin en zor dönemini yıllar sonra arkadaş sofrasında bir şaka gibi anlatıyor; sevgilisi gülmüyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_an_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift birlikteliklerinin hiçbir fotoğrafını paylaşmıyor; bazı arkadaşları ilişkiyi yıllarca bilmiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, eski sevgilisiyle yazışmalarını “hayatımın bir parçası” diyerek silmeden saklıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_an_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift yıldönümünü, tanışma gününü, ilk mesaj gününü ve ilk öpücük gününü ayrı ayrı kutluyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_by_07",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Ayrıldıktan sonra biri, eski sevgilisiyle “bizim yer” dedikleri kafeye yeni sevgilisini götürüyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_by_08",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, yıldönümünü unutan sevgilisine hiçbir şey söylemiyor; bütün gün onun hatırlamasını bekliyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_an_by_09",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, ilişkinin ilk aylarında tuttuğu günlüğü sevgilisine okutuyor; içindeki ilk izlenimler pek de övgü dolu değil.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_gs_01",
+   "family": "daily",
+   "format": "binary",
+   "prompt": "Bir günümüzü yeniden yaşayabilsek: tanıştığımız gün mü, birbirimize ilk kez içimizi döktüğümüz gün mü?",
+   "options": [
+    "Tanıştığımız gün",
+    "İçimizi ilk döktüğümüz gün"
+   ],
+   "daily": true,
+   "depth": 1,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_gs_02",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bir yıl sonra açmak üzere bugün birbirinize kısa birer not yazıp saklamaya ne dersiniz? Notunda neyi hatırlatmak isterdin?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_gs_03",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Birlikte çekildiğimiz en kötü fotoğrafın hikâyesi ne?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_gs_04",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Sana anlattığım çocukluk anılarımdan hangisi aklında en çok kalmış?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_gs_05",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Hayatımızdan tek bir sesi kaydedip saklayabilsek hangisini seçerdin: bir gülüş, bir kapı sesi, bir “günaydın”?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_gs_06",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Birlikte geçirdiğimiz ilk bayramı ya da ilk yılbaşını hatırlıyor musun? Aklında en çok ne kaldı?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_hg_01",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz ilk zamanlarda şimdi olduğundan çok daha çekingendi?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_hg_02",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz ilk buluşmada çok heyecanlıydı ama hiç belli etmedi?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_hg_03",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir anımızı başkasına anlatırken gözleri dolar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_hg_04",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz eski bir kıyafeti “onu ilk buluşmada giymiştim” diye atamaz?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_hg_05",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz sıradan bir günü bile “bunu hatırlayalım” diye fotoğraflar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Eski bir arkadaşın, sevgilinin yıllar önce senin için yaptığı ama hiç bilmediğin bir şeyi anlattı. Ne yaparsın?",
+   "options": [
+    "Hemen sevgilime sorarım",
+    "Akşam sarılıp teşekkür ederim",
+    "Bildiğimi belli etmem, saklarım",
+    "Ona benzer bir sürpriz yaparım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_so_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Telefonun bozuldu ve ilk yılınızın bütün fotoğrafları gitti. Ne yaparsın?",
+   "options": [
+    "O günleri birlikte yeniden anlatırız",
+    "Arkadaşlardan fotoğraf toplarım",
+    "Aynı yerlere gidip yeniden çekeriz",
+    "Üzülürüm ama anılar bizde, derim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_so_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin herkesin bildiği bir anınızı yine anlatmaya başladı; masadakiler bunu daha önce dinledi. Ne yaparsın?",
+   "options": [
+    "Gülümseyip yine dinlerim",
+    "Tatlı bir dille sözünü keserim",
+    "Yeni bir ayrıntı ekleyip tazelerim",
+    "Göz göze gelip işaret ederim"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_so_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir arkadaşın, ilişkinizin başında ona sevgilin hakkında söylediğin bir cümleyi herkesin önünde hatırlattı. Ne yaparsın?",
+   "options": [
+    "Gülerek doğrularım",
+    "Utanırım ama anlatırım",
+    "“Öyle demedim” diye itiraz ederim",
+    "Sonra baş başa anlatırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_yy_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Hangi tür anımız seni hâlâ en çok güldürüyor?",
+   "options": [
+    "Yolda kaybolduklarımız",
+    "Mutfak felaketlerimiz",
+    "Yanlış anlaşılmalar",
+    "Aile yanındaki tuhaf anlar",
+    "Uykusuz gece sohbetleri"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_yy_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Tanışmamız sence en çok neye bağlıydı?",
+   "options": [
+    "Tamamen tesadüfe",
+    "Birimizin cesaretine",
+    "Bir arkadaşın aracılığına",
+    "Küçük bir yanlış anlaşılmaya",
+    "Kaderdi, başka türlü olamazdı"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_yy_03",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "İlk zamanlarda beni etkilemek için sevmediğin hâlde yaptığın bir şey oldu mu?",
+   "options": [
+    "Bir yemeği sevmiş gibi yaptım",
+    "Bir müziği dinledim",
+    "Spora ya da yürüyüşe katıldım",
+    "Erkenden kalktım",
+    "Hayır, hep kendimdim"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_yy_04",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Eski fotoğraflarımıza bakınca en çok neye gülersin?",
+   "options": [
+    "Kıyafetlerimize",
+    "Saçlarımıza",
+    "Pozlarımıza",
+    "Ne kadar heyecanlı göründüğümüze"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_an_yy_05",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Seni bana ilk ne bağlamıştı?",
+   "options": [
+    "Sesin",
+    "Gülüşün",
+    "Kokun",
+    "Bir mesajın",
+    "Bir bakışın"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_rv_v109_who_anilar_01",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz ilk buluşmamızı anlatırken ayrıntıları süsler?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "who_anilar_03",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz ilk mesajı yazıp göndermeden önce daha çok düşünmüştür?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  }
+ ]
+}

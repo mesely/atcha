@@ -24,6 +24,7 @@ export 'components/overlays.dart';
 export 'components/page.dart';
 export 'components/pressable.dart';
 export 'components/progress_rail.dart';
+export 'components/quick_drag.dart';
 export 'components/selection.dart';
 export 'components/shelves.dart';
 export 'components/stats.dart';

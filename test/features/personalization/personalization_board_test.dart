@@ -97,8 +97,21 @@ void main() {
     await tester.tap(find.text('Yeni başladık'));
     await tester.pump();
     expect(tester.takeException(), isNull);
+    // The two-homes row sits under the stages now; the topics are lower.
+    expect(find.text('Ayrı evlerde yaşıyoruz'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Günlük'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pump();
     await tester.tap(find.text('Günlük').first);
     await tester.pump();
+    await tester.scrollUntilVisible(
+      find.textContaining('seçildi'),
+      -200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('3/6 seçildi', findRichText: true), findsNothing);
     expect(find.textContaining('3/6 seçildi'), findsOneWidget);
   });

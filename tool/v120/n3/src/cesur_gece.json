@@ -1,0 +1,797 @@
+{
+ "pack": "cesur_gece",
+ "title": "Cesur Gece",
+ "description": "Daha cesur, daha açık: oyun, kontrol, merak ve rıza. Her adım konuşarak, her adım evetle. İkiniz de yakınlığı açtıysanız.",
+ "tone": "flirty",
+ "intimacy_tier": 3,
+ "is_premium": true,
+ "requires_intimate": true,
+ "questions": [
+  {
+   "id": "v109_cgc_dl_04",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bir gece kontrol sende olsaydı, ilk ne yapardın?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v109_cgc_dl_06",
+   "family": "daily",
+   "format": "text",
+   "prompt": "\"Evet, belki, hayır\" listemizi yazsak, \"belki\" sütununa ne eklerdin?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v109_cgc_wm_05",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz oyunbaz bir emri daha kolay verir?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v109_cgc_ww_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin utanarak bir fantezisini açtı ve bu sana yabancı geliyor. Ne yaparsın?",
+   "options": [
+    "Gülmeden dinler, ne hissettirdiğini sorarım",
+    "Düşünmek için zaman isterim",
+    "Birlikte araştıralım derim",
+    "Kendi sınırımı söylerim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v109_cgc_ww_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir deneyim hiç beklediğin gibi gitmedi. Sonra ne yaparsın?",
+   "options": [
+    "Gülüp geçerim",
+    "Ne olduğunu konuşurum",
+    "Bir daha denemeden önce sınırları belirlerim",
+    "Ona sarılırım"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v112_cg2_dl_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bir gece için ortak bir “dur” işareti seçsek, ne olsun isterdin?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_cg_dl_02",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bir sınırını bilmemi en çok istediğin konu hangisi?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_cg_pr_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Cesur fikirlerin genelde nereden gelir?",
+   "options": [
+    "Bir film ya da diziden",
+    "Okuduğum bir şeyden",
+    "Bir rüyadan",
+    "Sevgilimle konuşurken",
+    "Kendiliğinden"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_cg_pr_03",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bir fantezini anlatınca en çok hangi karşılığı görmek istersin?",
+   "options": [
+    "Merakla soru sorulmasını",
+    "Gülümseyip düşünülmesini",
+    "Onun da bir şey anlatmasını",
+    "Hemen “deneyelim” denmesini"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "responsiveness",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_cg_pr_04",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "“Belki” dediğin bir şeyi “evet”e çevirmek için neye ihtiyacın olur?",
+   "options": [
+    "Daha çok konuşmak",
+    "Küçük bir deneme",
+    "Biraz zaman",
+    "Doğru bir an"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_cg_pr_05",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Seni hem utandıran hem heyecanlandıran hangisi?",
+   "options": [
+    "Sevgilimin beni seyretmesi",
+    "İstediğimi yüksek sesle söylemek",
+    "Gözlerimin bağlı olması",
+    "Rol yapmak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_cg_sr_02",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Sevişirken hangi duyun seni en çok etkiler?",
+   "options": [
+    "Dokunma",
+    "Duyma",
+    "Görme",
+    "Koku",
+    "Tat"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_cg_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Hangi rol oyunu sana daha çekici gelir?",
+   "options": [
+    "Yeni tanışmış iki yabancı",
+    "Uzun ayrılıktan dönen sevgililer",
+    "Otel odasında gizli buluşma",
+    "Bir masaj seansı",
+    "İlk buluşmamızı yeniden oynamak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_cg_sr_04",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Hangi cümleyi duymak ya da söylemek seni daha çok heyecanlandırır?",
+   "options": [
+    "“Yavaş yavaş soyun”",
+    "“Gözlerini kapat”",
+    "“Dokunma, bekle”",
+    "“Yanıma gel”",
+    "“Bana ne istediğini anlat”"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_cg_sr_05",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Cesur bir gecede en çok hangi duyguyu yaşamak istersin?",
+   "options": [
+    "Merak",
+    "Teslimiyet",
+    "Oyunbazlık",
+    "Güç",
+    "Şaşkınlık"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_cg_sr_08",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Cesur bir şey denerken en çok neyden çekinirsin?",
+   "options": [
+    "Komik duruma düşmekten",
+    "Hoşuma gitmemesinden",
+    "Onu kırmaktan",
+    "Sonrasında garip hissetmekten",
+    "Kontrolü kaybetmekten"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_cg_sr_09",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Seni en çok hangi söz cesaretlendirir?",
+   "options": [
+    "“Ne istersen”",
+    "“İstemezsen sorun değil”",
+    "“Sana güveniyorum”",
+    "“Birlikte deneriz”",
+    "“Merak ediyorum”"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_cg_sr_10",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir fantezinin hangi kısmı sana en çekici gelir?",
+   "options": [
+    "Hikâyesi",
+    "Mekânı",
+    "Gizemi",
+    "Yasak hissi",
+    "İçindeki oyun"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_cg_wm_01",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir rol oyununda karakterden önce çıkıp güler?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_cg_wm_02",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz yeni bir şeyi denemeden önce internette araştırır?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_cg_wm_03",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir fanteziyi anlatırken daha çok kızarır?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_cg_wm_04",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir fikre önce “belki” deyip sonra en çok heveslenen olur?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_cg_wm_05",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz cesur bir planı günler öncesinden ima etmeye başlar?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_cg_wm_07",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz yeni bir oyuna komik bir isim koymaya bayılır?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_cg_ww_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir oyunun tam ortasında ikiniz de gülme krizine girdiniz. Ne yaparsın?",
+   "options": [
+    "Gülmeye devam eder, oyunu bırakırım",
+    "Gülüp kaldığımız yerden devam ederim",
+    "Sarılıp başka bir şeye geçerim",
+    "“Bir dahakine” diye not alırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_cg_ww_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Denemek istediğin bir şeye sevgilin “belki” dedi. Ne yaparsın?",
+   "options": [
+    "Acele etmeden beklerim",
+    "Onu neyin düşündürdüğünü sorarım",
+    "Daha küçük bir adım öneririm",
+    "Konuyu ona bırakırım"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_cg_ww_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Arkadaş ortamında cesur bir konu açıldı ve sevgilin aranızdan bir şeyi ima etti. Ne yaparsın?",
+   "options": [
+    "Gülüp konuyu değiştiririm",
+    "Göz göze gelir, sonra konuşuruz",
+    "Ben de şakayla karşılık veririm",
+    "Eve dönünce sınırımı söylerim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisiyle yaşadığı cesur bir geceyi en yakın arkadaşına ayrıntısıyla anlatıyor; “ondan hiçbir şey saklamam” diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisine sormadan bir yetişkin oyuncağı sipariş edip sürpriz yapıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, cesur bir şeyi denemeden önce bir kadeh içmeyi alışkanlık edinmiş; “ancak öyle rahatlıyoruz” diyorlar.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, yakınken birbirinin fotoğrafını çekiyor; fotoğraflar ikisinin telefonunda, şifreli bir klasörde duruyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin yalnızca bir kez, yarı şaka anlattığı bir fanteziyi doğum gününde sürprizle gerçekleştiriyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "responsiveness",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çiftte biri, bir kez denedikleri şeyden hoşlanmadığını söylüyor; öteki “bir şans daha” istiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_by_07",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, yakınken birkaç dakikada bir durup sevgilisine “iyi misin?” diye soruyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_by_08",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift ayda bir “sürpriz gecesi” yapıyor: sırayla biri planlıyor, öteki ne olacağını ancak o akşam öğreniyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_expansion",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_by_09",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisi kabul ettiği bir şeyin ortasında “dur” deyince bozuluyor ve bunu belli ediyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "repair",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_hg_01",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir fikri açmadan önce günlerce kafasında prova yapar?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_hg_02",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir mağazada cesur bir şeye bakarken yakalansa daha çok kızarır?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_hg_03",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir oyunda kaybetmeyi gizliden gizliye daha çok sever?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin cesur bir şey önerdi; merak ediyorsun ama bu hafta hiç havanda değilsin. Ne yaparsın?",
+   "options": [
+    "Bir tarih veririm, merakımı da söylerim",
+    "“Önce konuşalım” derim",
+    "Küçük bir parçasını hemen denerim",
+    "“Havam gelince ben açarım” derim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_so_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir fantezini anlattın, sevgilin güldü; alay mı, şaşkınlık mı anlayamadın. Ne yaparsın?",
+   "options": [
+    "Ben de gülerim, sonra sorarım",
+    "Hemen “Neden güldün?” derim",
+    "Konuyu kapatırım",
+    "Biraz kırılırım, sonra söylerim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "responsiveness",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_so_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Cesur bir gece çok güzel geçti ama ertesi gün sevgilin bundan hiç söz etmiyor. Ne yaparsın?",
+   "options": [
+    "Ben açar, ne hissettiğini sorarım",
+    "İmalı bir mesaj atarım",
+    "O açana kadar beklerim",
+    "Bir sonrakini planlarım"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_so_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin bir oyunda kontrolü senin almanı istedi ama sen bunda hiç rahat değilsin. Ne yaparsın?",
+   "options": [
+    "Denerim, beğenmezsem söylerim",
+    "Rahat olduğum küçük bir kısmını alırım",
+    "Neden istediğini sorarım",
+    "“Şimdilik bana göre değil” derim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_so_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin, bir zamanlar “asla” dediğin bir şeyi şakayla yeniden sordu. Ne yaparsın?",
+   "options": [
+    "Gülüp yine “asla” derim",
+    "Fikrim değişti mi, düşünürüm",
+    "Neden yeniden sorduğunu merak ederim",
+    "Bu sorunun beni zorladığını söylerim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_sr_01",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir oyunu hangi yasak daha heyecanlı kılar?",
+   "options": [
+    "Konuşmak yasak",
+    "Dokunmak yasak",
+    "Gözler kapalı",
+    "Süre sınırı",
+    "Sırayla dilek hakkı"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_sr_02",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Cesur bir gece için en çekici davet hangisi?",
+   "options": [
+    "Sabah gelen bir ipucu",
+    "Yastıkta bir not",
+    "Yemekte bir göz kırpma",
+    "Kulağa söylenen bir şifre",
+    "Hiçbir uyarı olmadan"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir rol oyununda en çok hangi ayrıntı seni içine çeker?",
+   "options": [
+    "Uydurma bir isim",
+    "Bir kıyafet",
+    "Bir hikâye",
+    "Başka bir oda",
+    "Farklı bir ses tonu"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_yy_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Cesur bir gecenin ertesi sabahı en çok ne hissedersin?",
+   "options": [
+    "Gülümseten bir utanç",
+    "Yeniden isteme",
+    "Biraz kafa karışıklığı",
+    "Ona her zamankinden yakın",
+    "Hiçbir şey olmamış gibi"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_yy_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "“Hayır” demek sana en çok ne zaman zor gelir?",
+   "options": [
+    "Onu çok heyecanlı görünce",
+    "Daha önce “evet” dediysem",
+    "Tam ortasındayken",
+    "Bir süredir yakınlaşmadıysak",
+    "Hiç zorlanmam"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_yy_03",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bir oyunda hangi rol sana daha çok yakışır?",
+   "options": [
+    "Kuralı koyan",
+    "Kurala uyan",
+    "Kuralı bozan",
+    "Hakem",
+    "Kenardan izleyen"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_yy_04",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Cesur bir şeyi denemeden önce en çok neyi bilmek istersin?",
+   "options": [
+    "Ne kadar süreceğini",
+    "Her an durabileceğimizi",
+    "Onun neden istediğini",
+    "Kimsenin bilmeyeceğini",
+    "Sonra konuşacağımızı"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "sexual_communication",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_yy_05",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Sevgilinin bir fantezisini duyunca ilk ne hissedeceğini düşünüyorsun?",
+   "options": [
+    "Merak",
+    "Gurur, bana açıldı diye",
+    "Biraz kıskançlık",
+    "Şaşkınlık",
+    "Heyecan"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "responsiveness",
+   "tone": "flirty"
+  },
+  {
+   "id": "v120_n2_cg_yy_06",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Cesur bir anı en hızlı ne bozar?",
+   "options": [
+    "Telefonun çalması",
+    "Bir kahkaha",
+    "Yanlış bir şarkı",
+    "Komşunun sesi",
+    "Fazla ciddiyet"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "flirty"
+  }
+ ]
+}

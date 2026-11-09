@@ -1,0 +1,43 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_gl_gs_01	94	92	93	90	93	88	1	Doğal ve esprili ('deyip durduğumuz'); ertelenmiş ortak hayali bugüne çekiyor, uzak mesafede çok güçlü. P6'da hafif sitem tınısı. Geçer.
+v120_n3_gl_gs_02	93	93	94	90	91	84	1	Sıcak, an çağıran güçlü soru; P2'ye 'yaşlanınca' erken, kavgalı P6'da an bulmak zor. Sınırda geçer.
+v120_n3_gl_gs_03	94	90	90	90	94	89	1	Sade, evrensel, iyi haber çağırıyor; 'sen'e dönük, merak ve bağ sınırda. Geçer.
+v120_n3_gl_ht_02	92	90	90	94	94	89	1	Gerçek ikilik, kişiliği açıyor ('nazar' kültüründe de canlı). by_07 ile aynı eksen; aynı gün gelmesin. Geçer.
+v120_n3_gl_ht_03	87	89	89	87	94	83	0	'Hayali büyük/küçük yaşamak' soyut ve çeviri gibi; seçenekler ('Bekler, büyük yaşarım') hantal, P3/P8 takılır (D ve K 90 altı). Somut bir hayale bağlanırsa geçer: 'Hayalindeki tatil: yıllarca biriktirip büyüğü mü, bu yaz küçüğü mü? // Biriktirip büyüğü // Bu yaz küçüğü'.
+v120_n3_gl_ht_04	96	90	90	97	92	87	1	Gerçek ve dengeli ikilik, hemen cevaplanır; bilinen bir soru olduğu için merak/bağ sınırda; ev teması hg_07 ile yakın. Geçer.
+v120_n3_gl_ht_05	93	92	92	96	91	87	1	Dengeli değer ikiliği, P8 için çok canlı. by_03 talk'ı ile aynı ev/macera ekseni; aynı turda gelmesin. Geçer.
+v120_n3_gl_ht_06	94	92	91	96	90	86	1	Gerçek ikilik, kendini açtırıyor; P4 ve P5 için yüklü (kim taşınacak) ama çerçeve kişisel, suçlamıyor. Geçer.
+v120_n3_gl_ht_12	92	95	91	96	93	89	1	Taze, oyunbaz ikilik; eşin cevabı gerçekten merak ediliyor, kaygı/merak farkını konuşturuyor. Geçer.
+v120_n3_gl_ht_14	92	94	92	90	92	85	1	Taze ve sohbet açan ikilik ('ne?' sorusu kendiliğinden geliyor); P6'da 'çıkarmak' hafif kaygı uyandırabilir. Geçer.
+v120_n3_gl_ht_15	94	90	90	95	94	87	1	Gerçek ikilik, yorgun çiftler için de çekici; P3'te cevap biraz belli, merak/bağ tam sınırda. Geçer.
+v120_n3_gl_ht_16	87	89	90	93	91	86	0	'İleride doğum günlerimiz' zorlama; bugün de geçerli bir tercih konuya iliştirilmiş, kimse böyle sormaz (D 90 altı). by_05 ile doğum günü teması örtüşüyor. 'İleride' atılıp başka bir pakete taşınmalı ya da atılmalı.
+v120_n3_gl_ht_17	91	91	92	87	86	74	0	İkilik belirsiz (değişmek iyi mi kötü mü?), 'aynı mı kalırız' benzerlik yarışı kuruyor; P6'da 'çok değişmiş oluruz' uzaklaşma korkusu açar (G<80). Açık uçlu bir merdivene çevrilirse geçebilir: 'On yıl sonra bizde neyin hiç değişmemesini isterdin?'
+v120_n3_gl_hg_01	95	90	90	96	94	90	1	Sevimli, gülümseterek tartışılır; gs_01 ile aynı cümle ailesi ama biçim farklı. Geçer.
+v120_n3_gl_hg_02	91	92	91	95	92	85	1	Hayalci ile pratik olanı şakayla ayırıyor; P6'da 'hayallerimi hep sorguluyorsun' sitemine kayabilir. Sınırda geçer.
+v120_n3_gl_hg_03	96	94	90	97	91	86	1	Komik ve sıcak, birlikte yaşlanmayı sezdiriyor; P3'te hafif dedikodu tınısı. Geçer.
+v120_n3_gl_hg_04	96	90	91	97	94	89	1	Doğal, gülümseten, ortak heves; bağ sınırda. Geçer.
+v120_n3_gl_hg_05	92	88	88	95	94	87	0	Sevimli ama uzun çiftler cevabı biliyor, konuşma bir gülüşte bitiyor (M ve B 90 altı); 'eskide takılı kalmak' ile 'sadakat' arasında anlamı da kaygan. Atılmalı ya da daha az görünür bir huya çevrilmeli.
+v120_n3_gl_hg_06	94	92	90	95	91	88	1	Çok tanıdık, gülümseten bir an; harcama dürtüsünü hafif tiye alıyor ama suçlamıyor. Geçer.
+v120_n3_gl_hg_07	94	91	90	96	92	90	1	Tanıdık, sevimli bir hayal anı; ht_04 ile ev teması yakın ama biçim farklı. Geçer.
+v120_n3_gl_hg_08	95	93	93	96	96	93	1	Sıcak, her yaşa uygun, gülümseten. Geçer.
+v120_n3_gl_by_01	90	94	92	92	90	82	1	Gerçekten tartışmalı (gri-kırmızı), P2/P4 için çok canlı; talk uzun ve biraz resmî ('değiştirebilecek'), P6'da 'bana söylemiyorsun' kavgasını açabilir. Sınırda geçer.
+v120_n3_gl_by_03	93	94	91	93	90	84	1	Öneri olduğu için gerçekten gri, talk doğal. Ancak talk ht_05 ile aynı ev/macera ekseni; P3 için birikim konusu hassas. Sınırda geçer, ht_05 ile aynı tura konmamalı.
+v120_n3_gl_by_04	93	94	95	92	92	87	1	Gerçekten gri; talk heves mi gerçekçilik mi ihtiyacını sıcak biçimde konuşturuyor (Gable). Güçlü. Geçer.
+v120_n3_gl_by_05	91	95	93	92	91	81	1	Ritüel mi baskı mı, gerçekten gri; talk bizim en iyi sorulardan birine yakın. P6'da hafif baskı tınısı. Sınırda geçer.
+v120_n3_gl_by_06	93	92	93	90	91	85	1	Durum P2 için çok canlı ve gerçekten gri; talk hafıza istiyor, P8 ve P3'te kolaylık düşüyor ama ortalama tutuyor. Sınırda geçer.
+v120_n3_gl_by_07	93	90	90	93	92	88	1	Bizdeki 'nazar' kültürüyle gerçekten gri; talk tek ve sıcak. ht_02 ile aynı 'anlat mı sakla mı' ekseni; aynı gün gelmesin. Sınırda geçer.
+v120_n3_gl_by_08	94	94	91	92	90	80	1	Özerklik üzerine gerçekten tartışmalı, talk yumuşak ve merak ettiren; P6'da terk edilme kaygısına dokunabilir (sınırda). Geçer.
+v120_n3_gl_fe_01	90	94	95	91	94	90	1	Doğal, sıcak, tam Algoe çizgisinde ('söz ederken' hafif yazı dili). Geçer.
+v120_n3_gl_fe_02	91	90	94	92	93	90	1	Takdir dolu, hedefe emek vermeyi görüyor; fe_01'e yapıca yakın (aynı turda gelmesin), 'etkileyen' biraz resmî. Sınırda geçer.
+v120_n3_gl_fe_03	91	91	94	86	88	76	0	'Ne zaman fark ettin?' belirli bir an istiyor; bulamayan eş, planı yapanı kırar: P6'da sınav gibi (G<80), K 90 altı. Alışkanlığa çevrilirse geçebilir: 'Partnerinin plan yaparken seni de düşündüğünü en çok nereden anlıyorsun?'
+v120_n3_gl_fe_04	92	95	95	90	93	89	1	Taze ve çok sıcak; eşin hayallerini gördüğünü gösteriyor, cevap merak ettiriyor. Geçer.
+v120_n3_gl_fe_05	90	92	94	90	91	84	1	Güven veren takdir; 'geleceğe bakışında' biraz soyut, P3/P8 için kolaylık sınırda; P6'da rahatlatan bir şey bulamamak riski. Sınırda geçer.
+v120_n3_gl_md_01	95	94	91	94	96	91	1	Eğlenceli, kolay, her yaşa uygun ilk basamak. Geçer.
+v120_n3_gl_md_02	87	89	90	88	94	85	0	'Gerçekten iyi olmak istediğin bir şey' İngilizce 'get good at'in çevirisi gibi; 'iyi olmak' sağlık mı ustalık mı belirsiz (D, K 90 altı). md_10 ile de aynı 'önümüzdeki yıllarda' kalıbı. 'Önümüzdeki yıllarda ustalaşmak istediğin bir şey var mı?' olursa geçebilir.
+v120_n3_gl_md_03	92	92	95	90	94	89	1	Ritüel sorusu, bağ yüksek (Fiese); 'gelenek' biraz resmî, kolaylık sınırda. Geçer.
+v120_n3_gl_md_04	95	92	93	91	93	90	1	Doğal, yenilik çağırıyor (Aron); gs_01 ile aynı alana yakın, aynı gün gelmesin. Geçer.
+v120_n3_gl_md_05	95	96	97	91	90	81	1	Çok sıcak ve merak ettiren; P2 için erken, P6 için hassas (sınırda). Pakette yaşlılık teması yoğun. Geçer.
+v120_n3_gl_md_07	93	93	93	90	93	90	1	Doğal, kendini açtırıyor, desteğe zemin hazırlıyor. Geçer.
+v120_n3_gl_md_08	92	97	96	90	92	87	1	Derin ve çok merak ettiren; 'var mı' kaçış payı bırakıyor, depth 3 için yerinde. Geçer.
+v120_n3_gl_md_09	95	90	94	92	92	89	1	Yalın ve dürüst; cevaplar biraz tahmin edilebilir ama yan yana gelince destek konuşması açıyor. Geçer.
+v120_n3_gl_md_10	92	94	93	91	93	89	1	'Ukde kalmak' doğal deyim, merak yüksek; Gen Z'ye biraz eski. Geçer.

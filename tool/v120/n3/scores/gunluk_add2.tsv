@@ -1,0 +1,46 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_gn_gx_03	91	90	93	90	94	83	1	Somut ve işe yarar bir destek bilgisi; Tolga için bile baskısız.
+v120_n3_gn_gx_04	95	90	92	93	95	84	1	Kimi ilgi ister kimi yalnızlık; gerçekten öğretici ve herkese uygun.
+v120_n3_gn_gx_05	92	91	91	91	93	84	1	Hafif ve sıcak; yan yana cevaplar küçük bir şımartma fikri doğuruyor.
+v120_n3_gn_gx_14	93	90	95	90	93	83	1	Klasik ama Burcu ile Tolga için tam ihtiyaç duyulan bir destek sorusu.
+v120_n3_gn_gx_28	91	93	90	90	91	81	1	Oyunbaz ve kolay; kavgalı çiftte ufak bir iğneleme riski sınırda kalıyor.
+v120_n3_gn_gx_39	92	95	95	90	93	82	1	Takdir içeren, eşin cevabını gerçekten merak ettiren güçlü bir soru.
+v120_n3_gn_gx_41	94	96	93	90	93	83	1	Eşin seni dışarıya nasıl anlattığını merak ettiren sıcak bir soru.
+v120_n3_gn_gx_43	93	95	92	91	90	81	1	Şefkatli bir takılma; çiftler gülerek cevaplar.
+v120_n3_gn_gx_49	92	91	93	90	94	83	1	Değer verildiğini hissettiren, kolay cevaplanan bir soru.
+v120_n3_gn_gx_51	94	88	89	93	95	83	0	Cevap çoğunlukla 'yemeğe çıkmak'; eşin cevabı merak ettirmiyor.
+v120_n3_gn_gx_54	94	93	94	90	93	83	1	Aynı anı seçip seçmediğinizi görmek merak ve sıcaklık yaratıyor.
+v120_n3_gn_gx_56	96	88	89	95	96	82	0	Rutin gün özeti; Selman-Hilal ve Ece-Kerem klişe bulur, merak düşük.
+v120_n3_gn_gx_61	95	93	92	90	94	82	1	Eşin dünyasına davet; çoğu kişi hemen bir şey bulur.
+v120_n3_gn_gx_74	93	93	94	90	92	80	1	Tatlı ve merak ettirici; yeni ya da çocuklu çiftte 'yok' riski sınırda.
+v120_n3_gn_gx_75	93	93	95	90	93	82	1	Ortak geçmişi olumlu çerçeveliyor; her yaşta çiftte konuşma açar.
+v120_n3_gn_gx_76	92	94	89	90	89	78	0	Kavgalı ya da yorgun çiftte eşin hayatına sitem fırsatına dönebiliyor.
+v120_n3_gn_gx_77	89	92	93	87	93	79	0	Uzun, edebi cümle ve belirli bir gün hatırlatma yükü; kolaylık düşük.
+v120_n3_gn_gx_78	95	91	90	93	95	83	1	Kolay ve eğlenceli; aynı yemeği seçip seçmemek konuşma açıyor.
+v120_n3_gn_gx_79	93	95	93	90	94	83	1	Takdiri dolaylı ve sıcak veriyor; eşin cevabı merak ettiriyor.
+v120_n3_gn_gx_80	93	95	95	90	94	83	1	Kısa ve doğrudan; Burcu-Tolga gibi çiftlere somut bir yol gösteriyor.
+v120_n3_gn_gx_81	95	90	92	92	94	83	1	Uzak mesafede de işliyor; aynı yeri seçme heyecanı merakı taşıyor.
+v120_n3_gn_gx_82	92	94	94	90	94	82	1	Eşin hayatına kattığın ilkleri görmek sıcak ve merak ettirici.
+v120_n3_gn_gx_83	89	92	91	88	93	80	0	'Küçük macera' Ayşe-Murat ve Nermin-Ahmet'e yapay geliyor; gy_01 ile örtüşüyor.
+v120_n3_gn_gx_84	92	96	94	88	93	79	0	Güçlü merak ama bir dakikada cevap bulmak Tolga ve Nermin-Ahmet için zor.
+v120_n3_gn_gx_85	96	89	90	94	96	83	0	Rutin gün özeti; gx_56 ile neredeyse aynı, merak eşiğin altında.
+v120_n3_gn_gx_86	94	95	93	90	91	80	1	Tahmin oyunu merak yaratıyor; kavgalı çiftte yanlış tahmin riski sınırda.
+v120_n3_gn_gx_87	93	89	88	91	95	82	0	Belirsiz 'şeyler'; cevap tahmin edilebilir, bağ zayıf.
+v120_n3_gn_gx_88	93	88	90	92	92	81	0	Cevap çoğunlukla 'kahvaltı'; uzak mesafeli çiftte boşlukta kalıyor.
+v120_n3_gn_gx_89	93	93	90	91	95	82	1	Doğal bir paylaşım daveti; örnekler seçenek değil, ipucu.
+v120_n3_gn_gx_90	94	95	93	90	94	83	1	Eşin üzerindeki iz merak ettiriyor; her çifte güvenli.
+v120_n3_gn_gx_91	89	91	94	88	89	78	0	Uzak mesafeli çiftte cevapsız kalıyor; Burcu için sessizlik hassas konu.
+v120_n3_gn_gx_92	92	95	95	90	92	82	1	Farkı olumlu çerçeveliyor; eşin neyi sevdiğini görmek merak ettiriyor.
+v120_n3_gn_gx_93	93	90	94	90	91	80	1	Sakinleştiren şeyi öğrenmek değerli; uzak mesafede 'yanımdayken' sınırda.
+v120_n3_gn_gx_94	91	94	96	90	94	82	1	İlişkinin biricikliğini öne çıkaran, bağı güçlendiren bir soru.
+v120_n3_gn_gx_95	95	95	90	94	92	81	1	Eğlenceli bir açılış; isim ve hikâyesi gülerek konuşulur.
+v120_n3_gn_gx_96	89	95	93	88	93	79	0	'Hakkında' eksik özneli ve uzun ilişkilerde bir dakikada cevap çıkmıyor.
+v120_n3_gn_gx_97	95	96	94	91	94	84	1	Kısa, sıcak, eşin cevabını görmek için sabırsızlandırıyor.
+v120_n3_gn_gx_98	91	88	92	90	93	81	0	Cevap çoğunlukla 'seni seviyorum'; tahmin edilebilir, merak düşük.
+v120_n3_gn_gx_99	90	92	95	90	93	82	1	Empatik ve işe yarar; Burcu-Tolga için özellikle değerli.
+v120_n3_gn_gy_01	94	92	93	90	94	82	1	Ortak bir anıyı neşeyle hatırlatıyor; aynı anı seçmek merak ettiriyor.
+v120_n3_gn_gy_02	96	88	89	93	96	82	0	Rutin haftalık özet; bağ ve merak eşiğin altında.
+v120_n3_gn_gy_03	92	94	92	90	93	82	1	Şefkatli bir takılma; eşin cevabı gülümsetiyor.
+v120_n3_gn_gy_04	94	96	95	88	93	79	0	Romantik ama Nermin-Ahmet ve Ayşe-Murat için hatırlaması zor.
+v120_n3_gn_gy_05	94	89	89	92	91	80	0	Cevap tahmin edilebilir ('deniz'); çocuklu çiftte tatil hassas.
+v120_n3_gn_gy_06	89	93	93	87	88	77	0	Kavgalı ya da yorgun çiftte boşluk ve sitem hissi doğurabiliyor.

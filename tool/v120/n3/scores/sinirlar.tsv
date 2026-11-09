@@ -1,0 +1,45 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_si_gs_01	92	93	92	90	93	82	1	Doğal, eşin hangi yazısız kuralı seçtiği merak ediliyor. 7 aylık P2'de kural bulmak biraz düşündürüyor; sınırda geçiyor.
+v120_n3_si_gs_02	94	95	90	92	92	81	1	Şakacı, sevimli itiraf; yan yana gülümsetiyor. P6'da Burcu için hafif, P3'te evde yalnız kalmak nadir ama cevaplanır.
+v120_n3_si_gs_03	91	91	93	90	93	83	1	Kendi alanını yargısız konuşturuyor; P6'da Tolga için nazik kapı. İçgözlem istiyor ama cevap çabuk geliyor.
+v120_n3_si_gs_04	92	93	95	90	91	82	1	Sıcak, anı çağıran, konuya (güven) oturan soru; kavgalı P6 bile olumlu bir ana bakıyor.
+v120_n3_si_gs_05	93	90	91	91	92	81	1	Kendine ayrılan zamanı kutluyor. P3 yorgun ebeveynlerde cevap bulmak bir an sürüyor; merak sınırda.
+v120_n3_si_gs_06	93	93	91	92	91	82	1	Doğal, keyifli, eşi tanıtan küçük itiraf. P6'da hafif savunmacı okunabilir ama suçlamıyor.
+v120_n3_si_ht_01	95	92	90	97	93	84	1	Gerçek ikilik, P4 uzak mesafe için de anlamlı; kısa ve sohbet açıyor.
+v120_n3_si_ht_02	93	93	91	95	90	82	1	Kaygı/sakinlik farkını hafifçe açıyor; P6 için değerli. 'Meşguldür' biraz makbul cevap gibi duruyor; sınırda geçiyor.
+v120_n3_si_ht_03	94	94	90	95	92	83	1	Eğlenceli, doğal, iki taraf da makul; eşin ne seçtiği merak ediliyor.
+v120_n3_si_ht_05	93	91	90	96	90	80	1	Konunun özünde, gerçek bölünme var. P4 aynı mekânda değil, P6'da güven hassas; sınırda geçiyor.
+v120_n3_si_ht_06	91	92	92	95	92	83	1	Gerçek ikilik, yakınlık ihtiyacını konuşturuyor. 'Biri' biraz genel ama doğal.
+v120_n3_si_ht_07	92	92	91	95	90	80	1	Konunun tam kalbi, gerçek tartışma. P6'da kontrol hissi, P8'de teknoloji uzaklığı; sınırda geçiyor.
+v120_n3_si_ht_09	94	93	91	96	91	81	1	Sevimli, gerçek ikilik. P4 uzaktan yalnızca hayal edebiliyor; sınırda geçiyor.
+v120_n3_si_ht_10	95	89	85	97	92	78	0	Bireysel bir telefon sorusu, ilişkiye dokunmuyor (B 85); P4 için ikisi de 'ceza' der, merak düşük. Geçmesi için ilişkisel yap: 'Birlikte telefonsuz bir gün: harika fikir mi, ceza mı?'
+v120_n3_si_ht_12	95	92	90	97	94	84	1	Oyunbaz, ilişkisel küçük sınır; gülümseterek tartışılıyor.
+v120_n3_si_ht_13	94	94	93	94	91	82	1	Gerçek ikilik, derin ama hafif; eşin cevabı çok merak ediliyor.
+v120_n3_si_ht_14	90	86	89	92	91	79	0	Klişe; seçenekler birbirini dışlamıyor ('Kendi çevremiz de' her iki tarafı da kapsıyor), sahte ikilik; P3 ve P4'te merak düşük. Geçmesi için: 'Çoğu ortak // Herkesin kendi çevresi' ve daha somut istem.
+v120_n3_si_hg_01	96	93	90	97	94	84	1	Sevimli, cinsiyet varsaymıyor, ikisi de gülerek tartışır.
+v120_n3_si_hg_02	95	94	90	97	92	82	1	Şakacı (sürpriz hediye çağrışımı); kıskançlık paketinde P6'da hafif şüphe çağrışımı var ama sevimli kalıyor.
+v120_n3_si_hg_03	95	93	91	96	92	83	1	Sıcak, kendine gülen bir kusur, suçlamıyor. md_05 ile tema yakın ama biçim ve açı farklı.
+v120_n3_si_hg_04	94	95	94	95	93	84	1	Özlemi tatlı taşıyor; P4 için bile anlamlı.
+v120_n3_si_hg_05	96	94	90	97	94	85	1	Komik, tanıdık, suçlamasız.
+v120_n3_si_hg_06	93	88	88	94	93	82	0	Cevap çoğu çift için baştan belli (içe dönük olan), merak düşük; hg_05 ve hg_07 ile aynı 'kalabalıktan kaçma' teması. Geçmesi için daha şaşırtıcı bir davranış seç ya da at.
+v120_n3_si_hg_07	94	92	90	95	90	80	1	Komik ve tanıdık; P4 gözlemleyemez, P6'da 'odadan çıkma' gizlilik çağrışımı; sınırda geçiyor.
+v120_n3_si_by_01	93	95	92	93	91	82	1	Gerçekten gri, talk satırı ikiliye çok iyi dönüyor.
+v120_n3_si_by_02	94	95	92	93	91	82	1	Tartışmalı, talk 'hangi aşamada' sorusuyla suçlamasız konuşturuyor.
+v120_n3_si_by_03	94	94	91	95	92	83	1	Herkesin sınırı farklı, gerçekten tartışmalı; talk net.
+v120_n3_si_by_04	94	93	91	95	93	84	1	Hafif, komik, gri; talk sıcak.
+v120_n3_si_by_05	94	95	92	94	90	80	1	Tartışmalı ve konuya uygun; P7'de iş yerinde açılmamış olmak hassas olabilir, sınırda geçiyor.
+v120_n3_si_by_06	94	94	91	94	90	80	1	Masum merak mı ihlal mi, gerçekten gri; P6'da tetikleyici olabilir ama talk suçlamasız.
+v120_n3_si_by_07	94	93	90	93	92	81	1	Tartışmalı, sevimli gerekçe; P8 sosyal medyayı az kullanıyor ama talk cevaplanabilir.
+v120_n3_si_by_08	94	95	92	92	90	81	1	Gerçekten tartışmalı; talk önemli bir konuşmayı açıyor, suçlamıyor.
+v120_n3_si_fe_01	90	94	94	90	93	82	1	Güzel takdir; cümle biraz uzun ve iç içe, sınırda doğal. fe_02 ve md_08 ile tema yakın ama açı farklı.
+v120_n3_si_fe_02	90	91	93	90	92	80	1	Sıcak, eşi tanıtan gözlem. 'döndüğündeki' biraz yazı dili; P4 uzaktan ancak telefondan görebiliyor; sınırda geçiyor.
+v120_n3_si_fe_05	91	91	94	87	89	77	0	'Hiç sorgulamadan' çıtayı çok yükseltiyor; P6 gibi kavgalı çiftte böyle an bulamamak hem zorluyor (K 77) hem de puanlama hissi veriyor. Geçmesi için: 'Bir kararında partnerinin arkanda durduğu hangi an aklında kaldı?'
+v120_n3_si_fe_06	93	91	93	92	94	84	1	Kendi alanını takdirle görmeye çeviriyor, konuya çok uygun.
+v120_n3_si_md_01	94	93	91	94	92	82	1	Nostaljik, keyifli, alan kavramına zarif giriş.
+v120_n3_si_md_02	92	88	88	91	90	78	0	Evet/hayır ile kapanıyor, kapı yazısı batılı bir ergen klişesi ve kendi odası varsayıyor; P3 ve P8'de karşılığı zayıf. Geçmesi için: 'Ergenlikte kendine ait bir alanın var mıydı, neresiydi?'
+v120_n3_si_md_03	95	91	90	95	93	82	1	Eğlenceli nostalji, konuya (telefon) bağlı; ikinci yarı hikâye çağırıyor. P8 için ilk telefon geç geldi ama cevaplanır.
+v120_n3_si_md_04	93	94	92	91	92	82	1	Merak uyandıran, kimlik ve arkadaşlık üzerine güzel orta basamak.
+v120_n3_si_md_05	94	93	92	91	90	80	1	Kısa, derin, doğal. P5'te aile baskısına dokunabilir; sınırda geçiyor.
+v120_n3_si_md_06	92	94	93	91	93	83	1	İmgeli ama doğal, hikâye çağırıyor.
+v120_n3_si_md_08	92	95	96	90	91	81	1	Derin ve sıcak; P6'da cevap zor olabilir ama olumlu çerçeveli.
+v120_n3_si_md_09	91	94	96	90	91	81	1	Karşılık ihtiyacını doğrudan, suçlamasız soruyor; P2 dilinde de doğal ('iyi gelmedi').

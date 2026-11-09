@@ -1,0 +1,43 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_pa_gs_01	94	91	90	94	92	84	1	Nostaljik ve sıcak; bakkal, şeker, kırtasiye anıları her kuşakta var, eşin cevabı merak edilir. Harçlığı olmayanlar için G biraz düşük ama geçer.
+v120_n3_pa_gs_02	95	91	90	95	95	85	1	Sade, hemen akla gelir; küçük sevinçler yan yana gelince eşin zevkini gösterir. B sınırda, md_01 ile aynı haftaya düşmesin.
+v120_n3_pa_gs_03	94	93	91	92	91	84	1	Çocukluk koşullarını yumuşakça açar, eşin cevabı gerçekten merak edilir. gs_01 ve md_04 ile aynı çocukluk alanında; aynı haftaya düşmesin.
+v120_n3_pa_ht_01	94	90	90	96	94	84	1	Gerçek ikilik, doğal; "kenara koyarım" biraz sosyal açıdan makbul taraf olsa da iki taraf da savunulur.
+v120_n3_pa_ht_02	95	94	92	97	96	87	1	Tam ikilik; eşin cevabı doğrudan işe yarar ve merak edilir.
+v120_n3_pa_ht_03	92	91	90	95	93	83	1	Makul ikilik, keyifli; "güzel ... güzel" tekrarı hafif ama doğal duruyor.
+v120_n3_pa_ht_04	95	91	90	97	96	85	1	Gerçek ikilik, herkes kendini hemen bulur, gülümseten bir fark açar.
+v120_n3_pa_ht_05	95	92	91	96	94	85	1	Dengeli ve sıcak; "evde" ortak ev varsaymadan okunabiliyor.
+v120_n3_pa_ht_06	94	92	91	96	95	86	1	Deneyim mi eşya mı: klasik ama gerçek ikilik, hayal ve değer konuşması açar.
+v120_n3_pa_ht_07	95	93	90	96	94	85	1	Türkiye'de gerçekten bölünen bir konu; iki taraf da savunulur, sohbet açar.
+v120_n3_pa_ht_08	86	91	88	87	88	76	0	"Pahalı bir hediye alınca" belirsiz: hediye almak satın almak gibi okunuyor, alan mı veren mi anlaşılmıyor; "niye aldın" seçeneği veren eşi (P6) kırabilir. Geçmesi için: "Sana pahalı bir hediye gelince ilk tepkin: sevinç mi, 'niye aldın' mı?"
+v120_n3_pa_ht_09	87	88	87	93	93	79	0	İstem eksik kalmış ("içinden: ... mi" fiilsiz, yapay) ve ht_01 ile aynı harcar/biriktirir eksenini tekrarlıyor (yakın kopya). Geçmesi için ya at ya da farklı bir eksene taşı; örn. "Kendine bir şey alırken içinden 'hak ettim' mi geçer, 'bir düşüneyim' mi?" ve ht_01'den ayrıştır.
+v120_n3_pa_ht_10	91	87	86	95	92	78	0	Sahte ikilik: "herkese söylerim" uç ve az çekici, çoğu kişi (nazar kültürü) "sır gibi saklarım" der; eşin cevabı tahmin edilir. Geçmesi için: "Bir anda zengin olsan: yakınlarına hemen söyler misin, bir süre kimseye söylemez misin?"
+v120_n3_pa_ht_12	91	92	90	95	90	82	1	Esprili ve gerçek ikilik; "bakmaya korkarım" gülümsetir. Maddi sıkıntıdaki çiftlerde (P3, P6) hafif batabilir, G sınırda.
+v120_n3_pa_hg_01	96	93	90	97	91	83	1	Sevimli, cömertliği öne çıkarır; diğerini cimri ilan etmeden tartışılır.
+v120_n3_pa_hg_02	96	92	90	97	96	86	1	Kısa, şakacı, her çiftte hemen bir anı çağırır.
+v120_n3_pa_hg_03	94	93	90	96	96	86	1	Çok sevimli, tanıdık bir huy; gülümseyerek tartışılır.
+v120_n3_pa_hg_04	95	92	91	96	95	86	1	Sıcak ve oyunbaz; hg_05 ile yakın alan ama tetikleyici farklı.
+v120_n3_pa_hg_05	96	91	90	97	93	84	1	Kısa ve eğlenceli; kusur avcılığına kaymıyor.
+v120_n3_pa_hg_06	94	93	92	95	94	85	1	Sıcak, cömertliği överek tartıştırır.
+v120_n3_pa_hg_07	95	92	90	96	96	86	1	Tanıdık, sevimli huy; P8 ve P3 için çok yakın.
+v120_n3_pa_by_01	92	94	92	92	90	82	1	Gerçekten tartışmalı, talk cümlesi iyi. "Evlendikten" üçüncü kişi için ama P2 ve P7'de G biraz düşüyor; sınırda geçer.
+v120_n3_pa_by_02	95	92	91	95	95	86	1	Pratik ve tartışmalı, kimse "tabii ki kırmızı" demez; talk eşe güzel döner.
+v120_n3_pa_by_03	94	94	92	94	91	83	1	Cinsiyetsiz kurulmuş, gerçekten tartışmalı; talk özellikle uzun evlilerde nostaljik bir sohbet açar.
+v120_n3_pa_by_04	93	93	91	93	93	85	1	Şeffaflık mı erken mi: gerçek tartışma; talk geneldir ama yerinde.
+v120_n3_pa_by_05	95	93	91	95	94	86	1	Tanıdık, sevimli bir ikilem; incelik mi samimiyetsizlik mi, iyi tartışılır.
+v120_n3_pa_by_06	94	93	91	95	91	83	1	Tartışmalı ve gerçekçi; P6'da "hesap tutma" hafif batabilir ama ton nazik.
+v120_n3_pa_by_07	94	91	90	94	93	84	1	Tartışmalı, talk kişiye dönük ve yumuşak; ilişki bayrağı olarak hafif dolaylı, M sınırda.
+v120_n3_pa_by_08	94	94	91	95	94	85	1	Eğlenceli ve gerçekten bölünen bir konu; talk merak uyandırır.
+v120_n3_pa_fe_01	95	94	95	93	92	83	1	Çok sıcak, cevaplar yan yana gelince yakınlık artar. Kişiden çok nesneye odaklı; hediye almayan eş için hafif baskı (G sınırda).
+v120_n3_pa_fe_02	93	92	94	90	94	83	1	Güzel takdir; "hesap yapmadan" konuya incelikle bağlıyor. Yeni çiftlerde anı bulmak biraz zor, K sınırda.
+v120_n3_pa_fe_03	92	94	94	90	92	82	1	Takdiri "sen"e koyuyor, para kavgalı çiftte bile olumlu; "paraya bakış" biraz soyut, K sınırda.
+v120_n3_pa_fe_04	92	92	94	91	94	84	1	Sıcak, güvenli; "en çok hangi anda" biraz uzun ama doğal. Para bağı zayıf ama paketin "küçük keyifler" tarifine uyuyor.
+v120_n3_pa_md_01	95	95	91	94	95	86	1	Eğlenceli, her yaşta cevaplanır; eşin cevabı gerçekten merak edilir.
+v120_n3_pa_md_02	93	93	92	92	95	85	1	Sıcak, değerleri yumuşakça gösterir.
+v120_n3_pa_md_03	96	93	91	94	91	83	1	Evrensel bir anı; kazanç geçmişi farklı olanlarda (P3) G hafif düşük ama geçer.
+v120_n3_pa_md_04	93	94	93	91	91	82	1	Kültürel, derin ama ağır değil; eşin cevabı aile hikâyesi açar. gs_03 ile aynı alan, aynı oyunda yan yana gelmesin.
+v120_n3_pa_md_05	94	93	92	93	95	86	1	Cömertliği sıcak bir yerden açar; hg_06 ile hafif yakın ama farklı biçim.
+v120_n3_pa_md_06	95	95	92	92	94	86	1	Kısa, şaşırtıcı, her bütçede cevabı var; çok iyi.
+v120_n3_pa_md_07	92	91	92	90	93	83	1	Derin basamak için uygun; biraz düşündürür, K sınırda ama geçer.
+v120_n3_pa_md_08	93	93	94	91	92	83	1	Minnet ve geçmiş açar; zor dönemleri hatırlatabilir ama nazik.
+v120_n3_pa_md_09	94	94	93	92	91	83	1	Derin ve bağ kuran; maddi sıkıntıdaki çiftte hafif burukluk, G sınırda geçer.

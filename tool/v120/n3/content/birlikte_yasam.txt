@@ -1,0 +1,157 @@
+// Neşter III — birlikte_yasam
+// ---- Günün sorusu
+@ pack=birlikte_yasam tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_bl_gs_01 daily construct=responsiveness te=duyarlılık from=v120_n2_bl_yy_06
+tr: Eve geldiğinde ilk on dakikanın nasıl geçmesini istersin?
+// skor D94 M93 B92 K95 G94 min85
+
+# v120_n3_bl_gs_02 daily construct=shared_meaning from=v120_n2_bl_sr_01
+tr: Ev işlerinden hangisini yaparken kafan dinlenir?
+// skor D94 M92 B91 K94 G94 min86
+
+// ---- Hızlı Tur
+@ pack=birlikte_yasam tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_bl_ht_01 hizli_tur
+tr: Uyurken: tek yorgan mı, ikimize ayrı yorgan mı? // Tek yorgan // Ayrı yorganlar
+// skor D95 M92 B91 K96 G92 min85
+
+# v120_n3_bl_ht_03 hizli_tur construct=responsiveness from=v120_n2_bl_so_03
+tr: Yatma saati: hep birlikte mi, kimin uykusu gelirse o mu? // Hep birlikte // Uykusu gelen yatar
+// skor D93 M92 B92 K95 G92 min83
+
+# v120_n3_bl_ht_09 hizli_tur construct=autonomy from=v120_n2_bl_yy_03
+tr: İkimiz de kendi işimizdeyken: aynı odada mı, ayrı odalarda mı? // Aynı odada // Ayrı odalarda
+// skor D93 M93 B92 K95 G93 min84
+
+# v120_n3_bl_ht_11 hizli_tur construct=shared_meaning ev=fiese_2002
+tr: Kış akşamı evde: battaniyede film mi, çay eşliğinde sohbet mi? // Battaniyede film // Çayla sohbet
+// skor D95 M91 B92 K96 G95 min86
+
+# v120_n3_bl_ht_13 hizli_tur
+tr: Ev düzeni: her şey yerli yerinde mi, biraz dağınıklık daha mı sıcak? // Yerli yerinde // Biraz dağınık
+// skor D93 M92 B90 K96 G94 min84
+
+# v120_n3_bl_ht_14 hizli_tur construct=self_expansion te=hayal ev=aron_2000
+tr: Bir gün taşınsak: tanıdık bir mahalle mi, yepyeni bir şehir mi? // Tanıdık bir mahalle // Yepyeni bir şehir
+// skor D94 M92 B92 K94 G91 min85
+
+# v120_n3_bl_ht_15 hizli_tur construct=shared_meaning ev=fiese_2002
+tr: Evin duvarları: fotoğraf ve anılarla dolu mu, sade ve ferah mı? // Anılarla dolu // Sade ve ferah
+// skor D94 M91 B91 K95 G94 min85
+
+# v120_n3_bl_ht_16 hizli_tur construct=responsiveness te=duyarlılık
+tr: Hastayken: biri başında beklesin mi, seni kendi hâline mi bıraksın? // Başımda beklesin // Kendi hâlime bıraksın
+// skor D93 M93 B93 K94 G93 min85
+
+// ---- Hangimiz Daha...?
+@ pack=birlikte_yasam tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_bl_hg_01 who_more
+tr: Hangimiz misafir gelmeden önce evi baştan aşağı toplar?
+// skor D96 M92 B90 K97 G95 min85
+
+# v120_n3_bl_hg_02 who_more
+tr: Hangimiz evde kendi kendine şarkı söyleyerek dolaşır?
+// skor D96 M93 B91 K97 G96 min86
+
+# v120_n3_bl_hg_03 who_more
+tr: Hangimiz evde kaybolan şeyi hep bulur?
+// skor D96 M92 B90 K97 G96 min87
+
+# v120_n3_bl_hg_04 who_more
+tr: Hangimiz kanepede "beş dakika uzanayım" deyip uyuyakalır?
+// skor D96 M93 B91 K97 G96 min86
+
+# v120_n3_bl_hg_06 who_more
+tr: Hangimiz gece yarısı mutfağa atıştırmaya gider?
+// skor D96 M92 B90 K97 G95 min85
+
+# v120_n3_bl_hg_07 who_more construct=shared_meaning
+tr: Hangimiz misafire "daha erken, biraz daha oturun" diye ısrar eder?
+// skor D95 M93 B91 K96 G95 min85
+
+# v120_n3_bl_hg_08 who_more from=v120_n2_bl_sr_06
+tr: Hangimiz "belki lazım olur" diye hiçbir şeyi atamaz?
+// skor D96 M93 B90 K97 G95 min85
+
+// ---- Hangi Bayrak?
+@ pack=birlikte_yasam tone=light depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_n3_bl_by_01 red_green from=v120_n2_bl_by_01
+tr: Biri, ev işlerinin hangisini kimin yaptığını bir tabloya işleyip buzdolabının kapağına asıyor.
+talk: Bizde ev işleri yazılı bir düzenle mi daha iyi yürür, akışına mı?
+// skor D93 M94 B91 K94 G93 min84
+
+# v120_n3_bl_by_03 red_green construct=autonomy from=v120_n2_bl_by_03
+tr: Biri, sevgilisi horladığı için haftanın bazı geceleri ayrı odada uyuyor.
+talk: İyi uyumak için ara sıra ayrı odada yatmak sana nasıl gelir?
+// skor D93 M92 B90 K93 G92 min84
+
+# v120_n3_bl_by_07 red_green from=v120_n2_bl_by_09
+tr: Biri, ortak evin bütün dekorasyon kararlarını sevgilisine bırakıyor; "bana fark etmez" diyor.
+talk: Evin nasıl görüneceğinde senin için vazgeçilmez olan bir şey var mı?
+// skor D93 M93 B91 K93 G94 min84
+
+# v120_n3_bl_by_08 red_green construct=responsiveness
+tr: Biri, hafta sonu sabahı sevgilisi daha uyurken kalkıp bütün evi süpürüyor.
+talk: Hafta sonu sabahları evde nasıl uyanmak istersin?
+// skor D95 M93 B91 K95 G95 min85
+
+# v120_n3_bl_by_09 red_green construct=autonomy
+tr: Biri, sevgilisinin katladığı çamaşırları sessizce kendi usulüyle yeniden katlıyor.
+talk: Evde hangi iş senin usulünle yapılmazsa içine sinmez?
+// skor D93 M93 B91 K94 G94 min85
+
+// ---- Fark Ettim
+@ pack=birlikte_yasam tone=light depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_bl_fe_01 fark_ettim ev=algoe_2016
+tr: Sen yorgunken partnerinin yaptığı hangi şey sana iyi geliyor?
+// skor D93 M92 B94 K92 G92 min85
+
+# v120_n3_bl_fe_02 fark_ettim depth=1 ev=algoe_2016
+tr: Partnerinin evdeki hangi küçük huyu seni gülümsetiyor?
+// skor D94 M91 B91 K93 G92 min84
+
+# v120_n3_bl_fe_03 fark_ettim ev=algoe_2016
+tr: Partnerinin sana söylemeden hallettiği hangi küçük işi fark ettin?
+// skor D93 M93 B94 K92 G93 min86
+
+# v120_n3_bl_fe_04 fark_ettim depth=1 ev=algoe_2016
+tr: Partnerinin uykulu hâlinde en tatlı bulduğun şey ne?
+// skor D95 M94 B93 K94 G92 min82
+
+// ---- Merdiven
+@ pack=birlikte_yasam tone=light depth=1 construct=self_disclosure te=yakınlık fu=curiosity
+
+# v120_n3_bl_md_01 merdiven depth=1 ev=alea_2007
+tr: Çocukken evde en sevdiğin köşe neresiydi?
+// skor D96 M94 B92 K94 G93 min83
+
+# v120_n3_bl_md_02 merdiven depth=1
+tr: Bugüne kadar kaldığın evlerden en çok hangisini özlüyorsun?
+// skor D94 M93 B91 K92 G93 min83
+
+# v120_n3_bl_md_03 merdiven depth=2 construct=responsiveness te=duyarlılık ev=laurenceau_1998
+tr: Kötü geçen bir günün ardından evde seni en çabuk ne toparlar?
+// skor D95 M93 B94 K93 G94 min87
+
+# v120_n3_bl_md_04 merdiven depth=2 construct=shared_meaning ev=fiese_2002
+tr: Büyüdüğün evden hangi alışkanlığı kendi evinde de sürdürmek isterdin?
+// skor D93 M94 B94 K91 G91 min84
+
+# v120_n3_bl_md_05 merdiven depth=2 construct=self_disclosure
+tr: Yeni bir eve taşınınca orayı senin evin yapan ilk şey ne olur?
+// skor D94 M93 B92 K92 G94 min86
+
+# v120_n3_bl_md_06 merdiven depth=3 tone=deep construct=autonomy te=duyarlılık ev=laurenceau_1998 from=v120_n2_bl_yy_07
+tr: Yalnız kalmak istediğinde bunu bana söylemek sana kolay mı gelir?
+// skor D93 M94 B95 K91 G91 min81
+
+# v120_n3_bl_md_07 merdiven depth=3 tone=deep construct=responsiveness te=duyarlılık ev=laurenceau_1998 from=v120_n2_bl_yy_08
+tr: Aramızda uzun bir sessizlik olunca rahat mı edersin, yoksa içinden bir şeyler mi geçer?
+// skor D92 M93 B94 K91 G91 min84
+
+// ÖZET: kaynak 39 madde; tutulan (aynen) 4, yeniden yazılan 11, yeni 27, atılan 24; aile başına sayılar: daily 5, hizli_tur 11, who_more 7, red_green 8, fark_ettim 4, merdiven 7 (depth1 2, depth2 3, depth3 2); emekli aileler (predict, what_would_you_do, sirala) kapandı; toplam 42

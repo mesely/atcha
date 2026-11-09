@@ -1,0 +1,45 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_dn_gs_01	95	89	90	89	94	82	0	Doğal deyim ama uzun evlilerde (P3, P8) hikâye zaten biliniyor, P2'de "var mı?" "yok"la kapanıyor; M ve K 90 altı. Eşin kendisine bağlanırsa geçebilir: "Ailenin düğün hikâyelerinden hangisini dinlerken hâlâ gülersin?"
+v120_n3_dn_gs_02	96	91	88	95	92	83	0	Tek isimle kapanan tahmin sorusu (eski predict'ten), eşi değil aileyi anlatıyor; uzun evlilerde cevap biliniyor, B 90 altı. Kişiye dönerse geçebilir: "Bir düğünde seni en son ne duygulandırdı?"
+v120_n3_dn_gs_04	96	90	90	93	95	86	1	Sade, anı çağırıyor; birlikte gidilen düğünlerde ortak anıya döner. Sınırda geçer.
+v120_n3_dn_gs_06	92	94	92	90	90	84	1	Değerleri açan güçlü soru, P5 için tam isabet; iki parçalı olduğu için K sınırda, P7'de gelenekler biraz uzak ama "geride bırakmak" ses veriyor. Sınırda geçer.
+v120_n3_dn_gs_07	95	92	90	96	94	85	1	Yaratıcılık baskısı kalkmış; P8 için ikinci balayı hayali tatlı. Geçer.
+v120_n3_dn_ht_01	94	91	91	95	93	85	1	"Olan mı olması gereken mi" belirsizliği tartışmayı canlandırıyor, gerçek gerilim. Geçer.
+v120_n3_dn_ht_02	95	89	89	96	92	84	0	Eğik ikilik: P1, P2, P4, P7'de iki taraf da "yolculuk" yazar, eşin cevabı baştan belli; ht_10 ve ht_01 ile aynı "sade mi şatafatlı mı" ekseni. Eşit çekici iki tarafla (ör. iki farklı kutlama biçimi) yeniden kurulmalı ya da atılmalı.
+v120_n3_dn_ht_03	94	92	92	94	90	82	1	Romantik-gerçekçi ayrımı gerçek, sohbet açıyor; evlilerde "güzel günlerden biri" hafif batabilir. Sınırda geçer.
+v120_n3_dn_ht_04	94	88	88	89	89	78	0	Evli çiftlerde (P3, P8: 78) eş bunu zaten gördü; ayrıca "ikisi de değil" diyenler için sahte ikilik, P7 için nikâh hassas. Atılsın.
+v120_n3_dn_ht_05	94	91	90	91	90	82	1	Gerçek ikilik, kültürel olarak zengin; kına geline özgü algılanabildiği için erkek eşte K/G biraz düşük. Sınırda geçer.
+v120_n3_dn_ht_06	92	89	89	88	88	80	0	Sahte ikilik: çoğu çift önce konuşup sonra sürpriz yapar; evlenmemiş P2/P6'da "evlilik kararı" baskı gibi okunur. Atılsın ya da kararla ilgisi olmayan bir teklif tercihine dönsün.
+v120_n3_dn_ht_07	95	88	89	95	91	82	0	Evlilerde (P3, P8) şahit zaten belli, merak düşük; diğerlerinde de tek kelimelik, az konuşma açan bir tercih. M 90 altı. Atılsın.
+v120_n3_dn_ht_08	94	94	90	96	92	84	1	Güncel ve gerçekten bölünen konu, para-gelenek bakışını açıyor. Geçer.
+v120_n3_dn_ht_09	94	90	90	95	91	82	1	İki taraf da çekici, romantizm tarzını gösteriyor; P8'de geriye dönük ama eğlenceli. Sınırda geçer.
+v120_n3_dn_ht_10	91	89	89	93	90	82	0	ht_02 ile aynı "az mı çok mu düğün" ekseni (yakın tekrar); "biri yeter mi" hangisi belirsiz; P3'te "üçü de" bariz, P7'de söz/nişan uzak. Atılsın.
+v120_n3_dn_ht_12	95	90	90	96	95	86	1	Plan-doğaçlama ekseni tanıdık, düğün stresini konuşturuyor; uzun çiftlerde tahmin edilir, M sınırda. Geçer.
+v120_n3_dn_hg_01	96	91	90	97	95	86	1	Sevimli, gülerek tartışılır. Geçer.
+v120_n3_dn_hg_02	95	92	90	96	95	86	1	Çok yerli, çok tatlı bir gözlem. Geçer.
+v120_n3_dn_hg_03	95	92	92	94	95	85	1	Ortak dönüş ritüelini hatırlatıyor; P4'te birlikte düğün az ama cevaplanır. Geçer.
+v120_n3_dn_hg_04	92	91	90	95	93	84	1	Sıcak; "çocuk masası" Türk düğününde biraz yabancı ama anlaşılır. Geçer.
+v120_n3_dn_hg_07	96	90	90	97	93	85	1	Tatlı takılma, kusur avı değil; düğüne özgüllüğü zayıf. Sınırda geçer.
+v120_n3_dn_hg_08	94	92	91	95	95	86	1	Sıcak ve gülümseten. Geçer.
+v120_n3_dn_hg_09	96	91	90	97	96	86	1	Çok yerel, çok sevimli. Geçer.
+v120_n3_dn_by_01	92	93	91	91	90	82	1	Gerçekten tartışmalı; talk geleceğe dönük ve suçlamıyor, P5 için hassas ama adil. Sınırda geçer.
+v120_n3_dn_by_02	94	93	92	92	92	84	1	Gri bir durum; talk şefkatle uzlaşmayı konuşturuyor. Geçer.
+v120_n3_dn_by_03	95	93	90	93	91	83	1	Yaygın ve bölünen bir karar; talk yargısız. Geçer.
+v120_n3_dn_by_04	94	93	90	93	92	84	1	Çok tanıdık bir pratik, düzen mi soğukluk mu gerçekten tartışılır. Geçer.
+v120_n3_dn_by_05	90	91	90	92	94	84	1	Gri ve güncel; talk'taki "o anda kalmak" biraz çeviri/terapi kokuyor (P8), D sınırda. "anın tadını çıkarmak" daha doğal olur. Sınırda geçer.
+v120_n3_dn_by_06	94	93	92	92	90	80	1	Güven mi kaçış mı gerilimi gerçek; P6'da Tolga'ya dokunabilir ama talk "bize ne iyi gelir" diye yumuşak. Sınırda geçer.
+v120_n3_dn_by_07	92	88	89	90	88	80	0	Talk genel ve geçmişte kalmış: P3/P8'de aileler yıllar önce tanıştı, P7'de aile tanışması acı verebilir; M ve G 90 altı. Talk ikinize dönmeli, ör. "Bizim ailelerimiz ilk kez nasıl bir ortamda daha rahat ederdi?" ya da atılmalı.
+v120_n3_dn_by_08	92	92	91	90	92	84	1	Şaka sınırını konuşturan iyi bir talk; iki parçalı olduğu için K sınırda. Geçer.
+v120_n3_dn_fe_01	91	91	93	89	92	84	0	"Kalabalık bir davet" belirli bir an istiyor; P4 (uzak) ve P2'de birlikte davet az, K 90 altı; "hangi hâlini hatırlıyorsun" biraz kitabi. Daraltma kalkarsa geçebilir: "Partnerinin başkalarının yanında seni gururlandıran hâli hangisi?"
+v120_n3_dn_fe_02	93	91	94	90	92	84	1	Algoe çizgisinde; "sevdiklerin" arkadaşları da kapsıyor, P4/P7 de cevaplar. Sınırda geçer.
+v120_n3_dn_fe_03	92	88	91	93	94	84	0	Cevap baştan belli ("gülüşü"), klişeye yakın; P1 sıkılır; düğün paketiyle bağı da yok. M 90 altı. Atılsın.
+v120_n3_dn_fe_04	94	91	92	90	91	84	1	Somut, doğal, güvenilirliği takdir ettiriyor; P6'da hesaba dönme riski küçük. Sınırda geçer.
+v120_n3_dn_fe_05	92	91	93	90	92	84	1	Sade ve sıcak, destek anını çağırıyor; P3/P6'da bir an bulmak biraz sürebilir. Sınırda geçer.
+v120_n3_dn_md_01	95	93	90	90	95	84	1	Gülümseten çocukluk hikâyesi, iyi bir açılış; "hatırlamıyorum" riski var ama "yaramazlık" geniş. Sınırda geçer.
+v120_n3_dn_md_02	95	88	88	95	95	84	0	Cevap tahmin edilebilir (yemek, halay, pasta), eşin cevabı merak ettirmiyor; M ve B 90 altı. Kişiye dokunan bir depth=1 ile değişsin, ör. "Bir düğünde piste seni ilk kim kaldırırdı?"
+v120_n3_dn_md_04	94	93	92	90	89	84	0	Evlilerde (P8, P3) kendi düğünlerinde eksik kalan anı açıp eşi kırabilir, P7'de yasal nikâh hayali buruk; G 90 altı. "Gördüğün bir düğünden kendine almak istediğin bir an hangisi?" gibi geleceğe ve ikinize açık hâle gelirse geçebilir.
+v120_n3_dn_md_05	95	91	90	90	95	84	1	Duyguya kapı açan kolay soru; "var mı?" kapanabilir ama çoğunun bir şarkısı var. Sınırda geçer.
+v120_n3_dn_md_06	91	96	95	90	92	84	1	Ortak hikâyeyi canlandırıyor, eşin cevabı çok merak ediliyor; "düğün konuşması" biraz batılı. Geçer.
+v120_n3_dn_md_07	94	92	94	90	91	82	1	Özlemi nazikçe açıyor, depth 3'e uygun; P4'te eşin kendisi olabilir, çok güzel. P2'de "yok" riski. Sınırda geçer.
+v120_n3_dn_md_08	94	92	95	88	89	82	0	Değerli ama soyut bir varsayım: "nasıl yanında olmamı" bir dakikada cevaplanmıyor (P3, P6, P8), P3'te aileyle ters düşmek rahatsız, P7'de acı; K ve G 90 altı. Somut bir davranışa inerse geçebilir.
+v120_n3_dn_md_10	93	95	96	92	94	86	1	Güçlü, sıcak, ortak geleceği çağırıyor; tamamlaması kolay. Geçer.

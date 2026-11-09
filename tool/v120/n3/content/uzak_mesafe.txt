@@ -1,0 +1,186 @@
+// Neşter III — uzak_mesafe
+// ---- Günün sorusu
+@ pack=uzak_mesafe tone=light depth=1 construct=self_disclosure te=yakınlık fu=curiosity
+
+# v120_n3_um_gs_01 daily ev=laurenceau_1998 from=v120_n2_um_yy_05
+tr: Uzaktayken bende en çok neyi özlüyorsun?
+// skor D96 M96 B95 K96 G94 min86
+
+# v120_n3_um_gs_03 daily construct=curiosity te=merak ev=aron_1997 from=v120_um_pr_03
+tr: Uzaktayken benim günümün hangi anını görebilmek isterdin?
+// skor D94 M92 B92 K93 G95 min85
+
+// ---- Hızlı Tur
+@ pack=uzak_mesafe tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_um_ht_01 hizli_tur from=v120_n2_um_ht_01
+tr: Ziyarette: yola çıkan olmak mı, kapıda karşılayan olmak mı? // Yola çıkan // Kapıda karşılayan
+// skor D94 M92 B90 K96 G94 min85
+
+# v120_n3_um_ht_02 hizli_tur from=v120_n2_um_ht_02
+tr: Kavuşmaya kalan günler: tek tek saymak mı, hiç saymamak mı? // Tek tek sayarım // Hiç saymam
+// skor D94 M93 B90 K97 G95 min86
+
+# v120_n3_um_ht_03 hizli_tur construct=shared_meaning from=v120_n2_um_ht_03
+tr: Ziyaretler: sık ve kısa mı, seyrek ve uzun mu? // Sık ve kısa // Seyrek ve uzun
+// skor D93 M92 B92 K95 G94 min85
+
+# v120_n3_um_ht_04 hizli_tur from=v120_n2_um_ht_04
+tr: Kavuşma anı: koşarak sarılmak mı, sakin ve uzun bir sarılma mı? // Koşarak sarılmak // Sakin, uzun sarılma
+// skor D93 M92 B91 K96 G94 min85
+
+# v120_n3_um_ht_07 hizli_tur from=v120_n2_um_ht_11
+tr: Arama kapanırken: bir "seni seviyorum" mu, son bir saçma şaka mı? // Seni seviyorum // Saçma bir şaka
+// skor D94 M93 B91 K97 G93 min84
+
+# v120_n3_um_ht_08 hizli_tur from=v120_um_hz_03
+tr: Doğum günün uzaktayken: gece 12'de arama mı, sabah kapına paket mi? // Gece 12'de arama // Sabah kapıda paket
+// skor D94 M92 B90 K96 G94 min85
+
+# v120_n3_um_ht_09 hizli_tur construct=support te=destek from=v120_um_hz_17
+tr: Hastayken: telefonda yanında olmam mı, kapına çorba göndermem mi? // Telefonda yanımda // Kapıma çorba
+// skor D93 M91 B92 K95 G95 min85
+
+# v120_n3_um_ht_10 hizli_tur from=v120_um_hz_18
+tr: Ayrıyken yanında benden ne kalsın: bir tişörtüm mü, bir notum mu? // Bir tişört // El yazısı bir not
+// skor D92 M93 B92 K95 G93 min84
+
+# v120_n3_um_ht_11 hizli_tur construct=self_expansion ev=aron_2000 from=v120_um_hz_19
+tr: Bir sonraki buluşma: birimizin şehri mi, ikimize de yeni bir şehir mi? // Birimizin şehri // Yeni bir şehir
+// skor D93 M92 B92 K95 G95 min86
+
+# v120_n3_um_ht_12 hizli_tur from=v120_um_hz_21
+tr: Uzun bir aramada: hep konuşmak mı, arama açık kendi işimize bakmak mı? // Hep konuşmak // Kendi işimize bakmak
+// skor D92 M91 B91 K94 G94 min84
+
+# v120_n3_um_ht_13 hizli_tur construct=support te=destek ev=laurenceau_1998
+tr: Ayrıyken kötü bir gün: hemen aramak mı, önce biraz yalnız kalmak mı? // Hemen ararım // Önce yalnız kalırım
+// skor D93 M93 B93 K94 G93 min84
+
+// ---- Hangimiz Daha...?
+@ pack=uzak_mesafe tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_um_hg_01 who_more construct=empathic_accuracy te=duyarlılık
+tr: Hangimiz ötekinin keyfini telefondaki sesinden daha çabuk anlar?
+// skor D94 M93 B93 K94 G95 min85
+
+# v120_n3_um_hg_02 who_more
+tr: Hangimiz ötekine daha güzel şarkılar atar?
+// skor D95 M92 B90 K96 G95 min85
+
+# v120_n3_um_hg_03 who_more
+tr: Hangimiz görüntülü aramada önce uyuyakalır?
+// skor D95 M92 B90 K97 G95 min85
+
+# v120_n3_um_hg_04 who_more
+tr: Hangimiz kavuşmaya kaç gün kaldığını daha sık hatırlatır?
+// skor D94 M92 B91 K96 G95 min86
+
+# v120_n3_um_hg_06 who_more
+tr: Hangimiz vedalaşırken duygulandığını daha iyi saklar?
+// skor D94 M93 B92 K95 G94 min85
+
+# v120_n3_um_hg_07 who_more
+tr: Hangimiz dönerken ötekinin bir eşyasını "yanlışlıkla" yanında götürür?
+// skor D93 M94 B92 K95 G94 min84
+
+# v120_n3_um_hg_08 who_more
+tr: Hangimiz daha uzun sesli mesaj atar?
+// skor D96 M91 B90 K98 G96 min86
+
+// ---- Hangi Bayrak?
+@ pack=uzak_mesafe tone=deep depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_n3_um_by_01 red_green from=v120_n2_um_by_01
+tr: Biri, uzaktaki sevgilisiyle her gece uykuya dalana kadar görüntülü aramada kalmak istiyor.
+talk: Aramada birlikte uyuyakalmak bize tatlı bir alışkanlık gibi mi gelir, yorucu mu?
+// skor D93 M94 B92 K94 G93 min84
+
+# v120_n3_um_by_03 red_green construct=autonomy from=v120_n2_um_by_05
+tr: Biri, uzaktaki sevgilisine haber vermeden gece geç saate kadar arkadaşlarıyla dışarıda kalıyor, ertesi sabah her şeyi anlatıyor.
+talk: Uzaktayken geç saate kalınca haber vermek bizde bir incelik mi, bir beklenti mi?
+// skor D92 M95 B92 K93 G91 min82
+
+# v120_n3_um_by_04 red_green from=v120_n2_um_by_06
+tr: Biri, sevgilisinin şehrinde bir iş teklifini kabul ediyor; sevgilisine ancak imzadan sonra söylüyor.
+talk: Senin şehrine gelme kararını sana sormadan versem, ilk ne hissederdin?
+// skor D92 M94 B93 K92 G91 min82
+
+# v120_n3_um_by_05 red_green te=hayal ev=fiese_2002 from=v120_n2_um_by_07
+tr: Biri, iki yıldır uzak ilişkide; kimin nereye taşınacağı açılınca hep "zamanı gelince" diyor.
+talk: Bir gün aynı şehirde olmayı konuşmak sana heyecan mı veriyor, baskı mı?
+// skor D92 M94 B94 K91 G91 min82
+
+# v120_n3_um_by_06 red_green construct=responsiveness from=v120_n2_um_by_08
+tr: Biri, uzaktaki sevgilisine her ay özenle bir paket gönderiyor ve içten içe aynısını bekliyor.
+talk: Bizde küçük sürprizler karşılıklı mı olmalı, yoksa hesabı hiç tutulmaz mı?
+// skor D93 M93 B92 K94 G93 min84
+
+# v120_n3_um_by_07 red_green construct=autonomy from=v120_n2_um_by_10
+tr: Biri, sevgilisi ziyarete geldiğinde de her sabahki iki saatlik spor rutinini bozmuyor.
+talk: Ziyaret günlerinde kendi düzenimizi korumak mı güzel, her dakikayı birlikte geçirmek mi?
+// skor D93 M93 B91 K95 G94 min85
+
+// ---- Fark Ettim
+@ pack=uzak_mesafe tone=light depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_um_fe_01 fark_ettim ev=algoe_2016
+tr: Uzaktayken partnerinin seni yanındaymış gibi hissettirdiği son an neydi?
+// skor D93 M94 B96 K92 G94 min84
+
+# v120_n3_um_fe_02 fark_ettim ev=algoe_2016
+tr: Uzaktayken partnerinin hangi küçük alışkanlığı sana "işte bu tam o" dedirtiyor?
+// skor D92 M93 B94 K91 G94 min84
+
+# v120_n3_um_fe_03 fark_ettim construct=responsiveness te=duyarlılık ev=laurenceau_1998
+tr: Partnerinin yoğun bir gününde bile seni düşündüğünü gösterdiği son an neydi?
+// skor D92 M93 B95 K91 G93 min83
+
+# v120_n3_um_fe_04 fark_ettim ev=algoe_2010
+tr: Ayrıyken partnerinin hangi çabası onu gözünde biraz daha büyüttü?
+// skor D92 M93 B95 K91 G94 min84
+
+// ---- Merdiven
+@ pack=uzak_mesafe tone=light depth=1 construct=self_disclosure te=yakınlık fu=curiosity
+
+# v120_n3_um_md_01 merdiven depth=1 ev=alea_2007 from=v120_um_mr_01
+tr: Birlikte geçirdiğimiz günlerde yaptığımız en sıradan ama en sevdiğin şey ne?
+// skor D93 M92 B93 K93 G95 min85
+
+# v120_n3_um_md_02 merdiven depth=1 construct=play te=neşe from=v120_um_mr_02
+tr: Ayrıyken en son neyi görünce "bunu ona göstermeliyim" dedin?
+// skor D94 M94 B92 K93 G95 min85
+
+# v120_n3_um_md_03 merdiven depth=1 from=v120_um_mr_03
+tr: Kavuşmamızdan önceki gece aklından neler geçiyor?
+// skor D94 M93 B92 K94 G95 min85
+
+# v120_n3_um_md_04 merdiven depth=2 ev=alea_2007 from=v120_um_mr_05
+tr: Vedalaşmalarımızdan hangisi aklında en çok kaldı?
+// skor D95 M93 B94 K92 G95 min85
+
+# v120_n3_um_md_05 merdiven depth=2 ev=laurenceau_1998 from=v120_n2_um_md_03
+tr: Uzaktayken en son ne zaman "keşke şu an burada olsa" dedin?
+// skor D95 M94 B94 K93 G94 min85
+
+# v120_n3_um_md_07 merdiven depth=2 ev=aron_1997 from=v120_n2_um_md_01
+tr: Ayrıyken tek başına yapmaya alıştığın ama benimle yapmayı özlediğin şey ne?
+// skor D92 M94 B95 K91 G94 min84
+
+# v120_n3_um_md_08 merdiven depth=3 tone=deep construct=support te=destek ev=laurenceau_1998 from=v120_n2_um_yy_02
+tr: Uzaktayken sana en ağır gelen an hangisi oluyor?
+// skor D93 M94 B96 K91 G91 min82
+
+# v120_n3_um_md_09 merdiven depth=2 construct=responsiveness te=duyarlılık ev=laurenceau_1998 from=v120_um_mr_09
+tr: Ayrı olduğumuz günlerde benden hangi cümleyi duymak sana en iyi geliyor?
+// skor D94 M94 B95 K93 G95 min86
+
+# v120_n3_um_md_10 merdiven depth=3 tone=deep construct=shared_meaning te=hayal ev=fiese_2002 from=v120_um_mr_10
+tr: Aynı şehre geçtiğimizde bu uzak günlerden hangi alışkanlığımızı sürdürmek isterdin?
+// skor D92 M93 B94 K91 G92 min84
+
+# v120_n3_um_md_11 merdiven depth=3 tone=deep construct=support te=destek ev=laurenceau_1998
+tr: Bu uzaklıkta seni en çok ne ayakta tutuyor?
+// skor D93 M94 B95 K91 G92 min83
+
+// ÖZET: kaynak 62 madde; tutulan (aynen) 5, yeniden yazılan 26, yeni 14, atılan 31; aile başına sayılar: daily 4, hizli_tur 11, who_more 8, red_green 8, fark_ettim 4, merdiven 10 (depth1 3, depth2 4, depth3 3); toplam 45

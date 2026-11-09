@@ -1,0 +1,626 @@
+{
+ "pack": "birlikte_yasam",
+ "title": "Birlikte Yaşam",
+ "description": "Birlikte yaşasanız nasıl olurdu? Uyku, misafirler, ev işleri ve kendinize ait zaman.",
+ "tone": "light",
+ "intimacy_tier": 0,
+ "is_premium": true,
+ "requires_intimate": false,
+ "questions": [
+  {
+   "id": "v120_by_pr_07",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Biriyle aynı evi paylaşmayı en çok kimden öğrendin?",
+   "options": [
+    "Annemden ya da babamdan",
+    "Kardeşlerimden",
+    "Ev ya da yurt arkadaşlarımdan",
+    "Deneye yanıla, kendi başıma"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_by_pr_09",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Önceki evlerinde hangi alışkanlığın en çok şakalara konu olurdu?",
+   "options": [
+    "Gece mutfağa inmem",
+    "Her şeyi biriktirmem",
+    "Müziği yüksek açmam",
+    "Herkesi erkenden uyandırmam"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_by_sr_01",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Birlikte yaşarken hangisi senin için daha önemli?",
+   "options": [
+    "Ortak alanların toplu olması",
+    "Uyku saatlerine saygı",
+    "Misafirden önce haber",
+    "Kendi köşeme karışılmaması",
+    "Akşam yemeğini birlikte yemek"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_by_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Ev işlerini bölüşürken neye göre karar verelim?",
+   "options": [
+    "Kimin hangi işi sevdiğine",
+    "Kimin ne kadar vakti olduğuna",
+    "Sırayla, değişerek",
+    "O gün kimin daha yorgun olduğuna",
+    "Bazılarını birlikte yaparak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, ev işlerinin hangisini kimin yaptığını bir tabloya işleyip buzdolabının kapağına asıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, akşam yemeğine sevgilisine sormadan iki arkadaşını çağırıyor; \"evimiz herkese açık\" diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, birinin horlaması yüzünden haftanın bazı geceleri ayrı odalarda uyuyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, buzdolabında kendine bir raf ayırıyor ve oradakilere sorulmadan dokunulmasını istemiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, evden çalıştığı günlerde sevgilisinin eve erken dönmesini istemiyor; \"iş bitene kadar burası ofis\" diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisi de evdeyken akşamları kulaklıkla dizi izliyor, yemeğini bilgisayarın başında yiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_by_07",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, eve dönüş saatini sevgilisine hiç haber vermiyor; \"nasılsa gelirim, merak etme\" diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_by_08",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin evinde eşyaları çoğaldıkça, hiç konuşmadan yavaş yavaş oraya taşınmış oluyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_by_09",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, ortak evin bütün dekorasyon kararlarını sevgilisine bırakıyor; \"bana fark etmez\" diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Gece geç saate kadar çalışman gerekiyor; sevgilin uyumak istiyor ama \"yanımda ol\" diyor. Ne yaparsın?",
+   "options": [
+    "Bilgisayarla yatağın ucunda çalışırım",
+    "Onu uyutup sonra salona geçerim",
+    "Erken kalkıp sabah bitiririm",
+    "Bu gece işi bırakırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_so_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Cumartesi için arkadaşlarını eve çağırmak üzeresin; sevgilin \"bu hafta hiç insan görmek istemiyorum\" dedi. Ne yaparsın?",
+   "options": [
+    "Buluşmayı dışarıya taşırım",
+    "Bir hafta ertelerim",
+    "Gelsinler, o odasında dinlensin",
+    "Kısa bir akşam olur mu, ona sorarım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_so_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sen sabah altıda kalkıyorsun, o gece ikide yatıyor; aynı anda yatağa girmek ikiniz için de önemli. Ne yaparsın?",
+   "options": [
+    "Birlikte yatarız, o sonra kalkar",
+    "Haftanın birkaç gecesi birlikte yatarız",
+    "Ben uyurken o yanımda okur",
+    "Ayrı saatlere razı olur, sabah sarılırız"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_so_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "İkiniz de evden çalışıyorsunuz; sevgilin gün içinde sık sık sohbete geliyor, senin odaklanman gerek. Ne yaparsın?",
+   "options": [
+    "Kapıya bir \"toplantıdayım\" işareti asarım",
+    "Öğle arasını birlikte yapmayı öneririm",
+    "Bir kafeye geçerim",
+    "Hoşuma gidiyor, bir şey demem"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_so_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilinin bir arkadaşı birkaç günlüğüne evinizde kalacaktı; \"birkaç gün\" ikinci haftaya girdi. Ne yaparsın?",
+   "options": [
+    "Sevgilime planın ne olduğunu sorarım",
+    "Arkadaşa tatlı bir dille ben sorarım",
+    "Bir hafta daha idare ederim",
+    "Bir akşam üçümüz konuşalım derim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_so_06",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Faturaları sen takip ediyorsun ve bu ay ikisinin son ödeme gününü kaçırdın. Ne yaparsın?",
+   "options": [
+    "Hemen söyler, birlikte çözeriz",
+    "Sessizce öder, sonra anlatırım",
+    "Bu işi birlikte takip etmeyi öneririm",
+    "Otomatik ödemeye geçelim derim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_so_07",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Akşam ne yiyeceğinize bir saattir karar veremiyorsunuz ve ikiniz de acıktınız. Ne yaparsın?",
+   "options": [
+    "Üç seçenek sunar, ona seçtiririm",
+    "Bu akşam kararı ben veririm",
+    "Dolapta ne varsa onu yaparız",
+    "Yazı tura atarız"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_so_08",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Masraflar artınca sevgilin daha küçük bir eve geçmeyi öneriyor; sen bu evi çok seviyorsun. Ne yaparsın?",
+   "options": [
+    "Önce bütçeye birlikte otururuz",
+    "Evi bırakmanın bana zor geldiğini söylerim",
+    "Kısıntıyı başka yerden yapmayı öneririm",
+    "Haklı, yeni evi birlikte severiz derim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_so_09",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sabah koşusu senin tek başına kafa dinlediğin saat; sevgilin artık her sabah seninle gelmek istiyor. Ne yaparsın?",
+   "options": [
+    "Söylemem, birlikte de güzel",
+    "Bazı sabahlar yalnız koşmak istediğimi söylerim",
+    "Ona başka bir ortak saat öneririm",
+    "Söylemeye kıyamam, idare ederim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_so_10",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "İlk ortak evinizin anahtarını aldınız; ilk geceyi nasıl geçireceğinize karar veriyorsunuz. Ne yaparsın?",
+   "options": [
+    "Kolilerin arasında yere oturup yemek söyleriz",
+    "Önce yatağı kurarız",
+    "Ailelerimizi çağırırız",
+    "Boş evde müzik açıp dans ederiz"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_sr_01",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bu ev işlerini, en seve seve yaptığından en kaçtığına doğru sıralar mısın?",
+   "options": [
+    "Bulaşık",
+    "Çamaşır asmak ve katlamak",
+    "Market alışverişi",
+    "Banyo temizliği",
+    "Faturalar ve ödemeler"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_sr_02",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir evi ilk günden \"bizim\" yapmak için önce hangisi gelsin?",
+   "options": [
+    "Ortak bir fotoğraf asmak",
+    "İlk yemeği birlikte pişirmek",
+    "Bir bitki almak",
+    "Komşularla tanışmak",
+    "İlk misafiri ağırlamak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Evde sana sevildiğini en çok hangisi hissettirir?",
+   "options": [
+    "Sabah hazır bir kahve",
+    "Benim için ayrılan son lokma",
+    "Yorgunken bir işin devralınması",
+    "Evde şarkı söyleyerek dolaşılması",
+    "Kapıda karşılanmak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_sr_04",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Ortak evde hangi konuyu açmak sana en zor gelir?",
+   "options": [
+    "Para ve faturalar",
+    "Temizlik ve düzen",
+    "Misafir sıklığı",
+    "Uyku ve sessizlik",
+    "Ailelerin gelişi"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_sr_05",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Ortak bir evde hangi kural senin için en vazgeçilmez?",
+   "options": [
+    "Ayakkabılar kapıda kalır",
+    "Yatağa sokak kıyafetiyle girilmez",
+    "Lavaboda bulaşık bırakılmaz",
+    "Gece geç saatte yüksek ses olmaz",
+    "Dolaptaki son şey sorularak yenir"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_sr_06",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Evden bir şey atmak gerektiğinde hangisi sana en zor gelir?",
+   "options": [
+    "Eski kıyafetler",
+    "Kitaplar",
+    "Hediyeler",
+    "Mutfak eşyaları",
+    "Biriktirdiğim kutular ve poşetler"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_sr_07",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Eve yeni bir eşya girecekken senin için önce hangisi sorulmalı?",
+   "options": [
+    "Gerçekten lazım mı",
+    "Nereye koyacağız",
+    "İkimiz de seviyor muyuz",
+    "Ne kadar tutar",
+    "Eskisini ne yapacağız"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_sr_08",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Ev için para harcarken hangisine en kolay \"tamam\" dersin?",
+   "options": [
+    "İyi bir yatağa",
+    "Mutfak için bir alete",
+    "Bitkiye ve süse",
+    "Teknolojiye",
+    "Misafir için bir şeye"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_yy_01",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Evde hangi konuda \"sen bilirsin\" demek sana kolay gelir, hangisinde zor?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_yy_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Biriyle aynı evi paylaşmak sana kendinle ilgili ne öğretti?",
+   "options": [
+    "Sandığımdan daha düzenliymişim",
+    "Yalnız kalmaya daha çok ihtiyacım varmış",
+    "Sandığımdan kolay uyum sağlıyormuşum",
+    "İstediğimi söylemeyi öğrendim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_expansion",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_yy_03",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "İkimiz de evde kendi işimizle meşgulken sana en rahat gelen hâl hangisi?",
+   "options": [
+    "Aynı odada, sessizce",
+    "Aynı odada, arada konuşarak",
+    "Ayrı odalarda, arada uğrayarak",
+    "Ayrı odalarda, kapılar kapalı"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_yy_04",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Biriyle yaşamak için bıraktığın ya da değiştirdiğin bir alışkanlığın var mı? Onu hâlâ özlüyor musun?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_yy_05",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Başka biriyle yaşamaya başladığında ilk haftalarda seni en çok ne şaşırttı?",
+   "options": [
+    "Ne kadar çok çamaşır çıktığı",
+    "Ne kadar az yalnız kaldığım",
+    "Ne kadar çok şey konuştuğumuz",
+    "Ne kadar çabuk alıştığım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "curiosity",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_yy_06",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Eve geldiğinde ilk on dakika nasıl geçsin istersin?",
+   "options": [
+    "Hemen sarılıp günü anlatmak",
+    "Sessizce üstümü değiştirmek",
+    "Önce bir şey yiyip sonra konuşmak",
+    "Kanepeye gömülüp hiçbir şey yapmamak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_yy_07",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Evde \"biraz yalnız kalmak istiyorum\"u nasıl söylersin?",
+   "options": [
+    "Doğrudan söylerim",
+    "Kulaklığı takarım, anlaşılır",
+    "Bir işe dalarım, belli olur",
+    "Söyleyemem, idare ederim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_bl_yy_08",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Evde uzun süren bir sessizlik sana ne anlatır?",
+   "options": [
+    "Huzur",
+    "Bir sorun olduğunu",
+    "Herkesin işine daldığını",
+    "Biraz yalnız kalma ihtiyacını"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  }
+ ]
+}

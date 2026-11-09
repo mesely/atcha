@@ -1,0 +1,44 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_dr_gs_01	93	92	93	92	92	84	1	Sade, nostaljik; eşin neyi özleyeceği merak ediliyor. P6 kavgalı dönemde biraz buruk (G 84) ama geçer.
+v120_n3_dr_gs_02	92	90	91	94	94	86	1	Somut, kolay, eşin küçük keyfini öğretiyor; P1/P2 için cevaplar tahmin edilebilir (M 86-87), sınırda geçer.
+v120_n3_dr_gs_04	88	93	90	87	91	84	0	K ve D ort. 90 altı: 'Biri sana söylediğinde kızdığın' kuruluşu hantal, bir dakikada akla gelmiyor (P3 K 84). Geçmesi için: 'Duyunca kızıp yıllar sonra haklıymış dediğin bir laf var mı?'
+v120_n3_dr_gs_05	94	95	93	90	94	89	1	Doğal, gülümseten, ikinizi ortak dile bağlıyor; eşin ne seçtiği gerçekten merak ediliyor.
+v120_n3_dr_gs_06	95	94	92	92	95	90	1	Bizim verideki en iyi soruların akrabası; sade, sıcak, kimseyi dışlamaz.
+v120_n3_dr_gs_07	91	90	86	92	96	81	0	B ort. 90 altı: eğlenceli ama hafif, 'derin' paketinde bağ az kuruyor (P6 B 81); 'yanlış bilgi' biraz kitabi. Geçmesi için çocukluğu bize bağlayan bir açı gerekir ya da daha hafif bir pakete taşınmalı.
+v120_n3_dr_gs_08	94	95	96	91	92	85	1	Verideki en çok konuşulan sorunun yakın akrabası; takdir dolu. P6'da Tolga için zor ama suçlamıyor (G 85).
+v120_n3_dr_gs_10	94	95	92	91	94	89	1	Oyunbaz, ikinizi birlikte hayal ettiriyor; 'evet/hayır' gibi dursa da gerekçesi konuşmayı açar.
+v120_n3_dr_ht_02	92	91	91	95	94	89	1	Gerçek ikilik, iki taraf da çekici; seçimin gerekçesi güzel konuşma açar. Sınırda geçer.
+v120_n3_dr_ht_03	93	92	91	94	96	91	1	Gerçek ikilik; 'hangi koku?' sorusu kendiliğinden gelir, anı paylaşımı sıcak.
+v120_n3_dr_ht_04	94	92	91	95	92	89	1	İki taraf da makul, duygusal ve kısa; eşin cevabı merak edilir.
+v120_n3_dr_ht_05	93	91	91	96	95	89	1	Şakacı, sohbet açan ikilik ('sen hep süslersin!'); bağı hafif ama yeterli, sınırda geçer.
+v120_n3_dr_ht_06	87	90	89	84	87	80	0	Açık uçlu soruya iki hazır cümle dayatılmış (çoktan seçmeli hissi): yorgun ebeveyn P3 ya da kavgalı P6 ikisine de uymuyor (K/G 80 altı); gs_01 ile aynı 'bu döneme geri bakış' çerçevesi. Geçmesi için ya daily'ye açık uçlu taşınmalı ya da atılmalı.
+v120_n3_dr_ht_07	95	91	90	96	95	89	1	Doğal, gerçek ikilik; gece kafadan geçenleri konuşturuyor.
+v120_n3_dr_ht_08	91	92	91	90	95	89	1	İlginç ikilik, eşe nasıl takdir edileceğini öğretiyor; 'başkasından' ilk okumada hafif belirsiz ama anlaşılır, sınırda geçer.
+v120_n3_dr_ht_10	95	91	90	96	95	89	1	Doğal, gülümseten gerçek ikilik; birbirine takılma alanı açıyor.
+v120_n3_dr_ht_11	94	92	91	96	94	91	1	Gerçek ikilik; P4 için özlem dolu, herkes için kısa ve kolay.
+v120_n3_dr_ht_12	93	93	94	94	94	92	1	İkisi de güzel, cevap ikinizi doğrudan anlatıyor; panelin en güçlü Hızlı Tur maddesi.
+v120_n3_dr_ht_13	88	87	91	94	89	81	0	D ve M ort. 90 altı: ':' fiili ortadan bölüyor ('Sevgini çoğu zaman: ...'), sevgi dili klişesi, eş cevabı zaten bilir (P1/P2 M 84); P6'da 'sen hiç söylemezsin' kavgasına dönebilir. Geçmesi için daha taze bir ikilik gerekir.
+v120_n3_dr_hg_01	94	92	91	96	96	91	1	Sevimli, gülerek tartışılır; kusur avcılığı yok.
+v120_n3_dr_hg_02	94	92	91	96	96	90	1	Doğal ve şakacı; ikinizin sosyal hâlini karşılaştırıyor.
+v120_n3_dr_hg_03	94	93	90	96	93	90	1	Esprili abartı, hafif takılma ama suçlamıyor; P8 için 'toplantı' benzetmesi biraz iş dili, yine de geçer.
+v120_n3_dr_hg_04	95	92	90	96	96	90	1	Sıcak, gündelik, gülerek tartışılır; uzak mesafede de çalışır.
+v120_n3_dr_hg_05	95	92	90	96	96	90	1	Somut, sevimli, herkesin tanıdığı bir an.
+v120_n3_dr_hg_06	93	92	91	95	96	91	1	Hayalci tarafı sevimli biçimde karşılaştırıyor; suçlamasız.
+v120_n3_dr_hg_07	95	93	92	96	95	92	1	Kısa, sıcak; derin paketine tam uyuyor.
+v120_n3_dr_hg_08	95	93	91	96	96	91	1	Herkesin tanıdığı bir an; sevimli ve hafif.
+v120_n3_dr_by_01	93	93	93	92	90	83	1	Gerçekten tartışmalı (koruma mı dışarıda bırakma mı); talk satırı ikinize net bağlıyor. P6 için hassas ama suçlamasız (G 83).
+v120_n3_dr_by_02	88	85	89	90	92	83	0	M ve D ort. 90 altı: durum pek tartışmalı değil (çoğu kişi 'gri, ne var bunda' der), talk satırı durumdan kopup 'komik anı'ya kayıyor, 'kalmış mıdır sence' dolambaçlı. Geçmesi için daha gerçek bir ikilem ve doğrudan bir talk satırı gerekir.
+v120_n3_dr_by_03	94	93	94	94	92	89	1	Klasik ama gerçekten tartışmalı; iyi niyetli ve yanlış anlaşılan bir durum, talk satırı eşe nasıl destek olunacağını öğretir.
+v120_n3_dr_by_04	92	93	92	92	93	91	1	Tatlı mı baskı mı, gerçek tartışma; talk satırı ifade biçimini konuşturuyor.
+v120_n3_dr_by_05	92	92	92	93	91	81	1	Tartışmalı ve gerçekçi; P6'da Burcu/Tolga dinamiğine çok yakın (G 81), sınırda geçer.
+v120_n3_dr_by_06	94	94	95	91	93	89	1	Açılma mı aşırı paylaşım mı, gerçek tartışma; talk satırı ortak bir anıya götürüyor.
+v120_n3_dr_md_01	95	92	92	95	93	90	1	Somut, sıcak, anı çağırıyor; depth 1 için ideal.
+v120_n3_dr_md_02	92	91	91	91	92	89	1	Sıcak bir çocukluk anısı; biraz uzun ama doğal, sınırda geçer.
+v120_n3_dr_md_04	93	94	93	90	92	88	1	Merak uyandıran, eşi tanıtan soru; bazı personalar için biraz düşündürüyor ama geçer.
+v120_n3_dr_md_05	94	93	93	93	94	91	1	Gururu paylaşmak ve coşkuyla karşılanmak için temiz bir kapı.
+v120_n3_dr_md_06	90	87	90	91	94	84	0	M ort. 90 altı: odak üçüncü bir kişide, uzun ilişkilerde eş cevabı zaten biliyor (P8 M 84); 'bunu nasıl yapmıştı' kitabi. Geçmesi için: 'Sana en çok kim cesaret verdi?' gibi tek ve kısa bir soru.
+v120_n3_dr_md_07	92	95	93	86	93	82	0	K ort. 90 altı: 'hangi hikâyen' soyut kalıyor, P3 ve P8 'ne hikâyesi?' diye takılıyor (K 82-83). Geçmesi için somut bir anıya bağlanmalı.
+v120_n3_dr_md_08	92	95	95	90	91	85	1	Güçlü depth 3; 'var mı' kaçış payı bırakıyor. P6 için kırılgan ama nazik (G 84).
+v120_n3_dr_md_09	95	96	96	92	90	81	1	Çok güçlü bağ sorusu; P6'da Tolga talep gibi algılayabilir (G 81), sınırda geçer.
+v120_n3_dr_md_10	94	92	93	92	93	90	1	Doğal, şefkatli, destek kapısı açıyor.
+v120_n3_dr_md_11	95	93	92	94	95	92	1	Doğal, tanıdık, eyleme dönüşebilir; md_04 ile yakın ama ayrı (ertelenen ve bırakılan).

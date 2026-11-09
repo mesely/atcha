@@ -1,0 +1,114 @@
+// Neşter III — yakinlik
+// ---- Günün sorusu
+@ pack=yakinlik tone=flirty depth=2 construct=responsiveness te=yakınlık fu=curiosity
+
+# v120_n3_yk_gs_01 daily ev=laurenceau_1998
+tr: Son zamanlarda bana en yakın hissettiğin an hangisiydi?
+// skor D96 M95 B96 K93 G95 min87
+
+// ---- Hızlı Tur
+@ pack=yakinlik tone=flirty depth=1 construct=play te=flört fu=curiosity
+
+# v120_n3_yk_ht_02 hizli_tur te=yakınlık
+tr: Beni özlediğinde daha çok neyimi özlersin: sesimi mi, dokunuşumu mu? // Sesini // Dokunuşunu
+// skor D93 M94 B93 K95 G93 min86
+
+# v120_n3_yk_ht_03 hizli_tur
+tr: Gün içinde benden: tatlı bir mesaj mı, sürpriz bir arama mı? // Tatlı bir mesaj // Sürpriz bir arama
+// skor D94 M92 B91 K95 G93 min85
+
+# v120_n3_yk_ht_05 hizli_tur construct=sexual_communication te=merak ev=laurenceau_1998 from=v120_ya_sr_02
+tr: Yakınlıkla ilgili bir isteği söylemek: yüz yüze mi, yazarak mı? // Yüz yüze // Yazarak
+// skor D92 M95 B93 K93 G91 min83
+
+# v120_n3_yk_ht_06 hizli_tur construct=autonomy from=v120_n2_yk_yy_04
+tr: Uyurken: sarmaş dolaş mı, herkes kendi yarısında mı? // Sarmaş dolaş // Herkes kendi yarısında
+// skor D95 M91 B90 K97 G91 min83
+
+# v120_n3_yk_ht_07 hizli_tur te=yakınlık from=v112_yk2_dl_04
+tr: Yakın bir akşamın en güzeli: önceki heyecan mı, sonraki huzur mu? // Önceki heyecan // Sonraki huzur
+// skor D92 M93 B92 K94 G91 min83
+
+// ---- Hangimiz Daha...?
+@ pack=yakinlik tone=flirty depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_yk_hg_02 who_more from=v120_n2_yk_hg_02
+tr: Hangimiz uykusunda öbürünün tarafına kayar?
+// skor D95 M92 B90 K97 G93 min86
+
+# v120_n3_yk_hg_03 who_more te=yakınlık from=v120_n2_yk_hg_03
+tr: Hangimiz sarılınca öbürünün kokusunu derin derin içine çeker?
+// skor D95 M94 B93 K96 G93 min85
+
+# v120_n3_yk_hg_05 who_more construct=sexual_communication te=yakınlık from=v120_ya_wm_01
+tr: Hangimiz yakınlaşmadan önce biraz sohbete ihtiyaç duyar?
+// skor D93 M95 B94 K94 G93 min85
+
+# v120_n3_yk_hg_06 who_more te=flört
+tr: Hangimiz göz göze gelince önce bakışını kaçırır?
+// skor D95 M93 B91 K97 G95 min87
+
+# v120_n3_yk_hg_07 who_more te=flört
+tr: Hangimiz ötekine "erken mi yatsak?" diye göz kırpar?
+// skor D94 M95 B91 K96 G90 min82
+
+// ---- Hangi Bayrak?
+@ pack=yakinlik tone=flirty depth=2 construct=sexual_communication te=merak fu=curiosity
+
+# v120_n3_yk_by_03 red_green te=yakınlık
+tr: Biri, sevgilisinden masaj isterken baştan söylüyor: "Sadece masaj, iş başka yere gitmesin."
+talk: Bizde bir sarılma ne zaman sadece sarılmadır, ne zaman bir davet?
+// skor D92 M93 B93 K91 G91 min83
+
+# v120_n3_yk_by_04 red_green construct=self_disclosure te=yakınlık ev=laurenceau_1998 from=v120_n2_yk_by_08
+tr: Biri, sevgilisinin yanında hiç ağlamıyor; "beni öyle görmesini istemem" diyor.
+talk: Birbirimizin yanında ağlamak bize ne kadar kolay geliyor?
+// skor D94 M94 B95 K91 G90 min82
+
+// ---- Fark Ettim
+@ pack=yakinlik tone=flirty depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_yk_fe_01 fark_ettim ev=algoe_2016
+tr: Partnerinin sana kendini çekici hissettirdiği bir an hangisi?
+// skor D94 M94 B94 K91 G92 min85
+
+# v120_n3_yk_fe_02 fark_ettim ev=algoe_2016
+tr: Partnerinin bir bakışından ne kadar sevildiğini anladığın bir an hangisi?
+// skor D94 M95 B95 K91 G94 min85
+
+# v120_n3_yk_fe_03 fark_ettim construct=responsiveness te=duyarlılık ev=laurenceau_1998
+tr: Partnerinin seni güldürüp gerginliğini dağıttığı bir an hangisi?
+// skor D94 M92 B93 K92 G94 min86
+
+# v120_n3_yk_fe_04 fark_ettim construct=responsiveness te=duyarlılık ev=laurenceau_1998
+tr: Partnerinin sen söylemeden ne istediğini anladığı bir an hangisi?
+// skor D94 M95 B94 K92 G93 min85
+
+// ---- Merdiven
+@ pack=yakinlik tone=flirty depth=2 construct=sexual_communication te=yakınlık fu=curiosity
+
+# v120_n3_yk_md_01 merdiven depth=1 construct=self_disclosure te=yakınlık from=v120_n2_yk_sr_05
+tr: Gün içinde en çok hangi anda yanında olmamı istersin?
+// skor D95 M92 B92 K94 G94 min86
+
+# v120_n3_yk_md_02 merdiven depth=1 construct=play te=flört
+tr: Baş başa bir akşamda arka planda hangi şarkı çalsın isterdin?
+// skor D95 M93 B90 K95 G94 min86
+
+# v120_n3_yk_md_03 merdiven depth=2 te=flört ev=sprecher_2013 from=v120_n2_yk_yy_01
+tr: Yakınlık istediğini belli etmek için yaptığın, belki benim hâlâ çözemediğim bir işaret var mı?
+// skor D93 M97 B94 K91 G92 min84
+
+# v120_n3_yk_md_04 merdiven depth=2 construct=appreciation te=takdir ev=algoe_2016
+tr: Bende seni en çok çeken, benim farkında bile olmadığım şey ne?
+// skor D94 M96 B95 K91 G93 min85
+
+# v120_n3_yk_md_05 merdiven depth=3 te=duyarlılık fu=validate ev=laurenceau_1998 from=v112_yk2_dl_03
+tr: "Bugün değil" dediğinde benden ne duymak sana iyi gelir?
+// skor D93 M94 B95 K91 G91 min83
+
+# v120_n3_yk_md_06 merdiven depth=3 construct=self_disclosure te=duyarlılık fu=validate ev=aron_1997 from=v120_n2_yk_yy_06
+tr: Yakınlaşmak için ilk adımı atmak sana en çok ne zaman zor geliyor?
+// skor D92 M94 B94 K91 G91 min84
+
+// ÖZET: kaynak 56 madde; tutulan (aynen) 4, yeniden yazılan 13, yeni 18, atılan 39; aile başına sayılar daily 3, hizli_tur 10, who_more 6, red_green 6, fark_ettim 4, merdiven 6 (depth1 2, depth2 2, depth3 2); emekli aileler (predict, what_would_you_do, sirala) kapandı

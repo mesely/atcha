@@ -5670,7 +5670,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String todayRoundSize(int count) {
-    return '$count soru';
+    return '$count kart';
   }
 
   @override
@@ -6410,7 +6410,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get exploreQuickMeta => 'Beş soru, birkaç dakika';
+  String get exploreQuickMeta => 'Üç dört soru, birkaç dakika';
 
   @override
   String get exploreQuickMore => 'Tüm oyunlar';
@@ -6757,7 +6757,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get todayHeadWaiting => 'Cevabınız <i>kapalı zarfta</i>';
+  String get todayHeadWaiting => 'Cevabın <i>zarfta</i>';
 
   @override
   String todayHeadWaitingBody(String name) {
@@ -6989,7 +6989,7 @@ class AppLocalizationsUk extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count adım · birkaç dakika',
+      other: '$count adım · kendi hızınızda',
     );
     return '$_temp0';
   }
@@ -7109,4 +7109,108 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get exploreContinueMeta => 'Bu konuda bir tur daha ister misiniz?';
+
+  @override
+  String get todayFullTitle => 'Bugün <i>tam gün</i>';
+
+  @override
+  String get todayFullBody =>
+      'Üçünü de birlikte yaptınız. Bugün ikiniz için güzel bir gündü.';
+
+  @override
+  String get todayCountedBody =>
+      'Bugün birlikte bir şey yaptınız, ritminiz sürüyor. Gerisi isterseniz burada.';
+
+  @override
+  String todayRhythm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ritminiz: $count gün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get togetherEyebrow => 'Bu akşam birlikte';
+
+  @override
+  String togetherMinutes(int minutes) {
+    return '$minutes dk';
+  }
+
+  @override
+  String get togetherAtHome => 'evde';
+
+  @override
+  String get togetherOutside => 'dışarıda';
+
+  @override
+  String get togetherRemote => 'uzaktan da olur';
+
+  @override
+  String get togetherAnywhere => 'her yerde';
+
+  @override
+  String get togetherDone => 'Yaptık';
+
+  @override
+  String get togetherSwap => 'Başka bir fikir';
+
+  @override
+  String get togetherDidLine =>
+      'Yaptınız. Bugün birlikte bir şey daha biriktirdiniz.';
+
+  @override
+  String get togetherPhoto => 'Fotoğrafını Geçmiş\'e ekle';
+
+  @override
+  String get togetherUndo => 'Geri al';
+
+  @override
+  String get todayFlowShortTogether => 'Bu akşam';
+
+  @override
+  String todayFlowTogether(String title) {
+    return 'Bu akşam · $title';
+  }
+
+  @override
+  String get togetherDoneShort => 'Yaptınız';
+
+  @override
+  String todayFlowQuestionSealed(String name) {
+    return 'Senin cevabın mühürlendi · $name bekleniyor';
+  }
+
+  @override
+  String get todayFlowWarmupOptional => 'Isınmayı bitir, istersen';
+
+  @override
+  String todayMonthDays(int count) {
+    return 'Bu ay birlikte $count gün';
+  }
+
+  @override
+  String get togetherOnCall => 'telefonda da olur';
+
+  @override
+  String get flagHintRed => 'olmaz';
+
+  @override
+  String get flagHintGrey => 'duruma göre';
+
+  @override
+  String get flagHintGreen => 'çok iyi';
+
+  @override
+  String get stageLivesApart => 'Ayrı evlerde yaşıyoruz';
+
+  @override
+  String todayThemeTonight(String theme, String title) {
+    return 'Bugün $theme günü. Bu akşam: $title.';
+  }
+
+  @override
+  String get todayFlowSeeTonight => 'Bu arada bu akşama göz at';
 }

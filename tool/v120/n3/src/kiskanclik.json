@@ -1,0 +1,690 @@
+{
+ "pack": "kiskanclik",
+ "title": "Kıskançlık",
+ "description": "Kimin neyi, ne kadar dert ettiği. Yargı yok, merak var.",
+ "tone": "deep",
+ "intimacy_tier": 0,
+ "is_premium": true,
+ "requires_intimate": false,
+ "questions": [
+  {
+   "id": "v109_wwyd_kiskanclik_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin arkadaşlarıyla çektiği bir fotoğrafta çok keyifli görünüyor ve seni çağırmamış. Ne yaparsın?",
+   "options": [
+    "Neden çağırmadığını merak edip sorarım",
+    "Keyifli görünmesine sevinirim",
+    "Bir dahaki sefere katılmak istediğimi söylerim",
+    "Biraz içerlerim ama sonra geçer"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ki_fe_01",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Bu aralar onun sana güven veren, belki kendisinin bile fark etmediği bir davranışı ne oldu?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ki_fe_03",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Son zamanlarda onun verdiği küçük bir sözü tuttuğunu fark ettiğin an hangisiydi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ki_fe_04",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Kalabalık bir ortamda sana bakıp seni yanına çağırdığı bir an aklına geliyor mu?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ki_fe_05",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Onun arkadaşlarına seni anlatışında hoşuna giden ne fark ettin?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ki_md_01",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Çocukken kardeşini ya da bir arkadaşını kıskandığın komik bir an var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ki_md_03",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Okulda herkesin imrendiği bir eşya ya da oyuncak hatırlıyor musun?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ki_md_04",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Bir dizide ya da filmde 'bu kıskançlık fazla' dediğin bir sahne hangisiydi?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ki_md_06",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Kıskançlığını şakayla gizlediğin bir an hatırlıyor musun?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ki_md_08",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Bir arkadaşını başka biriyle paylaşmak sana hiç zor geldi mi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ki_md_09",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Kıskançlığının altında çoğu zaman hangi korku yatıyor sence?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ki_md_11",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Geçmişte yaşadığın bir kırgınlık bugünkü güvenine nasıl dokunuyor?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ki_pr_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Kıskançlık içinde kıpırdadığında bu genelde neyi haber veriyor?",
+   "options": [
+    "Biraz ilgiye ihtiyacım olduğunu",
+    "Kendimi yetersiz hissettiğimi",
+    "Bir şeyin belirsiz kaldığını",
+    "Yorgun ya da gergin olduğumu"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ki_pr_03",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Yeni bir ortamda sevgilin herkesle hemen kaynaşınca ne hissedersin?",
+   "options": [
+    "Gurur duyarım",
+    "Ben de rahatlarım",
+    "Biraz geride kalmış hissederim",
+    "Fark etmem bile"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ki_pr_04",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Büyürken evinde kıskançlık nasıl yaşanırdı?",
+   "options": [
+    "Hiç konuşulmazdı",
+    "Şakayla geçiştirilirdi",
+    "Açık açık konuşulurdu",
+    "Tartışmaya dönerdi"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ki_ww_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin, senin bir arkadaşının mesajlarından biraz rahatsız olduğunu söyledi. Ne yaparsın?",
+   "options": [
+    "Neyin rahatsız ettiğini merakla sorarım",
+    "Arkadaşlığımızı anlatıp içini rahatlatırım",
+    "Onu da arkadaşımla tanıştırmak isterim",
+    "Anlarım ama arkadaşlığımı sürdürürüm"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ki_ww_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Eski sevgilinle ortak bir arkadaşın düğününde karşılaşacaksın. Ne yaparsın?",
+   "options": [
+    "Sevgilime önceden söylerim",
+    "Sevgilimle gider, rahat takılırız",
+    "Selamlaşıp kendi masama dönerim",
+    "O düğüne gitmemeyi seçerim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, ayrıldığı sevgilisiyle hâlâ ayda bir kahve içiyor ve her seferinde yeni sevgilisine anlatıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, proje bitince iş arkadaşıyla baş başa kutlama yemeğine çıkıyor; sevgilisine ertesi gün söylüyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, eski ilişkisinden kalan fotoğrafları silmemiş; hepsi telefonunda “Arşiv” adlı bir klasörde duruyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, yeni sevgilisiyle gittiği restoranlarda sık sık “Burayı eskiden de çok severdik” diye eski ilişkisinden bir anı anlatıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_kk_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin yanında bir oyuncu için “Bununla evlenirdim” diyor; telefonunun ekranında da o oyuncu var.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_kk_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin paylaşımlarını pek beğenmiyor ama eski bir iş arkadaşının her fotoğrafına kalp bırakıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_by_07",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, arkadaş ortamında herkesle flörtöz bir dille şakalaşıyor; “Ben herkese böyleyim” diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_by_08",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisi onu hiç kıskanmayınca “Demek ki çok da umursamıyor” diye içleniyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_by_09",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, en yakın arkadaşıyla her gün uzun sesli mesajlar gönderiyor; sevgilisi bu sohbetlerin içeriğini hiç bilmiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_by_10",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin mesajına saatlerce dönmüyor; o sırada arkadaş grubunda yazışmaya devam ediyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_by_11",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin eski sevgilisiyle aynı spor salonuna gittiğini öğrenince salonu değiştirmesini rica ediyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_by_12",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisine anlatacağı bir derdi önce en yakın arkadaşına anlatmış; sevgilisi bunu sonradan öğreniyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_fe_01",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Son zamanlarda sen sormadan anlattığı, içini rahatlatan küçük bir şey ne oldu?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_kk_fe_02",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Biri seni övdüğünde onun gururla gülümsediğini fark ettiğin bir an oldu mu?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_kk_md_01",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Bir arkadaşının başarısına hem sevinip hem içten içe imrendiğin bir an oldu mu?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_md_02",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Kendini en çok hangi anlarda “yerime kolayca biri konabilir” gibi hissedersin?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_md_03",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Birinin sana imrendiğini sonradan öğrenip şaşırdığın oldu mu?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin yeni bir iş arkadaşından o kadar çok bahsediyor ki adını artık sen de ezbere biliyorsun. Ne yaparsın?",
+   "options": [
+    "Adı geçince gülerek takılırım",
+    "Onunla tanışmak isterim",
+    "İçimde bir şey kıpırdar, söylerim",
+    "Dert etmem, anlattıkça dinlerim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_so_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin en yakın arkadaşınla o kadar iyi anlaştı ki artık sensiz de buluşuyorlar. Ne yaparsın?",
+   "options": [
+    "Çok sevinirim, iki sevdiğim bir arada",
+    "Biraz kıskanırım, itiraf ederim",
+    "Bir dahakine beni de çağırın derim",
+    "Ben de onun arkadaşlarıyla buluşurum"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_so_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir arkadaş sofrasında biri, partnerinin senin hiç bilmediğin eski hâllerini anlatmaya başladı. Ne yaparsın?",
+   "options": [
+    "Keyifle dinler, sorular sorarım",
+    "“Bunu neden anlatmadın” diye bakarım",
+    "Biraz dışarıda kalmış hissederim",
+    "Ben de bilmediği bir hikâyemi anlatırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_so_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin, eski sevgilisinin annesi vefat edince taziyeye gitmek istediğini söyledi. Ne yaparsın?",
+   "options": [
+    "Gitmesini çok doğal bulurum",
+    "Birlikte gitmeyi öneririm",
+    "Gitsin ama kısa tutsun isterim",
+    "İçim rahat etmez, bunu söylerim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_so_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin akşam gülerek “Bugün biri bana asıldı” dedi. Ne yaparsın?",
+   "options": [
+    "Gülerim, zevkine güvenirim",
+    "Kim olduğunu merak eder, sorarım",
+    "Anlattığı için içim ısınır",
+    "İçim biraz cız eder, söylerim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_kk_so_06",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin dans kursuna başladı ve her hafta aynı kişiyle eşleşiyor. Ne yaparsın?",
+   "options": [
+    "Gösteri günü en önde alkışlarım",
+    "Ben de kursa yazılırım",
+    "Eşini merak eder, tanışmak isterim",
+    "İçim kıpırdar, şakayla söylerim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_kk_so_07",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin, ikinize ait bir iç şakayı arkadaş grubunda başkasıyla da yapmaya başladı. Ne yaparsın?",
+   "options": [
+    "Gülerim, şakamız ün salmış",
+    "“O bizimdi ama” diye takılırım",
+    "Biraz içerlerim, belli etmem",
+    "Hemen yeni bir şaka buluruz"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_kk_yy_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Biri yanında partnerine “Çok yakışmış” dediğinde içinden ilk ne geçer?",
+   "options": [
+    "“Değil mi ama” diye gururlanırım",
+    "Pek dikkatimi çekmez",
+    "Bir an tetikte olurum",
+    "“Bunu ben söylemeliydim” diye hayıflanırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_yy_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "İçine bir kurt düştüğünde benden hangi cümleyi duymak seni en hızlı yumuşatır?",
+   "options": [
+    "“Sor, ne merak ediyorsan anlatayım.”",
+    "“Ben de olsam takılırdım.”",
+    "“Gel buraya.”",
+    "“Söylediğin için sağ ol.”"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_yy_03",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Partnerinin hayatında hangi köşede daha çok yer almak isterdin?",
+   "options": [
+    "İş hayatının dertlerinde",
+    "Arkadaş sofralarında",
+    "Ailesinin bayram masasında",
+    "Çocukluk hikâyelerinde",
+    "Kendi başına yaptığı hobilerinde"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_yy_04",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Partnerin bir arkadaş buluşmasından dönünce ne kadarını duymak istersin?",
+   "options": [
+    "Her şeyi, kim ne dedi dahil",
+    "Eğlenip eğlenmediğini, o kadar",
+    "En komik anını",
+    "Hiçbir şey, keyfi yerindeyse yeter"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_yy_05",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "İçinde bir kıskançlık kıpırdadığında bunu bana en kolay nasıl söylersin?",
+   "options": [
+    "Bir şakanın içine saklayarak",
+    "Aynı gün, dümdüz",
+    "Yazarak; yüz yüze zor gelir",
+    "Birkaç gün sindirip sonra",
+    "Pek söylemem, kendi kendine geçer"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_yy_06",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Partnerinin geçmiş ilişkilerinden ne kadarını bilmek istersin?",
+   "options": [
+    "Her şeyi, ayrıntısıyla",
+    "Ana hatlarını, isimsiz",
+    "Sadece bugünü etkileyenleri",
+    "Sorduğumda anlatılması yeter",
+    "Hiçbirini, geçmiş geçmişte kalsın"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_kk_yy_07",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Kıskançlık sende neye benzer?",
+   "options": [
+    "Hemen sönen bir kibrit",
+    "Saatlerce çalan bir alarm",
+    "Midede küçük bir taş",
+    "Ani bir sessizlik, içime kapanırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  }
+ ]
+}

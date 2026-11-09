@@ -1,0 +1,1027 @@
+{
+ "pack": "iletisim",
+ "title": "İletişim",
+ "description": "Nasıl anlattığınız, nasıl dinlediğiniz ve fikir ayrılığında ne olduğu.",
+ "tone": "deep",
+ "intimacy_tier": 0,
+ "is_premium": false,
+ "requires_intimate": false,
+ "questions": [
+  {
+   "id": "d_048",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Mesajla söylemesi kolay ama yüz yüze zor gelen bir şey var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "d_067",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Konuşurken seni dinlediğimi belli eden bir hareketim ne?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "d_126",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Seni gerçekten anlaşılmış hissettiren son konuşma hangisiydi?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v107_d_05",
+   "family": "daily",
+   "format": "choice",
+   "prompt": "Evden çalıştığın bir günde benden en çok neye ihtiyaç duyarsın?",
+   "options": [
+    "Sessizlik ve kapalı kapı",
+    "Öğle arasında kısa bir sohbet",
+    "Akşam işi hiç konuşmamak",
+    "Arada getirilen bir kahve"
+   ],
+   "daily": true,
+   "depth": 1,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v112_il_hz_03",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Gün içinde mesajlaşma: sık ve kısa mı, seyrek ve uzun mu?",
+   "options": [
+    "Sık ve kısa",
+    "Seyrek ve uzun"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "deep"
+  },
+  {
+   "id": "v112_il_hz_06",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Bir fikir ayrılığında: önce ben mi anlatayım, önce o mu anlatsın?",
+   "options": [
+    "Önce ben anlatayım",
+    "Önce o anlatsın"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v112_il_hz_09",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Yanlış anlaşıldığında: hemen düzeltmek mi, biraz beklemek mi?",
+   "options": [
+    "Hemen düzeltmek",
+    "Biraz beklemek"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_il_hz_01",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Komik bir şey görünce: hemen atmak mı, akşam göstermek mi?",
+   "options": [
+    "Hemen atarım",
+    "Akşama saklarım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_il_hz_03",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Bir olayı anlatırken: kısa ve öz mü, bol ayrıntılı mı?",
+   "options": [
+    "Kısa ve öz",
+    "Bol ayrıntılı"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_il_hz_04",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Mesajın sonunda: emoji mi, nokta mı?",
+   "options": [
+    "Emoji",
+    "Nokta"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_il_hz_06",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Yan yana sessizlik: rahatlatır mı, tedirgin eder mi?",
+   "options": [
+    "Rahatlatır",
+    "Tedirgin eder"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_il_hz_07",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Sesli mesajlarım: bir dakikayı geçer mi, kısa mı kalır?",
+   "options": [
+    "Bir dakikayı geçer",
+    "Kısa kalır"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_il_hz_09",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Bir tartışmada önce: ne hissettiğimi mi söylerim, ne istediğimi mi?",
+   "options": [
+    "Ne hissettiğimi",
+    "Ne istediğimi"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "v120_il_hz_11",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Bir şeye kırılınca: yüzümden mi belli olur, sesimden mi?",
+   "options": [
+    "Yüzümden",
+    "Sesimden"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_il_mr_01",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Çocukken evde en çok kiminle sohbet ederdin?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_il_mr_02",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Telefonda saatlerce konuştuğun ilk kişi kimdi, neler konuşurdunuz?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_il_mr_03",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Bir arkadaşınla sadece ikinizin anladığı bir iç şakanız var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_il_mr_05",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Büyürken kendini en çok dinlenmiş hissettiğin büyüğün kimdi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_il_mr_07",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Ailende kırgınlıklar nasıl konuşulurdu, ya da hiç konuşulmaz mıydı?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_il_mr_08",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Bir şeyi söylemekten vazgeçip sonradan “keşke” dediğin bir an var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_il_mr_09",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Benimle konuşurken hangi konuda biraz daha cesur olmak isterdin?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_il_mr_10",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Hangi konuda yanlış anlaşılmak seni en çok yorar?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_il_mr_11",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Bana söylemek için doğru anı beklediğin bir şey var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_il_sr_01",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir sohbetten beni en çok ne koparır?",
+   "options": [
+    "Telefona bakılması",
+    "Sözümün kesilmesi",
+    "Hemen çözüm söylenmesi",
+    "Konunun başka yere kayması"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_il_sr_02",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Zor bir konu açılırken bana en çok ne yardım eder?",
+   "options": [
+    "Önceden haber verilmesi",
+    "Yürürken açılması",
+    "Konunun tek cümleyle söylenmesi",
+    "Elimin tutulması",
+    "Bir çözüm önerisiyle gelinmesi"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_il_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Gün içinde sevgilimden en çok hangi mesajı almayı severim?",
+   "options": [
+    "Bir fotoğraf",
+    "“Aklımdasın”",
+    "Komik bir video",
+    "Akşam için bir plan",
+    "Bir sesli mesaj"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_il_sr_04",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir şeyi açıkça istemek bana en çok hangi konuda zor gelir?",
+   "options": [
+    "Ev işlerinde",
+    "Para konusunda",
+    "Ailelerle ilgili konularda",
+    "Kendime zaman isterken",
+    "Yakınlık isterken"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_il_ww_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin heyecanla bir şey anlatırken telefonuna bir iş mesajı düştü. Ne yaparsın?",
+   "options": [
+    "Sonra okurum, dinlemeye devam ederim",
+    "“Bir saniye” deyip hızlıca bakarım",
+    "Ona da gösterip kısaca açıklarım",
+    "Kısa bir ara isteyip sonra dinlerim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_il_ww_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerinin bir alışkanlığı bir süredir canını sıkıyor ve bunu söylemek istiyorsun. Ne yaparsın?",
+   "options": [
+    "Önce iyi giden bir şeyi söyler, sonra açarım",
+    "Sakin bir anda dolandırmadan söylerim",
+    "Şakayla karışık değinirim",
+    "Neye ihtiyacım olduğunu anlatarak açarım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_il_ww_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir tartışma “kim haklı” yarışına döndü. Ne yaparsın?",
+   "options": [
+    "“Aslında ne istiyoruz?” diye sorarım",
+    "Kısa bir ara öneririm",
+    "Onun haklı olduğu yeri söylerim",
+    "Konuyu yarına bırakmayı öneririm"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisiyle yaşadığı her tartışmayı aynı akşam en yakın arkadaşına anlatıp ondan akıl alıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin uzun ve dertli bir mesajına yalnızca bir kalp emojisiyle cevap veriyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, kırıldığı şeyleri hep şakaya sarıp söylüyor; \"ciddi misin?\" diye sorulunca gülüp geçiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, arkadaş sofrasında sevgilisinin ilk denediği yemeğin nasıl yandığını anlatıyor; herkes gülüyor, sevgilisi de.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, derdini anlatmaya başlamadan önce \"sadece dinle, akıl verme\" diye uyarıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisine doğrudan söyleyemediği bir şeyi ilişkilerle ilgili bir video göndererek anlatmaya çalışıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_by_07",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, mesai ortasında sevgilisine \"akşam konuşmamız lazım\" yazıyor ve başka hiçbir şey eklemiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_by_08",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, kırıldığı bir şeyi o gün söylemiyor; üç gün sonra \"aklıma takıldı\" diye açıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_by_09",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisi annesiyle telefonda konuşurken yanından ne demesi gerektiğini fısıldıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_gs_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Sana katılmadığımı söylerken hangi cümleyle başlarsam kulağın açık kalır?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_gs_02",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Son zamanlarda benden duyduğun ve hâlâ aklında olan bir cümle var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_gs_03",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Zor bir konuyu açmadan önce aramızda kullanabileceğimiz komik bir parola olsa ne olurdu?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_il_gs_04",
+   "family": "daily",
+   "format": "binary",
+   "prompt": "Bu akşam hangisi: telefonlar başka odada bir saat sohbet mi, yan yana herkes kendi işinde mi?",
+   "options": [
+    "Telefonsuz bir saat sohbet",
+    "Yan yana, herkes kendi işinde"
+   ],
+   "daily": true,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_il_gs_05",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bu aralar anlatmaya başlayıp \"neyse, boş ver\" dediğin bir şey oldu mu?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_gs_06",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Kimsenin sana sormadığı ama sorulmasını beklediğin bir soru var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_gs_07",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Aramızda yalnızca ikimizin anladığı bir kelime ya da bakış var mı? Nereden çıkmıştı?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_il_gs_08",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Son zamanlarda \"bunu hemen ona anlatmalıyım\" dediğin bir an hangisiydi?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_gs_09",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Hiç açmadığımız ama bir akşam açsak sabaha kadar konuşacağımızı düşündüğün bir konu var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_gs_10",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Biten bir tartışmamıza şimdi dönüp baksan, o gün asıl söylemek istediğin cümle neydi?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_ht_01",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Bir derdi açarken: \"Sana bir şey diyeceğim\" diye mi başlarsın, lafı dolandırarak mı?",
+   "options": [
+    "“Sana bir şey diyeceğim”",
+    "Lafı dolandırarak"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_il_ht_02",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Önemli bir mesaj: bir çırpıda yazıp atmak mı, üç kez baştan yazmak mı?",
+   "options": [
+    "Bir çırpıda atarım",
+    "Üç kez baştan yazarım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_il_ht_03",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Seninle sohbet açmanın en garanti yolu: taze bir dedikodu mu, bir yemek teklifi mi?",
+   "options": [
+    "Taze bir dedikodu",
+    "Bir yemek teklifi"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_il_ht_04",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Bir anlaşmazlıkta seni ne rahatlatır: haklı çıkmak mı, anlaşılmak mı?",
+   "options": [
+    "Haklı çıkmak",
+    "Anlaşılmak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_ht_05",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Bir şeye kızınca: hemen söylemek mi, yazıp silmek mi?",
+   "options": [
+    "Hemen söylerim",
+    "Yazıp silerim"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_il_ht_06",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Bir şey isterken: ima mı edersin, açık açık mı söylersin?",
+   "options": [
+    "İma ederim",
+    "Açık açık söylerim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_ht_07",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Sana yönelik bir eleştiri: hemen mi söylensin, uygun bir an mı beklensin?",
+   "options": [
+    "Hemen söylensin",
+    "Uygun an beklensin"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_ht_08",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Bir şeyi ilk kez anlatırken: yüzüne bakarak mı, başka bir yere bakarak mı?",
+   "options": [
+    "Yüzüne bakarak",
+    "Başka yere bakarak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_ht_09",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Biri sana dert anlatırken: aklına önce bir çözüm mü gelir, kendi benzer hikâyen mi?",
+   "options": [
+    "Bir çözüm",
+    "Kendi benzer hikâyem"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_ht_10",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Bir iltifat gelince: teşekkür edip kabul mü edersin, \"yok canım\" diye geri mi çevirirsin?",
+   "options": [
+    "Kabul ederim",
+    "“Yok canım” derim"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_il_md_01",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Birine yazıp da hiç göndermediğin bir mesaj oldu mu? Kime yazmıştın?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin bir hikâye anlatıyor ve sen onu daha önce duydun. Ne yaparsın?",
+   "options": [
+    "İlk kez duyuyormuş gibi dinlerim",
+    "Gülümseyip \"bunu anlatmıştın\" derim",
+    "Sonunu ben söylerim, birlikte güleriz",
+    "Bu sefer başka bir ayrıntı sorarım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_il_so_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin \"bir şey yok\" dedi ama sesi başka bir şey söylüyor. Ne yaparsın?",
+   "options": [
+    "Bir kez daha, yumuşakça sorarım",
+    "\"Hazır olunca buradayım\" derim",
+    "Sevdiği bir şey hazırlarım",
+    "Sözüne güvenip üstelemem"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "empathic_accuracy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_so_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Mesajlaşırken başlayan bir gerginlik giderek büyüyor. Ne yaparsın?",
+   "options": [
+    "\"Arayabilir miyim?\" diye sorarım",
+    "Akşam yüz yüze konuşalım derim",
+    "Sesli mesajla tonumu duyururum",
+    "Bir süre yazmayı bırakırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_so_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Tartışırken partnerinin haklı olabileceğini düşünmeye başladın. Ne yaparsın?",
+   "options": [
+    "O an \"galiba haklısın\" derim",
+    "Biraz düşünüp sonra dönerim",
+    "Haklı olduğu yeri söyler, kalanını konuşurum",
+    "Ertesi gün \"düşündüm de\" diye açarım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_so_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Akşam yemeğinde ikinizin de telefona daldığını fark ettin. Ne yaparsın?",
+   "options": [
+    "Telefonu bırakıp bir soru sorarım",
+    "Gördüğüm komik şeyi ona da gösteririm",
+    "\"Telefonları kaldıralım mı?\" derim",
+    "Bir şey demem, bazen böyle de iyi"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_il_so_06",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin anlatırken aklın başka yere kaydı ve son kısmı kaçırdın. Ne yaparsın?",
+   "options": [
+    "Dürüstçe \"son kısmı kaçırdım\" derim",
+    "Bağlamdan çıkarıp devam ederim",
+    "Bir soru sorup yakalamaya çalışırım",
+    "Gülerek \"bir daha anlatır mısın?\" derim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_so_07",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Taşınma gibi büyük bir kararı konuşurken partnerin \"Sen nasıl istersen\" diyor. Ne yaparsın?",
+   "options": [
+    "Gerçekten ne istediğini sorarım",
+    "Önce kendi tercihimi söylerim",
+    "Kararı birkaç güne yayarız",
+    "Artıları ve eksileri birlikte yazarız"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_sr_01",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir mesajda seni en çok ne kırar?",
+   "options": [
+    "Tek kelimelik bir cevap",
+    "Saatlerce cevapsız kalmak",
+    "Noktayla biten bir “tamam”",
+    "Görülüp cevaplanmaması",
+    "Sesli mesajıma yazıyla cevap"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_il_sr_02",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Yoğun bir haftadan sonra yeniden yakınlaşmanın en iyi yolu hangisi?",
+   "options": [
+    "Uzun bir sarılma",
+    "Birlikte bir yemek",
+    "Her şeyi baştan anlatmak",
+    "Önce biraz sessizlik",
+    "Bir akşam yürüyüşü"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir sohbette seni en çok ne \"görülmüş\" hissettirir?",
+   "options": [
+    "Anlattığım bir şeyin hatırlanması",
+    "Bir takip sorusu",
+    "Telefonun bırakılması",
+    "Aynı fikirde olmasa da dinlenmek",
+    "Bana dönüp oturulması"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_sr_04",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Zor bir konuyu açmanın en kötü zamanı hangisi?",
+   "options": [
+    "Uykuya dalarken",
+    "Aç karnına",
+    "Trafikte, arabada",
+    "Misafir yeni gitmişken",
+    "Sabah işe çıkarken"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_il_sr_05",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Hangi konuda benden daha çok soru duymak isterdin?",
+   "options": [
+    "İşim",
+    "Ailem",
+    "Arkadaşlarım",
+    "Hayallerim",
+    "Çocukluğum"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_il_sr_06",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "İkimizin en güzel sohbetleri en çok nerede çıkar?",
+   "options": [
+    "Yürürken",
+    "Arabada",
+    "Yatmadan önce",
+    "Mutfakta iş yaparken",
+    "Masada karşılıklı"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  }
+ ]
+}

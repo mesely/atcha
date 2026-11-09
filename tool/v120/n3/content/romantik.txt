@@ -1,0 +1,158 @@
+// Neşter III — romantik
+// ---- Günün sorusu
+@ pack=romantik tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_n3_ro_gs_01 daily construct=appreciation te=takdir from=d_008
+tr: Bende başkasının fark etmeyeceği hangi ayrıntıyı seviyorsun?
+// skor D95 M97 B96 K91 G94 min84
+
+# v120_n3_ro_gs_02 daily ev=alea_2007 from=d_057
+tr: Birlikte geçirdiğimiz en sıradan ama en güzel gün hangisiydi?
+// skor D93 M94 B95 K91 G94 min85
+
+# v120_n3_ro_gs_08 daily ev=fiese_2002 from=v120_n2_ro_gs_01
+tr: Yıllar sonra da sürsün istediğin küçük bir alışkanlığımız hangisi?
+// skor D92 M92 B95 K90 G93 min83
+
+// ---- Hızlı Tur
+@ pack=romantik tone=light depth=1 construct=play te=neşe fu=curiosity
+
+
+
+# v120_n3_ro_ht_03 hizli_tur construct=responsiveness
+tr: Hediyede: tam istediğin şey mi, hiç aklına gelmeyen bir şey mi? // Tam istediğim şey // Hiç aklıma gelmeyen
+// skor D94 M92 B91 K95 G95 min84
+
+
+
+# v120_n3_ro_ht_06 hizli_tur construct=shared_meaning
+tr: Sevgililer Günü: kutlanır mı, boş verilir mi? // Kutlanır // Boş verilir
+// skor D96 M93 B90 K97 G91 min82
+
+# v120_n3_ro_ht_07 hizli_tur
+tr: Romantik bir akşam: mum ışığında yemek mi, battaniyede film mi? // Mum ışığında yemek // Battaniyede film
+// skor D94 M91 B90 K96 G94 min84
+
+// ---- Hangimiz Daha...?
+@ pack=romantik tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_ro_hg_01 who_more from=v120_ro_wm_01
+tr: Hangimiz bir sürpriz hazırlarken heyecandan kendini ele verir?
+// skor D96 M93 B92 K97 G96 min86
+
+# v120_n3_ro_hg_02 who_more from=v120_ro_wm_02
+tr: Hangimiz romantik bir anın ortasında gülme krizine girer?
+// skor D96 M94 B93 K97 G95 min86
+
+# v120_n3_ro_hg_03 who_more from=v109_who_romantik_02
+tr: Hangimiz bir şarkıya hemen "bizim şarkımız" der?
+// skor D95 M92 B91 K96 G95 min85
+
+# v120_n3_ro_hg_04 who_more from=v120_n2_ro_hg_01
+tr: Hangimiz öbürüne durduk yere iltifat eder?
+// skor D95 M92 B92 K96 G92 min85
+
+# v120_n3_ro_hg_05 who_more from=v120_n2_ro_hg_02
+tr: Hangimiz öbürünün komik fotoğraflarını telefonunda biriktirir?
+// skor D95 M93 B91 K96 G95 min85
+
+# v120_n3_ro_hg_06 who_more from=v120_n2_ro_hg_03
+tr: Hangimiz bir filmin aşk sahnesinde ekrana değil öbürüne bakar?
+// skor D93 M93 B92 K95 G93 min84
+
+# v120_n3_ro_hg_09 who_more construct=shared_meaning ev=alea_2007
+tr: Hangimiz eski mesajlarımızı açıp yeniden okur?
+// skor D95 M93 B92 K96 G93 min84
+
+// ---- Hangi Bayrak?
+@ pack=romantik tone=deep depth=2 construct=shared_meaning te=merak fu=curiosity
+
+# v120_n3_ro_by_01 red_green construct=self_disclosure from=v120_n2_ro_by_01
+tr: Biri, "çok söylenince anlamı kalmıyor" diyerek "seni seviyorum"u yalnızca özel anlara saklıyor.
+talk: Bizde "seni seviyorum" sık söylenince mi daha güzel, az söylenince mi?
+// skor D92 M95 B93 K93 G93 min84
+
+# v120_n3_ro_by_03 red_green construct=play from=v120_n2_ro_by_03
+tr: Biri, evde sevgilisine taktığı bebeksi lakabı arkadaş sofrasında da yüksek sesle kullanıyor.
+talk: Bize özel lakaplardan hangisi kalabalıkta da söylenebilir sence?
+// skor D93 M94 B91 K94 G91 min82
+
+
+
+# v120_n3_ro_by_05 red_green construct=repair te=onarım ev=gottman_1998 from=v120_n2_ro_by_05
+tr: Biri, sabah sevgilisiyle tartışmış; akşamki yıldönümü yemeğinde konuyu hiç açmamayı seçiyor.
+talk: Kırgınken özel bir gün gelse, sen önce konuşmayı mı seçersin, günün tadını çıkarmayı mı?
+// skor D91 M94 B92 K91 G90 min80
+
+# v120_n3_ro_by_06 red_green construct=self_disclosure
+tr: Biri, yıllardır birlikte olduğu sevgilisinin yanında hâlâ hep özenli görünmek istiyor; eşofmanla bile görünmüyor.
+talk: Bizde birbirimize özenmek mi daha romantik, en rahat hâlimizle yan yana olmak mı?
+// skor D93 M94 B92 K93 G92 min85
+
+// ---- Fark Ettim
+@ pack=romantik tone=light depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_ro_fe_01 fark_ettim ev=algoe_2016 from=v120_ro_fe_01
+tr: Partnerinin insanlara davranışında en çok neye hayran kalıyorsun?
+// skor D94 M93 B94 K92 G94 min86
+
+# v120_n3_ro_fe_02 fark_ettim ev=algoe_2016 from=v120_ro_fe_03
+tr: Son zamanlarda partnerinin hangi hâlini görünce ona yeniden tutuldun?
+// skor D93 M96 B96 K91 G92 min82
+
+# v120_n3_ro_fe_03 fark_ettim ev=algoe_2016
+tr: Partnerinin zor günlerde bile kaybetmediği hangi hâline hayransın?
+// skor D93 M93 B95 K91 G93 min85
+
+# v120_n3_ro_fe_04 fark_ettim ev=algoe_2016
+tr: Partnerinin seni sevdiğini söylemeden belli ettiği son an neydi?
+// skor D93 M95 B96 K91 G93 min83
+
+# v120_n3_ro_fe_05 fark_ettim ev=algoe_2016
+tr: Partnerin sevdiği bir şeyi anlatırken onda en çok neyi seviyorsun?
+// skor D94 M94 B94 K92 G95 min85
+
+// ---- Merdiven
+@ pack=romantik tone=light depth=1 construct=self_disclosure te=yakınlık fu=curiosity
+
+# v120_n3_ro_md_01 merdiven depth=1 from=v120_ro_md_01
+tr: En sevdiğin film ya da dizi çifti hangisi? Onlarda en çok neyi seviyorsun?
+// skor D95 M93 B91 K94 G95 min85
+
+# v120_n3_ro_md_02 merdiven depth=1 construct=shared_meaning ev=alea_2007 from=v120_ro_md_02
+tr: Birlikte çekildiğimiz fotoğraflardan en sevdiğin hangisi? Neden o?
+// skor D95 M93 B92 K93 G95 min85
+
+# v120_n3_ro_md_03 merdiven depth=1 construct=shared_meaning
+tr: Aklına beni getiren bir şarkı hangisi?
+// skor D95 M94 B92 K92 G95 min84
+
+# v120_n3_ro_md_04 merdiven depth=2 construct=responsiveness from=v120_ro_sr_05
+tr: "Seni seviyorum"u duymak sana en çok hangi anda dokunur?
+// skor D93 M94 B94 K91 G93 min83
+
+# v120_n3_ro_md_05 merdiven depth=2 construct=shared_meaning ev=alea_2007 from=v120_n2_ro_yy_04
+tr: İlk aylarımıza şimdi dönüp bakınca seni en çok ne gülümsetiyor?
+// skor D93 M95 B95 K91 G93 min83
+
+# v120_n3_ro_md_06 merdiven depth=2 construct=shared_meaning from=v120_n2_ro_md_03
+tr: İçinden ilk kez "bu iş ciddi" dediğin an hangisiydi?
+// skor D95 M96 B95 K91 G92 min82
+
+# v120_n3_ro_md_07 merdiven depth=2 construct=responsiveness te=duyarlılık from=v120_n2_ro_yy_05
+tr: Seni en çok "beni düşünmüş" diye eriten jest ne olur?
+// skor D92 M93 B93 K91 G94 min84
+
+# v120_n3_ro_md_08 merdiven depth=3 tone=deep construct=responsiveness te=duyarlılık ev=laurenceau_1998 from=v120_n2_ro_md_02
+tr: Yanımda kendini en çok sevilmiş hissettiğin an hangisiydi?
+// skor D95 M95 B97 K91 G93 min83
+
+# v120_n3_ro_md_09 merdiven depth=3 tone=deep construct=support te=destek ev=laurenceau_1998 from=v120_ro_md_11
+tr: Kendini hiç beğenmediğin günlerde benden ne görmek sana iyi gelir?
+// skor D92 M93 B96 K90 G91 min81
+
+# v120_n3_ro_md_10 merdiven depth=3 tone=deep construct=self_disclosure te=yakınlık ev=laurenceau_1998
+tr: Yanımdayken hangi yanını hiç saklamak zorunda kalmıyorsun?
+// skor D93 M95 B96 K91 G92 min85
+
+// ÖZET: kaynak 78 madde; tutulan (aynen) 10, yeniden yazılan 20, yeni 19, atılan 48; aile başına sayılar: daily 7, hizli_tur 11, who_more 8, red_green 8, fark_ettim 5, merdiven 10 (depth1 3, depth2 4, depth3 3); toplam 49

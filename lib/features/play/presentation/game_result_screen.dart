@@ -307,6 +307,14 @@ class _AnswerPaper extends ConsumerWidget {
         ref.watch(partnerAvatarImageProvider) ??
         const AssetImage('assets/atcha/cast/avatar_selo.webp');
     final look = gameLook(detail.summary.gameTypeId ?? '');
+    final open = [
+      for (final e in detail.items)
+        if (e.revealed && e.item.followUp != null) e,
+    ];
+    final talkItem =
+        (open.where((e) => e.same == false).firstOrNull ?? open.firstOrNull)
+            ?.item
+            .id;
     return AtPaper(
       padding: const EdgeInsets.fromLTRB(22, 8, 22, 8),
       tapes: [AtTapeSpec(look.hue, left: 30)],
@@ -315,6 +323,9 @@ class _AnswerPaper extends ConsumerWidget {
         children: [
           for (final (i, entry) in detail.items.indexed)
             _Slip(
+              // Neşter III: one conversation line a round, on the card where
+              // you two differ most (else the first), not three talks.
+              talk: entry.item.id == talkItem,
               entry: entry,
               myName: myName,
               partnerName: partnerName,
@@ -338,9 +349,11 @@ class _Slip extends StatelessWidget {
     required this.partnerFace,
     required this.last,
     required this.redGreen,
+    this.talk = true,
   });
 
   final DiscussionItem entry;
+  final bool talk;
   final String myName;
   final String partnerName;
   final ImageProvider myFace;
@@ -428,7 +441,7 @@ class _Slip extends StatelessWidget {
                     ),
                   // 1.2 Neşter II: the card's own conversation line, once
                   // both answers are open (every Hangi Bayrak? card has one).
-                  if (entry.revealed && item.followUp != null)
+                  if (talk && entry.revealed && item.followUp != null)
                     TalkLine(
                       key: ValueKey('talk-${item.id}'),
                       text: item.followUp!.resolve(lang),

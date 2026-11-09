@@ -256,12 +256,12 @@ void main() {
         await pumpPlay(tester, PlayKit(), const PlayScreen());
         expect(find.text('Sıra sende'), findsNothing);
         expect(find.text('Karışık'), findsNothing);
-        // The layers: the time question and the next step first, something
-        // quick, then a band for real time together further down (journeys,
-        // date ideas, the capsule).
+        // The layers: the next step first, something quick, then a band for
+        // real time together further down (journeys, date ideas, the
+        // capsule). 1.2: no "how much time do you have?" question.
         expect(
           find.text('Bugün birbiriniz için ne kadar vaktiniz var?'),
-          findsOneWidget,
+          findsNothing,
         );
         expect(find.text('Etkinlik seç'), findsOneWidget);
         await tester.scrollUntilVisible(

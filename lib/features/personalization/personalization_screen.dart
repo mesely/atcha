@@ -26,6 +26,24 @@ final relationshipPreferencesProvider = FutureProvider<Map<String, dynamic>>((
       {};
 });
 
+/// "Ayrı evlerde yaşıyoruz" (Neşter III): tonight's ideas then work for two
+/// homes. False on an older server, which does not know it.
+final livesApartProvider = FutureProvider<bool>((ref) async {
+  final user = ref.watch(sessionProvider).value?.userId;
+  if (user == null) return false;
+  try {
+    final row = await ref
+        .watch(supabaseClientProvider)
+        .from('relationship_preferences')
+        .select('lives_apart')
+        .eq('user_id', user)
+        .maybeSingle();
+    return row?['lives_apart'] == true;
+  } on Object {
+    return false;
+  }
+});
+
 /// Optional private choices; the shared server selector combines both people.
 class PersonalizationScreen extends ConsumerStatefulWidget {
   const PersonalizationScreen({super.key});
@@ -38,6 +56,8 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
   bool _initialized = false;
   bool _busy = false;
   String? _stage;
+  bool _apart = false;
+  bool _apartRead = false;
   final _interests = <String>{};
   String? _notice;
   Future<void> _save() async {
@@ -52,8 +72,16 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
             'save_relationship_preferences',
             params: {'p_stage': _stage, 'p_interests': _interests.toList()},
           );
+      try {
+        await ref
+            .read(supabaseClientProvider)
+            .rpc('set_lives_apart', params: {'p_apart': _apart});
+      } on Object {
+        // An older server does not know two homes yet; the rest is saved.
+      }
       ref
         ..invalidate(relationshipPreferencesProvider)
+        ..invalidate(livesApartProvider)
         ..invalidate(packCatalogProvider)
         ..invalidate(guideCatalogProvider)
         ..invalidate(coupleContextProvider);
@@ -70,6 +98,11 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
     final l = context.l10n;
     final at = context.at;
     final prefs = ref.watch(relationshipPreferencesProvider);
+    if (ref.watch(livesApartProvider).value case final apart?
+        when !_apartRead) {
+      _apartRead = true;
+      _apart = apart;
+    }
     final packs = ref.watch(packCatalogProvider);
     if (prefs.value case final saved? when !_initialized) {
       _initialized = true;
@@ -143,6 +176,16 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
               onChanged: _busy
                   ? null
                   : () => setState(() => _stage = _stage == key ? null : key),
+            ),
+          // Not a stage: an engaged couple can live apart too.
+          if (_stage != 'long_distance')
+            _ChoiceRow(
+              key: const ValueKey('personalization-apart'),
+              title: l.stageLivesApart,
+              icon: AtIcons.home,
+              hue: AtHue.saffron,
+              selected: _apart,
+              onChanged: _busy ? null : () => setState(() => _apart = !_apart),
             ),
           const SizedBox(height: 28),
           Semantics(header: true, child: AtEyebrow(l.personalizationTopics)),
@@ -233,6 +276,7 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
 /// in the section's hue when it is yours. Choosing it again lets it go.
 class _ChoiceRow extends StatelessWidget {
   const _ChoiceRow({
+    super.key,
     required this.title,
     required this.icon,
     required this.hue,

@@ -1,0 +1,174 @@
+// Neşter III — aile
+// ---- Günün sorusu
+@ pack=aile tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_ai_gs_03 daily construct=play te=neşe from=v120_n2_ai_so_02
+tr: Ailende herkese normal gelen ama dışarıdan tuhaf görünen bir alışkanlık hangisi?
+// skor D94 M95 B91 K92 G93 min83
+
+// ---- Hızlı Tur
+@ pack=aile tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_ai_ht_02 hizli_tur
+tr: Seçme şansın olsa: evin en büyük çocuğu mu, en küçüğü mü? // En büyüğü // En küçüğü
+// skor D93 M92 B90 K95 G94 min84
+
+# v120_n3_ai_ht_03 hizli_tur construct=autonomy te=merak
+tr: Ailen tavsiye verince: hemen dinler misin, önce kendin mi denersin? // Hemen dinlerim // Önce kendim denerim
+// skor D92 M91 B91 K93 G91 min84
+
+# v120_n3_ai_ht_04 hizli_tur construct=self_disclosure
+tr: Aile fotoğrafı çekilirken: en önde poz veren misin, kenarda kalan mı? // En öndeyim // Kenarda kalırım
+// skor D93 M91 B90 K94 G93 min85
+
+# v120_n3_ai_ht_05 hizli_tur construct=repair te=onarım ev=gottman_1998
+tr: Ailenle tartışınca: hemen konuşup kapatmak mı, önce sakinleşmek mi? // Hemen konuşurum // Önce sakinleşirim
+// skor D93 M92 B93 K94 G91 min84
+
+# v120_n3_ai_ht_06 hizli_tur construct=self_disclosure
+tr: “Tıpkı ailen gibisin” denince ne hissedersin? // Gurur duyarım // Biraz panik olurum
+// skor D94 M93 B91 K94 G92 min85
+
+# v120_n3_ai_ht_07 hizli_tur
+tr: Ailenin “büyüyünce anlarsın” dediği şeyler için bugün ne dersin? // Haklılarmış // Hâlâ anlamadım
+// skor D94 M93 B91 K93 G94 min86
+
+# v120_n3_ai_ht_08 hizli_tur construct=autonomy te=yakınlık
+tr: Ailenden uzak bir şehirde yaşamak sana daha çok ne hissettirir? // Özgürlük // Özlem
+// skor D93 M92 B92 K93 G92 min84
+
+# v120_n3_ai_ht_09 hizli_tur construct=self_disclosure
+tr: Aile yemeklerinde sen neredesin: mutfakta mı, sofrada sohbette mi? // Mutfakta // Sofrada sohbette
+// skor D92 M91 B90 K93 G91 min84
+
+# v120_n3_ai_ht_11 hizli_tur
+tr: Çocukken eve misafir gelince: ortalıkta mıydın, odana mı kaçardın? // Hep ortalıktaydım // Odama kaçardım
+// skor D95 M92 B91 K95 G94 min86
+
+// ---- Hangimiz Daha...?
+@ pack=aile tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_ai_hg_01 who_more from=v120_n2_ai_sr_03
+tr: Hangimiz aile ziyaretlerinde kapıda vedalaşmayı daha çok uzatır?
+// skor D96 M92 B90 K97 G96 min86
+
+# v120_n3_ai_hg_02 who_more from=v120_ai_pr_02
+tr: Hangimiz çocukken daha yaramazdı?
+// skor D97 M94 B90 K97 G96 min86
+
+# v120_n3_ai_hg_03 who_more
+tr: Hangimiz aile büyüklerinin yanında daha çok kuzu kesilir?
+// skor D95 M92 B90 K95 G93 min85
+
+# v120_n3_ai_hg_04 who_more construct=shared_meaning te=yakınlık
+tr: Hangimiz eski aile fotoğraflarına bakarken daha çabuk duygulanır?
+// skor D95 M92 B92 K96 G94 min84
+
+# v120_n3_ai_hg_05 who_more
+tr: Hangimiz çocukken büyüklerin sohbetine daha çok kulak kabartırdı?
+// skor D95 M92 B90 K94 G95 min86
+
+# v120_n3_ai_hg_06 who_more
+tr: Hangimiz aile büyüklerinin telefon dertlerini daha sabırla çözer?
+// skor D96 M91 B91 K95 G94 min85
+
+# v120_n3_ai_hg_07 who_more
+tr: Hangimiz aile buluşmalarında herkesi daha çok güldürür?
+// skor D95 M91 B91 K95 G94 min86
+
+# v120_n3_ai_hg_08 who_more
+tr: Hangimiz akrabalardan kimin kimin nesi olduğunu daha iyi bilir?
+// skor D96 M92 B90 K96 G95 min85
+
+// ---- Hangi Bayrak?
+@ pack=aile tone=deep depth=2 construct=family_boundaries te=merak fu=curiosity
+
+# v120_n3_ai_by_01 red_green construct=autonomy
+tr: Biri, iş değiştirmek gibi önemli kararları ailesi onaylamadan vermiyor.
+talk: Ailelerimizin onayı, bizim kararlarımızda ne kadar yer tutmalı?
+// skor D93 M93 B92 K91 G90 min83
+
+# v120_n3_ai_by_02 red_green construct=autonomy from=v120_n2_ai_by_02
+tr: Biri, ailesinin mesaj grubunu sessize alıyor; haftada bir bakıp herkese toplu cevap veriyor.
+talk: Ailelerimizle ne sıklıkta haberleşmek bize iyi geliyor?
+// skor D94 M92 B91 K93 G92 min83
+
+# v120_n3_ai_by_03 red_green from=v120_n2_ai_by_04
+tr: Biri, kendi ailesini sevgilisinin yanında sık sık eleştiriyor ama sevgilisi tek bir laf edince alınıyor.
+talk: Birimiz ailesinden yakınırken diğerimiz de katılsa, bu bize nasıl gelir?
+// skor D93 M93 B92 K91 G91 min84
+
+# v120_n3_ai_by_05 red_green from=v120_n2_ai_by_07
+tr: Biri, kardeşiyle küs olduğu için bu bayram aile evine gitmiyor; sevgilisinin gitmesini de istemiyor.
+talk: Birimiz ailesinden biriyle küs olsa, öbürümüzden ne beklerdik?
+// skor D92 M92 B92 K91 G91 min85
+
+# v120_n3_ai_by_07 red_green construct=responsiveness te=duyarlılık from=v120_ai_ww_01
+tr: Biri, bir akrabasının sevgilisine yaptığı iğneleyici espriye o an ses çıkarmıyor; ertesi gün akrabasını arayıp konuşuyor.
+talk: Ailelerimizden biri birimize iğneli bir laf etse, öbürümüz o an ne yapsın isterdik?
+// skor D92 M93 B92 K90 G91 min85
+
+# v120_n3_ai_by_08 red_green ev=fiese_2002
+tr: Biri, bayramın ilk gününü her yıl kendi ailesiyle geçirmek istiyor; sevgilisinin ailesine hep ikinci gün gidiliyor.
+talk: Bayramları iki aile arasında nasıl paylaşmak bize adil gelir?
+// skor D94 M93 B91 K92 G90 min81
+
+// ---- Fark Ettim
+@ pack=aile tone=light depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_ai_fe_01 fark_ettim ev=algoe_2016
+tr: Partnerin ailesinden hangi güzel huyu almış, sence?
+// skor D93 M93 B93 K92 G91 min84
+
+# v120_n3_ai_fe_02 fark_ettim ev=algoe_2016
+tr: Partnerin çocukluğundan bir şey anlatırken yüzünde en çok neyi seviyorsun?
+// skor D92 M92 B93 K91 G93 min85
+
+# v120_n3_ai_fe_03 fark_ettim ev=algoe_2016
+tr: Partnerin sevdiklerine sahip çıkarken en çok neyini seviyorsun?
+// skor D93 M92 B94 K91 G94 min85
+
+# v120_n3_ai_fe_04 fark_ettim ev=algoe_2016
+tr: Partnerin büyüklerle ya da çocuklarla konuşurken onda hangi güzel yanı görüyorsun?
+// skor D92 M91 B92 K91 G93 min85
+
+// ---- Merdiven
+@ pack=aile tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_ai_md_01 merdiven depth=1 te=neşe from=v120_ai_md_02
+tr: Çocukken seni en çok kim şımartırdı, nasıl?
+// skor D96 M94 B92 K95 G92 min83
+
+# v120_n3_ai_md_02 merdiven depth=1 te=neşe
+tr: Çocukken evde sana ne diye seslenirlerdi?
+// skor D96 M92 B91 K96 G92 min84
+
+# v120_n3_ai_md_03 merdiven depth=1 te=neşe from=v120_ai_md_05
+tr: Ailende en çok kime benziyorsun, hangi yönünle?
+// skor D95 M93 B91 K93 G93 min84
+
+# v120_n3_ai_md_04 merdiven depth=2 tone=deep te=yakınlık ev=aron_1997
+tr: Ailenin yanındaki hâlinle benim yanımdaki hâlin arasındaki en büyük fark ne?
+// skor D93 M95 B94 K91 G91 min84
+
+# v120_n3_ai_md_05 merdiven depth=2 tone=deep te=yakınlık ev=laurenceau_1998 from=v120_n2_ai_yy_01
+tr: Büyüdüğün evde sevgi en çok nasıl gösterilirdi?
+// skor D94 M94 B95 K91 G91 min82
+
+# v120_n3_ai_md_06 merdiven depth=2 tone=deep construct=support te=destek ev=laurenceau_1998 from=v120_ai_sr_05
+tr: Çocukken üzüldüğünde evde sana en çok ne iyi gelirdi?
+// skor D94 M93 B95 K91 G91 min82
+
+# v120_n3_ai_md_07 merdiven depth=3 tone=deep construct=appreciation te=takdir ev=algoe_2010 from=v120_ai_md_09
+tr: Ailene hiç söyleyemediğin ama söylemek istediğin bir teşekkür var mı?
+// skor D93 M94 B95 K90 G92 min82
+
+# v120_n3_ai_md_08 merdiven depth=3 tone=deep construct=support te=destek ev=laurenceau_1998
+tr: Zor günlerde ailenden duyduğun hangi söz hâlâ sana güç veriyor?
+// skor D93 M92 B94 K91 G91 min84
+
+# v120_n3_ai_md_09 merdiven depth=3 tone=deep construct=shared_meaning te=yakınlık ev=fiese_2002
+tr: Ailende büyüklerden dinlediğin hangi hikâye hâlâ içine dokunuyor?
+// skor D93 M93 B93 K91 G91 min84
+
+// ÖZET: kaynak 50 madde; tutulan (aynen) 7, yeniden yazılan 12, yeni 26, atılan 31; aile başına sayılar: daily 5, hizli_tur 11, who_more 8, red_green 8, fark_ettim 4, merdiven 9 (depth1 3, depth2 3, depth3 3); predict, what_would_you_do ve sirala kapandı

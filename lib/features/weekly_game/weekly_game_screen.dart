@@ -701,7 +701,7 @@ class _RankingBoard extends StatelessWidget {
               for (final (i, id) in order.indexed)
                 KeyedSubtree(
                   key: ValueKey('rank-$id'),
-                  child: ReorderableDelayedDragStartListener(
+                  child: QuickDragStartListener(
                     index: i,
                     child: DashedRuleBelow(
                       color: i == order.length - 1

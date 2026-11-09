@@ -1,0 +1,763 @@
+{
+ "pack": "sinirlar",
+ "title": "Sınırlar & Kıskançlık",
+ "description": "Telefon, sosyal medya, arkadaşlar ve kendi alanın: neyin bize iyi geldiğini konuşun.",
+ "tone": "deep",
+ "intimacy_tier": 0,
+ "is_premium": false,
+ "requires_intimate": false,
+ "questions": [
+  {
+   "id": "k_sn_d_03",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Gece dışarıdan dönünce 'Eve geldim' mesajı atmak senin için ne anlama geliyor?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "k_sn_d_13",
+   "family": "daily",
+   "format": "choice",
+   "prompt": "Gün içinde gelen bir 'Neredesin?' mesajı sana nasıl gelir?",
+   "options": [
+    "İlgi gibi, hoşuma gider",
+    "Ne zaman sorulduğuna bağlı",
+    "Sık gelirse biraz daralırım",
+    "Hiç düşünmedim açıkçası"
+   ],
+   "daily": true,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "k_sn_who_04",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz 'Ne giyeyim?' diye sorup sonunda yine kendi seçtiğini giyer?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "k_sn_who_05",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz yalnız kalmak istediğini kulaklığı takarak belli eder?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "k_sn_who_06",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz arkadaş ortamında 'Kalkalım mı?' bakışını ilk atar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "k_sn_wwyd_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilinin giydiği bir şey içine sinmedi ama karar onun. Ne yaparsın?",
+   "options": [
+    "Hiçbir şey söylemem",
+    "Neden takıldığımı kendime sorarım",
+    "Fikrimi söyler, kararı ona bırakırım",
+    "O an değil, sonra konuşurum"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "k_sn_wwyd_06",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin ilişkinizi sosyal medyada paylaşmak istiyor, sen pek istemiyorsun. Ne yaparsın?",
+   "options": [
+    "Nedenimi anlatırım",
+    "Önce onun neden istediğini dinlerim",
+    "Küçük bir paylaşımla orta yol bulurum",
+    "Onun için kabul ederim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "k_sn_wwyd_07",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Yakın bir arkadaşın seni doğum günü yemeğine çağırdı, sevgilin davetli değil. Ne yaparsın?",
+   "options": [
+    "Haber verip giderim",
+    "Onu da getirebilir miyim, diye sorarım",
+    "Önce nasıl hissettiğini sorarım",
+    "Kısa uğrar, erken dönerim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "k_sn_wwyd_08",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin kendine ait bir hafta sonu istediğini söyledi. Ne yaparsın?",
+   "options": [
+    "Ben de kendime plan yaparım",
+    "Bir şey mi oldu, diye sorarım",
+    "Biraz bozulurum ama saygı duyarım",
+    "İyi gelecek bir şey öneririm"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "k_sn_wwyd_10",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilinin bir arkadaşı her paylaşımına ilk yorumu yapıyor ve bu sana biraz batıyor. Ne yaparsın?",
+   "options": [
+    "Önce neden battığını kendime sorarım",
+    "Şakayla karışık söylerim",
+    "Sakin bir anda konuyu açarım",
+    "Görmezden gelirim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "k_sn_wwyd_13",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Arkadaş grubunda biri sevgiline üst üste laf soktu. Ne yaparsın?",
+   "options": [
+    "O an yerinde uyarırım",
+    "Sonra baş başa konuşurum",
+    "Şakayla geçiştiririm",
+    "Sevgilime ne istediğini sorarım"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v107_d_01",
+   "family": "daily",
+   "format": "choice",
+   "prompt": "Mesajına geç cevap verdiğimde aklından ilk ne geçer?",
+   "options": [
+    "Meşguldür, sonra yazar",
+    "Telefon yanında değildir",
+    "Bir şey mi oldu acaba?",
+    "Biraz bozulurum ama belli etmem"
+   ],
+   "daily": true,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v107_d_02",
+   "family": "daily",
+   "format": "choice",
+   "prompt": "Tanımadığın biri sosyal medyadan ilgi gösteren bir mesaj atsa ne yaparsın?",
+   "options": [
+    "Ekran görüntüsünü hemen sana atarım",
+    "Akşam laf arasında söylerim",
+    "Engeller, unuturum",
+    "Önemsemem, cevap da vermem"
+   ],
+   "daily": true,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_si_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, haftanın bir akşamını “herkes kendine” ilan etmiş; o akşam birbirlerine mesaj bile atmıyorlar.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_si_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisi olmadan arkadaşlarıyla dört günlük bir yaz tatili planlıyor; sevgilisine plan kesinleşince söylüyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_si_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin uykulu çıktığı bir fotoğrafı “Çok tatlı” diye ona sormadan story'de paylaşıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_si_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisiyle aylardır planladığı konsere son gün “Çok yoruldum, sen arkadaşınla git” diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_si_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sabahları ilk yarım saat konuşulmasını istemiyor; sevgilisinin “Günaydın”ına bile sadece başıyla karşılık veriyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_si_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çiftte ikisi de birbirinin telefonuna hiç dokunmuyor; “Herkesin telefonu kendi odası” diyorlar.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_si_by_07",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin ailesinin pazar kahvaltılarına ayda bir “Bu sefer ben yokum” diyor; sevgilisi tek gidiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_si_by_09",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisiyle yaşadığı her tartışmayı ertesi gün en yakın arkadaşına ayrıntısıyla anlatıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_si_by_10",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisiyle aynı evde yaşıyor ama kendi çalışma odasına kapı çalınmadan girilmesini istemiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_si_by_11",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin en yakın arkadaşı haftada üç akşam onlarda kalınca “Misafir değil, ev arkadaşı oldu” diye söyleniyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_si_by_12",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, iş yerinde sevgilisi olduğundan hiç bahsetmiyor; “İş başka, özel hayat başka” diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_si_fe_01",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Bu aralar onun bir isteğini dolandırmadan, açıkça söylediği bir an oldu mu? Sana nasıl gelmişti?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_si_fe_02",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Bir kararında seni sorgulamadan “Sen bilirsin, arkandayım” dediği bir an aklına geliyor mu?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_si_gs_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Evde tek başına kaldığın bir akşam, kimsenin görmediği hangi küçük ritüelin ortaya çıkar?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_si_gs_02",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bana “bu bana iyi gelmiyor” dediğin bir anda, benden ilk hangi cümleyi duymak isterdin?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_si_gs_03",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bana güvenmeye karar verdiğin bir an hatırlıyor musun? Küçük de olsa olur.",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_si_gs_04",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Yalnız kalmaya ihtiyacın olduğunu kendinde ilk hangi işaretten anlarsın?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_si_gs_05",
+   "family": "daily",
+   "format": "choice",
+   "prompt": "Ben gece dışarıdayken sen evde ne yaparsın?",
+   "options": [
+    "Keyfime bakarım, ev bana kalır",
+    "Arada bir telefona bakarım",
+    "Dönmeni beklerim, uyuyamam",
+    "Ben de kendime bir plan yaparım"
+   ],
+   "daily": true,
+   "depth": 2,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_si_gs_06",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bizim evde hiç konuşmadığımız ama ikimizin de uyduğu bir kural var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_si_gs_07",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bu hafta kimseye sormadan, tek başına karar verip “iyi ki” dediğin bir şey oldu mu?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_si_hg_01",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir sır saklarken yüzünden hemen belli eder?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_si_hg_02",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir arkadaşına “hayır” diyemeyip kendini bir taşınmada koli taşırken bulur?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_si_hg_03",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz tek başına geçirdiği bir akşamın sonunda “Çok iyiydi ama özledim” der?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_si_hg_04",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz evde bir köşeyi sessizce kendine ait ilan eder?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_si_hg_05",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir davete “Belki uğrarım” deyip gitmeyeceğini baştan bilir?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_si_hg_06",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir grup tatilinde bir sabahı sessizce kendine ayırır?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_si_md_01",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Çocukken evinizde “bu benim yerim” denen bir koltuk ya da sandalye var mıydı, kimindi?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_si_md_02",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Kendine ait bir alanın olmadığı bir dönemde, nefes almak için nereye kaçardın?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_si_md_03",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Bir arkadaşlığı kendi isteğinle seyrelttiğin oldu mu, seni o karara ne götürdü?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_si_md_04",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Büyürken evinde kimin sınırlarına pek saygı duyulmazdı, bu sana ne öğretti?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_si_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin, ona anlattığın utandırıcı bir çocukluk hikâyeni arkadaş sofrasında gülerek anlatmaya başladı. Ne yaparsın?",
+   "options": [
+    "Ben de gülerim, güzel anlatıyor",
+    "Masanın altından hafifçe dürterim",
+    "Hikâyeyi ben devralırım",
+    "Sonra “onu bize sakla” derim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_si_so_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin yorgun bir akşam “Bugün hiç konuşmak istemiyorum” dedi; senin de anlatacak çok şeyin var. Ne yaparsın?",
+   "options": [
+    "Yanına oturur, sessizce takılırım",
+    "Anlatacaklarımı yarına saklarım",
+    "Tek cümleyle özetleyip bırakırım",
+    "Bir arkadaşımı arar, ona anlatırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_si_fe_01",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Son zamanlarda onun senin alanına saygı gösterdiği küçük bir an hangisiydi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_si_fe_02",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Kendi arkadaşlarıyla vakit geçirip döndüğünde onda fark ettiğin güzel bir şey ne oldu?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_si_fe_03",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Senin bir 'hayır'ını kırılmadan karşıladığı bir an aklına geliyor mu?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_si_fe_04",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Onun kendine ait bir uğraşında gözünün parladığını gördüğün son an hangisiydi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_si_md_01",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Çocukken evde sana ait olan, kimsenin dokunmadığı bir köşe ya da eşya var mıydı?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_si_md_02",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Ergenlikte odanın duvarına ya da kapısına neler asardın?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_si_md_05",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Hangi arkadaşınla görüşünce kendini en çok 'eski sen' gibi hissediyorsun?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_si_md_06",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "'Hayır' demeyi öğrendiğin, aklında kalan bir an var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_si_md_09",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Yanımdayken de 'kendin' kalabildiğini en çok hangi anlarda hissediyorsun?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_si_md_10",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Benden alan istemek sana hiç zor geldi mi, neyden çekindin?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_si_wm_02",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz arkadaşıyla telefonda konuşurken balkona çıkar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_si_ww_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin yıllardır istediği bir kursa haftada iki akşam gidecek; o akşamlar hep birlikte geçerdi. Ne yaparsın?",
+   "options": [
+    "Sevinir, o akşamlara kendi planımı yaparım",
+    "Başka bir akşamı ikimize ayırmayı öneririm",
+    "Biraz buruk olduğumu da söylerim",
+    "İlk derse onu ben bırakırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_si_ww_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir arkadaşın derdini açıp 'Kimseye söyleme' dedi; akşam sevgilin neden düşünceli olduğunu soruyor. Ne yaparsın?",
+   "options": [
+    "Arkadaşımın sırrı olduğunu söylerim",
+    "Ayrıntı vermeden genel hatlarıyla anlatırım",
+    "Önce arkadaşıma sorarım",
+    "Sadece kendi hissettiklerimi anlatırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  }
+ ]
+}

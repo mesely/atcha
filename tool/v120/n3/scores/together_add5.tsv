@@ -1,0 +1,37 @@
+id	D	M	B	K	G	min	pass	reason
+tg_sarki_bitene_kadar	90	80	84	92	94	72	0	P1,P2,P3,P5,P6,P7,P8: şarkı eşliğinde de olsa ev toplamak bir iş; P2 ve P1 akşam bunu seçmez.
+tg_bir_koseyi_yeniden	88	82	86	78	94	70	0	P1,P2,P3,P5,P6,P7,P8: mobilya taşımak yorgun P3 için ağır, P2 için ev işi gibi.
+tg_uc_malzemeli_kurabiye	90	88	88	82	95	76	0	P1,P2,P3,P5,P6,P7,P8: muz, yulaf, çikolata ve fırın her evde hazır değil; P2 ve P3 düşük.
+tg_en_dramatik_sesle	86	85	86	90	90	76	0	P1,P2,P3,P5,P6,P7,P8: P3 ve P8 için fazla tuhaf, bir sayfa da uzun geliyor.
+tg_surpriz_malzemeli_tost	92	90	90	91	92	84	1	P1,P2,P3,P5,P6,P7,P8: kolay, güldüren, ilk ısırık küçük bir anı bırakıyor.
+tg_kagitta_amiral_batti	93	90	90	91	95	84	1	P1,P2,P3,P5,P6,P7,P8: herkesin bildiği oyun, kâğıt kalem yeter, tatlı iddia sıcak.
+tg_ilik_suda_ayaklar	90	88	90	86	92	78	0	P1,P2,P3,P5,P6,P7,P8: iki leğen her evde yok, P2 için fazla yaşlıca geliyor.
+tg_duvarda_golge_hayvanlar	90	86	86	94	93	78	0	P1,P2,P3,P5,P6,P7,P8: çocuk oyunu gibi kalıyor, P1, P6 ve P8 için çekiciliği zayıf.
+tg_iskambilden_kule	92	88	89	90	95	82	0	P1,P2,P3,P5,P6,P7,P8: hoş ama çoğu çiftin bu akşam seçeceği bir şey değil.
+tg_karanlikta_uc_sarki	92	90	93	95	93	84	1	P1,P2,P3,P5,P6,P7,P8: yakın, sakin, yorgunlara da uygun; P6'da Tolga'yı da Burcu'yu da tutuyor.
+tg_tam_onun_sevdigi_gibi	92	85	90	95	88	78	0	P1,P2,P3,P5,P6,P7,P8: zaten yapılan bir şey, P8 için yeni değil; P6'da yanlış yapılırsa sınav gibi.
+tg_tek_parca_mandalina	92	84	84	96	96	76	0	P1,P2,P3,P5,P6,P7,P8: iki dakikalık küçük bir şey, bir akşam etkinliği olarak zayıf.
+tg_tavada_kestane	94	90	90	82	96	76	0	P1,P2,P3,P5,P6,P7,P8: çok sevimli ama kestane evde hazır olmaz, önce alınmalı.
+tg_havada_krep	92	90	90	87	95	80	0	P1,P2,P3,P5,P6,P7,P8: eğlenceli ama otuz dakika mutfak işi yorgun P3 ve yurtta P2 için zor.
+tg_simit_ve_manzara	95	90	90	90	96	82	1	P1,P2,P3,P5,P6,P7,P8: ucuz, sade, güzel bir akşam; P3 için çıkmak biraz zor ama değer.
+tg_bozaciya_kadar	95	91	90	90	96	82	1	P1,P2,P3,P5,P6,P7,P8: kış akşamına tam uyuyor, salepçi seçeneği bulmayı kolaylaştırıyor.
+tg_sehrin_isiklari	90	91	91	82	90	74	0	P1,P2,P3,P5,P6,P7,P8: arabasız ve çocuklu P3 için zor, otopark katı tedirgin edici.
+tg_kitapcida_on_dakika	93	92	92	90	94	82	1	P1,P2,P3,P5,P6,P7,P8: birbirine seçmek tatlı bir sürpriz, akşam açık kitapçı bulunur.
+tg_pazarda_tadim_turu	88	86	86	72	95	62	0	P1,P2,P3,P5,P6,P7,P8: hafta sonu pazarı bu akşama uymuyor.
+tg_dolaptan_piknik	92	86	90	80	95	70	0	P1,P2,P3,P5,P6,P7,P8: akşam karanlığında ve soğukta parkta piknik çoğu çift için atlanır.
+tg_eski_carsida_bir_cay	92	88	88	74	95	65	0	P1,P2,P3,P5,P6,P7,P8: çarşılar akşam kapalı, bu akşam yapılamaz.
+tg_eskicide_kucuk_hazine	90	90	90	70	95	60	0	P1,P2,P3,P5,P6,P7,P8: bit pazarı akşam yok, bu akşam için uygulanamaz.
+tg_ayni_sey_iki_cizim	92	93	90	94	95	86	1	P4, P2, P7: aynı anda kameraya tutmak kahkaha çıkarıyor, uzaktan rahat.
+tg_bastan_sona_bir_album	90	86	90	84	95	78	0	P4, P2, P7: kırk beş dakika senkron dinlemek P2 için uzun ve sıkıcı.
+tg_uzaktan_tavla	86	88	86	85	95	78	0	P4, P2, P7: ortak uygulama kurmak gerekiyor, cümle de biraz yapay.
+tg_haritada_eski_sokaklar	92	94	94	90	93	84	1	P4, P2, P7: P4 için özlemi taşıyan, birbirinin geçmişine dokunan güzel bir tur.
+tg_ayni_program_ayni_an	88	82	85	90	95	74	0	P4, P2, P7: podcast dinleyip tartışmak ödev gibi geliyor.
+tg_sehrinizin_atistirmaligi	92	90	88	84	95	78	0	P4, P2, P7: önce dışarı çıkıp alışveriş gerekiyor, bu akşam için zahmetli.
+tg_ayni_esneme_videosu	90	84	86	90	93	76	0	P4, P2, P7: esneme egzersiz gibi, P2 ve P7 atlar.
+tg_sikici_is_iki_ekran	92	86	90	93	95	80	0	P4, P2, P7: yoldaşlık güzel ama yine de iş; istek ortalaması düşük.
+tg_ayni_ilk_ders	88	84	86	85	95	76	0	P4, P2, P7: ders izlemek akşam keyfinden çok ödev gibi.
+tg_ayni_masada_aksam_yemegi	95	91	94	96	96	86	1	P4, P2, P7: uzak çiftin en doğal akşamı, sıcak ve zahmetsiz.
+tg_ekranda_muze_turu	88	82	86	84	95	74	0	P4, P2, P7: sanal müze turu P2 için sıkıcı, ekran paylaşımı zahmetli.
+tg_fragmanlarla_film_secimi	93	90	90	92	96	84	1	P4, P2, P7: oyunlu bir seçim, bir sonraki buluşmaya da bakıyor.
+tg_markette_goruntulu	90	87	88	84	93	78	0	P4, P2, P7: market ortasında görüntülü arama garip, markete gitmek de gerekiyor.
+tg_yan_yana_iki_kitap	92	87	90	88	96	80	0	P4, P2, P7: sessiz ve güzel ama ikisinin de okur olması gerekiyor, P2 atlar.

@@ -1,0 +1,1044 @@
+{
+ "pack": "derin",
+ "title": "Derin",
+ "description": "Acele etmeden, kahve soğurken konuşulacak sorular.",
+ "tone": "deep",
+ "intimacy_tier": 0,
+ "is_premium": false,
+ "requires_intimate": false,
+ "questions": [
+  {
+   "id": "d_127",
+   "family": "daily",
+   "format": "text",
+   "prompt": "On yıl sonra bu döneme dönüp baktığında neyi özleyeceğini düşünüyorsun?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "d_128",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Sırf başkaları bekliyor diye yaptığın hangi şeyi artık yapmak istemiyorsun?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "d_129",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Ailende hep \"bizde böyle yapılır\" denen ama senin farklı yapmak istediğin bir şey var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v107_d_14",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Büyürken evinde hiç konuşulmayan ama bizim konuşabilmemizi istediğin bir konu var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v112_de_dl_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Son zamanlarda kimseye anlatmadığın küçük bir şey var mı? İstersen sadece bir ipucu da yeterli.",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v112_de_hz_02",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Zor bir günü: hemen mi, sindirip sonra mı anlatırsın?",
+   "options": [
+    "Hemen",
+    "Sindirip sonra"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v112_de_hz_06",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Derin bir sohbet: gece yarısı mı, uzun bir yolda mı?",
+   "options": [
+    "Gece yarısı",
+    "Uzun bir yolda"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v112_de_hz_07",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Bir hayal: söyleyince mi büyür, içimde saklı kalınca mı?",
+   "options": [
+    "Söyleyince büyür",
+    "Saklı kalınca büyür"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v112_de_hz_10",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Çocukluğundan bir anı: bir koku mu, bir ses mi?",
+   "options": [
+    "Bir koku",
+    "Bir ses"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_de_dl_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Sıradan bir salı akşamını sana “işte iyi bir hayat bu” dedirtecek ne olurdu?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_de_hz_05",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Eski bir günlüğün olsa: okumak mı, hiç açmamak mı?",
+   "options": [
+    "Okurum",
+    "Hiç açmam"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_de_hz_09",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Hangisini dinlemek daha zor: övgü mü, eleştiri mi?",
+   "options": [
+    "Övgü",
+    "Eleştiri"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_de_hz_11",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Bir anıyı anlatırken: olduğu gibi mi, biraz süsleyerek mi?",
+   "options": [
+    "Olduğu gibi",
+    "Biraz süsleyerek"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_de_mr_01",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Çocukken odanın duvarında neler asılıydı?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_de_mr_07",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Bir dönem çok inandığın ama sonra bıraktığın bir hayalin var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_de_mr_08",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Kendinle ilgili geç fark ettiğin bir şey ne?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_de_mr_10",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Hayatında seni en çok cesaretlendiren kişi kimdi, bunu nasıl yapmıştı?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_de_mr_13",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Kimsenin pek görmediği ama görülmesini istediğin bir yanın var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_de_mr_14",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Benden duymaya en çok ihtiyaç duyduğun cümle ne?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_de_mr_15",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Hangi konuda kendine hâlâ fazla sert davranıyorsun?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_de_mr_16",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Seni gerçekten tanıyan biri, senin hakkında neyi bilir?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_de_mr_18",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Yüksek sesle söylemeye hâlâ çekindiğin bir isteğin var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_de_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir tartışmada seni en çok ne yaralar?",
+   "options": [
+    "Sesin yükselmesi",
+    "Cevapsız kalmak",
+    "Alaycı bir ton",
+    "Geçmişin açılması"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_de_sr_06",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir sohbeti senin için derin yapan ne?",
+   "options": [
+    "Acele edilmemesi",
+    "Karşılıklı açılmak",
+    "İyi bir takip sorusu",
+    "Gece saatleri",
+    "Telefonların uzakta olması"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_de_sr_07",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Kendinle ilgili en kolay hangisini anlatırsın?",
+   "options": [
+    "Hayallerimi",
+    "Korkularımı",
+    "Çocukluğumu",
+    "Pişmanlıklarımı",
+    "Gurur duyduklarımı"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_de_wm_02",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir soruya cevap verince aynı soruyu hemen geri sorar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "curiosity",
+   "tone": "light"
+  },
+  {
+   "id": "v120_de_wm_04",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir yabancıyla beş dakikada derin bir sohbete dalar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "curiosity",
+   "tone": "light"
+  },
+  {
+   "id": "v120_de_ww_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin, onun için çok önemli bir hayalinden vazgeçmeyi düşündüğünü söyledi. Ne yaparsın?",
+   "options": [
+    "Neden vazgeçmek istediğini sorarım",
+    "Birlikte başka bir yol ararız",
+    "Düşünmesi için ona zaman tanırım",
+    "Önce küçük bir deneme öneririm"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_de_ww_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Gece geç saatte partnerin, hiç anlatmadığı bir çocukluk anısını açtı. Ne yaparsın?",
+   "options": [
+    "Sessizce dinlerim, araya girmem",
+    "Bir soru sorup devam etmesini isterim",
+    "Ben de kendimden benzer bir şey anlatırım",
+    "Elini tutar, sözü ona bırakırım"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_de_ww_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir akşam derin bir sohbet açmak istiyorsun ama tuhaf kaçar diye çekiniyorsun. Ne yaparsın?",
+   "options": [
+    "Yine de açarım, gerisi gelir",
+    "Hafif bir soruyla başlarım",
+    "Uygun bir anı beklerim",
+    "Önce bir yürüyüş öneririm"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_gs_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Çocukken \"büyüyünce kesin şöyle olacağım\" dediğin bir şeyden bugün geriye ne kaldı?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_gs_02",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bir zamanlar hararetle savunduğun, bugün gülümseyerek baktığın bir fikrin var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_gs_03",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Seni büyütenlerden birinden kalma, kendini yaparken yakalayınca güldüğün bir huyun var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_gs_04",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Birinin sana söylediği, o gün kızdığın ama yıllar sonra hak verdiğin bir söz var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_gs_05",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Benden kaptığın ve artık senin sanılan bir laf ya da alışkanlık hangisi?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "self_expansion",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_gs_06",
+   "family": "daily",
+   "format": "choice",
+   "prompt": "Bir hata yaptığında içindeki ses en çok kime benzer?",
+   "options": [
+    "Sert bir öğretmene",
+    "Telaşlı bir büyüğe",
+    "Sakin bir koça",
+    "Alaycı bir arkadaşa",
+    "Hiç sesi çıkmayan birine"
+   ],
+   "daily": true,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_gs_07",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bu aralar yaptığın bir şeyi on yaşındaki sen görse en çok neye şaşırırdı?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "capitalization",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_gs_08",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Çocukken yıllarca gerçek sandığın en komik yanlış bilgi neydi?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dr_gs_09",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bu aralar \"iyiyim\" derken biraz eksik bıraktığın bir şey var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_gs_10",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bende, ilk tanıştığımızda fark etmediğin ama şimdi çok sevdiğin bir taraf var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_hg_01",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir karar vermeden önce kafasında iki saatlik bir toplantı yapar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dr_hg_02",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz gördüğü bir rüyayı sabah kahvaltıda en ince ayrıntısıyla anlatır?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dr_hg_03",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir şarkıyı dinlerken \"Şu söze bak\" deyip başa sarar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dr_hg_04",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir hikâyenin ortasında \"Peki sen o an ne hissettin?\" diye sorar?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "curiosity",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_hg_05",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz \"Ya şöyle olsaydı\" diye başlayan hayallere daha kolay kapılır?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dr_hg_06",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz ışıklar söndükten sonra en derin konuları açar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dr_hg_07",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir sohbet bittikten sonra \"Aslında şunu da diyecektim\" diye geri döner?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dr_hg_08",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz çocukluğundan bir anıyı anlatırken o yaşın sesine bürünür?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dr_ht_01",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Geçmişten bir günü: değiştirmek mi, bir kez daha aynen yaşamak mı?",
+   "options": [
+    "Değiştirmek",
+    "Aynen yaşamak"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_ht_02",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "On yıl sonra bu döneme bakınca hangisini demek istersin?",
+   "options": [
+    "\"Ne cesurmuşum\"",
+    "\"Ne huzurluymuşum\""
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_ht_03",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Gece uyuyamayınca: geçmişi mi düşünürsün, geleceği mi?",
+   "options": [
+    "Geçmişi",
+    "Geleceği"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_ht_04",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Bir hayal kırıklığını: anlatarak mı atlatırsın, zamanla mı?",
+   "options": [
+    "Anlatarak",
+    "Zamanla"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_ht_05",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Kendinle ilgili yeni bir şeyi: yalnızken mi fark edersin, biriyle konuşurken mi?",
+   "options": [
+    "Yalnızken",
+    "Biriyle konuşurken"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dr_ht_06",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Hakkında bir övgü: yüzüne mi söylensin, başkasından mı duyasın?",
+   "options": [
+    "Yüzüme söylensin",
+    "Başkasından duyayım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_ht_07",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Yalnızlık hissi: kalabalıkta mı daha çok gelir, evde tek başınayken mi?",
+   "options": [
+    "Kalabalıkta",
+    "Evde tek başımayken"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_ht_08",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Hafızanda: kötü bir anıyı silmek mi, güzel bir anıyı hiç soldurmamak mı?",
+   "options": [
+    "Kötüsünü silmek",
+    "Güzelini korumak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_ht_09",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Zor bir kararda: liste mi yaparsın, yazı tura atıp içinin sesine mi bakarsın?",
+   "options": [
+    "Liste yaparım",
+    "Yazı tura atarım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dr_ht_10",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Seni daha iyi anlatan: kitaplığın mı, çalma listen mi?",
+   "options": [
+    "Kitaplığım",
+    "Çalma listem"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dr_ht_11",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Kendini yeni birine anlatırken: komik hikâyelerle mi başlarsın, ciddi olanlarla mı?",
+   "options": [
+    "Komik olanlarla",
+    "Ciddi olanlarla"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_ht_12",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Bir vedalaşma: uzun uzun mu, arkana bakmadan mı?",
+   "options": [
+    "Uzun uzun",
+    "Arkama bakmadan"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_ht_13",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Bir sohbetin en güzel yeri: ilk yarım saati mi, tam kalkarken başlayan kısmı mı?",
+   "options": [
+    "İlk yarım saat",
+    "Kalkarken başlayan kısım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_md_01",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Büyüdüğün evde en sevdiğin köşe neresiydi, orada ne yapardın?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_md_02",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Çocukken bir büyüğünün cebinden ya da çantasından hep ne çıkardı?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_md_03",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Çocukluğundan bir bayram sabahını düşününce aklına ilk ne geliyor?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Gece yarısı partnerin \"Sence ben iyi bir insan mıyım?\" diye soruyor. Ne yaparsın?",
+   "options": [
+    "Önce bunu neden sorduğunu sorarım",
+    "Aklıma gelen örnekleri tek tek sayarım",
+    "Sarılıp \"bunu konuşalım\" derim",
+    "Bir şakayla başlayıp sonra ciddileşirim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_so_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Arkadaş sofrasında partnerin, sana bile anlatmadığı bir çocukluk anısını anlattı. Ne yaparsın?",
+   "options": [
+    "Eve dönünce merakla sorarım",
+    "Bir şey demem, zamanı gelince anlatır",
+    "Biraz alındığımı söylerim",
+    "O an elini tutar, sonra konuşuruz"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_so_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Uzun bir yolda partnerin \"Birbirimize hiç sormadığımız bir şey soralım\" dedi. Ne yaparsın?",
+   "options": [
+    "İlk soruyu ben sorarım",
+    "Önce onun sormasını beklerim",
+    "Hafif bir soruyla ısınırım",
+    "Aklımdaki zor soruyu sona saklarım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "curiosity",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dr_so_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Kendinle ilgili zor bir şeyi anlattın ve partnerin uzun süre sessiz kaldı. Ne yaparsın?",
+   "options": [
+    "\"Ne düşünüyorsun?\" diye sorarım",
+    "Sessizliği bozmadan beklerim",
+    "Anlattığıma pişman olup konuyu değiştiririm",
+    "\"Bir şey demen gerekmiyor\" derim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_so_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Eski bir fotoğrafa bakarken partnerin \"O zamanki beni tanısan sever miydin?\" dedi. Ne yaparsın?",
+   "options": [
+    "Fotoğraftaki hâlini sorarım",
+    "\"Kesin severdim\" deyip gülerim",
+    "O dönemi anlatmasını isterim",
+    "Kendi o yaşımdan bir fotoğraf açarım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dr_so_06",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin önemli bir kararı tek başına verdi ve sana sonradan anlattı. Ne yaparsın?",
+   "options": [
+    "Önce nasıl karar verdiğini sorarım",
+    "Bana da danışılmasını istediğimi söylerim",
+    "Kararına güvenip destek olurum",
+    "Neden önce anlatmadığını merak ederim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_so_07",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerinin doğum günlerinde hep biraz hüzünlendiğini fark ettin. Ne yaparsın?",
+   "options": [
+    "Nedenini nazikçe sorarım",
+    "O gün ona sessiz bir alan bırakırım",
+    "Hüznüne yer açan küçük bir plan yaparım",
+    "Kendi doğum günü hislerimi anlatırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_sr_01",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Seni gerçekten tanımak isteyen biri hangisini önce bilmeli?",
+   "options": [
+    "Neye güldüğümü",
+    "Neden korktuğumu",
+    "Neyi özlediğimi",
+    "Neye kızdığımı",
+    "Neyle övündüğümü"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_sr_02",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Hayatında seni en çok hangisi şekillendirdi?",
+   "options": [
+    "Bir kayıp",
+    "Bir taşınma",
+    "Bir arkadaşlık",
+    "Bir başarısızlık",
+    "Bir öğretmen"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir gün senden hikâye dinleyecek bir çocuğa en çok neyi anlatmak isterdin?",
+   "options": [
+    "Nasıl tanıştığımızı",
+    "Kendi çocukluğumu",
+    "En büyük hatamı",
+    "Aile büyüklerimizi",
+    "En çok güldüğüm anları"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_sr_04",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir yılın sonunda hangisi seni en çok mutlu ederdi?",
+   "options": [
+    "Bir şeyi bırakmış olmak",
+    "Yeni bir şey öğrenmiş olmak",
+    "Biriyle barışmış olmak",
+    "Hiç görmediğim bir yere gitmiş olmak",
+    "Daha az koşturmuş olmak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_expansion",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_sr_05",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir gününü yeniden yaşayabilsen hangisini seçerdin?",
+   "options": [
+    "Çocukluğumdan bir yaz günü",
+    "İlk kez tek başıma yola çıktığım gün",
+    "Bir şeyi başardığımı öğrendiğim an",
+    "İlk tanıştığımız gün",
+    "Bir büyüğümle oturduğum son sofra"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_dr_sr_06",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Yaşın kaç olursa olsun kendinde hangisini korumak isterdin?",
+   "options": [
+    "Merakımı",
+    "Saflığımı",
+    "İnadımı",
+    "Mizahımı",
+    "Hayallerimi"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_dr_sr_07",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "İleride hangisinden pişmanlık duymaktan en çok korkarsın?",
+   "options": [
+    "Sevdiklerime az vakit ayırmaktan",
+    "Hiç risk almamış olmaktan",
+    "Sağlığımı ihmal etmekten",
+    "Bir sözü söylememiş olmaktan",
+    "Sevmediğim bir işte kalmaktan"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  }
+ ]
+}

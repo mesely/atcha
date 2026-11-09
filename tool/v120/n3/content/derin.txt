@@ -1,0 +1,131 @@
+// Neşter III — derin
+// ---- Günün sorusu
+@ pack=derin tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+
+
+# v120_n3_dr_gs_02 daily construct=shared_meaning te=yakınlık ev=fiese_2002 from=v120_de_dl_01
+tr: Sıradan bir akşamı senin için güzel bir akşam yapan küçük şey ne?
+// skor D94 M93 B93 K93 G95 min85
+
+# v120_n3_dr_gs_04 daily ev=aron_1997 from=v120_n2_dr_gs_04
+tr: Biri sana söylediğinde kızdığın ama yıllar sonra “haklıymış” dediğin bir söz var mı?
+// skor D93 M94 B91 K90 G93 min82
+
+# v120_n3_dr_gs_07 daily depth=1 construct=play te=neşe ev=kardas_2022 from=v120_n2_dr_gs_08
+tr: Çocukken yıllarca gerçek sandığın en komik yanlış bilgi neydi?
+// skor D95 M94 B90 K93 G97 min85
+
+// ---- Hızlı Tur
+@ pack=derin tone=deep depth=1 construct=self_disclosure te=merak fu=curiosity
+
+
+
+# v120_n3_dr_ht_05 hizli_tur construct=play te=neşe ev=alea_2007 from=v120_de_hz_11
+tr: Bir anıyı anlatırken: olduğu gibi mi, biraz süsleyerek mi? // Olduğu gibi // Biraz süsleyerek
+// skor D93 M92 B90 K96 G96 min85
+
+# v120_n3_dr_ht_10 hizli_tur construct=play te=neşe ev=kardas_2022
+tr: Film izlerken gözlerin dolunca: belli eder misin, çaktırmaz mısın? // Belli ederim // Çaktırmam
+// skor D95 M92 B91 K96 G95 min86
+
+# v120_n3_dr_ht_11 hizli_tur depth=2 te=yakınlık ev=laurenceau_1998 from=v120_n2_dr_ht_12
+tr: Vedalaşırken: uzun uzun mu, arkana bakmadan mı? // Uzun uzun // Arkama bakmadan
+// skor D94 M92 B91 K96 G95 min86
+
+// ---- Hangimiz Daha...?
+@ pack=derin tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_dr_hg_01 who_more ev=kardas_2022
+tr: Hangimiz sohbet ederken konudan konuya atlayıp bambaşka bir yere varır?
+// skor D94 M92 B90 K96 G96 min87
+
+# v120_n3_dr_hg_02 who_more construct=curiosity ev=kardas_2022 from=v120_de_wm_04
+tr: Hangimiz bir yabancıyla beş dakikada derin bir sohbete dalar?
+// skor D94 M92 B90 K96 G96 min86
+
+# v120_n3_dr_hg_03 who_more ev=kardas_2022 from=v120_n2_dr_hg_01
+tr: Hangimiz bir karar vermeden önce kafasında iki saatlik bir toplantı yapar?
+// skor D95 M93 B90 K96 G93 min85
+
+# v120_n3_dr_hg_04 who_more ev=alea_2007 from=v120_n2_dr_hg_02
+tr: Hangimiz gördüğü bir rüyayı sabah en ince ayrıntısıyla anlatır?
+// skor D95 M92 B90 K96 G96 min86
+
+# v120_n3_dr_hg_05 who_more ev=kardas_2022 from=v120_n2_dr_hg_03
+tr: Hangimiz bir şarkıyı dinlerken "Şu söze bak" deyip başa sarar?
+// skor D95 M92 B90 K96 G96 min86
+
+# v120_n3_dr_hg_06 who_more te=hayal ev=aron_2000 from=v120_n2_dr_hg_05
+tr: Hangimiz "Ya şöyle olsaydı" diye başlayan hayallere daha kolay kapılır?
+// skor D93 M92 B91 K95 G96 min86
+
+# v120_n3_dr_hg_07 who_more te=yakınlık ev=kardas_2022 from=v120_n2_dr_hg_06
+tr: Hangimiz gece yarısı en derin konuları açar?
+// skor D95 M93 B92 K96 G95 min86
+
+# v120_n3_dr_hg_08 who_more ev=laurenceau_1998 from=v120_n2_dr_hg_07
+tr: Hangimiz bir sohbet bittikten sonra "Aslında şunu da diyecektim" diye geri döner?
+// skor D95 M93 B91 K96 G96 min86
+
+// ---- Hangi Bayrak?
+@ pack=derin tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_dr_by_01 red_green construct=support te=destek ev=laurenceau_1998
+tr: Biri, zor geçen bir dönemini sevgilisine ancak her şey yoluna girdikten sonra anlatıyor.
+talk: Sen zor bir şeyi bana olurken mi anlatmak istersin, geçtikten sonra mı?
+// skor D93 M94 B94 K92 G92 min83
+
+# v120_n3_dr_by_03 red_green construct=responsiveness te=duyarlılık fu=validate ev=reis_2010
+tr: Biri, sevgilisi bir derdini anlatmaya başlar başlamaz hemen çözüm önermeye girişiyor.
+talk: Derdini anlatırken benden çözüm mü beklersin, yoksa sadece dinlememi mi?
+// skor D94 M93 B94 K94 G93 min84
+
+
+
+// ---- Fark Ettim: kapalı (0 madde; bu konuda eşiği geçen altın madde çıkmadı)
+
+// ---- Merdiven
+@ pack=derin tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_dr_md_01 merdiven depth=1 tone=light ev=alea_2007 from=v120_n2_dr_md_01
+tr: Büyüdüğün evde en sevdiğin köşe neresiydi, orada ne yapardın?
+// skor D95 M93 B92 K95 G93 min84
+
+# v120_n3_dr_md_02 merdiven depth=1 tone=light te=neşe ev=alea_2007 from=v120_n2_dr_md_02
+tr: Çocukluğundan bir büyüğünle ilgili seni hâlâ gülümseten küçük bir anı ne?
+// skor D93 M92 B91 K92 G92 min83
+
+# v120_n3_dr_md_04 merdiven depth=2 te=hayal ev=aron_1997 from=v120_de_mr_07
+tr: Bir dönem çok inanıp sonra bıraktığın hayal neydi?
+// skor D93 M94 B93 K90 G92 min83
+
+# v120_n3_dr_md_05 merdiven depth=2 construct=capitalization te=takdir fu=capitalize ev=gable_2004 from=v120_de_mr_08
+tr: Son birkaç yılda yaptığın ve içten içe gurur duyduğun bir şey ne?
+// skor D94 M93 B93 K93 G94 min86
+
+# v120_n3_dr_md_06 merdiven depth=2 construct=appreciation te=takdir ev=algoe_2010 from=v120_de_mr_10
+tr: Hayatında seni en çok cesaretlendiren kişi kimdi, bunu nasıl yapmıştı?
+// skor D92 M93 B92 K91 G94 min84
+
+# v120_n3_dr_md_07 merdiven depth=2 ev=sprecher_2013 from=v120_n2_dr_sr_01
+tr: Seni tanımak isteyen birine ilk hangi hikâyeni anlatırdın?
+// skor D93 M95 B93 K91 G94 min84
+
+# v120_n3_dr_md_08 merdiven depth=3 te=yakınlık fu=validate ev=laurenceau_1998 from=v120_de_mr_13
+tr: İnsanların sende pek görmediği ama benim bilmemi istediğin bir huyun var mı?
+// skor D92 M95 B95 K91 G91 min82
+
+# v120_n3_dr_md_09 merdiven depth=3 construct=responsiveness te=yakınlık fu=action ev=laurenceau_1998 from=v120_de_mr_14
+tr: Benden en çok duymak istediğin cümle ne?
+// skor D95 M97 B97 K91 G90 min81
+
+# v120_n3_dr_md_10 merdiven depth=3 construct=support te=destek fu=validate ev=reis_2010 from=v120_de_mr_15
+tr: Kendine bazen fazla yüklendiğin bir konu var mı?
+// skor D94 M92 B93 K92 G93 min83
+
+# v120_n3_dr_md_11 merdiven depth=2 construct=self_expansion te=hayal fu=action ev=aron_2000 from=v120_n2_dr_sr_07
+tr: Hep “bir gün yaparım” deyip ertelediğin bir şey ne?
+// skor D95 M93 B92 K94 G95 min87
+
+// ÖZET: kaynak 78 madde; tutulan (aynen) 11, yeniden yazılan 23, yeni 9, atılan 44; aile başına sayılar: daily 8, hizli_tur 11, who_more 8, red_green 6, fark_ettim 0, merdiven 10 (depth1 2, depth2 5, depth3 3); toplam 43

@@ -1,0 +1,166 @@
+// Neşter III — onarim_baglanma
+// ---- Günün sorusu
+@ pack=onarim_baglanma tone=deep depth=2 construct=repair te=onarım fu=curiosity
+
+# v120_n3_ob_gs_01 daily fu=action ev=gottman_1998 from=v103_onarim_baglanma_02
+tr: Aramız gerilince benden ne duymak sana iyi gelir?
+// skor D94 M93 B94 K93 G93 min84
+
+# v120_n3_ob_gs_02 daily construct=self_disclosure te=yakınlık ev=gottman_1998 from=v120_n2_ob_gs_01
+tr: “Barışalım” demeden barışmak istediğini nasıl belli edersin?
+// skor D95 M95 B93 K92 G94 min84
+
+# v120_n3_ob_gs_03 daily depth=1 tone=light construct=shared_meaning te=neşe ev=fiese_2002 from=v120_n2_ob_gs_02
+tr: Bizim bir barışma yemeğimiz olsa ne olurdu?
+// skor D94 M94 B92 K95 G95 min85
+
+# v120_n3_ob_gs_04 daily depth=1 tone=light construct=play te=neşe ev=alea_2007
+tr: Sonradan düşününce güldüğün tartışmamız hangisi?
+// skor D95 M95 B93 K91 G92 min82
+
+// ---- Hızlı Tur
+@ pack=onarim_baglanma tone=light depth=1 construct=repair te=onarım fu=curiosity
+
+# v120_n3_ob_ht_01 hizli_tur construct=self_disclosure ev=gottman_1998 from=v120_n2_ob_yy_06
+tr: Kızınca: daha çok mu konuşursun, yoksa susar mısın? // Daha çok konuşurum // Susarım
+// skor D95 M93 B92 K96 G93 min84
+
+# v120_n3_ob_ht_02 hizli_tur te=yakınlık ev=gottman_1998
+tr: Barışmanın en tatlı hâli: bir sarılma mı, birlikte gülmek mi? // Bir sarılma // Birlikte gülmek
+// skor D94 M92 B93 K96 G94 min86
+
+# v120_n3_ob_ht_03 hizli_tur depth=2 construct=autonomy ev=gottman_1998 from=v112_ob_ww_06
+tr: Kırgınken: biraz yalnız kalmak mı, yanında biri olsun mu? // Yalnız kalmak // Yanımda biri olsun
+// skor D94 M94 B93 K95 G93 min84
+
+# v120_n3_ob_ht_04 hizli_tur ev=gottman_1998 from=v120_n2_ob_sr_01
+tr: Gerginken hangisi daha iyi gelir: bir espri mi, bir “haklısın” mı? // Bir espri // Bir “haklısın”
+// skor D94 M94 B92 K95 G93 min84
+
+# v120_n3_ob_ht_06 hizli_tur te=neşe ev=gottman_1998 from=v120_on_sr_03
+tr: Tartışmalarımızı daha çok ne büyütür: açlık mı, yorgunluk mu? // Açlık // Yorgunluk
+// skor D95 M93 B91 K96 G93 min84
+
+# v120_n3_ob_ht_07 hizli_tur te=yakınlık ev=gottman_1998
+tr: Zor bir konuşma: karşı karşıya oturarak mı, yan yana yürürken mi? // Karşı karşıya // Yan yana yürürken
+// skor D92 M92 B91 K94 G94 min84
+
+# v120_n3_ob_ht_08 hizli_tur construct=self_disclosure ev=gottman_1998
+tr: Küsken ilk adımı nasıl atarsın: yazarak mı, konuşarak mı? // Yazarak // Konuşarak
+// skor D94 M92 B91 K96 G93 min85
+
+# v120_n3_ob_ht_09 hizli_tur depth=2 ev=gottman_1998 from=v112_ob_sr_02
+tr: Özür dilerken: uzun uzun mu anlatırsın, kısa ve net mi? // Uzun uzun // Kısa ve net
+// skor D95 M92 B91 K96 G94 min85
+
+# v120_n3_ob_ht_10 hizli_tur construct=self_disclosure ev=gottman_1998
+tr: Tartışırken seni daha çok ne kırar: söylenen mi, söyleniş biçimi mi? // Ne söylendiği // Nasıl söylendiği
+// skor D93 M92 B92 K94 G92 min83
+
+# v120_n3_ob_ht_11 hizli_tur construct=play te=neşe ev=gottman_1998
+tr: Barışınca: hemen eski hâline dönmek mi, biraz nazlanmak mı? // Hemen eski hâlime // Biraz nazlanmak
+// skor D95 M94 B92 K96 G93 min84
+
+// ---- Hangimiz Daha...?
+@ pack=onarim_baglanma tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_ob_hg_01 who_more construct=repair ev=gottman_1998
+tr: Hangimiz küslüğe daha az dayanır?
+// skor D96 M94 B92 K97 G94 min85
+
+# v120_n3_ob_hg_02 who_more construct=repair ev=gottman_1998 from=v120_n2_ob_yy_01
+tr: Hangimiz barışmak için alakasız bir soruyla lafa girer?
+// skor D95 M94 B92 K95 G94 min85
+
+# v120_n3_ob_hg_03 who_more construct=empathic_accuracy ev=gottman_1998
+tr: Hangimiz sinirliyken kendini daha çabuk ele verir?
+// skor D94 M92 B91 K96 G92 min84
+
+# v120_n3_ob_hg_04 who_more construct=appreciation te=takdir ev=algoe_2016
+tr: Hangimiz özür dilerken daha tatlı olur?
+// skor D95 M93 B93 K96 G95 min85
+
+# v120_n3_ob_hg_05 who_more ev=gottman_1998
+tr: Hangimiz bir tartışmadan saatler sonra “şunu da deseydim” der?
+// skor D95 M94 B90 K95 G92 min83
+
+# v120_n3_ob_hg_06 who_more construct=repair ev=gottman_1998
+tr: Hangimiz bir tartışmanın neden başladığını daha çabuk unutur?
+// skor D95 M93 B91 K96 G94 min85
+
+# v120_n3_ob_hg_07 who_more ev=gottman_1998
+tr: Hangimiz bir tartışmanın ortasında kendini tutamayıp güler?
+// skor D94 M93 B91 K96 G93 min84
+
+// ---- Hangi Bayrak?
+@ pack=onarim_baglanma tone=deep depth=2 construct=repair te=onarım fu=curiosity
+
+# v120_n3_ob_by_07 red_green ev=gottman_1998 from=v120_n2_ob_by_08
+tr: Biri, büyük bir tartışmadan sonra yüz yüze konuşmak yerine ne hissettiğini uzun bir mesajla yazıyor.
+talk: Bir tartışmadan sonra benden uzun bir mesaj gelse ilk ne hissederdin?
+// skor D93 M95 B93 K92 G93 min84
+
+# v120_n3_ob_by_09 red_green ev=gottman_1998
+tr: Biri, haklı olduğunu düşündüğü bir tartışmada ortam yumuşasın diye yine de özür diliyor.
+talk: Haklıyken özür dilesen bu sana incelik gibi mi gelir, yoksa içinde bir şey mi birikir?
+// skor D93 M95 B93 K92 G92 min84
+
+// ---- Fark Ettim
+@ pack=onarim_baglanma tone=deep depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_ob_fe_01 fark_ettim ev=algoe_2016 from=v120_on_fe_01
+tr: Partnerinin gergin bir anı yumuşatmak için yaptığı en tatlı şey neydi?
+// skor D94 M94 B95 K91 G94 min84
+
+# v120_n3_ob_fe_02 fark_ettim ev=algoe_2016
+tr: Partnerinin tartışırken bile sevdiğin bir hâli ne?
+// skor D93 M93 B94 K90 G92 min83
+
+# v120_n3_ob_fe_03 fark_ettim ev=algoe_2016 from=v120_on_fe_03
+tr: Partnerinin kırgınken bile eksik etmediği küçük bir incelik ne?
+// skor D92 M93 B95 K91 G92 min83
+
+# v120_n3_ob_fe_04 fark_ettim construct=responsiveness te=destek ev=algoe_2016
+tr: Canın sıkkınken partnerinin yaptığı hangi küçük şey sana iyi geliyor?
+// skor D94 M91 B93 K94 G94 min86
+
+// ---- Merdiven
+@ pack=onarim_baglanma tone=deep depth=2 construct=repair te=onarım fu=curiosity
+
+# v120_n3_ob_md_01 merdiven depth=1 tone=light construct=self_disclosure te=neşe ev=aron_1997
+tr: Küçük ama seni fena hâlde sinirlendiren bir şey var mı?
+// skor D95 M93 B91 K95 G94 min86
+
+# v120_n3_ob_md_02 merdiven depth=1 tone=light construct=self_disclosure te=neşe ev=aron_1997
+tr: Çocukken küsünce yaptığın, şimdi düşününce güldüğün bir şey var mı?
+// skor D94 M94 B91 K91 G93 min83
+
+# v120_n3_ob_md_03 merdiven depth=2 construct=self_disclosure te=merak ev=aron_1997 from=v120_n2_ob_yy_02
+tr: Bir tartışmanın ortasında aklından en çok ne geçiyor?
+// skor D94 M96 B93 K91 G92 min82
+
+# v120_n3_ob_md_04 merdiven depth=2 construct=empathic_accuracy te=duyarlılık ev=laurenceau_1998 from=v120_n2_ob_sr_06
+tr: Aramızda bir şeylerin gerildiğini ilk neyden anlarsın?
+// skor D94 M95 B94 K92 G93 min84
+
+# v120_n3_ob_md_05 merdiven depth=2 ev=gottman_1998 from=v120_n2_ob_yy_03
+tr: Bir tartışmadan sonra sende en uzun ne kalıyor?
+// skor D93 M94 B94 K91 G92 min82
+
+# v120_n3_ob_md_06 merdiven depth=2 ev=gottman_1998 from=v120_n2_ob_yy_04
+tr: Sence bir tartışma ne zaman gerçekten bitmiş olur?
+// skor D94 M94 B93 K91 G94 min84
+
+# v120_n3_ob_md_07 merdiven depth=3 te=yakınlık ev=laurenceau_1998 from=v120_n2_ob_gs_03
+tr: Bir tartışmamızda içinden bana hak verip bunu söylemediğin bir an oldu mu?
+// skor D93 M97 B95 K90 G91 min81
+
+# v120_n3_ob_md_08 merdiven depth=3 te=yakınlık ev=alea_2007 from=v112_ob_dl_05
+tr: Bir kırgınlığın ardından bana eskisinden daha yakın hissettiğin bir an var mı?
+// skor D93 M94 B96 K90 G92 min82
+
+# v120_n3_ob_md_09 merdiven depth=3 construct=responsiveness te=duyarlılık fu=validate ev=laurenceau_1998 from=v120_n2_ob_yy_05
+tr: Kırıldığında, bunu bana söylemeden önce içinden neler geçiyor?
+// skor D93 M94 B95 K91 G92 min82
+
+// ÖZET: kaynak 52 madde; tutulan (aynen) 1, yeniden yazılan 22, yeni 18, atılan 29; aile başına sayılar: daily 4, hizli_tur 10, who_more 7, red_green 7, fark_ettim 4, merdiven 9 (depth1 2, depth2 4, depth3 3); predict, what_would_you_do ve sirala kapandı; toplam 41

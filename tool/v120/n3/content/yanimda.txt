@@ -1,0 +1,117 @@
+// Neşter III — yanimda
+// ---- Günün sorusu
+@ pack=yanimda tone=deep depth=2 construct=support te=destek fu=curiosity
+
+# v120_n3_ym_gs_01 daily depth=1 tone=light construct=self_disclosure te=duyarlılık fu=validate ev=laurenceau_1998 from=v120_n2_ym_gs_01
+tr: Bu aralar aklında hep dönüp duran şey ne?
+// skor D93 M91 B91 K92 G94 min84
+
+# v120_n3_ym_gs_03 daily construct=capitalization te=takdir fu=capitalize ev=gable_2004 from=v120_n2_ym_gs_03
+tr: Son zamanlarda küçük de olsa “bunu başardım” dediğin ne oldu?
+// skor D93 M91 B92 K92 G95 min85
+
+# v120_n3_ym_gs_05 daily te=takdir ev=alea_2007 from=v120_yn_dl_11
+tr: Zor bir dönemde birinin sana yaptığı ve hiç unutmadığın küçük bir iyilik neydi?
+// skor D93 M94 B92 K91 G93 min84
+
+// ---- Hızlı Tur
+@ pack=yanimda tone=light depth=1 construct=support te=destek fu=curiosity
+
+# v120_n3_ym_ht_04 hizli_tur construct=autonomy ev=aron_2000 from=v120_n2_ym_yy_05
+tr: Yorucu bir haftanın sonunda: pijama günü mü, kısa bir kaçamak mı? // Pijama günü // Kısa bir kaçamak
+// skor D95 M92 B91 K97 G95 min86
+
+# v120_n3_ym_ht_07 hizli_tur construct=responsiveness te=duyarlılık ev=laurenceau_1998
+tr: Keyifsizken benden: kafanı dağıtmam mı, sessizce yanında olmam mı? // Kafamı dağıt // Sessizce yanımda ol
+// skor D93 M92 B93 K95 G93 min83
+
+# v120_n3_ym_ht_10 hizli_tur construct=responsiveness te=duyarlılık ev=laurenceau_1998
+tr: Bir şeye kızgınken benden: hemen tarafını tutmam mı, dürüst fikrim mi? // Tarafımı tut // Dürüst fikrini söyle
+// skor D94 M95 B93 K95 G92 min84
+
+# v120_n3_ym_ht_11 hizli_tur construct=responsiveness te=yakınlık ev=laurenceau_1998
+tr: Yoğun bir günde: gün boyu kısa mesaj mı, akşam uzun bir sohbet mi? // Gün boyu mesaj // Akşam uzun sohbet
+// skor D94 M93 B93 K96 G95 min86
+
+// ---- Hangimiz Daha...?
+@ pack=yanimda tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_ym_hg_01 who_more ev=kardas_2022
+tr: Hangimiz hastayken daha çok nazlanır?
+// skor D97 M93 B90 K97 G92 min84
+
+# v120_n3_ym_hg_03 who_more construct=self_disclosure ev=kardas_2022
+tr: Hangimiz “bir şeyim yok” deyip beş dakika sonra her şeyi anlatır?
+// skor D96 M95 B91 K96 G91 min83
+
+# v120_n3_ym_hg_04 who_more construct=support ev=kardas_2022
+tr: Hangimiz ötekinin morali bozukken onu güldürmek için her şeyi dener?
+// skor D94 M91 B91 K95 G94 min84
+
+# v120_n3_ym_hg_05 who_more ev=kardas_2022
+tr: Hangimiz kötü bir günde tatlıya daha çok sığınır?
+// skor D96 M92 B90 K97 G95 min85
+
+# v120_n3_ym_hg_07 who_more construct=support te=destek ev=algoe_2010
+tr: Hangimiz ötekine “sen otur, ben hallederim” demeyi daha çok sever?
+// skor D95 M92 B92 K95 G94 min85
+
+// ---- Hangi Bayrak?
+@ pack=yanimda tone=deep depth=2 construct=support te=destek fu=curiosity
+
+# v120_n3_ym_by_06 red_green construct=autonomy te=duyarlılık ev=laurenceau_1998
+tr: Biri, kötü geçen bir günün akşamı sevgilisine “bu akşam kimseyle konuşmak istemiyorum, seninle bile” diyor.
+talk: Senin de hiç konuşmak istemediğin akşamlar olur mu, o zaman sana ne iyi gelir?
+// skor D93 M94 B93 K91 G92 min83
+
+// ---- Fark Ettim
+@ pack=yanimda tone=deep depth=2 construct=appreciation te=takdir fu=validate ev=algoe_2016
+
+# v120_n3_ym_fe_01 fark_ettim from=v120_yn_fe_02
+tr: Partnerinin zor günlerde bile kaybetmediği hangi yanını seviyorsun?
+// skor D93 M94 B95 K91 G94 min84
+
+# v120_n3_ym_fe_02 fark_ettim from=v120_yn_fe_04
+tr: Partnerin birine destek olurken en çok neyini seviyorsun?
+// skor D93 M93 B93 K92 G94 min84
+
+# v120_n3_ym_fe_03 fark_ettim te=neşe from=v120_yn_fe_05
+tr: Partnerinin, moralin bozukken seni güldürmeyi başardığı bir an hangisi?
+// skor D94 M95 B95 K92 G94 min84
+
+# v120_n3_ym_fe_04 fark_ettim construct=responsiveness from=v120_yn_fe_07
+tr: Partnerinin kendisi yorgunken bile senin için yaptığı küçük bir şey ne?
+// skor D93 M93 B95 K91 G94 min84
+
+// ---- Merdiven
+@ pack=yanimda tone=deep depth=2 construct=self_disclosure te=yakınlık fu=curiosity ev=aron_1997
+
+# v120_n3_ym_md_01 merdiven depth=1 tone=light ev=alea_2007 from=v120_yn_mr_01
+tr: Çocukken hastalanınca evde sana ne yapılırdı?
+// skor D96 M93 B92 K96 G93 min84
+
+# v120_n3_ym_md_02 merdiven depth=1 tone=light construct=support te=destek from=v120_yn_mr_04
+tr: Yorgun bir akşam sana en çok hangi yemek iyi gelir, kimin elinden?
+// skor D94 M93 B92 K96 G95 min86
+
+# v120_n3_ym_md_04 merdiven depth=2 ev=alea_2007 from=v120_yn_mr_07
+tr: Çocukken üzülünce seni en çok kim ya da ne teselli ederdi?
+// skor D94 M92 B92 K94 G92 min84
+
+# v120_n3_ym_md_05 merdiven depth=2 construct=support te=destek fu=action ev=laurenceau_1998 from=v120_yn_pr_03
+tr: Biri sana “ne yapabilirim?” diye sorunca genelde ne dersin, aslında ne istersin?
+// skor D93 M95 B95 K91 G93 min84
+
+# v120_n3_ym_md_06 merdiven depth=3 from=v120_n2_ym_md_02
+tr: Güçlü görünmeye çalışırken aslında en çok neye ihtiyacın olur?
+// skor D93 M95 B95 K90 G92 min83
+
+# v120_n3_ym_md_07 merdiven depth=3 construct=support te=destek from=v120_yn_mr_08
+tr: Birinden yardım isterken içinden genelde ne geçer?
+// skor D93 M93 B93 K91 G93 min84
+
+# v120_n3_ym_md_08 merdiven depth=3 construct=support te=destek ev=alea_2007 from=v120_yn_mr_10
+tr: Hayatında “yalnız değilim” dediğin bir an hangisiydi?
+// skor D93 M94 B95 K90 G93 min82
+
+// ÖZET: kaynak 66 madde; tutulan (aynen) 4, yeniden yazılan 21, yeni 16, atılan 41; aile başına sayılar: daily 6, hizli_tur 10, who_more 6, red_green 8, fark_ettim 4, merdiven 7 (depth1 2, depth2 2, depth3 3); toplam 41

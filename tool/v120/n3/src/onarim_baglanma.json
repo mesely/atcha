@@ -1,0 +1,786 @@
+{
+ "pack": "onarim_baglanma",
+ "title": "Onarım & Yeniden Bağlanma",
+ "description": "Küçük anlaşmazlıklarda sakinleşmek, anlaşılmak ve yeniden konuşmak üzerine.",
+ "tone": "deep",
+ "intimacy_tier": 0,
+ "is_premium": false,
+ "requires_intimate": false,
+ "questions": [
+  {
+   "id": "v103_onarim_baglanma_02",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Sesimiz yükselmeye başlayınca ne dersem biraz sakinleşirsin?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v112_ob_dl_05",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bir kırgınlığı atlattıktan sonra aramızın eskisinden daha yakın olduğunu hissettiğin bir an var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v112_ob_sr_02",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir özrü anlamlı yapan şeyler hangileri?",
+   "options": [
+    "Neyi fark ettiğini söylemesi",
+    "İçten söylenmesi",
+    "Gecikmeden gelmesi",
+    "Tekrarlanmaması için bir yol önermesi",
+    "Bir sarılmayla bitmesi"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v112_ob_sr_05",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Biriniz kırıldığında konuşmaya hangi soruyla başlamak iyi gelir?",
+   "options": [
+    "“Nasılsın?”",
+    "“Anlatmak ister misin?”",
+    "“Sana ne iyi gelir?”",
+    "“Seni dinlesem olur mu?”",
+    "“Biraz zaman ister misin?”"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v112_ob_ww_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin bir şeye kırıldığını söyledi ama sen ne olduğunu anlamadın. Ne yaparsın?",
+   "options": [
+    "“Anlatır mısın, dinlemek istiyorum” derim",
+    "“Seni üzdüysem bilmek isterim” derim",
+    "Önce sarılırım, sonra dinlerim",
+    "Biraz zaman isteyip sonra dönerim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v112_ob_ww_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin sesini yükselttiğini fark edip durdu ve özür diledi. Ne yaparsın?",
+   "options": [
+    "Özrünü kabul edip ben de hissettiğimi anlatırım",
+    "Sarılıp konuyu sakince açarım",
+    "Biraz zamana ihtiyacım olduğunu söylerim",
+    "“Önemli değil” deyip geçerim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v112_ob_ww_06",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin tartışmayı yarıda bırakıp sessizleşti. Ne yaparsın?",
+   "options": [
+    "Zamana ihtiyacı olduğunu düşünüp beklerim",
+    "“Ne zaman konuşmak istersin?” diye sorarım",
+    "Yanında sessizce otururum",
+    "Kısa bir not bırakırım"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v112_ob_ww_08",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Tartışmanın ortasında sevgilinin gözleri doldu. Ne yaparsın?",
+   "options": [
+    "Sesimi yumuşatırım",
+    "“Biraz ara verelim mi?” diye sorarım",
+    "Elini tutarım",
+    "“Buradayım” derim"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v112_ob_ww_10",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Tartışmanın ardından sevgilin sana bir çay getirdi ama hiçbir şey söylemedi. Ne yaparsın?",
+   "options": [
+    "Çayı alıp teşekkür ederim",
+    "Yanına oturup konuşmayı açarım",
+    "Gülümseyip bir şey söylemem",
+    "“Barışalım mı?” derim"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, gece yarısına kadar süren bir tartışmayı \"sabah konuşuruz\" deyip yarıda bırakıyor ve uyuyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, barıştıktan sonra kavganın konusunu bir daha hiç açmıyor; \"geçti işte\" diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, özür dilerken cümlenin sonuna hep bir \"ama sen de…\" ekliyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çiftin kuralı belli: tartışmadan sonra ilk adımı kim haksızsa o atar.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, tartışmanın en hararetli yerinde bir espri yapıyor; ikisi de gülüyor ve kavga orada bitiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, iki yıl önceki bir kırgınlığı yeni bir tartışmanın ortasında yeniden gündeme getiriyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_by_07",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisi \"biraz yalnız kalmak istiyorum\" deyip odaya geçince on dakika sonra kapıyı çalıp \"iyi misin?\" diye soruyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_by_08",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, büyük bir tartışmadan sonra yüz yüze konuşmak yerine ne hissettiğini uzun bir mesajla yazıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_by_09",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, kavgadan sonra sevgilisine çiçek gönderiyor ama ne olduğunu hiç konuşmuyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_fe_01",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Barışmak için onun attığı küçük bir adım, bir özürden daha çok şey söylediği oldu mu?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_gs_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Küs kaldığımız bir akşam, \"barışalım\" demeden bunu belli ettiğin küçük bir hareketin var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_gs_02",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bizim bir \"barışma yemeğimiz\" olsa ne olurdu, neden o?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ob_gs_03",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bir anlaşmazlığımızda içinden bana hak verdiğin ama bunu söylemediğin bir nokta oldu mu?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_gs_04",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Kırıldığını bana söylemeden önce o cümleyi kafanda kaç kez prova edersin?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Kavganın ortasında partnerin birden gülmeye başladı. Ne yaparsın?",
+   "options": [
+    "Ben de gülerim, kavga biter",
+    "\"Neye gülüyorsun?\" diye sorarım",
+    "Biraz alınırım",
+    "Gülüp sonra konuya dönerim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ob_so_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir tartışmadan sonra asıl derdinin konu değil, o günkü yorgunluğun olduğunu fark ettin. Ne yaparsın?",
+   "options": [
+    "Hemen söyleyip özür dilerim",
+    "Akşam sakin bir anda anlatırım",
+    "Ona da sorarım: senin için de öyle miydi?",
+    "Bir dahakine yorgunken haber veririm"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_so_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Barıştınız ama partnerin hâlâ biraz mesafeli. Ne yaparsın?",
+   "options": [
+    "Biraz daha zaman tanırım",
+    "\"Hâlâ bir şey var mı?\" diye sorarım",
+    "Küçük bir jest yaparım",
+    "Ben de mesafemi korurum"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_so_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Partnerin içtenlikle özür diledi ama sen henüz hazır değilsin. Ne yaparsın?",
+   "options": [
+    "\"Biraz zamana ihtiyacım var\" derim",
+    "Kabul eder, kırgınlığımı sonra anlatırım",
+    "Neyi anladığını sormak isterim",
+    "Sarılırım ama konuşmayı yarına bırakırım"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_so_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Tartışmanın tam ortasında kapı çaldı, misafir geldi. Ne yaparsın?",
+   "options": [
+    "Hiçbir şey olmamış gibi davranırız",
+    "Bir bakışla \"sonra\" deriz",
+    "Gergin olduğumuz belli olur",
+    "Misafire durumu gülerek söyleriz"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ob_sr_01",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir tartışmadan sonra seni en çabuk ne yumuşatır?",
+   "options": [
+    "Bir sarılma",
+    "\"Orada haklısın\" cümlesi",
+    "Bir saat kendi hâlime kalmak",
+    "Birlikte mutfağa girmek",
+    "Ortak bir şeye gülmek"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_sr_02",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir kavgada en çok neyi kaybetmekten korkarsın?",
+   "options": [
+    "Haklılığımı",
+    "Ona olan yakınlığımı",
+    "Sakinliğimi",
+    "Kendime saygımı",
+    "O akşamı"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir konuda tıkandığımızda bizi en çok hangisi açar?",
+   "options": [
+    "Konuyu küçük parçalara bölmek",
+    "Önce ne hissettiğimizi söylemek",
+    "Bir orta yol aramak",
+    "Bir gece üstünde uyumak",
+    "Dışarıdan biri gibi bakmak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_sr_04",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Barışırken en çok hangisini duymaya ihtiyaç duyarsın?",
+   "options": [
+    "\"Seni anlıyorum\"",
+    "\"Özür dilerim\"",
+    "\"Seni seviyorum\"",
+    "\"Bir dahakine şöyle yapalım\"",
+    "\"Ben de hata yaptım\""
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_sr_05",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Kavgadan sonra hangisi seni en çok kırar?",
+   "options": [
+    "Hiçbir şey olmamış gibi davranılması",
+    "Konunun başkalarına anlatılması",
+    "Saatlerce susulması",
+    "Özrün geç gelmesi",
+    "Aynı lafın tekrar edilmesi"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_sr_06",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Aramızda bir şeylerin gerildiğini en çok neyden anlarsın?",
+   "options": [
+    "Kısa cevaplardan",
+    "Sessiz bir yemekten",
+    "Telefona dalmaktan",
+    "Kapıların biraz sert kapanmasından",
+    "\"Yok bir şey\" cümlesinden"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "empathic_accuracy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ob_yy_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Küslükten sonra ilk adımı çoğu zaman nasıl atarsın?",
+   "options": [
+    "\"Çay ister misin?\" gibi alakasız bir soruyla",
+    "Gelip yanına oturarak",
+    "Komik bir şey göndererek",
+    "Açıkça \"konuşalım mı?\" diyerek",
+    "Beklerim, ilk adım ondan gelsin"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_yy_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Kavganın ortasında aklından en çok ne geçer?",
+   "options": [
+    "Haklı olduğumu nasıl anlatacağım",
+    "Bu konu nereden çıktı",
+    "Keşke biraz ara versek",
+    "Onu kırmadan nasıl söylerim",
+    "Galiba acıktım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ob_yy_03",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bir tartışmadan sonra sende en uzun ne kalır?",
+   "options": [
+    "Söylenen bir cümle",
+    "Ses tonu",
+    "Konunun çözülmemesi",
+    "Kendi söylediğim bir şey",
+    "Pek bir şey kalmaz"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_yy_04",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Sana göre bir tartışma ne zaman gerçekten biter?",
+   "options": [
+    "Biri özür dileyince",
+    "İkimiz de gülünce",
+    "Bir çözüm bulununca",
+    "Ertesi sabah her şey normale dönünce",
+    "Konuşup sarılınca"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_yy_05",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Kırıldığını söylemeyi en çok ne zorlaştırır?",
+   "options": [
+    "Abartıyormuşum gibi hissetmek",
+    "Kavgaya dönmesinden korkmak",
+    "Doğru kelimeyi bulamamak",
+    "Anlaşılmayacağını düşünmek",
+    "Zamanın hiç uygun olmaması"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_yy_06",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Kızgınken sende ilk ne olur?",
+   "options": [
+    "Sesim yükselir",
+    "Susarım",
+    "Hızlı hızlı konuşurum",
+    "Odadan çıkmak isterim",
+    "Gülmeye başlarım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ob_yy_07",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Biri sana kızgınken \"sakin ol\" dediğinde ne olur?",
+   "options": [
+    "Gerçekten sakinleşirim",
+    "Daha çok sinirlenirim",
+    "\"Ben sakinim!\" diye bağırırım",
+    "Gülerim, çünkü komik geliyor"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ob_yy_08",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Gergin geçen bir günün akşamı tartışma çıkmasın diye kendine ne yaparsın?",
+   "options": [
+    "Önce bir şey yerim",
+    "Biraz yalnız kalırım",
+    "\"Bugün gerginim\" diye haber veririm",
+    "Erken yatarım",
+    "Yürüyüşe ya da spora çıkarım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_on_dl_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Son zamanlarda yanlış anlaşılan bir mesajın oldu mu? Aslında ne demek istemiştin?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_on_fe_01",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Son bir gerginlikte ortamı yumuşatmak için yaptığı küçük bir şey neydi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_on_fe_02",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Bir anlaşmazlıkta seni gerçekten dinlemeye çalıştığını fark ettiğin bir an oldu mu?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_on_fe_03",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Kırgınken bile sana nazik kaldığı bir an hangisiydi?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_on_fe_05",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Onun özür dileme biçiminde sevdiğin bir şey var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_on_fe_06",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Zor bir konuşmada sabrını fark ettiğin bir an, sana onun hakkında ne anlattı?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_on_pr_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bir tartışmamızı ikimizi de seven bir arkadaşın gözüyle izlesen, ilk neyi fark ederdin?",
+   "options": [
+    "İkimizin de yorgun olduğunu",
+    "Aslında aynı şeyi istediğimizi",
+    "Ses tonunun konuyu büyüttüğünü",
+    "Asıl derdin başka olduğunu"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_on_pr_03",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bir kırgınlıktan sonra güvenin yerine gelmesi sende genelde ne kadar sürer?",
+   "options": [
+    "Konuştuğumuz an",
+    "Bir gece uyuyunca",
+    "Birkaç gün",
+    "Bir şeyin değiştiğini görene kadar"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_on_sr_01",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Barıştıktan sonraki gün bizi en çok ne yakınlaştırır?",
+   "options": [
+    "Birlikte kahvaltı",
+    "Gün içinde tatlı bir mesaj",
+    "Akşam kısa bir yürüyüş",
+    "Konuyu bir kez daha sakince konuşmak",
+    "Hiç konuyu açmadan güzel bir akşam"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "v120_on_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Aramızdaki bir tartışmayı en çok ne büyütür?",
+   "options": [
+    "Yorgunluk",
+    "Açlık",
+    "Yanlış zamanlama",
+    "Telefon ya da ekran",
+    "Araya giren başka bir dert"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "light"
+  }
+ ]
+}

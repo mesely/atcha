@@ -1,0 +1,31 @@
+id	D	M	B	K	G	min	pass	reason
+tg_sahafta_ithafli_kitap	92	88	86	70	95	60	0	P1,P2,P3,P5,P6,P7,P8: "bu hafta sonu" diyor, bu akşama uymuyor; sahaflar akşam kapalı.
+tg_hic_yemediginiz_semt	92	86	84	68	95	60	0	P1,P2,P3,P5,P6,P7,P8: hafta sonu öğle yemeği, bu akşam yapılamaz; P3 için semt değiştirmek zahmetli.
+tg_eski_muhallebici	94	90	90	90	96	82	1	P1,P2,P3,P5,P6,P7,P8: kış akşamına tam uyuyor, tek kazandibi iki kaşık küçük bir yakınlık; P3 için çıkmak biraz zor.
+tg_kucuk_bir_sahne	90	86	84	72	88	62	0	P1,P2,P3,P5,P6,P7,P8: hafta sonu ve bilet gerektiriyor; açık mikrofon P3 ve P8'e yabancı.
+tg_carsida_bir_usta	88	80	80	64	95	55	0	P1,P2,P3,P5,P6,P7,P8: çarşılar akşam kapalı, bakırcı her şehirde yok; izlemek P2 için sıkıcı.
+tg_muzeden_birer_eser	90	86	88	68	95	60	0	P1,P2,P3,P5,P6,P7,P8: hafta sonu müzesi, bu akşam yapılamaz; ayrı gezmek P6'da ayrılık gibi.
+tg_birbirinize_birer_fincan	90	90	90	66	94	58	0	P1,P2,P3,P5,P6,P7,P8: atölye rezervasyon ve para ister, fırın günler sürer; bu akşama uymuyor.
+tg_beste_gun_batimi	93	88	90	66	96	58	0	P1,P2,P3,P5,P6,P7,P8: güneş beşte batıyor, iş çıkışı akşam çiftine geç; hafta sonuna atıyor.
+tg_pazar_sabahi_corbaci	94	84	84	64	96	55	0	P1,P2,P3,P5,P6,P7,P8: pazar sabahı etkinliği, bu akşama hiç uymuyor; erken kalkmak P2 için itici.
+tg_termosla_sabah_yuruyusu	94	84	86	64	96	55	0	P1,P2,P3,P5,P6,P7,P8: hafta sonu sabahı, bu akşam yapılamaz.
+tg_handa_soba_basi	92	88	86	70	95	60	0	P1,P2,P3,P5,P6,P7,P8: tarihi hanlar akşam kapanır, her şehirde de yok.
+tg_fotografcida_bir_kare	90	86	88	68	92	60	0	P1,P2,P3,P5,P6,P7,P8: mahalle fotoğrafçıları akşam kapalı, P2 için eski usul ve tuhaf.
+tg_matineye_iki_bilet	94	88	86	70	95	62	0	P1,P2,P3,P5,P6,P7,P8: hafta sonu öğleden sonra matinesi, bu akşama uymuyor.
+tg_baharatcida_yeni_bir_tat	90	86	84	72	96	64	0	P1,P2,P3,P5,P6,P7,P8: hafta sonu diyor, eski baharatçı ve kavurucu akşam ve her yerde yok.
+tg_kosedeki_firina	95	84	85	92	95	76	0	P1,P2,P3,P5,P6,P7,P8: ekmek almak bir iş gibi; P1 ve P2 akşam etkinliği olarak seçmez.
+tg_mahallenin_isiklari	90	85	84	86	93	76	0	P1,P2,P3,P5,P6,P7,P8: kasım ortasında süslü vitrin az, P1 ve P8 için çekiciliği zayıf.
+tg_bir_kulah_kestane	96	91	91	90	96	82	1	P1,P2,P3,P5,P6,P7,P8: tam mevsimi, soyup uzatmak sıcak bir an; P3 için çocuklarla çıkmak biraz zor.
+tg_kedilere_aksam_turu	92	85	84	88	86	74	0	P1,P2,P3,P5,P6,P7,P8: kedi sevmeyen ya da alerjisi olan dışarıda kalır; P1 ve P2 için istek düşük.
+tg_kirtasiyeden_bir_kart	92	89	90	82	95	74	0	P1,P2,P3,P5,P6,P7,P8: mahalle kırtasiyesi akşam çoğu zaman kapalı, kart çeşidi de az.
+tg_kis_ortasinda_dondurma	90	82	82	86	92	72	0	P1,P2,P3,P5,P6,P7,P8: kasım "kış ortası" değil; soğukta dondurma P3 ve P8 için hasta olma korkusu.
+tg_goruntulu_randevu	90	92	93	90	95	84	1	P4, P2, P7: uzak çift için gerçek bir randevu hissi; "ilk bakış sizin" biraz eğreti ama geçer.
+tg_bu_geceye_uc_satir	91	92	90	93	94	84	1	P4, P2, P7: oyunlu ve flörtöz, aynı anda göndermek merak yaratıyor.
+tg_ayni_sarkida_dans	88	86	88	90	93	78	0	P4, P2, P7: ekranda sallanmak P2 için cringe riski, cümle de biraz yapay.
+tg_yastik_basi_arama	95	91	93	95	95	86	1	P4, P2, P7: uzak çiftin en doğal gecesi, sıcak ve zahmetsiz.
+tg_sabaha_bir_kare	91	86	88	88	92	80	0	P4, P2, P7: bir akşam etkinliği değil, aramanın üstüne küçük bir jest.
+tg_bu_aksamin_kiyafeti	91	89	88	86	92	80	0	P4, P2, P7: uzaktan onun dolabını bilmek zor, seçim tutmayınca hevesi kaçıyor.
+tg_yalnizca_onun_icin	90	88	86	92	88	80	0	P4, P2, P7: birlikte yapılan bir şey değil, tek yönlü; "açık bir saç" erkeğe hitap etmiyor.
+tg_ekranda_iki_fincan	92	90	94	94	95	86	1	P4, P2, P7: özlemi doğrudan söyletiyor, P4 için tam yerinde.
+tg_onun_kazagiyla	92	90	92	90	94	84	1	P4, P2, P7: uzak çiftin tanıdık tatlı hareketi, alternatifi de var.
+tg_onun_sesinden_bir_cumle	91	93	92	93	91	84	1	P4, P2, P7: flörtöz, güldüren, kızartan; uzaktan çok rahat.

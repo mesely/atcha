@@ -26,13 +26,21 @@ export 'widgets/memory_category.dart' show memoryCategoryName;
 /// one, and any that fail stay here with a retry while the memory itself is
 /// already saved.
 class MemoryEditorScreen extends ConsumerStatefulWidget {
-  const MemoryEditorScreen({super.key, this.memoryId, this.initialPlanId});
+  const MemoryEditorScreen({
+    super.key,
+    this.memoryId,
+    this.initialPlanId,
+    this.initialTitle,
+  });
 
   /// Null creates a new memory.
   final String? memoryId;
 
   /// A past plan to fill the new memory from ("Nasıldı?" in Geçmiş).
   final String? initialPlanId;
+
+  /// A title to start from (Bugün's "Bu akşam birlikte", 1.2).
+  final String? initialTitle;
 
   @override
   ConsumerState<MemoryEditorScreen> createState() => _MemoryEditorScreenState();
@@ -135,6 +143,17 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
   @override
   void initState() {
     super.initState();
+    final title = widget.initialTitle?.trim();
+    if (widget.memoryId == null && title != null && title.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        final current = await ref.read(
+          memoryEditorProvider(widget.memoryId).future,
+        );
+        if (!mounted || current.draft.title.isNotEmpty) return;
+        _controller.edit(current.draft.copyWith(title: title));
+        _title.text = title;
+      });
+    }
     final planId = widget.initialPlanId;
     if (planId != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {

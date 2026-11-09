@@ -1,0 +1,42 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_ob_gs_01	92	91	94	91	92	86	1	Doğal, onarımın tam kalbinde; eşin cevabı gerçekten yol gösteriyor.
+v120_n3_ob_gs_02	94	94	93	90	93	86	1	Oyuncu ve merak ettiren; gizli barışma işaretlerini konuşturuyor.
+v120_n3_ob_gs_03	88	87	86	92	93	82	0	'...olsa ne olurdu' kurgusu yapay duruyor, cevap bir yemek adında kalıyor; bağ zayıf, Burcu boşlukta kalır. 'Barıştıktan sonra ne yapmak sana iyi gelir?' gibi bir anıya/hisse bağlanırsa geçebilir.
+v120_n3_ob_gs_04	93	93	92	90	90	83	1	Tartışmayı gülerek hatırlatıyor; sıcak ve anı çağırıyor.
+v120_n3_ob_ht_01	94	90	93	95	91	86	1	Gerçek ikilik, kovalama-kaçma dinamiğini yumuşakça açıyor.
+v120_n3_ob_ht_02	93	90	92	94	92	89	1	İki taraf da çekici, sıcak bir ikilik.
+v120_n3_ob_ht_03	93	92	93	93	92	89	1	Gerçek ve önemli bir ikilik; Burcu-Tolga için çok değerli.
+v120_n3_ob_ht_04	93	92	91	95	92	89	1	Eğlenceli, dengeli ikilik; sohbet açıyor.
+v120_n3_ob_ht_06	94	91	90	96	93	89	1	Komik ve tanıdık; ikisi de makul.
+v120_n3_ob_ht_07	90	87	89	89	89	78	0	Uzak mesafedeki çift (P4) için ikisi de mümkün değil; çoğu çiftin hiç düşünmediği niş bir tercih, merak düşük. Herkesin yaşadığı bir anla kurulursa geçebilir.
+v120_n3_ob_ht_08	92	90	90	93	90	85	1	Gerçek ikilik, günümüz çiftlerine uyuyor; sınırda ama geçer.
+v120_n3_ob_ht_09	93	86	88	95	92	84	0	Eş bu cevabı zaten biliyor, merak düşük; uzun/kısa ayrımı sohbet açmıyor. 'Benden özür beklerken: uzun bir açıklama mı, kısa ve net mi?' diye karşı tarafa çevrilirse geçebilir.
+v120_n3_ob_ht_10	90	88	91	90	89	82	0	Bir taraf ('nasıl söylendiği') klişe doğru cevap gibi duruyor, gerçek ikilik değil; istem uzun ve seçeneklerle birebir örtüşmüyor. Dengeli iki seçenekle yeniden yazılmalı.
+v120_n3_ob_ht_11	94	92	91	95	93	90	1	'Naz' çok doğal ve şirin; iki taraf da çekici.
+v120_n3_ob_hg_01	95	93	92	96	93	90	1	Sevimli, sıcak; gülümseterek tartışılır.
+v120_n3_ob_hg_02	94	93	91	94	94	90	1	Çok tanıdık ve komik; herkesin bir 'yemek yedin mi?'si var.
+v120_n3_ob_hg_03	92	90	88	94	89	80	0	Sinire odaklanıyor, hafif kusur avı; bağ katkısı zayıf ve md_04 ile örtüşüyor. Kaldırılması ya da sıcak bir hâle çevrilmesi gerekir.
+v120_n3_ob_hg_04	94	92	92	93	94	91	1	Tatlı ve takdir dolu.
+v120_n3_ob_hg_05	95	92	90	93	90	85	1	Herkesin bildiği komik an; şakacı.
+v120_n3_ob_hg_06	94	91	90	94	93	89	1	Sevimli, suçlamasız.
+v120_n3_ob_hg_07	93	92	91	91	92	86	1	Sıcak ve komik; tartışmayı yumuşatıyor.
+v120_n3_ob_by_01	92	93	92	91	91	88	1	Gerçekten tartışmalı; talk iyi bir ikilik kuruyor.
+v120_n3_ob_by_02	92	93	93	91	91	86	1	Gerçekten gri; kaçınan ve konuşmak isteyen ikisi de kendini bulur.
+v120_n3_ob_by_03	91	91	86	92	87	79	0	'Haksız olan' çerçevesi 'kim haklı' tartışmasını açıyor; talk ilkesel kalıyor, Burcu-Tolga'da suçlamaya döner. Talk 'Bizde ilk adımı atmak sana kolay mı gelir, zor mu?' gibi kişisel olursa geçebilir.
+v120_n3_ob_by_06	91	93	94	90	90	81	1	Gerçekten tartışmalı ve ihtiyacı konuşturuyor; uzak mesafe için zayıf ama geçer.
+v120_n3_ob_by_07	92	94	92	92	92	89	1	Tartışmalı; talk komik ve merak ettiren.
+v120_n3_ob_by_09	92	93	93	91	91	88	1	İnce ve gerçekten gri; talk iyi.
+v120_n3_ob_by_10	92	93	90	92	90	82	1	Tartışmalı, mahremiyet sınırını konuşturuyor; sınırda geçer.
+v120_n3_ob_fe_01	92	93	95	90	93	84	1	Sıcak takdir; somut bir anı çağırıyor.
+v120_n3_ob_fe_02	91	92	94	87	89	78	0	Tartışma anında sevilen bir hâl bulmak zor; kavgalı çiftte (P6) boş kalıyor, kolaylık düşük. 'Partnerinin barışırken sevdiğin bir hâli ne?' gibi yumuşatılırsa geçebilir.
+v120_n3_ob_fe_03	90	93	95	90	92	84	1	Çok Türkçe, sıcak bir incelik sorusu.
+v120_n3_ob_fe_04	93	90	93	93	94	89	1	Kolay ve sıcak; destek anlarını takdir ettiriyor.
+v120_n3_ob_md_01	95	92	90	94	93	89	1	Hafif, eğlenceli bir giriş basamağı.
+v120_n3_ob_md_02	92	93	90	87	92	83	0	'Şimdi düşününce güldüğün' ek şartı cevabı zorlaştırıyor; özellikle P3 ve P8 hatırlamakta zorlanır. 'Çocukken küsünce ne yapardın?' diye sadeleşirse geçebilir.
+v120_n3_ob_md_03	92	95	93	91	90	85	1	Merak ettiren, açılmayı davet eden bir soru.
+v120_n3_ob_md_04	93	94	94	92	93	90	1	Mükemmel; birbirini okumayı konuşturuyor.
+v120_n3_ob_md_05	92	93	94	91	90	86	1	Derin ve doğal; onarım için değerli.
+v120_n3_ob_md_06	92	92	92	91	93	89	1	Fikir sorusu, iki farklı cevap konuşma açar.
+v120_n3_ob_md_07	92	96	95	90	90	84	1	Çok merak ettiren, kırılgan ve yakınlaştıran bir soru.
+v120_n3_ob_md_08	92	93	96	87	91	80	0	Böyle bir anı bulmak zor; kavgalı çift (P6) boş kalır, kolaylık 90'ın altında. 'Bir kırgınlıktan sonra seni bana en çok ne yaklaştırır?' diye sorulursa geçebilir.
+v120_n3_ob_md_09	91	93	95	91	90	85	1	Derin, içten; eşin iç dünyasını açıyor.

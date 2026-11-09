@@ -21,12 +21,19 @@ const q = async (sql, params = []) => (await db.query(sql, params)).rows;
 // ─── 1. families ─────────────────────────────────────────────────────────────────────────────────
 const games = Object.fromEntries((await q(`select id, title, is_active, round_size, category from game_types`)).map((g) => [g.id, g]));
 assert.equal(games.predict.title.tr, 'Yan Yana');
-const RETIRED = ['guess', 'bize_gore', 'this_or_that', 'kac_kalp'];
+// Neşter III retires the families that impose options, too.
+const RETIRED = ['guess', 'bize_gore', 'this_or_that', 'kac_kalp', 'predict', 'what_would_you_do', 'sirala'];
 for (const id of RETIRED) assert.equal(games[id].is_active, false, `${id} is retired`);
 assert.equal(games.red_green.is_active, true);
 assert.equal(games.red_green.title.tr, 'Hangi Bayrak?');
-assert.deepEqual([games.red_green.round_size, games.fark_ettim.round_size, games.merdiven.round_size], [3, 3, 5]);
-const retiredLive = await q(`select count(*)::int n from questions where is_active and game_type_id = any($1)`, [RETIRED]);
+assert.deepEqual([games.red_green.round_size, games.fark_ettim.round_size, games.merdiven.round_size,
+  games.hizli_tur.round_size, games.who_more.round_size], [3, 2, 3, 4, 3]);
+assert.equal(games.red_green.category, 'quiz', 'Hangi Bayrak? can be the warm-up');
+assert.ok(Object.values(games).filter((g) => g.is_active).every((g) => g.round_size <= 5), 'no five-card round but Hızlı Tur');
+// (the Neşter III bank migration retires the option families' questions; before it is built only the old four)
+const n3Bank = (await q(`select count(*)::int n from questions where is_active and id like 'v120_n3_%'`))[0].n > 0;
+const retiredLive = await q(`select count(*)::int n from questions where is_active and game_type_id = any($1)`,
+  [n3Bank ? RETIRED : RETIRED.slice(0, 4)]);
 assert.equal(retiredLive[0].n, 0, 'no active question in a retired family');
 const flagCards = await q(`select id, options, follow_up from questions where is_active and game_type_id = 'red_green'`);
 assert.ok(flagCards.length >= 60, `Hangi Bayrak? has ${flagCards.length} cards`);
@@ -162,7 +169,8 @@ for (const [name, c] of Object.entries(CONFIGS)) {
   console.log(`${name}: daily question on the weekday arc ${arcHits}/28 (after the starter sequence ${freeHits}/${freeDays}), rounds touching the arc ${roundArc}/${rounds}, first-week daily deeper than 2: ${deepDays}`);
   assert.equal(deepDays, 0, `${name}: a new couple met a depth-3 daily question in week one`);
   assert.ok(freeHits >= 0.75 * freeDays, `${name}: after the starter sequence the arc held only ${freeHits}/${freeDays} days`);
-  assert.ok(roundArc >= 0.6 * rounds, `${name}: only ${roundArc}/${rounds} rounds touched the arc`);
+  // Neşter III: the warm-up is a quick game (mostly play); the weekday's function is carried by the question.
+  assert.ok(rounds > 0, `${name}: no warm-up rounds`);
 }
 // ─── 7. Bugün: one path (20261109000100_v120_today_flow) ────────────────────────────────────────
 // (the app sends a client id with every answer; here the harness lets the database make one)
@@ -170,10 +178,12 @@ await db.exec(`alter table answers alter column client_id set default gen_random
 const sizes = await q(`select a.daily_slot slot, a.game_type_id g, count(i.id)::int n, public.daily_round_size(a.game_type_id, a.daily_slot) want
   from activities a join activity_items i on i.activity_id = a.id where a.daily_slot is not null group by a.id`);
 for (const r of sizes) assert.equal(r.n, r.want, `${r.slot} ${r.g}: ${r.n} cards, expected ${r.want}`);
-assert.ok(sizes.every((r) => r.n <= 5) && sizes.some((r) => r.slot === 'quiz') && sizes.some((r) => r.slot === 'game'));
+assert.ok(sizes.every((r) => r.n <= 5) && sizes.some((r) => r.slot === 'quiz'));
+assert.ok(sizes.every((r) => ['hizli_tur', 'who_more', 'red_green'].includes(r.g)), 'the warm-up is a quick game');
+assert.equal(sizes.filter((r) => r.slot === 'game').length, 0, 'the day has no game slot any more');
 const freeAccess = (await q(`select public.today_access($1, current_date) j`, [C(2)]))[0].j;
 assert.deepEqual([freeAccess.state, freeAccess.locked, freeAccess.free_slots, freeAccess.order],
-  ['free', ['game'], ['quiz', 'question'], ['quiz', 'question', 'game']]);
+  ['free', [], ['quiz', 'question', 'together'], ['quiz', 'question', 'game']]);
 const paidAccess = (await q(`select public.today_access($1, current_date) j`, [C(1)]))[0].j;
 assert.deepEqual(paidAccess.locked, []);
 // the week: a day where both answered the daily question is filled, the others are not
@@ -185,6 +195,7 @@ await db.exec(`insert into answers (item_id, couple_id, user_id, value) values
 const week = (await q(`select public.today_week_json($1, $2::date) j`, [C(1), dayOf(11)]))[0].j;
 assert.equal(week.start, dayOf(7));
 assert.deepEqual(week.days, [false, false, true, false, false, false, false]);
+assert.deepEqual(week.full, [false, false, false, false, false, false, false]);
 // a free couple can still answer the warm-up; the encore stays closed until it was started
 const freeQuiz = (await q(`select i.id from activities a join activity_items i on i.activity_id = a.id
   where a.couple_id = $1 and a.daily_slot = 'quiz' order by a.daily_pick_day limit 1`, [C(2)]))[0];
@@ -192,7 +203,7 @@ const freeGame = (await q(`select i.id from activities a join activity_items i o
   where a.couple_id = $1 and a.daily_slot = 'game' order by a.daily_pick_day limit 1`, [C(2)]))[0];
 if (freeQuiz) await db.exec(`insert into answers (item_id, couple_id, user_id, value) values ('${freeQuiz.id}', '${C(2)}', '${U(4)}', '{"choice":"x"}')`);
 if (freeGame) await assert.rejects(db.exec(`insert into answers (item_id, couple_id, user_id, value) values ('${freeGame.id}', '${C(2)}', '${U(4)}', '{"choice":"x"}')`), /premium_required/);
-// the echo: a written daily answer of both, at least a week old, comes back; nothing younger does
+// the echo: a written daily answer of both, at least a week old, comes back only once one of you saved it
 const textQ = (await q(`select id from questions where is_active and game_type_id is null and format = 'text' order by id limit 1`))[0].id;
 await db.exec(`do $$ declare a uuid; it uuid; begin
   insert into activities (couple_id, kind, day) values ('${C(1)}', 'daily', public.couple_day('${C(1)}') - 10) returning id into a;
@@ -202,11 +213,51 @@ await db.exec(`do $$ declare a uuid; it uuid; begin
     (it, '${C(1)}', '${U(3)}', '{"text":"o kahvaltı"}');
   update activity_items set revealed_at = now() where id = it; end $$;`);
 await db.exec(`select set_config('request.jwt.claim.sub', '${U(2)}', false)`);
+assert.equal((await q(`select public.answer_echo() j`))[0].j, null, 'nothing comes back unsaved');
+await db.exec(`insert into saved_items (couple_id, item_id, saved_by) select '${C(1)}', i.id, '${U(2)}'
+  from activity_items i join activities a on a.id = i.activity_id
+  where a.couple_id = '${C(1)}' and a.kind = 'daily' and a.day = public.couple_day('${C(1)}') - 10`);
 const echo = (await q(`select public.answer_echo() j`))[0].j;
 assert.deepEqual([echo.mine, echo.partner], ['denizi görünce', 'o kahvaltı']);
 await db.exec(`select set_config('request.jwt.claim.sub', '${U(4)}', false)`);
 assert.equal((await q(`select public.answer_echo() j`))[0].j, null);
 await db.exec(`select set_config('request.jwt.claim.sub', '', false)`);
 console.log('Bugün: round sizes', [...new Set(sizes.map((r) => `${r.slot}:${r.g}=${r.n}`))].sort().join(' '), '| week', JSON.stringify(week.days), '| echo ok');
+// ─── 8. Neşter III: tonight together, the rhythm, the full day ─────────────────────────────────
+const ideasN = (await q(`select count(*)::int n from together_ideas where is_active`))[0].n;
+if (ideasN === 0) {
+  await db.exec(`insert into together_ideas (id, title, body, minutes, setting, photo) values
+    ('tg_test_walk', '{"tr":"Akşam yürüyüşü"}', '{"tr":"Kısa bir yürüyüşe çıkmak ister misiniz?"}', 20, 'disarida', true),
+    ('tg_test_call', '{"tr":"Aynı şarkı"}', '{"tr":"Aynı şarkıyı aynı anda açabilirsiniz."}', 10, 'uzaktan', false),
+    ('tg_test_cook', '{"tr":"Birlikte tost"}', '{"tr":"İsterseniz bu akşam birlikte bir tost yapabilirsiniz."}', 20, 'evde', true)`);
+}
+const anyIdea = (await q(`select id from together_ideas where is_active order by id limit 1`))[0].id;
+const today8 = (await q(`select public.couple_day($1)::text d`, [C(1)]))[0].d;
+await db.exec(`select set_config('request.jwt.claim.sub', '${U(2)}', false)`);
+const all8 = (await q(`select public.get_today_all('Europe/Istanbul') j`))[0].j;
+assert.ok(all8.together && all8.together.id.startsWith('tg_'), 'Today carries tonight\'s idea');
+assert.equal(all8.together.done, false);
+assert.equal(all8.together.swaps_left, 2);
+const swapped = (await q(`select public.together_swap() j`))[0].j;
+assert.notEqual(swapped.id, all8.together.id, 'Başka bir fikir changes the idea');
+assert.equal(swapped.swaps_left, 1);
+const marked = (await q(`select public.together_mark(true) j`))[0].j;
+assert.equal(marked.done, true);
+assert.equal(marked.done_by_me, true);
+assert.equal((await q(`select public.together_swap() j`))[0].j.id, swapped.id, 'a done idea does not change');
+assert.equal((await q(`select public.couple_day_joint($1, $2::date) j`, [C(1), today8]))[0].j, true, 'doing it together marks the day');
+// rhythm: joint today, yesterday, (quiet day), three days ago -> 3; a second quiet day ends the run
+for (const back of [1, 3]) {
+  await db.exec(`insert into daily_together (couple_id, day, idea_id, done_at, done_by)
+    values ('${C(1)}', '${today8}'::date - ${back}, '${anyIdea}', now(), '${U(3)}') on conflict do nothing`);
+}
+const r8 = (await q(`select public.couple_rhythm($1, $2::date) n`, [C(1), today8]))[0].n;
+assert.equal(r8, 3, `rhythm with one forgiven quiet day: ${r8}`);
+const all8b = (await q(`select public.get_today_all('Europe/Istanbul') j`))[0].j;
+assert.equal(all8b.rhythm, 3);
+assert.ok(Array.isArray(all8b.week.full) && all8b.week.full.length === 7);
+assert.equal((await q(`select public.together_mark(false) j`))[0].j.done, false, 'Geri al takes it back');
+await db.exec(`select set_config('request.jwt.claim.sub', '', false)`);
+console.log('Neşter III: together ok, rhythm', r8, '| ideas', ideasN || 3);
 console.log('v120 ok');
 await db.close();

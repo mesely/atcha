@@ -1,0 +1,751 @@
+{
+ "pack": "takdir_minnet",
+ "title": "Takdir & Minnet",
+ "description": "Gündelik iyilikleri fark etmek ve birbirinize somut teşekkürler söylemek üzerine.",
+ "tone": "light",
+ "intimacy_tier": 0,
+ "is_premium": false,
+ "requires_intimate": false,
+ "questions": [
+  {
+   "id": "v103_takdir_minnet_06",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Birlikte hallettiğimiz son küçük iş neydi? O işte benim yaptığım neyi beğendin?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v112_tm_dl_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bu hafta aklından geçen ama bana henüz söylemediğin bir “iyi ki” var mı?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v112_tm_dl_03",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Benim yaptığım küçük bir şeyin, sonradan düşününce senin için çok büyük olduğunu fark ettiğin bir an oldu mu?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v112_tm_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Hangi emeğin fark edilmesi seni en çok mutlu eder?",
+   "options": [
+    "Evde yaptıklarım",
+    "İş ya da okuldaki çabam",
+    "Sevdiklerime ayırdığım zaman",
+    "Sabrım",
+    "Kendim için yaptığım küçük şeyler"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v112_tm_ww_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilinin, arkadaşlarının yanında seni övdüğünü duydun. Ne yaparsın?",
+   "options": [
+    "O an göz kırparım",
+    "Baş başa kalınca teşekkür ederim",
+    "Utanıp gülümserim",
+    "Sıra bana gelince ben de onu överim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v112_tm_ww_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin “bugün beni çok iyi dinledin” dedi. Ne yaparsın?",
+   "options": [
+    "“Seni dinlemek hoşuma gidiyor” derim",
+    "“Sen de çok güzel anlattın” derim",
+    "Gülümseyip sarılırım",
+    "Utanıp konuyu değiştiririm"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v112_tm_ww_10",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilinle birlikte yaptığınız bir işte herkes yalnızca seni kutladı. Ne yaparsın?",
+   "options": [
+    "Onun katkısını açıkça söylerim",
+    "Sonra ona teşekkür ederim",
+    "Birlikte kutlamayı öneririm",
+    "Şaşırıp ne diyeceğimi bilemem"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_tm_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin onun için yaptığı her güzel şeyi arkadaş grubuna ayrıntısıyla anlatıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_tm_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çiftte biri, her akşam bulaşığı yıkayan sevgilisine \"zaten sıra ondaydı\" diye hiç teşekkür etmiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_tm_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisi duygulanıp uzun uzun teşekkür ederken araya hep bir espri sıkıştırıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_tm_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, ailesinin yanında sevgilisini hiç övmüyor; \"nazar değer, ayıp olur\" diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_tm_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisi her teşekkür ettiğinde \"ne demek, görevim\" deyip konuyu kapatıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_tm_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisine teşekkürünü sosyal medyada uzun bir yazıyla yapıyor; yüz yüzeyken pek söylemiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_tm_by_07",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin aldığı ve hiç beğenmediği hediyeye çok sevinmiş gibi yapıyor, sonra sessizce kaldırıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_tm_by_08",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çiftte biri her iyiliğin karşılığını hemen ödüyor: sevgilisi kahve yaptıysa o da tatlı alıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_tm_by_09",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çift, her pazar akşamı birbirine o hafta sevdiği bir şeyi söylemeyi kural yapmış.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_tm_fe_01",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Bu hafta onun küçük bir sözünü tuttuğunu fark ettiğin an hangisiydi? Bu sana onun hakkında ne söylüyor?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_tm_gs_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bir teşekkürde \"sağ ol\"dan sonra hangi cümle gelince içine işler?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_tm_gs_02",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bu hafta uğraştığın hangi şey için \"nasıl gidiyor?\" diye sormamı isterdin?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_tm_gs_03",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Senin evinde bir iyiliğe karşılık nasıl verilirdi? Komşuya giden tabak boş döner miydi?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_tm_gs_04",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Benim için yaptığın son güzel şeyi yaparken aklından ne geçiyordu?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_tm_gs_05",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Hiç teşekkür edemediğin ve şimdi edebilsen edeceğin biri var mı? Ona ne derdin?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_tm_gs_06",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Benim hangi yanım sana \"o yanımdayken daha cesurum\" dedirtiyor?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_tm_gs_07",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Beni bir arkadaşına anlatırken hangi hikâyeyle övmeyi seversin?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_tm_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilinin müdürü, onun haftalardır uğraştığı işi hiç anmadı; akşam buna üzülüyor. Ne yaparsın?",
+   "options": [
+    "Ben teşekkür ederim, onun yerine",
+    "Emeğini ayrıntısıyla dinlerim",
+    "Birlikte biraz söyleniriz",
+    "Bir sonraki adımı birlikte düşünürüz"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_tm_so_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin her sabah sana çay demliyor; bugün ilk kez demlemedi. Ne yaparsın?",
+   "options": [
+    "Ben demleyip ona götürürüm",
+    "İyi olup olmadığını sorarım",
+    "Fark ettiğimi şakayla söylerim",
+    "Bugünlük ben üstlenirim, söylemem"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_tm_so_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir arkadaşın, sevgilinin ona yaptığı bir iyiliği anlatıp onu övdü; sevgilin sana hiç bahsetmemişti. Ne yaparsın?",
+   "options": [
+    "Akşam anlatıp gururlandığımı söylerim",
+    "Neden bahsetmediğini sorarım",
+    "Arkadaşıma \"tam ondan beklenir\" derim",
+    "Bir şey demem, içimden gururlanırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_tm_so_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin sana teşekkür için yemek yapmış ama mutfak savaş alanına dönmüş. Ne yaparsın?",
+   "options": [
+    "Önce yemeği över, sonra birlikte toplarız",
+    "Mutfağı sessizce toplarım",
+    "Fotoğrafını çekip güleriz",
+    "Bir dahaki sefere birlikte pişirelim derim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_tm_so_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilinin az konuşan babası, ilk kez yaptığın bir şey için sana teşekkür etti. Ne yaparsın?",
+   "options": [
+    "Akşam sevgilime heyecanla anlatırım",
+    "O an duygulanıp bir şey diyemem",
+    "\"Ne demek\" deyip geçerim",
+    "Bir sonraki ziyarette ona bir şey götürürüm"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_tm_so_06",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Bir tartışmanın ortasında sevgilin, kızgın olsa da geçen hafta yaptığın bir iyiliği andı. Ne yaparsın?",
+   "options": [
+    "Yumuşarım, konuşma değişir",
+    "Teşekkür edip konuya dönerim",
+    "Ben de onun bir iyiliğini anarım",
+    "Şaşırıp bir an susarım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_tm_sr_01",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Hangi cümle sende en uzun süre kalır?",
+   "options": [
+    "\"İyi ki varsın\"",
+    "\"İyi ki bunu yaptın\"",
+    "\"Bugün çok emek verdin\"",
+    "\"Bunu nasıl düşündün?\"",
+    "\"Seninle gurur duyuyorum\""
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_tm_sr_02",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Takdir edilmek seni en çok ne zaman utandırır?",
+   "options": [
+    "Kalabalıkta",
+    "Hak etmediğimi düşünürken",
+    "Fazla abartılınca",
+    "Ailemin yanında",
+    "Hiç utanmam"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_tm_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Kimden gelen bir teşekkür seni en çok şaşırtır?",
+   "options": [
+    "Annemden",
+    "Babamdan",
+    "Kardeşimden",
+    "Patronumdan",
+    "Bir yabancıdan"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_tm_sr_04",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Evde hangi görünmez iş en çok teşekkürü hak ediyor?",
+   "options": [
+    "Çöpü çıkarmak",
+    "Faturaları takip etmek",
+    "Bulaşık",
+    "Market listesini tutmak",
+    "Aileleri aramayı hatırlamak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_tm_sr_05",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Hangi iyilik seni en çok duygulandırır?",
+   "options": [
+    "Hatırlanmak",
+    "Savunulmak",
+    "Beklenmek",
+    "Bir işimin üstlenilmesi",
+    "Söylemeden anlaşılmak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_tm_sr_06",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir teşekkür sende ne zaman ters teper?",
+   "options": [
+    "Ardından hemen bir rica gelince",
+    "Fazla resmî olunca",
+    "Herkesin önünde olunca",
+    "Çok geç gelince",
+    "Abartılı olunca"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_tm_dl_01",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bu hafta hayatında, belki kimseye söylemediğin ama minnettar olduğun küçük bir şey ne oldu?",
+   "options": [],
+   "daily": true,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_tm_dl_04",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Çocukken teşekkür etmeyi kimden öğrendin? O nasıl biriydi?",
+   "options": [],
+   "daily": true,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_tm_fe_01",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Çay demlemek, bir mesaj, bir plan… Onun hangi sıradan alışkanlığı bu hafta sana onun nasıl biri olduğunu hatırlattı?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_tm_fe_02",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Bu hafta onu başka biriyle konuşurken izleyip içinden “ne güzel insan” dediğin bir an oldu mu?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_tm_fe_03",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Yorgun olduğu hâlde senin için vazgeçmediği küçük bir şey hangisiydi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_tm_fe_05",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Bir işi kendi bildiği gibi yapışında sana hayranlık veren ayrıntı neydi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_tm_fe_06",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Bu hafta partnerinin seni güldürdüğü bir an, onun hangi yanını gösteriyordu?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_tm_fe_07",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Bir hatasını sahiplendiği ya da özür dilediği bir anda ona saygının arttığı oldu mu? O an neydi?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_tm_fe_08",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Ailene ya da arkadaşlarına karşı tavrında bu aralar takdir ettiğin bir şey ne oldu?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_tm_fe_10",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Bu hafta onu bir şeye dalmışken, gözleri parlarken gördüğün an hangisiydi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_tm_fe_12",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Bu hafta partnerinin bir seçiminde “tam ondan beklenir” diye gülümsediğin an neydi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_tm_fe_14",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Onda yıllar içinde güzelleştiğini fark ettiğin bir yan var mı? Bu hafta onu nerede gördün?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_tm_fe_15",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Bu hafta senin için değil, başkası için yaptığı ve seni gururlandıran bir şey neydi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_tm_fe_16",
+   "family": "fark_ettim",
+   "format": "text",
+   "prompt": "Evde kimse görmezken yaptığı ve senin gözünden kaçmayan bir güzellik hangisiydi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "appreciation",
+   "tone": "light"
+  },
+  {
+   "id": "v120_tm_sr_02",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bir iyiliğe teşekkür etmeyi en çok ne geciktirir?",
+   "options": [
+    "Yorgunluk",
+    "Utangaçlık",
+    "Unutkanlık",
+    "Uygun anı bulamamak",
+    "Zaten bildiğini sanmak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_tm_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Hangi teşekkür biçimi kulağına en sıcak gelir?",
+   "options": [
+    "“Eline sağlık”",
+    "“Var ol”",
+    "“Emeğine sağlık”",
+    "Bir tabak tatlıyla karşılık",
+    "“Sen olmasan ne yapardım”"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_tm_sr_05",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Minnetini en kolay kime gösterebiliyorsun?",
+   "options": [
+    "Aileme",
+    "Arkadaşlarıma",
+    "Sevgilime",
+    "İş arkadaşlarıma",
+    "Kendime"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_tm_ww_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Annen ikinize bir tencere sarma göndermiş, partnerin bayılmış. Ne yaparsın?",
+   "options": [
+    "Annemi birlikte arayalım derim",
+    "Teşekkürü ondan duymasını isterim",
+    "Tarifi isteyip birlikte yaparız",
+    "Anneme bir sonraki ziyarette anlatırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "light"
+  }
+ ]
+}

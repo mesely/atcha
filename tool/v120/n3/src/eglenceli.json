@@ -1,0 +1,908 @@
+{
+ "pack": "eglenceli",
+ "title": "Eğlenceli",
+ "description": "Gülmek, şaşırmak ve birbirinizin tuhaflıklarını keşfetmek için.",
+ "tone": "light",
+ "intimacy_tier": 0,
+ "is_premium": false,
+ "requires_intimate": false,
+ "questions": [
+  {
+   "id": "d_133",
+   "family": "daily",
+   "format": "text",
+   "prompt": "İkimiz bir yarışmaya katılsak hangi konuda şansımız olurdu?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "d_137",
+   "family": "daily",
+   "format": "text",
+   "prompt": "İkimizin bir dükkânı olsa ne satardık?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "d_141",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Sadece ikimiz için bir mesaj grubu açsak adını ne koyardın?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "d_145",
+   "family": "daily",
+   "format": "text",
+   "prompt": "Bana bir telefon uygulaması tasarlasan ne işe yarardı?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "d_150",
+   "family": "daily",
+   "format": "text",
+   "prompt": "İkimizin sohbetine bir ses efekti eklesen ne olurdu?",
+   "options": [],
+   "daily": true,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "pr_eglenceli_10",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Yanlış söylediğini sonradan öğrendiğin şarkı sözü ne?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v112_eg_ww_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Birlikte oynadığınız bir oyunda sevgilin kötü bir hamle yaptı ve kaybettiniz. Ne yaparsın?",
+   "options": [
+    "Kahkahayı patlatırım",
+    "“Yeniden deneyelim” derim",
+    "Anı spiker gibi yorumlarım",
+    "Başka bir oyun öneririm"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_eg_hz_11",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Pazar sabahı ekmek almaya: biri mi gitsin, ikimiz birlikte mi?",
+   "options": [
+    "Biri gitsin",
+    "Birlikte gidelim"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_eg_pr_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Karaokede mikrofon sana gelse ne söylersin?",
+   "options": [
+    "Arabesk bir klasik",
+    "Doksanlardan bir pop şarkısı",
+    "Avaz avaz bir rock şarkısı",
+    "Mikrofonu hemen paslarım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_eg_pr_03",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Küçükken evde ciddiye aldığın hangi kural bugün seni gülümsetiyor?",
+   "options": [
+    "Yemekte konuşmamak",
+    "Islak saçla dışarı çıkmamak",
+    "Misafirin yanında son lokmayı almamak",
+    "Akşam ezanında evde olmak"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_eg_wm_01",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz evde bir anda dans etmeye başlar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_eg_wm_02",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir fıkrayı anlatırken sonuna gelmeden gülmeye başlar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin doğum günü hediyesini her yıl kendi de çok sevdiği bir etkinliğe çeviriyor: konser, festival, maç.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, her akşam saatlerce bilgisayar oyununa gömülüyor; sevgilisi yanında oturuyor, o da buna “birlikte vakit” diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, hafta sonu planlarını hep sürpriz yapıyor; sevgilisi nereye gittiklerini ancak yolda öğreniyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_expansion",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Bir çiftin kutu oyunu geceleri o kadar hırslı geçiyor ki oyun neredeyse her seferinde küçük bir küslükle bitiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, tatilde her manzarada sevgilisinden “bir tane daha” diyerek onlarca fotoğraf istiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, birlikte gidecekleri tatilin her saatini önceden bir tabloya döküyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_expansion",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_by_07",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisinin evde yaptığı esprileri sosyal medyada kendi esprisi gibi paylaşıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_by_08",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, her 1 Nisan'da sevgilisine inandırıcı bir şaka yapıyor; geçen yılki şaka bütün gün sürdü.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_by_09",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, sevgilisini hiç sevmediği hobisine her hafta sonu götürüyor; “zamanla seversin” diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_hg_01",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz öbürünün taklidini daha iyi yapar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_hg_02",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz evde tek başınayken avazı çıktığı kadar şarkı söyler?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_hg_03",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir hayvanla konuşurken sesini tamamen değiştirir?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_hg_04",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz gülerken en tuhaf sesi çıkarır?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_hg_05",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir oyunda blöf yaparken yüzünü hiç bozmadan durabilir?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_hg_06",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir kuyrukta beklerken bile bir oyun uydurur?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_hg_07",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz eşyalara isim takar?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_ht_01",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Bir oyunda seninle: aynı takımda mı, karşı karşıya mı?",
+   "options": [
+    "Aynı takımda",
+    "Karşı karşıya"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_ht_02",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Yorgun bir akşam: saçma bir oyun mu, uzun bir sohbet mi?",
+   "options": [
+    "Saçma bir oyun",
+    "Uzun bir sohbet"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "support",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_ht_03",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Ömür boyu: her yere beş dakika geç mi, yarım saat erken mi?",
+   "options": [
+    "Beş dakika geç",
+    "Yarım saat erken"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_ht_04",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Birlikte bir iddia ya da yarışma kazanınca: herkese mi anlatırız, aramızda mı kalır?",
+   "options": [
+    "Herkese anlatırız",
+    "Aramızda kalır"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "capitalization",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_ht_05",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Bir esprin yanlış anlaşılınca: hemen açıklar mısın, üstüne bir espri daha mı yaparsın?",
+   "options": [
+    "Hemen açıklarım",
+    "Bir espri daha yaparım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_ht_06",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Gülme krizine girince: durdurabilir misin, herkesi de bulaştırır mısın?",
+   "options": [
+    "Durdurabilirim",
+    "Herkese bulaştırırım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_ht_07",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Bir sürprizi: son ana kadar saklar mısın, heyecandan ağzından mı kaçırırsın?",
+   "options": [
+    "Son ana kadar saklarım",
+    "Ağzımdan kaçırırım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_ht_08",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Oyunda kaybedince: hemen rövanş mı, bir süre o oyunun adını anmamak mı?",
+   "options": [
+    "Hemen rövanş",
+    "Bir süre adını anmam"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_ht_09",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Kimse esprini anlamayınca: tekrar mı anlatırsın, kendi kendine mi gülersin?",
+   "options": [
+    "Tekrar anlatırım",
+    "Kendi kendime gülerim"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_ht_10",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Birlikte dans ederken: sen mi yönetirsin, akışa mı uyarsın?",
+   "options": [
+    "Ben yönetirim",
+    "Akışa uyarım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_ht_11",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Fotoğraf çekilirken: hep aynı poz mu, her seferinde yeni bir surat mı?",
+   "options": [
+    "Hep aynı poz",
+    "Her seferinde yeni surat"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_ht_12",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Bir planın son dakikada değişmesi: heyecan mı, kriz mi?",
+   "options": [
+    "Heyecan",
+    "Kriz"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_ht_13",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Birlikte film izlerken: yorum yaparak mı, tek kelime etmeden mi?",
+   "options": [
+    "Yorum yaparak",
+    "Tek kelime etmeden"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_ht_14",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Hediye alırken: ne istediğini sorar mısın, sürprizden şaşmaz mısın?",
+   "options": [
+    "Ne istediğini sorarım",
+    "Sürprizden şaşmam"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_ht_15",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Gece gülmekten uykumuz kaçınca: konuşmaya devam mı, “hadi artık uyuyalım” mı?",
+   "options": [
+    "Konuşmaya devam",
+    "Hadi artık uyuyalım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_ht_16",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Evde canın sıkılınca: beni oyuna mı çekersin, kendine bir uğraş mı bulursun?",
+   "options": [
+    "Seni oyuna çekerim",
+    "Kendime uğraş bulurum"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_ht_17",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Beni güldürmek için: kendini mi rezil edersin, beni mi?",
+   "options": [
+    "Kendimi rezil ederim",
+    "Seni rezil ederim"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_ht_18",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Bir iddiayı kazanınca: bir ay boyunca hatırlatır mısın, ertesi gün unutur musun?",
+   "options": [
+    "Bir ay hatırlatırım",
+    "Ertesi gün unuturum"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_ht_19",
+   "family": "hizli_tur",
+   "format": "binary",
+   "prompt": "Tatlı bir intikam: hemen mi alınır, yıllarca mı beklenir?",
+   "options": [
+    "Hemen alınır",
+    "Yıllarca beklenir"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "İddiayı kaybettin; ceza, sevgilinin seçtiği bir şarkıyı kalabalık bir sofrada söylemek. Ne yaparsın?",
+   "options": [
+    "Sahnedeymiş gibi söylerim",
+    "Cezayı pazarlıkla değiştiririm",
+    "Sadece nakaratı söylerim",
+    "Önce rövanş isterim"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_so_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin seni güldürmek için yıllardır aynı esprisini yapıyor ve sen artık gülmüyorsun. Ne yaparsın?",
+   "options": [
+    "Yine gülerim, onu seviyorum",
+    "“Yenisini bekliyorum” diye takılırım",
+    "Esprinin sonunu ben söylerim",
+    "Gülmem ama sarılırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_so_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Birlikte yaptığınız yemek felakete döndü ve misafirler yarım saat sonra kapıda. Ne yaparsın?",
+   "options": [
+    "Hemen dışarıdan söyleriz",
+    "Felaketi menünün yıldızı yaparım",
+    "Kahvaltı sofrası kurarız",
+    "Misafirlerle yeniden yaparız"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_so_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Kalabalık bir sofrada sevgilin ikinizin iç şakasını yaptı; kimse anlamadı, sadece sen güldün. Ne yaparsın?",
+   "options": [
+    "Gülmemi tutamam",
+    "Herkese açıklarım",
+    "Göz göze gelip susarım",
+    "Bir iç şakayla karşılık veririm"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_so_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin seni yeni hobisine götürdü ve sen o işte tam bir felaketsin. Ne yaparsın?",
+   "options": [
+    "Gülerek devam ederim",
+    "Bir daha gelmem ama keyif alırım",
+    "Gizlice çalışıp şaşırtırım",
+    "Onu izlemeyi seçerim"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_expansion",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_so_06",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Hafta sonu için hazırladığın sürpriz son anda iptal oldu; sevgilin heyecanla bekliyor. Ne yaparsın?",
+   "options": [
+    "Yedek bir sürpriz uydururum",
+    "Dürüstçe anlatır, birlikte güleriz",
+    "Ertelendi der, merakta bırakırım",
+    "Aynı havayı evde kurarım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_so_07",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Sevgilin eğlenceli bir planla geldi ama sen o akşam evde kalmak istiyorsun. Ne yaparsın?",
+   "options": [
+    "Kalkıp giderim, eğlenirim",
+    "Daha kısa bir versiyonunu öneririm",
+    "Başka bir güne ertelemek isterim",
+    "Planı eve taşırız"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_yy_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Birlikte bir oyun oynarken genelde hangi rolü üstlenirsin?",
+   "options": [
+    "Stratejiyi kuran",
+    "Riski alan",
+    "Kaybedeni kurtaran",
+    "Ortamı güldüren",
+    "Kuralları bilen"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_yy_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Gün içinde sevgiline komik bir video attığında, çoğu zaman aslında ne demek istersin?",
+   "options": [
+    "Aklımdasın",
+    "Bunu ancak sen anlarsın",
+    "Biraz sıkıldım, bana yaz",
+    "Sadece gülmeni istiyorum"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_yy_03",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Küçük bir tartışmayı şakayla tatlıya bağlamak istediğinde en çok hangisini denersin?",
+   "options": [
+    "Komik bir ses taklidi",
+    "Eski bir iç şakamız",
+    "Abartılı bir özür",
+    "Gıdıklamak ya da sarılmak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_yy_04",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Arkadaş ortamında hangi espri türüyle tanınırsın?",
+   "options": [
+    "Yüzüm gülmeden, kuru kuru",
+    "Taklitle, sesle",
+    "Kendime gülerek",
+    "Tek kelimelik zamanlamayla",
+    "Espri yapmam, iyi gülerim"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_yy_05",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bir aile yemeğinde gülme krizi gelince ne yaparsın?",
+   "options": [
+    "Tabağıma bakıp nefesimi tutarım",
+    "Masanın altından sana dokunurum",
+    "Mutfağa kaçarım",
+    "Dayanamam, patlarım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_yy_06",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Çocukluğundan kalan, hâlâ kendini tutamadığın bir oyun hangisi?",
+   "options": [
+    "Kaldırımda çizgilere basmamak",
+    "Her kararı taş kâğıt makasla vermek",
+    "Plakalardan kelime türetmek",
+    "Kafamdan hikâye uydurmak"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_eg_yy_07",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Biri sana şaka yaptığında ilk tepkin hangisine yakın?",
+   "options": [
+    "Kahkahayı basarım",
+    "Bozulmuş gibi yaparım",
+    "Hemen intikam planlarım",
+    "Kanarım, her seferinde kanarım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_rv_v112_eg_ww_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Birlikte izlediğiniz diziden sevgilin gizlice bir bölüm önden gitmiş. Ne yaparsın?",
+   "options": [
+    "Gülüp affederim",
+    "O bölümü birlikte tekrar izleriz",
+    "Ceza olarak bir sonraki diziyi ben seçerim",
+    "Ben de bir bölüm öne geçerim"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "who_eglenceli_11",
+   "family": "who_more",
+   "format": "who",
+   "prompt": "Hangimiz bir oyunun kurallarını oynarken değiştirmeye çalışır?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "wwyd_eglenceli_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Arkadaş grubuna atacağın yemek fotoğrafını yanlışlıkla iş grubuna gönderdin. Ne yaparsın?",
+   "options": [
+    "Silip kısa bir not yazarım",
+    "Menü tavsiyesi diye şaka yaparım",
+    "Bir özür emojisi bırakırım",
+    "Açıklamadan silerim"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  }
+ ]
+}

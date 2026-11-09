@@ -1,0 +1,735 @@
+{
+ "pack": "aile",
+ "title": "Aile",
+ "description": "Ailelerinizle bağlar, sınırlar ve bayram planları.",
+ "tone": "deep",
+ "intimacy_tier": 0,
+ "is_premium": true,
+ "requires_intimate": false,
+ "questions": [
+  {
+   "id": "gs_aile_02",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Seni büyütenlerin sık kullandığı hangi sözü sen de kullanırsın?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "pr_aile_09",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Seni büyütenlerden öğrendiğin hangi tarifi göstermek isterdin?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v108_pr_aile_03",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Aile fotoğrafı çekilirken nasıl durursun?",
+   "options": [
+    "Ön sırada gülümserim",
+    "Kenarda kalırım",
+    "Fotoğrafı ben çekerim",
+    "Komik bir poz veririm"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v112_ai_sr_02",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Ailenden ya da çevrenden öğrendiğin hangi şey bugün sana en çok yarıyor?",
+   "options": [
+    "Sabır",
+    "Cömertlik",
+    "Çalışkanlık",
+    "Mizah",
+    "Dayanışma"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ai_md_02",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Çocukken seni en çok kim şımartırdı, nasıl?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ai_md_04",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Adını kim koymuş, adının bir hikâyesi var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ai_md_05",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Ailende kendine en çok benzettiğin kişi kim, nerede benziyorsunuz?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ai_md_06",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Büyüklerinden dinlediğin, bugün hâlâ aklında olan bir hayat hikâyesi hangisi?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ai_md_07",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Seni büyütenlerden sana kalan en güzel şey ne, onu en çok ne zaman hissediyorsun?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ai_md_08",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Çocukken ailende bir şeylerin değiştiğini hissettiğin bir dönem oldu mu?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ai_md_09",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Ailene hiç söyleyemediğin ama söylemek istediğin bir teşekkür var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "appreciation",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ai_md_10",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Çocukken ailende ihtiyaç duyup bulamadığın bir şeyi bugün benden nasıl isteyebilirsin?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ai_md_12",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Ailenin seni en çok anladığını hissettiğin an hangisiydi?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ai_pr_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Çocukken ailende senin rolün hangisiydi?",
+   "options": [
+    "Uslu olan",
+    "Şakacı olan",
+    "Arabulucu",
+    "Biraz asi olan",
+    "Herkesin derdini dinleyen"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ai_pr_03",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Bir gün çocuk büyütsen, neyi kendi ailenden farklı yapmak isterdin?",
+   "options": [
+    "Daha çok konuşmak",
+    "Daha az kaygılanmak",
+    "Daha çok birlikte oynamak",
+    "Kararlara onu da katmak",
+    "Bu bana uzak bir soru"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ai_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Çocukken evinizde en çok ne konuşulurdu?",
+   "options": [
+    "Geçim ve para",
+    "Akrabalar",
+    "Okul ve dersler",
+    "Haberler ve siyaset",
+    "Yemek"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ai_sr_04",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Kendi ailenle ilgili en çok neyi bilmemi isterdin?",
+   "options": [
+    "Çocukluk hikâyelerimi",
+    "Ailemin zor dönemlerini",
+    "Aile içi şakalarımızı",
+    "Bazı konularda neden hassas olduğumu",
+    "Büyüklerimin gençliğini"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ai_sr_05",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Zor bir dönemde ailende sana en çok ne iyi gelirdi?",
+   "options": [
+    "Birinin sessizce yanımda oturması",
+    "Sıcak bir ev yemeği",
+    "Bir büyüğün öğüdü",
+    "Kardeşimle ya da bir yakınla dertleşmek",
+    "Kendi odama çekilmek"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ai_sr_06",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Bayram dışında ailende hangi günler özel sayılırdı?",
+   "options": [
+    "Doğum günleri",
+    "Yılbaşı",
+    "Kandil geceleri",
+    "Karne günü",
+    "Uzaktan biri gelince"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ai_ww_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Ailenden biri bir espri yaptı ve partnerin buna biraz kırıldı. Ne yaparsın?",
+   "options": [
+    "Hemen yanında dururum",
+    "Sonra aileme nazikçe söylerim",
+    "Önce sevgilime ne istediğini sorarım",
+    "Konuyu oracıkta yumuşatırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ai_ww_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Annen ya da baban, çocukluğundan utandırıcı bir anıyı partnerinin yanında anlatmaya başladı. Ne yaparsın?",
+   "options": [
+    "Gülerek ben de eklerim",
+    "Utanıp konuyu değiştiririm",
+    "Sevgilimin tepkisine bakarım",
+    "Sonra tamamını kendim anlatırım"
+   ],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_ai_ww_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Kardeşin, aile içindeki bir meselede tarafını tutmanı istiyor. Ne yaparsın?",
+   "options": [
+    "İki tarafı da dinlerim",
+    "Arabulucu olmaya çalışırım",
+    "Karışmam, aralarında çözsünler",
+    "Önce sevgilimle konuşurum"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_ai_ww_06",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Ailende herkesin bildiği ama partnerine hiç anlatmadığın bir hikâye sofrada açıldı. Ne yaparsın?",
+   "options": [
+    "Oracıkta anlatırım",
+    "Eve dönünce baştan anlatırım",
+    "Ne kadarını anlatacağımı düşünürüm",
+    "Ailemden birinin anlatmasına izin veririm"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ai_by_01",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, aile ziyaretine giderken sevgilisiyle gizli bir işaret belirliyor: kulağını tutarsa kalkma vakti gelmiş demek.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ai_by_02",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, ailesinin mesaj grubunu sessize alıyor; haftada bir bakıp herkese toplu cevap veriyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ai_by_03",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, üç aylık sevgilisini bayram sofrasında bütün ailesiyle tanıştırıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ai_by_04",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, kendi ailesini sevgilisinin yanında sık sık eleştiriyor ama sevgilisi tek bir laf edince alınıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ai_by_05",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, annesiyle her akşam bir saat telefonda konuşuyor; sevgilisiyle akşam planları bu aramaya göre ayarlanıyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ai_by_06",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, maaşının bir kısmını her ay ailesine gönderiyor ve bunu sevgilisine hiç söylemiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ai_by_07",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, kardeşiyle küs olduğu için bu bayram aile evine gitmiyor; sevgilisinin gitmesini de istemiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ai_by_08",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, ailesine sevgilisi hakkında yalnızca güzel şeyler anlatıyor; aralarındaki sorunlardan hiç söz etmiyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ai_by_09",
+   "family": "red_green",
+   "format": "choice",
+   "prompt": "Biri, otuz yaşında ve iyi bir işi olduğu hâlde ailesinin yanında yaşıyor; \"evlenince çıkarım\" diyor.",
+   "options": [
+    "Kırmızı bayrak",
+    "Gri bayrak",
+    "Yeşil bayrak"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ai_md_01",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Çocukken pazar sabahları evinizden hangi sesler gelirdi?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "self_disclosure",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ai_md_02",
+   "family": "merdiven",
+   "format": "text",
+   "prompt": "Ailende her bayram yeniden anlatılan, artık herkesin ezbere bildiği hikâye hangisi?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ai_so_01",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Ailenden biri senden borç para istiyor; tutar küçük değil ve ortak bütçenizden çıkacak. Ne yaparsın?",
+   "options": [
+    "Önce sevgilimle konuşurum",
+    "Kendi payımdan veririm",
+    "Bir kısmını veririm",
+    "Nazikçe geri çeviririm"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ai_so_02",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Ailende herkesin olağan bulduğu bir alışkanlığı (yüksek sesle tartışmak gibi) sevgilin ilk kez görüp şaşırdı. Ne yaparsın?",
+   "options": [
+    "Gülerek açıklarım: bizde böyle",
+    "Ona nasıl hissettiğini sorarım",
+    "Aslında beni de yoruyor derim",
+    "Ailemin iyi niyetli olduğunu anlatırım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "responsiveness",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ai_so_03",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Babanın doğum günü ile sevgilinin önemli bir iş yemeği aynı akşama denk geldi. Ne yaparsın?",
+   "options": [
+    "Ben babama giderim, o yemeğine",
+    "İkimiz babama kısa uğrar, sonra ayrılırız",
+    "Kutlamayı ertesi güne kaydırırım",
+    "Sevgilimin yanında olur, babamı ararım"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ai_so_04",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Ailenden bir büyük hastalandı; birkaç hafta onun yanında kalman gerekiyor. Ne yaparsın?",
+   "options": [
+    "Giderim, sevgilime her gün haber veririm",
+    "Sevgilimle sırayla kalırız",
+    "Hafta içi çalışır, hafta sonları giderim",
+    "Bakım için başka bir destek ararız"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "support",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ai_so_05",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Annen \"eskiden her gün arardın, artık aramıyorsun\" diye sitem etti. Ne yaparsın?",
+   "options": [
+    "Gönlünü alır, daha sık ararım",
+    "Hayatımın değiştiğini tatlılıkla anlatırım",
+    "Sabit bir arama saati öneririm",
+    "Sevgilime anlatır, dertleşirim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ai_so_06",
+   "family": "what_would_you_do",
+   "format": "choice",
+   "prompt": "Aileden kalan bir evin paylaşımında kardeşlerinle görüş ayrılığı çıktı. Ne yaparsın?",
+   "options": [
+    "Konuşup orta yol ararım",
+    "Küslük olmasın diye hakkımdan vazgeçerim",
+    "Hakkımı nazikçe ama net savunurum",
+    "Sevgilime danışır, birlikte düşünürüz"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "family_boundaries",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ai_sr_01",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Büyüdüğün evde hangisi en kutsal sayılırdı?",
+   "options": [
+    "Sofraya birlikte oturmak",
+    "Büyüklere saygı",
+    "Okul ve başarı",
+    "Komşuluk",
+    "Aile içinin dışarıya anlatılmaması"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ai_sr_02",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Ailenle hangi konuları paylaşmak sana daha kolay gelir?",
+   "options": [
+    "İşimdeki sorunlar",
+    "Sağlığım",
+    "Para durumum",
+    "Bir kırgınlığım",
+    "Hayallerim"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ai_sr_03",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Aile toplantılarında senin için vazgeçilmez an hangisi?",
+   "options": [
+    "Herkesin gelmesini beklemek",
+    "Yemekten sonraki çay",
+    "Eski fotoğraflar",
+    "Gece büyüklerin anlattıkları",
+    "Kapıda bitmeyen vedalaşma"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ai_sr_04",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Ailenden kalan hangi eşya senin için paha biçilmez olurdu?",
+   "options": [
+    "Bir fotoğraf albümü",
+    "Bir mutfak eşyası",
+    "Bir mektup ya da defter",
+    "Bir takı",
+    "Bir saat ya da tespih"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "shared_meaning",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ai_sr_05",
+   "family": "sirala",
+   "format": "rank",
+   "prompt": "Aile içinde senin için en zor olan hangisi?",
+   "options": [
+    "Herkesi memnun etmek",
+    "Kendi kararımı savunmak",
+    "Küslüklerin arasında kalmak",
+    "Beklentilere yetişmek",
+    "Uzakta olmanın suçluluğu"
+   ],
+   "daily": false,
+   "depth": 3,
+   "construct": "autonomy",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ai_yy_01",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Ailende sevgi en çok nasıl gösterilirdi?",
+   "options": [
+    "Yemekle",
+    "Sözle, açıkça söyleyerek",
+    "Sarılarak, dokunarak",
+    "Bir işi halledip yük alarak",
+    "Pek gösterilmezdi, hissedilirdi"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ai_yy_02",
+   "family": "predict",
+   "format": "choice",
+   "prompt": "Ailende tartışmalar genelde nasıl biterdi?",
+   "options": [
+    "Kimse özür dilemeden, unutularak",
+    "Bir büyük araya girerek",
+    "Oturup konuşarak",
+    "Kapılar çarpılır, sonra sofrada barışılırdı"
+   ],
+   "daily": false,
+   "depth": 2,
+   "construct": "repair",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ai_yy_03",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Ailende hangi duyguyu göstermek kolaydı, hangisini göstermek zordu?",
+   "options": [],
+   "daily": false,
+   "depth": 3,
+   "construct": "self_disclosure",
+   "tone": "deep"
+  },
+  {
+   "id": "v120_n2_ai_yy_04",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Kardeşlerinle ya da kuzenlerinle aranızda bugün hâlâ süren bir çocukluk şakası var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 1,
+   "construct": "play",
+   "tone": "light"
+  },
+  {
+   "id": "v120_n2_ai_yy_05",
+   "family": "predict",
+   "format": "text",
+   "prompt": "Ailende \"bizim sülalenin huyu\" denen bir şey var mı; sende de var mı?",
+   "options": [],
+   "daily": false,
+   "depth": 2,
+   "construct": "self_disclosure",
+   "tone": "light"
+  }
+ ]
+}
