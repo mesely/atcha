@@ -94,11 +94,13 @@ class TodayFlowCard extends StatelessWidget {
     final at = context.at;
     final (object, objectHue) = topicSticker(topicId);
     final sealed = cta == null && sealedTitle != null;
-    // A short screen (an SE, a small Android) keeps the action on the first
-    // screen: the path folds into one line, the question a size smaller.
+    // Below a Pro Max the path folds into one line (and on a short screen
+    // the question goes a size smaller), so the action stays on the first
+    // screen even under a five-line question (found on an iPhone 12).
+    final height = MediaQuery.sizeOf(context).height;
     final compact =
-        MediaQuery.sizeOf(context).height < 760 &&
-        MediaQuery.textScalerOf(context).scale(1) < 1.3;
+        height < 900 && MediaQuery.textScalerOf(context).scale(1) < 1.3;
+    final short = height < 760;
     return LayoutBuilder(
       builder: (context, c) {
         const padding = EdgeInsets.fromLTRB(24, 26, 24, 20);
@@ -153,8 +155,8 @@ class TodayFlowCard extends StatelessWidget {
               const SizedBox(height: 12),
               QuestionText(
                 prompt,
-                size: compact ? 23 : 27,
-                line: compact ? 29 : 33,
+                size: short ? 23 : 27,
+                line: short ? 29 : 33,
                 color: at.ink,
                 maxWidth: inner,
               ),
@@ -236,6 +238,10 @@ class _FlowLine extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 4),
+          if (s.locked) ...[
+            AtIcon(AtIcons.key, size: 13, color: at.ink2),
+            const SizedBox(width: 3),
+          ],
           Text(
             s.short,
             style: AtType.cap.copyWith(
@@ -265,7 +271,27 @@ class _FlowLine extends StatelessWidget {
               ),
       );
     }
-    return Row(children: children);
+    // Where the two of you are on the next step, in one quiet line.
+    final focus =
+        steps.where((s) => s.state == RailState.current).firstOrNull ??
+        steps.where((s) => s.state != RailState.both).firstOrNull;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(children: children),
+        if (focus != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Text(
+              focus.kind == TodayFlowKind.warmup
+                  ? '${focus.title} · ${focus.status}'
+                  : focus.status,
+              key: const ValueKey('today-flow-line-status'),
+              style: AtType.cap.copyWith(color: at.ink2),
+            ),
+          ),
+      ],
+    );
   }
 }
 

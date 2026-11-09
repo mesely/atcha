@@ -163,7 +163,7 @@ void main() {
       expect(find.byKey(const ValueKey('today-flow-cta')), findsNothing);
       expect(find.byKey(const ValueKey('today-flow-sealed')), findsOne);
       // The step says plainly who it waits on.
-      expect(find.text('Hilal bekleniyor'), findsWidgets);
+      expect(find.textContaining('Hilal bekleniyor'), findsWidgets);
     });
 
     testWidgets('the whole day: both answers on Today, rows full, tomorrow', (
@@ -270,8 +270,12 @@ void main() {
       await pumpScreen(tester, env.scope(const TodayScreen()));
       await tester.pump(const Duration(seconds: 1));
       // The fixture's topic is Romantik; the family names are the titles.
-      expect(find.text('Romantik · 5 soru'), findsNWidgets(2));
-      expect(find.text('Isınma · Birbirimizi tanıyalım'), findsOneWidget);
+      // Below a Pro Max the path is one line with the next step's words.
+      expect(find.textContaining('Romantik · 5 soru'), findsNWidgets(2));
+      expect(
+        find.text('Isınma · Birbirimizi tanıyalım · Romantik · 5 soru'),
+        findsOneWidget,
+      );
       expect(find.text('Bu mu, o mu?'), findsOneWidget);
     });
 
@@ -283,7 +287,7 @@ void main() {
       final env = await _env(_day(Fixtures.todayPayload(), r));
       await pumpScreen(tester, env.scope(const TodayScreen()));
       await tester.pump(const Duration(seconds: 1));
-      expect(find.text('5 soru'), findsOne);
+      expect(find.text('Isınma · Romantik tur · 5 soru'), findsOne);
       expect(
         find.descendant(
           of: find.byKey(const ValueKey('today-row-game')),

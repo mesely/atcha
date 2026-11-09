@@ -174,12 +174,13 @@ void main() {
           .widget<TodayFlowCard>(find.byType(TodayFlowCard))
           .steps;
       expect([for (final s in steps) s.locked], [true, true, false]);
+      // The one action says why: the next open step needs Atcha+.
       expect(
         find.descendant(
-          of: find.byKey(const ValueKey('today-flow')),
-          matching: find.byType(AtchaPlusPill),
+          of: find.byKey(const ValueKey('today-flow-cta')),
+          matching: find.text('Atcha+ ile açılır'),
         ),
-        findsNWidgets(2),
+        findsOne,
       );
       // The open game is the encore row, without a lock.
       final game = find.byKey(const ValueKey('today-row-game'));
