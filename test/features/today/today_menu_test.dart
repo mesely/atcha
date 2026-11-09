@@ -1,6 +1,5 @@
-// Bugün 1.0.9: one focus (the thing that matters most now) and the other
-// two as quiet rows; the focus's action is on the first screen of every
-// phone; the order follows relationship value, not storage order.
+// Bugün 1.2: the day's path is one card whose action is on the first screen
+// of every phone; the encore is a quiet row under it.
 import 'package:atcha/features/today/domain/daily_round.dart';
 import 'package:atcha/features/today/domain/today_payload.dart';
 import 'package:atcha/features/today/presentation/today_screen.dart';
@@ -59,7 +58,9 @@ void main() {
   });
 
   for (final scale in [1.0, 2.0]) {
-    testWidgets('focus and two rows coexist at ${scale}x', (tester) async {
+    testWidgets('the path card and the encore row coexist at ${scale}x', (
+      tester,
+    ) async {
       final env = await _env();
       await pumpScreen(
         tester,
@@ -67,16 +68,15 @@ void main() {
         textScale: scale,
       );
       await tester.pump(const Duration(seconds: 1));
-      // Nothing answered yet: the day's question leads.
-      expect(find.byKey(const ValueKey('today-focus-question')), findsOne);
-      expect(find.byKey(const ValueKey('today-row-quiz')), findsOne);
+      expect(find.byKey(const ValueKey('today-flow')), findsOne);
+      expect(find.byKey(const ValueKey('today-flow-step-warmup')), findsOne);
       expect(find.byKey(const ValueKey('today-row-game')), findsOne);
       expect(tester.takeException(), isNull);
     });
   }
 
   for (final device in [AtchaDevice.standard, AtchaDevice.small]) {
-    testWidgets('${device.name}: the focus action is on the first screen, '
+    testWidgets('${device.name}: the day\'s action is on the first screen, '
         'above the tab bar', (tester) async {
       final env = await _env();
       await pumpScreen(
@@ -85,35 +85,30 @@ void main() {
         device: device,
       );
       await tester.pump(const Duration(seconds: 1));
-      final cta = tester.getRect(
-        find.byKey(const ValueKey('today-focus-cta-question')),
-      );
+      final cta = tester.getRect(find.byKey(const ValueKey('today-flow-cta')));
       final screen = tester.view.physicalSize / tester.view.devicePixelRatio;
       expect(cta.bottom, lessThan(screen.height - 64), reason: 'above the bar');
       expect(tester.takeException(), isNull);
     });
   }
 
-  testWidgets('your partner already answered the game: it becomes the focus', (
-    tester,
-  ) async {
+  testWidgets('your partner already played the encore: its row says so, the '
+      'path still leads', (tester) async {
     final env = await _env(withRounds: rounds(gamePartner: 3));
     await pumpScreen(tester, env.scope(const TodayScreen()));
     await tester.pump(const Duration(seconds: 1));
-    expect(find.byKey(const ValueKey('today-focus-game')), findsOne);
-    // The card says where you are, after the topic.
+    expect(find.byKey(const ValueKey('today-flow')), findsOne);
     expect(find.text('Romantik · Hilal cevapladı, sıra sende'), findsOneWidget);
-    expect(find.byKey(const ValueKey('today-row-question')), findsOne);
   });
 
-  testWidgets('quiz and game open freely before answering the daily question', (
-    tester,
-  ) async {
+  testWidgets('Başla opens the warm-up; the encore opens from its row, before '
+      'the daily question is answered', (tester) async {
     final env = await _env();
     final router = await pumpRitualApp(tester, env);
-    await tester.tap(find.text('Birbirimizi tanıyalım'));
+    await tester.tap(find.byKey(const ValueKey('today-flow-cta')));
     await tester.pumpAndSettle();
-    expect(find.text('session activity-quiz'), findsOneWidget);
+    // The warm-up hands over to the day's question when it ends.
+    expect(find.text('session activity-quiz then item-1'), findsOneWidget);
     router.pop();
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Bu mu, o mu?'));

@@ -824,7 +824,7 @@
   },
   "premiumEyebrow": "Atcha+",
   "premiumTitle": "Birlikte daha fazlası.",
-  "premiumLead": "Anılar, Konuş ve Haftanın oyunu hep ücretsiz. Atcha+ Bugün’ün üç deneyimini ve Keşfet’in tamamını ikinize birden açar.",
+  "premiumLead": "Bugünün turu, Anılar, Konuş ve Haftanın oyunu hep ücretsiz. Atcha+ her gün bir tur daha ve Keşfet’in tamamını ikinize birden açar.",
   "premiumPlansTitle": "Planını seç",
   "premiumMonthly": "Aylık",
   "premiumYearly": "Yıllık",
@@ -1581,7 +1581,7 @@
   "settingsFlirtyStateHidden": "Gizli",
   "settingsLicenses": "Lisanslar ve teşekkürler",
   "settingsLicensesDetail": "Yazı tipleri, çizimler ve açık kaynak",
-  "settingsPremiumTeaser": "Bugün'ün üçü de, tüm oyunlar ve yolculuklar",
+  "settingsPremiumTeaser": "Her gün bir tur daha, tüm oyunlar ve yolculuklar",
   "settingsPremiumActiveDetail": "İkiniz için açık",
   "profileTitle": "Profilin",
   "profileAddPhoto": "Fotoğraf ekle",
@@ -1731,7 +1731,7 @@
   "exploreGamesSubtitle": "Beş hızlı seçim. Bakalım aynı tarafta mısınız?",
   "bizPremiumTitle": "Atcha+",
   "bizPremiumActive": "İkiniz için açık.",
-  "bizPremiumUpsell": "Bugün'ün üçü de, Keşfet'in tamamı.",
+  "bizPremiumUpsell": "Her gün bir tur daha, Keşfet'in tamamı.",
   "todayQuestionLabel": "Günün Sorusu",
   "roundPrevious": "Önceki",
   "roundSkip": "Atla",
@@ -1829,7 +1829,7 @@
   "safetyLead": "Atcha HS bir terapi ya da danışmanlık hizmeti değildir. Sorular sohbet başlatmak içindir; ilişkinizi puanlamaz, teşhis koymaz.",
   "safetyProfessional": "Sizi zorlayan konularda bir psikolog ya da çift danışmanıyla konuşmak iyi bir adım olabilir.",
   "premiumFreeTitle": "Hep ücretsiz kalanlar",
-  "premiumFreeList": "Her gün Bugün’den bir deneyim · Haftanın oyunu · Konuş ve bütün sohbetleriniz · Anılar ve fotoğraflar · Geçen yıl bugün · Önemli günler ve planlarınız · Bizim yılımız ve Zaman kapsülü · Kişiselleştirme, güvenlik ve hesap ayarları · Verilerini dışa aktarma",
+  "premiumFreeList": "Her gün Bugünün turu · Haftanın oyunu · Konuş ve bütün sohbetleriniz · Anılar ve fotoğraflar · Geçen yıl bugün · Önemli günler ve planlarınız · Bizim yılımız ve Zaman kapsülü · Kişiselleştirme, güvenlik ve hesap ayarları · Verilerini dışa aktarma",
   "premiumYearlyRenewal": "Toplam {price}, yılda bir kez. Bugün başlarsan {date} tarihinde yenilenir; deneme süresi varsa ilk ödeme deneme bitince alınır.",
   "@premiumYearlyRenewal": {
     "placeholders": {
@@ -1990,8 +1990,8 @@
     }
   },
   "discussUnreadSemantics": "Yeni mesaj var",
-  "premiumFeatToday": "Bugün'ün üç deneyimi",
-  "premiumFeatTodayDetail": "Soru, quiz ve oyun; her gün üçü de",
+  "premiumFeatToday": "Her gün bir tur daha",
+  "premiumFeatTodayDetail": "Bugünün turundan sonra Hangi Bayrak?, Sırala ya da Sen Olsan",
   "premiumFeatExplore": "Keşfet'in tamamı",
   "premiumFeatExploreDetail": "Tüm oyunlar, quizler ve yolculuklar; kendi sorularınız ve özel paketler",
   "premiumFeatNew": "Yeni Atcha+ içerikleri",
@@ -2006,7 +2006,7 @@
       }
     }
   },
-  "todayFreeNote": "Bugün biri sizin için açık; üçü de Atcha+ ile.",
+  "todayFreeNote": "Bugünün turu her gün sizin. Bir tur daha ve Keşfet'in tamamı Atcha+ ile.",
   "exploreLockedTitle": "Keşfet, Atcha+ ile açılıyor",
   "exploreLockedBody": "Oyunlar, quizler, yolculuklar ve buluşma fikirleri Atcha+ ile ikinize açılır. Neler olduğuna buradan göz atabilirsiniz.",
   "previewPaywallNote": "Üç günlük tanışma erişiminiz {date} bitiyor. Ardından Bugün'den biri açık kalır; Atcha+ ile her şey açık kalır.",
@@ -2665,7 +2665,7 @@
       }
     }
   },
-  "todaySummaryAllDone": "Bugün üçünü de birlikte bitirdiniz.",
+  "todaySummaryAllDone": "Bugünün turunu birlikte bitirdiniz.",
   "todaySummaryWaitingFor": "Senin tarafın tamam, {name} bekleniyor.",
   "@todaySummaryWaitingFor": {
     "placeholders": {
@@ -3214,7 +3214,7 @@
   "settingsIntimateDetail": "Arzu, dokunuş ve cesur oyunlar üzerine açık sorular; her şey rıza ile. İkiniz de açarsanız görünür; diğerinin seçimini görmezsiniz.",
   "settingsIntimateWaiting": "Senin tarafın açık. Paket, partnerin de açtığında görünür.",
   "settingsIntimateMutual": "İkiniz de açtınız. Paket Keşfet ve Bugün’de görünür; kapatırsanız hemen kalkar.",
-  "premiumFreeToday": "Bugün’den her gün bir deneyim: soru, quiz ya da oyun",
+  "premiumFreeToday": "Bugünün turu her gün: ısınma, günün sorusu ve birlikte açılış",
   "premiumFreeWeekly": "Haftanın oyunu: düello, sıralama ve açık artırma",
   "premiumFreeTalk": "Konuş ve bütün sohbetleriniz",
   "premiumFreeMemories": "Anılar ve fotoğraflar, Geçen yıl bugün",
@@ -4174,7 +4174,7 @@
   "todayHeadReady": "İkiniz de <i>cevapladınız</i>",
   "todayHeadReadyBody": "Birlikte açmaya hazır. Acele yok.",
   "todayInviteCaption": "Cevaplarınız ikiniz de bitirince açılır",
-  "todayNext": "Bugünün diğer görevleri",
+  "todayNext": "Bugünün devamı",
   "todayDoneList": "Bugün tamamladıklarınız",
   "todaySealedTitle": "Senin cevabın mühürlendi",
   "todaySealedBody": "Yalnızca ikiniz açabilirsiniz",
@@ -4288,5 +4288,93 @@
       }
     }
   },
-  "answerDepthSemantics": "Cevabın ne kadar dolu olduğu"
+  "answerDepthSemantics": "Cevabın ne kadar dolu olduğu",
+  "flowBridgeEyebrow": "Isınma tamam",
+  "flowBridgeTitle": "Sırada <i>günün sorusu</i>",
+  "flowBridgeBody": "Isınma cevapların mühürlendi. İstersen şimdi günün sorusuna geçebilirsin; cevaplarınız ikiniz de bitirince birlikte açılır.",
+  "flowBridgeNext": "Soruya geç",
+  "flowBridgeLater": "Sonra",
+  "todayFlowEyebrow": "Bugünün turu",
+  "todayFlowMeta": "{count, plural, other{{count} adım · birkaç dakika}}",
+  "@todayFlowMeta": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayFlowWarmup": "Isınma · {game}",
+  "@todayFlowWarmup": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "todayFlowQuestion": "Günün sorusu",
+  "todayFlowReveal": "Birlikte açılış",
+  "todayFlowRevealWaiting": "İkiniz de bitirince açılır",
+  "todayFlowRevealReady": "Açılmaya hazır",
+  "todayFlowStart": "Başla",
+  "todayFlowToQuestion": "Soruya geç",
+  "todayFlowBackToWarmup": "Isınmaya dön",
+  "todayFlowClosureBody": "Turu birlikte bitirdiniz. Asıl güzel kısım şimdi: cevaplarınız üzerine konuşmak.",
+  "todayRevealEyebrow": "Günün sorusu · açıldı",
+  "todayEncore": "İsterseniz bir tur daha",
+  "todayThemeLine": "Bugün {theme} günü.",
+  "@todayThemeLine": {
+    "placeholders": {
+      "theme": {
+        "type": "String"
+      }
+    }
+  },
+  "todayThemeMon": "destek",
+  "todayThemeTue": "merak",
+  "todayThemeWed": "oyun",
+  "todayThemeThu": "takdir",
+  "todayThemeFri": "iyi haber",
+  "todayThemeSat": "yenilik",
+  "todayThemeSun": "anlam",
+  "todayTomorrow": "Yarın <i>{theme}</i> günü. Yeni bir tur sizi bekliyor.",
+  "@todayTomorrow": {
+    "placeholders": {
+      "theme": {
+        "type": "String"
+      }
+    }
+  },
+  "todayWeekDays": "P,S,Ç,P,C,C,P",
+  "todayWeekSemantics": "Bu hafta birlikte bir şey yaptığınız günler: {days}",
+  "@todayWeekSemantics": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "todayWeekSemanticsNone": "Bu hafta yeni başlıyor.",
+  "todayFlowShortWarmup": "Isınma",
+  "todayFlowShortQuestion": "Soru",
+  "todayFlowShortReveal": "Açılış",
+  "echoEyebrow": "Sözlerinizden",
+  "echoOpen": "Bu konuşmayı yeniden aç",
+  "echoLead": "Bir zamanlar böyle demiştiniz. Bugün olsa ne derdiniz?",
+  "weeklyInsightDifferent": "{different, plural, other{{different} tanesinde farklı yerdeydiniz; en güzel sohbetler orada.}}",
+  "@weeklyInsightDifferent": {
+    "placeholders": {
+      "different": {
+        "type": "int"
+      }
+    }
+  },
+  "exploreContinueTitle": "Bugünün sorusu {topic} konusundandı",
+  "@exploreContinueTitle": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "exploreContinueMeta": "Bu konuda bir tur daha ister misiniz?"
 }

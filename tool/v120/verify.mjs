@@ -10,7 +10,9 @@
 //   * a Merdiven round is stored in depth order, whatever order its items were added in;
 //   * Bizim Quizimiz only recalls light catalogue answers (quiz_safe_question);
 //   * 28 days for two couples: no Merdiven daily round, Fark Ettim only on Thursdays, a new couple's daily
-//     question stays at depth <= 2, the weekday arc is honoured on most days, consent and plan gates hold.
+//     question stays at depth <= 2, the weekday arc is honoured on most days, consent and plan gates hold;
+//   * Bugün: warm-up and encore rounds have their daily sizes, the free plan opens warm-up + question, the week
+//     strip marks days you both took part in, answer_echo returns a week-old written pair to the couple only.
 import assert from 'node:assert/strict';
 import { db } from '../v108/pg.mjs';
 
@@ -162,5 +164,49 @@ for (const [name, c] of Object.entries(CONFIGS)) {
   assert.ok(freeHits >= 0.75 * freeDays, `${name}: after the starter sequence the arc held only ${freeHits}/${freeDays} days`);
   assert.ok(roundArc >= 0.6 * rounds, `${name}: only ${roundArc}/${rounds} rounds touched the arc`);
 }
+// ─── 7. Bugün: one path (20261109000100_v120_today_flow) ────────────────────────────────────────
+// (the app sends a client id with every answer; here the harness lets the database make one)
+await db.exec(`alter table answers alter column client_id set default gen_random_uuid()`);
+const sizes = await q(`select a.daily_slot slot, a.game_type_id g, count(i.id)::int n, public.daily_round_size(a.game_type_id, a.daily_slot) want
+  from activities a join activity_items i on i.activity_id = a.id where a.daily_slot is not null group by a.id`);
+for (const r of sizes) assert.equal(r.n, r.want, `${r.slot} ${r.g}: ${r.n} cards, expected ${r.want}`);
+assert.ok(sizes.every((r) => r.n <= 5) && sizes.some((r) => r.slot === 'quiz') && sizes.some((r) => r.slot === 'game'));
+const freeAccess = (await q(`select public.today_access($1, current_date) j`, [C(2)]))[0].j;
+assert.deepEqual([freeAccess.state, freeAccess.locked, freeAccess.free_slots, freeAccess.order],
+  ['free', ['game'], ['quiz', 'question'], ['quiz', 'question', 'game']]);
+const paidAccess = (await q(`select public.today_access($1, current_date) j`, [C(1)]))[0].j;
+assert.deepEqual(paidAccess.locked, []);
+// the week: a day where both answered the daily question is filled, the others are not
+const wDay = dayOf(9); // a Wednesday in the simulated month
+const wItem = (await q(`select i.id from activity_items i join activities a on a.id = i.activity_id
+  where a.couple_id = $1 and a.kind = 'daily' and a.day = $2::date`, [C(1), wDay]))[0].id;
+await db.exec(`insert into answers (item_id, couple_id, user_id, value) values
+  ('${wItem}', '${C(1)}', '${U(2)}', '{"text":"bir"}'), ('${wItem}', '${C(1)}', '${U(3)}', '{"text":"iki"}')`);
+const week = (await q(`select public.today_week_json($1, $2::date) j`, [C(1), dayOf(11)]))[0].j;
+assert.equal(week.start, dayOf(7));
+assert.deepEqual(week.days, [false, false, true, false, false, false, false]);
+// a free couple can still answer the warm-up; the encore stays closed until it was started
+const freeQuiz = (await q(`select i.id from activities a join activity_items i on i.activity_id = a.id
+  where a.couple_id = $1 and a.daily_slot = 'quiz' order by a.daily_pick_day limit 1`, [C(2)]))[0];
+const freeGame = (await q(`select i.id from activities a join activity_items i on i.activity_id = a.id
+  where a.couple_id = $1 and a.daily_slot = 'game' order by a.daily_pick_day limit 1`, [C(2)]))[0];
+if (freeQuiz) await db.exec(`insert into answers (item_id, couple_id, user_id, value) values ('${freeQuiz.id}', '${C(2)}', '${U(4)}', '{"choice":"x"}')`);
+if (freeGame) await assert.rejects(db.exec(`insert into answers (item_id, couple_id, user_id, value) values ('${freeGame.id}', '${C(2)}', '${U(4)}', '{"choice":"x"}')`), /premium_required/);
+// the echo: a written daily answer of both, at least a week old, comes back; nothing younger does
+const textQ = (await q(`select id from questions where is_active and game_type_id is null and format = 'text' order by id limit 1`))[0].id;
+await db.exec(`do $$ declare a uuid; it uuid; begin
+  insert into activities (couple_id, kind, day) values ('${C(1)}', 'daily', public.couple_day('${C(1)}') - 10) returning id into a;
+  perform public.add_item(a, '${C(1)}', 0, '${textQ}', 'match', false);
+  select id into it from activity_items where activity_id = a;
+  insert into answers (item_id, couple_id, user_id, value) values (it, '${C(1)}', '${U(2)}', '{"text":"denizi görünce"}'),
+    (it, '${C(1)}', '${U(3)}', '{"text":"o kahvaltı"}');
+  update activity_items set revealed_at = now() where id = it; end $$;`);
+await db.exec(`select set_config('request.jwt.claim.sub', '${U(2)}', false)`);
+const echo = (await q(`select public.answer_echo() j`))[0].j;
+assert.deepEqual([echo.mine, echo.partner], ['denizi görünce', 'o kahvaltı']);
+await db.exec(`select set_config('request.jwt.claim.sub', '${U(4)}', false)`);
+assert.equal((await q(`select public.answer_echo() j`))[0].j, null);
+await db.exec(`select set_config('request.jwt.claim.sub', '', false)`);
+console.log('Bugün: round sizes', [...new Set(sizes.map((r) => `${r.slot}:${r.g}=${r.n}`))].sort().join(' '), '| week', JSON.stringify(week.days), '| echo ok');
 console.log('v120 ok');
 await db.close();

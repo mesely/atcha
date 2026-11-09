@@ -166,7 +166,10 @@ abstract final class Routes {
         ? {'recap': '1'}
         : null,
   ).toString();
-  static String session(String activityId) => '/play/session/$activityId';
+  static String session(String activityId, {String? then}) => Uri(
+    path: '/play/session/$activityId',
+    queryParameters: then == null ? null : {'then': then},
+  ).toString();
   static String plan(String planId) => '/play/plans/$planId';
   static String memory(String memoryId) => '/memories/$memoryId';
   static String editMemory(String memoryId) => '/memories/$memoryId/edit';
@@ -541,7 +544,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/play/session/:activityId',
         pageBuilder: (context, state) => _page(
           state,
-          SessionScreen(activityId: state.pathParameters['activityId']!),
+          SessionScreen(
+            activityId: state.pathParameters['activityId']!,
+            thenItemId: state.uri.queryParameters['then'],
+          ),
         ),
       ),
       GoRoute(

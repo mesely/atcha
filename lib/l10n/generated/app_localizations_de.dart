@@ -6728,7 +6728,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get todayInviteCaption => 'Cevaplarınız ikiniz de bitirince açılır';
 
   @override
-  String get todayNext => 'Bugünün diğer görevleri';
+  String get todayNext => 'Bugünün devamı';
 
   @override
   String get todayDoneList => 'Bugün tamamladıklarınız';
@@ -6910,4 +6910,149 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get answerDepthSemantics => 'Cevabın ne kadar dolu olduğu';
+
+  @override
+  String get flowBridgeEyebrow => 'Isınma tamam';
+
+  @override
+  String get flowBridgeTitle => 'Sırada <i>günün sorusu</i>';
+
+  @override
+  String get flowBridgeBody =>
+      'Isınma cevapların mühürlendi. İstersen şimdi günün sorusuna geçebilirsin; cevaplarınız ikiniz de bitirince birlikte açılır.';
+
+  @override
+  String get flowBridgeNext => 'Soruya geç';
+
+  @override
+  String get flowBridgeLater => 'Sonra';
+
+  @override
+  String get todayFlowEyebrow => 'Bugünün turu';
+
+  @override
+  String todayFlowMeta(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count adım · birkaç dakika',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayFlowWarmup(String game) {
+    return 'Isınma · $game';
+  }
+
+  @override
+  String get todayFlowQuestion => 'Günün sorusu';
+
+  @override
+  String get todayFlowReveal => 'Birlikte açılış';
+
+  @override
+  String get todayFlowRevealWaiting => 'İkiniz de bitirince açılır';
+
+  @override
+  String get todayFlowRevealReady => 'Açılmaya hazır';
+
+  @override
+  String get todayFlowStart => 'Başla';
+
+  @override
+  String get todayFlowToQuestion => 'Soruya geç';
+
+  @override
+  String get todayFlowBackToWarmup => 'Isınmaya dön';
+
+  @override
+  String get todayFlowClosureBody =>
+      'Turu birlikte bitirdiniz. Asıl güzel kısım şimdi: cevaplarınız üzerine konuşmak.';
+
+  @override
+  String get todayRevealEyebrow => 'Günün sorusu · açıldı';
+
+  @override
+  String get todayEncore => 'İsterseniz bir tur daha';
+
+  @override
+  String todayThemeLine(String theme) {
+    return 'Bugün $theme günü.';
+  }
+
+  @override
+  String get todayThemeMon => 'destek';
+
+  @override
+  String get todayThemeTue => 'merak';
+
+  @override
+  String get todayThemeWed => 'oyun';
+
+  @override
+  String get todayThemeThu => 'takdir';
+
+  @override
+  String get todayThemeFri => 'iyi haber';
+
+  @override
+  String get todayThemeSat => 'yenilik';
+
+  @override
+  String get todayThemeSun => 'anlam';
+
+  @override
+  String todayTomorrow(String theme) {
+    return 'Yarın <i>$theme</i> günü. Yeni bir tur sizi bekliyor.';
+  }
+
+  @override
+  String get todayWeekDays => 'P,S,Ç,P,C,C,P';
+
+  @override
+  String todayWeekSemantics(String days) {
+    return 'Bu hafta birlikte bir şey yaptığınız günler: $days';
+  }
+
+  @override
+  String get todayWeekSemanticsNone => 'Bu hafta yeni başlıyor.';
+
+  @override
+  String get todayFlowShortWarmup => 'Isınma';
+
+  @override
+  String get todayFlowShortQuestion => 'Soru';
+
+  @override
+  String get todayFlowShortReveal => 'Açılış';
+
+  @override
+  String get echoEyebrow => 'Sözlerinizden';
+
+  @override
+  String get echoOpen => 'Bu konuşmayı yeniden aç';
+
+  @override
+  String get echoLead =>
+      'Bir zamanlar böyle demiştiniz. Bugün olsa ne derdiniz?';
+
+  @override
+  String weeklyInsightDifferent(int different) {
+    String _temp0 = intl.Intl.pluralLogic(
+      different,
+      locale: localeName,
+      other:
+          '$different tanesinde farklı yerdeydiniz; en güzel sohbetler orada.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exploreContinueTitle(String topic) {
+    return 'Bugünün sorusu $topic konusundandı';
+  }
+
+  @override
+  String get exploreContinueMeta => 'Bu konuda bir tur daha ister misiniz?';
 }

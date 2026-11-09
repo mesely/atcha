@@ -1,5 +1,5 @@
-// Bugün in every language is the same interface: the focus card and the
-// two rows render without overflow on a standard and a small phone, the
+// Bugün in every language is the same interface: the path card and the
+// encore row render without overflow on a standard and a small phone, the
 // focus action stays on the first screen, and at large text everything
 // grows without running off the screen.
 import 'package:atcha/features/today/domain/today_payload.dart';
@@ -47,8 +47,8 @@ Future<void> _pump(
   );
   await tester.pump(const Duration(seconds: 1));
   expect(tester.takeException(), isNull, reason: '$locale ${textScale}x');
-  expect(find.byKey(const ValueKey('today-focus-question')), findsOne);
-  expect(find.byKey(const ValueKey('today-row-quiz')), findsOne);
+  expect(find.byKey(const ValueKey('today-flow')), findsOne);
+  expect(find.byKey(const ValueKey('today-flow-step-warmup')), findsOne);
   expect(find.byKey(const ValueKey('today-row-game')), findsOne);
 }
 
@@ -60,7 +60,7 @@ void main() {
         for (final locale in _locales) {
           await _pump(tester, locale: locale, device: device);
           final cta = tester.getRect(
-            find.byKey(const ValueKey('today-focus-cta-question')),
+            find.byKey(const ValueKey('today-flow-cta')),
           );
           final screen =
               tester.view.physicalSize / tester.view.devicePixelRatio;

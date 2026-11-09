@@ -30,6 +30,10 @@ TodayPayload _day(TodayPayload payload, Map<String, Object?> rounds) {
   final json = payload.toJson();
   final today = (json['today'] as Map).cast<String, Object?>();
   today['rounds'] = rounds;
+  today['week'] = const {
+    'start': '2026-09-28',
+    'days': [true, true, false, false, false, false, false],
+  };
   return TodayPayload.fromJson({...json, 'today': today});
 }
 
@@ -213,7 +217,7 @@ void main() {
         ),
       ),
     ),
-    // The free plan: one step open, the others closed with Atcha+.
+    // The free plan (1.2): the path is open, the encore closed with Atcha+.
     'today_day_free': () {
       final raw = Fixtures.todayPayload(openCount: 2).toJson();
       final today = (raw['today'] as Map).cast<String, Object?>();
@@ -226,9 +230,10 @@ void main() {
               'rounds': rounds(),
               'access': const {
                 'state': 'free',
-                'order': ['game', 'question', 'quiz'],
-                'free_slot': 'game',
-                'locked': ['question', 'quiz'],
+                'order': ['quiz', 'question', 'game'],
+                'free_slot': 'question',
+                'free_slots': ['quiz', 'question'],
+                'locked': ['game'],
               },
             },
           }),

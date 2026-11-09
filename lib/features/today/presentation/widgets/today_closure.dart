@@ -55,7 +55,7 @@ class TodayClosurePaper extends StatelessWidget {
               runSpacing: 2,
               children: [
                 for (final s in starters)
-                  _Starter(
+                  TodayStarterChip(
                     s,
                     maxWidth: c.maxWidth - 44,
                     onPressed: () => onStarter(s),
@@ -72,8 +72,13 @@ class TodayClosurePaper extends StatelessWidget {
 /// One way to begin: the board's chip on paper. At large text it grows into a
 /// rounded line pair instead of running off the paper; its touch target is
 /// 36 pt high (the chip itself 30).
-class _Starter extends StatelessWidget {
-  const _Starter(this.label, {required this.maxWidth, required this.onPressed});
+class TodayStarterChip extends StatelessWidget {
+  const TodayStarterChip(
+    this.label, {
+    super.key,
+    required this.maxWidth,
+    required this.onPressed,
+  });
 
   final String label;
   final double maxWidth;

@@ -61,38 +61,34 @@ void main() {
     return env;
   }
 
-  testWidgets('done only on my side: no "tamamladınız", no Keşfet link', (
+  testWidgets('the path is done, the encore still waits on Hilal: the day '
+      'closes on the conversation, the encore stays a quiet row', (
     tester,
   ) async {
     await pumpRitualApp(tester, await doneDay(partnerDone: false));
-    expect(find.byKey(const ValueKey('today-closure')), findsNothing);
-    expect(find.text('Bugünün sohbeti'), findsNothing);
-    // The game waits on Hilal, who has done two of five: a row, no card.
+    expect(find.byKey(const ValueKey('today-reveal')), findsOneWidget);
+    expect(find.text('Bugünün sohbeti'), findsOneWidget);
+    // The encore waits on Hilal, who has done two of five: a row.
     expect(find.textContaining('Hilal 2/5 cevapladı'), findsOneWidget);
     expect(find.byKey(const ValueKey('today-row-game')), findsOne);
-    expect(find.byKey(const ValueKey('today-focus-game')), findsNothing);
     expect(find.byKey(const ValueKey('today-explore-cta')), findsNothing);
   });
 
-  testWidgets(
-    'both done: "tamamladınız" and the day closes on a conversation',
-    (tester) async {
-      await pumpRitualApp(tester, await doneDay(partnerDone: true));
-      // No focus card is left: the closure invites the conversation instead.
-      expect(find.byKey(const ValueKey('today-closure')), findsOneWidget);
-      expect(find.text('Bugünün sohbeti'), findsOneWidget);
-      expect(find.byKey(const ValueKey('today-focus-quiz')), findsNothing);
-      // The three steps are rows on the rail, all done: no arrows, no ticks.
-      expect(find.byKey(const ValueKey('today-row-question')), findsOne);
-      expect(find.byKey(const ValueKey('today-row-quiz')), findsOne);
-      expect(find.byKey(const ValueKey('today-row-game')), findsOne);
-      // The revealed question is the day's conversation: a tap on the paper
-      // opens it.
-      await tester.tap(find.byKey(const ValueKey('today-closure')));
-      await tester.pumpAndSettle();
-      expect(find.textContaining('discussion'), findsOneWidget);
-    },
-  );
+  testWidgets('both done: both answers on Today and the conversation one tap '
+      'away', (tester) async {
+    await pumpRitualApp(tester, await doneDay(partnerDone: true));
+    expect(find.byKey(const ValueKey('today-reveal')), findsOneWidget);
+    expect(find.text('Bugünün sohbeti'), findsOneWidget);
+    expect(find.byKey(const ValueKey('today-flow')), findsNothing);
+    // What you finished: the warm-up and the encore, as rows.
+    expect(find.byKey(const ValueKey('today-row-quiz')), findsOne);
+    expect(find.byKey(const ValueKey('today-row-game')), findsOne);
+    // The opened question is the day's conversation.
+    await tester.ensureVisible(find.byKey(const ValueKey('today-reveal-open')));
+    await tester.tap(find.byKey(const ValueKey('today-reveal-open')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('discussion'), findsOneWidget);
+  });
 
   testWidgets('state 1: one action; tapping it opens the answer screen', (
     tester,
@@ -106,9 +102,9 @@ void main() {
 
     expect(find.text(Fixtures.textPrompt), findsOneWidget);
     expect(find.text('Cevapla'), findsOneWidget);
-    // The question is the focus (this fixture has no rounds: no empty
-    // placeholders compete with it).
-    expect(find.byKey(const ValueKey('today-focus-question')), findsOne);
+    // No rounds in this fixture: the path is the question and the opening.
+    expect(find.byKey(const ValueKey('today-flow')), findsOne);
+    expect(find.byKey(const ValueKey('today-flow-step-warmup')), findsNothing);
     expect(find.byKey(const ValueKey('today-row-quiz')), findsNothing);
     expect(env.today.lastTimezone, 'Europe/Istanbul');
 

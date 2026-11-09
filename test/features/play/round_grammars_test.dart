@@ -196,6 +196,7 @@ List<_Case> _cases() => [
 ];
 
 void main() {
+  _bridge();
   void t(String name, Future<void> Function(WidgetTester) body) =>
       testWidgets(name, (tester) async {
         try {
@@ -324,6 +325,44 @@ void main() {
     expect(find.text('Bağlantı gelince gönderilecek'), findsOneWidget);
     expect(find.text('Hilal · 2/5'), findsOneWidget);
     await shot(tester, 'waiting_red');
+    expect(tester.takeException(), isNull);
+  });
+}
+
+Future<void> _settle(WidgetTester tester) async {
+  for (var i = 0; i < 8; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+void _bridge() {
+  // Bugün 1.2: a warm-up opened from Today hands over to the day's question.
+  testWidgets('the warm-up ends on an invitation to the day\'s question', (
+    tester,
+  ) async {
+    final kit = PlayKit(
+      play: FakePlayRepository(
+        sessions: {
+          'act-1': custom(
+            'predict',
+            options: ['Uzun bir yürüyüş', 'Evde film', 'Arkadaşlarla yemek'],
+            myAnswered: 4,
+          ),
+        },
+      ),
+    );
+    await pumpPlay(
+      tester,
+      kit,
+      const SessionScreen(activityId: 'act-1', thenItemId: 'item-1'),
+    );
+    await tester.tap(find.text('Evde film'));
+    await _settle(tester);
+    await tester.tap(find.text('Gönder'));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('flow-bridge')), findsOneWidget);
+    expect(find.text('Soruya geç'), findsOneWidget);
+    expect(find.text('Sonra'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

@@ -179,7 +179,13 @@ Future<GoRouter> pumpRitualApp(
       GoRoute(path: Routes.play, builder: (_, _) => stub('play')),
       GoRoute(
         path: '/play/session/:id',
-        builder: (_, state) => stub('session ${state.pathParameters['id']}'),
+        builder: (_, state) => stub(
+          [
+            'session ${state.pathParameters['id']}',
+            if (state.uri.queryParameters['then'] case final then?)
+              'then $then',
+          ].join(' '),
+        ),
       ),
       GoRoute(
         path: '/guides/:id',

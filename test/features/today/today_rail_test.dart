@@ -1,15 +1,17 @@
-// Bugün 1.1: the day's steps on one accumulating rail (the open step is the
-// card, the others are rows with a node at their trailing edge), a topic on
-// every round before it opens, no checkmark or arrow feel, a light tick only
-// when a step completes in front of you.
+// Bugün 1.2: the day is one path on one card (warm-up → question → opening
+// together), the encore a quiet row under it, the opened answers on Today
+// itself, a topic on every round before it opens, no checkmark or arrow feel
+// on the rows, a light tick only when a step completes in front of you.
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/monthly_review/presentation/review_entry.dart';
 import 'package:atcha/features/today/domain/today_payload.dart';
 import 'package:atcha/features/today/presentation/today_controller.dart';
 import 'package:atcha/features/today/presentation/today_screen.dart';
+import 'package:atcha/features/today/presentation/widgets/today_flow.dart';
 import 'package:atcha/features/today/presentation/widgets/today_loop.dart';
 import 'package:atcha/features/today/presentation/widgets/today_progress.dart';
 import 'package:atcha/features/today/presentation/widgets/today_rail.dart';
+import 'package:atcha/features/today/presentation/widgets/today_rows.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -32,6 +34,13 @@ TodayPayload _day(TodayPayload payload, Map<String, Object?> rounds) {
 List<RailState> _rail(WidgetTester tester) => [
   for (final c in tester.widgetList<TodayRailCell>(find.byType(TodayRailCell)))
     c.state,
+];
+
+/// The steps of the day's path on the card, in order.
+List<RailState> _path(WidgetTester tester) => [
+  for (final s
+      in tester.widget<TodayFlowCard>(find.byType(TodayFlowCard)).steps)
+    s.state,
 ];
 
 Future<RitualEnv> _env(TodayPayload payload) async {
@@ -100,36 +109,66 @@ void main() {
     });
   });
 
-  group('the day on the rail', () {
-    testWidgets('a fresh day: the question is the card, the line is empty', (
+  group('the day\'s path', () {
+    testWidgets('a fresh day: one card, the warm-up first, the encore a row', (
       tester,
     ) async {
       final env = await _env(_day(Fixtures.todayPayload(), rounds()));
       await pumpScreen(tester, env.scope(const TodayScreen()));
       await tester.pump(const Duration(seconds: 1));
-      expect(_rail(tester), [RailState.upcoming, RailState.upcoming]);
-      // The day keeps its order on the rail: question, quiz, game.
-      final y = [
-        for (final k in ['focus-question', 'row-quiz', 'row-game'])
-          tester.getTopLeft(find.byKey(ValueKey('today-$k'))).dy,
-      ];
-      expect(y, [...y]..sort());
+      expect(_path(tester), [
+        RailState.current,
+        RailState.upcoming,
+        RailState.upcoming,
+      ]);
+      expect(find.byKey(const ValueKey('today-flow-cta')), findsOne);
+      expect(find.text('Başla'), findsOne);
+      // The card above, the encore under it with its own eyebrow.
+      final card = tester.getTopLeft(find.byKey(const ValueKey('today-flow')));
+      final encore = tester.getTopLeft(
+        find.byKey(const ValueKey('today-row-game')),
+      );
+      expect(card.dy, lessThan(encore.dy));
+      expect(find.text('İSTERSENİZ BİR TUR DAHA'), findsOne);
+      // No task language anywhere.
+      expect(find.textContaining('GÖREV'), findsNothing);
     });
 
-    testWidgets('my part of the question is done: the line starts to fill', (
-      tester,
-    ) async {
+    testWidgets('my answer is sealed but the warm-up is left: the card offers '
+        'the warm-up back, not the envelope', (tester) async {
       final env = await _env(_day(_questionDone(), rounds()));
       await pumpScreen(tester, env.scope(const TodayScreen()));
       await tester.pump(const Duration(seconds: 1));
-      // The question's node is half full; the game waits.
-      expect(_rail(tester), [RailState.mine, RailState.upcoming]);
-      // The quiz is the open card now; the question is a quiet row.
-      expect(find.byKey(const ValueKey('today-focus-quiz')), findsOne);
-      expect(find.byKey(const ValueKey('today-row-question')), findsOne);
+      expect(_path(tester), [
+        RailState.current,
+        RailState.mine,
+        RailState.upcoming,
+      ]);
+      expect(find.text('Isınmaya dön'), findsOne);
+      expect(find.byKey(const ValueKey('today-flow-sealed')), findsNothing);
+      expect(find.text('Cevabınız kapalı zarfta'), findsOne);
     });
 
-    testWidgets('the whole day: a full line under the closure', (tester) async {
+    testWidgets('my whole part is done: the sealed envelope, no button', (
+      tester,
+    ) async {
+      final env = await _env(_day(_questionDone(), rounds(quizMine: 5)));
+      await pumpScreen(tester, env.scope(const TodayScreen()));
+      await tester.pump(const Duration(seconds: 1));
+      expect(_path(tester), [
+        RailState.mine,
+        RailState.mine,
+        RailState.upcoming,
+      ]);
+      expect(find.byKey(const ValueKey('today-flow-cta')), findsNothing);
+      expect(find.byKey(const ValueKey('today-flow-sealed')), findsOne);
+      // The step says plainly who it waits on.
+      expect(find.text('Hilal bekleniyor'), findsWidgets);
+    });
+
+    testWidgets('the whole day: both answers on Today, rows full, tomorrow', (
+      tester,
+    ) async {
       final finished = rounds();
       for (final slot in ['quiz', 'game']) {
         (finished[slot]! as Map<String, Object?>)
@@ -159,8 +198,11 @@ void main() {
       );
       await pumpScreen(tester, env.scope(const TodayScreen()));
       await tester.pump(const Duration(seconds: 1));
+      expect(find.byKey(const ValueKey('today-reveal')), findsOne);
+      expect(find.byKey(const ValueKey('today-flow')), findsNothing);
+      expect(find.text('Bugünün sohbeti'), findsOne);
       expect(_rail(tester), everyElement(RailState.both));
-      expect(find.byKey(const ValueKey('today-closure')), findsOne);
+      expect(find.byKey(const ValueKey('today-tomorrow')), findsOne);
       expect(find.byType(MonthlyReviewTodayLine), findsOne);
     });
 
@@ -173,40 +215,22 @@ void main() {
       expect(find.byIcon(AtchaIcons.forward), findsNothing);
       expect(find.byIcon(AtchaIcons.successFill), findsNothing);
       expect(
-        find.byWidgetPredicate(
-          (w) =>
-              w is AtIcon &&
-              (w.name == AtIcons.check || w.name == AtIcons.chevR),
+        find.descendant(
+          of: find.byType(TodayRows),
+          matching: find.byWidgetPredicate(
+            (w) =>
+                w is AtIcon &&
+                (w.name == AtIcons.check || w.name == AtIcons.chevR),
+          ),
         ),
         findsNothing,
       );
       expect(find.textContaining('ahmin'), findsNothing);
     });
-
-    testWidgets('a waiting row says it plainly, with no button of its own', (
-      tester,
-    ) async {
-      final env = await _env(_day(_questionDone(), rounds()));
-      await pumpScreen(tester, env.scope(const TodayScreen()));
-      await tester.pump(const Duration(seconds: 1));
-      // The question waits on Hilal: a row, never the card with an action.
-      expect(find.byKey(const ValueKey('today-focus-question')), findsNothing);
-      expect(
-        find.byKey(const ValueKey('today-focus-cta-question')),
-        findsNothing,
-      );
-      expect(
-        find.descendant(
-          of: find.byKey(const ValueKey('today-row-question')),
-          matching: find.text('Hilal bekleniyor'),
-        ),
-        findsOneWidget,
-      );
-    });
   });
 
   group('free plan', () {
-    testWidgets('the open one leads the rail, what is closed follows it', (
+    testWidgets('the whole path is open; only the encore asks for Atcha+', (
       tester,
     ) async {
       final raw = Fixtures.todayPayload().toJson();
@@ -217,56 +241,38 @@ void main() {
           'rounds': rounds(),
           'access': const {
             'state': 'free',
-            'order': ['game', 'question', 'quiz'],
-            'free_slot': 'game',
-            'locked': ['question', 'quiz'],
+            'order': ['quiz', 'question', 'game'],
+            'free_slot': 'question',
+            'free_slots': ['quiz', 'question'],
+            'locked': ['game'],
           },
         },
       });
       final env = await _env(payload);
       await pumpScreen(tester, env.scope(const TodayScreen()));
       await tester.pump(const Duration(seconds: 1));
-      expect(_rail(tester), [RailState.upcoming, RailState.upcoming]);
-      final y = [
-        for (final k in ['focus-game', 'row-question', 'row-quiz'])
-          tester.getTopLeft(find.byKey(ValueKey('today-$k'))).dy,
-      ];
-      expect(y, [...y]..sort());
-      // A closed round still says its topic, and why it is closed.
-      final quiz = find.byKey(const ValueKey('today-row-quiz'));
+      expect(_path(tester).first, RailState.current);
+      expect(find.text('Başla'), findsOne);
+      final game = find.byKey(const ValueKey('today-row-game'));
       expect(
-        find.descendant(of: quiz, matching: find.textContaining('Romantik')),
+        find.descendant(of: game, matching: find.textContaining('Romantik')),
         findsOne,
       );
-      expect(find.textContaining('Atcha+ ile açılır'), findsNWidgets(2));
+      expect(find.textContaining('Atcha+ ile açılır'), findsOne);
     });
   });
 
   group('topic labels', () {
-    testWidgets('both rounds say their topic before they open', (tester) async {
+    testWidgets('the warm-up and the encore say their topic before they open', (
+      tester,
+    ) async {
       final env = await _env(_day(Fixtures.todayPayload(), rounds()));
       await pumpScreen(tester, env.scope(const TodayScreen()));
       await tester.pump(const Duration(seconds: 1));
       // The fixture's topic is Romantik; the family names are the titles.
       expect(find.text('Romantik · 5 soru'), findsNWidgets(2));
-      expect(find.text('Birbirimizi tanıyalım'), findsOneWidget);
+      expect(find.text('Isınma · Birbirimizi tanıyalım'), findsOneWidget);
       expect(find.text('Bu mu, o mu?'), findsOneWidget);
-      // Never the question itself, and the effort in a fixed slot.
-      expect(find.textContaining('5 soru'), findsNWidgets(2));
-    });
-
-    testWidgets('the focus card carries the topic too', (tester) async {
-      final env = await _env(
-        _day(Fixtures.todayPayload(), rounds(gamePartner: 3)),
-      );
-      await pumpScreen(tester, env.scope(const TodayScreen()));
-      await tester.pump(const Duration(seconds: 1));
-      final focus = find.byKey(const ValueKey('today-focus-game'));
-      expect(focus, findsOne);
-      expect(
-        find.descendant(of: focus, matching: find.textContaining('Romantik')),
-        findsOne,
-      );
     });
 
     testWidgets('a title that already says the topic is not labelled twice', (
@@ -277,11 +283,7 @@ void main() {
       final env = await _env(_day(Fixtures.todayPayload(), r));
       await pumpScreen(tester, env.scope(const TodayScreen()));
       await tester.pump(const Duration(seconds: 1));
-      final quiz = find.byKey(const ValueKey('today-row-quiz'));
-      expect(
-        find.descendant(of: quiz, matching: find.text('5 soru')),
-        findsOne,
-      );
+      expect(find.text('5 soru'), findsOne);
       expect(
         find.descendant(
           of: find.byKey(const ValueKey('today-row-game')),
@@ -300,6 +302,52 @@ void main() {
       await pumpScreen(tester, env.scope(const TodayScreen()));
       await tester.pump(const Duration(seconds: 1));
       expect(find.textContaining('ilk öpücük'), findsNothing);
+    });
+  });
+
+  group('the week', () {
+    testWidgets('a felt dot for each day you both took part; no number', (
+      tester,
+    ) async {
+      final raw = _day(Fixtures.todayPayload(), rounds()).toJson();
+      final today = (raw['today']! as Map).cast<String, Object?>();
+      today['week'] = const {
+        'start': '2026-09-28',
+        'days': [true, false, true, false, false, false, false],
+      };
+      final env = await _env(TodayPayload.fromJson({...raw, 'today': today}));
+      await pumpScreen(tester, env.scope(const TodayScreen()));
+      await tester.pump(const Duration(seconds: 1));
+      final strip = tester.widget<TodayWeekStrip>(find.byType(TodayWeekStrip));
+      expect(strip.days, [true, false, true, false, false, false, false]);
+      expect(strip.todayIndex, 3, reason: 'the fixtures\' day is a Thursday');
+      expect(strip.semanticLabel, contains('Pazartesi, Çarşamba'));
+      // The day says what it is about, never a count.
+      expect(find.text('Bugün takdir günü.'), findsOne);
+      expect(find.textContaining('gün üst üste'), findsNothing);
+    });
+
+    testWidgets('an older server without the week: no strip', (tester) async {
+      final env = await _env(_day(Fixtures.todayPayload(), rounds()));
+      await pumpScreen(tester, env.scope(const TodayScreen()));
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byType(TodayWeekStrip), findsNothing);
+    });
+
+    test('the payload reads the week and the open slots of the free plan', () {
+      final w = TodayWeek.fromJson(const {
+        'start': '2026-11-09',
+        'days': [true, false, false, false, false, false, false],
+      });
+      expect(w.start, DateTime(2026, 11, 9));
+      expect(w.days.first, isTrue);
+      final a = TodayAccess.fromJson(const {
+        'state': 'free',
+        'free_slots': ['quiz', 'question'],
+        'locked': ['game'],
+      });
+      expect(a.freeSlots, {'quiz', 'question'});
+      expect(a.locked, {'game'});
     });
   });
 
@@ -340,7 +388,7 @@ void main() {
       await container.read(todayControllerProvider.notifier).refresh();
       await tester.pump(const Duration(seconds: 1));
       expect(light, 1, reason: 'my part of the question is done');
-      expect(_rail(tester).first, RailState.mine);
+      expect(_path(tester)[1], RailState.mine);
     });
   });
 }

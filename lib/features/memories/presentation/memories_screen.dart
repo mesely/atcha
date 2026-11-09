@@ -19,6 +19,7 @@ import '../../session/presentation/session_controller.dart';
 import '../data/history_repository.dart';
 import '../domain/memory.dart';
 import '../domain/memory_albums.dart';
+import 'answer_echo.dart';
 import 'memory_providers.dart';
 import 'memory_resurfacing.dart';
 import 'memory_suggestions.dart';
@@ -108,7 +109,10 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
         ),
       ];
     } else if (memories.isEmpty && days.isEmpty) {
-      lead = [SliverToBoxAdapter(child: _EmptyInvite(onAdd: add))];
+      lead = [
+        SliverToBoxAdapter(child: _EmptyInvite(onAdd: add)),
+        const SliverToBoxAdapter(child: AnswerEchoPaper()),
+      ];
     } else {
       final start = session?.couple?.relationshipStart;
       final albums = albumsFor(memories, start);
@@ -123,6 +127,7 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
             ];
       lead = [
         SliverToBoxAdapter(child: _PromptPaper(onAdd: add)),
+        const SliverToBoxAdapter(child: AnswerEchoPaper()),
         if (rewindAlbum != null)
           SliverToBoxAdapter(
             child: Padding(

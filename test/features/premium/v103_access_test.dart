@@ -17,6 +17,7 @@ import 'package:atcha/features/session/presentation/session_controller.dart';
 import 'package:atcha/features/today/domain/today_payload.dart';
 import 'package:atcha/features/today/presentation/today_screen.dart';
 import 'package:atcha/features/today/presentation/widgets/daily_question_invitation.dart';
+import 'package:atcha/features/today/presentation/widgets/today_flow.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -146,7 +147,8 @@ void main() {
     );
   }
   testWidgets(
-    'Today puts the free game first; locked question and quiz follow as rows',
+    'Today on an older server\'s free plan (game open, question and quiz '
+    'closed): the path says what is closed, the open game stays one tap away',
     (tester) async {
       final raw = Fixtures.todayPayload().toJson();
       final payload = TodayPayload.fromJson({
@@ -166,17 +168,27 @@ void main() {
       await env.init();
       await pumpScreen(tester, env.scope(const TodayScreen()));
       await tester.pump(const Duration(seconds: 1));
-      // The open one leads; what the free plan keeps closed sinks below it,
-      // still itself (named, marked Atcha+), never an empty placeholder.
-      expect(find.byKey(const ValueKey('today-focus-game')), findsOne);
-      final focus = tester.getRect(
-        find.byKey(const ValueKey('today-focus-game')),
+      // Closed steps are still themselves (named, marked Atcha+), never an
+      // empty placeholder; the one action says why it asks for Atcha+.
+      final steps = tester
+          .widget<TodayFlowCard>(find.byType(TodayFlowCard))
+          .steps;
+      expect([for (final s in steps) s.locked], [true, true, false]);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('today-flow')),
+          matching: find.byType(AtchaPlusPill),
+        ),
+        findsNWidgets(2),
       );
-      final question = tester.getRect(
-        find.byKey(const ValueKey('today-row-question')),
+      // The open game is the encore row, without a lock.
+      final game = find.byKey(const ValueKey('today-row-game'));
+      expect(game, findsOne);
+      expect(
+        find.descendant(of: game, matching: find.textContaining('Atcha+')),
+        findsNothing,
       );
-      expect(focus.top, lessThan(question.top));
-      expect(find.byKey(const ValueKey('today-row-quiz')), findsOne);
+      expect(tester.takeException(), isNull);
     },
   );
   testWidgets('free Explore marks visible families; paid keeps them open', (

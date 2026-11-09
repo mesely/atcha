@@ -25,6 +25,7 @@ class TodayPayload {
     this.access,
     this.talkTopics = const [],
     this.habitHour,
+    this.week,
   });
 
   /// Parses the cache/transport document produced by [toJson].
@@ -64,6 +65,9 @@ class TodayPayload {
           : null,
       talkTopics: TalkTopic.listFromJson(today['talk_topics']),
       habitHour: (today['habit_hour'] as num?)?.toInt(),
+      week: today['week'] is Map
+          ? TodayWeek.fromJson((today['week']! as Map).cast())
+          : null,
     );
   }
 
@@ -109,6 +113,10 @@ class TodayPayload {
   /// The hour you usually answer (couple time zone), once there is a habit.
   final int? habitHour;
 
+  /// This week, Monday first: the days the two of you both took part in
+  /// something. Null from an older server or cache (the strip is hidden).
+  final TodayWeek? week;
+
   /// Whether Today's [slot] (`question`, `quiz`, `game`) is locked.
   bool locked(String slot) => access?.locked.contains(slot) ?? false;
 
@@ -138,6 +146,7 @@ class TodayAccess {
     required this.order,
     required this.locked,
     this.freeSlot,
+    this.freeSlots = const {},
     this.previewExpiresAt,
   });
 
@@ -146,6 +155,9 @@ class TodayAccess {
     order: [for (final s in (json['order'] as List?) ?? const []) '$s'],
     locked: {for (final s in (json['locked'] as List?) ?? const []) '$s'},
     freeSlot: json['free_slot'] as String?,
+    freeSlots: {
+      for (final s in (json['free_slots'] as List?) ?? const []) '$s',
+    },
     previewExpiresAt: json['preview_expires_at'] is String
         ? DateTime.tryParse(json['preview_expires_at']! as String)
         : null,
@@ -160,9 +172,28 @@ class TodayAccess {
   /// The experiences the free plan keeps closed today.
   final Set<String> locked;
 
-  /// The one that is open on the free plan.
+  /// The one that is open on the free plan (older servers).
   final String? freeSlot;
+
+  /// The ones open on the free plan: the warm-up and the question (1.2).
+  final Set<String> freeSlots;
   final DateTime? previewExpiresAt;
 
   bool get freePlan => state == 'free';
+}
+
+/// The week strip's data: Monday's date and, for each of the seven days,
+/// whether the two of you both took part in something that day. There is no
+/// count and no "missed" state: an empty day is just an empty day.
+@immutable
+class TodayWeek {
+  const TodayWeek({required this.start, required this.days});
+
+  factory TodayWeek.fromJson(Map<String, Object?> json) => TodayWeek(
+    start: DateTime.tryParse('${json['start']}'),
+    days: [for (final d in (json['days'] as List?) ?? const []) d == true],
+  );
+
+  final DateTime? start;
+  final List<bool> days;
 }

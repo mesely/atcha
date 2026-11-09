@@ -19,7 +19,7 @@ void main() {
     );
     expect(
       todaySummary([TodayStep.both, TodayStep.both, TodayStep.both]),
-      'Bugün üçünü de birlikte bitirdiniz.',
+      'Bugünün turunu birlikte bitirdiniz.',
     );
     // All three open: a warm invitation, not a list of what is left.
     expect(

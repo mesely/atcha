@@ -28,6 +28,7 @@ import 'hub/explore_search.dart';
 import 'hub/explore_time_chips.dart';
 import 'hub/play_visuals.dart';
 import 'hub/theme_providers.dart';
+import 'hub/today_topic_continue.dart';
 import 'hub/together_suggestion.dart';
 import 'hub/topic_tiles.dart';
 import 'play_providers.dart';
@@ -235,6 +236,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
           // next step: a topic, where you are in it, one tap to play.
           padded(const MonthlyReviewEntryCard()),
           const SizedBox(height: 12),
+          padded(const TodayTopicContinue()),
           padded(const ExploreTimeChips()),
           const SizedBox(height: 21),
           padded(BondHero(locked: locked)),

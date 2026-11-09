@@ -39,9 +39,14 @@ const roundStatusPollInterval = Duration(seconds: 20);
 /// Answers go through the outbox, so the round moves on offline and
 /// nothing picked is lost.
 class SessionScreen extends ConsumerStatefulWidget {
-  const SessionScreen({super.key, required this.activityId});
+  const SessionScreen({super.key, required this.activityId, this.thenItemId});
 
   final String activityId;
+
+  /// Today's flow (1.2): the warm-up hands over to the day's question. Once
+  /// your last card is sent, the round offers this item next instead of its
+  /// result (which is still one tap away on Today).
+  final String? thenItemId;
 
   @override
   ConsumerState<SessionScreen> createState() => _SessionScreenState();
@@ -360,6 +365,12 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
         myName: myName,
         partnerName: partnerName,
       );
+    } else if (_finished && widget.thenItemId != null) {
+      body = _FlowBridge(
+        onNext: () =>
+            context.pushReplacement(Routes.answer(widget.thenItemId!)),
+        onLater: () => unawaited(Navigator.of(context).maybePop()),
+      );
     } else if (delivering) {
       // Your last answers are still on their way: the result opens once
       // the server has them all.
@@ -533,6 +544,50 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
 
 /// A quiet way around the round ("Önceki", "Atla"): the board's dashed link,
 /// dimmed while there is nowhere to go.
+/// The warm-up is done: the day's question is next. An invitation with one
+/// way on and one way out, never an automatic jump.
+class _FlowBridge extends StatelessWidget {
+  const _FlowBridge({required this.onNext, required this.onLater});
+
+  final VoidCallback onNext;
+  final VoidCallback onLater;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final at = context.at;
+    return AtPage(
+      key: const ValueKey('flow-bridge'),
+      exit: AtchaPageExit.close,
+      children: [
+        const SizedBox(height: 24),
+        const Center(child: AtObject('letter', AtHue.saffron, size: 96)),
+        const SizedBox(height: 22),
+        AtEyebrow(l10n.flowBridgeEyebrow),
+        const SizedBox(height: 8),
+        Text.rich(
+          atRich(l10n.flowBridgeTitle, AtType.h2.copyWith(color: at.ivory)),
+          textScaler: AtchaType.displayScaler(context),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          l10n.flowBridgeBody,
+          style: AtType.small.copyWith(color: at.ivory2),
+        ),
+        const SizedBox(height: 28),
+        AtButton(
+          key: const ValueKey('flow-bridge-next'),
+          label: l10n.flowBridgeNext,
+          kind: AtButtonKind.canvas,
+          onPressed: onNext,
+        ),
+        const SizedBox(height: 6),
+        Center(child: AtLink(l10n.flowBridgeLater, onPressed: onLater)),
+      ],
+    );
+  }
+}
+
 class _RoundLink extends StatelessWidget {
   const _RoundLink({required this.label, required this.onPressed});
 

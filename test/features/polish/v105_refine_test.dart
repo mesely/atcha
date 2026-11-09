@@ -145,7 +145,11 @@ void main() {
 
   test('every "partnerin" form takes the name in its own case (1.2)', () {
     expect(
-      personalizePrompt('Partnerinle en son ne zaman dans ettin?', 'Hilal', 'tr'),
+      personalizePrompt(
+        'Partnerinle en son ne zaman dans ettin?',
+        'Hilal',
+        'tr',
+      ),
       "Hilal'le en son ne zaman dans ettin?",
     );
     expect(
@@ -157,7 +161,11 @@ void main() {
       "Ahmet'ten duymak istediğin cümle?",
     );
     expect(
-      personalizePrompt('Partnerinin sesi ve partnerine bir not.', 'Hilal', 'tr'),
+      personalizePrompt(
+        'Partnerinin sesi ve partnerine bir not.',
+        'Hilal',
+        'tr',
+      ),
       "Hilal'in sesi ve Hilal'e bir not.",
     );
   });
@@ -171,7 +179,7 @@ void main() {
     );
     const all = [TodayStep.both, TodayStep.both, TodayStep.both];
     expect(todayAllDone(all), isTrue);
-    expect(todaySummary(all), 'Bugün üçünü de birlikte bitirdiniz.');
+    expect(todaySummary(all), 'Bugünün turunu birlikte bitirdiniz.');
   });
 
   test('Today art follows the topic, inside one pool', () {

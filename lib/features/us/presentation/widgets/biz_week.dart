@@ -23,8 +23,10 @@ class BizWeek extends ConsumerWidget {
     final l10n = context.l10n;
     if (week.answers > 0) {
       final base = l10n.weeklyInsightAnswers(week.answers);
-      return week.same > 0
-          ? '$base ${l10n.weeklyInsightSame(week.same)}'
+      // 1.2: differences are where the conversation is (Neşter §1); the
+      // week never counts sameness as a success.
+      return week.different > 0
+          ? '$base ${l10n.weeklyInsightDifferent(week.different)}'
           : base;
     }
     if (week.games > 0) return l10n.weeklyInsightPlay(week.games);
