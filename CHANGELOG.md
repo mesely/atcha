@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.2.0+55 — Ateş Yolu yeniden tasarım (2026-11-11)
+
+### Değişti
+- **Tahta**
+  - 40 kare artık ekrana sığan, kıvrılan bir yol üzerinde (5 sütun × 8 sıra). Tahtayı kaydırmak ya da yakınlaştırmak gerekmez.
+  - Karelerin üzerinde metin yok, yalnızca numara ve tür ikonu var. Bir kareye dokununca kare kart olarak açılır.
+  - Renkler karenin türünü gösterir:
+    - Her destenin kendi rengi var ve deste kareleri küçük kartlar olarak çizilir (Ateş mercan, Soru lavanta, Cesaret çini mavisi, Yakın Poz gül).
+    - Görev kareleri fildişi, hareket kareleri adaçayı yeşili.
+    - Köşeler renklidir: Başlangıç altın, Kafes kırmızı, mola köşesi kraft.
+  - Noktalı bir çizgi yolu ve Başlangıç'a dönüşü gösterir.
+  - Taşlar kareden kareye zıplayarak ilerler; sırası gelenin taşı büyür ve altın bir halkayla çevrilir.
+- **Kartlar**
+  - Kart, tahtanın üstünde bir tepside açılır. "Tahtaya bak" ile kenara alınıp "Kartı aç" ile yeniden açılabilir; çevrilmiş kart açık kalır.
+  - Deste kartları kapalı gelir: önce destenin kendi sırtı görünür, "Kartı çevir" ile kart açılır.
+  - Kartın yüzü düzenlendi: üstte destenin renginde bir bant, sonra kartın adı, metni ve süresi; Cesaret kartlarında içkisiz alternatif ayrı bir kutuda.
+  - Seçenekler önem sırasına göre dizildi: önce Yaptık, sonra Alternatif ya da yudum, en altta Sürpriz kart, Başka kart ve Pas.
+- **Sürpriz kart (yeni):** Görev karelerinde kare görevinin yerine bir kez kapalı bir Ateş kartı çekilebilir (`20261111000300_v120_board_surprise`).
+- **Animasyon**
+  - Zar önce hafifçe çöker, sonra fırlar, döner ve her düşüşte sekerek durur.
+  - Sıra geçince "Sıra sende" ya da "Sıra Hilal için" diye kısa bir şerit çıkar.
+  - Oyun bitince kutlama gösterilir.
+  - Hareketi azaltma ayarı açıksa animasyonlar oynatılmaz.
+- **Görsel:**
+  - Kart sırtı, deste kareleri, yol çizgisi ve zar kodla çizildi.
+  - Atcha'nın kâğıt dokusu ve Hilo & Selo sahnesi kullanıldı.
+  - Açılış ekranında destelerin anlamını gösteren bir açıklama var.
+
+### Bilinen
+- Yakın Poz kartlarında görsel yok. Pozisyonlar özgün; masaüstündeki PDF, isimsiz ve filigranlı üçüncü taraf çizimler içerdiği için kullanılmadı.
+
 ## 1.2.0+54 — Ateş Yolu (2026-11-11)
 
 ### Eklendi
