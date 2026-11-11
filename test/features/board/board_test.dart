@@ -16,7 +16,6 @@ import 'board_fakes.dart';
 Future<void> pumpBoard(
   WidgetTester tester,
   FakeBoard repo, {
-  bool test = false,
   AtchaDevice device = AtchaDevice.standard,
   bool forGolden = false,
 }) async {
@@ -30,7 +29,7 @@ Future<void> pumpBoard(
         boardContentProvider.overrideWith((ref) async => _content),
         boardSignalProvider.overrideWithValue(const NoBoardSignal()),
       ],
-      child: BoardScreen(test: test),
+      child: const BoardScreen(),
     ),
     device: device,
     forGolden: forGolden,
@@ -287,7 +286,11 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       expect(find.byKey(const ValueKey('board-option-1')), findsOneWidget);
       expect(find.byKey(const ValueKey('board-sip')), findsOneWidget);
-      expect(find.byKey(const ValueKey('board-redraw')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('board-redraw')),
+        findsNothing,
+        reason: 'no second pair of options',
+      );
       expect(
         find.byKey(const ValueKey('board-skip')),
         findsOneWidget,
@@ -339,24 +342,6 @@ void main() {
         findsOneWidget,
       );
       expect(find.byKey(const ValueKey('board-done')), findsNothing);
-    });
-
-    testWidgets('test mode: one phone, both seats, the turn decides', (
-      tester,
-    ) async {
-      final repo = FakeBoard(current: boardJson(test: true, turn: 'b'));
-      await pumpBoard(tester, repo, test: true);
-      expect(find.byKey(const ValueKey('board-test-switch')), findsOneWidget);
-      expect(find.textContaining('Oyuncu'), findsNothing, reason: 'real names');
-      expect(
-        find.byKey(const ValueKey('board-roll')),
-        findsOneWidget,
-        reason: 'the tester plays B too',
-      );
-      repo.next = boardJson(test: true, turn: 'b', seq: 2);
-      await tester.tap(find.byKey(const ValueKey('board-roll')));
-      await tester.pump(const Duration(milliseconds: 100));
-      expect(repo.calls.last, 'roll:b');
     });
 
     testWidgets('a dare square: its dare or an Ateş card; two positions', (
@@ -415,10 +400,7 @@ void main() {
           'assets/board/poz/p002.webp',
         ]),
       );
-      await tester.ensureVisible(find.byKey(const ValueKey('board-redraw')));
-      await tester.tap(find.byKey(const ValueKey('board-redraw')));
-      await tester.pump(const Duration(milliseconds: 200));
-      expect(repo.calls.last, 'resolve:redraw:null');
+      expect(find.byKey(const ValueKey('board-redraw')), findsNothing);
     });
 
     testWidgets('every square is on screen and can be opened, no panning', (

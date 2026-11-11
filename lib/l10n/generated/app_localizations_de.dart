@@ -7412,17 +7412,35 @@ class AppLocalizationsDe extends AppLocalizations {
       'Finali yazı tura seçti. Sizce doğru mu seçti?';
 
   @override
-  String get boardTitle => 'Ateş Yolu';
-
-  @override
-  String get boardTestTitle => 'Ateş Yolu · test';
+  String get boardTitle => 'Atchapoly';
 
   @override
   String get boardEntryLine =>
-      'Zar, kart ve biraz cesaret; yalnızca ikiniz için.';
+      'İkiniz için bir masa oyunu: zar, kart ve biraz cesaret.';
 
   @override
-  String get boardTestEntry => 'Test modu (iki oyuncu bu telefonda)';
+  String get boardLockedLineMine =>
+      'Yetişkinler için; Yakınlık paketi ikinizde de açık olunca başlar.';
+
+  @override
+  String boardLockedLinePartner(String name) {
+    return 'Senin tarafın açık; $name da Yakınlık paketini açınca başlar.';
+  }
+
+  @override
+  String get boardLockedTitle => 'Atchapoly 18+';
+
+  @override
+  String get boardLockedBodyMine =>
+      'Oyunda yakın kartlar ve pozisyon çizimleri var. Ayarlar’daki “Yakınlık paketi (18+)” ikinizde de açık olunca buradan başlar.';
+
+  @override
+  String boardLockedBodyPartner(String name) {
+    return 'Senin tarafın açık. $name da Ayarlar’dan “Yakınlık paketi (18+)”i açınca oyun buradan başlar.';
+  }
+
+  @override
+  String get boardLockedSettings => 'Ayarlara git';
 
   @override
   String get boardIntro =>
@@ -7444,13 +7462,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get boardOpen => 'Oyunu kur';
 
   @override
-  String get boardTestOpen => 'Test oyununu kur';
-
-  @override
   String get boardConsent => 'Pas her zaman var; oyun istendiği an biter.';
-
-  @override
-  String get boardTestActing => 'Oynayan:';
 
   @override
   String get boardTurnNow => 'Sıra sende';
@@ -7485,16 +7497,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String boardInvitedBy(String name) {
-    return '$name seni Ateş Yolu’na çağırıyor';
+    return '$name seni Atchapoly’ye çağırıyor';
   }
 
   @override
   String get boardRoll => 'Zarı at';
-
-  @override
-  String boardRollAs(String name) {
-    return '$name için zarı at';
-  }
 
   @override
   String boardWaitingRoll(String name) {
@@ -7574,9 +7581,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String boardSip(int sip) {
     return 'Yerine $sip yudum';
   }
-
-  @override
-  String get boardRedraw => 'İki yeni seçenek';
 
   @override
   String get boardSkip => 'Pas';

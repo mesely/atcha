@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0+57 — Atchapoly (2026-11-11)
+
+### Değişti
+- Oyunun adı **Atchapoly** (Ateş Yolu yerine): Keşfet kartı, oyun başlığı, tahtanın ortası ve davet bildirimi.
+- "İki yeni seçenek" kaldırıldı: karede çıkan iki seçenekten biri seçilir ya da Pas denir.
+- **Keşfet:** Atchapoly kartı her zaman görünür.
+  - İkiniz de Yakınlık paketini (18+) açtıysanız oyunu açar.
+  - Değilse eksik tarafı söyler ("Senin tarafın açık; Hilal da açınca başlar" ya da "ikinizde de açık olunca başlar") ve dokununca açıklama ile "Ayarlara git" gelir.
+
+### Kaldırıldı
+- Test modu (iki koltuk tek telefonda) uygulamadan kaldırıldı; oyun yalnızca iki telefonla, gerçek oyun olarak oynanır.
+
 ## 1.2.0+56 — Ateş Yolu: klasik tahta, iki seçenek, pozisyon görselleri (2026-11-11)
 
 ### Değişti

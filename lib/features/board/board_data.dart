@@ -344,12 +344,6 @@ final boardRepositoryProvider = Provider<BoardRepository>(
   (ref) => SupabaseBoardRepository(ref.watch(supabaseClientProvider)),
 );
 
-/// The test mode (both seats on one phone) is offered only when the server
-/// says this account may use it.
-final boardTesterProvider = FutureProvider.autoDispose<bool>(
-  (ref) => ref.watch(boardRepositoryProvider).isTester(),
-);
-
 /// A fresh request id for each tap (the server ignores the same id twice).
 String boardRequestId() {
   final r = math.Random.secure();

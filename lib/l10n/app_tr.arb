@@ -4661,19 +4661,35 @@
   "settingsSceneFigures": "Sahnelerde Hilo & Selo",
   "settingsSceneFiguresDetail": "Kapalıyken sahnelerde bir çift yerine küçük kâğıt nesneler görünür. Yalnızca bu telefonda.",
   "quizChampionCoin": "Finali yazı tura seçti. Sizce doğru mu seçti?",
-  "boardTitle": "Ateş Yolu",
-  "boardTestTitle": "Ateş Yolu · test",
-  "boardEntryLine": "Zar, kart ve biraz cesaret; yalnızca ikiniz için.",
-  "boardTestEntry": "Test modu (iki oyuncu bu telefonda)",
+  "boardTitle": "Atchapoly",
+  "boardEntryLine": "İkiniz için bir masa oyunu: zar, kart ve biraz cesaret.",
+  "boardLockedLineMine": "Yetişkinler için; Yakınlık paketi ikinizde de açık olunca başlar.",
+  "boardLockedLinePartner": "Senin tarafın açık; {name} da Yakınlık paketini açınca başlar.",
+  "@boardLockedLinePartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boardLockedTitle": "Atchapoly 18+",
+  "boardLockedBodyMine": "Oyunda yakın kartlar ve pozisyon çizimleri var. Ayarlar’daki “Yakınlık paketi (18+)” ikinizde de açık olunca buradan başlar.",
+  "boardLockedBodyPartner": "Senin tarafın açık. {name} da Ayarlar’dan “Yakınlık paketi (18+)”i açınca oyun buradan başlar.",
+  "@boardLockedBodyPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boardLockedSettings": "Ayarlara git",
   "boardIntro": "Zar atılır, taş ilerler. Her karede iki seçenek çıkar; biri seçilir, yapılır, puanı yazılır.",
   "boardLength": "Ne kadar sürsün?",
   "boardLengthShort": "Kısa · 20 puan",
   "boardLengthMid": "Orta · 30 puan",
   "boardLengthLong": "Uzun · 45 puan",
   "boardOpen": "Oyunu kur",
-  "boardTestOpen": "Test oyununu kur",
   "boardConsent": "Pas her zaman var; oyun istendiği an biter.",
-  "boardTestActing": "Oynayan:",
   "boardTurnNow": "Sıra sende",
   "boardAlev": "{alev}/{target} puan",
   "@boardAlev": {
@@ -4700,7 +4716,7 @@
     }
   },
   "boardInviteSent": "Davet gitti",
-  "boardInvitedBy": "{name} seni Ateş Yolu’na çağırıyor",
+  "boardInvitedBy": "{name} seni Atchapoly’ye çağırıyor",
   "@boardInvitedBy": {
     "placeholders": {
       "name": {
@@ -4709,14 +4725,6 @@
     }
   },
   "boardRoll": "Zarı at",
-  "boardRollAs": "{name} için zarı at",
-  "@boardRollAs": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "boardWaitingRoll": "Sıra {name} için",
   "@boardWaitingRoll": {
     "placeholders": {
@@ -4816,7 +4824,6 @@
       }
     }
   },
-  "boardRedraw": "İki yeni seçenek",
   "boardSkip": "Pas",
   "boardOk": "Devam",
   "boardWinner": "{name} kazandı",

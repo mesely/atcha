@@ -23,13 +23,8 @@ import 'widgets/board_view.dart';
 /// Layout: the players, the whole board (it fits the screen, no panning), one
 /// action bar. A square's content is never on the board: it opens as a card
 /// over the board, which can be put aside and opened again.
-///
-/// [test] opens the tester's own game, in which this phone holds both seats
-/// (only for an account the server lists; the server checks every action).
 class BoardScreen extends ConsumerStatefulWidget {
-  const BoardScreen({super.key, this.test = false});
-
-  final bool test;
+  const BoardScreen({super.key});
 
   @override
   ConsumerState<BoardScreen> createState() => _BoardScreenState();
@@ -57,9 +52,6 @@ class _BoardScreenState extends ConsumerState<BoardScreen>
   // "Sıra Hilal'de": a short banner when the turn passes.
   String? _banner;
   Timer? _bannerTimer;
-
-  // test mode: whose eyes the lobby uses (the actions are always the turn's)
-  String _viewSeat = 'a';
 
   String? _couple;
   StreamSubscription<void>? _changes;
@@ -113,9 +105,7 @@ class _BoardScreenState extends ConsumerState<BoardScreen>
 
   Future<void> _load() async {
     try {
-      final g = await ref
-          .read(boardRepositoryProvider)
-          .state(test: widget.test);
+      final g = await ref.read(boardRepositoryProvider).state();
       if (!mounted) return;
       _apply(g);
     } on Object catch (e) {
@@ -261,26 +251,17 @@ class _BoardScreenState extends ConsumerState<BoardScreen>
     }
   }
 
-  String? get _seatArg {
-    final g = _game;
-    if (g == null || !g.testMode) return null;
-    return g.status == 'lobby' ? _viewSeat : g.turn;
-  }
+  Future<void> _open() => _act((r) => r.open(target: _target));
 
-  Future<void> _open() =>
-      _act((r) => r.open(test: widget.test, target: _target));
-
-  Future<void> _ready(bool on) =>
-      _act((r) => r.ready(_game!.id, ready: on, seat: _seatArg));
+  Future<void> _ready(bool on) => _act((r) => r.ready(_game!.id, ready: on));
 
   Future<void> _roll() {
     unawaited(AtchaHaptics.light());
-    return _act((r) => r.roll(_game!.id, boardRequestId(), seat: _seatArg));
+    return _act((r) => r.roll(_game!.id, boardRequestId()));
   }
 
-  Future<void> _resolve(String action) => _act(
-    (r) => r.resolve(_game!.id, action, boardRequestId(), seat: _seatArg),
-  );
+  Future<void> _resolve(String action) =>
+      _act((r) => r.resolve(_game!.id, action, boardRequestId()));
 
   Future<void> _leave() async {
     final g = _game;
@@ -317,7 +298,6 @@ class _BoardScreenState extends ConsumerState<BoardScreen>
         ? l10n.partnerFallbackName
         : partner;
     final g = _game;
-    // test mode: this phone holds both seats, yours (a) and your partner's (b)
     return g == null || g.testMode || g.mySeat == 'a'
         ? {'a': myName, 'b': theirs}
         : {'a': theirs, 'b': myName};
@@ -347,7 +327,6 @@ class _BoardScreenState extends ConsumerState<BoardScreen>
       body = _Intro(
         target: _target,
         busy: _busy,
-        test: widget.test,
         onTarget: (t) => setState(() => _target = t),
         onOpen: _open,
       );
@@ -453,11 +432,9 @@ class _BoardScreenState extends ConsumerState<BoardScreen>
             names: names,
             busy: _busy || _animating,
             notice: _notice,
-            viewSeat: _viewSeat,
             cardAside: g.phase == 'event' && !_animating && _asideSeq == g.seq,
             eventLabel: view?.eyebrow,
             onReopen: () => setState(() => _asideSeq = null),
-            onViewSeat: (s) => setState(() => _viewSeat = s),
             onReady: _ready,
             onInvite: _invite,
             onRoll: _roll,
@@ -496,7 +473,7 @@ class _BoardScreenState extends ConsumerState<BoardScreen>
                         ),
                         Expanded(
                           child: Text(
-                            widget.test ? l10n.boardTestTitle : l10n.boardTitle,
+                            l10n.boardTitle,
                             textAlign: TextAlign.center,
                             style: AtType.cap.copyWith(
                               color: at.ivory2,
@@ -664,14 +641,12 @@ class _Intro extends StatelessWidget {
   const _Intro({
     required this.target,
     required this.busy,
-    required this.test,
     required this.onTarget,
     required this.onOpen,
   });
 
   final int target;
   final bool busy;
-  final bool test;
   final ValueChanged<int> onTarget;
   final VoidCallback onOpen;
 
@@ -721,7 +696,7 @@ class _Intro extends StatelessWidget {
         AtButton(
           key: const ValueKey('board-open'),
           kind: AtButtonKind.canvas,
-          label: test ? l10n.boardTestOpen : l10n.boardOpen,
+          label: l10n.boardOpen,
           onPressed: busy ? null : onOpen,
         ),
         const SizedBox(height: 10),
@@ -826,11 +801,9 @@ class _ActionBar extends StatelessWidget {
     required this.names,
     required this.busy,
     required this.notice,
-    required this.viewSeat,
     required this.cardAside,
     required this.eventLabel,
     required this.onReopen,
-    required this.onViewSeat,
     required this.onReady,
     required this.onInvite,
     required this.onRoll,
@@ -840,11 +813,9 @@ class _ActionBar extends StatelessWidget {
   final Map<String, String> names;
   final bool busy;
   final String? notice;
-  final String viewSeat;
   final bool cardAside;
   final String? eventLabel;
   final VoidCallback onReopen;
-  final ValueChanged<String> onViewSeat;
   final ValueChanged<bool> onReady;
   final VoidCallback onInvite;
   final VoidCallback onRoll;
@@ -857,38 +828,8 @@ class _ActionBar extends StatelessWidget {
     final turn = g.turn ?? 'a';
     final children = <Widget>[];
 
-    if (g.testMode && g.status != 'finished') {
-      children.add(
-        Padding(
-          padding: const EdgeInsets.only(bottom: 10),
-          child: Row(
-            key: const ValueKey('board-test-switch'),
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                l10n.boardTestActing,
-                style: AtType.cap.copyWith(color: at.ivory3),
-              ),
-              const SizedBox(width: 8),
-              for (final s in const ['a', 'b'])
-                Padding(
-                  padding: const EdgeInsets.only(left: 6),
-                  child: AtChip(
-                    names[s]!,
-                    key: ValueKey('board-test-seat-$s'),
-                    on: g.status == 'lobby' ? viewSeat == s : turn == s,
-                    hue: AtHue.lav,
-                    onPressed: g.status == 'lobby' ? () => onViewSeat(s) : null,
-                  ),
-                ),
-            ],
-          ),
-        ),
-      );
-    }
-
     if (g.status == 'lobby') {
-      final meSeat = g.testMode ? viewSeat : (g.mySeat ?? 'a');
+      final meSeat = g.mySeat ?? 'a';
       final imReady = g.ready.contains(meSeat);
       children.addAll([
         Text(
@@ -978,7 +919,7 @@ class _ActionBar extends StatelessWidget {
           AtButton(
             key: const ValueKey('board-roll'),
             kind: AtButtonKind.canvas,
-            label: g.testMode ? l10n.boardRollAs(names[turn]!) : l10n.boardRoll,
+            label: l10n.boardRoll,
             onPressed: busy ? null : onRoll,
           ),
         );

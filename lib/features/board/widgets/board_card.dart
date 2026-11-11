@@ -400,7 +400,7 @@ class BoardCardFace extends StatelessWidget {
 
 /// The square's event over the board. When points are at stake it offers
 /// two options, each one line (or a position's picture): the turn owner
-/// taps one, does it and says Yaptık; once, two new options; Pas, always.
+/// taps one, does it and says Yaptık; Pas, always.
 /// The partner sees the same options and waits. The tray can be put aside to
 /// look at the board and opened again.
 class BoardEventSheet extends StatefulWidget {
@@ -569,14 +569,6 @@ class _BoardEventSheetState extends State<BoardEventSheet> {
                   l10n.boardSip(v.sip!),
                   key: const ValueKey('board-sip'),
                   onPressed: widget.busy ? null : () => widget.onResolve('sip'),
-                ),
-              if (v.choice && v.canRedraw)
-                AtLink(
-                  l10n.boardRedraw,
-                  key: const ValueKey('board-redraw'),
-                  onPressed: widget.busy
-                      ? null
-                      : () => widget.onResolve('redraw'),
                 ),
               AtLink(
                 l10n.boardSkip,

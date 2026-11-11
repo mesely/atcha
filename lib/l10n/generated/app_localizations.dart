@@ -12003,26 +12003,50 @@ abstract class AppLocalizations {
   /// No description provided for @boardTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Ateş Yolu'**
+  /// **'Atchapoly'**
   String get boardTitle;
-
-  /// No description provided for @boardTestTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ateş Yolu · test'**
-  String get boardTestTitle;
 
   /// No description provided for @boardEntryLine.
   ///
   /// In tr, this message translates to:
-  /// **'Zar, kart ve biraz cesaret; yalnızca ikiniz için.'**
+  /// **'İkiniz için bir masa oyunu: zar, kart ve biraz cesaret.'**
   String get boardEntryLine;
 
-  /// No description provided for @boardTestEntry.
+  /// No description provided for @boardLockedLineMine.
   ///
   /// In tr, this message translates to:
-  /// **'Test modu (iki oyuncu bu telefonda)'**
-  String get boardTestEntry;
+  /// **'Yetişkinler için; Yakınlık paketi ikinizde de açık olunca başlar.'**
+  String get boardLockedLineMine;
+
+  /// No description provided for @boardLockedLinePartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin tarafın açık; {name} da Yakınlık paketini açınca başlar.'**
+  String boardLockedLinePartner(String name);
+
+  /// No description provided for @boardLockedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atchapoly 18+'**
+  String get boardLockedTitle;
+
+  /// No description provided for @boardLockedBodyMine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyunda yakın kartlar ve pozisyon çizimleri var. Ayarlar’daki “Yakınlık paketi (18+)” ikinizde de açık olunca buradan başlar.'**
+  String get boardLockedBodyMine;
+
+  /// No description provided for @boardLockedBodyPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin tarafın açık. {name} da Ayarlar’dan “Yakınlık paketi (18+)”i açınca oyun buradan başlar.'**
+  String boardLockedBodyPartner(String name);
+
+  /// No description provided for @boardLockedSettings.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlara git'**
+  String get boardLockedSettings;
 
   /// No description provided for @boardIntro.
   ///
@@ -12060,23 +12084,11 @@ abstract class AppLocalizations {
   /// **'Oyunu kur'**
   String get boardOpen;
 
-  /// No description provided for @boardTestOpen.
-  ///
-  /// In tr, this message translates to:
-  /// **'Test oyununu kur'**
-  String get boardTestOpen;
-
   /// No description provided for @boardConsent.
   ///
   /// In tr, this message translates to:
   /// **'Pas her zaman var; oyun istendiği an biter.'**
   String get boardConsent;
-
-  /// No description provided for @boardTestActing.
-  ///
-  /// In tr, this message translates to:
-  /// **'Oynayan:'**
-  String get boardTestActing;
 
   /// No description provided for @boardTurnNow.
   ///
@@ -12135,7 +12147,7 @@ abstract class AppLocalizations {
   /// No description provided for @boardInvitedBy.
   ///
   /// In tr, this message translates to:
-  /// **'{name} seni Ateş Yolu’na çağırıyor'**
+  /// **'{name} seni Atchapoly’ye çağırıyor'**
   String boardInvitedBy(String name);
 
   /// No description provided for @boardRoll.
@@ -12143,12 +12155,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Zarı at'**
   String get boardRoll;
-
-  /// No description provided for @boardRollAs.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name} için zarı at'**
-  String boardRollAs(String name);
 
   /// No description provided for @boardWaitingRoll.
   ///
@@ -12263,12 +12269,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Yerine {sip} yudum'**
   String boardSip(int sip);
-
-  /// No description provided for @boardRedraw.
-  ///
-  /// In tr, this message translates to:
-  /// **'İki yeni seçenek'**
-  String get boardRedraw;
 
   /// No description provided for @boardSkip.
   ///

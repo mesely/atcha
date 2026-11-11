@@ -31,7 +31,6 @@ void main() {
     FakeBoard repo,
     String name, {
     AtchaThemeVariant variant = AtchaThemeVariant.red,
-    bool test = false,
     Future<void> Function(WidgetTester tester)? before,
   }) async {
     await pumpScreen(
@@ -50,7 +49,7 @@ void main() {
             (ref) => const AssetImage('assets/atcha/cast/avatar_hilo.webp'),
           ),
         ],
-        child: BoardScreen(test: test),
+        child: const BoardScreen(),
       ),
       variant: variant,
       forGolden: true,
@@ -218,22 +217,6 @@ void main() {
         ),
       ),
       'lobby',
-    );
-  });
-
-  testWidgets('your roll, test mode', (tester) async {
-    await shot(
-      tester,
-      FakeBoard(
-        current: boardJson(
-          test: true,
-          turn: 'b',
-          pos: {'a': 12, 'b': 7},
-          alev: {'a': 14, 'b': 11},
-        ),
-      ),
-      'test_roll',
-      test: true,
     );
   });
 

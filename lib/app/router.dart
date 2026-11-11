@@ -123,7 +123,6 @@ abstract final class Routes {
 
   /// Ateş Yolu, the board game for two (and the tester's own test game).
   static const board = '/play/board';
-  static const boardTest = '/play/board?test=1';
   static const capsule = '/us/capsule';
 
   /// The capsule straight to writing, with a suggested topic: an index of
@@ -515,10 +514,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: Routes.board,
-        pageBuilder: (context, state) => _page(
-          state,
-          BoardScreen(test: state.uri.queryParameters['test'] == '1'),
-        ),
+        pageBuilder: (context, state) => _page(state, const BoardScreen()),
       ),
       GoRoute(
         path: '/play/solo/:game',
