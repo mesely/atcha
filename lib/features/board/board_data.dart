@@ -182,6 +182,7 @@ class BoardGame {
     required this.id,
     required this.status,
     required this.testMode,
+    this.local = false,
     required this.mySeat,
     required this.seats,
     required this.ready,
@@ -207,6 +208,7 @@ class BoardGame {
       id: '${j['id']}',
       status: '${j['status']}',
       testMode: j['test_mode'] == true,
+      local: j['local'] == true,
       mySeat: j['my_seat'] as String?,
       seats: ((j['seats'] as Map?) ?? const {}).map(
         (k, v) => MapEntry('$k', '$v'),
@@ -233,6 +235,10 @@ class BoardGame {
   final String status;
   final bool testMode;
 
+  /// Played on the phone that opened it (both seats), until the partner joins
+  /// from their own phone.
+  final bool local;
+
   /// Your seat (`a` or `b`); null in test mode, where you hold both.
   final String? mySeat;
   final Map<String, String> seats;
@@ -253,12 +259,19 @@ class BoardGame {
   String? get eventKind => event['kind'] as String?;
   bool get playing => status == 'playing';
 
-  /// The seat this phone acts in now: yours, or (test mode) whoever's turn it
+  /// This phone plays both seats (it opened a game the partner has not
+  /// joined).
+  bool get bothSeatsHere => testMode || (local && mySeat == 'a');
+
+  /// The partner's phone, before joining a game played on the other phone.
+  bool get canJoin => local && mySeat == 'b' && (playing || status == 'lobby');
+
+  /// The seat this phone acts in now: yours, or (one phone) whoever's turn it
   /// is (in the lobby, [fallback]).
   String actingSeat({String fallback = 'a'}) =>
-      testMode ? (turn ?? fallback) : (mySeat ?? 'a');
+      bothSeatsHere ? (turn ?? fallback) : (mySeat ?? 'a');
 
-  bool isMyTurn() => playing && (testMode || turn == mySeat);
+  bool isMyTurn() => playing && (bothSeatsHere || (turn == mySeat && !local));
 }
 
 abstract interface class BoardRepository {
@@ -273,6 +286,7 @@ abstract interface class BoardRepository {
     String? seat,
   });
   Future<BoardGame> leave(String game);
+  Future<BoardGame> join(String game);
   Future<bool> isTester();
 }
 
@@ -329,6 +343,9 @@ class SupabaseBoardRepository implements BoardRepository {
   @override
   Future<BoardGame> leave(String game) =>
       _must('board_leave', {'p_game': game});
+
+  @override
+  Future<BoardGame> join(String game) => _must('board_join', {'p_game': game});
 
   @override
   Future<bool> isTester() async {

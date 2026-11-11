@@ -4,6 +4,7 @@ import 'package:atcha/features/board/board_data.dart';
 Map<String, Object?> boardJson({
   String status = 'playing',
   bool test = false,
+  bool local = false,
   String? mySeat = 'a',
   Set<String> ready = const {'a', 'b'},
   String? turn = 'a',
@@ -19,6 +20,7 @@ Map<String, Object?> boardJson({
   'id': 'g1',
   'status': status,
   'test_mode': test,
+  'local': local,
   'my_seat': test ? null : mySeat,
   'seats': {'a': 'u-a', 'b': test ? 'u-a' : 'u-b'},
   'ready': {for (final r in ready) r: true},
@@ -102,6 +104,12 @@ class FakeBoard implements BoardRepository {
   @override
   Future<BoardGame> leave(String game) async {
     calls.add('leave');
+    return _answer();
+  }
+
+  @override
+  Future<BoardGame> join(String game) async {
+    calls.add('join');
     return _answer();
   }
 

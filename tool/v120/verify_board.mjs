@@ -3,7 +3,9 @@
 //
 // What it proves
 //   * content: 40 squares with the four corners, every deck, ids the app asset also has;
-//   * access: a couple without intimate consent, a lone user, another couple, and a non-tester asking for test
+//   * one phone: any couple opens a local game, the opener plays both seats, the partner joins to play on two
+//     phones (then each phone only its own seat);
+//   * access: a lone user, another couple, and a non-tester asking for test
 //     mode are all refused; RLS shows a game only to its two players;
 //   * lobby: one "hazırım" does not start it, both do; the first player is the server's; one live game a couple;
 //   * turns: only the turn owner rolls and resolves, in the right phase; the same request twice changes nothing
@@ -46,7 +48,7 @@ const mk = async (n, intimate, email) => {
   return [a, b];
 };
 const [A, B] = await mk(1, true);
-const [F] = await mk(2, false);
+const [F, Fb] = await mk(2, false);
 const [X] = await mk(3, true);
 const T = U(90);
 await db.exec(`insert into auth.users (id, email) values ('${T}', 'tester@board.test');
@@ -80,9 +82,34 @@ assert.deepEqual(asset.squares.map((s) => s.kind), sq.map((s) => s.kind), 'the a
 }
 
 // ─── access ───
+// one phone: any connected couple (no intimate pack needed); the opener plays both seats until the partner joins
 await as(F);
-await rejects(q(`select public.board_open() j`), /intimate_required/, 'intimate consent from both');
 await rejects(q(`select public.board_open(true) j`), /forbidden/, 'test mode only for testers');
+{
+  let l = (await q(`select public.board_open() j`))[0].j;
+  assert.equal(l.local, true, 'a new game is played on the phone that opened it');
+  assert.equal(l.my_seat, 'a');
+  l = (await q(`select public.board_ready($1, true, 'a') j`, [l.id]))[0].j;
+  l = (await q(`select public.board_ready($1, true, 'b') j`, [l.id]))[0].j;
+  assert.equal(l.status, 'playing', 'one phone readies both seats');
+  const t0 = l.turn;
+  l = (await q(`select public.board_roll($1, $2, $3) j`, [l.id, req(), t0]))[0].j;
+  assert.equal(l.roll.seat, t0, 'the opener rolls for whoever is on turn');
+  await as(Fb);
+  await rejects(q(`select public.board_roll($1, $2) j`, [l.id, req()]), /join_first/, 'the partner joins before acting');
+  await rejects(q(`select public.board_join($1) j`, [l.id]).then(() => { throw new Error('ok'); }), /ok/, 'join works');
+  l = (await q(`select public.board_state() j`))[0].j;
+  assert.equal(l.local, false, 'joined: two phones');
+  assert.equal(l.my_seat, 'b');
+  await as(F);
+  await rejects(q(`select public.board_join($1) j`, [l.id]), /forbidden/, 'only the partner joins');
+  // after the join the opener acts only for its own seat
+  if (l.phase === 'event') {
+    const own = (await q(`select public.board_resolve($1, $2, $3, 'b') j`, [l.id, l.event.kind === 'choice' ? 'pick0' : 'ok', req()]).catch((e) => e));
+    if (l.turn === 'b') assert.match(String(own.message ?? own), /not_your_turn/, 'p_seat no longer works for the opener');
+  }
+  await q(`select public.board_leave($1) j`, [l.id]);
+}
 await as(T);
 await rejects(q(`select public.board_open() j`), /partner_required/, 'a normal game needs a partner');
 
@@ -94,6 +121,8 @@ assert.equal(g.my_seat, 'a');
 const id = g.id;
 await as(B);
 assert.equal((await q(`select public.board_open() j`))[0].j.id, id, 'one live game a couple: B joins it');
+await rejects(q(`select public.board_ready($1) j`, [id]), /join_first/, 'B joins the local game first');
+assert.equal((await q(`select public.board_join($1) j`, [id]))[0].j.local, false, 'B joined: two phones');
 // p_seat means nothing outside test mode: B asking for seat a readies B
 g = (await q(`select public.board_ready($1, true, 'a') j`, [id]))[0].j;
 assert.equal(g.ready.a, undefined, 'B could not ready A');

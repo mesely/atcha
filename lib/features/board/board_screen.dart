@@ -170,7 +170,7 @@ class _BoardScreenState extends ConsumerState<BoardScreen>
 
   void _announceTurn(BoardGame g) {
     final names = _names();
-    final mine = g.isMyTurn() && !g.testMode;
+    final mine = g.isMyTurn() && !g.bothSeatsHere;
     _bannerTimer?.cancel();
     setState(
       () => _banner = mine
@@ -253,15 +253,32 @@ class _BoardScreenState extends ConsumerState<BoardScreen>
 
   Future<void> _open() => _act((r) => r.open(target: _target));
 
+  /// The seat this phone acts for: on one phone, whoever is on turn.
+  String? get _seatArg {
+    final g = _game;
+    return g != null && g.bothSeatsHere ? g.turn : null;
+  }
+
   Future<void> _ready(bool on) => _act((r) => r.ready(_game!.id, ready: on));
+
+  /// One phone: both seats ready at once, the game starts here.
+  Future<void> _startHere() => _act((r) async {
+    final id = _game!.id;
+    await r.ready(id, seat: 'a');
+    return r.ready(id, seat: 'b');
+  });
+
+  /// The partner's phone joins the game played on the other phone.
+  Future<void> _join() => _act((r) => r.join(_game!.id));
 
   Future<void> _roll() {
     unawaited(AtchaHaptics.light());
-    return _act((r) => r.roll(_game!.id, boardRequestId()));
+    return _act((r) => r.roll(_game!.id, boardRequestId(), seat: _seatArg));
   }
 
-  Future<void> _resolve(String action) =>
-      _act((r) => r.resolve(_game!.id, action, boardRequestId()));
+  Future<void> _resolve(String action) => _act(
+    (r) => r.resolve(_game!.id, action, boardRequestId(), seat: _seatArg),
+  );
 
   Future<void> _leave() async {
     final g = _game;
@@ -436,6 +453,8 @@ class _BoardScreenState extends ConsumerState<BoardScreen>
             eventLabel: view?.eyebrow,
             onReopen: () => setState(() => _asideSeq = null),
             onReady: _ready,
+            onStartHere: _startHere,
+            onJoin: _join,
             onInvite: _invite,
             onRoll: _roll,
           ),
@@ -767,7 +786,7 @@ class _Players extends StatelessWidget {
                     ),
                     Text(
                       on
-                          ? (game.testMode || seat != game.mySeat
+                          ? (game.bothSeatsHere || seat != game.mySeat
                                 ? l10n.boardTheirTurn
                                 : l10n.boardTurnNow)
                           : l10n.boardAlev(game.alev[seat] ?? 0, game.target),
@@ -805,6 +824,8 @@ class _ActionBar extends StatelessWidget {
     required this.eventLabel,
     required this.onReopen,
     required this.onReady,
+    required this.onStartHere,
+    required this.onJoin,
     required this.onInvite,
     required this.onRoll,
   });
@@ -817,6 +838,8 @@ class _ActionBar extends StatelessWidget {
   final String? eventLabel;
   final VoidCallback onReopen;
   final ValueChanged<bool> onReady;
+  final VoidCallback onStartHere;
+  final VoidCallback onJoin;
   final VoidCallback onInvite;
   final VoidCallback onRoll;
 
@@ -828,7 +851,49 @@ class _ActionBar extends StatelessWidget {
     final turn = g.turn ?? 'a';
     final children = <Widget>[];
 
-    if (g.status == 'lobby') {
+    final partner = names[g.mySeat == 'b' ? 'a' : 'b']!;
+    if (g.canJoin) {
+      // the partner's phone: the game is played on the other phone; join it
+      children.addAll([
+        Text(
+          l10n.boardJoinLine(partner),
+          key: const ValueKey('board-join-line'),
+          textAlign: TextAlign.center,
+          style: AtType.small.copyWith(color: at.ivory2),
+        ),
+        const SizedBox(height: 10),
+        AtButton(
+          key: const ValueKey('board-join'),
+          kind: AtButtonKind.canvas,
+          label: l10n.boardJoinOwn,
+          onPressed: busy ? null : onJoin,
+        ),
+      ]);
+    } else if (g.status == 'lobby' && g.bothSeatsHere) {
+      // one phone: start here, or call the partner to their own phone
+      children.addAll([
+        Text(
+          l10n.boardLocalLine(partner),
+          textAlign: TextAlign.center,
+          style: AtType.small.copyWith(color: at.ivory2),
+        ),
+        const SizedBox(height: 10),
+        AtButton(
+          key: const ValueKey('board-start-here'),
+          kind: AtButtonKind.canvas,
+          label: l10n.boardLocalStart,
+          onPressed: busy ? null : onStartHere,
+        ),
+        const SizedBox(height: 6),
+        Center(
+          child: AtLink(
+            l10n.boardInvite(partner),
+            key: const ValueKey('board-invite'),
+            onPressed: onInvite,
+          ),
+        ),
+      ]);
+    } else if (g.status == 'lobby') {
       final meSeat = g.mySeat ?? 'a';
       final imReady = g.ready.contains(meSeat);
       children.addAll([
@@ -864,15 +929,8 @@ class _ActionBar extends StatelessWidget {
           kind: imReady ? AtButtonKind.ghost : AtButtonKind.canvas,
           onPressed: busy ? null : () => onReady(!imReady),
         ),
-        if (!g.testMode) ...[
-          const SizedBox(height: 6),
-          Center(
-            child: AtLink(
-              l10n.boardInvite(names[g.mySeat == 'a' ? 'b' : 'a']!),
-              onPressed: onInvite,
-            ),
-          ),
-        ],
+        const SizedBox(height: 6),
+        Center(child: AtLink(l10n.boardInvite(partner), onPressed: onInvite)),
       ]);
     } else if (cardAside) {
       children.add(
@@ -945,7 +1003,7 @@ class _ActionBar extends StatelessWidget {
           height: 52,
           child: Center(
             child: Text(
-              g.isMyTurn() && !g.testMode
+              g.isMyTurn() && !g.bothSeatsHere
                   ? l10n.boardYourTurn
                   : l10n.boardTurnOf(names[turn]!),
               style: AtType.small.copyWith(color: at.ivory3),

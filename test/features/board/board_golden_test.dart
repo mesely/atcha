@@ -220,6 +220,37 @@ void main() {
     );
   });
 
+  testWidgets('the lobby on one phone', (tester) async {
+    await shot(
+      tester,
+      FakeBoard(
+        current: boardJson(
+          status: 'lobby',
+          local: true,
+          ready: const {},
+          turn: null,
+          phase: null,
+        ),
+      ),
+      'lobby_local',
+    );
+  });
+
+  testWidgets('the partner\'s phone, before joining', (tester) async {
+    await shot(
+      tester,
+      FakeBoard(
+        current: boardJson(
+          local: true,
+          mySeat: 'b',
+          pos: {'a': 6, 'b': 3},
+          alev: {'a': 4, 'b': 2},
+        ),
+      ),
+      'join',
+    );
+  });
+
   testWidgets('the end', (tester) async {
     final fin = content.cards.values.firstWhere((c) => c.deck == 'final');
     await shot(

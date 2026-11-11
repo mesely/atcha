@@ -4663,26 +4663,24 @@
   "quizChampionCoin": "Finali yazı tura seçti. Sizce doğru mu seçti?",
   "boardTitle": "Atchapoly",
   "boardEntryLine": "İkiniz için bir masa oyunu: zar, kart ve biraz cesaret.",
-  "boardLockedLineMine": "Yetişkinler için; Yakınlık paketi ikinizde de açık olunca başlar.",
-  "boardLockedLinePartner": "Senin tarafın açık; {name} da Yakınlık paketini açınca başlar.",
-  "@boardLockedLinePartner": {
+  "boardLocalLine": "İkiniz bu telefonda oynayabilirsiniz; {name} isterse kendi telefonundan da katılır.",
+  "@boardLocalLine": {
     "placeholders": {
       "name": {
         "type": "String"
       }
     }
   },
-  "boardLockedTitle": "Atchapoly 18+",
-  "boardLockedBodyMine": "Oyunda yakın kartlar ve pozisyon çizimleri var. Ayarlar’daki “Yakınlık paketi (18+)” ikinizde de açık olunca buradan başlar.",
-  "boardLockedBodyPartner": "Senin tarafın açık. {name} da Ayarlar’dan “Yakınlık paketi (18+)”i açınca oyun buradan başlar.",
-  "@boardLockedBodyPartner": {
+  "boardLocalStart": "Bu telefonda başla",
+  "boardJoinLine": "{name} oyunu kendi telefonunda açtı.",
+  "@boardJoinLine": {
     "placeholders": {
       "name": {
         "type": "String"
       }
     }
   },
-  "boardLockedSettings": "Ayarlara git",
+  "boardJoinOwn": "Kendi telefonumdan katıl",
   "boardIntro": "Zar atılır, taş ilerler. Her karede iki seçenek çıkar; biri seçilir, yapılır, puanı yazılır.",
   "boardLength": "Ne kadar sürsün?",
   "boardLengthShort": "Kısa · 20 puan",
@@ -4707,7 +4705,7 @@
   "boardReadyNo": "bekleniyor",
   "boardReady": "Hazırım",
   "boardNotReady": "Hazır değilim",
-  "boardInvite": "{name} oyuna çağır",
+  "boardInvite": "{name} kendi telefonundan katılsın",
   "@boardInvite": {
     "placeholders": {
       "name": {

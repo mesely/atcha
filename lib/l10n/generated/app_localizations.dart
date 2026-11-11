@@ -12012,41 +12012,29 @@ abstract class AppLocalizations {
   /// **'İkiniz için bir masa oyunu: zar, kart ve biraz cesaret.'**
   String get boardEntryLine;
 
-  /// No description provided for @boardLockedLineMine.
+  /// No description provided for @boardLocalLine.
   ///
   /// In tr, this message translates to:
-  /// **'Yetişkinler için; Yakınlık paketi ikinizde de açık olunca başlar.'**
-  String get boardLockedLineMine;
+  /// **'İkiniz bu telefonda oynayabilirsiniz; {name} isterse kendi telefonundan da katılır.'**
+  String boardLocalLine(String name);
 
-  /// No description provided for @boardLockedLinePartner.
+  /// No description provided for @boardLocalStart.
   ///
   /// In tr, this message translates to:
-  /// **'Senin tarafın açık; {name} da Yakınlık paketini açınca başlar.'**
-  String boardLockedLinePartner(String name);
+  /// **'Bu telefonda başla'**
+  String get boardLocalStart;
 
-  /// No description provided for @boardLockedTitle.
+  /// No description provided for @boardJoinLine.
   ///
   /// In tr, this message translates to:
-  /// **'Atchapoly 18+'**
-  String get boardLockedTitle;
+  /// **'{name} oyunu kendi telefonunda açtı.'**
+  String boardJoinLine(String name);
 
-  /// No description provided for @boardLockedBodyMine.
+  /// No description provided for @boardJoinOwn.
   ///
   /// In tr, this message translates to:
-  /// **'Oyunda yakın kartlar ve pozisyon çizimleri var. Ayarlar’daki “Yakınlık paketi (18+)” ikinizde de açık olunca buradan başlar.'**
-  String get boardLockedBodyMine;
-
-  /// No description provided for @boardLockedBodyPartner.
-  ///
-  /// In tr, this message translates to:
-  /// **'Senin tarafın açık. {name} da Ayarlar’dan “Yakınlık paketi (18+)”i açınca oyun buradan başlar.'**
-  String boardLockedBodyPartner(String name);
-
-  /// No description provided for @boardLockedSettings.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ayarlara git'**
-  String get boardLockedSettings;
+  /// **'Kendi telefonumdan katıl'**
+  String get boardJoinOwn;
 
   /// No description provided for @boardIntro.
   ///
@@ -12135,7 +12123,7 @@ abstract class AppLocalizations {
   /// No description provided for @boardInvite.
   ///
   /// In tr, this message translates to:
-  /// **'{name} oyuna çağır'**
+  /// **'{name} kendi telefonundan katılsın'**
   String boardInvite(String name);
 
   /// No description provided for @boardInviteSent.

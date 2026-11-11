@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.0+58 — Atchapoly tek ya da iki telefonda (2026-11-11)
+
+### Değişti
+- **Tek telefon:** Oyunu açan telefon iki koltuğu da oynar; ekranda iki partnerin adları ve fotoğrafları görünür. Lobide "Bu telefonda başla" ile oyun hemen başlar, zar her zaman sırası gelen kişi için atılır.
+- **İki telefon:** Partner aynı oyunu kendi telefonunda açıp "Kendi telefonumdan katıl" derse, lobide ya da oyunun ortasında, oyun iki telefona geçer. Bundan sonra her telefon yalnızca kendi koltuğunu oynar. Katılmazsa oyun tek telefonda sürer.
+- **Yakınlık paketi gerekmiyor:** Atchapoly bağlı her çift için Keşfet'te açık; karta dokununca oyun açılır.
+
+### Veritabanı
+- `20261111000600_v120_board_local`:
+  - `board_games.local` sütunu eklendi.
+  - Oyunu açan, katılım olana kadar iki koltukta da oynayabilir.
+  - Yeni `board_join` fonksiyonu eklendi.
+  - Oyunu açmak için yakın içerik izni artık aranmıyor.
+
 ## 1.2.0+57 — Atchapoly (2026-11-11)
 
 ### Değişti

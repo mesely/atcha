@@ -344,6 +344,55 @@ void main() {
       expect(find.byKey(const ValueKey('board-done')), findsNothing);
     });
 
+    testWidgets(
+      'one phone: both names, start here, roll for whoever is on turn',
+      (tester) async {
+        final repo = FakeBoard(
+          current: boardJson(
+            status: 'lobby',
+            local: true,
+            ready: const {},
+            turn: null,
+            phase: null,
+          ),
+        );
+        await pumpBoard(tester, repo);
+        expect(find.text('Selman'), findsWidgets);
+        expect(find.text('Hilal'), findsWidgets);
+        repo.next = boardJson(local: true, turn: 'b');
+        await tester.tap(find.byKey(const ValueKey('board-start-here')));
+        await tester.pump(const Duration(milliseconds: 200));
+        expect(repo.calls, ['ready:true:a', 'ready:true:b']);
+        expect(
+          find.byKey(const ValueKey('board-roll')),
+          findsOneWidget,
+          reason: 'this phone rolls for Hilal too',
+        );
+        repo.next = boardJson(local: true, turn: 'b', seq: 3);
+        await tester.tap(find.byKey(const ValueKey('board-roll')));
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(repo.calls.last, 'roll:b');
+      },
+    );
+
+    testWidgets('the partner\'s phone: join, then two phones', (tester) async {
+      final repo = FakeBoard(
+        current: boardJson(local: true, mySeat: 'b', turn: 'b'),
+      );
+      await pumpBoard(tester, repo);
+      expect(find.byKey(const ValueKey('board-join')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('board-roll')),
+        findsNothing,
+        reason: 'not before joining',
+      );
+      repo.next = boardJson(mySeat: 'b', turn: 'b', seq: 2);
+      await tester.tap(find.byKey(const ValueKey('board-join')));
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(repo.calls.last, 'join');
+      expect(find.byKey(const ValueKey('board-roll')), findsOneWidget);
+    });
+
     testWidgets('a dare square: its dare or an Ateş card; two positions', (
       tester,
     ) async {

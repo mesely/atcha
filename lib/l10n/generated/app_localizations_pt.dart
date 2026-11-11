@@ -7409,28 +7409,20 @@ class AppLocalizationsPt extends AppLocalizations {
       'İkiniz için bir masa oyunu: zar, kart ve biraz cesaret.';
 
   @override
-  String get boardLockedLineMine =>
-      'Yetişkinler için; Yakınlık paketi ikinizde de açık olunca başlar.';
-
-  @override
-  String boardLockedLinePartner(String name) {
-    return 'Senin tarafın açık; $name da Yakınlık paketini açınca başlar.';
+  String boardLocalLine(String name) {
+    return 'İkiniz bu telefonda oynayabilirsiniz; $name isterse kendi telefonundan da katılır.';
   }
 
   @override
-  String get boardLockedTitle => 'Atchapoly 18+';
+  String get boardLocalStart => 'Bu telefonda başla';
 
   @override
-  String get boardLockedBodyMine =>
-      'Oyunda yakın kartlar ve pozisyon çizimleri var. Ayarlar’daki “Yakınlık paketi (18+)” ikinizde de açık olunca buradan başlar.';
-
-  @override
-  String boardLockedBodyPartner(String name) {
-    return 'Senin tarafın açık. $name da Ayarlar’dan “Yakınlık paketi (18+)”i açınca oyun buradan başlar.';
+  String boardJoinLine(String name) {
+    return '$name oyunu kendi telefonunda açtı.';
   }
 
   @override
-  String get boardLockedSettings => 'Ayarlara git';
+  String get boardJoinOwn => 'Kendi telefonumdan katıl';
 
   @override
   String get boardIntro =>
@@ -7479,7 +7471,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String boardInvite(String name) {
-    return '$name oyuna çağır';
+    return '$name kendi telefonundan katılsın';
   }
 
   @override
