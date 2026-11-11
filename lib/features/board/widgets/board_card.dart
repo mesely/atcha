@@ -1,15 +1,40 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../../core/text/tr_case.dart';
 import '../../../design/design.dart';
 import '../board_data.dart';
 import 'board_view.dart';
 
+/// One of the two things a square offers: a card's line, a dare, or a
+/// position's picture (no words), and the points it is worth.
+@immutable
+class BoardOption {
+  const BoardOption({
+    required this.label,
+    required this.hue,
+    required this.icon,
+    this.text,
+    this.image,
+    this.points = 0,
+    this.semantics,
+  });
+
+  final String label;
+  final AtHue hue;
+  final IconData icon;
+  final String? text;
+
+  /// A position card's picture (an asset path).
+  final String? image;
+  final int points;
+  final String? semantics;
+}
+
 /// What the square's event shows, derived once from the server's event and the
-/// content (no widget logic in here): the card's kind, colour, glyph, texts and
-/// which choices the player has.
+/// content (no widget logic in here): its colour, glyph, texts, and the
+/// options the player picks from.
 @immutable
 class BoardEventView {
   const BoardEventView({
@@ -24,9 +49,8 @@ class BoardEventView {
     this.minutes,
     this.alev = 0,
     this.scored = false,
-    this.faceDown = false,
+    this.options = const [],
     this.canRedraw = false,
-    this.canSurprise = false,
     this.note,
   });
 
@@ -53,32 +77,93 @@ class BoardEventView {
       if (bonus > 0) l10n.boardStartBonus(bonus),
     ];
     final note = notes.isEmpty ? null : notes.join(' · ');
-    final alev = (e['alev'] as num?)?.toInt() ?? 0;
+    String deckName(String? deck) => switch (deck) {
+      'ates' => l10n.boardDeckAtes,
+      'soru' => l10n.boardDeckSoru,
+      'cesaret' => l10n.boardDeckCesaret,
+      'poz' => l10n.boardDeckPoz,
+      _ => square?.title ?? '',
+    };
+    BoardOption cardOption(String? deck, Object? id, int points) {
+      final card = content.cards[id];
+      final picture = card?.image;
+      final n = int.tryParse('${id ?? ''}'.replaceAll(RegExp('[^0-9]'), ''));
+      return BoardOption(
+        label: deckName(deck),
+        hue: deckHue(deck),
+        icon: deckIcon(deck),
+        text: card == null || picture != null ? null : fill(card.text),
+        image: picture,
+        points: points,
+        semantics: picture != null ? l10n.boardPozLabel(n ?? 0) : null,
+      );
+    }
+
+    BoardOption squareOption(BoardSquare s, int points) => BoardOption(
+      label: s.title,
+      hue: AtHue.saffron,
+      icon: boardIcon(s.icon),
+      text: fill(s.text),
+      points: points,
+    );
+
     switch (kind) {
-      case 'card':
+      case 'choice':
         final deck = e['deck'] as String?;
-        final card = content.cards[e['card']];
+        final raw = [
+          for (final o in (e['options'] as List?) ?? const [])
+            (o as Map).cast<String, Object?>(),
+        ];
+        int pts(Map<String, Object?> o) => (o['alev'] as num?)?.toInt() ?? 1;
+        BoardOption option(Map<String, Object?> o) {
+          if (o['square'] != null && square != null) {
+            return squareOption(square, pts(o));
+          }
+          final variant = o['variant'];
+          if (variant == 'dare' || variant == 'alt') {
+            final card = content.cards[o['card']];
+            final dare = variant == 'dare';
+            return BoardOption(
+              label: dare ? l10n.boardOptionDare : l10n.boardAltLabel,
+              hue: dare ? AtHue.cini : AtHue.sage,
+              icon: dare ? deckIcon('cesaret') : AtchaIcons.boardKiss,
+              text: card == null
+                  ? null
+                  : fill(dare ? card.text : (card.alt ?? card.text)),
+              points: pts(o),
+            );
+          }
+          return cardOption((o['deck'] as String?) ?? deck, o['card'], pts(o));
+        }
+
+        final cesaret = deck == 'cesaret' && raw.isNotEmpty
+            ? content.cards[raw.first['card']]
+            : null;
+        return BoardEventView(
+          kind: 'choice:$deck',
+          hue: deckHue(deck),
+          icon: deckIcon(deck),
+          eyebrow: deck == 'task' ? (square?.title ?? '') : deckName(deck),
+          body: '',
+          sip: cesaret?.sip,
+          scored: true,
+          options: [for (final o in raw) option(o)],
+          canRedraw: e['redrawn'] != true,
+          note: note,
+        );
+      case 'card':
+        // a game started before the choice of two: its one card
+        final deck = e['deck'] as String?;
         return BoardEventView(
           kind: 'card:$deck',
           hue: deckHue(deck),
           icon: deckIcon(deck),
-          eyebrow: e['surprise'] == true
-              ? l10n.boardSurpriseEyebrow
-              : switch (deck) {
-                  'ates' => l10n.boardDeckAtes,
-                  'soru' => l10n.boardDeckSoru,
-                  'cesaret' => l10n.boardDeckCesaret,
-                  _ => l10n.boardDeckPoz,
-                },
-          title: card?.name,
-          body: card == null ? '' : fill(card.text),
-          alt: card?.alt == null ? null : fill(card!.alt!),
-          sip: deck == 'cesaret' ? card?.sip : null,
-          minutes: card?.minutes,
-          alev: alev,
+          eyebrow: deckName(deck),
+          body: '',
           scored: true,
-          faceDown: true,
-          canRedraw: e['redrawn'] != true,
+          options: [
+            cardOption(deck, e['card'], (e['alev'] as num?)?.toInt() ?? 1),
+          ],
           note: note,
         );
       case 'task':
@@ -87,10 +172,12 @@ class BoardEventView {
           hue: AtHue.saffron,
           icon: square == null ? AtchaIcons.boardFlame : boardIcon(square.icon),
           eyebrow: square?.title ?? '',
-          body: square == null ? '' : fill(square.text),
-          alev: alev,
+          body: '',
           scored: true,
-          canSurprise: true,
+          options: [
+            if (square != null)
+              squareOption(square, (e['alev'] as num?)?.toInt() ?? 1),
+          ],
           note: note,
         );
       case 'cage_wait':
@@ -133,107 +220,23 @@ class BoardEventView {
   final int? minutes;
   final int alev;
 
-  /// Points are at stake (a dare or a card): Yaptık / Pas, not just Devam.
+  /// Points are at stake: options to pick from and Pas, not just Devam.
   final bool scored;
 
-  /// A deck card arrives face down and turns over on a tap.
-  final bool faceDown;
+  /// Two to pick from (one for an event of an older game).
+  final List<BoardOption> options;
   final bool canRedraw;
-
-  /// A dare square can be traded for a face-down Ateş card (once).
-  final bool canSurprise;
   final String? note;
 
-  bool get cesaret => alt != null;
-}
+  bool get choice => options.length > 1;
 
-/// The back of a card: the deck's colour, a fine lattice, the deck's mark in a
-/// ring and the game's name. Drawn, not a picture: crisp at any size.
-class BoardCardBack extends StatelessWidget {
-  const BoardCardBack({
-    super.key,
-    required this.hue,
-    required this.icon,
-    this.label,
-  });
+  /// Pictures only (the position deck).
+  bool get pictures =>
+      options.isNotEmpty && options.every((o) => o.image != null);
 
-  final AtHue hue;
-  final IconData icon;
-  final String? label;
-
-  @override
-  Widget build(BuildContext context) {
-    final at = context.at;
-    final h = at.hue(hue);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: h.deep,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: at.paper.withValues(alpha: .65), width: 1.5),
-      ),
-      child: CustomPaint(
-        painter: _LatticePainter(color: at.paper.withValues(alpha: .1)),
-        child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 76,
-                height: 76,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: at.paper.withValues(alpha: .7),
-                    width: 1.5,
-                  ),
-                ),
-                child: Icon(icon, size: 34, color: at.paper),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                'Ateş Yolu',
-                style: AtType.lead.copyWith(color: at.paper, fontSize: 20),
-              ),
-              if (label != null) ...[
-                const SizedBox(height: 4),
-                Text(
-                  label!,
-                  style: AtType.cap.copyWith(
-                    color: at.paper.withValues(alpha: .8),
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _LatticePainter extends CustomPainter {
-  _LatticePainter({required this.color});
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final p = Paint()
-      ..color = color
-      ..strokeWidth = 1;
-    const step = 18.0;
-    canvas.save();
-    canvas.clipRRect(
-      RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(20)),
-    );
-    for (var x = -size.height; x < size.width + size.height; x += step) {
-      canvas.drawLine(Offset(x, 0), Offset(x + size.height, size.height), p);
-      canvas.drawLine(Offset(x + size.height, 0), Offset(x, size.height), p);
-    }
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(_LatticePainter old) => old.color != color;
+  /// What the options are, to tell one draw from the next.
+  String get signature =>
+      [for (final o in options) '${o.label}|${o.text}|${o.image}'].join('#');
 }
 
 /// The face of a card: a band in the deck's colour (its mark, its name, the
@@ -276,7 +279,7 @@ class BoardCardFace extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    view.eyebrow.toUpperCase(),
+                    trUpper(view.eyebrow),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AtType.cap.copyWith(
@@ -296,19 +299,12 @@ class BoardCardFace extends StatelessWidget {
                       color: at.wine0.withValues(alpha: .14),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(AtchaIcons.boardFlame, size: 13, color: at.wine0),
-                        const SizedBox(width: 3),
-                        Text(
-                          '${view.alev}',
-                          style: AtType.cap.copyWith(
-                            color: at.wine0,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                      ],
+                    child: Text(
+                      l10n.boardPoints(view.alev),
+                      style: AtType.cap.copyWith(
+                        color: at.wine0,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                   ),
               ],
@@ -402,11 +398,11 @@ class BoardCardFace extends StatelessWidget {
   }
 }
 
-/// The square's event as a card over the board: a deck card arrives face
-/// down and turns over on a tap; the turn owner chooses (Yaptık; the no-drink
-/// alternative or the sips; a surprise card instead of the square's dare;
-/// another card, once; Pas, always); the partner sees the same card. The card
-/// can be put aside to look at the board and opened again.
+/// The square's event over the board. When points are at stake it offers
+/// two options, each one line (or a position's picture): the turn owner
+/// taps one, does it and says Yaptık; once, two new options; Pas, always.
+/// The partner sees the same options and waits. The tray can be put aside to
+/// look at the board and opened again.
 class BoardEventSheet extends StatefulWidget {
   const BoardEventSheet({
     super.key,
@@ -416,13 +412,7 @@ class BoardEventSheet extends StatefulWidget {
     required this.busy,
     required this.onResolve,
     required this.onMinimize,
-    this.revealed = false,
-    this.onRevealed,
   });
-
-  /// Already turned over (it stays face up when put aside and opened again).
-  final bool revealed;
-  final VoidCallback? onRevealed;
 
   final BoardEventView view;
   final bool mine;
@@ -435,46 +425,20 @@ class BoardEventSheet extends StatefulWidget {
   State<BoardEventSheet> createState() => _BoardEventSheetState();
 }
 
-class _BoardEventSheetState extends State<BoardEventSheet>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _flip = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 560),
-  );
-  late bool _faceUp = !widget.view.faceDown || widget.revealed;
-
-  @override
-  void initState() {
-    super.initState();
-    if (_faceUp) _flip.value = 1;
-  }
+class _BoardEventSheetState extends State<BoardEventSheet> {
+  int? _picked;
 
   @override
   void didUpdateWidget(BoardEventSheet old) {
     super.didUpdateWidget(old);
-    // a new card (another card, a surprise): face down again
-    if (old.view.body != widget.view.body && widget.view.faceDown) {
-      _faceUp = false;
-      _flip.value = 0;
-    }
+    // two new options: nothing picked
+    if (old.view.signature != widget.view.signature) _picked = null;
   }
 
-  @override
-  void dispose() {
-    _flip.dispose();
-    super.dispose();
-  }
-
-  void _turn() {
-    if (_faceUp) return;
-    setState(() => _faceUp = true);
-    widget.onRevealed?.call();
-    unawaited(AtchaHaptics.medium());
-    if (MediaQuery.disableAnimationsOf(context)) {
-      _flip.value = 1;
-    } else {
-      unawaited(_flip.forward(from: 0));
-    }
+  void _pick(int i) {
+    if (!widget.mine || widget.busy) return;
+    unawaited(AtchaHaptics.selection());
+    setState(() => _picked = i);
   }
 
   @override
@@ -482,101 +446,131 @@ class _BoardEventSheetState extends State<BoardEventSheet>
     final at = context.at;
     final l10n = context.l10n;
     final v = widget.view;
-    final card = AnimatedBuilder(
-      animation: _flip,
-      builder: (context, _) {
-        // anticipation (a small lift), the turn, a settle
-        final t = Curves.easeInOutCubic.transform(_flip.value);
-        final angle = t * math.pi;
-        final lift = math.sin(t * math.pi) * 0.05;
-        final front = angle > math.pi / 2;
-        return Transform(
-          alignment: Alignment.center,
-          transform: Matrix4.identity()
-            ..setEntry(3, 2, 0.0011)
-            ..scaleByDouble(1 + lift, 1 + lift, 1, 1)
-            ..rotateY(front ? angle - math.pi : angle),
-          child: front
-              ? BoardCardFace(view: v)
-              : SizedBox(
-                  height: 240,
-                  child: GestureDetector(
-                    key: const ValueKey('board-card-back'),
-                    onTap: _turn,
-                    child: BoardCardBack(
-                      hue: v.hue,
-                      icon: v.icon,
-                      label: v.eyebrow,
-                    ),
+    final h = at.hue(v.hue);
+    final children = <Widget>[
+      Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            decoration: BoxDecoration(
+              color: h.deep,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(AtchaIcons.fillOf(v.icon), size: 14, color: at.wine0),
+                const SizedBox(width: 6),
+                Text(
+                  trUpper(v.eyebrow),
+                  style: AtType.cap.copyWith(
+                    color: at.wine0,
+                    letterSpacing: 1.2,
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
-        );
-      },
-    );
-
-    final actions = <Widget>[];
-    if (!_faceUp) {
-      actions.add(
-        AtButton(
-          key: const ValueKey('board-flip'),
-          kind: AtButtonKind.canvas,
-          label: l10n.boardFlip,
-          onPressed: _turn,
+              ],
+            ),
+          ),
+          const Spacer(),
+          AtLink(
+            l10n.boardMinimize,
+            key: const ValueKey('board-minimize'),
+            onPressed: widget.onMinimize,
+          ),
+        ],
+      ),
+      if (v.note != null) ...[
+        const SizedBox(height: 8),
+        Text(
+          v.note!,
+          style: AtType.cap.copyWith(
+            color: at.hue(AtHue.saffron).ink,
+            fontWeight: FontWeight.w700,
+          ),
         ),
-      );
-    } else if (widget.mine && v.scored) {
-      actions.add(
+      ],
+      const SizedBox(height: 10),
+    ];
+
+    if (v.options.isEmpty) {
+      children.add(BoardCardFace(view: v));
+    } else {
+      if (v.choice) {
+        children.addAll([
+          Text(
+            l10n.boardChoose,
+            style: AtType.h3.copyWith(color: at.ivory, fontSize: 22),
+          ),
+          const SizedBox(height: 10),
+        ]);
+      }
+      if (v.pictures) {
+        children.add(
+          Row(
+            children: [
+              for (var i = 0; i < v.options.length; i++) ...[
+                if (i > 0) const SizedBox(width: 10),
+                Expanded(
+                  child: _PictureOption(
+                    key: ValueKey('board-option-$i'),
+                    option: v.options[i],
+                    picked: _picked == i,
+                    dimmed: _picked != null && _picked != i,
+                    onTap: () => _pick(i),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        );
+      } else {
+        for (var i = 0; i < v.options.length; i++) {
+          if (i > 0) children.add(const SizedBox(height: 10));
+          children.add(
+            _TextOption(
+              key: ValueKey('board-option-$i'),
+              option: v.options[i],
+              picked: _picked == i || !v.choice,
+              dimmed: _picked != null && _picked != i,
+              onTap: () => _pick(i),
+            ),
+          );
+        }
+      }
+    }
+    children.add(const SizedBox(height: 14));
+
+    if (widget.mine && v.scored) {
+      final ready = !v.choice || _picked != null;
+      children.add(
         AtButton(
           key: const ValueKey('board-done'),
           kind: AtButtonKind.canvas,
-          label: l10n.boardDone,
-          onPressed: widget.busy ? null : () => widget.onResolve('done'),
+          label: ready
+              ? (v.choice
+                    ? '${l10n.boardDone} · ${l10n.boardPoints(v.options[_picked!].points)}'
+                    : l10n.boardDone)
+              : l10n.boardPickFirst,
+          onPressed: widget.busy || !ready
+              ? null
+              : () => widget.onResolve(v.choice ? 'pick$_picked' : 'done'),
         ),
       );
-      if (v.cesaret) {
-        actions.addAll([
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(
-                child: AtButton(
-                  key: const ValueKey('board-alt'),
-                  label: l10n.boardAlt,
-                  kind: AtButtonKind.ghost,
-                  small: true,
-                  onPressed: widget.busy ? null : () => widget.onResolve('alt'),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: AtButton(
-                  key: const ValueKey('board-sip'),
-                  label: l10n.boardSip(v.sip ?? 1),
-                  kind: AtButtonKind.ghost,
-                  small: true,
-                  onPressed: widget.busy ? null : () => widget.onResolve('sip'),
-                ),
-              ),
-            ],
-          ),
-        ]);
-      }
-      actions.add(
+      children.add(
         Padding(
-          padding: const EdgeInsets.only(top: 4),
+          padding: const EdgeInsets.only(top: 6),
           child: Wrap(
             alignment: WrapAlignment.center,
             spacing: 20,
             children: [
-              if (v.canSurprise)
+              if (v.sip != null)
                 AtLink(
-                  l10n.boardSurprise,
-                  key: const ValueKey('board-surprise'),
-                  onPressed: widget.busy
-                      ? null
-                      : () => widget.onResolve('surprise'),
+                  l10n.boardSip(v.sip!),
+                  key: const ValueKey('board-sip'),
+                  onPressed: widget.busy ? null : () => widget.onResolve('sip'),
                 ),
-              if (v.faceDown && v.canRedraw)
+              if (v.choice && v.canRedraw)
                 AtLink(
                   l10n.boardRedraw,
                   key: const ValueKey('board-redraw'),
@@ -594,7 +588,7 @@ class _BoardEventSheetState extends State<BoardEventSheet>
         ),
       );
     } else if (widget.mine) {
-      actions.add(
+      children.add(
         AtButton(
           key: const ValueKey('board-ok'),
           kind: AtButtonKind.canvas,
@@ -603,7 +597,7 @@ class _BoardEventSheetState extends State<BoardEventSheet>
         ),
       );
     } else {
-      actions.add(
+      children.add(
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 6),
           child: Text(
@@ -620,20 +614,198 @@ class _BoardEventSheetState extends State<BoardEventSheet>
       key: const ValueKey('board-event'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
-      children: [
-        Align(
-          alignment: Alignment.centerRight,
-          child: AtLink(
-            l10n.boardMinimize,
-            key: const ValueKey('board-minimize'),
-            onPressed: widget.onMinimize,
+      children: children,
+    );
+  }
+}
+
+/// The points an option is worth, as a small tag.
+class _Points extends StatelessWidget {
+  const _Points({required this.points, required this.color});
+  final int points;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    context.l10n.boardPoints(points),
+    style: AtType.cap.copyWith(color: color, fontWeight: FontWeight.w800),
+  );
+}
+
+/// An option in words: a card with a band of its colour (what it is, its
+/// points) and its one line.
+class _TextOption extends StatelessWidget {
+  const _TextOption({
+    super.key,
+    required this.option,
+    required this.picked,
+    required this.dimmed,
+    required this.onTap,
+  });
+
+  final BoardOption option;
+  final bool picked;
+  final bool dimmed;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final h = at.hue(option.hue);
+    return Semantics(
+      button: true,
+      selected: picked,
+      child: GestureDetector(
+        onTap: onTap,
+        child: AnimatedOpacity(
+          duration: const Duration(milliseconds: 180),
+          opacity: dimmed ? 0.55 : 1,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              color: at.paper,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: picked ? at.hue(AtHue.saffron).deep : Colors.transparent,
+                width: 3,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: .3),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  color: h.deep,
+                  padding: const EdgeInsets.fromLTRB(12, 7, 12, 7),
+                  child: Row(
+                    children: [
+                      Icon(
+                        AtchaIcons.fillOf(option.icon),
+                        size: 15,
+                        color: at.wine0,
+                      ),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          trUpper(option.label),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AtType.cap.copyWith(
+                            color: at.wine0,
+                            letterSpacing: 1.1,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                      _Points(points: option.points, color: at.wine0),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+                  child: Text(
+                    option.text ?? '',
+                    style: AtType.body.copyWith(
+                      color: at.ink,
+                      height: 1.35,
+                      fontSize: 15.5,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
-        const SizedBox(height: 6),
-        card,
-        const SizedBox(height: 14),
-        ...actions,
-      ],
+      ),
+    );
+  }
+}
+
+/// A position: the picture on a card, nothing written.
+class _PictureOption extends StatelessWidget {
+  const _PictureOption({
+    super.key,
+    required this.option,
+    required this.picked,
+    required this.dimmed,
+    required this.onTap,
+  });
+
+  final BoardOption option;
+  final bool picked;
+  final bool dimmed;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final h = at.hue(option.hue);
+    return Semantics(
+      button: true,
+      selected: picked,
+      label: option.semantics,
+      excludeSemantics: true,
+      child: GestureDetector(
+        onTap: onTap,
+        child: AnimatedOpacity(
+          duration: const Duration(milliseconds: 180),
+          opacity: dimmed ? 0.55 : 1,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              color: at.paper,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: picked ? at.hue(AtHue.saffron).deep : Colors.transparent,
+                width: 3,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: .3),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AspectRatio(
+                  aspectRatio: 1,
+                  child: Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Image.asset(
+                      option.image!,
+                      fit: BoxFit.contain,
+                      errorBuilder: (context, error, stack) => Icon(
+                        AtchaIcons.fillOf(option.icon),
+                        size: 40,
+                        color: h.deep,
+                      ),
+                    ),
+                  ),
+                ),
+                Container(
+                  width: double.infinity,
+                  color: h.deep,
+                  padding: const EdgeInsets.symmetric(vertical: 5),
+                  alignment: Alignment.center,
+                  child: _Points(points: option.points, color: at.wine0),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

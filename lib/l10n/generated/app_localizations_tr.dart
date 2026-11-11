@@ -7244,30 +7244,26 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get boardEntryLine =>
-      'İkiniz için, yetişkinlere: zarlar, kartlar ve yükselen bir ateş.';
+      'Zar, kart ve biraz cesaret; yalnızca ikiniz için.';
 
   @override
   String get boardTestEntry => 'Test modu (iki oyuncu bu telefonda)';
 
   @override
   String get boardIntro =>
-      'İkiniz için bir masa oyunu. Zar atarsınız, taşınız ilerler; geldiğiniz kare ya da çektiğiniz kart ikinize küçük, sıcak bir şey söyler.';
-
-  @override
-  String get boardRules =>
-      'Sırayla zar atılır, taş yol boyunca ilerler. Geldiğin kare bir kart açar ya da bir görev verir; yapılan her kart alev kazandırır, seçtiğiniz hedefe ilk ulaşan kazanır ve final kartını açar.\nGörev karelerinde istersen kapalı bir Sürpriz kart çekebilirsin. Her kartta Pas hakkı var: puan götürmez, hiçbir şey kaybettirmez. Bir kez Başka kart çekebilirsin. Cesaret kartlarının içkisiz, aynı cesarette bir alternatifi var.';
+      'Zar atılır, taş ilerler. Her karede iki seçenek çıkar; biri seçilir, yapılır, puanı yazılır.';
 
   @override
   String get boardLength => 'Ne kadar sürsün?';
 
   @override
-  String get boardLengthShort => 'Kısa · 20 alev';
+  String get boardLengthShort => 'Kısa · 20 puan';
 
   @override
-  String get boardLengthMid => 'Orta · 30 alev';
+  String get boardLengthMid => 'Orta · 30 puan';
 
   @override
-  String get boardLengthLong => 'Uzun · 45 alev';
+  String get boardLengthLong => 'Uzun · 45 puan';
 
   @override
   String get boardOpen => 'Oyunu kur';
@@ -7276,12 +7272,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get boardTestOpen => 'Test oyununu kur';
 
   @override
-  String get boardConsent => 'Her an Pas diyebilir, oyunu bitirebilirsiniz.';
-
-  @override
-  String boardTestSeat(String seat) {
-    return 'Oyuncu $seat';
-  }
+  String get boardConsent => 'Pas her zaman var; oyun istendiği an biter.';
 
   @override
   String get boardTestActing => 'Oynayan:';
@@ -7291,12 +7282,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String boardAlev(int alev, int target) {
-    return '$alev/$target alev';
+    return '$alev/$target puan';
   }
 
   @override
-  String get boardLobbyLine =>
-      'İkiniz de hazır olunca oyun başlar; ilk zarı kimin atacağını oyun seçer.';
+  String get boardLobbyLine => 'İkiniz de hazır olunca başlıyor.';
 
   @override
   String get boardReadyYes => 'hazır';
@@ -7333,17 +7323,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String boardWaitingRoll(String name) {
-    return 'Sıra $name için · zarı bekleniyor';
+    return 'Sıra $name için';
   }
 
   @override
   String boardWaitingResolve(String name) {
-    return '$name bu kartı oynuyor…';
+    return '$name seçiyor…';
   }
 
   @override
   String boardGained(String name, int gain) {
-    return '$name +$gain alev';
+    return '$name +$gain puan';
   }
 
   @override
@@ -7391,7 +7381,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String boardStartBonus(int bonus) {
-    return 'Başlangıç’tan geçtin: +$bonus alev';
+    return 'Başlangıç’tan geçtin: +$bonus puan';
   }
 
   @override
@@ -7400,21 +7390,18 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get boardAltLabel => 'İçkisiz alternatif';
+  String get boardAltLabel => 'İçkisiz';
 
   @override
   String get boardDone => 'Yaptık';
 
   @override
-  String get boardAlt => 'Alternatif';
-
-  @override
   String boardSip(int sip) {
-    return '$sip yudum';
+    return 'Yerine $sip yudum';
   }
 
   @override
-  String get boardRedraw => 'Başka kart';
+  String get boardRedraw => 'İki yeni seçenek';
 
   @override
   String get boardSkip => 'Pas';
@@ -7447,21 +7434,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get boardJoin => 'Geliyorum';
 
   @override
-  String get boardFlip => 'Kartı çevir';
-
-  @override
   String get boardMinimize => 'Tahtaya bak';
 
   @override
   String boardOpenCard(String label) {
-    return 'Kartı aç · $label';
+    return 'Seçeneklere dön · $label';
   }
-
-  @override
-  String get boardSurprise => 'Sürpriz kart çek';
-
-  @override
-  String get boardSurpriseEyebrow => 'Sürpriz';
 
   @override
   String get boardYourTurn => 'Sıra sende';
@@ -7472,8 +7450,70 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get boardLegend => 'Desteler';
+  String get boardTheirTurn => 'Sırası';
 
   @override
-  String get boardTheirTurn => 'Sırası';
+  String get boardChoose => 'Hangisi?';
+
+  @override
+  String boardPoints(int points) {
+    return '+$points puan';
+  }
+
+  @override
+  String get boardPickedDone => 'Yaptık';
+
+  @override
+  String get boardPickFirst => 'Önce bir seçenek';
+
+  @override
+  String get boardOptionDare => 'Cesaret';
+
+  @override
+  String get boardTileStart => 'BAŞLA';
+
+  @override
+  String get boardTileCage => 'KAFES';
+
+  @override
+  String get boardTileRest => 'MOLA';
+
+  @override
+  String get boardTileGoCage => 'KAFESE';
+
+  @override
+  String get boardTileAtes => 'ATEŞ';
+
+  @override
+  String get boardTileSoru => 'SORU';
+
+  @override
+  String get boardTileCesaret => 'CESARET';
+
+  @override
+  String get boardTilePoz => 'POZ';
+
+  @override
+  String get boardTileTask => 'GÖREV';
+
+  @override
+  String get boardTileAgain => 'TEKRAR';
+
+  @override
+  String get boardTileSwap => 'DEĞİŞ';
+
+  @override
+  String boardTileBack(int steps) {
+    return 'GERİ $steps';
+  }
+
+  @override
+  String boardTileForward(int steps) {
+    return 'İLERİ $steps';
+  }
+
+  @override
+  String boardPozLabel(int n) {
+    return 'Pozisyon $n';
+  }
 }

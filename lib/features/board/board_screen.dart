@@ -51,10 +51,8 @@ class _BoardScreenState extends ConsumerState<BoardScreen>
   BoardGame? _pending;
   VoidCallback? _onSettled;
 
-  // The card was put aside for this event (its seq); the card turned over
-  // (by what it shows), so it stays face up when opened again.
+  // The options were put aside for this event (its seq).
   int? _asideSeq;
-  String? _revealed;
 
   // "Sıra Hilal'de": a short banner when the turn passes.
   String? _banner;
@@ -319,10 +317,8 @@ class _BoardScreenState extends ConsumerState<BoardScreen>
         ? l10n.partnerFallbackName
         : partner;
     final g = _game;
-    if (g == null || g.testMode) {
-      return {'a': l10n.boardTestSeat('A'), 'b': l10n.boardTestSeat('B')};
-    }
-    return g.mySeat == 'a'
+    // test mode: this phone holds both seats, yours (a) and your partner's (b)
+    return g == null || g.testMode || g.mySeat == 'a'
         ? {'a': myName, 'b': theirs}
         : {'a': theirs, 'b': myName};
   }
@@ -386,17 +382,13 @@ class _BoardScreenState extends ConsumerState<BoardScreen>
         );
       } else if (eventOpen && view != null) {
         sheet = BoardEventSheet(
-          key: ValueKey(
-            'board-event-${g.event['card'] ?? g.event['kind']}-${g.roll?.n}',
-          ),
+          key: ValueKey('board-event-${g.roll?.n}-${g.event['square']}'),
           view: view,
           mine: g.isMyTurn(),
           active: names[turn]!,
           busy: _busy,
           onResolve: _resolve,
           onMinimize: () => setState(() => _asideSeq = g.seq),
-          revealed: _revealed == '${g.event['card']}:${g.roll?.n}',
-          onRevealed: () => _revealed = '${g.event['card']}:${g.roll?.n}',
         );
       }
       body = Column(
@@ -407,7 +399,7 @@ class _BoardScreenState extends ConsumerState<BoardScreen>
               children: [
                 Positioned.fill(
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                    padding: const EdgeInsets.fromLTRB(8, 6, 8, 8),
                     child: CompactBoard(
                       content: content,
                       tokens: _tokens,
@@ -416,29 +408,27 @@ class _BoardScreenState extends ConsumerState<BoardScreen>
                       highlight: g.phase == 'event'
                           ? (g.event['square'] as num?)?.toInt()
                           : null,
+                      // the dice are thrown in the middle of the board
+                      middle: switch (_throwing) {
+                        final r? => Center(
+                          child: FittedBox(
+                            child: BoardDiceThrow(
+                              key: const ValueKey('board-dice'),
+                              rollKey: r.n,
+                              d1: r.d1,
+                              d2: r.d2,
+                              size: 60,
+                              onImpact: () => unawaited(AtchaHaptics.light()),
+                              onSettled: () => _onSettled?.call(),
+                            ),
+                          ),
+                        ),
+                        null => null,
+                      },
                       onSquare: (s) => _showSquare(s, names),
                     ),
                   ),
                 ),
-                if (_throwing case final r?)
-                  Positioned.fill(
-                    child: IgnorePointer(
-                      child: ColoredBox(
-                        color: at.wine0.withValues(alpha: .35),
-                        child: Center(
-                          child: BoardDiceThrow(
-                            key: const ValueKey('board-dice'),
-                            rollKey: r.n,
-                            d1: r.d1,
-                            d2: r.d2,
-                            size: 72,
-                            onImpact: () => unawaited(AtchaHaptics.light()),
-                            onSettled: () => _onSettled?.call(),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
                 if (sheet != null)
                   Positioned.fill(
                     child: _CardLayer(
@@ -706,46 +696,6 @@ class _Intro extends StatelessWidget {
           l10n.boardIntro,
           textAlign: TextAlign.center,
           style: AtType.body.copyWith(color: at.ivory2, height: 1.45),
-        ),
-        const SizedBox(height: 18),
-        AtFelt(
-          padding: const EdgeInsets.all(16),
-          radius: 18,
-          child: Text(
-            l10n.boardRules,
-            style: AtType.small.copyWith(color: at.ivory2, height: 1.5),
-          ),
-        ),
-        const SizedBox(height: 18),
-        AtEyebrow(l10n.boardLegend),
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 16,
-          runSpacing: 10,
-          children: [
-            for (final (deck, label) in [
-              ('ates', l10n.boardDeckAtes),
-              ('soru', l10n.boardDeckSoru),
-              ('cesaret', l10n.boardDeckCesaret),
-              ('poz', l10n.boardDeckPoz),
-            ])
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    width: 18,
-                    height: 24,
-                    decoration: BoxDecoration(
-                      color: at.hue(deckHue(deck)).deep,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: Icon(deckIcon(deck), size: 12, color: at.paper),
-                  ),
-                  const SizedBox(width: 6),
-                  Text(label, style: AtType.small.copyWith(color: at.ivory2)),
-                ],
-              ),
-          ],
         ),
         const SizedBox(height: 18),
         AtEyebrow(l10n.boardLength),

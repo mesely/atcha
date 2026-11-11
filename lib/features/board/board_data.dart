@@ -60,13 +60,14 @@ class BoardSquare {
   bool get corner => idx % 10 == 0;
 }
 
-/// A card of a deck: Ateş, Soru, Cesaret, Yakın Poz, Final.
+/// A card of a deck: Ateş, Soru, Cesaret, Yakın Poz (a picture only), Final.
 @immutable
 class BoardCard {
   const BoardCard({
     required this.id,
     required this.deck,
-    required this.text,
+    this.text = '',
+    this.image,
     this.name,
     this.alt,
     this.sip,
@@ -78,7 +79,8 @@ class BoardCard {
   factory BoardCard.fromJson(String deck, Map<String, Object?> j) => BoardCard(
     id: '${j['id']}',
     deck: deck,
-    text: '${j['text']}',
+    text: (j['text'] as String?) ?? '',
+    image: j['image'] == null ? null : 'assets/board/poz/${j['image']}',
     name: j['name'] as String?,
     alt: j['alt'] as String?,
     sip: (j['sip'] as num?)?.toInt(),
@@ -90,6 +92,9 @@ class BoardCard {
   final String id;
   final String deck;
   final String text;
+
+  /// A position card's picture (an asset path); such a card has no text.
+  final String? image;
   final String? name;
   final String? alt;
   final int? sip;

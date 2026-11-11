@@ -9,7 +9,8 @@
 //   * turns: only the turn owner rolls and resolves, in the right phase; the same request twice changes nothing
 //     (idempotent: double taps, retries); a second roll before resolving is refused (no race to a second move);
 //   * the dice are the server's (1-6, path of d1+d2 squares, Başlangıç bonus), cards come from a shuffled deck
-//     without repeats until it runs out, "Başka kart" once, Kafes holds until a double or two turns, a double or
+//     without repeats until it runs out, every asking square offers two options (two cards; a Cesaret's dare or its
+//     no-drink version; a dare square's dare or an Ateş card), the picked one scores, two new options once, Kafes holds until a double or two turns, a double or
 //     "Tekrar at" keeps the turn, skip is always allowed and gives nothing, the cesaret no-drink route counts;
 //   * the game ends at the target with a final card; leaving ends it for both;
 //   * test mode: only a tester, holding both seats by p_seat, with the same state machine; p_seat cannot be used
@@ -116,7 +117,7 @@ assert.ok(['a', 'b'].includes(g.turn) && g.phase === 'roll');
 const user = { a: A, b: B };
 const other = (s) => (s === 'a' ? 'b' : 'a');
 const seen = { ates: [], soru: [], cesaret: [], poz: [] };
-let sawSurprise = false, sawSkip = false, sawAlt = false, sawRedraw = false, sawCage = false, sawDouble = false, sawBonus = false, turns = 0;
+let pickGain = null, sawPick1 = false, sawSkip = false, sawAlt = false, sawRedraw = false, sawCage = false, sawDouble = false, sawBonus = false, turns = 0;
 while (g.status === 'playing' && turns < 400) {
   turns++;
   const s = g.turn;
@@ -137,32 +138,40 @@ while (g.status === 'playing' && turns < 400) {
   if (g.roll.double) sawDouble = true;
   if (g.event.kind === 'gocage') sawCage = true;
   let action = 'ok';
-  if (g.event.kind === 'card') {
+  if (['card', 'task', 'surprise'].includes(g.event.kind)) assert.fail(`an old event kind ${g.event.kind}`);
+  if (g.event.kind === 'choice') {
+    const ev = g.event;
+    assert.equal(ev.options.length, 2, 'two options');
+    if (ev.deck === 'task') {
+      assert.equal(ev.options[0].square, ev.square, "a dare square: its own dare…");
+      assert.equal(ev.options[1].deck, 'ates', '…or an Ateş card');
+    } else if (ev.deck === 'cesaret') {
+      assert.equal(ev.options[0].card, ev.options[1].card, 'a Cesaret card: the dare or its no-drink version');
+      assert.deepEqual(ev.options.map((o) => o.variant), ['dare', 'alt']);
+    } else {
+      assert.notEqual(ev.options[0].card, ev.options[1].card, `${ev.deck}: two different cards`);
+    }
     if (!sawRedraw) {
-      const first = g.event.card;
+      const first = JSON.stringify(ev.options);
       g = (await q(`select public.board_resolve($1, 'redraw', $2) j`, [id, req()]))[0].j;
-      assert.notEqual(g.event.card, first, 'another card');
+      assert.notEqual(JSON.stringify(g.event.options), first, 'two new options');
+      assert.equal(g.event.square, ev.square, 'for the same square');
       await rejects(q(`select public.board_resolve($1, 'redraw', $2) j`, [id, req()]), /invalid_request/, 'one redraw');
       sawRedraw = true;
     }
-    seen[g.event.deck].push(g.event.card);
-    action = g.event.deck === 'cesaret' ? (sawAlt ? 'done' : 'alt') : (sawSkip ? 'done' : 'skip');
-    if (action === 'alt') sawAlt = true;
-    if (action === 'skip') sawSkip = true;
-  } else if (g.event.kind === 'task') {
-    action = 'done';
-    if (!sawSurprise) {
-      const sq = g.event.square;
-      g = (await q(`select public.board_resolve($1, 'surprise', $2) j`, [id, req()]))[0].j;
-      assert.equal(g.event.kind, 'card', 'the dare square became a card');
-      assert.equal(g.event.deck, 'ates');
-      assert.equal(g.event.square, sq, 'on the same square');
-      await rejects(q(`select public.board_resolve($1, 'surprise', $2) j`, [id, req()]), /invalid_request/, 'one surprise');
-      await rejects(q(`select public.board_resolve($1, 'redraw', $2) j`, [id, req()]), /invalid_request/, 'no redraw after a surprise');
-      sawSurprise = true;
-      seen.ates.push(g.event.card);
+    const opts = g.event.options;
+    if (g.event.deck === 'task') seen.ates.push(opts[1].card);
+    else if (g.event.deck === 'cesaret') seen.cesaret.push(opts[0].card);
+    else seen[g.event.deck].push(opts[0].card, opts[1].card);
+    if (g.event.deck !== 'cesaret') {
+      await rejects(q(`select public.board_resolve($1, 'sip', $2) j`, [id, req()]), /invalid_request/, 'sip only for cesaret');
     }
-    await rejects(q(`select public.board_resolve($1, 'alt', $2) j`, [id, req()]), /invalid_request/, 'alt only for cesaret');
+    await rejects(q(`select public.board_resolve($1, 'done', $2) j`, [id, req()]), /invalid_request/, 'a choice is picked, not done');
+    action = !sawSkip ? 'skip' : (!sawPick1 || (g.event.deck === 'cesaret' && !sawAlt) ? 'pick1' : 'pick0');
+    if (action === 'skip') sawSkip = true;
+    if (action === 'pick1') sawPick1 = true;
+    if (g.event.deck === 'cesaret' && action === 'pick1') sawAlt = true;
+    pickGain = action === 'skip' ? 0 : opts[action === 'pick1' ? 1 : 0].alev;
   }
   const alevBefore = g.alev[s];
   const kind = g.event.kind;
@@ -172,6 +181,7 @@ while (g.status === 'playing' && turns < 400) {
   const twice = (await q(`select public.board_resolve($1, $2, $3) j`, [id, action, r2]))[0].j;
   assert.equal(twice.seq, g.seq, 'the same resolve twice changes nothing');
   if (action === 'skip') assert.equal(g.alev[s], alevBefore, 'skip gives nothing');
+  if (action.startsWith('pick')) assert.equal(g.alev[s], alevBefore + pickGain, 'the picked option scores its points');
   if (g.status === 'playing') {
     const keeps = kind === 'again' || (double && kind !== 'gocage');
     assert.equal(g.turn, keeps ? s : other(s), `turn after ${kind}${double ? ' (double)' : ''}`);
@@ -184,7 +194,7 @@ for (const [d, ids] of Object.entries(seen)) {
   const firstRound = ids.slice(0, n);
   assert.equal(new Set(firstRound).size, firstRound.length, `${d}: no card twice before the deck runs out`);
 }
-assert.ok(sawSurprise && sawSkip && sawAlt && sawRedraw && sawDouble && sawBonus, `covered: skip ${sawSkip}, alt ${sawAlt}, redraw ${sawRedraw}, double ${sawDouble}, bonus ${sawBonus}`);
+assert.ok(sawPick1 && sawSkip && sawAlt && sawRedraw && sawDouble && sawBonus, `covered: skip ${sawSkip}, alt ${sawAlt}, redraw ${sawRedraw}, double ${sawDouble}, bonus ${sawBonus}`);
 await as(A);
 await rejects(q(`select public.board_roll($1, $2) j`, [id, req()]), /wrong_phase/, 'nothing after the end');
 
@@ -210,7 +220,7 @@ await rejects(q(`select public.board_roll($1, $2, $3) j`, [t.id, req(), t.turn =
 let n = 0;
 while (t.status === 'playing' && n++ < 300) {
   t = (await q(`select public.board_roll($1, $2, $3) j`, [t.id, req(), t.turn]))[0].j;
-  t = (await q(`select public.board_resolve($1, $2, $3, $4) j`, [t.id, ['task', 'card'].includes(t.event.kind) ? 'done' : 'ok', req(), t.turn]))[0].j;
+  t = (await q(`select public.board_resolve($1, $2, $3, $4) j`, [t.id, t.event.kind === 'choice' ? 'pick0' : 'ok', req(), t.turn]))[0].j;
 }
 assert.equal(t.status, 'finished', 'a test game plays to the end on the same machine');
 await as(A);

@@ -4663,28 +4663,19 @@
   "quizChampionCoin": "Finali yazı tura seçti. Sizce doğru mu seçti?",
   "boardTitle": "Ateş Yolu",
   "boardTestTitle": "Ateş Yolu · test",
-  "boardEntryLine": "İkiniz için, yetişkinlere: zarlar, kartlar ve yükselen bir ateş.",
+  "boardEntryLine": "Zar, kart ve biraz cesaret; yalnızca ikiniz için.",
   "boardTestEntry": "Test modu (iki oyuncu bu telefonda)",
-  "boardIntro": "İkiniz için bir masa oyunu. Zar atarsınız, taşınız ilerler; geldiğiniz kare ya da çektiğiniz kart ikinize küçük, sıcak bir şey söyler.",
-  "boardRules": "Sırayla zar atılır, taş yol boyunca ilerler. Geldiğin kare bir kart açar ya da bir görev verir; yapılan her kart alev kazandırır, seçtiğiniz hedefe ilk ulaşan kazanır ve final kartını açar.\nGörev karelerinde istersen kapalı bir Sürpriz kart çekebilirsin. Her kartta Pas hakkı var: puan götürmez, hiçbir şey kaybettirmez. Bir kez Başka kart çekebilirsin. Cesaret kartlarının içkisiz, aynı cesarette bir alternatifi var.",
+  "boardIntro": "Zar atılır, taş ilerler. Her karede iki seçenek çıkar; biri seçilir, yapılır, puanı yazılır.",
   "boardLength": "Ne kadar sürsün?",
-  "boardLengthShort": "Kısa · 20 alev",
-  "boardLengthMid": "Orta · 30 alev",
-  "boardLengthLong": "Uzun · 45 alev",
+  "boardLengthShort": "Kısa · 20 puan",
+  "boardLengthMid": "Orta · 30 puan",
+  "boardLengthLong": "Uzun · 45 puan",
   "boardOpen": "Oyunu kur",
   "boardTestOpen": "Test oyununu kur",
-  "boardConsent": "Her an Pas diyebilir, oyunu bitirebilirsiniz.",
-  "boardTestSeat": "Oyuncu {seat}",
-  "@boardTestSeat": {
-    "placeholders": {
-      "seat": {
-        "type": "String"
-      }
-    }
-  },
+  "boardConsent": "Pas her zaman var; oyun istendiği an biter.",
   "boardTestActing": "Oynayan:",
   "boardTurnNow": "Sıra sende",
-  "boardAlev": "{alev}/{target} alev",
+  "boardAlev": "{alev}/{target} puan",
   "@boardAlev": {
     "placeholders": {
       "alev": {
@@ -4695,7 +4686,7 @@
       }
     }
   },
-  "boardLobbyLine": "İkiniz de hazır olunca oyun başlar; ilk zarı kimin atacağını oyun seçer.",
+  "boardLobbyLine": "İkiniz de hazır olunca başlıyor.",
   "boardReadyYes": "hazır",
   "boardReadyNo": "bekleniyor",
   "boardReady": "Hazırım",
@@ -4726,7 +4717,7 @@
       }
     }
   },
-  "boardWaitingRoll": "Sıra {name} için · zarı bekleniyor",
+  "boardWaitingRoll": "Sıra {name} için",
   "@boardWaitingRoll": {
     "placeholders": {
       "name": {
@@ -4734,7 +4725,7 @@
       }
     }
   },
-  "boardWaitingResolve": "{name} bu kartı oynuyor…",
+  "boardWaitingResolve": "{name} seçiyor…",
   "@boardWaitingResolve": {
     "placeholders": {
       "name": {
@@ -4742,7 +4733,7 @@
       }
     }
   },
-  "boardGained": "{name} +{gain} alev",
+  "boardGained": "{name} +{gain} puan",
   "@boardGained": {
     "placeholders": {
       "name": {
@@ -4799,7 +4790,7 @@
       }
     }
   },
-  "boardStartBonus": "Başlangıç’tan geçtin: +{bonus} alev",
+  "boardStartBonus": "Başlangıç’tan geçtin: +{bonus} puan",
   "@boardStartBonus": {
     "placeholders": {
       "bonus": {
@@ -4815,10 +4806,9 @@
       }
     }
   },
-  "boardAltLabel": "İçkisiz alternatif",
+  "boardAltLabel": "İçkisiz",
   "boardDone": "Yaptık",
-  "boardAlt": "Alternatif",
-  "boardSip": "{sip} yudum",
+  "boardSip": "Yerine {sip} yudum",
   "@boardSip": {
     "placeholders": {
       "sip": {
@@ -4826,7 +4816,7 @@
       }
     }
   },
-  "boardRedraw": "Başka kart",
+  "boardRedraw": "İki yeni seçenek",
   "boardSkip": "Pas",
   "boardOk": "Devam",
   "boardWinner": "{name} kazandı",
@@ -4843,9 +4833,8 @@
   "boardLeaveBody": "Oyun ikiniz için de biter. İstediğiniz zaman yenisini kurabilirsiniz.",
   "boardLeaveConfirm": "Bitir",
   "boardJoin": "Geliyorum",
-  "boardFlip": "Kartı çevir",
   "boardMinimize": "Tahtaya bak",
-  "boardOpenCard": "Kartı aç · {label}",
+  "boardOpenCard": "Seçeneklere dön · {label}",
   "@boardOpenCard": {
     "placeholders": {
       "label": {
@@ -4853,8 +4842,6 @@
       }
     }
   },
-  "boardSurprise": "Sürpriz kart çek",
-  "boardSurpriseEyebrow": "Sürpriz",
   "boardYourTurn": "Sıra sende",
   "boardTurnOf": "Sıra {name} için",
   "@boardTurnOf": {
@@ -4864,6 +4851,52 @@
       }
     }
   },
-  "boardLegend": "Desteler",
-  "boardTheirTurn": "Sırası"
+  "boardTheirTurn": "Sırası",
+  "boardChoose": "Hangisi?",
+  "boardPoints": "+{points} puan",
+  "@boardPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "boardPickedDone": "Yaptık",
+  "boardPickFirst": "Önce bir seçenek",
+  "boardOptionDare": "Cesaret",
+  "boardTileStart": "BAŞLA",
+  "boardTileCage": "KAFES",
+  "boardTileRest": "MOLA",
+  "boardTileGoCage": "KAFESE",
+  "boardTileAtes": "ATEŞ",
+  "boardTileSoru": "SORU",
+  "boardTileCesaret": "CESARET",
+  "boardTilePoz": "POZ",
+  "boardTileTask": "GÖREV",
+  "boardTileAgain": "TEKRAR",
+  "boardTileSwap": "DEĞİŞ",
+  "boardTileBack": "GERİ {steps}",
+  "@boardTileBack": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "boardTileForward": "İLERİ {steps}",
+  "@boardTileForward": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "boardPozLabel": "Pozisyon {n}",
+  "@boardPozLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

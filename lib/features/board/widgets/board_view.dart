@@ -47,7 +47,7 @@ class SquareLook {
   final AtHue hue;
   final IconData icon;
 
-  /// The four corners: tinted, so the board has its landmarks.
+  /// The four corners.
   final bool special;
 }
 
@@ -56,6 +56,7 @@ AtHue deckHue(String? deck) => switch (deck) {
   'soru' => AtHue.lav,
   'cesaret' => AtHue.cini,
   'poz' => AtHue.rose,
+  'task' => AtHue.saffron,
   _ => AtHue.saffron,
 };
 
@@ -64,12 +65,13 @@ IconData deckIcon(String? deck) => switch (deck) {
   'soru' => AtchaIcons.ask,
   'cesaret' => AtchaIcons.spontaneous,
   'poz' => AtchaIcons.boardKiss,
+  'task' => AtchaIcons.boardHand,
   _ => AtchaIcons.boardCrown,
 };
 
-/// Colour semantics: each deck its own colour (and its squares drawn as small
-/// cards), the board's own dares neutral ivory, the moves sage, the corners
-/// tinted (Başlangıç gold, Kafes and its gate red, the rest corner kraft).
+/// Colour semantics: each deck its own colour, the board's own dares gold,
+/// the moves sage, the corners their own (Başlangıç gold, Kafes and its gate
+/// red, the rest corner kraft).
 SquareLook squareLook(BoardSquare s) => switch (s.kind) {
   'start' => const SquareLook(
     AtHue.saffron,
@@ -87,10 +89,32 @@ SquareLook squareLook(BoardSquare s) => switch (s.kind) {
   _ => const SquareLook(AtHue.sage, AtchaIcons.boardForward),
 };
 
-/// The board: forty squares on a serpentine that fits the screen, the path
-/// drawn under them, the two tokens on top. Square texts are not on the board
-/// (a tap shows a square in full); the board shows where you are, where you
-/// go and whose turn it is.
+/// The word printed on a square: what it is, in capitals.
+String squareLabel(BuildContext context, BoardSquare s) {
+  final l10n = context.l10n;
+  return switch (s.kind) {
+    'start' => l10n.boardTileStart,
+    'cage' => l10n.boardTileCage,
+    'rest' => l10n.boardTileRest,
+    'gocage' => l10n.boardTileGoCage,
+    'deck' => switch (s.deck) {
+      'ates' => l10n.boardTileAtes,
+      'soru' => l10n.boardTileSoru,
+      'cesaret' => l10n.boardTileCesaret,
+      _ => l10n.boardTilePoz,
+    },
+    'task' => l10n.boardTileTask,
+    'again' => l10n.boardTileAgain,
+    'swap' => l10n.boardTileSwap,
+    'back' => l10n.boardTileBack(s.steps ?? 1),
+    _ => l10n.boardTileForward(s.steps ?? 1),
+  };
+}
+
+/// The board: a square of cream card with forty squares around its edge, as
+/// on a classic property board; the title, the four decks and the dice in
+/// the middle; the two tokens on top. A square says what it is by its colour
+/// band, its glyph and its word; a tap shows it in full.
 class CompactBoard extends StatelessWidget {
   const CompactBoard({
     super.key,
@@ -100,6 +124,7 @@ class CompactBoard extends StatelessWidget {
     required this.turn,
     required this.highlight,
     this.layout = const BoardLayout(),
+    this.middle,
     this.onSquare,
   });
 
@@ -113,51 +138,70 @@ class CompactBoard extends StatelessWidget {
   /// The square the current event is about.
   final int? highlight;
   final BoardLayout layout;
+
+  /// What the middle shows instead of the decks (the dice being thrown).
+  final Widget? middle;
   final ValueChanged<BoardSquare>? onSquare;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, c) {
-      final fit = layout.fit(c.biggest);
-      final cell = fit.cell;
-      final gap = fit.gap;
+      final at = context.at;
+      final side = layout.fit(c.biggest);
+      final mid = layout.middle(side);
       return Center(
-        child: SizedBox.fromSize(
+        child: Container(
           key: const ValueKey('board-compact'),
-          size: fit.size,
+          width: side,
+          height: side,
+          decoration: BoxDecoration(
+            color: at.paper,
+            borderRadius: BorderRadius.circular(6),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: .45),
+                blurRadius: 18,
+                offset: const Offset(0, 8),
+              ),
+            ],
+          ),
           child: Stack(
             clipBehavior: Clip.none,
             children: [
-              Positioned.fill(
-                child: CustomPaint(
-                  painter: BoardPathPainter(
-                    points: layout.path(cell, gap),
-                    railX: cell * BoardLayout.railRatio * 0.45,
-                    color: context.at.ivory.withValues(alpha: .16),
-                    accent: context.at
-                        .hue(AtHue.saffron)
-                        .deep
-                        .withValues(alpha: .7),
-                    cell: cell,
-                  ),
-                ),
+              Positioned.fromRect(
+                rect: mid,
+                child: _Middle(side: mid.width, child: middle),
               ),
               for (final s in content.squares)
                 Positioned.fromRect(
-                  rect: layout.rect(s.idx, cell, gap),
+                  rect: layout.rect(s.idx, side),
                   child: BoardCell(
                     square: s,
-                    size: cell,
+                    side: layout.sideOf(s.idx),
                     lit: highlight == s.idx,
                     onTap: onSquare == null ? null : () => onSquare!(s),
                   ),
                 ),
+              // the frame: one rule around the board and one around the middle
+              IgnorePointer(
+                child: SizedBox.square(
+                  dimension: side,
+                  child: CustomPaint(
+                    painter: _FramePainter(
+                      inner: mid,
+                      color: at.ink.withValues(alpha: .55),
+                    ),
+                  ),
+                ),
+              ),
               for (final seat in const ['a', 'b'])
                 if (tokens[seat] case final idx?)
                   BoardToken(
                     key: ValueKey('board-token-$seat'),
-                    rect: layout.rect(idx, cell, gap),
+                    rect: layout.rect(idx, side),
+                    unit: layout.unit(side),
                     square: idx,
+                    side: layout.isCorner(idx) ? null : layout.sideOf(idx),
                     offset: tokens['a'] == tokens['b']
                         ? (seat == 'a' ? -1 : 1)
                         : 0,
@@ -172,84 +216,195 @@ class CompactBoard extends StatelessWidget {
   );
 }
 
-/// The path: a soft dotted line through the squares in order, a gold
-/// chevron where a row turns, and the rail back to the start on the left.
-class BoardPathPainter extends CustomPainter {
-  BoardPathPainter({
-    required this.points,
-    required this.railX,
-    required this.color,
-    required this.accent,
-    required this.cell,
-  });
-
-  final List<Offset> points;
-  final double railX;
+class _FramePainter extends CustomPainter {
+  _FramePainter({required this.inner, required this.color});
+  final Rect inner;
   final Color color;
-  final Color accent;
-  final double cell;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final line = Paint()
+    final p = Paint()
       ..color = color
-      ..strokeWidth = math.max(1.5, cell * 0.04)
-      ..strokeCap = StrokeCap.round;
-    void dotted(Offset a, Offset b) {
-      final d = (b - a).distance;
-      final step = cell * 0.14;
-      for (var t = 0.0; t < d; t += step * 2) {
-        final p = a + (b - a) * (t / d);
-        final q = a + (b - a) * (math.min(t + step, d) / d);
-        canvas.drawLine(p, q, line);
-      }
-    }
-
-    for (var i = 0; i + 1 < points.length; i++) {
-      dotted(points[i], points[i + 1]);
-    }
-    // the way back: from the last square to the rail, down, into the start
-    final last = points.last;
-    final first = points.first;
-    dotted(last, Offset(railX, last.dy));
-    dotted(Offset(railX, last.dy), Offset(railX, first.dy));
-    dotted(Offset(railX, first.dy), first);
-    final arrow = Paint()
-      ..color = accent
-      ..strokeWidth = math.max(1.5, cell * 0.045)
-      ..strokeCap = StrokeCap.round
-      ..style = PaintingStyle.stroke;
-    final mid = Offset(railX, (last.dy + first.dy) / 2);
-    final h = cell * 0.12;
-    canvas.drawPath(
-      Path()
-        ..moveTo(mid.dx - h, mid.dy - h)
-        ..lineTo(mid.dx, mid.dy)
-        ..lineTo(mid.dx + h, mid.dy - h),
-      arrow,
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2;
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        (Offset.zero & size).deflate(0.6),
+        const Radius.circular(6),
+      ),
+      p,
     );
+    canvas.drawRect(inner, p);
   }
 
   @override
-  bool shouldRepaint(BoardPathPainter old) =>
-      old.cell != cell ||
-      old.color != color ||
-      old.points.length != points.length;
+  bool shouldRepaint(_FramePainter old) =>
+      old.inner != inner || old.color != color;
 }
 
-/// A square on the board: its number, its glyph in the colour of its kind;
-/// the corners tinted. One quiet ring when it is the square in play.
+/// The middle of the board: the name, the four decks face down (what each
+/// colour on the board draws), or the dice while they are thrown.
+class _Middle extends StatelessWidget {
+  const _Middle({required this.side, this.child});
+  final double side;
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final l10n = context.l10n;
+    final nar = at.hue(AtHue.nar).deep;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: RadialGradient(
+          colors: [at.paper, Color.lerp(at.paper, at.paper2, 0.7)!],
+          radius: 0.9,
+        ),
+      ),
+      child: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 220),
+        child:
+            child ??
+            Column(
+              key: const ValueKey('board-middle'),
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  AtchaIcons.fillOf(AtchaIcons.boardFlame),
+                  size: side * 0.1,
+                  color: at.hue(AtHue.coral).deep,
+                ),
+                Text(
+                  l10n.boardTitle,
+                  style: AtType.h2.copyWith(
+                    color: nar,
+                    fontSize: side * 0.13,
+                    height: 1.05,
+                  ),
+                ),
+                SizedBox(height: side * 0.07),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    for (final (deck, label) in [
+                      ('ates', l10n.boardTileAtes),
+                      ('soru', l10n.boardTileSoru),
+                      ('cesaret', l10n.boardTileCesaret),
+                      ('poz', l10n.boardTilePoz),
+                    ])
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: side * 0.018),
+                        child: _DeckPile(
+                          deck: deck,
+                          label: label,
+                          w: side * 0.17,
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+      ),
+    );
+  }
+}
+
+/// A deck lying face down: a few cards stacked, the deck's colour and mark.
+class _DeckPile extends StatelessWidget {
+  const _DeckPile({required this.deck, required this.label, required this.w});
+  final String deck;
+  final String label;
+  final double w;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final h = at.hue(deckHue(deck));
+    final cardH = w * 1.38;
+    Widget card(double dx, double dy, {bool top = false}) => Positioned(
+      left: dx,
+      top: dy,
+      child: Container(
+        width: w,
+        height: cardH,
+        decoration: BoxDecoration(
+          color: top ? h.deep : Color.lerp(h.deep, at.ink, 0.25),
+          borderRadius: BorderRadius.circular(w * 0.12),
+          border: Border.all(color: at.paper, width: 1.2),
+          boxShadow: top
+              ? [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: .25),
+                    blurRadius: 3,
+                    offset: const Offset(0, 1.5),
+                  ),
+                ]
+              : null,
+        ),
+        child: top
+            ? Center(
+                child: Container(
+                  width: w * 0.66,
+                  height: w * 0.66,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: at.paper.withValues(alpha: .8)),
+                  ),
+                  child: Icon(
+                    AtchaIcons.fillOf(deckIcon(deck)),
+                    size: w * 0.38,
+                    color: at.paper,
+                  ),
+                ),
+              )
+            : null,
+      ),
+    );
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(
+          width: w + 4,
+          height: cardH + 4,
+          child: Stack(
+            children: [card(4, 4), card(2, 2), card(0, 0, top: true)],
+          ),
+        ),
+        const SizedBox(height: 4),
+        SizedBox(
+          width: w * 1.25,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: math.max(8, w * 0.22),
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.4,
+                color: Color.lerp(h.deep, at.ink, 0.4),
+                height: 1,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// A square on the board: a colour band on the side facing the middle, the
+/// glyph and the word of what it is; the corners bigger, in their own colour.
 class BoardCell extends StatelessWidget {
   const BoardCell({
     super.key,
     required this.square,
-    required this.size,
+    required this.side,
     this.lit = false,
     this.onTap,
   });
 
   final BoardSquare square;
-  final double size;
+  final BoardSide side;
   final bool lit;
   final VoidCallback? onTap;
 
@@ -258,7 +413,7 @@ class BoardCell extends StatelessWidget {
     final at = context.at;
     final look = squareLook(square);
     final hue = at.hue(look.hue);
-    final radius = BorderRadius.circular(size * 0.22);
+    final label = squareLabel(context, square);
     return Semantics(
       button: onTap != null,
       label: '${square.idx}. ${square.title}',
@@ -267,107 +422,154 @@ class BoardCell extends StatelessWidget {
         key: ValueKey('board-square-${square.idx}'),
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 240),
-          curve: Curves.easeOut,
-          decoration: BoxDecoration(
-            color: look.special ? Color.lerp(at.felt, hue.deep, 0.42) : at.felt,
-            borderRadius: radius,
-            border: Border.all(
-              color: lit ? at.hue(AtHue.saffron).deep : at.rule,
-              width: lit ? math.max(2, size * 0.045) : 1,
-            ),
-            boxShadow: lit
-                ? [
-                    BoxShadow(
-                      color: at.hue(AtHue.saffron).deep.withValues(alpha: .4),
-                      blurRadius: size * 0.25,
+        child: LayoutBuilder(
+          builder: (context, c) {
+            final w = c.maxWidth;
+            final h = c.maxHeight;
+            final short = math.min(w, h);
+            final rule = at.ink.withValues(alpha: .4);
+            Widget word(double size) => FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                label,
+                maxLines: 1,
+                style: TextStyle(
+                  fontSize: size,
+                  height: 1,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.2,
+                  color: at.ink,
+                ),
+              ),
+            );
+            final Widget body;
+            if (look.special) {
+              body = Container(
+                color: Color.lerp(at.paper, hue.deep, 0.2),
+                padding: EdgeInsets.all(short * 0.06),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      AtchaIcons.fillOf(look.icon),
+                      size: short * 0.42,
+                      color: hue.deep,
                     ),
-                  ]
-                : null,
-          ),
-          child: Stack(
-            children: [
-              Positioned(
-                left: size * 0.1,
-                top: size * 0.07,
-                child: Text(
-                  '${square.idx}',
-                  style: TextStyle(
-                    fontSize: math.max(9, size * 0.15),
-                    height: 1,
-                    fontWeight: FontWeight.w600,
-                    color: look.special ? at.ivory : at.ivory3,
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
+                    SizedBox(height: short * 0.05),
+                    word(math.max(7, short * 0.17)),
+                  ],
+                ),
+              );
+            } else {
+              final band = math.max(w, h) * 0.24;
+              final glyph = Icon(
+                AtchaIcons.fillOf(look.icon),
+                size: short * 0.5,
+                color: square.kind == 'deck' ? hue.deep : at.ink2,
+              );
+              final face = Padding(
+                padding: EdgeInsets.all(short * 0.06),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    glyph,
+                    SizedBox(height: short * 0.06),
+                    word(math.max(6.5, short * 0.24)),
+                  ],
+                ),
+              );
+              final strip = Container(
+                color: hue.deep,
+                width: side == BoardSide.left || side == BoardSide.right
+                    ? band
+                    : null,
+                height: side == BoardSide.top || side == BoardSide.bottom
+                    ? band
+                    : null,
+              );
+              body = switch (side) {
+                BoardSide.bottom => Column(
+                  children: [
+                    strip,
+                    Expanded(child: face),
+                  ],
+                ),
+                BoardSide.top => Column(
+                  children: [
+                    Expanded(child: face),
+                    strip,
+                  ],
+                ),
+                BoardSide.left => Row(
+                  children: [
+                    Expanded(child: face),
+                    strip,
+                  ],
+                ),
+                BoardSide.right => Row(
+                  children: [
+                    strip,
+                    Expanded(child: face),
+                  ],
+                ),
+              };
+            }
+            return AnimatedContainer(
+              duration: const Duration(milliseconds: 240),
+              foregroundDecoration: BoxDecoration(
+                border: Border.all(
+                  color: lit ? at.hue(AtHue.saffron).deep : rule,
+                  width: lit ? 2.5 : 0.5,
                 ),
               ),
-              Center(
-                child: Padding(
-                  padding: EdgeInsets.only(top: size * 0.08),
-                  child: square.kind == 'deck'
-                      // a deck square is a small card of its deck
-                      ? Transform.rotate(
-                          angle: -0.08,
-                          child: Container(
-                            width: size * 0.4,
-                            height: size * 0.54,
-                            decoration: BoxDecoration(
-                              color: hue.deep,
-                              borderRadius: BorderRadius.circular(size * 0.07),
-                              border: Border.all(
-                                color: at.paper.withValues(alpha: .7),
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withValues(alpha: .3),
-                                  blurRadius: 3,
-                                  offset: const Offset(0, 1.5),
-                                ),
-                              ],
-                            ),
-                            child: Icon(
-                              look.icon,
-                              size: size * 0.24,
-                              color: at.paper,
-                            ),
-                          ),
-                        )
-                      : Icon(
-                          look.icon,
-                          size: size * (look.special ? 0.42 : 0.34),
-                          color: look.special
-                              ? at.ivory
-                              : square.kind == 'task'
-                              ? at.ivory
-                              : hue.paper,
+              decoration: BoxDecoration(
+                color: at.paper,
+                boxShadow: lit
+                    ? [
+                        BoxShadow(
+                          color: at
+                              .hue(AtHue.saffron)
+                              .deep
+                              .withValues(alpha: .55),
+                          blurRadius: 10,
                         ),
-                ),
+                      ]
+                    : null,
               ),
-            ],
-          ),
+              child: body,
+            );
+          },
         ),
       ),
     );
   }
 }
 
-/// A token: the player's face, hopping from square to square (a short arc on
-/// each move), a little bigger and ringed in gold when it is their turn.
+/// A token: the player's face, round and never stretched, hopping from
+/// square to square (a short arc on each move); a little bigger and ringed in
+/// gold when it is their turn.
 class BoardToken extends StatefulWidget {
   const BoardToken({
     super.key,
     required this.rect,
+    required this.unit,
     required this.square,
+    required this.side,
     required this.offset,
     required this.active,
     required this.child,
   });
 
   final Rect rect;
+
+  /// A square's width along its side (the token's scale).
+  final double unit;
   final int square;
 
-  /// -1 / 1 when both tokens share a square (side by side), else 0.
+  /// The side the square is on (null on a corner).
+  final BoardSide? side;
+
+  /// -1 / 1 when both tokens share a square, else 0.
   final int offset;
   final bool active;
   final Widget child;
@@ -401,8 +603,19 @@ class _BoardTokenState extends State<BoardToken>
   @override
   Widget build(BuildContext context) {
     final r = widget.rect;
-    final d = r.width * (widget.active ? 0.62 : 0.52);
-    final c = r.center + Offset(widget.offset * r.width * 0.2, r.height * 0.06);
+    final u = widget.unit;
+    final d = u * (widget.active ? 0.98 : 0.84);
+    // two tokens on one square sit apart across the square's depth
+    final o = widget.offset * r.longestSide * 0.22;
+    final shift = switch (widget.side) {
+      BoardSide.bottom || BoardSide.top => Offset(0, o),
+      BoardSide.left || BoardSide.right => Offset(o, 0),
+      null => Offset(o, o),
+    };
+    final c = r.center + shift;
+    final ring = widget.active
+        ? context.at.hue(AtHue.saffron).deep
+        : context.at.paper;
     return AnimatedPositioned(
       duration: const Duration(milliseconds: 200),
       curve: Curves.easeOutCubic,
@@ -414,37 +627,30 @@ class _BoardTokenState extends State<BoardToken>
       child: IgnorePointer(
         child: AnimatedBuilder(
           animation: _hop,
-          builder: (context, child) {
-            final t = _hop.value;
-            // up and down in one arc, a little squash on landing
-            final lift = math.sin(t * math.pi) * r.height * 0.28;
-            final squash = t > 0.85 ? 1 - (t - 0.85) * 0.6 : 1.0;
-            return Transform.translate(
-              offset: Offset(0, -lift),
-              child: Transform.scale(
-                scaleX: 2 - squash,
-                scaleY: squash,
-                child: child,
-              ),
-            );
-          },
+          builder: (context, child) => Transform.translate(
+            // up and down in one arc; the face keeps its shape
+            offset: Offset(0, -math.sin(_hop.value * math.pi) * u * 0.6),
+            child: child,
+          ),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 240),
             padding: EdgeInsets.all(widget.active ? 2.5 : 1.5),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: widget.active
-                  ? context.at.hue(AtHue.saffron).deep
-                  : context.at.wine0,
+              color: ring,
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: .45),
-                  blurRadius: 6,
+                  color: Colors.black.withValues(alpha: .5),
+                  blurRadius: 5,
                   offset: const Offset(0, 2),
                 ),
               ],
             ),
-            child: ClipOval(child: FittedBox(child: widget.child)),
+            child: ClipOval(
+              child: SizedBox.expand(
+                child: FittedBox(fit: BoxFit.cover, child: widget.child),
+              ),
+            ),
           ),
         ),
       ),

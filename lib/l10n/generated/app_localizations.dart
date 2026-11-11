@@ -12015,7 +12015,7 @@ abstract class AppLocalizations {
   /// No description provided for @boardEntryLine.
   ///
   /// In tr, this message translates to:
-  /// **'İkiniz için, yetişkinlere: zarlar, kartlar ve yükselen bir ateş.'**
+  /// **'Zar, kart ve biraz cesaret; yalnızca ikiniz için.'**
   String get boardEntryLine;
 
   /// No description provided for @boardTestEntry.
@@ -12027,14 +12027,8 @@ abstract class AppLocalizations {
   /// No description provided for @boardIntro.
   ///
   /// In tr, this message translates to:
-  /// **'İkiniz için bir masa oyunu. Zar atarsınız, taşınız ilerler; geldiğiniz kare ya da çektiğiniz kart ikinize küçük, sıcak bir şey söyler.'**
+  /// **'Zar atılır, taş ilerler. Her karede iki seçenek çıkar; biri seçilir, yapılır, puanı yazılır.'**
   String get boardIntro;
-
-  /// No description provided for @boardRules.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sırayla zar atılır, taş yol boyunca ilerler. Geldiğin kare bir kart açar ya da bir görev verir; yapılan her kart alev kazandırır, seçtiğiniz hedefe ilk ulaşan kazanır ve final kartını açar.\nGörev karelerinde istersen kapalı bir Sürpriz kart çekebilirsin. Her kartta Pas hakkı var: puan götürmez, hiçbir şey kaybettirmez. Bir kez Başka kart çekebilirsin. Cesaret kartlarının içkisiz, aynı cesarette bir alternatifi var.'**
-  String get boardRules;
 
   /// No description provided for @boardLength.
   ///
@@ -12045,19 +12039,19 @@ abstract class AppLocalizations {
   /// No description provided for @boardLengthShort.
   ///
   /// In tr, this message translates to:
-  /// **'Kısa · 20 alev'**
+  /// **'Kısa · 20 puan'**
   String get boardLengthShort;
 
   /// No description provided for @boardLengthMid.
   ///
   /// In tr, this message translates to:
-  /// **'Orta · 30 alev'**
+  /// **'Orta · 30 puan'**
   String get boardLengthMid;
 
   /// No description provided for @boardLengthLong.
   ///
   /// In tr, this message translates to:
-  /// **'Uzun · 45 alev'**
+  /// **'Uzun · 45 puan'**
   String get boardLengthLong;
 
   /// No description provided for @boardOpen.
@@ -12075,14 +12069,8 @@ abstract class AppLocalizations {
   /// No description provided for @boardConsent.
   ///
   /// In tr, this message translates to:
-  /// **'Her an Pas diyebilir, oyunu bitirebilirsiniz.'**
+  /// **'Pas her zaman var; oyun istendiği an biter.'**
   String get boardConsent;
-
-  /// No description provided for @boardTestSeat.
-  ///
-  /// In tr, this message translates to:
-  /// **'Oyuncu {seat}'**
-  String boardTestSeat(String seat);
 
   /// No description provided for @boardTestActing.
   ///
@@ -12099,13 +12087,13 @@ abstract class AppLocalizations {
   /// No description provided for @boardAlev.
   ///
   /// In tr, this message translates to:
-  /// **'{alev}/{target} alev'**
+  /// **'{alev}/{target} puan'**
   String boardAlev(int alev, int target);
 
   /// No description provided for @boardLobbyLine.
   ///
   /// In tr, this message translates to:
-  /// **'İkiniz de hazır olunca oyun başlar; ilk zarı kimin atacağını oyun seçer.'**
+  /// **'İkiniz de hazır olunca başlıyor.'**
   String get boardLobbyLine;
 
   /// No description provided for @boardReadyYes.
@@ -12165,19 +12153,19 @@ abstract class AppLocalizations {
   /// No description provided for @boardWaitingRoll.
   ///
   /// In tr, this message translates to:
-  /// **'Sıra {name} için · zarı bekleniyor'**
+  /// **'Sıra {name} için'**
   String boardWaitingRoll(String name);
 
   /// No description provided for @boardWaitingResolve.
   ///
   /// In tr, this message translates to:
-  /// **'{name} bu kartı oynuyor…'**
+  /// **'{name} seçiyor…'**
   String boardWaitingResolve(String name);
 
   /// No description provided for @boardGained.
   ///
   /// In tr, this message translates to:
-  /// **'{name} +{gain} alev'**
+  /// **'{name} +{gain} puan'**
   String boardGained(String name, int gain);
 
   /// No description provided for @boardAgainLine.
@@ -12249,7 +12237,7 @@ abstract class AppLocalizations {
   /// No description provided for @boardStartBonus.
   ///
   /// In tr, this message translates to:
-  /// **'Başlangıç’tan geçtin: +{bonus} alev'**
+  /// **'Başlangıç’tan geçtin: +{bonus} puan'**
   String boardStartBonus(int bonus);
 
   /// No description provided for @boardMinutes.
@@ -12261,7 +12249,7 @@ abstract class AppLocalizations {
   /// No description provided for @boardAltLabel.
   ///
   /// In tr, this message translates to:
-  /// **'İçkisiz alternatif'**
+  /// **'İçkisiz'**
   String get boardAltLabel;
 
   /// No description provided for @boardDone.
@@ -12270,22 +12258,16 @@ abstract class AppLocalizations {
   /// **'Yaptık'**
   String get boardDone;
 
-  /// No description provided for @boardAlt.
-  ///
-  /// In tr, this message translates to:
-  /// **'Alternatif'**
-  String get boardAlt;
-
   /// No description provided for @boardSip.
   ///
   /// In tr, this message translates to:
-  /// **'{sip} yudum'**
+  /// **'Yerine {sip} yudum'**
   String boardSip(int sip);
 
   /// No description provided for @boardRedraw.
   ///
   /// In tr, this message translates to:
-  /// **'Başka kart'**
+  /// **'İki yeni seçenek'**
   String get boardRedraw;
 
   /// No description provided for @boardSkip.
@@ -12342,12 +12324,6 @@ abstract class AppLocalizations {
   /// **'Geliyorum'**
   String get boardJoin;
 
-  /// No description provided for @boardFlip.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kartı çevir'**
-  String get boardFlip;
-
   /// No description provided for @boardMinimize.
   ///
   /// In tr, this message translates to:
@@ -12357,20 +12333,8 @@ abstract class AppLocalizations {
   /// No description provided for @boardOpenCard.
   ///
   /// In tr, this message translates to:
-  /// **'Kartı aç · {label}'**
+  /// **'Seçeneklere dön · {label}'**
   String boardOpenCard(String label);
-
-  /// No description provided for @boardSurprise.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sürpriz kart çek'**
-  String get boardSurprise;
-
-  /// No description provided for @boardSurpriseEyebrow.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sürpriz'**
-  String get boardSurpriseEyebrow;
 
   /// No description provided for @boardYourTurn.
   ///
@@ -12384,17 +12348,125 @@ abstract class AppLocalizations {
   /// **'Sıra {name} için'**
   String boardTurnOf(String name);
 
-  /// No description provided for @boardLegend.
-  ///
-  /// In tr, this message translates to:
-  /// **'Desteler'**
-  String get boardLegend;
-
   /// No description provided for @boardTheirTurn.
   ///
   /// In tr, this message translates to:
   /// **'Sırası'**
   String get boardTheirTurn;
+
+  /// No description provided for @boardChoose.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangisi?'**
+  String get boardChoose;
+
+  /// No description provided for @boardPoints.
+  ///
+  /// In tr, this message translates to:
+  /// **'+{points} puan'**
+  String boardPoints(int points);
+
+  /// No description provided for @boardPickedDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaptık'**
+  String get boardPickedDone;
+
+  /// No description provided for @boardPickFirst.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce bir seçenek'**
+  String get boardPickFirst;
+
+  /// No description provided for @boardOptionDare.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cesaret'**
+  String get boardOptionDare;
+
+  /// No description provided for @boardTileStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'BAŞLA'**
+  String get boardTileStart;
+
+  /// No description provided for @boardTileCage.
+  ///
+  /// In tr, this message translates to:
+  /// **'KAFES'**
+  String get boardTileCage;
+
+  /// No description provided for @boardTileRest.
+  ///
+  /// In tr, this message translates to:
+  /// **'MOLA'**
+  String get boardTileRest;
+
+  /// No description provided for @boardTileGoCage.
+  ///
+  /// In tr, this message translates to:
+  /// **'KAFESE'**
+  String get boardTileGoCage;
+
+  /// No description provided for @boardTileAtes.
+  ///
+  /// In tr, this message translates to:
+  /// **'ATEŞ'**
+  String get boardTileAtes;
+
+  /// No description provided for @boardTileSoru.
+  ///
+  /// In tr, this message translates to:
+  /// **'SORU'**
+  String get boardTileSoru;
+
+  /// No description provided for @boardTileCesaret.
+  ///
+  /// In tr, this message translates to:
+  /// **'CESARET'**
+  String get boardTileCesaret;
+
+  /// No description provided for @boardTilePoz.
+  ///
+  /// In tr, this message translates to:
+  /// **'POZ'**
+  String get boardTilePoz;
+
+  /// No description provided for @boardTileTask.
+  ///
+  /// In tr, this message translates to:
+  /// **'GÖREV'**
+  String get boardTileTask;
+
+  /// No description provided for @boardTileAgain.
+  ///
+  /// In tr, this message translates to:
+  /// **'TEKRAR'**
+  String get boardTileAgain;
+
+  /// No description provided for @boardTileSwap.
+  ///
+  /// In tr, this message translates to:
+  /// **'DEĞİŞ'**
+  String get boardTileSwap;
+
+  /// No description provided for @boardTileBack.
+  ///
+  /// In tr, this message translates to:
+  /// **'GERİ {steps}'**
+  String boardTileBack(int steps);
+
+  /// No description provided for @boardTileForward.
+  ///
+  /// In tr, this message translates to:
+  /// **'İLERİ {steps}'**
+  String boardTileForward(int steps);
+
+  /// No description provided for @boardPozLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pozisyon {n}'**
+  String boardPozLabel(int n);
 }
 
 class _AppLocalizationsDelegate

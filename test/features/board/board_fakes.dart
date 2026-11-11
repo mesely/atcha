@@ -108,3 +108,31 @@ class FakeBoard implements BoardRepository {
   @override
   Future<bool> isTester() async => tester;
 }
+
+/// A square's choice of two, as the server sends it.
+Map<String, Object?> choiceEvent({
+  required int square,
+  required String deck,
+  required List<Map<String, Object?>> options,
+  String seat = 'a',
+  bool redrawn = false,
+}) => {
+  'kind': 'choice',
+  'square': square,
+  'deck': deck,
+  'options': options,
+  'seat': seat,
+  if (redrawn) 'redrawn': true,
+};
+
+/// The two options a deck square of [deck] offers ([a], [b] card ids).
+List<Map<String, Object?>> deckOptions(String deck, String a, String b) =>
+    deck == 'cesaret'
+    ? [
+        {'card': a, 'variant': 'dare', 'alev': 2},
+        {'card': a, 'variant': 'alt', 'alev': 2},
+      ]
+    : [
+        {'card': a, 'alev': 2},
+        {'card': b, 'alev': 3},
+      ];

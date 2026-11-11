@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Ateş Yolu content: validates tool/v120/board/content.json and writes
-  supabase/migrations/20261111000200_v120_board_content.sql   (square kinds, card ids/decks/points for the server)
+  supabase/migrations/20261111000400_v120_board_cards.sql     (square kinds, card ids/decks/points for the server;
+                                                              20261111000200 was the first version, already applied)
   assets/board/board_content.json                             (the texts, for the app)
 from the one source, so the server and the app always agree on ids.
 
@@ -11,16 +12,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / 'tool/v120/board/content.json'
-SQL = ROOT / 'supabase/migrations/20261111000200_v120_board_content.sql'
+SQL = ROOT / 'supabase/migrations/20261111000400_v120_board_cards.sql'
+POZ = ROOT / 'assets/board/poz'
 ASSET = ROOT / 'assets/board/board_content.json'
 
 KINDS = {'start', 'rest', 'cage', 'gocage', 'deck', 'task', 'again', 'back', 'forward', 'swap'}
-DECKS = {'ates': 48, 'soru': 40, 'cesaret': 40, 'poz': 24, 'final': 8}
+DECKS = {'ates': 48, 'soru': 40, 'cesaret': 40, 'poz': 400, 'final': 8}
 ICONS = {'flame', 'heart', 'kiss', 'hand', 'eye', 'moon', 'star', 'wine', 'dice', 'swap', 'back', 'forward', 'again',
          'cards', 'rest', 'lock', 'gift', 'music', 'feather', 'crown'}
 HUES = {'wine', 'rose', 'coral', 'saffron', 'lav', 'sage', 'sky', 'kraft'}
 PLACE = re.compile(r"\{(active|partner)\}('?(in|e|i|nin|ye|yi|a|ı|ın|u|ün|un))?")
-BANNED = ('tahmin', 'kocan', 'karın', 'kadın', 'erkek')
+BANNED = ('tahmin', 'kocan', 'karın', 'kadın', 'erkek', 'alev')
 
 
 def problems(c):
@@ -64,11 +66,11 @@ def problems(c):
             ids.add(cid)
             if d == 'cesaret' and (not card.get('alt') or not (1 <= int(card.get('sip') or 0) <= 3)):
                 out.append(f'card {cid}: cesaret needs alt and sip 1-3')
-            if d == 'poz' and (not card.get('name') or not (1 <= int(card.get('minutes') or 0) <= 5)):
-                out.append(f'card {cid}: poz needs name and minutes')
+            if d == 'poz' and (card.get('image') != f'{cid}.webp' or not (POZ / card['image']).is_file() or 'text' in card):
+                out.append(f'card {cid}: poz is a picture only (assets/board/poz/{cid}.webp), no text')
             if d != 'final' and not (1 <= int(card.get('alev') or 0) <= 4):
                 out.append(f'card {cid}: alev 1-4')
-    texts = [s.get('text', '') for s in sq] + [x.get('text', '') + ' ' + x.get('alt', '') for d in decks.values() for x in d]
+    texts = [s.get('text', '') for s in sq] + [x.get('text', '') + ' ' + x.get('alt', '') for d in decks.values() for x in d if d is not decks.get('poz')]
     for t in texts:
         low = t.lower()
         for b in BANNED:
@@ -99,7 +101,8 @@ def main():
     rows = ',\n'.join(f"  ({s['idx']}, {lit(s['kind'])}, {lit(s.get('deck'))}, {s.get('steps') or 'null'}, {s.get('alev') or 0})"
                       for s in c['squares'])
     cards = ',\n'.join(f"  ({lit(x['id'])}, {lit(d)}, {x.get('alev') or 1})" for d in DECKS for x in c['decks'][d])
-    SQL.write_text(f"""-- Ateş Yolu content ids (tool/v120/board/build_board.py from tool/v120/board/content.json; do not edit).
+    SQL.write_text(f"""-- Ateş Yolu content ids, version 2: the position deck is pictures p001… (tool/v120/board/build_board.py from
+-- tool/v120/board/content.json; do not edit).
 insert into public.board_squares (idx, kind, deck, steps, alev) values
 {rows}
 on conflict (idx) do update set kind = excluded.kind, deck = excluded.deck, steps = excluded.steps, alev = excluded.alev;

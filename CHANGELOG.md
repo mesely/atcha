@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.2.0+56 — Ateş Yolu: klasik tahta, iki seçenek, pozisyon görselleri (2026-11-11)
+
+### Değişti
+- **Tahta**
+  - Klasik çevre düzeni: 40 kare kare biçimli bir tahtanın kenarlarında, köşeler büyük (Başla sağ altta, Kafes sol altta, Mola sol üstte, Kafese sağ üstte). Tahta ekran genişliğine sığar.
+  - Her karenin ortaya bakan bir renk bandı, dolu bir ikonu ve ne olduğunu söyleyen bir kelimesi var (ATEŞ, SORU, CESARET, POZ, GÖREV, İLERİ 2, GERİ 2, TEKRAR, DEĞİŞ).
+  - Ortada oyunun adı ve dört deste kapalı duruyor; zar ortada atılıyor.
+  - Taşlar artık basık görünmüyor: profil fotoğrafı yuvarlak ve oranı korunarak çiziliyor (zıplama sonrası kalan sıkıştırma kaldırıldı).
+- **İki seçenek:** Soru soran her karede iki seçenek çıkar, biri seçilip yapılır:
+  - Ateş ve Soru karelerinde iki ayrı kart;
+  - Cesaret karelerinde cesaret ya da içkisiz hâli (istenirse yerine yudum);
+  - Görev karelerinde karenin görevi ya da bir Ateş kartı;
+  - Yakın Poz karelerinde iki pozisyon görseli, yazısız.
+  - Seçilen seçeneğin puanı yazılır. Bir kez "İki yeni seçenek" istenebilir, Pas her zaman var. Sürpriz kart ve kart çevirme kaldırıldı.
+- **Yakın Poz:** 421 pozisyon çizimi (yalnızca özel derleme), yazısız.
+- **Metinler:** "alev" yerine "puan". Açılış ekranı ve kurallar kısaldı, deste açıklaması kaldırıldı. Test modunda "Oyuncu A/B" yerine iki partnerin adları ve fotoğrafları kullanılıyor.
+
+### Veritabanı
+- `20261111000400_v120_board_cards`: kartlar, 421 görsel pozisyon kartıyla (`tool/v120/board/build_board.py`).
+- `20261111000500_v120_board_choice`: iki seçenekli kare olayı (`board_options`), `pick0` / `pick1`, iki yeni seçenek.
+
 ## 1.2.0+55 — Ateş Yolu yeniden tasarım (2026-11-11)
 
 ### Değişti

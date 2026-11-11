@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:atcha/design/design.dart';
 import 'package:atcha/features/board/board_data.dart';
 import 'package:atcha/features/board/board_layout.dart';
 import 'package:atcha/features/board/board_screen.dart';
@@ -68,10 +69,14 @@ void main() {
         ('ates', 48),
         ('soru', 40),
         ('cesaret', 40),
-        ('poz', 24),
+        ('poz', 421),
         ('final', 8),
       ]) {
         expect(content.deckSize(deck), n, reason: deck);
+      }
+      for (final c in content.cards.values.where((c) => c.deck == 'poz')) {
+        expect(c.text, isEmpty, reason: 'a position is a picture only');
+        expect(File(c.image!).existsSync(), isTrue, reason: c.image);
       }
       for (final s in content.squares.where((s) => s.kind == 'deck')) {
         expect(['ates', 'soru', 'cesaret', 'poz'], contains(s.deck));
@@ -107,36 +112,58 @@ void main() {
       }
     });
 
-    test('the board: a serpentine of 40 that fits a phone, each step to a neighbour', () {
-      const layout = BoardLayout();
-      final fit = layout.fit(const Size(358, 560));
-      expect(fit.size.width, lessThanOrEqualTo(358.01));
-      expect(fit.size.height, lessThanOrEqualTo(560.01));
-      expect(
-        fit.cell,
-        greaterThan(56),
-        reason: 'a square is a comfortable target',
-      );
-      final rects = [
-        for (var i = 0; i < 40; i++) layout.rect(i, fit.cell, fit.gap),
-      ];
-      for (var i = 0; i < 40; i++) {
-        for (var j = i + 1; j < 40; j++) {
-          expect(rects[i].overlaps(rects[j]), isFalse, reason: '$i/$j');
-        }
-        expect((Offset.zero & fit.size).contains(rects[i].center), isTrue);
-        if (i < 39) {
-          final d = (rects[i + 1].center - rects[i].center).distance;
+    test(
+      'the board: the classic loop of 40 around a square that fits a phone',
+      () {
+        const layout = BoardLayout();
+        final side = layout.fit(const Size(374, 560));
+        expect(side, 374);
+        expect(
+          layout.unit(side),
+          greaterThan(28),
+          reason: 'a square is a target',
+        );
+        final rects = [for (var i = 0; i < 40; i++) layout.rect(i, side)];
+        final board = Offset.zero & Size.square(side);
+        final middle = layout.middle(side);
+        for (var i = 0; i < 40; i++) {
           expect(
-            d,
-            closeTo(fit.cell + fit.gap, 0.01),
-            reason: 'step $i → ${i + 1}',
+            board.inflate(0.01).contains(rects[i].topLeft) &&
+                board.inflate(0.01).contains(rects[i].bottomRight),
+            isTrue,
+            reason: 'square $i on the board',
+          );
+          expect(rects[i].overlaps(middle), isFalse, reason: 'square $i');
+          for (var j = i + 1; j < 40; j++) {
+            expect(
+              rects[i].deflate(0.01).overlaps(rects[j].deflate(0.01)),
+              isFalse,
+              reason: '$i/$j',
+            );
+          }
+          // each step goes to the square next to it
+          final next = rects[(i + 1) % 40];
+          expect(
+            rects[i].inflate(0.01).overlaps(next),
+            isTrue,
+            reason: 'step $i → ${(i + 1) % 40}',
           );
         }
-      }
-      expect(layout.cellOf(0), (0, 0), reason: 'the start at the bottom left');
-      expect(layout.cellOf(39).$1, 7, reason: 'the last square on the top row');
-    });
+        // Başlangıç bottom right, Kafes bottom left, the rest top left, the gate top right
+        expect(
+          rects[0].bottomRight,
+          offsetMoreOrLessEquals(Offset(side, side)),
+        );
+        expect(rects[10].bottomLeft, offsetMoreOrLessEquals(Offset(0, side)));
+        expect(rects[20].topLeft, offsetMoreOrLessEquals(Offset.zero));
+        expect(rects[30].topRight, offsetMoreOrLessEquals(Offset(side, 0)));
+        expect(
+          rects[0].width,
+          closeTo(rects[0].height, 0.01),
+          reason: 'corners are square',
+        );
+      },
+    );
   });
 
   group('Ateş Yolu', () {
@@ -195,6 +222,7 @@ void main() {
       );
       final card = content.cards.values.firstWhere((c) => c.deck == 'cesaret');
       final steps = deckSquare.idx;
+      final opts = deckOptions('cesaret', card.id, card.id);
       final d1 = steps > 6 ? 6 : steps - 1;
       repo.next = boardJson(
         seq: 4,
@@ -210,14 +238,11 @@ void main() {
           'path': [for (var i = 1; i <= steps; i++) i],
           'double': false,
         },
-        event: {
-          'kind': 'card',
-          'square': deckSquare.idx,
-          'deck': 'cesaret',
-          'card': card.id,
-          'alev': card.alev,
-          'seat': 'a',
-        },
+        event: choiceEvent(
+          square: deckSquare.idx,
+          deck: 'cesaret',
+          options: opts,
+        ),
       );
       await tester.tap(find.byKey(const ValueKey('board-roll')));
       await tester.pump(const Duration(milliseconds: 50));
@@ -236,32 +261,31 @@ void main() {
         reason: 'settled',
       );
       expect(
-        find.byKey(const ValueKey('board-card-back')),
+        find.byKey(const ValueKey('board-option-0')),
         findsOneWidget,
-        reason: 'a deck card arrives face down',
+        reason: 'two options: the dare…',
       );
-      expect(find.byKey(const ValueKey('board-alt')), findsNothing);
-      await tester.tap(find.byKey(const ValueKey('board-flip')));
-      for (var i = 0; i < 8; i++) {
-        await tester.pump(const Duration(milliseconds: 100));
-      }
-      expect(find.byKey(const ValueKey('board-card')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('board-option-1')),
+        findsOneWidget,
+        reason: '…and its no-drink version',
+      );
+      expect(
+        find.text(boardText(card.alt!, active: 'Selman', partner: 'Hilal')),
+        findsOneWidget,
+      );
+      // nothing picked: Yaptık waits
+      final done = tester.widget<AtButton>(
+        find.byKey(const ValueKey('board-done')),
+      );
+      expect(done.onPressed, isNull);
       // put aside to look at the board, then opened again
       await tester.tap(find.byKey(const ValueKey('board-minimize')));
       await tester.pump(const Duration(milliseconds: 400));
       expect(find.byKey(const ValueKey('board-event')), findsNothing);
       await tester.tap(find.byKey(const ValueKey('board-reopen')));
       await tester.pump(const Duration(milliseconds: 400));
-      expect(
-        find.byKey(const ValueKey('board-card')),
-        findsOneWidget,
-        reason: 'still face up when opened again',
-      );
-      expect(
-        find.byKey(const ValueKey('board-alt')),
-        findsOneWidget,
-        reason: 'the no-drink alternative',
-      );
+      expect(find.byKey(const ValueKey('board-option-1')), findsOneWidget);
       expect(find.byKey(const ValueKey('board-sip')), findsOneWidget);
       expect(find.byKey(const ValueKey('board-redraw')), findsOneWidget);
       expect(
@@ -269,51 +293,47 @@ void main() {
         findsOneWidget,
         reason: 'Pas is always there',
       );
+      await tester.tap(find.byKey(const ValueKey('board-option-1')));
+      await tester.pump(const Duration(milliseconds: 200));
       repo.next = boardJson(
         seq: 5,
         turn: 'b',
         pos: {'a': deckSquare.idx, 'b': 0},
-        alev: {'a': card.alev, 'b': 0},
+        alev: {'a': 2, 'b': 0},
         event: {
           'kind': 'resolved',
           'seat': 'a',
-          'action': 'alt',
-          'gain': card.alev,
+          'action': 'pick1',
+          'gain': 2,
           'again': false,
         },
       );
-      await tester.ensureVisible(find.byKey(const ValueKey('board-alt')));
-      await tester.tap(find.byKey(const ValueKey('board-alt')));
+      await tester.ensureVisible(find.byKey(const ValueKey('board-done')));
+      await tester.tap(find.byKey(const ValueKey('board-done')));
       await tester.pump(const Duration(milliseconds: 200));
-      expect(repo.calls.last, 'resolve:alt:null');
+      expect(repo.calls.last, 'resolve:pick1:null');
       expect(find.byKey(const ValueKey('board-gained')), findsOneWidget);
       expect(find.byKey(const ValueKey('board-waiting')), findsOneWidget);
     });
 
     testWidgets('their card: you see it and wait', (tester) async {
-      final card = content.cards.values.firstWhere((c) => c.deck == 'soru');
+      final ids = content.cards.values.where((c) => c.deck == 'soru').toList();
+      final sq = content.squares.firstWhere((s) => s.deck == 'soru');
       final repo = FakeBoard(
         current: boardJson(
           turn: 'b',
           phase: 'event',
-          pos: {'a': 0, 'b': 6},
-          event: {
-            'kind': 'card',
-            'square': 6,
-            'deck': 'soru',
-            'card': card.id,
-            'alev': card.alev,
-            'seat': 'b',
-          },
+          pos: {'a': 0, 'b': sq.idx},
+          event: choiceEvent(
+            square: sq.idx,
+            deck: 'soru',
+            seat: 'b',
+            options: deckOptions('soru', ids[0].id, ids[1].id),
+          ),
         ),
       );
       await pumpBoard(tester, repo);
-      expect(find.byKey(const ValueKey('board-card-back')), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey('board-flip')));
-      for (var i = 0; i < 8; i++) {
-        await tester.pump(const Duration(milliseconds: 100));
-      }
-      expect(find.byKey(const ValueKey('board-card')), findsOneWidget);
+      expect(find.byKey(const ValueKey('board-option-1')), findsOneWidget);
       expect(
         find.byKey(const ValueKey('board-waiting-resolve')),
         findsOneWidget,
@@ -327,6 +347,7 @@ void main() {
       final repo = FakeBoard(current: boardJson(test: true, turn: 'b'));
       await pumpBoard(tester, repo, test: true);
       expect(find.byKey(const ValueKey('board-test-switch')), findsOneWidget);
+      expect(find.textContaining('Oyuncu'), findsNothing, reason: 'real names');
       expect(
         find.byKey(const ValueKey('board-roll')),
         findsOneWidget,
@@ -338,34 +359,66 @@ void main() {
       expect(repo.calls.last, 'roll:b');
     });
 
-    testWidgets('a dare square: the dare, or a surprise card instead', (
+    testWidgets('a dare square: its dare or an Ateş card; two positions', (
       tester,
     ) async {
       final sq = content.squares.firstWhere((s) => s.kind == 'task');
+      final ates = content.cards.values.firstWhere((c) => c.deck == 'ates');
       final repo = FakeBoard(
         current: boardJson(
           phase: 'event',
           pos: {'a': sq.idx, 'b': 0},
-          event: {
-            'kind': 'task',
-            'square': sq.idx,
-            'alev': sq.alev,
-            'seat': 'a',
-          },
+          event: choiceEvent(
+            square: sq.idx,
+            deck: 'task',
+            options: [
+              {'square': sq.idx, 'alev': sq.alev},
+              {'card': ates.id, 'deck': 'ates', 'alev': ates.alev},
+            ],
+          ),
         ),
       );
       await pumpBoard(tester, repo);
-      expect(
-        find.byKey(const ValueKey('board-card')),
-        findsOneWidget,
-        reason: 'a dare shows face up',
-      );
-      expect(find.byKey(const ValueKey('board-done')), findsOneWidget);
-      expect(find.byKey(const ValueKey('board-redraw')), findsNothing);
-      await tester.ensureVisible(find.byKey(const ValueKey('board-surprise')));
-      await tester.tap(find.byKey(const ValueKey('board-surprise')));
+      expect(find.byKey(const ValueKey('board-option-1')), findsOneWidget);
+      expect(find.byKey(const ValueKey('board-sip')), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('board-option-0')));
       await tester.pump(const Duration(milliseconds: 200));
-      expect(repo.calls.last, 'resolve:surprise:null');
+      await tester.ensureVisible(find.byKey(const ValueKey('board-done')));
+      await tester.tap(find.byKey(const ValueKey('board-done')));
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(repo.calls.last, 'resolve:pick0:null');
+
+      // a position square: two pictures, nothing written
+      final poz = content.squares.firstWhere((s) => s.deck == 'poz');
+      repo.current = boardJson(
+        phase: 'event',
+        seq: 7,
+        pos: {'a': poz.idx, 'b': 0},
+        event: choiceEvent(
+          square: poz.idx,
+          deck: 'poz',
+          options: deckOptions('poz', 'p001', 'p002'),
+        ),
+      );
+      await pumpBoard(tester, repo);
+      expect(find.byType(Image), findsWidgets);
+      final pics = tester
+          .widgetList<Image>(find.byType(Image))
+          .map((i) => i.image)
+          .whereType<AssetImage>()
+          .map((a) => a.assetName)
+          .where((n) => n.startsWith('assets/board/poz/'));
+      expect(
+        pics,
+        containsAll([
+          'assets/board/poz/p001.webp',
+          'assets/board/poz/p002.webp',
+        ]),
+      );
+      await tester.ensureVisible(find.byKey(const ValueKey('board-redraw')));
+      await tester.tap(find.byKey(const ValueKey('board-redraw')));
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(repo.calls.last, 'resolve:redraw:null');
     });
 
     testWidgets('every square is on screen and can be opened, no panning', (
@@ -407,24 +460,22 @@ void main() {
           find.byKey(const ValueKey('board-compact')),
         );
         expect(size.width, lessThanOrEqualTo(device.size.width));
+        expect(
+          size.width,
+          closeTo(size.height, 0.01),
+          reason: 'a square board',
+        );
         repo.current = boardJson(
           phase: 'event',
           pos: {'a': sq.idx, 'b': 39},
-          event: {
-            'kind': 'card',
-            'square': sq.idx,
-            'deck': 'cesaret',
-            'card': card.id,
-            'alev': card.alev,
-            'seat': 'a',
-          },
+          event: choiceEvent(
+            square: sq.idx,
+            deck: 'cesaret',
+            options: deckOptions('cesaret', card.id, card.id),
+          ),
           seq: 9,
         );
         await pumpBoard(tester, repo, device: device);
-        await tester.tap(find.byKey(const ValueKey('board-flip')));
-        for (var i = 0; i < 8; i++) {
-          await tester.pump(const Duration(milliseconds: 100));
-        }
         await tester.ensureVisible(find.byKey(const ValueKey('board-skip')));
         expect(
           find.byKey(const ValueKey('board-skip')).hitTestable(),

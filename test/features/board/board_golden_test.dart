@@ -84,8 +84,8 @@ void main() {
     });
 
     testWidgets('a card on the board$look', (tester) async {
-      final card = content.cards.values.firstWhere((c) => c.deck == 'cesaret');
-      final sq = content.squares.firstWhere((s) => s.deck == 'cesaret');
+      final sq = content.squares.firstWhere((s) => s.deck == 'soru');
+      final ids = content.cards.values.where((c) => c.deck == 'soru').toList();
       await shot(
         tester,
         FakeBoard(
@@ -93,25 +93,21 @@ void main() {
             phase: 'event',
             pos: {'a': sq.idx, 'b': 4},
             alev: {'a': 9, 'b': 6},
-            event: {
-              'kind': 'card',
-              'square': sq.idx,
-              'deck': 'cesaret',
-              'card': card.id,
-              'alev': card.alev,
-              'seat': 'a',
-            },
+            event: choiceEvent(
+              square: sq.idx,
+              deck: 'soru',
+              options: deckOptions('soru', ids[3].id, ids[8].id),
+            ),
           ),
         ),
         'card$look',
         variant: variant,
-        before: (t) => t.tap(find.byKey(const ValueKey('board-flip'))),
+        before: (t) => t.tap(find.byKey(const ValueKey('board-option-0'))),
       );
     });
   }
 
-  testWidgets('a deck card arrives face down', (tester) async {
-    final card = content.cards.values.firstWhere((c) => c.deck == 'poz');
+  testWidgets('two positions to pick from, pictures only', (tester) async {
     final sq = content.squares.firstWhere((s) => s.deck == 'poz');
     await shot(
       tester,
@@ -120,47 +116,42 @@ void main() {
           phase: 'event',
           pos: {'a': sq.idx, 'b': 9},
           alev: {'a': 12, 'b': 10},
-          event: {
-            'kind': 'card',
-            'square': sq.idx,
-            'deck': 'poz',
-            'card': card.id,
-            'alev': card.alev,
-            'seat': 'a',
-          },
-        ),
-      ),
-      'card_back',
-    );
-  });
-
-  testWidgets('a position card, face up', (tester) async {
-    final card = content.cards.values.firstWhere((c) => c.deck == 'poz');
-    final sq = content.squares.firstWhere((s) => s.deck == 'poz');
-    await shot(
-      tester,
-      FakeBoard(
-        current: boardJson(
-          phase: 'event',
-          pos: {'a': sq.idx, 'b': 9},
-          alev: {'a': 12, 'b': 10},
-          event: {
-            'kind': 'card',
-            'square': sq.idx,
-            'deck': 'poz',
-            'card': card.id,
-            'alev': card.alev,
-            'seat': 'a',
-          },
+          event: choiceEvent(
+            square: sq.idx,
+            deck: 'poz',
+            options: deckOptions('poz', 'p004', 'p140'),
+          ),
         ),
       ),
       'card_poz',
-      before: (t) => t.tap(find.byKey(const ValueKey('board-flip'))),
+      before: (t) => t.tap(find.byKey(const ValueKey('board-option-1'))),
     );
   });
 
-  testWidgets('a dare square, with the surprise', (tester) async {
+  testWidgets('a Cesaret: the dare or its no-drink version', (tester) async {
+    final card = content.cards.values.firstWhere((c) => c.deck == 'cesaret');
+    final sq = content.squares.firstWhere((s) => s.deck == 'cesaret');
+    await shot(
+      tester,
+      FakeBoard(
+        current: boardJson(
+          phase: 'event',
+          pos: {'a': sq.idx, 'b': 9},
+          alev: {'a': 12, 'b': 10},
+          event: choiceEvent(
+            square: sq.idx,
+            deck: 'cesaret',
+            options: deckOptions('cesaret', card.id, card.id),
+          ),
+        ),
+      ),
+      'card_cesaret',
+    );
+  });
+
+  testWidgets('a dare square: its dare or an Ateş card', (tester) async {
     final sq = content.squares.where((s) => s.kind == 'task').elementAt(3);
+    final ates = content.cards.values.firstWhere((c) => c.deck == 'ates');
     await shot(
       tester,
       FakeBoard(
@@ -168,12 +159,14 @@ void main() {
           phase: 'event',
           pos: {'a': sq.idx, 'b': 2},
           alev: {'a': 7, 'b': 4},
-          event: {
-            'kind': 'task',
-            'square': sq.idx,
-            'alev': sq.alev,
-            'seat': 'a',
-          },
+          event: choiceEvent(
+            square: sq.idx,
+            deck: 'task',
+            options: [
+              {'square': sq.idx, 'alev': sq.alev},
+              {'card': ates.id, 'deck': 'ates', 'alev': ates.alev},
+            ],
+          ),
         ),
       ),
       'task',
@@ -191,7 +184,7 @@ void main() {
   });
 
   testWidgets('the board, their turn, the card put aside', (tester) async {
-    final card = content.cards.values.firstWhere((c) => c.deck == 'ates');
+    final ids = content.cards.values.where((c) => c.deck == 'ates').toList();
     final sq = content.squares.firstWhere((s) => s.deck == 'ates');
     await shot(
       tester,
@@ -200,14 +193,12 @@ void main() {
           turn: 'b',
           phase: 'event',
           pos: {'a': 5, 'b': sq.idx},
-          event: {
-            'kind': 'card',
-            'square': sq.idx,
-            'deck': 'ates',
-            'card': card.id,
-            'alev': card.alev,
-            'seat': 'b',
-          },
+          event: choiceEvent(
+            square: sq.idx,
+            deck: 'ates',
+            seat: 'b',
+            options: deckOptions('ates', ids[0].id, ids[1].id),
+          ),
         ),
       ),
       'aside',
