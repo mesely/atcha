@@ -46,6 +46,8 @@ import '../features/play/presentation/together_places_screen.dart';
 import '../features/premium/presentation/paywall_screen.dart';
 import '../features/question/presentation/answer_screen.dart';
 import '../features/question/presentation/open_items_screen.dart';
+import '../features/quiz/quiz_entry.dart';
+import '../features/quiz/quiz_screen.dart';
 import '../features/safety/report_screen.dart';
 import '../features/saved/presentation/saved_screen.dart';
 import '../features/session/domain/session_snapshot.dart';
@@ -114,7 +116,24 @@ abstract final class Routes {
   static const themes = '/play/themes';
   static const duel = '/play/duel';
   static const weeklyGame = '/play/weekly';
+
+  /// Haftanın Quizi (Neşter IV).
+  static const quiz = '/play/quiz';
   static const capsule = '/us/capsule';
+
+  /// The capsule straight to writing, with a suggested topic: an index of
+  /// capsuleTopicsTr, or the moment's own topic ([title], [prompt]), e.g.
+  /// this week's quiz winner.
+  static String capsuleWrite({int? topic, String? title, String? prompt}) =>
+      Uri(
+        path: capsule,
+        queryParameters: {
+          'write': '1',
+          if (topic != null && topic >= 0) 'topic': '$topic',
+          'mt': ?title,
+          'mp': ?prompt,
+        },
+      ).toString();
   static const year = '/us/year';
 
   /// The year's book, page by page (a preview; it stays in the app).
@@ -438,7 +457,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: Routes.capsule,
-        pageBuilder: (context, state) => _page(state, const CapsuleScreen()),
+        pageBuilder: (context, state) => _page(
+          state,
+          CapsuleScreen(
+            write: state.uri.queryParameters['write'] == '1',
+            topic: int.tryParse(state.uri.queryParameters['topic'] ?? ''),
+            momentTitle: state.uri.queryParameters['mt'],
+            momentPrompt: state.uri.queryParameters['mp'],
+          ),
+        ),
       ),
       GoRoute(
         path: Routes.monthlyReview,
@@ -476,6 +503,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.weeklyGame,
         pageBuilder: (context, state) => _page(state, const WeeklyGameScreen()),
+      ),
+      GoRoute(
+        path: Routes.quiz,
+        pageBuilder: (context, state) => _page(state, const QuizScreen()),
       ),
       GoRoute(
         path: '/play/solo/:game',
@@ -614,8 +645,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       StatefulShellRoute(
+        // Your partner's quiz invitation arrives on any tab while the app
+        // is open (Neşter IV).
         pageBuilder: (context, state, shell) =>
-            _page(state, AppShell(shell: shell)),
+            _page(state, QuizInviteListener(child: AppShell(shell: shell))),
         // Every tab stays alive; the one you switch to arrives (fade + 8 pt).
         navigatorContainerBuilder: (context, shell, children) =>
             TabStack(index: shell.currentIndex, children: children),

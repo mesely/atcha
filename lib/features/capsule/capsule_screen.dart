@@ -16,13 +16,30 @@ import '../memories/data/photo_processor.dart';
 import '../memories/presentation/widgets/busy_button.dart';
 import '../session/presentation/session_controller.dart';
 import 'capsule_data.dart';
+import 'capsule_nudge.dart' show capsuleStagesProvider;
+import 'capsule_topics.dart';
 
 /// Zaman kapsülü: a letter to the two of you later. Up to 1,000 characters
 /// and one photo, sealed for 30 days to 2 years. Sealed means sealed: no
 /// edit, nobody reads it (you neither) until the day, then you open it
 /// together and it becomes a memory.
 class CapsuleScreen extends ConsumerStatefulWidget {
-  const CapsuleScreen({super.key});
+  const CapsuleScreen({
+    super.key,
+    this.write = false,
+    this.topic,
+    this.momentTitle,
+    this.momentPrompt,
+  });
+
+  /// Opened from a nudge: straight to writing, with [topic] (an index of
+  /// [capsuleTopicsTr]) chosen.
+  final bool write;
+  final int? topic;
+
+  /// The moment's own topic (e.g. this week's quiz winner), offered first.
+  final String? momentTitle;
+  final String? momentPrompt;
 
   @override
   ConsumerState<CapsuleScreen> createState() => _CapsuleScreenState();
@@ -30,6 +47,11 @@ class CapsuleScreen extends ConsumerStatefulWidget {
 
 class _CapsuleScreenState extends ConsumerState<CapsuleScreen> {
   final _body = TextEditingController();
+  final _ownTopic = TextEditingController();
+
+  /// The chosen topic: an index of [capsuleTopicsTr], -1 for your own, -2 for
+  /// the moment's topic, null for none.
+  int? _topic;
   DateTime? _opensOn;
   Uint8List? _photoPreview;
   ProcessedPhoto? _photo;
@@ -38,9 +60,42 @@ class _CapsuleScreenState extends ConsumerState<CapsuleScreen> {
   var _writing = false;
 
   @override
+  void initState() {
+    super.initState();
+    _writing = widget.write;
+    final t = widget.topic;
+    _topic = _moment != null
+        ? -2
+        : t != null && t >= 0 && t < capsuleTopicsTr.length
+        ? t
+        : null;
+  }
+
+  @override
   void dispose() {
     _body.dispose();
+    _ownTopic.dispose();
     super.dispose();
+  }
+
+  (String, String)? get _moment {
+    final title = widget.momentTitle?.trim();
+    final prompt = widget.momentPrompt?.trim();
+    return title == null || title.isEmpty || prompt == null || prompt.isEmpty
+        ? null
+        : (title, prompt);
+  }
+
+  /// The topic's title, written at the top of the letter.
+  String? get _topicTitle {
+    final t = _topic;
+    if (t == null) return null;
+    if (t == -2) return _moment?.$1;
+    if (t == -1) {
+      final own = _ownTopic.text.trim();
+      return own.isEmpty ? null : own;
+    }
+    return capsuleTopicsTr[t].$1;
   }
 
   Future<void> _guard(Future<void> Function() run) async {
@@ -83,8 +138,16 @@ class _CapsuleScreenState extends ConsumerState<CapsuleScreen> {
     final opensOn = _opensOn;
     final session = ref.read(sessionProvider).value;
     final couple = session?.couple?.id;
-    final text = _body.text.trim();
-    if (opensOn == null || couple == null || text.isEmpty) return;
+    final written = _body.text.trim();
+    if (opensOn == null || couple == null || written.isEmpty) return;
+    // The topic heads the letter (when it fits), so the day it opens you
+    // both see what it was about.
+    final head = _topicTitle;
+    final text =
+        head != null &&
+            head.length + 2 + written.length <= CapsuleRules.maxChars
+        ? '$head\n\n$written'
+        : written;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final ok = await showAtchaConfirm(
       context,
@@ -104,6 +167,8 @@ class _CapsuleScreenState extends ConsumerState<CapsuleScreen> {
         setState(() {
           _writing = false;
           _body.clear();
+          _ownTopic.clear();
+          _topic = null;
           _photo = null;
           _photoPreview = null;
           _opensOn = null;
@@ -213,6 +278,11 @@ class _CapsuleScreenState extends ConsumerState<CapsuleScreen> {
           else if (_writing)
             _Composer(
               body: _body,
+              topic: _topic,
+              moment: _moment,
+              stages: ref.watch(capsuleStagesProvider),
+              ownTopic: _ownTopic,
+              onTopic: (t) => setState(() => _topic = t),
               opensOn: _opensOn,
               photo: _photoPreview,
               busy: _busy,
@@ -348,6 +418,11 @@ class _Card extends StatelessWidget {
 class _Composer extends StatelessWidget {
   const _Composer({
     required this.body,
+    required this.topic,
+    required this.moment,
+    this.stages = const [],
+    required this.ownTopic,
+    required this.onTopic,
     required this.opensOn,
     required this.photo,
     required this.busy,
@@ -361,6 +436,13 @@ class _Composer extends StatelessWidget {
   });
 
   final TextEditingController body;
+  final int? topic;
+  final (String, String)? moment;
+
+  /// The couple's relationship stages (for the stage topics).
+  final List<String> stages;
+  final TextEditingController ownTopic;
+  final ValueChanged<int?> onTopic;
   final DateTime? opensOn;
   final Uint8List? photo;
   final bool busy;
@@ -391,9 +473,86 @@ class _Composer extends StatelessWidget {
       if (anniversary != null) (l10n.capsulePresetAnniversary, anniversary),
     ];
     final ready = body.text.trim().isNotEmpty && opensOn != null;
+    // Four suggestions (the chosen one among them), then your own.
+    // The day's suggestion first (a stage topic every other day), then the
+    // next ones of what this couple is offered.
+    final mine = capsuleTopicsFor(stages);
+    final first = capsuleTopicFor(today, stages: stages);
+    final start = mine.indexOf(first);
+    final shown = <int>{
+      if (topic != null && topic! >= 0) topic!,
+      for (var k = 0; k < mine.length && k < 6; k++)
+        mine[(start + k) % mine.length],
+    }.take(moment == null ? 4 : 3).toList();
+    final chosen = topic == -2
+        ? moment
+        : topic != null && topic! >= 0
+        ? capsuleTopicsTr[topic!]
+        : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        AtEyebrow(l10n.capsuleTopicLabel),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            if (moment case final m?)
+              AtChip(
+                m.$1,
+                key: const ValueKey('capsule-topic-moment'),
+                hue: AtHue.rose,
+                on: topic == -2,
+                onPressed: busy ? null : () => onTopic(topic == -2 ? null : -2),
+              ),
+            for (final i in shown)
+              AtChip(
+                capsuleTopicsTr[i].$1,
+                key: ValueKey('capsule-topic-$i'),
+                hue: AtHue.rose,
+                on: topic == i,
+                onPressed: busy ? null : () => onTopic(topic == i ? null : i),
+              ),
+            AtChip(
+              l10n.capsuleTopicOwn,
+              key: const ValueKey('capsule-topic-own'),
+              hue: AtHue.rose,
+              on: topic == -1,
+              onPressed: busy ? null : () => onTopic(topic == -1 ? null : -1),
+            ),
+          ],
+        ),
+        if (chosen != null) ...[
+          const SizedBox(height: 12),
+          Container(
+            key: const ValueKey('capsule-topic-prompt'),
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: at.ivory.withValues(alpha: .06),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Text(
+              chosen.$2,
+              style: AtType.body.copyWith(color: at.ivory, height: 1.4),
+            ),
+          ),
+        ],
+        if (topic == -1) ...[
+          const SizedBox(height: 12),
+          AtField(
+            key: const ValueKey('capsule-topic-own-field'),
+            controller: ownTopic,
+            onPaper: false,
+            maxLength: 40,
+            semanticLabel: l10n.capsuleTopicOwnHint,
+            hint: l10n.capsuleTopicOwnHint,
+            textCapitalization: TextCapitalization.sentences,
+            enabled: !busy,
+            onChanged: (_) => onChanged(),
+          ),
+        ],
+        const SizedBox(height: 20),
         Padding(
           padding: const EdgeInsets.only(bottom: 6),
           child: Text(

@@ -1,0 +1,19 @@
+# qz_cekici_huy size=16
+title: Seni en çok çeken huy
+subtitle: Sevdiğin insanda seni en çok hangisi çeker, bakalım ikiniz neyi seçeceksiniz?
+- Anlatırken heyecanlanmak
+- Kendi hâline gülebilmek
+- Garsona bile kibar olmak
+- Herkesin derdine koşmak
+- Kriz anında sakin kalmak
+- Çocuk gibi sevinebilmek
+- Durup dururken kur yapmak
+- Zorlukta pes etmemek
+- Küçük şeyleri hatırlamak
+- Sabahları güler yüzlü olmak
+- Sokak hayvanlarını sevmek
+- Eli her işe yatkın olmak
+- Akışına bırakabilmek
+- Hazırcevap olmak
+- Hediyeyi saklayamamak
+- Saçma soruları ciddiye almak

@@ -45,5 +45,5 @@ talk: Bizim defterimize yazılacak ilk gece hangisi olurdu?
 
 # v120_n3_ar_wb_04 red_green construct=appreciation ev=algoe_2016
 tr: Biri, sevdiği kişiyi çekici bulduğunu anında söylüyor; markette, otobüste, hatta ailesinin yanında bile.
-talk: Seni en beklenmedik hangi anda çekici bulduğumu tahmin edersin?
+talk: Beni en beklenmedik hangi anda çekici buldun?
 // skor D95 M96 B93 K94 G92 min84

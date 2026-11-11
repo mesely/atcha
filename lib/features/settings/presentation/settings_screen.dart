@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 
 import '../../../app/legal_links.dart';
 import '../../../app/router.dart';
+import '../../../app/theme_choice.dart';
 import '../../../core/app_version.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
@@ -417,6 +418,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           children: [
             const ThemeChoice(),
             const SizedBox(height: 4),
+            ToggleRow(
+              key: const ValueKey('settings-scene-figures'),
+              title: l10n.settingsSceneFigures,
+              sub: l10n.settingsSceneFiguresDetail,
+              icon: AtIcons.smile,
+              hue: AtHue.rose,
+              value: ref.watch(sceneFiguresProvider),
+              onChanged: (v) => ref.read(sceneFiguresProvider.notifier).set(v),
+            ),
             ToggleRow(
               key: const ValueKey('settings-flirty'),
               title: l10n.settingsFlirty,

@@ -337,6 +337,7 @@ String inboxSentence(AppLocalizations l10n, InboxEntry e, String partnerName) {
     'guide_results' => l10n.inboxGuideResults,
     'game_nudge' || 'guide_nudge' || 'question_nudge' => l10n.inboxNudge(name),
     'duel_invite' => l10n.inboxDuelInvite(name),
+    'quiz_invite' => l10n.inboxQuizInvite(name),
     'capsule_ready' => l10n.inboxCapsule,
     'partner_joined' => l10n.inboxJoined(name),
     'premium_shared' => l10n.inboxPremium(name),
@@ -361,6 +362,7 @@ String inboxSentence(AppLocalizations l10n, InboxEntry e, String partnerName) {
   'guide_nudge' ||
   'question_nudge' => (AtIcons.hand, AtHue.saffron),
   'duel_invite' => (AtIcons.flag, AtHue.coral),
+  'quiz_invite' => (AtIcons.flag, AtHue.saffron),
   'capsule_ready' => (AtIcons.envelope, AtHue.kraft),
   'partner_reacted' => (AtIcons.heart, AtHue.nar),
   'date_plan_reminder' => (AtIcons.calendar, AtHue.coral),

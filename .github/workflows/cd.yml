@@ -1,0 +1,59 @@
+name: CD
+
+# Ships the backend: a dry run of the pending migrations against the linked
+# project first, then (only after a person approves the `production`
+# environment in GitHub) the migrations and the edge functions. Never seeds.
+# Runs by hand only; CI must be green on the same commit.
+#
+# Secrets (environment `production`): SUPABASE_ACCESS_TOKEN,
+# SUPABASE_DB_PASSWORD, SUPABASE_PROJECT_REF.
+on:
+  workflow_dispatch:
+    inputs:
+      functions:
+        description: Also deploy the edge functions
+        type: boolean
+        default: false
+
+concurrency:
+  group: cd-production
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - run: supabase link --project-ref "${{ secrets.SUPABASE_PROJECT_REF }}"
+      - name: Pending migrations (dry run)
+        run: supabase db push --dry-run
+
+  ship:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # The approval gate: configure required reviewers on this environment.
+    environment: production
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - run: supabase link --project-ref "${{ secrets.SUPABASE_PROJECT_REF }}"
+      - name: Migrations
+        run: supabase db push
+      - name: Edge functions
+        if: inputs.functions
+        run: supabase functions deploy --project-ref "${{ secrets.SUPABASE_PROJECT_REF }}"
+      - name: Nothing left pending
+        run: supabase db push --dry-run | tee /dev/stderr | grep -q "up to date"

@@ -1,0 +1,28 @@
+// Neşter IV — gelecek günün soruları
+@ pack=gelecek tone=light depth=1 construct=shared_meaning te=hayal fu=curiosity
+
+# v120_n3_gl_wd_02 daily construct=shared_meaning depth=1 te=neşe fu=curiosity
+tr: Yıllar sonra bugünlere dönüp baksak, en çok neye güleriz sence?
+// skor D93 M94 B93 K90 G94 min84
+
+# v120_n3_gl_wd_04 daily construct=self_disclosure depth=1 te=hayal fu=validate
+tr: Önümüzdeki yıl neye biraz daha fazla zaman ayırmak isterdin?
+// skor D94 M90 B91 K92 G95 min86
+
+# v120_n3_gl_wd_05 daily construct=self_disclosure depth=1 te=hayal fu=curiosity
+tr: Seksen yaşında nasıl biri olmak istiyorsun?
+// skor D93 M94 B92 K90 G94 min84
+
+# v120_n3_gl_wd_06 daily construct=support depth=1 te=destek fu=validate
+tr: Bir ay sonra neyi geride bırakmış olmak isterdin?
+// skor D93 M91 B92 K92 G93 min84
+
+# v120_n3_gl_wd_08 daily construct=shared_meaning depth=1 te=hayal fu=curiosity
+tr: On yıl sonraki bir fotoğrafımızda sence neredeyiz, ne yapıyoruz?
+// skor D92 M95 B93 K90 G93 min83
+
+# v120_n3_gl_wd_09 daily construct=shared_meaning depth=1 te=hayal fu=curiosity
+tr: Önümüzdeki yıla ikimiz için tek bir dilek tutsan ne olurdu?
+// skor D93 M91 B94 K92 G95 min84
+
+// ÖZET: Neşter IV günün soruları; yeni 10 daily, atılan taslaklar dosyaya yazılmadı

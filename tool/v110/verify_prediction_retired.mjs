@@ -8,7 +8,7 @@
 //  * the Turkish copy of the retired family, the daily pack and the evidence
 //    lines no longer speaks of guessing; the only rows that still use the word
 //    "tahmin" are listed below with the reason they are not about this;
-//  * the weekly game still rotates duel → ranking (stored `predict`) → auction.
+//  * the weekly game rotates duel → auction (1.2 Neşter IV retired the ranking week, stored `predict`).
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -112,8 +112,14 @@ assert.ok(!/tahmin/i.test((await tr(`select applies ->> 'tr' a from content_set_
 // Every row of every text column that still says "tahmin", and why that is
 // not about guessing your partner's answer.
 const allowed = {
-  'date_ideas.body': ['di_esya_silueti', 'di_sahaf_kapaklari', 'di_ses_haritasi', 'di_tadim_sofrasi'], // an in-person game: a taste, a sound, a shadow, a book cover
+  // an in-person game: a taste, a sound, a shadow, a book cover; 1.2 (v120_ideas): how the two-ingredient dessert turned out
+  'date_ideas.body': ['di_esya_silueti', 'di_iki_malzeme_tatli', 'di_sahaf_kapaklari', 'di_ses_haritasi', 'di_tadim_sofrasi'],
+  // 1.2 (v120_together): an in-person game, a hidden ingredient in a toast (the together ideas are off Today since Neşter IV, the rows stay)
+  'together_ideas.body': ['tg_surpriz_malzemeli_tost'],
 };  // 20261028001000 rewrote the two daily rows (d_225, d_243) that still framed a guess: no question uses the word.
+// 1.2 added questions.follow_up (the conversation line after the reveal): it must not frame a guess either.
+assert.deepEqual((await tr(`select id from questions where (prompt::text ~* 'tahmin' or follow_up::text ~* 'tahmin') order by id`)).map((r) => r.id), [],
+  'no daily or game question, nor its conversation line, speaks of guessing');
 const cols = await tr(`select table_name, column_name from information_schema.columns where table_schema = 'public'
   and data_type in ('text', 'jsonb', 'character varying')
   and table_name in (select table_name from information_schema.tables where table_schema = 'public' and table_type = 'BASE TABLE')`);
@@ -122,9 +128,10 @@ for (const c of cols) {
   const n = (await db.query(`select count(*)::int n from public."${c.table_name}" where "${c.column_name}"::text ~* 'tahmin'`)).rows[0].n;
   if (n) found[`${c.table_name}.${c.column_name}`] = n;
 }
-assert.deepEqual(found, { 'date_ideas.body': 4 }, 'only the listed rows use the word');
+assert.deepEqual(found, { 'date_ideas.body': 5, 'together_ideas.body': 1 }, 'only the listed rows use the word');
 const rows = {
   'date_ideas.body': (await tr(`select id from date_ideas where body::text ~* 'tahmin' order by id`)).map((r) => r.id),
+  'together_ideas.body': (await tr(`select id from together_ideas where body::text ~* 'tahmin' order by id`)).map((r) => r.id),
 };
 assert.deepEqual(rows, allowed);
 assert.deepEqual((await tr(`select id from questions where prompt::text ~* 'tahmin' order by id`)).map((r) => r.id), [],
@@ -134,13 +141,13 @@ const fns = await tr(`select p.proname from pg_proc p join pg_namespace n on n.o
 assert.deepEqual(fns, [], 'no notification or RPC text speaks of guessing');
 
 // ─── 5. the weekly game still rotates, and is the same for both of you ───────
+// 1.2 Neşter IV: the ranking week (stored as predict) is retired; the weekly game is the duel and the auction.
 const kinds = (await tr(`select public.weekly_game_kind('${c1}', d::date) k
   from generate_series(date '2026-10-12', date '2026-11-16', interval '7 days') d order by d`)).map((r) => r.k);
-assert.deepEqual(kinds, ['duel', 'predict', 'auction', 'duel', 'predict', 'auction'],
-  'duel → ranking (stored as predict) → auction');
-const lists = await tr(`select id, title ->> 'tr' t, subtitle ->> 'tr' s from weekly_lists where kind = 'predict' and is_active`);
-assert.ok(lists.length >= 1, 'the ranking game has lists');
-assert.ok(lists.every((l) => !/tahmin/i.test(l.t + (l.s ?? ''))), 'and none of them speaks of guessing');
+assert.deepEqual(kinds, ['duel', 'auction', 'duel', 'auction', 'duel', 'auction'], 'duel → auction');
+assert.equal((await tr(`select count(*)::int n from weekly_lists where kind = 'predict' and is_active`))[0].n, 0, 'no ranking list is live');
+const lists = await tr(`select id, title ->> 'tr' t, subtitle ->> 'tr' s from weekly_lists where kind = 'predict'`);
+assert.ok(lists.every((l) => !/tahmin/i.test(l.t + (l.s ?? ''))), 'and none of the old ranking lists speaks of guessing');
 
 console.log('prediction retired ok');
 process.exit(0);

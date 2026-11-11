@@ -1,0 +1,13 @@
+id	D	M	B	K	G	min	pass	reason
+gb_ilk_adim_yeni_1	87	92	90	88	92	78	0	together satırı soruyla örtüşmüyor (katlama/çizim), giriş "bir kamera yeter" tuhaf
+gb_ilk_adim_yeni_2	88	89	89	85	93	78	0	"bir şey" fazla belirsiz, hayal etmek zor
+gb_eg_takim_adi	93	94	90	90	94	82	1	eğlenceli, kısa, eşin bulacağı adı merak ettiriyor
+gb_eg_yer_degistirsek	93	95	93	90	93	83	1	empati kuran, güldüren ve merak ettiren soru
+gb_eg_surpriz_yemek	89	91	88	92	92	82	0	giriş "önemli olan biraz gösteri" doğal değil; bağ zayıf
+gb_eg_hirslandigimiz_oyun	94	92	90	92	91	82	1	doğal ve şakacı; kavgalı çiftte bile gülerek konuşulur
+gb_eg_cocukluk_oyunu	95	90	90	96	94	84	1	nostaljik, çok kolay, eşin çocukluğuna sıcak bir bakış
+gb_eg_tema_gunu	88	90	90	86	92	79	0	soyut, hemen akla bir tema gelmiyor
+gb_eg_tatli_iddia	91	92	89	87	91	79	0	eğlenceli ama konu bulmak zaman alıyor, P3/P8 zorlanır
+gb_eg_garip_karisim	93	90	87	92	93	82	0	eş genelde biliyor; "var mı" ile "yok" diye kapanabiliyor, bağ zayıf
+gb_eg_bizim_gunumuz	90	92	90	86	92	79	0	yaratıcılık istiyor, bir dakikada cevaplanmıyor; takım adıyla benzer
+gb_eg_sorulmayan_soru	93	96	92	90	90	81	1	çok merak ettiren, şakacı çerçeve; sınırda ama geçiyor

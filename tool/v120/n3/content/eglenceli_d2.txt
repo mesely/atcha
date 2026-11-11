@@ -1,0 +1,32 @@
+// Neşter IV refill 1 — eglenceli
+@ pack=eglenceli tone=light depth=1 construct=play te=neşe fu=curiosity
+
+# v120_n3_eg_w2_01 daily construct=play depth=1 te=neşe fu=curiosity
+tr: Son zamanlarda sana yaptığım en komik şey neydi?
+// skor D94 M94 B92 K92 G94 min84
+
+# v120_n3_eg_w2_02 daily construct=play depth=1 te=neşe fu=curiosity
+tr: Biz iki hayvan olsak hangi ikili olurduk?
+// skor D91 M94 B91 K91 G94 min82
+
+# v120_n3_eg_w2_03 daily construct=shared_meaning depth=1 te=neşe fu=curiosity
+tr: Aramızda yaşanan en komik yanlış anlaşılma hangisiydi?
+// skor D93 M92 B92 K90 G93 min82
+
+# v120_n3_eg_w2_10 daily construct=play depth=1 te=neşe fu=curiosity
+tr: Birlikte yapsak en kötü olacağımız iş ne olurdu?
+// skor D92 M93 B91 K91 G94 min82
+
+# v120_n3_eg_w2_13 daily construct=play depth=1 te=neşe fu=curiosity
+tr: Beni tatlı tatlı kızdırmak için en sevdiğin yol ne?
+// skor D93 M94 B91 K92 G90 min81
+
+# v120_n3_eg_w2_14 daily construct=play depth=1 te=neşe fu=curiosity
+tr: Bizim küçük bir hükümetimiz olsa sen hangi işin bakanı olurdun?
+// skor D91 M93 B91 K91 G94 min82
+
+# v120_n3_eg_w2_15 daily construct=play depth=1 te=neşe fu=curiosity
+tr: Ünlü olsam sence neyle meşhur olurdum?
+// skor D92 M94 B91 K91 G94 min82
+
+// ÖZET: yeni 15 günün sorusu (daily); hepsi bu konunun mevcut dosyaları, yolculuk adımları ve tüm n3/q4 metinleriyle karşılaştırıldı, tekrar yok; öz puanlar jüri öncesi.

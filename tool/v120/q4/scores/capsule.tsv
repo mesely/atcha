@@ -1,0 +1,37 @@
+id	D	M	B	K	G	min	pass	reason
+1	90	87	87	86	92	80	0	ilginç ama cevap genel kalıyor; eşin cevabını çok merak ettirmiyor
+2	87	91	88	90	94	82	0	ikinci yarı evet/hayır sorusuna dönüyor, cümle aksıyor; bağ sınırlı
+3	90	90	93	86	92	80	0	sıradan bir günü tarif etmek bir dakikayı aşar; çift soru ağır
+4	94	85	85	94	95	80	0	ikisi muhtemelen aynı şeyi yazar; merak ve bağ düşük
+5	91	91	92	90	94	84	1	sade, tek an çağırıyor; eşin hangi anı seçtiği merak ettirir
+6	90	87	84	92	90	78	0	hafif ve eğlenceli ama bağ zayıf; uzak mesafede ortak sofra yok (P4 78)
+7	92	92	94	90	93	84	1	ritüel ve ortak anlam; "bizim" hissi güçlü, çoğu çiftte hemen bir şey var
+8	88	92	91	87	89	80	0	ikinci yarı retorik; P3/P8 iç espride zorlanır
+9	91	88	88	83	86	76	0	lakabı olmayan çiftleri dışarıda bırakır (P3, P8 düşük)
+10	93	90	91	91	93	84	1	uzak mesafede haftalık arama, ebeveynlerde pazar; aynı anı seçip seçmediği merak ettirir
+11	86	91	93	82	90	76	0	açık uçlu ve ağır; "bugün söylemek istediğin şey" bir dakikada çıkmıyor
+12	93	94	94	90	94	86	1	sıcak, duyarlılık; P6 için güvenli, eşin cevabı çok merak ettirir
+13	91	95	94	86	89	79	0	gizli bir şey varsayıyor; Tolga için baskı (P6 79), hemen akla gelmeyebilir
+14	88	93	93	87	91	80	0	ikinci yarı aksıyor; "gurur" anı herkesin aklına hemen gelmez
+15	90	93	93	90	93	84	1	en çok konuşma açan daily'nin kapsül hâli; "belki" eşiği yumuşatıyor
+16	89	92	92	86	87	78	0	söz vermek kaçınganı sıkıştırır (P6 78); "küçük ama gerçek" zorlaştırıyor
+17	92	93	91	91	92	85	1	birlikte genişleme; kolay, eğlenceli, uzak mesafeye de uyar
+18	93	90	91	92	90	82	1	somut ve kolay; eşin ne istediği merak ettirir; P6 için hafif eksiklik çağrışımı
+19	84	86	87	83	88	76	0	"kendinde güzelleştirmek" doğal değil; öz eleştiriye itiyor
+20	90	90	88	93	94	84	0	kolay ama bağ katkısı sınırlı; seyahat listesi gibi kalıyor
+21	91	93	90	88	88	79	0	belirsizlik kavgalı ya da uzak çiftte gerilim yaratabilir (P6 79)
+22	86	85	83	86	91	78	0	düz ve soyut; "tahminin ne" fazlalık
+23	87	86	86	84	90	78	0	soyut; bir dakikada yazılmıyor
+24	88	93	87	90	93	82	0	liste biçimi doğallığı düşürüyor; eğlenceli ama bağ sınırlı
+25	89	92	91	88	91	80	0	uzun kurulmuş cümle; dilek her çifte hemen gelmiyor
+26	96	92	92	93	92	84	1	kanıtlanmış en iyi daily çizgisi; sade, sıcak, kolay
+27	88	90	89	85	90	80	0	fazla özgül; böyle bir an her çiftte yok, dil edebi
+28	90	92	88	86	87	78	0	eşin gafını yazdırmak P6'da ve P3'te açılma riski
+29	90	86	88	86	91	80	0	26 ile çakışıyor; başkalarına anlatılan hikâye herkeste yok
+30	86	92	94	89	92	82	0	"içten bir teşekkür etmek istersin" resmi; doğallık düşük
+31	94	95	96	90	94	86	1	çok doğal, takdir; eşin hangi anı yazdığı çok merak ettirir
+32	88	91	93	86	87	79	0	eşin bir şey yaptığını varsayıyor; P6 79, cümle aksak
+33	95	90	91	93	94	84	1	sade, evrensel, mevsimin özeti; herkes hemen yazar
+34	88	87	85	82	91	76	0	meta soru; bir dakikada bulunmuyor
+35	88	90	94	86	93	80	0	güzel fikir ama cümle uzun ve dolambaçlı
+36	91	90	88	90	93	82	0	eğlenceli ama bağ katkısı sınırlı

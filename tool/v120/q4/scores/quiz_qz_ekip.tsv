@@ -1,0 +1,55 @@
+id	D	M	B	K	G	min	pass	reason
+qz_ekip	92	91	92	91	87	76	0	'Ekip' çerçevesi sıcak ve somut; ama P4'ün şikâyeti sürüyor: seçeneklerin çoğu aynı evi ya da aynı ortamı istiyor; birkaç seçenek diğer setlerle çakışıyor; yalnızca 11 seçenek eşiği geçiyor
+qz_ekip#1	95	94	92	94	90	80	1	Kalkalım bakışını yakalamak: herkesin bildiği an; uzak çift için ancak buluşunca
+qz_ekip#2	91	89	91	91	88	78	0	Yorulanın yerine geçmek: neyin yerine belirsiz; aynı mekân ister, qz_olmazsa_olmaz 'Yükü eşit taşımak' ile yakın
+qz_ekip#3	91	89	90	92	87	78	0	Telaşta işi ikiye bölmek: ortak ev ve misafir varsayımı; P4 ve P5 dışarıda kalır
+qz_ekip#4	93	91	92	92	93	85	1	Bozulan planı toparlamak: uzaktan da olur, somut
+qz_ekip#5	91	88	92	90	90	82	0	Ortak bir hayale çalışmak: soyut; qz_olmazsa_olmaz 'Aynı yöne bakmak' ve qz_uzun_iliski 'Yeni hayaller kurmak' ile çakışıyor
+qz_ekip#6	92	91	93	92	92	82	1	Ortamda yalnız bırakmamak: P7 için çok anlamlı, kalabalıkta yan yana olmak
+qz_ekip#7	92	91	90	92	92	84	1	Hikâyeyi sırayla anlatmak: çiftlerin bilinen hâli, sevimli
+qz_ekip#8	90	87	89	90	85	74	0	Bir eşyayı birlikte onarmak: ortak ev ister; P4 ve P5 için gerçek değil
+qz_ekip#9	90	89	89	92	86	76	0	Sofrada aynı fikri savunmak: aile sofrası çağrışımı, P5-P6-P7'de hassas nokta; 'arka çıkmak' ile çakışıyor
+qz_ekip#10	93	88	92	93	92	84	0	Büyük günde moral vermek: 'gaz' kalkmış, iyi; ama qz_kucuk_jest 'Önemli günde şans dilemek' ile neredeyse aynı an (oyunlar arası tekrar)
+qz_ekip#11	93	92	90	93	93	85	1	Oyunda aynı takımda olmak: okeyden çevrim içi oyuna her yaşa uyar
+qz_ekip#12	93	92	94	92	93	85	1	Sıkışınca ilk aranan olmak: uzaktan da olur, bağ yüksek
+qz_ekip#13	91	88	93	90	84	72	0	Hastayken birbirimize bakmak: ortak ev ister; P4 ve P5 bunu yaşayamıyor; panelde açıkça şikâyet edildi
+qz_ekip#14	92	92	91	91	92	84	1	Sürprizi birlikte saklamak: suç ortaklığı tadında, uzaktan da olur
+qz_ekip#15	92	93	93	91	92	84	1	Şifreli dilimizle konuşmak: bize özel, sıcak
+qz_ekip#16	94	91	94	94	94	86	1	'Hallederiz' diyebilmek: evrensel, güçlü
+qz_ekip#17	88	87	90	90	88	78	0	Bir derdi telefonda çözmek: yalnızca uzak çifte göre yazılmış; aynı evdekiler için 'neden telefonda' dedirtir; 'ilk aranan' ile çakışıyor
+qz_ekip#18	93	90	92	94	93	85	1	Birbirimize fikir danışmak: her çifte uyar, uzaktan da olur
+qz_ekip#19	90	84	88	90	85	74	0	Birlikte bütçe yapmak: keyifsiz; P2 öğrenci, P5 düğün bütçesi baskısı, P6 para kavgası
+qz_ekip#20	92	91	90	93	91	84	1	Bir yolculuğu planlamak: uzak çift için buluşma planı, herkese uyar
+qz_ekip	92	91	92	91	90	82	1	ekip çerçevesi sıcak; yeni seçeneklerin yarısı uzaktan da yaşanır, P4 şikâyeti hafifledi; 13 seçenek kaldı, yazar ekleyecek
+qz_ekip#n1	95	94	92	94	90	80	1	Kalkalım bakışını yakalamak: herkesin bildiği an; uzak çift için ancak buluşunca
+qz_ekip#n2	93	91	92	92	93	85	1	Bozulan planı toparlamak: uzaktan da olur, somut
+qz_ekip#n3	92	90	93	92	92	82	1	Ortamda birbirimizi kollamak: P7 için çok anlamlı, kalabalıkta yan yana olmak
+qz_ekip#n4	92	91	90	92	92	84	1	Hikâyeyi sırayla anlatmak: çiftlerin bilinen hâli, sevimli
+qz_ekip#n5	93	92	90	93	93	85	1	Oyunda aynı takımda olmak: okeyden çevrim içi oyuna her yaşa uyar
+qz_ekip#n6	93	92	94	92	93	85	1	Sıkışınca ilk aranan olmak: uzaktan da olur, bağ yüksek
+qz_ekip#n7	92	92	91	91	92	84	1	Sürprizi birlikte saklamak: suç ortaklığı tadında, uzaktan da olur
+qz_ekip#n8	92	93	93	91	92	84	1	Şifreli dilimizle konuşmak: bize özel, sıcak
+qz_ekip#n9	94	91	94	94	94	86	1	"Hallederiz" diyebilmek: evrensel, güçlü
+qz_ekip#n10	93	90	92	94	93	85	1	Birbirimize fikir danışmak: her çifte uyar, uzaktan da olur
+qz_ekip#n11	92	91	90	93	91	84	1	Bir yolculuğu planlamak: uzak çift için buluşma planı, herkese uyar
+qz_ekip#n12	92	92	90	91	93	84	1	Unutulan ismi fısıldamak: somut ve komik, P3 ve P8 çok sever
+qz_ekip#n13	91	88	91	90	92	82	0	Birlikte bir şey öğrenmek: soyut, ekip hissi zayıf; M 90 altında
+qz_ekip#n14	91	88	90	92	92	82	0	Başarıyı birlikte kutlamak: genel, ekip değil kutlama; M 90 altında
+qz_ekip#n15	92	89	89	92	90	80	0	Bulmacayı birlikte çözmek: Oyunda aynı takımda olmak ile aynı tür; M/B 90 altında
+qz_ekip#n16	90	88	90	90	91	82	0	Birine birlikte yardım etmek: soyut; M 90 altında
+qz_ekip#n17	92	88	92	91	93	84	0	Birbirimize cesaret vermek: genel ve beklenen, olmazsa_olmaz Zor günde yan yana olmak ile yakın; M 90 altında
+qz_ekip#n18	88	87	89	89	86	76	0	Birbirimizin hızına uymak: soyut, P6 için sızı; hepsi 90 altında
+qz_ekip#n19	91	90	88	92	85	74	0	Bir dolabı birlikte kurmak: ortak ev ister, P4 ve P5 dışarıda; B/G 90 altında
+qz_ekip#n20	89	87	88	89	86	76	0	İşi kendiliğinden bölüşmek: ev işi ve ortak ev çağrışımı, soyut
+qz_ekip#n21	89	86	88	88	91	80	0	Ortak bir alışkanlık edinmek: soyut, konuşturmuyor
+qz_ekip#n22	92	90	90	91	90	82	1	Arkadaşlarımızı kaynaştırmak: arkadaş gruplarını kaynaştırmak; nişanlı, öğrenci ve uzak çift sever
+qz_ekip	92	91	92	91	90	82	1	ekip çerçevesi sıcak ve somut; yeni 9 seçenekten 3ü geçti, yeni ikisi uzaktan ya da dışarıda yaşanır: 16 seçenek
+qz_ekip#n14	92	91	90	92	92	84	1	Sıkıcı bir işi şenlendirmek: her çift yaşar, telefonda da olur, ekip hissi
+qz_ekip#n15	87	86	89	88	86	76	0	Birbirimizin ilk okuru olmak: yazı ve kitap varsayımı, P3 ve P8 için yabancı
+qz_ekip#n16	91	88	88	92	92	80	0	Birbirimize yer tutmak: sevimli ama ekip hissi zayıf, Ortamda birbirimizi kollamak ile yakın; M/B 90 altında
+qz_ekip#n17	91	92	90	91	91	82	1	Pazarlıkta rol kesmek: suç ortaklığı, çok Türk ve komik; her kuşak bilir
+qz_ekip#n18	93	92	90	94	92	84	1	İki yemek alıp bölüşmek: herkesin yaptığı tatlı takım işi; buluşan uzak çift de yapar
+qz_ekip#n19	90	87	87	91	88	78	0	Birbirimizi uyandırmak: aynı yatak ya da telefon alarmı varsayımı, ekip hissi zayıf; M/B/G 90 altında
+qz_ekip#n20	88	87	88	90	86	76	0	Eve yürürken eşlik etmek: eşlik etmek resmî, aynı evdeki çift için anlamsız; D/M/B/G 90 altında
+qz_ekip#n21	91	88	89	92	91	82	0	Son dakika telaşını atlatmak: Bozulan planı toparlamak ile eş anlamlı; M/B 90 altında
+qz_ekip#n22	91	89	88	92	91	82	0	Bavulu birlikte kapatmak: komik ama Bir yolculuğu planlamak ile aynı yolculuk motifi; M/B 90 altında

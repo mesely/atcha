@@ -1,0 +1,6 @@
+id	D	M	B	K	G	min	pass	reason
+gb_um_r6_ayni_saatte	89	87	92	89	93	82	0	brainstorming question with predictable answers (same tea, same series); overlaps the uzak_mesafe step "Telefonda yeni bir şey" and the day card "Uzaktan akşam yemeği: aynı tarif mi"
+gb_um_r6_ekranin_disi	92	93	91	91	93	85	1	one idea (the part of your life outside the video frame), specific to distance, curiosity high; together line turns the camera around now; distinct from existing steps and day questions
+gb_um_r6_anin_sesi	86	89	90	86	93	80	0	paraphrases the uzak_mesafe day question "Uzaktayken benim günümün hangi anını görebilmek isterdin?" (see becomes hear); "rastgele bir anın" contradicts "hangi anın", long and awkward
+gb_um_r6_randevuya_cevir	92	91	92	91	93	85	1	one idea (turning a video call into a small date), P4 hungry for it, P2/P7 imagine it easily; together line adds one detail to tonight's call; angle differs from the "Telefonda yeni bir şey" activity step
+gb_um_r6_gunun_ayrintisi	91	88	90	91	93	83	0	near-paraphrase of the day question "Uzaktayken benim günümün hangi anını görebilmek isterdin?" and the card "Ayrıyken günümü: sesli mesajla mı anlatayım"; answers fairly predictable

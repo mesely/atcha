@@ -8,6 +8,7 @@ import '../../../app/router.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../capsule/capsule_nudge.dart';
 import '../../celebration/celebration.dart';
 import '../../discuss/domain/discussion.dart';
 import '../../discuss/presentation/discussion_labels.dart';
@@ -187,6 +188,12 @@ class _GameResultScreenState extends ConsumerState<GameResultScreen> {
               summary.revealed) ...[
             const SizedBox(height: 24),
             NextBondCard(after: summary.packId!),
+          ],
+          // Neşter IV: something played together, opened together: a
+          // capsule could keep it (an invitation; it never blocks the way).
+          if (summary.revealed) ...[
+            const SizedBox(height: 24),
+            const CapsuleNudge(source: 'game'),
           ],
           const SizedBox(height: 12),
           Center(

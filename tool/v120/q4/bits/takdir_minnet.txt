@@ -1,0 +1,41 @@
+# gb_tm_keske_bende_de pack=takdir_minnet guide=none construct=appreciation
+title: Keşke bende de olsa
+lead: Sevdiğimiz insanın bazı huylarına içten içe biraz özeniriz; bunu söylemek de güzel bir teşekkürdür.
+tr: Bende "keşke bende de olsa" dediğin bir huy var mı?
+together: O huyun bir dakikalık mini dersini şimdi sırayla verebilirsiniz; öğretmen bu sefer huyun sahibi.
+// skor D93 M96 B94 K90 G92 min84
+
+# gb_tm_r2_paketsiz_hediye pack=takdir_minnet guide=none construct=appreciation
+title: Paketi olmayan hediye
+lead: Akılda kalan hediyelerin bazılarının ne kurdelesi olur ne de kutusu.
+tr: Sana verdiğim, paketi olmayan en güzel hediye neydi?
+together: Bu akşam birbirinize paketi olmayan küçük bir hediye daha verebilirsiniz: bir omuz masajı, sevdiği bir şarkı ya da ona ayrılmış on dakika; uzaktaysanız şarkı en kolayı.
+// skor D93 M94 B94 K90 G93 min84
+
+# gb_tm_r4_yine_anlat pack=takdir_minnet guide=none construct=appreciation
+title: Yine anlat
+lead: Bazı hikâyeler kaç kez anlatılırsa anlatılsın, anlatan o kişi olunca yine keyif verir.
+tr: Benden kaç kez dinlesen de sıkılmadığın bir hikâye var mı?
+together: Hikâyenin sahibi kısa hâlini şimdi bir kez daha anlatabilir; dinleyen en sevdiği yer gelince "işte burası" der.
+// skor D93 M94 B94 K90 G93 min84
+
+# gb_tm_r8_kucuk_kahramanlik pack=takdir_minnet guide=none construct=appreciation
+title: Küçük kahramanlıklar
+lead: Kaybolan bir anahtar, unutulan bir şarj aleti, son anda yetişilen bir randevu; kahramanlık bazen bu kadar küçüktür.
+tr: Seni küçük bir dertten kurtardığım hangi an hâlâ aklında?
+together: Kahramanlarınızı şimdi ayakta, otuz saniye alkışlayabilirsiniz; gecikmiş alkış da sayılır, ekrandan bile.
+// skor D94 M94 B93 K92 G94 min86
+
+# gb_tm_f1_iyi_ki_oyle_yapmissin pack=takdir_minnet guide=none construct=appreciation thread=iyi_ki
+title: İyi ki öyle yapmışsın
+lead: Bazen birinin verdiği küçük bir karar, iki kişinin hayatını tatlı biçimde değiştirir.
+tr: Verdiğim hangi karar için içinden "iyi ki" diyorsun?
+together: Kararın sahibi için şimdi telefonunuza bir hatırlatma kurabilirsiniz: bir yıl sonra bugün "iyi ki öyle yapmışsın" yazsın.
+// skor D93 M95 B94 K90 G93 min85
+
+# gb_tm_g9_bize_has pack=takdir_minnet guide=none construct=shared_meaning thread=iyi_ki
+title: Bize has
+lead: Her çiftin başka yerde pek rastlanmayan küçük bir huyu vardır: bir şaka, bir selamlaşma ya da bir tartışmayı bitirme şekli.
+tr: Bizde başka çiftlerde pek görmediğin, sevdiğin bir şey ne?
+together: Bu şeyin ilk ne zaman başladığını şimdi birlikte hatırlamaya çalışabilirsiniz; bir dakika yeter.
+// skor D93 M94 B95 K91 G93 min84

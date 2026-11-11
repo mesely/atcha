@@ -1,15 +1,20 @@
-// Neşter III: what Bugün actually serves, day by day, to three kinds of couple (PGlite, every migration).
+// Neşter IV: what Bugün actually serves, day by day, to four kinds of couple (PGlite, every migration).
 //   ATCHA_PGLITE=<path to node_modules/@electric-sql/pglite> node tool/v120/simulate_days.mjs <out.json> [days]
-// For each couple and day: the weekday, the warm-up (family, topic, cards), the day's question and tonight's
-// together idea, exactly as ensure_daily_rounds / pick_daily_question / pick_together choose them. The couple
-// "does" everything of each day, so tomorrow's choices see today's history (no-repeat, depth gate).
+// For each couple and day: the weekday, the day's one topic, the warm-up (family, cards), the day's question and
+// the journey step, exactly as ensure_daily_topic / ensure_daily_rounds / pick_daily_question /
+// ensure_daily_journey choose them. The couple "does" everything of each day, so tomorrow's choices see today's
+// history (no-repeat, depth gate, a different game than yesterday).
 import fs from 'node:fs';
 import { db } from '../v108/pg.mjs';
 
 const out = process.argv[2] ?? 'days.json';
 const DAYS = Number(process.argv[3] ?? 14);
 const q = async (sql, params = []) => (await db.query(sql, params)).rows;
-const t = (v) => (v && typeof v === 'object' ? v.tr ?? '' : v ?? '');
+// As the app shows a card (play_format.dart personalizePrompt): "partnerin" becomes the partner's name, here Hilal.
+const NAME = [['artnerinden', "Hilal'den"], ['artnerinin', "Hilal'in"], ['artnerinle', "Hilal'le"], ['artnerinde', "Hilal'de"],
+  ['artnerine', "Hilal'e"], ['artnerini', "Hilal'i"], ['artnerin', 'Hilal']];
+const personal = (s) => NAME.reduce((o, [w, f]) => o.replaceAll('P' + w, f).replaceAll('p' + w, f), s);
+const t = (v) => personal(v && typeof v === 'object' ? v.tr ?? '' : v ?? '');
 const U = (n) => `31000000-0000-0000-0000-0000000003${String(n).padStart(2, '0')}`;
 const C = (n) => `41000000-0000-0000-0000-0000000003${String(n).padStart(2, '0')}`;
 const COUPLES = {
@@ -52,6 +57,10 @@ for (const [name, c] of Object.entries(COUPLES)) {
   for (let i = 0; i < DAYS; i++) {
     const day = new Date(start.getTime() + i * 864e5).toISOString().slice(0, 10);
     const dow = ((new Date(day).getUTCDay() + 6) % 7) + 1;
+    const topic = (await q('select public.ensure_daily_topic($1, $2::date) p', [C(c.n), day]))[0].p;
+    const dt = (await q('select game_type_id g, thread from daily_topics where couple_id = $1 and day = $2::date', [C(c.n), day]))[0] ?? {};
+    const game = dt.g ?? null;
+    const thread = dt.thread ?? null;
     await db.query('select public.ensure_daily_rounds($1, $2::date)', [C(c.n), day]);
     await db.query(`insert into public.activities (couple_id, kind, day) values ($1, 'daily', $2::date)`, [C(c.n), day]);
     const qid = (await q(`select public.pick_daily_question($1, $2::date) id`, [C(c.n), day]))[0].id;
@@ -60,27 +69,30 @@ for (const [name, c] of Object.entries(COUPLES)) {
         select id into a from public.activities where couple_id = '${C(c.n)}' and kind = 'daily' and day = '${day}';
         perform public.add_item(a, '${C(c.n)}', 0, '${qid}', 'match', false); end $$;`);
     }
-    await db.query('select public.ensure_daily_together($1, $2::date)', [C(c.n), day]);
-    const question = qid ? (await q(`select q.prompt, q.pack_id, q.construct, q.depth from questions q where q.id = $1`, [qid]))[0] : null;
+    await db.query('select public.ensure_daily_journey($1, $2::date)', [C(c.n), day]);
+    const question = qid ? (await q(`select q.prompt, q.pack_id, q.construct, q.depth, q.thread from questions q where q.id = $1`, [qid]))[0] : null;
     const rounds = await q(`select a.daily_slot slot, a.game_type_id g, a.pack_id, g.title gt, p.title pt,
-        json_agg(json_build_object('p', i.prompt, 'o', i.options, 'talk', qq.follow_up) order by i.position) items
+        json_agg(json_build_object('p', i.prompt, 'o', i.options, 'talk', qq.follow_up, 'th', qq.thread) order by i.position) items
       from activities a join game_types g on g.id = a.game_type_id join content_packs p on p.id = a.pack_id
       join activity_items i on i.activity_id = a.id left join questions qq on qq.id = i.question_id
       where a.couple_id = $1 and a.daily_pick_day = $2::date group by a.id, g.title, p.title`, [C(c.n), day]);
-    const tg = (await q(`select t.title, t.body, t.minutes, t.setting, t.photo from daily_together d
-      join together_ideas t on t.id = d.idea_id where d.couple_id = $1 and d.day = $2::date`, [C(c.n), day]))[0];
+    const jg = (await q(`select g.id, g.pack_id, g.title, g.steps, g.thread from activities a join guides g on g.id = a.guide_id
+      where a.couple_id = $1 and a.daily_pick_day = $2::date and a.daily_slot = 'journey'`, [C(c.n), day]))[0];
+    const step = (k) => jg?.steps?.find((s) => s.kind === k);
     days.push({
-      day, weekday: DOW[dow],
+      day, weekday: DOW[dow], topic, thread, game,
       warmup: rounds.map((r) => ({
-        family: t(r.gt), topic: t(r.pt),
+        family: t(r.gt), topic: t(r.pt), pack: r.pack_id,
         cards: r.items.map((it) => ({
           prompt: t(it.p),
           options: r.g === 'red_green' ? ['Kırmızı bayrak', 'Gri bayrak', 'Yeşil bayrak'] : (it.o ?? []).map((o) => t(o.label)),
           ...(it.talk ? { talk: t(it.talk) } : {}),
+          thread: it.th ?? null,
         })),
       })),
-      question: question ? { prompt: t(question.prompt), topic: question.pack_id, depth: question.depth } : null,
-      together: tg ? { title: t(tg.title), body: t(tg.body), minutes: tg.minutes, setting: tg.setting, photo: tg.photo } : null,
+      question: question ? { prompt: t(question.prompt), topic: question.pack_id, thread: question.thread, depth: question.depth } : null,
+      journey: jg ? { topic: jg.pack_id, thread: jg.thread, title: t(jg.title), lead: t(step('read')?.body), question: t(step('answer')?.prompt),
+        together: t(step('together')?.body) } : null,
     });
     // the couple does all of it: both answer, the items open, tonight's idea is done
     await db.query(`insert into answers (item_id, couple_id, user_id, value)
@@ -89,11 +101,16 @@ for (const [name, c] of Object.entries(COUPLES)) {
       where a.couple_id = $1 and (a.day = $4::date or a.daily_pick_day = $4::date)
       on conflict do nothing`, [C(c.n), U(c.n * 2), U(c.n * 2 + 1), day]);
     await db.query(`update activity_items set revealed_at = now() where couple_id = $1 and revealed_at is null`, [C(c.n)]);
-    await db.query(`update daily_together set done_at = now(), done_by = $2 where couple_id = $1 and day = $3::date`, [C(c.n), U(c.n * 2), day]);
   }
   result[name] = days;
   console.log(name, days.length, 'days;', days.filter((d) => d.warmup.length).length, 'with a warm-up;',
-    days.filter((d) => d.together).length, 'with tonight together');
+    days.filter((d) => d.journey).length, 'with a journey step;',
+    days.filter((d) => d.journey && d.question && d.journey.topic === d.topic && d.question.topic === d.topic
+      && d.warmup.every((w) => w.pack === d.topic)).length, 'on one topic;',
+    days.filter((d) => d.thread && d.question?.thread === d.thread && d.journey?.thread === d.thread).length,
+    'question and journey on the day\'s thread;',
+    days.filter((d) => d.thread && d.warmup.every((w) => w.cards.every((c) => c.thread === d.thread))).length,
+    'warm-up on the thread');
 }
 fs.writeFileSync(out, JSON.stringify(result, null, 1));
 console.log('written', out);

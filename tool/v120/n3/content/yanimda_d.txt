@@ -1,0 +1,28 @@
+// Neşter IV — yanimda günün soruları
+@ pack=yanimda tone=deep depth=2 construct=support te=destek fu=curiosity
+
+# v120_n3_ym_wd_01 daily construct=support depth=1 te=destek fu=validate
+tr: Bu hafta seni en çok ne yordu, en çok ne dinlendirdi?
+// skor D95 M91 B92 K94 G95 min86
+
+# v120_n3_ym_wd_03 daily construct=self_disclosure depth=1 te=neşe fu=curiosity
+tr: Bu aralar sana en çok kim iyi geliyor, ben hariç?
+// skor D94 M93 B91 K94 G92 min83
+
+# v120_n3_ym_wd_06 daily construct=support depth=1 te=destek fu=curiosity
+tr: Bu aralar hangi konuda bir türlü karar veremiyorsun?
+// skor D95 M92 B92 K91 G93 min84
+
+# v120_n3_ym_wd_07 daily construct=self_disclosure depth=1 te=yakınlık fu=curiosity
+tr: Şu an omzuma yaslansan, ilk ne anlatırdın?
+// skor D92 M95 B95 K92 G92 min82
+
+# v120_n3_ym_wd_08 daily construct=support depth=1 te=destek fu=action
+tr: Bu aralar “keşke biri bunu benim yerime halletse” dediğin şey ne?
+// skor D94 M91 B91 K95 G95 min86
+
+# v120_n3_ym_wd_10 daily construct=support depth=1 te=destek fu=action
+tr: Büyük bir günden önceki akşam sana en iyi ne gelir?
+// skor D93 M90 B92 K93 G95 min86
+
+// ÖZET: Neşter IV günün soruları; yeni 10 daily, atılan taslaklar dosyaya yazılmadı

@@ -1,0 +1,8 @@
+// Neşter IV fill 2
+@ pack=derin tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+# v120_n3_dr_f2_01 daily construct=play depth=1 te=neşe fu=curiosity thread=icimizden_gecenler
+tr: Yolda ya da duşta kafanda en çok kurduğun senaryo ne?
+# v120_n3_dr_f2_03 daily construct=self_disclosure depth=2 te=hayal fu=curiosity thread=icimizden_gecenler
+tr: Kimseye pek söylemediğin küçük bir hayalin ne?
+# v120_n3_dr_f2_08 daily construct=self_disclosure depth=2 te=merak fu=curiosity thread=seni_sekillendirenler
+tr: Bugün çok sevdiğin bir şeyi sana ilk kim sevdirmişti?

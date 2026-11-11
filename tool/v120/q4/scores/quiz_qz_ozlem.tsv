@@ -1,0 +1,24 @@
+id	D	M	B	K	G	min	pass	reason
+qz_ozlem	92	87	92	90	86	78	0	Ayrılık öncülü P3 ve P8 gibi birlikte yaşayan çiftlerde zayıf (M ve G 78); seçeneklerin üçte biri uzak mesafeye ya da teknolojiye özgü
+qz_ozlem#1	91	90	91	91	86	78	0	Görüntülüde birlikte yemek: uzak mesafeye özgü; P3 hiç yaşamaz
+qz_ozlem#2	92	91	92	92	88	80	0	Kazağına sarılıp uyumak: tatlı; uzun ayrılık gerektiriyor, sınırda
+qz_ozlem#3	90	86	88	91	88	80	0	Onun parfümünü sıkmak: kazağa sarılmakla aynı duyusal hatırlatma
+qz_ozlem#4	93	90	92	93	92	84	1	Sesli mesajı tekrar dinlemek: herkese uyar
+qz_ozlem#5	91	88	90	92	88	80	0	Kavuşmaya gün saymak: uzun ayrılık varsayımı, birlikte yaşayanlara uzak
+qz_ozlem#6	90	86	88	90	86	78	0	Kavuşma planı yapmak: gün saymanın yakını, yol parası çağrıştırıyor
+qz_ozlem#7	90	86	90	91	90	78	0	Aynı anda aynı aya bakmak: klişe; P1 ve P2 için cringe sınırı
+qz_ozlem#8	94	92	92	94	93	85	1	Gördüğünü anında yollamak: her çifte uyar
+qz_ozlem#9	86	86	86	86	82	66	0	Uzaktan aynı oyunu oynamak: teknoloji ve oyun varsayımı, P8 66
+qz_ozlem#10	84	84	86	86	82	62	0	Ekranı açık bırakıp çalışmak: genç ve uzak mesafeye özgü, P8 ve P3 için yabancı
+qz_ozlem#11	92	88	90	93	90	80	0	Uzun uzun yazışmak: genel, M sınırın altında
+qz_ozlem#12	88	88	90	90	88	80	0	Telefonla yürüyüşe çıkmak: dil biraz kapalı ("telefonda konuşarak yürümek" olmalı)
+qz_ozlem#13	92	90	91	93	92	82	1	Fotoğraflarına dalıp gitmek: herkese uyar
+qz_ozlem#14	94	92	93	94	93	85	1	Lafını hatırlayıp gülmek: evrensel, sıcak
+qz_ozlem#15	90	88	90	90	90	80	0	Onun sevdiği yerde oturmak: belirsiz (hangi yer?), M düşük
+qz_ozlem#16	90	88	90	90	88	80	0	Buluşmaya hediye saklamak: uzun ayrılık ve para varsayımı
+qz_ozlem#17	95	93	91	96	93	86	1	"Ne yedin?" diye sormak: çok Türk, güldüren
+qz_ozlem#18	86	84	86	88	80	70	0	Uyusun diye masal anlatmak: çocuksu; P3 ve P8 için garip
+qz_ozlem#19	90	82	88	92	93	78	0	Uyanınca ilk onu düşünmek: eylem değil düşünce; eşleşmede seçilecek bir şey vermiyor
+qz_ozlem#20	90	90	88	91	88	78	0	Görüntülüde etrafı gezdirmek: "gördüğünü yollamak" ile aynı
+qz_ozlem#21	86	84	84	90	76	64	0	Yolunu haritadan izlemek: konum takibi, P6 ve P7 için gözetleme hissi
+qz_ozlem#22	91	92	91	92	92	82	1	Rüyasını görüp anlatmak: eğlenceli ve evrensel

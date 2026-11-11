@@ -1,0 +1,48 @@
+# gb_sh_r5_gizli_seni_seviyorum pack=sosyal_hayat guide=none construct=play
+title: Kalabalıkta gizlice
+lead: Kalabalık bir masada kimse anlamadan "seni seviyorum" demenin de yolları vardır.
+tr: Kalabalıkta kimse anlamadan sana "seni seviyorum" demek için ne yapsam hoşuna gider?
+together: İki fikirden birini şimdi bir kez deneyebilirsiniz; karşınızdaki fark ederse işaret tuttu demektir, görüntülü aramada da olur.
+// skor D93 M95 B94 K91 G93 min85
+
+# gb_sh_f1_arkadastan_kalan pack=sosyal_hayat guide=none construct=self_disclosure thread=dostluklar
+title: Arkadaştan kalan
+lead: Bir yemek tarifi, bir söz, bir gülüş biçimi; arkadaşlar bize fark ettirmeden bir şeyler bırakır.
+tr: Bir arkadaşından kapıp hâlâ kullandığın bir şey var mı?
+together: O şeyi şimdi birbirinize bir kez gösterebilirsiniz: bir sözse söylemek, bir hareketse yapmak yeter; ekrandan da olur.
+// skor D93 M94 B91 K91 G94 min85
+
+# gb_sh_f1_kalabalikta_takim pack=sosyal_hayat guide=none construct=play thread=kalabalikta_biz
+title: Kalabalıkta bir takım
+lead: Biri lafı açar, diğeri tamamlar; kalabalık bir masada iki kişi bazen iyi bir takım gibi oynar.
+tr: Kalabalık bir masada ikimizin iyi bir takım olduğunu hissettiğin bir an oldu mu?
+together: Şimdi bir dakikalık bir takım oyunu oynayabilirsiniz: biriniz bir cümleye başlar, diğeri bitirir, üç tur; telefonda da olur.
+// skor D93 M93 B94 K90 G93 min85
+
+# gb_sh_g2_davete_ne_gotursek pack=sosyal_hayat guide=none construct=play thread=davetler
+title: Davete ne götürsek
+lead: Bir davete götürülen şey, götürenler hakkında da bir şey söyler.
+tr: Bir davete elimizde ne götürsek ikimizi en iyi anlatır?
+together: Götüreceğiniz şeyin üstüne iliştirilecek küçük notu şimdi birlikte tek cümleyle yazabilirsiniz.
+// skor D91 M94 B92 K91 G93 min84
+
+# gb_sh_g2_dostlugun_isareti pack=sosyal_hayat guide=none construct=self_disclosure thread=dostluklar
+title: Dostluğun işareti
+lead: Tanıdıklıktan dostluğa geçiş çoğu zaman küçük bir anda olur.
+tr: Biriyle gerçekten dost olduğunuzu ilk neyden anlarsın?
+together: Aynı işareti ikinizin arasında en son ne zaman gördüğünüzü şimdi birbirinize söyleyebilirsiniz.
+// skor D92 M92 B93 K91 G93 min84
+
+# gb_sh_g3_eski_tanidik pack=sosyal_hayat guide=none construct=curiosity thread=arkadas_cevremiz
+title: Eski bir tanıdığa soru
+lead: Bizi eskiden beri tanıyanlar, bizim bile unuttuğumuz hikâyeleri saklar.
+tr: Beni eskiden beri tanıyan biriyle konuşsan, ona benim hakkımda ilk ne sorardın?
+together: O soruyu şimdi doğrudan birbirinize sorabilirsiniz; belki eski tanıdığa hiç gerek kalmaz.
+// skor D93 M95 B93 K92 G93 min85
+
+# gb_sh_g3_evindeymis_gibi pack=sosyal_hayat guide=none construct=responsiveness thread=davetler
+title: Evindeymiş gibi
+lead: İyi bir ev sahibi bazen tek bir küçük jestle misafirini rahatlatır.
+tr: Misafir olduğun bir yerde seni en çok ne evindeymiş gibi hissettirir?
+together: O jestin küçük bir hâlini bu akşam birbirinize sunabilirsiniz: bir bardak su, bir battaniye ya da yalnızca "rahatına bak" demek.
+// skor D92 M92 B92 K92 G93 min84

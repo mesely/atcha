@@ -1,0 +1,28 @@
+// Neşter IV — cesur_gece günün soruları
+@ pack=cesur_gece tone=flirty depth=2 construct=sexual_communication te=flört fu=curiosity
+
+# v120_n3_cg_wd_01 daily construct=self_expansion depth=1 te=flört fu=curiosity
+tr: Sence bir sonraki “ilk”imiz ne olur?
+// skor D91 M95 B94 K90 G92 min83
+
+# v120_n3_cg_wd_03 daily construct=play depth=1 te=neşe fu=curiosity
+tr: Bizim gizli bir parolamız olsa ne olurdu?
+// skor D93 M94 B93 K93 G95 min86
+
+# v120_n3_cg_wd_07 daily construct=sexual_communication depth=2 te=duyarlılık fu=validate
+tr: Cesur bir gece için “evet” demeden önce neyi bilmek istersin?
+// skor D91 M92 B94 K90 G95 min85
+
+# v120_n3_cg_wd_08 daily construct=self_expansion depth=1 te=merak fu=curiosity
+tr: Sence hâlâ hangi konuda birbirimizi şaşırtabiliriz?
+// skor D92 M94 B93 K90 G94 min84
+
+# v120_n3_cg_wd_09 daily construct=play depth=1 te=neşe fu=curiosity
+tr: Birlikte yapsak bizi hem güldürecek hem heyecanlandıracak şey ne?
+// skor D92 M93 B93 K91 G94 min85
+
+# v120_n3_cg_wd_10 daily construct=play depth=1 te=flört fu=curiosity
+tr: Doğruluk mu cesaret mi oynasak, bana hangi cesareti verirdin?
+// skor D92 M95 B91 K92 G90 min81
+
+// ÖZET: Neşter IV günün soruları; yeni 10 daily, atılan taslaklar dosyaya yazılmadı

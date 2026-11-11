@@ -1,0 +1,4 @@
+// Neşter IV fill 2
+@ pack=yanimda tone=deep depth=2 construct=support te=destek fu=curiosity
+# v120_n3_ym_f2_02 daily construct=capitalization depth=1 te=neşe fu=capitalize thread=moral_bozukken
+tr: Keyifsiz bir günü birden düzelten en son şey ne oldu?

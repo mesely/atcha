@@ -1,0 +1,41 @@
+# gb_ym_r1_dertlesme_kosesi pack=yanimda guide=none construct=support
+title: Dertleşme köşesi
+lead: Bazı yerler ve anlar insanın içini daha kolay açar: bir yürüyüş, uzun bir yol, gecenin geç saati.
+tr: Bana içini en kolay nerede ya da ne yaparken açıyorsun?
+together: Cevaplardan birini şimdi iki dakikalığına kurabilirsiniz: iki bardak çay, pencere önü ya da ayrıysanız yürürken bir arama.
+// skor D94 M94 B94 K93 G93 min85
+
+# gb_ym_r1_mola_zamani pack=yanimda guide=none construct=play
+title: Mola zamanı
+lead: Kendimizi fazla yorduğumuzu çoğu zaman en son biz fark ederiz.
+tr: Kendimi fazla yorduğumda beni mola vermeye nasıl ikna edersin?
+together: İkiniz de taktiğinizi şimdi bir kez deneyebilirsiniz; ikna olan beş dakikalık bir mola kazanır.
+// skor D94 M95 B92 K93 G92 min85
+
+# gb_ym_r5_takim pack=yanimda guide=none construct=support
+title: Cebindeki ben
+lead: Cepte taşınan küçük bir şey bile insana yalnız olmadığını hatırlatır.
+tr: Zor bir güne benden bir şeyi yanında götürebilsen, ne olurdu?
+together: O şeyi şimdi birbirinize verebilirsiniz; ayrıysanız fotoğrafını çekip gönderebilirsiniz, zor günde telefonda durur.
+// skor D92 M94 B94 K92 G93 min85
+
+# gb_ym_r6_cesaret pack=yanimda guide=none construct=support
+title: Cesaret veren hâlim
+lead: Bir şeye başlamaya çekinirken yanında duran birinin tek cümlesi bile insanı yürütür.
+tr: Bir şeye başlamaya çekindiğinde seni nasıl cesaretlendirmem hoşuna gider?
+together: Biriniz şu an ertelediği küçük bir şeyi söyler, diğeri tam o şekilde on saniyelik bir cesaret konuşması yapar; sonra sıra değişir.
+// skor D93 M93 B94 K91 G93 min85
+
+# gb_ym_g2_kucuk_moral_bozucular pack=yanimda guide=none construct=self_disclosure thread=moral_bozukken
+title: Küçük moral bozucular
+lead: Bazen büyük dertler değil, gün içindeki küçük şeyler bozar moralimizi.
+tr: Gün içinde moralini en çok bozan küçük şey genelde ne olur?
+together: O küçük şeye şimdi birlikte komik bir ad koyabilirsiniz; adı konan şey biraz küçülür.
+// skor D93 M92 B92 K93 G93 min85
+
+# gb_ym_g3_ilk_sana_anlatirim pack=yanimda guide=none construct=self_disclosure thread=icini_acmak
+title: İlk sana anlatırım
+lead: Bazı şeyler olur olmaz insanın aklına ilk anlatacağı kişi gelir.
+tr: En çok hangi anlarda "bunu hemen ona anlatmalıyım" diyorsun?
+together: Bugün olup da henüz anlatmadığınız en küçük şeyi şimdi birbirinize anlatabilirsiniz; iki dakika yeter.
+// skor D93 M93 B94 K92 G94 min85

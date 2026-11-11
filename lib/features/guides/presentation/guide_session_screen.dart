@@ -11,6 +11,7 @@ import '../../../core/offline/connectivity.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../capsule/capsule_nudge.dart';
 import '../../celebration/celebration.dart';
 import '../../discuss/presentation/widgets/contextual_conversation.dart';
 import '../../play/presentation/hub/atolye_looks.dart';
@@ -296,10 +297,11 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
 
     return JourneyFrame(
       // On the completion page "back" would walk you back through the steps
-      // you just finished: it leaves the journey instead, to Keşfet.
+      // you just finished: it leaves the journey instead, back to where it
+      // was opened (Bugün's journey step), else to Keşfet.
       close: index == 0 || step == null,
       onExit: step == null
-          ? () => context.go(Routes.play)
+          ? () => context.canPop() ? context.pop() : context.go(Routes.play)
           : index > 0
           ? () => _go(index - 1)
           : () => Navigator.of(context).maybePop(),
@@ -1138,6 +1140,8 @@ class _Completion extends ConsumerWidget {
           _Title(l10n.guideDoneTitle),
           const SizedBox(height: 12),
           _Lead(l10n.guideDoneBody(run.revealedCount)),
+          const SizedBox(height: 34),
+          const CapsuleNudge(source: 'guide'),
         ],
       );
     }

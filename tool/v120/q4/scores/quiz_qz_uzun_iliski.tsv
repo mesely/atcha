@@ -1,0 +1,45 @@
+id	D	M	B	K	G	min	pass	reason
+qz_uzun_iliski	91	89	92	92	89	80	0	set: baslik 7 aylik P2 icin hala uzak; birkac belirsiz ya da es anlamli secenek; 16 gecen yok
+qz_uzun_iliski#1	90	88	88	94	92	82	0	yanindaki temel degerlerle esit agirlikta degil
+qz_uzun_iliski#2	93	91	92	92	92	84	1	Aron yenilik; her yasa
+qz_uzun_iliski#3	86	86	88	90	90	78	0	"takas" yapay; birlikte ogrenmekle yakin
+qz_uzun_iliski#4	86	88	90	90	88	76	0	"adet" iki anlamli, P2 kikirdar; "ritueller" daha net
+qz_uzun_iliski#5	91	92	90	93	90	82	1	oyun; P1 ve P2 bayilir, P8 de anlar
+qz_uzun_iliski#6	89	89	87	93	88	80	0	naz P2 icin cringe, P6 icin yuklu
+qz_uzun_iliski#7	93	90	92	93	93	84	1	herkese uyar
+qz_uzun_iliski#8	87	88	89	91	91	80	0	"bekleyecek bir plan" dogal degil; hayallerle yakin
+qz_uzun_iliski#9	91	90	92	94	93	84	1	"her gun" kotasi gitti; sade ve sicak
+qz_uzun_iliski#10	91	90	92	92	93	84	1	Gable; kutlama her cifte
+qz_uzun_iliski#11	92	90	91	93	90	82	1	kabul; P6 icin sinirda ama olumlu
+qz_uzun_iliski#12	91	91	90	93	92	84	1	yenilik; her yasa
+qz_uzun_iliski#13	90	91	87	93	91	82	0	ilginc tartisma ama bag dusuk
+qz_uzun_iliski#14	92	90	92	93	93	84	1	P8 icin en guclu
+qz_uzun_iliski#15	92	91	91	93	90	82	1	P3 icin hayal, herkese uyar
+qz_uzun_iliski#16	86	86	86	90	90	78	0	ne icin heyecanlanmak belirsiz
+qz_uzun_iliski#17	93	90	93	94	92	84	1	herkese uyar, uzaktan da olur
+qz_uzun_iliski#18	89	90	92	90	92	82	0	"hayranlik duymak" yazi dili; "hayran kalmak" daha dogal
+qz_uzun_iliski#19	92	91	90	93	92	84	1	surpriz motifi; rutini bozmakla yakin ama ayri
+qz_uzun_iliski#20	93	90	89	94	86	78	0	ayni evi gerektirir; P4 ve P5 icin yok, P3 icin rol hassasiyeti
+qz_uzun_iliski	90	89	92	92	88	78	0	set: baslik degismedi, P2 (7 ay) icin hala uzak; alt baslikta yedi ay yamasi zorlama; M 89
+qz_uzun_iliski#n1	93	91	92	94	92	84	1	herkese uyar
+qz_uzun_iliski#n2	93	91	92	92	92	84	1	oyun; her yasa
+qz_uzun_iliski#n3	93	90	92	94	93	84	1	herkese uyar
+qz_uzun_iliski#n4	93	90	91	95	92	84	1	her gun kotasi yok
+qz_uzun_iliski#n5	92	90	93	94	93	84	1	Algoe
+qz_uzun_iliski#n6	90	91	91	92	92	82	1	yenilik
+qz_uzun_iliski#n7	93	90	93	94	92	84	1	herkese uyar
+qz_uzun_iliski#n8	92	90	92	93	92	84	1	Gable
+qz_uzun_iliski#n9	86	86	89	88	90	78	0	soyut
+qz_uzun_iliski#n10	90	90	89	93	88	80	0	B ve G sinirda
+qz_uzun_iliski#n11	92	91	91	93	90	82	1	yenilik
+qz_uzun_iliski#n12	92	91	91	93	92	84	1	P3 icin hayal
+qz_uzun_iliski#n13	91	90	86	93	82	74	0	P6 icin kavga cagrisimi
+qz_uzun_iliski#n14	87	88	90	90	90	78	0	ritueller kitap dili
+qz_uzun_iliski#n15	86	86	88	90	90	78	0	klise
+qz_uzun_iliski#n16	92	91	91	93	88	80	0	P3 cocuklarla zor
+qz_uzun_iliski#n17	87	88	90	90	90	78	0	soyut, yapay
+qz_uzun_iliski#n18	91	91	89	93	86	78	0	P3 icin mahrem
+qz_uzun_iliski#n19	86	86	86	90	90	78	0	belirsiz
+qz_uzun_iliski#n20	91	90	90	92	90	82	1	kabul
+qz_uzun_iliski#n21	92	91	90	93	90	82	1	sicak
+qz_uzun_iliski#n22	92	86	88	94	86	78	0	P4 icin yok, M dusuk

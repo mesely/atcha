@@ -16,6 +16,8 @@ import '../../duel/duel_data.dart';
 import '../../guides/presentation/guide_providers.dart';
 import '../../monthly_review/presentation/review_entry.dart';
 import '../../premium/data/entitlement_repository.dart';
+import '../../quiz/quiz_data.dart';
+import '../../quiz/quiz_entry.dart';
 import '../../session/presentation/session_controller.dart';
 import '../../weekly_game/weekly_game_screen.dart';
 import '../domain/explore_time.dart';
@@ -154,7 +156,8 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
         ..invalidate(guideCatalogProvider)
         ..invalidate(guideSessionsProvider)
         ..invalidate(dateIdeasProvider)
-        ..invalidate(duelProvider);
+        ..invalidate(duelProvider)
+        ..invalidate(quizSummaryProvider);
       await ref
           .read(playCatalogProvider.future)
           .catchError((Object _) => PlayCatalog.empty);
@@ -234,6 +237,8 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
           // The month's review (it draws nothing outside its last five days
           // and carries its own margins), then the question of time and the
           // next step: a topic, where you are in it, one tap to play.
+          // Haftanın Quizi heads the page until this week's is played.
+          padded(const QuizEntry.top()),
           padded(const MonthlyReviewEntryCard()),
           const SizedBox(height: 12),
           // 1.2: the "how much time do you have?" chips are gone (owner
@@ -358,6 +363,8 @@ class _Together extends ConsumerWidget {
         if (connected) ...[
           const SizedBox(height: 28),
           inset(const WeeklyGameEntry()),
+          // Its own 14 above when it shows (hidden before this week's play).
+          inset(const QuizEntry.after()),
           const SizedBox(height: 28),
           inset(
             Column(

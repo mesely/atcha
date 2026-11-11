@@ -32,10 +32,10 @@ const rejects = async (uid, sql, code, params = []) => {
   await assert.rejects(as(uid, sql, params), (e) => String(e.message).includes(code), `expected ${code}`);
 };
 
-// A daily round of five choice items for couple 1.
-const day = (await db.query(`select public.couple_day('${c1}') d`)).rows[0].d.toISOString().slice(0, 10);
-await db.exec(`select public.ensure_daily_rounds('${c1}', '${day}')`);
-const round = (await db.query(`select a.id from public.activities a where a.couple_id='${c1}' and a.daily_slot='game'`)).rows[0].id;
+// A round of choice items for couple 1.
+// 1.2 (Neşter IV): Bugün has no 'game' slot any more and its warm-up is drawn among five games each day
+// (Fark Ettim is two written cards), so the notes are checked on a Hızlı Tur round (four choice cards).
+const round = (await one(A, `select public.start_game('hizli_tur', null, gen_random_uuid()) id`)).id;
 const items = (await db.query(`select id, options from public.activity_items where activity_id=$1 order by position`, [round])).rows;
 assert.ok(items.length >= 3, 'a daily round to play');
 const pick = (it) => {

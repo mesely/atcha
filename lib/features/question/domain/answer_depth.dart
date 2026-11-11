@@ -4,7 +4,9 @@
 /// stays a perfectly good answer.
 abstract final class AnswerDepth {
   /// Characters (trimmed) at which the first, second and third star light.
-  static const List<int> thresholds = [30, 90, 180];
+  // Neşter IV: twice as quick as before (30, 90, 180): the first star comes
+  // with a short sentence, the third with a few, so the bar feels like success.
+  static const List<int> thresholds = [15, 45, 90];
 
   /// The stars earned by [text]: 0 to 3.
   static int stars(String text) {

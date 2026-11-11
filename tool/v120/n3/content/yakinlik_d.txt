@@ -1,0 +1,32 @@
+// Neşter IV — yakinlik günün soruları
+@ pack=yakinlik tone=flirty depth=2 construct=responsiveness te=yakınlık fu=curiosity
+
+# v120_n3_yk_wd_01 daily construct=self_disclosure depth=2 te=yakınlık fu=validate
+tr: Benimle olunca hangi yanını en rahat gösterebiliyorsun?
+// skor D91 M93 B95 K90 G93 min83
+
+# v120_n3_yk_wd_02 daily construct=self_disclosure depth=1 te=yakınlık fu=curiosity
+tr: Bu aralar uyumadan önce aklından neler geçiyor?
+// skor D94 M93 B93 K93 G94 min85
+
+# v120_n3_yk_wd_04 daily construct=shared_meaning depth=1 te=yakınlık fu=curiosity
+tr: Sence günün hangi saati bizim saatimiz?
+// skor D93 M92 B93 K93 G95 min86
+
+# v120_n3_yk_wd_05 daily construct=self_disclosure depth=2 te=yakınlık fu=curiosity
+tr: Bana ilk kez gerçekten açıldığın an hangisiydi?
+// skor D91 M94 B96 K90 G92 min82
+
+# v120_n3_yk_wd_06 daily construct=appreciation depth=1 te=yakınlık fu=validate
+tr: Bende sana “evdeyim” dedirten şey ne?
+// skor D92 M94 B96 K91 G95 min85
+
+# v120_n3_yk_wd_07 daily construct=empathic_accuracy depth=1 te=flört fu=curiosity
+tr: Sana uzun uzun baktığımda aklımdan ne geçiyor sence?
+// skor D93 M96 B94 K91 G93 min84
+
+# v120_n3_yk_wd_08 daily construct=responsiveness depth=1 te=yakınlık fu=action
+tr: Bu hafta sadece ikimize ait bir saat olsa nasıl geçsin isterdin?
+// skor D92 M91 B93 K92 G95 min85
+
+// ÖZET: Neşter IV günün soruları; yeni 10 daily, atılan taslaklar dosyaya yazılmadı

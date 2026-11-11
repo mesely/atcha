@@ -1,0 +1,55 @@
+# gb_ar_opusmeden_once pack=arzu guide=none construct=sexual_communication
+title: Öpüşmeden hemen önce
+lead: Bir öpücükten hemen önceki o kısa an çoğu zaman öpücüğün kendisi kadar heyecanlıdır.
+tr: Öpüşmeden hemen önceki o kısa anda aklından ne geçiyor?
+together: Bu akşam bir öpücükten önce o anı birkaç saniye uzatabilirsiniz; ayrıysanız önce yalnızca üç nokta, birkaç saniye sonra da bir öpücük göndermek de olur.
+// skor D92 M96 B93 K91 G91 min84
+
+# gb_ar_r5_kalbin_hizlaninca pack=arzu guide=none construct=self_disclosure
+title: Kalbin hızlanınca
+lead: Bazen tek bir bakış ya da dokunuş kalbi bir anda hızlandırır.
+tr: Yanımdayken kalbinin hızlandığını en son ne zaman fark ettin?
+together: Kimin anı daha yakın tarihliyse bu akşamın ilk öpücüğünü o verir; ekrandan gönderilen de sayılır.
+// skor D93 M96 B94 K92 G92 min84
+
+# gb_ar_r6_kendin_icin pack=arzu guide=none construct=self_disclosure
+title: Kendin için küçük bir şey
+lead: Kendini çekici hissetmek çoğu zaman kimsenin fark etmediği küçük bir şeyle başlar.
+tr: Kendini çekici hissetmek için yaptığın, belki benim hiç fark etmediğim küçük bir şey var mı?
+together: O küçük şeyi şimdi bir kez yapıp gösterebilirsiniz, karşınızdaki bu sefer fark etsin diye; ayrıysanız ekrandan da olur.
+// skor D93 M95 B93 K91 G92 min84
+
+# gb_ar_f1_atlanmayan_opucuk pack=arzu guide=none construct=shared_meaning thread=opucuk
+title: Atlanmayan öpücük
+lead: Bazı öpücükler alışkanlık gibi görünür ama biri eksik kalınca hemen fark edilir.
+tr: Öpücüklerimizden hangisini hiç atlamak istemezsin?
+together: İkiniz de o öpücüğü şimdi, vakti gelmeden birbirinize verebilirsiniz; ayrıysanız telefonu kapatmadan önce sesli bir öpücük de olur.
+// skor D92 M92 B93 K93 G93 min85
+
+# gb_ar_f1_bekletmek pack=arzu guide=none construct=play thread=ozlem_bekleyis
+title: Biraz beklemek
+lead: Arzunun tadı bazen hemen değil, biraz bekledikten sonra çıkar.
+tr: Seni biraz bekletsem, sabırsızlığını bana nasıl belli edersin?
+together: Biriniz bir dakika boyunca yaklaşmadan uzak durabilir, diğeri sabrının nasıl tükendiğini gösterir, sonra sıra değişir; görüntülü aramada da olur.
+// skor D92 M94 B91 K91 G92 min84
+
+# gb_ar_f1_ozleyince pack=arzu guide=none construct=self_disclosure thread=ozlem_bekleyis
+title: Özleyince
+lead: Özlem çoğu zaman kimsenin görmediği küçük alışkanlıklarla yatıştırılır.
+tr: Beni özlediğinde kimse görmeden yaptığın küçük bir şey var mı?
+together: O küçük şeyi şimdi bir kez karşınızdakinin gözü önünde yapabilirsiniz; ayrıysanız görüntülü aramada yapılan da olur.
+// skor D92 M95 B94 K90 G93 min84
+
+# gb_ar_f2_isiklar_sonunce pack=arzu guide=none construct=self_disclosure thread=bas_basa_gece
+title: Işıklar sönünce
+lead: Işıklar sönünce sohbet başka bir şeye dönüşür: daha yavaş, daha alçak sesli, biraz daha cesur.
+tr: Işıklar söndükten sonra benimle konuşmayı en sevdiğin şey ne?
+together: Işığı kapatıp iki dakika yalnızca fısıltıyla konuşabilirsiniz, sesini ilk yükselten ışığı açar; ayrıysanız ikiniz de ışığınızı kapatıp telefonda fısıldaşabilirsiniz.
+// skor D93 M94 B94 K91 G92 min84
+
+# gb_ar_f2_hic_romantik_gorunmeyen pack=arzu guide=none construct=shared_meaning thread=bas_basa_gece
+title: Hiç romantik görünmeyen
+lead: Baş başa bir akşamın en güzel yanı her zaman mum ışığı değildir; bazen bir paket çekirdek ya da yan yana yapılan sıradan bir iştir.
+tr: Baş başayken yaptığımız, hiç romantik görünmeyen ama senin bayıldığın şey ne?
+together: O şeyi şimdi iki dakikalığına, arkada bildiğiniz en romantik şarkı çalarken yapabilirsiniz; ayrıysanız şarkıyı aynı anda açıp ikiniz de kendi tarafınızda yapabilirsiniz.
+// skor D93 M94 B93 K92 G94 min85

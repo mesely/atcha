@@ -1,0 +1,3 @@
+// Neşter IV fill 3
+@ pack=sosyal_hayat tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+

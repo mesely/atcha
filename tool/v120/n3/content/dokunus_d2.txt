@@ -1,0 +1,26 @@
+// Neşter IV refill 1 — dokunus
+@ pack=dokunus tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_n3_dk_w2_01 daily construct=self_disclosure depth=1 te=flört fu=curiosity
+tr: Bende dokunmayı en çok sevdiğin yer neresi?
+// skor D93 M94 B92 K94 G91 min82
+
+# v120_n3_dk_w2_02 daily construct=play depth=1 te=neşe fu=curiosity
+tr: Gözün kapalı olsa beni hangi dokunuşumdan tanırdın?
+// skor D93 M95 B92 K91 G94 min84
+
+# v120_n3_dk_w2_03 daily construct=support depth=1 te=destek fu=action
+tr: Bu hafta en çok hangi anda bir sarılmaya ihtiyacın vardı?
+// skor D95 M92 B94 K93 G95 min86
+
+# v120_n3_dk_w2_05 daily construct=responsiveness depth=1 te=yakınlık fu=action
+tr: Hangi dokunuşu biraz daha sık yapsam hoşuna gider?
+// skor D93 M93 B93 K92 G92 min82
+
+# v120_n3_dk_w2_08 daily construct=appreciation depth=1 te=flört fu=validate
+tr: Hangi dokunuşum seni hâlâ biraz heyecanlandırıyor?
+// skor D93 M94 B93 K91 G92 min83
+
+# v120_n3_dk_w2_09 daily construct=shared_meaning depth=1 te=neşe fu=curiosity
+tr: İlk zamanlarımızda bana dokunmak için bulduğun en tatlı bahane neydi?
+// skor D92 M95 B93 K90 G92 min82

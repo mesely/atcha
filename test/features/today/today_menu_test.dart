@@ -17,15 +17,13 @@ Map<String, Object?> rounds({int gamePartner = 0, int quizMine = 0}) => {
     slot: {
       'slot': slot,
       'activity_id': 'activity-$slot',
-      'game_type_id': slot == 'quiz' ? 'predict' : 'this_or_that',
+      'game_type_id': slot == 'quiz' ? 'hizli_tur' : 'this_or_that',
       'category': slot,
-      'title': {
-        'tr': slot == 'quiz' ? 'Birbirimizi tanıyalım' : 'Bu mu, o mu?',
-      },
+      'title': {'tr': slot == 'quiz' ? 'Hızlı Tur' : 'Bu mu, o mu?'},
       'subtitle': {'tr': 'Birlikte'},
       'pack': {
-        'id': 'romantik',
-        'title': {'tr': 'Romantik'},
+        'id': 'anilar',
+        'title': {'tr': 'Anılar'},
       },
       'total': slot == 'quiz' ? 4 : 5,
       'my_answered': slot == 'quiz' ? quizMine : 0,
@@ -35,24 +33,39 @@ Map<String, Object?> rounds({int gamePartner = 0, int quizMine = 0}) => {
     },
 };
 
-/// Tonight's thing to do together, as `together_json` sends it.
-Map<String, Object?> together({bool done = false}) => {
-  'id': 'tg_aksam_yuruyusu',
-  'title': {'tr': 'Akşam yürüyüşü'},
-  'body': {'tr': 'Yemekten sonra kısa bir yürüyüşe çıkmak ister misiniz?'},
-  'minutes': 20,
-  'setting': 'disarida',
-  'photo': true,
-  'done': done,
-  'done_by_me': done,
-  'swaps_left': 2,
+/// The day's journey step, as `daily_journey_json` sends it (Neşter IV).
+Map<String, Object?> journey({
+  int mine = 0,
+  int partner = 0,
+  int revealed = 0,
+}) => {
+  'activity_id': 'aaaaaaaa-0000-0000-0000-00000000j001',
+  'guide_id': 'gb_an_ilk_bulusma',
+  'title': {'tr': 'İlk buluşmanın bir ayrıntısı'},
+  'parent_title': null,
+  'minutes': 3,
+  'first_prompt': {
+    'tr': 'İlk buluşmamızdan hâlâ aklında kalan küçük ayrıntı ne?',
+  },
+  'total': 1,
+  'my_answered': mine,
+  'partner_answered': partner,
+  'revealed': revealed,
+};
+
+/// The day's topic, as `get_today_all` sends it (Neşter IV).
+Map<String, Object?> topic() => {
+  'id': 'anilar',
+  'title': {'tr': 'Anılar'},
+  'game': 'hizli_tur',
 };
 
 Future<RitualEnv> _env({Map<String, Object?>? withRounds}) async {
   final payload = Fixtures.todayPayload().toJson();
   final today = (payload['today'] as Map).cast<String, Object?>();
   today['rounds'] = withRounds ?? rounds();
-  today['together'] = together();
+  today['journey'] = journey();
+  today['topic'] = topic();
   final env = RitualEnv(
     today: FakeTodayRepository(
       payload: TodayPayload.fromJson({...payload, 'today': today}),
@@ -72,7 +85,7 @@ void main() {
   });
 
   for (final scale in [1.0, 2.0]) {
-    testWidgets('the path card and tonight\'s together card coexist at '
+    testWidgets('the path card and the journey step coexist at '
         '${scale}x', (tester) async {
       final env = await _env();
       await pumpScreen(
@@ -83,7 +96,7 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       expect(find.byKey(const ValueKey('today-flow')), findsOne);
       expect(find.byKey(const ValueKey('today-flow-step-warmup')), findsOne);
-      expect(find.byKey(const ValueKey('today-together')), findsOne);
+      expect(find.byKey(const ValueKey('today-journey')), findsOne);
       // The day's game is not on Today any more (Keşfet has the rounds).
       expect(find.byKey(const ValueKey('today-row-game')), findsNothing);
       expect(tester.takeException(), isNull);

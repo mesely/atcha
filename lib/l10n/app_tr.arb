@@ -4315,7 +4315,7 @@
   "todayFlowReveal": "Birlikte açılış",
   "todayFlowRevealWaiting": "İkiniz de bitirince açılır",
   "todayFlowRevealReady": "Açılmaya hazır",
-  "todayFlowStart": "Başla",
+  "todayFlowStart": "Isınmayla başla",
   "todayFlowToQuestion": "Soruya geç",
   "todayFlowBackToWarmup": "Isınmaya dön",
   "todayFlowClosureBody": "Turu birlikte bitirdiniz. Asıl güzel kısım şimdi: cevaplarınız üzerine konuşmak.",
@@ -4408,19 +4408,257 @@
   "togetherUndo": "Geri al",
   "todayFlowShortTogether": "Bu akşam",
   "todayFlowTogether": "Bu akşam · {title}",
-  "@todayFlowTogether": {"placeholders": {"title": {"type": "String"}}},
+  "@todayFlowTogether": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "togetherDoneShort": "Yaptınız",
   "todayFlowQuestionSealed": "Senin cevabın mühürlendi · {name} bekleniyor",
-  "@todayFlowQuestionSealed": {"placeholders": {"name": {"type": "String"}}},
+  "@todayFlowQuestionSealed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "todayFlowWarmupOptional": "Isınmayı bitir, istersen",
   "todayMonthDays": "Bu ay birlikte {count} gün",
-  "@todayMonthDays": {"placeholders": {"count": {"type": "int"}}},
+  "@todayMonthDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "togetherOnCall": "telefonda da olur",
   "flagHintRed": "Olmaz",
   "flagHintGrey": "Duruma göre",
   "flagHintGreen": "Çok iyi",
   "stageLivesApart": "Ayrı evlerde yaşıyoruz",
   "todayThemeTonight": "Bugün {theme} günü. Bu akşam: {title}.",
-  "@todayThemeTonight": {"placeholders": {"theme": {"type": "String"}, "title": {"type": "String"}}},
-  "todayFlowSeeTonight": "Bu arada bu akşama göz at"
+  "@todayThemeTonight": {
+    "placeholders": {
+      "theme": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "todayFlowSeeTonight": "Bu arada bu akşama göz at",
+  "todayFlowShortJourney": "Yolculuk",
+  "todayFlowJourney": "Yolculuk · {title}",
+  "@todayFlowJourney": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "todayFlowSeeJourney": "Bu arada yolculuk adımına göz at",
+  "todayTopicLine": "Bugünün konusu: {topic}",
+  "@todayTopicLine": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "todayJourneyEyebrow": "Yolculuktan bir adım",
+  "todayJourneyStart": "Adıma geç",
+  "todayJourneyFresh": "{minutes} dk · tek soru",
+  "@todayJourneyFresh": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "todayJourneyOpened": "Birlikte açtınız",
+  "todayJourneyPartner": "{name} cevapladı · sıra sende",
+  "@todayJourneyPartner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "quizTitle": "Haftanın Quizi",
+  "quizUnavailable": "Bu haftanın quizi henüz hazır değil. Biraz sonra yeniden bakabilirsiniz.",
+  "quizAnother": "Bir quiz daha",
+  "quizPartnerReady": "{name} hazır",
+  "@quizPartnerReady": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "quizArrived": "{name} geldi",
+  "@quizArrived": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "quizMeta": "{size} seçenek · {total} eşleşme",
+  "@quizMeta": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizProgress": "{played}/{total} eşleşme",
+  "@quizProgress": {
+    "placeholders": {
+      "played": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizFinal": "Final",
+  "quizSemi": "Yarı final",
+  "quizQuarter": "Çeyrek final",
+  "quizLast": "Son {size}",
+  "@quizLast": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "quizStatusReady": "Hazır",
+  "quizStatusHere": "Burada",
+  "quizStatusInvited": "Davet gitti",
+  "quizStatusAway": "Henüz gelmedi",
+  "quizHow": "Her eşleşmede iki seçenek var. İkiniz aynısını seçince o seçenek bir sonraki tura geçer; ayrı düşerseniz biraz konuşup birlikte karar verirsiniz.",
+  "quizReady": "Hazırım",
+  "quizReadyWaiting": "Sen hazırsın; {name} hazır olunca başlıyor.",
+  "@quizReadyWaiting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "quizApart": "Ayrı düştünüz. Biraz konuşunca biriniz fikrini değiştirebilir; isterseniz yazı tura da olur.",
+  "quizWaitingPick": "{name} henüz seçmedi…",
+  "@quizWaitingPick": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "quizPartnerPicked": "{name} seçimini yaptı. Sıra sende.",
+  "@quizPartnerPicked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "quizPickHint": "Hangisi sizin için daha önemli? Seçtiğin kartta yüzün belirir.",
+  "quizVs": "ya da",
+  "quizChampionEyebrow": "Bu haftanın kazananı",
+  "quizChampionBody": "İkinizin birlikte seçtiği. Neden bu olduğunu konuşmak ister misiniz?",
+  "quizEntryAgain": "Bu haftanın quizi bitti. Bir tane daha ister misiniz?",
+  "quizEntryDone": "Bu haftanın kazananı: {champion}. Bir tane daha?",
+  "@quizEntryDone": {
+    "placeholders": {
+      "champion": {
+        "type": "String"
+      }
+    }
+  },
+  "quizEntryContinue": "Yarım kalan quiziniz kaldığı yerden devam ediyor.",
+  "quizEntryLine": "İki seçenek, tek kazanan. Her turu ikiniz birlikte seçiyorsunuz.",
+  "quizInvitedBy": "{name} seni Haftanın Quizi’ne çağırıyor",
+  "@quizInvitedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "quizJoin": "Geliyorum",
+  "inboxQuizInvite": "{name} seni Haftanın Quizi’ne çağırdı",
+  "@inboxQuizInvite": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "capsuleNudgeTitle": "Bunu bir zaman kapsülüne koymak ister misin?",
+  "capsuleNudgeQuiz": "Bu haftanın seçimini kapsülü açtığınız gün okumak çok tatlı olur.",
+  "capsuleNudgeBody": "Az önce paylaştıklarınız tazeyken gelecekteki ikinize birkaç satır yazmaya ne dersin?",
+  "capsuleNudgeTopic": "Konu önerisi: {title}",
+  "@capsuleNudgeTopic": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "capsuleNudgeButton": "Kapsüle yazayım",
+  "capsuleTopicLabel": "Ne hakkında yazmak istersin?",
+  "capsuleTopicOwn": "Kendi konum",
+  "capsuleTopicOwnHint": "Konun ne olsun?",
+  "todayTomorrowTopic": "Yarın <i>yeni bir konu</i>. Yeni bir tur sizi bekliyor.",
+  "quizCoin": "Yazı tura atalım",
+  "capsuleMomentQuizTitle": "Haftanın Quizi’nden",
+  "capsuleMomentQuizPrompt": "Bu hafta quizde birlikte “{champion}” seçtik; bunu açtığımızda…",
+  "@capsuleMomentQuizPrompt": {
+    "placeholders": {
+      "champion": {
+        "type": "String"
+      }
+    }
+  },
+  "todayQuizWaiting": "Haftanın Quizi bu hafta sizi bekliyor",
+  "todayQuizWaitingCta": "Quize göz at",
+  "quizReactionSerious": "Ciddi misin?",
+  "quizReactionConvince": "İkna et beni",
+  "quizReactionYours": "Tamam, seninki olsun",
+  "quizReactionFrom": "{name}: {text}",
+  "@quizReactionFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "quizReactionSent": "Gönderildi",
+  "quizApartHint": "Ayrı yerlerdeyseniz telefonda konuşarak oynamak çok daha keyifli.",
+  "todayFlowWarmupContinue": "Isınmayı bitir · {done}/{total}",
+  "@todayFlowWarmupContinue": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "todayNextJourney": "Sırada: yolculuktan bir adım",
+  "settingsSceneFigures": "Sahnelerde Hilo & Selo",
+  "settingsSceneFiguresDetail": "Kapalıyken sahnelerde bir çift yerine küçük kâğıt nesneler görünür. Yalnızca bu telefonda.",
+  "quizChampionCoin": "Finali yazı tura seçti. Sizce doğru mu seçti?"
 }

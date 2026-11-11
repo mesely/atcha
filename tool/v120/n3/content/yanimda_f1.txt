@@ -1,0 +1,14 @@
+// Neşter IV fill 1
+@ pack=yanimda tone=deep depth=2 construct=support te=destek fu=curiosity
+
+# v120_n3_ym_f1_01 daily construct=responsiveness depth=2 te=destek fu=validate thread=iyi_gelen_teselli
+tr: Bir derdini anlatırken hangi tepkim sana "beni anladı" dedirtiyor?
+// skor D93 M93 B95 K91 G94 min85
+
+# v120_n3_ym_f1_16 daily construct=responsiveness depth=2 te=yakınlık fu=validate thread=icini_acmak
+tr: Bana anlattığın için "iyi ki söylemişim" dediğin bir şey ne?
+// skor D92 M93 B95 K90 G92 min83
+
+# v120_n3_ym_f1_18 daily construct=self_disclosure depth=2 te=destek fu=curiosity thread=yalniz_degilim
+tr: Biri "yanındayım" dediğinde bunun laf olmadığını neyden anlarsın?
+// skor D92 M92 B93 K90 G94 min84

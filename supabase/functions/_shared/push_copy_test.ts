@@ -84,6 +84,7 @@ Deno.test('push copy: every kind the outbox accepts has copy in both locales', (
     'important_date',
     'weekly_report',
     'duel_invite',
+    'quiz_invite',
     'capsule_ready',
     'partner_mood',
     'mood_reply',

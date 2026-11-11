@@ -1,0 +1,19 @@
+# qz_ekip size=16
+title: Bizi ekip yapan şey
+subtitle: Aynı takımda olduğunuzu en çok hangisi hissettiriyor?
+- Kalkalım bakışını yakalamak
+- Bozulan planı toparlamak
+- Ortamda birbirimizi kollamak
+- Hikâyeyi sırayla anlatmak
+- Oyunda aynı takımda olmak
+- Sıkışınca ilk aranan olmak
+- Sürprizi birlikte saklamak
+- Şifreli dilimizle konuşmak
+- "Hallederiz" diyebilmek
+- Birbirimize fikir danışmak
+- Bir yolculuğu planlamak
+- Unutulan ismi fısıldamak
+- Arkadaşlarımızı kaynaştırmak
+- Sıkıcı bir işi şenlendirmek
+- Pazarlıkta rol kesmek
+- İki yemek alıp bölüşmek

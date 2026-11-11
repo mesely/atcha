@@ -1,0 +1,55 @@
+# gb_eg_sorulmayan_soru pack=eglenceli guide=none construct=curiosity
+title: Sormaya çekindiğin soru
+lead: Bazı sorular "çok saçma" diye hep sonraya kalır; burası tam onların yeri.
+tr: Merak ettiğin ama saçma kaçar diye bana hiç sormadığın bir şey var mı?
+together: Birbirinizin sorusunu en ciddi sesinizle, bir haber spikeri gibi cevaplayabilirsiniz.
+// skor D94 M96 B92 K91 G93 min84
+
+# gb_eg_r1_ise_yaramaz_yetenek pack=eglenceli guide=none construct=self_disclosure
+title: İşe yaramaz yeteneğin
+lead: Kulak oynatmak ya da bir kelimeyi tersten söylemek; kimsenin sormadığı yetenekler bazen en eğlencelileridir.
+tr: Pek işe yaramayan ama gizlice gurur duyduğun bir yeteneğin ne?
+together: Gösterilebilecek bir yetenekse sahne şimdi sizin; uzaktaysanız kamerayı açmanız yeter.
+// skor D93 M95 B91 K91 G94 min83
+
+# gb_eg_r5_sacma_odul pack=eglenceli guide=none construct=appreciation
+title: Saçma ama hak edilmiş
+lead: "Yılın en iyi çay demleyicisi" gibi, kimsenin vermediği ödüller bazen en içten olanlarıdır.
+tr: Bana saçma ama hak edilmiş bir ödül versen adı ne olurdu?
+together: Ödülü şimdi kısa bir konuşmayla takdim edebilirsiniz; alan da bir teşekkür konuşması yapar.
+// skor D94 M95 B93 K92 G94 min85
+
+# gb_eg_r6_sacma_ama_kesin pack=eglenceli guide=none construct=play
+title: Asla vazgeçmem
+lead: Hiçbir önemi olmayan konular, insanın en inatçı hâlini ortaya çıkarır.
+tr: Hiç önemi olmadığı hâlde fikrinden asla vazgeçmeyeceğin konu ne?
+together: Sırayla otuz saniye boyunca fikrinizi bir avukat gibi savunabilirsiniz; karar çıkmaz, en çok güldüren alkışı alır.
+// skor D94 M93 B91 K92 G94 min85
+
+# gb_eg_r8_cocukluk_oyunu pack=eglenceli guide=none construct=play
+title: Çocukluk oyunu
+lead: İsim şehir, yakan top ya da el çırpma tekerlemeleri; bazı oyunlar büyüyünce de insanı bir anda güldürür.
+tr: Çocukken oynadığın hangi oyunu benimle bir kez daha oynamak isterdin?
+together: O oyunun bir dakikalık bir hâlini şimdi oynayabilirsiniz; isim şehir ya da taş kâğıt makas telefonda da olur.
+// skor D94 M93 B92 K93 G95 min85
+
+# gb_eg_f3_pacayi_siyirdigin pack=eglenceli guide=none construct=self_disclosure thread=ic_cocuk
+title: Paçayı sıyırdığın yaramazlık
+lead: Kırılan bir vazo, gizlice yenen bir tatlı; bazı çocukluk yaramazlıklarını bugün hâlâ kimse bilmez.
+tr: Küçükken hangi yaramazlığından paçayı sıyırmıştın?
+together: Küçük bir yaramazlık oyunu oynayabilirsiniz: biriniz ortadaki bir eşyanın yerini fark ettirmeden değiştirir, diğeri hangisi olduğunu bulmaya çalışır; ayrıysanız kameranın gördüğü bir köşede de olur.
+// skor D94 M95 B92 K92 G94 min85
+
+# gb_eg_g8_hic_girmedigin_yer pack=eglenceli guide=none construct=self_expansion thread=birlikte_macera
+title: Hiç girmediğin yer
+lead: Tuhaf bir dükkân, küçük bir müze, adını bile bilmediğin bir lokanta; bazı kapılar yıllarca merak ettirir.
+tr: Önünden hep geçip hiç girmediğin yer neresi?
+together: İki yerden hangisine önce gideceğinizi şimdi yazı turayla seçebilirsiniz; kazanan yer ilk boş akşamın planı olur.
+// skor D94 M91 B90 K93 G94 min84
+
+# gb_eg_g8_kaybeden_ne_yapsin pack=eglenceli guide=none construct=play thread=sakalar_ve_iddialar
+title: Kaybeden ne yapsın
+lead: Bir bardak çay, bir sırt masajı, bütün akşam "haklısın" demek; iddianın tadı biraz da cezasındadır.
+tr: Aramızda bir iddia olsa, kaybeden ne yapsın isterdin?
+together: Şimdi bir dakikada kim daha çok meyve sayacak diye iddiaya girebilirsiniz; kaybeden, kazananın cevabındaki cezayı çeker.
+// skor D93 M92 B90 K93 G92 min84

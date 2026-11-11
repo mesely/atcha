@@ -1,0 +1,41 @@
+# gb_yk_r5_birakabildigin pack=yakinlik guide=none construct=support
+title: Yanımda bırakabildiğin
+lead: Bazı yükler ancak güvendiğin birinin yanında omuzdan iner.
+tr: Yanımdayken düşünmeyi bırakabildiğin şey ne?
+together: O şeyi bir kâğıda yazıp bu gecelik karşınızdakine emanet edebilirsiniz; ayrıysanız yazıp gönderirsiniz, o da "yarına kadar bende" diye cevap verir.
+// skor D92 M93 B95 K91 G94 min85
+
+# gb_yk_r6_tanidikca_sasirtan pack=yakinlik guide=none construct=curiosity
+title: Tanıdıkça şaşırtan
+lead: Birini yakından tanıdıkça, dışarıdan hiç görünmeyen yanları ortaya çıkar.
+tr: Beni tanıdıkça seni en çok şaşırtan şey ne oldu?
+together: İkiniz de karşınızdakini şimdi küçük bir şeyle şaşırtmayı deneyebilirsiniz: bir öpücük, bir şarkıdan iki satır ya da hiç anlatmadığınız tuhaf bir bilgi; ayrıysanız mesajla da olur.
+// skor D93 M94 B93 K90 G94 min85
+
+# gb_yk_r6_simarmak pack=yakinlik guide=none construct=responsiveness
+title: Şımarmak istediğin an
+lead: Herkesin, sevdiği birinin yanında biraz şımarmak istediği anlar vardır.
+tr: Yanımda en çok ne zaman şımarmak istiyorsun?
+together: Sırayla birer dakika şımartılabilirsiniz: saç okşamak, omuz ovmak ya da kulağa tatlı bir laf; ayrıysanız şımartma bir sesli mesajla da gelir.
+// skor D94 M93 B94 K93 G93 min85
+
+# gb_yk_f1_uyurken_sen pack=yakinlik guide=none construct=curiosity thread=gece_uyku
+title: Uyurken sen
+lead: Uyurken herkesin kendinin hiç bilmediği küçük, tatlı huyları vardır.
+tr: Uyurken bende fark ettiğin en tatlı huy ne?
+together: O huyu şimdi otuz saniyelik bir taklitle karşınızdakine gösterebilirsiniz; ayrıysanız görüntülü aramada da olur.
+// skor D93 M95 B91 K92 G91 min83
+
+# gb_yk_f1_yaklasmayi_kolaylastiran pack=yakinlik guide=none construct=responsiveness thread=ilk_adim
+title: Yaklaşmayı kolaylaştıran
+lead: İlk adımı atmak, karşındakinden gelen küçük bir işaretle çok daha kolaylaşır.
+tr: Bana yaklaşmak istediğinde hangi küçük hâlim sana cesaret veriyor?
+together: O hâli şimdi birbirinize bilerek gösterebilirsiniz, karşınızdaki de bir adım yaklaşarak karşılık verir; ayrıysanız kameraya bir adım yaklaşmak da sayılır.
+// skor D91 M93 B93 K90 G92 min84
+
+# gb_yk_g8_ne_tatli pack=yakinlik guide=none construct=appreciation thread=tatli_sozler
+title: İçinden "ne tatlı"
+lead: Bazı tatlı sözler dile gelmeden içimizde kalır; çoğu da tam o an söylenmeyi hak eder.
+tr: Son zamanlarda hangi hâlime içinden "ne tatlı" dedin?
+together: O sözü bu sefer içinizden değil, kulağa fısıldayarak söyleyebilirsiniz; ayrıysanız fısıltıyla bir sesli mesaj da olur.
+// skor D94 M94 B93 K91 G93 min84

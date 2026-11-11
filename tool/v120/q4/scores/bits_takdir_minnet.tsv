@@ -1,0 +1,13 @@
+id	D	M	B	K	G	min	pass	reason
+gb_v103_tesekkur_1	88	94	94	89	91	82	0	soru güçlü; lead ve together talimat/egzersiz dili ("dinleyen isterse Bunu duyunca diye ekler")
+gb_tm_tesekkur_notu	90	89	87	87	91	80	0	üçüncü kişiye teşekkür; düşünmek zaman alır, bağ dolaylı
+gb_tm_isi_hallederken	90	93	93	90	91	84	1	takdir içinde "sen", eşin cevabı çok merak edilir; uzak mesafede de ortak iş bulunur
+gb_tm_keske_bende_de	92	95	94	90	93	85	1	doğal, sıcak, merak yüksek; together hikâye açar
+gb_tm_yabancinin_iyiligi	94	88	86	90	93	80	0	güzel hikâye ama ikimizle bağı zayıf
+gb_tm_tanismamizin_payi	88	92	93	89	90	82	0	"şeye ya da kişiye" ve together "tesadüfe teşekkür hayal etmeye" yapay
+gb_tm_birlikte_tesekkur	89	88	90	89	92	82	0	"teşekkür etmesini istediğin" katı; merak orta
+gb_tm_anlamli_hediye	93	89	88	90	92	82	0	klasik ve iki parçalı; uzun çiftler hikâyeyi biliyor
+gb_tm_aliskanligin_kaynagi	89	87	88	89	93	82	0	"kimden kazandın" düz; merak orta
+gb_tm_ovuldugunde	91	91	89	88	90	80	0	içgözlem gerektirir; together alıştırma kokuyor, P6 Tolga zorlanır
+gb_tm_gizli_iyilik	90	88	87	85	85	76	0	kendi iyiliğini anlatmak P3/P8 için "sağ el sol el" rahatsızlığı
+gb_tm_bir_yil_once	91	92	93	88	91	80	0	güzel ama uzun evli P8 için yıllık değişim zor, düşünmek gerekir

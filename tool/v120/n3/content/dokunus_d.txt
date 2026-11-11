@@ -1,0 +1,28 @@
+// Neşter IV — dokunus günün soruları
+@ pack=dokunus tone=light depth=2 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_n3_dk_wd_02 daily construct=self_disclosure depth=1 te=yakınlık fu=curiosity
+tr: Bir sarılma sana en son ne zaman bütün günü unutturdu?
+// skor D92 M93 B94 K91 G94 min85
+
+# v120_n3_dk_wd_03 daily construct=appreciation depth=1 te=yakınlık fu=curiosity
+tr: Sana durduk yere dokunduğum anlardan hangisi aklında kaldı?
+// skor D92 M94 B94 K90 G93 min84
+
+# v120_n3_dk_wd_04 daily construct=self_disclosure depth=1 te=yakınlık fu=curiosity
+tr: Uzun uzun sarıldığımızda neler düşünüyorsun?
+// skor D93 M95 B95 K91 G94 min85
+
+# v120_n3_dk_wd_05 daily construct=shared_meaning depth=1 te=yakınlık fu=curiosity
+tr: İlk el ele tutuştuğumuz an aklında nasıl kalmış?
+// skor D93 M95 B95 K90 G93 min83
+
+# v120_n3_dk_wd_07 daily construct=play depth=1 te=neşe fu=curiosity
+tr: Hangi dokunuşum seni anında güldürüyor?
+// skor D93 M91 B91 K94 G94 min85
+
+# v120_n3_dk_wd_09 daily construct=self_disclosure depth=1 te=yakınlık fu=curiosity
+tr: Ayrı geçen bir günün sonunda en çok hangi dokunuşumu özlüyorsun?
+// skor D91 M92 B94 K91 G93 min84
+
+// ÖZET: Neşter IV günün soruları; yeni 10 daily, atılan taslaklar dosyaya yazılmadı

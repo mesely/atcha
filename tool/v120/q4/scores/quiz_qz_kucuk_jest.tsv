@@ -1,0 +1,89 @@
+id	D	M	B	K	G	min	pass	reason
+qz_kucuk_jest	92	89	89	94	85	76	0	set: 20 adayin yarisi ayni yerde olmayi gerektiriyor, P4 yine disarida; ceket kalibi cinsiyetli; 16 gecen secenek cikmiyor
+qz_kucuk_jest#1	93	90	91	96	92	84	1	uzaktan da yapilir, her yasa uyar
+qz_kucuk_jest#2	94	91	92	95	93	86	1	kucuk ama sicak ilgi; ayri evlerde ve uzakta guclu
+qz_kucuk_jest#3	93	91	92	95	93	86	1	evrensel, her yasa uyar
+qz_kucuk_jest#4	90	84	86	95	91	80	0	yagmur sartina bagli, onemsiz kaliyor; eslesmede hic kazanmaz, M dusuk
+qz_kucuk_jest#5	86	88	90	90	90	78	0	hangi hikaye belli degil; Gen Z Instagram hikayesi diye okur, D dusuk
+qz_kucuk_jest#6	92	91	90	95	92	84	1	uzaktan da olur, sicak destek
+qz_kucuk_jest#7	90	88	89	93	87	78	0	her ciftin bir sarkisi yok; P3 sarki motifinin tekrarindan sikayetci
+qz_kucuk_jest#8	94	92	93	95	93	86	1	her ciftte var, guclu aday
+qz_kucuk_jest#9	88	87	86	92	84	76	0	ayni evde yasayan icin anlamsiz; P3 ve P8 icin uzak
+qz_kucuk_jest#10	92	90	92	92	90	82	1	uzak ve ayri evdeki ciftler icin ikonik; evdekiler de yatakta yapar
+qz_kucuk_jest#11	90	88	89	93	82	72	0	ayni evde uyumayi gerektirir; P5 ve P4 icin disarida birakan
+qz_kucuk_jest#12	90	88	86	90	86	76	0	esin cantasina erisim ister, B dusuk; P4 icin yok
+qz_kucuk_jest#13	92	86	90	94	84	76	0	jest degil aliskanlik; P7 icin sokakta el ele hassas, P4 yanyana degil
+qz_kucuk_jest#14	92	88	88	95	88	80	0	P3 ve P8 icin cok sicak ama P2 ve P4 icin zayif; M ve B 90 alti
+qz_kucuk_jest#15	93	89	91	95	88	80	0	yakinlikta guzel ama sarilma motifi tekrar ediyor; P4 icin yok; M 89
+qz_kucuk_jest#16	85	88	90	93	88	78	0	"alindan" yazimi hatali (alnindan); yanyanalik gerektirir
+qz_kucuk_jest#17	88	90	88	92	88	80	0	"yoldan" dogal degil, "yolda" olmali; romantik ama sinirda
+qz_kucuk_jest#18	88	86	86	92	76	66	0	kadin-erkek kalibi; P7 icin disarida birakan
+qz_kucuk_jest#19	91	86	89	93	90	80	0	P3 ve P8 sever; eslesmede ikilem yaratmiyor, M dusuk
+qz_kucuk_jest#20	93	93	90	95	90	80	1	eglenceli ikilem, her yasa uyar; P4 bulustuklarinda
+qz_kucuk_jest	92	91	90	94	90	82	1	set: artik uzaktan da yapilan jestler agirlikta, P4 icinde; baslik ve alt baslik dogal
+qz_kucuk_jest#n1	94	90	90	96	93	84	1	uzaktan da olur, her yasa
+qz_kucuk_jest#n2	94	92	92	95	93	86	1	durduk yere ilgi; ayri evde ve uzakta guclu
+qz_kucuk_jest#n3	93	91	91	95	93	84	1	uzak ve ayri evdekiler icin ikonik, evliler de sorar
+qz_kucuk_jest#n4	93	86	88	95	93	80	0	genel; Vardin mi ve Bir sey yedin mi yaninda ucuncu sorma jesti, ikilem zayif
+qz_kucuk_jest#n5	93	92	91	95	92	84	1	cok Turkce ve sevimli, her yasa
+qz_kucuk_jest#n6	92	90	90	94	90	82	1	uzakta ikonik, ayni evdekiler yatakta yapar
+qz_kucuk_jest#n7	92	91	90	95	91	82	1	uzaktan da olur; P8 de WhatsApptan yollar
+qz_kucuk_jest#n8	94	91	92	96	93	86	1	her ciftte var
+qz_kucuk_jest#n9	93	90	92	95	93	84	1	uzaktan da olur, sicak destek
+qz_kucuk_jest#n10	88	88	86	90	84	76	0	kurye/siparis cagrisimi, ayni evde anlamsiz, uzakta zor
+qz_kucuk_jest#n11	82	88	88	92	86	74	0	yazim hatali (alnindan); yanyanalik ister
+qz_kucuk_jest#n12	90	88	88	93	90	80	0	pasif, esin gormedigi bir sey; Gen Z icin eski, M dusuk
+qz_kucuk_jest#n13	93	89	88	95	86	78	0	klise ve kadina cicek kalibi; P3 ve P8 erkek icin yabanci
+qz_kucuk_jest#n14	87	87	88	92	84	76	0	azik eski dil, yanyanalik ister, P4 icin yok
+qz_kucuk_jest#n15	90	92	91	94	90	82	1	eglenceli ve cok Turkce, her yasa; bulusunca da olur
+qz_kucuk_jest#n16	90	90	90	94	92	82	1	ayrilirken el sallamak; P4 havaalaninda, P5 kapida
+qz_kucuk_jest#n17	91	88	88	93	86	78	0	ikinci cay secenegi (motif tekrari), ayni yeri ister
+qz_kucuk_jest#n18	90	88	88	93	82	76	0	yanyanalik ve uzun sac varsayimi; P8 icin yok
+qz_kucuk_jest#n19	91	86	86	94	80	72	0	P6 icin hesap sorma tetikleyicisi; dayatma gibi
+qz_kucuk_jest#n20	92	92	90	94	90	80	1	tatli telefon oyunu, uzakta ikonik
+qz_kucuk_jest#n21	91	90	88	93	88	80	0	yanyanalik ister, bag dusuk
+qz_kucuk_jest#n22	91	86	86	94	80	72	0	kadin-erkek kalibi
+qz_kucuk_jest	92	91	90	94	90	82	1	set: secenekler artik ikimiz/notr, uzaktan jestler agirlikta; baslik ve alt baslik dogal
+qz_kucuk_jest#n12	94	90	90	95	90	80	1	kol kola her yasa, P8 ikonik; P4 bulusunca, P2 biraz eski bulur
+qz_kucuk_jest#n13	93	92	91	94	90	82	1	oyuncu ve gizli, her yasa; kalabalikta P3 de rahat
+qz_kucuk_jest#n14	92	88	87	94	85	76	0	sebepsiz cicek yine kadina cicek kalibi; P3 ve P8 erkek icin yabanci
+qz_kucuk_jest#n15	92	91	90	94	90	82	1	cok Turkce ve sevimli fedakarlik, her yasa; bulusunca da olur
+qz_kucuk_jest#n16	90	87	88	93	85	76	0	yanyanalik ve sac varsayimi; P8 Ahmet icin yok, P4 uzakta
+qz_kucuk_jest#n17	80	88	88	92	86	72	0	dil hatasi: alnina olmali; yanyanalik ister
+qz_kucuk_jest#n18	88	90	88	92	86	78	0	esin cebine erisim ister, cebe kirpik; P4 ve P5 icin yok
+qz_kucuk_jest#n19	92	87	88	93	84	74	0	ortak ev ister; P2 P4 P5 icin yok
+qz_kucuk_jest#n20	94	89	92	94	89	80	0	sicak ama P4 ve ayri evdekiler icin zor; kucuk jestten agir
+qz_kucuk_jest#n21	90	86	85	93	88	78	0	pasif, esin gormedigi bir sey; Gen Z icin eski, M dusuk
+qz_kucuk_jest#n22	92	88	87	94	83	74	0	kadin-erkek ceket kalibi; P7 icin kalip
+qz_kucuk_jest	92	91	91	94	91	82	1	set: secenekler ikimiz/notr, uzaktan jestler agirlikta; baslik ve alt baslik dogal, eslesmeler eglenceli
+qz_kucuk_jest#n15	92	87	88	95	92	82	0	Durduk yere aramak ile es anlamli (ikisi de aklima geldin), ikilem zayif
+qz_kucuk_jest#n16	94	91	90	95	90	82	1	cok Turkce, her yasa; eve, bulusmaya; butcesiz
+qz_kucuk_jest#n17	86	87	86	90	86	76	0	"yer tutmak" iki anlamli; Kalabalikta goz kirpmak ile kelime tekrari; yanyanalik ister
+qz_kucuk_jest#n18	93	91	93	94	93	86	1	uzaktan da olur, her yasa; P6 icin cok degerli
+qz_kucuk_jest#n19	91	87	87	94	86	76	0	ortak ev ister, Cayin sekerini bilmekle ayni ihtiyaci sezme motifi; P4 P5 icin yok
+qz_kucuk_jest#n20	92	90	92	93	92	84	1	Gable; uzaktan da olur, her yasa
+qz_kucuk_jest#n21	87	92	86	94	86	76	0	komik ama D ("sirtini kasimak" olmali) ve B dusuk; yanyanalik ister
+qz_kucuk_jest#n22	93	93	90	95	91	84	1	eglenceli ikilem, uzaktan da olur, her yasa
+qz_kucuk_jest#r9_1	95	90	91	95	90	80	1	Battaniyeyi üstüne örtmek: P1 ve P6 önerisi, ev içi sıcak jest; P4 ziyarette, P5 için sınırda (80)
+qz_kucuk_jest#r9_2	93	91	87	94	89	80	0	Telefonunu şarja takmak: sevimli ama Battaniyeyi örtmek ve Çayın şekerini bilmek ile aynı 'fark etmeden ilgilenmek' motifi; B düşük
+qz_kucuk_jest#r9_3	96	90	93	95	90	80	1	Hastayken çorba yapmak: P8 önerisi, her kuşak; P4 için ziyaret dışında zor ama aday
+qz_kucuk_jest#r9_4	92	87	89	95	92	84	0	Sevdiği şarkıyı açmak: şarkı motifi yolculuk adımlarında iki kez geldi (P1); oyunlar arası tekrar, M düşük
+qz_kucuk_jest#r9_5	92	92	88	93	91	82	0	Güzel bir fotoğrafını çekmek: P2 için harika ama B düşük (P3, P6 86); yanyanalık ister
+qz_kucuk_jest#r9_6	92	92	86	93	88	80	0	Sırtını kaşımak: komik ama B düşük, yanyanalık ister; P5 aile ortamında yok
+qz_kucuk_jest#r9_7	88	89	89	92	90	82	0	Şemsiyeyi ondan yana tutmak: 'ondan yana' doğal değil ('ona doğru eğmek'), M ve B 90 altı
+qz_kucuk_jest#r9_8	86	90	87	90	90	80	0	Kirpiğiyle dilek tutturmak: ifade aksak ('düşen kirpiğe dilek tutturmak'); kirpik motifi daha önce de düştü, yanyanalık ister
+qz_kucuk_jest#f2_1	92	90	85	93	84	76	0	Alışverişte sabırla beklemek: kadın alışverişte, erkek bekler kalıbı; P7 için kalıp (76); B düşük; B/G 90 altı
+qz_kucuk_jest#f2_2	88	86	86	90	85	76	0	Ayakkabı bağını bağlamak: yan yanalık ister, P3 için tuhaf, P4 için yok; ikilem zayıf; D/M/B/G 90 altı
+qz_kucuk_jest#f2_3	88	84	86	90	87	76	0	Fotoğrafını cüzdanda taşımak: elenen pasif jest gibi eşin görmediği bir şey; P2 için cüzdan fotoğrafı eski; D/M/B/G 90 altı
+qz_kucuk_jest#f2_4	91	86	88	92	86	76	0	Arkasından su dökmek: yalnızca yola çıkışta, gelenek; P1 ve P2 için batıl inanç, aynı evden uğurlama ister; M/B/G 90 altı
+qz_kucuk_jest#f2_5	94	87	88	95	88	80	0	Ağır poşeti elinden almak: sıcak ama kadın-erkek taşıma kalıbı çağrışımı (P7 82), Battaniyeyi örtmek ile aynı fark etmeden yardım; M/B/G 90 altı
+qz_kucuk_jest#f2_6	92	92	90	93	90	82	1	Kaybettiğini bulup getirmek: "gözlüğün başında!" diye güldüren somut an; her kuşak; uzakta P4 82; setteki ilgilenme jestlerinden ayrı (dağınıklığa sabır)
+qz_kucuk_jest#f2_7	96	92	90	95	89	80	0	Meyvesini soyup vermek: Türk çiftlerinin bildiği klasik sevgi jesti, P3 ve P8 tam bizdi, P2 komik buluyor; P4 yalnız ziyarette (80); setin yemek jestleri içinde şımartma, son lokma ve çorbadan ayrı
+qz_kucuk_jest#f2_8	89	86	86	91	84	74	0	Sevdiği kokuyu sürmek: elenen Kokunu özledim gibi P3 için mahrem (74); eşin fark etmesi belirsiz; D/M/B/G 90 altı
+qz_kucuk_jest#f2_9	94	90	91	94	91	82	1	Kapıya kadar geçirmek: her kuşağın bildiği somut uğurlama; sözlüler ve ayrı evdekiler için de, P4 için havalimanında; setteki ilgilenme ve ikram jestlerinden ayrı, Battaniyeyi örtmek ile gerçek ikilem
+qz_kucuk_jest#f2_10	88	86	86	90	86	78	0	Şemsiyeyi ona tutmak: elenen Şemsiyeyi ondan yana tutmak ve yağmur şartına bağlı şemsiye; yan yanalık ister; D/M/B/G 90 altı
+qz_kucuk_jest#f2_11	90	85	86	92	84	74	0	Yürürken elini tutmak: önceki turda jest değil alışkanlık diye elendi; P7 için sokakta el ele hassas (74), P4 için yok; M/B/G 90 altı
+qz_kucuk_jest#f2_12	89	86	86	91	84	74	0	Omuzlarını ovmak: elenen omuz masajı gibi yan yanalık ister; P3 için mahreme yakın, P4 için yok (74); D/M/B/G 90 altı
+qz_kucuk_jest#f2_13	92	88	84	94	86	76	0	Telefonunu şarja takmak: r9'da aynen elendi; ortak ev ister, B düşük; P4 ve P5 için yok; M/B/G 90 altı
+qz_kucuk_jest#f2_14	90	88	84	91	86	78	0	Fotoğrafını özenle çekmek: elenen Güzel bir fotoğrafını çekmek ile aynı; B düşük (P3, P6), yan yanalık ister; D/M/B/G 90 altı
+qz_kucuk_jest#f2_15	88	85	88	90	84	76	0	Birbirimizin ailesini sormak: P5 ve P7 için aile hassasiyeti (76); Bir şey yedin mi? ile ikinci sorma jesti; diğer seçenekler tek kişiye yapılan jestken 'birbirimizin' paralel değil; D/M/B/G 90 altı

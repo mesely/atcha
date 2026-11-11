@@ -1,0 +1,11 @@
+id	D	M	B	K	G	min	pass	reason
+gb_gl_r2_bizim_saatimiz	93	91	93	92	92	84	0	near-verbatim repeat of yakinlik day "Bu hafta sadece ikimize ait bir saat olsa nasıl geçsin isterdin?"; repeat across games
+gb_gl_r2_tatil_olmazsa_olmaz	93	89	88	93	90	82	0	answers predictable (deniz, kahvaltı); low bond; overlaps quiz qz_birlikte_tatil and qz_olmazsa_olmaz concepts
+gb_gl_r2_birlikte_tarif	94	88	89	93	92	82	0	pleasant but mild curiosity; near kayin_aile day "Ailenin hangi yemeğini bir gün birlikte pişirmeyi öğrenmek isterdin?" and derin step çocukluk yemeği
+gb_gl_r2_mudavim	92	93	92	89	89	80	0	sweet image but takes imagining; close to gelecek day "Birlikte yaşlandığımızı düşününce aklına gelen ilk sahne ne?"; "yaşlanınca" heavy for P2 (7 months) and P6
+gb_gl_r2_canli_izlemek	93	90	88	93	92	82	0	same template as gelecek day "Bir gün birlikte seyretmek istediğin manzara ne?"; taste question with thin bond for P3/P8
+gb_gl_r2_bir_ay_deneme	89	88	89	87	92	80	0	"küçük bir şey" too vague to answer in a minute; overlaps day "Birlikte başlatmak istediğin küçük bir gelenek var mı?"
+gb_gl_r2_ortak_esya	90	90	89	89	88	80	0	assumes shared money/home (P2, P4, P5); close to existing kumbara step; choosing "more biz" item edges into a contest
+gb_gl_r2_sehirde_kesif	91	88	89	91	86	75	0	"yaşadığın şehirde birlikte" breaks for P4 (Berlin/Ankara); near uzak_mesafe day "Senin şehrinde bana göstermek istediğin, henüz gitmediğimiz bir yer"
+gb_gl_r2_ayni_kursta	93	90	90	92	92	83	0	near-verbatim repeat of sosyal_hayat day "Birlikte bir kursa ya da kulübe yazılsak hangisi olurdu?"
+gb_gl_r2_bizim_dukkan	93	93	90	91	93	83	0	near-verbatim repeat of eglenceli day "İkimiz birlikte küçük bir dükkân açsak ne satardık?"

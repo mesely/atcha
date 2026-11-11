@@ -1,0 +1,20 @@
+// Neşter IV — derin günün soruları
+@ pack=derin tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_dr_wd_02 daily construct=self_disclosure depth=2 te=merak fu=validate
+tr: Şu sıralar hayatında neyi biraz daha yavaş yaşamak isterdin?
+// skor D93 M93 B93 K91 G95 min85
+
+# v120_n3_dr_wd_06 daily construct=self_disclosure depth=2 te=yakınlık fu=validate
+tr: Bu hafta kendini en çok ne zaman huzurlu hissettin?
+// skor D94 M92 B93 K94 G95 min86
+
+# v120_n3_dr_wd_07 daily construct=self_disclosure depth=2 te=neşe fu=capitalize
+tr: Şu an hayatında “iyi ki başlamışım” dediğin şey ne?
+// skor D94 M93 B91 K93 G95 min86
+
+# v120_n3_dr_wd_09 daily construct=self_disclosure depth=2 te=merak fu=curiosity
+tr: Bugünkü hâlini on yıl önceki sana anlatsan en çok neye şaşırırdı?
+// skor D94 M95 B92 K91 G94 min84
+
+// ÖZET: yeni 10 günün sorusu (daily); bağımsız jüri 4 maddeyi geçirdi, 6 madde atıldı; kalanların tümü panel ortalaması ≥ 90, en düşük persona ≥ 80.

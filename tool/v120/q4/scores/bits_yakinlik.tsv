@@ -1,0 +1,13 @@
+id	D	M	B	K	G	min	pass	reason
+gb_yk_sorulmayan_soru	91	95	94	88	92	82	0	güzel ama bir dakikada akla gelmesi zor, evet/hayır kalıbı
+gb_yk_biz_hissi	91	93	95	91	93	85	1	doğal, "biz" hissini somut alışkanlıkta arıyor
+gb_yk_ilk_seni_seviyorum	93	95	95	91	92	85	1	çok doğal, anıları yan yana getiriyor
+gb_yk_tanimadigim_yanin	90	95	93	88	92	82	0	soyut "yan"; evet/hayır kalıbı, hemen akla gelmiyor
+gb_yk_gun_bitmeden_soru	88	89	91	89	93	82	0	soru hakkında soru; yapay
+gb_yk_okumak_istedigin_mektup	92	94	94	90	93	85	1	doğal, sıcak; P4 için de uygun
+gb_yk_sesimin_hali	90	92	92	90	93	84	1	P4 için çok iyi; kısa ve sıcak
+gb_yk_yeni_ogrendigin	90	93	92	87	91	80	0	hafıza baskısı, sınav hissi; akla gelmeyebilir
+gb_yk_ic_sakamiz	93	94	94	92	94	86	1	çok doğal ve eğlenceli
+gb_yk_en_sevdigin_sohbet	91	93	93	89	93	82	0	sohbet seçmek dağınık bir hatırlama, yavaş cevap
+gb_yk_buyudugun_yon	87	90	93	86	92	80	0	"hangi yönünle büyüdün" terapi dili, soyut
+gb_yk_aramiz_acilinca	89	88	93	88	90	80	0	süreç sorusu, ağır; merak sınırın altında

@@ -1,0 +1,6 @@
+// Neşter IV fill 1
+@ pack=iletisim tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_il_f1_19 daily construct=self_disclosure depth=1 te=neşe fu=curiosity thread=anlatirken_dinlerken
+tr: Hangi konuyu bana anlatırken kendini öğretmen gibi hissediyorsun?
+// skor D91 M92 B91 K92 G94 min84

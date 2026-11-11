@@ -1,0 +1,4 @@
+// Neşter IV fill 2
+@ pack=sosyal_hayat tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+# v120_n3_sh_f2_01 daily construct=self_disclosure depth=1 te=neşe fu=curiosity thread=dostluklar
+tr: Bir arkadaşının sana yaptığı en tatlı sürpriz neydi?

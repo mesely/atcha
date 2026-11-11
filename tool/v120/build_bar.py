@@ -75,7 +75,7 @@ LEDGER = {'aron_1997', 'collins_miller_1994', 'laurenceau_1998', 'gable_2004', '
           'falconier_2015', 'algoe_2016', 'kardas_2022', 'sprecher_2013', 'girme_2015', 'park_2019', 'coulter_2013',
           'drigotas_1999', 'deci_2006', 'neff_2009', 'lambert_2011'}
 NO_CLAIM = ('who_more', 'this_or_that', 'hizli_tur')
-BANNED = ('TODO', '??', 'tahmin et', 'mutlaka', 'zorunda', 'toksik', 'gaslight', 'red flag', 'kırmızı bayrak',
+BANNED = ('TODO', '??', 'tahmin et', 'tahmin edersin', 'tahmin eder misin', 'mutlaka', 'zorunda', 'toksik', 'gaslight', 'red flag', 'kırmızı bayrak',
           'yeşil bayrak', 'sevgi dili', 'sevgi dilin', 'duygusal emek', 'burcun', 'erkekler ', 'kadınlar ')
 # "partnerin" is fine: the app swaps it for the partner's name in the right case (play_format.dart personalizePrompt).
 PARTNER_OK = re.compile(r'\b[Pp]artner(in|ine|ini|inin)\b')

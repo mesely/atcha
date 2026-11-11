@@ -1,0 +1,14 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_dr_w2_01	90	91	91	90	93	82	1	Doğal, kişisel bir açılma; eşin cevabı merak ediliyor. "konu" kelimesi hafif kitabi, sınırda geçer.
+v120_n3_dr_w2_02	93	92	91	90	94	82	1	Olumlu, net, kendini açmaya davet; derin.txt "gurur duyduğun bir şey" sorusundan farklı (başarı değil değişim).
+v120_n3_dr_w2_03	91	93	92	90	94	82	1	Hikâye çağırıyor, çoğu kişi hemen bir an buluyor (sık sık "seninle tanışmam"); bağ yüksek.
+v120_n3_dr_w2_04	93	92	92	91	94	83	1	Doğal, sıcak, kolay; eşin cevabı merak ettiriyor.
+v120_n3_dr_w2_05	94	93	92	92	92	82	1	Kısa, doğal, çok açık; P4 için özellikle güçlü.
+v120_n3_dr_w2_06	92	88	89	91	93	81	0	Cevap çoğu zaman eşin zaten bildiği iş/gündem derdi; merak ve bağ 90 altında.
+v120_n3_dr_w2_07	91	93	90	92	92	81	1	Eğlenceli bir kapı; yükleri ve hayalleri ortaya çıkarıyor, kolay cevaplanıyor.
+v120_n3_dr_w2_08	91	93	91	90	94	82	1	Duyusal, nostaljik, cevaplar beklenmedik; "senin sesin" gibi sıcak cevaplar da doğuyor.
+v120_n3_dr_w2_09	91	87	89	90	93	80	0	Cevap uzayı klişe ("sağlık", "zaman", "aile"); P1 gibi klişeden sıkılan çiftlerde merak düşük.
+v120_n3_dr_w2_10	92	94	91	91	94	83	1	Oyunbaz ve merak ettirici; derin.txt "pek görmediği huy" sorusundan farklı (huy değil gizli yetenek).
+v120_n3_dr_w2_11	93	88	88	92	94	81	0	Eş cevabı büyük ölçüde zaten biliyor; merak ve bağ düşük.
+v120_n3_dr_w2_12	92	89	88	91	94	81	0	Cevap genellikle başka birinin haberi (nişan, iş); çift arasındaki bağa katkısı zayıf.
+v120_n3_dr_w2_13	90	90	90	89	84	72	0	Ağır ve günlük için fazla hassas; P5 ve P7 için "senin ailenin yanında" gibi cevaplara açılıp suçlayıcı bir sohbete dönebilir; merdiven depth=3 malzemesi.

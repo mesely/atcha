@@ -1,0 +1,32 @@
+// Neşter IV — uzak_mesafe günün soruları
+@ pack=uzak_mesafe tone=light depth=1 construct=self_disclosure te=yakınlık fu=curiosity
+
+# v120_n3_um_wd_01 daily construct=self_expansion depth=1 te=hayal fu=action
+tr: Senin şehrinde bana göstermek istediğin, henüz gitmediğimiz bir yer neresi?
+// skor D93 M92 B92 K92 G94 min86
+
+# v120_n3_um_wd_02 daily construct=self_disclosure depth=1 te=yakınlık fu=curiosity
+tr: Bir sonraki görüşmemizde yüzüme bakarak söylemek istediğin şey ne?
+// skor D92 M95 B93 K91 G94 min85
+
+# v120_n3_um_wd_05 daily construct=shared_meaning depth=2 te=takdir fu=validate
+tr: Uzak olmanın bize kattığı, beklemediğin bir şey ne oldu?
+// skor D91 M92 B95 K90 G93 min83
+
+# v120_n3_um_wd_06 daily construct=appreciation depth=1 te=yakınlık fu=curiosity
+tr: Görüntülü konuşurken benim hangi hâlime gülümsüyorsun?
+// skor D93 M92 B93 K93 G95 min85
+
+# v120_n3_um_wd_08 daily construct=shared_meaning depth=1 te=hayal fu=curiosity
+tr: Bir gün bu dönemi anlatırken en çok hangi anımızı anlatacağız sence?
+// skor D91 M94 B95 K90 G94 min84
+
+# v120_n3_um_wd_09 daily construct=self_disclosure depth=1 te=yakınlık fu=curiosity
+tr: Senin şehrinde aklına en çok ben nerede geliyorum?
+// skor D93 M95 B94 K92 G94 min85
+
+# v120_n3_um_wd_10 daily construct=self_disclosure depth=1 te=yakınlık fu=curiosity
+tr: Ayrıyken içinden bana en çok ne anlatıyorsun?
+// skor D93 M96 B95 K91 G94 min85
+
+// ÖZET: Neşter IV günün soruları; yeni 10 daily, atılan taslaklar dosyaya yazılmadı

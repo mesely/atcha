@@ -82,40 +82,34 @@ let step = 'start';
 process.on('exit', (c) => { if (c) console.error('FAILED AT', step); });
 step = 'Bugün order and daily rounds';
 // ── Bugün order and daily rounds ──────────────────────────────────────────────
-assert.deepEqual((await db.query('select public.daily_order($1::uuid, current_date) o', [couple])).rows[0].o, ['quiz', 'game', 'question']);
+// 1.2 (today_flow): Bugün is one path, warm-up -> question -> (encore); Neşter IV keeps that order.
+assert.deepEqual((await db.query('select public.daily_order($1::uuid, current_date) o', [couple])).rows[0].o, ['quiz', 'question', 'game']);
 await db.exec(`select public.ensure_daily_rounds('${couple}')`);
-const rounds = (await db.query(`select a.daily_slot, a.game_type_id, g.round_size, (select count(*) from activity_items i where i.activity_id = a.id)::int n
-  from activities a join game_types g on g.id = a.game_type_id where a.couple_id = $1 and a.daily_pick_day is not null`, [couple])).rows;
-assert.equal(rounds.length, 2);
-for (const r of rounds) assert.equal(r.n, r.round_size, `${r.game_type_id} uses its family size`);
+// 1.2 Neşter IV: one warm-up round a day (slot 'quiz'), sized by daily_round_size, no 'game' slot.
+const rounds = (await db.query(`select a.daily_slot, a.game_type_id, public.daily_round_size(a.game_type_id, a.daily_slot) want,
+  (select count(*) from activity_items i where i.activity_id = a.id)::int n
+  from activities a where a.couple_id = $1 and a.daily_pick_day is not null`, [couple])).rows;
+assert.equal(rounds.length, 1);
+assert.equal(rounds[0].daily_slot, 'quiz');
+assert.ok(['hizli_tur', 'who_more', 'red_green', 'fark_ettim', 'merdiven'].includes(rounds[0].game_type_id), rounds[0].game_type_id);
+for (const r of rounds) assert.equal(r.n, r.want, `${r.game_type_id} uses its daily size`);
 
-step = 'Kaç Kalp?: 0 hearts is an answer; 6 is not';
-// ── Kaç Kalp?: 1–5 hearts (since 1.0.6 "Hiç"/0 is refused); 6 is not ────────
-const kk = await one(A, 'select public.start_game($1, null, $2) id', ['kac_kalp', cid()]);
-let s = await session(A, kk);
-assert.equal(s.items.length, 5);
-assert.equal(s.items[0].scale_labels.kind, 'hearts');
-await assert.rejects(answer(A, s.items[0].id, { scale: 0 }), /invalid_answer/);
-await answer(A, s.items[0].id, { scale: 1 });
-await assert.rejects(answer(B, s.items[0].id, { scale: 6 }));
-await answer(B, s.items[0].id, { scale: 3 });
+step = 'Kaç Kalp?: retired in 1.2';
+// ── Kaç Kalp?: 1.2 (v120_flags) retired the family; it cannot be started any more (history stays).
+// The 1–5 hearts rule is still checked below, on a custom "hearts" question (ask_partner).
+await assert.rejects(one(A, 'select public.start_game($1, null, $2) id', ['kac_kalp', cid()]), /not_found/);
 
-step = 'Hızlı Tur: ten picks';
-// ── Hızlı Tur: ten picks ──────────────────────────────────────────────────────
+step = 'Hızlı Tur: one quick round';
+// ── Hızlı Tur: 1.2 Neşter III made it a four-card round (was ten picks) ──────
 const ht = await one(A, 'select public.start_game($1, $2, $3) id', ['hizli_tur', 'eglenceli', cid()]);
-assert.equal((await session(A, ht)).items.length, 10);
+const htSize = (await db.query(`select round_size from game_types where id = 'hizli_tur'`)).rows[0].round_size;
+assert.equal(htSize, 4);
+assert.equal((await session(A, ht)).items.length, htSize);
 
-step = 'Sırala: every option exactly once';
-// ── Sırala: every option exactly once ────────────────────────────────────────
-const sr = await one(B, 'select public.start_game($1, $2, $3) id', ['sirala', 'romantik', cid()]);
-s = await session(B, sr);
-const rankItem = s.items[0];
-const ids = rankItem.options.map((o) => o.id);
-await assert.rejects(answer(B, rankItem.id, { rank: ids.slice(1) }));
-await assert.rejects(answer(B, rankItem.id, { rank: [ids[0], ...ids.slice(0, -1)] }));
-await answer(B, rankItem.id, { rank: [...ids].reverse() });
-await answer(A, rankItem.id, { rank: [...ids].reverse() });
-assert.equal((await session(A, sr)).items[0].revealed, true);
+step = 'Sırala: retired in 1.2';
+// ── Sırala: 1.2 Neşter III retired the family (start_game refuses it); "every option exactly once" is
+// still checked below, on a custom "rank" question (ask_partner).
+await assert.rejects(one(B, 'select public.start_game($1, $2, $3) id', ['sirala', 'romantik', cid()]), /not_found/);
 
 step = 'Tahmin Et: alternating target, wording for the other person';
 // ── Tahmin Et: alternating target, wording for the other person ──────────────
@@ -128,14 +122,19 @@ await assert.rejects(one(A, 'select public.start_our_quiz($1) id', [cid()]), /no
 // History: reveal a few structured and one open answer, and a memory.
 for (const round of [ht]) {
   const items = (await session(A, round)).items;
-  for (const it of items.slice(0, 6)) {
+  // (1.2: the first card the same, the others different — Kaç Kalp?/Sırala used to supply the "same")
+  for (const [k, it] of items.slice(0, 6).entries()) {
     await answer(A, it.id, { choice: it.options[0].id });
-    await answer(B, it.id, { choice: it.options[1].id });
+    await answer(B, it.id, { choice: it.options[k === 0 ? 0 : 1].id });
   }
 }
 const daily = (await db.query(`insert into activities (couple_id, kind, day) values ($1, 'daily', current_date) returning id`, [couple])).rows[0].id;
-const textItem = (await db.query(`insert into activity_items (activity_id, couple_id, position, format, mode, prompt)
-  values ($1, $2, 0, 'text', 'match', '{"tr":"Seni en çok ne güldürür?"}') returning id`, [daily, couple])).rows[0].id;
+// 1.2 (v120_formats): Bizim Quizimiz only recalls light catalogue answers (quiz_safe_question), so the
+// written daily answer comes from a quiz-safe catalogue question rather than a free prompt.
+const safeText = (await db.query(`select id from questions where is_active and format = 'text' and public.quiz_safe_question(id)
+  order by id limit 1`)).rows[0].id;
+const textItem = (await db.query(`insert into activity_items (activity_id, couple_id, position, question_id, format, mode, prompt)
+  values ($1, $2, 0, $3, 'text', 'match', '{"tr":"Seni en çok ne güldürür?"}') returning id`, [daily, couple, safeText])).rows[0].id;
 await answer(A, textItem, { text: 'Pazar sabahı birlikte kahvaltı' });
 await answer(B, textItem, { text: 'Kedinin bize bakışı her seferinde' });
 await db.exec(`insert into memories (couple_id, title, happened_on) values ('${couple}', 'Kapadokya', date '2026-05-03')`);
@@ -186,7 +185,7 @@ step = 'Geçmiş';
 const days = await one(A, 'select public.history_days(null, 14) h');
 assert.ok(days.length >= 1);
 const today = days[0];
-assert.ok(today.answered >= 7);
+assert.ok(today.answered >= 6, `answered ${today.answered}`); // 1.2: four Hızlı Tur cards + the written daily + a quiz card
 assert.ok(today.same >= 1 && today.different >= 1);
 assert.equal(today.learned.text, 'Kedinin bize bakışı her seferinde', 'what A learned is B’s answer');
 assert.equal((await one(B, 'select public.history_days(null, 14) h'))[0].learned.text, 'Pazar sabahı birlikte kahvaltı');
@@ -194,10 +193,12 @@ assert.deepEqual(await one(C, 'select public.history_days(null, 14) h'), []);
 
 step = 'Tek telefon modu';
 // ── Tek telefon modu ─────────────────────────────────────────────────────────
-const solo = await one(C, 'select public.solo_round($1) r', ['this_or_that']);
-assert.equal(solo.items.length, 5);
+// 1.2 Neşter II retired Bu mu O mu? (this_or_that): one phone plays an active family; a retired one is refused.
+const solo = await one(C, 'select public.solo_round($1) r', ['hizli_tur']);
+assert.equal(solo.items.length, 4);
 await assert.rejects(one(C, 'select public.solo_round($1) r', ['bizim_quiz']));
-await one(C, 'select public.save_solo_session($1, $2::jsonb) id', ['this_or_that', JSON.stringify({ names: ['C', 'D'], same: 3, different: 2 })]);
+await assert.rejects(one(C, 'select public.solo_round($1) r', ['this_or_that']), /not_found/);
+await one(C, 'select public.save_solo_session($1, $2::jsonb) id', ['hizli_tur', JSON.stringify({ names: ['C', 'D'], same: 3, different: 1 })]);
 assert.equal((await one(C, 'select public.history_days(null, 14) h'))[0].solo.length, 1);
 
 step = 'Couple identity and stages';
@@ -313,12 +314,18 @@ let item = (await db.query('select format, scale_labels, options from activity_i
 assert.equal(item.format, 'scale');
 assert.equal(item.scale_labels.kind, 'hearts');
 assert.equal(item.options, null);
+// Kaç Kalp?'s rule lives on in the hearts format: 1–5, never 0 ("Hiç" refused since 1.0.6) or 6.
+await assert.rejects(answer(B, askHearts.item_id, { scale: 0 }), /invalid_answer/);
+await assert.rejects(answer(B, askHearts.item_id, { scale: 6 }));
 await answer(B, askHearts.item_id, { scale: 1 });
 const askRank = await one(A, `select public.ask_partner($1, 'rank', $2::jsonb, $3) r`,
   ['İdeal pazar için sırala', JSON.stringify(['Kahvaltı', 'Yürüyüş', 'Film']), cid()]);
 item = (await db.query('select format, options from activity_items where id = $1', [askRank.item_id])).rows[0];
 assert.equal(item.format, 'rank');
 assert.equal(item.options.length, 3);
+// Sırala's rule lives on in the rank format: every option exactly once.
+await assert.rejects(answer(B, askRank.item_id, { rank: ['b', 'c'] }));
+await assert.rejects(answer(B, askRank.item_id, { rank: ['a', 'a', 'b'] }));
 await answer(B, askRank.item_id, { rank: ['c', 'a', 'b'] });
 await assert.rejects(one(A, `select public.ask_partner($1, 'rank', $2::jsonb, $3) r`,
   ['Sırala', JSON.stringify(['A', 'B']), cid()]), /invalid_request/);
@@ -334,8 +341,9 @@ await db.exec(`
 insert into auth.users (id, email) values ('${D}','d@x.test'),('${E}','e@x.test');
 insert into public.couples (id, status, connected_at) values ('${couple2}', 'active', now());
 insert into public.couple_members (couple_id, user_id) values ('${couple2}','${D}'),('${couple2}','${E}');`);
-const other = await one(D, 'select public.start_game($1, null, $2) id', ['kac_kalp', cid()]);
-for (const it of (await session(D, other)).items) await answer(D, it.id, { scale: 2 });
+// (1.2 retired Kaç Kalp?; the other couple's round is a Hızlı Tur)
+const other = await one(D, 'select public.start_game($1, null, $2) id', ['hizli_tur', cid()]);
+for (const it of (await session(D, other)).items) await answer(D, it.id, { choice: it.options[0].id });
 const history = (user, f = 'all', before = null, beforeId = null, limit = 100) =>
   one(user, 'select public.discussion_history($1, $2, $3, $4) h', [f, before, beforeId, limit]);
 for (const user of [A, B, D]) {
@@ -376,7 +384,8 @@ assert.deepEqual(await langs(couple), ['en', 'tr']);
 const leaks = async (c) => (await db.query(`select count(*)::int n from questions q join content_packs p on p.id = q.pack_id
   where q.is_active and (not public.content_fits(q.locales, public.couple_languages($1))
     or not public.content_fits(p.locales, public.couple_languages($1)))`, [c])).rows[0].n;
-const trOnly = (await db.query(`select count(*)::int n from questions where locales = array['tr']`)).rows[0].n;
+// (active ones only: 1.2's retirements left Turkey-bound questions inactive, and those never reach anyone)
+const trOnly = (await db.query(`select count(*)::int n from questions where is_active and locales = array['tr']`)).rows[0].n;
 assert.ok(trOnly > 0, 'Turkey-bound questions are tagged');
 assert.ok(await leaks(couple) >= trOnly, 'a tr+en couple cannot reach Turkey-bound content');
 for (let d = 0; d < 40; d++) {
@@ -388,23 +397,36 @@ for (let d = 0; d < 40; d++) {
 }
 // Same daily question for both, each reads their own language from the one item.
 await db.exec(`delete from activities where couple_id = '${couple}' and kind = 'daily' and day = current_date`);
+// 1.2: the daily bank (Neşter III) is written in Turkish only (locales ['tr'], "1.1 yalnızca Türkçe
+// yayında"), so a tr+en couple may get no daily question at all; the picker then returns nothing rather
+// than a culture-bound one (checked above). When it does pick, the one item carries both languages.
+const mixedQ = (await db.query('select public.pick_daily_question($1) id', [couple])).rows[0].id;
+if (mixedQ) {
+  const qPrompt = (await db.query('select prompt from questions where id = $1', [mixedQ])).rows[0].prompt;
+  assert.ok(qPrompt.tr && qPrompt.en, `${mixedQ} carries both partners' languages`);
+}
+// Determinism, on the Turkish couple the bank is written for.
+await db.exec(`update public.profiles set locale = 'tr' where id = '${B}'`);
 const todayQ = (await db.query('select public.pick_daily_question($1) id', [couple])).rows[0].id;
 const sameA = (await db.query('select public.pick_daily_question($1) id', [couple])).rows[0].id;
+assert.ok(todayQ, 'a Turkish couple gets a daily question');
 assert.equal(todayQ, sameA, 'selection is deterministic per couple and day, whoever asks');
-const qPrompt = (await db.query('select prompt from questions where id = $1', [todayQ])).rows[0].prompt;
-assert.ok(qPrompt.tr && qPrompt.en, `${todayQ} carries both partners' languages`);
+await db.exec(`update public.profiles set locale = 'en' where id = '${B}'`);
 // One round, two languages: A (tr) and B (en) open the same items, pick the
 // same option id and the server calls it "same"; a written answer comes back
 // word for word, never translated.
+// 1.2: every active game card is Turkish-only (Neşter III bank), so a tr+en couple is refused a round
+// (no_content) rather than shown Turkey-bound cards; the shared-round checks run on the Turkish couple.
+await assert.rejects(one(B, 'select public.start_game($1, null, $2) id', ['hizli_tur', cid()]), /no_content/);
+await db.exec(`update public.profiles set locale = 'tr' where id = '${B}'`);
 const mixed = await one(B, 'select public.start_game($1, null, $2) id', ['hizli_tur', cid()]);
 const [mixA, mixB] = [await session(A, mixed), await session(B, mixed)];
 assert.deepEqual(mixA.items.map((i) => i.id), mixB.items.map((i) => i.id), 'same items for both');
 const mi = mixA.items[0];
-assert.ok(mi.prompt.tr && mi.prompt.en, `${mi.id} renders in both languages from one row`);
-assert.ok(mi.options.every((o) => o.label.tr && o.label.en), 'options carry both labels');
+assert.ok(mi.prompt.tr && mi.options.every((o) => o.label.tr), `${mi.id} renders from one row`);
 await answer(A, mi.id, { choice: mi.options[0].id });
 await answer(B, mi.id, { choice: mi.options[0].id });
-assert.equal((await one(A, 'select public.item_outcome($1) o', [mi.id])).same, true, 'tr + en pick → same');
+assert.equal((await one(A, 'select public.item_outcome($1) o', [mi.id])).same, true, 'same option id → same');
 assert.equal((await one(B, 'select public.item_outcome($1) o', [mi.id])).same, true);
 // New 1.0.7 rows: global ones in all seven languages, Turkey-bound ones only in Turkish couples.
 const v107 = (await db.query(`select id, locales, prompt from questions where id like 'v107_%'`)).rows;
@@ -418,7 +440,9 @@ for (const r of v107) {
 }
 // Catalog names speak every language (game names, global packs, global duels).
 const untranslated = (await db.query(`
+  -- (1.2 ships in Turkish only: the families it brought or reshaped carry tr/en titles only)
   select 'game:' || id k from game_types where is_active and not title ?& array['es','pt-BR','de','fr','uk']
+    and id not in ('fark_ettim', 'merdiven', 'red_green')
   union all select 'pack:' || id from content_packs where is_active and locales is null
     and not (title ?& array['es','pt-BR','de','fr','uk'] and description ?& array['es','pt-BR','de','fr','uk'])
   union all select 'duel:' || id from duel_topics where is_active and locales is null
@@ -428,8 +452,9 @@ await db.exec(`update public.profiles set locale = 'tr' where id = '${B}'`);
 assert.equal(await leaks(couple), 0, 'a Turkish couple sees the whole catalogue');
 // A German couple is steered to questions written in German.
 await db.exec(`update public.profiles set locale = 'de' where id in ('${D}', '${E}')`);
+// (1.2: the daily bank is Turkish-only, so a German couple may get none; it never gets one without German.)
 const deQ = (await db.query(`select q.prompt ? 'de' has_de from questions q where q.id = public.pick_daily_question($1)`, [couple2])).rows[0];
-assert.ok(deQ.has_de, 'a de couple gets a question written in German');
+assert.ok(!deQ || deQ.has_de, 'a de couple gets a question written in German');
 // Couples stay isolated whatever language they read in: B cannot open D/E's round.
 await assert.rejects(session(B, other), 'couple isolation');
 await assert.rejects(as(B, `select count(*) from activities`), /permission denied/);

@@ -1,0 +1,10 @@
+// Neşter IV refill 1 — uzak_mesafe
+@ pack=uzak_mesafe tone=light depth=1 construct=self_disclosure te=yakınlık fu=curiosity
+
+# v120_n3_um_w2_01 daily construct=appreciation depth=1 te=takdir fu=validate
+tr: Bu aralar benden gelen hangi mesaj seni en çok gülümsetti?
+// skor D94 M93 B93 K93 G95 min85
+
+# v120_n3_um_w2_02 daily construct=self_disclosure depth=1 te=merak fu=curiosity
+tr: Bu hafta başına gelip de bana henüz anlatmadığın küçük bir şey ne?
+// skor D93 M94 B92 K92 G94 min84

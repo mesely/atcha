@@ -1,0 +1,40 @@
+// Neşter IV refill 1 — sosyal_hayat
+@ pack=sosyal_hayat tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_sh_w2_01 daily construct=shared_meaning depth=1 te=merak fu=curiosity
+tr: Arkadaşlarımla ilk tanıştığın gün en çok neyi hatırlıyorsun?
+// skor D94 M95 B92 K91 G92 min82
+
+# v120_n3_sh_w2_02 daily construct=shared_meaning depth=1 te=neşe fu=curiosity
+tr: Birlikte gittiğimiz davetlerden hangisinde en çok eğlendin?
+// skor D95 M92 B92 K93 G94 min84
+
+# v120_n3_sh_w2_03 daily construct=self_disclosure depth=1 te=yakınlık fu=curiosity
+tr: Arkadaşlarına benden ilk bahsettiğinde ne demiştin?
+// skor D96 M97 B94 K90 G93 min82
+
+# v120_n3_sh_w2_08 daily construct=empathic_accuracy depth=1 te=neşe fu=curiosity
+tr: Bir davette ortadan kaybolsam beni nerede bulursun sence?
+// skor D95 M95 B92 K94 G95 min85
+
+# v120_n3_sh_w2_10 daily construct=self_disclosure depth=1 te=neşe fu=curiosity
+tr: Bir sofrada hangi konu açılınca sessizce kaçmak istersin?
+// skor D95 M93 B90 K94 G93 min83
+
+# v120_n3_sh_w2_13 daily construct=shared_meaning depth=1 te=yakınlık fu=curiosity
+tr: Arkadaşların ikimizde en çok neyi seviyor sence?
+// skor D94 M94 B94 K90 G91 min81
+
+# v120_n3_sh_w2_14 daily construct=self_disclosure depth=1 te=neşe fu=curiosity
+tr: Arkadaşlarınla yaşadığın ve bana hâlâ anlatmadığın komik bir olay ne?
+// skor D93 M96 B91 K91 G94 min83
+
+# v120_n3_sh_w2_16 daily construct=self_disclosure depth=1 te=neşe fu=curiosity
+tr: Çocukken misafirliğe gidince en sevdiğin şey neydi?
+// skor D96 M92 B90 K95 G95 min84
+
+# v120_n3_sh_w2_19 daily construct=shared_meaning depth=1 te=yakınlık fu=curiosity
+tr: Arkadaşlara anlatmaya doyamadığın ortak bir anımız hangisi?
+// skor D94 M94 B95 K90 G93 min82
+
+// ÖZET: Neşter IV refill 1; yeni 20 günün sorusu (daily); jüri bekleniyor

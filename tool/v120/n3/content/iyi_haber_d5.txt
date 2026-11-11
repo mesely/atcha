@@ -1,0 +1,8 @@
+// Neşter IV refill 4 — iyi_haber
+@ pack=iyi_haber tone=light depth=1 construct=capitalization te=neşe fu=capitalize
+
+# v120_n3_ih_w5_03 daily construct=responsiveness depth=1 te=neşe fu=action
+tr: Bu haftanın sonunda “güzel bir haftaydı” demen için ne olması yeter?
+// skor D93 M92 B92 K93 G95 min84
+
+// ÖZET: Neşter IV refill 4; yeni 3 günün sorusu (daily); jüri bekleniyor

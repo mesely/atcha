@@ -1,0 +1,48 @@
+# gb_gl_r1_en_cilgin_fikir pack=gelecek guide=none construct=self_expansion
+title: Yıllarca sürecek bir uğraş
+lead: Yıllar boyu birlikte uğraşılan bir şey, ikinize hep konuşacak yeni bir şey verir.
+tr: Yıllarca birlikte uğraşabileceğimiz bir hobi ne olurdu?
+together: Hobilerden birinin en kolay ilk hareketini şimdi bir dakikalığına deneyebilirsiniz: bir dans adımı, bir çizim, bir akor; ayrıysanız kamerada.
+// skor D93 M93 B93 K92 G93 min85
+
+# gb_gl_r6_mudavim pack=gelecek guide=none construct=self_expansion
+title: Müdavimi olacağımız yer
+lead: Yıllarca aynı yere gitmek, orada ikinize ait küçük bir köşe kurmak gibidir.
+tr: İkimizin yıllarca müdavimi olacağı bir yer olsa, nasıl bir yer olmasını isterdin?
+together: Haritada şimdi ona en çok benzeyen yeri bulup kaydedebilirsiniz; bulunan yer çoğu zaman ikinize de yenidir.
+// skor D92 M93 B93 K91 G93 min85
+
+# gb_gl_r8_seninle_olsa pack=gelecek guide=none construct=self_expansion
+title: Seninle olsa denerim
+lead: Bazı şeyler tek başına gözü korkutur ama yanında biri olunca birden mümkün görünür.
+tr: Tek başına gözünün kesmediği ama benimle olsa denerim dediğin bir şey var mı?
+together: Cevaplardan biri için ilk küçük adımı şimdi atabilirsiniz: bir fiyata bakmak, bir yer aramak ya da birine sormak; iki dakika yeter.
+// skor D93 M95 B94 K92 G93 min85
+
+# gb_gl_g1_birlikte_biriktirmek pack=gelecek guide=none construct=shared_meaning thread=bizim_adetlerimiz
+title: Birlikte biriktirmek
+lead: Yıllar boyunca birlikte biriktirilen küçük şeyler, zamanla ikinizin hikâyesini anlatır.
+tr: Birlikte bir şeyler biriktirmeye başlasak, neyi biriktirmek isterdin?
+together: Koleksiyonun ilk parçasını şimdi bulabilirsiniz: cebinizdeki bir fiş, masadaki bir kapak ya da bir ekran görüntüsü.
+// skor D92 M92 B91 K91 G93 min83
+
+# gb_gl_g3_daha_sik_olsun pack=gelecek guide=none construct=shared_meaning thread=onumuzdeki_yil
+title: Daha sık olsun
+lead: Yeni bir yıla taşınacak en güzel şeyler bazen zaten elimizde olanlardır.
+tr: Arada bir yaptığımız ama keşke daha sık olsa dediğin bir şey var mı?
+together: Bunun için ilk tarihi şimdi birlikte seçebilirsiniz; takvime yazmak bir dakika sürer.
+// skor D93 M92 B93 K93 G93 min85
+
+# gb_gl_g6_seneye_bu_zaman pack=gelecek guide=none construct=shared_meaning thread=onumuzdeki_yil
+title: Seneye bu zaman
+lead: Bir yıl kısa görünür ama sohbetlerinizin konusu o arada çoktan değişmiş olur.
+tr: Seneye bu zamanlar sence en çok neyi konuşuyor oluruz?
+together: İki cevabı şimdi tek bir nota yazıp başlığına bugünün tarihini koyabilirsiniz; seneye açıp açmamak size kalmış.
+// skor D93 M93 B91 K91 G93 min86
+
+# gb_gl_g8_onlar_hep pack=gelecek guide=none construct=shared_meaning thread=yillar_sonra_biz
+title: Onlar hep…
+lead: Bazı çiftler tek bir cümleyle anılır: "Onlar hep el ele yürür", "onlar hep birbirini güldürür."
+tr: İleride insanlar bizim için "Onlar hep…" dese, cümle nasıl bitsin isterdin?
+together: Sırayla karşınızdakinin cümlesine uyan küçük bir şeyi şimdi yapabilirsiniz: "birbirini güldürür" dediyse bir espri, "çay içip sohbet eder" dediyse iki bardak çay.
+// skor D91 M93 B94 K90 G93 min83

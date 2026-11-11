@@ -188,10 +188,19 @@ def main():
         seen.add(q['id'])
         by_pack[q['pack']].append(q)
     reasons = []
+    # Neşter IV: day questions the repeat audit retired after a panel round (tool/v120/q4/drop_*.txt: id<TAB>pack<TAB>why)
+    retired = {}
+    for path in sorted((ROOT / 'tool/v120/q4').glob('drop_*.txt')):
+        for line in path.read_text().splitlines():
+            if line.strip() and not line.startswith('#'):
+                retired[line.split('\t')[0].strip()] = line
     for pack, qs in sorted(by_pack.items()):
         sc = scores_of(pack)
         ok = []
         for q in qs:
+            if q['id'] in retired:
+                dropped[(pack, q['game'], 'retired (repeat audit)')] += 1
+                continue
             s = sc.get(q['id'])
             if not passes(s):
                 dropped[(pack, q['game'], 'jury' if s else 'unscored')] += 1
@@ -291,7 +300,13 @@ begin;
     starters += [q for q in pool if q not in starters][:14 - len(starters)]
     rank_of = {q['id']: i + 1 for i, q in enumerate(starters)}
     cols = ('id, pack_id, game_type_id, format, prompt, options, scale_labels, tone, daily_rank, is_active, presentation, '
-            'construct, depth, risk, target_effect, cultural_tags, followup_type, evidence_ids, follow_up, locales, intensity')
+            'construct, depth, risk, target_effect, cultural_tags, followup_type, evidence_ids, follow_up, locales, intensity, thread')
+    # Neşter IV round 3: the thread of each Bugün item (tool/v120/q4/threads/<topic>.tsv)
+    thread_of = {}
+    for path in sorted((ROOT / 'tool/v120/q4/threads').glob('*.tsv')):
+        for row in csv.reader(open(path), delimiter='\t'):
+            if len(row) >= 2 and row[0] != 'id' and re.match(r'^[a-z0-9_]{2,40}$', row[1].strip()):
+                thread_of[row[0].strip()] = row[1].strip()
     vals, rank = [], 9000
     for q in kept:
         m, tt = q['meta'], q['t']
@@ -312,14 +327,15 @@ begin;
             B.lit(opts) if opts else 'null', 'null', B.s_(tone), str(dr) if d else 'null', 'true',
             "'question'" if d else 'null', B.s_(m['construct']), str(depth), B.s_('R1' if depth >= 3 else 'R0'),
             B.s_(m.get('te', 'merak')), "'{}'::text[]", B.s_(m.get('fu', 'curiosity')), B.arr(B.item_ev(q)),
-            B.lit({'tr': q['fu']}) if q.get('fu') else 'null', "array['tr']", "'low'" if tone == 'flirty' else 'null']) + ')')
+            B.lit({'tr': q['fu']}) if q.get('fu') else 'null', "array['tr']", "'low'" if tone == 'flirty' else 'null',
+            B.s_(thread_of.get(q['id']) or m.get('thread'))]) + ')')
     out.append(f'\n-- {len(kept)} questions ({len(starters)} of them the starter sequence)')
     for k in range(0, len(vals), 300):
         out.append(f'insert into public.questions ({cols}) values\n' + ',\n'.join(vals[k:k + 300])
                    + '\non conflict (id) do update set pack_id = excluded.pack_id, game_type_id = excluded.game_type_id,\n'
                    '  format = excluded.format, prompt = excluded.prompt, options = excluded.options, tone = excluded.tone,\n'
                    '  daily_rank = excluded.daily_rank, is_active = true, construct = excluded.construct, depth = excluded.depth,\n'
-                   '  follow_up = excluded.follow_up, content_version = public.questions.content_version + 1;')
+                   '  follow_up = excluded.follow_up, thread = excluded.thread, content_version = public.questions.content_version + 1;')
     out.append(f'\n-- {len(tg)} things to do together tonight')
     tv = []
     for i, r in enumerate(tg):

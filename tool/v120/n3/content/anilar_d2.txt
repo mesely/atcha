@@ -1,0 +1,24 @@
+// Neşter IV refill 1 — anilar
+@ pack=anilar tone=light depth=1 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_n3_an_w2_02 daily construct=shared_meaning depth=1 te=neşe fu=curiosity
+tr: Planladığımız gibi gitmeyip yine de güzel geçen bir günümüz hangisi?
+// skor D93 M92 B92 K91 G94 min84
+
+# v120_n3_an_w2_04 daily construct=self_disclosure depth=2 te=yakınlık fu=validate
+tr: Beni ilk kez özlediğini fark ettiğin an hangisiydi?
+// skor D93 M95 B95 K90 G94 min83
+
+# v120_n3_an_w2_06 daily construct=self_disclosure depth=1 te=neşe fu=curiosity
+tr: İlk zamanlarda bana söyleyemediğin ama artık gülerek söyleyebileceğin şey ne?
+// skor D91 M96 B93 K90 G92 min82
+
+# v120_n3_an_w2_07 daily construct=shared_meaning depth=2 te=yakınlık fu=curiosity
+tr: Bizim hikâyemizde en sevdiğin dönem hangisi?
+// skor D92 M93 B94 K91 G94 min83
+
+# v120_n3_an_w2_08 daily construct=self_expansion depth=1 te=hayal fu=action
+tr: İlk zamanlarımızdan bugün yeniden yapmak istediğin bir şey ne?
+// skor D92 M92 B93 K91 G92 min82
+
+// ÖZET: yeni 8 günün sorusu (daily); hepsi bu konunun mevcut dosyaları, yolculuk adımları ve tüm n3/q4 metinleriyle karşılaştırıldı, tekrar yok; öz puanlar jüri öncesi.

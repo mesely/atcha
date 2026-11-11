@@ -3,6 +3,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../atolye/at_object.dart';
+import '../atolye/at_tokens.dart';
 import '../tokens.dart';
 
 /// Hilo and Selo, touching: the scenes that live in the empty places of the
@@ -357,6 +359,10 @@ void loveResetRolls() {
 /// couple): the app sets it from the session (see `app.dart`).
 bool loveIntimateScenes = true;
 
+/// Scenes show the Hilo & Selo pair; off, the same moments are drawn with
+/// the board's paper objects (Ayarlar › Sahnelerde Hilo & Selo).
+bool loveFigures = true;
+
 const _intimateScenes = {AtchaLove.kiss, AtchaLove.lipkiss, AtchaLove.spoon};
 
 /// Every scene that may decorate a place that holds [fit]: all of them but the
@@ -528,6 +534,11 @@ class LoveFigure extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!loveFigures) {
+      return ExcludeSemantics(
+        child: _ObjectScene(love: love, height: height),
+      );
+    }
     final image = RepaintBoundary(
       child: SizedBox(
         height: height,
@@ -810,6 +821,51 @@ class LoveBand extends StatelessWidget {
         const SizedBox(width: AtchaSpace.md),
         figure,
       ],
+    );
+  }
+}
+
+/// A scene without figures: two of the board's paper objects in the space
+/// the pair would take, chosen by the scene (always the same two for it).
+class _ObjectScene extends StatelessWidget {
+  const _ObjectScene({required this.love, required this.height});
+
+  final AtchaLove love;
+  final double height;
+
+  static const _pairs = [
+    ('mug', AtHue.coral, 'mug', AtHue.lav),
+    ('moon', AtHue.lav, 'star', AtHue.saffron),
+    ('letter', AtHue.rose, 'sprout', AtHue.sage),
+    ('balloons', AtHue.coral, 'cake', AtHue.saffron),
+    ('headphones', AtHue.lav, 'headphones', AtHue.coral),
+    ('sunset', AtHue.saffron, 'camera', AtHue.lav),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final (a, ha, b, hb) = _pairs[love.index % _pairs.length];
+    final width = height * love.aspect;
+    // Two objects side by side within the pair's own width.
+    final size = [height * 0.42, width / 2.1, 120.0].reduce(math.min);
+    return SizedBox(
+      height: height,
+      width: width,
+      child: Align(
+        alignment: Alignment.bottomCenter,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Transform.rotate(angle: -0.08, child: AtObject(a, ha, size: size)),
+            SizedBox(width: size * 0.12),
+            Transform.rotate(
+              angle: 0.08,
+              child: AtObject(b, hb, size: size * 0.86),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

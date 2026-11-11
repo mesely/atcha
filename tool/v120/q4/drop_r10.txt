@@ -1,0 +1,8 @@
+v120_n3_il_f2_06	iletisim	"which word/saying of mine" motif (hangi lafım) cut to three across Bugün; also the same idea as the "Bana senden bulaşan" capsule topic and tm_w2_11; panel P1 flagged (seven "hangi söz/cümle" in 21 days)
+v120_n3_an_w2_06	anilar	same thread (ilk_zamanlar) as journey gb_an_f3_basta_sandigin, both the same "what I didn't know/say at the start" confession; panel P5, P6 flagged; the step keeps the idea
+v120_n3_an_wd_08	anilar	same thread (unutulmaz_gunler) as journey gb_an_r8_bir_anda, both "our best day/thing to relive"; panel P2 flagged three day-picks on 17 Kas; the step is more specific
+v120_n3_dr_wd_09	derin	same thread (dunden_bugune) as journey gb_dr_f1_eskiden_asla, both "what changed since your old self"; the step is more concrete
+v120_n3_gl_f1_16	gelecek	same thread (yeni_bir_ugras) as journey gb_gl_r1_en_cilgin_fikir, both a shared hobby; panel P1, P6, P7, P8 flagged ("bir gün" also postpones); the step asks about us
+v120_n3_um_gs_03	uzak_mesafe	same thread (gunun_icinden) as journey gb_um_r6_ekranin_disi, both "what of my unseen day/place would you like to see"; the step has the camera tour
+v120_n3_ym_wd_10	yanimda	same thread (zor_anda_cesaret) as journey gb_ym_r6_cesaret, both "what helps you before something hard"; the step asks how I can help
+v120_n3_um_md_09	uzak_mesafe	warm-up card in the "benden hangi cümleyi duymak" motif cut to three across Bugün; panel P4 flagged (same answer written twice)

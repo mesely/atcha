@@ -1,0 +1,41 @@
+# gb_fl_gizli_romantik_klise pack=flortoz guide=none construct=play
+title: Gizli romantik klişe
+lead: Herkesin dışarıdan güldüğü ama içten içe sevdiği bir romantik klişesi vardır.
+tr: Hangi romantik klişeyi gizlice seviyorsun?
+together: İki klişeyi bu akşam en ucuz hâliyle canlandırabilirsiniz: bir peçeteye not, kısa bir slow dans ya da bir sesli mesaj.
+// skor D95 M96 B92 K92 G93 min85
+
+# gb_fl_r6_opucuk_pazarligi pack=flortoz guide=none construct=play
+title: Öpücük pazarlığı
+lead: Flörtün en tatlı hâllerinden biri, sonu zaten belli olan bir pazarlıktır.
+tr: Benden bir öpücük koparmak için nasıl bir pazarlık yapardın?
+together: Pazarlığı şimdi açabilirsiniz: ilk teklif beğenilmezse karşı teklif gelir; ayrıysanız ödemeyi ekrana bir öpücükle yapabilirsiniz.
+// skor D93 M95 B92 K93 G91 min83
+
+# gb_fl_f1_mesajlarimin_sesi pack=flortoz guide=none construct=play thread=mesajlasma
+title: Mesajlarımın sesi
+lead: Yazılan bir mesaj, okuyanın kafasında hep bir ses tonuyla okunur.
+tr: Benim mesajlarımı okurken kafanda hangi ses tonuyla okuyorsun?
+together: Birbirinizin son mesajını şimdi o ses tonuyla yüksek sesle okuyabilirsiniz; ayrıysanız sesli mesajla.
+// skor D93 M95 B92 K93 G93 min85
+
+# gb_fl_f1_zamanla_cekici_gelen pack=flortoz guide=none construct=appreciation thread=cekicilik_ve_iltifat
+title: Zamanla çekici gelen
+lead: Bazı çekicilikler ilk bakışta görünmez, zamanla fark edilir.
+tr: Bende ilk bakışta değil de zamanla çekici bulmaya başladığın şey ne?
+together: O şey için şimdi birbirinize küçük bir öpücükle teşekkür edebilirsiniz; ayrıysanız öpücüğü ekrandan göndermek de geçerli.
+// skor D93 M95 B94 K92 G93 min85
+
+# gb_fl_f1_en_kotu_tavlama_lafi pack=flortoz guide=none construct=play thread=oyunbaz_kur
+title: En kötü tavlama lafı
+lead: Kötü bir tavlama lafı bazen en iyi kahkahayı getirir.
+tr: Bana atabileceğin en kötü tavlama lafı ne olurdu?
+together: Lafları şimdi en ciddi yüzünüzle birbirinize deneyebilirsiniz; işe yararsa bir öpücük, yaramazsa bir laf daha.
+// skor D93 M95 B92 K93 G92 min84
+
+# gb_fl_g2_silinmeyen_mesaj pack=flortoz guide=none construct=appreciation thread=mesajlasma
+title: Silinmeyen mesaj
+lead: Telefonda biriken binlerce mesajın arasında bazıları hep korunur.
+tr: Benden gelip de silmeye kıyamadığın bir mesaj var mı?
+together: O mesajın neden kaldığını şimdi birbirinize tek cümleyle söyleyebilirsiniz; yazan da o anı hatırlamaya çalışır.
+// skor D93 M95 B93 K91 G93 min85

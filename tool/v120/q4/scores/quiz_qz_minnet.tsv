@@ -1,0 +1,117 @@
+id	D	M	B	K	G	min	pass	reason
+qz_minnet	91	88	90	92	87	78	0	set: el opme gitti ama yerine gelenlerin cogu gence ya da evliye yamuk (ismarlamak, alkislamak, misliyle); 16 gecen yok
+qz_minnet#1	88	84	88	92	90	80	0	"goz goze tesekkur etmek" belirsiz, ne yapildigi akla gelmiyor
+qz_minnet#2	92	90	91	94	90	84	1	soz mu dokunus mu ikilemi gercek; P4 bulusunca
+qz_minnet#3	90	86	88	93	90	80	0	yabanciya da yapilan bir jest; eslesmede ikilem dusuk
+qz_minnet#4	90	91	94	91	93	84	1	Algoe tarzi; en derin tesekkur
+qz_minnet#5	93	91	90	94	91	84	1	oyuncu karsilik, her yasa uyar
+qz_minnet#6	96	88	87	96	93	82	0	dogal ama varsayilan cevap; B dusuk, ikilem yaratmiyor
+qz_minnet#7	92	91	94	94	93	86	1	sicak ve evrensel, uzaktan da olur
+qz_minnet#8	86	88	90	90	90	80	0	"anmak" olen icin kullanilir, P8 takildi; D dusuk
+qz_minnet#9	93	92	86	95	88	78	0	eglenceli ama yalnizca yemek icin; uzaktakiler icin yok, B dusuk
+qz_minnet#10	92	90	91	94	91	84	1	uzaktan da olur, her yasa uyar
+qz_minnet#11	89	90	90	93	88	80	0	romantik ama P8 icin film gibi, P3 icin cekingen; sinirda
+qz_minnet#12	86	86	84	93	82	72	0	evliler arasinda "ismarlamak" yabanci, P3 ve P8 icin garip
+qz_minnet#13	92	88	90	94	89	82	0	tatli ama M ve G sinirda; ayni yeri gerektirir
+qz_minnet#14	91	91	92	93	90	82	1	herkese gururla anlatmak; P7 icin de kendi cevresinde dogal
+qz_minnet#15	90	88	86	93	92	82	0	tatli ama B dusuk, ikilem zayif
+qz_minnet#16	91	91	89	93	87	80	0	yanyanalik ister, P3 icin mahremiyete yakin; sinirda
+qz_minnet#17	92	90	91	94	94	86	1	uzaktan da olur, sade ve sicak
+qz_minnet#18	85	86	84	90	88	76	0	"misliyle" eski dil ve hesap gibi duruyor
+qz_minnet#19	86	85	84	88	88	78	0	bir iyilik icin kutlama belirsiz kaliyor
+qz_minnet#20	85	86	82	92	82	72	0	P3 "birbirini alkislamak" anlamadi; P8 icin cocukca
+qz_minnet	90	91	92	92	91	82	1	set: el opme ve genc/cocukca secenekler gitti; somut, her yasa
+qz_minnet#n1	96	88	87	96	93	82	0	varsayilan cevap, ikilem yaratmiyor, B dusuk
+qz_minnet#n2	93	91	93	94	92	84	1	sen-li tesekkur, Algoe; her yasa
+qz_minnet#n3	88	88	86	93	84	76	0	ortak kesesi olan evliler icin garip (ismarlamak gibi)
+qz_minnet#n4	90	91	88	93	86	78	0	P8 icin film gibi, B 88
+qz_minnet#n5	91	90	94	91	93	84	1	en derin tesekkur, Algoe
+qz_minnet#n6	93	90	91	95	91	84	1	soz mu dokunus mu ikilemi
+qz_minnet#n7	92	93	90	94	89	80	0	oyuncu ve sicak; bulusunca
+qz_minnet#n8	93	91	92	94	93	86	1	uzaktan da olur, her yasa
+qz_minnet#n9	93	91	91	93	92	84	1	sozsuz tesekkur, P8 sever
+qz_minnet#n10	90	90	82	93	88	78	0	saka secenegi, agirligi esit degil
+qz_minnet#n11	91	91	92	93	90	82	1	P7 icin de kendi cevresinde dogal
+qz_minnet#n12	92	90	93	93	92	84	1	Algoe; her yasa
+qz_minnet#n13	93	90	91	94	92	84	1	somut ve sade, her yasa
+qz_minnet#n14	91	87	88	93	91	80	0	teskkur notuyla ayni fikir (yazili tesekkur)
+qz_minnet#n15	92	91	91	94	93	86	1	uzaktan da olur, sade
+qz_minnet#n16	91	91	92	93	90	82	1	hizmet dili, P3 sever
+qz_minnet#n17	92	91	90	95	91	84	1	somut, her yasa, butcesiz
+qz_minnet#n18	90	93	91	92	90	82	1	oyuncu, Gen Z ve P8 de anlar
+qz_minnet#n19	90	92	88	88	86	78	0	P3 icin utandirici, yazili tesekkurle yakin
+qz_minnet#n20	90	88	86	90	88	78	0	tesekkur icin agir, esit agirlikta degil
+qz_minnet#n21	88	90	89	93	86	78	0	yanyanalik ister; omuzlarini olmali
+qz_minnet#n22	90	86	86	92	90	80	0	yalnizca hediyeye tesekkur, digerleriyle paralel degil
+qz_minnet	90	91	92	92	91	82	1	set: somut, her yasa; baslik hafif kitabi ama gecer
+qz_minnet#n13	97	87	86	97	94	80	0	en varsayilan tesekkur, ikilem yaratmiyor; M ve B dusuk
+qz_minnet#n14	91	87	85	93	87	78	0	borc dili; P3 ve P8 aramizda borc olmaz der, B dusuk
+qz_minnet#n15	89	88	86	93	84	76	0	ortak kesesi olan evliler icin ismarlamak garip (yine)
+qz_minnet#n16	87	89	88	90	86	78	0	omuzlara kirpik dil; yanyanalik ister, P4 icin yok
+qz_minnet#n17	90	91	89	91	89	80	0	boyunca kitabi; tesekkur icin agir, P3 cocuklarla ve P4 icin zor
+qz_minnet#n18	85	89	88	90	86	76	0	kulaga kirpik, kulagina olmali; yanyanalik ister
+qz_minnet#n19	83	90	85	93	86	74	0	cak bir beslik yapmak bozuk deyim (beslik cakmak); P8 icin argo
+qz_minnet#n20	89	88	87	90	86	76	0	ortak sofra ve kalabalik ister; Gen Z ve P4 icin yok
+qz_minnet#n21	90	88	90	93	91	82	0	zarif ve Turkce ama P2 icin teyze jesti; ikilem zayif, M 88
+qz_minnet#n22	89	90	86	86	85	74	0	P3 ve P6 icin utandirici; esit agirlikta degil
+qz_minnet	90	91	92	92	91	82	1	set: somut, her yasa; baslik hafif kitabi ama gecer; 16ya eksik
+qz_minnet#n13	94	91	90	95	92	84	1	cok Turkce, her yasa ve uzaktan; Sensiz yapamazdim ile gercek ikilem
+qz_minnet#n14	92	90	92	94	92	84	1	sicak, uzaktan da olur, her yasa
+qz_minnet#n15	88	90	90	93	88	78	0	yazili hali sitem gibi de okunur; P6 Tolga icin hesap sorma tonu
+qz_minnet#n16	88	86	86	93	90	80	0	tesekkur setinde tesekkur etmek totoloji; Aylar sonra hatirlamak ile yakin
+qz_minnet#n17	86	89	88	90	85	74	0	"avucunun icinden" olmali; P3 icin mahrem, el opme cagrisimi; yanyanalik
+qz_minnet#n18	87	90	86	92	90	80	0	eylem degil tepki, ucuncu sahis deyim; Hayran hayran bakmakla ayni yerde
+qz_minnet#n19	88	86	84	95	86	76	0	telefon/emoji jesti, B dusuk; P8 icin yabanci
+qz_minnet#n20	89	87	90	92	88	80	0	Tesekkur yerine sarilmak ile ayni sozsuz dokunus fikri; yanyanalik
+qz_minnet#n21	93	88	88	93	86	76	0	mutfak ister; P4 ve aileyle yasayan P5 icin yok; Cikolatayla gelmekle ayni ikram fikri
+qz_minnet#n22	88	91	87	92	88	80	0	Herkese gururla anlatmak ile yakin; "ovup durmak" bikkinlik cagristirir
+qz_minnet	90	91	92	92	91	82	1	set: somut, her yaşa; başlık hafif kitabi ama geçer; yeni 8 seçenekten hiçbiri geçmedi, 14 seçenek, yazar ekleyecek
+qz_minnet#n15	93	88	88	90	86	76	0	Bir kahve pişirip getirmek: mutfak ve yan yanalık ister, P4 ve aileyle yaşayan P5 için yok; Bir çikolatayla gelmek ile aynı ikram fikri (önceki turda da elendi)
+qz_minnet#n16	90	87	89	90	87	78	0	Sımsıkı el ele tutuşmak: Teşekkür yerine sarılmak ile aynı sözsüz dokunuş; yan yanalık ister, P4 için yok
+qz_minnet#n17	94	88	89	95	92	82	0	"Kurtardın beni" demek: "Sensiz yapamazdım" demek ile eş anlamlı; M/B 90 altında
+qz_minnet#n18	94	87	89	95	92	80	0	"Sen bir tanesin" demek: en varsayılan söz, ikilem kurmuyor; "Ne şanslıyım" demek ile aynı yerde; dört "demek" seçeneği ağırlığı bozuyor; M/B 90 altında
+qz_minnet#n19	87	88	85	90	83	74	0	Avaz avaz teşekkür etmek: teşekkür setinde teşekkür etmek totoloji; P3 ve P6 için utandırıcı; Herkese gururla anlatmak ile yakın
+qz_minnet#n20	89	87	89	90	90	80	0	Her ayrıntıyı fark etmek: soyut, her kotası; Neyin iyi geldiğini söylemek ile eş anlamlı; D/M/B 90 altında
+qz_minnet#n21	90	89	87	88	85	76	0	Bir gün boyunca şımartmak: teşekkür için ağır, eşit ağırlıkta değil; P3 çocuklarla ve P4 için zor (önceki turda aynı gerekçe)
+qz_minnet#n22	88	85	86	92	90	80	0	Yatmadan yine teşekkür etmek: totoloji; ortak ev ya da gece konuşması ister; Aylar sonra bile hatırlamak ile yakın; D/M/B 90 altında
+qz_minnet	90	91	92	92	91	82	1	set: somut, her yaşa; başlık hafif kitabi ama geçer; yeni 8 seçenekten hiçbiri geçmedi, çoğu önceki turlarda elenen fikirlerin yeni söyleyişi; 14 seçenek, yazar ekleyecek
+qz_minnet#n15	90	88	86	90	84	74	0	Teşekkür yemeğine çıkarmak: bütçe ister, ortak kesesi olan evlilerde ısmarlamak garip, P4 için yok; teşekkür için ağır (önceki turda aynı gerekçe); B/G 90 altında
+qz_minnet#n16	90	87	88	91	84	74	0	Omuz masajı yapmak: yan yanalık ister, P4 için yok; Teşekkür yerine sarılmak ile aynı dokunuş fikri; P3 için mahrem; M/B/G 90 altında
+qz_minnet#n17	87	86	86	90	90	80	0	Göz göze teşekkür etmek: teşekkür setinde teşekkür etmek totoloji; Hayran hayran bakmak ile eş anlamlı; D/M/B 90 altında
+qz_minnet#n18	92	88	86	91	84	74	0	Tabağı silip süpürmek: yalnızca yemeğe teşekkür, diğerleriyle paralel değil; ortak sofra ister, P4 ve aileyle yaşayan P5 için yok; M/B/G 90 altında
+qz_minnet#n19	95	85	86	96	90	80	0	"Eline sağlık" demek: en varsayılan söz, ikilem kurmuyor; yalnızca yemek ya da el emeği için; dördüncü "demek" seçeneği ağırlığı bozuyor; M/B 90 altında
+qz_minnet#n20	87	87	86	90	85	76	0	Fısıldayarak teşekkür etmek: totoloji, elenen kulağına seçeneğinin tekrarı; yan yanalık ister, P3 için mahrem; D/M/B/G 90 altında
+qz_minnet#n21	90	88	87	88	85	76	0	Gün boyu şımartmak: önceki turda elenen Bir gün boyunca şımartmak ile aynı; teşekkür için ağır, P3 çocuklarla ve P4 için zor; M/B/K/G 90 altında
+qz_minnet#n22	93	87	88	91	85	76	0	Bir çay demleyip getirmek: elenen Bir kahve pişirip getirmek ile aynı; mutfak ve yan yanalık ister, P4 ve P5 için yok; Bir çikolatayla gelmek ile aynı ikram fikri; M/B/G 90 altında
+qz_minnet	90	91	92	92	91	82	1	set: somut, her yaşa; başlık hafif kitabi ama geçer; yeni 8 seçenekten hiçbiri geçmedi, beşi önceki turlarda aynen ya da eş anlamlısıyla elendi; 14 seçenek, yazar ekleyecek
+qz_minnet#n15	95	85	86	96	90	80	0	"Eline sağlık" demek: önceki turda aynen elendi; en varsayılan söz, ikilem kurmuyor, yalnızca yemek ya da el emeği için; beşinci demek seçeneği; M/B 90 altında
+qz_minnet#n16	88	88	85	90	84	74	0	Ayakta alkışlamak: önceki setlerde alkışlamak yamuk bulundu; P3 ve P6 için utandırıcı gösteri, P4 için yan yanalık ister; Herkese gururla anlatmak ile yakın; D/M/B/G 90 altında
+qz_minnet#n17	93	87	88	91	85	76	0	Bir çay demleyip getirmek: önceki turda aynen elendi; mutfak ve yan yanalık ister, P4 ve P5 için yok; Bir çikolatayla gelmek ile aynı ikram fikri; M/B/G 90 altında
+qz_minnet#n18	88	87	86	90	84	74	0	Bir masajla teşekkür etmek: elenen Omuz masajı yapmak ile aynı; teşekkür setinde teşekkür etmek totoloji; P3 için mahrem, P4 için yok; D/M/B/G 90 altında
+qz_minnet#n19	89	85	86	91	87	78	0	Yatmadan bir daha söylemek: elenen Yatmadan yine teşekkür etmek ile aynı; ortak gece ister, Aylar sonra bile hatırlamak ile yakın; D/M/B/G 90 altında
+qz_minnet#n20	88	87	85	93	86	76	0	"Kahramanım benim" demek: beşinci demek seçeneği, "Helal olsun" ve "Ne şanslıyım" ile eş anlamlı övgü; P2 için cringe, P8 için abartılı; D/M/B/G 90 altında
+qz_minnet#n21	84	85	84	88	84	74	0	İyiliği misliyle ödemek: önceki setlerde elendi; misliyle eski dil ve hesap gibi; teşekkürü borç ödemeye çeviriyor; D/M/B/K/G 90 altında
+qz_minnet#n22	90	88	86	90	84	74	0	Teşekkür yemeğine çıkarmak: iki kez aynen elendi; bütçe ister, ortak keseli evlilerde garip, P4 için yok; teşekkür için ağır; M/B/G 90 altında
+qz_minnet#f2_1	90	87	86	90	85	76	0	Yanağından makas almak: Teşekkür yerine sarılmak ile aynı sözsüz dokunuş (önceki elenme gerekçesi); çocuğa yapılan jest, P2 için teyze, P4 için yok; M/B/G 90 altı
+qz_minnet#f2_2	91	85	86	93	87	76	0	"Gözlerinden öperim" demek: P2 için teyze sözü (önceki elenme gerekçesi); beşinci "demek" seçeneği, Helal olsun ile eş; M/B/G 90 altı
+qz_minnet#f2_3	88	90	85	90	85	76	0	Sevinçten dans etmek: eylem değil tepki (Hayran hayran bakmak ile aynı yer); P3 ve P6 Tolga için utandırıcı; D/B/G 90 altı
+qz_minnet#f2_4	91	87	88	90	84	76	0	Sevdiği yere götürmek: elenen Teşekkür yemeğine çıkarmak ile aynı; bütçe ve aynı şehir ister, P4 için yok; teşekkür için ağır; M/B/G 90 altı
+qz_minnet#f2_5	86	87	85	88	84	74	0	Şarkıyla karşılık vermek: şarkı motifi tekrarı; P3 ve P6 için sahne baskısı, "karşılık vermek" sert de okunur; D/M/B/K/G 90 altı
+qz_minnet#f2_6	85	86	85	90	87	76	0	Eserinin fotoğrafını çekmek: "eser" doğal değil; yalnız el emeği için, diğerleriyle paralel değil; D/M/B/G 90 altı
+qz_minnet#f2_7	87	90	84	90	85	76	0	Önünde reverans yapmak: elenen Ayakta alkışlamak gibi şaka/gösteri seçeneği, ağırlık eşit değil; P3 için tuhaf; D/B/G 90 altı
+qz_minnet#f2_8	90	86	88	86	86	78	0	El emeği bir şey vermek: teşekkür için ağır ve zaman ister (P1, P3); Bir çikolatayla gelmek ile aynı hediye fikri; M/B/K/G 90 altı
+qz_minnet#f2_9	86	88	84	88	84	74	0	Teşekkür dansı yapmak: elenen Sevinçten dans etmek ile aynı; P3 ve P6 Tolga için utandırıcı (74); D/M/B/K/G 90 altı
+qz_minnet#f2_10	91	91	90	92	93	84	1	Sıcağı sıcağına söylemek: doğal deyim, uzaktan da olur, her çifte; Aylar sonra bile hatırlamak ile tatlı bir 'hemen mi, yıllar sonra mı' ikilemi kuruyor; setteki demek seçeneklerinden ayrı, zamanlama hakkında
+qz_minnet#f2_11	90	86	90	91	90	82	0	Nasıl yaptığını sormak: qz_iltifat'taki Bunu nasıl akıl ettin? ile oyunlar arası tekrar; Neyin iyi geldiğini söylemek ile yakın; M 90 altı
+qz_minnet#f2_12	86	86	84	84	84	74	0	Kısa bir şiir uydurmak: surpriz setinde elenen Bir şiir ezberleyip okumak gibi P2 için cringe, P6 için sahne (74); Bir teşekkür notu bırakmak ile aynı yazılı söz; D/M/B/K/G 90 altı
+qz_minnet#f2_13	86	88	82	86	84	74	0	Ödül töreni düzenlemek: elenen Ayakta alkışlamak ve Önünde reverans yapmak gibi şaka seçeneği, ağırlık eşit değil; P3 için tuhaf (74); D/M/B/K/G 90 altı
+qz_minnet#f2_14	88	84	85	90	84	74	0	Aynı iyiliği geri yapmak: elenen İyiliği misliyle ödemek gibi borç dili (P3 ve P8 aramızda borç olmaz der); Sıradaki işi devralmak ile yakın; D/M/B/G 90 altı
+qz_minnet#f2_15	86	87	84	90	85	76	0	Utanana kadar teşekkür etmek: teşekkür setinde teşekkür etmek totolojisi; elenen Avaz avaz teşekkür etmek ile aynı; P6 için baskı; D/M/B/G 90 altı
+qz_minnet#f2_16	90	87	86	90	85	76	0	Yanağından makas almak: f2_1'de aynen elendi; çocuğa yapılan jest, Teşekkür yerine sarılmak ile aynı sözsüz dokunuş; P4 için yok; M/B/G 90 altı
+qz_minnet#f2_17	93	90	91	93	93	84	1	"Yorulmadın mı?" demek: çok Türkçe, emeği gören teşekkür; Sensiz yapamazdım ve Helal olsun'dan ayrı ton; her yaş ve uzaktan da olur; sınırda ama geçer
+qz_minnet#f2_18	92	92	88	92	88	78	0	"Her gün yap bunu" demek: komik ama P6 Tolga için talep okuması (78); B/G 90 altı
+qz_minnet#f2_19	86	88	90	86	86	76	0	Gözleri dolarak susmak: eylem değil tepki (elenen gerekçe); P2 için ağır, P3 için utandırıcı; D/M/K/G 90 altı
+qz_minnet#f2_20	92	86	86	92	90	82	0	Ballandıra ballandıra övmek: Herkese gururla anlatmak ve Helal olsun ile aynı övme fikri; M/B 90 altı
+qz_minnet#f2_21	90	86	88	92	88	80	0	"Ne yapsam az" demek: borç dili (elenen misliyle gerekçesi), Ne şanslıyım ile yakın; M/B/G 90 altı
+qz_minnet#f2_22	90	86	86	90	92	82	0	Sabah ilk iş söylemek: zamanlama seçeneği, Sıcağı sıcağına söylemek ve elenen Yatmadan bir daha söylemek ile aynı küme; M/B 90 altı
+qz_minnet#f2_23	92	88	90	90	84	74	0	Alnından öpmek: Teşekkür yerine sarılmak ile aynı sözsüz dokunuş; P4 için yok (74); M/G 90 altı

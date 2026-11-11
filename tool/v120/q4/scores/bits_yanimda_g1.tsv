@@ -1,0 +1,11 @@
+id	D	M	B	K	G	min	pass	reason
+gb_ym_g1_acilis_cumlen	89	89	87	84	85	76	0	resurrects the f2-dropped acilis_cumlesi: hard to know your own opener (K), P6 Tolga may answer "genelde anlatmam" (G); using the opener for something unimportant is a gimmick
+gb_ym_g1_hafifleyen_dert	91	86	91	89	88	80	0	near-identical to f1_05 "Benimle konuşunca içinin hafiflediği son konu ne oldu?"; together "tamam, artık ikimizin" is scripted; "dert" is a heavy opening for P6
+gb_ym_g1_sessiz_destek	89	88	88	86	83	74	0	asks you to name your own unseen good deeds, an accounting frame for P6 (G); close to fe_04 "yorgunken bile senin için yaptığı küçük bir şey"; "bu sefer sesli" implies past ingratitude
+gb_ym_g1_sana_zor_bana_kolay	91	90	91	88	88	80	0	together "Onu bana bırak" duplicates wd_08 "keşke biri bunu benim yerime halletse"; handing over a task commits beyond tonight and slides to chores for P3, P6; easy-vs-hard comparison can sting P6
+gb_ym_g1_sadece_orada	90	85	89	89	86	76	0	same idea as ht_07 "sessizce yanında olmam mı" and f1_03 "Hiç konuşmadan teselli etsem"; predictable generic-support answers (f2/f3 drop reason); together "yakında orada olacağınızı söylemek" is a future promise P4 cannot keep
+gb_ym_g1_tuhaf_ama_iyi	91	90	86	90	91	80	0	near-duplicate of ym "Biri seni teselli ederken söylediği en tuhaf ama işe yarayan şey"; "keyifsiz günlerde iyi gelen" is the cross-topic motif P1 flagged; about the self, not us (B)
+gb_ym_g1_hastayken	90	85	88	92	87	78	0	near ym "Hangimiz hastayken daha çok nazlanır?" and "Çocukken hastalanınca"; predictable (çorba, ilgi) (M); rehearsing sickness is odd and "ikiniz de kendinize" excludes P4 (G)
+gb_ym_g1_yanindayim_hareketi	91	86	91	89	90	80	0	"küçük hareket" pattern P1 flagged three times; near ym "yanındayım dediğinde laf olmadığını neyden anlarsın" and the dropped "neyimden anlıyorsun" frame (ym_w2_03)
+gb_ym_g1_istedigin_gibi_gitmeyince	86	85	89	87	89	78	0	clunky ("ilk birkaç dakika benim nasıl davranmam") (D); same space as the ym hızlı tur (tarafını tut / dürüst fikir) and the step İyi gelmeyen teselli; together re-enacts the first minutes, the canlandırma pattern
+gb_ym_g1_kotu_gune_surpriz	90	86	89	91	91	80	0	near-identical to ym "Keyifsiz bir gününde sana gelecek küçük bir sürpriz ne olsa günün düzelir?"

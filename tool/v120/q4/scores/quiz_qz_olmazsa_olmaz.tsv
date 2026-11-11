@@ -1,0 +1,115 @@
+id	D	M	B	K	G	min	pass	reason
+qz_olmazsa_olmaz	93	91	93	93	90	82	1	baslik net; secenekler "biz" ya da tarafsiz eylem; P6 icin yumusatilmis, aile ve gec kalma gitti
+qz_olmazsa_olmaz#1	94	90	92	95	91	82	1	temel deger, tarafsiz eylem
+qz_olmazsa_olmaz#2	92	90	93	94	92	84	1	"biz" bicimi; P1 onerisinin karsiligi
+qz_olmazsa_olmaz#3	93	92	93	94	92	84	1	P5 ve P7 icin cok guclu, ailelere degil birbirimize
+qz_olmazsa_olmaz#4	94	92	92	94	91	84	1	gercek bir aday; ikilem dogurur
+qz_olmazsa_olmaz#5	94	91	92	95	90	82	1	yetenek olarak yazilmis; P6 icin sinirda ama tarafsiz
+qz_olmazsa_olmaz#6	91	90	93	92	94	86	1	olumlu ve sicak, kimseyi suclamiyor
+qz_olmazsa_olmaz#7	90	90	92	92	93	86	1	tarafsiz eylem; hayal motifi bu sette tek
+qz_olmazsa_olmaz#8	90	91	91	92	92	84	1	P7 onerisi; yakinlik mi alan mi ikilemi canli
+qz_olmazsa_olmaz#9	94	90	91	95	92	84	1	P5 icin aile baskisi baglaminda guclu
+qz_olmazsa_olmaz#10	92	90	92	94	92	84	1	"biz" yetenegi, onarim; suclama yok
+qz_olmazsa_olmaz#11	89	89	91	92	90	82	0	"sonuna kadar" belirsiz; ozur ve barisma yaninda ucuncu onarim, M 89
+qz_olmazsa_olmaz#12	91	92	90	95	92	84	1	Gen Z ve P1 icin gercek aday; agirlik dengesi yeterli
+qz_olmazsa_olmaz#13	95	90	92	96	94	84	1	temel deger; esit agirlikta, kazanmasi dogal ama tartisma acar
+qz_olmazsa_olmaz#14	93	86	90	95	86	78	0	guvenle es anlamli; P6 icin zor donemde yuklu
+qz_olmazsa_olmaz#15	91	90	88	93	86	78	0	P3 icin geleneksel rol hassasiyeti, P6 icin is bolumu kavgasi
+qz_olmazsa_olmaz#16	92	90	93	94	92	84	1	uzaktakiler icin de mecazen calisir
+qz_olmazsa_olmaz#17	90	90	93	93	93	84	1	kabul; herkese uyar
+qz_olmazsa_olmaz#18	92	90	90	94	90	82	1	brifingin ornek bicimi; olumlu ifade, P6 sinirda
+qz_olmazsa_olmaz#19	93	90	91	95	92	84	1	P3 icin cok anlamli, herkese uyar
+qz_olmazsa_olmaz#20	86	87	88	90	88	76	0	Saint-Exupery klisesi; P2 icin cringe
+qz_olmazsa_olmaz#r9_1	90	92	86	93	87	78	0	Buluşmaya zamanında gelmek: 30 yıllık ve evli çiftler buluşmaz (P3, P8 D/K düşük); geç kalma P6 için suçlama tetikleyicisi, daha önce çıkarılmıştı
+qz_olmazsa_olmaz#r9_2	91	90	86	94	82	72	0	Mesajlara çabuk dönmek: telefon odaklı; P6'nın tam kavgası (Burcu bekler, Tolga çekilir), suçlayıcı okunur
+qz_olmazsa_olmaz#r9_3	92	94	90	94	90	82	1	Yemek tuzsuzsa söylemek: dürüstlüğü güldüren somut sahneye çevirir; P4 ziyarette, P3 şakalaşarak tartışır
+qz_olmazsa_olmaz#r9_4	94	92	93	94	92	84	1	Küsken de iyi geceler demek: P5 önerisi; uzakta da evde de olur, onarım dili
+qz_olmazsa_olmaz#r9_5	87	89	90	91	92	82	0	Hobilerimize eşlik etmek: 'hobilerimize' belirsiz (ortak mı birbirimizin mi), D düşük
+qz_olmazsa_olmaz#r9_6	92	93	90	93	92	84	1	Saçma fikre de "olur" demek: oyunbaz, somut; her yaşa uyar, güldürür
+qz_olmazsa_olmaz#r9_7	89	88	89	92	84	76	0	Kafa dinlemeye izin vermek: 'izin' hiyerarşi kokuyor; P6'nın alan kavgasının aynısı (76)
+qz_olmazsa_olmaz#r9_8	91	91	92	90	93	82	1	Bize özel günler uydurmak: ritüel (Fiese); P3 ve P8 için biraz yeni ama gülümsetir
+qz_olmazsa_olmaz#r9_9	92	86	89	90	82	74	0	Bayramları birlikte geçirmek: P5 için hangi aile baskısı, P7 için aile kabulü, P4 için mesafe; G düşük
+qz_olmazsa_olmaz#r9_10	95	85	89	96	90	82	0	"Seni seviyorum" demek: kazananı baştan belli, değer kalıbı ('İyi ki varsın' gibi); Sık sık sarılmak ile aynı sevgi ifadesi
+qz_olmazsa_olmaz#r9_11	94	90	91	95	90	80	1	Sık sık sarılmak: somut, sıcak; P4 buluşunca, P3 ve P8 evde; Seni seviyorum demek atılınca tek sevgi ifadesi
+qz_olmazsa_olmaz#r9_12	88	88	89	91	91	80	0	Dağınık hâlimizi de sevmek: belirsiz (ev mi kişi mi), kabul değeri soyut kalıyor
+qz_olmazsa_olmaz#r9_13	91	89	90	92	86	76	0	"Sonra konuşalım" diyebilmek: kızgınlık bağlamı olmadan kaçınma cümlesi; P6 Burcu için tetikleyici
+qz_olmazsa_olmaz#r9_14	93	89	91	91	88	80	0	Haftada bir baş başa kalmak: Uzun uzun sohbet etmek ile aynı birlikte zaman değeri; P4 ve ailesiyle yaşayan P5 için zor
+qz_olmazsa_olmaz#r9_15	94	90	92	95	94	86	1	Uzun uzun sohbet etmek: her çifte, uzakta da; sarılmak ve hayal kurmakla gerçek ikilem
+qz_olmazsa_olmaz#r9_16	91	88	88	92	85	76	0	İşleri adil bölüşmek: ortak ev ister; P3 rol hassasiyeti, P6 iş bölümü kavgası (daha önce de düştü)
+qz_olmazsa_olmaz#r9_17	93	90	93	93	94	86	1	Birlikte hayal kurmak: her yaşa ve uzaktan da; sıcak
+qz_olmazsa_olmaz#r9_18	90	86	88	90	84	76	0	Para konusunu açık konuşmak: ağır ve gergin; P2 öğrenci, P5 aile, P6 kavga konusu; güldürmez
+qz_olmazsa_olmaz#f2_1	93	92	90	94	91	82	1	Birbirimize takılmak: somut, güldüren davranış; her yaşa ve uzaktan da; P6 kavgalı dönemde 82 ama sevimli; Yemek tuzsuzsa söylemek ve Uzun sohbet ile gerçek ikilem
+qz_olmazsa_olmaz#f2_2	92	90	88	93	84	74	0	Telefonu bir kenara koymak: uzak mesafedeki P4 için bağın kendisi telefon (74); hesap sorma tonu P6 Tolga'yı kaçırır; B/G 90 altı
+qz_olmazsa_olmaz#f2_3	90	87	88	91	87	78	0	Dostlarımızla kaynaşmak: soyut ve olmazsa olmaz için zayıf; P7 arkadaş çevresi, P5 aile hassasiyeti; Herkesin önünde arka çıkmak ile aynı sosyal eksen; M/B/G 90 altı
+qz_olmazsa_olmaz#f2_4	91	93	85	92	82	72	0	Tatlı tatlı kıskanmak: konuşturur ama kıskançlığı olmazsa olmaz yapmak P6 için tetikleyici (72), P7 ve P8 için de tartışmalı; B/G 90 altı
+qz_olmazsa_olmaz#f2_5	91	91	93	92	92	84	1	İlk birbirimize anlatmak: iyi haberi ilk eşe anlatmak (Gable); uzaktan da olur; P5 için aile mi eş mi tatlı tartışması; somut ve konuşturan
+qz_olmazsa_olmaz#f2_6	92	85	90	93	88	80	0	Eski fotoğraflara bakmak: güzel bir ritüel ama olmazsa olmaz değil, eşleşmede hemen elenir; 7 aylık P2 için eski yok; M/G 90 altı
+qz_olmazsa_olmaz#f2_7	93	90	92	93	93	84	1	Küçük hatalara gülüp geçmek: somut, her dinamiğe; Yemek tuzsuzsa söylemek ile karşılaşınca güldüren gerçek ikilem; P6 için yumuşatıcı
+qz_olmazsa_olmaz#f2_8	91	88	88	90	82	72	0	Birlikte tatile çıkmak: bütçe ister (P2), aileyle yaşayan nişanlı P5 için hassas (72), çocuklu P3 için zor; önceki tur tatil varsayımı şikâyeti; M/B/G 90 altı
+qz_olmazsa_olmaz#f2_9	89	90	85	90	86	78	0	Oyunlarda kıyasıya yarışmak: olmazsa olmaz için hafif; P3 ve P8 için yabancı; ekip setiyle çakışıyor; D/B/G 90 altı
+qz_olmazsa_olmaz#f2_10	94	88	90	94	85	76	0	Birlikte yemek pişirmek: aynı mutfak ister, P4 (76) ve aileyle yaşayan P5 için yok; ikilem zayıf; M/G 90 altı
+qz_olmazsa_olmaz#f2_11	93	85	87	95	91	80	0	Sabah günaydın demek: Küsken de iyi geceler demek ile aynı selam ritüeli, eşleşmede tıkanır; M/B 90 altı
+qz_olmazsa_olmaz#f2_12	93	90	87	94	89	80	0	Birlikte tembellik yapmak: elenen Haftada bir baş başa kalmak gibi Uzun uzun sohbet etmek ile aynı birlikte zaman değeri; uzaktaki P4 için zor; B/G 90 altı
+qz_olmazsa_olmaz#f2_13	92	85	88	92	85	76	0	Akşam yürüyüşüne çıkmak: aynı birlikte zaman kümesi; P4 için yok, P5 aile, P3 çocuklarla zor; M/B/G 90 altı
+qz_olmazsa_olmaz#f2_14	87	86	86	90	84	74	0	Ayrı hobilere yer açmak: elenen Kafa dinlemeye izin vermek ve panelin alan tanımak şikâyeti; P6 finalindeki kavganın aynısı (74); yer açmak soyut; D/M/B/G 90 altı
+qz_olmazsa_olmaz#f2_15	93	86	88	92	82	72	0	Birlikte sofraya oturmak: elenen Birlikte yemek pişirmek gibi aynı sofra ister, P4 için yok (72), aileyle yaşayan P5 için zor; M/B/G 90 altı
+qz_olmazsa_olmaz#f2_16	90	86	85	92	84	76	0	Doğum gününü unutmamak: olumsuzla kurulu, P6 için hesap sorma; Bize özel günler uydurmak ile aynı özel gün ekseni; M/B/G 90 altı
+qz_olmazsa_olmaz#f2_17	88	88	91	90	91	82	0	Birlikte yeni şey denemek: genel ve soyut kategori; Saçma fikre de olur demek ile yakın; yeni şeyler denemek daha doğal olurdu; D/M 90 altı
+qz_olmazsa_olmaz#f2_18	91	84	88	92	88	80	0	Verilen sözü tutmak: elenen Sözünde durmak (P5/P7 soyut güven kümesi) ile aynı; eşleşmede ikisi de önemli tıkanması; M/B/G 90 altı
+qz_olmazsa_olmaz#f2_19	90	86	85	90	80	70	0	Ailelerimizle iyi geçinmek: P5 aile baskısı, P7 ailesi kabul etmeyen çift için kırıcı (70), P6 için yük; M/B/G 90 altı
+qz_olmazsa_olmaz#f2_20	90	86	84	92	82	72	0	Mesajlara hemen dönmek: elenen Mesajlara çabuk dönmek ile aynı; P6 için hesap sorma, P8 için telefon (72); M/B/G 90 altı
+qz_olmazsa_olmaz#f2_21	93	90	89	92	86	78	0	Ara sıra baş başa kaçmak: P3 ve P5 sever ama elenen Haftada bir baş başa kalmak gibi Uzun uzun sohbet etmek ile aynı birlikte zaman değeri; P4 için yalnız ziyarette (78); B/G 90 altı
+qz_olmazsa_olmaz#f2_22	89	84	87	90	84	74	0	Kavgada bile sakin konuşmak: P7'nin elenen Kızgınken bile kibar kalmak eleştirisi; soyut erdem, P6 için suçlama okuması (74); D/M/B/G 90 altı
+qz_olmazsa_olmaz#f2_23	90	85	86	90	82	72	0	Para konusunda açık olmak: elenen Para konusunu açık konuşmak ile aynı; P2 ve P6 için hassas (72); M/B/G 90 altı
+qz_olmazsa_olmaz#f2_24	93	91	93	92	90	84	1	Barışmak için ilk adım atmak: panelin önerdiği somut onarım anı; 'kim atar' diye şakalı tartışma açar; Küsken de iyi geceler demek ayrı an
+qz_olmazsa_olmaz#f2_25	93	88	88	92	86	78	0	Eski defterleri açmamak: Küçük hatalara gülüp geçmek ve ilk adım ile üçüncü onarım seçeneği; P6 Tolga için 'hep açıyorsun' suçlaması; M/B/G 90 altı
+qz_olmazsa_olmaz#f2_26	90	86	86	88	84	76	0	Yeri gelince susmayı bilmek: soyut erdem, P6 Burcu için 'sus' okuması; D/M/B/K/G 90 altı
+qz_olmazsa_olmaz#f2_27	87	88	88	88	90	80	0	Ayrı fikirde kalabilmek: soyut değer, kitap dili; eşleşmede güldürmüyor; D/M/B/K 90 altı
+qz_olmazsa_olmaz#f2_28	92	92	92	92	90	84	1	Ara sıra flört etmek: 30 yıllık P8 ve evli P3 için de yaygın deyim, gülüşerek 'en son ne zaman' tartışması; Birbirimize takılmak şaka, bu kur; ayrışıyor
+qz_olmazsa_olmaz#f2_29	92	88	90	92	93	84	0	Ufak şeylere teşekkür etmek: qz_minnet setinin tüm konusu; oyunlar arası tekrar; varsayılan cevap, M 90 altı
+qz_olmazsa_olmaz#f2_30	91	92	92	90	91	84	1	Birbirimize nazlanabilmek: çok Türkçe, oyuncu; 'hangimiz daha nazlı' tartışması; takılmak ve sarılmaktan ayrı; her yaşa ve uzak mesafeye uyar
+qz_olmazsa_olmaz#f2_31	90	90	86	90	86	78	0	Kötü günü kapıda bırakmak: İlk birbirimize anlatmak ile çelişir, P6 Burcu için 'derdini getirme' okuması; ortak ev çağrışımı; B/G 90 altı
+qz_olmazsa_olmaz#f2_32	88	86	88	90	88	80	0	İstediğini açıkça söylemek: soyut iletişim değeri, terapi dili; D/M/B/G 90 altı
+qz_olmazsa_olmaz#f2_33	92	90	90	90	86	74	0	Birbirimizi ailemize övmek: somut ve güldürür ama P7 için aile kabulü hassas (74), P2 aileleri tanımıyor; Herkesin önünde arka çıkmak ile yakın; G 90 altı
+qz_olmazsa_olmaz#f2_34	89	85	84	90	82	72	0	Bazen yalnız kalabilmek: elenen Kafa dinlemeye izin vermek ve Ayrı hobilere yer açmak ile aynı alan değeri; P6 Burcu için uzaklaşma okuması (74), uzaktaki P4 için zaten yalnız (72); soyut değer, güldürmez; M/B/G 90 altı
+qz_olmazsa_olmaz#f2_35	88	84	86	90	86	76	0	Verilen sözü unutmamak: elenen Verilen sözü tutmak ve Sözünde durmak ile eş anlamlı; soyut güven değeri, P6 için hesap sorma (76); D/M/B/G 90 altı
+qz_olmazsa_olmaz#f2_36	91	87	86	91	83	74	0	İşleri adil bölüşmek: r9_16'da aynen elendi; ortak ev ister (P4, P5), P3 rol hassasiyeti, P6 iş bölümü kavgası (74); M/B/G 90 altı
+qz_olmazsa_olmaz#f2_37	86	86	88	88	86	78	0	Hobisine eşlik etmek: kimin hobisi belirsiz ("birbirimizin" değil; elenen Hobilerimize eşlik etmek belirsizliği sürüyor); yorgun P3 ve uzaktaki P4 için zor (78); D/M/B/K/G 90 altı
+qz_olmazsa_olmaz#f2_38	92	86	84	92	82	74	0	Geç kalınca haber vermek: olumsuz an üstüne kurulu; elenen Buluşmaya zamanında gelmek ve Hiç geç kalmamak gibi P6 için hesap sorma (74), P1 Hilal 20:30; uzaktaki P4 için anlamsız; M/B/G 90 altı
+qz_olmazsa_olmaz#f2_39	87	88	88	90	88	80	0	Süslenmeden de rahat olmak: kimin kime karşı rahat olduğu eksik, "rahat olmak" havada kalıyor; elenen Dağınık hâlimizi de sevmek ile aynı kabul değeri; süslenmek P1 ve P8 erkekler için tek taraflı; D/M/B/G 90 altı
+qz_olmazsa_olmaz#f2_40	91	87	89	90	89	82	0	Birlikte yeni şeyler denemek: f2_17'de elenen Birlikte yeni şey denemek ile aynı, yalnız çoğul eki değişti; genel kategori, somut an değil; Saçma fikre de "olur" demek ve keyifli_gun Yeni bir semt keşfetmek ile yakın; M/B/G 90 altı
+qz_olmazsa_olmaz#f2_41	88	88	89	90	86	76	0	Susarken bile rahat olmak: davranış değil hâl, soyut değer; 'rahat olmak' elenen Süslenmeden de rahat olmak gibi havada; Uzun uzun sohbet etmek ile eşleşince P6'nın konuş/çekil kavgasının ta kendisi (76); D/M/B/G 90 altı
+qz_olmazsa_olmaz#f2_42	87	88	90	88	89	80	0	Her yıl bir ilki denemek: f2_17 ve f2_40'ta elenen Birlikte yeni şey(ler) denemek ile aynı yenilik değeri; 'ilki denemek' doğal deyim değil (bir ilki yaşamak); genel kategori, somut an değil; D/M/K/G 90 altı
+qz_olmazsa_olmaz#f2_43	90	90	86	93	88	80	0	Birbirimizden lokma çalmak: somut ve güldürür ama Birbirimize takılmak ile aynı şakalaşma, Yemek tuzsuzsa söylemek ile ikinci yemek şakası; qz_kucuk_jest Son lokmayı bırakmak ile lokma motifi tekrarı; olmazsa olmaz için hafif, eşleşmede hemen elenir; B/G 90 altı
+qz_olmazsa_olmaz#f2_44	93	89	88	94	87	78	0	"Vardım" diye haber vermek: doğal ve P4 için güçlü ama nezaket ritüeli, Küsken de iyi geceler demek ile aynı küçük mesaj kümesi (elenen Sabah günaydın demek gerekçesi); P6 Tolga için takip/hesap okuması (78), elenen Mesajlara hemen dönmek ekseni; M/B/G 90 altı
+qz_olmazsa_olmaz#f2_45	90	88	89	88	85	76	0	Görünce hâlâ heyecanlanmak: davranış değil duygu; Ara sıra flört etmek ile aynı kıvılcım değeri; qz_cekici_huy Anlatırken heyecanlanmak ile kelime tekrarı; 'hâlâ' kavgalı P6 ve 30 yıllık P8 için iğneleyici (76); M/B/K/G 90 altı
+qz_olmazsa_olmaz#f2_46	91	92	85	92	82	72	0	Tatlı tatlı kıskanmak: f2_4'te aynen elendi; kıskançlığı olmazsa olmaz yapmak P6 için tetikleyici (72), P7 ve P8 için tartışmalı; B/G 90 altı
+qz_olmazsa_olmaz#f2_47	89	87	90	88	90	80	0	Tuhaflıklarımızı sevmek: soyut kabul değeri; elenen Dağınık hâlimizi de sevmek ve Süslenmeden de rahat olmak ile aynı küme, Küçük hatalara gülüp geçmek ile yakın; somut an yok; D/M/K 90 altı
+qz_olmazsa_olmaz#f2_48	86	82	86	88	82	74	0	Konuşmadan da rahat olmak: f2_41'de elenen Susarken bile rahat olmak ile eş anlamlı; davranış değil hâl, soyut değer; Uzun uzun sohbet etmek ile eşleşince P6'nın konuş/çekil kavgası (74); D/M/B/K/G 90 altı
+qz_olmazsa_olmaz#f2_49	84	84	88	86	86	78	0	Hevesine ortak olmak: kimin hevesi belirsiz ("birbirimizin" değil; elenen Hobisine eşlik etmek gerekçesi); "hevesine ortak olmak" eğreti kalıp; Saçma fikre de "olur" demek ile aynı destek ekseni; yorgun P3 (78); D/M/B/K/G 90 altı
+qz_olmazsa_olmaz#f2_50	86	84	88	84	82	74	0	İlkleri birlikte yaşamak: f2_17, f2_40, f2_42'de elenen yeni şey/bir ilki denemek ile aynı yenilik değeri; somut an değil; 30 yıllık P8 ve çocuklu P3 için iğneleyici (74), 7 aylık P2 için zaten her şey ilk; D/M/B/K/G 90 altı
+qz_olmazsa_olmaz#f2_51	86	84	88	86	88	80	0	Birbirimize bir şey öğretmek: "bir şey" havada, somut an yok; olmazsa olmaz için hafif, eşleşmede hemen elenir; P6 Tolga için ders verme okuması; D/M/B/K/G 90 altı
+qz_olmazsa_olmaz#f2_52	90	82	86	90	80	72	0	Birlikte yemek yapmak: f2_10'da elenen Birlikte yemek pişirmek ile aynı; aynı mutfak ister, P4 (72) ve aileyle yaşayan P5 için yok; Yemek tuzsuzsa söylemek ile ikinci yemek seçeneği; M/B/G 90 altı
+qz_olmazsa_olmaz#f2_53	88	88	86	88	82	74	0	Durduk yere dans etmek: qz_surpriz f2_8'de elenen Bir anda dansa kaldırmak ile aynı fikir; muhafazakâr P3 ve P6 Tolga için sahne, uzaktaki P4 için yan yanalık ister (74); Ara sıra flört etmek ile aynı kıvılcım; D/M/B/K/G 90 altı
+qz_olmazsa_olmaz#f2_54	84	80	84	88	86	76	0	Fotoğrafını yanında taşımak: kimin fotoğrafı belirsiz ("birbirimizin" değil); cüzdan fotoğrafı P2 için eskimiş (76), P1 için klişe; olmazsa olmaz için hafif, eşleşmede hemen elenir; D/M/B/K/G 90 altı
+qz_olmazsa_olmaz#f2_55	90	86	90	89	86	78	0	Dünkü derdini bugün sormak: kimin derdi belirsiz ("birbirimizin" değil; elenen Hobisine eşlik etmek gerekçesi); İlk birbirimize anlatmak ve Uzun uzun sohbet etmek ile aynı paylaşma/ilgi ekseni; güldürmüyor, oyunbaz ikilem yok; P6 Tolga için takip/hesap okuması (78); M/B/K/G 90 altı
+qz_olmazsa_olmaz#f2_56	86	86	88	88	86	78	0	Hobisine eşlik etmek: f2_37'de aynen elendi; kimin hobisi belirsiz, yorgun P3 ve uzaktaki P4 için zor (78); D/M/B/K/G 90 altı
+qz_olmazsa_olmaz#f2_57	92	89	88	92	85	78	0	Arada bir baş başa kaçmak: f2_21'de elenen Ara sıra baş başa kaçmak ile aynı (yalnız zarf değişti); Uzun uzun sohbet etmek ile aynı birlikte zaman değeri, "Ara sıra flört etmek" ile aynı "ara sıra" kalıbı; P4 için yalnız ziyarette (78); M/B/G 90 altı
+qz_olmazsa_olmaz#f2_58	92	86	84	92	82	74	0	Geç kalınca haber vermek: f2_38'de aynen elendi; olumsuz an üstüne kurulu, P6 için hesap sorma (74), uzaktaki P4 için anlamsız; M/B/G 90 altı
+qz_olmazsa_olmaz#f2_59	90	84	86	92	82	74	0	Günaydını hiç atlamamak: f2_11'de elenen Sabah günaydın demek ile aynı selam ritüeli, Küsken de iyi geceler demek ile eşleşince tıkanır; "hiç atlamamak" kural/hesap tonu, P6 Tolga (74); M/B/G 90 altı
+qz_olmazsa_olmaz#f2_60	90	86	85	91	82	74	0	İşleri yarı yarıya bölüşmek: r9_16 ve f2_36'da elenen İşleri adil bölüşmek ile eş anlamlı; ortak ev ister (P4, P5), P3 rol hassasiyeti, P6 iş bölümü kavgası (74); M/B/G 90 altı
+qz_olmazsa_olmaz#f2_61	90	86	85	90	82	72	0	Sofrada telefonu bırakmak: f2_2'de elenen Telefonu bir kenara koymak ile aynı; ortak sofra ister, uzaktaki P4 için bağın kendisi telefon (72); P6 için hesap sorma; M/B/G 90 altı
+qz_olmazsa_olmaz#f2_62	88	84	84	90	80	72	0	Yıldönümünü unutmamak: f2_16'da elenen Doğum gününü unutmamak ile aynı; olumsuzla kurulu ("unutmamak"), P6 Tolga için hesap sorma (72); Bize özel günler uydurmak ile aynı özel gün ekseni; D/M/B/G 90 altı
+qz_olmazsa_olmaz#f2_63	92	86	84	92	82	74	0	Geç kalınca haber vermek: f2_38 ve f2_58'de aynen elendi (üçüncü kez); olumsuz an üstüne kurulu, P6 için hesap sorma (74), uzaktaki P4 için anlamsız; M/B/G 90 altı
+qz_olmazsa_olmaz#f2_64	88	87	86	88	82	74	0	Dert anlatınca akıl vermemek: olumsuzla kurulu ("vermemek"), olumlu çerçeve kuralına ters; P6'da Burcu anlatır, Tolga çözüm üretir: suçlama okuması (74); İlk birbirimize anlatmak ve Uzun uzun sohbet etmek ile aynı paylaşma ekseni; terapi kitabı dili; D/M/B/K/G 90 altı
+qz_olmazsa_olmaz#f2_65	91	87	89	90	89	82	0	Birlikte yeni şeyler denemek: f2_40'ta aynen elendi (f2_17, f2_42, f2_50 ile aynı yenilik değeri); genel kategori, somut an değil; Saçma fikre de "olur" demek ile yakın; M/B/G 90 altı
+qz_olmazsa_olmaz#f2_66	93	89	91	91	88	80	0	Haftada bir baş başa kalmak: r9_14'te aynen elendi; Uzun uzun sohbet etmek ile aynı birlikte zaman değeri (f2_12, f2_21, f2_57 de aynı gerekçeyle); uzaktaki P4 ve aileyle yaşayan P5 için zor (80); M/G 90 altı
+qz_olmazsa_olmaz#f2_67	87	89	90	91	92	82	0	Hobilerimize eşlik etmek: r9_5'te aynen elendi; 'hobilerimize' belirsiz (ortak mı birbirimizin mi), f2_37 ve f2_56'da da aynı belirsizlik; yorgun P3 ve uzaktaki P4 için zor; D/M 90 altı
+qz_olmazsa_olmaz#f2_68	90	86	85	90	82	72	0	Sofrada telefonu bırakmak: f2_61'de aynen elendi (f2_2 Telefonu bir kenara koymak ile aynı); ortak sofra ister, uzaktaki P4 için bağın kendisi telefon (72), P6 için hesap sorma; M/B/G 90 altı
+qz_olmazsa_olmaz#f2_69	93	89	91	91	88	80	0	Haftada bir baş başa kalmak: r9_14 ve f2_66'da aynen elendi (üçüncü kez); Uzun uzun sohbet etmek ile aynı birlikte zaman değeri; uzaktaki P4 ve aileyle yaşayan P5 için zor (80); M/G 90 altı
+qz_olmazsa_olmaz#f2_70	90	84	88	94	91	80	0	Günü nasıl geçti diye sormak: herkesin varsayılan cevabı, eşleşmede tartışma doğurmuyor; İlk birbirimize anlatmak ve Uzun uzun sohbet etmek ile aynı paylaşma değeri (elenen Dünkü derdini bugün sormak gerekçesi); kimin günü belirsiz; M/B 90 altı
+qz_olmazsa_olmaz#f2_71	88	84	87	88	84	72	0	Sofrada telefonu kaldırmak: f2_2, f2_61 ve f2_68'de elenen Telefonu bir kenara koymak / Sofrada telefonu bırakmak ile aynı; ortak sofra ister, uzaktaki P4 için bağın kendisi telefon (72), P6 için hesap sorma; D/M/B/K/G 90 altı
+qz_olmazsa_olmaz#f2_72	88	86	88	90	85	78	0	Hobisine eşlik etmek: f2_37 ve f2_56'da aynen elendi (üçüncü kez); kimin hobisi belirsiz ("birbirimizin" değil), yorgun P3 ve uzaktaki P4 için zor (78); D/M/B/G 90 altı
+qz_olmazsa_olmaz#f2_73	88	82	84	90	82	74	0	Geç kalınca haber vermek: f2_38, f2_58 ve f2_63'te aynen elendi (dördüncü kez); olumsuz an üstüne kurulu, P6 için hesap sorma (74), uzaktaki P4 için anlamsız; D/M/B/G 90 altı
+qz_olmazsa_olmaz#f2_74	88	90	84	92	85	76	0	Fotoğrafını güzel çekmek: kimin fotoğrafı belirsiz ("birbirimizin" değil; elenen Fotoğrafını yanında taşımak gerekçesi); P2 için komik ama olmazsa olmaz için hafif, P8 ve P3 için yabancı (76), uzaktaki P4 için yalnız ziyarette; D/B/G 90 altı
+qz_olmazsa_olmaz#f2_75	88	87	85	90	84	76	0	Kazağını ödünç almak: kimin kazağı belirsiz ("birbirimizin" değil); aynı dolap ya da ziyaret ister (P4, aileyle yaşayan P5 76), P8 için çocukça; olmazsa olmaz için hafif, Birbirimize nazlanabilmek ile aynı sevimli şımarıklık; D/M/B/G 90 altı

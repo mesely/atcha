@@ -1,0 +1,18 @@
+id	D	M	B	K	G	min	pass	reason
+qz_bas_basa_aksam	92	89	91	92	91	82	0	Başlık ve altyazı kapsayıcı, ama setin bir kısmı soyut ve 'an' çerçevesinin dışında; seçeneklerden ikisi eleniyor, set 16'nın altına düşüyor
+qz_bas_basa_aksam#1	92	86	87	93	92	82	0	Akşamı iple çekmek: akşamın bir anı değil, akşamdan önceki bekleyiş; paralel biçimi bozuyor, eşleşmede zayıf aday
+qz_bas_basa_aksam#2	91	88	91	93	92	84	0	Nihayet baş başa kalmak: başlığın tekrarı gibi okunuyor, eşleşmede tartışma doğurmuyor
+qz_bas_basa_aksam#3	93	90	92	94	94	86	1	Yüzünü görünce gülümsemek: yan yana da görüntülüde de olur; sıcak ve somut
+qz_bas_basa_aksam#4	91	90	91	92	91	84	1	Onun için hazırlanmak: yorgun ebeveyne de uzaktaki çifte de olur; tatlı bir aday
+qz_bas_basa_aksam#5	91	90	91	92	91	84	1	Dertleri kapıda bırakmak: deyim olarak herkese uyar; 'Dertleşip hafiflemek' ile gerçek ikilem
+qz_bas_basa_aksam#6	93	95	90	95	90	82	1	Biraz dedikodu yapmak: gerçek ve komik; P3'te hafif çekince ama sınırda geçiyor
+qz_bas_basa_aksam#7	92	90	93	92	92	85	1	Dertleşip hafiflemek: P6 için değerli, sıcak
+qz_bas_basa_aksam#8	90	88	92	91	92	84	0	Derin bir sohbete dalmak: soyut ve 'Dertleşip hafiflemek'e yakın; Merak 90 altında
+qz_bas_basa_aksam#9	92	90	92	92	93	85	1	Yarını konuşup heveslenmek: herkese uyar, umutlu
+qz_bas_basa_aksam#10	93	93	91	92	94	86	1	Aynı anda aynı şeyi söylemek: komik, somut, her çifte olur
+qz_bas_basa_aksam#11	94	93	91	95	90	82	1	Birbirine takılmak: şakacı ve doğal; P6'da sınırda
+qz_bas_basa_aksam#12	93	92	91	93	93	85	1	Sırayla şarkı açmak: telefonda da olur, somut
+qz_bas_basa_aksam#13	92	90	92	92	93	84	1	Rahatça birlikte susmak: P8 ve P6 için güzel, konuşmayla gerçek ikilem
+qz_bas_basa_aksam#14	93	90	91	93	94	85	1	Saatin geçtiğini unutmak: herkese olur
+qz_bas_basa_aksam#15	93	93	91	94	92	84	1	Konuşurken uyuyakalmak: uzak çiftin de yorgun ebeveynin de anı, komik
+qz_bas_basa_aksam#16	86	90	89	90	88	78	0	İyi geceyi uzattıkça uzatmak: 'iyi geceyi' kalıbı tutuk; aynı yatakta uyuyan 30 yıllık çifte uymuyor (P8 D 78)

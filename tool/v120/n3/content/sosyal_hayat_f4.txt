@@ -1,0 +1,6 @@
+// Neşter IV fill 4
+@ pack=sosyal_hayat tone=light depth=1 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_sh_f4_03 daily construct=curiosity depth=1 te=merak fu=curiosity thread=dostluklar
+tr: Arkadaşlarından hangisi bana en çok benziyor?
+// skor D95 M94 B90 K93 G92 min84

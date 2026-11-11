@@ -64,6 +64,8 @@ class AtchaApp extends ConsumerWidget {
       loveIntimateScenes = intimate;
       loveReroll();
     }
+    // Scenes with or without the Hilo & Selo pair (Ayarlar).
+    loveFigures = ref.watch(sceneFiguresProvider);
     ref.watch(widgetSyncProvider);
     ref.watch(profileLocaleSyncProvider);
     final variant = ref.watch(themeChoiceProvider);

@@ -6924,7 +6924,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayFlowRevealReady => 'Açılmaya hazır';
 
   @override
-  String get todayFlowStart => 'Başla';
+  String get todayFlowStart => 'Isınmayla başla';
 
   @override
   String get todayFlowToQuestion => 'Soruya geç';
@@ -7125,4 +7125,255 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get todayFlowSeeTonight => 'Bu arada bu akşama göz at';
+
+  @override
+  String get todayFlowShortJourney => 'Yolculuk';
+
+  @override
+  String todayFlowJourney(String title) {
+    return 'Yolculuk · $title';
+  }
+
+  @override
+  String get todayFlowSeeJourney => 'Bu arada yolculuk adımına göz at';
+
+  @override
+  String todayTopicLine(String topic) {
+    return 'Bugünün konusu: $topic';
+  }
+
+  @override
+  String get todayJourneyEyebrow => 'Yolculuktan bir adım';
+
+  @override
+  String get todayJourneyStart => 'Adıma geç';
+
+  @override
+  String todayJourneyFresh(int minutes) {
+    return '$minutes dk · tek soru';
+  }
+
+  @override
+  String get todayJourneyOpened => 'Birlikte açtınız';
+
+  @override
+  String todayJourneyPartner(String name) {
+    return '$name cevapladı · sıra sende';
+  }
+
+  @override
+  String get quizTitle => 'Haftanın Quizi';
+
+  @override
+  String get quizUnavailable =>
+      'Bu haftanın quizi henüz hazır değil. Biraz sonra yeniden bakabilirsiniz.';
+
+  @override
+  String get quizAnother => 'Bir quiz daha';
+
+  @override
+  String quizPartnerReady(String name) {
+    return '$name hazır';
+  }
+
+  @override
+  String quizArrived(String name) {
+    return '$name geldi';
+  }
+
+  @override
+  String quizMeta(int size, int total) {
+    return '$size seçenek · $total eşleşme';
+  }
+
+  @override
+  String quizProgress(int played, int total) {
+    return '$played/$total eşleşme';
+  }
+
+  @override
+  String get quizFinal => 'Final';
+
+  @override
+  String get quizSemi => 'Yarı final';
+
+  @override
+  String get quizQuarter => 'Çeyrek final';
+
+  @override
+  String quizLast(int size) {
+    return 'Son $size';
+  }
+
+  @override
+  String get quizStatusReady => 'Hazır';
+
+  @override
+  String get quizStatusHere => 'Burada';
+
+  @override
+  String get quizStatusInvited => 'Davet gitti';
+
+  @override
+  String get quizStatusAway => 'Henüz gelmedi';
+
+  @override
+  String get quizHow =>
+      'Her eşleşmede iki seçenek var. İkiniz aynısını seçince o seçenek bir sonraki tura geçer; ayrı düşerseniz biraz konuşup birlikte karar verirsiniz.';
+
+  @override
+  String get quizReady => 'Hazırım';
+
+  @override
+  String quizReadyWaiting(String name) {
+    return 'Sen hazırsın; $name hazır olunca başlıyor.';
+  }
+
+  @override
+  String get quizApart =>
+      'Ayrı düştünüz. Biraz konuşunca biriniz fikrini değiştirebilir; isterseniz yazı tura da olur.';
+
+  @override
+  String quizWaitingPick(String name) {
+    return '$name henüz seçmedi…';
+  }
+
+  @override
+  String quizPartnerPicked(String name) {
+    return '$name seçimini yaptı. Sıra sende.';
+  }
+
+  @override
+  String get quizPickHint =>
+      'Hangisi sizin için daha önemli? Seçtiğin kartta yüzün belirir.';
+
+  @override
+  String get quizVs => 'ya da';
+
+  @override
+  String get quizChampionEyebrow => 'Bu haftanın kazananı';
+
+  @override
+  String get quizChampionBody =>
+      'İkinizin birlikte seçtiği. Neden bu olduğunu konuşmak ister misiniz?';
+
+  @override
+  String get quizEntryAgain =>
+      'Bu haftanın quizi bitti. Bir tane daha ister misiniz?';
+
+  @override
+  String quizEntryDone(String champion) {
+    return 'Bu haftanın kazananı: $champion. Bir tane daha?';
+  }
+
+  @override
+  String get quizEntryContinue =>
+      'Yarım kalan quiziniz kaldığı yerden devam ediyor.';
+
+  @override
+  String get quizEntryLine =>
+      'İki seçenek, tek kazanan. Her turu ikiniz birlikte seçiyorsunuz.';
+
+  @override
+  String quizInvitedBy(String name) {
+    return '$name seni Haftanın Quizi’ne çağırıyor';
+  }
+
+  @override
+  String get quizJoin => 'Geliyorum';
+
+  @override
+  String inboxQuizInvite(String name) {
+    return '$name seni Haftanın Quizi’ne çağırdı';
+  }
+
+  @override
+  String get capsuleNudgeTitle =>
+      'Bunu bir zaman kapsülüne koymak ister misin?';
+
+  @override
+  String get capsuleNudgeQuiz =>
+      'Bu haftanın seçimini kapsülü açtığınız gün okumak çok tatlı olur.';
+
+  @override
+  String get capsuleNudgeBody =>
+      'Az önce paylaştıklarınız tazeyken gelecekteki ikinize birkaç satır yazmaya ne dersin?';
+
+  @override
+  String capsuleNudgeTopic(String title) {
+    return 'Konu önerisi: $title';
+  }
+
+  @override
+  String get capsuleNudgeButton => 'Kapsüle yazayım';
+
+  @override
+  String get capsuleTopicLabel => 'Ne hakkında yazmak istersin?';
+
+  @override
+  String get capsuleTopicOwn => 'Kendi konum';
+
+  @override
+  String get capsuleTopicOwnHint => 'Konun ne olsun?';
+
+  @override
+  String get todayTomorrowTopic =>
+      'Yarın <i>yeni bir konu</i>. Yeni bir tur sizi bekliyor.';
+
+  @override
+  String get quizCoin => 'Yazı tura atalım';
+
+  @override
+  String get capsuleMomentQuizTitle => 'Haftanın Quizi’nden';
+
+  @override
+  String capsuleMomentQuizPrompt(String champion) {
+    return 'Bu hafta quizde birlikte “$champion” seçtik; bunu açtığımızda…';
+  }
+
+  @override
+  String get todayQuizWaiting => 'Haftanın Quizi bu hafta sizi bekliyor';
+
+  @override
+  String get todayQuizWaitingCta => 'Quize göz at';
+
+  @override
+  String get quizReactionSerious => 'Ciddi misin?';
+
+  @override
+  String get quizReactionConvince => 'İkna et beni';
+
+  @override
+  String get quizReactionYours => 'Tamam, seninki olsun';
+
+  @override
+  String quizReactionFrom(String name, String text) {
+    return '$name: $text';
+  }
+
+  @override
+  String get quizReactionSent => 'Gönderildi';
+
+  @override
+  String get quizApartHint =>
+      'Ayrı yerlerdeyseniz telefonda konuşarak oynamak çok daha keyifli.';
+
+  @override
+  String todayFlowWarmupContinue(int done, int total) {
+    return 'Isınmayı bitir · $done/$total';
+  }
+
+  @override
+  String get todayNextJourney => 'Sırada: yolculuktan bir adım';
+
+  @override
+  String get settingsSceneFigures => 'Sahnelerde Hilo & Selo';
+
+  @override
+  String get settingsSceneFiguresDetail =>
+      'Kapalıyken sahnelerde bir çift yerine küçük kâğıt nesneler görünür. Yalnızca bu telefonda.';
+
+  @override
+  String get quizChampionCoin =>
+      'Finali yazı tura seçti. Sizce doğru mu seçti?';
 }

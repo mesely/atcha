@@ -1,0 +1,122 @@
+id	D	M	B	K	G	min	pass	reason
+qz_cekici_huy	91	89	90	92	88	78	0	başlık P7'nin önerisiyle düzeldi; ama set erdemlerle (dinlemek, hatayı kabul) sevimli huyları karıştırıyor, eşit ağırlık yok; erdemler qz_olmazsa_olmaz ile çakışıyor ve P6'da 'sende bu yok' okuması; en fazla 15 seçenek kalabiliyor
+qz_cekici_huy#1	94	92	92	94	94	86	1	Anlatırken heyecanlanmak: somut, sevimli, herkese uyar
+qz_cekici_huy#2	93	88	90	94	86	76	0	Dikkatle dinleyebilmek: qz_olmazsa_olmaz 'Sonuna kadar dinleyebilmek' tekrarı; P6'da suçlama okuması
+qz_cekici_huy#3	93	92	90	92	93	85	1	Kendi hâline gülebilmek: sıcak, her yaşa uyar
+qz_cekici_huy#4	93	93	90	93	92	85	1	Garsona bile kibar olmak: herkesin bildiği ölçü, 'bile' espri katıyor
+qz_cekici_huy#5	91	85	86	92	92	80	0	Her işi özenle yapmak: iş ahlakı gibi, çekici huy çerçevesinde sönük; P2 kapanır
+qz_cekici_huy#6	92	90	90	93	92	84	1	Herkesin derdine koşmak: gerçek bir ikilem açıyor (iyi mi, yorucu mu)
+qz_cekici_huy#7	93	92	90	94	93	85	1	Her şeye espri bulabilmek: evrensel aday
+qz_cekici_huy#8	93	91	91	93	93	85	1	Kriz anında sakin kalmak: güçlü aday, her dinamiğe uyar
+qz_cekici_huy#9	89	88	88	92	92	82	0	Her şeyi merak edip sormak: söyleyiş eğreti, 'her şeyi sormak' meraklılık değil yapışkanlık da okunur
+qz_cekici_huy#10	90	87	87	92	89	80	0	Bildiğini sabırla anlatmak: öğretmen tonu, ukalalık çağrışımı; çekici huy olarak zayıf
+qz_cekici_huy#11	94	92	91	94	94	86	1	Çocuk gibi sevinebilmek: sıcak, her yaşa uyar
+qz_cekici_huy#12	93	92	93	92	90	80	1	Özlediğini söyleyebilmek: uzak çiftin favorisi; P6'da eşikte
+qz_cekici_huy#13	93	93	91	93	92	84	1	Durup dururken kur yapmak: P3 ve P8 için de doğal deyiş
+qz_cekici_huy#14	91	89	88	92	90	82	0	Yeni şeylere hemen atılmak: 'hemen' düşüncesizlik çağrışımı; Bağ ve Merak 90 altında
+qz_cekici_huy#15	92	89	88	93	92	82	0	Kararlarında net olmak: soğuk ve işyeri gibi; Bağ 90 altında
+qz_cekici_huy#16	93	90	90	93	93	84	1	Zorlukta pes etmemek: güçlü aday
+qz_cekici_huy#17	92	88	90	93	86	76	0	Hatasını kabul edebilmek: qz_olmazsa_olmaz 'Özür dilerim diyebilmek' ile çakışıyor; üçüncü şahıs iyelik; P6'da hesap sorma
+qz_cekici_huy#18	91	87	86	92	84	74	0	Çocuklarla hemen anlaşmak: çocuk varsayımı çağrıştırıyor, çocuk istemeyen ya da isteyemeyen çiftlere dokunur
+qz_cekici_huy#19	91	86	86	93	88	78	0	Arkadan konuşmamak: olumsuz çerçeve ('-mamak'), kural gibi okunuyor
+qz_cekici_huy#20	92	89	88	94	90	80	0	Eli açık olmak: doğal deyiş ama para çağrışımı, öğrenci çiftte sönük; Bağ 90 altında
+qz_cekici_huy	91	90	90	92	90	80	1	başlık doğal; elenmiş erdem seçenekleri çıkınca ağırlık daha eşit; 11 seçenek kaldı, yazar ekleyecek
+qz_cekici_huy#n1	94	92	92	94	94	86	1	Anlatırken heyecanlanmak: somut, sevimli, herkese uyar
+qz_cekici_huy#n2	93	92	90	92	93	85	1	Kendi hâline gülebilmek: sıcak, her yaşa uyar
+qz_cekici_huy#n3	93	93	90	93	92	85	1	Garsona bile kibar olmak: herkesin bildiği ölçü, bile espri katıyor
+qz_cekici_huy#n4	92	90	90	93	92	84	1	Herkesin derdine koşmak: gerçek bir ikilem açıyor
+qz_cekici_huy#n5	93	92	90	94	93	85	1	Kriz anında sakin kalmak: güçlü aday, her dinamiğe uyar
+qz_cekici_huy#n6	94	92	91	94	94	86	1	Çocuk gibi sevinebilmek: sıcak, her yaşa uyar
+qz_cekici_huy#n7	93	93	91	93	92	84	1	Durup dururken kur yapmak: P3 ve P8 için de doğal deyiş
+qz_cekici_huy#n8	93	90	90	93	93	84	1	Zorlukta pes etmemek: güçlü aday
+qz_cekici_huy#n9	93	91	92	93	92	84	1	Küçük şeyleri hatırlamak: somut, sıcak, uzaktan da yaşanır
+qz_cekici_huy#n10	93	90	88	93	90	82	0	Kendinden emin olmak: en klişe cevap, konuşma doğurmuyor; B 90 altında
+qz_cekici_huy#n11	90	88	89	91	87	78	0	Fikrini değiştirebilmek: P6 için hesap sorma okuması; M/B/G 90 altında
+qz_cekici_huy#n12	90	88	89	92	91	82	0	Hayallerin peşinden gitmek: soyut ve klişe; M/B 90 altında
+qz_cekici_huy#n13	92	89	91	92	90	82	0	Sevdiklerine düşkün olmak: Herkesin derdine koşmak ile eş anlamlı; M 90 altında
+qz_cekici_huy#n14	92	91	90	93	90	82	1	Sabahları güler yüzlü olmak: somut, sevimli; uzak çift sabah sesinden bilir
+qz_cekici_huy#n15	90	90	89	92	91	82	0	Bir işe kendini kaptırmak: Anlatırken heyecanlanmak ile aynı tutku; B 90 altında
+qz_cekici_huy#n16	93	91	90	94	90	82	1	Sokak hayvanlarını sevmek: Türkiye'de çok bilinen çekicilik; hayvandan korkan için de olumlu
+qz_cekici_huy#n17	92	90	89	93	88	78	0	Herkesle sohbet edebilmek: içe dönük eşi (P6 Tolga) kırabilir; B/G 90 altında
+qz_cekici_huy#n18	88	89	90	90	90	80	0	Sessizlikte rahat olmak: çeviri kokuyor; D 90 altında
+qz_cekici_huy#n19	91	89	90	93	92	82	0	Gözleriyle gülmek: huy değil yüz özelliği, paralel değil; M 90 altında
+qz_cekici_huy#n20	91	89	87	93	91	80	0	Kendine has bir tarzı olmak: yüzeysel; M/B 90 altında
+qz_cekici_huy#n21	89	88	87	92	86	76	0	Rahatça hayır diyebilmek: P5 aile baskısı, P6 için sızı; D/M/B/G 90 altında
+qz_cekici_huy#n22	91	88	87	92	89	80	0	Utanınca kızarmak: huy değil refleks, P8 için tuhaf; M/B/G 90 altında
+qz_cekici_huy	92	91	90	93	91	82	1	başlık doğal, alt başlık davet ediyor; yeni 11 seçenekten yalnız 1i geçti: 12 seçenek, yazar ekleyecek
+qz_cekici_huy#n12	88	91	89	92	93	80	0	Bulaşıcı kahkahalar atmak: söyleyiş eğreti (bulaşıcı bir kahkahası olmak), huy değil özellik; Kendi hâline gülebilmek ile yakın; D/B 90 altında
+qz_cekici_huy#n13	90	91	87	93	88	78	0	İştahla yemek yemek: sevimli ama beden ve yeme hassasiyeti; B/G 90 altında
+qz_cekici_huy#n14	93	91	90	93	91	82	1	Eli her işe yatkın olmak: oturmuş deyiş, her kuşak ve her çift için somut bir aday
+qz_cekici_huy#n15	91	89	88	91	85	76	0	Bir anda yola çıkabilmek: çocuklu ve aileyle yaşayan çift yapamaz, sende yok okuması; keyifli_gun Hiç plansız yola çıkmak tekrarı
+qz_cekici_huy#n16	85	87	87	90	90	78	0	Hep bir B planı olmak: dil bozuk (B planının olması), Kriz anında sakin kalmak ile eş anlamlı; D/M/B 90 altında
+qz_cekici_huy#n17	89	89	89	91	91	82	0	İnsanları iyi okuyabilmek: okumak kullanımı çeviri kokuyor, P8 için yabancı, soyut; D/M/B 90 altında
+qz_cekici_huy#n18	91	88	88	92	92	82	0	Hep yeni bir şey öğrenmek: soyut, elenen meraklılık seçeneğinin tekrarı; M/B 90 altında
+qz_cekici_huy#n19	90	87	87	92	90	80	0	Alçakgönüllü kalabilmek: soyut erdem, Garsona bile kibar olmak ile yakın; M/B 90 altında
+qz_cekici_huy#n20	91	91	91	91	86	76	0	Duygulanınca ağlayabilmek: dokunaklı ama P3 ve P8 erkeklerinde baskı, P6 Tolga için sızı; G 90 altında
+qz_cekici_huy#n21	88	88	88	91	87	78	0	Başkasını gönülden övmek: başkasını belirsiz ve kıskançlık okuması, iltifat setiyle yakın; D/M/B/G 90 altında
+qz_cekici_huy#n22	92	89	88	92	93	82	0	Sessizce iyilik yapmak: Herkesin derdine koşmak ile eş anlamlı; M/B 90 altında
+qz_cekici_huy	92	91	90	93	91	82	1	başlık ve alt başlık doğal; yeni 10 seçeneğin hiçbiri geçmedi, çoğu daha önce elenen fikirlerin yeni söyleyişi; 12 seçenek kaldı, yazar ekleyecek
+qz_cekici_huy#n13	92	88	87	92	85	76	0	Yanıldığını kabul edebilmek: elenen Hatasını kabul edebilmek ile aynı; qz_olmazsa_olmaz Özür dilerim diyebilmek ile çakışıyor; P6 hesap sorma; M/B/G 90 altında
+qz_cekici_huy#n14	91	87	86	92	84	74	0	Çocuklarla hemen kaynaşmak: elenen Çocuklarla hemen anlaşmak ile aynı; çocuk istemeyen ya da isteyemeyen çiftlere (P7) dokunur; M/B/G 90 altında
+qz_cekici_huy#n15	93	91	88	94	89	82	0	Düğünde halaya ilk kalkmak: somut ve eğlenceli ama içe dönük eşte (P6 Tolga) sende yok okuması, P7 için düğün hassas; Bağ zayıf, B/G 90 altında
+qz_cekici_huy#n16	90	88	87	92	87	78	0	Göz göze gelince kızarmak: elenen Utanınca kızarmak ile aynı; huy değil refleks, P8 için tuhaf; M/B/G 90 altında
+qz_cekici_huy#n17	92	87	89	93	85	76	0	Can kulağıyla dinlemek: elenen Dikkatle dinleyebilmek ile aynı; çekici huy değil erdem; P6'da sen dinlemiyorsun okuması; M/B/G 90 altında
+qz_cekici_huy#n18	92	88	89	92	84	76	0	Tartışmayı tatlıya bağlamak: qz_olmazsa_olmaz Barışmayı bilmek ile eş anlamlı; P6 kavgalı dönemde sızı; M/B/G 90 altında
+qz_cekici_huy#n19	90	88	88	92	89	80	0	Lokmasını bile paylaşmak: Herkesin derdine koşmak ile eş anlamlı (elenen Eli açık olmak, Sessizce iyilik yapmak gibi); üçüncü şahıs iyelik; M/B/G 90 altında
+qz_cekici_huy#n20	90	88	88	92	88	78	0	Yeni bir şeye olur demek: elenen Yeni şeylere hemen atılmak ve Bir anda yola çıkabilmek tekrarı; çocuklu ve aileyle yaşayan çiftte sende yok okuması; M/B/G 90 altında
+qz_cekici_huy#n21	90	91	87	93	88	78	0	İştahla yemek yemek: önceki turda aynen elendi; beden ve yeme hassasiyeti; B/G 90 altında
+qz_cekici_huy#n22	91	86	86	92	87	78	0	İşini severek yapmak: elenen Her işi özenle yapmak gibi iş çerçevesi; öğrenci ve işsiz çifte uymaz; Anlatırken heyecanlanmak ile aynı tutku; M/B/G 90 altında
+qz_cekici_huy	92	91	90	93	91	82	1	başlık ve alt başlık doğal, set sevimli huylarda dengeli; yeni 10 seçenekten 1i geçti: 13 seçenek, yazar ekleyecek
+qz_cekici_huy#n13	94	88	89	94	90	82	0	Tatlı dilli olmak: soyut, Garsona bile kibar olmak ile aynı yumuşaklık fikri; qz_olmazsa_olmaz Kızgınken bile kibar kalmak ile yakın; M/B 90 altında
+qz_cekici_huy#n14	93	90	88	93	87	78	0	Dobra dobra konuşmak: P6 Tolga ve P3 için kırıcılık çağrışımı; qz_olmazsa_olmaz Zor da olsa doğruyu söylemek ile çakışıyor; B/G 90 altında
+qz_cekici_huy#n15	94	90	88	94	87	78	0	Herkesi güldürebilmek: herkesi odağı bizden kaydırıyor, içe dönük eşte (P6) sende yok okuması; qz_iltifat Beni en çok sen güldürürsün ile aynı motif; B/G 90 altında
+qz_cekici_huy#n16	91	88	88	92	90	80	0	Haksızlığa ses çıkarmak: ağır erdem, sevimli huylarla eşit ağırlıkta değil (setin eski elenme nedeni); Garsona bile kibar olmak ile aynı ahlak işareti; M/B 90 altında
+qz_cekici_huy#n17	93	91	90	93	91	84	1	Akışına bırakabilmek: oturmuş deyiş, imkân değil tavır olduğu için çocuklu ve aileyle yaşayan çifte de uyar; plancı eşle gerçek, tatlı bir ikilem
+qz_cekici_huy#n18	92	87	88	93	92	82	0	Plan yapmayı sevmek: çekici huy olarak sönük, elenen Kararlarında net olmak gibi iş yeri tonu; M/B 90 altında
+qz_cekici_huy#n19	93	86	86	92	88	76	0	Misafirperver olmak: P2 için teyze huyu, ev ve ağırlama ister; aileyle yaşayan ve öğrenci çifte uzak; M/B/G 90 altında
+qz_cekici_huy#n20	90	88	89	92	91	82	0	Eski dostlukları sürdürmek: sürdürmek yazı dili; Arayıp hatır sormak ile aynı bağlılık fikri; M/B 90 altında
+qz_cekici_huy#n21	92	87	87	93	92	82	0	Her şeyin tadını çıkarmak: soyut, Çocuk gibi sevinebilmek ile eş anlamlı; M/B 90 altında
+qz_cekici_huy#n22	91	87	87	93	86	76	0	Arayıp hatır sormak: kimin hatırı belli değil, üçüncü şahıs ima eder; Herkesin derdine koşmak ile eş anlamlı; P7 soğuk aile hassasiyeti; M/B/G 90 altında
+qz_cekici_huy	92	91	90	93	91	82	1	başlık ve alt başlık doğal, set sevimli huylarda dengeli; yeni 9 seçenekten 1i geçti: 14 seçenek, yazar ekleyecek
+qz_cekici_huy#n14	94	91	90	94	92	84	1	Hazırcevap olmak: oturmuş deyiş, her yaşa ve her çifte uyar; Akışına bırakabilmek ve Kendi hâline gülebilmek ile gerçek, tatlı bir ikilem
+qz_cekici_huy#n15	92	88	87	93	85	76	0	Güzel yemek yapabilmek: huy değil beceri; P3 ve P5te kadına yemek beklentisi çağrışımı, Eli her işe yatkın olmak ile aynı beceri ekseni; M/B/G 90 altında
+qz_cekici_huy#n16	91	88	88	92	92	82	0	Hep yeni şey öğrenmek: önceki turda elenen Hep yeni bir şey öğrenmek ile aynı; soyut; M/B 90 altında
+qz_cekici_huy#n17	92	89	88	93	86	76	0	Herkesle sohbet edebilmek: önceki turda aynen elendi; içe dönük eşte (P6 Tolga) sende yok okuması, herkes odağı bizden kaydırıyor; M/B/G 90 altında
+qz_cekici_huy#n18	90	88	87	92	87	78	0	Her şeyi planlayabilmek: elenen Plan yapmayı sevmek tekrarı; her şeyi kontrolcülük çağrışımı, P6 için sızı; qz_ekip Bir yolculuğu planlamak ile yakın; M/B/G 90 altında
+qz_cekici_huy#n19	90	87	85	92	86	76	0	Güzel giyinmeyi bilmek: yüzeysel ve bütçe ister, elenen Kendine has bir tarzı olmak tekrarı; P3 ve P8 için görünüş çerçevesi; M/B/G 90 altında
+qz_cekici_huy#n20	92	90	88	92	89	80	0	Büyük hayaller kurmak: soyut, Anlatırken heyecanlanmak ile aynı coşku fikri; qz_olmazsa_olmaz Hayalleri ciddiye almak ile çakışıyor; P6da laf ile iş okuması; B/G 90 altında
+qz_cekici_huy#n21	90	87	87	92	90	80	0	Alçakgönüllü kalabilmek: önceki turda aynen elendi; soyut erdem, Garsona bile kibar olmak ile yakın; M/B 90 altında
+qz_cekici_huy#n22	91	87	86	92	85	76	0	Eli açık olmak: önceki turlarda elendi; para hassasiyeti, öğrenci ve dar bütçeli çifte sende yok okuması; Herkesin derdine koşmak ile yakın; M/B/G 90 altında
+qz_cekici_huy	92	91	90	93	91	82	1	başlık ve alt başlık doğal, set sevimli huylarda dengeli; yeni 8 seçenekten hiçbiri geçmedi, çoğu önceki turlarda elenenlerin yeni söyleyişi; 14 seçenek, yazar ekleyecek
+qz_cekici_huy#n15	91	87	86	92	85	76	0	İşini aşkla yapmak: elenen İşini severek yapmak ile aynı; öğrenci ve işsiz çifte uymaz; Anlatırken heyecanlanmak ile aynı tutku; M/B/G 90 altında
+qz_cekici_huy#n16	92	87	86	92	82	72	0	Çocuklarla çabucak kaynaşmak: iki kez elenen Çocuklarla hemen anlaşmak/kaynaşmak ile aynı; çocuk istemeyen ya da isteyemeyen çiftlere (P7) dokunur; M/B/G 90 altında
+qz_cekici_huy#n17	90	86	85	91	85	76	0	Kendine özen göstermek: soyut, görünüş çağrışımı (elenen Güzel giyinmeyi bilmek ekseni); yorgun ebeveyn P3te sende yok okuması; M/B/G 90 altında
+qz_cekici_huy#n18	92	88	89	92	90	80	0	Her konuda sohbet edebilmek: elenen Herkesle sohbet edebilmek ile yakın; Anlatırken heyecanlanmak ve Hazırcevap olmak ile üçüncü sohbet huyu, eşit ağırlık ve eş anlam sorunu; M/B 90 altında
+qz_cekici_huy#n19	90	88	87	92	86	76	0	Her şeyi bir kez denemek: elenen Yeni şeylere hemen atılmak/Yeni bir şeye olur demek tekrarı; Akışına bırakabilmek ile yakın; her şey P3 ve P8 için risk çağrışımı; M/B/G 90 altında
+qz_cekici_huy#n20	88	87	86	90	86	78	0	Kendi yolunu çizebilmek: soyut, kalıp söz; P5 aile baskısında taraf tutma okuması; D/M/B/G 90 altında
+qz_cekici_huy#n21	89	86	85	91	85	76	0	Dedikoduya hiç girmemek: olumsuzla kurulu, yapmamak üzerinden; üçüncü kişileri sokuyor; elenen Haksızlığa ses çıkarmak gibi ahlak işareti, Garsona bile kibar olmak ile aynı eksen; D/M/B/G 90 altında
+qz_cekici_huy#n22	87	89	86	91	90	80	0	Bulaşıcı kahkahalar atmak: önceki turda aynen elendi; söyleyiş eğreti, huy değil özellik; Kendi hâline gülebilmek ile yakın; D/M/B 90 altında
+qz_cekici_huy#f2_1	90	92	86	92	89	80	0	Şarkı sözlerini uydurmak: komik ama şarkı motifi panelin tekrar şikâyeti (P1); çekici huydan çok tuhaflık; B/G 90 altı
+qz_cekici_huy#f2_2	89	86	85	91	86	78	0	Yolu hiç kaybetmemek: olumsuzla kurulu, "hiç" mutlak; P6 için kıyas; iltifat setinde yol bulma adayıyla çakışıyor; D/M/B/G 90 altı
+qz_cekici_huy#f2_3	90	90	85	92	88	80	0	Taklit yapabilmek: elenen Herkesi güldürebilmek ile aynı; Hazırcevap olmak ile üçüncü mizah huyu; gülme setindeki taklit önerileriyle çakışıyor; B/G 90 altı
+qz_cekici_huy#f2_4	92	90	85	92	87	78	0	Pazarlık yapabilmek: qz_ekip'teki Pazarlıkta rol kesmek ile oyunlar arası tekrar; para çağrışımı, P2 ve P6 için hassas; B/G 90 altı
+qz_cekici_huy#f2_5	88	85	84	91	84	74	0	Hep güzel kokmak: elenen Güzel giyinmeyi bilmek gibi görünüş ekseni; P3 için mahrem, yorgun ebeveyne sende yok okuması; D/M/B/G 90 altı
+qz_cekici_huy#f2_6	89	88	84	92	83	74	0	Hiç geç kalmamak: olumsuzla kurulu; elenen Buluşmaya zamanında gelmek ile aynı; P1 (Hilal 20:30) ve P6 için hesap sorma; D/M/B/G 90 altı
+qz_cekici_huy#f2_7	88	91	85	91	88	78	0	Yanında atıştırmalık taşımak: sevimli ama çeken huy değil alışkanlık; söyleyiş eğreti, P8 için "atıştırmalık" yabancı; D/B/G 90 altı
+qz_cekici_huy#f2_8	90	89	82	92	88	78	0	Her yerde uyuyabilmek: komik ama çekicilikle ilgisi yok, şaka seçeneği; ağırlık eşit değil; M/B/G 90 altı
+qz_cekici_huy#f2_9	91	88	85	92	86	78	0	Mutfakta döktürmek: elenen Güzel yemek yapabilmek ile aynı; Eli her işe yatkın olmak ile beceri ekseni; P8 için 'döktürmek' argoya yakın; M/B/G 90 altı
+qz_cekici_huy#f2_10	90	88	84	91	86	76	0	Her şarkıya eşlik etmek: şarkı motifi tekrarı (P1 şikâyeti, elenen Şarkı sözlerini uydurmak); P3 için sahne; M/B/G 90 altı
+qz_cekici_huy#f2_11	90	84	88	91	84	76	0	Hatasını kabul edebilmek: önceki turda elendi; erdem, qz_olmazsa_olmaz ile çakışıyor, P6 için sende yok okuması (76); M/B/G 90 altı
+qz_cekici_huy#f2_12	90	85	85	91	80	70	0	Çocuklarla hemen anlaşmak: üç kez elendi; çocuk isteği/varlığı varsayımı, P7 ve çocuk istemeyen çift için hassas (70); M/B/G 90 altı
+qz_cekici_huy#f2_13	90	90	86	92	86	78	0	Her şeyi önceden planlamak: elenen Her şeyi planlayabilmek ve Plan yapmayı sevmek ile aynı; P6 için kontrol okuması; B/G 90 altı
+qz_cekici_huy#f2_14	92	92	86	92	86	78	0	Hesabı kapmaya çalışmak: komik ve Türkçe ama para çağrışımı (elenen Eli açık olmak ve Pazarlık yapabilmek gerekçesi); öğrenci P2 ve P6 için hassas (78); B/G 90 altı
+qz_cekici_huy#f2_15	90	90	84	92	86	78	0	Herkesin taklidini yapmak: elenen Taklit yapabilmek ile aynı; Hazırcevap olmak ve Kendi hâline gülebilmek yanında üçüncü mizah huyu; B/G 90 altı
+qz_cekici_huy#f2_16	90	85	85	91	82	72	0	Ailesine düşkün olmak: elenen Sevdiklerine düşkün olmak ile aynı; P5 aile baskısı ve P6 için tetikleyici (72); M/B/G 90 altı
+qz_cekici_huy#f2_17	92	93	90	92	92	84	1	Hediyeyi saklayamamak: somut, komik huy, herkesin bir örneği var; Çocuk gibi sevinebilmek genel neşe, bu belirli bir an; gerçek ikilem
+qz_cekici_huy#f2_18	90	91	88	91	90	80	0	İyi kaybedebilmek: oyunda güzel ama soyut erdeme kayıyor, P6 'sen kötü kaybedersin' iğnesi; B 90 altı
+qz_cekici_huy#f2_19	91	89	88	90	92	82	0	Sesli sesli düşünmek: çekici mi sinir bozucu mu belirsiz, eşleşmede hafif; M/B 90 altı
+qz_cekici_huy#f2_20	90	86	88	90	90	80	0	Hep iyi tarafından bakmak: soyut iyimserlik; Akışına bırakabilmek ve Kriz anında sakin kalmak ile aynı küme; M/B 90 altı
+qz_cekici_huy#f2_21	86	84	88	86	86	76	0	Yardım istemeyi bilmek: soyut erdem, terapi dili, P6 'sende bu yok' okuması; elenen erdemler gerekçesi; hepsi 90 altı
+qz_cekici_huy#f2_22	91	92	92	90	92	84	1	Saçma soruları ciddiye almak: ikiniz hakkında, gülümseten somut huy; Hazırcevap olmak hızlı cevap, bu sabırlı ciddiyet; ayrışıyor
+qz_cekici_huy#f2_23	93	92	87	93	92	84	0	Her yerde tanıdık çıkmak: komik ve Türkçe ama başkalarıyla ilgili, elenen Herkesle sohbet edebilmek ile yakın; B 90 altı
+qz_cekici_huy#f2_24	90	90	88	90	89	80	0	Kendi kendine dans etmek: Çocuk gibi sevinebilmek ve Kendi hâline gülebilmek ile aynı neşe kümesi; P3 ve P8 için hafif tuhaf; B/G 90 altı

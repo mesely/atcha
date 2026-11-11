@@ -1,0 +1,41 @@
+# gb_ro_r1_romantik_hava pack=romantik guide=none construct=self_disclosure
+title: Bize yakışan hava
+lead: Kimine sağanak yağmur, kimine ilk kar, kimine sıcak bir yaz gecesi romantik gelir.
+tr: Hangi havada yanımda olmak sana en romantik gelir?
+together: Bu akşam pencereden bakıp bugünün havasına on üzerinden bir romantiklik notu verebilirsiniz; ayrı şehirlerdeyseniz iki havayı karşılaştırırsınız.
+// skor D93 M92 B91 K93 G94 min85
+
+# gb_ro_r5_sesimin_hali pack=romantik guide=none construct=responsiveness
+title: Sesimin en sevdiğin hâli
+lead: Bazen ne söylendiğinden çok, nasıl söylendiği akılda kalır.
+tr: Sesimin en çok hoşuna giden hâli hangisi?
+together: Şimdi o sesle birbirinize tek bir cümle söyleyebilirsiniz; uzaktaysanız bir sesli mesaj da olur.
+// skor D92 M94 B93 K91 G94 min85
+
+# gb_ro_r6_serefine pack=romantik guide=none construct=shared_meaning
+title: İkimizin şerefine
+lead: Bir bardak kaldırmak için büyük bir gün gerekmez; küçük bir sebep yeter.
+tr: İkimiz için bir bardak kaldırsan, neyin şerefine kaldırırdın?
+together: Elinizde ne varsa, bir bardak çay bile olur, iki sebep için de şimdi bardak kaldırabilirsiniz; uzaktaysanız bardakları ekranda tokuşturmak da olur.
+// skor D93 M94 B94 K92 G93 min85
+
+# gb_ro_r8_bir_dakikalik_randevu pack=romantik guide=none construct=play
+title: Bir dakikalık randevu
+lead: Romantik bir an için bazen bütün bir akşam değil, iyi kullanılmış tek bir dakika yeter.
+tr: Sadece bir dakikalık bir randevumuz olsa, o dakikayı nasıl geçirmek isterdin?
+together: O dakikaları şimdi yaşayabilirsiniz: önce birinin, sonra diğerinin dakikası; telefonda da olur.
+// skor D93 M94 B93 K92 G94 min85
+
+# gb_ro_f1_ilk_saniye pack=romantik guide=none construct=responsiveness thread=kucuk_rituellerimiz
+title: İlk saniye
+lead: Buluşunca ya da telefonu açınca geçen ilk birkaç saniye, akşamın geri kalanının tonunu belirler.
+tr: Buluştuğumuzda ya da telefonu açtığımızda ilk ne olması hoşuna gidiyor?
+together: O ilk saniyeyi şimdi baştan yaşayabilirsiniz: biriniz odadan çıkıp yeniden girer ya da aramayı kapatıp yeniden açarsınız.
+// skor D93 M93 B93 K92 G94 min86
+
+# gb_ro_g7_siradan_bir_soru pack=romantik guide=none construct=responsiveness thread=sevildigini_hissetmek
+title: Sıradan bir soru
+lead: "Yemek yedin mi?", "Vardın mı?"; sevgi bazen en sıradan sorunun içine saklanır.
+tr: Benden duyunca sevildiğini hissettiğin sıradan bir soru hangisi?
+together: Sırayla o soruyu şimdi birbirinize sorabilirsiniz; cevap bu sefer her zamankinden bir cümle uzun olur.
+// skor D95 M93 B95 K94 G96 min87

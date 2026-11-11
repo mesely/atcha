@@ -1,0 +1,7 @@
+// Neşter IV refill 1 — arzu
+@ pack=arzu tone=flirty depth=2 construct=sexual_communication te=flört fu=curiosity
+
+# v120_n3_ar_w2_01 daily construct=sexual_communication depth=1 te=flört fu=action
+tr: Bir dahaki sefere kapıyı açtığımda seni nasıl karşılamamı isterdin?
+// skor D93 M95 B93 K93 G93 min85
+

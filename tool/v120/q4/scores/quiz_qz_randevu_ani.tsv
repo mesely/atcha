@@ -1,0 +1,22 @@
+id	D	M	B	K	G	min	pass	reason
+qz_randevu_ani	90	91	92	92	90	80	1	"sevgili/randevu" yok, baş başa akşam evlilere de uyar; alt başlık "baş başa"yı tekrar ediyor
+qz_randevu_ani#1	92	90	90	94	92	84	1	beklenti; deyim doğal, herkes tanır
+qz_randevu_ani#2	90	90	91	93	90	80	1	karşılaşma anı; evli çift için de işten buluşma olarak geçerli
+qz_randevu_ani#3	88	88	90	93	84	76	0	"Onu uzaktan görmek" ile aynı karşılaşma anı; P3 için açık alanda sarılma
+qz_randevu_ani#4	95	91	94	96	94	88	1	evrensel, en güçlü adaylardan
+qz_randevu_ani#5	94	92	93	96	94	88	1	evrensel, sıcak
+qz_randevu_ani#6	90	86	88	95	90	80	0	küçük jest setindeki "Yolda elini tutmak" ile aynı; setler arası tekrar
+qz_randevu_ani#7	93	96	90	94	91	82	1	çok Türk, güldürür; para varsaymıyor
+qz_randevu_ani#8	93	93	91	95	92	84	1	eğlenceli ve tanıdık
+qz_randevu_ani#9	92	90	91	94	92	84	1	akşamın sonu; her yaşa uyar
+qz_randevu_ani#10	90	91	90	92	90	80	1	fasıldan arabaya her çiftte var; sınırda geçer
+qz_randevu_ani#11	90	90	92	92	90	80	1	romantik ama sakin; P6 için rahat
+qz_randevu_ani#12	91	91	90	94	91	82	1	kaçamak hissi; her çifte uyar
+qz_randevu_ani#13	95	92	92	96	95	88	1	panelin önerisi; çok doğal
+qz_randevu_ani#14	91	90	90	94	91	82	1	somut, mevsimlik ama tanıdık
+qz_randevu_ani#15	88	86	88	90	80	70	0	baş başa bir akşamın anı değil; birlikte yaşayan ya da evli çiftlere uymuyor; başka sete ait
+qz_randevu_ani#16	91	90	93	94	93	84	1	P8 bayılır; Gen Z için de geçerli
+qz_randevu_ani#17	93	94	91	94	92	84	1	eğlenceli, somut, evrensel
+qz_randevu_ani#18	92	90	92	95	92	84	1	devam isteği; sıcak
+qz_randevu_ani#19	87	88	93	90	90	80	0	cümle hantal; "Sohbete dalıp gitmek" ve "Eski günleri yâd etmek" ile aynı sohbet alanı
+qz_randevu_ani#20	91	87	89	93	90	80	0	klişe romantik an; şehirde çoğu çift için gerçekçi değil; ikilem zayıf

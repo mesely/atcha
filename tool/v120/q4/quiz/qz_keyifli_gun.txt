@@ -1,0 +1,19 @@
+# qz_keyifli_gun size=16
+title: Birlikte en keyifli boş gün
+subtitle: Bir gün tamamen ikinize kalsa, en çok hangisi keyif verirdi?
+- Kafe kafe gezmek
+- Erkenden doğaya kaçmak
+- Kahvaltıyı akşama bağlamak
+- Sahilde çay içmek
+- Yeni bir semt keşfetmek
+- Bir müzede kaybolmak
+- Pazara birlikte gitmek
+- Hiç plansız yola çıkmak
+- Sokak lezzetlerini denemek
+- Gece yarısı çorbaya çıkmak
+- Saatlerce yürüyüp konuşmak
+- Bir konsere gitmek
+- Gece yıldız izlemek
+- Kaplıcaya gitmek
+- Parkta piknik yapmak
+- Çocukluk sokaklarını gezmek

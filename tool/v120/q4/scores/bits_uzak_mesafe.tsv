@@ -1,0 +1,13 @@
+id	D	M	B	K	G	min	pass	reason
+gb_aradaki_kilometreler_1	90	94	93	93	92	85	1	özlemi taşıyan çok doğal soru; lead ve together biraz ilgisiz ama doğal
+gb_aradaki_kilometreler_2	94	92	91	94	92	86	1	sade, kavuşmaya bakar, hemen cevaplanır
+gb_arama_enerjisi_1	89	90	92	90	92	84	0	"haber gelmesi iyi gelir" çift gelmek, düz
+gb_arama_enerjisi_2	93	93	93	93	92	86	1	sevimli ve uzaktan cevaplanır; together küçük
+gb_ziyaret_yolu_1	91	94	93	86	88	80	0	yalnızca bir taraf yol yapıyorsa diğeri cevaplayamaz; lead karışık
+gb_ziyaret_yolu_2	92	93	93	92	92	85	1	kavuşma anı; tempo farkını merakla açar
+gb_um_ayni_anda	89	90	92	90	92	84	0	"en sevdiğin ... ne olurdu" kırık cümle
+gb_um_geri_sayimin_tadi	88	89	92	87	92	82	0	"ritüel" kitap dili; yaratıcı efor ister
+gb_um_kutudan_ne_ciksin	93	93	91	92	92	85	1	somut, tatlı, eşin isteği merak ettirir; mektup da yeter
+gb_um_gunumden_bir_ses	88	92	91	86	92	80	0	eşin gününün seslerini bilmeden cevap zor
+gb_um_ziyaret_cantasi	92	89	86	89	90	82	0	hafif; bağ zayıf, gelen tarafı varsayar
+gb_um_ayrilik_gunu	92	88	93	88	92	82	0	önemli ama çözüm sorusu; merak orta

@@ -1,0 +1,7 @@
+// Neşter IV fill 3
+@ pack=iletisim tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_il_f3_04 daily construct=self_expansion depth=1 te=merak fu=curiosity thread=uzun_sohbetler
+tr: Benimle konuştuktan sonra fikrin değişen bir şey ne oldu?
+// skor D92 M93 B93 K90 G94 min84
+

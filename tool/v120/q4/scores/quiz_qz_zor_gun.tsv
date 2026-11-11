@@ -1,0 +1,24 @@
+id	D	M	B	K	G	min	pass	reason
+qz_zor_gun	92	90	89	94	91	82	0	başlık doğal; altyazı "insanın" diye genele kayıyor, setin yarısı ikinizle ilgisiz tek kişilik rahatlıklar; eşanlamlı çiftler (sarılma/omuz, mesaj/ses, çorba/sürpriz yemek) ve video seçeneği; 16 temiz aday kalmıyor (12)
+qz_zor_gun#1	94	92	95	95	90	81	1	Uzun, sessiz bir sarılma: sıcak; P4 için ancak buluşunca ama yine de gerçek bir aday
+qz_zor_gun#2	94	93	94	94	94	86	1	Akıl vermeyen bir kulak: çok gerçek, P6 dinamiğini güzel açar
+qz_zor_gun#3	95	92	90	96	95	85	1	Sıcak bir çorba: yerli, her yaşa uyar, eş yapabilir
+qz_zor_gun#4	94	91	94	95	95	86	1	"Yanındayım" diyen bir mesaj: uzak mesafeye ve yoğun çiftlere uyar
+qz_zor_gun#5	91	86	86	92	84	76	0	Uzun bir telefon konuşması: aynı evdekiler için kiminle olduğu belirsiz (P3/P8), uzaktakiler için "Yanındayım" mesajına yakın
+qz_zor_gun#6	95	94	91	95	95	86	1	Bir kahkaha krizi: herkese uyar, neşeli
+qz_zor_gun#7	93	93	90	95	93	84	1	Sıcak duş ve pijama: komik ve gerçek, eşin bilmesi işe yarar
+qz_zor_gun#8	92	94	90	94	93	84	1	Gizli çikolata zulası: tatlı ve gülümsetir
+qz_zor_gun#9	93	89	90	94	92	82	0	Erkenden derin bir uyku: herkesin hayali ama ikinizle ilgisi zayıf, eşin cevabını merak ettirmiyor; M 90 altı
+qz_zor_gun#10	91	94	91	93	90	82	1	Koşulsuz bir "Haklısın": komik ve gerçek; dış dünyaya karşı taraf tutmak, eşi suçlamıyor
+qz_zor_gun#11	92	92	93	93	93	84	1	Bir akşamlık şımartılma: eşle ilgili, sıcak
+qz_zor_gun#12	92	91	92	93	94	84	1	Dertten uzak bir sohbet: "akıl vermeyen kulak" ile gerçek bir ikilem (konuşmak ya da konuşmamak)
+qz_zor_gun#13	86	89	85	90	90	78	0	İptal edilen planlar: biçim paralel değil (çoğul), ikinizle ilgisiz, P3/P8 için anlamı bulanık
+qz_zor_gun#14	94	90	90	95	93	84	1	Bir fincan Türk kahvesi: yerli, P3/P8 sever, eş yapabilir
+qz_zor_gun#15	93	90	90	94	90	82	1	Kendine kalan bir saat: gerçek bir ihtiyaç, sarılmayla güzel ikilem; olmazsa olmaz setindeki benzeri atıldı
+qz_zor_gun#16	88	89	90	90	92	82	0	Soru sormayan bir sessizlik: edebi, P3/P8 için doğal değil; "Akıl vermeyen bir kulak" ile aynı kalıp, "Kendine kalan bir saat" ile örtüşüyor
+qz_zor_gun#17	94	89	90	94	93	83	0	Kafa dağıtan bir yürüyüş: herkese uyar ama sıradan, uzak mesafe setindeki telefonla yürüyüşe yakın; M 90 altı
+qz_zor_gun#18	93	92	91	94	89	80	0	Beş dakikalık omuz masajı: somut ama sarılmayla aynı fiziksel teselli kümesi, aynı mekân ister; G 90 altı (P4)
+qz_zor_gun#19	88	86	90	91	92	80	0	"Geçecek" diyen bir ses: "Yanındayım diyen bir mesaj" ile eşanlamlı, "ses" bulanık
+qz_zor_gun#20	93	88	78	95	92	72	0	Komik bir hayvan videosu: ikinizle ilgisiz bir içerik (video), kural dışı; bağ kurmuyor
+qz_zor_gun#21	92	90	87	93	86	78	0	Kapıya gelen sürpriz yemek: "Sıcak bir çorba" ile aynı yemek teselli kümesi, para ve sipariş varsayıyor; sürpriz setiyle çakışıyor
+qz_zor_gun#22	90	88	92	92	87	78	0	Başını yaslayacak bir omuz: "Uzun, sessiz bir sarılma" ile eşanlamlı, klişe; P4 dışarıda

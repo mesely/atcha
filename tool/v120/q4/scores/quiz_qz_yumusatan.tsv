@@ -1,0 +1,24 @@
+id	D	M	B	K	G	min	pass	reason
+qz_yumusatan	88	89	91	93	89	80	0	altyazı başlığı neredeyse aynen tekrar ediyor ("en çabuk ... yumuşatır"); seçeneklerin bir kısmı öğüt ya da ima gibi okunuyor, yüz kartın üstündeyken P6 için sızı; "konuşmak" kalıbı ve fiziksel yakınlık tekrarları; 16 temiz aday kalmıyor (10)
+qz_yumusatan#1	92	94	90	94	93	84	1	Fısıltıyla konuşmaya geçmek: komik ve somut, telefonda da olur
+qz_yumusatan#2	95	90	89	96	95	84	0	Derin bir nefes almak: sade ama tek kişilik bir teknik, cevaplar yan yana gelince bağ kurmuyor; B 90 altı
+qz_yumusatan#3	94	93	91	94	93	85	1	Araya bir espri sıkıştırmak: P1/P2 güler, gerçek bir ikilem
+qz_yumusatan#4	93	90	92	93	92	84	1	Bir noktada hak vermek: somut onarım, suçlama yok
+qz_yumusatan#5	91	92	91	92	90	83	1	"Hep" yerine "bazen" demek: zekice ve somut; P8 için hafif kitap dili ama anlaşılır
+qz_yumusatan#6	95	92	90	95	92	84	1	Konuyu sabaha bırakmak: gerçek bir tartışma konusu (küs uyumamakla çatışır, eğlenceli)
+qz_yumusatan#7	89	90	91	91	86	78	0	Asıl derdi söylemek: eşin yüzü üstündeyken "asıl derdini saklıyorsun" diye okunur (P6 Tolga), dil de hafif eksik
+qz_yumusatan#8	95	94	89	96	94	85	0	Önce bir şeyler yemek: çok gerçek ve komik ama bağ zayıf; B 90 altı
+qz_yumusatan#9	94	90	92	95	93	85	1	Yorgun olduğunu söylemek: dürüst, herkesin yaşadığı
+qz_yumusatan#10	90	87	89	91	84	77	0	Haklı çıkmayı dert etmemek: "Bir noktada hak vermek" ile eşanlamlı; eşin yüzüyle "sen hep haklı çıkmak istiyorsun" gibi okunur
+qz_yumusatan#11	91	89	92	92	84	76	0	Elini tutarak konuşmak: aynı mekân ister (P4), kaçınan eş için tartışmada sıkıştırıcı (P6); küçük jest setinde de el tutma var
+qz_yumusatan#12	90	86	90	92	85	77	0	Yan yana oturup konuşmak: el tutmakla yakın, aynı mekân ister; "konuşmak" kalıbı tekrar
+qz_yumusatan#13	93	92	87	96	95	83	0	Bir bardak su içmek: komik ama tek kişilik, "derin nefes" ile aynı ara verme kümesi; B 90 altı
+qz_yumusatan#14	90	86	88	91	84	75	0	Konuşurken yürüyüşe çıkmak: yürüyüş seçeneği barışma ve zor gün setlerinde de var; aynı mekân ister
+qz_yumusatan#15	89	89	93	93	93	83	0	"Biz bir takımız" demek: P1 ve P8 için hafif koç/kitap dili, ekip setinin konusunu tekrar ediyor; eşikte kalıyor
+qz_yumusatan#16	93	90	93	94	94	85	1	"Seni kırmak istemem" demek: doğal, yumuşak, suçlamasız
+qz_yumusatan#17	90	91	90	92	91	82	1	Gülümseyerek itiraz etmek: eğlenceli bir ikilem, espriyle örtüşmüyor
+qz_yumusatan#18	94	92	90	95	93	84	1	Yazışmayı bırakıp aramak: uzak ve ayrı evli çiftler için çok gerçek, aynı evdekiler de mesajla kavga eder
+qz_yumusatan#19	94	91	92	96	92	84	1	"Canım" diye başlamak: sıcak, gündelik
+qz_yumusatan#20	87	86	90	90	84	76	0	Gözlerinin içine bakmak: "gözünün içine baka baka" olumsuz çağrışımı var, tartışmada meydan okuma gibi; aynı mekân ister
+qz_yumusatan#21	82	85	89	86	90	74	0	Bir an onun yerine geçmek: deyim "kendini onun yerine koymak"; "yerine geçmek" ikame anlamına kayıyor, doğal değil
+qz_yumusatan#22	92	85	87	93	85	76	0	Sesini bir ton alçaltmak: "Fısıltıyla konuşmaya geçmek" ile eşanlamlı; eşin yüzüyle "sen bağırıyorsun" diye okunur

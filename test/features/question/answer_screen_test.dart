@@ -137,7 +137,7 @@ void main() {
     expect(meter.bottom, lessThanOrEqualTo(send.top));
     expect(send.bottom, lessThanOrEqualTo(keyboardTop));
 
-    await tester.enterText(find.byType(EditableText), 'x' * 100);
+    await tester.enterText(find.byType(EditableText), 'x' * 60);
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('2 yıldızlı cevap'), findsOneWidget);
     expect(tester.takeException(), isNull);

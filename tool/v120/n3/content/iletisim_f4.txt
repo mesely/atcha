@@ -1,0 +1,6 @@
+// Neşter IV fill 4
+@ pack=iletisim tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_il_f4_03 daily construct=curiosity depth=1 te=merak fu=curiosity thread=uzun_sohbetler
+tr: Hangi konuda aynı fikirde olmasak da benimle konuşmayı seviyorsun?
+// skor D92 M93 B93 K90 G92 min83

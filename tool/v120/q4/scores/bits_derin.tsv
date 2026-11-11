@@ -1,0 +1,13 @@
+id	D	M	B	K	G	min	pass	reason
+gb_bir_gun_mutlaka_1	94	88	90	95	93	82	0	klişeye yakın, çiftler bunu çok konuşmuş; P1 için merak zayıf
+gb_bir_gun_mutlaka_2	89	90	90	90	92	80	0	together satırı önceki adımdaki "ortak listenize" gönderme yapıyor; tek adımda bağlamsız
+gb_bir_gun_mutlaka_3	88	91	91	91	91	78	0	soru iyi ama together "ortak listenizin" diye bu adımda olmayan bir listeye gönderme yapıyor; bağlamsız
+gb_guvenebilirsin_1	92	93	94	90	91	82	1	sıcak, bağ kuran bir an sorusu; olumlu çerçeve P6 için de güvenli
+gb_guvenebilirsin_2	88	92	92	87	88	78	0	together satırı uzun bir sayma egzersizi; kaygılı eşte "güvenmiyor musun" kapısı
+gb_kendime_zaman_1	88	87	87	94	91	80	0	giriş terapist dili ("kişisel bir ihtiyaç"); eş cevabı büyük ihtimalle biliyor
+gb_dr_buyurken_ogrendigin	89	88	90	87	90	79	0	soyut değer sorusu; together terapist dili
+gb_dr_zor_karar	92	93	91	90	91	82	1	doğal ve merak ettiren, eşin iç dünyasına kısa bir pencere
+gb_dr_kafa_dinlemek	94	90	90	95	93	84	1	çok doğal ve kolay, sohbete açılıyor
+gb_dr_vazgecilmez	91	92	90	88	87	76	0	together terapist dili; aile baskısı ve kavgalı dinamikte gerilim açabilir
+gb_dr_ornek_aldigin	91	87	87	89	92	80	0	üçüncü kişi hakkında; eşin cevabına merak ve bağ sınırda
+gb_dr_anlatacagin_hikaye	87	91	90	84	91	76	0	geçmiş mi gelecek mi belirsiz; bir dakikada cevaplanmıyor

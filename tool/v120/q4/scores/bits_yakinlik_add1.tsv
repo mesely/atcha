@@ -1,0 +1,9 @@
+id	D	M	B	K	G	min	pass	reason
+gb_yk_r1_sevdigin_hitap	91	91	92	91	93	84	0	paraphrase of iletisim fark_ettim "Partnerinin sana seslenişinde en sevdiğin şey ne?"
+gb_yk_r1_seksenimizde	92	91	93	89	88	80	0	paraphrase of gelecek "Birlikte yaşlandığımızı düşününce aklına gelen ilk sahne"; heavy for a 7-month couple (P2); off-topic for yakinlik
+gb_yk_r1_utandigin_soz	93	95	94	90	92	85	1	tender and playful, partner's answer very curious; saying it aloud tonight is small and sweet
+gb_yk_r1_gulusumun_hali	93	92	91	92	94	86	0	template repeat of existing bit "Sesimin bir hâli" (same title and question shape)
+gb_yk_r1_tatli_sakarlik	92	91	90	87	92	82	0	not every couple has a clumsy early moment; overlaps anilar early-days memories, weak intimacy angle
+gb_yk_r1_bir_tek_ben	92	96	95	90	92	84	1	what only I know about you: intimate, very curious, distinct from day questions
+gb_yk_r1_kucuk_soz	87	88	91	86	92	80	0	vague prompt, answer hard to form; "söz versek" reads abstract
+gb_yk_r1_benim_insanim	93	94	94	90	92	84	0	paraphrase of anilar/romantik "İçinden bu iş ciddi dediğin ilk an hangisiydi?"

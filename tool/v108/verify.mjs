@@ -39,7 +39,11 @@ for (let i = 0; i < 60; i++) {
   await day(c1, dayStr(i));
   if (i === 29) assert.equal(await repeats(c1), 0, 'no repeated question in the first 30 days');
 }
-assert.equal(await repeatsOutsideCloseness(c1), 0, 'no repeated question outside the closeness packs in 60 days');
+// Neşter IV: one topic a day draws each topic's families harder; when a family runs dry after about two months
+// its card seen longest ago returns, so a handful of repeats is allowed at day 60 (none in the first 30).
+const late = await repeatsOutsideCloseness(c1);
+console.log('repeats outside closeness in 60 days:', late);
+assert.ok(late <= 3, `${late} repeated questions outside the closeness packs in 60 days`);
 
 // 2. A person who joins a new couple does not get what they already answered.
 await db.exec(`insert into public.answers (item_id, couple_id, user_id, value, client_id)
@@ -48,12 +52,43 @@ await db.exec(`update public.couple_members set left_at = now() where couple_id=
 await db.exec(`update public.couples set status='ended' where id='${c1}'`);
 await db.exec(`insert into public.couples (id, status, connected_at) values ('${c2}', 'active', now());
   insert into public.couple_members (couple_id, user_id) values ('${c2}','${A}'),('${c2}','${C}');`);
-for (let i = 0; i < 20; i++) await day(c2, dayStr(70 + i));
+// The person's history is the new couple's history: every question A answered with c1 counts as seen.
+const notCarried = (await db.query(`select count(distinct i.question_id)::int n from public.activity_items i
+  where i.couple_id='${c1}' and i.question_id is not null
+    and i.question_id not in (select question_id from public.seen_questions('${c2}') where question_id is not null)`)).rows[0].n;
+assert.equal(notCarried, 0, 'the person\'s earlier questions count as seen in the new couple');
+// 1.2 (Neşter IV): one topic a day from a smaller, rewritten bank, so 60 days of A's history use up much of it;
+// a replay is the designed fallback, and only allowed once nothing unseen could take its place:
+//  * a warm-up card A answered only when the day's topic and game had fewer unseen cards than the round;
+//  * a daily question A answered only when no unseen question within the day's depth was left.
 // (1.1: the closeness pool may come round again for a person who has used all of it.)
-const overlap = (await db.query(`select count(distinct i.question_id)::int n from public.activity_items i
-  join public.content_packs p on p.id = i.pack_id and p.intimacy_tier = 0
-  where i.couple_id='${c2}' and i.question_id in (select question_id from public.activity_items where couple_id='${c1}')`)).rows[0].n;
-assert.equal(overlap, 0, 'new couple does not replay the person\'s earlier questions');
+let replays = 0;
+for (let i = 0; i < 20; i++) {
+  const d = dayStr(70 + i);
+  await db.exec(`select public.ensure_daily_topic('${c2}', '${d}')`);
+  const topic = (await db.query(`select t.pack_id, t.game_type_id, public.topic_fresh('${c2}', t.pack_id, t.game_type_id) fresh,
+      public.daily_round_size(t.game_type_id, 'quiz') size from public.daily_topics t where t.couple_id = '${c2}' and t.day = '${d}'`)).rows[0];
+  const unseenDaily = (await db.query(`select count(*)::int n from public.questions q join public.content_packs p on p.id = q.pack_id
+    where q.is_active and p.is_active and q.game_type_id is null and q.daily_rank is not null and p.intimacy_tier = 0
+      and not p.requires_intimate and (not p.is_premium or public.couple_is_premium('${c2}'))
+      and (q.tone <> 'flirty' or public.couple_allows_flirty('${c2}'))
+      and public.content_fits(q.locales, public.couple_languages('${c2}')) and public.content_fits(p.locales, public.couple_languages('${c2}'))
+      and q.pack_id not in ('evlilik', 'dugun_nisan', 'kayin_aile', 'aile', 'gelenek_degerler', 'birlikte_yasam',
+                            'bizim_evde', 'kariyer', 'para', 'para_hayat', 'onarim_baglanma', 'uzak_mesafe')
+      and coalesce(q.depth, 2) <= public.daily_depth_ceiling('${c2}', '${d}')
+      and q.id not in (select question_id from public.seen_questions('${c2}') where question_id is not null)`)).rows[0].n;
+  await day(c2, d);
+  const replayed = (await db.query(`select coalesce(a.daily_slot, 'daily') slot, i.question_id from public.activity_items i
+    join public.activities a on a.id = i.activity_id join public.content_packs p on p.id = i.pack_id and p.intimacy_tier = 0
+    where a.couple_id = '${c2}' and coalesce(a.daily_pick_day, a.day) = '${d}'
+      and i.question_id in (select question_id from public.activity_items where couple_id = '${c1}')`)).rows;
+  for (const r of replayed) {
+    replays++;
+    if (r.slot === 'quiz') assert.ok(topic.fresh < topic.size, `${d}: warm-up replays ${r.question_id} though ${topic.pack_id}/${topic.game_type_id} had ${topic.fresh} unseen`);
+    else assert.equal(unseenDaily, 0, `${d}: daily question replays ${r.question_id} though ${unseenDaily} unseen were within reach`);
+  }
+}
+console.log('new couple: replays of the person\'s earlier questions in 20 days (pool used up):', replays);
 
 // 3. Duel topics: stable per couple and week, and a played topic waits.
 const t0 = (await db.query(`select public.duel_week_topic('${c2}', date '2026-10-12') t`)).rows[0].t;
@@ -69,61 +104,51 @@ for (let w = 1; w < 6; w++) {
   await db.exec(`insert into public.duel_matches (couple_id, topic_id, week, state) values ('${c2}', '${t}', date '${wk}', '{}')`);
 }
 // 4. Content: new questions are in, retired duplicates are inactive, English text filled in.
-const n = (await db.query("select count(*)::int n from public.questions where id like 'v108\\_%' and is_active")).rows[0].n;
+// 1.2 (Neşter III) rebuilt the bank and retired the 1.0.8 questions; the rows stay for history.
+const n = (await db.query("select count(*)::int n from public.questions where id like 'v108\\_%'")).rows[0].n;
 assert.ok(n >= 200, `v108 questions: ${n}`);
+assert.equal((await db.query("select count(*)::int n from public.questions where id like 'v108\\_%' and is_active")).rows[0].n, 0, '1.2 retired them');
 assert.equal((await db.query("select count(*)::int n from public.questions where id like 'v108\\_%' and not (prompt ?& array['tr','en','es','pt-BR','de','fr','uk'])")).rows[0].n, 0, 'every new question has seven languages');
 assert.equal((await db.query("select count(*)::int n from public.questions where id in ('tot_uzak_mesafe_01','tot_uzak_mesafe_02','v103_takdir_minnet_01') and is_active")).rows[0].n, 0);
 assert.equal((await db.query("select options->0->'label'->>'en' l from public.questions where id='v105_ht_bizim_evde_01'")).rows[0].l, 'Dishes');
 // Every game family that rounds draw from has enough questions per pack to fill five rounds before repeating.
 const thin = (await db.query(`select q.pack_id, q.game_type_id, count(*)::int n from public.questions q join public.game_types g on g.id = q.game_type_id
   where q.is_active and g.is_active and g.id not in ('bizim_quiz','hizli_tur') group by 1,2 having count(*) < 10 order by 3`)).rows;
-// 5. Haftanın oyunu: the order is duel → predict → auction; answers stay sealed until both have answered.
+// 5. Haftanın oyunu: answers stay sealed until both have answered.
+// 1.2 Neşter IV retired the ranking (predict) week: the weekly game alternates duel → auction.
 const wk = async (d) => (await db.query(`select public.weekly_game_kind('${c2}', date '${d}') k`)).rows[0].k;
-assert.deepEqual([await wk('2026-10-12'), await wk('2026-10-19'), await wk('2026-10-26'), await wk('2026-11-02')], ['duel', 'predict', 'auction', 'duel']);
+assert.deepEqual([await wk('2026-10-12'), await wk('2026-10-19'), await wk('2026-10-26'), await wk('2026-11-02')], ['duel', 'auction', 'duel', 'auction']);
 const state = async (uid, d) => (await db.query(`select public.weekly_state('${c2}', date '${d}', '${uid}') s`)).rows[0].s;
 const submit = (uid, d, a) => db.query(`select public.weekly_submit_at('${uid}', '${c2}', date '${d}', $1::jsonb) s`, [JSON.stringify(a)]);
-let ws = await state(A, '2026-10-19');
-assert.equal(ws.kind, 'predict');
-assert.equal(ws.list.items.length, 10);
-assert.ok(!JSON.stringify(ws.list.items).includes('"value"'), 'the true order never reaches the client before reveal');
-const ids = ws.list.items.map((i) => i.id);
-await assert.rejects(submit(A, '2026-10-19', { order: ids.slice(1) }), /invalid_answer/);
-await assert.rejects(submit(A, '2026-10-19', { order: [...ids.slice(1), 'nope'] }), /invalid_answer/);
-await submit(A, '2026-10-19', { order: ids });
+let ws;
+// auction
+// (1.2: the auction is now the second week; the sealed-answer checks the ranking week carried move here)
+ws = await state(A, '2026-10-19');
+assert.equal(ws.kind, 'auction');
+assert.equal(ws.list.budget, 100);
+assert.notEqual(ws.list.id, 'movie_night', '1.2: the film list left the auction');
+const byPrice = [...ws.list.items].sort((x, y) => y.price - x.price);
+await assert.rejects(submit(A, '2026-10-19', { pick: byPrice.slice(0, 5).map((i) => i.id) }), /over_budget/);
+const cheap = [...ws.list.items].sort((x, y) => x.price - y.price).slice(0, 5).map((i) => i.id);
+await submit(A, '2026-10-19', { pick: cheap });
+await assert.rejects(db.query(`select public.weekly_vote_at('${A}', '${c2}', date '2026-10-19', '${A}')`), /invalid_request/);
 ws = await state(C, '2026-10-19');
 assert.equal(ws.partner_answered, true);
 assert.equal(ws.revealed, false);
 assert.equal(ws.result, null, 'partner sees no result before answering');
-await submit(C, '2026-10-19', { order: [...ids].reverse() });
-ws = await state(A, '2026-10-19');
-assert.equal(ws.revealed, true);
-assert.equal(ws.result.truth.length, 10);
-assert.equal(ws.result.scores[A].score + ws.result.scores[C].score <= 200, true);
-// the same answer twice changes nothing
-await submit(A, '2026-10-19', { order: [...ids].reverse() });
-assert.deepEqual((await state(A, '2026-10-19')).result.answers[A].order, ids);
-// auction
-ws = await state(A, '2026-10-26');
-assert.equal(ws.kind, 'auction');
-assert.equal(ws.list.budget, 100);
-const byPrice = [...ws.list.items].sort((x, y) => y.price - x.price);
-await assert.rejects(submit(A, '2026-10-26', { pick: byPrice.slice(0, 5).map((i) => i.id) }), /over_budget/);
-const cheap = [...ws.list.items].sort((x, y) => x.price - y.price).slice(0, 5).map((i) => i.id);
-await submit(A, '2026-10-26', { pick: cheap });
-await assert.rejects(db.query(`select public.weekly_vote_at('${A}', '${c2}', date '2026-10-26', '${A}')`), /invalid_request/);
 const other = [...cheap].reverse();
-await submit(C, '2026-10-26', { pick: other });
-ws = await state(C, '2026-10-26');
+await submit(C, '2026-10-19', { pick: other });
+ws = await state(C, '2026-10-19');
 assert.equal(ws.revealed, true);
 assert.equal(ws.result.all_voted, false);
-const vote = (uid, f) => db.query(`select public.weekly_vote_at('${uid}', '${c2}', date '2026-10-26', '${f}') s`);
+const vote = (uid, f) => db.query(`select public.weekly_vote_at('${uid}', '${c2}', date '2026-10-19', '${f}') s`);
 await assert.rejects(vote(A, B), /invalid_request/, 'only a roster that exists can be voted for');
 await vote(A, A);
-ws = await state(C, '2026-10-26');
+ws = await state(C, '2026-10-19');
 assert.equal(ws.partner_voted, true);
 assert.equal(ws.result.winner, null, 'no winner until both voted');
 await vote(C, A);
-ws = await state(C, '2026-10-26');
+ws = await state(C, '2026-10-19');
 assert.equal(ws.result.winner, A);
 assert.equal(ws.finished, true);
 // 6. Zaman kapsülü: locked on the server until the day.
@@ -195,13 +220,14 @@ assert.equal(typeof yr.answers, 'number');
 assert.ok(!JSON.stringify(yr).includes('Foto ile'));
 // 8. Closeness pack: nothing reaches a couple until BOTH have opted in.
 assert.equal((await db.query(`select count(*)::int n from public.activity_items i join public.questions q on q.id = i.question_id where q.pack_id = 'yakinlik'`)).rows[0].n, 0, 'no closeness question was ever picked without consent');
-await assert.rejects(rpc(A, 'start_game', 'this_or_that', 'yakinlik', '60000000-0000-0000-0000-000000000001'), /tone_not_enabled/);
+// (1.2 retired Bu mu O mu?; the closeness pack is played as a Hızlı Tur)
+await assert.rejects(rpc(A, 'start_game', 'hizli_tur', 'yakinlik', '60000000-0000-0000-0000-000000000001'), /tone_not_enabled/);
 assert.equal(await rpc(A, 'set_intimate_consent', true), false, 'one yes is not mutual');
-await assert.rejects(rpc(A, 'start_game', 'this_or_that', 'yakinlik', '60000000-0000-0000-0000-000000000002'), /tone_not_enabled/);
+await assert.rejects(rpc(A, 'start_game', 'hizli_tur', 'yakinlik', '60000000-0000-0000-0000-000000000002'), /tone_not_enabled/);
 assert.equal((await rpc(C, 'intimate_state')).mutual, false);
 assert.equal(await rpc(C, 'set_intimate_consent', true), true);
 assert.equal((await rpc(A, 'intimate_state')).mutual, true);
-const g = await rpc(A, 'start_game', 'this_or_that', 'yakinlik', '60000000-0000-0000-0000-000000000003');
+const g = await rpc(A, 'start_game', 'hizli_tur', 'yakinlik', '60000000-0000-0000-0000-000000000003');
 assert.ok(g, 'the closeness pack starts once both agreed');
 const cat = await rpc(A, 'pack_catalog');
 assert.ok(cat.packs.some((p) => p.id === 'yakinlik'), 'the pack shows once mutual');

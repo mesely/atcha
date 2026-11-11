@@ -1,0 +1,53 @@
+id	D	M	B	K	G	min	pass	reason
+qz_birlikte_gulmek	92	93	92	92	92	84	0	başlık ve fikir her çifte uyuyor, seçeneklerin çoğu telefonda da yaşanır; ama yalnızca 14 seçenek eşiği geçiyor, 16'ya ulaşmıyor: set yayımlanmaz
+qz_birlikte_gulmek#1	93	92	91	94	94	85	1	Birbirimizi yanlış duymak: telefonda da yan yanayken de olur, 'birbirimiz' biçimi
+qz_birlikte_gulmek#2	92	91	90	93	93	84	1	Kaybolup yolu bulamamak: hafif tekrarlı söyleyiş ama herkesin bir hikâyesi var; uzak çift ziyaretlerde yaşıyor
+qz_birlikte_gulmek#3	93	92	90	93	92	84	1	Yemeği felakete çevirmek: tatlı felaket, kimseyi suçlamıyor
+qz_birlikte_gulmek#4	93	92	91	93	93	84	1	Uykulu uykulu saçmalamak: gece telefonda da olur, sıcak
+qz_birlikte_gulmek#5	93	92	93	93	93	85	1	Eski bir şakayı hatırlamak: bize özel şaka, bağ yüksek
+qz_birlikte_gulmek#6	94	94	90	94	93	85	1	Gülmemek gerekirken gülmek: herkesin bildiği an, her yaşa uyar
+qz_birlikte_gulmek#7	91	87	84	93	91	80	0	Çek yazan kapıyı itmek: fazla özgül, tek kişinin sakarlığı; diğer anlarla eşit ağırlıkta değil
+qz_birlikte_gulmek#8	92	89	86	93	88	80	0	Kelimeyi yanlış söylemek: 'Birbirimizi yanlış duymak' ile aynı dil kayması ailesi, eşleşme zayıf; birinin hatasına gülme okuması
+qz_birlikte_gulmek#9	92	89	87	93	92	82	0	Düzgün fotoğraf çekememek: herkes yaşıyor ama konuşturmuyor, Merak 90 altında
+qz_birlikte_gulmek#10	92	91	90	93	92	84	1	Oyunda hırslanmak: tavla-okeyden telefon oyununa her yaşa uyar
+qz_birlikte_gulmek#11	93	93	90	93	92	84	1	Saçma bir konuda iddialaşmak: güldürür, uzaktan da olur
+qz_birlikte_gulmek#12	92	91	90	93	92	82	1	Şarkı sözlerini uydurmak: eğlenceli; şarkı motifi başka yerlerde de var ama burada ayrışıyor
+qz_birlikte_gulmek#13	92	91	90	92	90	82	1	Birbirimize oyun etmek: P3 ve P8 için doğal deyiş, karşılıklı
+qz_birlikte_gulmek#14	91	90	90	90	89	80	0	Dans etmeye çalışmak: aynı yerde olmayı ister; P3 için mahrem sınırında, P4 için uzak; Güven 90 altında
+qz_birlikte_gulmek#15	94	94	91	94	94	86	1	Gülmekten anlatamamak: evrensel, en güçlü adaylardan
+qz_birlikte_gulmek#16	92	92	90	92	90	80	1	Birbirimizi taklit etmek: tatlı ama P6 için alay sınırında; eşikte
+qz_birlikte_gulmek#17	93	92	93	93	93	85	1	Aynı anda aynı şeyi demek: sıcak, uzaktan da olur
+qz_birlikte_gulmek#18	91	89	86	93	91	82	0	Yanlış kişiye el sallamak: tek kişinin sakarlığı, 'Çek yazan kapı' ile aynı tür; Bağ 90 altında
+qz_birlikte_gulmek#19	92	91	92	93	92	84	1	Eski hâllerimize gülmek: anı ve sıcaklık; 7 aylık çift de eski fotoğraflarıyla oynar
+qz_birlikte_gulmek#20	91	89	87	92	87	76	0	Ciddi yüzle dalga geçmek: P6 için alay okuması, 'oyun etmek' ve 'taklit' ile çakışıyor
+qz_birlikte_gulmek	90	93	92	92	92	82	1	başlık sade ve "biz" hakkında; alt başlıkta "hangi tür an" biraz kitabi ama set en eğlenceli setlerden; 15 seçenek kaldı, yazar ekleyecek
+qz_birlikte_gulmek#n1	93	92	91	94	94	85	1	Birbirimizi yanlış duymak: telefonda da yan yanayken de olur, birbirimiz biçimi
+qz_birlikte_gulmek#n2	92	91	90	93	93	84	1	Kaybolup yolu bulamamak: herkesin bir hikâyesi var; uzak çift buluşmada yaşar
+qz_birlikte_gulmek#n3	93	92	90	93	91	82	1	Yemeği felakete çevirmek: tatlı felaket, suçlamıyor; aileyle yaşayan çiftte eşikte
+qz_birlikte_gulmek#n4	93	92	91	93	93	84	1	Uykulu uykulu saçmalamak: gece telefonda da olur, sıcak
+qz_birlikte_gulmek#n5	93	92	93	93	93	85	1	Eski bir şakayı hatırlamak: bize özel şaka, bağ yüksek
+qz_birlikte_gulmek#n6	94	94	90	94	93	85	1	Gülmemek gerekirken gülmek: herkesin bildiği an, her yaşa uyar
+qz_birlikte_gulmek#n7	93	93	90	93	92	84	1	Saçma bir konuda iddialaşmak: güldürür, uzaktan da olur
+qz_birlikte_gulmek#n8	92	91	90	93	92	82	1	Şarkı sözlerini uydurmak: eğlenceli, her kuşak yapar
+qz_birlikte_gulmek#n9	92	91	90	92	90	82	1	Birbirimize oyun etmek: P3 ve P8 için doğal deyiş, karşılıklı
+qz_birlikte_gulmek#n10	94	94	91	94	94	86	1	Gülmekten anlatamamak: evrensel, en güçlü adaylardan
+qz_birlikte_gulmek#n11	92	91	90	92	90	80	1	Birbirimizi taklit etmek: tatlı; P6 için alay sınırında, eşikte
+qz_birlikte_gulmek#n12	93	92	93	93	93	85	1	Aynı anda aynı şeyi demek: sıcak, uzaktan da olur
+qz_birlikte_gulmek#n13	92	91	92	93	92	84	1	Eski hâllerimize gülmek: anı ve sıcaklık, her yaşa uyar
+qz_birlikte_gulmek#n14	89	89	86	90	90	80	0	Hayvanları seslendirmek: hangi hayvan belirsiz, evcil hayvan varsayımı; D/M/B 90 altında
+qz_birlikte_gulmek#n15	92	90	90	92	93	84	1	Tuhaf rüyalarımızı anlatmak: sabah ya da telefonda, her çifte uyar
+qz_birlikte_gulmek#n16	91	87	85	93	91	80	0	Komik suratlar yapmak: çocuksu, taklit ile aynı aile; M/B 90 altında
+qz_birlikte_gulmek#n17	92	91	90	92	89	78	0	Birbirimize lakap takmak: P6 için alay okuması, ekip setindeki şifreli dil ile yakın; G 90 altında
+qz_birlikte_gulmek#n18	92	88	88	93	86	76	0	Gıdıklaşmak: aynı yer ister, gıdıklanmayı sevmeyen çok; P3 ve P8 için tuhaf
+qz_birlikte_gulmek#n19	93	91	90	93	92	84	1	Yağmura yakalanmak: herkesin yaşadığı, anı bırakan an
+qz_birlikte_gulmek#n20	90	90	88	92	91	82	0	Kötü espri yarışı yapmak: kurgulu, iddialaşmak ile çakışıyor; B 90 altında
+qz_birlikte_gulmek#n21	92	91	90	90	88	76	0	Bir anıyı farklı hatırlamak: P6 için tartışmaya kayar, eski şaka ile aynı fiil; G 90 altında
+qz_birlikte_gulmek#n22	90	89	91	88	93	82	0	Hayali senaryolar kurmak: soyut, an değil; M/K 90 altında
+qz_birlikte_gulmek	91	93	92	92	92	82	1	başlık sade ve biz hakkında; set en eğlencelilerden; yeni 7 seçenekten 2si geçti, 17 olunca en zayıf Birbirimizi taklit etmek (P6 alay eşiği, min 80) çıktı: 16 seçenek
+qz_birlikte_gulmek#n16	90	86	88	89	92	80	0	Bir şeyi ilk kez denemek: soyut, gülme anı değil; M/B/K 90 altında
+qz_birlikte_gulmek#n17	91	90	87	93	91	82	0	Boşuna korkup sıçramak: tek kişinin hâline gülmek, çek yazan kapı ile aynı tür; B 90 altında
+qz_birlikte_gulmek#n18	91	91	87	92	87	78	0	Bir ortamda pot kırmak: tek kişinin mahcubiyeti, P6 için utandırma; B/G 90 altında
+qz_birlikte_gulmek#n19	91	90	90	92	93	84	1	El kol hareketiyle anlaşmak: kalabalıkta ya da gürültüde sessiz pandomim, her yaşa uyar; ekipteki şifreli dil ile ayrışıyor
+qz_birlikte_gulmek#n20	92	91	90	93	92	84	1	Bir yere fazla şık gitmek: somut, ikisi birlikte yaşar, her çifte uyar
+qz_birlikte_gulmek#n21	90	89	88	91	87	78	0	Saçma hediyeler almak: kime belirsiz, para ve P6 için kırgınlık okuması; M/B/G 90 altında
+qz_birlikte_gulmek#n22	91	88	88	92	89	80	0	Bir yerde mahsur kalmak: Yağmura yakalanmak ve Kaybolup yolu bulamamak ile aynı aile, asansör korkusu; M/B/G 90 altında

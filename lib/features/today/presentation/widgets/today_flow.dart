@@ -10,10 +10,10 @@ import 'today_closure.dart';
 import 'today_hero.dart' show topicSticker;
 import 'today_peek.dart';
 
-/// The three steps of the day's path (docs/release-1.2/ATCHA_1.2_BUGUN.md):
-/// a short warm-up, the day's question (opened together), tonight's thing to
-/// do together. The same three make a full day (Neşter III).
-enum TodayFlowKind { warmup, question, together }
+/// The three steps of the day's path, all on the day's topic (Neşter IV):
+/// a short warm-up, the day's question (opened together), one step of a
+/// journey. The same three make a full day.
+enum TodayFlowKind { warmup, question, journey }
 
 /// One step of the path, already reduced to what the card draws.
 @immutable
@@ -36,10 +36,10 @@ class TodayFlowStep {
   /// "Isınma").
   final String? line;
 
-  /// "Isınma", "Soru", "Bu akşam": the step on a short screen's single line.
+  /// "Isınma", "Soru", "Yolculuk": the step on a short screen's single line.
   final String short;
 
-  /// "Isınma · Hangimiz Daha...?", "Günün sorusu", "Bu akşam · …".
+  /// "Isınma · Hangimiz Daha...?", "Günün sorusu", "Yolculuk · …".
   final String title;
 
   /// One line about the two of you on this step.
@@ -777,66 +777,47 @@ class TodayTomorrowLine extends StatelessWidget {
   }
 }
 
-/// "Bu akşam birlikte" (`bugun-birlikte`, 1.2): one small thing to do
-/// together tonight, as an invitation. Either of you marks it done ("Yaptık")
-/// and it is done for both; one that tends to end in a photo offers Geçmiş.
-class TodayTogetherCard extends StatelessWidget {
-  const TodayTogetherCard({
+/// "Yolculuktan bir adım" (Neşter IV): the day's journey step under the path
+/// and under the opened answers: the step's name, its one question, where
+/// the two of you are, one action into the guide session.
+class TodayJourneyCard extends StatelessWidget {
+  const TodayJourneyCard({
     super.key,
     required this.eyebrow,
     required this.title,
-    required this.body,
-    required this.setting,
-    required this.done,
-    required this.doneLabel,
-    required this.onDone,
-    this.doneLine,
-    this.onSwap,
-    this.swapLabel,
-    this.onPhoto,
-    this.photoLabel,
-    this.onUndo,
-    this.undoLabel,
+    this.prompt,
+    required this.status,
+    this.cta,
+    this.onOpen,
+    this.done = false,
   });
 
   final String eyebrow;
   final String title;
-  final String body;
+  final String? prompt;
+  final String status;
 
-  /// `evde`, `disarida`, `uzaktan`, `her_yerde`: the object on the corner.
-  final String setting;
+  /// The action (null once it is opened: the card stays as a record).
+  final String? cta;
+  final VoidCallback? onOpen;
   final bool done;
-  final String doneLabel;
-  final VoidCallback onDone;
-
-  /// What the card says once it is done.
-  final String? doneLine;
-  final VoidCallback? onSwap;
-  final String? swapLabel;
-  final VoidCallback? onPhoto;
-  final String? photoLabel;
-  final VoidCallback? onUndo;
-  final String? undoLabel;
 
   @override
   Widget build(BuildContext context) {
     final at = context.at;
-    final (object, hue) = switch (setting) {
-      'evde' => ('mug', AtHue.saffron),
-      'disarida' => ('sunset', AtHue.coral),
-      'uzaktan' => ('headphones', AtHue.cini),
-      _ => ('balloons', AtHue.sage),
-    };
     return LayoutBuilder(
       builder: (context, c) => AtPaper(
-        key: const ValueKey('today-together'),
-        padding: const EdgeInsets.fromLTRB(22, 24, 22, 12),
-        tapes: [AtTapeSpec(hue, left: 26, tilt: 3)],
-        over: [
+        key: const ValueKey('today-journey'),
+        padding: const EdgeInsets.fromLTRB(22, 24, 22, 14),
+        tapes: const [AtTapeSpec(AtHue.cini, left: 26, tilt: 3)],
+        over: const [
           Positioned(
             right: -10,
             top: -22,
-            child: AtSticker(tilt: -8, child: AtObject(object, hue, size: 58)),
+            child: AtSticker(
+              tilt: -8,
+              child: AtObject('letter', AtHue.cini, size: 58),
+            ),
           ),
         ],
         child: Column(
@@ -851,73 +832,38 @@ class TodayTogetherCard extends StatelessWidget {
               color: at.ink,
               maxWidth: c.maxWidth - 44,
             ),
-            const SizedBox(height: 8),
-            Text(
-              body,
-              style: AtType.small.copyWith(color: at.ink2, height: 1.4),
-            ),
-            const SizedBox(height: 16),
-            if (!done) ...[
-              AtButton(
-                key: const ValueKey('today-together-done'),
-                label: doneLabel,
-                onPressed: onDone,
+            if (prompt != null) ...[
+              const SizedBox(height: 8),
+              Text(
+                prompt!,
+                style: AtType.small.copyWith(color: at.ink2, height: 1.4),
               ),
-              if (onSwap != null && swapLabel != null)
-                Center(
-                  child: AtLink(
-                    swapLabel!,
-                    key: const ValueKey('today-together-swap'),
-                    onPressed: onSwap,
-                    onPaper: true,
-                  ),
-                ),
-            ] else ...[
-              Semantics(
-                liveRegion: true,
-                child: Container(
-                  key: const ValueKey('today-together-did'),
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: at.ink.withValues(alpha: .06),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Row(
-                    children: [
-                      const AtObject('star', AtHue.saffron, size: 40),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          doneLine ?? '',
-                          style: AtType.small.copyWith(
-                            color: at.ink,
-                            fontWeight: FontWeight.w600,
-                            height: 1.35,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                children: [
-                  if (onPhoto != null && photoLabel != null)
-                    AtLink(
-                      photoLabel!,
-                      key: const ValueKey('today-together-photo'),
-                      onPressed: onPhoto,
-                      onPaper: true,
-                    ),
-                  if (onUndo != null && undoLabel != null)
-                    AtLink(
-                      undoLabel!,
-                      key: const ValueKey('today-together-undo'),
-                      onPressed: onUndo,
-                      onPaper: true,
-                    ),
+            ],
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                if (done) ...[
+                  const AtObject('star', AtHue.saffron, size: 28),
+                  const SizedBox(width: 8),
                 ],
+                Expanded(
+                  child: Text(
+                    status,
+                    key: const ValueKey('today-journey-status'),
+                    style: AtType.cap.copyWith(
+                      color: at.ink,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            if (cta != null && onOpen != null) ...[
+              const SizedBox(height: 14),
+              AtButton(
+                key: const ValueKey('today-journey-cta'),
+                label: cta!,
+                onPressed: onOpen,
               ),
             ],
           ],

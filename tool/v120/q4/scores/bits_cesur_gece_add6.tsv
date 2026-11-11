@@ -1,0 +1,10 @@
+id	D	M	B	K	G	min	pass	reason
+gb_cg_r6_bambaska_biri	90	93	87	87	90	80	0	inventing a whole persona for the partner is slow (K) and can read as "I would rather you were someone else"; together line echoes the who_more card "Hangimiz bir rol oyununda önce gülüp karakterden çıkar?"
+gb_cg_r6_gonderilmeyen_mesaj	94	95	91	90	91	84	1	concrete and very curious (the unsent "too much?" message), phone-native for P4; no cesur_gece day asks it; together line sends it now and answers with one emoji, a light action that works apart
+gb_cg_r6_ters_bir_gece	88	89	88	86	88	80	0	"her zamanki düzenimiz" is abstract and assumes shared routines (P4); hard to answer quickly
+gb_cg_r6_kucuk_itiraf	93	93	90	89	91	83	0	overlaps this batch's "Gönderilmeyen mesaj" (a withheld thing you never told me) and the step "Yüzün kızarınca" (embarrassment); generic "itiraf" is less specific than the message version
+gb_cg_r6_kimsenin_tanimadigi	92	94	92	90	93	85	1	one idea (what you would dare where nobody knows us), bold but tasteful, resonates for P7; distinct from "Yanımdayken cesaret ettiğin..." by its setting; together line is a quick naming game that works on a call
+gb_cg_r6_gormedigim_halin	93	94	91	90	91	84	1	natural and curious, bold without crude; not "hâlâ şaşırtabiliriz" (asks a concrete hâl); together line is an optional one-minute rehearsal with applause
+gb_cg_r6_tek_evet_sorusu	90	95	91	90	91	84	1	very curious, consent built in (yes, no, a smiling maybe); shape is close to the step "Bu gecenin kuralı" but the idea differs; together line asks the question now, works on the phone
+gb_cg_r6_yanina_tek_sey	90	90	86	91	90	81	0	lead primes the answers (mum, zar, şal) and the candle is a cliché; an object says little about us (B)
+gb_cg_r6_cesaret_dersi	88	91	88	85	91	80	0	abstract and slow to answer (K); paraphrases the cesur_gece day question "Doğruluk mu cesaret mi oynasak, bana hangi cesareti verirdin?"

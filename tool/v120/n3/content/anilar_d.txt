@@ -1,0 +1,24 @@
+// Neşter IV — anilar günün soruları
+@ pack=anilar tone=light depth=1 construct=shared_meaning te=yakınlık fu=curiosity
+
+# v120_n3_an_wd_02 daily construct=shared_meaning depth=1 te=yakınlık fu=curiosity
+tr: Nasıl tanıştığımızı birine anlatırken en sevdiğin kısım hangisi?
+// skor D94 M94 B94 K93 G94 min85
+
+# v120_n3_an_wd_03 daily construct=shared_meaning depth=1 te=yakınlık fu=curiosity
+tr: Bu yıl birlikte yaşadıklarımızdan hangisini yılın anısı seçerdin?
+// skor D93 M94 B94 K92 G94 min85
+
+# v120_n3_an_wd_05 daily construct=shared_meaning depth=1 te=yakınlık fu=curiosity
+tr: Sana bizi hatırlatan bir koku ya da tat hangisi?
+// skor D92 M94 B93 K91 G95 min84
+
+# v120_n3_an_wd_06 daily construct=shared_meaning depth=1 te=neşe fu=curiosity
+tr: Birlikte ilk kez yaptığımız şeylerden hangisi hâlâ aklında?
+// skor D94 M91 B92 K94 G95 min86
+
+# v120_n3_an_wd_08 daily construct=shared_meaning depth=1 te=yakınlık fu=curiosity
+tr: Hangi günümüzü bir kez daha, hiçbir şeyini değiştirmeden yaşamak isterdin?
+// skor D93 M94 B95 K92 G94 min86
+
+// ÖZET: yeni 10 günün sorusu (daily); bağımsız jüri 5 maddeyi geçirdi, 5 madde atıldı; kalanların tümü panel ortalaması ≥ 90, en düşük persona ≥ 80.

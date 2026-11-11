@@ -1,0 +1,48 @@
+# gb_cg_r6_gonderilmeyen_mesaj pack=cesur_gece guide=none construct=self_disclosure
+title: Gönderilmeyen mesaj
+lead: Bazı mesajlar yazılır, bir süre ekranda bekler ve "fazla mı oldu?" diye silinir.
+tr: Bana yazıp da "fazla mı oldu?" diye göndermediğin bir mesaj var mı?
+together: O mesajı şimdi olduğu gibi gönderebilirsiniz, yan yana otursanız bile; okuyan yalnızca tek bir emojiyle karşılık verir.
+// skor D94 M96 B93 K90 G91 min83
+
+# gb_cg_r6_gormedigim_halin pack=cesur_gece guide=none construct=curiosity
+title: Hiç görmediğim hâlin
+lead: Ne kadar yakın olursanız olun, birbirinizin henüz görmediği hâlleri vardır.
+tr: Beni hiç görmediğin hangi hâlde görmeyi merak ediyorsun?
+together: O hâlin bir dakikalık provasını şimdi yapabilirsiniz; seyircinin tek görevi alkışlamak, ekrandan da olur.
+// skor D93 M95 B92 K91 G93 min84
+
+# gb_cg_f1_iyi_ki_denemisiz pack=cesur_gece guide=none construct=self_expansion thread=yeni_denemek
+title: İyi ki denemişiz
+lead: Başta biraz çekinip sonra "iyi ki" dediğiniz denemeler, cesaretin en tatlı hatırasıdır.
+tr: Birlikte denediğimiz yeni şeylerden hangisine "iyi ki" diyorsun?
+together: O denemenin küçük bir hâlini şimdi iki dakikalığına yeniden yapabilirsiniz; ayrıysanız görüntülü aramada yapılabilecek bir parçası da olur.
+// skor D92 M93 B94 K91 G93 min84
+
+# gb_cg_f1_gizlice_sivismak pack=cesur_gece guide=none construct=play thread=macera_kacamak
+title: Gizlice sıvışmak
+lead: Bir ortamdan ikinizin gizlice sıvışması, sıradan bir akşamı küçük bir maceraya çevirir.
+tr: Hangi ortamdan seninle gizlice sıvışmak istediğin oldu?
+together: İki dakikalığına bulunduğunuz yerden sıvışıyormuş gibi yapabilirsiniz: ayakkabılar elde, fısıltıyla; ayrıysanız ikiniz de odanızdan kaçıp aramayı başka bir köşede sürdürebilirsiniz.
+// skor D92 M94 B91 K92 G91 min83
+
+# gb_cg_f1_masum_kural_ihlali pack=cesur_gece guide=none construct=play thread=macera_kacamak
+title: Masum bir kural ihlali
+lead: Birlikte çiğnenen küçük, masum bir kural iki kişiyi aynı suçun ortağı yapar.
+tr: Benimle birlikte çiğnemek istediğin masum bir kural ne?
+together: O kurallardan birini şimdi iki dakikalığına çiğneyebilirsiniz; ayrıysanız ikiniz de aynı anda çiğneyip kameraya tutabilirsiniz.
+// skor D92 M94 B91 K91 G93 min84
+
+# gb_cg_f1_istek_kutusu pack=cesur_gece guide=none construct=sexual_communication thread=istek_fisilti
+title: İstek kutusu
+lead: Bazı istekleri yüz yüze söylemek zordur ama bir kâğıda yazıp katlamak kolaydır.
+tr: Aramızda bir istek kutusu olsa, içine ilk hangi isteği atardın?
+together: İkiniz de küçük bir isteği kâğıda yazıp katlayarak birbirinize verebilirsiniz, ne zaman açılacağına alan karar verir; ayrıysanız mesajla gönderip okuma zamanını karşınızdakine bırakabilirsiniz.
+// skor D92 M95 B93 K90 G91 min83
+
+# gb_cg_f2_rezil_olmak_serbest pack=cesur_gece guide=none construct=self_disclosure thread=guven
+title: Rezil olmak serbest
+lead: Birinin yanında gerçekten rahat olduğunu, en tuhaf hâlini hiç çekinmeden gösterdiğin an anlarsın.
+tr: Yanımda rezil olmaktan korkmadığını ne zaman fark ettin?
+together: Şimdi birbirinize on saniyelik en tuhaf hâlinizi gösterebilirsiniz: bir dans, bir ses ya da bir surat; ayrıysanız kamerada da olur, gülmek serbest.
+// skor D93 M94 B94 K91 G94 min85

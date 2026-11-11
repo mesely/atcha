@@ -7,6 +7,7 @@ import 'package:atcha/design/art/art.dart';
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/capsule/capsule_data.dart';
 import 'package:atcha/features/capsule/capsule_screen.dart';
+import 'package:atcha/features/capsule/capsule_topics.dart';
 import 'package:atcha/features/memories/data/photo_processor.dart';
 import 'package:atcha/features/memories/presentation/widgets/busy_button.dart';
 import 'package:atcha/features/year/year_data.dart';
@@ -135,6 +136,84 @@ void main() {
         await tester.pump(const Duration(milliseconds: 300));
         expect(repo.deleted, isTrue);
         expect(find.byKey(const ValueKey('capsule-mine')), findsNothing);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('capsule: a suggested topic heads the letter', (
+        tester,
+      ) async {
+        final repo = _FakeCapsules();
+        await pumpScreen(
+          tester,
+          ProviderScope(
+            key: UniqueKey(),
+            overrides: [
+              ...await PlayKit().overrides(),
+              capsuleRepositoryProvider.overrideWithValue(repo),
+            ],
+            child: const CapsuleScreen(write: true, topic: 1),
+          ),
+          variant: theme,
+          captureBoundary: true,
+        );
+        for (var i = 0; i < 5; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        final (title, prompt) = capsuleTopicsTr[1];
+        expect(find.byKey(const ValueKey('capsule-topic-1')), findsOneWidget);
+        expect(find.byKey(const ValueKey('capsule-topic-own')), findsOneWidget);
+        expect(find.text(prompt), findsOneWidget);
+        await preview(tester, 'capsule-topic-${theme.name}');
+        await tester.enterText(
+          find.descendant(
+            of: find.byKey(const ValueKey('capsule-body')),
+            matching: find.byType(TextField),
+          ),
+          'Bunu okurken yine gülüyor olalım.',
+        );
+        await tester.pump();
+        final preset = find.textContaining('1 yıl');
+        await reveal(tester, preset);
+        await tester.tap(preset);
+        await tester.pump();
+        await reveal(tester, find.byKey(const ValueKey('capsule-seal')));
+        await tester.tap(find.byKey(const ValueKey('capsule-seal')));
+        await tester.pump(const Duration(milliseconds: 200));
+        await tester.tap(find.text('Mühürle').last);
+        await tester.pump(const Duration(milliseconds: 300));
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(repo.sealedBody, '$title\n\nBunu okurken yine gülüyor olalım.');
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('capsule: your own topic', (tester) async {
+        final repo = _FakeCapsules();
+        await pumpScreen(
+          tester,
+          ProviderScope(
+            key: UniqueKey(),
+            overrides: [
+              ...await PlayKit().overrides(),
+              capsuleRepositoryProvider.overrideWithValue(repo),
+            ],
+            child: const CapsuleScreen(write: true),
+          ),
+          variant: theme,
+          captureBoundary: true,
+        );
+        for (var i = 0; i < 5; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        expect(
+          find.byKey(const ValueKey('capsule-topic-own-field')),
+          findsNothing,
+        );
+        await tester.tap(find.byKey(const ValueKey('capsule-topic-own')));
+        await tester.pump();
+        expect(
+          find.byKey(const ValueKey('capsule-topic-own-field')),
+          findsOneWidget,
+        );
         expect(tester.takeException(), isNull);
       });
 

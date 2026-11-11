@@ -1,0 +1,14 @@
+id	D	M	B	K	G	min	pass	reason
+gb_dr_r1_cocukluk_yemegi	95	91	92	94	92	85	1	childhood taste evokes kitchen, table, voice; easy, warm, inclusive; together line doable
+gb_dr_r1_ogrenmek	89	88	89	90	93	80	0	stiff phrasing ("hakkında daha çok şey öğrenmek istediğin bir konu") and low curiosity
+gb_dr_r1_fark_ettigin	90	90	90	88	92	80	0	too abstract to answer in a minute; overlaps day "Son bir yılda kendinde en sevdiğin değişiklik ne?"
+gb_dr_r1_ev_hissi	94	92	93	92	93	84	0	paraphrase of day question "Hangi sesi duyunca kendini evde gibi hissedersin?"
+gb_dr_r1_fikir	91	91	90	88	90	80	0	overlaps day "Bir dönem çok inanıp sonra bıraktığın hayal neydi?"; slow to answer, P3 may read it as values/belief
+gb_dr_r1_kendine_soz	93	93	94	90	93	84	1	the sentence you tell yourself on a hard day: intimate, supportive, short answer
+gb_dr_r1_zaman_ucar	92	88	89	92	93	82	0	classic flow question; long couples already know the answer, curiosity below 90
+gb_dr_r1_eski_korku	92	91	89	88	93	80	0	many people have no clear example; ease and bond below 90
+gb_dr_r1_isindiran	90	91	92	91	93	84	1	what instantly warms you to a person; together line turns it to the couple
+gb_dr_r1_huzun	91	88	91	91	90	80	0	lead names "Pazar akşamları", steering everyone to the same answer; curiosity below 90
+gb_dr_r1_iyilik	93	90	88	89	94	82	0	about a stranger, not the couple; long couples have heard the story, bond below 90
+gb_dr_r1_vazgecmedigin	93	88	90	93	94	84	0	partner usually already knows; close to day "Sıradan bir akşamı... güzel yapan küçük şey ne?"
+gb_dr_r1_duygulandiran	94	94	93	91	93	84	0	verbatim repeat of day question "Son zamanlarda seni duygulandıran bir şey ne oldu?"

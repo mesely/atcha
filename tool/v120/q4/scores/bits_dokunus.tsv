@@ -1,0 +1,13 @@
+id	D	M	B	K	G	min	pass	reason
+gb_dk_sence_hangi_dokunus	91	95	91	90	88	80	0	tahmin et sınavı; together "tuttu mu" kuralın yasakladığı sınav hissi
+gb_dk_yeni_kucuk_dokunus	87	90	91	88	92	82	0	"dokunuş alışkanlığı başlasa ne olurdu" yapay ve belirsiz
+gb_dk_sarilmamizin_adi	92	93	91	90	93	82	1	sevimli, oyunlu; P4 için together ertelenebilir
+gb_dk_kucuk_opucuk	90	91	91	92	92	82	1	lead soruyu netleştiriyor; sıcak ve kolay
+gb_dk_dokunarak_tesekkur	87	90	91	87	92	80	0	kurgusal varsayım; dokunuşu yazıyla tarif etmek zor
+gb_dk_uzaktan_sarilma	92	93	94	90	94	86	1	P4 için çok iyi, herkes için doğal
+gb_dk_sirta_yazilan_kelime	90	89	90	89	91	80	0	cevap tahmin edilebilir ("seni seviyorum"); P4 together yapamaz
+gb_dk_sarilirken_ses	90	88	90	90	92	82	0	lead cevabı veriyor, cevap tahmin edilebilir
+gb_dk_sevgini_gosterdigin	90	92	93	90	93	84	1	doğal; together tatlı bir fark etme anı
+gb_dk_gizli_el_sikisma	89	90	88	85	93	80	0	el sıkışmasını yazıyla tarif etmek zahmetli
+gb_dk_gunde_kac_sarilma	89	88	87	93	88	78	0	sayı cevabı bağ kurmuyor; P4 günlük sarılamıyor
+gb_dk_istemeye_cekindigin	90	95	94	88	90	80	0	değerli ama bir dakikada rahatça cevaplanmıyor

@@ -1,0 +1,4 @@
+// Neşter IV fill 2
+@ pack=iletisim tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+# v120_n3_il_f2_06 daily construct=play depth=1 te=neşe fu=curiosity thread=bizim_dilimiz
+tr: Benim hangi lafımı artık sen de kullanıyorsun?

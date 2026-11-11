@@ -1,0 +1,36 @@
+// Neşter IV — flortoz günün soruları
+@ pack=flortoz tone=flirty depth=1 construct=play te=flört fu=curiosity
+
+# v120_n3_fl_wd_01 daily construct=appreciation depth=1 te=flört fu=curiosity
+tr: Bugün bana bir iltifat edecek olsan ne derdin?
+// skor D95 M94 B92 K94 G95 min86
+
+# v120_n3_fl_wd_02 daily construct=play depth=1 te=flört fu=curiosity
+tr: Bugün ilk kez tanışsak bana nasıl yaklaşırdın?
+// skor D94 M96 B91 K91 G93 min84
+
+# v120_n3_fl_wd_03 daily construct=play depth=1 te=flört fu=curiosity
+tr: Şu an bana bir şarkı göndersen hangisi olurdu?
+// skor D94 M94 B91 K93 G95 min86
+
+# v120_n3_fl_wd_04 daily construct=play depth=1 te=flört fu=curiosity
+tr: Bana şu an tek kelimelik bir mesaj atsan ne olurdu?
+// skor D93 M96 B91 K95 G94 min85
+
+# v120_n3_fl_wd_06 daily construct=shared_meaning depth=1 te=flört fu=curiosity
+tr: Hangi fotoğrafımıza bakınca “ne yakışıyoruz” diyorsun?
+// skor D94 M91 B92 K93 G94 min85
+
+# v120_n3_fl_wd_07 daily construct=shared_meaning depth=1 te=flört fu=curiosity
+tr: Sence ilk kim âşık oldu, neden öyle düşünüyorsun?
+// skor D94 M96 B94 K91 G93 min84
+
+# v120_n3_fl_wd_08 daily construct=self_disclosure depth=1 te=flört fu=curiosity
+tr: Bugün aklından bana dair geçen en tatlı düşünce neydi?
+// skor D93 M95 B94 K92 G95 min86
+
+# v120_n3_fl_wd_09 daily construct=shared_meaning depth=1 te=flört fu=curiosity
+tr: Bende ilk dikkatini çeken şey neydi?
+// skor D95 M95 B93 K93 G94 min85
+
+// ÖZET: Neşter IV günün soruları; yeni 10 daily, atılan taslaklar dosyaya yazılmadı

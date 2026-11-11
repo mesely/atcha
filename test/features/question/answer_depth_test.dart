@@ -3,16 +3,16 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('answer depth', () {
-    test('stars: a sentence, a few, a paragraph', () {
+    test('stars: twice as quick (15, 45, 90 letters)', () {
       expect(AnswerDepth.stars(''), 0);
       expect(AnswerDepth.stars('   '), 0);
       expect(AnswerDepth.stars('Evet'), 0);
-      expect(AnswerDepth.stars('x' * 29), 0);
-      expect(AnswerDepth.stars('x' * 30), 1);
-      expect(AnswerDepth.stars('x' * 89), 1);
-      expect(AnswerDepth.stars('x' * 90), 2);
-      expect(AnswerDepth.stars('x' * 179), 2);
-      expect(AnswerDepth.stars('x' * 180), 3);
+      expect(AnswerDepth.stars('x' * 14), 0);
+      expect(AnswerDepth.stars('x' * 15), 1);
+      expect(AnswerDepth.stars('x' * 44), 1);
+      expect(AnswerDepth.stars('x' * 45), 2);
+      expect(AnswerDepth.stars('x' * 89), 2);
+      expect(AnswerDepth.stars('x' * 90), 3);
       expect(AnswerDepth.stars('x' * 900), 3);
     });
 
@@ -26,9 +26,9 @@ void main() {
           last = f;
         }
         expect(AnswerDepth.fill(''), 0);
-        expect(AnswerDepth.fill('x' * 30), closeTo(1 / 3, 1e-9));
-        expect(AnswerDepth.fill('x' * 90), closeTo(2 / 3, 1e-9));
-        expect(AnswerDepth.fill('x' * 180), 1);
+        expect(AnswerDepth.fill('x' * 15), closeTo(1 / 3, 1e-9));
+        expect(AnswerDepth.fill('x' * 45), closeTo(2 / 3, 1e-9));
+        expect(AnswerDepth.fill('x' * 90), 1);
         expect(AnswerDepth.fill('x' * 500), 1);
       },
     );
@@ -36,7 +36,7 @@ void main() {
     test('spaces around the words do not count, emoji count once', () {
       expect(AnswerDepth.length('  ab  '), 2);
       expect(AnswerDepth.length('💛' * 3), 3);
-      expect(AnswerDepth.stars('  ${'x' * 28}  '), 0);
+      expect(AnswerDepth.stars('  ${'x' * 13}  '), 0);
     });
   });
 }

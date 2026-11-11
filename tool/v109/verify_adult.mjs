@@ -1,5 +1,5 @@
 // Build 38 backend check on PGlite: the adult packs only reach couples who both
-// turned closeness on, and for them one of each day's two rounds is an adult pack.
+// turned closeness on, and for them (1.2) the day's topic is an adult pack on some closeness evenings.
 //   ATCHA_PGLITE=<path to node_modules/@electric-sql/pglite> node tool/v109/verify_adult.mjs
 import assert from 'node:assert/strict';
 import { db } from '../v108/pg.mjs';
@@ -24,40 +24,55 @@ const packs = (await db.query(`select id, tone, is_premium, requires_intimate, l
 assert.equal(packs.length, 2);
 assert.ok(packs.every((p) => p.requires_intimate && p.tone === 'flirty' && p.locales[0] === 'tr'));
 
-// every (adult pack, game) can fill a round, and the daily questions are there
-const per = (await db.query(`select pack_id, game_type_id, count(*)::int n from public.questions
-  where pack_id in ('arzu','cesur_gece') group by 1, 2`)).rows;
-for (const p of per) assert.ok(p.n >= 5, `${p.pack_id}/${p.game_type_id}: ${p.n}`);
-assert.equal(per.filter((p) => p.game_type_id).length, 16, 'eight games in each pack');
+// every (adult pack, active game) can fill a warm-up round, and the daily questions are there
+// (1.2 Neşter III/IV: five active families with small daily rounds; retired families and rows do not count)
+const per = (await db.query(`select q.pack_id, q.game_type_id, count(*)::int n,
+    case when q.game_type_id is null then 1 else public.daily_round_size(q.game_type_id, 'quiz') end want
+  from public.questions q left join public.game_types g on g.id = q.game_type_id
+  where q.pack_id in ('arzu','cesur_gece') and q.is_active and (g.id is null or g.is_active) group by 1, 2`)).rows;
+for (const p of per) assert.ok(p.n >= p.want, `${p.pack_id}/${p.game_type_id}: ${p.n}`);
+assert.equal(per.filter((p) => p.game_type_id).length, 10, 'the five warm-up games in each pack');
 assert.equal(per.filter((p) => !p.game_type_id).length, 2, 'daily questions in each pack');
 
+// 1.2 Neşter IV: one topic a day and one warm-up round on it (no second, closeness round); closeness topics
+// keep to the closeness evenings (Wednesday, Friday, Saturday) for a couple that turned closeness on.
 const adult = new Set(['arzu', 'cesur_gece', 'yakinlik']);
 const days = Array.from({ length: 14 }, (_, i) => `2026-11-${String(i + 1).padStart(2, '0')}`);
-let adultDays = 0;
 const seen = new Map();
 for (const day of days) {
-  for (const c of [on, off]) await db.query('select public.ensure_daily_rounds($1, $2::date)', [c, day]);
+  for (const c of [on, off]) {
+    await db.query('select public.ensure_daily_rounds($1, $2::date)', [c, day]);
+    const dq = (await db.query(`select q.pack_id from public.questions q where q.id = public.pick_daily_question($1, $2::date)`, [c, day])).rows[0];
+    if (c === off) assert.ok(!dq || !adult.has(dq.pack_id), `${day}: adult daily question ${dq?.pack_id} for a couple without consent`);
+  }
 }
-const rounds = (await db.query(`select couple_id, daily_pick_day::text d, daily_slot, pack_id,
+const rounds = (await db.query(`select couple_id, daily_pick_day::text d, daily_slot, pack_id, game_type_id,
   (select count(distinct i.question_id)::int from activity_items i where i.activity_id = a.id) items
   from activities a where daily_slot is not null order by 1, 2, 3`)).rows;
 for (const r of rounds) {
-  assert.ok(r.items >= 5, `${r.d} ${r.daily_slot} has ${r.items} items`);
+  assert.equal(r.daily_slot, 'quiz', `${r.d}: only the warm-up slot`);
+  assert.equal(r.items, (await db.query(`select public.daily_round_size($1, 'quiz') n`, [r.game_type_id])).rows[0].n, `${r.d} ${r.game_type_id} has ${r.items} items`);
   if (r.couple_id === off) assert.ok(!adult.has(r.pack_id), `${r.d}: adult pack ${r.pack_id} for a couple without consent`);
 }
-// 1.1 (daily intimacy, tool/v110/verify_today.mjs): the day's closeness round rotates over every rung the
-// couple allows instead of being an adult pack every day, so here: closeness every day, adult on most days.
 const tier = Object.fromEntries((await db.query(`select id, intimacy_tier t from public.content_packs`)).rows.map((p) => [p.id, p.t]));
+let adultDays = 0, closenessEvenings = 0, evenings = 0;
 for (const day of days) {
   const mine = rounds.filter((r) => r.couple_id === on && r.d === day);
-  assert.equal(mine.length, 2, `${day}: two rounds`);
-  assert.ok(mine.some((r) => tier[r.pack_id] >= 1), `${day}: a round about closeness (${mine.map((r) => r.pack_id)})`);
-  const n = mine.filter((r) => adult.has(r.pack_id)).length;
-  assert.ok(n <= 1, `${day}: at most one adult round, got ${n} (${mine.map((r) => r.pack_id)})`);
-  adultDays += n;
-  for (const r of mine) if (adult.has(r.pack_id)) seen.set(r.pack_id, (seen.get(r.pack_id) ?? 0) + 1);
+  assert.equal(mine.length, 1, `${day}: one warm-up round`);
+  const dow = ((new Date(day).getUTCDay() + 6) % 7) + 1;
+  if ([3, 5, 6].includes(dow)) {
+    evenings++;
+    if (tier[mine[0].pack_id] >= 1) closenessEvenings++;
+  }
+  if (adult.has(mine[0].pack_id)) {
+    adultDays++;
+    seen.set(mine[0].pack_id, (seen.get(mine[0].pack_id) ?? 0) + 1);
+  }
 }
-assert.ok(adultDays >= 6, `adult rounds on ${adultDays} of 14 days`);
+assert.ok(closenessEvenings >= evenings - 2, `closeness on ${closenessEvenings} of ${evenings} closeness evenings`);
+// Neşter IV: closeness topics fill at most two evenings a week (five topics share them), so adult topics
+// come about twice in two weeks.
+assert.ok(adultDays >= 2, `adult rounds on ${adultDays} of 14 days`);
 assert.ok(seen.has('arzu'), 'the free adult pack is used');
-console.log('adult packs by day:', Object.fromEntries(seen), '- ok');
+console.log('adult packs by day:', Object.fromEntries(seen), `| closeness on ${closenessEvenings}/${evenings} evenings - ok`);
 process.exit(0);

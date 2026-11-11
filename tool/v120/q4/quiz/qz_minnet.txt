@@ -1,0 +1,19 @@
+# qz_minnet size=16
+title: Teşekkürü en güzel söyleyen şey
+subtitle: Biriniz öbürü için bir şey yapınca, teşekkürün en güzeli hangisi olur?
+- "Sensiz yapamazdım" demek
+- Neyin iyi geldiğini söylemek
+- Teşekkür yerine sarılmak
+- Uzaktan öpücük yollamak
+- Hayran hayran bakmak
+- Herkese gururla anlatmak
+- Aylar sonra bile hatırlamak
+- Bir teşekkür notu bırakmak
+- Sırf teşekkür için aramak
+- Sıradaki işi devralmak
+- Bir çikolatayla gelmek
+- Bir dilek hakkı tanımak
+- "Helal olsun" demek
+- "Ne şanslıyım" demek
+- Sıcağı sıcağına söylemek
+- "Yorulmadın mı?" demek

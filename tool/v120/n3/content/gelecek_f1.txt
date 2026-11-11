@@ -1,0 +1,26 @@
+// Neşter IV fill 1
+@ pack=gelecek tone=light depth=1 construct=shared_meaning te=hayal fu=curiosity
+
+# v120_n3_gl_f1_01 daily construct=capitalization depth=1 te=hayal fu=capitalize thread=cesaret_ve_destek
+tr: Önümüzdeki aylarda bana müjdesini vermek istediğin haber ne olurdu?
+// skor D93 M94 B93 K90 G93 min84
+
+# v120_n3_gl_f1_02 daily construct=self_disclosure depth=1 te=neşe fu=curiosity thread=cesaret_ve_destek
+tr: Biri sana "bunu yapamazsın" dese, neyi yapıp onu yanıltmak isterdin?
+// skor D92 M93 B90 K91 G93 min84
+
+# v120_n3_gl_f1_05 daily construct=empathic_accuracy depth=1 te=neşe fu=curiosity thread=cesaret_ve_destek
+tr: Yarın "şuna başladım" desem, hangi şeye hiç şaşırmazsın?
+// skor D92 M94 B91 K92 G94 min85
+
+# v120_n3_gl_f1_14 daily construct=self_disclosure depth=1 te=merak fu=curiosity thread=yeni_bir_ugras
+tr: Yarım bıraktığın hangi heves sence bir şans daha hak ediyor?
+// skor D92 M92 B90 K92 G94 min84
+
+# v120_n3_gl_f1_16 daily construct=self_expansion depth=1 te=yakınlık fu=action thread=yeni_bir_ugras
+tr: Benim uğraşlarımdan hangisine bir gün sen de katılmak isterdin?
+// skor D92 M93 B94 K91 G92 min84
+
+# v120_n3_gl_f1_19 daily construct=shared_meaning depth=1 te=yakınlık fu=action thread=bizim_adetlerimiz
+tr: Doğum günlerimizde her yıl tekrarlansın istediğin küçük bir şey ne?
+// skor D93 M91 B94 K91 G93 min84

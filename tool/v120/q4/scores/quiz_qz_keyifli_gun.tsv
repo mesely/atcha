@@ -1,0 +1,45 @@
+id	D	M	B	K	G	min	pass	reason
+qz_keyifli_gun	93	91	90	93	90	82	0	başlık hayali bir gün kurduğu için uzak ve nişanlı çifte de açık; ama yalnızca 14 seçenek eşiği geçiyor
+qz_keyifli_gun#1	93	91	90	95	92	84	1	Kafe kafe gezmek: P2'nin istediği, her şehirde olur
+qz_keyifli_gun#2	93	91	90	93	92	84	1	Erkenden doğaya kaçmak: kahvaltı ve kafe ile iyi zıtlık
+qz_keyifli_gun#3	94	92	90	94	92	84	1	Kahvaltıyı akşama bağlamak: çok Türk, P3'ün favorisi
+qz_keyifli_gun#4	93	90	90	95	91	84	1	Sahilde çay içmek: her yaşa uyar, hayali günde Kayseri de olur
+qz_keyifli_gun#5	92	91	90	93	92	84	1	Yeni bir semt keşfetmek: P1 ve P5'in istediği
+qz_keyifli_gun#6	92	90	90	93	91	82	1	Bir müzede kaybolmak: P1'in istediği, ayrıştırıcı
+qz_keyifli_gun#7	92	90	90	94	92	80	1	Pazara birlikte gitmek: P3-P8'in istediği; P2 için eşikte
+qz_keyifli_gun#8	93	92	90	92	91	82	1	Hiç plansız yola çıkmak: gerçek bir hayal, ayrıştırıcı
+qz_keyifli_gun#9	91	88	88	92	86	78	0	Bütün gün telefonsuz kalmak: etkinlik değil koşul; çocuklu çift ulaşılabilir olmak zorunda
+qz_keyifli_gun#10	92	89	90	91	86	76	0	Yeni bir tarif denemek: ortak mutfak ister (P5 aileyle yaşıyor); qz_uzun_iliski 'Birlikte yemek yapmak' ile çakışıyor
+qz_keyifli_gun#11	93	89	92	93	92	80	0	Eski fotoğraflara bakmak: P3-P8 sever ama P2'de sönük; qz_uzun_iliski 'Eski anılara dönüp bakmak' tekrarı
+qz_keyifli_gun#12	92	91	90	93	92	84	1	Sokak lezzetlerini denemek: her yaşa uyar
+qz_keyifli_gun#13	94	93	90	92	91	82	1	Gece yarısı çorbaya çıkmak: çok yerli, güldürür
+qz_keyifli_gun#14	91	89	89	93	92	84	0	Manzaralı bir yere çıkmak: belirsiz, doğa ve sahil ile çakışıyor; Merak 90 altında
+qz_keyifli_gun#15	94	92	93	93	93	85	1	Saatlerce yürüyüp konuşmak: bağ yüksek, her yaşa uyar
+qz_keyifli_gun#16	92	90	90	93	92	84	1	Bir konsere gitmek: türü açık, herkes kendi müziğini düşünür
+qz_keyifli_gun#17	92	91	91	92	92	84	1	Gece yıldız izlemek: romantik, her yaşa uyar
+qz_keyifli_gun#18	91	87	87	92	86	76	0	Bisiklete binmek: kondisyon ve yaş varsayımı, P8 için uzak
+qz_keyifli_gun#19	90	88	88	90	88	78	0	Bir atölyeye katılmak: kentli ve pahalı; P3-P8 için yabancı
+qz_keyifli_gun#20	92	90	90	92	91	80	1	Kaplıcaya gitmek: P3-P8 sever, P2 için eşikte
+qz_keyifli_gun	93	91	90	93	91	82	1	hayali gün herkese açık; yeni seçeneklerle yaş karışımı dengeli; tam 16 seçenek
+qz_keyifli_gun#n1	93	91	90	95	92	84	1	Kafe kafe gezmek: her şehirde olur
+qz_keyifli_gun#n2	93	91	90	93	92	84	1	Erkenden doğaya kaçmak: kahvaltı ve kafe ile iyi zıtlık
+qz_keyifli_gun#n3	94	92	90	94	92	84	1	Kahvaltıyı akşama bağlamak: çok Türk, P3'ün favorisi
+qz_keyifli_gun#n4	93	90	90	95	91	84	1	Sahilde çay içmek: her yaşa uyar
+qz_keyifli_gun#n5	92	91	90	93	92	84	1	Yeni bir semt keşfetmek: ayrıştırıcı, keşif
+qz_keyifli_gun#n6	92	90	90	93	91	82	1	Bir müzede kaybolmak: ayrıştırıcı
+qz_keyifli_gun#n7	92	90	90	94	92	80	1	Pazara birlikte gitmek: P3-P8 sever; P2 için eşikte
+qz_keyifli_gun#n8	93	92	90	92	91	82	1	Hiç plansız yola çıkmak: gerçek bir hayal, ayrıştırıcı
+qz_keyifli_gun#n9	92	91	90	93	92	84	1	Sokak lezzetlerini denemek: her yaşa uyar
+qz_keyifli_gun#n10	94	93	90	92	91	82	1	Gece yarısı çorbaya çıkmak: çok yerli, güldürür
+qz_keyifli_gun#n11	94	92	93	93	93	85	1	Saatlerce yürüyüp konuşmak: bağ yüksek, her yaşa uyar
+qz_keyifli_gun#n12	92	90	90	93	92	84	1	Bir konsere gitmek: herkes kendi müziğini düşünür
+qz_keyifli_gun#n13	92	91	91	92	92	84	1	Gece yıldız izlemek: romantik, her yaşa uyar
+qz_keyifli_gun#n14	92	90	90	92	91	80	1	Kaplıcaya gitmek: P3-P8 sever, P2 için eşikte
+qz_keyifli_gun#n15	94	90	90	94	93	84	1	Parkta piknik yapmak: her yaşa ve bütçeye uyar
+qz_keyifli_gun#n16	91	90	90	92	89	80	0	Lunaparkta çocuk olmak: P8 ve çocuklu P3 için uzak; G 90 altında
+qz_keyifli_gun#n17	92	92	94	91	91	82	1	Çocukluk sokaklarını gezmek: birbirinin geçmişine dokunur, yeni semt ile güzel zıtlık
+qz_keyifli_gun#n18	91	88	87	91	89	80	0	Balığa çıkmak: belirli bir hobi; M/B/G 90 altında
+qz_keyifli_gun#n19	91	89	88	91	91	82	0	Uçurtma uçurmak: mevsimlik, çocuksu; M/B 90 altında
+qz_keyifli_gun#n20	91	89	89	91	91	82	0	Bir köyde gün geçirmek: doğaya kaçmak ile çakışıyor; M/B 90 altında
+qz_keyifli_gun#n21	93	90	89	92	89	80	0	Karda kartopu oynamak: kar yağmayan şehirler; B/G 90 altında
+qz_keyifli_gun#n22	91	87	86	91	85	74	0	Bir maça gitmek: hobi ve cinsiyet çağrışımı; P7 ve P8 uzak

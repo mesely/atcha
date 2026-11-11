@@ -1,0 +1,19 @@
+# qz_iltifat size=16
+title: İltifatın en güzeli
+subtitle: Sevdiğinden duyunca gününü en çok hangisi güzelleştirir?
+- Bu renk sana çok yakışıyor
+- Gülüşün günümü düzeltiyor
+- Seninle gurur duyuyorum
+- Ellerine sağlık
+- Seninle hiç sıkılmıyorum
+- Sen gelince ortam şenleniyor
+- Daha gitmeden özledim
+- Bunu nasıl akıl ettin?
+- Beni en çok sen güldürürsün
+- Sen haklıymışsın
+- Sen konuşunca içim rahatladı
+- Bunu senden öğrendim
+- Gözünden hiçbir şey kaçmıyor
+- En yakın arkadaşım sensin
+- Tam zamanında aradın
+- Bu hâlinle bile güzelsin

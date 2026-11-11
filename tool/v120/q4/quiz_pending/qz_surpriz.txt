@@ -1,0 +1,18 @@
+# qz_surpriz size=16
+title: Bir sürprizin en güzel hâli
+subtitle: Büyük bir bütçe gerekmez; hangi sürpriz ikinizin de yüzünü en çok güldürür?
+- Çıkışta kapıda beklemek
+- El yazısıyla mektup yazmak
+- Anılarımızdan albüm yapmak
+- İlk buluşmayı canlandırmak
+- Gece yarısı ilk kutlamak
+- Dostları gizlice toplamak
+- Aylar önce söylediğini almak
+- Bir işi sessizce halletmek
+- Çocukluk lezzetini bulmak
+- Sıradan bir günü kutlamak
+- Adına bir fidan dikmek
+- Kapıya tatlı bırakıp kaçmak
+- Bir sepetle pikniğe kaçırmak
+- Sebepsiz yere çiçek almak
+- Sevdiği gibi giyinip çıkmak

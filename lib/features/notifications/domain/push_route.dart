@@ -69,6 +69,7 @@ String pushRoute(PushTap tap) {
       'us' => '/us',
       'premium' => '/premium?source=push',
       'duel' => '/play/duel',
+      'quiz' => '/play/quiz',
       'capsule' => '/us/capsule',
       'today' || 'item' => '/today',
       _ => null,
@@ -112,6 +113,7 @@ String pushRoute(PushTap tap) {
     'anniversary' || 'milestone' => '/us',
     'premium_shared' => '/premium?source=push',
     'duel_invite' => '/play/duel',
+    'quiz_invite' => '/play/quiz',
     'capsule_ready' => '/us/capsule',
     _ => '/today',
   };

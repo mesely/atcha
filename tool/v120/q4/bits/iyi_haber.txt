@@ -1,0 +1,41 @@
+# gb_ih_haberi_aldigin_an pack=iyi_haber guide=none construct=capitalization
+title: O haberi aldığın an
+lead: Bazı güzel haberlerin anı hiç unutulmaz: nerede durduğunuz, kimi aradığınız, ilk ne dediğiniz.
+tr: Hayatında aldığın en güzel haberlerden birini duyduğunda neredeydin?
+together: O anki ilk tepkinizi şimdi birbirinize bir kez canlandırabilirsiniz: aynı yüz, aynı ses; uzaktaysanız kamerayı açmanız yeter.
+// skor D93 M94 B92 K91 G93 min85
+
+# gb_ih_r2_gururla_anlattigin pack=iyi_haber guide=none construct=capitalization
+title: Başkalarına anlattığın
+lead: Sevdiğimiz birinin başarısını anlatırken sesimiz farkında olmadan biraz yükselir.
+tr: Benimle ilgili başkalarına gururla anlattığın bir şey ne?
+together: O hikâyeyi birbirinize bir maç spikeri coşkusuyla, abartarak otuz saniyede anlatabilirsiniz; uzaktaysanız sesli mesajla da olur.
+// skor D93 M95 B94 K91 G93 min85
+
+# gb_ih_r4_mujdelik pack=iyi_haber guide=none construct=play
+title: Müjdemi isterim
+lead: Güzel haberi getirene müjdelik vermek eski ve tatlı bir adet; asıl merak edilen, ne verileceği.
+tr: Sana güzel bir haber getirip "Müjdemi isterim!" desem, bana ne verirdin?
+together: Biriniz bugünden küçük bir müjde verebilir; diğeri müjdeliği hemen öder, uzaktaysa borç yazar.
+// skor D94 M95 B91 K92 G93 min84
+
+# gb_ih_f1_olursa_soz pack=iyi_haber guide=none construct=capitalization thread=beklenti_heyecan
+title: Olursa şunu yapacağım
+lead: Beklerken insan kendine küçük sözler verir: olursa koşacağım, olursa herkese baklava, olursa bir hafta tatil.
+tr: Bir haberi beklerken "olursa şunu yapacağım" dediğin oldu mu, ne demiştin?
+together: Şu sıralar beklediğiniz küçük bir şey için birbirinize şimdi bir "olursa" sözü verebilirsiniz; uzaktaysanız sözü mesajla yazıp saklarsınız.
+// skor D92 M93 B91 K90 G93 min84
+
+# gb_ih_f1_sevincten_kalan pack=iyi_haber guide=none construct=self_disclosure thread=sevinc_anilari
+title: Sevinçten kalan
+lead: Bir bilet, bir sonuç kâğıdı, bir mesajın ekran görüntüsü; bazı sevinçler küçük bir eşyada saklanır.
+tr: Bir sevincini hatırlatsın diye hâlâ sakladığın bir şey var mı?
+together: O şeyi ya da telefonunuzdaki bir fotoğrafını şimdi birbirinize gösterebilirsiniz; uzaktaysanız kameraya tutmanız yeter.
+// skor D93 M93 B92 K91 G94 min85
+
+# gb_ih_f3_paylasinca_buyuyen pack=iyi_haber guide=none construct=capitalization thread=sevince_ortak_olmak
+title: Paylaşınca büyüyen
+lead: Bazı sevinçler tek başına yaşanınca küçük kalır, biri duyup sevinince büyür.
+tr: Hangi sevinci tek başına yaşamak sana yarım gelir?
+together: Biriniz bugünden küçücük bir sevincini söyler, diğeri ona en büyük haberi almış gibi sevinir; sonra sıra değişir, telefonda da olur.
+// skor D92 M93 B95 K91 G94 min85

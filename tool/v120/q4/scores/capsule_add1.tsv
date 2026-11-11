@@ -1,0 +1,17 @@
+id	D	M	B	K	G	min	pass	reason
+r1-1	92	94	93	90	93	85	1	sade ve sıcak; uzak mesafede çok güçlü; eşin hangi anı yazdığı merak ettirir, hemen cevaplanır
+r1-2	89	86	83	91	93	80	0	kapsül için sevimli ama eşin cevabı az merak ettirir; bağ katkısı zayıf
+r1-3	88	94	93	86	92	80	0	cümle aksak; sık söylenen bir söz her çiftte hemen akla gelmez
+r1-4	93	92	89	87	93	80	0	şarkı her çiftte hemen gelmez (P3, P8 zorlanır); bağ sınırlı
+r1-5	88	91	90	86	92	80	0	başlık "tat", soru "koku ya da tat"; duyusal anı bir dakikada çıkmayabilir
+r1-6	90	91	92	88	87	78	0	"hâlâ birlikte" belirsizliği kavgalı çiftte gerilim yaratır (P6 78); mevcut "küçük alışkanlığımız" ile örtüşüyor
+r1-7	86	86	84	83	91	76	0	meta soru; bir dakikada bulunmuyor, bağ zayıf
+r1-8	91	95	94	88	92	80	0	keyifli ama "son zamanlarda" daraltıyor; yorgun ebeveynde hemen gelmez
+r1-9	93	92	91	92	92	84	1	somut ve kolay; ortak anı çağırıyor, eşin hangi fotoğrafı seçtiği çok merak ettirir
+r1-10	89	95	94	88	90	80	0	mevcut "İyi ki dediğin an" ile örtüşüyor; uzak mesafede "beni izlerken" zorlanır
+r1-11	92	91	92	91	91	82	1	ortak anlam; aynı yeri seçip seçmediği merak ettirir, uzak mesafede de cevaplanır
+r1-12	91	88	86	91	92	82	0	plan listesi gibi kalıyor; mevcut "İlk kez denemek istediğin" ile örtüşüyor
+r1-13	89	93	92	84	91	78	0	uzun ilişkide (P8) ve yorgun ebeveynde hemen akla gelmez
+r1-14	93	87	88	91	91	82	0	ikisi muhtemelen aynı şeyi yazar; merak ve bağ düşük
+r1-15	88	93	87	89	84	76	0	"tek kelimeyle anlat" değerlendirme kalıbı; kavgalı çiftte riskli (P6 76)
+r1-16	89	92	90	84	85	76	0	başkalarına anlatma herkeste yok; P7 için açık olma varsayımı, P3 çekingen

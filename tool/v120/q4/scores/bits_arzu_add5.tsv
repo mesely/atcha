@@ -1,0 +1,11 @@
+id	D	M	B	K	G	min	pass	reason
+gb_ar_tatli_bekleyis	92	94	91	91	91	84	1	anticipation angle distinct from dailies; emoji now, works apart
+gb_ar_konusurken_cekici	92	94	92	90	93	84	1	flattering and curious; two-minute talk invitation, phone ok
+gb_ar_opusmeden_once	92	93	91	90	91	83	1	elegant flirt; stretch-the-moment tonight or a message apart
+gb_ar_r1_isaret	93	95	93	91	92	84	1	playful decoding, exaggerated-signal mini game, ekrandan ok
+gb_ar_r1_ikinci_bakis	91	93	90	92	92	84	1	concrete compliment, whisper or voice note tonight
+gb_ar_r1_ilk_cekim	93	92	92	90	91	82	0	binding-rule fail: near paraphrase of warm-up talk "Beni en beklenmedik hangi anda çekici buldun?" (same frame, answers overlap); third çekici step
+gb_ar_r1_hayal	88	92	91	85	88	78	0	"tatlı hayal" ambiguous in arzu; "en küçük parçasını bulup hemen denemeye" is abstract and has no phone alternative
+gb_ar_r1_opusmedigimiz_yer	90	93	89	88	90	82	0	together line is a two-voter vote that defers to an implied future list ("ikisi de listede"), nothing to do tonight
+gb_ar_r5_cekim_tek_kelime	87	87	88	90	91	80	0	"tek kelimeyle anlat" is a worn format with predictable answers (elektrik, mıknatıs); together line contradicts itself (one sentence vs "en güzel cümle")
+gb_ar_r5_kalbin_hizlaninca	90	93	92	90	91	82	1	warm and specific; whose-moment-is-newer kiss game works on screen ("yakın tarihli" slightly formal)

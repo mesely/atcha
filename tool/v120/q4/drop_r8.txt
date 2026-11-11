@@ -1,0 +1,28 @@
+v120_n3_gl_wd_05	gelecek	flat interview question ("Seksen yaşında nasıl biri"), answer known, not about us; panel P1 flagged; also aging motif
+v120_n3_gl_wd_09	gelecek	guessable and flat (LDR answer is always "aynı şehir"); panel P4 "sıcak ama merak etmedik"
+v120_n3_gl_w2_01	gelecek	repeating aging motif, twice in one day with md_05 and after hg_03; panel P3, P5, P6 flagged
+v120_n3_gl_w2_05	gelecek	guessable (deniz, Kapadokya) and repeats the "Bir gün birlikte ... istediğin" frame of the day; panel P3, P6, P8 flagged
+v120_n3_ym_gs_05	yanimda	written-language phrasing ("yaptığı ve hiç unutmadığın") and about "birinin", not us, on a Yanımda day; panel P6 flagged
+v120_n3_ym_wd_03	yanimda	"ben hariç" reads as a jealousy trap, risky in family-tension couples; same idea as a journey line; panel P5 and P2 flagged
+v120_n3_ym_wd_07	yanimda	flat: answer is always "bugün ne olduğu", no surprise; panel P1 flagged
+v120_n3_ym_w2_01	yanimda	"iyi ki yanımdaymış" assumes being side by side, reminds LDR couples of the distance; panel P4 flagged
+v120_n3_fl_wd_08	flortoz	too generic for a flirty evening, predictable answer ("seni düşündüm işte"); panel P2 flagged
+v120_n3_dk_wd_02	dokunus	third sarılma of one evening; panel P1 and P7 (topic): "Dokunuş becomes sarılma every time"; sarılma thread keeps dk_wd_04 and dk_w2_03
+v120_n3_yk_wd_08	yakinlik	"bu hafta" reads as a Monday question, on a Friday night the answer is "tonight" or nothing; panel P7 flagged
+v120_n3_cg_wd_01	cesur_gece	generic future question, off-topic on a cesur gece and guessable ("ilk ev", "ilk yurtdışı"); panel P1 flagged
+v120_n3_cg_wd_07	cesur_gece	sounds like a consent form, not flirty talk; answered dutifully, not curiously; panel P1 and P7 flagged
+v120_n3_ih_wd_07	iyi_haber	repeats the "anlatmaya fırsat bulamadığın" pattern of the İletişim question on consecutive days; P2 and P5 copied the previous answer
+v120_n3_sh_w2_19	sosyal_hayat	unnatural ("Arkadaşlara" for "arkadaşlarına") and reads as an Anılar question; P1 flagged
+v120_n3_sh_w2_16	sosyal_hayat	childhood motif, not about us, off-topic for Sosyal Hayat and flat; P3 and P6 flagged
+v120_n3_sh_w2_10	sosyal_hayat	flat, not about us, no curiosity about the partner's answer; P4 called the day the dullest
+v120_n3_sh_wd_09	sosyal_hayat	"kulüp" feels foreign to parents in Kayseri (P3); not fixed
+v120_n3_tm_wd_01	takdir_minnet	unnatural ("Bu hafta ... gününü", calque "günü kurtarmak") and about anyone, not appreciation of each other; P3, P6 and P8 flagged
+v120_n3_dr_wd_07	derin	off-topic and not about us: a personal hobby question on a Derin day, split the day from the hard-times warm-up; panel P1 flagged
+v120_n3_dr_w2_02	derin	only about me, no link to us; "son bir yıl" reaches before a young relationship; panel P2 flagged (M 85)
+v120_n3_dr_w2_04	derin	flat and predictable (haberler, bir dizi); fourth "Son zamanlarda" opener in three weeks; panel P6, P8 flagged
+v120_n3_dr_w2_05	derin	repeating özlem motif right after an_w2_04; LDR answer is "seni", empty-nest answer goes to the children, fighting couple reads "eski biz" as blame; panel P3, P4, P6, P8 flagged
+v120_n3_il_gs_03	iletisim	"hep son anda vazgeçtiğin" presumes a pattern of withheld grievances; opened old hurts and stalled the evening; panel P3, P6, P8 flagged
+v120_n3_il_wd_05	iletisim	repeats the iyi_haber "anlatmaya fırsat bulamadığın" frame on consecutive days, answers were copied; panel P2, P5 flagged
+v120_n3_eg_wd_07	eglenceli	unnatural "kimseye söylemeden kendi kendine" and part of the repeated "Son zamanlarda" template; panel P3, P6 flagged
+v120_n3_eg_w2_10	eglenceli	repeats the "birlikte bir iş yapsak" premise of wd_06 (dükkân); second one lost freshness; panel P2 flagged
+v120_n3_eg_w2_13	eglenceli	"kızdırmak" pulls real irritations to the surface for a couple in a rough phase, not fun; panel P6 flagged

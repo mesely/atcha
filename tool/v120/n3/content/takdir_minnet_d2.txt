@@ -1,0 +1,32 @@
+// Neşter IV refill 1 — takdir_minnet
+@ pack=takdir_minnet tone=light depth=2 construct=appreciation te=takdir fu=validate
+
+# v120_n3_tm_w2_02 daily construct=appreciation depth=2 te=yakınlık fu=validate
+tr: Bende ilk günden beri hiç değişmeyen ve sevdiğin şey ne?
+// skor D94 M95 B95 K91 G95 min84
+
+# v120_n3_tm_w2_04 daily construct=self_expansion depth=1 te=takdir fu=curiosity
+tr: Benim sayemde sevmeye başladığın bir şey ne?
+// skor D95 M94 B93 K93 G95 min85
+
+# v120_n3_tm_w2_05 daily construct=appreciation depth=1 te=takdir fu=validate
+tr: Bana bir teşekkür notu yazsan ilk cümlesi ne olurdu?
+// skor D93 M95 B93 K91 G93 min83
+
+# v120_n3_tm_w2_08 daily construct=appreciation depth=2 te=takdir fu=validate
+tr: Bende en çok gurur duyduğun şey ne?
+// skor D96 M96 B95 K91 G94 min84
+
+# v120_n3_tm_w2_10 daily construct=appreciation depth=1 te=neşe fu=curiosity
+tr: Hangi huyumu ilk başta garip bulup sonra sevmeye başladın?
+// skor D95 M96 B94 K91 G93 min83
+
+# v120_n3_tm_w2_11 daily construct=play depth=1 te=neşe fu=curiosity
+tr: Benim hangi alışkanlığım zamanla sana da bulaştı?
+// skor D96 M94 B92 K92 G95 min85
+
+# v120_n3_tm_w2_13 daily construct=appreciation depth=2 te=yakınlık fu=validate
+tr: En iyi arkadaşın gibi olduğum anlar hangileri?
+// skor D93 M94 B95 K90 G94 min83
+
+// ÖZET: Neşter IV refill 1; yeni 13 günün sorusu (daily); jüri bekleniyor

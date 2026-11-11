@@ -1,0 +1,19 @@
+# qz_birlikte_gulmek size=16
+title: Birlikte en çok güldüğümüz anlar
+subtitle: Hangi tür an ikinizi de kahkahaya boğuyor, bakalım hangisi kazanacak?
+- Birbirimizi yanlış duymak
+- Kaybolup yolu bulamamak
+- Yemeği felakete çevirmek
+- Uykulu uykulu saçmalamak
+- Eski bir şakayı hatırlamak
+- Gülmemek gerekirken gülmek
+- Saçma bir konuda iddialaşmak
+- Şarkı sözlerini uydurmak
+- Birbirimize oyun etmek
+- Gülmekten anlatamamak
+- Aynı anda aynı şeyi demek
+- Eski hâllerimize gülmek
+- Tuhaf rüyalarımızı anlatmak
+- Yağmura yakalanmak
+- El kol hareketiyle anlaşmak
+- Bir yere fazla şık gitmek

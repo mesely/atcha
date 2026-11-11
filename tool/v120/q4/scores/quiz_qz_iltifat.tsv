@@ -1,0 +1,71 @@
+id	D	M	B	K	G	min	pass	reason
+qz_iltifat	93	91	93	94	93	84	1	sıcak, tarafsız başlık; her seçenek uzaktan da söylenebilir, kimseyi dışlamıyor; seçilen söz 'bunu duymak istiyorum' demek
+qz_iltifat#1	93	90	90	96	93	84	1	Bugün harika görünüyorsun: görünüşe dair tek seçenek, net
+qz_iltifat#2	92	90	91	93	92	82	1	Gülüşün günümü düzeltiyor: gündelik dil, sıcak
+qz_iltifat#3	94	92	93	95	94	86	1	Seninle gurur duyuyorum: güçlü, her çifte uyar
+qz_iltifat#4	91	91	93	94	93	84	1	Emeğini görüyorum: yorgun ebeveynin ve kaygılı eşin duymak istediği
+qz_iltifat#5	90	91	94	92	92	82	1	Yanında kendim olabiliyorum: P8 için biraz yeni dil ama derin; eşikte
+qz_iltifat#6	94	89	89	95	94	84	0	Ne güzel düşünmüşsün: bir jeste tepki, kişiye iltifat değil; eşleşmede hep kaybeder, Merak 90 altında
+qz_iltifat#7	93	92	92	94	90	82	1	Kokunu özledim: uzak çiftin en güçlü adayı, zarif
+qz_iltifat#8	92	91	92	93	93	84	1	Senden çok şey öğreniyorum: her yaşa uyar
+qz_iltifat#9	93	91	92	94	93	84	1	Seninle hiç sıkılmıyorum: sıcak, doğal
+qz_iltifat#10	93	88	88	94	93	84	0	Elinden gelmeyen yok: daha çok el işine söylenen kalıp; diğerlerinden hafif, eşit ağırlık değil
+qz_iltifat#11	87	88	89	92	88	78	0	Kalbimi hızlandırıyorsun: yazı dili ve roman tonu; P2 cringe, P3-P8 yapay buldu
+qz_iltifat#12	94	90	94	95	93	85	1	Sana güveniyorum: güçlü çekirdek değer
+qz_iltifat#13	96	90	92	96	94	82	1	İyi ki varsın: klişe sınırında (P1) ama gerçek bir aday
+qz_iltifat#14	93	90	93	94	93	85	1	Seninle her şey daha kolay: sıcak, her dinamiğe uyar
+qz_iltifat#15	93	90	91	95	94	85	1	Çok iyi bir kalbin var: doğal, kapsayıcı
+qz_iltifat#16	90	89	90	93	88	80	0	Sabrına hayranım: Türkçede iğneleme olarak da söylenir; P6'da 'bana katlanıyorsun' okuması
+qz_iltifat#17	93	91	93	94	93	85	1	Sesini duymak iyi geldi: uzaktan da yakından da olur
+qz_iltifat#18	92	91	90	94	93	84	1	Zekâna bayılıyorum: doğal, her yaşa uyar
+qz_iltifat#19	93	92	92	94	94	85	1	Beni en çok sen güldürürsün: sıcak, gülümsetir
+qz_iltifat#20	91	91	94	93	92	84	1	Seni seçtiğime çok mutluyum: güçlü; 30 yıllık çift de nişanlı çift de der
+qz_iltifat#r9_1	95	91	90	96	94	84	1	Bu renk sana çok yakışıyor: somut an, her yaşa uyar; görünüş kümesinin tek temsilcisi, P8 ve P3 de rahat söyler
+qz_iltifat#r9_2	86	90	90	93	92	80	0	Bugün kahramandın: çeviri kokan söz; P3 ve P8 için çizgi film dili (D 82), Ne güzel toparladın ile aynı 'emeğini gördüm' değeri
+qz_iltifat#r9_3	87	87	91	92	92	80	0	Sana anlatmadan duramıyorum: belirsiz: 'çok konuşuyorum' diye de okunur (P8); iltifattan çok itiraf, M düşük
+qz_iltifat#r9_4	97	91	90	97	95	84	1	Ellerine sağlık: çok Türkçe, her kuşak (P3 önerisi); tatlı tartışma açar: 'sen hiç demiyorsun'
+qz_iltifat#r9_5	94	88	90	94	94	84	0	İyi ki sana sormuşum: güzel ama Sen haklıymışsın ile aynı değer (yargına güveniyorum); eşleşmede tıkanır
+qz_iltifat#r9_6	91	87	91	93	93	82	0	Beni benden iyi tanıyorsun: soyut, klişe sınırında (P1, P2); somut bir an değil, M düşük
+qz_iltifat#r9_7	92	89	87	95	92	82	0	Bugün de çok tatlısın: Bu renk sana çok yakışıyor ile aynı görünüş/sevimlilik kümesi; hafif, B düşük
+qz_iltifat#r9_8	93	91	90	94	93	84	1	Sen gelince ortam şenleniyor: somut sosyal an, her çifte; güldürür ve konuşturur
+qz_iltifat#r9_9	90	88	89	93	87	78	0	Sabrına hayranım: Türkçede iğneleme olarak da söylenir; P6'da 'bana katlanıyorsun' okuması (yine)
+qz_iltifat#r9_10	92	90	91	93	91	82	1	Daha gitmeden özledim: ayrılık anı; aynı evde işe çıkarken de, uzakta havaalanında da olur; P3 için biraz şirin ama rahat
+qz_iltifat#r9_11	94	91	90	94	94	84	1	Bunu nasıl akıl ettin?: hayranlık somut bir anda; P8'in 'bayılıyorum' itirazını çözer
+qz_iltifat#r9_12	96	94	90	96	90	82	1	Sen haklıymışsın: en çok güldüren aday; P6 için de bir hediye, kim haklı yarışı değil teslim
+qz_iltifat#r9_13	90	84	85	86	86	74	0	Hiç yaşlanmıyorsun: 21 yaşındaki P2 için anlamsız (K 74), 7 aylık çifte yabancı; görünüş kümesinin tekrarı
+qz_iltifat#r9_14	93	88	88	95	94	84	0	Zevkin çok güzel: genel; Bu renk sana çok yakışıyor ile çoğu zaman aynı kıyafet övgüsü, M düşük
+qz_iltifat#r9_15	89	87	89	92	92	80	0	Seninle her yere giderim: şarkı sözü gibi bağlılık ilanı, soyut; P2 cringe, M düşük
+qz_iltifat#r9_16	90	87	88	93	88	80	0	Ne güzel toparladın: belirsiz (ev mi durum mu), ortak ev okuması; Ellerine sağlık ile aynı emek övgüsü
+qz_iltifat#f2_1	91	87	86	93	90	80	0	Yolu en iyi sen bulursun: yetkinlik övgüsü, günü güzelleştirmez; Gülüşün ya da Gurur duyuyorum karşısında hemen elenir, ikilem kurmuyor; M/B 90 altı
+qz_iltifat#f2_2	92	86	87	92	88	80	0	Hediyeyi çok güzel seçmişsin: elenen Zevkin çok güzel ve Ne güzel düşünmüşsün ile aynı; Bunu nasıl akıl ettin? ile aynı incelik övgüsü; hediye bağlamı ister; M/B/G 90 altı
+qz_iltifat#f2_3	93	90	94	92	92	84	1	Sen konuşunca içim rahatladı: somut bir an, uzakta telefonda da; P6 Burcu için hediye, Tolga için de rahat; setteki tek destek/teselli iltifatı, Gurur duyuyorum ile gerçek ikilem
+qz_iltifat#f2_4	87	84	85	91	86	76	0	Ellerin hep sıcacık: iltifattan çok tespit; Ellerine sağlık ile kelime tekrarı; yan yanalık ister, P4 için yok, P3 için mahrem; D/M/B/G 90 altı
+qz_iltifat#f2_5	90	88	86	90	89	80	0	Bu hikâyeyi sen anlat: Sen gelince ortam şenleniyor ile aynı sosyal parlama övgüsü; emir gibi okunuyor, P6 Tolga için sahne baskısı; M/B/G 90 altı
+qz_iltifat#f2_6	87	86	88	91	88	78	0	Bunu çok iyi idare ettin: "idare etmek" Türkçede "kıvırdın/yetindin" diye de okunur; elenen Ne güzel toparladın ve Bugün kahramandın ile aynı; D/M/B/G 90 altı
+qz_iltifat#f2_7	91	92	86	93	88	80	0	En iyi fotoğrafçım sensin: P2 ve P1 için çok eğlenceli ama B düşük (P3, P6 84); uzaktaki P4 için yok; kucuk_jest'te elenen fotoğraf motifinin tekrarı; B/G 90 altı
+qz_iltifat#f2_8	91	87	91	91	90	80	0	Kimse senin gibi dinlemiyor: Sen konuşunca içim rahatladı ile aynı destek/dinlenme değeri, eşleşmede tıkanır; "kimse" mutlak ve soyut; M 90 altı
+qz_iltifat#f2_9	88	87	85	91	86	78	0	Planı sana bırakıyorum: elenen İyi ki sana sormuşum gibi Sen haklıymışsın ile aynı yargına güveniyorum değeri; P6 Burcu için yükü devretme okuması; D/M/B/G 90 altı
+qz_iltifat#f2_10	89	86	86	92	88	80	0	Sen olmasan unuturdum: eşi hatırlatıcıya çeviriyor, günü güzelleştirmez; P6 için yük okuması; D/M/B/G 90 altı
+qz_iltifat#f2_11	89	89	87	92	87	78	0	Arkadaşlarım sana bayılıyor: Sen gelince ortam şenleniyor ile aynı sosyal beğeni; P8 "bayılıyor" genç dili (önceki tur Zekâna bayılıyorum itirazı); D/M/B/G 90 altı
+qz_iltifat#f2_12	87	88	86	90	88	78	0	Takım arkadaşım hep sen ol: qz_ekip ve Hızlı Tur'daki aynı takımda olmak motifinin tekrarı (P1 şikâyeti); dilek kipi iltifat değil; P8 için oyun dili yabancı; D/M/B/G 90 altı
+qz_iltifat#f2_13	91	84	86	90	86	76	0	Senin zevkine güvenirim: elenen Zevkin çok güzel ile aynı; Sen haklıymışsın ve Bu renk sana çok yakışıyor ile aynı beğeni/güven ekseni; M/B/G 90 altı
+qz_iltifat#f2_14	88	87	88	92	90	80	0	Herkese ne güzel davrandın: P2 için aferin/teyze tonu, ebeveyn övgüsü gibi; Sen gelince ortam şenleniyor ile aynı sosyal övgü; D/M/B 90 altı
+qz_iltifat#f2_15	82	84	84	88	88	76	0	Çok cesurca bir hareketti: resmî, çeviri gibi; hangi an olduğu belirsiz; D/M/B/K/G 90 altı
+qz_iltifat#f2_16	88	84	86	91	87	78	0	Sabrına hayranım: iki kez aynen elendi; soyut erdem, P6 için yük okuması; D/M/B/G 90 altı
+qz_iltifat#f2_17	88	86	87	90	82	72	0	Yıllar sana yakışıyor: elenen Hiç yaşlanmıyorsun ile aynı; 21 yaşındaki P2 için anlamsız (72); Bu renk sana çok yakışıyor ile kelime tekrarı; D/M/B/G 90 altı
+qz_iltifat#f2_18	90	85	85	91	82	74	0	İşinde çok iyisin: elenen Yolu en iyi sen bulursun gibi yetkinlik övgüsü; öğrenci P2 ve ev hanımı ya da emekli olabilen P3/P8 için dışarıda bırakan (74); M/B/G 90 altı
+qz_iltifat#f2_19	90	86	85	92	82	72	0	Kokun çok güzel: elenen Kokunu özledim gibi P3 için mahrem (72); D/M/B/G 90 altı
+qz_iltifat#f2_20	93	88	89	92	92	82	0	Çok güzel anlatıyorsun: doğal ve uzaktan da olur ama elenen Bu hikâyeyi sen anlat ve Sen gelince ortam şenleniyor ile aynı sahne övgüsü; eşleşmede zayıf; M/B 90 altı
+qz_iltifat#f2_21	92	90	93	91	93	84	1	Bunu senden öğrendim: somut bir an, eşin izini kendinde görmek; uzaktan da söylenir, her kuşağa ve her çifte; setteki gurur ve haklılık övgülerinden ayrı, gerçek ikilem kurar
+qz_iltifat#f2_22	95	88	86	94	86	78	0	En güzel çayı sen demlersin: çok Türkçe ama Ellerine sağlık ile aynı ikram övgüsü; qz_kucuk_jest Çayın şekerini ezbere bilmek ile oyunlar arası çay motifi; P4 için yok (78); M/B/G 90 altı
+qz_iltifat#f2_23	88	88	85	92	84	74	0	Sesine bayılıyorum: P8 'bayılıyor' genç dili itirazı (önceki tur Zekâna bayılıyorum); P3 için mahreme yakın (74); D/M/B/G 90 altı
+qz_iltifat#f2_24	93	90	91	92	93	84	1	Gözünden hiçbir şey kaçmıyor: somut ve oyuncu: fark eden eşe söylenir, uzaktan da olur; Bunu nasıl akıl ettin? zekâ, bu dikkat; gerçek ikilem
+qz_iltifat#f2_25	90	86	90	90	90	80	0	Ne yaparsan arkandayım: iltifat değil koşulsuz söz, soyut değer; Seninle gurur duyuyorum ile yakın ve qz_olmazsa_olmaz Herkesin önünde arka çıkmak motifi; M 90 altı
+qz_iltifat#f2_26	94	90	94	93	91	84	1	En yakın arkadaşım sensin: P3 ve P8 için çok doğal, P2 'bestie' der; 'gerçekten mi?' konuşması açar; Seninle hiç sıkılmıyorum eğlence, bu yakınlık; ayrışıyor
+qz_iltifat#f2_27	93	90	90	93	92	84	1	Tam zamanında aradın: somut an, uzak mesafe dahil herkes gün içinde arar; Sen konuşunca içim rahatladı rahatlama, bu sezgi ve zamanlama; sınırda ama ayrışıyor
+qz_iltifat#f2_28	93	90	88	93	93	84	0	Bu işin ustası sensin: eğlenceli ama Ellerine sağlık ile aynı el emeği övgüsü, elenen Elinden gelmeyen yok ve İşinde çok iyisin ile yakın; B 90 altı
+qz_iltifat#f2_29	94	92	92	93	90	82	1	Bu hâlinle bile güzelsin: dağınık, yorgun, hasta anına komik-sıcak; Bu renk sana çok yakışıyor süslü an, bu sade an: eşleşmede güzel tartışma; P6 'bile' kırgınlığı küçük
+qz_iltifat#f2_30	92	86	89	92	88	80	0	Seni görünce yorgunluk geçti: Gülüşün günümü düzeltiyor ile eş anlamlı; P4 için görüntülüye bağlı; M/B/G 90 altı
+qz_iltifat#f2_31	90	88	90	92	93	84	0	Hatırlamışsın, çok sevindim: teşekkür, iltifat değil; qz_cekici_huy Küçük şeyleri hatırlamak ve qz_minnet Aylar sonra bile hatırlamak ile oyunlar arası tekrar; M 90 altı
+qz_iltifat#f2_32	88	90	92	86	88	80	0	İyi ki o adımı attın: 'o adım' belirsiz, bağlam ister; P6 için ilk adım tartışması; D/K/G 90 altı
+qz_iltifat#f2_33	92	88	88	92	92	84	0	Beni hep şaşırtıyorsun: genel ve belirsiz, Bunu nasıl akıl ettin? ile aynı şaşkınlık övgüsü; M/B 90 altı

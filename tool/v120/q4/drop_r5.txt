@@ -1,0 +1,46 @@
+v120_n3_gl_wd_06	gelecek	vague and heavy ("neyi geride bırakmış" without object: habit, person, problem?); panel P1 flagged
+v120_n3_gl_wd_04	gelecek	flat, guessable survey; paraphrases warm-up gl_ht_14 (gelecek yıl hayatına bir şey eklemek)
+v120_n3_gl_w2_03	gelecek	paraphrases journey step gb_gl_r4_henuz_denemedigim (sharing your thing with me), journey is better
+v120_n3_ym_wd_08	yanimda	reads as housework accounting / blame in a fighting couple; panel P6 flagged
+v120_n3_ym_gs_03	yanimda	"bunu başardım" is an iyi_haber capitalization question, not Yanımda; flat; panel P3 flagged off-topic
+v120_n3_ym_gs_01	yanimda	paraphrases day questions ym_wd_07 (omzuma yaslansan ilk ne anlatırdın) and ym_wd_06 (aklını kurcalayan konu); vaguer
+v120_n3_um_wd_10	uzak_mesafe	vague; paraphrases day question um_w2_02 (henüz anlatmadığın küçük şey) and merdiven um_md_02
+v120_n3_fl_wd_04	flortoz	vague "ne olurdu" and one-word answer, nothing to discover; panel P2 and P5 flagged
+v120_n3_fl_wd_03	flortoz	song motif already twice in topic warm-ups (fl_hg_03, fl_wh_04); panel P1 and P7 flagged repeat
+v120_n3_fl_wd_01	flortoz	odd hypothetical "edecek olsan", lukewarm; overlaps journey gb_fl_en_tatli_laf; panel P4 flagged
+v120_n3_dk_w2_08	dokunus	"hâlâ biraz heyecanlandırıyor" implies faded excitement; panel P1/P4/P7 flagged it
+v120_n3_dk_w2_03	dokunus	third sarılma day question; paraphrases fe_02 (sarılması seni hangi anlarda rahatlatıyor) and the Sarılma kuponu step
+v120_n3_dk_wd_04	dokunus	sarılma motif overused (wd_02 kept); repeats ht_03/hg_01 "uzun uzun" hug cards, vague "neler düşünüyorsun"
+v120_n3_yk_wd_01	yakinlik	flat therapist-style survey question (panel P1); partner can guess the answer
+v120_n3_yk_wd_04	yakinlik	guessable survey ("hangi saat"); same "bizim saatimiz" idea as wd_08, which is kept
+v120_n3_ar_wd_03	arzu	third öpmek day question (wd_01, wd_04 kept); near-copy of dokunus w2_01 "Bende dokunmayı en sevdiğin yer neresi?"
+v120_n3_ar_wd_05	arzu	paraphrases wd_09 (baştan çıkarmak, nereden başlamalıyım) and md_05; flatter, guessable
+v120_n3_cg_wd_08	cesur_gece	vague "hangi konuda" with faded "hâlâ"; panel P1/P7 said it waters down the night
+v120_n3_cg_w2_04	cesur_gece	song motif plus stage singing assumes a karaoke life; overlaps ht_07 and wh_08 song cards
+v120_n3_cg_w2_02	cesur_gece	paraphrases gs_01 (plan a night); guessable getaway survey also covered by wh_05 card
+v120_n3_ih_w2_03	iyi_haber	"benim adıma" frame repeats journey step gb_ih_senin_icin_haber; panel P2 and P5 flagged as a copy
+v120_n3_ih_wd_02	iyi_haber	paraphrases day question ih_wd_07 (bu hafta anlatmadığın güzel şey) and journey gb_v103_iyi_haber_1; flatter
+v120_n3_ih_wd_03	iyi_haber	flat, guessable survey ("iple çektiğin şey"); overlaps day question ih_gs_02 (hangi haber gelse sevindirirdi)
+v120_n3_ro_wd_03	romantik	paraphrases day question ro_wd_04 (benimle baş başa ne yapmak isterdin); flat guessable survey, panel P1 flagged
+v120_n3_ro_wd_10	romantik	vague and generic ("bizde" ambiguous, answer "her şeyi"); panel P5 flagged
+v120_n3_ro_wd_02	romantik	özlem template twin of day question ro_wd_01 (ne zaman sarılmak istedin); reads as guilt prompt for couples apart, panel P2 and P5 flagged back-to-back özlem
+v120_n3_sh_w2_02	sosyal_hayat	formal "davet", assumes the couple attends events together (third davet day question); panel P1 and P7 flagged
+v120_n3_sh_w2_13	sosyal_hayat	vague ("ikimizde"), assumes shared friends who see you as a pair; flat
+v120_n3_sh_wd_07	sosyal_hayat	guessable before opening (the after-party debrief) and assumes going out together
+v120_n3_tm_wd_08	takdir_minnet	paraphrases day question tm_wd_01 (bu hafta gününü kurtaran); "hangi anında" sounds translated, panel P3 and P8 flagged
+v120_n3_tm_w2_02	takdir_minnet	repeats Fark Ettim "ilk günlerden beri hiç değişmeyen" card and capsule topic; panel P3 and P6 flagged
+v120_n3_tm_w2_08	takdir_minnet	classic flat question, ambiguous "bende"; overlaps fe_03 (gururlandıran); panel P1 and P7 flagged
+v120_n3_tm_wd_05	takdir_minnet	paraphrases day question tm_gs_03 (emek verdiğin ama kimsenin görmediği şey), which is better
+v120_n3_an_w2_07	anilar	paraphrases wd_08 and wd_03 (favourite day/memory of us); "dönem" is vague and thin for new couples
+v120_n3_an_w2_08	anilar	paraphrases wd_08 (relive a day of ours) and wd_06 (firsts we did together)
+v120_n3_dr_gs_02	derin	flat survey, partner guesses it; too light for Derin (panel P2, P4, P5)
+v120_n3_dr_w2_07	derin	vague "ne olurdu"; answer easily reads as blame ("kavgalarımız", "senin annen") (panel P3, P6)
+v120_n3_dr_w2_10	derin	repeats merdiven md_05 (içten içe gurur) and the "gizlice gurur duyduğun yetenek" journey step (panel P5)
+v120_n3_dr_wd_02	derin	same "Şu sıralar ... biraz daha" template as w2_01, more abstract of the two
+v120_n3_eg_wd_08	eglenceli	assumes karaoke; "çıkardık" ambiguous; bad first impression (panel P3, P6, P8)
+v120_n3_eg_wd_10	eglenceli	guessable and awkward "sence" about oneself; güldürmek motif already in wd_07, w2_01, ht_08
+v120_n3_eg_w2_14	eglenceli	fifth "ikimiz ... olsak" hypothetical (dükkân, yarışma, hayvan, kötü iş); bakan role slides into chore division
+v120_n3_il_wd_03	iletisim	flat survey, both know the answer before opening (panel P1, P3, P4, P6, P7)
+v120_n3_il_wd_02	iletisim	paraphrases wd_05; "daha çok konuşmak istediğin" reads as reproach for a couple that fights
+v120_n3_il_w2_12	iletisim	presumes the partner wants to write during the day (panel P6); overlaps "aklımdasın" photo journey step
+v120_n3_il_w2_15	iletisim	repeats merdiven md_10/md_11 (closing a topic, "boş ver", "bir şey yok"); too heavy for a day question

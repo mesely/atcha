@@ -1,0 +1,8 @@
+// Neşter IV refill 1 — iyi_haber
+@ pack=iyi_haber tone=light depth=1 construct=capitalization te=neşe fu=capitalize
+
+# v120_n3_ih_w2_03 daily construct=appreciation depth=2 te=takdir fu=validate
+tr: Bu aralar benim adıma sevindiğin bir şey ne?
+// skor D94 M95 B94 K90 G93 min83
+
+// ÖZET: Neşter IV refill 1; yeni 8 günün sorusu (daily); jüri bekleniyor

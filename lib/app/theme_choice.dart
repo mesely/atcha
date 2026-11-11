@@ -32,3 +32,27 @@ class ThemeChoiceController extends Notifier<AtchaThemeVariant> {
     );
   }
 }
+
+/// Where "Sahnelerde Hilo & Selo" is kept on the device.
+const sceneFiguresKey = 'design.scene_figures';
+
+/// Scenes with the Hilo & Selo pair (the default) or without figures: the
+/// same places drawn with the board's paper objects, for couples who would
+/// rather not see a pair standing in for them. Device only, like the theme.
+final sceneFiguresProvider = NotifierProvider<SceneFiguresController, bool>(
+  SceneFiguresController.new,
+);
+
+class SceneFiguresController extends Notifier<bool> {
+  @override
+  bool build() =>
+      ref.read(sharedPreferencesProvider).getBool(sceneFiguresKey) ?? true;
+
+  void set(bool figures) {
+    if (figures == state) return;
+    state = figures;
+    unawaited(
+      ref.read(sharedPreferencesProvider).setBool(sceneFiguresKey, figures),
+    );
+  }
+}

@@ -1,0 +1,32 @@
+// Neşter IV refill 1 — iletisim
+@ pack=iletisim tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_il_w2_02 daily construct=responsiveness depth=2 te=duyarlılık fu=action
+tr: Yorgun bir günün sonunda sana ilk ne söylememi istersin?
+// skor D93 M93 B93 K92 G94 min83
+
+# v120_n3_il_w2_03 daily construct=empathic_accuracy depth=1 te=yakınlık fu=curiosity
+tr: Sadece sesimden neyi hemen anlıyorsun?
+// skor D92 M94 B93 K90 G94 min82
+
+# v120_n3_il_w2_08 daily construct=play depth=1 te=neşe fu=curiosity
+tr: Beni bir şeye ikna etmek istediğinde hangi taktiğini kullanırsın?
+// skor D93 M94 B90 K92 G92 min81
+
+# v120_n3_il_w2_10 daily construct=responsiveness depth=2 te=duyarlılık fu=action
+tr: Sen anlatırken ben ne yapınca daha çok anlatmak istiyorsun?
+// skor D91 M92 B94 K90 G94 min82
+
+# v120_n3_il_w2_11 daily construct=play depth=1 te=neşe fu=curiosity
+tr: Benim sana en sık sorduğum soru ne sence?
+// skor D94 M93 B90 K93 G95 min83
+
+# v120_n3_il_w2_12 daily construct=capitalization depth=1 te=merak fu=capitalize
+tr: Gün içinde neyi görünce hemen bana yazmak istiyorsun?
+// skor D93 M93 B92 K92 G94 min83
+
+# v120_n3_il_w2_15 daily construct=self_disclosure depth=2 te=duyarlılık fu=validate
+tr: Bir konuyu kapatmak istediğinde bunu bana nasıl belli edersin?
+// skor D92 M93 B92 K90 G91 min81
+
+// ÖZET: yeni 15 günün sorusu (daily); hepsi bu konunun mevcut dosyaları, yolculuk adımları ve tüm n3/q4 metinleriyle karşılaştırıldı, tekrar yok; öz puanlar jüri öncesi.

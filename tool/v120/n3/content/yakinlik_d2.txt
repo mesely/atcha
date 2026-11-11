@@ -1,0 +1,14 @@
+// Neşter IV refill 1 — yakinlik
+@ pack=yakinlik tone=flirty depth=2 construct=responsiveness te=yakınlık fu=curiosity
+
+# v120_n3_yk_w2_01 daily construct=responsiveness depth=1 te=flört fu=action
+tr: Benden duymayı en çok sevdiğin iltifat ne?
+// skor D95 M93 B93 K94 G94 min85
+
+# v120_n3_yk_w2_03 daily construct=self_disclosure depth=1 te=yakınlık fu=curiosity
+tr: Ben fark etmeden beni izlediğin son an neydi?
+// skor D92 M95 B94 K90 G93 min83
+
+# v120_n3_yk_w2_05 daily construct=self_disclosure depth=1 te=flört fu=curiosity
+tr: Bu hafta beni en çok hangi anda öpmek istedin?
+// skor D93 M95 B92 K92 G90 min81

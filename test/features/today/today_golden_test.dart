@@ -20,7 +20,7 @@ import '../../fakes/fake_today_repository.dart';
 import '../../helpers/board_shot.dart';
 import '../../helpers/pump.dart';
 import 'today_frame.dart';
-import 'today_menu_test.dart' show rounds, together;
+import 'today_menu_test.dart' show journey, rounds, topic;
 
 /// Today, every state of the card machine, rendered with real fonts inside
 /// the shell's frame (the board's nav shelf).
@@ -29,7 +29,7 @@ import 'today_menu_test.dart' show rounds, together;
 TodayPayload _day(
   TodayPayload payload,
   Map<String, Object?> rounds, {
-  bool togetherDone = false,
+  bool journeyDone = false,
 }) {
   final json = payload.toJson();
   final today = (json['today'] as Map).cast<String, Object?>();
@@ -41,7 +41,10 @@ TodayPayload _day(
   };
   today['rhythm'] = 2;
   today['month_days'] = 2;
-  today['together'] = together(done: togetherDone);
+  today['journey'] = journeyDone
+      ? journey(mine: 1, partner: 1, revealed: 1)
+      : journey();
+  today['topic'] = topic();
   return TodayPayload.fromJson({...json, 'today': today});
 }
 
@@ -235,7 +238,7 @@ void main() {
           ),
           _finished(),
           // All three: a full day (Neşter III).
-          togetherDone: true,
+          journeyDone: true,
         ),
       ),
     ),

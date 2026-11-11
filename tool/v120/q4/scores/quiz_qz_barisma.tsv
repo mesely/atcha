@@ -1,0 +1,24 @@
+id	D	M	B	K	G	min	pass	reason
+qz_barisma	91	88	91	93	88	80	0	başlık tatlı, altyazı düzeltilmiş; ama 22 seçenek içinde eşanlamlı kümeler (gönül alan not/sesli mesaj, kollarını açmak/el uzatmak, gülmek ikilisi, tatlı/ısmarlamak) ve ortak mekân varsayımları var; 16 temiz aday kalmıyor (9)
+qz_barisma#1	95	91	93	96	95	87	1	"Barışalım mı?" diye sormak: doğal, her çifte uyar
+qz_barisma#2	94	94	92	95	94	86	1	Sevdiği lakapla seslenmek: tatlı, somut, gülümsetir
+qz_barisma#3	93	94	91	94	92	84	1	Gece "Uyudun mu?" yazmak: ayrı yaşayanların gerçek anı, aynı evdekiler de güler
+qz_barisma#4	93	90	94	94	94	85	1	"Seni anlıyorum" demek: P6 istedi, hesaplaşma yok
+qz_barisma#5	92	94	91	93	90	82	1	Barış tatlısı getirmek: eğlenceli; uzaktakiler için yalnızca bir aradayken
+qz_barisma#6	91	91	92	93	91	82	1	Gülerek göz göze gelmek: tatlı an; uzaktan görüntülüde de olur
+qz_barisma#7	93	84	89	95	94	78	0	"Seni seviyorum" demek: klişe ve bariz kazanan, eşleşmeleri tek yöne çeker; "Seni özledim" ile aynı ilan türü
+qz_barisma#8	91	92	93	92	89	81	0	Kollarını açıp beklemek: güzel bir görüntü ama aynı mekân ister; G ortalaması 90 altı (P4 uzak mesafe, P2 ayrı ev)
+qz_barisma#9	92	89	91	93	93	84	0	Gönül alan bir not yazmak: "Sesli mesajla gönül almak" ile aynı eylem farklı araç (eşanlamlı); sürpriz setindeki not/mektupla da çakışıyor
+qz_barisma#10	88	84	88	90	88	78	0	İlk adımı atan olmak: diğer bütün seçeneklerin üst kavramı, eşleşmede anlamsız ve "kim geri adım atacak" hesabı açar (P6)
+qz_barisma#11	91	91	91	93	92	83	1	Sesli mesajla gönül almak: P4 istedi, aynı evdekiler için de komik
+qz_barisma#12	92	93	92	94	89	81	0	Bir öpücükle barışmak: sıcak ama aynı mekân ister; G ortalaması 90 altı (P4), setteki fiziksel küme kalabalık
+qz_barisma#13	91	89	90	92	92	82	0	Küslüğe birlikte gülmek: "Gülerek göz göze gelmek" ile eşanlamlı, eylem değil sonuç
+qz_barisma#14	91	91	91	93	93	84	1	"Seni özledim" yazmak: küsken bile özlemek tatlı, uzak mesafeye uyar
+qz_barisma#15	91	86	88	91	82	74	0	Kısa bir yürüyüşe çağırmak: aynı yer varsayıyor (P4), yürüyüş seçeneği yumuşatan ve zor gün setlerinde de var
+qz_barisma#16	93	94	89	94	91	83	0	Komik bir surat yapmak: güldürür ama yan yana gelince bağ zayıf, gülmeli seçeneklerle yakın; B 90 altı
+qz_barisma#17	90	87	90	91	86	78	0	"Hadi gel" diye el uzatmak: "Kollarını açıp beklemek" ile eşanlamlı, aynı mekân ister
+qz_barisma#18	92	92	89	95	92	83	0	Mesajın sonuna kalp koymak: komik ama çok küçük, konuşma açmıyor; B 90 altı
+qz_barisma#19	90	90	91	92	88	80	0	Yanına sokulmak: sevimli ama fiziksel küme kalabalık, kollarını açmakla yakın; G 90 altı (P4)
+qz_barisma#20	90	86	87	91	88	79	0	Sevdiği bir şeyi ısmarlamak: "Barış tatlısı getirmek" ile eşanlamlı, küçük jest setindeki "Sevdiği atıştırmalığı almak" ile de çakışıyor
+qz_barisma#21	92	88	89	93	80	70	0	"Çay koydum, gel" demek: aynı ev varsayıyor (P2, P4, P5 dışarıda), küçük jest setindeki "Yorgunken çay koymak" ile çakışıyor
+qz_barisma#22	93	92	94	93	94	86	1	Eski güzel bir anıyı anmak: ortak anı, her çifte uyar

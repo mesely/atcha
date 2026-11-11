@@ -29,6 +29,8 @@ class TodayPayload {
     this.rhythm,
     this.monthDays,
     this.together,
+    this.journey,
+    this.topic,
   });
 
   /// Parses the cache/transport document produced by [toJson].
@@ -75,6 +77,12 @@ class TodayPayload {
       monthDays: (today['month_days'] as num?)?.toInt(),
       together: today['together'] is Map
           ? TodayTogether.fromJson((today['together']! as Map).cast())
+          : null,
+      journey: today['journey'] is Map
+          ? TodayJourney.fromJson((today['journey']! as Map).cast())
+          : null,
+      topic: today['topic'] is Map
+          ? TodayTopic.fromJson((today['topic']! as Map).cast())
           : null,
     );
   }
@@ -136,6 +144,14 @@ class TodayPayload {
   /// Tonight's small thing to do together. Null from an older server or
   /// before the partner joined.
   final TodayTogether? together;
+
+  /// Neşter IV: the day's journey step (one question of a journey on the
+  /// day's topic). Null from an older server or before it is made.
+  final TodayJourney? journey;
+
+  /// Neşter IV: the day's topic (the warm-up, the question and the journey
+  /// step share it). Null from an older server.
+  final TodayTopic? topic;
 
   /// Whether Today's [slot] (`question`, `quiz`, `game`) is locked.
   bool locked(String slot) => access?.locked.contains(slot) ?? false;
@@ -274,4 +290,71 @@ class TodayTogether {
   final bool done;
   final bool doneByMe;
   final int swapsLeft;
+}
+
+/// The day's topic (`daily_topics`): what the warm-up, the question and the
+/// journey step are about, and the warm-up game drawn for the day.
+@immutable
+class TodayTopic {
+  const TodayTopic({required this.id, required this.title, this.game});
+
+  factory TodayTopic.fromJson(Map<String, Object?> json) => TodayTopic(
+    id: '${json['id']}',
+    title: LocalizedText.fromJson(json['title']),
+    game: json['game'] as String?,
+  );
+
+  final String id;
+  final LocalizedText title;
+  final String? game;
+}
+
+/// One step of a journey for the day (`daily_journey_json`): a single
+/// question, opened together like the day's question, played in the guide
+/// session screen.
+@immutable
+class TodayJourney {
+  const TodayJourney({
+    required this.activityId,
+    required this.title,
+    this.parentTitle,
+    this.minutes = 5,
+    this.firstPrompt,
+    this.total = 0,
+    this.myAnswered = 0,
+    this.partnerAnswered = 0,
+    this.revealed = 0,
+  });
+
+  factory TodayJourney.fromJson(Map<String, Object?> json) => TodayJourney(
+    activityId: '${json['activity_id']}',
+    title: LocalizedText.fromJson(json['title']),
+    parentTitle: json['parent_title'] == null
+        ? null
+        : LocalizedText.fromJson(json['parent_title']),
+    minutes: (json['minutes'] as num?)?.toInt() ?? 5,
+    firstPrompt: json['first_prompt'] == null
+        ? null
+        : LocalizedText.fromJson(json['first_prompt']),
+    total: (json['total'] as num?)?.toInt() ?? 0,
+    myAnswered: (json['my_answered'] as num?)?.toInt() ?? 0,
+    partnerAnswered: (json['partner_answered'] as num?)?.toInt() ?? 0,
+    revealed: (json['revealed'] as num?)?.toInt() ?? 0,
+  );
+
+  final String activityId;
+  final LocalizedText title;
+
+  /// The journey it comes from, when it comes from one.
+  final LocalizedText? parentTitle;
+  final int minutes;
+  final LocalizedText? firstPrompt;
+  final int total;
+  final int myAnswered;
+  final int partnerAnswered;
+  final int revealed;
+
+  bool get mineDone => total > 0 && myAnswered >= total;
+  bool get bothDone => mineDone && partnerAnswered >= total;
+  bool get opened => total > 0 && revealed >= total;
 }

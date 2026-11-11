@@ -1,0 +1,16 @@
+// Neşter IV refill 1 — gelecek
+@ pack=gelecek tone=light depth=1 construct=shared_meaning te=hayal fu=curiosity
+
+# v120_n3_gl_w2_01 daily construct=play depth=1 te=neşe fu=curiosity
+tr: Yaşlandıkça hangi tatlı huyum daha da artar sence?
+// skor D95 M94 B91 K93 G93 min84
+
+# v120_n3_gl_w2_03 daily construct=self_expansion depth=1 te=hayal fu=action
+tr: İleride bana öğretmek istediğin bir şey ne?
+// skor D95 M93 B92 K92 G96 min85
+
+# v120_n3_gl_w2_05 daily construct=self_expansion depth=1 te=hayal fu=curiosity
+tr: Bir gün birlikte seyretmek istediğin manzara ne?
+// skor D93 M91 B91 K93 G96 min84
+
+// ÖZET: Neşter IV refill 1; yeni 5 günün sorusu (daily); jüri bekleniyor

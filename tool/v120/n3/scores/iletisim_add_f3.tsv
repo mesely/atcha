@@ -1,0 +1,6 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_il_f3_01	88	82	84	92	94	76	0	flat daily check-in, answer is just "what happened today" (same flaw as retired ym_wd_07); "bir cümleyle özetle" is a cliché prompt (P1 76); "tek cümle" frame repeats gn_gx_80 / gb_tm_f3; overlaps il_gs_02
+v120_n3_il_f3_02	90	88	90	88	86	78	0	near-duplicate of live il_gs_02 (aklına gelip bana anlatmak istediğin küçük şey) and retired il_w2_12 frame (gün içinde bana yazmak istediğin); presumes the partner saves things for you (P6 78)
+v120_n3_il_f3_03	87	84	88	85	82	72	0	near-duplicate of il_gs_05 (en uzun sohbetimiz); assumes hours-long talk nights (P3 tired parents, P8); "dönüp dolaşıp nereye varıyor" invites "aynı kavgaya" for P6 (72)
+v120_n3_il_f3_04	92	92	93	90	92	82	1	natural, positive influence question (self-expansion); not a repeat of il_w2_08 (ikna taktiği) or il_f2_06 (lafımı kullanıyorsun); works for every persona, LDR included
+v120_n3_il_f3_05	86	85	85	87	84	76	0	near-duplicate of il_ht_08 hizli_tur (ima mı edersin, açık açık mı); presumes hinting, a sore point for the anxious-avoidant pair (P6 76); "ipucunu bırakırsın" constructed

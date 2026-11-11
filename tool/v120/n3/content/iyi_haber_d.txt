@@ -1,0 +1,24 @@
+// Neşter IV — iyi_haber günün soruları
+@ pack=iyi_haber tone=light depth=1 construct=capitalization te=neşe fu=capitalize
+
+# v120_n3_ih_wd_02 daily construct=capitalization depth=1 te=neşe fu=capitalize
+tr: Bu aralar hayatında yolunda giden şey ne, küçük de olsa?
+// skor D93 M92 B92 K93 G95 min85
+
+# v120_n3_ih_wd_03 daily construct=capitalization depth=1 te=neşe fu=capitalize
+tr: Önümüzdeki günlerde iple çektiğin şey ne?
+// skor D95 M93 B91 K95 G96 min86
+
+# v120_n3_ih_wd_04 daily construct=capitalization depth=1 te=neşe fu=capitalize
+tr: Bu hafta kendine “aferin” dediğin an hangisiydi?
+// skor D94 M93 B92 K93 G95 min85
+
+# v120_n3_ih_wd_05 daily construct=capitalization depth=1 te=neşe fu=action
+tr: Bu ay kutlamayı hak eden ama kutlamadığımız şey ne?
+// skor D93 M94 B93 K91 G94 min84
+
+# v120_n3_ih_wd_07 daily construct=capitalization depth=1 te=neşe fu=capitalize
+tr: Bu hafta anlatmaya fırsat bulamadığın güzel bir şey ne oldu?
+// skor D93 M94 B93 K91 G95 min85
+
+// ÖZET: yeni 10 günün sorusu (daily); bağımsız jüri 5 maddeyi geçirdi, 5 madde atıldı; kalanların tümü panel ortalaması ≥ 90, en düşük persona ≥ 80.

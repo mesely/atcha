@@ -1,0 +1,8 @@
+// Neşter IV refill 2 — iyi_haber
+@ pack=iyi_haber tone=light depth=1 construct=capitalization te=neşe fu=capitalize
+
+# v120_n3_ih_w3_01 daily construct=self_disclosure depth=1 te=neşe fu=curiosity
+tr: En son ne zaman bir şeye çocuk gibi sevindin?
+// skor D96 M93 B91 K93 G95 min85
+
+// ÖZET: Neşter IV refill 2; yeni 5 günün sorusu (daily); jüri bekleniyor

@@ -1,0 +1,11 @@
+id	D	M	B	K	G	min	pass	reason
+v120_n3_ih_wd_01	87	92	91	91	95	80	0	"Yaşadığın haber" ve "en küçük ama en güzel" kuruluşu doğal değil (D 87).
+v120_n3_ih_wd_02	93	91	90	93	95	83	1	Nazik, kolay, kaygılı çift için bile güvenli; eşin iyi giden şeyi kutlamaya açılır. Geçer.
+v120_n3_ih_wd_03	95	91	90	95	96	83	1	Çok doğal ve kolay; heyecan paylaşımı. Geçer.
+v120_n3_ih_wd_04	94	92	90	92	95	84	1	Sıcak, kısa; küçük bir başarıyı kutlatır. Geçer.
+v120_n3_ih_wd_05	92	93	93	90	92	81	1	Ortak kutlamaya ve aksiyona açılıyor; sitem değil davet. Sınırda geçer.
+v120_n3_ih_wd_06	92	91	89	92	87	78	0	Cevap eş değilse incitebilir (P6, P5 G düşük).
+v120_n3_ih_wd_07	93	94	92	90	95	84	1	Paylaşılmamış güzel şeyi açtırır; eşin cevabı merak edilir. Geçer.
+v120_n3_ih_wd_08	93	88	87	90	95	80	0	Üçüncü kişi haberi; ilişkiye bağı zayıf (B 87).
+v120_n3_ih_wd_09	91	91	90	87	90	78	0	İlerleme varsayıyor; sıkışmış hisseden P3 ve P6 için baskı (K 87).
+v120_n3_ih_wd_10	91	94	94	88	92	78	0	Eşten yakın zamanda haber gelmediyse cevap yok (K 88, P6 78).

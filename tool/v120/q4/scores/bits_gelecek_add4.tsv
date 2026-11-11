@@ -1,0 +1,9 @@
+id	D	M	B	K	G	min	pass	reason
+gb_gl_r4_ilk_kucuk_adim	89	87	87	86	91	76	0	coach-like goal language (P1, P3 cool); together line waits for a future day, not tonight; near day "Yapmak istediğin bir şeye başlarken seni en çok ne durduruyor?"
+gb_gl_r4_ogrenip_sasirtmak	91	90	88	90	93	79	0	predictable skill answers (dans, gitar, yemek); answer-set paraphrase of day "Önümüzdeki yıllarda gerçekten iyi olmak istediğin bir şey var mı?" and mirror of "İleride bana öğretmek istediğin bir şey ne?"; revealing it spoils the surprise
+gb_gl_r4_iyi_ki_yapmisiz	90	87	89	88	92	78	0	paraphrase of day "Birlikte başlatmak istediğin küçük bir gelenek var mı?" and "Önümüzdeki yıl birlikte ilk kez yapmak istediğin bir şey var mı?"; overlaps bit simdiden_soz
+gb_gl_r4_umut_veren	90	91	93	86	90	77	0	abstract, answers drift generic (birbirimize destek olmamız); P3 and P8 stall; P6 hears an implied lack of hope; mirror of day "Gelecekle ilgili seni en çok ne kaygılandırıyor?"
+gb_gl_r4_hatirlatmami_istedigin	90	88	90	89	87	76	0	same template as bit "Önümüzdeki aylarda uğraşacağın bir şeyde benden en çok ne duymak isterdin?"; reminders read as nagging for P6; predictable answers (su iç, dinlen)
+gb_gl_r4_mevsim_donunce	91	86	87	91	91	78	0	predictable seasonal answers (kayak, piknik, deniz); near day "Önümüzdeki yıl birlikte ilk kez yapmak istediğin bir şey var mı?"; P4 apart when the season turns
+gb_gl_r4_birlikte_bitirmek	89	86	89	87	90	76	0	vague "bir şey", answers stall; close to day "Birlikte başlatmak istediğin küçük bir gelenek var mı?"; together line is a project start, not tonight; P4 hard at a distance
+gb_gl_r4_henuz_denemedigim	93	93	92	91	92	82	1	fresh self-expansion angle, needs knowing the partner so the answer is a real surprise; easy, fits every dynamic; distinct from day questions and existing bits

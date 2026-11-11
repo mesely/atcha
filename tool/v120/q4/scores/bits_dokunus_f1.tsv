@@ -1,0 +1,11 @@
+id	D	M	B	K	G	min	pass	reason
+gb_dk_f1_el_oyunu	88	88	84	90	91	80	0	"el oyunu" reads ambiguous (sleight of hand / el şakası); knowing which hand game one would win adds little closeness (B 84); lead "en gürültülü ve en gülünç hâlidir" is written, not spoken
+gb_dk_f1_kizar_gibi	90	94	90	91	92	86	1	fake-protest touch is natural and very curious; passive "yapılabilir" and screen-poke fallback cost D for P4 but stay above 80
+gb_dk_f1_gunu_anlatan	87	88	89	84	88	76	0	"bir dokunuşumdan nasıl anlıyorsun" asks for introspection many cannot do (K); P4 rarely touches and cannot answer (K 76); together (leave tiredness, palms on screen) drifts from reading the day
+gb_dk_f1_bizi_ele_veren	89	92	91	89	88	83	0	apart clause ("aynı hareketin yarısını ekranda yapıp ekran görüntüsü") is convoluted and two-branch long (D); P7 public-touch question is bittersweet in Turkey (G 84); structure echoes dk_w2_02 "hangi dokunuşumdan tanırdın"
+gb_dk_f1_acemi_dokunus	90	91	90	87	92	84	0	recalling an awkward early version is hard for many (K 87); same idea as existing step gb_dk_r6_sonradan_kesfettigin (touch habits that grew with us) and close to dk_md_07
+gb_dk_f1_yorgunlugun_yeri	90	92	91	93	93	86	1	easy, caring empathic guess; guided self-massage is a real apart option; passive "yapılabilir" holds D at 90
+gb_dk_f1_kucaginda	90	88	91	92	91	84	0	answer is almost always "saçını okşamak", already the hızlı tur card dk_ht_05 (M 88); apart branch "ekrandan aynı dakikayı geçirmek" has no action
+gb_dk_f1_ellerimde_ne_var	91	94	92	90	93	86	1	hands as a mirror of the person is fresh and very curious for P1; palm reading is a light, playable action that works on camera
+gb_dk_f1_parmaklar	89	88	88	85	91	80	0	presupposes having noticed a finger habit; many answer "hiçbir şey" (K 85); apart "elinizi kameraya tutup aynı hareket" is weak; third el_ele step
+gb_dk_f1_beklenmedik_sarilma	88	90	89	89	89	82	0	close to dk_hg_08 "durduk yere sarılmaya gelir" and sarılma is the panel's over-used motif; passive together and pillow-hug on screen read cringe to P2 (D 84) and sad to P4

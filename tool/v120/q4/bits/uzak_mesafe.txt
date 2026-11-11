@@ -1,0 +1,55 @@
+# gb_aradaki_kilometreler_1 pack=uzak_mesafe guide=g_aradaki_kilometreler construct=self_disclosure
+title: Aradaki kilometreler
+lead: Mesafe her şeyi biraz planlı kılar ama hayal kurmak için plan gerekmez.
+tr: Haritada iki şehrimizin tam ortasında buluşsak, orada ilk ne yapardık?
+together: Haritayı açıp o orta noktayı şimdi bulabilirsiniz; çıkan yer bir tarla bile olsa hikâyesi hazır.
+// skor D93 M95 B92 K93 G93 min85
+
+# gb_ziyaret_yolu_2 pack=uzak_mesafe guide=g_ziyaret_yolu construct=responsiveness
+title: Kavuştuğumuz ilk saat
+lead: Uzun bir yolun sonunda ilk saatin temposu önemli; biriniz dinlenmek, diğeriniz hemen çıkmak isteyebilir.
+tr: Kavuştuğumuz ilk saatin nasıl geçmesini istersin?
+together: İlk yarım saatin kimin isteğiyle geçeceğini şimdi kamerada bir taş-kâğıt-makasla belirleyebilirsiniz.
+// skor D93 M93 B93 K93 G93 min85
+
+# gb_um_kutudan_ne_ciksin pack=uzak_mesafe guide=none construct=responsiveness
+title: Kutudan ne çıksın
+lead: Uzaktan gelen bir paket, açılırken içindekilerden fazlasını taşır.
+tr: Sana postayla küçük bir şey göndersem, kutudan ne çıkmasını isterdin?
+together: Kutuya girecek ilk şeyi bu akşam ekrandan birbirinize gösterebilirsiniz; gerisi sürpriz olarak kalır.
+// skor D94 M94 B92 K93 G92 min84
+
+# gb_um_r4_aramada_aksilik pack=uzak_mesafe guide=none construct=shared_meaning
+title: Aramada bir aksilik
+lead: Kesilen bir ses, yanlış anda odaya giren biri; bazı aramalar tam ters gittiği için akılda kalır.
+tr: Aramalarımızda başımıza gelen ve hâlâ güldüğün bir aksilik var mı?
+together: O aksiliği şimdi kamerada yeniden canlandırabilirsiniz: kesilen ses, donan yüz, ne olduysa; ilk gülen kaybeder.
+// skor D93 M94 B93 K92 G93 min85
+
+# gb_um_r4_senin_adina pack=uzak_mesafe guide=none construct=responsiveness
+title: Senin adına
+lead: Uzaktayken birinin senin yerine bir kahve içmesi ya da bir sokakta yürümesi bile mesafeyi biraz kısaltır.
+tr: Benim oralarda, senin adına yapmamı istediğin küçük bir şey ne?
+together: Birbirinizin isteği için şimdi telefona bir hatırlatma kurabilirsiniz; isteği yerine getiren fotoğrafını gönderir.
+// skor D92 M94 B93 K92 G92 min84
+
+# gb_um_r6_ekranin_disi pack=uzak_mesafe guide=none construct=curiosity
+title: Ekranın dışında kalan
+lead: Görüntülü aramada hep aynı köşe görünür, oysa ekranın dışında koca bir gün akar.
+tr: Görüntülü konuşurken ekranın dışında kalan ve merak ettiğin bir şey var mı?
+together: Kamerayı şimdi bir tur çevirip o köşeyi birbirinize gösterebilirsiniz; izleyenin bir soru sorma hakkı var.
+// skor D93 M95 B93 K92 G93 min85
+
+# gb_um_r6_randevuya_cevir pack=uzak_mesafe guide=none construct=play
+title: Aramadan randevuya
+lead: Sıradan bir görüntülü aramayla küçük bir randevu arasındaki fark çoğu zaman tek bir ayrıntıdır.
+tr: Görüntülü bir aramayı küçük bir randevuya çevirmek için ne yapardın?
+together: Bu akşamki aramaya ikiniz de birer ayrıntı ekleyebilirsiniz: bir mum, şık bir gömlek ya da aynı içecek.
+// skor D93 M93 B93 K92 G94 min85
+
+# gb_um_f1_vedadan_sonraki_saat pack=uzak_mesafe guide=none construct=self_disclosure thread=ozlem_ve_veda
+title: Vedadan sonraki saat
+lead: Vedadan sonraki ilk saati kimse görmez; o saat herkesin kendine kalır.
+tr: Vedalaştıktan sonraki ilk saatte genelde neler yapıyorsun?
+together: O saatten küçük bir şeyi şimdi birbirinize gösterebilirsiniz: dinlediğiniz şarkı, oturduğunuz köşe, içtiğiniz şey; kamerayı bir saniye çevirmek yeter.
+// skor D93 M95 B94 K92 G93 min86

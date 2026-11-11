@@ -17,18 +17,17 @@ import '../../celebration/celebration.dart';
 import '../../discuss/presentation/discussion_providers.dart';
 import '../../monthly_review/presentation/review_entry.dart';
 import '../../notifications/presentation/push_prompt.dart';
-import '../../personalization/personalization_screen.dart';
 import '../../play/presentation/play_format.dart';
 import '../../question/data/answer_outbox.dart';
 import '../../question/domain/activity_item.dart';
 import '../../question/domain/pending_answer.dart';
 import '../../question/presentation/answer_intent.dart';
 import '../../question/presentation/answer_text.dart';
+import '../../quiz/quiz_entry.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
 import '../../together/data/presence.dart';
 import '../../together/presentation/couple_faces.dart';
-import '../data/together_repository.dart';
 import '../domain/daily_round.dart';
 import '../domain/today_card_state.dart';
 import '../domain/today_payload.dart';
@@ -69,7 +68,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   /// The day's steps as last seen, to tell when one completes in front of
   /// you (a soft tick; the rail does the rest).
   List<TodayStep>? _seenSteps;
-  final _togetherKey = GlobalKey(debugLabel: 'today-together');
   (DateTime?, bool, bool)? _seenFor;
 
   TodayController get _today => ref.read(todayControllerProvider.notifier);
@@ -493,7 +491,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final warmMineDone =
         quiz == null || (quiz.total > 0 && quiz.myAnswered >= quiz.total);
     final questionLocked = qEntry?.locked ?? false;
-    final together = payload.together;
+    final journey = payload.journey;
+    final topic = payload.topic;
     final dayOf = payload.day ?? ref.read(clockProvider)();
     final todayIdx = dayOf.weekday - 1;
     final week = payload.week;
@@ -505,12 +504,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         (week != null && todayIdx < week.days.length && week.days[todayIdx]) ||
         revealed ||
         warmBoth ||
-        (together?.done ?? false);
+        (journey?.bothDone ?? false);
     final full =
         (week?.fullOn(todayIdx) ?? false) ||
         (revealed &&
             (quiz == null || wEntry!.locked || warmBoth) &&
-            (together == null || together.done));
+            (journey == null || journey.bothDone));
     final closing = full;
 
     final waiting = myQuestionDone && !partnerQuestionDone && !revealed;
@@ -564,23 +563,23 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           locked: questionLocked,
           onOpen: qEntry.onOpen,
         ),
-      if (together != null)
+      if (journey != null)
         TodayFlowStep(
-          kind: TodayFlowKind.together,
-          short: l10n.todayFlowShortTogether,
-          title: l10n.todayFlowTogether(together.title.resolve(lang)),
-          status: together.done
-              ? l10n.togetherDoneShort
-              : '${l10n.togetherMinutes(together.minutes)} · ${_settingOf(context, together.setting)}',
-          // One step is highlighted at a time: tonight's only once the rest of
-          // your part is done (the panel could not tell which step was next).
-          state: together.done
+          kind: TodayFlowKind.journey,
+          short: l10n.todayFlowShortJourney,
+          title: l10n.todayFlowJourney(journey.title.resolve(lang)),
+          status: _journeyStatus(context, journey, partnerName),
+          // One step is highlighted at a time: the journey once the rest of
+          // your part is done.
+          state: journey.bothDone
               ? RailState.both
+              : journey.mineDone
+              ? RailState.mine
               : ((revealed || waiting || qEntry == null) &&
                     (!warmUsable || warmMineDone))
               ? RailState.current
               : RailState.upcoming,
-          onOpen: _showTogether,
+          onOpen: () => unawaited(_openJourney(journey)),
         ),
     ];
 
@@ -603,10 +602,14 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     }
     // Your question is sealed and the warm-up is not finished: the envelope
     // stays the card's main thing; the warm-up is offered, never owed.
+    // A real button under the envelope: what to do while you wait is always
+    // in reach (the panel scrolled to find it).
     final warmOffer = cta == null && warmUsable && !warmMineDone
-        ? AtLink(
-            l10n.todayFlowWarmupOptional,
+        ? AtButton(
             key: const ValueKey('today-flow-warmup-offer'),
+            label: quiz.total > 0
+                ? l10n.todayFlowWarmupContinue(quiz.myAnswered, quiz.total)
+                : l10n.todayFlowWarmupOptional,
             onPressed: () => unawaited(_openRound(quiz)),
           )
         : null;
@@ -622,14 +625,14 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         (quiz == null || quiz.myAnswered == 0);
     final partnerHere =
         (qEntry?.partnerHere ?? false) || (wEntry?.partnerHere ?? false);
-    // While you wait: the warm-up if it is left, else tonight's idea.
+    // While you wait: the warm-up if it is left, else the journey step.
     Widget? footer = waiting
         ? (warmOffer ??
-              (together != null && !together.done
-                  ? AtLink(
-                      l10n.todayFlowSeeTonight,
-                      key: const ValueKey('today-flow-see-tonight'),
-                      onPressed: _showTogether,
+              (journey != null && !journey.mineDone
+                  ? AtButton(
+                      key: const ValueKey('today-flow-see-journey'),
+                      label: l10n.todayFlowSeeJourney,
+                      onPressed: () => unawaited(_openJourney(journey)),
                     )
                   : null))
         : null;
@@ -674,13 +677,10 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     }
     final short = MediaQuery.sizeOf(context).height < 760;
     if (sub == null && !(short && payload.week != null)) {
-      // Tonight's idea is named on the first screen (the panel did not find
-      // the card below the fold).
-      sub = together != null && !together.done
-          ? l10n.todayThemeTonight(
-              _theme(context, dayOf),
-              together.title.resolve(lang),
-            )
+      // The day's topic: the warm-up, the question and the journey step
+      // share it.
+      sub = topic != null
+          ? l10n.todayTopicLine(topic.title.resolve(lang))
           : l10n.todayThemeLine(_theme(context, dayOf));
     }
 
@@ -704,7 +704,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     // answers fill the page (they would stand on the paper).
     final standing = closing && room && !revealed;
     final stand = standing ? 104.0 : 0.0;
-    final empty = item == null && wEntry == null && together == null;
+    final empty = item == null && wEntry == null && journey == null;
 
     // The reveal on Today itself: both answers, the question's own line.
     Widget? revealPaper;
@@ -761,14 +761,27 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       if (revealPaper != null) ...[
         const SizedBox(height: 22),
         revealPaper,
+        // The next step right under the opened answers, not below the fold.
+        if (journey != null && !journey.mineDone) ...[
+          const SizedBox(height: 14),
+          AtButton(
+            key: const ValueKey('today-next-journey'),
+            label: l10n.todayNextJourney,
+            kind: AtButtonKind.canvas,
+            icon: AtIcons.forward,
+            onPressed: () => unawaited(_openJourney(journey)),
+          ),
+        ],
       ] else if (qEntry != null) ...[
+        // While you wait, the scene steps aside so what you can do meanwhile
+        // stays above the fold.
         SizedBox(
-          height: short
+          height: short || waiting
               ? 22
               : TodayPeek.reserve(pickLove(LoveSpot.today, loveClock())),
         ),
         TodayFlowCard(
-          peek: !short,
+          peek: !short && !waiting,
           eyebrow: l10n.todayFlowEyebrow,
           meta: l10n.todayFlowMeta(flow.length),
           prompt: item!.prompt.resolve(lang),
@@ -783,12 +796,9 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           topicId: item.packId,
         ),
       ],
-      if (together != null) ...[
+      if (journey != null) ...[
         const SizedBox(height: 26),
-        KeyedSubtree(
-          key: _togetherKey,
-          child: _togetherCard(context, together),
-        ),
+        _journeyCard(context, journey, partnerName),
       ],
       if (rest.isNotEmpty) ...[
         SizedBox(height: closing ? 22 : 28),
@@ -809,6 +819,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         padding: EdgeInsetsDirectional.only(top: 6, end: stand),
         child: const MonthlyReviewTodayLine(),
       ),
+      // Haftanın Quizi on the weekend, while it waits (draws nothing else).
+      Padding(
+        padding: EdgeInsetsDirectional.only(end: stand),
+        child: const QuizTodayLine(),
+      ),
       if (deep != null) ...[
         const SizedBox(height: 22),
         Padding(
@@ -821,9 +836,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         Padding(
           padding: EdgeInsetsDirectional.only(end: stand),
           child: TodayTomorrowLine(
-            text: l10n.todayTomorrow(
-              _theme(context, dayOf.add(const Duration(days: 1))),
-            ),
+            // Neşter IV: each day has its own topic, chosen that morning.
+            text: payload.topic != null
+                ? l10n.todayTomorrowTopic
+                : l10n.todayTomorrow(
+                    _theme(context, dayOf.add(const Duration(days: 1))),
+                  ),
           ),
         ),
         if (room && closing)
@@ -887,84 +905,53 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     };
   }
 
-  /// Where tonight's idea happens, in a few words.
-  static String _settingOf(BuildContext context, String setting) {
+  /// Where the two of you are on the journey step, in one line.
+  String _journeyStatus(
+    BuildContext context,
+    TodayJourney j,
+    String partnerName,
+  ) {
     final l10n = context.l10n;
-    return switch (setting) {
-      'evde' => l10n.togetherAtHome,
-      'disarida' => l10n.togetherOutside,
-      'uzaktan' => l10n.togetherRemote,
-      _ => l10n.togetherAnywhere,
-    };
+    if (j.opened) return l10n.todayJourneyOpened;
+    if (j.bothDone) return l10n.todayFlowRevealReady;
+    if (j.mineDone) return l10n.todayFlowQuestionSealed(partnerName);
+    if (j.partnerAnswered > 0) {
+      return l10n.todayJourneyPartner(partnerName);
+    }
+    return l10n.todayJourneyFresh(j.minutes);
   }
 
-  /// The path's third step: brings tonight's card into view.
-  void _showTogether() {
-    final target = _togetherKey.currentContext;
-    if (target == null) return;
-    unawaited(
-      Scrollable.ensureVisible(
-        target,
-        duration: const Duration(milliseconds: 420),
-        curve: Curves.easeOutCubic,
-        alignment: .1,
-      ),
-    );
-  }
-
-  /// Tonight's thing to do together, with its actions.
-  Widget _togetherCard(BuildContext context, TodayTogether t) {
+  /// The journey step on the page: under the path, and under the opened
+  /// answers once the path card gives way to them.
+  Widget _journeyCard(
+    BuildContext context,
+    TodayJourney j,
+    String partnerName,
+  ) {
     final l10n = context.l10n;
     final lang = Localizations.localeOf(context).languageCode;
-    final title = t.title.resolve(lang);
-    // A long-distance couple reads that it works on a call.
-    final far =
-        (ref.read(sessionProvider).value?.couple?.longDistance ?? false) ||
-        (ref.watch(livesApartProvider).value ?? false);
-    final where = far && t.remote
-        ? l10n.togetherOnCall
-        : _settingOf(context, t.setting);
-    return TodayTogetherCard(
-      eyebrow:
-          '${l10n.togetherEyebrow} · ${l10n.togetherMinutes(t.minutes)} · $where',
-      title: title,
-      body: t.body.resolve(lang),
-      setting: t.setting,
-      done: t.done,
-      doneLabel: l10n.togetherDone,
-      onDone: () => unawaited(_markTogether(done: true)),
-      doneLine: l10n.togetherDidLine,
-      onSwap: t.swapsLeft > 0 ? () => unawaited(_swapTogether()) : null,
-      swapLabel: l10n.togetherSwap,
-      onPhoto: t.photo
-          ? () => unawaited(context.push(Routes.newMemoryTitled(title)))
-          : null,
-      photoLabel: l10n.togetherPhoto,
-      onUndo: t.doneByMe ? () => unawaited(_markTogether(done: false)) : null,
-      undoLabel: l10n.togetherUndo,
+    final parent = j.parentTitle?.resolve(lang);
+    return TodayJourneyCard(
+      eyebrow: parent == null || parent.isEmpty
+          ? '${l10n.todayJourneyEyebrow} · ${l10n.togetherMinutes(j.minutes)}'
+          : '${l10n.todayJourneyEyebrow} · $parent',
+      title: j.title.resolve(lang),
+      prompt: j.firstPrompt?.resolve(lang),
+      status: _journeyStatus(context, j, partnerName),
+      done: j.opened,
+      cta: j.opened
+          ? null
+          : j.bothDone
+          ? l10n.todayReveal
+          : j.mineDone
+          ? null
+          : (j.myAnswered > 0 ? l10n.commonContinue : l10n.todayJourneyStart),
+      onOpen: () => unawaited(_openJourney(j)),
     );
   }
 
-  Future<void> _markTogether({required bool done}) async {
-    try {
-      await ref.read(togetherRepositoryProvider).mark(done: done);
-      if (done) unawaited(AtchaHaptics.medium());
-    } on Object catch (e) {
-      if (mounted) _say(mapError(e).message(context.l10n));
-    }
-    if (mounted) await _today.refresh();
-  }
-
-  void _say(String message) =>
-      ScaffoldMessenger.maybeOf(context)
-          ?.showSnackBar(SnackBar(content: Text(message)));
-
-  Future<void> _swapTogether() async {
-    try {
-      await ref.read(togetherRepositoryProvider).swap();
-    } on Object catch (e) {
-      if (mounted) _say(mapError(e).message(context.l10n));
-    }
+  Future<void> _openJourney(TodayJourney j) async {
+    await context.push(Routes.guideSession(j.activityId));
     if (mounted) await _today.refresh();
   }
 

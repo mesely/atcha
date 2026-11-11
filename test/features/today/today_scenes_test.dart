@@ -109,6 +109,9 @@ void main() {
           card != 'waiting') {
         continue;
       }
+      // Neşter IV: while you wait the scene steps aside (what to do meanwhile
+      // stays above the fold), so there is no scene over the waiting card.
+      if (card == 'waiting') continue;
       testWidgets(
         'every scene sits well over the $card card on a ${device.name} phone',
         (tester) async {

@@ -1,0 +1,159 @@
+id	D	M	B	K	G	min	pass	reason
+qz_surpriz	92	91	90	92	87	78	0	set: P3 ve P4 icin yanyanalik ve butce yuku; yakin anlamli secenekler (kacirmak, bilinmeyen yer, butun gun); 16 gecen yok
+qz_surpriz#1	92	91	90	94	90	82	1	is ya da okul cikisi; ayri evdekiler ve evliler icin olur
+qz_surpriz#2	91	92	91	93	90	80	1	oyuncu ve sicak; P3 cocuklarla zor ama hayali guzel
+qz_surpriz#3	90	86	86	93	90	80	0	sesli mesaj motifi tekrar ediyor (P7); digerleri yaninda hafif
+qz_surpriz#4	94	91	93	93	94	86	1	her yasa, uzaktan da olur
+qz_surpriz#5	89	88	86	92	86	78	0	ayni evde yasayana anlamsiz; "paket" belirsiz
+qz_surpriz#6	91	92	94	90	91	82	1	ilk bulusma her cifte var; P8 icin cok sicak
+qz_surpriz#7	92	90	91	93	92	84	1	Gen Z de P8 de sever
+qz_surpriz#8	88	89	87	90	86	78	0	neye ipucu belli degil; P8 icin teknik
+qz_surpriz#9	91	90	90	93	91	82	1	dogum gunu klasigi, uzaktan da olur
+qz_surpriz#10	91	92	94	93	93	86	1	"beni dinlemis" hissi, en guclu aday
+qz_surpriz#11	91	90	91	92	93	84	1	hizmet dili, P3 ve P8 sever
+qz_surpriz#12	92	92	90	93	90	80	1	P7 icin secilmis aile; klasik ama gercek aday
+qz_surpriz#13	92	90	88	93	91	82	0	butce ister, B 88
+qz_surpriz#14	94	93	92	94	89	80	0	uzak ve ayri evdekiler icin ikonik ama kapida beklemekle cok yakin; ayni evdeki ciftler icin G 89
+qz_surpriz#15	90	92	94	90	93	84	1	cok sicak, "beni taniyor"
+qz_surpriz#16	92	89	90	93	89	80	0	kahvaltiya kacirmakla ve bilinmeyen yerle ayni fikir
+qz_surpriz#17	92	90	92	92	92	84	1	emek ve sicaklik, her yasa
+qz_surpriz#18	88	84	84	93	84	74	0	P3 ve P8 icin cocukca, P1 icin klise
+qz_surpriz#19	90	90	89	91	87	78	0	P3 cocuklarla yapamaz, B 89
+qz_surpriz#20	91	92	90	92	89	80	0	kahvaltiya kacirmakla ust uste; P3 icin butce ve cocuk
+qz_surpriz	91	92	91	92	90	82	1	set: butcesiz ve uzaktan olanlar agirlikta; P3 ve P4 icin daha dengeli
+qz_surpriz#n1	92	91	90	94	90	82	1	is ya da okul cikisi; evliler de yapar
+qz_surpriz#n2	91	92	91	93	88	80	0	kapida beklemekle cok yakin (yine)
+qz_surpriz#n3	93	91	92	94	93	86	1	P8 ve Gen Z sever, uzaktan da olur
+qz_surpriz#n4	94	91	93	93	94	86	1	her yasa
+qz_surpriz#n5	91	92	94	90	91	82	1	ilk bulusma her cifte var
+qz_surpriz#n6	92	90	91	93	92	84	1	dogum gunu klasigi, uzaktan da olur
+qz_surpriz#n7	92	92	90	93	90	80	1	P7 icin secilmis aile
+qz_surpriz#n8	91	92	94	93	93	86	1	beni dinlemis hissi
+qz_surpriz#n9	91	90	91	92	93	84	1	hizmet dili, P3 ve P8 sever
+qz_surpriz#n10	90	92	94	90	93	84	1	beni taniyor
+qz_surpriz#n11	90	92	88	90	86	78	0	P3 ve P8 icin cocukca
+qz_surpriz#n12	92	89	90	93	88	80	0	soyut; piknikle ayni fikir, P3 cocuklarla
+qz_surpriz#n13	92	90	88	93	88	80	0	butce ister
+qz_surpriz#n14	93	90	88	95	84	76	0	ayni ev ister; P4 ve P5 icin yok
+qz_surpriz#n15	90	90	91	92	92	82	1	butcesiz, her cifte
+qz_surpriz#n16	88	88	86	90	86	76	0	butce ve yapay; P3 ve P8 icin yabanci
+qz_surpriz#n17	88	86	84	92	86	76	0	cocukca saka
+qz_surpriz#n18	92	91	90	93	92	84	1	TEMA gelenegi, her yasa, uzaktan da olur
+qz_surpriz#n19	91	92	90	92	90	82	1	ayri evde ikonik, evdekiler de yapar
+qz_surpriz#n20	91	92	90	92	90	82	1	somut ve sicak; kacirmak tekrari artik yok
+qz_surpriz#n21	90	88	86	92	86	76	0	esin cantasina erisim ister
+qz_surpriz#n22	92	86	88	94	91	80	0	surprizden cok aliskanlik, M dusuk
+qz_surpriz	91	92	91	92	90	82	1	set: butcesiz ve uzaktan olanlar agirlikta; baslik ve alt baslik dogal
+qz_surpriz#n14	93	88	90	93	88	78	0	cikista kapida beklemekle es anlamli: ikisi de habersiz belirmek
+qz_surpriz#n15	85	90	88	90	85	76	0	son ana kadar olmali; butce ister
+qz_surpriz#n16	90	88	86	92	85	76	0	ayni evdekiler icin anlamsiz; butce, P3 ve P8 icin yapay
+qz_surpriz#n17	89	89	87	88	84	74	0	P3 muhafazakar ve P6 Tolga icin utandirici
+qz_surpriz#n18	90	89	87	88	85	76	0	P3 ve P8 icin cocukca, emek ister
+qz_surpriz#n19	93	89	88	94	83	72	0	ortak ev ve yatak ister; P2 P4 P5 icin yok
+qz_surpriz#n20	90	87	88	90	88	80	0	soyut; piknik ve siradan gunu kutlamakla ayni fikir
+qz_surpriz#n21	84	88	84	88	83	72	0	kostum garip; P3 ve P8 icin yabanci
+qz_surpriz#n22	90	89	88	93	86	76	0	ortak cam/ayna ister, digerlerinden hafif; P4 P5 icin yok
+qz_surpriz	91	92	91	92	90	82	1	set: butcesiz ve uzaktan olanlar agirlikta; baslik ve alt baslik dogal; 16ya eksik
+qz_surpriz#n14	88	89	87	86	90	80	0	soyut, "bir sey" ne belli degil; eslesmede ne secildigi bilinmez
+qz_surpriz#n15	90	88	84	90	84	74	0	P3 ve P8 icin cocukca, oda/ev ister; P1 icin klise
+qz_surpriz#n16	89	92	90	92	87	78	0	Piknige kacirmak ile ayni gotur-yetistir fikri; P3 cocuklarla, P4 icin yok
+qz_surpriz#n17	87	90	90	90	87	76	0	Dostlari gizlice toplamak ile es anlamli; P7 icin aile hassasiyeti, edilgen dil
+qz_surpriz#n18	92	86	88	92	85	76	0	klise, ortak ev ister; P4 P5 icin yok
+qz_surpriz#n19	85	86	84	92	84	74	0	"eslesen" ceviri dili, butce; P3 ve P8 icin cocukca
+qz_surpriz#n20	90	87	88	91	87	78	0	Dostlari toplamak ile yakin, ev ister; M dusuk
+qz_surpriz#n21	89	92	87	90	88	78	0	neye davet belli degil; P3 icin yapay, B dusuk
+qz_surpriz#n22	91	89	90	92	86	78	0	Aylar once soyledigini almak ile ayni fikir; P6 icin tutulmamis soz hatirlatir
+qz_surpriz	91	92	91	92	90	82	1	set: bütçesiz ve uzaktan olanlar ağırlıkta; başlık ve alt başlık doğal; yeni 9 seçenekten 1i geçti: 14 seçenek, yazar ekleyecek
+qz_surpriz#n14	96	91	90	96	92	82	1	Sebepsiz yere çiçek almak: her yaşa ve her çifte uyar, kuryeyle uzaktan da olur; çiçek israf mı romantik mi tartışması gerçek bir ikilem
+qz_surpriz#n15	91	89	88	92	86	76	0	Gün batımına yetiştirmek: Bir sepetle pikniğe kaçırmak ile aynı götür-yetiştir fikri; P3 çocuklarla, P4 için yok
+qz_surpriz#n16	90	88	85	90	85	76	0	Hediyeyi saklayıp aratmak: P3 ve P8 için çocukça, aynı mekân ister
+qz_surpriz#n17	87	88	86	85	88	78	0	Müjdeyi sürprizle vermek: soyut ve döngüsel, nasıl bir sürpriz belli değil; müjde gerektirir; D/M/B/K 90 altında
+qz_surpriz#n18	88	86	88	91	91	80	0	Yoldan bir hatıra getirmek: yoldan eğreti (gittiğin yerden olmalı); beklenen jest, sürpriz duygusu zayıf; D/M/B 90 altında
+qz_surpriz#n19	91	90	87	90	85	76	0	Doğum gününü haftaya yaymak: Gece yarısı ilk kutlamak ile aynı doğum günü ekseni; emek ve bütçe ağır, P3 için zor; B/G 90 altında
+qz_surpriz#n20	91	86	87	93	85	76	0	Mum ışığında sofra kurmak: klişe, ortak ev ister; P4 P5 için yok (önceki turda aynı gerekçe)
+qz_surpriz#n21	92	86	90	91	86	76	0	Hastayken çorba getirmek: sürpriz değil bakım; hastalık çerçevesi; Bir işi sessizce halletmek ile aynı ilgi fikri; P4 için yok; M/G 90 altında
+qz_surpriz#n22	90	86	87	91	87	78	0	Bir oyun gecesi hazırlamak: sürpriz duygusu zayıf, yan yanalık ister; Dostları gizlice toplamak ile yakın; M/B/G 90 altında
+qz_surpriz	91	92	91	92	90	82	1	set: bütçesiz ve uzaktan olanlar ağırlıkta; başlık ve alt başlık doğal; yeni 8 seçenekten hiçbiri geçmedi, çoğu önceki turlarda elenen fikirlerin yeni söyleyişi; 14 seçenek, yazar ekleyecek
+qz_surpriz#n15	93	89	88	93	88	78	0	Haber vermeden çıkagelmek: Çıkışta kapıda beklemek ile eş anlamlı (önceki turda aynı gerekçe); aynı evdekiler için anlamsız; M/B/G 90 altında
+qz_surpriz#n16	92	87	86	92	88	80	0	Kargoyla hediye yollamak: hediyenin ne olduğu belli değil, Aylar önce söylediğini almak ve Sebepsiz yere çiçek almak ile aynı hediye ekseni; bütçe; M/B/G 90 altında
+qz_surpriz#n17	89	86	88	86	84	74	0	Birlikte bir kursa yazılmak: sürpriz değil ortak karar; bütçe ve aynı şehir ister, P4 ve P3 için yok; D/M/B/K/G 90 altında
+qz_surpriz#n18	90	89	86	88	85	76	0	Hazine avı hazırlamak: elenen Hediyeyi saklayıp aratmak ile aynı; P3 ve P8 için çocukça, aynı mekân ve emek ister; M/B/K/G 90 altında
+qz_surpriz#n19	88	87	86	88	84	74	0	Kutlamayı bir haftaya yaymak: elenen Doğum gününü haftaya yaymak ile aynı; Gece yarısı ilk kutlamak ekseni, emek ve bütçe ağır; D/M/B/K/G 90 altında
+qz_surpriz#n20	91	86	87	93	85	76	0	Mumlu bir sofra kurmak: elenen Mum ışığında sofra kurmak ile aynı; klişe, ortak ev ister, P4 P5 için yok; M/B/G 90 altında
+qz_surpriz#n21	89	88	87	88	86	78	0	Bütün günü gizlice planlamak: soyut, ne yapıldığı belli değil; Bir sepetle pikniğe kaçırmak ve Sıradan bir günü kutlamak ile aynı fikir; D/M/B/K/G 90 altında
+qz_surpriz#n22	91	89	88	90	85	76	0	Gün doğumuna götürmek: elenen Gün batımına yetiştirmek ile aynı götür-yetiştir fikri, Bir sepetle pikniğe kaçırmak ile yakın; P3 çocuklarla, P4 için yok; M/B/G 90 altında
+qz_surpriz	91	92	91	92	90	82	1	set: bütçesiz ve uzaktan olanlar ağırlıkta; başlık ve alt başlık doğal; yeni 8 seçenekten hiçbiri geçmedi, altısı önceki turlarda elenenlerin yeni söyleyişi; 14 seçenek, yazar ekleyecek
+qz_surpriz#n15	93	89	88	93	88	78	0	Habersiz çıkıp gelmek: elenen Haber vermeden çıkagelmek ile aynı; Çıkışta kapıda beklemek ile eş anlamlı; aynı evdekiler için anlamsız; M/B/G 90 altında
+qz_surpriz#n16	91	86	86	92	87	78	0	Postayla paket göndermek: elenen Kargoyla hediye yollamak ile aynı; içi belli değil, Aylar önce söylediğini almak ile aynı hediye ekseni; M/B/G 90 altında
+qz_surpriz#n17	87	89	87	91	85	76	0	İki bilet alıp göstermek: göstermek eğreti, neye bilet belli değil; bütçe ister, P3 çocuklarla zor; Aylar önce söylediğini almak ile aynı hediye ekseni; D/M/B/G 90 altında
+qz_surpriz#n18	90	89	86	88	85	76	0	Küçük bir hazine avı kurmak: elenen Hazine avı hazırlamak ve Hediyeyi saklayıp aratmak ile aynı; P3 ve P8 için çocukça, aynı mekân ve emek ister; M/B/K/G 90 altında
+qz_surpriz#n19	88	86	87	86	84	74	0	İkimizi bir kursa yazdırmak: elenen Birlikte bir kursa yazılmak ile aynı; sürpriz değil ortak karar, bütçe ve aynı şehir ister; D/M/B/K/G 90 altında
+qz_surpriz#n20	89	88	87	85	85	74	0	Bir şiir ezberleyip okumak: P2 ve P6 Tolga için cringe ve sahne baskısı, P3 için utandırıcı; emek ağır, El yazısıyla mektup yazmak ile aynı söz ekseni; D/M/B/K/G 90 altında
+qz_surpriz#n21	84	87	85	88	82	72	0	Bir kaçamak ayarlamak: kaçamak aldatma çağrışımı taşıyor (P6 ve P3 için riskli); soyut, Bir sepetle pikniğe kaçırmak ile aynı kaçırma fikri; D/M/B/K/G 90 altında
+qz_surpriz#n22	91	86	87	90	86	76	0	Gün doğumuna götürmek: önceki turda aynen elendi; Gün batımına yetiştirmek ve Bir sepetle pikniğe kaçırmak ile aynı; P3 çocuklarla, P4 için yok; M/B/G 90 altında
+qz_surpriz#f2_1	85	86	86	88	82	72	0	Bir günlük izin ayarlamak: kimin izni belli değil; öğrenci P2, çocuklu P3 ve emekli P8 için anlamsız; D/M/B/K/G 90 altı
+qz_surpriz#f2_2	86	90	90	87	89	80	0	Hobisini gizlice öğrenmek: iki anlamlı ("hobisini keşfetmek" mi, "onun hobisini öğrenmek" mi); emek ister; D/K/G 90 altı
+qz_surpriz#f2_3	86	88	84	90	83	74	0	Kombinlerimizi eşleştirmek: elenen eşleşen kıyafet fikrinin tekrarı; P8 için "kombin" yabancı, P3 için çocukça; D/M/B/G 90 altı
+qz_surpriz#f2_4	90	86	86	91	86	78	0	Şarkı listesi hazırlamak: şarkı motifi tekrarı (P1 şikâyeti); P8 için teknik; M/B/G 90 altı
+qz_surpriz#f2_5	89	90	86	84	87	76	0	Portresini çizip vermek: çizim yeteneği ister (P1, P3), El yazısıyla mektup ile aynı emek ekseni; D/B/K/G 90 altı
+qz_surpriz#f2_6	90	92	86	88	85	76	0	Bütün gün "evet" demek: qz_olmazsa_olmaz'daki Saçma fikre de "olur" demek ile oyunlar arası tekrar; P6 için güç dengesi, P3 çocuklarla zor; B/K/G 90 altı
+qz_surpriz#f2_7	91	86	87	90	84	74	0	Sevdiği yerde masa ayırtmak: bütçe ister (P2 74), elenen mumlu sofra ve yemeğe çıkarma ekseni; P4 için yok; M/B/G 90 altı
+qz_surpriz#f2_8	91	90	88	91	85	76	0	Bir anda dansa kaldırmak: romantik ama P3 muhafazakâr için utandırıcı, P6 Tolga için sahne, P4 için yok (76); B/G 90 altı
+qz_surpriz#f2_9	88	86	85	88	84	74	0	Radyodan şarkı istemek: şarkı motifi tekrarı (P1); P2 için radyo yabancı (74), elenen Şarkı listesi hazırlamak ekseni; D/M/B/K/G 90 altı
+qz_surpriz#f2_10	90	88	86	88	84	74	0	Gizlice bilet ayarlamak: elenen İki bilet alıp göstermek ile aynı; bütçe ister (P2 74), P3 çocuklarla; M/B/K/G 90 altı
+qz_surpriz#f2_11	90	85	86	88	84	76	0	Mumlu yemek hazırlamak: iki kez elenen Mum ışığında sofra kurmak ve Mumlu bir sofra kurmak ile aynı; P1 klişe, P4 ve P5 için yok; M/B/K/G 90 altı
+qz_surpriz#f2_12	90	86	85	90	80	70	0	Yatağa kahvaltı getirmek: elenen ortak ev ve yatak ister gerekçesi; P2 P4 P5 için yok, P3 için mahrem (70); M/B/G 90 altı
+qz_surpriz#f2_13	88	88	85	86	86	78	0	Notlarla hazine avı kurmak: iki kez elenen Hazine avı hazırlamak ve Küçük bir hazine avı kurmak ile aynı; P3 ve P8 için çocukça; D/M/B/K/G 90 altı
+qz_surpriz#f2_14	88	86	87	86	84	74	0	İkimizi bir kursa yazdırmak: n19'da aynen elendi; sürpriz değil ortak karar, bütçe ve aynı şehir ister; D/M/B/K/G 90 altı
+qz_surpriz#f2_15	90	86	86	88	84	76	0	Gün doğumunu izletmek: iki kez elenen Gün doğumuna götürmek ile aynı; P3 çocuklarla, P4 için yok (76); M/B/K/G 90 altı
+qz_surpriz#f2_16	89	85	84	90	84	76	0	Kargoyla paket yollamak: elenen Kargoyla hediye yollamak ve Postayla paket göndermek ile aynı; aynı evde yaşayana anlamsız (76); D/M/B/G 90 altı
+qz_surpriz#f2_17	88	90	88	84	86	76	0	Eski bir arkadaşını bulmak: Dostları gizlice toplamak ile yakın (elenen gerekçe); emek ve sosyal medya ister; D/B/K/G 90 altı
+qz_surpriz#f2_18	92	92	86	92	84	74	0	Unutmuş gibi yapıp kutlamak: klasik ama P6 Burcu için kırıcı (74); Gece yarısı ilk kutlamak ile aynı kutlama kümesi; B/G 90 altı
+qz_surpriz#f2_19	88	92	92	86	88	80	0	Gizli mekânını göstermek: kimin mekânı belirsiz; aynı şehir ister, P4 için yalnız ziyarette; D/K/G 90 altı
+qz_surpriz#f2_20	91	91	91	91	91	84	1	Sevdiği gibi giyinip çıkmak: bütçesiz, her çifte ve yaşa uyar, P4 buluşmada ya da görüntülüde; setteki hiçbir seçenekle çakışmıyor; gülümseten tartışma
+qz_surpriz#f2_21	88	88	90	86	86	78	0	Saklanan ilk notu göstermek: her çiftte ilk not yok; Anılarımızdan albüm yapmak ile aynı anı kümesi; D/M/K/G 90 altı
+qz_surpriz#f2_22	92	90	88	90	86	76	0	Öğle arasında baskın yapmak: Çıkışta kapıda beklemek ile eş anlamlı (elenen Habersiz çıkıp gelmek gerekçesi); P4 için yok; B/G 90 altı
+qz_surpriz#f2_23	90	88	88	88	87	78	0	Ona özel bir tarif denemek: Çocukluk lezzetini bulmak ile aynı yemek fikri; mutfak ister, P4 ve P5 için zor; M/B/K/G 90 altı
+qz_surpriz#f2_24	89	88	90	86	88	80	0	Eski bir eşyasını onarmak: Bir işi sessizce halletmek ile yakın; beceri ister; D/M/K/G 90 altı
+qz_surpriz#f2_25	89	88	86	88	84	74	0	Gizlice iki bilet almak: elenen İki bilet alıp göstermek ve Gizlice bilet ayarlamak ile aynı; neye bilet belli değil, bütçe ister (P2 74), P3 çocuklarla zor; D/M/B/K/G 90 altı
+qz_surpriz#f2_26	90	90	86	88	84	76	0	Gözü bağlı bir yere götürmek: elenen Gün batımına yetiştirmek ve Gün doğumuna götürmek gibi Bir sepetle pikniğe kaçırmak ile aynı götürme fikri; muhafazakâr P3 için tuhaf, P6 Tolga için kontrol kaybı, P4 için yalnız ziyarette (76); B/K/G 90 altı
+qz_surpriz#f2_27	90	89	86	88	85	76	0	Hazine avı hazırlamak: n18'de aynen elendi (üçüncü kez); P3 ve P8 için çocukça, aynı mekân ve emek ister; M/B/K/G 90 altı
+qz_surpriz#f2_28	92	86	86	92	86	78	0	Kargoyla hediye yollamak: n16'da aynen elendi; içi belli değil, Aylar önce söylediğini almak ve Sebepsiz yere çiçek almak ile aynı hediye ekseni; aynı evdekiler için anlamsız; M/B/G 90 altı
+qz_surpriz#f2_29	87	86	86	86	84	74	0	İkimizi bir kursa yazdırmak: n19 ve f2_14'te aynen elendi; sürpriz değil ortak karar, bütçe ve aynı şehir ister (P4, P3 74); D/M/B/K/G 90 altı
+qz_surpriz#f2_30	88	86	88	86	84	76	0	Bütün bir günü ona ayırmak: soyut, ne yapıldığı belli değil; elenen Bütün günü gizlice planlamak ve Bir günlük izin ayarlamak ile aynı; çocuklu P3, yoğun P1 ve uzaktaki P4 için zor (76); D/M/B/K/G 90 altı
+qz_surpriz#f2_31	88	86	84	86	82	72	0	Fotoğraf çekimi ayarlamak: bütçe ister (P2), P3 ve P8 için poz vermek utandırıcı, P6 Tolga için sahne (72); elenen fotoğraf motifinin tekrarı, Anılarımızdan albüm yapmak ile yakın; D/M/B/K/G 90 altı
+qz_surpriz#f2_32	92	89	88	92	87	78	0	Habersiz çıkagelmek: n15'te elenen Habersiz çıkıp gelmek ve Haber vermeden çıkagelmek ile aynı; Çıkışta kapıda beklemek ile eş anlamlı; aynı evde yaşayanlar için anlamsız (78); M/B/G 90 altı
+qz_surpriz#f2_33	89	89	87	89	84	74	0	Elinde iki biletle gelmek: n17, f2_10, f2_25'te elenen bilet fikrinin dördüncü hâli; neye bilet belli değil, bütçe ister (P2 74), çocuklu P3 için zor; D/M/B/K/G 90 altı
+qz_surpriz#f2_34	86	88	85	84	82	72	0	Gizlice dans dersi almak: kim kime belirsiz, bütçe ve zaman ister; elenen Bir anda dansa kaldırmak gibi muhafazakâr P3 için utandırıcı (72), P6 Tolga için sahne; büyük bütçe gerekmez altyazısına ters; D/M/B/K/G 90 altı
+qz_surpriz#f2_35	90	86	85	90	80	70	0	Yatağa kahvaltı getirmek: f2_12'de aynen elendi; ortak ev ve yatak ister, P2 P4 P5 için yok, P3 için mahrem (70); M/B/G 90 altı
+qz_surpriz#f2_36	86	89	87	82	84	74	0	Bir şarkı yazıp söylemek: yetenek ister (P1, P3, P8), P6 Tolga için sahne (74); P1'in şarkı motifi şikâyeti, qz_birlikte_gulmek Şarkı sözlerini uydurmak ile tekrar; El yazısıyla mektup yazmak ile aynı emek ekseni; D/M/B/K/G 90 altı
+qz_surpriz#f2_37	88	88	85	86	86	78	0	Notlarla hazine avı kurmak: f2_13'te aynen elendi, hazine avı dördüncü kez; P3 ve P8 için çocukça, aynı mekân ister; D/M/B/K/G 90 altı
+qz_surpriz#f2_38	88	86	84	88	82	72	0	Odayı balonlarla doldurmak: ortak oda ister (aileyle yaşayan P5 72, uzaktaki P4 yok); P8 ve P3 için çocuk doğum günü havası, P1 için klişe; Sıradan bir günü kutlamak ile aynı süsleme/kutlama ekseni; D/M/B/K/G 90 altı
+qz_surpriz#f2_39	88	86	84	88	82	72	0	Odayı balonla doldurmak: f2_38'de elenen Odayı balonlarla doldurmak ile aynı (yalnız ek değişti); ortak oda ister (P5 72, P4 yok), P3 ve P8 için çocuk doğum günü havası; D/M/B/K/G 90 altı
+qz_surpriz#f2_40	88	88	85	84	84	76	0	İpuçlu bir hazine avı kurmak: hazine avı beşinci kez (n18, f2_13, f2_27, f2_37); "ipuçlu" eğreti; P3 ve P8 için çocukça, aynı mekân ve emek ister (76); D/M/B/K/G 90 altı
+qz_surpriz#f2_41	88	86	86	90	86	76	0	Ona bir şarkı listesi yapmak: f2_4'te elenen Şarkı listesi hazırlamak ile aynı; P1'in şarkı motifi şikâyeti, P8 için teknik (76); D/M/B/G 90 altı
+qz_surpriz#f2_42	86	88	84	86	84	76	0	Karikatürümüzü çizdirmek: sipariş ve bütçe ister (P2 76); elenen Portresini çizip vermek ve Fotoğraf çekimi ayarlamak ekseni, Anılarımızdan albüm yapmak ile yakın; D/B/K/G 90 altı
+qz_surpriz#f2_43	84	86	84	84	84	76	0	Ona komik bir madalya takmak: madalyanın ne olduğu ve nereden geldiği belirsiz; P3 ve P8 için çocukça (elenen çocukça şaka gerekçesi), P6 için alay okuması riski, P4 yalnız ziyarette (76); D/M/B/K/G 90 altı
+qz_surpriz#f2_44	86	86	84	82	80	70	0	Bir şiir ezberleyip okumak: n20'de aynen elendi; P2 ve P6 Tolga için cringe ve sahne baskısı, P3 için utandırıcı (70); El yazısıyla mektup yazmak ile aynı söz ekseni; D/M/B/K/G 90 altı
+qz_surpriz#f2_45	90	84	85	88	80	72	0	Mum ışığında sofra kurmak: n20'de aynen, f2_11'de söyleyişi elendi; klişe (P1), ortak ev ister, P4 ve P5 için yok (72); M/B/G 90 altı
+qz_surpriz#f2_46	90	88	86	88	84	74	0	Gizlice bilet ayarlamak: f2_10'da aynen elendi, bilet fikri beşinci kez (n17, f2_25, f2_33); neye bilet belli değil, bütçe ister (P2 74), çocuklu P3 için zor; M/B/K/G 90 altı
+qz_surpriz#f2_47	90	89	86	88	85	76	0	Hazine avı hazırlamak: n18 ve f2_27'de aynen elendi, hazine avı altıncı kez; P3 ve P8 için çocukça, aynı mekân ve emek ister (76); M/B/K/G 90 altı
+qz_surpriz#f2_48	90	86	85	90	80	70	0	Kahvaltıyı yatağa getirmek: f2_12 ve f2_35'te elenen Yatağa kahvaltı getirmek ile aynı (söz dizimi değişti); ortak ev ve yatak ister, P2 P4 P5 için yok, P3 için mahrem (70); M/B/G 90 altı
+qz_surpriz#f2_49	90	90	86	88	84	76	0	Gözü bağlı bir yere götürmek: f2_26'da aynen elendi; Bir sepetle pikniğe kaçırmak ile aynı götürme fikri; muhafazakâr P3 için tuhaf, P6 Tolga için kontrol kaybı (76); B/K/G 90 altı
+qz_surpriz#f2_50	88	89	86	84	86	76	0	Onun resmini çizmek: f2_5'te elenen Portresini çizip vermek ile aynı; çizim yeteneği ister (P1, P3 76), El yazısıyla mektup yazmak ile aynı emek ekseni; D/M/B/K/G 90 altı
+qz_surpriz#f2_51	87	86	87	86	84	74	0	Ona boş bir gün hediye etmek: f2_30'da elenen Bütün bir günü ona ayırmak ve f2_1 Bir günlük izin ayarlamak ile aynı; soyut, ne yapıldığı belli değil; çocuklu P3, yoğun P1 ve uzak P4 için anlamsız (74); D/M/B/K/G 90 altı
+qz_surpriz#f2_52	88	86	84	88	82	72	0	Odayı balonlarla doldurmak: f2_38'de aynen elendi (f2_39 da); ortak oda ister (P5 72, P4 yok), P3 ve P8 için çocuk doğum günü havası, Sıradan bir günü kutlamak ile aynı süsleme ekseni; D/M/B/K/G 90 altı
+qz_surpriz#f2_53	90	89	86	88	85	76	0	Hazine avı hazırlamak: n18, f2_27 ve f2_47'de aynen elendi, hazine avı yedinci kez; P3 ve P8 için çocukça, aynı mekân ve emek ister (76); M/B/K/G 90 altı
+qz_surpriz#f2_54	90	88	86	88	84	74	0	Gizlice bilet ayarlamak: f2_10 ve f2_46'da aynen elendi, bilet fikri altıncı kez; neye bilet belli değil, bütçe ister (P2 74), çocuklu P3 için zor; M/B/K/G 90 altı
+qz_surpriz#f2_55	88	86	84	88	82	72	0	Odayı balonla doldurmak: f2_39'da aynen elendi (f2_38, f2_52 da); ortak oda ister (P5 72, P4 yok), P3 ve P8 için çocuk doğum günü havası, Sıradan bir günü kutlamak ile aynı süsleme ekseni; D/M/B/K/G 90 altı
+qz_surpriz#f2_56	90	89	86	86	82	72	0	Mutfakta dansa kaldırmak: f2_8'de elenen Bir anda dansa kaldırmak ve f2_34 Gizlice dans dersi almak ile aynı dans fikri; mutfak ortak ev ister (aileyle yaşayan P5 72, uzaktaki P4 yok); muhafazakâr P3 için utandırıcı, P6 Tolga için sahne; M/B/K/G 90 altı
+qz_surpriz#f2_57	84	86	84	84	84	76	0	Yeni bir yetenekle şaşırtmak: hangi yetenek belli değil, somut an yok, soyut kategori; emek ve zaman ister, sürprizden çok proje (yorgun P3 76); elenen Gizlice dans dersi almak ve Bir şarkı yazıp söylemek ile aynı "gizlice öğrenip gösterme" ekseni, P6 Tolga için sahne; D/M/B/K/G 90 altı
+qz_surpriz#f2_58	86	88	84	84	84	76	0	Karikatürünü çizdirmek: f2_42'de elenen Karikatürümüzü çizdirmek ile aynı (yalnız iyelik değişti); sipariş ve bütçe ister (P2 76), elenen Portresini çizip vermek ekseni, Anılarımızdan albüm yapmak ile yakın; D/M/B/K/G 90 altı
+qz_surpriz#f2_59	90	86	85	90	80	70	0	Kahvaltıyı yatağa getirmek: f2_48'de aynen elendi (f2_12, f2_35 da); ortak ev ve yatak ister, P2 P4 P5 için yok, P3 için mahrem (70); M/B/G 90 altı
+qz_surpriz#f2_60	88	86	84	86	82	74	0	Gizlice bilet ayarlamak: f2_10, f2_46 ve f2_54'te aynen elendi, bilet fikri yedinci kez; neye bilet belli değil, bütçe ister (P2 74), çocuklu P3 için zor; D/M/B/K/G 90 altı
+qz_surpriz#f2_61	90	86	86	88	80	70	0	Yatağa kahvaltı getirmek: f2_12 ve f2_35'te aynen elendi (f2_48, f2_59 da); ortak ev ve yatak ister, P2 P4 P5 için yok, P3 için mahrem (70); M/B/K/G 90 altı
+qz_surpriz#f2_62	89	84	84	88	80	72	0	Odayı balonlarla süslemek: f2_38, f2_39, f2_52 ve f2_55'te elenen Odayı balon(lar)la doldurmak ile aynı (yalnız fiil değişti); ortak oda ister (P5 72, P4 yok), P3 ve P8 için çocuk doğum günü havası, Sıradan bir günü kutlamak ile aynı kutlama; D/M/B/K/G 90 altı
+qz_surpriz#f2_63	90	90	82	90	82	74	0	Unutmuş gibi yapıp kutlamak: f2_18'de aynen elendi; P6 Burcu için kırıcı (74); Gece yarısı ilk kutlamak ile aynı kutlama kümesi; B/G 90 altı
+qz_surpriz#f2_64	88	87	84	86	84	76	0	Hazine avı hazırlamak: n18, f2_27, f2_47 ve f2_53'te aynen elendi, hazine avı sekizinci kez; P3 ve P8 için çocukça, aynı mekân ve emek ister (76); D/M/B/K/G 90 altı
+qz_surpriz#f2_65	86	84	84	86	82	74	0	İkimizi kursa yazdırmak: n19, f2_14 ve f2_29'da elenen İkimizi bir kursa yazdırmak ile aynı (yalnız "bir" düştü); sürpriz değil ortak karar, bütçe ve aynı şehir ister (P4, P3 74); D/M/B/K/G 90 altı
+qz_surpriz#f2_66	91	89	88	90	85	76	0	Gün batımına yetiştirmek: n15'te aynen elendi; Bir sepetle pikniğe kaçırmak ile aynı götür-yetiştir fikri (elenen Gün doğumuna götürmek ve Gözü bağlı bir yere götürmek de); P3 çocuklarla, P4 için yok (76); M/B/G 90 altı

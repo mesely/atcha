@@ -1,0 +1,41 @@
+# gb_dr_kafa_dinlemek pack=derin guide=none construct=self_disclosure
+title: Kafanı dinlediğin yer
+lead: Herkesin kendini toparladığı bir yeri vardır; bir balkon, bir pencere kenarı, arabada beş dakika ya da sadece bir çift kulaklık.
+tr: Kafanı dinlemek istediğinde aklına gelen ilk yer neresi?
+together: Bulunduğunuz yerde oraya en çok benzeyen köşeyi bulup birbirinize gösterebilirsiniz; uzaktaysanız bir fotoğrafı yeter.
+// skor D94 M92 B92 K93 G94 min85
+
+# gb_dr_r5_yardim_istemek pack=derin guide=none construct=support
+title: Yardım istemek
+lead: Bazı konularda yardım istemek, yardım etmekten çok daha zor gelir.
+tr: Yardım istemek sana en çok hangi konuda zor geliyor?
+together: Birbirinize o konu için küçük bir "yardım kuponu" verebilirsiniz: bir kâğıda ya da mesaja "bunu bana sorabilirsin" yazmak yeter.
+// skor D93 M93 B95 K91 G93 min84
+
+# gb_dr_r5_gozunde_buyuttugun pack=derin guide=none construct=support
+title: Gözünde büyüttüğün
+lead: Bazı şeyler yaklaştıkça büyür, olup bitince insanı gülümsetir.
+tr: Gözünde çok büyütüp sonra "bu muymuş" dediğin bir şey ne?
+together: Şu an gözünüzde büyüyen bir şey varsa ne kadar büyük olduğunu ellerinizle gösterebilirsiniz; karşınızdaki onu iki parmağının arasına sığdırmaya çalışır, görüntülü aramada da olur.
+// skor D94 M93 B93 K92 G93 min85
+
+# gb_dr_r8_buyudum pack=derin guide=none construct=self_disclosure
+title: Galiba büyüdüm
+lead: İlk faturayı ödemek, bir büyüğe çay demlemek; insan bazen büyüdüğünü küçücük bir anda fark eder.
+tr: Kendini "galiba büyüdüm" diye hissettiğin an hangisiydi?
+together: İçinizde hâlâ "büyümedim" diyen küçük bir şeyi şimdi birbirinize gösterebilirsiniz: bir oyuncak, bir atıştırmalık ya da bir huy; ekrandan da olur.
+// skor D93 M93 B92 K91 G94 min84
+
+# gb_dr_f1_eskiden_asla pack=derin guide=none construct=self_disclosure thread=dunden_bugune
+title: Eskiden asla derdim
+lead: Zeytin, sabah yürüyüşü, sade kahve; insanın "asla" dediği şeylerle arası bazen zamanla düzelir.
+tr: Eskiden "asla" dediğin ama şimdi seve seve yaptığın bir şey ne?
+together: O şeyden elinizin altında ne varsa şimdi birbirinize gösterebilirsiniz: bir fincan, bir uygulama, bir kıyafet; ekrandan da olur.
+// skor D94 M93 B91 K92 G95 min85
+
+# gb_dr_g9_benzemeye_calistigin pack=derin guide=none construct=self_disclosure thread=seni_sekillendirenler
+title: Benzemek istediğin biri
+lead: Bir oyuncu, bir öğretmen, mahallenin en havalı ablası ya da abisi; herkesin bir dönem hayran olduğu biri vardır.
+tr: Bir zamanlar kime benzemeye çalışmıştın?
+together: O kişiden sizde hâlâ ne kaldığını birbirinize söyleyebilirsiniz; bulamayana karşısındaki yardım eder.
+// skor D94 M95 B92 K92 G94 min85

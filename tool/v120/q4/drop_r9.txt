@@ -1,0 +1,100 @@
+v120_n3_an_w2_02	anilar	near-duplicate "hangi günümüz" day-pick (with an_wd_08, ro_gs_02, journey gb_an_r8_bir_anda); panel P2, P5: four day-picks in two Anılar days
+v120_n3_an_w2_04	anilar	"ilk kez ... fark ettiğin an" frame repeats an_gs_02; özlem motif; panel P3 (long marriages cannot recall, guilt), P6 ("an hangisi" pattern)
+v120_n3_an_fe_02	anilar	near-duplicate "gurur duyduğun an" (sh_fe_01, journey gb_ih_r2_gururla_anlattigin)
+v120_n3_an_fe_04	anilar	photo motif, near-duplicate of fl_wd_06 ("hangi fotoğrafımız"); panel P5, P6, P7 flagged photo repeats
+v120_n3_an_fe_05	anilar	near-duplicate of yk_fe_04 ("seni ne kadar iyi tanıdığını / söylemeden anladığı an")
+v120_n3_an_md_01	anilar	near-duplicate of an_by_05 talk ("tanışmadan önceki hayatım")
+v120_n3_an_md_07	anilar	near-duplicate of an_wd_03 (this period's memory to keep) and ro_gs_08; "yıllar sonra" pattern flagged by P3, P6, P8
+v120_n3_an_wb_02	anilar	talk near-duplicate of ro_md_05 ("ilk zamanlarımızdan şimdi güldüren"); same gaf thread as an_by_01 (panel P2)
+v120_n3_dr_w2_01	derin	cesaret motif repeated across topics (journey gb_ym_r6_cesaret, gl_md_07); panel P2, P3, P5, P6, P8: abstract, "konu" formal
+v120_n3_dr_md_02	derin	childhood motif, near-duplicate of il_md_03 / ym_md_04 ("çocukken bir büyüğün"); panel P1, P4, P6, P7 flagged
+v120_n3_dr_md_09	derin	near-duplicate "benden duymak istediğin cümle" (tm_gs_04, um_md_09); panel P2: too deep for a warm-up
+v120_n3_dr_wh_09	derin	aging motif repeated (gl_hg_03, gl_md_05, gl_gs_02); panel P8 flagged three times in ten days
+v120_n3_eg_w2_02	eglenceli	"ikimiz X olsak" hypothetical repeats eg_gs_01 / eg_wd_06; panel P3 (childish), P6 (cliché)
+v120_n3_eg_fe_01	eglenceli	near-duplicate of tm_w2_10 ("önce garip bulup sonra sevmeye başladığın huy")
+v120_n3_eg_ht_10	eglenceli	near-duplicate of eg_hg_07 ("şakaya kanınca")
+v120_n3_eg_by_03	eglenceli	second tatil card beside eg_by_04 and photo motif; panel P2 flagged two tatil cards in one round
+v120_n3_il_w2_02	iletisim	near-duplicate "yorgunken hangi söz" of journey gb_tm_f3_emege_bir_cumle; panel P3, P6, P8: "bunu geçen hafta yazdım"
+v120_n3_il_md_07	iletisim	near-duplicate "dediğinde aslında ne" frame (ym_md_05, il_md_11)
+v120_n3_il_md_10	iletisim	near-duplicate of il_md_11 ("Neyse, boş ver" / "Bir şey yok" dediğinde)
+v120_n3_il_by_04	iletisim	talk repeats il_wb_04 / il_by_05 (how to raise a hard thing); panel P3, P8: video sending foreign to them
+v120_n3_il_by_06	iletisim	near-duplicate of il_by_03 (kırıldığında); panel P6: verdict on the anxious-avoidant loop turned into a fight
+v120_n3_il_wb_01	iletisim	off-topic (a friend's haircut, not the couple); panel P3, P8 flagged, "nasıl işliyor" sounds like a meeting
+v120_n3_ih_gs_06	iyi_haber	not about us, same hindsight frame as dr_gs_04 / dr_w2_03; panel P2 (85) flagged
+v120_n3_ih_md_01	iyi_haber	childhood motif repeated (karne); panel P2, P4, P6, P7 flagged
+v120_n3_ih_md_07	iyi_haber	grief-heavy for a warm-up; panel P2, P3, P4 flagged
+v120_n3_ih_md_08	iyi_haber	near-duplicate of ih_wd_05 ("kutlayamadığımız / kutlayamadığın sevinç")
+v120_n3_ih_ht_10	iyi_haber	near-duplicate of ym_ht_11 / il_ht_05 (hemen mesaj mı, akşam mı)
+v120_n3_ih_wb_02	iyi_haber	mirror premise of gl_by_07 (sharing a plan before it is certain); keep gl_by_07 (P5: best card)
+v120_n3_ro_wd_01	romantik	sarılma motif fifth time in nine days and "bu hafta ne zaman X istedin" frame (yk_w2_05, ar_md_01); panel P2, P5 (74)
+v120_n3_ro_wd_08	romantik	flat and guessable (kahvaltı, uyku), excludes LDR; panel P1 (72), P4, P7 (80)
+v120_n3_ro_fe_01	romantik	near-duplicate "partner with others" (tm_fe_01, sh_fe_02, ym_fe_02)
+v120_n3_ro_fe_03	romantik	near-duplicate of ym_fe_01 ("zor günlerde bile kaybetmediği yanı")
+v120_n3_ro_fe_05	romantik	near-duplicate of il_fe_01 ("bir şey anlatırken en sevdiğin hâli")
+v120_n3_ro_md_02	romantik	photo motif, near-duplicate of fl_wd_06; panel P2 flagged photo back
+v120_n3_ro_md_06	romantik	identical to an_gs_02 ("bu iş ciddi dediğin ilk an")
+v120_n3_ro_md_07	romantik	near-identical to tm_md_02 ("beni düşünmüş dedirten jest")
+v120_n3_ro_ht_03	romantik	same dilemma as tm_wb_01 (asked-for gift or surprise)
+v120_n3_ro_wb_02	romantik	talk near-duplicate of journey gb_ro_gorusuruz_derken and um_ht_07 (closing the day); panel P2: assumes same bed
+v120_n3_ro_wb_04	romantik	talk near-duplicate of yk_wb_01 (what stays only ours)
+v120_n3_sh_w2_14	sosyal_hayat	"bana hâlâ anlatmadığın" frame repeats um_w2_02 / il_gs_02 and reads as hiding; panel P3, P6 flagged
+v120_n3_sh_ht_12	sosyal_hayat	near-duplicate of sh_hg_09 (leaving a party)
+v120_n3_sh_wb_04	sosyal_hayat	talk near-duplicate of dr_md_11 ("bir gün yaparım / bir ara yaparız"); panel P6: an accounting question
+v120_n3_tm_w2_13	takdir_minnet	unnatural ("gibi olduğum anlar hangileri"); panel P1, P2, P3, P5 (76), P7 (78)
+v120_n3_tm_w2_04	takdir_minnet	near-duplicate of il_fe_03 and tm_w2_11 (something I made you love)
+v120_n3_tm_fe_01	takdir_minnet	near-duplicate of tm_fe_03 (partner with others), yes/no; panel P2, P4, P8 flagged
+v120_n3_tm_fe_03	takdir_minnet	near-duplicate of sh_fe_02 ("bir arkadaşı için yaptığı"); panel P2, P7, P8: same angle twice
+v120_n3_tm_md_05	takdir_minnet	near-duplicate of journey gb_gl_r8_seninle_olsa ("yanımdayken / benimle olsa cesaret")
+v120_n3_gl_wd_08	gelecek	photo and "on yıl sonra" cliché, same day as gl_md_05; panel P1, P2, P6, P7, P8 flagged
+v120_n3_gl_md_05	gelecek	aging motif repeated (gl_hg_03, dr_wh_09); panel P6, P8 flagged, same scene as gl_wd_08
+v120_n3_gl_md_07	gelecek	near-duplicate of journey gb_ym_r6_cesaret and dr_md_11 (what holds you back from starting)
+v120_n3_gl_hg_03	gelecek	aging motif repeated; panel P8 flagged
+v120_n3_gl_fe_01	gelecek	"... anlatırken en sevdiğin hâli" template repeated (il_fe_01, ih_fe_05)
+v120_n3_ym_w2_03	yanimda	near-duplicate "neyimden anlıyorsun" of il_w2_03; panel P4: guessable ("sesinden"), six days apart
+v120_n3_ym_fe_04	yanimda	near-identical to tm_fe_02 ("yorgunken bile senin için yaptığı küçük şey")
+v120_n3_ym_md_07	yanimda	near-duplicate of journey gb_dr_r5_yardim_istemek
+v120_n3_um_gs_01	uzak_mesafe	guessable, asked a hundred times, overlaps yk_ht_02; panel P4 flagged
+v120_n3_um_w2_02	uzak_mesafe	near-duplicate of il_gs_02 ("bana anlatmak istediğin / henüz anlatmadığın küçük şey")
+v120_n3_um_fe_03	uzak_mesafe	near-duplicate of um_fe_01 (same answer); panel P4 flagged
+v120_n3_um_md_01	uzak_mesafe	near-duplicate phrasing of ro_gs_02 ("en sıradan ama en güzel")
+v120_n3_um_md_05	uzak_mesafe	near-duplicate "en son ne zaman 'keşke ...' dedin" of ar_gs_02
+v120_n3_um_ht_02	uzak_mesafe	near-duplicate of um_hg_04 (counting days to reunion)
+v120_n3_fl_gs_03	flortoz	Anılar day-pick on a Flörtöz day, near-duplicate of an_wd_08 / ro_gs_02; panel P2 flagged
+v120_n3_fl_fe_02	flortoz	"farkında olmadan" near-duplicate of yk_md_04 and dk_fe_01; panel P1, P7 flagged the pattern
+v120_n3_fl_fe_04	flortoz	"küçük hareket" pattern, near-duplicate of ro_fe_02 ("yeniden âşık / tutuldun"); panel P1, P7 flagged
+v120_n3_fl_md_01	flortoz	unnatural ("içinden lakap taksan"); panel P7 (75)
+v120_n3_fl_md_04	flortoz	near-duplicate of ar_md_02 ("seni en hızlı ne havaya sokar"); panel P5: double meaning
+v120_n3_fl_ht_04	flortoz	near-duplicate of journey gb_sh_r5_gizli_seni_seviyorum (secret signal in a crowd)
+v120_n3_fl_wh_04	flortoz	song motif repeated; panel P2, P5 flagged
+v120_n3_fl_wh_08	flortoz	romantic travel, not flirting; panel P2 flagged
+v120_n3_fl_wh_09	flortoz	çiçek near-duplicate of tm_ht_08 / ro_wb_01, not flirting; panel P2 flagged
+v120_n3_fl_hg_07	flortoz	near-duplicate of yk_w2_03 (caught watching)
+v120_n3_dk_wd_09	dokunus	about being apart on a Dokunuş day, same as journey gb_dk_uzaktan_sarilma; panel P1, P2, P5, P7 flagged
+v120_n3_dk_w2_09	dokunus	"bahane" frame near-duplicate of ar_wd_01
+v120_n3_dk_fe_02	dokunus	near-identical to dk_fe_05 (sarılma twice in one card); panel P2, P4, P5 flagged
+v120_n3_dk_fe_03	dokunus	off-topic (kollamak belongs to Yanımda), "küçük hareket" pattern; panel P1, P2 flagged
+v120_n3_dk_fe_04	dokunus	near-duplicate of journey gb_dk_f1_ellerimde_ne_var (hands)
+v120_n3_dk_md_05	dokunus	about being apart, sarılma overload; panel P2, P5 flagged sarılma five times in nine days
+v120_n3_dk_ht_03	dokunus	near-duplicate of um_ht_04 and dk_hg_01 (short or long hug)
+v120_n3_yk_w2_01	yakinlik	near-duplicate of tm_gs_04 ("benden duyduğun söz / iltifat") and journey gb_il_r5_iltifat
+v120_n3_yk_w2_05	yakinlik	near-duplicate of ar_md_01 ("ne zaman beni öpmek istedin / geçiyor")
+v120_n3_yk_fe_01	yakinlik	near-duplicate of fl_md_08 / cg_fe_03 ("kendini çekici hissettiği an")
+v120_n3_yk_fe_03	yakinlik	near-duplicate of ym_fe_03 ("seni güldürüp gerginliğini / moralini")
+v120_n3_yk_wb_03	yakinlik	talk near-duplicate of fl_by_04 (closeness in front of others)
+v120_n3_ar_wd_02	arzu	"hangi mesaj" near-duplicate of um_w2_01; message motif flagged by P5
+v120_n3_ar_w2_01	arzu	near-duplicate of journey gb_ro_f1_ilk_saniye and yk_wh_04 (how to greet me)
+v120_n3_ar_fe_01	arzu	"farkında olmadan yaptığı küçük hareket" pattern, third time in two weeks; panel P1, P7 flagged
+v120_n3_ar_fe_04	arzu	near-duplicate of journey gb_fl_f1_zamanla_cekici_gelen
+v120_n3_ar_md_05	arzu	near-duplicate of ro_md_09 ("kendini beğenmediğin / çekici hissetmediğin gün")
+v120_n3_ar_md_11	arzu	near-duplicate of yk_md_02 ("hangi şarkı çalsın / açardın"), song motif
+v120_n3_cg_gs_03	cesur_gece	app topic name as speech ("cesur gecemiz"), near-duplicate of ar_wd_10 / ar_wb_03 talk; panel P7 flagged
+v120_n3_cg_w2_01	cesur_gece	near-duplicate of journey gb_gl_r8_seninle_olsa ("tek başına yapmayacağın / benimle olsa denerim")
+v120_n3_cg_md_09	cesur_gece	near-duplicate of ar_md_08 ("en özgür hissettiğin an")
+v120_n3_cg_md_10	cesur_gece	vague ("yakınken küçük an"), overlaps cg_md_04; panel P1 (70)
+v120_n3_cg_by_08	cesur_gece	talk near-duplicate of journey gb_dr_f1_eskiden_asla ("asla dediğin")
+v120_n3_cg_wh_01	cesur_gece	near-duplicate of cg_wd_10 (doğruluk mu cesaret mi)
+v120_n3_cg_wh_04	cesur_gece	generic party adventure (costume), not closeness
+v120_n3_cg_wh_05	cesur_gece	generic adventure (tatil, deniz), not closeness; panel P1 (65), P7 flagged
+v120_n3_cg_wh_07	cesur_gece	generic adventure (gece yarısı fikir), not closeness
+v120_n3_cg_wh_08	cesur_gece	generic adventure (paraşüt, sahne), not closeness; panel P1 (65), P7 (80) flagged
+v120_n3_eg_f1_05	eglenceli	banned "zorunda"

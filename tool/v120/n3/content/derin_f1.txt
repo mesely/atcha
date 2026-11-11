@@ -1,0 +1,6 @@
+// Neşter IV fill 1
+@ pack=derin tone=deep depth=2 construct=self_disclosure te=merak fu=curiosity
+
+# v120_n3_dr_f1_20 daily construct=self_disclosure depth=2 te=destek fu=curiosity thread=zor_gunler_ve_cesaret
+tr: Önemli bir sonucu beklerken o bekleyişi nasıl geçirirsin?
+// skor D92 M91 B92 K92 G94 min84

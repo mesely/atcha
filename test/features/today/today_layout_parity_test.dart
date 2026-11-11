@@ -1,5 +1,5 @@
 // Bugün in every language is the same interface: the path card and
-// tonight's together card render without overflow on a standard and a small phone, the
+// the journey step card render without overflow on a standard and a small phone, the
 // focus action stays on the first screen, and at large text everything
 // grows without running off the screen.
 import 'package:atcha/features/today/domain/today_payload.dart';
@@ -11,7 +11,7 @@ import '../../fakes/activity_fixtures.dart';
 import '../../fakes/daily_ritual_harness.dart';
 import '../../fakes/fake_today_repository.dart';
 import '../../helpers/pump.dart';
-import 'today_menu_test.dart' show rounds, together;
+import 'today_menu_test.dart' show journey, rounds, topic;
 
 const _locales = [
   Locale('tr'),
@@ -32,7 +32,8 @@ Future<void> _pump(
   final payload = Fixtures.todayPayload().toJson();
   final today = (payload['today'] as Map).cast<String, Object?>();
   today['rounds'] = rounds();
-  today['together'] = together();
+  today['journey'] = journey();
+  today['topic'] = topic();
   final env = RitualEnv(
     today: FakeTodayRepository(
       payload: TodayPayload.fromJson({...payload, 'today': today}),
@@ -50,7 +51,7 @@ Future<void> _pump(
   expect(tester.takeException(), isNull, reason: '$locale ${textScale}x');
   expect(find.byKey(const ValueKey('today-flow')), findsOne);
   expect(find.byKey(const ValueKey('today-flow-step-warmup')), findsOne);
-  expect(find.byKey(const ValueKey('today-together')), findsOne);
+  expect(find.byKey(const ValueKey('today-journey')), findsOne);
 }
 
 void main() {

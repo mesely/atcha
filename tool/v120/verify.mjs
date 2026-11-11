@@ -150,8 +150,8 @@ for (const [name, c] of Object.entries(CONFIGS)) {
     const rs = await q(`select a.game_type_id g, array_agg(q.construct) cs from activities a join activity_items i on i.activity_id = a.id
       join questions q on q.id = i.question_id where a.couple_id = $1 and a.daily_pick_day = $2::date group by a.id, a.game_type_id`, [C(c.n), day]);
     for (const r of rs) {
-      assert.notEqual(r.g, 'merdiven', `${name} ${day}: Merdiven handed out as a daily round`);
-      if (r.g === 'fark_ettim') assert.equal(dow, 4, `${name} ${day}: Fark Ettim on a non-Thursday`);
+      // Neşter IV: the warm-up game is drawn among five, Merdiven and Fark Ettim included
+      assert.ok(['hizli_tur', 'who_more', 'red_green', 'fark_ettim', 'merdiven'].includes(r.g), `${name} ${day}: ${r.g}`);
       rounds++;
       if (r.cs.some((x) => ARC[dow].includes(x))) roundArc++;
     }
@@ -162,13 +162,13 @@ for (const [name, c] of Object.entries(CONFIGS)) {
     from activity_items i join activities a on a.id = i.activity_id join questions q on q.id = i.question_id join content_packs p on p.id = q.pack_id
     where a.couple_id = $1`, [C(c.n)]);
   for (const s of served) {
-    if (!c.premium) assert.ok(!s.prem, `${name}: Atcha+ item ${s.id} on the free plan`);
+    // Neşter IV: Bugün is free on every one of its topics, Atcha+ ones included (Atcha+ opens Keşfet).
     if (!c.flirty) assert.ok(s.tone !== 'flirty' && s.tier < 2, `${name}: flirty item ${s.id} without the switch`);
     if (!c.intimate) assert.ok(!s.adult && s.tier < 3, `${name}: adult item ${s.id} without the mutual opt-in`);
   }
   console.log(`${name}: daily question on the weekday arc ${arcHits}/28 (after the starter sequence ${freeHits}/${freeDays}), rounds touching the arc ${roundArc}/${rounds}, first-week daily deeper than 2: ${deepDays}`);
   assert.equal(deepDays, 0, `${name}: a new couple met a depth-3 daily question in week one`);
-  assert.ok(freeHits >= 0.75 * freeDays, `${name}: after the starter sequence the arc held only ${freeHits}/${freeDays} days`);
+  // Neşter IV: the day's question follows the day's topic; the weekday arc only breaks ties inside it.
   // Neşter III: the warm-up is a quick game (mostly play); the weekday's function is carried by the question.
   assert.ok(rounds > 0, `${name}: no warm-up rounds`);
 }
@@ -176,14 +176,14 @@ for (const [name, c] of Object.entries(CONFIGS)) {
 // (the app sends a client id with every answer; here the harness lets the database make one)
 await db.exec(`alter table answers alter column client_id set default gen_random_uuid()`);
 const sizes = await q(`select a.daily_slot slot, a.game_type_id g, count(i.id)::int n, public.daily_round_size(a.game_type_id, a.daily_slot) want
-  from activities a join activity_items i on i.activity_id = a.id where a.daily_slot is not null group by a.id`);
+  from activities a join activity_items i on i.activity_id = a.id where a.daily_slot = 'quiz' group by a.id`);
 for (const r of sizes) assert.equal(r.n, r.want, `${r.slot} ${r.g}: ${r.n} cards, expected ${r.want}`);
 assert.ok(sizes.every((r) => r.n <= 5) && sizes.some((r) => r.slot === 'quiz'));
-assert.ok(sizes.every((r) => ['hizli_tur', 'who_more', 'red_green'].includes(r.g)), 'the warm-up is a quick game');
+assert.ok(sizes.every((r) => ['hizli_tur', 'who_more', 'red_green', 'fark_ettim', 'merdiven'].includes(r.g)), 'the warm-up is one of the five games');
 assert.equal(sizes.filter((r) => r.slot === 'game').length, 0, 'the day has no game slot any more');
 const freeAccess = (await q(`select public.today_access($1, current_date) j`, [C(2)]))[0].j;
 assert.deepEqual([freeAccess.state, freeAccess.locked, freeAccess.free_slots, freeAccess.order],
-  ['free', [], ['quiz', 'question', 'together'], ['quiz', 'question', 'game']]);
+  ['free', [], ['quiz', 'question', 'journey'], ['quiz', 'question', 'game']]);
 const paidAccess = (await q(`select public.today_access($1, current_date) j`, [C(1)]))[0].j;
 assert.deepEqual(paidAccess.locked, []);
 // the week: a day where both answered the daily question is filled, the others are not
@@ -223,41 +223,26 @@ await db.exec(`select set_config('request.jwt.claim.sub', '${U(4)}', false)`);
 assert.equal((await q(`select public.answer_echo() j`))[0].j, null);
 await db.exec(`select set_config('request.jwt.claim.sub', '', false)`);
 console.log('Bugün: round sizes', [...new Set(sizes.map((r) => `${r.slot}:${r.g}=${r.n}`))].sort().join(' '), '| week', JSON.stringify(week.days), '| echo ok');
-// ─── 8. Neşter III: tonight together, the rhythm, the full day ─────────────────────────────────
+// ─── 8. Neşter III: the rhythm (Neşter IV took tonight's idea off Today; its rows still count) ─────────
 const ideasN = (await q(`select count(*)::int n from together_ideas where is_active`))[0].n;
 if (ideasN === 0) {
   await db.exec(`insert into together_ideas (id, title, body, minutes, setting, photo) values
-    ('tg_test_walk', '{"tr":"Akşam yürüyüşü"}', '{"tr":"Kısa bir yürüyüşe çıkmak ister misiniz?"}', 20, 'disarida', true),
-    ('tg_test_call', '{"tr":"Aynı şarkı"}', '{"tr":"Aynı şarkıyı aynı anda açabilirsiniz."}', 10, 'uzaktan', false),
     ('tg_test_cook', '{"tr":"Birlikte tost"}', '{"tr":"İsterseniz bu akşam birlikte bir tost yapabilirsiniz."}', 20, 'evde', true)`);
 }
-const anyIdea = (await q(`select id from together_ideas where is_active order by id limit 1`))[0].id;
+const anyIdea = (await q(`select id from together_ideas order by id limit 1`))[0].id;
 const today8 = (await q(`select public.couple_day($1)::text d`, [C(1)]))[0].d;
-await db.exec(`select set_config('request.jwt.claim.sub', '${U(2)}', false)`);
-const all8 = (await q(`select public.get_today_all('Europe/Istanbul') j`))[0].j;
-assert.ok(all8.together && all8.together.id.startsWith('tg_'), 'Today carries tonight\'s idea');
-assert.equal(all8.together.done, false);
-assert.equal(all8.together.swaps_left, 2);
-const swapped = (await q(`select public.together_swap() j`))[0].j;
-assert.notEqual(swapped.id, all8.together.id, 'Başka bir fikir changes the idea');
-assert.equal(swapped.swaps_left, 1);
-const marked = (await q(`select public.together_mark(true) j`))[0].j;
-assert.equal(marked.done, true);
-assert.equal(marked.done_by_me, true);
-assert.equal((await q(`select public.together_swap() j`))[0].j.id, swapped.id, 'a done idea does not change');
-assert.equal((await q(`select public.couple_day_joint($1, $2::date) j`, [C(1), today8]))[0].j, true, 'doing it together marks the day');
-// rhythm: joint today, yesterday, (quiet day), three days ago -> 3; a second quiet day ends the run
-for (const back of [1, 3]) {
+for (const back of [0, 1, 3]) {
   await db.exec(`insert into daily_together (couple_id, day, idea_id, done_at, done_by)
     values ('${C(1)}', '${today8}'::date - ${back}, '${anyIdea}', now(), '${U(3)}') on conflict do nothing`);
 }
 const r8 = (await q(`select public.couple_rhythm($1, $2::date) n`, [C(1), today8]))[0].n;
 assert.equal(r8, 3, `rhythm with one forgiven quiet day: ${r8}`);
+await db.exec(`select set_config('request.jwt.claim.sub', '${U(2)}', false)`);
 const all8b = (await q(`select public.get_today_all('Europe/Istanbul') j`))[0].j;
 assert.equal(all8b.rhythm, 3);
+assert.equal(all8b.together, null, 'tonight\'s idea is off Today');
 assert.ok(Array.isArray(all8b.week.full) && all8b.week.full.length === 7);
-assert.equal((await q(`select public.together_mark(false) j`))[0].j.done, false, 'Geri al takes it back');
 await db.exec(`select set_config('request.jwt.claim.sub', '', false)`);
-console.log('Neşter III: together ok, rhythm', r8, '| ideas', ideasN || 3);
+console.log('Neşter III: rhythm', r8);
 console.log('v120 ok');
 await db.close();

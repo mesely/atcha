@@ -1,0 +1,14 @@
+id	D	M	B	K	G	min	pass	reason
+gb_fl_f1_odaya_girince	91	89	90	92	92	84	0	"gözün ilk neyime gidiyor" paraphrases the card wd_09 "Bende ilk dikkatini çeken şey neydi?"; answers converge (gözlerin, gülüşün)
+gb_fl_f1_yanima_gel_bakisi	90	88	89	86	91	82	0	describing a look in writing is hard (K); same thread idea as gs_01 "Hangi bakışımı görünce ne demek istediğimi hemen anlıyorsun?"
+gb_fl_f1_sessiz_cumle	90	86	89	90	91	83	0	answer is almost always "seni seviyorum" (M); writing it spoils the lip-reading game
+gb_fl_f1_mesajlarimin_sesi	92	94	90	91	93	85	1	fresh and funny; partner really wants to know the voice in your head; reading the last message in that tone is a quick action, voice message if apart
+gb_fl_f1_cevabi_beklerken	91	91	90	87	90	82	0	assumes they send flirty texts (P1 busy couple rarely does) (K); third mesajlaşma step in this batch; close to hg_01
+gb_fl_f1_aksami_bekleten_mesaj	90	89	90	90	89	82	0	resurrects the dropped gb_fl_r1_aksamdan_once_mesaj (message-before-the-evening); message motif already in wd_04 and by_01; texting each other while side by side flagged by panel
+gb_fl_f1_belli_etmemeye_calisirken	91	92	90	87	89	82	0	assumes they hid it (K); another "ilk zamanlar" prompt, a motif the panel flagged repeatedly (gb_fl_ilk_randevu_yeniden dropped for it)
+gb_fl_f1_arkadasina_ilk_anlattigin	88	89	88	85	86	80	0	"başkalarına anlattığın" pattern flagged by panel P3/P8; hard recall; together is a tek-cümle formula; assumes friends were told
+gb_fl_f1_beklenmedik_iltifat	90	89	90	88	91	83	0	paraphrases the takdir card "Benden duyduğun hangi güzel söz hâlâ aklında?" (panel P6 flagged); recall-based (K)
+gb_fl_f1_zamanla_cekici_gelen	92	94	93	90	92	85	1	curious and warm; distinct from wd_09 (first impression) and fe_02; kiss as thanks works on screen too
+gb_fl_f1_gizli_notun_yeri	89	89	90	90	90	82	0	answers are a place (cüzdan, cep), mild curiosity; long two-branch together for apart couples ("asıl yerine sonra gider") as panel flagged
+gb_fl_f1_seni_kacirsam	89	90	90	90	91	83	0	long two-branch together line (blindfold walk / three clues) the panel keeps flagging; asking where to be surprised defeats the surprise; answers predictable
+gb_fl_f1_en_kotu_tavlama_lafi	92	94	90	91	91	84	1	playful and laugh-out-loud for P1, P2; trying lines with a straight face is a quick action, works on camera; distinct from wd_02

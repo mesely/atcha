@@ -11277,7 +11277,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayFlowStart.
   ///
   /// In tr, this message translates to:
-  /// **'Başla'**
+  /// **'Isınmayla başla'**
   String get todayFlowStart;
 
   /// No description provided for @todayFlowToQuestion.
@@ -11603,6 +11603,402 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bu arada bu akşama göz at'**
   String get todayFlowSeeTonight;
+
+  /// No description provided for @todayFlowShortJourney.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yolculuk'**
+  String get todayFlowShortJourney;
+
+  /// No description provided for @todayFlowJourney.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yolculuk · {title}'**
+  String todayFlowJourney(String title);
+
+  /// No description provided for @todayFlowSeeJourney.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu arada yolculuk adımına göz at'**
+  String get todayFlowSeeJourney;
+
+  /// No description provided for @todayTopicLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün konusu: {topic}'**
+  String todayTopicLine(String topic);
+
+  /// No description provided for @todayJourneyEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yolculuktan bir adım'**
+  String get todayJourneyEyebrow;
+
+  /// No description provided for @todayJourneyStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adıma geç'**
+  String get todayJourneyStart;
+
+  /// No description provided for @todayJourneyFresh.
+  ///
+  /// In tr, this message translates to:
+  /// **'{minutes} dk · tek soru'**
+  String todayJourneyFresh(int minutes);
+
+  /// No description provided for @todayJourneyOpened.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte açtınız'**
+  String get todayJourneyOpened;
+
+  /// No description provided for @todayJourneyPartner.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} cevapladı · sıra sende'**
+  String todayJourneyPartner(String name);
+
+  /// No description provided for @quizTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftanın Quizi'**
+  String get quizTitle;
+
+  /// No description provided for @quizUnavailable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu haftanın quizi henüz hazır değil. Biraz sonra yeniden bakabilirsiniz.'**
+  String get quizUnavailable;
+
+  /// No description provided for @quizAnother.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir quiz daha'**
+  String get quizAnother;
+
+  /// No description provided for @quizPartnerReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} hazır'**
+  String quizPartnerReady(String name);
+
+  /// No description provided for @quizArrived.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} geldi'**
+  String quizArrived(String name);
+
+  /// No description provided for @quizMeta.
+  ///
+  /// In tr, this message translates to:
+  /// **'{size} seçenek · {total} eşleşme'**
+  String quizMeta(int size, int total);
+
+  /// No description provided for @quizProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{played}/{total} eşleşme'**
+  String quizProgress(int played, int total);
+
+  /// No description provided for @quizFinal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Final'**
+  String get quizFinal;
+
+  /// No description provided for @quizSemi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarı final'**
+  String get quizSemi;
+
+  /// No description provided for @quizQuarter.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çeyrek final'**
+  String get quizQuarter;
+
+  /// No description provided for @quizLast.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son {size}'**
+  String quizLast(int size);
+
+  /// No description provided for @quizStatusReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazır'**
+  String get quizStatusReady;
+
+  /// No description provided for @quizStatusHere.
+  ///
+  /// In tr, this message translates to:
+  /// **'Burada'**
+  String get quizStatusHere;
+
+  /// No description provided for @quizStatusInvited.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davet gitti'**
+  String get quizStatusInvited;
+
+  /// No description provided for @quizStatusAway.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz gelmedi'**
+  String get quizStatusAway;
+
+  /// No description provided for @quizHow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her eşleşmede iki seçenek var. İkiniz aynısını seçince o seçenek bir sonraki tura geçer; ayrı düşerseniz biraz konuşup birlikte karar verirsiniz.'**
+  String get quizHow;
+
+  /// No description provided for @quizReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazırım'**
+  String get quizReady;
+
+  /// No description provided for @quizReadyWaiting.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen hazırsın; {name} hazır olunca başlıyor.'**
+  String quizReadyWaiting(String name);
+
+  /// No description provided for @quizApart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayrı düştünüz. Biraz konuşunca biriniz fikrini değiştirebilir; isterseniz yazı tura da olur.'**
+  String get quizApart;
+
+  /// No description provided for @quizWaitingPick.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} henüz seçmedi…'**
+  String quizWaitingPick(String name);
+
+  /// No description provided for @quizPartnerPicked.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} seçimini yaptı. Sıra sende.'**
+  String quizPartnerPicked(String name);
+
+  /// No description provided for @quizPickHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangisi sizin için daha önemli? Seçtiğin kartta yüzün belirir.'**
+  String get quizPickHint;
+
+  /// No description provided for @quizVs.
+  ///
+  /// In tr, this message translates to:
+  /// **'ya da'**
+  String get quizVs;
+
+  /// No description provided for @quizChampionEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu haftanın kazananı'**
+  String get quizChampionEyebrow;
+
+  /// No description provided for @quizChampionBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkinizin birlikte seçtiği. Neden bu olduğunu konuşmak ister misiniz?'**
+  String get quizChampionBody;
+
+  /// No description provided for @quizEntryAgain.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu haftanın quizi bitti. Bir tane daha ister misiniz?'**
+  String get quizEntryAgain;
+
+  /// No description provided for @quizEntryDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu haftanın kazananı: {champion}. Bir tane daha?'**
+  String quizEntryDone(String champion);
+
+  /// No description provided for @quizEntryContinue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarım kalan quiziniz kaldığı yerden devam ediyor.'**
+  String get quizEntryContinue;
+
+  /// No description provided for @quizEntryLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'İki seçenek, tek kazanan. Her turu ikiniz birlikte seçiyorsunuz.'**
+  String get quizEntryLine;
+
+  /// No description provided for @quizInvitedBy.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} seni Haftanın Quizi’ne çağırıyor'**
+  String quizInvitedBy(String name);
+
+  /// No description provided for @quizJoin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geliyorum'**
+  String get quizJoin;
+
+  /// No description provided for @inboxQuizInvite.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} seni Haftanın Quizi’ne çağırdı'**
+  String inboxQuizInvite(String name);
+
+  /// No description provided for @capsuleNudgeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bunu bir zaman kapsülüne koymak ister misin?'**
+  String get capsuleNudgeTitle;
+
+  /// No description provided for @capsuleNudgeQuiz.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu haftanın seçimini kapsülü açtığınız gün okumak çok tatlı olur.'**
+  String get capsuleNudgeQuiz;
+
+  /// No description provided for @capsuleNudgeBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Az önce paylaştıklarınız tazeyken gelecekteki ikinize birkaç satır yazmaya ne dersin?'**
+  String get capsuleNudgeBody;
+
+  /// No description provided for @capsuleNudgeTopic.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konu önerisi: {title}'**
+  String capsuleNudgeTopic(String title);
+
+  /// No description provided for @capsuleNudgeButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapsüle yazayım'**
+  String get capsuleNudgeButton;
+
+  /// No description provided for @capsuleTopicLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne hakkında yazmak istersin?'**
+  String get capsuleTopicLabel;
+
+  /// No description provided for @capsuleTopicOwn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi konum'**
+  String get capsuleTopicOwn;
+
+  /// No description provided for @capsuleTopicOwnHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konun ne olsun?'**
+  String get capsuleTopicOwnHint;
+
+  /// No description provided for @todayTomorrowTopic.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarın <i>yeni bir konu</i>. Yeni bir tur sizi bekliyor.'**
+  String get todayTomorrowTopic;
+
+  /// No description provided for @quizCoin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yazı tura atalım'**
+  String get quizCoin;
+
+  /// No description provided for @capsuleMomentQuizTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftanın Quizi’nden'**
+  String get capsuleMomentQuizTitle;
+
+  /// No description provided for @capsuleMomentQuizPrompt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta quizde birlikte “{champion}” seçtik; bunu açtığımızda…'**
+  String capsuleMomentQuizPrompt(String champion);
+
+  /// No description provided for @todayQuizWaiting.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftanın Quizi bu hafta sizi bekliyor'**
+  String get todayQuizWaiting;
+
+  /// No description provided for @todayQuizWaitingCta.
+  ///
+  /// In tr, this message translates to:
+  /// **'Quize göz at'**
+  String get todayQuizWaitingCta;
+
+  /// No description provided for @quizReactionSerious.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ciddi misin?'**
+  String get quizReactionSerious;
+
+  /// No description provided for @quizReactionConvince.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkna et beni'**
+  String get quizReactionConvince;
+
+  /// No description provided for @quizReactionYours.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamam, seninki olsun'**
+  String get quizReactionYours;
+
+  /// No description provided for @quizReactionFrom.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: {text}'**
+  String quizReactionFrom(String name, String text);
+
+  /// No description provided for @quizReactionSent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönderildi'**
+  String get quizReactionSent;
+
+  /// No description provided for @quizApartHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayrı yerlerdeyseniz telefonda konuşarak oynamak çok daha keyifli.'**
+  String get quizApartHint;
+
+  /// No description provided for @todayFlowWarmupContinue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Isınmayı bitir · {done}/{total}'**
+  String todayFlowWarmupContinue(int done, int total);
+
+  /// No description provided for @todayNextJourney.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sırada: yolculuktan bir adım'**
+  String get todayNextJourney;
+
+  /// No description provided for @settingsSceneFigures.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sahnelerde Hilo & Selo'**
+  String get settingsSceneFigures;
+
+  /// No description provided for @settingsSceneFiguresDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapalıyken sahnelerde bir çift yerine küçük kâğıt nesneler görünür. Yalnızca bu telefonda.'**
+  String get settingsSceneFiguresDetail;
+
+  /// No description provided for @quizChampionCoin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Finali yazı tura seçti. Sizce doğru mu seçti?'**
+  String get quizChampionCoin;
 }
 
 class _AppLocalizationsDelegate
