@@ -116,7 +116,7 @@ assert.ok(['a', 'b'].includes(g.turn) && g.phase === 'roll');
 const user = { a: A, b: B };
 const other = (s) => (s === 'a' ? 'b' : 'a');
 const seen = { ates: [], soru: [], cesaret: [], poz: [] };
-let sawSkip = false, sawAlt = false, sawRedraw = false, sawCage = false, sawDouble = false, sawBonus = false, turns = 0;
+let sawSurprise = false, sawSkip = false, sawAlt = false, sawRedraw = false, sawCage = false, sawDouble = false, sawBonus = false, turns = 0;
 while (g.status === 'playing' && turns < 400) {
   turns++;
   const s = g.turn;
@@ -151,6 +151,17 @@ while (g.status === 'playing' && turns < 400) {
     if (action === 'skip') sawSkip = true;
   } else if (g.event.kind === 'task') {
     action = 'done';
+    if (!sawSurprise) {
+      const sq = g.event.square;
+      g = (await q(`select public.board_resolve($1, 'surprise', $2) j`, [id, req()]))[0].j;
+      assert.equal(g.event.kind, 'card', 'the dare square became a card');
+      assert.equal(g.event.deck, 'ates');
+      assert.equal(g.event.square, sq, 'on the same square');
+      await rejects(q(`select public.board_resolve($1, 'surprise', $2) j`, [id, req()]), /invalid_request/, 'one surprise');
+      await rejects(q(`select public.board_resolve($1, 'redraw', $2) j`, [id, req()]), /invalid_request/, 'no redraw after a surprise');
+      sawSurprise = true;
+      seen.ates.push(g.event.card);
+    }
     await rejects(q(`select public.board_resolve($1, 'alt', $2) j`, [id, req()]), /invalid_request/, 'alt only for cesaret');
   }
   const alevBefore = g.alev[s];
@@ -173,7 +184,7 @@ for (const [d, ids] of Object.entries(seen)) {
   const firstRound = ids.slice(0, n);
   assert.equal(new Set(firstRound).size, firstRound.length, `${d}: no card twice before the deck runs out`);
 }
-assert.ok(sawSkip && sawAlt && sawRedraw && sawDouble && sawBonus, `covered: skip ${sawSkip}, alt ${sawAlt}, redraw ${sawRedraw}, double ${sawDouble}, bonus ${sawBonus}`);
+assert.ok(sawSurprise && sawSkip && sawAlt && sawRedraw && sawDouble && sawBonus, `covered: skip ${sawSkip}, alt ${sawAlt}, redraw ${sawRedraw}, double ${sawDouble}, bonus ${sawBonus}`);
 await as(A);
 await rejects(q(`select public.board_roll($1, $2) j`, [id, req()]), /wrong_phase/, 'nothing after the end');
 

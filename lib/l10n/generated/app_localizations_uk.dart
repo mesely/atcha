@@ -7484,7 +7484,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get boardRules =>
-      'Sırayla zar atılır. Yapılan her kart ve kare alev kazandırır; seçtiğiniz hedefe ilk ulaşan kazanır ve final kartını açar.\nHer kartta Pas hakkı vardır, puan götürmez ama hiçbir şey de kaybettirmez. Bir kez Başka kart çekebilirsiniz. Cesaret kartlarının içkisiz, aynı eğlencede bir alternatifi var.';
+      'Sırayla zar atılır, taş yol boyunca ilerler. Geldiğin kare bir kart açar ya da bir görev verir; yapılan her kart alev kazandırır, seçtiğiniz hedefe ilk ulaşan kazanır ve final kartını açar.\nGörev karelerinde istersen kapalı bir Sürpriz kart çekebilirsin. Her kartta Pas hakkı var: puan götürmez, hiçbir şey kaybettirmez. Bir kez Başka kart çekebilirsin. Cesaret kartlarının içkisiz, aynı cesarette bir alternatifi var.';
 
   @override
   String get boardLength => 'Ne kadar sürsün?';
@@ -7674,4 +7674,35 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get boardJoin => 'Geliyorum';
+
+  @override
+  String get boardFlip => 'Kartı çevir';
+
+  @override
+  String get boardMinimize => 'Tahtaya bak';
+
+  @override
+  String boardOpenCard(String label) {
+    return 'Kartı aç · $label';
+  }
+
+  @override
+  String get boardSurprise => 'Sürpriz kart çek';
+
+  @override
+  String get boardSurpriseEyebrow => 'Sürpriz';
+
+  @override
+  String get boardYourTurn => 'Sıra sende';
+
+  @override
+  String boardTurnOf(String name) {
+    return 'Sıra $name için';
+  }
+
+  @override
+  String get boardLegend => 'Desteler';
+
+  @override
+  String get boardTheirTurn => 'Sırası';
 }

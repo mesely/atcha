@@ -29,7 +29,7 @@ class BoardDiceThrow extends StatefulWidget {
   /// Each time a die hits the felt (for a haptic).
   final VoidCallback? onImpact;
 
-  static const duration = Duration(milliseconds: 1500);
+  static const duration = Duration(milliseconds: 1600);
 
   @override
   State<BoardDiceThrow> createState() => _BoardDiceThrowState();
@@ -75,7 +75,7 @@ class _BoardDiceThrowState extends State<BoardDiceThrow>
   }
 
   // The felt is hit at the end of the fall and of each bounce.
-  static const _hits = [0.52, 0.72, 0.86];
+  static const _hits = [0.568, 0.748, 0.874];
 
   void _watchImpacts() {
     if (_impacts < _hits.length && _c.value >= _hits[_impacts]) {
@@ -109,9 +109,17 @@ class _BoardDiceThrowState extends State<BoardDiceThrow>
     },
   );
 
-  Widget _die(double t, int face, {required int seed, required double dx}) {
+  Widget _die(double raw, int face, {required int seed, required double dx}) {
     final s = widget.size;
+    // anticipation: a short crouch on the felt before the throw
+    const crouch = 0.1;
+    final t = raw < crouch ? 0.0 : (raw - crouch) / (1 - crouch);
+    final squat = raw < crouch ? math.sin(raw / crouch * math.pi) * 0.12 : 0.0;
     final h = _height(t, seed);
+    // squash on each impact, stretch while rising fast (follow-through)
+    final impact = _impact(t, seed);
+    final sy = 1 - squat - impact + (h > 0.05 && t < 0.3 ? 0.06 : 0);
+    final sx = 1 + squat * 0.6 + impact * 0.8;
     // spin: fast while airborne, slowing to zero on the last bounce
     final spinLeft = (1 - Curves.easeOutCubic.transform(t)).clamp(0.0, 1.0);
     final rx = spinLeft * (seed == 1 ? 9.5 : -8.0) * math.pi;
@@ -154,11 +162,28 @@ class _BoardDiceThrowState extends State<BoardDiceThrow>
               ..rotateX(rx)
               ..rotateY(ry)
               ..rotateZ(rz),
-            child: BoardDie(face: shown, size: s),
+            child: Transform(
+              alignment: Alignment.bottomCenter,
+              transform: Matrix4.diagonal3Values(sx, sy, 1),
+              child: BoardDie(face: shown, size: s),
+            ),
           ),
         ),
       ],
     );
+  }
+
+  /// How hard the die is squashed now (0 in the air): a short pulse at each
+  /// impact, weaker each bounce.
+  static double _impact(double t, int seed) {
+    final lag = seed == 2 ? 0.03 : 0.0;
+    final u = (t - lag).clamp(0.0, 1.0);
+    var k = 0.0;
+    for (final (hit, depth) in const [(0.52, 0.2), (0.72, 0.1), (0.86, 0.05)]) {
+      final d = (u - hit).abs();
+      if (d < 0.035) k = math.max(k, depth * (1 - d / 0.035));
+    }
+    return k;
   }
 
   /// Height above the felt (0..1): a launch, the fall, two damped bounces.

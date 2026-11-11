@@ -4666,7 +4666,7 @@
   "boardEntryLine": "İkiniz için, yetişkinlere: zarlar, kartlar ve yükselen bir ateş.",
   "boardTestEntry": "Test modu (iki oyuncu bu telefonda)",
   "boardIntro": "İkiniz için bir masa oyunu. Zar atarsınız, taşınız ilerler; geldiğiniz kare ya da çektiğiniz kart ikinize küçük, sıcak bir şey söyler.",
-  "boardRules": "Sırayla zar atılır. Yapılan her kart ve kare alev kazandırır; seçtiğiniz hedefe ilk ulaşan kazanır ve final kartını açar.\nHer kartta Pas hakkı vardır, puan götürmez ama hiçbir şey de kaybettirmez. Bir kez Başka kart çekebilirsiniz. Cesaret kartlarının içkisiz, aynı eğlencede bir alternatifi var.",
+  "boardRules": "Sırayla zar atılır, taş yol boyunca ilerler. Geldiğin kare bir kart açar ya da bir görev verir; yapılan her kart alev kazandırır, seçtiğiniz hedefe ilk ulaşan kazanır ve final kartını açar.\nGörev karelerinde istersen kapalı bir Sürpriz kart çekebilirsin. Her kartta Pas hakkı var: puan götürmez, hiçbir şey kaybettirmez. Bir kez Başka kart çekebilirsin. Cesaret kartlarının içkisiz, aynı cesarette bir alternatifi var.",
   "boardLength": "Ne kadar sürsün?",
   "boardLengthShort": "Kısa · 20 alev",
   "boardLengthMid": "Orta · 30 alev",
@@ -4842,5 +4842,28 @@
   "boardLeaveTitle": "Oyunu bitir?",
   "boardLeaveBody": "Oyun ikiniz için de biter. İstediğiniz zaman yenisini kurabilirsiniz.",
   "boardLeaveConfirm": "Bitir",
-  "boardJoin": "Geliyorum"
+  "boardJoin": "Geliyorum",
+  "boardFlip": "Kartı çevir",
+  "boardMinimize": "Tahtaya bak",
+  "boardOpenCard": "Kartı aç · {label}",
+  "@boardOpenCard": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "boardSurprise": "Sürpriz kart çek",
+  "boardSurpriseEyebrow": "Sürpriz",
+  "boardYourTurn": "Sıra sende",
+  "boardTurnOf": "Sıra {name} için",
+  "@boardTurnOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boardLegend": "Desteler",
+  "boardTheirTurn": "Sırası"
 }

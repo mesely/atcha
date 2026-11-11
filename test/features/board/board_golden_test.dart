@@ -32,6 +32,7 @@ void main() {
     String name, {
     AtchaThemeVariant variant = AtchaThemeVariant.red,
     bool test = false,
+    Future<void> Function(WidgetTester tester)? before,
   }) async {
     await pumpScreen(
       tester,
@@ -59,6 +60,12 @@ void main() {
         () => Future<void>.delayed(const Duration(milliseconds: 80)),
       );
       await tester.pump(const Duration(milliseconds: 300));
+    }
+    if (before != null) {
+      await before(tester);
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 120));
+      }
     }
     await settleImages(tester);
     expect(tester.takeException(), isNull);
@@ -98,9 +105,115 @@ void main() {
         ),
         'card$look',
         variant: variant,
+        before: (t) => t.tap(find.byKey(const ValueKey('board-flip'))),
       );
     });
   }
+
+  testWidgets('a deck card arrives face down', (tester) async {
+    final card = content.cards.values.firstWhere((c) => c.deck == 'poz');
+    final sq = content.squares.firstWhere((s) => s.deck == 'poz');
+    await shot(
+      tester,
+      FakeBoard(
+        current: boardJson(
+          phase: 'event',
+          pos: {'a': sq.idx, 'b': 9},
+          alev: {'a': 12, 'b': 10},
+          event: {
+            'kind': 'card',
+            'square': sq.idx,
+            'deck': 'poz',
+            'card': card.id,
+            'alev': card.alev,
+            'seat': 'a',
+          },
+        ),
+      ),
+      'card_back',
+    );
+  });
+
+  testWidgets('a position card, face up', (tester) async {
+    final card = content.cards.values.firstWhere((c) => c.deck == 'poz');
+    final sq = content.squares.firstWhere((s) => s.deck == 'poz');
+    await shot(
+      tester,
+      FakeBoard(
+        current: boardJson(
+          phase: 'event',
+          pos: {'a': sq.idx, 'b': 9},
+          alev: {'a': 12, 'b': 10},
+          event: {
+            'kind': 'card',
+            'square': sq.idx,
+            'deck': 'poz',
+            'card': card.id,
+            'alev': card.alev,
+            'seat': 'a',
+          },
+        ),
+      ),
+      'card_poz',
+      before: (t) => t.tap(find.byKey(const ValueKey('board-flip'))),
+    );
+  });
+
+  testWidgets('a dare square, with the surprise', (tester) async {
+    final sq = content.squares.where((s) => s.kind == 'task').elementAt(3);
+    await shot(
+      tester,
+      FakeBoard(
+        current: boardJson(
+          phase: 'event',
+          pos: {'a': sq.idx, 'b': 2},
+          alev: {'a': 7, 'b': 4},
+          event: {
+            'kind': 'task',
+            'square': sq.idx,
+            'alev': sq.alev,
+            'seat': 'a',
+          },
+        ),
+      ),
+      'task',
+    );
+  });
+
+  testWidgets('the board, your roll', (tester) async {
+    await shot(
+      tester,
+      FakeBoard(
+        current: boardJson(pos: {'a': 14, 'b': 23}, alev: {'a': 11, 'b': 13}),
+      ),
+      'roll',
+    );
+  });
+
+  testWidgets('the board, their turn, the card put aside', (tester) async {
+    final card = content.cards.values.firstWhere((c) => c.deck == 'ates');
+    final sq = content.squares.firstWhere((s) => s.deck == 'ates');
+    await shot(
+      tester,
+      FakeBoard(
+        current: boardJson(
+          turn: 'b',
+          phase: 'event',
+          pos: {'a': 5, 'b': sq.idx},
+          event: {
+            'kind': 'card',
+            'square': sq.idx,
+            'deck': 'ates',
+            'card': card.id,
+            'alev': card.alev,
+            'seat': 'b',
+          },
+        ),
+      ),
+      'aside',
+      before: (t) => t.tap(find.byKey(const ValueKey('board-minimize'))),
+    );
+  });
 
   testWidgets('the lobby', (tester) async {
     await shot(

@@ -12033,7 +12033,7 @@ abstract class AppLocalizations {
   /// No description provided for @boardRules.
   ///
   /// In tr, this message translates to:
-  /// **'Sırayla zar atılır. Yapılan her kart ve kare alev kazandırır; seçtiğiniz hedefe ilk ulaşan kazanır ve final kartını açar.\nHer kartta Pas hakkı vardır, puan götürmez ama hiçbir şey de kaybettirmez. Bir kez Başka kart çekebilirsiniz. Cesaret kartlarının içkisiz, aynı eğlencede bir alternatifi var.'**
+  /// **'Sırayla zar atılır, taş yol boyunca ilerler. Geldiğin kare bir kart açar ya da bir görev verir; yapılan her kart alev kazandırır, seçtiğiniz hedefe ilk ulaşan kazanır ve final kartını açar.\nGörev karelerinde istersen kapalı bir Sürpriz kart çekebilirsin. Her kartta Pas hakkı var: puan götürmez, hiçbir şey kaybettirmez. Bir kez Başka kart çekebilirsin. Cesaret kartlarının içkisiz, aynı cesarette bir alternatifi var.'**
   String get boardRules;
 
   /// No description provided for @boardLength.
@@ -12341,6 +12341,60 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Geliyorum'**
   String get boardJoin;
+
+  /// No description provided for @boardFlip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kartı çevir'**
+  String get boardFlip;
+
+  /// No description provided for @boardMinimize.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahtaya bak'**
+  String get boardMinimize;
+
+  /// No description provided for @boardOpenCard.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kartı aç · {label}'**
+  String boardOpenCard(String label);
+
+  /// No description provided for @boardSurprise.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sürpriz kart çek'**
+  String get boardSurprise;
+
+  /// No description provided for @boardSurpriseEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sürpriz'**
+  String get boardSurpriseEyebrow;
+
+  /// No description provided for @boardYourTurn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıra sende'**
+  String get boardYourTurn;
+
+  /// No description provided for @boardTurnOf.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıra {name} için'**
+  String boardTurnOf(String name);
+
+  /// No description provided for @boardLegend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Desteler'**
+  String get boardLegend;
+
+  /// No description provided for @boardTheirTurn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sırası'**
+  String get boardTheirTurn;
 }
 
 class _AppLocalizationsDelegate

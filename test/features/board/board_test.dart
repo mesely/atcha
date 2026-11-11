@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:atcha/features/board/board_data.dart';
+import 'package:atcha/features/board/board_layout.dart';
 import 'package:atcha/features/board/board_screen.dart';
-import 'package:atcha/features/board/widgets/board_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -107,24 +107,35 @@ void main() {
       }
     });
 
-    test('the board places every square once, inside the board', () {
-      const unit = 10.0;
+    test('the board: a serpentine of 40 that fits a phone, each step to a neighbour', () {
+      const layout = BoardLayout();
+      final fit = layout.fit(const Size(358, 560));
+      expect(fit.size.width, lessThanOrEqualTo(358.01));
+      expect(fit.size.height, lessThanOrEqualTo(560.01));
+      expect(
+        fit.cell,
+        greaterThan(56),
+        reason: 'a square is a comfortable target',
+      );
       final rects = [
-        for (var i = 0; i < 40; i++) BoardGeometry.square(i, unit),
+        for (var i = 0; i < 40; i++) layout.rect(i, fit.cell, fit.gap),
       ];
       for (var i = 0; i < 40; i++) {
         for (var j = i + 1; j < 40; j++) {
+          expect(rects[i].overlaps(rects[j]), isFalse, reason: '$i/$j');
+        }
+        expect((Offset.zero & fit.size).contains(rects[i].center), isTrue);
+        if (i < 39) {
+          final d = (rects[i + 1].center - rects[i].center).distance;
           expect(
-            rects[i].overlaps(rects[j].deflate(0.01)),
-            isFalse,
-            reason: '$i/$j',
+            d,
+            closeTo(fit.cell + fit.gap, 0.01),
+            reason: 'step $i → ${i + 1}',
           );
         }
-        expect(
-          const Rect.fromLTWH(0, 0, 130, 130).contains(rects[i].center),
-          isTrue,
-        );
       }
+      expect(layout.cellOf(0), (0, 0), reason: 'the start at the bottom left');
+      expect(layout.cellOf(39).$1, 7, reason: 'the last square on the top row');
     });
   });
 
@@ -132,6 +143,12 @@ void main() {
     testWidgets('no game: how long, then a lobby', (tester) async {
       final repo = FakeBoard();
       await pumpBoard(tester, repo);
+      // the intro scrolls: down to the length and the button
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('board-open')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.byKey(const ValueKey('board-open')), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('board-length-45')));
       await tester.pump();
@@ -209,8 +226,8 @@ void main() {
         findsOneWidget,
         reason: 'the dice are thrown',
       );
-      // the throw (1.5 s), then a step every 190 ms
-      for (var i = 0; i < 20 + steps * 2 + 10; i++) {
+      // the throw (1.5 s), a beat, then a hop every 230 ms
+      for (var i = 0; i < 24 + steps * 3 + 10; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
       expect(
@@ -218,7 +235,28 @@ void main() {
         findsNothing,
         reason: 'settled',
       );
+      expect(
+        find.byKey(const ValueKey('board-card-back')),
+        findsOneWidget,
+        reason: 'a deck card arrives face down',
+      );
+      expect(find.byKey(const ValueKey('board-alt')), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('board-flip')));
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
       expect(find.byKey(const ValueKey('board-card')), findsOneWidget);
+      // put aside to look at the board, then opened again
+      await tester.tap(find.byKey(const ValueKey('board-minimize')));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byKey(const ValueKey('board-event')), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('board-reopen')));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(
+        find.byKey(const ValueKey('board-card')),
+        findsOneWidget,
+        reason: 'still face up when opened again',
+      );
       expect(
         find.byKey(const ValueKey('board-alt')),
         findsOneWidget,
@@ -270,6 +308,11 @@ void main() {
         ),
       );
       await pumpBoard(tester, repo);
+      expect(find.byKey(const ValueKey('board-card-back')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('board-flip')));
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
       expect(find.byKey(const ValueKey('board-card')), findsOneWidget);
       expect(
         find.byKey(const ValueKey('board-waiting-resolve')),
@@ -294,6 +337,102 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
       expect(repo.calls.last, 'roll:b');
     });
+
+    testWidgets('a dare square: the dare, or a surprise card instead', (
+      tester,
+    ) async {
+      final sq = content.squares.firstWhere((s) => s.kind == 'task');
+      final repo = FakeBoard(
+        current: boardJson(
+          phase: 'event',
+          pos: {'a': sq.idx, 'b': 0},
+          event: {
+            'kind': 'task',
+            'square': sq.idx,
+            'alev': sq.alev,
+            'seat': 'a',
+          },
+        ),
+      );
+      await pumpBoard(tester, repo);
+      expect(
+        find.byKey(const ValueKey('board-card')),
+        findsOneWidget,
+        reason: 'a dare shows face up',
+      );
+      expect(find.byKey(const ValueKey('board-done')), findsOneWidget);
+      expect(find.byKey(const ValueKey('board-redraw')), findsNothing);
+      await tester.ensureVisible(find.byKey(const ValueKey('board-surprise')));
+      await tester.tap(find.byKey(const ValueKey('board-surprise')));
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(repo.calls.last, 'resolve:surprise:null');
+    });
+
+    testWidgets('every square is on screen and can be opened, no panning', (
+      tester,
+    ) async {
+      final repo = FakeBoard(current: boardJson(pos: {'a': 17, 'b': 33}));
+      await pumpBoard(tester, repo);
+      for (var i = 0; i < 40; i++) {
+        expect(
+          find.byKey(ValueKey('board-square-$i')).hitTestable(),
+          findsOneWidget,
+          reason: 'square $i',
+        );
+      }
+      await tester.tap(find.byKey(const ValueKey('board-square-21')));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byKey(const ValueKey('board-card-text')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    for (final device in [AtchaDevice.small, AtchaDevice.large]) {
+      testWidgets('the board and a card fit the ${device.name} phone', (
+        tester,
+      ) async {
+        final card = content.cards.values.firstWhere(
+          (c) => c.deck == 'cesaret',
+        );
+        final sq = content.squares.firstWhere((s) => s.deck == 'cesaret');
+        final repo = FakeBoard(current: boardJson(pos: {'a': 0, 'b': 39}));
+        await pumpBoard(tester, repo, device: device);
+        for (final i in [0, 9, 20, 30, 39]) {
+          expect(
+            find.byKey(ValueKey('board-square-$i')).hitTestable(),
+            findsOneWidget,
+            reason: 'square $i on the ${device.name} phone',
+          );
+        }
+        final size = tester.getSize(
+          find.byKey(const ValueKey('board-compact')),
+        );
+        expect(size.width, lessThanOrEqualTo(device.size.width));
+        repo.current = boardJson(
+          phase: 'event',
+          pos: {'a': sq.idx, 'b': 39},
+          event: {
+            'kind': 'card',
+            'square': sq.idx,
+            'deck': 'cesaret',
+            'card': card.id,
+            'alev': card.alev,
+            'seat': 'a',
+          },
+          seq: 9,
+        );
+        await pumpBoard(tester, repo, device: device);
+        await tester.tap(find.byKey(const ValueKey('board-flip')));
+        for (var i = 0; i < 8; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+        await tester.ensureVisible(find.byKey(const ValueKey('board-skip')));
+        expect(
+          find.byKey(const ValueKey('board-skip')).hitTestable(),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull, reason: 'no overflow');
+      });
+    }
 
     testWidgets('the end: the winner, the final card, another game', (
       tester,

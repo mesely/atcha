@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/router.dart';
 import '../../core/supabase/failure.dart';
+import '../../design/art/art.dart';
 import '../../design/design.dart';
 import '../question/presentation/widgets/session_faces.dart';
 import '../session/presentation/session_controller.dart';
@@ -15,9 +16,13 @@ import 'widgets/board_dice.dart';
 import 'widgets/board_view.dart';
 
 /// Ateş Yolu: the game for two. Everything that matters comes from the server
-/// ([BoardGame]); this screen animates it: the dice the server threw, the
-/// token walking its path square by square (the camera following), the card
-/// turning over, whose turn it is, the end.
+/// ([BoardGame]); this screen stages it: the dice the server threw, the token
+/// hopping its path square by square, the card arriving face down and turning
+/// over, whose turn it is, the end.
+///
+/// Layout: the players, the whole board (it fits the screen, no panning), one
+/// action bar. A square's content is never on the board: it opens as a card
+/// over the board, which can be put aside and opened again.
 ///
 /// [test] opens the tester's own game, in which this phone holds both seats
 /// (only for an account the server lists; the server checks every action).
@@ -31,9 +36,7 @@ class BoardScreen extends ConsumerStatefulWidget {
 }
 
 class _BoardScreenState extends ConsumerState<BoardScreen>
-    with TickerProviderStateMixin, WidgetsBindingObserver {
-  static const _boardSize = 1040.0;
-
+    with WidgetsBindingObserver {
   BoardGame? _game;
   bool _loaded = false;
   bool _busy = false;
@@ -46,35 +49,34 @@ class _BoardScreenState extends ConsumerState<BoardScreen>
   int _animatedRoll = -1;
   bool _animating = false;
   BoardGame? _pending;
+  VoidCallback? _onSettled;
 
-  // test mode: whose eyes the screen uses (the actions are always the turn's)
+  // The card was put aside for this event (its seq); the card turned over
+  // (by what it shows), so it stays face up when opened again.
+  int? _asideSeq;
+  String? _revealed;
+
+  // "Sıra Hilal'de": a short banner when the turn passes.
+  String? _banner;
+  Timer? _bannerTimer;
+
+  // test mode: whose eyes the lobby uses (the actions are always the turn's)
   String _viewSeat = 'a';
 
   String? _couple;
   StreamSubscription<void>? _changes;
   Timer? _poll;
 
-  final _camera = TransformationController();
-  late final AnimationController _cameraAnim = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 420),
-  );
-  Animation<Matrix4>? _cameraTween;
-  Size _viewport = Size.zero;
-
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _cameraAnim.addListener(() {
-      final t = _cameraTween;
-      if (t != null) _camera.value = t.value;
-    });
     unawaited(_load());
     _poll = Timer.periodic(const Duration(seconds: 8), (_) {
       final g = _game;
       if (mounted &&
           !_busy &&
+          !_animating &&
           g != null &&
           (g.playing || g.status == 'lobby')) {
         unawaited(_load());
@@ -87,8 +89,7 @@ class _BoardScreenState extends ConsumerState<BoardScreen>
     WidgetsBinding.instance.removeObserver(this);
     unawaited(_changes?.cancel());
     _poll?.cancel();
-    _cameraAnim.dispose();
-    _camera.dispose();
+    _bannerTimer?.cancel();
     super.dispose();
   }
 
@@ -144,6 +145,18 @@ class _BoardScreenState extends ConsumerState<BoardScreen>
       unawaited(_play(cur, g));
       return;
     }
+    final justWon =
+        g != null &&
+        cur != null &&
+        g.id == cur.id &&
+        cur.playing &&
+        g.status == 'finished';
+    final turnPassed =
+        g != null &&
+        cur != null &&
+        g.id == cur.id &&
+        g.playing &&
+        g.turn != cur.turn;
     setState(() {
       _game = g;
       _animatedRoll = roll?.n ?? -1;
@@ -152,74 +165,77 @@ class _BoardScreenState extends ConsumerState<BoardScreen>
         ..addAll(g?.pos ?? const {});
       _notice = null;
     });
-    if (g != null && g.playing && g.turn != null) {
-      _focus(_tokens[g.turn] ?? 0);
+    if (turnPassed) _announceTurn(g);
+    if (justWon) {
+      final names = _names();
+      unawaited(
+        showAtCelebration(
+          context,
+          line: context.l10n.boardWinner(names[g.winner] ?? ''),
+          continueLabel: context.l10n.boardOk,
+          semanticsLabel: context.l10n.boardWinner(names[g.winner] ?? ''),
+          hue: AtHue.coral,
+        ),
+      );
     }
   }
 
-  /// The dice, then the walk, then the square: the same on both phones.
+  void _announceTurn(BoardGame g) {
+    final names = _names();
+    final mine = g.isMyTurn() && !g.testMode;
+    _bannerTimer?.cancel();
+    setState(
+      () => _banner = mine
+          ? context.l10n.boardYourTurn
+          : context.l10n.boardTurnOf(names[g.turn] ?? ''),
+    );
+    unawaited(AtchaHaptics.light());
+    _bannerTimer = Timer(const Duration(milliseconds: 1400), () {
+      if (mounted) setState(() => _banner = null);
+    });
+  }
+
+  /// The dice, then the hops, then the square: the same on both phones.
   Future<void> _play(BoardGame before, BoardGame after) async {
     final roll = after.roll!;
     _animating = true;
     _animatedRoll = roll.n;
+    final settled = Completer<void>();
+    _onSettled = () {
+      if (!settled.isCompleted) settled.complete();
+    };
     setState(() {
       _throwing = roll;
       _game = before;
     });
-    _focus(_tokens[roll.seat] ?? roll.from);
-    final settled = Completer<void>();
-    _onSettled = settled.complete;
     await settled.future.timeout(
-      BoardDiceThrow.duration + const Duration(milliseconds: 600),
+      BoardDiceThrow.duration + const Duration(milliseconds: 700),
       onTimeout: () {},
     );
     if (!mounted) return;
     unawaited(AtchaHaptics.medium());
+    await Future<void>.delayed(const Duration(milliseconds: 260));
+    if (!mounted) return;
+    setState(() => _throwing = null);
     for (final step in roll.path) {
       if (!mounted) return;
       setState(() => _tokens[roll.seat] = step);
-      _focus(step, quick: true);
       unawaited(AtchaHaptics.selection());
-      await Future<void>.delayed(const Duration(milliseconds: 190));
+      await Future<void>.delayed(const Duration(milliseconds: 230));
     }
     if (!mounted) return;
     // the square may move you again (back, forward, Kafes, swap): to the server's squares
     setState(() {
-      _throwing = null;
       _game = after;
       _tokens
         ..clear()
         ..addAll(after.pos);
     });
-    _focus(after.pos[roll.seat] ?? roll.to);
     unawaited(AtchaHaptics.light());
     _animating = false;
     final p = _pending;
     _pending = null;
     if (p != null && p.seq > after.seq) _apply(p);
-  }
-
-  VoidCallback? _onSettled;
-
-  void _focus(int square, {bool quick = false}) {
-    if (_viewport == Size.zero) return;
-    const unit = _boardSize / BoardGeometry.units;
-    final c = BoardGeometry.square(square, unit).center;
-    final scale = (_viewport.width / (unit * 7.6)).clamp(0.4, 1.4);
-    var tx = _viewport.width / 2 - c.dx * scale;
-    var ty = _viewport.height / 2 - c.dy * scale;
-    // keep the board on screen
-    tx = tx.clamp(_viewport.width - _boardSize * scale - 24, 24.0);
-    ty = ty.clamp(_viewport.height - _boardSize * scale - 24, 24.0);
-    final to = Matrix4.identity()
-      ..translateByDouble(tx, ty, 0, 1)
-      ..scaleByDouble(scale, scale, 1, 1);
-    _cameraTween = Matrix4Tween(
-      begin: _camera.value,
-      end: to,
-    ).animate(CurvedAnimation(parent: _cameraAnim, curve: Curves.easeOutCubic));
-    _cameraAnim.duration = Duration(milliseconds: quick ? 180 : 480);
-    unawaited(_cameraAnim.forward(from: 0));
   }
 
   // ─── actions ──────────────────────────────────────────────────────────────────
@@ -312,27 +328,11 @@ class _BoardScreenState extends ConsumerState<BoardScreen>
   }
 
   Map<String, Widget> _faces(BoardGame g) {
-    Widget face(bool partner, String label) => DecoratedBox(
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: .5),
-            blurRadius: 8,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      child: SessionFace(partner: partner, size: 64, ringWidth: 3),
-    );
-    if (g.testMode) {
-      return {'a': face(false, 'A'), 'b': face(true, 'B')};
-    }
+    Widget face(bool partner) =>
+        SessionFace(partner: partner, size: 64, ringWidth: 0);
+    if (g.testMode) return {'a': face(false), 'b': face(true)};
     final mine = g.mySeat ?? 'a';
-    return {
-      mine: face(false, 'me'),
-      (mine == 'a' ? 'b' : 'a'): face(true, 'partner'),
-    };
+    return {mine: face(false), (mine == 'a' ? 'b' : 'a'): face(true)};
   }
 
   @override
@@ -356,81 +356,121 @@ class _BoardScreenState extends ConsumerState<BoardScreen>
         onOpen: _open,
       );
     } else {
+      final turn = g.turn ?? 'a';
+      final other = turn == 'a' ? 'b' : 'a';
+      final eventOpen = g.phase == 'event' && !_animating && _asideSeq != g.seq;
+      final finished = g.status == 'finished';
+      final view = g.phase == 'event'
+          ? BoardEventView.of(
+              context,
+              g,
+              content,
+              active: names[turn]!,
+              partner: names[other]!,
+            )
+          : null;
+      Widget? sheet;
+      if (finished) {
+        final card = content.cards[g.event['card']];
+        final w = g.winner ?? 'a';
+        sheet = BoardFinale(
+          winner: names[w]!,
+          text: card == null
+              ? null
+              : boardText(
+                  card.text,
+                  active: names[w]!,
+                  partner: names[w == 'a' ? 'b' : 'a']!,
+                ),
+          onNew: _busy ? null : _open,
+        );
+      } else if (eventOpen && view != null) {
+        sheet = BoardEventSheet(
+          key: ValueKey(
+            'board-event-${g.event['card'] ?? g.event['kind']}-${g.roll?.n}',
+          ),
+          view: view,
+          mine: g.isMyTurn(),
+          active: names[turn]!,
+          busy: _busy,
+          onResolve: _resolve,
+          onMinimize: () => setState(() => _asideSeq = g.seq),
+          revealed: _revealed == '${g.event['card']}:${g.roll?.n}',
+          onRevealed: () => _revealed = '${g.event['card']}:${g.roll?.n}',
+        );
+      }
       body = Column(
         children: [
           _Players(game: g, names: names, faces: _faces(g)),
           Expanded(
-            child: LayoutBuilder(
-              builder: (context, c) {
-                final first = _viewport == Size.zero;
-                _viewport = c.biggest;
-                if (first) {
-                  WidgetsBinding.instance.addPostFrameCallback(
-                    (_) => _focus(_tokens[g.turn ?? 'a'] ?? 0),
-                  );
-                }
-                const unit = _boardSize / BoardGeometry.units;
-                return Stack(
-                  children: [
-                    InteractiveViewer(
-                      key: const ValueKey('board-viewer'),
-                      transformationController: _camera,
-                      constrained: false,
-                      minScale: 0.3,
-                      maxScale: 2.6,
-                      boundaryMargin: const EdgeInsets.all(200),
-                      child: BoardView(
-                        size: _boardSize,
-                        content: content,
-                        tokens: _tokens,
-                        faces: _faces(g),
-                        turn: g.turn,
-                        highlight: g.phase == 'event'
-                            ? (g.event['square'] as num?)?.toInt()
-                            : null,
-                        center: BoardCenter(
-                          unit: unit,
-                          names: names,
-                          alev: g.alev,
-                          target: g.target,
-                          turn: g.turn,
-                        ),
-                        onSquare: (s) => _showSquare(s, names),
-                      ),
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                    child: CompactBoard(
+                      content: content,
+                      tokens: _tokens,
+                      faces: _faces(g),
+                      turn: g.playing ? g.turn : null,
+                      highlight: g.phase == 'event'
+                          ? (g.event['square'] as num?)?.toInt()
+                          : null,
+                      onSquare: (s) => _showSquare(s, names),
                     ),
-                    if (_throwing case final r?)
-                      Positioned.fill(
-                        child: IgnorePointer(
-                          child: Center(
-                            child: BoardDiceThrow(
-                              key: const ValueKey('board-dice'),
-                              rollKey: r.n,
-                              d1: r.d1,
-                              d2: r.d2,
-                              onImpact: () => unawaited(AtchaHaptics.light()),
-                              onSettled: () => _onSettled?.call(),
-                            ),
+                  ),
+                ),
+                if (_throwing case final r?)
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: ColoredBox(
+                        color: at.wine0.withValues(alpha: .35),
+                        child: Center(
+                          child: BoardDiceThrow(
+                            key: const ValueKey('board-dice'),
+                            rollKey: r.n,
+                            d1: r.d1,
+                            d2: r.d2,
+                            size: 72,
+                            onImpact: () => unawaited(AtchaHaptics.light()),
+                            onSettled: () => _onSettled?.call(),
                           ),
                         ),
                       ),
-                  ],
-                );
-              },
+                    ),
+                  ),
+                if (sheet != null)
+                  Positioned.fill(
+                    child: _CardLayer(
+                      onScrim: finished || view == null || !view.scored
+                          ? null
+                          : () => setState(() => _asideSeq = g.seq),
+                      child: sheet,
+                    ),
+                  ),
+                if (_banner != null)
+                  Positioned(
+                    top: 12,
+                    left: 0,
+                    right: 0,
+                    child: Center(child: _TurnBanner(text: _banner!)),
+                  ),
+              ],
             ),
           ),
-          _Bottom(
+          _ActionBar(
             game: g,
-            content: content,
             names: names,
             busy: _busy || _animating,
             notice: _notice,
             viewSeat: _viewSeat,
+            cardAside: g.phase == 'event' && !_animating && _asideSeq == g.seq,
+            eventLabel: view?.eyebrow,
+            onReopen: () => setState(() => _asideSeq = null),
             onViewSeat: (s) => setState(() => _viewSeat = s),
             onReady: _ready,
             onInvite: _invite,
             onRoll: _roll,
-            onResolve: _resolve,
-            onNew: _open,
           ),
         ],
       );
@@ -446,46 +486,52 @@ class _BoardScreenState extends ConsumerState<BoardScreen>
             colors: [at.wine1, at.wine0],
           ),
         ),
-        child: SafeArea(
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
-                child: Row(
-                  children: [
-                    AtIconButton(
-                      AtIcons.back,
-                      semanticLabel: l10n.commonBack,
-                      onPressed: () => context.canPop()
-                          ? context.pop()
-                          : context.go(Routes.play),
-                    ),
-                    Expanded(
-                      child: Text(
-                        widget.test ? l10n.boardTestTitle : l10n.boardTitle,
-                        textAlign: TextAlign.center,
-                        style: AtType.cap.copyWith(
-                          color: at.ivory2,
-                          letterSpacing: 2,
-                          fontWeight: FontWeight.w700,
+        child: Stack(
+          children: [
+            const Positioned.fill(child: AtchaGrain(opacity: 0.05)),
+            SafeArea(
+              bottom: false,
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
+                    child: Row(
+                      children: [
+                        AtIconButton(
+                          AtIcons.back,
+                          semanticLabel: l10n.commonBack,
+                          onPressed: () => context.canPop()
+                              ? context.pop()
+                              : context.go(Routes.play),
                         ),
-                      ),
+                        Expanded(
+                          child: Text(
+                            widget.test ? l10n.boardTestTitle : l10n.boardTitle,
+                            textAlign: TextAlign.center,
+                            style: AtType.cap.copyWith(
+                              color: at.ivory2,
+                              letterSpacing: 2,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        if (g != null && (g.playing || g.status == 'lobby'))
+                          AtIconButton(
+                            AtIcons.close,
+                            key: const ValueKey('board-leave'),
+                            semanticLabel: l10n.boardLeaveTitle,
+                            onPressed: _busy ? null : () => unawaited(_leave()),
+                          )
+                        else
+                          const SizedBox(width: 44),
+                      ],
                     ),
-                    if (g != null && (g.playing || g.status == 'lobby'))
-                      AtIconButton(
-                        AtIcons.close,
-                        key: const ValueKey('board-leave'),
-                        semanticLabel: l10n.boardLeaveTitle,
-                        onPressed: _busy ? null : () => unawaited(_leave()),
-                      )
-                    else
-                      const SizedBox(width: 44),
-                  ],
-                ),
+                  ),
+                  Expanded(child: body),
+                ],
               ),
-              Expanded(child: body),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -499,15 +545,123 @@ class _BoardScreenState extends ConsumerState<BoardScreen>
       showModalBottomSheet<void>(
         context: context,
         backgroundColor: Colors.transparent,
-        builder: (context) => Padding(
-          padding: const EdgeInsets.all(16),
-          child: BoardSquareSheet(
-            square: s,
-            text: boardText(
-              s.text,
-              active: names[turn]!,
-              partner: names[other]!,
+        builder: (context) => SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: BoardSquareSheet(
+              square: s,
+              text: boardText(
+                s.text,
+                active: names[turn]!,
+                partner: names[other]!,
+              ),
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The card over the board: a soft scrim (a tap on it puts the card aside),
+/// the card rising from below.
+class _CardLayer extends StatelessWidget {
+  const _CardLayer({required this.child, this.onScrim});
+
+  final Widget child;
+  final VoidCallback? onScrim;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 320),
+      curve: Curves.easeOutCubic,
+      builder: (context, t, child) => Stack(
+        children: [
+          Positioned.fill(
+            child: GestureDetector(
+              onTap: onScrim,
+              child: ColoredBox(color: at.wine0.withValues(alpha: .6 * t)),
+            ),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: Transform.translate(
+              offset: Offset(0, (1 - t) * 60),
+              child: Opacity(
+                opacity: t,
+                // a tray: the card and its choices on one calm surface
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                  decoration: BoxDecoration(
+                    color: at.wine1,
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(28),
+                    ),
+                    border: Border(top: BorderSide(color: at.rule)),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: .4),
+                        blurRadius: 24,
+                        offset: const Offset(0, -6),
+                      ),
+                    ],
+                  ),
+                  child: child,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * 0.66,
+        ),
+        child: SingleChildScrollView(child: child),
+      ),
+    );
+  }
+}
+
+class _TurnBanner extends StatelessWidget {
+  const _TurnBanner({required this.text});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 260),
+      curve: Curves.easeOutBack,
+      builder: (context, t, child) => Transform.scale(
+        scale: 0.9 + 0.1 * t,
+        child: Opacity(opacity: t.clamp(0, 1), child: child),
+      ),
+      child: Container(
+        key: const ValueKey('board-turn-banner'),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+        decoration: BoxDecoration(
+          color: at.hue(AtHue.saffron).deep,
+          borderRadius: BorderRadius.circular(24),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: .35),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Text(
+          text,
+          style: AtType.small.copyWith(
+            color: at.wine0,
+            fontWeight: FontWeight.w800,
           ),
         ),
       ),
@@ -538,10 +692,8 @@ class _Intro extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
       children: [
-        Icon(
-          AtchaIcons.boardFlame,
-          size: 56,
-          color: at.hue(AtHue.saffron).deep,
+        const Center(
+          child: LoveFigure(AtchaLove.embrace, height: 150, settle: false),
         ),
         const SizedBox(height: 12),
         Text(
@@ -563,6 +715,37 @@ class _Intro extends StatelessWidget {
             l10n.boardRules,
             style: AtType.small.copyWith(color: at.ivory2, height: 1.5),
           ),
+        ),
+        const SizedBox(height: 18),
+        AtEyebrow(l10n.boardLegend),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 16,
+          runSpacing: 10,
+          children: [
+            for (final (deck, label) in [
+              ('ates', l10n.boardDeckAtes),
+              ('soru', l10n.boardDeckSoru),
+              ('cesaret', l10n.boardDeckCesaret),
+              ('poz', l10n.boardDeckPoz),
+            ])
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 18,
+                    height: 24,
+                    decoration: BoxDecoration(
+                      color: at.hue(deckHue(deck)).deep,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Icon(deckIcon(deck), size: 12, color: at.paper),
+                  ),
+                  const SizedBox(width: 6),
+                  Text(label, style: AtType.small.copyWith(color: at.ivory2)),
+                ],
+              ),
+          ],
         ),
         const SizedBox(height: 18),
         AtEyebrow(l10n.boardLength),
@@ -659,7 +842,9 @@ class _Players extends StatelessWidget {
                     ),
                     Text(
                       on
-                          ? l10n.boardTurnNow
+                          ? (game.testMode || seat != game.mySeat
+                                ? l10n.boardTheirTurn
+                                : l10n.boardTurnNow)
                           : l10n.boardAlev(game.alev[seat] ?? 0, game.target),
                       style: AtType.cap.copyWith(
                         color: on ? at.hue(AtHue.saffron).ink : at.ivory3,
@@ -683,35 +868,36 @@ class _Players extends StatelessWidget {
   }
 }
 
-/// The bottom of the screen: the lobby, the roll, the square's card, the end.
-class _Bottom extends StatelessWidget {
-  const _Bottom({
+/// One bar at the bottom: the lobby, the roll, whose turn it is, the card put
+/// aside. Never more than one main action.
+class _ActionBar extends StatelessWidget {
+  const _ActionBar({
     required this.game,
-    required this.content,
     required this.names,
     required this.busy,
     required this.notice,
     required this.viewSeat,
+    required this.cardAside,
+    required this.eventLabel,
+    required this.onReopen,
     required this.onViewSeat,
     required this.onReady,
     required this.onInvite,
     required this.onRoll,
-    required this.onResolve,
-    required this.onNew,
   });
 
   final BoardGame game;
-  final BoardContent content;
   final Map<String, String> names;
   final bool busy;
   final String? notice;
   final String viewSeat;
+  final bool cardAside;
+  final String? eventLabel;
+  final VoidCallback onReopen;
   final ValueChanged<String> onViewSeat;
   final ValueChanged<bool> onReady;
   final VoidCallback onInvite;
   final VoidCallback onRoll;
-  final ValueChanged<String> onResolve;
-  final VoidCallback onNew;
 
   @override
   Widget build(BuildContext context) {
@@ -719,11 +905,9 @@ class _Bottom extends StatelessWidget {
     final l10n = context.l10n;
     final g = game;
     final turn = g.turn ?? 'a';
-    final other = turn == 'a' ? 'b' : 'a';
-    final mine = g.isMyTurn();
-    final List<Widget> children = [];
+    final children = <Widget>[];
 
-    if (g.testMode) {
+    if (g.testMode && g.status != 'finished') {
       children.add(
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
@@ -762,7 +946,7 @@ class _Bottom extends StatelessWidget {
           textAlign: TextAlign.center,
           style: AtType.small.copyWith(color: at.ivory2),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 8),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -791,42 +975,24 @@ class _Bottom extends StatelessWidget {
         ),
         if (!g.testMode) ...[
           const SizedBox(height: 6),
-          AtLink(
-            l10n.boardInvite(names[g.mySeat == 'a' ? 'b' : 'a']!),
-            onPressed: onInvite,
+          Center(
+            child: AtLink(
+              l10n.boardInvite(names[g.mySeat == 'a' ? 'b' : 'a']!),
+              onPressed: onInvite,
+            ),
           ),
         ],
       ]);
-    } else if (g.status == 'finished') {
-      final card = content.cards[g.event['card']];
-      final w = g.winner ?? 'a';
+    } else if (cardAside) {
       children.add(
-        BoardFinale(
-          winner: names[w]!,
-          text: card == null
-              ? null
-              : boardText(
-                  card.text,
-                  active: names[w]!,
-                  partner: names[w == 'a' ? 'b' : 'a']!,
-                ),
-          onNew: busy ? null : onNew,
+        AtButton(
+          key: const ValueKey('board-reopen'),
+          kind: AtButtonKind.canvas,
+          label: l10n.boardOpenCard(eventLabel ?? ''),
+          onPressed: onReopen,
         ),
       );
-    } else if (g.phase == 'event') {
-      children.add(
-        BoardEventPanel(
-          key: ValueKey('board-event-${g.seq}'),
-          game: g,
-          content: content,
-          active: names[turn]!,
-          partner: names[other]!,
-          mine: mine,
-          busy: busy,
-          onResolve: onResolve,
-        ),
-      );
-    } else if (g.phase == 'roll') {
+    } else if (g.playing && g.phase == 'roll') {
       final last = g.event;
       final gain = (last['gain'] as num?)?.toInt() ?? 0;
       if (last['kind'] == 'resolved' && gain > 0) {
@@ -847,15 +1013,17 @@ class _Bottom extends StatelessWidget {
       }
       if (last['again'] == true) {
         children.add(
-          Text(
-            l10n.boardAgainLine(names[turn]!),
-            textAlign: TextAlign.center,
-            style: AtType.small.copyWith(color: at.ivory2),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              l10n.boardAgainLine(names[turn]!),
+              textAlign: TextAlign.center,
+              style: AtType.small.copyWith(color: at.ivory2),
+            ),
           ),
         );
-        children.add(const SizedBox(height: 8));
       }
-      if (mine) {
+      if (g.isMyTurn()) {
         children.add(
           AtButton(
             key: const ValueKey('board-roll'),
@@ -866,14 +1034,34 @@ class _Bottom extends StatelessWidget {
         );
       } else {
         children.add(
-          Text(
-            l10n.boardWaitingRoll(names[turn]!),
-            key: const ValueKey('board-waiting'),
-            textAlign: TextAlign.center,
-            style: AtType.body.copyWith(color: at.ivory2),
+          SizedBox(
+            height: 52,
+            child: Center(
+              child: Text(
+                l10n.boardWaitingRoll(names[turn]!),
+                key: const ValueKey('board-waiting'),
+                textAlign: TextAlign.center,
+                style: AtType.body.copyWith(color: at.ivory2),
+              ),
+            ),
           ),
         );
       }
+    } else if (g.playing) {
+      // the dice are rolling or the card is open: a calm line keeps the bar's height
+      children.add(
+        SizedBox(
+          height: 52,
+          child: Center(
+            child: Text(
+              g.isMyTurn() && !g.testMode
+                  ? l10n.boardYourTurn
+                  : l10n.boardTurnOf(names[turn]!),
+              style: AtType.small.copyWith(color: at.ivory3),
+            ),
+          ),
+        ),
+      );
     }
     if (notice != null) {
       children.add(
@@ -887,19 +1075,20 @@ class _Bottom extends StatelessWidget {
         ),
       );
     }
+    if (children.isEmpty) {
+      return SizedBox(height: MediaQuery.paddingOf(context).bottom);
+    }
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
+      padding: EdgeInsets.fromLTRB(
+        20,
+        12,
+        20,
+        12 + MediaQuery.paddingOf(context).bottom,
+      ),
       decoration: BoxDecoration(
         color: at.wine1,
         border: Border(top: BorderSide(color: at.rule)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: .35),
-            blurRadius: 16,
-            offset: const Offset(0, -4),
-          ),
-        ],
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
