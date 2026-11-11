@@ -75,11 +75,14 @@ jobs:
           ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v112/verify_content.mjs
           ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v120/verify.mjs
           ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v120/verify_n4.mjs
+          ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v120/verify_board.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Content rules (every line the jury passed, no banned words, no commands)
-        run: python3 -I tool/v120/build_q4.py --check
+        run: |
+          python3 -I tool/v120/build_q4.py --check
+          python3 -I tool/v120/board/build_board.py --check
 
   goldens:
     if: github.event_name == 'workflow_dispatch' && inputs.goldens

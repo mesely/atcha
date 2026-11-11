@@ -9,6 +9,7 @@ import '../design/design.dart';
 import '../features/auth/presentation/sign_in_screen.dart';
 import '../features/auth/presentation/verify_code_screen.dart';
 import '../features/auth/presentation/welcome_screen.dart';
+import '../features/board/board_screen.dart';
 import '../features/capsule/capsule_screen.dart';
 import '../features/couple/presentation/connect_screen.dart';
 import '../features/couple/presentation/connected_moment.dart';
@@ -119,6 +120,10 @@ abstract final class Routes {
 
   /// Haftanın Quizi (Neşter IV).
   static const quiz = '/play/quiz';
+
+  /// Ateş Yolu, the board game for two (and the tester's own test game).
+  static const board = '/play/board';
+  static const boardTest = '/play/board?test=1';
   static const capsule = '/us/capsule';
 
   /// The capsule straight to writing, with a suggested topic: an index of
@@ -507,6 +512,13 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.quiz,
         pageBuilder: (context, state) => _page(state, const QuizScreen()),
+      ),
+      GoRoute(
+        path: Routes.board,
+        pageBuilder: (context, state) => _page(
+          state,
+          BoardScreen(test: state.uri.queryParameters['test'] == '1'),
+        ),
       ),
       GoRoute(
         path: '/play/solo/:game',

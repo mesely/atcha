@@ -7235,4 +7235,214 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get quizChampionCoin =>
       'Finali yazı tura seçti. Sizce doğru mu seçti?';
+
+  @override
+  String get boardTitle => 'Ateş Yolu';
+
+  @override
+  String get boardTestTitle => 'Ateş Yolu · test';
+
+  @override
+  String get boardEntryLine =>
+      'İkiniz için, yetişkinlere: zarlar, kartlar ve yükselen bir ateş.';
+
+  @override
+  String get boardTestEntry => 'Test modu (iki oyuncu bu telefonda)';
+
+  @override
+  String get boardIntro =>
+      'İkiniz için bir masa oyunu. Zar atarsınız, taşınız ilerler; geldiğiniz kare ya da çektiğiniz kart ikinize küçük, sıcak bir şey söyler.';
+
+  @override
+  String get boardRules =>
+      'Sırayla zar atılır. Yapılan her kart ve kare alev kazandırır; seçtiğiniz hedefe ilk ulaşan kazanır ve final kartını açar.\nHer kartta Pas hakkı vardır, puan götürmez ama hiçbir şey de kaybettirmez. Bir kez Başka kart çekebilirsiniz. Cesaret kartlarının içkisiz, aynı eğlencede bir alternatifi var.';
+
+  @override
+  String get boardLength => 'Ne kadar sürsün?';
+
+  @override
+  String get boardLengthShort => 'Kısa · 20 alev';
+
+  @override
+  String get boardLengthMid => 'Orta · 30 alev';
+
+  @override
+  String get boardLengthLong => 'Uzun · 45 alev';
+
+  @override
+  String get boardOpen => 'Oyunu kur';
+
+  @override
+  String get boardTestOpen => 'Test oyununu kur';
+
+  @override
+  String get boardConsent => 'Her an Pas diyebilir, oyunu bitirebilirsiniz.';
+
+  @override
+  String boardTestSeat(String seat) {
+    return 'Oyuncu $seat';
+  }
+
+  @override
+  String get boardTestActing => 'Oynayan:';
+
+  @override
+  String get boardTurnNow => 'Sıra sende';
+
+  @override
+  String boardAlev(int alev, int target) {
+    return '$alev/$target alev';
+  }
+
+  @override
+  String get boardLobbyLine =>
+      'İkiniz de hazır olunca oyun başlar; ilk zarı kimin atacağını oyun seçer.';
+
+  @override
+  String get boardReadyYes => 'hazır';
+
+  @override
+  String get boardReadyNo => 'bekleniyor';
+
+  @override
+  String get boardReady => 'Hazırım';
+
+  @override
+  String get boardNotReady => 'Hazır değilim';
+
+  @override
+  String boardInvite(String name) {
+    return '$name oyuna çağır';
+  }
+
+  @override
+  String get boardInviteSent => 'Davet gitti';
+
+  @override
+  String boardInvitedBy(String name) {
+    return '$name seni Ateş Yolu’na çağırıyor';
+  }
+
+  @override
+  String get boardRoll => 'Zarı at';
+
+  @override
+  String boardRollAs(String name) {
+    return '$name için zarı at';
+  }
+
+  @override
+  String boardWaitingRoll(String name) {
+    return 'Sıra $name için · zarı bekleniyor';
+  }
+
+  @override
+  String boardWaitingResolve(String name) {
+    return '$name bu kartı oynuyor…';
+  }
+
+  @override
+  String boardGained(String name, int gain) {
+    return '$name +$gain alev';
+  }
+
+  @override
+  String boardAgainLine(String name) {
+    return '$name bir kez daha atıyor';
+  }
+
+  @override
+  String get boardDeckAtes => 'Ateş kartı';
+
+  @override
+  String get boardDeckSoru => 'Soru kartı';
+
+  @override
+  String get boardDeckCesaret => 'Cesaret kartı';
+
+  @override
+  String get boardDeckPoz => 'Yakın poz';
+
+  @override
+  String get boardCage => 'Kafes';
+
+  @override
+  String boardCageWait(String name) {
+    return '$name Kafes’te: bir çift atarsa çıkar, değilse bir tur daha bekler.';
+  }
+
+  @override
+  String get boardFirstEyebrow => 'İlk zar';
+
+  @override
+  String boardFirst(String name) {
+    return 'Oyun başladı. İlk zar $name için.';
+  }
+
+  @override
+  String boardMovedBack(int steps) {
+    return '$steps kare geri gittin';
+  }
+
+  @override
+  String boardMovedForward(int steps) {
+    return '$steps kare ileri gittin';
+  }
+
+  @override
+  String boardStartBonus(int bonus) {
+    return 'Başlangıç’tan geçtin: +$bonus alev';
+  }
+
+  @override
+  String boardMinutes(int minutes) {
+    return '$minutes dakika';
+  }
+
+  @override
+  String get boardAltLabel => 'İçkisiz alternatif';
+
+  @override
+  String get boardDone => 'Yaptık';
+
+  @override
+  String get boardAlt => 'Alternatif';
+
+  @override
+  String boardSip(int sip) {
+    return '$sip yudum';
+  }
+
+  @override
+  String get boardRedraw => 'Başka kart';
+
+  @override
+  String get boardSkip => 'Pas';
+
+  @override
+  String get boardOk => 'Devam';
+
+  @override
+  String boardWinner(String name) {
+    return '$name kazandı';
+  }
+
+  @override
+  String get boardFinalCard => 'Final kartı';
+
+  @override
+  String get boardNewGame => 'Yeni oyun';
+
+  @override
+  String get boardLeaveTitle => 'Oyunu bitir?';
+
+  @override
+  String get boardLeaveBody =>
+      'Oyun ikiniz için de biter. İstediğiniz zaman yenisini kurabilirsiniz.';
+
+  @override
+  String get boardLeaveConfirm => 'Bitir';
+
+  @override
+  String get boardJoin => 'Geliyorum';
 }

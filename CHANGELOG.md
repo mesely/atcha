@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.2.0+54 — Ateş Yolu (2026-11-11)
+
+### Eklendi
+- **Ateş Yolu:** iki partner için, yalnızca yetişkinlere yönelik özgün bir masa oyunu. Keşfet'te yalnızca ikisi de yakın içeriği açmış çiftlere görünür.
+  - **Tahta:** 40 kare. Kafes, Tekrar at, Yer değiştir, İleri ve Geri kareleri var.
+  - **Desteler:** Ateş (48), Soru (40), Cesaret (40, her birinde içkisiz bir alternatif), Yakın Poz (24) ve Final (8).
+  - **Oynanış:** Kısa, orta ya da uzun bir hedef seçilir; Pas her an mümkündür ve bir kez "Başka kart" çekilebilir.
+  - **Sunucu:** Zar, hamle, kare olayı, kart, puan ve oyunun sonu sunucuda belirlenir. Her istek kimlikli ve idempotenttir; sıra sahibi denetlenir, satır kilitlenir, desteler her oyunda karılır ve tekrar etmez, bir gündür dokunulmayan oyunlar kapanır.
+  - **Canlı oyun ve görsel:** İki telefon Realtime ile birlikte oynar. Zar animasyonu sunucunun sonucunu gösterir. Taş kare kare ilerler ve kamera onu izler. Kartlar dönerek açılır, sıra geçişi ve final de animasyonludur. Tahta yakınlaştırılıp kaydırılabilir.
+  - **Davet:** Uygulama içinde bekleme odası, "Hazırım" ve davet var.
+  - **Test modu:** Yalnızca sunucuda tanımlı test hesabı için. İki koltuk tek telefonda oynanır; oyunun mantığı normal oyunla aynıdır.
+
+### Veritabanı
+- `20261111000100_v120_board`: oyun motoru, RLS ve test modu izin listesi.
+- `20261111000200_v120_board_content`: kare ve kart kimlikleri (`tool/v120/board/build_board.py` ile üretilir).
+
 ## 1.2.0+53 — Neşter IV (2026-11-11)
 
 Ayrıntılar: [docs/release-1.2/ATCHA_1.2_NESTER_4.md](docs/release-1.2/ATCHA_1.2_NESTER_4.md).

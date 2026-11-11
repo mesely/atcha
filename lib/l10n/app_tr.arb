@@ -4660,5 +4660,187 @@
   "todayNextJourney": "Sırada: yolculuktan bir adım",
   "settingsSceneFigures": "Sahnelerde Hilo & Selo",
   "settingsSceneFiguresDetail": "Kapalıyken sahnelerde bir çift yerine küçük kâğıt nesneler görünür. Yalnızca bu telefonda.",
-  "quizChampionCoin": "Finali yazı tura seçti. Sizce doğru mu seçti?"
+  "quizChampionCoin": "Finali yazı tura seçti. Sizce doğru mu seçti?",
+  "boardTitle": "Ateş Yolu",
+  "boardTestTitle": "Ateş Yolu · test",
+  "boardEntryLine": "İkiniz için, yetişkinlere: zarlar, kartlar ve yükselen bir ateş.",
+  "boardTestEntry": "Test modu (iki oyuncu bu telefonda)",
+  "boardIntro": "İkiniz için bir masa oyunu. Zar atarsınız, taşınız ilerler; geldiğiniz kare ya da çektiğiniz kart ikinize küçük, sıcak bir şey söyler.",
+  "boardRules": "Sırayla zar atılır. Yapılan her kart ve kare alev kazandırır; seçtiğiniz hedefe ilk ulaşan kazanır ve final kartını açar.\nHer kartta Pas hakkı vardır, puan götürmez ama hiçbir şey de kaybettirmez. Bir kez Başka kart çekebilirsiniz. Cesaret kartlarının içkisiz, aynı eğlencede bir alternatifi var.",
+  "boardLength": "Ne kadar sürsün?",
+  "boardLengthShort": "Kısa · 20 alev",
+  "boardLengthMid": "Orta · 30 alev",
+  "boardLengthLong": "Uzun · 45 alev",
+  "boardOpen": "Oyunu kur",
+  "boardTestOpen": "Test oyununu kur",
+  "boardConsent": "Her an Pas diyebilir, oyunu bitirebilirsiniz.",
+  "boardTestSeat": "Oyuncu {seat}",
+  "@boardTestSeat": {
+    "placeholders": {
+      "seat": {
+        "type": "String"
+      }
+    }
+  },
+  "boardTestActing": "Oynayan:",
+  "boardTurnNow": "Sıra sende",
+  "boardAlev": "{alev}/{target} alev",
+  "@boardAlev": {
+    "placeholders": {
+      "alev": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "boardLobbyLine": "İkiniz de hazır olunca oyun başlar; ilk zarı kimin atacağını oyun seçer.",
+  "boardReadyYes": "hazır",
+  "boardReadyNo": "bekleniyor",
+  "boardReady": "Hazırım",
+  "boardNotReady": "Hazır değilim",
+  "boardInvite": "{name} oyuna çağır",
+  "@boardInvite": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boardInviteSent": "Davet gitti",
+  "boardInvitedBy": "{name} seni Ateş Yolu’na çağırıyor",
+  "@boardInvitedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boardRoll": "Zarı at",
+  "boardRollAs": "{name} için zarı at",
+  "@boardRollAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boardWaitingRoll": "Sıra {name} için · zarı bekleniyor",
+  "@boardWaitingRoll": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boardWaitingResolve": "{name} bu kartı oynuyor…",
+  "@boardWaitingResolve": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boardGained": "{name} +{gain} alev",
+  "@boardGained": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "gain": {
+        "type": "int"
+      }
+    }
+  },
+  "boardAgainLine": "{name} bir kez daha atıyor",
+  "@boardAgainLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boardDeckAtes": "Ateş kartı",
+  "boardDeckSoru": "Soru kartı",
+  "boardDeckCesaret": "Cesaret kartı",
+  "boardDeckPoz": "Yakın poz",
+  "boardCage": "Kafes",
+  "boardCageWait": "{name} Kafes’te: bir çift atarsa çıkar, değilse bir tur daha bekler.",
+  "@boardCageWait": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boardFirstEyebrow": "İlk zar",
+  "boardFirst": "Oyun başladı. İlk zar {name} için.",
+  "@boardFirst": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boardMovedBack": "{steps} kare geri gittin",
+  "@boardMovedBack": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "boardMovedForward": "{steps} kare ileri gittin",
+  "@boardMovedForward": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "boardStartBonus": "Başlangıç’tan geçtin: +{bonus} alev",
+  "@boardStartBonus": {
+    "placeholders": {
+      "bonus": {
+        "type": "int"
+      }
+    }
+  },
+  "boardMinutes": "{minutes} dakika",
+  "@boardMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "boardAltLabel": "İçkisiz alternatif",
+  "boardDone": "Yaptık",
+  "boardAlt": "Alternatif",
+  "boardSip": "{sip} yudum",
+  "@boardSip": {
+    "placeholders": {
+      "sip": {
+        "type": "int"
+      }
+    }
+  },
+  "boardRedraw": "Başka kart",
+  "boardSkip": "Pas",
+  "boardOk": "Devam",
+  "boardWinner": "{name} kazandı",
+  "@boardWinner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boardFinalCard": "Final kartı",
+  "boardNewGame": "Yeni oyun",
+  "boardLeaveTitle": "Oyunu bitir?",
+  "boardLeaveBody": "Oyun ikiniz için de biter. İstediğiniz zaman yenisini kurabilirsiniz.",
+  "boardLeaveConfirm": "Bitir",
+  "boardJoin": "Geliyorum"
 }

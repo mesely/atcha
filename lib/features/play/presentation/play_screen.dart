@@ -11,6 +11,7 @@ import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../board/board_entry.dart';
 import '../../dates/presentation/ideas/date_ideas_controller.dart';
 import '../../duel/duel_data.dart';
 import '../../guides/presentation/guide_providers.dart';
@@ -239,6 +240,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
           // next step: a topic, where you are in it, one tap to play.
           // Haftanın Quizi heads the page until this week's is played.
           padded(const QuizEntry.top()),
+          padded(const BoardEntry()),
           padded(const MonthlyReviewEntryCard()),
           const SizedBox(height: 12),
           // 1.2: the "how much time do you have?" chips are gone (owner

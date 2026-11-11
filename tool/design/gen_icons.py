@@ -158,6 +158,25 @@ V = [
         ('ask', 'chatCircleDots', 'Kendi sorunu sor.'),
         ('steps', 'stack', None),
     ]),
+    ('Ateş Yolu board squares', [
+        ('boardFlame', 'fire', None),
+        ('boardKiss', 'heartStraight', None),
+        ('boardHand', 'handHeart', None),
+        ('boardEye', 'eye', None),
+        ('boardWine', 'wine', None),
+        ('boardDice', 'diceFive', None),
+        ('boardSwap', 'arrowsLeftRight', None),
+        ('boardBack', 'arrowArcLeft', None),
+        ('boardForward', 'arrowArcRight', None),
+        ('boardAgain', 'arrowClockwise', None),
+        ('boardCards', 'cards', None),
+        ('boardRest', 'coffee', None),
+        ('boardLock', 'lock', None),
+        ('boardMusic', 'musicNotes', None),
+        ('boardFeather', 'feather', None),
+        ('boardCrown', 'crown', None),
+        ('boardSparkle', 'sparkle', None),
+    ]),
 ]
 
 out = []

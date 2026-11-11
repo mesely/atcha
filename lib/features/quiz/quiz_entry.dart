@@ -8,6 +8,7 @@ import '../../app/router.dart';
 import '../../core/time/clock.dart';
 import '../../design/art/art.dart';
 import '../../design/design.dart';
+import '../board/board_data.dart';
 import '../session/presentation/session_controller.dart';
 import '../weekly_game/deep_game_card.dart';
 import 'quiz_data.dart';
@@ -70,10 +71,12 @@ class QuizInviteListener extends ConsumerStatefulWidget {
 class _QuizInviteListenerState extends ConsumerState<QuizInviteListener> {
   String? _couple;
   StreamSubscription<void>? _sub;
+  StreamSubscription<void>? _board;
 
   @override
   void dispose() {
     unawaited(_sub?.cancel());
+    unawaited(_board?.cancel());
     super.dispose();
   }
 
@@ -81,6 +84,22 @@ class _QuizInviteListenerState extends ConsumerState<QuizInviteListener> {
     if (couple == null || couple == _couple) return;
     _couple = couple;
     unawaited(_sub?.cancel());
+    // Ateş Yolu's call arrives the same way.
+    unawaited(_board?.cancel());
+    _board = ref.read(boardSignalProvider).invites(couple).listen((_) {
+      if (!mounted) return;
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          key: const ValueKey('board-invite-arrived'),
+          duration: const Duration(seconds: 8),
+          content: Text(context.l10n.boardInvitedBy(partner)),
+          action: SnackBarAction(
+            label: context.l10n.boardJoin,
+            onPressed: () => unawaited(context.push(Routes.board)),
+          ),
+        ),
+      );
+    });
     _sub = ref.read(quizSignalProvider).invites(couple).listen((_) {
       if (!mounted) return;
       final messenger = ScaffoldMessenger.maybeOf(context);

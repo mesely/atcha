@@ -256,6 +256,25 @@ abstract final class AtchaIcons {
   static const IconData ask = FPhosphorIcons.chatCircleDots;
   static const IconData steps = FPhosphorIcons.stack;
 
+  // Ateş Yolu board squares
+  static const IconData boardFlame = FPhosphorIcons.fire;
+  static const IconData boardKiss = FPhosphorIcons.heartStraight;
+  static const IconData boardHand = FPhosphorIcons.handHeart;
+  static const IconData boardEye = FPhosphorIcons.eye;
+  static const IconData boardWine = FPhosphorIcons.wine;
+  static const IconData boardDice = FPhosphorIcons.diceFive;
+  static const IconData boardSwap = FPhosphorIcons.arrowsLeftRight;
+  static const IconData boardBack = FPhosphorIcons.arrowArcLeft;
+  static const IconData boardForward = FPhosphorIcons.arrowArcRight;
+  static const IconData boardAgain = FPhosphorIcons.arrowClockwise;
+  static const IconData boardCards = FPhosphorIcons.cards;
+  static const IconData boardRest = FPhosphorIcons.coffee;
+  static const IconData boardLock = FPhosphorIcons.lock;
+  static const IconData boardMusic = FPhosphorIcons.musicNotes;
+  static const IconData boardFeather = FPhosphorIcons.feather;
+  static const IconData boardCrown = FPhosphorIcons.crown;
+  static const IconData boardSparkle = FPhosphorIcons.sparkle;
+
   // Fill: selected and active states.
   static const IconData todayFill = FPhosphorFillIcons.sunDim;
   static const IconData playFill = FPhosphorFillIcons.puzzlePiece;

@@ -11999,6 +11999,348 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Finali yazı tura seçti. Sizce doğru mu seçti?'**
   String get quizChampionCoin;
+
+  /// No description provided for @boardTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ateş Yolu'**
+  String get boardTitle;
+
+  /// No description provided for @boardTestTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ateş Yolu · test'**
+  String get boardTestTitle;
+
+  /// No description provided for @boardEntryLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz için, yetişkinlere: zarlar, kartlar ve yükselen bir ateş.'**
+  String get boardEntryLine;
+
+  /// No description provided for @boardTestEntry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Test modu (iki oyuncu bu telefonda)'**
+  String get boardTestEntry;
+
+  /// No description provided for @boardIntro.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz için bir masa oyunu. Zar atarsınız, taşınız ilerler; geldiğiniz kare ya da çektiğiniz kart ikinize küçük, sıcak bir şey söyler.'**
+  String get boardIntro;
+
+  /// No description provided for @boardRules.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sırayla zar atılır. Yapılan her kart ve kare alev kazandırır; seçtiğiniz hedefe ilk ulaşan kazanır ve final kartını açar.\nHer kartta Pas hakkı vardır, puan götürmez ama hiçbir şey de kaybettirmez. Bir kez Başka kart çekebilirsiniz. Cesaret kartlarının içkisiz, aynı eğlencede bir alternatifi var.'**
+  String get boardRules;
+
+  /// No description provided for @boardLength.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne kadar sürsün?'**
+  String get boardLength;
+
+  /// No description provided for @boardLengthShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısa · 20 alev'**
+  String get boardLengthShort;
+
+  /// No description provided for @boardLengthMid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Orta · 30 alev'**
+  String get boardLengthMid;
+
+  /// No description provided for @boardLengthLong.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzun · 45 alev'**
+  String get boardLengthLong;
+
+  /// No description provided for @boardOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyunu kur'**
+  String get boardOpen;
+
+  /// No description provided for @boardTestOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Test oyununu kur'**
+  String get boardTestOpen;
+
+  /// No description provided for @boardConsent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her an Pas diyebilir, oyunu bitirebilirsiniz.'**
+  String get boardConsent;
+
+  /// No description provided for @boardTestSeat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyuncu {seat}'**
+  String boardTestSeat(String seat);
+
+  /// No description provided for @boardTestActing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oynayan:'**
+  String get boardTestActing;
+
+  /// No description provided for @boardTurnNow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıra sende'**
+  String get boardTurnNow;
+
+  /// No description provided for @boardAlev.
+  ///
+  /// In tr, this message translates to:
+  /// **'{alev}/{target} alev'**
+  String boardAlev(int alev, int target);
+
+  /// No description provided for @boardLobbyLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de hazır olunca oyun başlar; ilk zarı kimin atacağını oyun seçer.'**
+  String get boardLobbyLine;
+
+  /// No description provided for @boardReadyYes.
+  ///
+  /// In tr, this message translates to:
+  /// **'hazır'**
+  String get boardReadyYes;
+
+  /// No description provided for @boardReadyNo.
+  ///
+  /// In tr, this message translates to:
+  /// **'bekleniyor'**
+  String get boardReadyNo;
+
+  /// No description provided for @boardReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazırım'**
+  String get boardReady;
+
+  /// No description provided for @boardNotReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazır değilim'**
+  String get boardNotReady;
+
+  /// No description provided for @boardInvite.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} oyuna çağır'**
+  String boardInvite(String name);
+
+  /// No description provided for @boardInviteSent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davet gitti'**
+  String get boardInviteSent;
+
+  /// No description provided for @boardInvitedBy.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} seni Ateş Yolu’na çağırıyor'**
+  String boardInvitedBy(String name);
+
+  /// No description provided for @boardRoll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zarı at'**
+  String get boardRoll;
+
+  /// No description provided for @boardRollAs.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} için zarı at'**
+  String boardRollAs(String name);
+
+  /// No description provided for @boardWaitingRoll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıra {name} için · zarı bekleniyor'**
+  String boardWaitingRoll(String name);
+
+  /// No description provided for @boardWaitingResolve.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} bu kartı oynuyor…'**
+  String boardWaitingResolve(String name);
+
+  /// No description provided for @boardGained.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} +{gain} alev'**
+  String boardGained(String name, int gain);
+
+  /// No description provided for @boardAgainLine.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} bir kez daha atıyor'**
+  String boardAgainLine(String name);
+
+  /// No description provided for @boardDeckAtes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ateş kartı'**
+  String get boardDeckAtes;
+
+  /// No description provided for @boardDeckSoru.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soru kartı'**
+  String get boardDeckSoru;
+
+  /// No description provided for @boardDeckCesaret.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cesaret kartı'**
+  String get boardDeckCesaret;
+
+  /// No description provided for @boardDeckPoz.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakın poz'**
+  String get boardDeckPoz;
+
+  /// No description provided for @boardCage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kafes'**
+  String get boardCage;
+
+  /// No description provided for @boardCageWait.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} Kafes’te: bir çift atarsa çıkar, değilse bir tur daha bekler.'**
+  String boardCageWait(String name);
+
+  /// No description provided for @boardFirstEyebrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk zar'**
+  String get boardFirstEyebrow;
+
+  /// No description provided for @boardFirst.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyun başladı. İlk zar {name} için.'**
+  String boardFirst(String name);
+
+  /// No description provided for @boardMovedBack.
+  ///
+  /// In tr, this message translates to:
+  /// **'{steps} kare geri gittin'**
+  String boardMovedBack(int steps);
+
+  /// No description provided for @boardMovedForward.
+  ///
+  /// In tr, this message translates to:
+  /// **'{steps} kare ileri gittin'**
+  String boardMovedForward(int steps);
+
+  /// No description provided for @boardStartBonus.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlangıç’tan geçtin: +{bonus} alev'**
+  String boardStartBonus(int bonus);
+
+  /// No description provided for @boardMinutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'{minutes} dakika'**
+  String boardMinutes(int minutes);
+
+  /// No description provided for @boardAltLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'İçkisiz alternatif'**
+  String get boardAltLabel;
+
+  /// No description provided for @boardDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaptık'**
+  String get boardDone;
+
+  /// No description provided for @boardAlt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alternatif'**
+  String get boardAlt;
+
+  /// No description provided for @boardSip.
+  ///
+  /// In tr, this message translates to:
+  /// **'{sip} yudum'**
+  String boardSip(int sip);
+
+  /// No description provided for @boardRedraw.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka kart'**
+  String get boardRedraw;
+
+  /// No description provided for @boardSkip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pas'**
+  String get boardSkip;
+
+  /// No description provided for @boardOk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam'**
+  String get boardOk;
+
+  /// No description provided for @boardWinner.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} kazandı'**
+  String boardWinner(String name);
+
+  /// No description provided for @boardFinalCard.
+  ///
+  /// In tr, this message translates to:
+  /// **'Final kartı'**
+  String get boardFinalCard;
+
+  /// No description provided for @boardNewGame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni oyun'**
+  String get boardNewGame;
+
+  /// No description provided for @boardLeaveTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyunu bitir?'**
+  String get boardLeaveTitle;
+
+  /// No description provided for @boardLeaveBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyun ikiniz için de biter. İstediğiniz zaman yenisini kurabilirsiniz.'**
+  String get boardLeaveBody;
+
+  /// No description provided for @boardLeaveConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitir'**
+  String get boardLeaveConfirm;
+
+  /// No description provided for @boardJoin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geliyorum'**
+  String get boardJoin;
 }
 
 class _AppLocalizationsDelegate
