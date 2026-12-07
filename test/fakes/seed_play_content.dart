@@ -458,7 +458,7 @@ abstract final class SeedPlayContent {
       'pack_id': 'iletisim',
       'category': 'communication',
       'title': {
-        'tr': 'İki dakika, kesintisiz',
+        'tr': 'Sözün kesilmeden',
         'en': 'Two minutes, uninterrupted',
       },
       'subtitle': {
@@ -1888,7 +1888,7 @@ abstract final class SeedPlayContent {
       'pack_id': 'gelecek',
       'category': 'conversation',
       'title': {
-        'tr': 'Tatilin ilk on dakikası',
+        'tr': 'Tatile ilk adım',
         'en': 'The first ten minutes of a holiday',
       },
       'subtitle': {

@@ -29,6 +29,7 @@
 - Eski Bugün parçaları (satırlar, ray, kapanış kâğıdı, ayrı yolculuk kartı, davet kartı), seviye atlama kutlaması, Keşfet zaman çipleri, kullanılmayan Keşfet kartları (hub_cards), cevap uzunluğu ölçeri ve her dilde ~330 kullanılmayan metin.
 
 ### Veritabanı
+- `20261207000200_v130_no_minutes`: "Bir dakikalık randevu" → "Kısacık bir randevu"; yolculuk alt başlıklarından "Beş günde", ilk adım notundan "iki dakika" kalktı.
 - `20261207000100_v130_today_talk`: tam gün yalnızca ısınma + soru ile sayılır; yolculuk günün konusundan farklı bir başlık seçer; Konuş geçmişi son mesaja göre sıralanır.
 
 ## 1.2.0+58 — Atchapoly tek ya da iki telefonda (2026-11-11)
