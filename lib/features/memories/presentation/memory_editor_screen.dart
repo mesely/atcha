@@ -9,6 +9,7 @@ import '../../../core/time/clock.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../dates/presentation/ideas/date_ideas_controller.dart';
+import '../../question/presentation/widgets/session_faces.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/photo_picker.dart';
 import '../data/photo_processor.dart';
@@ -18,6 +19,7 @@ import 'plan_memory_import.dart';
 import 'widgets/busy_button.dart';
 import 'widgets/memory_category.dart';
 import 'widgets/memory_photos.dart';
+import 'widgets/memory_week.dart';
 
 export 'widgets/memory_category.dart' show memoryCategoryName;
 
@@ -86,7 +88,7 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
   Future<void> _importPlan() async {
     final planId = await showAtchaBottomSheet<String>(
       context,
-      title: 'Planlardan aktar',
+      title: context.l10n.memoryImportPlan,
       builder: (c) => UncontrolledProviderScope(
         container: ProviderScope.containerOf(context),
         child: Consumer(
@@ -255,12 +257,15 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
 
   Future<void> _save() async {
     setState(() => _notice = null);
+    // A new memory may be this week's first: the streak as it stood before.
+    final before = widget.memoryId == null ? await memoryStreakNow(ref) : null;
     final ok = await _controller.save();
     if (!mounted) return;
     final s = ref.read(memoryEditorProvider(widget.memoryId)).value;
     if (ok) {
       Toast.show(context, context.l10n.memorySaved, kind: ToastKind.success);
-      _leave();
+      await celebrateMemoryWeek(context, ref, before);
+      if (mounted) _leave();
     } else if (s != null && s.saved && s.failedCount > 0) {
       setState(
         () => _notice = context.l10n.memoryPhotosPartialFail(s.failedCount),
@@ -297,7 +302,6 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final at = context.at;
     final async = ref.watch(memoryEditorProvider(widget.memoryId));
     // The memory is saved into the signed-in couple's space.
     ref.watch(sessionProvider);
@@ -336,7 +340,6 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
     final locale = Localizations.localeOf(context).toLanguageTag();
     final failedOnly = s.saved && s.failedCount > 0;
     final notice = _notice ?? s.failure?.message(l10n);
-    final labelStyle = AtType.cap.copyWith(color: at.ivory2);
 
     return PopScope(
       canPop: _leaving || !s.dirty || s.saving,
@@ -367,102 +370,70 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
                 ],
               )
             : BusyAtButton(
+                key: const ValueKey('memory-save'),
                 label: l10n.memorySave,
                 kind: AtButtonKind.canvas,
                 busy: s.saving,
-                onPressed: draft.isValid && (s.dirty || s.memoryId == null)
+                // Never a faded button: without a title it says what is
+                // missing; with nothing changed it simply closes.
+                onPressed: !draft.isValid
+                    ? () => setState(() => _notice = l10n.memoryTitleNeeded)
+                    : s.dirty || s.memoryId == null
                     ? _save
-                    : null,
+                    : _leave,
               ),
-        children: [
-          if (widget.memoryId == null) ...[
-            AtButton(
+        actions: [
+          if (widget.memoryId == null)
+            AtIconButton(
+              AtIcons.calendar,
               key: const ValueKey('import-plan'),
-              label: 'Planlardan aktar',
-              kind: AtButtonKind.ghost,
-              small: true,
-              expand: false,
-              icon: AtIcons.calendar,
+              semanticLabel: l10n.memoryImportPlan,
               onPressed: s.saving || _picking ? null : _importPlan,
             ),
-            const SizedBox(height: 20),
-          ],
-          _Labelled(
-            label: l10n.memoryFieldTitle,
-            child: AtField(
+        ],
+        children: [
+          const SizedBox(height: 10),
+          _MemoryPaper(
+            photos: _EditorPhotos(
+              state: s,
+              picking: _picking,
+              onAdd: () => _addPhotos(s),
+              onRemove: _controller.removePhoto,
+              onRetry: _controller.retryFailed,
+            ),
+            title: AtField(
               controller: _title,
-              onPaper: false,
               hint: l10n.memoryTitleHint,
               semanticLabel: l10n.memoryFieldTitle,
               maxLength: MemoryRules.titleMax,
               textCapitalization: TextCapitalization.sentences,
               textInputAction: TextInputAction.next,
-              onChanged: (v) => _edit((d) => d.copyWith(title: v)),
+              onChanged: (v) {
+                if (_notice != null) setState(() => _notice = null);
+                _edit((d) => d.copyWith(title: v));
+              },
             ),
-          ),
-          const SizedBox(height: 18),
-          _Labelled(
-            label: l10n.memoryFieldDate,
-            child: _DateRow(
+            date: _DateRow(
               label: l10n.memoryFieldDate,
               value: DateFormat.yMMMMd(locale).format(draft.happenedOn),
               onPressed: s.saving ? null : () => _pickDate(draft),
             ),
-          ),
-          const SizedBox(height: 22),
-          Text(l10n.memoryFieldCategory, style: labelStyle),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final c in MemoryCategory.values)
-                AtChip(
-                  memoryCategoryName(l10n, c),
-                  hue: AtHue.kraft,
-                  on: draft.category == c,
-                  onPressed: () => _edit((d) => d.copyWith(category: c)),
-                ),
-            ],
-          ),
-          AtSectionHeader(
-            l10n.memoryPhotosTitle,
-            meta: l10n.memoryPhotosCount(
-              s.photos.length,
-              MemoryRules.photosPerMemory,
+            kind: _KindChoice(
+              selected: draft.category,
+              onSelect: (c) => _edit((d) => d.copyWith(category: c)),
             ),
-            top: 30,
-            bottom: 12,
-          ),
-          GridView.count(
-            crossAxisCount: 3,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 12,
-            crossAxisSpacing: 12,
-            children: [
-              for (final (i, p) in s.photos.indexed)
-                EditorPhotoTile(
-                  key: ValueKey(p.isLocal ? p.key : p.remote!.id),
-                  photo: p,
-                  index: i,
-                  onRemove: s.saving ? null : () => _controller.removePhoto(p),
-                  onRetry: s.saving ? null : _controller.retryFailed,
-                ),
-              if (s.canAddPhotos)
-                AddPhotoTile(
-                  onPressed: s.saving || _picking ? null : () => _addPhotos(s),
-                ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          _Note(icon: AtIcons.key, text: l10n.memoryPhotoPrivacy),
-          const SizedBox(height: 28),
-          _Labelled(
-            label: l10n.memoryFieldLocation,
-            child: AtField(
+            story: AtField(
+              controller: _body,
+              hint: l10n.memoryBodyHint,
+              semanticLabel: l10n.memoryFieldBody,
+              maxLength: MemoryRules.bodyMax,
+              minLines: 4,
+              maxLines: 12,
+              textCapitalization: TextCapitalization.sentences,
+              onChanged: (v) => _edit((d) => d.copyWith(body: v)),
+            ),
+            place: AtField(
               controller: _location,
-              onPaper: false,
               icon: AtIcons.map,
               hint: l10n.memoryLocationHint,
               semanticLabel: l10n.memoryFieldLocation,
@@ -471,22 +442,73 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
               onChanged: (v) => _edit((d) => d.copyWith(locationLabel: v)),
             ),
           ),
-          const SizedBox(height: 8),
-          _Note(icon: AtIcons.info, text: l10n.memoryLocationNote),
-          const SizedBox(height: 22),
-          _Labelled(
-            label: l10n.memoryFieldBody,
-            child: AtField(
-              controller: _body,
-              onPaper: false,
-              hint: l10n.memoryBodyHint,
-              semanticLabel: l10n.memoryFieldBody,
-              maxLength: MemoryRules.bodyMax,
-              minLines: 5,
-              maxLines: 12,
-              textCapitalization: TextCapitalization.sentences,
-              onChanged: (v) => _edit((d) => d.copyWith(body: v)),
-            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The memory itself, as one taped paper: its photos on top, then its name,
+/// its day, its kind, its story and its place, and the two of you at the foot
+/// with who sees it.
+class _MemoryPaper extends StatelessWidget {
+  const _MemoryPaper({
+    required this.photos,
+    required this.title,
+    required this.date,
+    required this.kind,
+    required this.story,
+    required this.place,
+  });
+
+  final Widget photos;
+  final Widget title;
+  final Widget date;
+  final Widget kind;
+  final Widget story;
+  final Widget place;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final l10n = context.l10n;
+    final label = AtType.cap.copyWith(color: at.ink2);
+    Widget field(String name, Widget child, {double top = 16}) => Padding(
+      padding: EdgeInsets.only(top: top),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(name, style: label),
+          const SizedBox(height: 6),
+          child,
+        ],
+      ),
+    );
+    return AtPaper(
+      key: const ValueKey('memory-paper'),
+      padding: const EdgeInsets.fromLTRB(16, 18, 16, 18),
+      tapes: const [AtTapeSpec.centre(AtHue.kraft)],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          photos,
+          field(l10n.memoryFieldTitle, title, top: 20),
+          field(l10n.memoryFieldDate, date),
+          field(l10n.memoryFieldCategory, kind),
+          field(l10n.memoryFieldBody, story),
+          field(l10n.memoryFieldLocation, place),
+          const SizedBox(height: 18),
+          Row(
+            children: [
+              const SessionAvPair(size: 26, onPaper: true),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  l10n.memoryPrivacyNote,
+                  style: AtType.cap.copyWith(color: at.ink2),
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -494,30 +516,140 @@ class _MemoryEditorScreenState extends ConsumerState<MemoryEditorScreen> {
   }
 }
 
-/// A small label over a field, on the canvas.
-class _Labelled extends StatelessWidget {
-  const _Labelled({required this.label, required this.child});
+/// The kind of memory: six even pills on the paper, three to a row.
+class _KindChoice extends StatelessWidget {
+  const _KindChoice({required this.selected, required this.onSelect});
 
-  final String label;
-  final Widget child;
+  final MemoryCategory selected;
+  final ValueChanged<MemoryCategory> onSelect;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      Padding(
-        padding: const EdgeInsets.only(bottom: 6),
-        child: Text(
-          label,
-          style: AtType.cap.copyWith(color: context.at.ivory2),
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final at = context.at;
+    const kinds = MemoryCategory.values;
+    Widget pill(MemoryCategory c) {
+      final on = c == selected;
+      return AtchaPressable(
+        onPressed: () => onSelect(c),
+        semanticLabel: memoryCategoryName(l10n, c),
+        selected: on,
+        inMutuallyExclusiveGroup: true,
+        excludeChildSemantics: true,
+        borderRadius: BorderRadius.circular(22),
+        builder: (context, state) => Container(
+          height: 44,
+          alignment: Alignment.center,
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          decoration: ShapeDecoration(
+            color: on
+                ? at.hue(AtHue.kraft).ink
+                : at.ink.withValues(alpha: state.highlighted ? .1 : .05),
+            shape: StadiumBorder(
+              side: on
+                  ? BorderSide.none
+                  : BorderSide(color: at.ink.withValues(alpha: .18), width: 1.2),
+            ),
+          ),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              memoryCategoryName(l10n, c),
+              maxLines: 1,
+              style: AtType.cap.copyWith(
+                color: on ? const Color(0xFF2B0B17) : at.ink,
+                fontWeight: on ? FontWeight.w700 : FontWeight.w600,
+              ),
+            ),
+          ),
         ),
-      ),
-      child,
-    ],
-  );
+      );
+    }
+
+    Widget row(Iterable<MemoryCategory> cs) => Row(
+      children: [
+        for (final (i, c) in cs.indexed) ...[
+          if (i > 0) const SizedBox(width: 8),
+          Expanded(child: pill(c)),
+        ],
+      ],
+    );
+    return Column(
+      children: [
+        row(kinds.take(3)),
+        const SizedBox(height: 8),
+        row(kinds.skip(3)),
+      ],
+    );
+  }
 }
 
-/// The day, as a field that opens the date picker.
+/// The photos on the paper: one big well to pick from while there are none,
+/// then a grid of prints with a tile for more.
+class _EditorPhotos extends StatelessWidget {
+  const _EditorPhotos({
+    required this.state,
+    required this.picking,
+    required this.onAdd,
+    required this.onRemove,
+    required this.onRetry,
+  });
+
+  final MemoryEditorState state;
+  final bool picking;
+  final VoidCallback onAdd;
+  final ValueChanged<EditorPhoto> onRemove;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final at = context.at;
+    final s = state;
+    final add = s.saving || picking ? null : onAdd;
+    if (s.photos.isEmpty) return AddPhotoWell(onPressed: add);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: AtEyebrow(l10n.memoryPhotosTitle, onPaper: true),
+            ),
+            Text(
+              l10n.memoryPhotosCount(
+                s.photos.length,
+                MemoryRules.photosPerMemory,
+              ),
+              style: AtType.cap.copyWith(color: at.ink2),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        GridView.count(
+          crossAxisCount: 3,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: 10,
+          crossAxisSpacing: 10,
+          children: [
+            for (final (i, p) in s.photos.indexed)
+              EditorPhotoTile(
+                key: ValueKey(p.isLocal ? p.key : p.remote!.id),
+                photo: p,
+                index: i,
+                onRemove: s.saving ? null : () => onRemove(p),
+                onRetry: s.saving ? null : onRetry,
+              ),
+            if (s.canAddPhotos) AddPhotoTile(onPressed: add),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// The day, as a field on the paper that opens the date picker.
 class _DateRow extends StatelessWidget {
   const _DateRow({
     required this.label,
@@ -539,51 +671,30 @@ class _DateRow extends StatelessWidget {
       borderRadius: BorderRadius.circular(14),
       scaleOnPress: false,
       builder: (context, state) => Container(
-        constraints: const BoxConstraints(minHeight: 48),
+        constraints: const BoxConstraints(minHeight: 52),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
-          color: at.ivory.withValues(alpha: state.highlighted ? .12 : .08),
+          color: state.highlighted ? at.paper2 : at.paper2.withValues(alpha: .6),
           borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: at.ink.withValues(alpha: .1)),
         ),
         child: Row(
           children: [
-            AtIcon(AtIcons.calendar, size: 20, color: at.ivory2),
+            AtIcon(AtIcons.calendar, size: 20, color: at.ink2),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
                 value,
                 style: AtType.body.copyWith(
-                  color: at.ivory,
-                  fontWeight: FontWeight.w500,
+                  color: at.ink,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ),
-            AtIcon(AtIcons.chevD, size: 18, color: at.ivory3),
+            AtIcon(AtIcons.chevD, size: 18, color: at.ink3),
           ],
         ),
       ),
-    );
-  }
-}
-
-class _Note extends StatelessWidget {
-  const _Note({required this.icon, required this.text});
-
-  final String icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final at = context.at;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        AtIcon(icon, size: 18, color: at.ivory3),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Text(text, style: AtType.cap.copyWith(color: at.ivory3)),
-        ),
-      ],
     );
   }
 }

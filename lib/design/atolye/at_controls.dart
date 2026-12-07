@@ -51,6 +51,13 @@ class AtButton extends StatelessWidget {
     final at = context.at;
     final h = small ? 42.0 : 54.0;
     final r = h / 2;
+    // Daylight's gold at half strength still reads as gold on the yellow
+    // page: a main action that cannot be pressed yet is sand with a faint
+    // label instead, flat, so it never passes for a live one.
+    final sunOff =
+        onPressed == null &&
+        at.sun &&
+        (kind == AtButtonKind.ink || kind == AtButtonKind.canvas);
 
     final (
       Color bg,
@@ -58,6 +65,7 @@ class AtButton extends StatelessWidget {
       List<BoxShadow> shadow,
       Border? border,
     ) = switch (kind) {
+      _ when sunOff => (at.felt, at.ivory3, const <BoxShadow>[], null),
       // Daylight: the main action is honey gold with a dark brown label, so
       // it belongs to the yellow palette instead of carrying the wine of the
       // night look onto it (1.2, owner review).
@@ -168,7 +176,7 @@ class AtButton extends StatelessWidget {
       pressScale: 1,
       minSize: Size(small ? 48 : 54, 48),
       builder: (context, state) => Opacity(
-        opacity: onPressed == null ? .5 : 1,
+        opacity: onPressed == null && !sunOff ? .5 : 1,
         child: content(state.pressed),
       ),
     );

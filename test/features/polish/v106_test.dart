@@ -4,11 +4,6 @@ import 'package:atcha/core/realtime/broadcast_channels.dart';
 import 'package:atcha/features/discuss/data/typing_channel.dart';
 import 'package:atcha/features/duel/duel_data.dart';
 import 'package:atcha/features/duel/duel_screen.dart';
-import 'package:atcha/features/guides/domain/guide.dart';
-import 'package:atcha/features/guides/presentation/guide_providers.dart';
-import 'package:atcha/features/guides/presentation/guides_screen.dart';
-import 'package:atcha/features/play/domain/game_session.dart';
-import 'package:atcha/features/play/presentation/session_screen.dart';
 import 'package:atcha/features/question/domain/activity_item.dart';
 import 'package:atcha/features/question/domain/answer_rules.dart';
 import 'package:flutter/material.dart';
@@ -16,44 +11,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
-import '../../fakes/fake_play_repository.dart';
 import '../../helpers/pump.dart';
 import '../play/play_test_harness.dart';
 
 Map<String, Object?> _t(String s) => {'tr': s, 'en': s};
-
-/// A Sırala round: three ranking items of four options each.
-GameSession siralaRound() => GameSession.fromJson({
-  'id': 'act-s',
-  'game_type_id': 'sirala',
-  'pack_id': 'romantik',
-  'created_at': '2026-10-12T18:00:00Z',
-  'completed_at': null,
-  'created_by_me': true,
-  'items': [
-    for (var i = 0; i < 3; i++)
-      {
-        'id': 'r-$i',
-        'position': i,
-        'format': 'rank',
-        'mode': 'match',
-        'allow_prediction': false,
-        'prompt': _t('Romantik bir akşam için sırala $i'),
-        'options': [
-          {'id': 'a', 'label': _t('Işık')},
-          {'id': 'b', 'label': _t('Müzik')},
-          {'id': 'c', 'label': _t('Yemek')},
-          {'id': 'd', 'label': _t('Sohbet')},
-        ],
-        'tone': 'light',
-        'my_answered': false,
-        'partner_answered': false,
-        'revealed': false,
-        'my_opened': false,
-        'partner_opened': false,
-      },
-  ],
-});
 
 Future<void> settle(WidgetTester tester, {int frames = 10}) async {
   for (var i = 0; i < frames; i++) {
@@ -143,56 +104,6 @@ class CountingSignal implements DuelSignal {
 }
 
 void main() {
-  group('Sırala', () {
-    testWidgets('opening answers nothing; only a confirmed order is sent', (
-      tester,
-    ) async {
-      final kit = PlayKit(
-        play: FakePlayRepository(sessions: {'act-s': siralaRound()}),
-      );
-      await pumpPlay(tester, kit, const SessionScreen(activityId: 'act-s'));
-      // Plenty of time for any automatic send (quick rounds send after 230 ms).
-      await settle(tester, frames: 30);
-      List<Map<String, Object?>> submits() => [
-        for (final c in kit.server.calls)
-          if (c.$1 == 'submit_answer') c.$2,
-      ];
-      expect(submits(), isEmpty, reason: 'no automatic selection');
-      expect(find.text('1/3'), findsOneWidget, reason: 'no automatic progress');
-      expect(find.byKey(const ValueKey('rank-confirm')), findsOneWidget);
-
-      // Reordering is a draft: still nothing sent.
-      await tester.tap(find.bySemanticsLabel('Aşağı taşı').first);
-      await settle(tester);
-      expect(submits(), isEmpty);
-      expect(find.text('1/3'), findsOneWidget);
-
-      // The person confirms: the round moves on; the order is a draft until
-      // the round is sent.
-      await tester.tap(find.byKey(const ValueKey('rank-confirm')));
-      await settle(tester);
-      expect(find.text('2/3'), findsOneWidget);
-      // The next item starts unanswered too.
-      await settle(tester, frames: 20);
-      expect(submits(), isEmpty);
-      await tester.ensureVisible(find.byKey(const ValueKey('rank-confirm')));
-      await tester.tap(find.byKey(const ValueKey('rank-confirm')));
-      await settle(tester);
-      await tester.ensureVisible(find.byKey(const ValueKey('rank-confirm')));
-      await tester.tap(find.byKey(const ValueKey('rank-confirm')));
-      await settle(tester);
-      expect(find.text('3/3'), findsOneWidget);
-      await tester.tap(find.text('Gönder'));
-      await settle(tester);
-      expect(submits(), hasLength(3));
-      expect(submits().first['p_item'], 'r-0');
-      expect(submits().first['p_value'], {
-        'rank': ['b', 'a', 'c', 'd'],
-      });
-      expect(tester.takeException(), isNull);
-    });
-  });
-
   group('Kaç Kalp?', () {
     final hearts = ActivityItem.fromJson({
       'id': 'h',
@@ -322,43 +233,5 @@ void main() {
         await client.dispose();
       },
     );
-  });
-
-  testWidgets('Yolculuklar builds only the journeys near the screen', (
-    tester,
-  ) async {
-    final categories = [for (final c in GuideCategory.values) c.name];
-    final guides = GuideCatalog.fromJson({
-      'guides': [
-        for (var i = 0; i < 44; i++)
-          {
-            'id': 'g_$i',
-            'title': {'tr': 'Yolculuk $i'},
-            'category': categories[i % categories.length],
-            'minutes': 5,
-            'intro': {},
-            'subtitle': {},
-          },
-      ],
-    });
-    await pumpScreen(
-      tester,
-      ProviderScope(
-        overrides: [
-          ...await PlayKit().overrides(),
-          guideCatalogProvider.overrideWith((ref) async => guides),
-        ],
-        child: const GuidesScreen(),
-      ),
-    );
-    await settle(tester, frames: 5);
-    final built = find.byType(GuideRow).evaluate().length;
-    debugPrint('GUIDE ROWS BUILT ON OPEN: $built of 43');
-    expect(built, lessThan(15));
-    // Scrolling down still reaches the last ones.
-    await tester.drag(find.byType(Scrollable).first, const Offset(0, -6000));
-    await settle(tester, frames: 3);
-    expect(find.byType(GuideRow), findsWidgets);
-    expect(tester.takeException(), isNull);
   });
 }

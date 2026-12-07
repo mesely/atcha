@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import '../../../../design/design.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../guides/domain/guide.dart';
-import '../../../premium/presentation/widgets/atcha_plus_pill.dart';
 
 /// The world (tint and ink) of a game family by catalog id.
 AtchaFamilyWorld familyWorld(BuildContext context, String gameId) =>
@@ -51,46 +50,6 @@ double textGrowth(BuildContext context, {double max = 2}) =>
 /// wide screens.
 double hubSide(BuildContext context, {double maxWidth = AtchaSpace.hub}) => math
     .max(AtchaSpace.gutter, (MediaQuery.sizeOf(context).width - maxWidth) / 2);
-
-/// A small champagne lock in a dark disc: premium, never a blocker.
-class LockBadge extends StatelessWidget {
-  const LockBadge({super.key, this.size = 28, this.label});
-
-  final double size;
-
-  /// Shown beside the lock ("Premium").
-  final String? label;
-
-  @override
-  Widget build(BuildContext context) {
-    return const AtchaPlusPill(dense: true);
-  }
-}
-
-/// The lock on a topic medallion: a small champagne lock in a wine disc,
-/// sitting on the ring. The word ("Premium") is in the semantics label.
-class LockDot extends StatelessWidget {
-  const LockDot({super.key, this.size = 24});
-
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return ExcludeSemantics(
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: colors.backgroundPrimary,
-          border: Border.all(color: colors.champagne, width: 1.25),
-        ),
-        child: Icon(AtchaIcons.lock, size: size * 0.5, color: colors.champagne),
-      ),
-    );
-  }
-}
 
 /// A row of quiet metadata: glyph + text pairs separated by space.
 class MetaRow extends StatelessWidget {

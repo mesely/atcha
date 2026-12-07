@@ -1,0 +1,5784 @@
+[
+{
+"id": "v120_n3_ai_by_01",
+"pack_id": "aile",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, iş değiştirmek gibi önemli kararları ailesi onaylamadan vermiyor."
+},
+{
+"id": "v120_n3_ai_by_02",
+"pack_id": "aile",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, ailesinin mesaj grubunu sessize alıyor; haftada bir bakıp herkese toplu cevap veriyor."
+},
+{
+"id": "v120_n3_ai_by_05",
+"pack_id": "aile",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, kardeşiyle küs olduğu için bu bayram aile evine gitmiyor; sevgilisinin gitmesini de istemiyor."
+},
+{
+"id": "v120_n3_ai_by_07",
+"pack_id": "aile",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, bir akrabasının sevgilisine yaptığı iğneleyici espriye o an ses çıkarmıyor; ertesi gün akrabasını arayıp konuşuyor."
+},
+{
+"id": "v120_n3_ai_by_08",
+"pack_id": "aile",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, bayramın ilk gününü her yıl kendi ailesiyle geçirmek istiyor; sevgilisinin ailesine hep ikinci gün gidiliyor."
+},
+{
+"id": "v120_n3_ai_fe_01",
+"pack_id": "aile",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerin ailesinden hangi güzel huyu almış, sence?"
+},
+{
+"id": "v120_n3_ai_fe_03",
+"pack_id": "aile",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerin sevdiklerine sahip çıkarken en çok neyini seviyorsun?"
+},
+{
+"id": "v120_n3_ai_fe_04",
+"pack_id": "aile",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerin büyüklerle ya da çocuklarla konuşurken onda hangi güzel yanı görüyorsun?"
+},
+{
+"id": "v120_n3_ai_gs_03",
+"pack_id": "aile",
+"game_type_id": null,
+"format": "text",
+"p": "Ailende herkese normal gelen ama dışarıdan tuhaf görünen bir alışkanlık hangisi?"
+},
+{
+"id": "v120_n3_ai_hg_01",
+"pack_id": "aile",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz aile ziyaretlerinde kapıda vedalaşmayı daha çok uzatır?"
+},
+{
+"id": "v120_n3_ai_hg_02",
+"pack_id": "aile",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz çocukken daha yaramazdı?"
+},
+{
+"id": "v120_n3_ai_hg_04",
+"pack_id": "aile",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz eski aile fotoğraflarına bakarken daha çabuk duygulanır?"
+},
+{
+"id": "v120_n3_ai_hg_06",
+"pack_id": "aile",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz aile büyüklerinin telefon dertlerini daha sabırla çözer?"
+},
+{
+"id": "v120_n3_ai_hg_07",
+"pack_id": "aile",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz aile buluşmalarında herkesi daha çok güldürür?"
+},
+{
+"id": "v120_n3_ai_hg_08",
+"pack_id": "aile",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz akrabalardan kimin kimin nesi olduğunu daha iyi bilir?"
+},
+{
+"id": "v120_n3_ai_ht_02",
+"pack_id": "aile",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Seçme şansın olsa: evin en büyük çocuğu mu, en küçüğü mü?"
+},
+{
+"id": "v120_n3_ai_ht_05",
+"pack_id": "aile",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Ailenle tartışınca: hemen konuşup kapatmak mı, önce sakinleşmek mi?"
+},
+{
+"id": "v120_n3_ai_ht_07",
+"pack_id": "aile",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Ailenin “büyüyünce anlarsın” dediği şeyler için bugün ne dersin?"
+},
+{
+"id": "v120_n3_ai_ht_08",
+"pack_id": "aile",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Ailenden uzak bir şehirde yaşamak sana daha çok ne hissettirir?"
+},
+{
+"id": "v120_n3_ai_ht_11",
+"pack_id": "aile",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Çocukken eve misafir gelince: ortalıkta mıydın, odana mı kaçardın?"
+},
+{
+"id": "v120_n3_ai_md_01",
+"pack_id": "aile",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Çocukken seni en çok kim şımartırdı, nasıl?"
+},
+{
+"id": "v120_n3_ai_md_03",
+"pack_id": "aile",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Ailende en çok kime benziyorsun, hangi yönünle?"
+},
+{
+"id": "v120_n3_ai_md_04",
+"pack_id": "aile",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Ailenin yanındaki hâlinle benim yanımdaki hâlin arasındaki en büyük fark ne?"
+},
+{
+"id": "v120_n3_ai_md_05",
+"pack_id": "aile",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Büyüdüğün evde sevgi en çok nasıl gösterilirdi?"
+},
+{
+"id": "v120_n3_ai_md_06",
+"pack_id": "aile",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Çocukken üzüldüğünde evde sana en çok ne iyi gelirdi?"
+},
+{
+"id": "v120_n3_ai_md_07",
+"pack_id": "aile",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Ailene hiç söyleyemediğin ama söylemek istediğin bir teşekkür var mı?"
+},
+{
+"id": "v120_n3_ai_md_09",
+"pack_id": "aile",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Ailende büyüklerden dinlediğin hangi hikâye hâlâ içine dokunuyor?"
+},
+{
+"id": "v120_n3_an_fe_01",
+"pack_id": "anilar",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin ilk günlerden beri hiç değişmeyen güzel bir yanı ne?"
+},
+{
+"id": "v120_n3_an_fe_03",
+"pack_id": "anilar",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin seni en güzel şaşırttığı an hangisiydi?"
+},
+{
+"id": "v120_n3_an_gs_01",
+"pack_id": "anilar",
+"game_type_id": null,
+"format": "text",
+"p": "Fotoğrafını hiç çekmediğimiz ama unutmadığın an hangisi?"
+},
+{
+"id": "v120_n3_an_gs_02",
+"pack_id": "anilar",
+"game_type_id": null,
+"format": "text",
+"p": "İçinden \"bu iş ciddi\" dediğin ilk an hangisiydi?"
+},
+{
+"id": "v120_n3_an_hg_01",
+"pack_id": "anilar",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir yerden geçerken “Burada şunu yapmıştık” diye başlar?"
+},
+{
+"id": "v120_n3_an_hg_02",
+"pack_id": "anilar",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz ilk zamanlarda şimdi olduğundan çok daha çekingendi?"
+},
+{
+"id": "v120_n3_an_hg_05",
+"pack_id": "anilar",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir eşyayı “onun anısı var” diye bir türlü atamaz?"
+},
+{
+"id": "v120_n3_an_hg_08",
+"pack_id": "anilar",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz eski bir konuşmamızı kelimesi kelimesine hatırlar?"
+},
+{
+"id": "v120_n3_an_md_02",
+"pack_id": "anilar",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "İlk zamanlarda benimle buluşmaya giderken nasıl hazırlanırdın?"
+},
+{
+"id": "v120_n3_an_md_03",
+"pack_id": "anilar",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "İlk buluşmamızdan sonra eve dönerken aklından neler geçiyordu?"
+},
+{
+"id": "v120_n3_an_md_04",
+"pack_id": "anilar",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Dışarıdan küçük görünen ama bizim için dönüm noktası olan bir gün hangisi?"
+},
+{
+"id": "v120_n3_an_md_05",
+"pack_id": "anilar",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Zamanla aramızda daha da güzelleşen bir şey ne?"
+},
+{
+"id": "v120_n3_an_md_08",
+"pack_id": "anilar",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "“O gün seni daha da çok sevdim” dediğin bir an var mı?"
+},
+{
+"id": "v120_n3_an_md_09",
+"pack_id": "anilar",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Birlikte yaşadıklarımızdan hangisi seni en çok değiştirdi?"
+},
+{
+"id": "v120_n3_an_wd_02",
+"pack_id": "anilar",
+"game_type_id": null,
+"format": "text",
+"p": "Nasıl tanıştığımızı birine anlatırken en sevdiğin kısım hangisi?"
+},
+{
+"id": "v120_n3_an_wd_03",
+"pack_id": "anilar",
+"game_type_id": null,
+"format": "text",
+"p": "Bu yıl birlikte yaşadıklarımızdan hangisini yılın anısı seçerdin?"
+},
+{
+"id": "v120_n3_an_wd_05",
+"pack_id": "anilar",
+"game_type_id": null,
+"format": "text",
+"p": "Sana bizi hatırlatan bir koku ya da tat hangisi?"
+},
+{
+"id": "v120_n3_an_wd_06",
+"pack_id": "anilar",
+"game_type_id": null,
+"format": "text",
+"p": "Birlikte ilk kez yaptığımız şeylerden hangisi hâlâ aklında?"
+},
+{
+"id": "v120_n3_ar_by_03",
+"pack_id": "arzu",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisine yakınlığı takvime yazmayı öneriyor: \"Perşembe akşamı bizim, başka plan yok.\""
+},
+{
+"id": "v120_n3_ar_by_04",
+"pack_id": "arzu",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, yakınlaşmadan önce hep duş almak istiyor; sevgilisi bu yüzden anın hep kaçtığını söylüyor."
+},
+{
+"id": "v120_n3_ar_by_07",
+"pack_id": "arzu",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, yakın anlarda neyi sevdiğini hiç söylemiyor; \"konuşunca büyüsü bozuluyor\" diyor."
+},
+{
+"id": "v120_n3_ar_fe_02",
+"pack_id": "arzu",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin yakın anlarda gösterdiği hangi incelik aklında kaldı?"
+},
+{
+"id": "v120_n3_ar_fe_03",
+"pack_id": "arzu",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin rahatladığında ortaya çıkan hangi hâline bayılıyorsun?"
+},
+{
+"id": "v120_n3_ar_gs_02",
+"pack_id": "arzu",
+"game_type_id": null,
+"format": "text",
+"p": "En son ne zaman içinden \"keşke şimdi baş başa olsak\" dedin?"
+},
+{
+"id": "v120_n3_ar_hg_01",
+"pack_id": "arzu",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz öpüşmeyi daha çok uzatır?"
+},
+{
+"id": "v120_n3_ar_hg_02",
+"pack_id": "arzu",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz mesajlaşırken daha cesur olur?"
+},
+{
+"id": "v120_n3_ar_hg_03",
+"pack_id": "arzu",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz \"erken yatalım mı?\" derken aslında başka bir şey kasteder?"
+},
+{
+"id": "v120_n3_ar_hg_05",
+"pack_id": "arzu",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz \"bu gece uyumayalım\" deyip ilk uyuyakalır?"
+},
+{
+"id": "v120_n3_ar_hg_08",
+"pack_id": "arzu",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz ötekini hazırlanırken izlemeye doyamaz?"
+},
+{
+"id": "v120_n3_ar_ht_03",
+"pack_id": "arzu",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Canın çoğu zaman nasıl çeker: birden mi, yakınlaştıkça mı?"
+},
+{
+"id": "v120_n3_ar_ht_06",
+"pack_id": "arzu",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Canın istediğini nasıl belli edersin: söyleyerek mi, dokunarak mı?"
+},
+{
+"id": "v120_n3_ar_ht_12",
+"pack_id": "arzu",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Hangi gece daha güzel geçer: günlerdir beklenen mi, plansız olan mı?"
+},
+{
+"id": "v120_n3_ar_md_01",
+"pack_id": "arzu",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Gün içinde hangi anlarda içinden beni öpmek geçiyor?"
+},
+{
+"id": "v120_n3_ar_md_02",
+"pack_id": "arzu",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Seni en çabuk ne romantik havaya sokar?"
+},
+{
+"id": "v120_n3_ar_md_03",
+"pack_id": "arzu",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Canın istediği hâlde seni en çok ne frenliyor?"
+},
+{
+"id": "v120_n3_ar_md_04",
+"pack_id": "arzu",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Bir geceyi senin için \"çok güzeldi\" yapan şey genelde ne oluyor?"
+},
+{
+"id": "v120_n3_ar_md_06",
+"pack_id": "arzu",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Yıllar geçse de baş başayken aramızda neyin hiç değişmemesini isterdin?"
+},
+{
+"id": "v120_n3_ar_md_10",
+"pack_id": "arzu",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Arzunun azaldığı günlerde sana en çok ne iyi gelir?"
+},
+{
+"id": "v120_n3_ar_wb_01",
+"pack_id": "arzu",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevdiği kişiyle baş başa kalınca telefonunu tamamen kapatıyor; acil bir arama gelebilecek olsa bile."
+},
+{
+"id": "v120_n3_ar_wb_03",
+"pack_id": "arzu",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevdiği kişiyle en güzel gecelerini tarihleriyle bir deftere yazıyor; arada açıp birlikte okuyorlar."
+},
+{
+"id": "v120_n3_ar_wb_04",
+"pack_id": "arzu",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevdiği kişiyi çekici bulduğunu anında söylüyor; markette, otobüste, hatta ailesinin yanında bile."
+},
+{
+"id": "v120_n3_ar_wd_01",
+"pack_id": "arzu",
+"game_type_id": null,
+"format": "text",
+"p": "Beni öpmek için en sevdiğin bahane ne?"
+},
+{
+"id": "v120_n3_ar_wd_04",
+"pack_id": "arzu",
+"game_type_id": null,
+"format": "text",
+"p": "İlk öpüşmemizi hatırlayınca aklına ilk ne geliyor?"
+},
+{
+"id": "v120_n3_ar_wd_06",
+"pack_id": "arzu",
+"game_type_id": null,
+"format": "text",
+"p": "Hangi hâlim sana “gel buraya” dedirtiyor?"
+},
+{
+"id": "v120_n3_ar_wd_09",
+"pack_id": "arzu",
+"game_type_id": null,
+"format": "text",
+"p": "Seni baştan çıkarmak istesem işe nereden başlamalıyım?"
+},
+{
+"id": "v120_n3_ar_wd_10",
+"pack_id": "arzu",
+"game_type_id": null,
+"format": "text",
+"p": "Son zamanlarda aklına gelince gülümsediğin baş başa anımız hangisi?"
+},
+{
+"id": "v120_n3_ar_wh_01",
+"pack_id": "arzu",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Sabah öpücüğü: diş fırçalamadan mı, sonra mı?"
+},
+{
+"id": "v120_n3_ar_wh_02",
+"pack_id": "arzu",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Gece yarısı “uyudun mu?” mesajı: tatlı mı, tehlikeli mi?"
+},
+{
+"id": "v120_n3_ar_wh_03",
+"pack_id": "arzu",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Birkaç gün ayrı kalınca: hemen eve mi, önce bir yemeğe mi?"
+},
+{
+"id": "v120_n3_ar_wh_04",
+"pack_id": "arzu",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "En çekici hâlim: işime dalmışken mi, şakalaşırken mi?"
+},
+{
+"id": "v120_n3_ar_wh_05",
+"pack_id": "arzu",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Baş başa bir kaçamak: deniz kenarı mı, karlı bir dağ evi mi?"
+},
+{
+"id": "v120_n3_ar_wh_06",
+"pack_id": "arzu",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Öpüşmek: herkesin önünde de mi, sadece baş başayken mi?"
+},
+{
+"id": "v120_n3_ar_wh_08",
+"pack_id": "arzu",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Tembel bir pazar: kanepede mi, yatakta mı?"
+},
+{
+"id": "v120_n3_ar_wh_10",
+"pack_id": "arzu",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Yakın bir geceden sonra: biraz sohbet mi, hemen uyku mu?"
+},
+{
+"id": "v120_n3_be_by_01",
+"pack_id": "bizim_evde",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisiyle yaşadığı eve ona sormadan yeni bir halı alıyor; \"beğenmezsen değiştiririz\" diyor."
+},
+{
+"id": "v120_n3_be_by_03",
+"pack_id": "bizim_evde",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, misafire ikram ettiği tatlıyı pastaneden alıp tabağa diziyor; \"ellerine sağlık\" denince sesini çıkarmıyor."
+},
+{
+"id": "v120_n3_be_by_05",
+"pack_id": "bizim_evde",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, ev toplanmadan yatamıyor; yatmaya giden sevgilisini de \"beş dakika\" deyip toplamaya çağırıyor."
+},
+{
+"id": "v120_n3_be_fe_01",
+"pack_id": "bizim_evde",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin evde farkında olmadan yaptığı hangi şey seni gülümsetiyor?"
+},
+{
+"id": "v120_n3_be_fe_04",
+"pack_id": "bizim_evde",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin seni karşılarken yaptığı hangi şey hep hoşuna gider?"
+},
+{
+"id": "v120_n3_be_hg_02",
+"pack_id": "bizim_evde",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz misafir kapıdan çıkar çıkmaz pijamaya geçer?"
+},
+{
+"id": "v120_n3_be_hg_05",
+"pack_id": "bizim_evde",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz evde telefonla konuşurken odadan odaya tur atar?"
+},
+{
+"id": "v120_n3_be_hg_06",
+"pack_id": "bizim_evde",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir şeyi monte ettikten sonra artan vidaya bakıp \"bu nereden çıktı\" der?"
+},
+{
+"id": "v120_n3_be_hg_07",
+"pack_id": "bizim_evde",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir ev işini bitirince \"gel bak\" diye diğerini çağırıp gösterir?"
+},
+{
+"id": "v120_n3_be_hg_09",
+"pack_id": "bizim_evde",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz kumanda elindeyken ne izleneceğine bir türlü karar veremez?"
+},
+{
+"id": "v120_n3_be_hg_11",
+"pack_id": "bizim_evde",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz kahvaltı sofrasına sığmayacak kadar tabak çıkarır?"
+},
+{
+"id": "v120_n3_be_md_01",
+"pack_id": "bizim_evde",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Çocukken evde sana verilen ilk “büyük” görev neydi?"
+},
+{
+"id": "v120_n3_be_md_02",
+"pack_id": "bizim_evde",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Çocukken evinize gelen misafirlerden en çok kimi beklerdin?"
+},
+{
+"id": "v120_n3_be_md_03",
+"pack_id": "bizim_evde",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Bir yer sana ilk kez ne zaman gerçekten “evim” gibi geldi?"
+},
+{
+"id": "v120_n3_be_md_05",
+"pack_id": "bizim_evde",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Benim yanımda kendini en çok ne zaman “evde” gibi hissediyorsun?"
+},
+{
+"id": "v120_n3_bl_by_01",
+"pack_id": "birlikte_yasam",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, ev işlerinin hangisini kimin yaptığını bir tabloya işleyip buzdolabının kapağına asıyor."
+},
+{
+"id": "v120_n3_bl_by_03",
+"pack_id": "birlikte_yasam",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisi horladığı için haftanın bazı geceleri ayrı odada uyuyor."
+},
+{
+"id": "v120_n3_bl_by_07",
+"pack_id": "birlikte_yasam",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, ortak evin bütün dekorasyon kararlarını sevgilisine bırakıyor; \"bana fark etmez\" diyor."
+},
+{
+"id": "v120_n3_bl_by_08",
+"pack_id": "birlikte_yasam",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, hafta sonu sabahı sevgilisi daha uyurken kalkıp bütün evi süpürüyor."
+},
+{
+"id": "v120_n3_bl_by_09",
+"pack_id": "birlikte_yasam",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisinin katladığı çamaşırları sessizce kendi usulüyle yeniden katlıyor."
+},
+{
+"id": "v120_n3_bl_fe_01",
+"pack_id": "birlikte_yasam",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Sen yorgunken partnerinin yaptığı hangi şey sana iyi geliyor?"
+},
+{
+"id": "v120_n3_bl_fe_02",
+"pack_id": "birlikte_yasam",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin evdeki hangi küçük huyu seni gülümsetiyor?"
+},
+{
+"id": "v120_n3_bl_fe_03",
+"pack_id": "birlikte_yasam",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin sana söylemeden hallettiği hangi küçük işi fark ettin?"
+},
+{
+"id": "v120_n3_bl_fe_04",
+"pack_id": "birlikte_yasam",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin uykulu hâlinde en tatlı bulduğun şey ne?"
+},
+{
+"id": "v120_n3_bl_gs_01",
+"pack_id": "birlikte_yasam",
+"game_type_id": null,
+"format": "text",
+"p": "Eve geldiğinde ilk on dakikanın nasıl geçmesini istersin?"
+},
+{
+"id": "v120_n3_bl_hg_01",
+"pack_id": "birlikte_yasam",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz misafir gelmeden önce evi baştan aşağı toplar?"
+},
+{
+"id": "v120_n3_bl_hg_02",
+"pack_id": "birlikte_yasam",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz evde kendi kendine şarkı söyleyerek dolaşır?"
+},
+{
+"id": "v120_n3_bl_hg_04",
+"pack_id": "birlikte_yasam",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz kanepede \"beş dakika uzanayım\" deyip uyuyakalır?"
+},
+{
+"id": "v120_n3_bl_hg_06",
+"pack_id": "birlikte_yasam",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz gece yarısı mutfağa atıştırmaya gider?"
+},
+{
+"id": "v120_n3_bl_hg_07",
+"pack_id": "birlikte_yasam",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz misafire \"daha erken, biraz daha oturun\" diye ısrar eder?"
+},
+{
+"id": "v120_n3_bl_hg_08",
+"pack_id": "birlikte_yasam",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz \"belki lazım olur\" diye hiçbir şeyi atamaz?"
+},
+{
+"id": "v120_n3_bl_ht_03",
+"pack_id": "birlikte_yasam",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Yatma saati: hep birlikte mi, kimin uykusu gelirse o mu?"
+},
+{
+"id": "v120_n3_bl_ht_09",
+"pack_id": "birlikte_yasam",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "İkimiz de kendi işimizdeyken: aynı odada mı, ayrı odalarda mı?"
+},
+{
+"id": "v120_n3_bl_ht_13",
+"pack_id": "birlikte_yasam",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Ev düzeni: her şey yerli yerinde mi, biraz dağınıklık daha mı sıcak?"
+},
+{
+"id": "v120_n3_bl_ht_14",
+"pack_id": "birlikte_yasam",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bir gün taşınsak: tanıdık bir mahalle mi, yepyeni bir şehir mi?"
+},
+{
+"id": "v120_n3_bl_ht_16",
+"pack_id": "birlikte_yasam",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Hastayken: biri başında beklesin mi, seni kendi hâline mi bıraksın?"
+},
+{
+"id": "v120_n3_bl_md_01",
+"pack_id": "birlikte_yasam",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Çocukken evde en sevdiğin köşe neresiydi?"
+},
+{
+"id": "v120_n3_bl_md_02",
+"pack_id": "birlikte_yasam",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Bugüne kadar kaldığın evlerden en çok hangisini özlüyorsun?"
+},
+{
+"id": "v120_n3_bl_md_04",
+"pack_id": "birlikte_yasam",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Büyüdüğün evden hangi alışkanlığı kendi evinde de sürdürmek isterdin?"
+},
+{
+"id": "v120_n3_bl_md_05",
+"pack_id": "birlikte_yasam",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Yeni bir eve taşınınca orayı senin evin yapan ilk şey ne olur?"
+},
+{
+"id": "v120_n3_bl_md_06",
+"pack_id": "birlikte_yasam",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Yalnız kalmak istediğinde bunu bana söylemek sana kolay mı gelir?"
+},
+{
+"id": "v120_n3_bl_md_07",
+"pack_id": "birlikte_yasam",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Aramızda uzun bir sessizlik olunca rahat mı edersin, yoksa içinden bir şeyler mi geçer?"
+},
+{
+"id": "v120_n3_cg_by_04",
+"pack_id": "cesur_gece",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisinin yalnızca bir kez, yarı şaka anlattığı bir fanteziyi doğum gününde sürprizle gerçekleştiriyor."
+},
+{
+"id": "v120_n3_cg_by_05",
+"pack_id": "cesur_gece",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisi bir kez denedikleri şeyden hoşlanmadığını söyleyince “bir şans daha” istiyor."
+},
+{
+"id": "v120_n3_cg_by_06",
+"pack_id": "cesur_gece",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, yakınken birkaç dakikada bir durup sevgilisine “iyi misin?” diye soruyor."
+},
+{
+"id": "v120_n3_cg_fe_02",
+"pack_id": "cesur_gece",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin yakınken seni güldürdüğü bir an hangisiydi?"
+},
+{
+"id": "v120_n3_cg_fe_03",
+"pack_id": "cesur_gece",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin ne yaptığında kendini en çekici hissediyorsun?"
+},
+{
+"id": "v120_n3_cg_gs_01",
+"pack_id": "cesur_gece",
+"game_type_id": null,
+"format": "text",
+"p": "Bir geceyi baştan sona sen planlasan, nasıl başlardı?"
+},
+{
+"id": "v120_n3_cg_hg_02",
+"pack_id": "cesur_gece",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz yeni bir şeyi denemeden önce internette araştırır?"
+},
+{
+"id": "v120_n3_cg_hg_03",
+"pack_id": "cesur_gece",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir fanteziyi anlatırken daha çok kızarır?"
+},
+{
+"id": "v120_n3_cg_hg_04",
+"pack_id": "cesur_gece",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz önce “bilmem ki” deyip sonra en hevesli olan çıkar?"
+},
+{
+"id": "v120_n3_cg_hg_05",
+"pack_id": "cesur_gece",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz aklındaki cesur bir planı günler önceden çaktırmaya başlar?"
+},
+{
+"id": "v120_n3_cg_ht_01",
+"pack_id": "cesur_gece",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bir oyunda sen hangisisin: kuralı koyan mı, kurala uyan mı?"
+},
+{
+"id": "v120_n3_cg_ht_02",
+"pack_id": "cesur_gece",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Yakınken sana hangisi daha iyi gelir: göz göze mi, gözler kapalı mı?"
+},
+{
+"id": "v120_n3_cg_ht_07",
+"pack_id": "cesur_gece",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Yakınken arka planda: bir şarkı mı, sadece sessizlik mi?"
+},
+{
+"id": "v120_n3_cg_ht_08",
+"pack_id": "cesur_gece",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Cesur bir gece: yeni bir şey denemek mi, bildiğimiz sevdiğimiz mi?"
+},
+{
+"id": "v120_n3_cg_ht_10",
+"pack_id": "cesur_gece",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Yeni bir şeyi denemeden önce: uzun konuşmak mı, küçük bir adım mı?"
+},
+{
+"id": "v120_n3_cg_md_01",
+"pack_id": "cesur_gece",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Kulağına fısıldansa hangi cümle seni en çok heyecanlandırırdı?"
+},
+{
+"id": "v120_n3_cg_md_02",
+"pack_id": "cesur_gece",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Baş başa bir gecede seni en hızlı ne rahatlatır?"
+},
+{
+"id": "v120_n3_cg_md_03",
+"pack_id": "cesur_gece",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "İçinden geçen cesur bir şeyi bana anlatsan, nasıl bir tepki görmek isterdin?"
+},
+{
+"id": "v120_n3_cg_md_04",
+"pack_id": "cesur_gece",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Yakınken beklemediğin hâlde çok hoşuna giden şey neydi?"
+},
+{
+"id": "v120_n3_cg_md_05",
+"pack_id": "cesur_gece",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Şimdilik “belki” dediğin ama içten içe merak ettiğin bir şey var mı?"
+},
+{
+"id": "v120_n3_cg_md_06",
+"pack_id": "cesur_gece",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Yakınken hiç sormadığım ama bilmemi istediğin bir şey var mı?"
+},
+{
+"id": "v120_n3_cg_md_07",
+"pack_id": "cesur_gece",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Cesur bir şey denerken en çok neyden çekinirsin?"
+},
+{
+"id": "v120_n3_cg_w2_03",
+"pack_id": "cesur_gece",
+"game_type_id": null,
+"format": "text",
+"p": "Seni gece yarısı uyandırsam, hangi sebebe kızmazdın?"
+},
+{
+"id": "v120_n3_cg_w2_05",
+"pack_id": "cesur_gece",
+"game_type_id": null,
+"format": "text",
+"p": "Beni etkilemek için yaptığın en çılgın şey neydi?"
+},
+{
+"id": "v120_n3_cg_wd_03",
+"pack_id": "cesur_gece",
+"game_type_id": null,
+"format": "text",
+"p": "Bizim gizli bir parolamız olsa ne olurdu?"
+},
+{
+"id": "v120_n3_cg_wd_09",
+"pack_id": "cesur_gece",
+"game_type_id": null,
+"format": "text",
+"p": "Birlikte yapsak bizi hem güldürecek hem heyecanlandıracak şey ne?"
+},
+{
+"id": "v120_n3_cg_wd_10",
+"pack_id": "cesur_gece",
+"game_type_id": null,
+"format": "text",
+"p": "Doğruluk mu cesaret mi oynasak, bana hangi cesareti verirdin?"
+},
+{
+"id": "v120_n3_dk_fe_01",
+"pack_id": "dokunus",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin farkında olmadan yaptığı, sana iyi gelen küçük bir dokunuş hangisi?"
+},
+{
+"id": "v120_n3_dk_fe_05",
+"pack_id": "dokunus",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin sarılışında en sevdiğin şey ne?"
+},
+{
+"id": "v120_n3_dk_hg_01",
+"pack_id": "dokunus",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir sarılmayı \"bir dakika daha\" diye uzatır?"
+},
+{
+"id": "v120_n3_dk_hg_03",
+"pack_id": "dokunus",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz film izlerken ötekine dokunmadan duramaz?"
+},
+{
+"id": "v120_n3_dk_hg_08",
+"pack_id": "dokunus",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz durduk yere sarılmaya gelir?"
+},
+{
+"id": "v120_n3_dk_ht_04",
+"pack_id": "dokunus",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Sevildiğini daha çok ne hissettirir: bir sarılma mı, güzel bir söz mü?"
+},
+{
+"id": "v120_n3_dk_ht_05",
+"pack_id": "dokunus",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Hangisi daha iyi gelir: saç okşamak mı, sırt kaşımak mı?"
+},
+{
+"id": "v120_n3_dk_w2_01",
+"pack_id": "dokunus",
+"game_type_id": null,
+"format": "text",
+"p": "Bende dokunmayı en çok sevdiğin yer neresi?"
+},
+{
+"id": "v120_n3_dk_w2_02",
+"pack_id": "dokunus",
+"game_type_id": null,
+"format": "text",
+"p": "Gözün kapalı olsa beni hangi dokunuşumdan tanırdın?"
+},
+{
+"id": "v120_n3_dk_w2_05",
+"pack_id": "dokunus",
+"game_type_id": null,
+"format": "text",
+"p": "Hangi dokunuşu biraz daha sık yapsam hoşuna gider?"
+},
+{
+"id": "v120_n3_dk_wd_03",
+"pack_id": "dokunus",
+"game_type_id": null,
+"format": "text",
+"p": "Sana durduk yere dokunduğum anlardan hangisi aklında kaldı?"
+},
+{
+"id": "v120_n3_dk_wd_05",
+"pack_id": "dokunus",
+"game_type_id": null,
+"format": "text",
+"p": "İlk el ele tutuştuğumuz an aklında nasıl kalmış?"
+},
+{
+"id": "v120_n3_dk_wd_07",
+"pack_id": "dokunus",
+"game_type_id": null,
+"format": "text",
+"p": "Hangi dokunuşum seni anında güldürüyor?"
+},
+{
+"id": "v120_n3_dk_wh_02",
+"pack_id": "dokunus",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Yürürken: el ele mi, kol kola mı?"
+},
+{
+"id": "v120_n3_dk_wh_03",
+"pack_id": "dokunus",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Uzun yolda: omzumda mı uyursun, cama yaslanıp mı?"
+},
+{
+"id": "v120_n3_dk_wh_04",
+"pack_id": "dokunus",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Toplu fotoğrafta: sarılarak mı, yan yana mı?"
+},
+{
+"id": "v120_n3_dk_wh_05",
+"pack_id": "dokunus",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Ateşin var mı diye: elimle mi bakayım, dudağımla mı?"
+},
+{
+"id": "v120_n3_dk_wh_06",
+"pack_id": "dokunus",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Yağmurda: tek şemsiyede sıkışmak mı, iki ayrı şemsiye mi?"
+},
+{
+"id": "v120_n3_dn_by_01",
+"pack_id": "dugun_nisan",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, düğün masrafının çoğunu kendi ailesi karşıladığı için salonu ve menüyü ailesinin seçmesini doğal buluyor."
+},
+{
+"id": "v120_n3_dn_by_03",
+"pack_id": "dugun_nisan",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, hayalindeki düğün için kredi çekiyor; “hayatta bir kez olacak” diyor."
+},
+{
+"id": "v120_n3_dn_by_05",
+"pack_id": "dugun_nisan",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, düğününde misafirlerden telefonlarını cepte tutmalarını rica ediyor; fotoğrafları yalnızca fotoğrafçı çekecek."
+},
+{
+"id": "v120_n3_dn_by_06",
+"pack_id": "dugun_nisan",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, düğün hazırlığındaki bütün kararları “sen daha iyi bilirsin” diyerek sevgilisine bırakıyor."
+},
+{
+"id": "v120_n3_dn_by_08",
+"pack_id": "dugun_nisan",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, nikâh şahidi olduğu arkadaşının düğününde mikrofonu alıp çiftin tanışmasıyla ilgili utandırıcı bir anıyı anlatıyor."
+},
+{
+"id": "v120_n3_dn_fe_02",
+"pack_id": "dugun_nisan",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin senin sevdiklerine gösterdiği hangi incelik gözünden kaçmadı?"
+},
+{
+"id": "v120_n3_dn_fe_04",
+"pack_id": "dugun_nisan",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin “hallederim” deyip gerçekten hallettiği son şey neydi?"
+},
+{
+"id": "v120_n3_dn_fe_05",
+"pack_id": "dugun_nisan",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Önemli bir günden önce partnerinin yaptığı hangi küçük şey seni çok mutlu etti?"
+},
+{
+"id": "v120_n3_dn_gs_06",
+"pack_id": "dugun_nisan",
+"game_type_id": null,
+"format": "text",
+"p": "Düğün geleneklerinden hangisini yaşatmak, hangisini geride bırakmak isterdin?"
+},
+{
+"id": "v120_n3_dn_hg_01",
+"pack_id": "dugun_nisan",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir düğünde pistten çok yemek masasını sever?"
+},
+{
+"id": "v120_n3_dn_hg_02",
+"pack_id": "dugun_nisan",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir düğün masasında kimin kimin nesi olduğunu ilk çözer?"
+},
+{
+"id": "v120_n3_dn_hg_03",
+"pack_id": "dugun_nisan",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz düğünden dönüş yolunda bütün gecenin özetini çıkarır?"
+},
+{
+"id": "v120_n3_dn_hg_04",
+"pack_id": "dugun_nisan",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir düğünde çocuk masasına kaçıp çocuklarla oynar?"
+},
+{
+"id": "v120_n3_dn_hg_07",
+"pack_id": "dugun_nisan",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir düğüne ne giyeceğine son dakikada karar verir?"
+},
+{
+"id": "v120_n3_dn_hg_08",
+"pack_id": "dugun_nisan",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir nikâhta çiftten bile çok heyecanlanır?"
+},
+{
+"id": "v120_n3_dn_hg_09",
+"pack_id": "dugun_nisan",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz nikâh şekerini cebine atıp eve getirir?"
+},
+{
+"id": "v120_n3_dn_ht_01",
+"pack_id": "dugun_nisan",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Düğün dediğin: gelenler için mi, evlenenler için mi?"
+},
+{
+"id": "v120_n3_dn_ht_03",
+"pack_id": "dugun_nisan",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Düğün günü: ömrün en güzel günü mü, güzel günlerden biri mi?"
+},
+{
+"id": "v120_n3_dn_ht_08",
+"pack_id": "dugun_nisan",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Düğünde takı yerine IBAN paylaşmak: gayet mantıklı mı, biraz garip mi?"
+},
+{
+"id": "v120_n3_dn_ht_09",
+"pack_id": "dugun_nisan",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "İlk dans: provalı bir koreografi mi, sarılıp sallanmak mı?"
+},
+{
+"id": "v120_n3_dn_ht_12",
+"pack_id": "dugun_nisan",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Düğün günü: her şey dakikası dakikasına mı, biraz doğaçlama mı?"
+},
+{
+"id": "v120_n3_dn_md_01",
+"pack_id": "dugun_nisan",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Çocukken bir düğünde yaptığın bir yaramazlığı hatırlıyor musun?"
+},
+{
+"id": "v120_n3_dn_md_05",
+"pack_id": "dugun_nisan",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Düğünlerde çalınca seni hep duygulandıran bir şarkı var mı?"
+},
+{
+"id": "v120_n3_dn_md_06",
+"pack_id": "dugun_nisan",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Bir düğün konuşmasında bizim hikâyemiz anlatılsa, hangi an kesin geçsin isterdin?"
+},
+{
+"id": "v120_n3_dn_md_07",
+"pack_id": "dugun_nisan",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Bir düğünde “keşke o da burada olsaydı” dediğin biri oldu mu?"
+},
+{
+"id": "v120_n3_dn_md_10",
+"pack_id": "dugun_nisan",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Yıllar sonra bize bakanlar “onlar hâlâ…” diye ne desin isterdin?"
+},
+{
+"id": "v120_n3_dr_by_01",
+"pack_id": "derin",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, zor geçen bir dönemini sevgilisine ancak her şey yoluna girdikten sonra anlatıyor."
+},
+{
+"id": "v120_n3_dr_f1_20",
+"pack_id": "derin",
+"game_type_id": null,
+"format": "text",
+"p": "Önemli bir sonucu beklerken o bekleyişi nasıl geçirirsin?"
+},
+{
+"id": "v120_n3_dr_f2_01",
+"pack_id": "derin",
+"game_type_id": null,
+"format": "text",
+"p": "Yolda ya da duşta kafanda en çok kurduğun senaryo ne?"
+},
+{
+"id": "v120_n3_dr_f2_03",
+"pack_id": "derin",
+"game_type_id": null,
+"format": "text",
+"p": "Kimseye pek söylemediğin küçük bir hayalin ne?"
+},
+{
+"id": "v120_n3_dr_f2_08",
+"pack_id": "derin",
+"game_type_id": null,
+"format": "text",
+"p": "Bugün çok sevdiğin bir şeyi sana ilk kim sevdirmişti?"
+},
+{
+"id": "v120_n3_dr_hg_02",
+"pack_id": "derin",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir yabancıyla beş dakikada derin bir sohbete dalar?"
+},
+{
+"id": "v120_n3_dr_hg_04",
+"pack_id": "derin",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz gördüğü bir rüyayı sabah en ince ayrıntısıyla anlatır?"
+},
+{
+"id": "v120_n3_dr_hg_05",
+"pack_id": "derin",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir şarkıyı dinlerken \"Şu söze bak\" deyip başa sarar?"
+},
+{
+"id": "v120_n3_dr_hg_06",
+"pack_id": "derin",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz \"Ya şöyle olsaydı\" diye başlayan hayallere daha kolay kapılır?"
+},
+{
+"id": "v120_n3_dr_hg_07",
+"pack_id": "derin",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz gece yarısı en derin konuları açar?"
+},
+{
+"id": "v120_n3_dr_ht_05",
+"pack_id": "derin",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bir anıyı anlatırken: olduğu gibi mi, biraz süsleyerek mi?"
+},
+{
+"id": "v120_n3_dr_ht_10",
+"pack_id": "derin",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Film izlerken gözlerin dolunca: belli eder misin, çaktırmaz mısın?"
+},
+{
+"id": "v120_n3_dr_ht_11",
+"pack_id": "derin",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Vedalaşırken: uzun uzun mu, arkana bakmadan mı?"
+},
+{
+"id": "v120_n3_dr_md_01",
+"pack_id": "derin",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Büyüdüğün evde en sevdiğin köşe neresiydi, orada ne yapardın?"
+},
+{
+"id": "v120_n3_dr_md_04",
+"pack_id": "derin",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Bir dönem çok inanıp sonra bıraktığın hayal neydi?"
+},
+{
+"id": "v120_n3_dr_md_05",
+"pack_id": "derin",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Son birkaç yılda yaptığın ve içten içe gurur duyduğun bir şey ne?"
+},
+{
+"id": "v120_n3_dr_md_08",
+"pack_id": "derin",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "İnsanların sende pek görmediği ama benim bilmemi istediğin bir huyun var mı?"
+},
+{
+"id": "v120_n3_dr_md_10",
+"pack_id": "derin",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Kendine bazen fazla yüklendiğin bir konu var mı?"
+},
+{
+"id": "v120_n3_dr_md_11",
+"pack_id": "derin",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Hep “bir gün yaparım” deyip ertelediğin bir şey ne?"
+},
+{
+"id": "v120_n3_dr_w2_03",
+"pack_id": "derin",
+"game_type_id": null,
+"format": "text",
+"p": "Hayatında küçük bir tesadüfün büyük fark yarattığı an hangisi?"
+},
+{
+"id": "v120_n3_dr_w2_08",
+"pack_id": "derin",
+"game_type_id": null,
+"format": "text",
+"p": "Hangi sesi duyunca kendini evde gibi hissedersin?"
+},
+{
+"id": "v120_n3_dr_wb_03",
+"pack_id": "derin",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevdiği kişinin “ne düşünüyorsun?” sorusuna çoğu zaman “hiç” diyor; gerçekten de hiçbir şey düşünmüyor."
+},
+{
+"id": "v120_n3_dr_wb_04",
+"pack_id": "derin",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, her yeni hobisine sevdiği kişiyi de katmak istiyor; “tek başıma yaparsam yarım kalıyor” diyor."
+},
+{
+"id": "v120_n3_dr_wd_06",
+"pack_id": "derin",
+"game_type_id": null,
+"format": "text",
+"p": "Bu hafta kendini en çok ne zaman huzurlu hissettin?"
+},
+{
+"id": "v120_n3_dr_wh_01",
+"pack_id": "derin",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "En çok kendin gibisin: sabahları mı, geceleri mi?"
+},
+{
+"id": "v120_n3_dr_wh_04",
+"pack_id": "derin",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Dinlenmek: bir şeyle uğraşmak mı, hiçbir şey yapmamak mı?"
+},
+{
+"id": "v120_n3_dr_wh_05",
+"pack_id": "derin",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bir yolculukta en çok: insanları mı izlersin, manzarayı mı?"
+},
+{
+"id": "v120_n3_dr_wh_08",
+"pack_id": "derin",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Uyumadan önce: yarını mı düşünürsün, bugünü mü?"
+},
+{
+"id": "v120_n3_eg_by_01",
+"pack_id": "eglenceli",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, hafta sonu planlarını hep sürpriz yapıyor; sevgilisi nereye gittiklerini ancak yolda öğreniyor."
+},
+{
+"id": "v120_n3_eg_by_04",
+"pack_id": "eglenceli",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, birlikte gidecekleri tatilin her saatini önceden bir tabloya döküyor."
+},
+{
+"id": "v120_n3_eg_by_06",
+"pack_id": "eglenceli",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, her 1 Nisan'da sevgilisine inandırıcı bir şaka yapıyor; geçen yılki şaka bütün gün sürdü."
+},
+{
+"id": "v120_n3_eg_f1_08",
+"pack_id": "eglenceli",
+"game_type_id": null,
+"format": "text",
+"p": "Aramızdaki en saçma iç şaka hangisi, nereden çıkmıştı?"
+},
+{
+"id": "v120_n3_eg_f1_13",
+"pack_id": "eglenceli",
+"game_type_id": null,
+"format": "text",
+"p": "Sana bile saçma gelen küçük bir korkun ne?"
+},
+{
+"id": "v120_n3_eg_f1_19",
+"pack_id": "eglenceli",
+"game_type_id": null,
+"format": "text",
+"p": "Bana karşı oynasan kesin kazanacağını bildiğin oyun hangisi?"
+},
+{
+"id": "v120_n3_eg_fe_02",
+"pack_id": "eglenceli",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin espri anlayışında en çok neyi seviyorsun?"
+},
+{
+"id": "v120_n3_eg_fe_04",
+"pack_id": "eglenceli",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin içindeki çocuğu ele veren hangi hâlini seviyorsun?"
+},
+{
+"id": "v120_n3_eg_hg_01",
+"pack_id": "eglenceli",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir fıkrayı anlatırken sonuna gelmeden gülmeye başlar?"
+},
+{
+"id": "v120_n3_eg_hg_02",
+"pack_id": "eglenceli",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz öbürünün taklidini daha iyi yapar?"
+},
+{
+"id": "v120_n3_eg_hg_03",
+"pack_id": "eglenceli",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz son lokmayı “sen ye” deyip gözüyle takip eder?"
+},
+{
+"id": "v120_n3_eg_hg_04",
+"pack_id": "eglenceli",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz kimse duymuyor sanıp avazı çıktığı kadar şarkı söyler?"
+},
+{
+"id": "v120_n3_eg_hg_05",
+"pack_id": "eglenceli",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir hayvanla konuşurken sesini tamamen değiştirir?"
+},
+{
+"id": "v120_n3_eg_ht_01",
+"pack_id": "eglenceli",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bir oyunda seninle: aynı takımda mı, karşı karşıya mı?"
+},
+{
+"id": "v120_n3_eg_ht_06",
+"pack_id": "eglenceli",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bir planın son dakikada değişmesi: heyecan mı, kriz mi?"
+},
+{
+"id": "v120_n3_eg_ht_07",
+"pack_id": "eglenceli",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Birlikte film izlerken: yorum yaparak mı, tek kelime etmeden mi?"
+},
+{
+"id": "v120_n3_eg_ht_08",
+"pack_id": "eglenceli",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Beni güldürmek için: kendine mi takılırsın, bana mı?"
+},
+{
+"id": "v120_n3_eg_md_02",
+"pack_id": "eglenceli",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Küçükken ciddiye aldığın hangi kural bugün seni gülümsetiyor?"
+},
+{
+"id": "v120_n3_eg_md_04",
+"pack_id": "eglenceli",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Kimsenin yanında yapmayıp sadece benim yanımda yaptığın tuhaf şey ne?"
+},
+{
+"id": "v120_n3_eg_md_07",
+"pack_id": "eglenceli",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Neyi bu kadar ciddiye almasan daha mutlu olurdun sence?"
+},
+{
+"id": "v120_n3_eg_w2_01",
+"pack_id": "eglenceli",
+"game_type_id": null,
+"format": "text",
+"p": "Son zamanlarda sana yaptığım en komik şey neydi?"
+},
+{
+"id": "v120_n3_eg_w2_03",
+"pack_id": "eglenceli",
+"game_type_id": null,
+"format": "text",
+"p": "Aramızda yaşanan en komik yanlış anlaşılma hangisiydi?"
+},
+{
+"id": "v120_n3_eg_w2_15",
+"pack_id": "eglenceli",
+"game_type_id": null,
+"format": "text",
+"p": "Ünlü olsam sence neyle meşhur olurdum?"
+},
+{
+"id": "v120_n3_eg_wd_06",
+"pack_id": "eglenceli",
+"game_type_id": null,
+"format": "text",
+"p": "İkimiz birlikte küçük bir dükkân açsak ne satardık?"
+},
+{
+"id": "v120_n3_eg_wh_04",
+"pack_id": "eglenceli",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Hafta sonu öğle uykusu: tam keyif mi, vakit kaybı mı?"
+},
+{
+"id": "v120_n3_eg_wh_06",
+"pack_id": "eglenceli",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Arkadaşlarla otururken: anlatan mı olursun, gülen mi?"
+},
+{
+"id": "v120_n3_ev_fe_01",
+"pack_id": "evlilik",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin sana güven veren küçük bir hâli ne?"
+},
+{
+"id": "v120_n3_ev_fe_02",
+"pack_id": "evlilik",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin sevdiklerine gösterdiği hangi incelik seni duygulandırdı?"
+},
+{
+"id": "v120_n3_ev_fe_03",
+"pack_id": "evlilik",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin seni güldürmek için yaptığı hangi şey içini ısıtıyor?"
+},
+{
+"id": "v120_n3_ev_fe_04",
+"pack_id": "evlilik",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin hangi küçük alışkanlığını yıllarca izlesen sıkılmazsın?"
+},
+{
+"id": "v120_n3_ev_gs_04",
+"pack_id": "evlilik",
+"game_type_id": null,
+"format": "text",
+"p": "Ellinci yıl dönümümüzü nasıl kutlamak isterdin?"
+},
+{
+"id": "v120_n3_ev_hg_03",
+"pack_id": "evlilik",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz yaşlılığımız hakkında daha çok hayal kurar?"
+},
+{
+"id": "v120_n3_ev_hg_04",
+"pack_id": "evlilik",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir tartışmanın ortasında gülmeye başlayıp her şeyi dağıtır?"
+},
+{
+"id": "v120_n3_ev_hg_06",
+"pack_id": "evlilik",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz yıllar sonra tanışma hikâyemizi anlatırken biraz abartır?"
+},
+{
+"id": "v120_n3_ev_hg_09",
+"pack_id": "evlilik",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir düğünde ilk gözleri dolan olur?"
+},
+{
+"id": "v120_n3_ev_ht_01",
+"pack_id": "evlilik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Yıllar sonra baş başa bir akşam: eski fotoğraflar mı, yeni planlar mı?"
+},
+{
+"id": "v120_n3_ev_ht_02",
+"pack_id": "evlilik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Mutlu bir evliliğin sırrı: çok konuşmak mı, rahat susabilmek mi?"
+},
+{
+"id": "v120_n3_ev_ht_04",
+"pack_id": "evlilik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Evimiz: misafirle dolup taşan mı, ikimize sakin bir sığınak mı?"
+},
+{
+"id": "v120_n3_ev_ht_06",
+"pack_id": "evlilik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Yıllar geçtikçe: birbirimize benzemek mi, farklı kalmak mı?"
+},
+{
+"id": "v120_n3_ev_ht_07",
+"pack_id": "evlilik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "“Küs yatılmaz” sözü: hep geçerli mi, bazen bir gece iyi gelir mi?"
+},
+{
+"id": "v120_n3_ev_ht_09",
+"pack_id": "evlilik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bizi neyle hatırlasınlar: sofralarımızla mı, maceralarımızla mı?"
+},
+{
+"id": "v120_n3_ev_ht_10",
+"pack_id": "evlilik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Özel günlerde hediye: saklanacak bir eşya mı, birlikte bir deneyim mi?"
+},
+{
+"id": "v120_n3_ev_md_01",
+"pack_id": "evlilik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Evlilikle ilgili duyduğun en tuhaf öğüt neydi?"
+},
+{
+"id": "v120_n3_ev_md_02",
+"pack_id": "evlilik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Büyüdüğün evden bizim hayatımıza taşımak istediğin güzel bir alışkanlık var mı?"
+},
+{
+"id": "v120_n3_ev_md_03",
+"pack_id": "evlilik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Bizim için “bu iş ciddi” dediğin ilk an hangisiydi?"
+},
+{
+"id": "v120_n3_ev_md_04",
+"pack_id": "evlilik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Çocukken evliliği nasıl bir şey sanıyordun?"
+},
+{
+"id": "v120_n3_ev_md_05",
+"pack_id": "evlilik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Benden duyduğunda içini ısıtan söz hangisi?"
+},
+{
+"id": "v120_n3_ev_md_06",
+"pack_id": "evlilik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Gördüğün evliliklerden bizde bilerek farklı olsun istediğin bir şey var mı?"
+},
+{
+"id": "v120_n3_ev_md_07",
+"pack_id": "evlilik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Hayat zorlaştığında benim nasıl yanında olmamı istersin?"
+},
+{
+"id": "v120_n3_ev_md_08",
+"pack_id": "evlilik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Yıllar geçse de aramızda hiç kaybolmasın dediğin şey ne?"
+},
+{
+"id": "v120_n3_fl_fe_03",
+"pack_id": "flortoz",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin hangi gülüşünü görünce içinden \"işte bu\" diyorsun?"
+},
+{
+"id": "v120_n3_fl_fe_05",
+"pack_id": "flortoz",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin seni güldürmek için yaptığı hangi şeye her seferinde gülüyorsun?"
+},
+{
+"id": "v120_n3_fl_gs_01",
+"pack_id": "flortoz",
+"game_type_id": null,
+"format": "text",
+"p": "Hangi bakışımı görünce ne demek istediğimi hemen anlıyorsun?"
+},
+{
+"id": "v120_n3_fl_hg_01",
+"pack_id": "flortoz",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz flörtöz bir mesajı yazıp silip yeniden yazar?"
+},
+{
+"id": "v120_n3_fl_hg_02",
+"pack_id": "flortoz",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir iltifatı duyunca “bir daha söyle” der?"
+},
+{
+"id": "v120_n3_fl_hg_03",
+"pack_id": "flortoz",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir şarkının sözlerini ötekine bakarak söyler?"
+},
+{
+"id": "v120_n3_fl_hg_05",
+"pack_id": "flortoz",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir bakışma yarışında önce gülmeye başlar?"
+},
+{
+"id": "v120_n3_fl_hg_06",
+"pack_id": "flortoz",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz ötekinin sesli mesajını birkaç kez dinler?"
+},
+{
+"id": "v120_n3_fl_hg_08",
+"pack_id": "flortoz",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz tatlı bir laf edip hemen konuyu değiştirir?"
+},
+{
+"id": "v120_n3_fl_ht_02",
+"pack_id": "flortoz",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Hangisi seni daha çok eritir: adını söylemem mi, “canım” demem mi?"
+},
+{
+"id": "v120_n3_fl_wd_02",
+"pack_id": "flortoz",
+"game_type_id": null,
+"format": "text",
+"p": "Bugün ilk kez tanışsak bana nasıl yaklaşırdın?"
+},
+{
+"id": "v120_n3_fl_wd_06",
+"pack_id": "flortoz",
+"game_type_id": null,
+"format": "text",
+"p": "Hangi fotoğrafımıza bakınca “ne yakışıyoruz” diyorsun?"
+},
+{
+"id": "v120_n3_fl_wd_07",
+"pack_id": "flortoz",
+"game_type_id": null,
+"format": "text",
+"p": "Sence ilk kim âşık oldu, neden öyle düşünüyorsun?"
+},
+{
+"id": "v120_n3_fl_wd_09",
+"pack_id": "flortoz",
+"game_type_id": null,
+"format": "text",
+"p": "Bende ilk dikkatini çeken şey neydi?"
+},
+{
+"id": "v120_n3_fl_wh_02",
+"pack_id": "flortoz",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Benden flörtöz bir mesaj: yazılı mı, sesli mi?"
+},
+{
+"id": "v120_n3_fl_wh_03",
+"pack_id": "flortoz",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "En sevdiğin fotoğrafım: pozlu mu, habersiz çekilen mi?"
+},
+{
+"id": "v120_n3_fl_wh_06",
+"pack_id": "flortoz",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Flörtte sen: ilk adımı atan mı, bekleyen mi?"
+},
+{
+"id": "v120_n3_fl_wh_07",
+"pack_id": "flortoz",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Sesim en çekici: gülerken mi, fısıldarken mi?"
+},
+{
+"id": "v120_n3_fl_wh_10",
+"pack_id": "flortoz",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Dışarıdan biz: hâlâ flörtleşen mi, tam bir ekip mi?"
+},
+{
+"id": "v120_n3_gd_by_01",
+"pack_id": "gelenek_degerler",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, bayramda büyüklerinin elini öpmüyor, sarılmakla yetiniyor; ailesi bunu soğukluk sayıyor."
+},
+{
+"id": "v120_n3_gd_by_05",
+"pack_id": "gelenek_degerler",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, büyüklerin yanında da rahatça bacak bacak üstüne atıyor; “artık kimse buna takılmıyor” diyor."
+},
+{
+"id": "v120_n3_gd_by_06",
+"pack_id": "gelenek_degerler",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, ileride bir çocuğu olursa ona dedesinin adını vermekte kararlı; sevgilisine “bu benim için çok önemli” diyor."
+},
+{
+"id": "v120_n3_gd_by_07",
+"pack_id": "gelenek_degerler",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, dedesinin her bayram topladığı büyük aile buluşmasını devralmak istemiyor; “o gelenek onunla güzeldi” diyor."
+},
+{
+"id": "v120_n3_gd_by_08",
+"pack_id": "gelenek_degerler",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, bayram mesajlarına herkese aynı hazır görselle cevap veriyor; teyzesi bunu üşengeçlik sayıyor."
+},
+{
+"id": "v120_n3_gd_by_09",
+"pack_id": "gelenek_degerler",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, babaannesinden kalan yüzüğü sevgilisine hediye ediyor; ailesi “o ailede kalmalıydı” diye kırılıyor."
+},
+{
+"id": "v120_n3_gd_fe_01",
+"pack_id": "gelenek_degerler",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin insanlara davranışında en çok hoşuna giden ne?"
+},
+{
+"id": "v120_n3_gd_fe_02",
+"pack_id": "gelenek_degerler",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin kimse görmese de bırakmadığı güzel bir alışkanlığı ne?"
+},
+{
+"id": "v120_n3_gd_fe_05",
+"pack_id": "gelenek_degerler",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin en çok saygı duyduğun yanı hangisi?"
+},
+{
+"id": "v120_n3_gd_gs_06",
+"pack_id": "gelenek_degerler",
+"game_type_id": null,
+"format": "text",
+"p": "Senin için bir sofrayı “bayram sofrası” yapan şey ne?"
+},
+{
+"id": "v120_n3_gd_hg_01",
+"pack_id": "gelenek_degerler",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz batıl inançlara gizliden gizliye daha çok inanır?"
+},
+{
+"id": "v120_n3_gd_hg_02",
+"pack_id": "gelenek_degerler",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz büyüklerin yanında birden daha uslu birine dönüşür?"
+},
+{
+"id": "v120_n3_gd_hg_03",
+"pack_id": "gelenek_degerler",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz memleketini anlatırken daha çok abartır?"
+},
+{
+"id": "v120_n3_gd_hg_05",
+"pack_id": "gelenek_degerler",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz lafın arasına daha çok atasözü sıkıştırır?"
+},
+{
+"id": "v120_n3_gd_hg_06",
+"pack_id": "gelenek_degerler",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz gittiğimiz bir yerde yöresel bir yemeği ilk denemeye atılır?"
+},
+{
+"id": "v120_n3_gd_hg_07",
+"pack_id": "gelenek_degerler",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bayram şekerlerini kutudan gizlice daha çok aşırır?"
+},
+{
+"id": "v120_n3_gd_hg_08",
+"pack_id": "gelenek_degerler",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz eski âdetleri daha çok önemser?"
+},
+{
+"id": "v120_n3_gd_ht_02",
+"pack_id": "gelenek_degerler",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bayram ziyaretleri: çok eve kısa kısa mı, az eve uzun uzun mu?"
+},
+{
+"id": "v120_n3_gd_ht_07",
+"pack_id": "gelenek_degerler",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bayram tatilinde içinden geçen: memleket mi, yeni bir yer mi?"
+},
+{
+"id": "v120_n3_gd_ht_08",
+"pack_id": "gelenek_degerler",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Büyüklerden kalma bir eşya: vitrinde mi durur, kullanılır mı?"
+},
+{
+"id": "v120_n3_gd_ht_10",
+"pack_id": "gelenek_degerler",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Çocukken bayramlık giymek: sevinç mi, eziyet mi?"
+},
+{
+"id": "v120_n3_gd_ht_12",
+"pack_id": "gelenek_degerler",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Çat kapı gelen misafir: tatlı bir sürpriz mi, küçük bir panik mi?"
+},
+{
+"id": "v120_n3_gd_ht_13",
+"pack_id": "gelenek_degerler",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Çocukken bayram harçlığı: hemen harcanır mıydı, biriktirilir miydi?"
+},
+{
+"id": "v120_n3_gd_ht_14",
+"pack_id": "gelenek_degerler",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "O bildik aile hikâyesi yine anlatılırken sen ne yaparsın?"
+},
+{
+"id": "v120_n3_gd_ht_16",
+"pack_id": "gelenek_degerler",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Çocukken düğünlerde: pistten inmeyen mi, masada uyuyakalan mı?"
+},
+{
+"id": "v120_n3_gd_md_01",
+"pack_id": "gelenek_degerler",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Çocukken büyüklerin sana yaptırdığı en komik ayak işi neydi?"
+},
+{
+"id": "v120_n3_gd_md_02",
+"pack_id": "gelenek_degerler",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Büyüdüğün yeri düşününce burnuna gelen ilk koku ne?"
+},
+{
+"id": "v120_n3_gd_md_05",
+"pack_id": "gelenek_degerler",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Bir düğünde ya da bayramda seni en çok duygulandıran an hangisiydi?"
+},
+{
+"id": "v120_n3_gd_md_06",
+"pack_id": "gelenek_degerler",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Büyüdüğün evde sevgi en çok nasıl gösterilirdi?"
+},
+{
+"id": "v120_n3_gd_md_10",
+"pack_id": "gelenek_degerler",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Zor bir dönemde seni ayakta tutan bir inanç ya da söz oldu mu?"
+},
+{
+"id": "v120_n3_gl_by_04",
+"pack_id": "gelecek",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisinin “bir gün kendi kafemi açacağım” hayalini her seferinde “önce hesabı yapalım” diye karşılıyor."
+},
+{
+"id": "v120_n3_gl_by_07",
+"pack_id": "gelecek",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisiyle kurduğu gelecek planlarını daha netleşmeden herkese ayrıntısıyla anlatıyor."
+},
+{
+"id": "v120_n3_gl_by_08",
+"pack_id": "gelecek",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, yıllardır biriktirdiği parayla sevgilisi olmadan, tek başına uzun bir yolculuğa çıkmak istiyor."
+},
+{
+"id": "v120_n3_gl_f1_01",
+"pack_id": "gelecek",
+"game_type_id": null,
+"format": "text",
+"p": "Önümüzdeki aylarda bana müjdesini vermek istediğin haber ne olurdu?"
+},
+{
+"id": "v120_n3_gl_f1_02",
+"pack_id": "gelecek",
+"game_type_id": null,
+"format": "text",
+"p": "Biri sana \"bunu yapamazsın\" dese, neyi yapıp onu yanıltmak isterdin?"
+},
+{
+"id": "v120_n3_gl_f1_05",
+"pack_id": "gelecek",
+"game_type_id": null,
+"format": "text",
+"p": "Yarın \"şuna başladım\" desem, hangi şeye hiç şaşırmazsın?"
+},
+{
+"id": "v120_n3_gl_f1_14",
+"pack_id": "gelecek",
+"game_type_id": null,
+"format": "text",
+"p": "Yarım bıraktığın hangi heves sence bir şans daha hak ediyor?"
+},
+{
+"id": "v120_n3_gl_f1_19",
+"pack_id": "gelecek",
+"game_type_id": null,
+"format": "text",
+"p": "Doğum günlerimizde her yıl tekrarlansın istediğin küçük bir şey ne?"
+},
+{
+"id": "v120_n3_gl_fe_02",
+"pack_id": "gelecek",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin bir hedefi için uğraşırken seni en çok etkileyen yanı ne?"
+},
+{
+"id": "v120_n3_gl_fe_04",
+"pack_id": "gelecek",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin hayallerinden hangisi sence ona en çok yakışıyor?"
+},
+{
+"id": "v120_n3_gl_fe_05",
+"pack_id": "gelecek",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin geleceğe bakışında seni en çok rahatlatan şey ne?"
+},
+{
+"id": "v120_n3_gl_gs_02",
+"pack_id": "gelecek",
+"game_type_id": null,
+"format": "text",
+"p": "Son zamanlarda içinden “yaşlanınca da hep böyle olsun” dediğin bir an oldu mu?"
+},
+{
+"id": "v120_n3_gl_gs_03",
+"pack_id": "gelecek",
+"game_type_id": null,
+"format": "text",
+"p": "Eskiden hayalini kurduğun ve sonunda gerçek olan küçük bir şey ne?"
+},
+{
+"id": "v120_n3_gl_hg_01",
+"pack_id": "gelecek",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz “bir gün şunu da yapalım” cümlesini daha sık kurar?"
+},
+{
+"id": "v120_n3_gl_hg_02",
+"pack_id": "gelecek",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir hayal anlatılırken hemen “peki nasıl yaparız?” diye sorar?"
+},
+{
+"id": "v120_n3_gl_hg_04",
+"pack_id": "gelecek",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir tatil bitmeden bir sonrakini planlamaya başlar?"
+},
+{
+"id": "v120_n3_gl_hg_06",
+"pack_id": "gelecek",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz yeni bir hevese kapılıp ertesi gün malzemesini almış olur?"
+},
+{
+"id": "v120_n3_gl_wb_04",
+"pack_id": "gelecek",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, hayallerini hep sevdiği kişininkilere göre ayarlıyor; \"onun mutlu olduğu yer benim yerim\" diyor."
+},
+{
+"id": "v120_n3_gl_wd_02",
+"pack_id": "gelecek",
+"game_type_id": null,
+"format": "text",
+"p": "Yıllar sonra bugünlere dönüp baksak, en çok neye güleriz sence?"
+},
+{
+"id": "v120_n3_gn_gs_01",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Şu sıralar hayatında seni en çok heyecanlandıran şey ne?"
+},
+{
+"id": "v120_n3_gn_gs_03",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Hangi konu açılsa saatlerce konuşursun ama kimse pek açmıyor?"
+},
+{
+"id": "v120_n3_gn_gs_08",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Hep denemek isteyip bir türlü başlamadığın bir şey ne?"
+},
+{
+"id": "v120_n3_gn_gs_11",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Son zamanlarda neyi görünce aklına ben geldim?"
+},
+{
+"id": "v120_n3_gn_gs_12",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Hangi şarkı seni bir anda yıllar öncesine götürüyor?"
+},
+{
+"id": "v120_n3_gn_gs_19",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Sence ben neyi kimsenin bilmediği kadar iyi yapıyorum?"
+},
+{
+"id": "v120_n3_gn_gs_26",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Benim adıma en çok sevindiğin gün hangisiydi?"
+},
+{
+"id": "v120_n3_gn_gs_41",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Eskiden çok sevip artık yapmadığın bir şey ne?"
+},
+{
+"id": "v120_n3_gn_gs_48",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Bize çok yakışacağını düşündüğün ama hiç yapmadığımız bir şey ne?"
+},
+{
+"id": "v120_n3_gn_gs_54",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Bu aralar ikimiz için en çok neyi dört gözle bekliyorsun?"
+},
+{
+"id": "v120_n3_gn_gx_03",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Kafan doluyken senin için yapabileceğim en küçük ama en işe yarar şey ne?"
+},
+{
+"id": "v120_n3_gn_gx_04",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Hastalandığında sana nasıl bakılmasını seversin?"
+},
+{
+"id": "v120_n3_gn_gx_05",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "En çok hangi konuda biraz şımartılmak hoşuna gider?"
+},
+{
+"id": "v120_n3_gn_gx_28",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Hayatımız bir dizi olsa, hangi günümüz sezon finali olurdu?"
+},
+{
+"id": "v120_n3_gn_gx_39",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Bende sana en çok güven veren huy hangisi?"
+},
+{
+"id": "v120_n3_gn_gx_41",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Birine benden bahsederken en çok neyi anlatıyorsun?"
+},
+{
+"id": "v120_n3_gn_gx_43",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Seni en çok hangi tuhaflığım güldürüyor?"
+},
+{
+"id": "v120_n3_gn_gx_49",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Hangi konuda ilk benim fikrimi almak istersin?"
+},
+{
+"id": "v120_n3_gn_gx_54",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Birlikte kutladığımız en güzel şey neydi?"
+},
+{
+"id": "v120_n3_gn_gx_74",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "“Bizim yerimiz” dediğin yer neresi?"
+},
+{
+"id": "v120_n3_gn_gx_75",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Birlikte aldığımız en iyi karar hangisiydi?"
+},
+{
+"id": "v120_n3_gn_gx_78",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Birlikte yediğimiz en unutulmaz yemek hangisiydi?"
+},
+{
+"id": "v120_n3_gn_gx_80",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Zor bir günün sonunda benden duymak istediğin tek cümle ne?"
+},
+{
+"id": "v120_n3_gn_gx_81",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Birlikte gittiğimiz yerlerden hangisine tekrar gitmek isterdin?"
+},
+{
+"id": "v120_n3_gn_gx_82",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Hayatında ilk kez benimle yaptığın bir şey hangisi?"
+},
+{
+"id": "v120_n3_gn_gx_86",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Sence bu aralar beni en çok ne mutlu ediyor?"
+},
+{
+"id": "v120_n3_gn_gx_89",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Bu aralar bana göstermek istediğin şey ne? Bir video, bir yer, bir şarkı…"
+},
+{
+"id": "v120_n3_gn_gx_90",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Benden öğrendiğin en işe yarar şey ne?"
+},
+{
+"id": "v120_n3_gn_gx_92",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Aramızdaki hangi farkı seviyorsun?"
+},
+{
+"id": "v120_n3_gn_gx_93",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Yanımdayken seni en çok ne sakinleştiriyor?"
+},
+{
+"id": "v120_n3_gn_gx_99",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Canın sıkkın olduğunda bunu en kolay neyinden anlayabilirim?"
+},
+{
+"id": "v120_n3_gn_gy_01",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Birlikte yaptığımız en güzel plansız şey neydi?"
+},
+{
+"id": "v120_n3_gn_gy_03",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Hangi hikâyemi dinlemekten hiç sıkılmıyorsun?"
+},
+{
+"id": "v120_n3_gn_gz_06",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Bu aralar biri sana “nasılsın” dese, dürüst cevabın ne olurdu?"
+},
+{
+"id": "v120_n3_gn_gz_15",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Yarın bir günlüğüne yer değiştirsek, benim günümde en çok neyi zor bulurdun?"
+},
+{
+"id": "v120_n3_gn_gz_25",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Bu haftanın en güzel beş dakikası hangisiydi?"
+},
+{
+"id": "v120_n3_gn_gz_49",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Bu aralar en çok neyin hayalini kuruyorsun?"
+},
+{
+"id": "v120_n3_gn_gz_57",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Bu aralar hangi konuda hâlâ çocuk gibisin?"
+},
+{
+"id": "v120_n3_gn_gz_63",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Şu sıralar bende tatlı tatlı kıskandığın şey ne?"
+},
+{
+"id": "v120_n3_gn_gz_75",
+"pack_id": "gunluk",
+"game_type_id": null,
+"format": "text",
+"p": "Yarın ikimizin de hiçbir işi olmasa, ilk nereye giderdik?"
+},
+{
+"id": "v120_n3_ih_by_02",
+"pack_id": "iyi_haber",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisinin iyi haberini duyunca kalabalık bir restoranda çığlık atıp ayağa fırlıyor."
+},
+{
+"id": "v120_n3_ih_by_08",
+"pack_id": "iyi_haber",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, aylardır uğraştığı işi bitiren ama kutlamak istemeyen sevgilisine yine de küçük bir sürpriz kutlama hazırlıyor."
+},
+{
+"id": "v120_n3_ih_fe_02",
+"pack_id": "iyi_haber",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Son zamanlarda partnerinin yüzünde gördüğün en içten sevinç anı hangisiydi?"
+},
+{
+"id": "v120_n3_ih_fe_03",
+"pack_id": "iyi_haber",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin son zamanlarda hangi emeğini görüp içinden “helal olsun” dedin?"
+},
+{
+"id": "v120_n3_ih_fe_04",
+"pack_id": "iyi_haber",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin senin iyi bir haberine verdiği hangi tepki seni çok mutlu etti?"
+},
+{
+"id": "v120_n3_ih_fe_05",
+"pack_id": "iyi_haber",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin sana iyi bir haber verirken en sevdiğin hâli ne?"
+},
+{
+"id": "v120_n3_ih_gs_02",
+"pack_id": "iyi_haber",
+"game_type_id": null,
+"format": "text",
+"p": "Şu sıralar hangi haber gelse seni en çok sevindirirdi?"
+},
+{
+"id": "v120_n3_ih_hg_01",
+"pack_id": "iyi_haber",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir müjdeyi söylemeden önce ötekini meraktan çatlatır?"
+},
+{
+"id": "v120_n3_ih_hg_02",
+"pack_id": "iyi_haber",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz sevinince daha çok ses çıkarır?"
+},
+{
+"id": "v120_n3_ih_hg_03",
+"pack_id": "iyi_haber",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz sevinçten daha kolay ağlar?"
+},
+{
+"id": "v120_n3_ih_hg_04",
+"pack_id": "iyi_haber",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz kutlamak için daha çabuk bahane bulur?"
+},
+{
+"id": "v120_n3_ih_hg_05",
+"pack_id": "iyi_haber",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz arkadaşlarının iyi haberine neredeyse onlardan çok sevinir?"
+},
+{
+"id": "v120_n3_ih_hg_06",
+"pack_id": "iyi_haber",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir şeyi başarınca kendine daha çabuk ödül alır?"
+},
+{
+"id": "v120_n3_ih_hg_08",
+"pack_id": "iyi_haber",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz sevindiği bir şeyi üç kez anlatmadan duramaz?"
+},
+{
+"id": "v120_n3_ih_ht_03",
+"pack_id": "iyi_haber",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Önemli bir sonucu açarken: tek başına mı, yanında biriyle mi?"
+},
+{
+"id": "v120_n3_ih_ht_09",
+"pack_id": "iyi_haber",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bir hedefe ulaşınca: hemen yenisi mi, önce biraz tadını çıkarmak mı?"
+},
+{
+"id": "v120_n3_ih_w3_01",
+"pack_id": "iyi_haber",
+"game_type_id": null,
+"format": "text",
+"p": "En son ne zaman bir şeye çocuk gibi sevindin?"
+},
+{
+"id": "v120_n3_ih_w4_03",
+"pack_id": "iyi_haber",
+"game_type_id": null,
+"format": "text",
+"p": "Bizimle ilgili son zamanlarda seni sevindiren küçük bir şey ne?"
+},
+{
+"id": "v120_n3_ih_w5_03",
+"pack_id": "iyi_haber",
+"game_type_id": null,
+"format": "text",
+"p": "Bu haftanın sonunda “güzel bir haftaydı” demen için ne olması yeter?"
+},
+{
+"id": "v120_n3_ih_wb_01",
+"pack_id": "iyi_haber",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, güzel bir haberini önce sosyal medyada paylaşıyor; en yakınları da oradan öğreniyor."
+},
+{
+"id": "v120_n3_ih_wd_04",
+"pack_id": "iyi_haber",
+"game_type_id": null,
+"format": "text",
+"p": "Bu hafta kendine “aferin” dediğin an hangisiydi?"
+},
+{
+"id": "v120_n3_ih_wd_05",
+"pack_id": "iyi_haber",
+"game_type_id": null,
+"format": "text",
+"p": "Bu ay kutlamayı hak eden ama kutlamadığımız şey ne?"
+},
+{
+"id": "v120_n3_ih_wh_04",
+"pack_id": "iyi_haber",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Pazar akşamı yeni haftaya: umutla mı, iç çekerek mi?"
+},
+{
+"id": "v120_n3_ih_wh_05",
+"pack_id": "iyi_haber",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bir yolculukta heyecan: bilet alınca mı, yola çıkınca mı?"
+},
+{
+"id": "v120_n3_il_by_03",
+"pack_id": "iletisim",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, kırıldığı şeyleri hep şakaya sarıp söylüyor; \"ciddi misin?\" diye sorulunca gülüp geçiyor."
+},
+{
+"id": "v120_n3_il_by_05",
+"pack_id": "iletisim",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, mesai ortasında sevgilisine \"akşam konuşmamız lazım\" yazıyor ve başka hiçbir şey eklemiyor."
+},
+{
+"id": "v120_n3_il_f1_19",
+"pack_id": "iletisim",
+"game_type_id": null,
+"format": "text",
+"p": "Hangi konuyu bana anlatırken kendini öğretmen gibi hissediyorsun?"
+},
+{
+"id": "v120_n3_il_f3_04",
+"pack_id": "iletisim",
+"game_type_id": null,
+"format": "text",
+"p": "Benimle konuştuktan sonra fikrin değişen bir şey ne oldu?"
+},
+{
+"id": "v120_n3_il_f4_03",
+"pack_id": "iletisim",
+"game_type_id": null,
+"format": "text",
+"p": "Hangi konuda aynı fikirde olmasak da benimle konuşmayı seviyorsun?"
+},
+{
+"id": "v120_n3_il_fe_01",
+"pack_id": "iletisim",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin bir şey anlatırken en sevdiğin hâli ne?"
+},
+{
+"id": "v120_n3_il_fe_02",
+"pack_id": "iletisim",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin sana seslenişinde en sevdiğin şey ne?"
+},
+{
+"id": "v120_n3_il_fe_03",
+"pack_id": "iletisim",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin anlata anlata sana da sevdirdiği bir şey ne?"
+},
+{
+"id": "v120_n3_il_fe_04",
+"pack_id": "iletisim",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin mesajlarında seni gülümseten bir alışkanlığı ne?"
+},
+{
+"id": "v120_n3_il_ht_03",
+"pack_id": "iletisim",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bir olayı anlatırken: kısa ve öz mü, bol ayrıntılı mı?"
+},
+{
+"id": "v120_n3_il_ht_05",
+"pack_id": "iletisim",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Önemli bir haberi: arayıp mı verirsin, yazıp mı?"
+},
+{
+"id": "v120_n3_il_ht_06",
+"pack_id": "iletisim",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Önemli bir mesaj: bir çırpıda mı, üç kez baştan yazarak mı?"
+},
+{
+"id": "v120_n3_il_ht_08",
+"pack_id": "iletisim",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bir şey isterken: ima mı edersin, açık açık mı söylersin?"
+},
+{
+"id": "v120_n3_il_ht_11",
+"pack_id": "iletisim",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Yanlış anlaşıldığında: hemen düzeltmek mi, biraz beklemek mi?"
+},
+{
+"id": "v120_n3_il_ht_14",
+"pack_id": "iletisim",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Uzun bir yolculukta: bol sohbet mi, müzik ve sessizlik mi?"
+},
+{
+"id": "v120_n3_il_md_01",
+"pack_id": "iletisim",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Ağzından düşürmediğin bir laf var mı, kimden kapmıştın?"
+},
+{
+"id": "v120_n3_il_md_03",
+"pack_id": "iletisim",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Büyürken seni en çok dinleyen büyüğün kimdi?"
+},
+{
+"id": "v120_n3_il_md_04",
+"pack_id": "iletisim",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Bir şeyi söylemekten vazgeçip sonradan “keşke” dediğin bir an var mı?"
+},
+{
+"id": "v120_n3_il_md_05",
+"pack_id": "iletisim",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Bir konuda sana katılmadığımda, nasıl söylersem kulağına daha iyi gelir?"
+},
+{
+"id": "v120_n3_il_md_06",
+"pack_id": "iletisim",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Bir tartışmadan sonra seni en çabuk ne yumuşatır?"
+},
+{
+"id": "v120_n3_il_md_09",
+"pack_id": "iletisim",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Hangi konuda yanlış anlaşılmak seni en çok yorar?"
+},
+{
+"id": "v120_n3_il_md_11",
+"pack_id": "iletisim",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "“Bir şey yok” dediğinde aslında bir şey varsa, benden ne yapmamı istersin?"
+},
+{
+"id": "v120_n3_il_md_12",
+"pack_id": "iletisim",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Hangi konu açılınca kendini tutamayıp hemen söze girersin?"
+},
+{
+"id": "v120_n3_il_w2_03",
+"pack_id": "iletisim",
+"game_type_id": null,
+"format": "text",
+"p": "Sadece sesimden neyi hemen anlıyorsun?"
+},
+{
+"id": "v120_n3_il_w2_08",
+"pack_id": "iletisim",
+"game_type_id": null,
+"format": "text",
+"p": "Beni bir şeye ikna etmek istediğinde hangi taktiğini kullanırsın?"
+},
+{
+"id": "v120_n3_il_w2_10",
+"pack_id": "iletisim",
+"game_type_id": null,
+"format": "text",
+"p": "Sen anlatırken ben ne yapınca daha çok anlatmak istiyorsun?"
+},
+{
+"id": "v120_n3_il_w2_11",
+"pack_id": "iletisim",
+"game_type_id": null,
+"format": "text",
+"p": "Benim sana en sık sorduğum soru ne sence?"
+},
+{
+"id": "v120_n3_il_wb_04",
+"pack_id": "iletisim",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, zor bir konuşmaya girmeden önce söyleyeceklerini telefonuna madde madde not alıyor."
+},
+{
+"id": "v120_n3_il_wh_01",
+"pack_id": "iletisim",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Sabah uyanınca ilk sesin: “günaydın” mı, homurtu mu?"
+},
+{
+"id": "v120_n3_il_wh_03",
+"pack_id": "iletisim",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Yemekte: konuşa konuşa mı, önce doyup sonra mı?"
+},
+{
+"id": "v120_n3_il_wh_06",
+"pack_id": "iletisim",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Mesaj gruplarında: hep yazan mısın, sessiz okuyan mı?"
+},
+{
+"id": "v120_n3_il_wh_08",
+"pack_id": "iletisim",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Yol tarif ederken: sokak adıyla mı, “fırının yanı” diye mi?"
+},
+{
+"id": "v120_n3_il_wh_09",
+"pack_id": "iletisim",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Espri yapınca: önce sen mi gülersin, ciddi surat mı?"
+},
+{
+"id": "v120_n3_il_wh_10",
+"pack_id": "iletisim",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bir filmi anlatırken: sonunu söyler misin, saklar mısın?"
+},
+{
+"id": "v120_n3_ka_by_02",
+"pack_id": "kayin_aile",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, her pazar ailesinin kahvaltısına gidiyor; sevgilisinin gelmek istemediği haftalarda tek başına gidiyor."
+},
+{
+"id": "v120_n3_ka_by_03",
+"pack_id": "kayin_aile",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisinin annesinin hediye ettiği yemek takımını hiç kullanmıyor; “bizim tarzımız değil” deyip dolaba kaldırıyor."
+},
+{
+"id": "v120_n3_ka_by_04",
+"pack_id": "kayin_aile",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisiyle birlikte vermeyi planladıkları güzel bir haberi heyecana dayanamayıp önce kendi ailesine söyleyiveriyor."
+},
+{
+"id": "v120_n3_ka_by_06",
+"pack_id": "kayin_aile",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisinin annesiyle yaşadığı bir kırgınlığı, sevgilisini araya sokmadan doğrudan onunla konuşmaya gidiyor."
+},
+{
+"id": "v120_n3_ka_by_09",
+"pack_id": "kayin_aile",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, ailesine evin yedek anahtarını vermiş; annesi ara sıra haber vermeden gelip buzdolabını dolduruyor."
+},
+{
+"id": "v120_n3_ka_fe_01",
+"pack_id": "kayin_aile",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin ailesinden aldığını düşündüğün güzel bir huy ne?"
+},
+{
+"id": "v120_n3_ka_fe_02",
+"pack_id": "kayin_aile",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin ailesiyle konuşurken en sevdiğin hâli ne?"
+},
+{
+"id": "v120_n3_ka_fe_03",
+"pack_id": "kayin_aile",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin büyüklere gösterdiği hangi incelik dikkatini çekti?"
+},
+{
+"id": "v120_n3_ka_fe_04",
+"pack_id": "kayin_aile",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Ailesini anlatırken partnerinin gözleri en çok ne zaman parlıyor?"
+},
+{
+"id": "v120_n3_ka_gs_02",
+"pack_id": "kayin_aile",
+"game_type_id": null,
+"format": "text",
+"p": "Ailenin sana hâlâ küçük bir çocukmuşsun gibi davrandığı konu hangisi?"
+},
+{
+"id": "v120_n3_ka_hg_01",
+"pack_id": "kayin_aile",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz ailesinin evine girer girmez buzdolabını açar?"
+},
+{
+"id": "v120_n3_ka_hg_02",
+"pack_id": "kayin_aile",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz aile sofrasında “yeter, doydum” demeyi bir türlü beceremez?"
+},
+{
+"id": "v120_n3_ka_hg_03",
+"pack_id": "kayin_aile",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz eski aile fotoğraflarına bakınca daha çabuk duygulanır?"
+},
+{
+"id": "v120_n3_ka_hg_04",
+"pack_id": "kayin_aile",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz aile ziyaretinden önce “eli boş gitmeyelim” telaşına daha çok düşer?"
+},
+{
+"id": "v120_n3_ka_hg_06",
+"pack_id": "kayin_aile",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz büyüklerin aynı hikâyesini yüzüncü kez de ilk kez duyar gibi dinler?"
+},
+{
+"id": "v120_n3_ka_hg_07",
+"pack_id": "kayin_aile",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz aile ziyaretinden poşet poşet yiyecekle döner?"
+},
+{
+"id": "v120_n3_ka_hg_08",
+"pack_id": "kayin_aile",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz aile toplanınca çocuklarla oynamaya kaçar?"
+},
+{
+"id": "v120_n3_ka_ht_01",
+"pack_id": "kayin_aile",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bayram ziyaretleri nasıl olsun?"
+},
+{
+"id": "v120_n3_ka_ht_02",
+"pack_id": "kayin_aile",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Ailelerden biri başka şehirde olsa, ziyarette nerede kalırız?"
+},
+{
+"id": "v120_n3_ka_ht_03",
+"pack_id": "kayin_aile",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Aile sofrasında siyaset açılırsa biz?"
+},
+{
+"id": "v120_n3_ka_ht_14",
+"pack_id": "kayin_aile",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Ailelerden biri ortak bir tatil teklif etse?"
+},
+{
+"id": "v120_n3_ka_ht_16",
+"pack_id": "kayin_aile",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Ailelerden biri “bu akşam bize gelin” dese?"
+},
+{
+"id": "v120_n3_ka_ht_18",
+"pack_id": "kayin_aile",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Ailelerimizi bir gün aynı sofrada toplasak?"
+},
+{
+"id": "v120_n3_ka_md_01",
+"pack_id": "kayin_aile",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Ailenle geçen çocukluk günlerinden hangisine bir günlüğüne dönmek isterdin?"
+},
+{
+"id": "v120_n3_ka_md_02",
+"pack_id": "kayin_aile",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Ailenin hangi yemeğini bir gün birlikte pişirmeyi öğrenmek isterdin?"
+},
+{
+"id": "v120_n3_ka_md_03",
+"pack_id": "kayin_aile",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Ailendekiler seni hiç tanımayan birine nasıl anlatır sence?"
+},
+{
+"id": "v120_n3_ka_md_04",
+"pack_id": "kayin_aile",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Ailende sana en yakın kişi kim, onu bu kadar özel yapan ne?"
+},
+{
+"id": "v120_n3_ka_md_07",
+"pack_id": "kayin_aile",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Ailelerimizden biriyle gergin bir an olursa, benim ne yapmam sana en çok iyi gelir?"
+},
+{
+"id": "v120_n3_ka_md_08",
+"pack_id": "kayin_aile",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Ailen ne der diye ertelediğin ya da hiç yapmadığın bir şey oldu mu?"
+},
+{
+"id": "v120_n3_ka_md_09",
+"pack_id": "kayin_aile",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Ailenden öğrenip zamanla bilerek bıraktığın bir alışkanlık var mı?"
+},
+{
+"id": "v120_n3_kk_by_01",
+"pack_id": "kiskanclik",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, ayrıldığı sevgilisiyle hâlâ ayda bir kahve içiyor ve her seferinde yeni sevgilisine anlatıyor."
+},
+{
+"id": "v120_n3_kk_by_02",
+"pack_id": "kiskanclik",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, proje bitince iş arkadaşıyla baş başa kutlama yemeğine çıkıyor; sevgilisine ertesi gün söylüyor."
+},
+{
+"id": "v120_n3_kk_by_03",
+"pack_id": "kiskanclik",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, eski ilişkisinden kalan fotoğrafları silmemiş; hepsi telefonunda “Arşiv” adlı bir klasörde duruyor."
+},
+{
+"id": "v120_n3_kk_by_04",
+"pack_id": "kiskanclik",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisinin yanında bir oyuncu için “Bununla evlenirdim” diyor; telefonunun ekranında da o oyuncu var."
+},
+{
+"id": "v120_n3_kk_by_05",
+"pack_id": "kiskanclik",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, arkadaş ortamında herkesle flörtöz bir dille şakalaşıyor; “Ben herkese böyleyim” diyor."
+},
+{
+"id": "v120_n3_kk_by_07",
+"pack_id": "kiskanclik",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisine “Aramızda gizli bir şey olmasın” deyip telefon şifrelerini paylaşmayı teklif ediyor."
+},
+{
+"id": "v120_n3_kk_by_08",
+"pack_id": "kiskanclik",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisine anlatacağı bir derdi önce en yakın arkadaşına anlatmış; sevgilisi bunu sonradan öğreniyor."
+},
+{
+"id": "v120_n3_kk_fe_01",
+"pack_id": "kiskanclik",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin sana güven veren küçük bir alışkanlığı ne?"
+},
+{
+"id": "v120_n3_kk_fe_03",
+"pack_id": "kiskanclik",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin seninle gurur duyduğunu en çok ne zaman fark ediyorsun?"
+},
+{
+"id": "v120_n3_kk_fe_04",
+"pack_id": "kiskanclik",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin kalabalık bir ortamda seni iyi hissettiren küçük bir hâli ne?"
+},
+{
+"id": "v120_n3_kk_fe_05",
+"pack_id": "kiskanclik",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin dürüstlüğünü en çok nerede görüyorsun?"
+},
+{
+"id": "v120_n3_kk_fe_06",
+"pack_id": "kiskanclik",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin bir dostu zor gündeyken yaptığı hangi şey seni etkiledi?"
+},
+{
+"id": "v120_n3_kk_gs_01",
+"pack_id": "kiskanclik",
+"game_type_id": null,
+"format": "text",
+"p": "Biri yanında bana iltifat etse içinden ilk ne geçer?"
+},
+{
+"id": "v120_n3_kk_gs_02",
+"pack_id": "kiskanclik",
+"game_type_id": null,
+"format": "text",
+"p": "Seni azıcık kıskandığımı fark edip için için sevindiğin bir an oldu mu?"
+},
+{
+"id": "v120_n3_kk_hg_01",
+"pack_id": "kiskanclik",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz kıskandığını daha kötü saklar?"
+},
+{
+"id": "v120_n3_kk_hg_02",
+"pack_id": "kiskanclik",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz kıskanınca daha sevimli olur?"
+},
+{
+"id": "v120_n3_kk_hg_04",
+"pack_id": "kiskanclik",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz diğerinin eski hikâyelerini daha çok merak eder?"
+},
+{
+"id": "v120_n3_kk_hg_05",
+"pack_id": "kiskanclik",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz diğeriyle daha çok övünür?"
+},
+{
+"id": "v120_n3_kk_hg_06",
+"pack_id": "kiskanclik",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz kalabalık bir ortamda diğerini gözüyle daha çok arar?"
+},
+{
+"id": "v120_n3_kk_hg_07",
+"pack_id": "kiskanclik",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz diğerinin arkadaşlarıyla daha çabuk kaynaşır?"
+},
+{
+"id": "v120_n3_kk_ht_01",
+"pack_id": "kiskanclik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Kıskançlıkta hangisi daha zor?"
+},
+{
+"id": "v120_n3_kk_ht_06",
+"pack_id": "kiskanclik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "İçine bir kurt düştüğünde sana hangisi iyi gelir?"
+},
+{
+"id": "v120_n3_kk_ht_07",
+"pack_id": "kiskanclik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "İkimize ait bir şakayı başkasıyla da yapsam ne dersin?"
+},
+{
+"id": "v120_n3_kk_ht_09",
+"pack_id": "kiskanclik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Birlikte gittiğimiz bir davette: hep yan yana mı, ayrı ayrı mı?"
+},
+{
+"id": "v120_n3_kk_ht_12",
+"pack_id": "kiskanclik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Arkadaşa “aşkım” demek: tatlı bir alışkanlık mı, biraz fazla mı?"
+},
+{
+"id": "v120_n3_kk_ht_14",
+"pack_id": "kiskanclik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bir ilişkide kıskançlık: biraz tuz biber mi, hiç olmasın mı?"
+},
+{
+"id": "v120_n3_kk_md_01",
+"pack_id": "kiskanclik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Çocukken kardeşini ya da bir arkadaşını kıskandığın komik bir an var mı?"
+},
+{
+"id": "v120_n3_kk_md_02",
+"pack_id": "kiskanclik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Çocukken bir arkadaşında olan ve senin de çok istediğin şey neydi?"
+},
+{
+"id": "v120_n3_kk_md_03",
+"pack_id": "kiskanclik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Bir arkadaşını başka biriyle paylaşmak sana hiç zor geldi mi?"
+},
+{
+"id": "v120_n3_kk_md_04",
+"pack_id": "kiskanclik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Bir arkadaşının başarısına hem sevinip hem içten içe imrendiğin bir an oldu mu?"
+},
+{
+"id": "v120_n3_kk_md_05",
+"pack_id": "kiskanclik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Sence insanlar bizde en çok neye imrenir?"
+},
+{
+"id": "v120_n3_kk_md_07",
+"pack_id": "kiskanclik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Büyürken evde biri kıskanınca ne olurdu?"
+},
+{
+"id": "v120_n3_kk_md_08",
+"pack_id": "kiskanclik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "İşte ya da bir arkadaşlıkta, yerine kolayca biri konabilir gibi hissettiğin bir an oldu mu?"
+},
+{
+"id": "v120_n3_kk_md_09",
+"pack_id": "kiskanclik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "İçinde bir kıskançlık kıpırdasa, bunu bana söylemeni ne kolaylaştırırdı?"
+},
+{
+"id": "v120_n3_kk_md_10",
+"pack_id": "kiskanclik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Geçmişimden neyi bilmek isterdin, neyi hiç bilmesen de olur?"
+},
+{
+"id": "v120_n3_kr_by_02",
+"pack_id": "kariyer",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisinin önemli sunumuna habersiz gidip arka sıraya oturuyor."
+},
+{
+"id": "v120_n3_kr_by_03",
+"pack_id": "kariyer",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisi işte ya da okulda biriyle tartıştığında, kim haklı diye bakmadan hep onun tarafını tutuyor."
+},
+{
+"id": "v120_n3_kr_by_05",
+"pack_id": "kariyer",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisinin kariyeri için iki yıl boyunca kendi işini yarı zamana indiriyor."
+},
+{
+"id": "v120_n3_kr_by_06",
+"pack_id": "kariyer",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, tatildeyken de her sabah yarım saat iş e-postalarına bakıyor; “yoksa dönüşte boğulurum” diyor."
+},
+{
+"id": "v120_n3_kr_by_07",
+"pack_id": "kariyer",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisi işten yorgun döndüğü akşamlarda ona sormadan bütün planları iptal ediyor."
+},
+{
+"id": "v120_n3_kr_fe_01",
+"pack_id": "kariyer",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin işinde, senin kolay kolay yapamayacağın ama onun hallettiği şey ne?"
+},
+{
+"id": "v120_n3_kr_fe_02",
+"pack_id": "kariyer",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin yaptığı işte seni en çok ne gururlandırıyor?"
+},
+{
+"id": "v120_n3_kr_fe_03",
+"pack_id": "kariyer",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin işinden ya da derslerinden bahsederken gözlerinin parladığı bir konu var mı?"
+},
+{
+"id": "v120_n3_kr_fe_04",
+"pack_id": "kariyer",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin en yoğun günlerinde bile kaybolmayan, en sevdiğin huyu ne?"
+},
+{
+"id": "v120_n3_kr_fe_05",
+"pack_id": "kariyer",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin bir işe dalınca hangi hâli seni gülümsetiyor?"
+},
+{
+"id": "v120_n3_kr_gs_01",
+"pack_id": "kariyer",
+"game_type_id": null,
+"format": "text",
+"p": "Bu aralar işte ya da okulda seni en çok ne güldürdü?"
+},
+{
+"id": "v120_n3_kr_hg_01",
+"pack_id": "kariyer",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz iş gününü anlatırken daha çok ayrıntıya girer?"
+},
+{
+"id": "v120_n3_kr_hg_03",
+"pack_id": "kariyer",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz önemli bir günün öncesinde daha çok heyecanlanır?"
+},
+{
+"id": "v120_n3_kr_hg_04",
+"pack_id": "kariyer",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz işte herkesin dert ortağı olur?"
+},
+{
+"id": "v120_n3_kr_hg_05",
+"pack_id": "kariyer",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz son dakikada mucize yaratır?"
+},
+{
+"id": "v120_n3_kr_hg_06",
+"pack_id": "kariyer",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz yeni bir işe ya da yeni bir ortama daha çabuk ısınır?"
+},
+{
+"id": "v120_n3_kr_hg_09",
+"pack_id": "kariyer",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz emekli olunca daha çabuk sıkılır?"
+},
+{
+"id": "v120_n3_kr_ht_02",
+"pack_id": "kariyer",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Yoğun bir günün akşamı: hemen anlatmak mı, önce biraz sessizlik mi?"
+},
+{
+"id": "v120_n3_kr_ht_04",
+"pack_id": "kariyer",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Yeni bir iş teklifi: daha yüksek maaş mı, daha çok boş zaman mı?"
+},
+{
+"id": "v120_n3_kr_ht_11",
+"pack_id": "kariyer",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Yoğun bir haftada: her akşam biraz birlikte mi, hafta sonu bolca mı?"
+},
+{
+"id": "v120_n3_kr_ht_12",
+"pack_id": "kariyer",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Hayalindeki iş: kendi işinin patronu mu, sevdiğin bir ekip mi?"
+},
+{
+"id": "v120_n3_kr_ht_14",
+"pack_id": "kariyer",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bir günlüğüne benim yerime işe ya da okula gitsen: keyif mi, kâbus mu?"
+},
+{
+"id": "v120_n3_kr_md_02",
+"pack_id": "kariyer",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Çocukken “büyüyünce ne olacaksın” diye sorulunca ne derdin?"
+},
+{
+"id": "v120_n3_kr_md_03",
+"pack_id": "kariyer",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Yoğun bir günün ortasında kendine ayırdığın küçük keyif ne?"
+},
+{
+"id": "v120_n3_kr_md_04",
+"pack_id": "kariyer",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Sence işinin dışarıdan en az anlaşılan yanı ne?"
+},
+{
+"id": "v120_n3_kr_md_06",
+"pack_id": "kariyer",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "İşte biri sana ne dese bütün gün keyfin yerine gelir?"
+},
+{
+"id": "v120_n3_kr_md_08",
+"pack_id": "kariyer",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "İşinde gurur duyduğun ama kimseye pek anlatmadığın bir şey var mı?"
+},
+{
+"id": "v120_n3_kr_md_09",
+"pack_id": "kariyer",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Hiçbir kaygın olmasa hayatını hangi işle kazanmak isterdin?"
+},
+{
+"id": "v120_n3_ob_fe_01",
+"pack_id": "onarim_baglanma",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin gergin bir anı yumuşatmak için yaptığı en tatlı şey neydi?"
+},
+{
+"id": "v120_n3_ob_fe_03",
+"pack_id": "onarim_baglanma",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin kırgınken bile eksik etmediği küçük bir incelik ne?"
+},
+{
+"id": "v120_n3_ob_fe_04",
+"pack_id": "onarim_baglanma",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Canın sıkkınken partnerinin yaptığı hangi küçük şey sana iyi geliyor?"
+},
+{
+"id": "v120_n3_ob_gs_01",
+"pack_id": "onarim_baglanma",
+"game_type_id": null,
+"format": "text",
+"p": "Aramız gerilince benden ne duymak sana iyi gelir?"
+},
+{
+"id": "v120_n3_ob_gs_02",
+"pack_id": "onarim_baglanma",
+"game_type_id": null,
+"format": "text",
+"p": "“Barışalım” demeden barışmak istediğini nasıl belli edersin?"
+},
+{
+"id": "v120_n3_ob_gs_04",
+"pack_id": "onarim_baglanma",
+"game_type_id": null,
+"format": "text",
+"p": "Sonradan düşününce güldüğün tartışmamız hangisi?"
+},
+{
+"id": "v120_n3_ob_hg_01",
+"pack_id": "onarim_baglanma",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz küslüğe daha az dayanır?"
+},
+{
+"id": "v120_n3_ob_hg_02",
+"pack_id": "onarim_baglanma",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz barışmak için alakasız bir soruyla lafa girer?"
+},
+{
+"id": "v120_n3_ob_hg_04",
+"pack_id": "onarim_baglanma",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz özür dilerken daha tatlı olur?"
+},
+{
+"id": "v120_n3_ob_hg_05",
+"pack_id": "onarim_baglanma",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir tartışmadan saatler sonra “şunu da deseydim” der?"
+},
+{
+"id": "v120_n3_ob_hg_06",
+"pack_id": "onarim_baglanma",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir tartışmanın neden başladığını daha çabuk unutur?"
+},
+{
+"id": "v120_n3_ob_hg_07",
+"pack_id": "onarim_baglanma",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir tartışmanın ortasında kendini tutamayıp güler?"
+},
+{
+"id": "v120_n3_ob_ht_01",
+"pack_id": "onarim_baglanma",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Kızınca: daha çok mu konuşursun, yoksa susar mısın?"
+},
+{
+"id": "v120_n3_ob_ht_02",
+"pack_id": "onarim_baglanma",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Barışmanın en tatlı hâli: bir sarılma mı, birlikte gülmek mi?"
+},
+{
+"id": "v120_n3_ob_ht_03",
+"pack_id": "onarim_baglanma",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Kırgınken: biraz yalnız kalmak mı, yanında biri olsun mu?"
+},
+{
+"id": "v120_n3_ob_ht_04",
+"pack_id": "onarim_baglanma",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Gerginken hangisi daha iyi gelir: bir espri mi, bir “haklısın” mı?"
+},
+{
+"id": "v120_n3_ob_ht_06",
+"pack_id": "onarim_baglanma",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Tartışmalarımızı daha çok ne büyütür: açlık mı, yorgunluk mu?"
+},
+{
+"id": "v120_n3_ob_ht_08",
+"pack_id": "onarim_baglanma",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Küsken ilk adımı nasıl atarsın: yazarak mı, konuşarak mı?"
+},
+{
+"id": "v120_n3_ob_ht_11",
+"pack_id": "onarim_baglanma",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Barışınca: hemen eski hâline dönmek mi, biraz nazlanmak mı?"
+},
+{
+"id": "v120_n3_ob_md_01",
+"pack_id": "onarim_baglanma",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Küçük ama seni fena hâlde sinirlendiren bir şey var mı?"
+},
+{
+"id": "v120_n3_ob_md_03",
+"pack_id": "onarim_baglanma",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Bir tartışmanın ortasında aklından en çok ne geçiyor?"
+},
+{
+"id": "v120_n3_ob_md_04",
+"pack_id": "onarim_baglanma",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Aramızda bir şeylerin gerildiğini ilk neyden anlarsın?"
+},
+{
+"id": "v120_n3_ob_md_05",
+"pack_id": "onarim_baglanma",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Bir tartışmadan sonra sende en uzun ne kalıyor?"
+},
+{
+"id": "v120_n3_ob_md_06",
+"pack_id": "onarim_baglanma",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Sence bir tartışma ne zaman gerçekten bitmiş olur?"
+},
+{
+"id": "v120_n3_ob_md_07",
+"pack_id": "onarim_baglanma",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Bir tartışmamızda içinden bana hak verip bunu söylemediğin bir an oldu mu?"
+},
+{
+"id": "v120_n3_ob_md_09",
+"pack_id": "onarim_baglanma",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Kırıldığında, bunu bana söylemeden önce içinden neler geçiyor?"
+},
+{
+"id": "v120_n3_pa_by_01",
+"pack_id": "para",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, evlendikten sonra da ilişkiden önceki birikimini “bu benim güvencem” deyip ayrı tutuyor."
+},
+{
+"id": "v120_n3_pa_by_02",
+"pack_id": "para",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisine aldığı hediyenin fiyat etiketini çıkarmıyor; “beğenmezse değiştirsin” diyor."
+},
+{
+"id": "v120_n3_pa_by_03",
+"pack_id": "para",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, ilk buluşmalarda hesabı hep kendisi ödemek istiyor; sevgilisi bölüşmeyi önerince bozuluyor."
+},
+{
+"id": "v120_n3_pa_by_05",
+"pack_id": "para",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisinin seçtiği şık bir restoranda fiyatları görünce “pek aç değilim” deyip yalnızca çorba istiyor."
+},
+{
+"id": "v120_n3_pa_by_07",
+"pack_id": "para",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, bütçesine uymayan bir arkadaş tatiline sırf dışarıda kalmamak için taksitle katılıyor."
+},
+{
+"id": "v120_n3_pa_by_08",
+"pack_id": "para",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, ikinci el eşyaya bayılıyor; sevgilisinin doğum günü hediyesini de ikinci elden buluyor."
+},
+{
+"id": "v120_n3_pa_fe_01",
+"pack_id": "para",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin sana aldığı küçük ama en çok dokunan şey neydi?"
+},
+{
+"id": "v120_n3_pa_fe_02",
+"pack_id": "para",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin birine hiç hesap yapmadan yardım ettiği hangi an aklında kaldı?"
+},
+{
+"id": "v120_n3_pa_fe_03",
+"pack_id": "para",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin paraya bakışında senin de biraz kapmak istediğin yan ne?"
+},
+{
+"id": "v120_n3_pa_fe_04",
+"pack_id": "para",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin küçük şeylerden keyif aldığını en çok hangi anda fark ettin?"
+},
+{
+"id": "v120_n3_pa_hg_01",
+"pack_id": "para",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz hesap gelince cüzdanına daha hızlı uzanır?"
+},
+{
+"id": "v120_n3_pa_hg_02",
+"pack_id": "para",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz pazarlıkta daha iyidir?"
+},
+{
+"id": "v120_n3_pa_hg_03",
+"pack_id": "para",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz yeni aldığı bir şeyi kıyamayıp kutusunda bekletir?"
+},
+{
+"id": "v120_n3_pa_hg_04",
+"pack_id": "para",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz küçük bir keyif için daha kolay “hadi alalım” der?"
+},
+{
+"id": "v120_n3_pa_hg_05",
+"pack_id": "para",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz indirim görünce dayanamaz?"
+},
+{
+"id": "v120_n3_pa_hg_06",
+"pack_id": "para",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz birine hediye alırken bütçesini daha çok aşar?"
+},
+{
+"id": "v120_n3_pa_hg_07",
+"pack_id": "para",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz eski bir eşyayı “daha iş görür” diye atamaz?"
+},
+{
+"id": "v120_n3_pa_ht_01",
+"pack_id": "para",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Beklenmedik bir para gelse: hemen harcar mısın, kenara mı koyarsın?"
+},
+{
+"id": "v120_n3_pa_ht_03",
+"pack_id": "para",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Birlikte bir tatil: güzel bir otel mi, güzel sofralar mı?"
+},
+{
+"id": "v120_n3_pa_ht_04",
+"pack_id": "para",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bir şey alırken: günlerce araştırır mısın, görünce mi alırsın?"
+},
+{
+"id": "v120_n3_pa_ht_05",
+"pack_id": "para",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Özel bir akşam: şık bir restoran mı, evde özenli bir sofra mı?"
+},
+{
+"id": "v120_n3_pa_ht_06",
+"pack_id": "para",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Birikimini bir yolculuğa mı harcarsın, kalıcı bir eşyaya mı?"
+},
+{
+"id": "v120_n3_pa_ht_07",
+"pack_id": "para",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Arkadaşlarla yemekte hesap: herkes kendi yediğini mi, eşit bölüşüm mü?"
+},
+{
+"id": "v120_n3_pa_ht_12",
+"pack_id": "para",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Banka hesabına: sık sık bakar mısın, bakmaya korkar mısın?"
+},
+{
+"id": "v120_n3_pa_md_01",
+"pack_id": "para",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Kendine aldığın en gereksiz ama hiç pişman olmadığın şey ne?"
+},
+{
+"id": "v120_n3_pa_md_02",
+"pack_id": "para",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Çok paran olsa bile hiç değiştirmeyeceğin küçük bir keyfin ne?"
+},
+{
+"id": "v120_n3_pa_md_03",
+"pack_id": "para",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "İlk kazandığın parayla ne yapmıştın?"
+},
+{
+"id": "v120_n3_pa_md_04",
+"pack_id": "para",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Küçükken paraya dair duyduğun, hâlâ kulağında olan bir söz var mı?"
+},
+{
+"id": "v120_n3_pa_md_05",
+"pack_id": "para",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Kendine kıyamayıp başkası için hiç düşünmeden aldığın son şey neydi?"
+},
+{
+"id": "v120_n3_pa_md_06",
+"pack_id": "para",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Kendini en son ne zaman zengin gibi hissettin?"
+},
+{
+"id": "v120_n3_pa_md_07",
+"pack_id": "para",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Parayla ilgili “o gün çok şey öğrendim” dediğin bir an var mı?"
+},
+{
+"id": "v120_n3_pa_md_08",
+"pack_id": "para",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Birinin sana parayla yaptığı, hiç unutmadığın bir iyilik var mı?"
+},
+{
+"id": "v120_n3_pa_md_09",
+"pack_id": "para",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Para yüzünden ertelediğin bir hayalin var mı?"
+},
+{
+"id": "v120_n3_ph_by_02",
+"pack_id": "para_hayat",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, yoğun çalıştığı için evine haftada bir temizlik yardımcısı çağırıyor; arkadaşları “o parayla neler yapılır” diyor."
+},
+{
+"id": "v120_n3_ph_by_03",
+"pack_id": "para_hayat",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, zor geçen bir ayı ailesinden saklamak için bayram ziyaretinde yine pahalı hediyeler alıyor."
+},
+{
+"id": "v120_n3_ph_by_04",
+"pack_id": "para_hayat",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, bütçe sıkışıkken bile her sabah “bu benim tek keyfim” deyip dışarıdan kahve alıyor."
+},
+{
+"id": "v120_n3_ph_by_05",
+"pack_id": "para_hayat",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, ay sonu sıkışınca sevgilisinden değil, arkadaşlarından borç almayı tercih ediyor."
+},
+{
+"id": "v120_n3_ph_by_07",
+"pack_id": "para_hayat",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, arkadaş masasında hesap eşit bölünecekken yalnızca kendi yediğini ödemek istiyor."
+},
+{
+"id": "v120_n3_ph_fe_01",
+"pack_id": "para_hayat",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin hangi tavsiyesi için sonradan “iyi ki dinlemişim” dedin?"
+},
+{
+"id": "v120_n3_ph_fe_02",
+"pack_id": "para_hayat",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin parayla değil, emekle yaptığı hangi jest seni en çok mutlu etti?"
+},
+{
+"id": "v120_n3_ph_fe_03",
+"pack_id": "para_hayat",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin bir aksilik çıkınca sakin kalıp çözdüğü hangi an aklında kaldı?"
+},
+{
+"id": "v120_n3_ph_gs_01",
+"pack_id": "para_hayat",
+"game_type_id": null,
+"format": "text",
+"p": "Bugüne kadar en iyi harcadığın para neye gitti?"
+},
+{
+"id": "v120_n3_ph_gs_03",
+"pack_id": "para_hayat",
+"game_type_id": null,
+"format": "text",
+"p": "Para hiç dert olmasaydı sıradan bir salı günün nasıl geçerdi?"
+},
+{
+"id": "v120_n3_ph_gs_04",
+"pack_id": "para_hayat",
+"game_type_id": null,
+"format": "text",
+"p": "Başka bir hayatın olsa hangi işi yapıyor olmak isterdin?"
+},
+{
+"id": "v120_n3_ph_hg_01",
+"pack_id": "para_hayat",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz piyango çıksa ne yapacağını çoktan planlamıştır?"
+},
+{
+"id": "v120_n3_ph_hg_02",
+"pack_id": "para_hayat",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz “bundan iş çıkar” diye daha sık yeni bir fikirle gelir?"
+},
+{
+"id": "v120_n3_ph_hg_03",
+"pack_id": "para_hayat",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz restoranda hesabı görünce “evde bunun üç katını yapardık” der?"
+},
+{
+"id": "v120_n3_ph_hg_04",
+"pack_id": "para_hayat",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz “bu ay kemerleri sıkıyoruz” deyip kemeri ilk gevşetir?"
+},
+{
+"id": "v120_n3_ph_hg_05",
+"pack_id": "para_hayat",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz fatura gelince “bu ay neden bu kadar?” diye dedektifliğe girişir?"
+},
+{
+"id": "v120_n3_ph_hg_06",
+"pack_id": "para_hayat",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz pazarda esnafla sohbet edip üstüne bir de tadımlık kapar?"
+},
+{
+"id": "v120_n3_ph_hg_07",
+"pack_id": "para_hayat",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir şey bozulunca “dur, ben tamir ederim” deyip kolları sıvar?"
+},
+{
+"id": "v120_n3_ph_ht_01",
+"pack_id": "para_hayat",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Ev için: kirada rahat yaşamak mı, borçlansan da kendi evin mi?"
+},
+{
+"id": "v120_n3_ph_ht_02",
+"pack_id": "para_hayat",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Çiftlerde para: tek ortak kasa mı, herkesin kendi cebi mi?"
+},
+{
+"id": "v120_n3_ph_ht_03",
+"pack_id": "para_hayat",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Ortak masraflar: yarı yarıya mı, kazanca göre mi?"
+},
+{
+"id": "v120_n3_ph_ht_09",
+"pack_id": "para_hayat",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Ev seçerken: geniş ama uzak mı, küçük ama merkezde mi?"
+},
+{
+"id": "v120_n3_ph_ht_10",
+"pack_id": "para_hayat",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Tatil: her yıl kısa kısa mı, arada bir ama büyük mü?"
+},
+{
+"id": "v120_n3_ph_ht_12",
+"pack_id": "para_hayat",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Yakın bir arkadaşın borç isterse: vermek mi, nazikçe hayır demek mi?"
+},
+{
+"id": "v120_n3_ph_ht_13",
+"pack_id": "para_hayat",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bir yıl hangisinden vazgeçersin: yeni kıyafet mi, dışarıda yemek mi?"
+},
+{
+"id": "v120_n3_ph_md_01",
+"pack_id": "para_hayat",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "İlk kez “galiba büyüdüm” dediğin harcama hangisiydi?"
+},
+{
+"id": "v120_n3_ph_md_02",
+"pack_id": "para_hayat",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Paran olsa bile “bu kadar da olmaz” deyip almayacağın şey ne?"
+},
+{
+"id": "v120_n3_ph_md_03",
+"pack_id": "para_hayat",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Bir gün imkânın olsa ailen ya da sevdiklerin için ne yapmak isterdin?"
+},
+{
+"id": "v120_n3_ph_md_04",
+"pack_id": "para_hayat",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Hangi harcamada “ben buna değil, huzuruma para veriyorum” dersin?"
+},
+{
+"id": "v120_n3_ph_md_05",
+"pack_id": "para_hayat",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Pahalılık yüzünden vazgeçtiğin şeylerden en çok hangisini özlüyorsun?"
+},
+{
+"id": "v120_n3_ph_md_06",
+"pack_id": "para_hayat",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Bu aralar para ya da iş konusunda aklını en çok ne meşgul ediyor?"
+},
+{
+"id": "v120_n3_ro_by_01",
+"pack_id": "romantik",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, \"çok söylenince anlamı kalmıyor\" diyerek \"seni seviyorum\"u yalnızca özel anlara saklıyor."
+},
+{
+"id": "v120_n3_ro_by_03",
+"pack_id": "romantik",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, evde sevgilisine taktığı bebeksi lakabı arkadaş sofrasında da yüksek sesle kullanıyor."
+},
+{
+"id": "v120_n3_ro_by_06",
+"pack_id": "romantik",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, yıllardır birlikte olduğu sevgilisinin yanında hâlâ hep özenli görünmek istiyor; eşofmanla bile görünmüyor."
+},
+{
+"id": "v120_n3_ro_fe_02",
+"pack_id": "romantik",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Son zamanlarda partnerinin hangi hâlini görünce ona yeniden tutuldun?"
+},
+{
+"id": "v120_n3_ro_fe_04",
+"pack_id": "romantik",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin seni sevdiğini söylemeden belli ettiği son an neydi?"
+},
+{
+"id": "v120_n3_ro_gs_01",
+"pack_id": "romantik",
+"game_type_id": null,
+"format": "text",
+"p": "Bende başkasının fark etmeyeceği hangi ayrıntıyı seviyorsun?"
+},
+{
+"id": "v120_n3_ro_gs_02",
+"pack_id": "romantik",
+"game_type_id": null,
+"format": "text",
+"p": "Birlikte geçirdiğimiz en sıradan ama en güzel gün hangisiydi?"
+},
+{
+"id": "v120_n3_ro_gs_08",
+"pack_id": "romantik",
+"game_type_id": null,
+"format": "text",
+"p": "Yıllar sonra da sürsün istediğin küçük bir alışkanlığımız hangisi?"
+},
+{
+"id": "v120_n3_ro_hg_01",
+"pack_id": "romantik",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir sürpriz hazırlarken heyecandan kendini ele verir?"
+},
+{
+"id": "v120_n3_ro_hg_02",
+"pack_id": "romantik",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz romantik bir anın ortasında gülme krizine girer?"
+},
+{
+"id": "v120_n3_ro_hg_03",
+"pack_id": "romantik",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir şarkıya hemen \"bizim şarkımız\" der?"
+},
+{
+"id": "v120_n3_ro_hg_05",
+"pack_id": "romantik",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz öbürünün komik fotoğraflarını telefonunda biriktirir?"
+},
+{
+"id": "v120_n3_ro_hg_06",
+"pack_id": "romantik",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir filmin aşk sahnesinde ekrana değil öbürüne bakar?"
+},
+{
+"id": "v120_n3_ro_hg_09",
+"pack_id": "romantik",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz eski mesajlarımızı açıp yeniden okur?"
+},
+{
+"id": "v120_n3_ro_ht_06",
+"pack_id": "romantik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Sevgililer Günü: kutlanır mı, boş verilir mi?"
+},
+{
+"id": "v120_n3_ro_md_01",
+"pack_id": "romantik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "En sevdiğin film ya da dizi çifti hangisi? Onlarda en çok neyi seviyorsun?"
+},
+{
+"id": "v120_n3_ro_md_03",
+"pack_id": "romantik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Aklına beni getiren bir şarkı hangisi?"
+},
+{
+"id": "v120_n3_ro_md_04",
+"pack_id": "romantik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "\"Seni seviyorum\"u duymak sana en çok hangi anda dokunur?"
+},
+{
+"id": "v120_n3_ro_md_05",
+"pack_id": "romantik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "İlk aylarımıza şimdi dönüp bakınca seni en çok ne gülümsetiyor?"
+},
+{
+"id": "v120_n3_ro_md_08",
+"pack_id": "romantik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Yanımda kendini en çok sevilmiş hissettiğin an hangisiydi?"
+},
+{
+"id": "v120_n3_ro_md_09",
+"pack_id": "romantik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Kendini hiç beğenmediğin günlerde benden ne görmek sana iyi gelir?"
+},
+{
+"id": "v120_n3_ro_wb_01",
+"pack_id": "romantik",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevdiği kişiye hiç çiçek almıyor; “iki günde solacak şeye para verilmez” diyor."
+},
+{
+"id": "v120_n3_ro_wd_04",
+"pack_id": "romantik",
+"game_type_id": null,
+"format": "text",
+"p": "Önümüzdeki günlerde benimle baş başa ne yapmak isterdin?"
+},
+{
+"id": "v120_n3_ro_wd_06",
+"pack_id": "romantik",
+"game_type_id": null,
+"format": "text",
+"p": "Bu kış hayalindeki bir akşamımız nasıl geçerdi?"
+},
+{
+"id": "v120_n3_ro_wd_09",
+"pack_id": "romantik",
+"game_type_id": null,
+"format": "text",
+"p": "Bu hafta sonu birlikte bir yere kaçsak nereye giderdik?"
+},
+{
+"id": "v120_n3_ro_wh_05",
+"pack_id": "romantik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bir gezide: gün doğumunu görmek mi, sabah uykusu mu?"
+},
+{
+"id": "v120_n3_ro_wh_06",
+"pack_id": "romantik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Sana iltifat: görünüşüne mi olsun, bir huyuna mı?"
+},
+{
+"id": "v120_n3_ro_wh_08",
+"pack_id": "romantik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Seni özlediğimde: hemen yazayım mı, görünce mi söyleyeyim?"
+},
+{
+"id": "v120_n3_sh_by_01",
+"pack_id": "sosyal_hayat",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, arkadaş buluşmalarının çoğuna sevgilisini çağırmadan tek başına gidiyor."
+},
+{
+"id": "v120_n3_sh_by_03",
+"pack_id": "sosyal_hayat",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, en yakın arkadaşının “aramızda kalsın” dediği ilişki derdini o akşam sevgilisine anlatıyor."
+},
+{
+"id": "v120_n3_sh_f1_03",
+"pack_id": "sosyal_hayat",
+"game_type_id": null,
+"format": "text",
+"p": "En komik tanışma hikâyen hangi arkadaşınla?"
+},
+{
+"id": "v120_n3_sh_f1_15",
+"pack_id": "sosyal_hayat",
+"game_type_id": null,
+"format": "text",
+"p": "Hangi ortamda beni görünce \"tam onun yeri\" diyorsun?"
+},
+{
+"id": "v120_n3_sh_f1_18",
+"pack_id": "sosyal_hayat",
+"game_type_id": null,
+"format": "text",
+"p": "Henüz beni götürmediğin ama götürmek istediğin bir ortam ne?"
+},
+{
+"id": "v120_n3_sh_f2_01",
+"pack_id": "sosyal_hayat",
+"game_type_id": null,
+"format": "text",
+"p": "Bir arkadaşının sana yaptığı en tatlı sürpriz neydi?"
+},
+{
+"id": "v120_n3_sh_f4_03",
+"pack_id": "sosyal_hayat",
+"game_type_id": null,
+"format": "text",
+"p": "Arkadaşlarından hangisi bana en çok benziyor?"
+},
+{
+"id": "v120_n3_sh_fe_02",
+"pack_id": "sosyal_hayat",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin bir arkadaşı için yaptığı ve sana “ne iyi kalpli” dedirten şey neydi?"
+},
+{
+"id": "v120_n3_sh_fe_03",
+"pack_id": "sosyal_hayat",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin insanlar arasındayken kendisinin bile fark etmediği hangi hâlini seviyorsun?"
+},
+{
+"id": "v120_n3_sh_fe_04",
+"pack_id": "sosyal_hayat",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin arkadaş ortamındayken sana yaptığı hangi küçük şey hoşuna gidiyor?"
+},
+{
+"id": "v120_n3_sh_hg_01",
+"pack_id": "sosyal_hayat",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz tanımadığı bir kalabalıkta daha çabuk sessiz bir köşe bulur?"
+},
+{
+"id": "v120_n3_sh_hg_02",
+"pack_id": "sosyal_hayat",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir davette ev sahibinin kedisiyle ya da çocuğuyla arkadaş olur?"
+},
+{
+"id": "v120_n3_sh_hg_03",
+"pack_id": "sosyal_hayat",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir buluşmada herkesin dert ortağı olur?"
+},
+{
+"id": "v120_n3_sh_hg_07",
+"pack_id": "sosyal_hayat",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz plan iptal olunca gizliden sevinir?"
+},
+{
+"id": "v120_n3_sh_hg_09",
+"pack_id": "sosyal_hayat",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz “kalkıyoruz” dedikten sonra kapıda yarım saat daha konuşur?"
+},
+{
+"id": "v120_n3_sh_hg_10",
+"pack_id": "sosyal_hayat",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz sıkıcı bir sohbette öbürüne “kurtar beni” bakışı atar?"
+},
+{
+"id": "v120_n3_sh_ht_03",
+"pack_id": "sosyal_hayat",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Düğünde mikrofon sana uzatılsa: döktürür müsün, kaçar mısın?"
+},
+{
+"id": "v120_n3_sh_ht_06",
+"pack_id": "sosyal_hayat",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Arkadaş buluşması: kalabalık bir masa mı, üç kişilik bir sohbet mi?"
+},
+{
+"id": "v120_n3_sh_ht_07",
+"pack_id": "sosyal_hayat",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bir akşam yemeğinde: ev sahibi olmak mı, misafir olmak mı?"
+},
+{
+"id": "v120_n3_sh_ht_11",
+"pack_id": "sosyal_hayat",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Arkadaşlarla buluşma: haftalar önceden plan mı, son dakika mı?"
+},
+{
+"id": "v120_n3_sh_ht_13",
+"pack_id": "sosyal_hayat",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Arkadaşlarla bir akşam: derin bir sohbet mi, bol kahkaha mı?"
+},
+{
+"id": "v120_n3_sh_md_01",
+"pack_id": "sosyal_hayat",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Çocukluğundaki en yakın arkadaşınla en çok ne yapardınız?"
+},
+{
+"id": "v120_n3_sh_md_03",
+"pack_id": "sosyal_hayat",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Arkadaşlarınla en son neye gözlerinden yaş gelene kadar güldün?"
+},
+{
+"id": "v120_n3_sh_md_04",
+"pack_id": "sosyal_hayat",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Arkadaşlarından hangisiyle benim daha çok vakit geçirmemi isterdin?"
+},
+{
+"id": "v120_n3_sh_md_05",
+"pack_id": "sosyal_hayat",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Bir arkadaşınla yaşadığın en uzun küslük nasıl bitmişti?"
+},
+{
+"id": "v120_n3_sh_md_06",
+"pack_id": "sosyal_hayat",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Zor bir dönemde bir arkadaşın sana nasıl iyi gelmişti?"
+},
+{
+"id": "v120_n3_sh_md_07",
+"pack_id": "sosyal_hayat",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Zamanla uzaklaştığın bir arkadaşını düşününce en çok neyini özlüyorsun?"
+},
+{
+"id": "v120_n3_sh_md_08",
+"pack_id": "sosyal_hayat",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Kalabalıkta kendini yabancı hissettiğinde benim ne yapmam hoşuna gider?"
+},
+{
+"id": "v120_n3_sh_w2_01",
+"pack_id": "sosyal_hayat",
+"game_type_id": null,
+"format": "text",
+"p": "Arkadaşlarımla ilk tanıştığın gün en çok neyi hatırlıyorsun?"
+},
+{
+"id": "v120_n3_sh_w2_03",
+"pack_id": "sosyal_hayat",
+"game_type_id": null,
+"format": "text",
+"p": "Arkadaşlarına benden ilk bahsettiğinde ne demiştin?"
+},
+{
+"id": "v120_n3_sh_w2_08",
+"pack_id": "sosyal_hayat",
+"game_type_id": null,
+"format": "text",
+"p": "Bir davette ortadan kaybolsam beni nerede bulursun sence?"
+},
+{
+"id": "v120_n3_sh_wb_01",
+"pack_id": "sosyal_hayat",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, kalabalık bir akşamda kimseyle vedalaşmadan, sessizce çıkıp gidiyor."
+},
+{
+"id": "v120_n3_sh_wb_03",
+"pack_id": "sosyal_hayat",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, farklı çevrelerinden arkadaşlarını birbiriyle hiç tanıştırmıyor; “her biri ayrı bir dünya” diyor."
+},
+{
+"id": "v120_n3_sh_wh_04",
+"pack_id": "sosyal_hayat",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Plansız cumartesi: birini arar mısın, keyfine mi bakarsın?"
+},
+{
+"id": "v120_n3_sh_wh_08",
+"pack_id": "sosyal_hayat",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Adını unuttuğun biri gelince: sorar mısın, geçiştirir misin?"
+},
+{
+"id": "v120_n3_sh_wh_09",
+"pack_id": "sosyal_hayat",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Müzik açılınca: dansa ilk kalkan mı, kenardan izleyen mi?"
+},
+{
+"id": "v120_n3_si_by_01",
+"pack_id": "sinirlar",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisiyle haftada bir akşamı “herkes kendine” ilan etmiş; o akşam birbirlerine mesaj bile atmıyorlar."
+},
+{
+"id": "v120_n3_si_by_03",
+"pack_id": "sinirlar",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisinin uykulu çıktığı bir fotoğrafını “Çok tatlı” diyerek ona sormadan sosyal medyada paylaşıyor."
+},
+{
+"id": "v120_n3_si_by_07",
+"pack_id": "sinirlar",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisini sosyal medyada takip etmiyor; “Zaten her gün görüyorum, ekrandan da mı bakayım?” diyor."
+},
+{
+"id": "v120_n3_si_by_08",
+"pack_id": "sinirlar",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisinin bir arkadaşından hiç hoşlanmıyor ama söylemiyor; o arkadaş gelince sessizce başka odaya geçiyor."
+},
+{
+"id": "v120_n3_si_fe_01",
+"pack_id": "sinirlar",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin “kim ne der” diye düşünmeden tamamen kendisi olduğu hangi hâlini seviyorsun?"
+},
+{
+"id": "v120_n3_si_fe_02",
+"pack_id": "sinirlar",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin arkadaşlarıyla buluşup döndüğündeki hangi hâlini seviyorsun?"
+},
+{
+"id": "v120_n3_si_fe_06",
+"pack_id": "sinirlar",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin kendine iyi gelsin diye yaptığı hangi küçük şeyi görmek hoşuna gidiyor?"
+},
+{
+"id": "v120_n3_si_gs_01",
+"pack_id": "sinirlar",
+"game_type_id": null,
+"format": "text",
+"p": "Hiç konuşmadığımız ama ikimizin de uyduğu kuralımız hangisi?"
+},
+{
+"id": "v120_n3_si_gs_02",
+"pack_id": "sinirlar",
+"game_type_id": null,
+"format": "text",
+"p": "Kimse yokken evde kendine yaptığın küçük bir keyif ne?"
+},
+{
+"id": "v120_n3_si_hg_01",
+"pack_id": "sinirlar",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz “Ne giyeyim?” diye sorup sonunda yine kendi seçtiğini giyer?"
+},
+{
+"id": "v120_n3_si_hg_02",
+"pack_id": "sinirlar",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir sır saklarken yüzünden hemen belli eder?"
+},
+{
+"id": "v120_n3_si_hg_03",
+"pack_id": "sinirlar",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz “hayır” diyemediği için kendini olmadık işlerin içinde bulur?"
+},
+{
+"id": "v120_n3_si_hg_04",
+"pack_id": "sinirlar",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz tek başına geçirdiği bir akşamın sonunda “Çok iyiydi ama özledim” der?"
+},
+{
+"id": "v120_n3_si_hg_05",
+"pack_id": "sinirlar",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir davete “Belki uğrarım” deyip gitmeyeceğini baştan bilir?"
+},
+{
+"id": "v120_n3_si_hg_07",
+"pack_id": "sinirlar",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz arkadaşıyla telefonda konuşurken odadan çıkıp volta atar?"
+},
+{
+"id": "v120_n3_si_ht_02",
+"pack_id": "sinirlar",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Mesajına geç cevap gelince aklından ilk ne geçer?"
+},
+{
+"id": "v120_n3_si_ht_05",
+"pack_id": "sinirlar",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Sen ortalıkta yokken telefonun çalsa: açayım mı, çalsın mı?"
+},
+{
+"id": "v120_n3_si_ht_07",
+"pack_id": "sinirlar",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Birbirimizin konumunu görmek: içini rahatlatır mı, gereksiz mi?"
+},
+{
+"id": "v120_n3_si_ht_09",
+"pack_id": "sinirlar",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "İşe dalmışken gelip sarılsam: tatlı sürpriz mi, kötü zamanlama mı?"
+},
+{
+"id": "v120_n3_si_ht_12",
+"pack_id": "sinirlar",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Birbirimizin tabağından bir lokma almak: serbest mi, sormak şart mı?"
+},
+{
+"id": "v120_n3_si_ht_13",
+"pack_id": "sinirlar",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Birbirimiz hakkında: her şeyi bilmek mi, biraz gizem kalsın mı?"
+},
+{
+"id": "v120_n3_si_md_01",
+"pack_id": "sinirlar",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Çocukken evinizde “bu benim yerim” denen bir koltuk ya da sandalye var mıydı, kimindi?"
+},
+{
+"id": "v120_n3_si_md_03",
+"pack_id": "sinirlar",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "İlk cep telefonun hangisiydi, onunla en çok ne yapardın?"
+},
+{
+"id": "v120_n3_si_md_04",
+"pack_id": "sinirlar",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Hangi arkadaşınla görüşünce kendini en çok “eski sen” gibi hissediyorsun?"
+},
+{
+"id": "v120_n3_si_md_05",
+"pack_id": "sinirlar",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Kime “hayır” demek sana hâlâ zor geliyor?"
+},
+{
+"id": "v120_n3_si_md_06",
+"pack_id": "sinirlar",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Hayatının kalabalık bir döneminde nefes almak için nereye kaçardın?"
+},
+{
+"id": "v120_n3_si_md_08",
+"pack_id": "sinirlar",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Yanımdayken de tam “kendin” olabildiğini en çok ne zaman hissediyorsun?"
+},
+{
+"id": "v120_n3_si_md_09",
+"pack_id": "sinirlar",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Bir şeyin sana iyi gelmediğini söylediğinde, benden ilk ne duymak istersin?"
+},
+{
+"id": "v120_n3_tm_fe_02",
+"pack_id": "takdir_minnet",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin yorgunken bile senin için yapmaktan vazgeçmediği küçük bir şey ne?"
+},
+{
+"id": "v120_n3_tm_fe_05",
+"pack_id": "takdir_minnet",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin hangi küçük alışkanlığını görünce içinden gülümsersin?"
+},
+{
+"id": "v120_n3_tm_gs_03",
+"pack_id": "takdir_minnet",
+"game_type_id": null,
+"format": "text",
+"p": "Bu aralar emek verdiğin ama pek kimsenin görmediği şey ne?"
+},
+{
+"id": "v120_n3_tm_gs_04",
+"pack_id": "takdir_minnet",
+"game_type_id": null,
+"format": "text",
+"p": "Benden duyduğun hangi güzel söz hâlâ aklında?"
+},
+{
+"id": "v120_n3_tm_hg_01",
+"pack_id": "takdir_minnet",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz küçük bir iyiliği daha uzun süre hatırlar?"
+},
+{
+"id": "v120_n3_tm_hg_03",
+"pack_id": "takdir_minnet",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz teşekkür ederken daha çabuk duygulanır?"
+},
+{
+"id": "v120_n3_tm_hg_04",
+"pack_id": "takdir_minnet",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz bir iyiliğin karşılığını vermeden rahat edemez?"
+},
+{
+"id": "v120_n3_tm_hg_06",
+"pack_id": "takdir_minnet",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz yeni bir saç kesimini daha önce fark eder?"
+},
+{
+"id": "v120_n3_tm_ht_01",
+"pack_id": "takdir_minnet",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Takdir edilmek: herkesin önünde mi, baş başayken mi?"
+},
+{
+"id": "v120_n3_tm_ht_03",
+"pack_id": "takdir_minnet",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Beğenmediğin bir hediye alınca: söyler misin, idare eder misin?"
+},
+{
+"id": "v120_n3_tm_ht_06",
+"pack_id": "takdir_minnet",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Hangi teşekkür daha çok dokunur: o anki mi, günler sonra gelen mi?"
+},
+{
+"id": "v120_n3_tm_md_02",
+"pack_id": "takdir_minnet",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Hangi küçük jest sana “bu insan beni düşünmüş” dedirtir?"
+},
+{
+"id": "v120_n3_tm_md_03",
+"pack_id": "takdir_minnet",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Çocukken duyup hâlâ unutmadığın bir övgü var mı?"
+},
+{
+"id": "v120_n3_tm_md_06",
+"pack_id": "takdir_minnet",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Hayatında sana çok iyi gelen ama bunu hiç bilmeyen biri var mı?"
+},
+{
+"id": "v120_n3_tm_md_07",
+"pack_id": "takdir_minnet",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Kendinde zamanla sevmeyi öğrendiğin bir yanın var mı?"
+},
+{
+"id": "v120_n3_tm_w2_05",
+"pack_id": "takdir_minnet",
+"game_type_id": null,
+"format": "text",
+"p": "Bana bir teşekkür notu yazsan ilk cümlesi ne olurdu?"
+},
+{
+"id": "v120_n3_tm_w2_10",
+"pack_id": "takdir_minnet",
+"game_type_id": null,
+"format": "text",
+"p": "Hangi huyumu ilk başta garip bulup sonra sevmeye başladın?"
+},
+{
+"id": "v120_n3_tm_w2_11",
+"pack_id": "takdir_minnet",
+"game_type_id": null,
+"format": "text",
+"p": "Benim hangi alışkanlığım zamanla sana da bulaştı?"
+},
+{
+"id": "v120_n3_tm_wh_05",
+"pack_id": "takdir_minnet",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Arkadaşın taşınırken: kolilere mi girişirsin, yemekle mi gelirsin?"
+},
+{
+"id": "v120_n3_tm_wh_08",
+"pack_id": "takdir_minnet",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Hediye paketini: özenle mi açarsın, yırtarak mı?"
+},
+{
+"id": "v120_n3_um_by_01",
+"pack_id": "uzak_mesafe",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, uzaktaki sevgilisiyle her gece uykuya dalana kadar görüntülü aramada kalmak istiyor."
+},
+{
+"id": "v120_n3_um_by_03",
+"pack_id": "uzak_mesafe",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, uzaktaki sevgilisine haber vermeden gece geç saate kadar arkadaşlarıyla dışarıda kalıyor, ertesi sabah her şeyi anlatıyor."
+},
+{
+"id": "v120_n3_um_by_04",
+"pack_id": "uzak_mesafe",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisinin şehrinde bir iş teklifini kabul ediyor; sevgilisine ancak imzadan sonra söylüyor."
+},
+{
+"id": "v120_n3_um_by_06",
+"pack_id": "uzak_mesafe",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, uzaktaki sevgilisine her ay özenle bir paket gönderiyor ve içten içe aynısını bekliyor."
+},
+{
+"id": "v120_n3_um_by_07",
+"pack_id": "uzak_mesafe",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisi ziyarete geldiğinde de her sabahki iki saatlik spor rutinini bozmuyor."
+},
+{
+"id": "v120_n3_um_fe_01",
+"pack_id": "uzak_mesafe",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Uzaktayken partnerinin seni yanındaymış gibi hissettirdiği son an neydi?"
+},
+{
+"id": "v120_n3_um_fe_02",
+"pack_id": "uzak_mesafe",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Uzaktayken partnerinin hangi küçük alışkanlığı sana \"işte bu tam o\" dedirtiyor?"
+},
+{
+"id": "v120_n3_um_fe_04",
+"pack_id": "uzak_mesafe",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Ayrıyken partnerinin hangi çabası onu gözünde biraz daha büyüttü?"
+},
+{
+"id": "v120_n3_um_hg_01",
+"pack_id": "uzak_mesafe",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz ötekinin keyfini telefondaki sesinden daha çabuk anlar?"
+},
+{
+"id": "v120_n3_um_hg_03",
+"pack_id": "uzak_mesafe",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz görüntülü aramada önce uyuyakalır?"
+},
+{
+"id": "v120_n3_um_hg_04",
+"pack_id": "uzak_mesafe",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz kavuşmaya kaç gün kaldığını daha sık hatırlatır?"
+},
+{
+"id": "v120_n3_um_hg_06",
+"pack_id": "uzak_mesafe",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz vedalaşırken duygulandığını daha iyi saklar?"
+},
+{
+"id": "v120_n3_um_hg_07",
+"pack_id": "uzak_mesafe",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz dönerken ötekinin bir eşyasını \"yanlışlıkla\" yanında götürür?"
+},
+{
+"id": "v120_n3_um_hg_08",
+"pack_id": "uzak_mesafe",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz daha uzun sesli mesaj atar?"
+},
+{
+"id": "v120_n3_um_ht_01",
+"pack_id": "uzak_mesafe",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Ziyarette: yola çıkan olmak mı, kapıda karşılayan olmak mı?"
+},
+{
+"id": "v120_n3_um_ht_03",
+"pack_id": "uzak_mesafe",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Ziyaretler: sık ve kısa mı, seyrek ve uzun mu?"
+},
+{
+"id": "v120_n3_um_ht_04",
+"pack_id": "uzak_mesafe",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Kavuşma anı: koşarak sarılmak mı, sakin ve uzun bir sarılma mı?"
+},
+{
+"id": "v120_n3_um_ht_07",
+"pack_id": "uzak_mesafe",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Arama kapanırken: bir \"seni seviyorum\" mu, son bir saçma şaka mı?"
+},
+{
+"id": "v120_n3_um_ht_09",
+"pack_id": "uzak_mesafe",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Hastayken: telefonda yanında olmam mı, kapına çorba göndermem mi?"
+},
+{
+"id": "v120_n3_um_ht_10",
+"pack_id": "uzak_mesafe",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Ayrıyken yanında benden ne kalsın: bir tişörtüm mü, bir notum mu?"
+},
+{
+"id": "v120_n3_um_ht_11",
+"pack_id": "uzak_mesafe",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bir sonraki buluşma: birimizin şehri mi, ikimize de yeni bir şehir mi?"
+},
+{
+"id": "v120_n3_um_ht_13",
+"pack_id": "uzak_mesafe",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Ayrıyken kötü bir gün: hemen aramak mı, önce biraz yalnız kalmak mı?"
+},
+{
+"id": "v120_n3_um_md_02",
+"pack_id": "uzak_mesafe",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Ayrıyken en son neyi görünce \"bunu ona göstermeliyim\" dedin?"
+},
+{
+"id": "v120_n3_um_md_03",
+"pack_id": "uzak_mesafe",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Kavuşmamızdan önceki gece aklından neler geçiyor?"
+},
+{
+"id": "v120_n3_um_md_04",
+"pack_id": "uzak_mesafe",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Vedalaşmalarımızdan hangisi aklında en çok kaldı?"
+},
+{
+"id": "v120_n3_um_md_07",
+"pack_id": "uzak_mesafe",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Ayrıyken tek başına yapmaya alıştığın ama benimle yapmayı özlediğin şey ne?"
+},
+{
+"id": "v120_n3_um_md_08",
+"pack_id": "uzak_mesafe",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Uzaktayken sana en ağır gelen an hangisi oluyor?"
+},
+{
+"id": "v120_n3_um_md_11",
+"pack_id": "uzak_mesafe",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Bu uzaklıkta seni en çok ne ayakta tutuyor?"
+},
+{
+"id": "v120_n3_um_w2_01",
+"pack_id": "uzak_mesafe",
+"game_type_id": null,
+"format": "text",
+"p": "Bu aralar benden gelen hangi mesaj seni en çok gülümsetti?"
+},
+{
+"id": "v120_n3_um_wb_01",
+"pack_id": "uzak_mesafe",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, uzaktaki sevdiği kişiyle konuşacak şey bitmesin diye her aramadan önce aklında bir konu listesi hazırlıyor."
+},
+{
+"id": "v120_n3_um_wb_03",
+"pack_id": "uzak_mesafe",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, kavuşmadan önceki son hafta görüntülü aramaları bilerek azaltıyor; \"özlem biraz büyüsün\" diyor."
+},
+{
+"id": "v120_n3_um_wd_01",
+"pack_id": "uzak_mesafe",
+"game_type_id": null,
+"format": "text",
+"p": "Senin şehrinde bana göstermek istediğin, henüz gitmediğimiz bir yer neresi?"
+},
+{
+"id": "v120_n3_um_wd_02",
+"pack_id": "uzak_mesafe",
+"game_type_id": null,
+"format": "text",
+"p": "Bir sonraki görüşmemizde yüzüme bakarak söylemek istediğin şey ne?"
+},
+{
+"id": "v120_n3_um_wd_05",
+"pack_id": "uzak_mesafe",
+"game_type_id": null,
+"format": "text",
+"p": "Uzak olmanın bize kattığı, beklemediğin bir şey ne oldu?"
+},
+{
+"id": "v120_n3_um_wd_06",
+"pack_id": "uzak_mesafe",
+"game_type_id": null,
+"format": "text",
+"p": "Görüntülü konuşurken benim hangi hâlime gülümsüyorsun?"
+},
+{
+"id": "v120_n3_um_wd_08",
+"pack_id": "uzak_mesafe",
+"game_type_id": null,
+"format": "text",
+"p": "Bir gün bu dönemi anlatırken en çok hangi anımızı anlatacağız sence?"
+},
+{
+"id": "v120_n3_um_wd_09",
+"pack_id": "uzak_mesafe",
+"game_type_id": null,
+"format": "text",
+"p": "Senin şehrinde aklına en çok ben nerede geliyorum?"
+},
+{
+"id": "v120_n3_um_wh_01",
+"pack_id": "uzak_mesafe",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Saat farkı olsa: erken mi kalkarsın, geç mi yatarsın?"
+},
+{
+"id": "v120_n3_um_wh_02",
+"pack_id": "uzak_mesafe",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Ayrıyken günümü: sesli mesajla mı anlatayım, fotoğrafla mı?"
+},
+{
+"id": "v120_n3_um_wh_03",
+"pack_id": "uzak_mesafe",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Uzaktan akşam yemeği: aynı tarif mi, birbirimize sipariş mi?"
+},
+{
+"id": "v120_n3_um_wh_04",
+"pack_id": "uzak_mesafe",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Ayrı bir pazar: kendini oyalamak mı, gün boyu yazışmak mı?"
+},
+{
+"id": "v120_n3_um_wh_06",
+"pack_id": "uzak_mesafe",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Arkadaş masasından görüntülü arasan: tatlı mı, garip mi?"
+},
+{
+"id": "v120_n3_um_wh_08",
+"pack_id": "uzak_mesafe",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Ayrılmadan önceki son gün: dolu dolu mu, sakin sakin mi?"
+},
+{
+"id": "v120_n3_um_wh_09",
+"pack_id": "uzak_mesafe",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Kavuşma günü: önceden belli mi olsun, sürpriz mi?"
+},
+{
+"id": "v120_n3_um_wh_10",
+"pack_id": "uzak_mesafe",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Özlem bastırınca: eski fotoğraflar mı, eski mesajlar mı?"
+},
+{
+"id": "v120_n3_yk_by_03",
+"pack_id": "yakinlik",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisinden masaj isterken baştan söylüyor: \"Sadece masaj, iş başka yere gitmesin.\""
+},
+{
+"id": "v120_n3_yk_by_04",
+"pack_id": "yakinlik",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevgilisinin yanında hiç ağlamıyor; \"beni öyle görmesini istemem\" diyor."
+},
+{
+"id": "v120_n3_yk_gs_01",
+"pack_id": "yakinlik",
+"game_type_id": null,
+"format": "text",
+"p": "Son zamanlarda bana en yakın hissettiğin an hangisiydi?"
+},
+{
+"id": "v120_n3_yk_hg_02",
+"pack_id": "yakinlik",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz uykusunda öbürünün tarafına kayar?"
+},
+{
+"id": "v120_n3_yk_hg_03",
+"pack_id": "yakinlik",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz sarılınca öbürünün kokusunu derin derin içine çeker?"
+},
+{
+"id": "v120_n3_yk_hg_05",
+"pack_id": "yakinlik",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz yakınlaşmadan önce biraz sohbete ihtiyaç duyar?"
+},
+{
+"id": "v120_n3_yk_hg_06",
+"pack_id": "yakinlik",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz göz göze gelince önce bakışını kaçırır?"
+},
+{
+"id": "v120_n3_yk_ht_02",
+"pack_id": "yakinlik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Beni özlediğinde daha çok neyimi özlersin: sesimi mi, dokunuşumu mu?"
+},
+{
+"id": "v120_n3_yk_ht_06",
+"pack_id": "yakinlik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Uyurken: sarmaş dolaş mı, herkes kendi yarısında mı?"
+},
+{
+"id": "v120_n3_yk_md_01",
+"pack_id": "yakinlik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Gün içinde en çok hangi anda yanında olmamı istersin?"
+},
+{
+"id": "v120_n3_yk_md_02",
+"pack_id": "yakinlik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Baş başa bir akşamda arka planda hangi şarkı çalsın isterdin?"
+},
+{
+"id": "v120_n3_yk_md_03",
+"pack_id": "yakinlik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Yakınlık istediğini belli etmek için yaptığın, belki benim hâlâ çözemediğim bir işaret var mı?"
+},
+{
+"id": "v120_n3_yk_md_04",
+"pack_id": "yakinlik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Bende seni en çok çeken, benim farkında bile olmadığım şey ne?"
+},
+{
+"id": "v120_n3_yk_md_05",
+"pack_id": "yakinlik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "\"Bugün değil\" dediğinde benden ne duymak sana iyi gelir?"
+},
+{
+"id": "v120_n3_yk_md_06",
+"pack_id": "yakinlik",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Yakınlaşmak için ilk adımı atmak sana en çok ne zaman zor geliyor?"
+},
+{
+"id": "v120_n3_yk_w2_03",
+"pack_id": "yakinlik",
+"game_type_id": null,
+"format": "text",
+"p": "Ben fark etmeden beni izlediğin son an neydi?"
+},
+{
+"id": "v120_n3_yk_wb_01",
+"pack_id": "yakinlik",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, sevdiği kişiyle yaşadığı en özel anları en yakın arkadaşına ayrıntısıyla anlatıyor."
+},
+{
+"id": "v120_n3_yk_wb_02",
+"pack_id": "yakinlik",
+"game_type_id": "red_green",
+"format": "choice",
+"p": "Biri, yıllar geçse de sevdiği kişiye sarılmadan önce “sarılabilir miyim?” diye soruyor."
+},
+{
+"id": "v120_n3_yk_wd_02",
+"pack_id": "yakinlik",
+"game_type_id": null,
+"format": "text",
+"p": "Bu aralar uyumadan önce aklından neler geçiyor?"
+},
+{
+"id": "v120_n3_yk_wd_05",
+"pack_id": "yakinlik",
+"game_type_id": null,
+"format": "text",
+"p": "Bana ilk kez gerçekten açıldığın an hangisiydi?"
+},
+{
+"id": "v120_n3_yk_wd_06",
+"pack_id": "yakinlik",
+"game_type_id": null,
+"format": "text",
+"p": "Bende sana “evdeyim” dedirten şey ne?"
+},
+{
+"id": "v120_n3_yk_wd_07",
+"pack_id": "yakinlik",
+"game_type_id": null,
+"format": "text",
+"p": "Sana uzun uzun baktığımda aklımdan ne geçiyor sence?"
+},
+{
+"id": "v120_n3_yk_wh_02",
+"pack_id": "yakinlik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Tatilde: tek şezlong mu, iki şezlong mu?"
+},
+{
+"id": "v120_n3_yk_wh_03",
+"pack_id": "yakinlik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bir davetten dönünce: uzun uzun dedikodu mu, sessizlik mi?"
+},
+{
+"id": "v120_n3_yk_wh_04",
+"pack_id": "yakinlik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Seni görünce ilk ne: bir sarılma mı, bir öpücük mü?"
+},
+{
+"id": "v120_n3_yk_wh_05",
+"pack_id": "yakinlik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Seninle en güzel sohbet: gece yarısı mı, uzun bir yolda mı?"
+},
+{
+"id": "v120_n3_yk_wh_07",
+"pack_id": "yakinlik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Üşüdüğümde sen: montunu mu verirsin, ellerimi mi ısıtırsın?"
+},
+{
+"id": "v120_n3_yk_wh_08",
+"pack_id": "yakinlik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Bir sırrını bana: kendiliğinden mi açarsın, ben sorunca mı?"
+},
+{
+"id": "v120_n3_yk_wh_10",
+"pack_id": "yakinlik",
+"game_type_id": "hizli_tur",
+"format": "binary",
+"p": "Benden hangisi: “seni özledim” mi, “gurur duyuyorum” mu?"
+},
+{
+"id": "v120_n3_ym_f1_01",
+"pack_id": "yanimda",
+"game_type_id": null,
+"format": "text",
+"p": "Bir derdini anlatırken hangi tepkim sana \"beni anladı\" dedirtiyor?"
+},
+{
+"id": "v120_n3_ym_f1_16",
+"pack_id": "yanimda",
+"game_type_id": null,
+"format": "text",
+"p": "Bana anlattığın için \"iyi ki söylemişim\" dediğin bir şey ne?"
+},
+{
+"id": "v120_n3_ym_f1_18",
+"pack_id": "yanimda",
+"game_type_id": null,
+"format": "text",
+"p": "Biri \"yanındayım\" dediğinde bunun laf olmadığını neyden anlarsın?"
+},
+{
+"id": "v120_n3_ym_f2_02",
+"pack_id": "yanimda",
+"game_type_id": null,
+"format": "text",
+"p": "Keyifsiz bir günü birden düzelten en son şey ne oldu?"
+},
+{
+"id": "v120_n3_ym_f6_01",
+"pack_id": "yanimda",
+"game_type_id": null,
+"format": "text",
+"p": "Üzgün olduğumu görünce ilk içinden ne yapmak geliyor?"
+},
+{
+"id": "v120_n3_ym_fe_01",
+"pack_id": "yanimda",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerinin zor günlerde bile kaybetmediği hangi yanını seviyorsun?"
+},
+{
+"id": "v120_n3_ym_fe_02",
+"pack_id": "yanimda",
+"game_type_id": "fark_ettim",
+"format": "text",
+"p": "Partnerin birine destek olurken en çok neyini seviyorsun?"
+},
+{
+"id": "v120_n3_ym_hg_01",
+"pack_id": "yanimda",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz hastayken daha çok nazlanır?"
+},
+{
+"id": "v120_n3_ym_hg_03",
+"pack_id": "yanimda",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz “bir şeyim yok” deyip beş dakika sonra her şeyi anlatır?"
+},
+{
+"id": "v120_n3_ym_hg_04",
+"pack_id": "yanimda",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz ötekinin morali bozukken onu güldürmek için her şeyi dener?"
+},
+{
+"id": "v120_n3_ym_hg_05",
+"pack_id": "yanimda",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz kötü bir günde tatlıya daha çok sığınır?"
+},
+{
+"id": "v120_n3_ym_hg_07",
+"pack_id": "yanimda",
+"game_type_id": "who_more",
+"format": "who",
+"p": "Hangimiz ötekine “sen otur, ben hallederim” demeyi daha çok sever?"
+},
+{
+"id": "v120_n3_ym_md_01",
+"pack_id": "yanimda",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Çocukken hastalanınca evde sana ne yapılırdı?"
+},
+{
+"id": "v120_n3_ym_md_02",
+"pack_id": "yanimda",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Yorgun bir akşam sana en çok hangi yemek iyi gelir, kimin elinden?"
+},
+{
+"id": "v120_n3_ym_md_05",
+"pack_id": "yanimda",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Biri sana “ne yapabilirim?” diye sorunca genelde ne dersin, aslında ne istersin?"
+},
+{
+"id": "v120_n3_ym_md_06",
+"pack_id": "yanimda",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Güçlü görünmeye çalışırken aslında en çok neye ihtiyacın olur?"
+},
+{
+"id": "v120_n3_ym_md_08",
+"pack_id": "yanimda",
+"game_type_id": "merdiven",
+"format": "text",
+"p": "Hayatında “yalnız değilim” dediğin bir an hangisiydi?"
+},
+{
+"id": "v120_n3_ym_wd_01",
+"pack_id": "yanimda",
+"game_type_id": null,
+"format": "text",
+"p": "Bu hafta seni en çok ne yordu, en çok ne dinlendirdi?"
+},
+{
+"id": "v120_n3_ym_wd_06",
+"pack_id": "yanimda",
+"game_type_id": null,
+"format": "text",
+"p": "Bu aralar hangi konuda bir türlü karar veremiyorsun?"
+}
+]

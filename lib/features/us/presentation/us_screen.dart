@@ -14,7 +14,6 @@ import '../../dates/domain/important_date.dart';
 import '../../monthly_review/presentation/monthly_review_providers.dart';
 import '../../personalization/couple_context.dart';
 import '../../play/presentation/hub/theme_providers.dart';
-import '../../premium/data/entitlement_repository.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/session_controller.dart';
 import '../../year/year_data.dart';
@@ -34,7 +33,7 @@ const double bizMaxWidth = 720;
 /// dancing in their arch; at the month's end this month's paper; the week;
 /// what is coming up; then, in the same language, the postcards, the topic
 /// badges and a few quiet ways on (the year, mementos, the capsule, the
-/// calendar, Atchapoly, Atcha+). Geçmiş is a tab of its own, not a link here.
+/// calendar, Atchapoly). Geçmiş is a tab of its own, not a link here.
 class UsScreen extends ConsumerWidget {
   const UsScreen({super.key});
 
@@ -68,7 +67,6 @@ class _BizSpace extends ConsumerWidget {
     final side = _sideInset(context);
     final today = ref.watch(usTodayProvider);
     final partnerName = session.partner?.firstName;
-    final premium = ref.watch(isPremiumProvider);
     final identity = connected ? ref.watch(coupleContextProvider).value : null;
     // The month's paper only at the month's end; otherwise the week leads.
     final monthEnd = connected && !ref.watch(reviewWindowProvider).isNone;
@@ -110,11 +108,15 @@ class _BizSpace extends ConsumerWidget {
         AtRow(
           key: const ValueKey('biz-capsule'),
           title: l10n.bizCapsuleTitle,
-          meta: capsule?.anyReady == true
-              ? l10n.bizCapsuleReadyDetail
-              : capsule?.mine?.sealed == true
-              ? l10n.bizCapsuleSealedDetail(capsule!.mine!.daysLeft)
-              : l10n.bizCapsuleDetail,
+          meta: switch (capsule) {
+            final c? when c.anyReady => l10n.bizCapsuleReadyDetail,
+            CapsuleState(
+              :final today,
+              sealed: [CapsuleInfo(:final opensOn?), ...],
+            ) =>
+              l10n.bizCapsuleSealedDetail(capsuleOpensDay(opensOn, today)),
+            _ => l10n.bizCapsuleDetail,
+          },
           hue: AtHue.lav,
           icon: AtIcons.capsule,
           onPressed: () => context.push(Routes.capsule),
@@ -129,13 +131,6 @@ class _BizSpace extends ConsumerWidget {
         ),
       ],
       const BoardEntry(),
-      AtRow(
-        key: const ValueKey('biz-premium'),
-        title: l10n.bizPremiumTitle,
-        meta: premium ? l10n.bizPremiumActive : l10n.bizPremiumUpsell,
-        icon: AtIcons.star,
-        onPressed: () => context.push(Routes.premium(source: 'biz')),
-      ),
     ];
 
     final top = MediaQuery.paddingOf(context).top;

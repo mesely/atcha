@@ -8,6 +8,7 @@ import '../../../core/supabase/failure.dart';
 import '../../../core/supabase/supabase_providers.dart';
 import '../../question/data/answer_repository.dart' show isItemId;
 import '../domain/memory.dart';
+import '../domain/memory_streak.dart';
 import 'photo_processor.dart';
 
 /// The private bucket couple photos live in.
@@ -49,6 +50,9 @@ abstract interface class MemoryRepository {
 
   /// A short-lived URL to show one photo.
   Future<String> signedUrl(String storagePath);
+
+  /// The weeks in a row in which the couple added a memory.
+  Future<MemoryStreak> weekStreak();
 }
 
 class SupabaseMemoryRepository implements MemoryRepository {
@@ -181,6 +185,14 @@ class SupabaseMemoryRepository implements MemoryRepository {
   @override
   Future<void> removePhoto(MemoryPhoto photo) =>
       _guard(() => _client.from('memory_media').delete().eq('id', photo.id));
+
+  @override
+  Future<MemoryStreak> weekStreak() => _guard(() async {
+    final json = await _client
+        .rpc<Object?>('memory_week_streak')
+        .timeout(const Duration(seconds: 15));
+    return MemoryStreak.fromJson((json! as Map).cast<String, Object?>());
+  });
 
   final _signing = <String, Completer<String>>{};
   Timer? _signBatch;

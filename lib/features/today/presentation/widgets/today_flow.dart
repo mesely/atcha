@@ -4,6 +4,7 @@ import '../../../../design/art/love.dart';
 import '../../../../design/design.dart';
 import '../../../question/presentation/widgets/answer_frame.dart';
 import '../../../question/presentation/widgets/said_line.dart';
+import '../../../question/presentation/widgets/session_faces.dart';
 import '../../../together/presentation/notes.dart';
 import 'starter_chip.dart';
 import 'today_hero.dart' show topicSticker;
@@ -21,7 +22,6 @@ class TodayFlowStep {
     required this.label,
     required this.state,
     this.onOpen,
-    this.locked = false,
   });
 
   final TodayFlowKind kind;
@@ -32,7 +32,6 @@ class TodayFlowStep {
 
   /// A tap on the step itself (null: the step only shows where you are).
   final VoidCallback? onOpen;
-  final bool locked;
 }
 
 /// The two answers, opened, inside the day's card: what each of you said,
@@ -62,19 +61,28 @@ class TodayFlowReveal {
   final ValueChanged<String> onStarter;
 }
 
-/// The day's journey step: something to talk about tonight. Nothing to
-/// answer in the app, and the day is done without it.
+/// The day's journey step: something to do together tonight, spoken, with a
+/// short line written afterwards in its guide session. Optional: the day is
+/// done without it.
 @immutable
 class TodayFlowJourney {
   const TodayFlowJourney({
     required this.eyebrow,
     required this.title,
-    this.prompt,
+    required this.action,
+    this.done = false,
+    this.onOpen,
   });
 
   final String eyebrow;
   final String title;
-  final String? prompt;
+
+  /// "Birlikte yap", or "Yaptınız" once [done].
+  final String action;
+  final bool done;
+
+  /// Opens the step's guide session.
+  final VoidCallback? onOpen;
 }
 
 /// The day as one card (`today-flow`): the day's question in the serif (and,
@@ -94,11 +102,14 @@ class TodayFlowCard extends StatelessWidget {
     this.reveal,
     this.journey,
     this.topicId,
-    this.ctaLocked = false,
     this.peek = true,
+    this.settled = false,
+    this.questionNote,
+    this.questionAhead = false,
+    this.tomorrow,
   });
 
-  /// "Bugünün turu".
+  /// "Bugünün turu" (shown when the path is not: the path names itself).
   final String eyebrow;
 
   /// The day's question.
@@ -112,14 +123,29 @@ class TodayFlowCard extends StatelessWidget {
   /// The action (null when nothing is asked of you right now).
   final String? cta;
   final VoidCallback? onCta;
-  final bool ctaLocked;
 
   /// Under the action (the skip link, a line about your partner being here).
   final Widget? footer;
 
   /// Both answers, once the question is opened.
   final TodayFlowReveal? reveal;
+
+  /// The day is full: the opened answers fold into one line each (the whole
+  /// of them is in the conversation), so the card stays on one screen.
+  final bool settled;
   final TodayFlowJourney? journey;
+
+  /// Over the question while the warm-up is the step at hand: how the two
+  /// relate ("Isınmadan sonra").
+  final String? questionNote;
+
+  /// The question comes after the warm-up (not answered yet): drawn a shade
+  /// quieter. Once it is answered it stands at full contrast.
+  final bool questionAhead;
+
+  /// The day's honest end, at the card's foot once the day is full ("Yarın
+  /// yeni bir konu var."), so it stays above the tab bar.
+  final String? tomorrow;
 
   /// The question's topic: the object on the card's corner.
   final String? topicId;
@@ -132,12 +158,19 @@ class TodayFlowCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final at = context.at;
     final (object, objectHue) = topicSticker(topicId);
-    final short = MediaQuery.sizeOf(context).height < 760;
+    final short = todayShort(context);
     return LayoutBuilder(
       builder: (context, c) {
-        const padding = EdgeInsets.fromLTRB(24, 26, 24, 22);
+        final padding = short
+            ? const EdgeInsets.fromLTRB(22, 18, 22, 16)
+            : const EdgeInsets.fromLTRB(24, 22, 24, 20);
         final inner = c.maxWidth - padding.horizontal;
         final open = reveal;
+        final path = open == null && steps.length > 1;
+        // The skip link's room is kept when there is none (shared around the
+        // action), so the card keeps its height from one state of the day
+        // to the next.
+        final keep = footer == null && cta != null && journey != null;
         return AtPaper(
           key: const ValueKey('today-flow'),
           radius: 24,
@@ -162,39 +195,59 @@ class TodayFlowCard extends StatelessWidget {
           over: [
             Positioned(
               right: -12,
-              top: -28,
+              top: short ? -26 : -30,
               child: AtSticker(
                 tilt: 9,
-                child: AtObject(object, objectHue, size: 66),
+                child: AtObject(object, objectHue, size: short ? 54 : 62),
               ),
             ),
           ],
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AtEyebrow(eyebrow, onPaper: true),
               // The path first (what comes before the question), and only
               // while there is a path: two steps, the answers not yet open.
-              if (open == null && steps.length > 1) ...[
-                const SizedBox(height: 6),
+              // It names the card itself; otherwise the eyebrow does.
+              if (path) ...[
                 _FlowLine(steps: steps),
-                const SizedBox(height: 6),
-              ] else
+                const SizedBox(height: 4),
+                // While the warm-up is the step at hand, the question is
+                // what comes after it: said so, and (until it is answered) a
+                // shade quieter.
+                if (questionNote != null) ...[
+                  Text(
+                    questionNote!,
+                    key: const ValueKey('today-flow-question-note'),
+                    style: AtType.cap.copyWith(
+                      color: at.ink2,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                ],
+              ] else ...[
+                AtEyebrow(eyebrow, onPaper: true),
                 const SizedBox(height: 12),
+              ],
               QuestionText(
                 prompt,
-                size: open != null ? 23 : (short ? 23 : 27),
-                line: open != null ? 29 : (short ? 29 : 33),
-                color: at.ink,
+                size: open != null || short ? (settled && short ? 21 : 23) : 27,
+                line: open != null || short ? (settled && short ? 27 : 29) : 33,
+                color: questionAhead && path
+                    ? at.ink.withValues(alpha: .72)
+                    : at.ink,
                 maxWidth: inner,
               ),
               if (open != null) ...[
-                const SizedBox(height: 16),
-                _Reveal(reveal: open, maxWidth: inner),
+                SizedBox(height: settled ? 12 : 16),
+                if (settled)
+                  _Glimpse(reveal: open, lines: short ? 1 : 3)
+                else
+                  _Reveal(reveal: open, maxWidth: inner),
               ],
               if (status != null)
                 Padding(
-                  padding: const EdgeInsets.only(top: 14),
+                  padding: const EdgeInsets.only(top: 12),
                   child: Text(
                     status!,
                     key: const ValueKey('today-flow-status'),
@@ -202,23 +255,30 @@ class TodayFlowCard extends StatelessWidget {
                   ),
                 ),
               if (cta != null) ...[
-                const SizedBox(height: 20),
+                SizedBox(height: (short ? 16 : 18) + (keep ? _slot / 2 : 0)),
                 AtButton(
                   key: const ValueKey('today-flow-cta'),
                   label: cta!,
-                  icon: ctaLocked ? AtIcons.key : null,
                   onPressed: onCta,
                 ),
               ],
               if (footer != null) ...[
-                const SizedBox(height: 4),
+                const SizedBox(height: 2),
                 Center(child: footer),
-              ],
+              ] else if (keep)
+                const SizedBox(height: 2 + _slot / 2),
               if (journey != null) ...[
-                const SizedBox(height: 20),
+                // The skip link brings its own air.
+                SizedBox(
+                  height: footer != null || cta != null ? 4 : (short ? 14 : 18),
+                ),
                 const _Stitch(),
-                const SizedBox(height: 18),
-                _Journey(journey: journey!, maxWidth: inner),
+                SizedBox(height: short ? 10 : 12),
+                _Journey(journey: journey!),
+              ],
+              if (tomorrow != null) ...[
+                SizedBox(height: journey != null ? 10 : 16),
+                TodayTomorrowLine(text: tomorrow!, onPaper: true),
               ],
             ],
           ),
@@ -227,6 +287,14 @@ class TodayFlowCard extends StatelessWidget {
     );
   }
 }
+
+/// The height of the line under the action (the skip link).
+const _slot = 48.0;
+
+/// A phone short enough that Bugün tightens (a 360 × 690 Android, an SE):
+/// no scene over the card, a smaller question.
+bool todayShort(BuildContext context) =>
+    MediaQuery.sizeOf(context).height < 760;
 
 /// The path on one line: two nodes on a thread, each with its name; a tap on
 /// a step opens it.
@@ -267,10 +335,6 @@ class _FlowLine extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 6),
-            if (s.locked) ...[
-              AtIcon(AtIcons.key, size: 13, color: at.ink2),
-              const SizedBox(width: 3),
-            ],
             Flexible(
               child: Text(
                 s.label,
@@ -402,6 +466,158 @@ class _Reveal extends StatelessWidget {
   }
 }
 
+/// Both answers, folded once the day is full: yours first, then theirs, a
+/// face and the first words of each, cut between words; a tap on either (or
+/// the button) opens the conversation, where the whole answers are.
+class _Glimpse extends StatelessWidget {
+  const _Glimpse({required this.reveal, required this.lines});
+
+  final TodayFlowReveal reveal;
+  final int lines;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = reveal;
+    final said = [
+      if (r.mine != null) '${r.myName}: ${r.mine}',
+      if (r.theirs != null) '${r.partnerName}: ${r.theirs}',
+    ];
+    return Column(
+      key: const ValueKey('today-reveal'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        AtchaPressable(
+          key: const ValueKey('today-reveal-said'),
+          onPressed: r.onOpen,
+          semanticLabel: said.join('. '),
+          excludeChildSemantics: true,
+          scaleOnPress: false,
+          builder: (context, _) => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (r.mine != null)
+                _SaidGlimpse(name: r.myName, text: r.mine!, lines: lines),
+              if (r.theirs != null && r.mine != null) const SizedBox(height: 8),
+              if (r.theirs != null)
+                _SaidGlimpse(
+                  name: r.partnerName,
+                  text: r.theirs!,
+                  partner: true,
+                  lines: lines,
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        AtButton(
+          key: const ValueKey('today-reveal-open'),
+          label: r.openLabel,
+          onPressed: r.onOpen,
+        ),
+      ],
+    );
+  }
+}
+
+/// One folded answer: the face, the name, as many whole words as [lines]
+/// hold.
+class _SaidGlimpse extends StatelessWidget {
+  const _SaidGlimpse({
+    required this.name,
+    required this.text,
+    required this.lines,
+    this.partner = false,
+  });
+
+  final String name;
+  final String text;
+  final int lines;
+  final bool partner;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final style = AtType.small.copyWith(color: at.ink);
+    TextSpan span(String said) => TextSpan(
+      children: [
+        TextSpan(
+          text: '$name  ',
+          style: style.copyWith(
+            color: at.ink.withValues(alpha: .74),
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        TextSpan(text: said),
+      ],
+      style: style,
+    );
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SessionFace(partner: partner, size: 26, onPaper: true),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 3),
+            child: LayoutBuilder(
+              builder: (context, c) {
+                final scaler = MediaQuery.textScalerOf(context);
+                final said = wordClip(
+                  text,
+                  span,
+                  maxWidth: c.maxWidth,
+                  maxLines: lines,
+                  textScaler: scaler,
+                );
+                return Text.rich(span(said), maxLines: lines);
+              },
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// [text] cut at a word so that [build] of it, with "…", fits [maxLines]
+/// lines of [maxWidth]; the whole text when it already fits.
+@visibleForTesting
+String wordClip(
+  String text,
+  InlineSpan Function(String text) build, {
+  required double maxWidth,
+  required int maxLines,
+  TextScaler textScaler = TextScaler.noScaling,
+}) {
+  bool fits(String t) {
+    final painter = TextPainter(
+      text: build(t),
+      maxLines: maxLines,
+      textDirection: TextDirection.ltr,
+      textScaler: textScaler,
+    )..layout(maxWidth: maxWidth);
+    final ok = !painter.didExceedMaxLines;
+    painter.dispose();
+    return ok;
+  }
+
+  if (fits(text)) return text;
+  final words = text.split(RegExp(r'\s+'));
+  var lo = 0;
+  var hi = words.length - 1;
+  // The most words that fit with the ellipsis (binary search).
+  while (lo < hi) {
+    final mid = (lo + hi + 1) ~/ 2;
+    if (fits('${words.take(mid).join(' ')}…')) {
+      lo = mid;
+    } else {
+      hi = mid - 1;
+    }
+  }
+  final kept = words.take(lo).join(' ').replaceAll(RegExp(r'[,;:.\-–—]+$'), '');
+  return '$kept…';
+}
+
 /// A dashed seam across the card: what is under it is the day's extra.
 class _Stitch extends StatelessWidget {
   const _Stitch();
@@ -437,59 +653,95 @@ class _StitchPainter extends CustomPainter {
   bool shouldRepaint(_StitchPainter old) => old.color != color;
 }
 
-/// The journey step at the card's foot: its name and the thing to talk about.
+/// The journey step at the card's foot: its name and a way in ("Birlikte
+/// yap ›"); the whole row opens its guide session.
 class _Journey extends StatelessWidget {
-  const _Journey({required this.journey, required this.maxWidth});
+  const _Journey({required this.journey});
 
   final TodayFlowJourney journey;
-  final double maxWidth;
 
   @override
   Widget build(BuildContext context) {
     final at = context.at;
     final j = journey;
-    return Semantics(
-      key: const ValueKey('today-journey'),
-      container: true,
-      label: [j.eyebrow, j.title, ?j.prompt].join('. '),
-      excludeSemantics: true,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AtEyebrow(j.eyebrow, onPaper: true),
-                const SizedBox(height: 8),
-                QuestionText(
-                  j.title,
-                  size: 21,
-                  line: 27,
-                  color: at.ink,
-                  maxWidth: maxWidth - 60,
-                ),
-                if (j.prompt != null) ...[
-                  const SizedBox(height: 6),
-                  Text(
-                    j.prompt!,
-                    style: AtType.small.copyWith(color: at.ink2, height: 1.4),
-                  ),
-                ],
-              ],
-            ),
-          ),
-          const SizedBox(width: 10),
-          const AtObject('letter', AtHue.cini, size: 48),
+    final action = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (j.done) ...[
+          AtIcon(AtIcons.check, size: 14, color: at.hue(AtHue.saffron).deep),
+          const SizedBox(width: 4),
         ],
+        Text(
+          j.action,
+          style: AtType.cap.copyWith(
+            color: j.done ? at.ink2 : at.ink,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        if (!j.done) AtIcon(AtIcons.chevR, size: 14, color: at.ink),
+      ],
+    );
+    final body = Row(
+      children: [
+        // Spoken together: a conversation, not a letter.
+        const AtTile(hue: AtHue.cini, icon: AtIcons.talk, size: 40, radius: 13),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(child: AtEyebrow(j.eyebrow, onPaper: true)),
+                  const SizedBox(width: 8),
+                  action,
+                ],
+              ),
+              const SizedBox(height: 3),
+              Text(
+                j.title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: AtType.lead.copyWith(
+                  color: at.ink,
+                  fontSize: 18,
+                  height: 23 / 18,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+    final label = '${j.eyebrow}. ${j.title}. ${j.action}';
+    if (j.onOpen == null) {
+      return Semantics(
+        key: const ValueKey('today-journey'),
+        container: true,
+        label: label,
+        excludeSemantics: true,
+        child: body,
+      );
+    }
+    return AtchaPressable(
+      key: const ValueKey('today-journey'),
+      onPressed: j.onOpen,
+      semanticLabel: label,
+      excludeChildSemantics: true,
+      scaleOnPress: false,
+      builder: (context, _) => ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: body,
       ),
     );
   }
 }
 
-/// The week, Monday first (`bugun-hafta`): a small felt dot for every day the
-/// two of you both took part in something, today ringed. No number, no streak,
-/// no mark on an empty day; every Monday it starts clean.
+/// The week, Monday first (`bugun-hafta`), on one line: a small felt dot for
+/// every day, its letter inside; filled on a day the two of you both took
+/// part in something, haloed on a full day, today ringed. The run, from its
+/// second day on, beside it ("★ Ritim sürüyor", never its length). No mark
+/// on an empty day; every Monday it starts clean.
 class TodayWeekStrip extends StatelessWidget {
   const TodayWeekStrip({
     super.key,
@@ -504,10 +756,10 @@ class TodayWeekStrip extends StatelessWidget {
   /// Seven days, Monday first: together or not.
   final List<bool> days;
 
-  /// The full days (all three done): the dot wears a second ring.
+  /// The full days (all three done): the dot wears a halo.
   final List<bool> full;
 
-  /// "Ritminiz: 5 gün", shown from two days on.
+  /// "Ritim sürüyor", shown while the run goes on.
   final String? rhythm;
 
   /// 0 = Monday.
@@ -520,99 +772,131 @@ class TodayWeekStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final at = context.at;
-    final fill = at.hue(AtHue.saffron).deep;
-    final row = Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return LayoutBuilder(
+      builder: (context, c) => _strip(at, narrow: c.maxWidth < 340),
+    );
+  }
+
+  Widget _strip(AtColors at, {required bool narrow}) {
+    // A narrow phone keeps the run beside the week on the same line.
+    final dots = Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        for (var i = 0; i < 7; i++)
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                labels[i],
-                style: AtType.cap.copyWith(
-                  color: i == todayIndex ? at.ivory : at.ivory3,
-                  fontWeight: i == todayIndex
-                      ? FontWeight.w700
-                      : FontWeight.w500,
-                ),
-              ),
-              const SizedBox(height: 6),
-              Container(
-                width: 22,
-                height: 22,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: i < days.length && days[i]
-                      ? fill
-                      : at.ivory.withValues(
-                          alpha: i > todayIndex ? (at.sun ? .1 : .05) : .1,
-                        ),
-                  border: i == todayIndex
-                      ? Border.all(color: at.ivory, width: 1.6)
-                      : null,
-                ),
-                child: i < days.length && days[i]
-                    ? Center(
-                        child: i < full.length && full[i]
-                            ? AtIcon(
-                                AtIcons.heart,
-                                size: 12,
-                                color: at.ivory.withValues(alpha: .92),
-                              )
-                            : Container(
-                                width: 6,
-                                height: 6,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: at.ivory.withValues(alpha: .85),
-                                ),
-                              ),
-                      )
-                    : null,
-              ),
-            ],
+        for (var i = 0; i < 7; i++) ...[
+          if (i > 0) SizedBox(width: narrow ? 4 : 7),
+          _WeekDot(
+            size: narrow ? 23 : 26,
+            label: labels[i],
+            together: i < days.length && days[i],
+            full: i < full.length && full[i],
+            today: i == todayIndex,
+            ahead: i > todayIndex,
           ),
+        ],
       ],
     );
     return Semantics(
       key: const ValueKey('today-week'),
       label: [semanticLabel, ?rhythm].join('. '),
       excludeSemantics: true,
-      child: rhythm == null
-          ? row
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                row,
-                const SizedBox(height: 10),
-                Row(
-                  key: const ValueKey('today-rhythm'),
-                  children: [
-                    const AtObject('star', AtHue.saffron, size: 22),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        rhythm!,
-                        style: AtType.cap.copyWith(
-                          color: at.ivory,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
+      child: SizedBox(
+        width: double.infinity,
+        child: Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 10,
+          runSpacing: 10,
+          children: [
+            dots,
+            if (rhythm != null)
+              Row(
+                key: const ValueKey('today-rhythm'),
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const AtObject('star', AtHue.saffron, size: 20),
+                  const SizedBox(width: 6),
+                  Text(
+                    rhythm!,
+                    style: AtType.cap.copyWith(
+                      color: at.ivory,
+                      fontWeight: FontWeight.w600,
                     ),
-                  ],
-                ),
-              ],
-            ),
+                  ),
+                ],
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One day of the week strip.
+class _WeekDot extends StatelessWidget {
+  const _WeekDot({
+    required this.size,
+    required this.label,
+    required this.together,
+    required this.full,
+    required this.today,
+    required this.ahead,
+  });
+
+  final double size;
+  final String label;
+  final bool together;
+  final bool full;
+  final bool today;
+  final bool ahead;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final fill = at.hue(AtHue.saffron).deep;
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: together
+            ? fill
+            : at.ivory.withValues(alpha: ahead ? (at.sun ? .1 : .05) : .1),
+        border: today ? Border.all(color: at.ivory, width: 1.6) : null,
+        // A full day: the halo the path's finished steps wear.
+        boxShadow: full
+            ? [BoxShadow(color: fill.withValues(alpha: .3), spreadRadius: 3)]
+            : null,
+      ),
+      alignment: Alignment.center,
+      child: Text(
+        label,
+        textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2),
+        style: AtType.cap.copyWith(
+          fontSize: 11,
+          height: 1,
+          color: together
+              ? at.ivory.withValues(alpha: .95)
+              : (today ? at.ivory : at.ivory3),
+          fontWeight: today || together ? FontWeight.w700 : FontWeight.w500,
+        ),
+      ),
     );
   }
 }
 
 /// The day's honest end: what tomorrow is about, in one quiet line.
 class TodayTomorrowLine extends StatelessWidget {
-  const TodayTomorrowLine({super.key, required this.text});
+  const TodayTomorrowLine({
+    super.key,
+    required this.text,
+    this.onPaper = false,
+  });
 
   final String text;
+
+  /// At the foot of the day's card (ink on paper, a smaller moon) rather than
+  /// on the page.
+  final bool onPaper;
 
   @override
   Widget build(BuildContext context) {
@@ -620,11 +904,17 @@ class TodayTomorrowLine extends StatelessWidget {
     return Row(
       key: const ValueKey('today-tomorrow'),
       children: [
-        const AtObject('moon', AtHue.lav, size: 34),
-        const SizedBox(width: 12),
+        AtObject('moon', AtHue.lav, size: onPaper ? 28 : 34),
+        SizedBox(width: onPaper ? 10 : 12),
         Expanded(
           child: Text.rich(
-            atRich(text, AtType.small.copyWith(color: at.ivory2, height: 1.35)),
+            atRich(
+              text,
+              AtType.small.copyWith(
+                color: onPaper ? at.ink2 : at.ivory2,
+                height: 1.35,
+              ),
+            ),
           ),
         ),
       ],

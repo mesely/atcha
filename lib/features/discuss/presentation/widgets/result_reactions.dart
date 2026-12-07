@@ -14,9 +14,14 @@ class ResultReactions extends StatelessWidget {
     required this.reactions,
     required this.onToggle,
     this.partnerName,
+    this.addLabel = false,
   });
 
   final List<AtchaEmojiReaction> reactions;
+
+  /// The add chip says what it does ("Tepki ekle") and stands a full 48 pt:
+  /// for a page where it is the only reaction control.
+  final bool addLabel;
 
   /// Called with the emoji and whether it should now be on for you. Null
   /// shows the reactions read-only.
@@ -48,7 +53,11 @@ class ResultReactions extends StatelessWidget {
             partnerName: partnerName,
             onPressed: toggle == null ? null : () => toggle(r.emoji, !r.mine),
           ),
-        if (toggle != null) _Add(onPressed: () => unawaited(_pick(context))),
+        if (toggle != null)
+          _Add(
+            labeled: addLabel,
+            onPressed: () => unawaited(_pick(context)),
+          ),
       ],
     );
   }
@@ -149,9 +158,10 @@ class _Chip extends StatelessWidget {
 }
 
 class _Add extends StatelessWidget {
-  const _Add({required this.onPressed});
+  const _Add({required this.onPressed, this.labeled = false});
 
   final VoidCallback onPressed;
+  final bool labeled;
 
   @override
   Widget build(BuildContext context) {
@@ -168,23 +178,38 @@ class _Add extends StatelessWidget {
         widthFactor: 1,
         heightFactor: 1,
         child: Container(
-          height: 34,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          height: labeled ? 48 : 34,
+          padding: EdgeInsets.symmetric(horizontal: labeled ? 18 : 12),
           decoration: ShapeDecoration(
             color: at.wine1,
             shape: StadiumBorder(
               side: BorderSide(
-                color: at.ivory.withValues(alpha: 0.2),
-                width: 1.2,
+                color: at.ivory.withValues(alpha: labeled ? 0.34 : 0.2),
+                width: labeled ? 1.6 : 1.2,
               ),
             ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              AtIcon(AtIcons.smile, size: 17, color: at.ivory2),
-              const SizedBox(width: 3),
-              AtIcon(AtIcons.plus, size: 12, color: at.ivory2),
+              AtIcon(
+                AtIcons.smile,
+                size: labeled ? 20 : 17,
+                color: labeled ? at.ivory : at.ivory2,
+              ),
+              if (labeled) ...[
+                const SizedBox(width: 8),
+                Text(
+                  context.l10n.reactionAdd,
+                  style: AtType.button.copyWith(
+                    color: at.ivory,
+                    fontSize: 14,
+                  ),
+                ),
+              ] else ...[
+                const SizedBox(width: 3),
+                AtIcon(AtIcons.plus, size: 12, color: at.ivory2),
+              ],
             ],
           ),
         ),

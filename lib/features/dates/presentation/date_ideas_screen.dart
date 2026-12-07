@@ -14,8 +14,6 @@ import '../../play/presentation/hub/atolye_looks.dart';
 import '../../play/presentation/hub/explore_header.dart';
 import '../../play/presentation/hub/hub_sections.dart';
 import '../../play/presentation/play_format.dart';
-import '../../play/presentation/play_providers.dart';
-import '../../premium/data/entitlement_repository.dart';
 import '../domain/date_idea.dart';
 import 'ideas/date_ideas_controller.dart';
 import 'ideas/idea_cards.dart';
@@ -56,15 +54,8 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
     }
   }
 
-  void _open(DateIdea idea) {
-    final saved =
-        ref.read(dateIdeasProvider).value?.saved.contains(idea.id) ?? false;
-    if (ref.read(exploreLockedProvider) && !saved) {
-      context.push(Routes.premium(source: 'date_idea'));
-    } else {
+  void _open(DateIdea idea) =>
       showIdeaSheet(context, idea: idea, onToggle: () => _toggle(idea.id));
-    }
-  }
 
   void _clear() => setState(() {
     _filters.clear();
@@ -83,7 +74,6 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
     final l10n = context.l10n;
     final at = context.at;
     final async = ref.watch(dateIdeasProvider);
-    final locked = ref.watch(playCatalogProvider).value?.dateIdeasLocked ?? 0;
     final data = async.value;
 
     // Every state is explicit: a skeleton while loading, the error with a
@@ -121,7 +111,7 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
         ),
       ];
     } else {
-      content = _content(context, data, locked);
+      content = _content(context, data);
     }
 
     final savedCount = data?.saved.length ?? 0;
@@ -195,7 +185,7 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
 
   /// The page below the filters, as slivers: the long catalogue is built
   /// row by row as it scrolls in.
-  List<Widget> _content(BuildContext context, DateIdeasData raw, int locked) {
+  List<Widget> _content(BuildContext context, DateIdeasData raw) {
     final l10n = context.l10n;
     // In season first (GMT+3, Mediterranean); a long-distance couple sees
     // their "at the same time" ideas first. Stable: otherwise catalogue order.
@@ -224,13 +214,11 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
         if (ideaMatches(idea, _filters)) idea,
     ];
 
-    Widget mosaic(List<DateIdea> ideas, {int lockedAt = -1}) => _IdeaMosaic(
+    Widget mosaic(List<DateIdea> ideas) => _IdeaMosaic(
       ideas: ideas,
       saved: data.saved,
       onToggle: _toggle,
       onOpen: _open,
-      locked: lockedAt >= 0 ? locked : 0,
-      lockedAt: lockedAt,
     );
 
     if (_view == _View.saved && data.saved.isEmpty) {
@@ -369,7 +357,7 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
           ),
         ],
       ),
-      mosaic(rest, lockedAt: 4),
+      mosaic(rest),
     ];
   }
 }
@@ -554,95 +542,65 @@ class _WideRow<T> extends _MosaicRow<T> {
   final bool mirrored;
 }
 
-class _LockedRow<T> extends _MosaicRow<T> {
-  const _LockedRow();
-}
-
 /// The mosaic's rows for [count] ideas, in a testable form: a list of
-/// indices for a tiles row, `wide:<index>` for a wide card and `locked`
-/// for the premium invitation.
+/// indices for a tiles row and `wide:<index>` for a wide card.
 @visibleForTesting
 List<Object> ideaMosaicPlan(
   int count, {
   required int columns,
   required bool phone,
-  int lockedAt = -1,
 }) => [
   for (final r in _plan(
     List<int>.generate(count, (i) => i),
     columns: columns,
     phone: phone,
-    lockedAt: lockedAt,
   ))
     switch (r) {
       _TilesRow(:final items) => items,
       _WideRow(:final item) => 'wide:$item',
-      _LockedRow() => 'locked',
     },
 ];
 
 /// The phone pattern is pair, pair, wide, repeat; wide screens use rows of
-/// [columns]. A non-negative [lockedAt] places the premium invitation once,
-/// after that many ideas.
+/// [columns].
 List<_MosaicRow<T>> _plan<T>(
   List<T> items, {
   required int columns,
   required bool phone,
-  required int lockedAt,
 }) {
   final rows = <_MosaicRow<T>>[];
   final rest = [...items];
   final take = phone ? 2 : columns;
-  var placed = 0;
   var pattern = 0;
   var wide = 0;
-  var placedLocked = lockedAt < 0;
   while (rest.isNotEmpty) {
-    if (!placedLocked && placed >= lockedAt) {
-      rows.add(_LockedRow<T>());
-      placedLocked = true;
-      continue;
-    }
     if (phone && pattern == 2) {
       rows.add(_WideRow<T>(rest.removeAt(0), mirrored: wide.isOdd));
       wide += 1;
-      placed += 1;
     } else {
-      var n = math.min(take, rest.length);
-      // A row stops at the invitation, so it lands after exactly lockedAt.
-      if (!placedLocked && lockedAt > placed && lockedAt < placed + n) {
-        n = lockedAt - placed;
-      }
+      final n = math.min(take, rest.length);
       final row = [for (var k = 0; k < n; k++) rest.removeAt(0)];
       rows.add(_TilesRow<T>(row, take));
-      placed += n;
     }
     pattern = (pattern + 1) % 3;
   }
-  if (!placedLocked) rows.add(_LockedRow<T>());
   return rows;
 }
 
 /// The catalogue as plates, built lazily row by row: on phones, two-up rows
 /// broken every few rows by one wide plate; on wide screens a growing grid.
-/// [locked] premium ideas appear once, as an invitation after [lockedAt]
-/// plates.
 class _IdeaMosaic extends StatelessWidget {
   const _IdeaMosaic({
     required this.ideas,
     required this.saved,
     required this.onToggle,
     required this.onOpen,
-    this.locked = 0,
-    this.lockedAt = -1,
   });
 
   final List<DateIdea> ideas;
   final Set<String> saved;
   final ValueChanged<String> onToggle;
   final ValueChanged<DateIdea> onOpen;
-  final int locked;
-  final int lockedAt;
 
   @override
   Widget build(BuildContext context) {
@@ -659,7 +617,6 @@ class _IdeaMosaic extends StatelessWidget {
           ideas,
           columns: columns,
           phone: !wide,
-          lockedAt: locked > 0 ? lockedAt : -1,
         );
         return SliverList.separated(
           itemCount: rows.length,
@@ -678,22 +635,6 @@ class _IdeaMosaic extends StatelessWidget {
   );
 
   Widget _row(BuildContext context, _MosaicRow<DateIdea> row) => switch (row) {
-    // The invitation and its plates run to the edges like a shelf.
-    _LockedRow() => Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: _side),
-          child: LockedIdeasCard(
-            count: locked,
-            onPressed: () => context.push(Routes.premium(source: 'ideas')),
-          ),
-        ),
-        LockedIdeasShelf(
-          onPressed: () => context.push(Routes.premium(source: 'ideas')),
-        ),
-      ],
-    ),
     _WideRow(item: final idea, :final mirrored) => Padding(
       padding: const EdgeInsets.symmetric(horizontal: _side),
       child: _WideIdea(

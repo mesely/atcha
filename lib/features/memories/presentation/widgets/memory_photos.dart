@@ -195,41 +195,88 @@ class _Overlay extends StatelessWidget {
   );
 }
 
-/// The empty tile that opens the picker: a stitched felt square with a
-/// camera.
+/// The tile after the photos that opens the picker again: a stitched square
+/// on the paper with a plus.
 class AddPhotoTile extends StatelessWidget {
   const AddPhotoTile({super.key, required this.onPressed});
 
   final VoidCallback? onPressed;
 
   @override
+  Widget build(BuildContext context) => _PaperPick(
+    onPressed: onPressed,
+    child: (at, highlighted) => AtIcon(
+      AtIcons.plus,
+      size: 26,
+      color: highlighted ? at.ink : at.ink2,
+    ),
+  );
+}
+
+/// The memory's first photo, before there is one: a wide stitched well on
+/// the paper with a paper-cut camera, the whole of it one target.
+class AddPhotoWell extends StatelessWidget {
+  const AddPhotoWell({super.key, required this.onPressed});
+
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) => _PaperPick(
+    aspectRatio: 16 / 9,
+    onPressed: onPressed,
+    child: (at, highlighted) => Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const AtObject('camera', AtHue.kraft, size: 56),
+        const SizedBox(height: 14),
+        Text(
+          context.l10n.memoryAddPhoto,
+          style: AtType.rowTitle.copyWith(color: at.ink),
+        ),
+      ],
+    ),
+  );
+}
+
+/// A stitched, tinted square on the paper that opens the photo picker.
+class _PaperPick extends StatelessWidget {
+  const _PaperPick({
+    required this.onPressed,
+    required this.child,
+    this.aspectRatio = 1,
+  });
+
+  final VoidCallback? onPressed;
+  final Widget Function(AtColors at, bool highlighted) child;
+  final double aspectRatio;
+
+  @override
   Widget build(BuildContext context) {
     final at = context.at;
-    final l10n = context.l10n;
+    final radius = BorderRadius.circular(14);
     return AtchaPressable(
       onPressed: onPressed,
-      semanticLabel: l10n.memoryAddPhoto,
+      semanticLabel: context.l10n.memoryAddPhoto,
       excludeChildSemantics: true,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: radius,
       builder: (context, state) => AspectRatio(
-        aspectRatio: 1,
+        aspectRatio: aspectRatio,
         child: Opacity(
           opacity: onPressed == null ? .5 : 1,
           child: CustomPaint(
             foregroundPainter: AtStitchPainter(
-              color: at.ivory.withValues(alpha: .32),
-              radius: 8,
+              color: at.ink.withValues(alpha: .28),
+              radius: 10,
               inset: 5,
             ),
-            child: AtFelt(
-              flat: true,
-              child: Center(
-                child: AtIcon(
-                  AtIcons.camera,
-                  size: 26,
-                  color: state.highlighted ? at.ivory : at.ivory2,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: at.hue(AtHue.kraft).paper.withValues(
+                  alpha: state.highlighted ? .9 : .6,
                 ),
+                borderRadius: radius,
               ),
+              child: Center(child: child(at, state.highlighted)),
             ),
           ),
         ),

@@ -1,0 +1,4528 @@
+[
+{
+"id": "w140_md_gn_01",
+"pack": "gunluk",
+"game": "merdiven",
+"prompt": "Sıradan bir hafta içi akşamında hangisi en üste çıkar?",
+"labels": [
+"Sıcak bir duş",
+"Bir bölüm dizi",
+"Akşam yürüyüşü",
+"Erkenden yatmak"
+]
+},
+{
+"id": "w140_md_gn_02",
+"pack": "gunluk",
+"game": "merdiven",
+"prompt": "Sabah hangisi olmazsa günün tadı kaçar?",
+"labels": [
+"İlk kahve ya da çay",
+"Doyurucu kahvaltı",
+"Sevdiğim bir şarkı",
+"Günaydın öpücüğü"
+]
+},
+{
+"id": "w140_md_gn_03",
+"pack": "gunluk",
+"game": "merdiven",
+"prompt": "Günün hangi saati en çok senin saatin?",
+"labels": [
+"Erken sabah",
+"Öğleden sonra",
+"Gün batımı",
+"Gece yarısı"
+]
+},
+{
+"id": "w140_md_gn_04",
+"pack": "gunluk",
+"game": "merdiven",
+"prompt": "Sıradan bir günü güzel yapanlardan hangisi en üstte?",
+"labels": [
+"Güzel bir sohbet",
+"İşlerin yoluna girmesi",
+"Küçük bir sürpriz",
+"Kendime ayrılan vakit"
+]
+},
+{
+"id": "w140_md_eg_01",
+"pack": "eglenceli",
+"game": "merdiven",
+"prompt": "Bir günlüğüne kaçsak, hangisi en üste çıkar?",
+"labels": [
+"Deniz kenarı",
+"Köy kahvaltısı",
+"Lunapark",
+"Hiç bilmediğimiz şehir"
+]
+},
+{
+"id": "w140_md_eg_02",
+"pack": "eglenceli",
+"game": "merdiven",
+"prompt": "Çocukluk oyunlarından hangisi hâlâ en üstte?",
+"labels": [
+"Saklambaç",
+"Yakar top",
+"İp atlama",
+"Evcilik"
+]
+},
+{
+"id": "w140_md_eg_03",
+"pack": "eglenceli",
+"game": "merdiven",
+"prompt": "Hangisi seni gülme krizine en hızlı sokar?",
+"labels": [
+"Kötü bir espri",
+"Hayvan videoları",
+"İyi bir taklit",
+"Ciddi ortamda göz göze"
+]
+},
+{
+"id": "w140_md_eg_04",
+"pack": "eglenceli",
+"game": "merdiven",
+"prompt": "İddiayı kaybeden hangisini yapsa en çok keyif alırsın?",
+"labels": [
+"Kahvaltıyı hazırlasın",
+"Sırtımı ovsun",
+"Bulaşığı yıkasın",
+"Bütün gün bana uysun"
+]
+},
+{
+"id": "w140_md_eg_05",
+"pack": "eglenceli",
+"game": "merdiven",
+"prompt": "Tuhaf lezzet ikililerinden hangisi en üste çıkar?",
+"labels": [
+"Karpuz ile peynir",
+"Patatese dondurma",
+"Pilava yoğurt",
+"Makarnaya şeker"
+]
+},
+{
+"id": "w140_md_eg_06",
+"pack": "eglenceli",
+"game": "merdiven",
+"prompt": "Hangi korkuyu birlikte yenmek en üste çıkar?",
+"labels": [
+"Yükseklik",
+"Derin su",
+"Sahneye çıkmak",
+"Hız treni"
+]
+},
+{
+"id": "w140_md_eg_07",
+"pack": "eglenceli",
+"game": "merdiven",
+"prompt": "Hangisi içindeki çocuğu en çok uyandırır?",
+"labels": [
+"İlk kar",
+"Pamuk şeker",
+"Su savaşı",
+"Çizgi film sabahı"
+]
+},
+{
+"id": "w140_md_eg_08",
+"pack": "eglenceli",
+"game": "merdiven",
+"prompt": "Bizi en çok “biz” yapan hangisi?",
+"labels": [
+"Aynı şeye gülmek",
+"Birlikte saçmalamak",
+"Ortak maceralarımız",
+"İç şakalarımız"
+]
+},
+{
+"id": "w140_md_eg_09",
+"pack": "eglenceli",
+"game": "merdiven",
+"prompt": "Bir ilişkiyi en çok hangisi eğlenceli tutar?",
+"labels": [
+"Birlikte gülmek",
+"Yeni şeyler denemek",
+"Birbirine takılmak",
+"Sürprizler"
+]
+},
+{
+"id": "w140_md_ro_01",
+"pack": "romantik",
+"game": "merdiven",
+"prompt": "Bir randevuda hangisi kalbini en çok kazanır?",
+"labels": [
+"Zamanında gelmek",
+"Çiçek getirmek",
+"Gerçekten dinlemek",
+"Güldürmek"
+]
+},
+{
+"id": "w140_md_ro_02",
+"pack": "romantik",
+"game": "merdiven",
+"prompt": "Hangi sürpriz seni en çok sevindirir?",
+"labels": [
+"Kapıda bir çiçek",
+"Elle yazılmış not",
+"Habersiz bir plan",
+"Sevdiğim tatlı"
+]
+},
+{
+"id": "w140_md_ro_03",
+"pack": "romantik",
+"game": "merdiven",
+"prompt": "Hangi aşk filmi sahnesi en üste çıkar?",
+"labels": [
+"Yağmurda öpüşmek",
+"Havalimanına koşmak",
+"Balkon altında şarkı",
+"Son anda itiraf"
+]
+},
+{
+"id": "w140_md_ro_04",
+"pack": "romantik",
+"game": "merdiven",
+"prompt": "Hangi küçük ritüel bizde hiç eksik olmasın?",
+"labels": [
+"Günaydın mesajı",
+"İyi geceler öpücüğü",
+"Pazar kahvaltısı",
+"Akşam yürüyüşü"
+]
+},
+{
+"id": "w140_md_ro_05",
+"pack": "romantik",
+"game": "merdiven",
+"prompt": "Sevgilinde en çok hangisine hayransın?",
+"labels": [
+"Gülüşü",
+"Zekâsı",
+"Bakışları",
+"Duruşu"
+]
+},
+{
+"id": "w140_md_ro_06",
+"pack": "romantik",
+"game": "merdiven",
+"prompt": "Hikâyemizin hangi bölümü en üstte?",
+"labels": [
+"Tanıştığımız gün",
+"İlk buluşmamız",
+"İlk “seni seviyorum”",
+"Bugünkü hâlimiz"
+]
+},
+{
+"id": "w140_md_ro_07",
+"pack": "romantik",
+"game": "merdiven",
+"prompt": "Uzun yıllar sonra bizde en çok hangisinin kalmasını istersin?",
+"labels": [
+"Heyecanımız",
+"Şakalaşmamız",
+"Güvenimiz",
+"Dokunuşlarımız"
+]
+},
+{
+"id": "w140_md_dk_01",
+"pack": "dokunus",
+"game": "merdiven",
+"prompt": "Sarılmak için en güzel yer hangisi?",
+"labels": [
+"Mutfak tezgâhı",
+"Kapı eşiği",
+"Yağmur altı",
+"Kalabalık bir peron"
+]
+},
+{
+"id": "w140_md_dk_02",
+"pack": "dokunus",
+"game": "merdiven",
+"prompt": "Uykuya dalarken hangi duruş en üste çıkar?",
+"labels": [
+"Kaşık gibi",
+"Sırt sırta",
+"El ele",
+"Başım omzunda"
+]
+},
+{
+"id": "w140_md_dk_03",
+"pack": "dokunus",
+"game": "merdiven",
+"prompt": "El ele tutuşmanın en güzel anı hangisi?",
+"labels": [
+"Yürürken",
+"Arabada",
+"Sinemada",
+"Kalabalıkta"
+]
+},
+{
+"id": "w140_md_dk_04",
+"pack": "dokunus",
+"game": "merdiven",
+"prompt": "Evde hangi oyunbaz kavga en üste çıkar?",
+"labels": [
+"Gıdıklama savaşı",
+"Yastık kavgası",
+"Battaniye kapışması",
+"Bilek güreşi"
+]
+},
+{
+"id": "w140_md_dk_05",
+"pack": "dokunus",
+"game": "merdiven",
+"prompt": "Gerginken hangi dokunuş seni en çabuk yatıştırır?",
+"labels": [
+"Sırt sıvazlamak",
+"Saç okşamak",
+"Sıkı bir sarılma",
+"El tutmak"
+]
+},
+{
+"id": "w140_md_dk_06",
+"pack": "dokunus",
+"game": "merdiven",
+"prompt": "Hangi dokunuş sana en çok “buradayım” der?",
+"labels": [
+"Elimi sıkması",
+"Alnımdan öpmesi",
+"Sırtıma dokunması",
+"Ayağıyla dokunması"
+]
+},
+{
+"id": "w140_md_dk_07",
+"pack": "dokunus",
+"game": "merdiven",
+"prompt": "Dokunmak bizde en çok neyin yerine geçer?",
+"labels": [
+"Özür dilemenin",
+"Teşekkür etmenin",
+"Sevgi sözünün",
+"Uzun bir sohbetin"
+]
+},
+{
+"id": "w140_md_an_01",
+"pack": "anilar",
+"game": "merdiven",
+"prompt": "İlk zamanlarımızdan en çok hangisini özlersin?",
+"labels": [
+"Mesaj heyecanı",
+"Buluşma telaşı",
+"İlk keşifler",
+"Uykusuz geceler"
+]
+},
+{
+"id": "w140_md_an_02",
+"pack": "anilar",
+"game": "merdiven",
+"prompt": "Hangisi sana bizi en hızlı hatırlatır?",
+"labels": [
+"Bir şarkı",
+"Bir koku",
+"Bir yemek",
+"Bir sokak"
+]
+},
+{
+"id": "w140_md_an_03",
+"pack": "anilar",
+"game": "merdiven",
+"prompt": "Hangi beklenmedik an en güzel anı olur?",
+"labels": [
+"Yağmura yakalanmak",
+"Yolda kaybolmak",
+"Elektrik kesintisi",
+"Ani bir plan"
+]
+},
+{
+"id": "w140_md_an_04",
+"pack": "anilar",
+"game": "merdiven",
+"prompt": "Hangi tür günü en çok tekrar yaşamak istersin?",
+"labels": [
+"Bir doğum günü",
+"Bir yolculuk günü",
+"Bir bayram sabahı",
+"Sıradan bir pazar"
+]
+},
+{
+"id": "w140_md_an_05",
+"pack": "anilar",
+"game": "merdiven",
+"prompt": "Zamanla bizde en çok hangisi değişti?",
+"labels": [
+"Şakalarımız",
+"Kavgalarımız",
+"Sohbetlerimiz",
+"Sessizliklerimiz"
+]
+},
+{
+"id": "w140_md_an_06",
+"pack": "anilar",
+"game": "merdiven",
+"prompt": "Bu yıldan hangisi yıllar sonra da hatırlansın?",
+"labels": [
+"Güldüğümüz anlar",
+"Zorlandığımız anlar",
+"Gezdiğimiz yerler",
+"Sıradan akşamlar"
+]
+},
+{
+"id": "w140_md_an_07",
+"pack": "anilar",
+"game": "merdiven",
+"prompt": "Bir anıyı en çok hangisi değerli kılar?",
+"labels": [
+"Kiminle yaşandığı",
+"Nerede yaşandığı",
+"Ne hissettirdiği",
+"Ne kadar anlatıldığı"
+]
+},
+{
+"id": "w140_md_dr_01",
+"pack": "derin",
+"game": "merdiven",
+"prompt": "Hangisi sana en çok “evdeyim” hissi verir?",
+"labels": [
+"Kendi yatağım",
+"Annemin yemeği",
+"Senin kokun",
+"Sevdiğim bir şarkı"
+]
+},
+{
+"id": "w140_md_dr_02",
+"pack": "derin",
+"game": "merdiven",
+"prompt": "Gece yatağa girince kafanda en çok ne döner?",
+"labels": [
+"Yarının telaşı",
+"Günün konuşmaları",
+"Eski anılar",
+"Uzak hayaller"
+]
+},
+{
+"id": "w140_md_dr_03",
+"pack": "derin",
+"game": "merdiven",
+"prompt": "Seni en çok hayatının hangi dönemi şekillendirdi?",
+"labels": [
+"Çocukluğum",
+"Ergenliğim",
+"Üniversite yılları",
+"Son birkaç yıl"
+]
+},
+{
+"id": "w140_md_dr_04",
+"pack": "derin",
+"game": "merdiven",
+"prompt": "Çocukluğundan bugüne en çok hangisi değişti?",
+"labels": [
+"Korkularım",
+"Hayallerim",
+"Zevklerim",
+"Sabrım"
+]
+},
+{
+"id": "w140_md_dr_05",
+"pack": "derin",
+"game": "merdiven",
+"prompt": "Zor bir dönemde sana en çok hangisi güç verir?",
+"labels": [
+"Sevdiklerim",
+"İnancım",
+"Mizahım",
+"İnadım"
+]
+},
+{
+"id": "w140_md_dr_06",
+"pack": "derin",
+"game": "merdiven",
+"prompt": "Hangisini söylemek sana en zor gelir?",
+"labels": [
+"Özür dilerim",
+"Yardım eder misin?",
+"Korkuyorum",
+"Yanılmışım"
+]
+},
+{
+"id": "w140_md_dr_07",
+"pack": "derin",
+"game": "merdiven",
+"prompt": "Hayatta en çok hangisinin peşindesin?",
+"labels": [
+"Huzur",
+"Heyecan",
+"Anlam",
+"Güven"
+]
+},
+{
+"id": "w140_md_il_01",
+"pack": "iletisim",
+"game": "merdiven",
+"prompt": "Mesajlaşırken hangisi en üste çıkar?",
+"labels": [
+"Sesli mesaj",
+"Emoji yağmuru",
+"Uzun paragraflar",
+"Tek kelime"
+]
+},
+{
+"id": "w140_md_il_02",
+"pack": "iletisim",
+"game": "merdiven",
+"prompt": "Akşam eve gelince ilk hangisini anlatmak istersin?",
+"labels": [
+"Komik bir olay",
+"Sinir olduğum şey",
+"Güzel bir haber",
+"Bir dedikodu"
+]
+},
+{
+"id": "w140_md_il_03",
+"pack": "iletisim",
+"game": "merdiven",
+"prompt": "İyi bir dinleyicide en önemli hangisi?",
+"labels": [
+"Göz teması",
+"Soru sorması",
+"Sözümü kesmemesi",
+"Sonra hatırlaması"
+]
+},
+{
+"id": "w140_md_il_04",
+"pack": "iletisim",
+"game": "merdiven",
+"prompt": "En güzel sohbetler nerede açılır?",
+"labels": [
+"Yatakta",
+"Mutfakta",
+"Yolda",
+"Telefonda"
+]
+},
+{
+"id": "w140_md_il_05",
+"pack": "iletisim",
+"game": "merdiven",
+"prompt": "Zor bir konuyu açmak için hangisi en iyi an?",
+"labels": [
+"Yemekten sonra",
+"Yürürken",
+"Yatmadan önce",
+"Hemen o anda"
+]
+},
+{
+"id": "w140_md_il_06",
+"pack": "iletisim",
+"game": "merdiven",
+"prompt": "Söylemeden anlaşılmayı en çok hangisinde beklersin?",
+"labels": [
+"Yorgun olduğumda",
+"Kırıldığımda",
+"Özlediğimde",
+"Bir şey istediğimde"
+]
+},
+{
+"id": "w140_md_il_07",
+"pack": "iletisim",
+"game": "merdiven",
+"prompt": "Bir anlaşmazlıkta senin için hangisi en önemli?",
+"labels": [
+"Haklı çıkmak",
+"Anlaşılmak",
+"Çabuk bitmesi",
+"İz bırakmaması"
+]
+},
+{
+"id": "w140_md_by_01",
+"pack": "birlikte_yasam",
+"game": "merdiven",
+"prompt": "Evde hangi ses seni en çok mutlu eder?",
+"labels": [
+"Kapıdaki anahtar",
+"Çaydanlık fokurtusu",
+"Biten makine sesi",
+"Yağmur sesi"
+]
+},
+{
+"id": "w140_md_by_02",
+"pack": "birlikte_yasam",
+"game": "merdiven",
+"prompt": "Birlikte yaşamanın en tatlı sürprizi hangisi?",
+"labels": [
+"Hazır bir kahvaltı",
+"Ortak diziler",
+"Gece atıştırmaları",
+"Kapıda karşılanmak"
+]
+},
+{
+"id": "w140_md_by_03",
+"pack": "birlikte_yasam",
+"game": "merdiven",
+"prompt": "Evde hangi alan tamamen senin olsun?",
+"labels": [
+"Çalışma masası",
+"Dolabın yarısı",
+"Kanepenin köşesi",
+"Banyo rafı"
+]
+},
+{
+"id": "w140_md_by_04",
+"pack": "birlikte_yasam",
+"game": "merdiven",
+"prompt": "Birlikte yaşamak en çok hangisini öğretir?",
+"labels": [
+"Sabretmeyi",
+"Paylaşmayı",
+"Esnemeyi",
+"Konuşmayı"
+]
+},
+{
+"id": "w140_md_sh_01",
+"pack": "sosyal_hayat",
+"game": "merdiven",
+"prompt": "Bir davette en sevdiğin an hangisi?",
+"labels": [
+"Kapıda karşılanmak",
+"Yemek faslı",
+"Gece yarısı sohbeti",
+"Eve dönüş dedikodusu"
+]
+},
+{
+"id": "w140_md_sh_02",
+"pack": "sosyal_hayat",
+"game": "merdiven",
+"prompt": "Arkadaşlarla hangi plan en üste çıkar?",
+"labels": [
+"Kutu oyunu gecesi",
+"Mangal",
+"Konser",
+"Ev partisi"
+]
+},
+{
+"id": "w140_md_sh_03",
+"pack": "sosyal_hayat",
+"game": "merdiven",
+"prompt": "Sosyal pilin bitince hangisi şarj eder?",
+"labels": [
+"Tek başıma kalmak",
+"Seninle baş başa",
+"Uzun bir uyku",
+"Sessiz bir yürüyüş"
+]
+},
+{
+"id": "w140_md_sh_04",
+"pack": "sosyal_hayat",
+"game": "merdiven",
+"prompt": "Kalabalık bir ortamda benden hangisi sana iyi gelir?",
+"labels": [
+"Göz kırpmam",
+"Elini tutmam",
+"Yanında durmam",
+"Seni sohbete katmam"
+]
+},
+{
+"id": "w140_md_sh_05",
+"pack": "sosyal_hayat",
+"game": "merdiven",
+"prompt": "Bir arkadaşın için hangisini en kolay yaparsın?",
+"labels": [
+"Gece yarısı gitmek",
+"Borç vermek",
+"Sırrını saklamak",
+"Taşınmaya yardım"
+]
+},
+{
+"id": "w140_md_sh_06",
+"pack": "sosyal_hayat",
+"game": "merdiven",
+"prompt": "Bir dostlukta en değerli hangisi?",
+"labels": [
+"Sadakat",
+"Eğlence",
+"Dürüstlük",
+"Uzun bir geçmiş"
+]
+},
+{
+"id": "w140_md_sh_07",
+"pack": "sosyal_hayat",
+"game": "merdiven",
+"prompt": "Arkadaşlarımız bizi en çok hangi sıfatla anlatır?",
+"labels": [
+"Eğlenceli",
+"Uyumlu",
+"Tatlı kavgacı",
+"Ayrılmaz"
+]
+},
+{
+"id": "w140_md_um_01",
+"pack": "uzak_mesafe",
+"game": "merdiven",
+"prompt": "Kavuşmadan önceki gece hangisi en çok olur?",
+"labels": [
+"Uykusuzluk",
+"Bavul telaşı",
+"Geri sayım",
+"Kıyafet seçmek"
+]
+},
+{
+"id": "w140_md_um_02",
+"pack": "uzak_mesafe",
+"game": "merdiven",
+"prompt": "Görüntülü aramada en sevdiğin an hangisi?",
+"labels": [
+"Açılış anı",
+"Birlikte yemek",
+"Uyuyakalmak",
+"Ekrandan film izlemek"
+]
+},
+{
+"id": "w140_md_um_03",
+"pack": "uzak_mesafe",
+"game": "merdiven",
+"prompt": "Mesafe varken hangi sürpriz en çok mutlu eder?",
+"labels": [
+"Kapıya gelen yemek",
+"Mektup ya da kart",
+"Habersiz bir ziyaret",
+"Sesli bir şarkı"
+]
+},
+{
+"id": "w140_md_um_04",
+"pack": "uzak_mesafe",
+"game": "merdiven",
+"prompt": "Ayrılırken hangisi en zor?",
+"labels": [
+"Son sarılma",
+"Bavul hazırlamak",
+"Havalimanı kapısı",
+"Eve yalnız dönmek"
+]
+},
+{
+"id": "w140_md_um_05",
+"pack": "uzak_mesafe",
+"game": "merdiven",
+"prompt": "Gün içinde hangisini paylaşmak seni en çok yakınlaştırır?",
+"labels": [
+"Yemek fotoğrafı",
+"Sesli mesaj",
+"Komik bir video",
+"Anlık bir selfie"
+]
+},
+{
+"id": "w140_md_um_06",
+"pack": "uzak_mesafe",
+"game": "merdiven",
+"prompt": "Aynı şehre geçince en çok hangisini sabırsızlıkla beklersin?",
+"labels": [
+"Sıradan akşamlar",
+"Birlikte uyanmak",
+"Habersiz uğramak",
+"Ortak bir ev"
+]
+},
+{
+"id": "w140_md_um_07",
+"pack": "uzak_mesafe",
+"game": "merdiven",
+"prompt": "Uzak mesafe bize en çok hangisini öğretti?",
+"labels": [
+"Sabrı",
+"Güvenmeyi",
+"Konuşmayı",
+"Kıymet bilmeyi"
+]
+},
+{
+"id": "w140_md_gl_01",
+"pack": "gelecek",
+"game": "merdiven",
+"prompt": "Hayalimizdeki evde hangisi en üste çıkar?",
+"labels": [
+"Bahçe",
+"Deniz manzarası",
+"Büyük mutfak",
+"Kitaplık duvarı"
+]
+},
+{
+"id": "w140_md_gl_02",
+"pack": "gelecek",
+"game": "merdiven",
+"prompt": "Hangi yolculuk hayali en üste çıkar?",
+"labels": [
+"Kuzey ışıkları",
+"Uzak Doğu",
+"Karadeniz yaylaları",
+"Kapadokya balonu"
+]
+},
+{
+"id": "w140_md_gl_03",
+"pack": "gelecek",
+"game": "merdiven",
+"prompt": "Önümüzdeki yıl için hangisi en üste çıkar?",
+"labels": [
+"Uzun bir tatil",
+"Yeni bir hobi",
+"Daha çok dinlenmek",
+"Para biriktirmek"
+]
+},
+{
+"id": "w140_md_gl_04",
+"pack": "gelecek",
+"game": "merdiven",
+"prompt": "Hangisi bizim yıllık âdetimiz olsun?",
+"labels": [
+"Yılbaşı gezisi",
+"Yıldönümü mektubu",
+"Doğum günü sürprizi",
+"Bahar pikniği"
+]
+},
+{
+"id": "w140_md_gl_05",
+"pack": "gelecek",
+"game": "merdiven",
+"prompt": "Yaşlanınca en çok hangisini yapmak istersin?",
+"labels": [
+"Köyde yaşamak",
+"Dünyayı gezmek",
+"Kitap yazmak",
+"Bahçeyle uğraşmak"
+]
+},
+{
+"id": "w140_md_gl_06",
+"pack": "gelecek",
+"game": "merdiven",
+"prompt": "Büyük bir hayalin için en çok hangisine ihtiyacın var?",
+"labels": [
+"Cesarete",
+"Paraya",
+"Zamana",
+"Desteğe"
+]
+},
+{
+"id": "w140_md_gl_07",
+"pack": "gelecek",
+"game": "merdiven",
+"prompt": "Gelecekte bizde hangisi hiç değişmesin?",
+"labels": [
+"Şakalaşmamız",
+"Sabah rutinimiz",
+"Arkadaşlarımız",
+"Birbirimize bakışımız"
+]
+},
+{
+"id": "w140_md_pa_01",
+"pack": "para",
+"game": "merdiven",
+"prompt": "Para konusunda hangisi seni en iyi anlatır?",
+"labels": [
+"Tutumlu",
+"Cömert",
+"Plancı",
+"Anı yaşayan"
+]
+},
+{
+"id": "w140_md_pa_02",
+"pack": "para",
+"game": "merdiven",
+"prompt": "En çok hangisine para harcamaktan keyif alırsın?",
+"labels": [
+"Yemek",
+"Kıyafet",
+"Gezi",
+"Hobiler"
+]
+},
+{
+"id": "w140_md_pa_03",
+"pack": "para",
+"game": "merdiven",
+"prompt": "Hangisine para vermek en çok koyar?",
+"labels": [
+"Otopark ücreti",
+"Kargo ücreti",
+"Fazla bagaj",
+"Havalimanında su"
+]
+},
+{
+"id": "w140_md_pa_04",
+"pack": "para",
+"game": "merdiven",
+"prompt": "Hangisi sana en büyük lüks gibi gelir?",
+"labels": [
+"Taksiye binmek",
+"Dışarıda kahvaltı",
+"Kuaför",
+"Yeni bir kitap"
+]
+},
+{
+"id": "w140_md_pa_05",
+"pack": "para",
+"game": "merdiven",
+"prompt": "Para sana en çok hangisini ifade eder?",
+"labels": [
+"Güven",
+"Özgürlük",
+"Rahatlık",
+"Başarı"
+]
+},
+{
+"id": "w140_md_ai_01",
+"pack": "aile",
+"game": "merdiven",
+"prompt": "Çocukken evde en büyük yasak hangisiydi?",
+"labels": [
+"Geç yatmak",
+"Sokakta oynamak",
+"Şeker yemek",
+"Kapıyı çarpmak"
+]
+},
+{
+"id": "w140_md_ai_02",
+"pack": "aile",
+"game": "merdiven",
+"prompt": "Aile toplantısında en çok hangisi konuşulur?",
+"labels": [
+"Yemekler",
+"Akraba haberleri",
+"Eski günler",
+"Hava durumu"
+]
+},
+{
+"id": "w140_md_ai_03",
+"pack": "aile",
+"game": "merdiven",
+"prompt": "Ailenden en çok hangisini aldın?",
+"labels": [
+"Mizahı",
+"İnadı",
+"Misafirperverliği",
+"Çalışkanlığı"
+]
+},
+{
+"id": "w140_md_ai_04",
+"pack": "aile",
+"game": "merdiven",
+"prompt": "Aile ziyaretinde en zor kısım hangisi?",
+"labels": [
+"Yol trafiği",
+"Bitmeyen ikramlar",
+"Hep aynı sorular",
+"Vedalaşmak"
+]
+},
+{
+"id": "w140_md_ai_05",
+"pack": "aile",
+"game": "merdiven",
+"prompt": "Kendi ailemizde en çok hangisi olsun?",
+"labels": [
+"Neşeli sofralar",
+"Açık konuşmak",
+"Sıkı bağlar",
+"Herkese alan"
+]
+},
+{
+"id": "w140_md_kr_01",
+"pack": "kariyer",
+"game": "merdiven",
+"prompt": "Bir iş gününü en çok hangisi kurtarır?",
+"labels": [
+"Güzel bir kahve",
+"İyi bir haber",
+"Erken biten toplantı",
+"Senden bir mesaj"
+]
+},
+{
+"id": "w140_md_kr_02",
+"pack": "kariyer",
+"game": "merdiven",
+"prompt": "İş yerinde hangi tip en çok sabrını sınar?",
+"labels": [
+"Toplantıyı uzatan",
+"Her şeye “acil” diyen",
+"Mesaja geç dönen",
+"Mikrofonu açık kalan"
+]
+},
+{
+"id": "w140_md_kr_03",
+"pack": "kariyer",
+"game": "merdiven",
+"prompt": "Yoğun bir iş haftasında benden hangisi en çok iyi gelir?",
+"labels": [
+"Akşam yemeği",
+"Beni dinlemen",
+"Bana alan tanıman",
+"Gün içi mesajlar"
+]
+},
+{
+"id": "w140_md_kr_04",
+"pack": "kariyer",
+"game": "merdiven",
+"prompt": "Kariyerde hangi yol sana en cazip gelir?",
+"labels": [
+"Kendi işim",
+"Uzaktan çalışmak",
+"Yurt dışında iş",
+"Erken emeklilik"
+]
+},
+{
+"id": "w140_md_kr_05",
+"pack": "kariyer",
+"game": "merdiven",
+"prompt": "Bir işte hangisinden en zor vazgeçersin?",
+"labels": [
+"Özgürlük",
+"Güvence",
+"Gelişim",
+"Saygınlık"
+]
+},
+{
+"id": "w140_md_ev_01",
+"pack": "evlilik",
+"game": "merdiven",
+"prompt": "Evlilikte hangi küçük an en üste çıkar?",
+"labels": [
+"Birlikte kahvaltı",
+"Aynı yatakta uyanmak",
+"Ortak alışveriş",
+"Akşam sohbetleri"
+]
+},
+{
+"id": "w140_md_ev_02",
+"pack": "evlilik",
+"game": "merdiven",
+"prompt": "Yıllar geçtikçe hangisinin değeri en çok artar?",
+"labels": [
+"Ortak şakalar",
+"Sessiz anlar",
+"Alışkanlıklarımız",
+"Atlattıklarımız"
+]
+},
+{
+"id": "w140_md_ev_03",
+"pack": "evlilik",
+"game": "merdiven",
+"prompt": "Evlilikte hangisinde birlikte karar vermek en önemli?",
+"labels": [
+"Nerede yaşayacağımız",
+"Paranın yönetimi",
+"Çocuk meselesi",
+"Tatil planları"
+]
+},
+{
+"id": "w140_md_ev_04",
+"pack": "evlilik",
+"game": "merdiven",
+"prompt": "Evliliği hangisi en çok taze tutar?",
+"labels": [
+"Sürprizler",
+"Ortak hedefler",
+"Baş başa vakit",
+"Kahkaha"
+]
+},
+{
+"id": "w140_md_ks_01",
+"pack": "kiskanclik",
+"game": "merdiven",
+"prompt": "Hangisini kıskanmak sana en tatlı gelir?",
+"labels": [
+"Evcil hayvanı",
+"Telefonunu",
+"Uykusunu",
+"En yakın dostunu"
+]
+},
+{
+"id": "w140_md_ks_02",
+"pack": "kiskanclik",
+"game": "merdiven",
+"prompt": "İçine kıskançlık düşünce en çok hangisi iyi gelir?",
+"labels": [
+"Güven veren bir söz",
+"Sarılmak",
+"Açık konuşmak",
+"Biraz zaman"
+]
+},
+{
+"id": "w140_md_ks_03",
+"pack": "kiskanclik",
+"game": "merdiven",
+"prompt": "Hangisi sana en çok güven verir?",
+"labels": [
+"Şeffaflık",
+"Tutarlılık",
+"İlgi",
+"Verilen sözler"
+]
+},
+{
+"id": "w140_md_ks_04",
+"pack": "kiskanclik",
+"game": "merdiven",
+"prompt": "Kıskançlık en çok neyin işareti?",
+"labels": [
+"Sevginin",
+"Korkunun",
+"Güvensizliğin",
+"Sahiplenmenin"
+]
+},
+{
+"id": "w140_md_fl_01",
+"pack": "flortoz",
+"game": "merdiven",
+"prompt": "Flörtleşmek için en eğlenceli yer hangisi?",
+"labels": [
+"Market kuyruğu",
+"Asansör",
+"Aile sofrası",
+"Kırmızı ışık"
+]
+},
+{
+"id": "w140_md_fl_02",
+"pack": "flortoz",
+"game": "merdiven",
+"prompt": "Hangi iltifat seni en çok uçurur?",
+"labels": [
+"Gülüşüne",
+"Zekâna",
+"Kokuna",
+"Tarzına"
+]
+},
+{
+"id": "w140_md_fl_03",
+"pack": "flortoz",
+"game": "merdiven",
+"prompt": "Flörtte hangisi en çekici?",
+"labels": [
+"Göz kırpmak",
+"Tatlı bir laf",
+"İma dolu sessizlik",
+"Kaçamak bir dokunuş"
+]
+},
+{
+"id": "w140_md_fl_04",
+"pack": "flortoz",
+"game": "merdiven",
+"prompt": "Hangi kur hamlesi en çok güldürür?",
+"labels": [
+"Klişe bir replik",
+"Abartılı göz kırpma",
+"Saç savurma",
+"Ani bir dans figürü"
+]
+},
+{
+"id": "w140_md_fl_05",
+"pack": "flortoz",
+"game": "merdiven",
+"prompt": "Hangi jest bir flörtü en çok canlandırır?",
+"labels": [
+"Beklenmedik bir not",
+"Sürpriz bir buluşma",
+"Gece yarısı mesajı",
+"Bir şarkı göndermek"
+]
+},
+{
+"id": "w140_md_fl_06",
+"pack": "flortoz",
+"game": "merdiven",
+"prompt": "İlk kıvılcım en çok nerede çaktı?",
+"labels": [
+"İlk bakışta",
+"İlk sohbette",
+"İlk gülüşte",
+"Zamanla, yavaş yavaş"
+]
+},
+{
+"id": "w140_md_fl_07",
+"pack": "flortoz",
+"game": "merdiven",
+"prompt": "Uzun bir ilişkide çekiciliği en çok ne canlı tutar?",
+"labels": [
+"Sürprizler",
+"Kendine bakmak",
+"Flörtleşmeye devam",
+"Birbirini merak etmek"
+]
+},
+{
+"id": "w140_md_ka_01",
+"pack": "kayin_aile",
+"game": "merdiven",
+"prompt": "Kayınlarla ilk tanışmada hangisi en zordu?",
+"labels": [
+"Kıyafet seçimi",
+"Sohbet açmak",
+"Sofra adabı",
+"Vedalaşma anı"
+]
+},
+{
+"id": "w140_md_ka_02",
+"pack": "kayin_aile",
+"game": "merdiven",
+"prompt": "Kayınlardan gelen hangi soru en çok terletir?",
+"labels": [
+"Düğün ne zaman?",
+"Çocuk ne zaman?",
+"Maaşın ne kadar?",
+"Yemeği beğendin mi?"
+]
+},
+{
+"id": "w140_md_ka_03",
+"pack": "kayin_aile",
+"game": "merdiven",
+"prompt": "Kayınlara hangi hediyeyle gitmek en üste çıkar?",
+"labels": [
+"Bir buket çiçek",
+"Bir kutu tatlı",
+"Kahve ve lokum",
+"Meyve sepeti"
+]
+},
+{
+"id": "w140_md_ka_04",
+"pack": "kayin_aile",
+"game": "merdiven",
+"prompt": "İki ailemiz arasında en çok hangisi önemli?",
+"labels": [
+"Saygı",
+"Sınırlar",
+"Sıcaklık",
+"Eşitlik"
+]
+},
+{
+"id": "w140_md_yk_01",
+"pack": "yakinlik",
+"game": "merdiven",
+"prompt": "Uyumadan önce hangisi en üste çıkar?",
+"labels": [
+"Sırt kaşıma",
+"Fısıltılı sohbet",
+"İyi geceler öpücüğü",
+"Yarına plan yapmak"
+]
+},
+{
+"id": "w140_md_yk_02",
+"pack": "yakinlik",
+"game": "merdiven",
+"prompt": "Hangi sıradan an ikimizi en çok yakınlaştırır?",
+"labels": [
+"Sabah kahvesi",
+"Yolda sohbet",
+"Birlikte yemek yapmak",
+"Bulaşık yıkarken"
+]
+},
+{
+"id": "w140_md_yk_03",
+"pack": "yakinlik",
+"game": "merdiven",
+"prompt": "Hangi bakış seni en çok etkiler?",
+"labels": [
+"Kalabalıkta göz göze",
+"Uykulu bir bakış",
+"Gülerken bakış",
+"Uzun uzun bakmak"
+]
+},
+{
+"id": "w140_md_yk_04",
+"pack": "yakinlik",
+"game": "merdiven",
+"prompt": "Yakınlaşma en güzel hangisiyle başlar?",
+"labels": [
+"Bir bakış",
+"Bir dokunuş",
+"Bir söz",
+"Bir öpücük"
+]
+},
+{
+"id": "w140_md_yk_05",
+"pack": "yakinlik",
+"game": "merdiven",
+"prompt": "Hangisini paylaşmak sana en çok yakınlık hissettirir?",
+"labels": [
+"Bir korkumu",
+"Bir hayalimi",
+"Bir anımı",
+"Bir sırrımı"
+]
+},
+{
+"id": "w140_md_ar_01",
+"pack": "arzu",
+"game": "merdiven",
+"prompt": "Hangisi seni en çabuk “hadi eve gidelim” moduna sokar?",
+"labels": [
+"Bir bakış",
+"Kulağa fısıltı",
+"Belime dokunuş",
+"Ağır bir dans"
+]
+},
+{
+"id": "w140_md_ar_02",
+"pack": "arzu",
+"game": "merdiven",
+"prompt": "Baş başa bir gecenin havası için hangisi en önemli?",
+"labels": [
+"Loş ışık",
+"Güzel bir şarkı",
+"Güzel bir koku",
+"Kapalı telefonlar"
+]
+},
+{
+"id": "w140_md_ar_03",
+"pack": "arzu",
+"game": "merdiven",
+"prompt": "Bir süre ayrı kaldıktan sonra hangisi en üste çıkar?",
+"labels": [
+"Kapıda sarılmak",
+"Hemen öpüşmek",
+"Önce konuşmak",
+"Önce duş"
+]
+},
+{
+"id": "w140_md_ar_04",
+"pack": "arzu",
+"game": "merdiven",
+"prompt": "Sevgilinin hangi hâli en çekici?",
+"labels": [
+"Uykulu hâli",
+"Şık hâli",
+"Kendinden emin hâli",
+"İşine dalmış hâli"
+]
+},
+{
+"id": "w140_md_ar_05",
+"pack": "arzu",
+"game": "merdiven",
+"prompt": "Baş başa bir gecede hangisi havayı en çok bozar?",
+"labels": [
+"Telefon titreşimi",
+"Kapı zili",
+"Komşunun matkabı",
+"Guruldayan bir mide"
+]
+},
+{
+"id": "w140_md_ar_06",
+"pack": "arzu",
+"game": "merdiven",
+"prompt": "Yakınlığı en çok hangisi besler?",
+"labels": [
+"Güven",
+"Merak",
+"Zaman",
+"Oyunbazlık"
+]
+},
+{
+"id": "w140_md_ar_07",
+"pack": "arzu",
+"game": "merdiven",
+"prompt": "Arzuyu en çok hangisi büyütür?",
+"labels": [
+"Beklemek",
+"Özlemek",
+"Konuşmak",
+"Sürpriz"
+]
+},
+{
+"id": "w140_md_cg_01",
+"pack": "cesur_gece",
+"game": "merdiven",
+"prompt": "Cesur bir gecenin hangi kısmı en heyecanlı?",
+"labels": [
+"Önceden ima etmek",
+"Hazırlanmak",
+"O an",
+"Sonrası"
+]
+},
+{
+"id": "w140_md_cg_02",
+"pack": "cesur_gece",
+"game": "merdiven",
+"prompt": "Hangi oyun gecesi en cazip?",
+"labels": [
+"Doğruluk mu cesaret mi",
+"Zar oyunu",
+"Rol yapma",
+"Kart oyunu"
+]
+},
+{
+"id": "w140_md_cg_03",
+"pack": "cesur_gece",
+"game": "merdiven",
+"prompt": "Bir isteği duymanın en heyecanlı yolu hangisi?",
+"labels": [
+"Kulağa fısıltı",
+"Gizli bir not",
+"Gündüz bir mesaj",
+"Bakışla ima"
+]
+},
+{
+"id": "w140_md_cg_04",
+"pack": "cesur_gece",
+"game": "merdiven",
+"prompt": "Yeni bir şeye hangisi en çok cesaret verir?",
+"labels": [
+"Önceden konuşmak",
+"Birlikte gülmek",
+"Her an durabilmek",
+"Sevildiğini bilmek"
+]
+},
+{
+"id": "w140_md_cg_05",
+"pack": "cesur_gece",
+"game": "merdiven",
+"prompt": "Yakınken hangisi seni en çok etkiler?",
+"labels": [
+"Fısıltılar",
+"Bakışlar",
+"Dokunuşlar",
+"Nefesler"
+]
+},
+{
+"id": "w140_md_cg_06",
+"pack": "cesur_gece",
+"game": "merdiven",
+"prompt": "Yakınlıkta seni en çok hangisi güvende hissettirir?",
+"labels": [
+"Fikrimin sorulması",
+"Yavaş gidilmesi",
+"Birlikte gülebilmek",
+"Sonrasında sarılmak"
+]
+},
+{
+"id": "w140_md_cg_07",
+"pack": "cesur_gece",
+"game": "merdiven",
+"prompt": "Bir isteğini söylemeyi en çok ne kolaylaştırır?",
+"labels": [
+"Güven",
+"Şaka",
+"Karanlık",
+"Bir kadeh"
+]
+},
+{
+"id": "w140_md_ym_01",
+"pack": "yanimda",
+"game": "merdiven",
+"prompt": "Hasta yattığında hangisi en çok iyi gelir?",
+"labels": [
+"Sıcak çorba",
+"Battaniye ve dizi",
+"Alnıma bir öpücük",
+"Sessiz bir oda"
+]
+},
+{
+"id": "w140_md_ym_02",
+"pack": "yanimda",
+"game": "merdiven",
+"prompt": "Çok yorulduğunda hangi mola en üste çıkar?",
+"labels": [
+"Sıcak bir banyo",
+"Kısa bir şekerleme",
+"Bir fincan kahve",
+"Telefonsuz biraz vakit"
+]
+},
+{
+"id": "w140_md_ym_03",
+"pack": "yanimda",
+"game": "merdiven",
+"prompt": "Hangi teselli sözü sana en çok iyi gelir?",
+"labels": [
+"Buradayım",
+"Geçecek",
+"Haklısın",
+"Gel sarılayım"
+]
+},
+{
+"id": "w140_md_ym_04",
+"pack": "yanimda",
+"game": "merdiven",
+"prompt": "İçini dökmek için hangisi en üste çıkar?",
+"labels": [
+"Yürürken",
+"Gece yatakta",
+"Arabada giderken",
+"Çay başında"
+]
+},
+{
+"id": "w140_md_ym_05",
+"pack": "yanimda",
+"game": "merdiven",
+"prompt": "Yalnız olmadığını en çok hangisi hissettirir?",
+"labels": [
+"Bir mesaj",
+"Bir telefon",
+"Bir sarılma",
+"Sessizce yanımda olmak"
+]
+},
+{
+"id": "w140_md_ym_06",
+"pack": "yanimda",
+"game": "merdiven",
+"prompt": "Zor bir haftada hangisi yükünü en çok hafifletir?",
+"labels": [
+"Bir işini üstlenmem",
+"Yemeği halletmem",
+"Seni dinlemem",
+"Seni güldürmem"
+]
+},
+{
+"id": "w140_md_ym_07",
+"pack": "yanimda",
+"game": "merdiven",
+"prompt": "Üzgünken hangisi sana en zor gelir?",
+"labels": [
+"Anlatmak",
+"Yardım istemek",
+"Ağlamak",
+"Yalnız kalmak"
+]
+},
+{
+"id": "w140_md_si_01",
+"pack": "sinirlar",
+"game": "merdiven",
+"prompt": "Hangisini paylaşmak sana en kolay gelir?",
+"labels": [
+"Yemeğimi",
+"Battaniyemi",
+"Şarj aletimi",
+"Kulaklığımı"
+]
+},
+{
+"id": "w140_md_si_02",
+"pack": "sinirlar",
+"game": "merdiven",
+"prompt": "Kime “hayır” demek en zor?",
+"labels": [
+"Arkadaşıma",
+"Aileme",
+"Patronuma",
+"Sana"
+]
+},
+{
+"id": "w140_md_si_03",
+"pack": "sinirlar",
+"game": "merdiven",
+"prompt": "Bir “hayır” en çok nasıl söylensin?",
+"labels": [
+"Açıkça",
+"Nazikçe",
+"Gerekçesiyle",
+"Hemen"
+]
+},
+{
+"id": "w140_md_si_04",
+"pack": "sinirlar",
+"game": "merdiven",
+"prompt": "Sınırlarına saygı duyulduğunu en çok hangisi hissettirir?",
+"labels": [
+"Sorulmak",
+"Beklenmek",
+"Hatırlanmak",
+"Yargılanmamak"
+]
+},
+{
+"id": "w140_md_ob_01",
+"pack": "onarim_baglanma",
+"game": "merdiven",
+"prompt": "Tartışırken hangisi en çok işe yarar?",
+"labels": [
+"Mola vermek",
+"Sesi alçaltmak",
+"El tutmak",
+"Espri yapmak"
+]
+},
+{
+"id": "w140_md_ob_02",
+"pack": "onarim_baglanma",
+"game": "merdiven",
+"prompt": "Barıştıktan sonra hangisi en iyi gelir?",
+"labels": [
+"Uzun bir sarılma",
+"Birlikte yemek",
+"Konuyu konuşmak",
+"Hiç olmamış gibi"
+]
+},
+{
+"id": "w140_md_ob_03",
+"pack": "onarim_baglanma",
+"game": "merdiven",
+"prompt": "Gönlün kırıldığında en çok hangisine ihtiyaç duyarsın?",
+"labels": [
+"Özür",
+"Açıklama",
+"Zaman",
+"Sarılma"
+]
+},
+{
+"id": "w140_md_ob_04",
+"pack": "onarim_baglanma",
+"game": "merdiven",
+"prompt": "Bir kavgadan sonra en çok hangisi önemli?",
+"labels": [
+"Ne olduğunu anlamak",
+"Özür dilemek",
+"Hızlıca barışmak",
+"Ders çıkarmak"
+]
+},
+{
+"id": "w140_md_ob_05",
+"pack": "onarim_baglanma",
+"game": "merdiven",
+"prompt": "Gerginken hangisi işleri en çok kötüleştirir?",
+"labels": [
+"Susmak",
+"Bağırmak",
+"Eskiyi açmak",
+"Kapıyı çarpmak"
+]
+},
+{
+"id": "w140_md_tm_01",
+"pack": "takdir_minnet",
+"game": "merdiven",
+"prompt": "Hangi hediye seni en çok mutlu eder?",
+"labels": [
+"El yapımı bir şey",
+"Bir deneyim",
+"İşe yarar bir eşya",
+"Sürpriz bir çiçek"
+]
+},
+{
+"id": "w140_md_tm_02",
+"pack": "takdir_minnet",
+"game": "merdiven",
+"prompt": "Hangi küçük iyilik günü kurtarır?",
+"labels": [
+"Demlenmiş çay",
+"Isınmış yatak",
+"Dolu benzin deposu",
+"Yıkanmış bulaşık"
+]
+},
+{
+"id": "w140_md_tm_03",
+"pack": "takdir_minnet",
+"game": "merdiven",
+"prompt": "Teşekkür edilmenin en güzel şekli hangisi?",
+"labels": [
+"Sarılarak",
+"Not yazarak",
+"Herkesin önünde",
+"İyilikle karşılık"
+]
+},
+{
+"id": "w140_md_tm_04",
+"pack": "takdir_minnet",
+"game": "merdiven",
+"prompt": "Hangi emeğinin görülmesi seni en çok mutlu eder?",
+"labels": [
+"Evdeki işlerim",
+"İşteki çabam",
+"Sana ayırdığım vakit",
+"Kendime iyi bakmam"
+]
+},
+{
+"id": "w140_md_tm_05",
+"pack": "takdir_minnet",
+"game": "merdiven",
+"prompt": "Sevgilinin hangi alışkanlığı kalbini en çok ısıtır?",
+"labels": [
+"Sabah çay demlemesi",
+"Üstümü örtmesi",
+"Gün içi mesajları",
+"Kapıda beklemesi"
+]
+},
+{
+"id": "w140_md_tm_06",
+"pack": "takdir_minnet",
+"game": "merdiven",
+"prompt": "Birlikte olduğumuzdan beri sende en çok hangisi büyüdü?",
+"labels": [
+"Sabrım",
+"Neşem",
+"Cesaretim",
+"Özgüvenim"
+]
+},
+{
+"id": "w140_md_tm_07",
+"pack": "takdir_minnet",
+"game": "merdiven",
+"prompt": "En çok hangisine “iyi ki” dersin?",
+"labels": [
+"Tanışmamıza",
+"Aynı şeye gülmemize",
+"Farklı oluşumuza",
+"Hep konuşabilmemize"
+]
+},
+{
+"id": "w140_md_ih_01",
+"pack": "iyi_haber",
+"game": "merdiven",
+"prompt": "Hangi başarı en büyük kutlamayı hak eder?",
+"labels": [
+"Bir terfi",
+"Geçilen bir sınav",
+"Bırakılan bir huy",
+"Biten bir proje"
+]
+},
+{
+"id": "w140_md_ih_02",
+"pack": "iyi_haber",
+"game": "merdiven",
+"prompt": "Hangi küçük sevinç günü en çok güzelleştirir?",
+"labels": [
+"Yeşil yanan ışıklar",
+"Cepte unutulan para",
+"Yeni çarşaf kokusu",
+"Sıcak simit"
+]
+},
+{
+"id": "w140_md_ih_03",
+"pack": "iyi_haber",
+"game": "merdiven",
+"prompt": "Bir müjdeyi almanın en güzel yolu hangisi?",
+"labels": [
+"Hemen bir telefon",
+"Yüz yüze",
+"Sürprizle",
+"Bir mesajla"
+]
+},
+{
+"id": "w140_md_ih_04",
+"pack": "iyi_haber",
+"game": "merdiven",
+"prompt": "Bir müjdeyi en önce kime söylemek istersin?",
+"labels": [
+"Sana",
+"Anneme",
+"En yakın dostuma",
+"Sosyal medyaya"
+]
+},
+{
+"id": "w140_md_ih_05",
+"pack": "iyi_haber",
+"game": "merdiven",
+"prompt": "Hangisini beklemek en heyecanlı?",
+"labels": [
+"Bir tatili",
+"Bir sonucu",
+"Bir kargoyu",
+"Bir buluşmayı"
+]
+},
+{
+"id": "w140_md_ih_06",
+"pack": "iyi_haber",
+"game": "merdiven",
+"prompt": "Hangi sevinç içinde en uzun kalır?",
+"labels": [
+"Bir başarının",
+"Bir kavuşmanın",
+"Bir sürprizin",
+"Bir iyiliğin"
+]
+},
+{
+"id": "w140_md_ih_07",
+"pack": "iyi_haber",
+"game": "merdiven",
+"prompt": "Bir sevinç en çok ne zaman büyür?",
+"labels": [
+"Paylaşınca",
+"Kutlayınca",
+"Beklemediğimde",
+"Hak ettiğimde"
+]
+},
+{
+"id": "w140_md_be_01",
+"pack": "bizim_evde",
+"game": "merdiven",
+"prompt": "Tembel bir pazar için hangisi en üste çıkar?",
+"labels": [
+"Öğlene kadar uyku",
+"Kanepede şekerleme",
+"Bütün gün pijama",
+"Yemek siparişi"
+]
+},
+{
+"id": "w140_md_be_02",
+"pack": "bizim_evde",
+"game": "merdiven",
+"prompt": "Evde en sevdiğin köşe hangisi?",
+"labels": [
+"Kanepe",
+"Balkon",
+"Mutfak",
+"Yatak"
+]
+},
+{
+"id": "w140_md_be_03",
+"pack": "bizim_evde",
+"game": "merdiven",
+"prompt": "Evde hangi koku en çok huzur verir?",
+"labels": [
+"Taze kahve",
+"Fırından ekmek",
+"Temiz çamaşır",
+"Yağmur sonrası"
+]
+},
+{
+"id": "w140_md_be_04",
+"pack": "bizim_evde",
+"game": "merdiven",
+"prompt": "Evde hangi eşyadan en zor vazgeçersin?",
+"labels": [
+"Kanepe",
+"Kahve makinesi",
+"Battaniye",
+"Kendi yastığım"
+]
+},
+{
+"id": "w140_md_be_05",
+"pack": "bizim_evde",
+"game": "merdiven",
+"prompt": "Bir evi yuva yapan en çok hangisi?",
+"labels": [
+"İçindeki insanlar",
+"Kokusu",
+"Anıları",
+"Huzuru"
+]
+},
+{
+"id": "w140_md_dn_01",
+"pack": "dugun_nisan",
+"game": "merdiven",
+"prompt": "Bir düğünde en sevdiğin an hangisi?",
+"labels": [
+"İlk dans",
+"Halaylar",
+"Pasta kesimi",
+"Takı merasimi"
+]
+},
+{
+"id": "w140_md_dn_02",
+"pack": "dugun_nisan",
+"game": "merdiven",
+"prompt": "Düğün hazırlığında hangisi en çok yorar?",
+"labels": [
+"Salon seçimi",
+"Davetli listesi",
+"Kıyafet",
+"Bütçe"
+]
+},
+{
+"id": "w140_md_dn_03",
+"pack": "dugun_nisan",
+"game": "merdiven",
+"prompt": "Düğün yeri olarak hangisi en üste çıkar?",
+"labels": [
+"Kır bahçesi",
+"Düğün salonu",
+"Sahil kenarı",
+"Nikâh dairesi"
+]
+},
+{
+"id": "w140_md_dn_04",
+"pack": "dugun_nisan",
+"game": "merdiven",
+"prompt": "Nişan ya da düğünde hangisi en anlamlı?",
+"labels": [
+"Ailelerin buluşması",
+"Verilen sözler",
+"Dostların varlığı",
+"O günkü heyecan"
+]
+},
+{
+"id": "w140_md_gd_01",
+"pack": "gelenek_degerler",
+"game": "merdiven",
+"prompt": "Bayram sofrasında hangi tatlı en üste çıkar?",
+"labels": [
+"Baklava",
+"Şekerpare",
+"Revani",
+"Kadayıf"
+]
+},
+{
+"id": "w140_md_gd_02",
+"pack": "gelenek_degerler",
+"game": "merdiven",
+"prompt": "Hangi düğün âdeti en çok hoşuna gider?",
+"labels": [
+"Tuzlu damat kahvesi",
+"Kına gecesi",
+"Ayakkabıya isim yazmak",
+"Gelin alma konvoyu"
+]
+},
+{
+"id": "w140_md_gd_03",
+"pack": "gelenek_degerler",
+"game": "merdiven",
+"prompt": "Hangi değer seni en çok anlatır?",
+"labels": [
+"Dürüstlük",
+"Sadakat",
+"Cömertlik",
+"Adalet"
+]
+},
+{
+"id": "w140_md_gd_04",
+"pack": "gelenek_degerler",
+"game": "merdiven",
+"prompt": "Hangi gelenek bizim evimizde de sürsün?",
+"labels": [
+"Bayram sofrası",
+"Kandil simidi",
+"Yılbaşı masası",
+"Pazar kahvaltısı"
+]
+},
+{
+"id": "w140_md_gd_05",
+"pack": "gelenek_degerler",
+"game": "merdiven",
+"prompt": "Bir geleneği en çok hangisi yaşatır?",
+"labels": [
+"Birlikte yapmak",
+"Anlamını bilmek",
+"Çocuklara öğretmek",
+"Keyif almak"
+]
+},
+{
+"id": "w140_md_ph_01",
+"pack": "para_hayat",
+"game": "merdiven",
+"prompt": "Maaş günü hangisi en üste çıkar?",
+"labels": [
+"Güzel bir yemek",
+"Faturaları ödemek",
+"Birikime atmak",
+"Sepetteki ürünler"
+]
+},
+{
+"id": "w140_md_ph_02",
+"pack": "para_hayat",
+"game": "merdiven",
+"prompt": "Hangisinden kısmak en kolay?",
+"labels": [
+"Dışarıda yemek",
+"Kıyafet",
+"Taksi",
+"Abonelikler"
+]
+},
+{
+"id": "w140_md_ph_03",
+"pack": "para_hayat",
+"game": "merdiven",
+"prompt": "Evin bütçesini en çok hangisi yer?",
+"labels": [
+"Market",
+"Faturalar",
+"Dışarıda yemek",
+"Ani harcamalar"
+]
+},
+{
+"id": "w140_md_ph_04",
+"pack": "para_hayat",
+"game": "merdiven",
+"prompt": "Para konusunda birbirimizden en çok hangisini öğrenebiliriz?",
+"labels": [
+"Tutumluluk",
+"Keyif almak",
+"Plan yapmak",
+"Risk almak"
+]
+},
+{
+"id": "w140_fe_gn_01",
+"pack": "gunluk",
+"game": "fark_ettim",
+"prompt": "Sabahları uykulu hâliyle ne kadar tatlı?",
+"labels": [
+"Biraz huysuz",
+"Dünya tatlısı"
+]
+},
+{
+"id": "w140_fe_gn_02",
+"pack": "gunluk",
+"game": "fark_ettim",
+"prompt": "Kaybettiğin bir şeyi bulmakta ne kadar usta?",
+"labels": [
+"Pek sayılmaz",
+"Dedektif gibi"
+]
+},
+{
+"id": "w140_fe_gn_03",
+"pack": "gunluk",
+"game": "fark_ettim",
+"prompt": "Sıradan bir akşamı keyifli bir akşama çevirmekte ne kadar iyi?",
+"labels": [
+"Ara sıra",
+"Her seferinde"
+]
+},
+{
+"id": "w140_fe_gn_04",
+"pack": "gunluk",
+"game": "fark_ettim",
+"prompt": "Gün içinde aklında olduğunu sana ne kadar hissettiriyor?",
+"labels": [
+"Ara sıra",
+"Her fırsatta"
+]
+},
+{
+"id": "w140_fe_gn_05",
+"pack": "gunluk",
+"game": "fark_ettim",
+"prompt": "Seni sabah yataktan kaldırmakta ne kadar başarılı?",
+"labels": [
+"Hiç umut yok",
+"Tek hamlede"
+]
+},
+{
+"id": "w140_fe_eg_01",
+"pack": "eglenceli",
+"game": "fark_ettim",
+"prompt": "Bu hafta seni ne kadar güldürdü?",
+"labels": [
+"Biraz",
+"Karnım ağrıdı"
+]
+},
+{
+"id": "w140_fe_eg_02",
+"pack": "eglenceli",
+"game": "fark_ettim",
+"prompt": "Şarkı sözlerini yanlış ama kendinden emin söylemekte ne kadar iddialı?",
+"labels": [
+"Biraz",
+"Tam bir efsane"
+]
+},
+{
+"id": "w140_fe_eg_03",
+"pack": "eglenceli",
+"game": "fark_ettim",
+"prompt": "Çocuk gibi heyecanlandığında ne kadar sevimli oluyor?",
+"labels": [
+"Biraz",
+"Dayanılmaz tatlı"
+]
+},
+{
+"id": "w140_fe_eg_04",
+"pack": "eglenceli",
+"game": "fark_ettim",
+"prompt": "Sıradan bir planı maceraya çevirmekte ne kadar usta?",
+"labels": [
+"Pek değil",
+"Tam ustası"
+]
+},
+{
+"id": "w140_fe_eg_05",
+"pack": "eglenceli",
+"game": "fark_ettim",
+"prompt": "Kötü esprilerine ne kadar içtenlikle gülüyor?",
+"labels": [
+"Zorla",
+"Kahkahayla"
+]
+},
+{
+"id": "w140_fe_eg_06",
+"pack": "eglenceli",
+"game": "fark_ettim",
+"prompt": "Tuhaflıklarına ne kadar ortak oluyor?",
+"labels": [
+"Biraz",
+"Fazlasıyla"
+]
+},
+{
+"id": "w140_fe_eg_07",
+"pack": "eglenceli",
+"game": "fark_ettim",
+"prompt": "Bir iddiayı kaybedince bunu ne kadar sportmence kabul ediyor?",
+"labels": [
+"Hiç",
+"Tam centilmen"
+]
+},
+{
+"id": "w140_fe_ro_01",
+"pack": "romantik",
+"game": "fark_ettim",
+"prompt": "Sana hayran olduğunu ne kadar belli ediyor?",
+"labels": [
+"Pek çaktırmıyor",
+"Gözlerinden okunuyor"
+]
+},
+{
+"id": "w140_fe_ro_02",
+"pack": "romantik",
+"game": "fark_ettim",
+"prompt": "Küçük sürprizlerle seni şaşırtmakta ne kadar usta?",
+"labels": [
+"Arada bir",
+"Tam bir usta"
+]
+},
+{
+"id": "w140_fe_ro_03",
+"pack": "romantik",
+"game": "fark_ettim",
+"prompt": "Bu ara sana kendini ne kadar sevilmiş hissettirdi?",
+"labels": [
+"Biraz",
+"Fazlasıyla"
+]
+},
+{
+"id": "w140_fe_ro_04",
+"pack": "romantik",
+"game": "fark_ettim",
+"prompt": "Günaydın ve iyi geceleri hiç aksatmamakta ne kadar istikrarlı?",
+"labels": [
+"Arada atlıyor",
+"Şaşmaz"
+]
+},
+{
+"id": "w140_fe_ro_05",
+"pack": "romantik",
+"game": "fark_ettim",
+"prompt": "Bizim küçük anılarımızı hatırlamakta ne kadar iyi?",
+"labels": [
+"Biraz unutkan",
+"Hafıza gibi"
+]
+},
+{
+"id": "w140_fe_ro_06",
+"pack": "romantik",
+"game": "fark_ettim",
+"prompt": "Sevgisini küçük şeylerle göstermekte ne kadar yaratıcı?",
+"labels": [
+"Klasik",
+"Çok yaratıcı"
+]
+},
+{
+"id": "w140_fe_ro_07",
+"pack": "romantik",
+"game": "fark_ettim",
+"prompt": "Baş başayken bütün dikkatini sana vermekte ne kadar iyi?",
+"labels": [
+"Bazen",
+"Tamamen"
+]
+},
+{
+"id": "w140_fe_dk_01",
+"pack": "dokunus",
+"game": "fark_ettim",
+"prompt": "Sarılmakta ne kadar cömert?",
+"labels": [
+"Ölçülü",
+"Çok cömert"
+]
+},
+{
+"id": "w140_fe_dk_02",
+"pack": "dokunus",
+"game": "fark_ettim",
+"prompt": "Battaniyeyi kendine çekmekte ne kadar usta?",
+"labels": [
+"Masum",
+"Battaniye hırsızı"
+]
+},
+{
+"id": "w140_fe_dk_03",
+"pack": "dokunus",
+"game": "fark_ettim",
+"prompt": "Seni gıdıklayıp kaçmakta ne kadar sinsi?",
+"labels": [
+"Masum",
+"Usta sinsi"
+]
+},
+{
+"id": "w140_fe_dk_04",
+"pack": "dokunus",
+"game": "fark_ettim",
+"prompt": "Saçını okşayarak seni uyutmakta ne kadar usta?",
+"labels": [
+"Bazen",
+"Anında uyuyorum"
+]
+},
+{
+"id": "w140_fe_dk_05",
+"pack": "dokunus",
+"game": "fark_ettim",
+"prompt": "Yürürken elini tutmak için ne kadar hevesli?",
+"labels": [
+"Ara sıra",
+"Her adımda"
+]
+},
+{
+"id": "w140_fe_dk_06",
+"pack": "dokunus",
+"game": "fark_ettim",
+"prompt": "Dokunulmak istediğinde bunu ne kadar sezebiliyor?",
+"labels": [
+"Bazen",
+"Hemen anlar"
+]
+},
+{
+"id": "w140_fe_dk_07",
+"pack": "dokunus",
+"game": "fark_ettim",
+"prompt": "Uyurken sana sokulmakta ne kadar ısrarcı?",
+"labels": [
+"Kendi yarısında",
+"Yapışık"
+]
+},
+{
+"id": "w140_fe_an_01",
+"pack": "anilar",
+"game": "fark_ettim",
+"prompt": "Ortak anılarımızı anlatırken ne kadar tatlı abartıyor?",
+"labels": [
+"Olduğu gibi",
+"Destan yazıyor"
+]
+},
+{
+"id": "w140_fe_an_02",
+"pack": "anilar",
+"game": "fark_ettim",
+"prompt": "İlk zamanlarımızı anarken gözleri ne kadar parlıyor?",
+"labels": [
+"Biraz",
+"Pırıl pırıl"
+]
+},
+{
+"id": "w140_fe_an_03",
+"pack": "anilar",
+"game": "fark_ettim",
+"prompt": "Birlikte geçen zamanla seni ne kadar iyi tanıdı?",
+"labels": [
+"Biraz",
+"Ezbere biliyor"
+]
+},
+{
+"id": "w140_fe_an_04",
+"pack": "anilar",
+"game": "fark_ettim",
+"prompt": "Özel günlerimizi unutulmaz kılmak için ne kadar emek veriyor?",
+"labels": [
+"Biraz",
+"Bütün kalbiyle"
+]
+},
+{
+"id": "w140_fe_an_05",
+"pack": "anilar",
+"game": "fark_ettim",
+"prompt": "Sıradan bir anı unutulmaz bir anıya çevirmekte ne kadar yetenekli?",
+"labels": [
+"Arada bir",
+"Doğuştan yetenekli"
+]
+},
+{
+"id": "w140_fe_an_06",
+"pack": "anilar",
+"game": "fark_ettim",
+"prompt": "Eski fotoğraflarımızı açıp bakmayı ne kadar seviyor?",
+"labels": [
+"Pek sayılmaz",
+"Bayılıyor"
+]
+},
+{
+"id": "w140_fe_an_07",
+"pack": "anilar",
+"game": "fark_ettim",
+"prompt": "İlk zamanlardaki heyecanını ne kadar koruyor?",
+"labels": [
+"Biraz",
+"Hep aynı"
+]
+},
+{
+"id": "w140_fe_dr_01",
+"pack": "derin",
+"game": "fark_ettim",
+"prompt": "Aklından geçenleri sana açmakta ne kadar rahat?",
+"labels": [
+"Biraz çekingen",
+"Açık bir kitap"
+]
+},
+{
+"id": "w140_fe_dr_02",
+"pack": "derin",
+"game": "fark_ettim",
+"prompt": "Zor bir şeyi göğüslerken sana ne kadar ilham veriyor?",
+"labels": [
+"Biraz",
+"Çok büyük"
+]
+},
+{
+"id": "w140_fe_dr_03",
+"pack": "derin",
+"game": "fark_ettim",
+"prompt": "Sana ne kadar ev gibi hissettiriyor?",
+"labels": [
+"Biraz",
+"Tam evim"
+]
+},
+{
+"id": "w140_fe_dr_04",
+"pack": "derin",
+"game": "fark_ettim",
+"prompt": "Seni daha iyi bir insan olmaya ne kadar teşvik ediyor?",
+"labels": [
+"Biraz",
+"Her gün"
+]
+},
+{
+"id": "w140_fe_dr_05",
+"pack": "derin",
+"game": "fark_ettim",
+"prompt": "Sessizliğini ne kadar doğru okuyabiliyor?",
+"labels": [
+"Bazen",
+"Kelimesiz anlar"
+]
+},
+{
+"id": "w140_fe_dr_06",
+"pack": "derin",
+"game": "fark_ettim",
+"prompt": "Hayata bakışını ne kadar genişletiyor?",
+"labels": [
+"Biraz",
+"Ufkumu açıyor"
+]
+},
+{
+"id": "w140_fe_dr_07",
+"pack": "derin",
+"game": "fark_ettim",
+"prompt": "Tanıştığımızdan bu yana ne kadar büyüdü, olgunlaştı?",
+"labels": [
+"Biraz",
+"Gözle görülür"
+]
+},
+{
+"id": "w140_fe_il_01",
+"pack": "iletisim",
+"game": "fark_ettim",
+"prompt": "Anlattığın küçük ayrıntıları ne kadar hatırlıyor?",
+"labels": [
+"Bazen",
+"Hepsini"
+]
+},
+{
+"id": "w140_fe_il_02",
+"pack": "iletisim",
+"game": "fark_ettim",
+"prompt": "Sinirliyken seni sakinleştirmekte ne kadar iyi?",
+"labels": [
+"Bazen",
+"Tam bir usta"
+]
+},
+{
+"id": "w140_fe_il_03",
+"pack": "iletisim",
+"game": "fark_ettim",
+"prompt": "İç şakalarımızı ne kadar canlı tutuyor?",
+"labels": [
+"Arada bir",
+"Her gün yenisi"
+]
+},
+{
+"id": "w140_fe_il_04",
+"pack": "iletisim",
+"game": "fark_ettim",
+"prompt": "Gün içinde başına gelen komik şeyleri sana anlatmayı ne kadar seviyor?",
+"labels": [
+"Ara sıra",
+"Bayılıyor"
+]
+},
+{
+"id": "w140_fe_il_05",
+"pack": "iletisim",
+"game": "fark_ettim",
+"prompt": "Ses tonundan neler hissettiğini ne kadar çabuk çözüyor?",
+"labels": [
+"Bazen",
+"Anında"
+]
+},
+{
+"id": "w140_fe_il_06",
+"pack": "iletisim",
+"game": "fark_ettim",
+"prompt": "Gece yarısı sohbetlerinde ne kadar keyifli bir yol arkadaşı?",
+"labels": [
+"Uykusu galip",
+"Sabaha kadar"
+]
+},
+{
+"id": "w140_fe_il_07",
+"pack": "iletisim",
+"game": "fark_ettim",
+"prompt": "Bir tartışmadan sonra ilk adımı atmakta ne kadar cesur?",
+"labels": [
+"Bazen",
+"Hep o başlar"
+]
+},
+{
+"id": "w140_fe_by_01",
+"pack": "birlikte_yasam",
+"game": "fark_ettim",
+"prompt": "Ayakkabılarını kapının önüne bırakma konusunda ne kadar istikrarlı?",
+"labels": [
+"Arada bir",
+"Şaşmaz"
+]
+},
+{
+"id": "w140_fe_by_02",
+"pack": "birlikte_yasam",
+"game": "fark_ettim",
+"prompt": "Evin havasını ne kadar neşelendiriyor?",
+"labels": [
+"Biraz",
+"Ev şenleniyor"
+]
+},
+{
+"id": "w140_fe_by_03",
+"pack": "birlikte_yasam",
+"game": "fark_ettim",
+"prompt": "Evde bir şey bozulunca çözmekte ne kadar becerikli?",
+"labels": [
+"Usta çağırır",
+"Ev ustası"
+]
+},
+{
+"id": "w140_fe_by_04",
+"pack": "birlikte_yasam",
+"game": "fark_ettim",
+"prompt": "Mutfakta seni ne kadar şaşırtıyor?",
+"labels": [
+"Pek değil",
+"Şef gibi"
+]
+},
+{
+"id": "w140_fe_sh_01",
+"pack": "sosyal_hayat",
+"game": "fark_ettim",
+"prompt": "Bir davette herkesi kaynaştırmakta ne kadar iyi?",
+"labels": [
+"Pek değil",
+"Tam bir ev sahibi"
+]
+},
+{
+"id": "w140_fe_sh_02",
+"pack": "sosyal_hayat",
+"game": "fark_ettim",
+"prompt": "Kalabalıkta bile seni yalnız bırakmamaya ne kadar özen gösteriyor?",
+"labels": [
+"Bazen",
+"Hep göz ucuyla"
+]
+},
+{
+"id": "w140_fe_sh_03",
+"pack": "sosyal_hayat",
+"game": "fark_ettim",
+"prompt": "Arkadaş ortamında anlattığı hikâyelerle ne kadar güldürüyor?",
+"labels": [
+"Biraz",
+"Sahnenin yıldızı"
+]
+},
+{
+"id": "w140_fe_sh_04",
+"pack": "sosyal_hayat",
+"game": "fark_ettim",
+"prompt": "Senin sosyal pilinin bittiğini ne kadar çabuk fark ediyor?",
+"labels": [
+"Bazen",
+"Tek bakışta"
+]
+},
+{
+"id": "w140_fe_sh_05",
+"pack": "sosyal_hayat",
+"game": "fark_ettim",
+"prompt": "Senin arkadaşlarınla ne kadar kaynaşıyor?",
+"labels": [
+"Mesafeli",
+"Kendi dostu gibi"
+]
+},
+{
+"id": "w140_fe_sh_06",
+"pack": "sosyal_hayat",
+"game": "fark_ettim",
+"prompt": "Arkadaşlarının isimlerini ve hikâyelerini aklında tutmakta ne kadar iyi?",
+"labels": [
+"Karıştırıyor",
+"Ezbere biliyor"
+]
+},
+{
+"id": "w140_fe_um_01",
+"pack": "uzak_mesafe",
+"game": "fark_ettim",
+"prompt": "Görüntülü aramada yüz ifadeleriyle seni ne kadar eğlendiriyor?",
+"labels": [
+"Biraz",
+"Tam şov"
+]
+},
+{
+"id": "w140_fe_um_02",
+"pack": "uzak_mesafe",
+"game": "fark_ettim",
+"prompt": "Uzaktan bile sana ne kadar iyi bakıyor?",
+"labels": [
+"Biraz",
+"Sanki yanımda"
+]
+},
+{
+"id": "w140_fe_um_03",
+"pack": "uzak_mesafe",
+"game": "fark_ettim",
+"prompt": "Özlediğini ne kadar güzel belli ediyor?",
+"labels": [
+"Biraz",
+"Her mesajında"
+]
+},
+{
+"id": "w140_fe_um_04",
+"pack": "uzak_mesafe",
+"game": "fark_ettim",
+"prompt": "Sesiyle seni ne kadar rahatlatabiliyor?",
+"labels": [
+"Biraz",
+"İlaç gibi"
+]
+},
+{
+"id": "w140_fe_um_05",
+"pack": "uzak_mesafe",
+"game": "fark_ettim",
+"prompt": "Gününü sana küçük ayrıntılarla anlatmakta ne kadar cömert?",
+"labels": [
+"Kısa keser",
+"Her ayrıntıyla"
+]
+},
+{
+"id": "w140_fe_um_06",
+"pack": "uzak_mesafe",
+"game": "fark_ettim",
+"prompt": "Kavuşma günlerimizi ne kadar özel hâle getiriyor?",
+"labels": [
+"Biraz",
+"Bayram gibi"
+]
+},
+{
+"id": "w140_fe_um_07",
+"pack": "uzak_mesafe",
+"game": "fark_ettim",
+"prompt": "Gelecek planlarımızı konuşurken sana ne kadar umut veriyor?",
+"labels": [
+"Biraz",
+"Bolca"
+]
+},
+{
+"id": "w140_fe_gl_01",
+"pack": "gelecek",
+"game": "fark_ettim",
+"prompt": "Hayallerini anlatırken ne kadar heyecanlanıyor?",
+"labels": [
+"Sakin",
+"Gözleri parlıyor"
+]
+},
+{
+"id": "w140_fe_gl_02",
+"pack": "gelecek",
+"game": "fark_ettim",
+"prompt": "Bir hayalinin peşinden gitmen için sana ne kadar cesaret veriyor?",
+"labels": [
+"Biraz",
+"Sonuna kadar"
+]
+},
+{
+"id": "w140_fe_gl_03",
+"pack": "gelecek",
+"game": "fark_ettim",
+"prompt": "Ortak planlarımızı toparlamakta ne kadar usta?",
+"labels": [
+"Biraz",
+"Tablolu plancı"
+]
+},
+{
+"id": "w140_fe_gl_04",
+"pack": "gelecek",
+"game": "fark_ettim",
+"prompt": "Yeni bir şeye başlarken seni ne kadar destekliyor?",
+"labels": [
+"Biraz",
+"İlk alkış ondan"
+]
+},
+{
+"id": "w140_fe_gl_05",
+"pack": "gelecek",
+"game": "fark_ettim",
+"prompt": "Bizim küçük geleneklerimize ne kadar sahip çıkıyor?",
+"labels": [
+"Biraz",
+"Bekçisi gibi"
+]
+},
+{
+"id": "w140_fe_gl_06",
+"pack": "gelecek",
+"game": "fark_ettim",
+"prompt": "Senin uçuk hayallerine ne kadar ortak oluyor?",
+"labels": [
+"Biraz",
+"Bavulu hazır"
+]
+},
+{
+"id": "w140_fe_pa_01",
+"pack": "para",
+"game": "fark_ettim",
+"prompt": "İndirim avlamakta ne kadar usta?",
+"labels": [
+"Acemi",
+"Profesyonel"
+]
+},
+{
+"id": "w140_fe_pa_02",
+"pack": "para",
+"game": "fark_ettim",
+"prompt": "Ortak harcamalarda ne kadar düşünceli?",
+"labels": [
+"Biraz",
+"Çok düşünceli"
+]
+},
+{
+"id": "w140_fe_pa_03",
+"pack": "para",
+"game": "fark_ettim",
+"prompt": "Gereksiz bir şeyi almaktan kendini tutmakta ne kadar başarılı?",
+"labels": [
+"Sepete atar",
+"Demir irade"
+]
+},
+{
+"id": "w140_fe_pa_04",
+"pack": "para",
+"game": "fark_ettim",
+"prompt": "Ortak hedeflerimiz için birikim yapmakta ne kadar kararlı?",
+"labels": [
+"Biraz",
+"Çok kararlı"
+]
+},
+{
+"id": "w140_fe_pa_05",
+"pack": "para",
+"game": "fark_ettim",
+"prompt": "Para konusunu seninle konuşurken ne kadar rahat?",
+"labels": [
+"Biraz gergin",
+"Rahat"
+]
+},
+{
+"id": "w140_fe_ai_01",
+"pack": "aile",
+"game": "fark_ettim",
+"prompt": "Aile büyükleriyle sohbet etmekte ne kadar sabırlı?",
+"labels": [
+"Biraz",
+"Bir melek"
+]
+},
+{
+"id": "w140_fe_ai_02",
+"pack": "aile",
+"game": "fark_ettim",
+"prompt": "Çocuklarla oynarken ne kadar eğlenceli?",
+"labels": [
+"Biraz",
+"Çocuklardan beter"
+]
+},
+{
+"id": "w140_fe_ai_03",
+"pack": "aile",
+"game": "fark_ettim",
+"prompt": "Ailesine olan sevgisini ne kadar güzel gösteriyor?",
+"labels": [
+"Biraz",
+"Fazlasıyla"
+]
+},
+{
+"id": "w140_fe_ai_04",
+"pack": "aile",
+"game": "fark_ettim",
+"prompt": "Bayram ziyaretlerinde seni ne kadar kollayıp kurtarıyor?",
+"labels": [
+"Biraz",
+"Kahraman gibi"
+]
+},
+{
+"id": "w140_fe_kr_01",
+"pack": "kariyer",
+"game": "fark_ettim",
+"prompt": "İşinde ne kadar azimli?",
+"labels": [
+"Biraz",
+"Durdurulamaz"
+]
+},
+{
+"id": "w140_fe_kr_02",
+"pack": "kariyer",
+"game": "fark_ettim",
+"prompt": "Senin işini başkalarına ne kadar gururla anlatıyor?",
+"labels": [
+"Biraz",
+"Reklamın gibi"
+]
+},
+{
+"id": "w140_fe_kr_03",
+"pack": "kariyer",
+"game": "fark_ettim",
+"prompt": "Toplantı ortasında bile sana kısa bir mesaj atmakta ne kadar usta?",
+"labels": [
+"Nadiren",
+"Gizli ajan gibi"
+]
+},
+{
+"id": "w140_fe_kr_04",
+"pack": "kariyer",
+"game": "fark_ettim",
+"prompt": "Kariyer kararlarında sana ne kadar iyi bir danışman?",
+"labels": [
+"Biraz",
+"Akıl hocam"
+]
+},
+{
+"id": "w140_fe_kr_05",
+"pack": "kariyer",
+"game": "fark_ettim",
+"prompt": "Hafta sonu seni işten ne kadar güzel uzaklaştırıyor?",
+"labels": [
+"Biraz",
+"Tatil gibi"
+]
+},
+{
+"id": "w140_fe_ev_01",
+"pack": "evlilik",
+"game": "fark_ettim",
+"prompt": "Evlilikle ilgili hayallerini ne kadar güzel anlatıyor?",
+"labels": [
+"Biraz",
+"Masal gibi"
+]
+},
+{
+"id": "w140_fe_ev_02",
+"pack": "evlilik",
+"game": "fark_ettim",
+"prompt": "Seninle yaşlanma fikrine ne kadar heyecanla bakıyor?",
+"labels": [
+"Biraz",
+"Can atıyor"
+]
+},
+{
+"id": "w140_fe_ev_03",
+"pack": "evlilik",
+"game": "fark_ettim",
+"prompt": "Zor bir günün sonunda eve gelişini ne kadar güzelleştiriyor?",
+"labels": [
+"Biraz",
+"Kapıda karşılar"
+]
+},
+{
+"id": "w140_fe_ev_04",
+"pack": "evlilik",
+"game": "fark_ettim",
+"prompt": "Ev hayatımızı ne kadar keyifli hâle getiriyor?",
+"labels": [
+"Biraz",
+"Fazlasıyla"
+]
+},
+{
+"id": "w140_fe_ks_01",
+"pack": "kiskanclik",
+"game": "fark_ettim",
+"prompt": "Seni kıskandığında bunu ne kadar tatlı belli ediyor?",
+"labels": [
+"Pek değil",
+"Çok tatlı"
+]
+},
+{
+"id": "w140_fe_ks_02",
+"pack": "kiskanclik",
+"game": "fark_ettim",
+"prompt": "Kıskançlık yaratabilecek durumlarda seni ne kadar rahatlatıyor?",
+"labels": [
+"Biraz",
+"Tamamen"
+]
+},
+{
+"id": "w140_fe_ks_03",
+"pack": "kiskanclik",
+"game": "fark_ettim",
+"prompt": "Sana duyduğu güveni ne kadar belli ediyor?",
+"labels": [
+"Biraz",
+"Sonuna kadar"
+]
+},
+{
+"id": "w140_fe_ks_04",
+"pack": "kiskanclik",
+"game": "fark_ettim",
+"prompt": "Arkadaşlarına senden ne kadar gururla bahsediyor?",
+"labels": [
+"Biraz",
+"Durmadan"
+]
+},
+{
+"id": "w140_fe_fl_01",
+"pack": "flortoz",
+"game": "fark_ettim",
+"prompt": "Sana iltifat etmekte ne kadar cömert?",
+"labels": [
+"Ölçülü",
+"Bonkör"
+]
+},
+{
+"id": "w140_fe_fl_02",
+"pack": "flortoz",
+"game": "fark_ettim",
+"prompt": "Mesajlarıyla seni ne kadar kızartabiliyor?",
+"labels": [
+"Biraz",
+"Domates gibi"
+]
+},
+{
+"id": "w140_fe_fl_03",
+"pack": "flortoz",
+"game": "fark_ettim",
+"prompt": "Kalabalıkta sana çaktırmadan göz kırpmakta ne kadar usta?",
+"labels": [
+"Acemi",
+"Profesyonel"
+]
+},
+{
+"id": "w140_fe_fl_04",
+"pack": "flortoz",
+"game": "fark_ettim",
+"prompt": "Seninle hâlâ ne kadar flörtleşiyor?",
+"labels": [
+"Biraz",
+"İlk günkü gibi"
+]
+},
+{
+"id": "w140_fe_fl_05",
+"pack": "flortoz",
+"game": "fark_ettim",
+"prompt": "Beklenmedik flörtöz jestlerle seni ne kadar şaşırtıyor?",
+"labels": [
+"Ara sıra",
+"Hep"
+]
+},
+{
+"id": "w140_fe_fl_06",
+"pack": "flortoz",
+"game": "fark_ettim",
+"prompt": "Bu aralar gözüne ne kadar çekici görünüyor?",
+"labels": [
+"Fena değil",
+"Göz kamaştırıcı"
+]
+},
+{
+"id": "w140_fe_fl_07",
+"pack": "flortoz",
+"game": "fark_ettim",
+"prompt": "İlk tanıştığımız günkü heyecanı sana ne kadar yaşatıyor?",
+"labels": [
+"Biraz",
+"Aynen öyle"
+]
+},
+{
+"id": "w140_fe_ka_01",
+"pack": "kayin_aile",
+"game": "fark_ettim",
+"prompt": "Senin ailene ne kadar sıcak davranıyor?",
+"labels": [
+"Biraz",
+"Ailenden biri gibi"
+]
+},
+{
+"id": "w140_fe_ka_02",
+"pack": "kayin_aile",
+"game": "fark_ettim",
+"prompt": "Ailesinin yanında seni ne kadar rahat hissettiriyor?",
+"labels": [
+"Biraz",
+"Kendi evimde gibi"
+]
+},
+{
+"id": "w140_fe_ka_03",
+"pack": "kayin_aile",
+"game": "fark_ettim",
+"prompt": "İki aile arasında dengeyi kurmakta ne kadar usta?",
+"labels": [
+"Biraz",
+"Diplomat gibi"
+]
+},
+{
+"id": "w140_fe_ka_04",
+"pack": "kayin_aile",
+"game": "fark_ettim",
+"prompt": "Annenin yemeklerini ne kadar içtenlikle övüyor?",
+"labels": [
+"Nezaketen",
+"Tabağı sıyırıyor"
+]
+},
+{
+"id": "w140_fe_yk_01",
+"pack": "yakinlik",
+"game": "fark_ettim",
+"prompt": "Tatlı sözleri ne kadar beklenmedik anlarda söylüyor?",
+"labels": [
+"Ara sıra",
+"Durduk yere"
+]
+},
+{
+"id": "w140_fe_yk_02",
+"pack": "yakinlik",
+"game": "fark_ettim",
+"prompt": "İyi geceler demeyi ne kadar tatlı bir ritüele çevirdi?",
+"labels": [
+"Biraz",
+"Kocaman bir ritüel"
+]
+},
+{
+"id": "w140_fe_yk_03",
+"pack": "yakinlik",
+"game": "fark_ettim",
+"prompt": "Bakışlarıyla sana ne kadar şey anlatabiliyor?",
+"labels": [
+"Biraz",
+"Kitap gibi"
+]
+},
+{
+"id": "w140_fe_yk_04",
+"pack": "yakinlik",
+"game": "fark_ettim",
+"prompt": "Sana kendini güvende hissettirmekte ne kadar iyi?",
+"labels": [
+"Biraz",
+"Kalkan gibi"
+]
+},
+{
+"id": "w140_fe_yk_05",
+"pack": "yakinlik",
+"game": "fark_ettim",
+"prompt": "Göz göze gelince sana gülümsemekte ne kadar hızlı?",
+"labels": [
+"Biraz",
+"Anında"
+]
+},
+{
+"id": "w140_fe_yk_06",
+"pack": "yakinlik",
+"game": "fark_ettim",
+"prompt": "Sıradan bir anda bile seni ne kadar özel hissettiriyor?",
+"labels": [
+"Biraz",
+"Fazlasıyla"
+]
+},
+{
+"id": "w140_fe_ar_01",
+"pack": "arzu",
+"game": "fark_ettim",
+"prompt": "Sıradan bir hareketiyle bile seni ne kadar heyecanlandırıyor?",
+"labels": [
+"Biraz",
+"Fazlasıyla"
+]
+},
+{
+"id": "w140_fe_ar_02",
+"pack": "arzu",
+"game": "fark_ettim",
+"prompt": "Öpüşmekte ne kadar usta?",
+"labels": [
+"İdare eder",
+"Ustalık eseri"
+]
+},
+{
+"id": "w140_fe_ar_03",
+"pack": "arzu",
+"game": "fark_ettim",
+"prompt": "Ayrı kaldıktan sonra kavuşmayı ne kadar ateşli yapıyor?",
+"labels": [
+"Sakin",
+"Alev alev"
+]
+},
+{
+"id": "w140_fe_ar_04",
+"pack": "arzu",
+"game": "fark_ettim",
+"prompt": "Seni öperken etrafı ne kadar unutuyor?",
+"labels": [
+"Biraz",
+"Dünya duruyor"
+]
+},
+{
+"id": "w140_fe_ar_05",
+"pack": "arzu",
+"game": "fark_ettim",
+"prompt": "Baş başa bir geceyi ne kadar özel hazırlıyor?",
+"labels": [
+"Sade",
+"Film gibi"
+]
+},
+{
+"id": "w140_fe_ar_06",
+"pack": "arzu",
+"game": "fark_ettim",
+"prompt": "Sana duyduğu arzuyu ne kadar güzel gösteriyor?",
+"labels": [
+"Biraz",
+"Fazlasıyla"
+]
+},
+{
+"id": "w140_fe_cg_01",
+"pack": "cesur_gece",
+"game": "fark_ettim",
+"prompt": "Kulağına fısıldadıklarıyla seni ne kadar heyecanlandırıyor?",
+"labels": [
+"Biraz",
+"Tüylerim diken diken"
+]
+},
+{
+"id": "w140_fe_cg_02",
+"pack": "cesur_gece",
+"game": "fark_ettim",
+"prompt": "Yakınken sana ne kadar güven veriyor?",
+"labels": [
+"Biraz",
+"Tamamen"
+]
+},
+{
+"id": "w140_fe_cg_03",
+"pack": "cesur_gece",
+"game": "fark_ettim",
+"prompt": "Yeni bir şey denerken seni ne kadar rahat hissettiriyor?",
+"labels": [
+"Biraz",
+"Çok rahat"
+]
+},
+{
+"id": "w140_fe_cg_04",
+"pack": "cesur_gece",
+"game": "fark_ettim",
+"prompt": "Sıradan bir oyunu baştan çıkarıcı bir oyuna çevirmekte ne kadar yetenekli?",
+"labels": [
+"Biraz",
+"Doğuştan"
+]
+},
+{
+"id": "w140_fe_cg_05",
+"pack": "cesur_gece",
+"game": "fark_ettim",
+"prompt": "Yakınken neyi sevdiğini ne kadar iyi biliyor?",
+"labels": [
+"Öğreniyor",
+"Ezbere"
+]
+},
+{
+"id": "w140_fe_cg_06",
+"pack": "cesur_gece",
+"game": "fark_ettim",
+"prompt": "Sürpriz bir kaçamak planlamakta ne kadar cesur?",
+"labels": [
+"Biraz",
+"Gözü pek"
+]
+},
+{
+"id": "w140_fe_ym_01",
+"pack": "yanimda",
+"game": "fark_ettim",
+"prompt": "Moralin bozuk olduğunu ne kadar çabuk fark ediyor?",
+"labels": [
+"Bazen geç",
+"Anında"
+]
+},
+{
+"id": "w140_fe_ym_02",
+"pack": "yanimda",
+"game": "fark_ettim",
+"prompt": "Seni teselli etmekte ne kadar usta?",
+"labels": [
+"Deniyor",
+"Tam bir usta"
+]
+},
+{
+"id": "w140_fe_ym_03",
+"pack": "yanimda",
+"game": "fark_ettim",
+"prompt": "Yorgun olduğunda işleri senden almakta ne kadar gönüllü?",
+"labels": [
+"Bazen",
+"Hemen el atıyor"
+]
+},
+{
+"id": "w140_fe_ym_04",
+"pack": "yanimda",
+"game": "fark_ettim",
+"prompt": "Zor anlarında yanında olduğunu sana ne kadar hissettiriyor?",
+"labels": [
+"Biraz",
+"Her an yanımda"
+]
+},
+{
+"id": "w140_fe_ym_05",
+"pack": "yanimda",
+"game": "fark_ettim",
+"prompt": "Korktuğun bir şeyde sana ne kadar cesaret veriyor?",
+"labels": [
+"Biraz",
+"Bolca"
+]
+},
+{
+"id": "w140_fe_ym_06",
+"pack": "yanimda",
+"game": "fark_ettim",
+"prompt": "Sen anlatırken araya girmeden dinlemekte ne kadar sabırlı?",
+"labels": [
+"Bazen",
+"Sabır taşı"
+]
+},
+{
+"id": "w140_fe_ym_07",
+"pack": "yanimda",
+"game": "fark_ettim",
+"prompt": "Moralini düzeltmek için ne kadar saçmalamayı göze alıyor?",
+"labels": [
+"Biraz",
+"Her şeyi"
+]
+},
+{
+"id": "w140_fe_si_01",
+"pack": "sinirlar",
+"game": "fark_ettim",
+"prompt": "Kendi vaktine ihtiyacın olduğunda bunu ne kadar anlayışla karşılıyor?",
+"labels": [
+"Biraz",
+"Tam anlayış"
+]
+},
+{
+"id": "w140_fe_si_02",
+"pack": "sinirlar",
+"game": "fark_ettim",
+"prompt": "Senin hobilerine ne kadar destek oluyor?",
+"labels": [
+"Biraz",
+"Bolca"
+]
+},
+{
+"id": "w140_fe_si_03",
+"pack": "sinirlar",
+"game": "fark_ettim",
+"prompt": "Tabağından bir lokma almadan önce ne kadar izin istiyor?",
+"labels": [
+"Hiç sormaz",
+"Hep sorar"
+]
+},
+{
+"id": "w140_fe_si_04",
+"pack": "sinirlar",
+"game": "fark_ettim",
+"prompt": "Yemek seçiminde son sözü sana bırakmakta ne kadar cömert?",
+"labels": [
+"Nadiren",
+"Hep bana bırakır"
+]
+},
+{
+"id": "w140_fe_ob_01",
+"pack": "onarim_baglanma",
+"game": "fark_ettim",
+"prompt": "Barışmak için ilk espriyi yapmakta ne kadar usta?",
+"labels": [
+"Biraz",
+"Buz kırıcı"
+]
+},
+{
+"id": "w140_fe_ob_02",
+"pack": "onarim_baglanma",
+"game": "fark_ettim",
+"prompt": "Gerginken araya bir sarılma sıkıştırmakta ne kadar usta?",
+"labels": [
+"Ara sıra",
+"Hep o yapar"
+]
+},
+{
+"id": "w140_fe_ob_03",
+"pack": "onarim_baglanma",
+"game": "fark_ettim",
+"prompt": "Kırgınlıktan sonra sana yeniden yaklaşmakta ne kadar sıcak?",
+"labels": [
+"Biraz",
+"Çok sıcak"
+]
+},
+{
+"id": "w140_fe_ob_04",
+"pack": "onarim_baglanma",
+"game": "fark_ettim",
+"prompt": "Zor bir konuşmada sesini yumuşak tutmakta ne kadar iyi?",
+"labels": [
+"Bazen",
+"Çok iyi"
+]
+},
+{
+"id": "w140_fe_tm_01",
+"pack": "takdir_minnet",
+"game": "fark_ettim",
+"prompt": "Senin emeklerini ne kadar fark ediyor?",
+"labels": [
+"Arada bir",
+"Hepsini görüyor"
+]
+},
+{
+"id": "w140_fe_tm_02",
+"pack": "takdir_minnet",
+"game": "fark_ettim",
+"prompt": "Sen istemeden küçük iyilikler yapmakta ne kadar usta?",
+"labels": [
+"Ara sıra",
+"Tam bir usta"
+]
+},
+{
+"id": "w140_fe_tm_03",
+"pack": "takdir_minnet",
+"game": "fark_ettim",
+"prompt": "Küçük şeyler için bile ne kadar teşekkür ediyor?",
+"labels": [
+"Ara sıra",
+"Her seferinde"
+]
+},
+{
+"id": "w140_fe_tm_04",
+"pack": "takdir_minnet",
+"game": "fark_ettim",
+"prompt": "Hediye seçerken seni ne kadar iyi tanıdığını gösteriyor?",
+"labels": [
+"Bazen",
+"Tam isabet"
+]
+},
+{
+"id": "w140_fe_tm_05",
+"pack": "takdir_minnet",
+"game": "fark_ettim",
+"prompt": "En sevdiğin hâllerini ne kadar iyi biliyor?",
+"labels": [
+"Biraz",
+"Ezbere"
+]
+},
+{
+"id": "w140_fe_tm_06",
+"pack": "takdir_minnet",
+"game": "fark_ettim",
+"prompt": "Sana kendini ne kadar kıymetli hissettiriyor?",
+"labels": [
+"Biraz",
+"Paha biçilmez"
+]
+},
+{
+"id": "w140_fe_ih_01",
+"pack": "iyi_haber",
+"game": "fark_ettim",
+"prompt": "Senin için küçük sevinçler yaratmakta ne kadar usta?",
+"labels": [
+"Ara sıra",
+"Her gün bir tane"
+]
+},
+{
+"id": "w140_fe_ih_02",
+"pack": "iyi_haber",
+"game": "fark_ettim",
+"prompt": "Küçük şeylere sevinmekte ne kadar tatlı?",
+"labels": [
+"Biraz",
+"Çocuk gibi"
+]
+},
+{
+"id": "w140_fe_ih_03",
+"pack": "iyi_haber",
+"game": "fark_ettim",
+"prompt": "Başarılarını kutlamakta ne kadar cömert?",
+"labels": [
+"Ölçülü",
+"Konfeti yağdırır"
+]
+},
+{
+"id": "w140_fe_ih_04",
+"pack": "iyi_haber",
+"game": "fark_ettim",
+"prompt": "Bir müjdeyi saklamakta ne kadar başarısız?",
+"labels": [
+"Ağzı sıkı",
+"Yüzünden okunur"
+]
+},
+{
+"id": "w140_fe_ih_05",
+"pack": "iyi_haber",
+"game": "fark_ettim",
+"prompt": "Heyecanla beklediğin bir şeyde heyecanına ne kadar ortak oluyor?",
+"labels": [
+"Biraz",
+"Senin kadar"
+]
+},
+{
+"id": "w140_fe_ih_06",
+"pack": "iyi_haber",
+"game": "fark_ettim",
+"prompt": "Bir başarında seninle ne kadar gurur duyduğunu belli ediyor?",
+"labels": [
+"Biraz",
+"Herkese anlatıyor"
+]
+},
+{
+"id": "w140_fe_ih_07",
+"pack": "iyi_haber",
+"game": "fark_ettim",
+"prompt": "Eski sevinçlerimizi ne kadar sık anıyor?",
+"labels": [
+"Arada bir",
+"Sık sık"
+]
+},
+{
+"id": "w140_fe_be_01",
+"pack": "bizim_evde",
+"game": "fark_ettim",
+"prompt": "Evde şarkı söyleyip dans etmekte ne kadar coşkulu?",
+"labels": [
+"Utangaç",
+"Konser veriyor"
+]
+},
+{
+"id": "w140_fe_be_02",
+"pack": "bizim_evde",
+"game": "fark_ettim",
+"prompt": "Evi güzel kokutmakta ne kadar özenli?",
+"labels": [
+"Biraz",
+"Mis gibi"
+]
+},
+{
+"id": "w140_fe_be_03",
+"pack": "bizim_evde",
+"game": "fark_ettim",
+"prompt": "Sana çay ya da kahve yapmayı ne kadar seviyor?",
+"labels": [
+"Ara sıra",
+"Hep hazır"
+]
+},
+{
+"id": "w140_fe_be_04",
+"pack": "bizim_evde",
+"game": "fark_ettim",
+"prompt": "Kanepede en iyi yeri kapmakta ne kadar hızlı?",
+"labels": [
+"Yavaş",
+"Şimşek gibi"
+]
+},
+{
+"id": "w140_fe_dn_01",
+"pack": "dugun_nisan",
+"game": "fark_ettim",
+"prompt": "Düğün telaşında seni güldürüp rahatlatmakta ne kadar iyi?",
+"labels": [
+"Biraz",
+"Stres ilacı"
+]
+},
+{
+"id": "w140_fe_dn_02",
+"pack": "dugun_nisan",
+"game": "fark_ettim",
+"prompt": "Bir düğünde gözyaşlarını tutmakta ne kadar başarılı?",
+"labels": [
+"Hüngür hüngür",
+"Taş gibi"
+]
+},
+{
+"id": "w140_fe_dn_03",
+"pack": "dugun_nisan",
+"game": "fark_ettim",
+"prompt": "Düğün planlarında senin hayallerine ne kadar yer açıyor?",
+"labels": [
+"Biraz",
+"Bolca"
+]
+},
+{
+"id": "w140_fe_dn_04",
+"pack": "dugun_nisan",
+"game": "fark_ettim",
+"prompt": "Halay başına geçmekte ne kadar istekli?",
+"labels": [
+"Çekingen",
+"Mendil elinde"
+]
+},
+{
+"id": "w140_fe_gd_01",
+"pack": "gelenek_degerler",
+"game": "fark_ettim",
+"prompt": "Aile büyüklerinin hatırını sormakta ne kadar düşünceli?",
+"labels": [
+"Biraz",
+"Çok düşünceli"
+]
+},
+{
+"id": "w140_fe_gd_02",
+"pack": "gelenek_degerler",
+"game": "fark_ettim",
+"prompt": "Bayramlarda ne kadar coşkulu?",
+"labels": [
+"Sakin",
+"Bayram çocuğu"
+]
+},
+{
+"id": "w140_fe_gd_03",
+"pack": "gelenek_degerler",
+"game": "fark_ettim",
+"prompt": "Senin ailenin âdetlerini öğrenmeye ne kadar meraklı?",
+"labels": [
+"Biraz",
+"Çok meraklı"
+]
+},
+{
+"id": "w140_fe_gd_04",
+"pack": "gelenek_degerler",
+"game": "fark_ettim",
+"prompt": "Büyüklerden hâlâ bayram harçlığı beklemekte ne kadar ısrarlı?",
+"labels": [
+"Çoktan bıraktı",
+"Hâlâ bekliyor"
+]
+},
+{
+"id": "w140_fe_gd_05",
+"pack": "gelenek_degerler",
+"game": "fark_ettim",
+"prompt": "Bayram şekerlerini gizlice yemekte ne kadar usta?",
+"labels": [
+"Masum",
+"Şeker hırsızı"
+]
+},
+{
+"id": "w140_fe_ph_01",
+"pack": "para_hayat",
+"game": "fark_ettim",
+"prompt": "Faturaları hatırlamakta ne kadar düzenli?",
+"labels": [
+"Unutkan",
+"Saat gibi"
+]
+},
+{
+"id": "w140_fe_ph_02",
+"pack": "para_hayat",
+"game": "fark_ettim",
+"prompt": "Küçük bir bütçeyle güzel bir gün çıkarmakta ne kadar usta?",
+"labels": [
+"Biraz",
+"Sihirbaz gibi"
+]
+},
+{
+"id": "w140_fe_ph_03",
+"pack": "para_hayat",
+"game": "fark_ettim",
+"prompt": "Ay sonunu keyifli geçirmenin yolunu bulmakta ne kadar yaratıcı?",
+"labels": [
+"Biraz",
+"Çok yaratıcı"
+]
+},
+{
+"id": "w140_fe_ph_04",
+"pack": "para_hayat",
+"game": "fark_ettim",
+"prompt": "Market listesine sadık kalmakta ne kadar başarılı?",
+"labels": [
+"Sepet taşar",
+"Harfiyen"
+]
+},
+{
+"id": "w140_ht_an_01",
+"pack": "anilar",
+"game": "hizli_tur",
+"prompt": "İlk zamanlarımızda: mesajları hemen cevaplayan mı, bilerek bekleten mi?",
+"labels": [
+"Hemen cevaplardım",
+"Bilerek bekletirdim"
+]
+},
+{
+"id": "w140_ht_an_02",
+"pack": "anilar",
+"game": "hizli_tur",
+"prompt": "Eski fotoğraflarımız: telefonda mı kalsın, bastırıp duvara mı asılsın?",
+"labels": [
+"Telefonda kalsın",
+"Duvara asılsın"
+]
+},
+{
+"id": "w140_ht_an_03",
+"pack": "anilar",
+"game": "hizli_tur",
+"prompt": "En unutulmaz günlerimiz: planladıklarımız mı, kendiliğinden olanlar mı?",
+"labels": [
+"Planladıklarımız",
+"Kendiliğinden olanlar"
+]
+},
+{
+"id": "w140_ht_an_04",
+"pack": "anilar",
+"game": "hizli_tur",
+"prompt": "Bir anıyı hatırlarken: tarihini mi hatırlarsın, kokusunu mu?",
+"labels": [
+"Tarihini",
+"Kokusunu"
+]
+},
+{
+"id": "w140_ht_an_05",
+"pack": "anilar",
+"game": "hizli_tur",
+"prompt": "Aklına ilk gelen anımız: güldüğümüz bir an mı, utandığımız bir an mı?",
+"labels": [
+"Güldüğümüz",
+"Utandığımız"
+]
+},
+{
+"id": "w140_ht_an_06",
+"pack": "anilar",
+"game": "hizli_tur",
+"prompt": "Eski mesajlarımızı okumak: güldürür mü, utandırır mı?",
+"labels": [
+"Güldürür",
+"Utandırır"
+]
+},
+{
+"id": "w140_ht_gl_01",
+"pack": "gelecek",
+"game": "hizli_tur",
+"prompt": "Hayalimizdeki hayat: kalabalık bir şehirde mi, sakin bir kasabada mı?",
+"labels": [
+"Kalabalık şehir",
+"Sakin kasaba"
+]
+},
+{
+"id": "w140_ht_gl_02",
+"pack": "gelecek",
+"game": "hizli_tur",
+"prompt": "Önümüzdeki yıl: çok gezmek mi, çok biriktirmek mi?",
+"labels": [
+"Çok gezmek",
+"Çok biriktirmek"
+]
+},
+{
+"id": "w140_ht_gl_03",
+"pack": "gelecek",
+"game": "hizli_tur",
+"prompt": "Yeni bir uğraşa: hemen dalan mısın, önce araştıran mı?",
+"labels": [
+"Hemen dalarım",
+"Önce araştırırım"
+]
+},
+{
+"id": "w140_ht_gl_04",
+"pack": "gelecek",
+"game": "hizli_tur",
+"prompt": "Yılbaşı gecesi: kalabalık bir parti mi, ikimiz evde mi?",
+"labels": [
+"Kalabalık parti",
+"İkimiz evde"
+]
+},
+{
+"id": "w140_ht_gl_05",
+"pack": "gelecek",
+"game": "hizli_tur",
+"prompt": "Büyük bir değişiklikten önce içinde: heyecan mı ağır basar, tedirginlik mi?",
+"labels": [
+"Heyecan",
+"Tedirginlik"
+]
+},
+{
+"id": "w140_ht_gl_06",
+"pack": "gelecek",
+"game": "hizli_tur",
+"prompt": "Büyük ikramiye çıksa: ertesi gün istifa mı, hiçbir şey olmamış gibi devam mı?",
+"labels": [
+"Hemen istifa",
+"Sessizce devam"
+]
+},
+{
+"id": "w140_ht_gl_07",
+"pack": "gelecek",
+"game": "hizli_tur",
+"prompt": "Geleceğe bakışın: uzun vadeli plan mı, gününü yaşamak mı?",
+"labels": [
+"Uzun vadeli plan",
+"Gününü yaşamak"
+]
+},
+{
+"id": "w140_ht_ym_01",
+"pack": "yanimda",
+"game": "hizli_tur",
+"prompt": "Kötü bir günün akşamında: konuşmak mı iyi gelir, oyalanmak mı?",
+"labels": [
+"Konuşmak",
+"Oyalanmak"
+]
+},
+{
+"id": "w140_ht_ym_02",
+"pack": "yanimda",
+"game": "hizli_tur",
+"prompt": "Stresliyken: ortalığı mı toplarsın, uyuyup kaçar mısın?",
+"labels": [
+"Ortalığı toplarım",
+"Uyuyup kaçarım"
+]
+},
+{
+"id": "w140_ht_ym_03",
+"pack": "yanimda",
+"game": "hizli_tur",
+"prompt": "Yorgun bir akşam: yemek siparişi mi, kanepede kahvaltılık mı?",
+"labels": [
+"Sipariş verelim",
+"Kahvaltılık yeter"
+]
+},
+{
+"id": "w140_ht_ym_04",
+"pack": "yanimda",
+"game": "hizli_tur",
+"prompt": "Dertleşmek için: yürürken mi, karşılıklı otururken mi?",
+"labels": [
+"Yürürken",
+"Karşılıklı otururken"
+]
+},
+{
+"id": "w140_ht_ym_05",
+"pack": "yanimda",
+"game": "hizli_tur",
+"prompt": "Zor bir telefon açmadan önce: hemen arayan mı, kafasında prova yapan mı?",
+"labels": [
+"Hemen ararım",
+"Önce prova yaparım"
+]
+},
+{
+"id": "w140_ht_ym_06",
+"pack": "yanimda",
+"game": "hizli_tur",
+"prompt": "Zor bir günde: bir “yanındayım” mesajı mı, kapıda sürpriz mi?",
+"labels": [
+"Bir mesaj yeter",
+"Kapıda olsun"
+]
+},
+{
+"id": "w140_ht_ro_01",
+"pack": "romantik",
+"game": "hizli_tur",
+"prompt": "Sürpriz: büyük ve gösterişli mi, küçük ve düşünceli mi?",
+"labels": [
+"Gösterişli",
+"Küçük ve düşünceli"
+]
+},
+{
+"id": "w140_ht_ro_02",
+"pack": "romantik",
+"game": "hizli_tur",
+"prompt": "Aşk şarkısı: hüzünlü bir arabesk mi, neşeli bir pop mu?",
+"labels": [
+"Hüzünlü arabesk",
+"Neşeli pop"
+]
+},
+{
+"id": "w140_ht_ro_03",
+"pack": "romantik",
+"game": "hizli_tur",
+"prompt": "Bir aşk notu: elle yazılmış mı, sesli mesaj mı?",
+"labels": [
+"Elle yazılmış",
+"Sesli mesaj"
+]
+},
+{
+"id": "w140_ht_ih_01",
+"pack": "iyi_haber",
+"game": "hizli_tur",
+"prompt": "Bir müjdeyi: hemen söyleyen mi, sürprizle açıklayan mı?",
+"labels": [
+"Hemen söylerim",
+"Sürprizle açıklarım"
+]
+},
+{
+"id": "w140_ht_ih_02",
+"pack": "iyi_haber",
+"game": "hizli_tur",
+"prompt": "Bir başarıyı kutlamak: kalabalıkla mı, sadece ikimiz mi?",
+"labels": [
+"Kalabalıkla",
+"Sadece ikimiz"
+]
+},
+{
+"id": "w140_ht_ih_03",
+"pack": "iyi_haber",
+"game": "hizli_tur",
+"prompt": "Günün en güzel küçük sevinci: güzel bir kahve mi, güzel bir mesaj mı?",
+"labels": [
+"Güzel bir kahve",
+"Güzel bir mesaj"
+]
+},
+{
+"id": "w140_ht_tm_01",
+"pack": "takdir_minnet",
+"game": "hizli_tur",
+"prompt": "Teşekkür ederken: sözle mi, bir jestle mi?",
+"labels": [
+"Sözle",
+"Bir jestle"
+]
+},
+{
+"id": "w140_ht_tm_02",
+"pack": "takdir_minnet",
+"game": "hizli_tur",
+"prompt": "Emeğinin karşılığı: bir “eline sağlık” mı, küçük bir sürpriz mi?",
+"labels": [
+"“Eline sağlık” yeter",
+"Küçük bir sürpriz"
+]
+},
+{
+"id": "w140_ht_dk_01",
+"pack": "dokunus",
+"game": "hizli_tur",
+"prompt": "Sinemada: kol dayanağı paylaşılır mı, el ele mi tutulur?",
+"labels": [
+"Paylaşılır",
+"El ele"
+]
+},
+{
+"id": "w140_hg_il_01",
+"pack": "iletisim",
+"game": "who_more",
+"prompt": "Hangimiz bizim uydurduğumuz kelimeleri başkalarının yanında da kullanır?",
+"labels": []
+},
+{
+"id": "w140_hg_il_02",
+"pack": "iletisim",
+"game": "who_more",
+"prompt": "Hangimiz gününü anlatırken konudan konuya atlar?",
+"labels": []
+},
+{
+"id": "w140_hg_il_03",
+"pack": "iletisim",
+"game": "who_more",
+"prompt": "Hangimiz dinlerken başını sallayıp aklını başka yere kaçırır?",
+"labels": []
+},
+{
+"id": "w140_hg_il_04",
+"pack": "iletisim",
+"game": "who_more",
+"prompt": "Hangimiz bir mesajın tonundan daha çok anlam çıkarır?",
+"labels": []
+},
+{
+"id": "w140_hg_il_05",
+"pack": "iletisim",
+"game": "who_more",
+"prompt": "Hangimiz “hadi uyuyalım” deyip yeni bir konu açar?",
+"labels": []
+},
+{
+"id": "w140_hg_il_06",
+"pack": "iletisim",
+"game": "who_more",
+"prompt": "Hangimiz tartışırken komik bir şey söyleyip havayı yumuşatır?",
+"labels": []
+},
+{
+"id": "w140_hg_il_07",
+"pack": "iletisim",
+"game": "who_more",
+"prompt": "Hangimiz sesli mesajları podcast uzunluğunda gönderir?",
+"labels": []
+},
+{
+"id": "w140_hg_dk_01",
+"pack": "dokunus",
+"game": "who_more",
+"prompt": "Hangimiz kanepede ötekini yastık yerine kullanır?",
+"labels": []
+},
+{
+"id": "w140_hg_dk_02",
+"pack": "dokunus",
+"game": "who_more",
+"prompt": "Hangimiz daha çok gıdıklanır?",
+"labels": []
+},
+{
+"id": "w140_hg_dk_03",
+"pack": "dokunus",
+"game": "who_more",
+"prompt": "Hangimiz yürürken elini önce uzatır?",
+"labels": []
+},
+{
+"id": "w140_hg_dk_04",
+"pack": "dokunus",
+"game": "who_more",
+"prompt": "Hangimiz buz gibi ayaklarını ötekine dayar?",
+"labels": []
+},
+{
+"id": "w140_hg_dk_05",
+"pack": "dokunus",
+"game": "who_more",
+"prompt": "Hangimiz konuşurken farkında olmadan ötekinin koluna dokunur?",
+"labels": []
+},
+{
+"id": "w140_hg_tm_01",
+"pack": "takdir_minnet",
+"game": "who_more",
+"prompt": "Hangimiz ötekinin bardağı boşalınca hemen doldurur?",
+"labels": []
+},
+{
+"id": "w140_hg_tm_02",
+"pack": "takdir_minnet",
+"game": "who_more",
+"prompt": "Hangimiz bir hediyeyi aylar önceden düşünmeye başlar?",
+"labels": []
+},
+{
+"id": "w140_hg_tm_03",
+"pack": "takdir_minnet",
+"game": "who_more",
+"prompt": "Hangimiz ötekini başkalarına övmeye daha meraklı?",
+"labels": []
+},
+{
+"id": "w140_hg_tm_04",
+"pack": "takdir_minnet",
+"game": "who_more",
+"prompt": "Hangimiz yemekten sonra “eline sağlık” demeyi hiç unutmaz?",
+"labels": []
+},
+{
+"id": "w140_hg_an_01",
+"pack": "anilar",
+"game": "who_more",
+"prompt": "Hangimiz ilk buluşmamızda ne giydiğimizi daha iyi hatırlar?",
+"labels": []
+},
+{
+"id": "w140_hg_an_02",
+"pack": "anilar",
+"game": "who_more",
+"prompt": "Hangimiz bir anıyı anlatırken ötekinin sözünü düzeltir?",
+"labels": []
+},
+{
+"id": "w140_hg_an_03",
+"pack": "anilar",
+"game": "who_more",
+"prompt": "Hangimiz eski fotoğraflarda ötekinin komik hâllerini bulup gösterir?",
+"labels": []
+},
+{
+"id": "w140_hg_an_04",
+"pack": "anilar",
+"game": "who_more",
+"prompt": "Hangimiz tanıştığımızdan bu yana daha çok değişti?",
+"labels": []
+},
+{
+"id": "w140_hg_gl_01",
+"pack": "gelecek",
+"game": "who_more",
+"prompt": "Hangimiz emlak ilanlarına bakıp hayalimizdeki evi kurar?",
+"labels": []
+},
+{
+"id": "w140_hg_gl_02",
+"pack": "gelecek",
+"game": "who_more",
+"prompt": "Hangimiz ötekinin hayaline “neden olmasın” diye daha çabuk atlar?",
+"labels": []
+},
+{
+"id": "w140_hg_gl_03",
+"pack": "gelecek",
+"game": "who_more",
+"prompt": "Hangimiz yılbaşında hedef listesi yapar?",
+"labels": []
+},
+{
+"id": "w140_hg_yk_01",
+"pack": "yakinlik",
+"game": "who_more",
+"prompt": "Hangimiz sabah uyanınca ötekinin uyumasını izler?",
+"labels": []
+},
+{
+"id": "w140_hg_yk_02",
+"pack": "yakinlik",
+"game": "who_more",
+"prompt": "Hangimiz tatlı lakaplar uydurmakta daha yaratıcı?",
+"labels": []
+},
+{
+"id": "w140_hg_yk_03",
+"pack": "yakinlik",
+"game": "who_more",
+"prompt": "Hangimiz öpücük için önce yaklaşır?",
+"labels": []
+},
+{
+"id": "w140_hg_cg_01",
+"pack": "cesur_gece",
+"game": "who_more",
+"prompt": "Hangimiz cesur bir fikri şakaya sarıp ortaya atar?",
+"labels": []
+},
+{
+"id": "w140_hg_cg_02",
+"pack": "cesur_gece",
+"game": "who_more",
+"prompt": "Hangimiz bir kaçamak planını son ana kadar saklayabilir?",
+"labels": []
+},
+{
+"id": "w140_hg_ym_01",
+"pack": "yanimda",
+"game": "who_more",
+"prompt": "Hangimiz yorgun olduğunu en son kabul eder?",
+"labels": []
+},
+{
+"id": "w140_hg_ym_02",
+"pack": "yanimda",
+"game": "who_more",
+"prompt": "Hangimiz ötekinin morali bozukken en sevdiği yemeği yapmaya koşar?",
+"labels": []
+},
+{
+"id": "w140_bb_dk_01",
+"pack": "dokunus",
+"game": "red_green",
+"prompt": "Biri, sarılırken hep son bırakan olmak istiyor; sevgilisi önce çekilince “daha bitmedi” diyor.",
+"labels": [
+"Bizde bir sarılma ne zaman yeterince uzun sayılır?"
+]
+},
+{
+"id": "w140_bb_dk_02",
+"pack": "dokunus",
+"game": "red_green",
+"prompt": "Biri, gece yatağın ortasına kadar sokuluyor; sevgilisi sabah kendini yatağın kenarında sıkışmış buluyor.",
+"labels": [
+"Uyurken ne kadar yakın olmak ikimize de iyi gelir?"
+]
+},
+{
+"id": "w140_bb_dk_03",
+"pack": "dokunus",
+"game": "red_green",
+"prompt": "Biri, sevgilisi gıdıklanmaktan hoşlanmadığını söylese de arada bir şakayla gıdıklamaya devam ediyor.",
+"labels": [
+"Bizde bir şaka dokunuşu ne zaman komik olmaktan çıkar?"
+]
+},
+{
+"id": "w140_bb_dk_04",
+"pack": "dokunus",
+"game": "red_green",
+"prompt": "Biri, kalabalık caddede sevgilisinin elini bırakıp önden yürüyor; “öyle daha hızlı ilerliyoruz” diyor.",
+"labels": [
+"Dışarıda el ele yürümek senin için ne ifade ediyor?"
+]
+},
+{
+"id": "w140_bb_dk_05",
+"pack": "dokunus",
+"game": "red_green",
+"prompt": "Biri, tartışmadan sonra konuşmadan önce sarılmak istiyor; “önce sarılalım, sonra konuşuruz” diyor.",
+"labels": [
+"Bir gerginlikten sonra önce sarılmak mı, önce konuşmak mı bize daha iyi gelir?"
+]
+},
+{
+"id": "w140_bb_an_01",
+"pack": "anilar",
+"game": "red_green",
+"prompt": "Biri, sevgilisiyle gittiği her sinemanın biletini, her kafenin fişini bir kutuda saklıyor.",
+"labels": [
+"Bizim anılarımızdan hangisinin bir kutuda saklanmasını isterdin?"
+]
+},
+{
+"id": "w140_bb_an_02",
+"pack": "anilar",
+"game": "red_green",
+"prompt": "Biri, ilk buluşmaya neden geç kaldığını yıllar sonra itiraf ediyor; o gün “trafik” demiş ama aslında ne giyeceğine karar verememiş.",
+"labels": [
+"İlk zamanlarımıza dair hâlâ itiraf etmediğin tatlı bir şey var mı?"
+]
+},
+{
+"id": "w140_bb_an_03",
+"pack": "anilar",
+"game": "red_green",
+"prompt": "Biri, her yıldönümünde ilk buluştukları kafeye gidip aynı masayı istiyor.",
+"labels": [
+"Her yıl tekrar etmek istediğin bir anımız hangisi?"
+]
+},
+{
+"id": "w140_bb_an_04",
+"pack": "anilar",
+"game": "red_green",
+"prompt": "Biri, ortak bir anıyı arkadaş ortamında anlatırken sevgilisinin utandığı kısmı da anlatıyor.",
+"labels": [
+"Anılarımızın hangi kısmı yalnızca ikimizde kalsın?"
+]
+},
+{
+"id": "w140_bb_ym_01",
+"pack": "yanimda",
+"game": "red_green",
+"prompt": "Biri, sevgilisinin morali bozukken onu güldürmek için komik bir kostüm giyip kapıda bekliyor.",
+"labels": [
+"Moralin bozukken güldürülmek mi iyi gelir, önce anlaşılmak mı?"
+]
+},
+{
+"id": "w140_bb_ym_02",
+"pack": "yanimda",
+"game": "red_green",
+"prompt": "Biri, kötü gününü anlatmadan önce sevgilisini uyarıyor: “Sadece dinle, çözüm önerme.”",
+"labels": [
+"Dertleşirken senin için iyi dinlemek neye benziyor?"
+]
+},
+{
+"id": "w140_bb_ym_03",
+"pack": "yanimda",
+"game": "red_green",
+"prompt": "Biri, sevgilisi hastayken çorbayı yapıp kapıya bırakıyor ama içeri girmiyor; “dinlen, rahatsız etmeyeyim” diyor.",
+"labels": [
+"Hastayken ilginin hangi dozu sana iyi gelir?"
+]
+},
+{
+"id": "w140_bb_ym_04",
+"pack": "yanimda",
+"game": "red_green",
+"prompt": "Biri, sevgilisi korktuğu bir sınava girerken kapıda bekliyor; çıkınca sonucu sormadan önce sarılıyor.",
+"labels": [
+"Zor bir şeyden çıktığında benden ilk ne duymak istersin?"
+]
+},
+{
+"id": "w140_bb_ym_05",
+"pack": "yanimda",
+"game": "red_green",
+"prompt": "Biri, zor bir dönemde sevgilisine “iyiyim” deyip her şeyi tek başına çözmeye çalışıyor.",
+"labels": [
+"Zor anlarda yardım istemek sana ne kadar kolay geliyor?"
+]
+},
+{
+"id": "w140_bb_fl_01",
+"pack": "flortoz",
+"game": "red_green",
+"prompt": "Biri, sevgilisine her sabah flörtöz bir mesaj atıyor; bir sabah atmayınca sevgilisi meraklanıyor.",
+"labels": [
+"Bizde flörtöz mesajlar alışkanlık olunca tadı artar mı, azalır mı?"
+]
+},
+{
+"id": "w140_bb_fl_02",
+"pack": "flortoz",
+"game": "red_green",
+"prompt": "Biri, sevgilisine iltifatlarını yalnızca yazarak yapıyor; yüz yüzeyken söylemeye utanıyor.",
+"labels": [
+"Senin için bir iltifat yüz yüze mi daha değerli, yazılı mı?"
+]
+},
+{
+"id": "w140_bb_fl_03",
+"pack": "flortoz",
+"game": "red_green",
+"prompt": "Biri, arkadaşlarının yanında sevgilisiyle açıkça flörtleşiyor; herkes gülüp “odaya gidin” diyor.",
+"labels": [
+"Başkalarının yanında ne kadar flörtleşmek ikimize de rahat gelir?"
+]
+},
+{
+"id": "w140_bb_fl_04",
+"pack": "flortoz",
+"game": "red_green",
+"prompt": "Biri, yıllardır birlikte olduğu sevgilisine hâlâ ilk günkü gibi kur yapıyor: çiçek, not, kapıyı açmak.",
+"labels": [
+"Bizde kur yapmanın hâlâ en çok sevdiğin hâli ne?"
+]
+},
+{
+"id": "w140_bb_fl_05",
+"pack": "flortoz",
+"game": "red_green",
+"prompt": "Biri, sevgilisini kıskandırmak için şakayla başka birine iltifat ediyor.",
+"labels": [
+"Bizde bir flört şakasının sınırı nerede başlıyor?"
+]
+},
+{
+"id": "w140_bb_tm_01",
+"pack": "takdir_minnet",
+"game": "red_green",
+"prompt": "Biri, sevgilisi her gün bulaşığı yıkadığı için artık teşekkür etmiyor; “bu artık onun işi” diyor.",
+"labels": [
+"Bizde rutin hâline gelen hangi emek bir teşekkürü hak ediyor?"
+]
+},
+{
+"id": "w140_bb_tm_02",
+"pack": "takdir_minnet",
+"game": "red_green",
+"prompt": "Biri, sevgilisinin doğum günü için uzun süre para biriktirip pahalı bir hediye alıyor; sevgilisi “keşke bir mektup yazsaydın” diyor.",
+"labels": [
+"Bir hediyede seni en çok ne mutlu eder: emeği mi, düşüncesi mi, kendisi mi?"
+]
+},
+{
+"id": "w140_bb_tm_03",
+"pack": "takdir_minnet",
+"game": "red_green",
+"prompt": "Biri, sevgilisinin yaptığı küçük iyilikleri telefonundaki bir notta topluyor; yıl sonunda hepsini ona okuyor.",
+"labels": [
+"Senin için yaptığım hangi küçük şey unutulmasın?"
+]
+},
+{
+"id": "w140_bb_tm_04",
+"pack": "takdir_minnet",
+"game": "red_green",
+"prompt": "Biri, sevgilisini herkesin önünde uzun uzun övüyor; sevgilisi utançtan nereye bakacağını bilemiyor.",
+"labels": [
+"Seni övdüğümde en çok hangi yanının görülmesini istersin?"
+]
+},
+{
+"id": "w140_bb_tm_05",
+"pack": "takdir_minnet",
+"game": "red_green",
+"prompt": "Biri, her yıldönümünde sevgilisine “iyi ki”lerle dolu bir liste yazıyor.",
+"labels": [
+"Bu yılın bizim için en büyük “iyi ki”si neydi?"
+]
+},
+{
+"id": "w140_bb_eg_01",
+"pack": "eglenceli",
+"game": "red_green",
+"prompt": "Biri, iddiayı kaybedince sevgilisinin seçtiği komik saç modeliyle işe gidiyor.",
+"labels": [
+"Bizim iddialarımızda kaybedenin cezası nereye kadar komik?"
+]
+},
+{
+"id": "w140_bb_eg_02",
+"pack": "eglenceli",
+"game": "red_green",
+"prompt": "Biri, sevgilisiyle birlikte izledikleri diziyi gizlice ondan önce ilerletiyor.",
+"labels": [
+"Birlikte izlediğimiz bir diziyi gizlice ileri sarmak bizde affedilir mi?"
+]
+},
+{
+"id": "w140_bb_il_01",
+"pack": "iletisim",
+"game": "red_green",
+"prompt": "Biri, sevgilisine gün içinde yalnızca sesli mesaj atıyor; yazı yazmayı hiç sevmiyor.",
+"labels": [
+"Mesajlaşırken bize hangi tarz daha iyi geliyor?"
+]
+},
+{
+"id": "w140_bb_il_02",
+"pack": "iletisim",
+"game": "red_green",
+"prompt": "Biri, “Tamam.” yazıp sonuna nokta koyunca sevgilisi ona kızgın olduğunu düşünüyor.",
+"labels": [
+"Bizim mesajlarımızda hangi küçük işaret yanlış anlaşılıyor?"
+]
+},
+{
+"id": "w140_bb_ih_01",
+"pack": "iyi_haber",
+"game": "red_green",
+"prompt": "Biri, terfi aldığını akşam yemeğinde sürprizle söylemek için bütün gün sevgilisinden saklıyor.",
+"labels": [
+"Güzel bir haberi bana vermenin en sevdiğin yolu ne?"
+]
+},
+{
+"id": "w140_bb_ih_02",
+"pack": "iyi_haber",
+"game": "red_green",
+"prompt": "Biri, sevgilisinin iyi haberine sevindikten hemen sonra “peki bu bizim için neyi değiştirir?” diye soruyor.",
+"labels": [
+"İyi bir haberinde benden ilk ne duymak seni sevindirir?"
+]
+},
+{
+"id": "w140_bb_dr_01",
+"pack": "derin",
+"game": "red_green",
+"prompt": "Biri, gece yarısı sevgilisine “sence zaman gerçekten geçiyor mu?” diye soruyor; sevgilisi uykulu uykulu cevap veriyor.",
+"labels": [
+"Derin sohbetler bizde günün hangi saatinde en güzel akar?"
+]
+},
+{
+"id": "w140_bb_dr_02",
+"pack": "derin",
+"game": "red_green",
+"prompt": "Biri, çocukluğundan kalan bir korkusunu yıllar sonra ilk kez sevgilisine anlatıyor.",
+"labels": [
+"Bana henüz anlatmadığın ama bir gün anlatmak istediğin bir şey var mı?"
+]
+}
+]

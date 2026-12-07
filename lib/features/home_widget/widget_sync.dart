@@ -538,7 +538,7 @@ List<TodayWidgetFace> todayWidgetFaces(
   ]);
   final open = <TodayWidgetFace Function(int index, int count)>[];
   final item = payload.item;
-  if (item != null && !item.status.myAnswered && !payload.locked('question')) {
+  if (item != null && !item.status.myAnswered) {
     open.add(
       (i, n) => TodayWidgetFace(
         slot: 'question',
@@ -558,7 +558,6 @@ List<TodayWidgetFace> todayWidgetFaces(
     ('game', rounds?.game, l10n.todayGameLabel, 2),
   ]) {
     if (r == null || r.total == 0 || r.myAnswered >= r.total) continue;
-    if (payload.locked(slot)) continue;
     final DailyRound round = r;
     final topic = round.packTitle?.resolve(language);
     open.add(

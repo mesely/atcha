@@ -90,11 +90,6 @@ final accessProvider = Provider<AtchaAccess?>(
   (ref) => ref.watch(entitlementProvider).value?.access,
 );
 
-/// Keşfet's discovery is locked (the free plan). False while unknown.
-final exploreLockedProvider = Provider<bool>(
-  (ref) => ref.watch(accessProvider) == AtchaAccess.free,
-);
-
 final isPremiumProvider = Provider<bool>(
   (ref) => ref.watch(entitlementProvider).value?.isPremium ?? false,
 );

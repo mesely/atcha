@@ -193,22 +193,15 @@ List<TopicSuggestion> suggestTopics(ReviewState state, {int max = 3}) {
   return out;
 }
 
-/// A month in a few descriptive lines. No score, no verdict.
+/// A month in a few descriptive lines. No score, no verdict. (The words and
+/// the best moment are among the questions and answers, shown on their own.)
 @immutable
 class ReviewSummary {
   const ReviewSummary({
-    this.words = const [],
-    this.bestMoment,
     this.apart = const [],
     this.promises = const [],
     this.topic,
   });
-
-  /// The words both shared, yours first.
-  final List<CardWord> words;
-
-  /// The best moment as each of you wrote it.
-  final RevealEntry? bestMoment;
 
   /// The hearts where you stood in different places (items only).
   final List<ReviewItem> apart;
@@ -217,27 +210,14 @@ class ReviewSummary {
   /// The topic you chose, if you did.
   final ReviewItem? topic;
 
-  bool get isEmpty =>
-      words.isEmpty &&
-      bestMoment == null &&
-      apart.isEmpty &&
-      promises.isEmpty &&
-      topic == null;
-
   static ReviewSummary of(ReviewState state, [MonthlyCard? card]) {
-    final sections = buildReveal(state);
-    RevealEntry? moment;
-    final apart = <ReviewItem>[];
-    for (final s in sections) {
-      for (final e in s.entries) {
-        if (revealGroupOf(e.item) == RevealGroup.moment) moment = e;
-        if (e.vantage == Vantage.apart) apart.add(e.item);
-      }
-    }
+    final apart = [
+      for (final s in buildReveal(state))
+        for (final e in s.entries)
+          if (e.vantage == Vantage.apart) e.item,
+    ];
     final topicKey = state.topic;
     return ReviewSummary(
-      words: card?.words ?? _wordsOf(sections),
-      bestMoment: moment,
       apart: apart,
       promises: card?.promises ?? const [],
       topic: topicKey == null || topicKey == 'none'
@@ -245,16 +225,59 @@ class ReviewSummary {
           : reviewItemOf(topicKey),
     );
   }
+}
 
-  static List<CardWord> _wordsOf(List<RevealSection> sections) => [
-    for (final s in sections)
-      if (s.group == RevealGroup.word)
-        for (final e in s.entries) ...[
-          if (e.mine.body != null) CardWord(mine: true, text: e.mine.body!),
-          if (e.theirs.body != null)
-            CardWord(mine: false, text: e.theirs.body!),
-        ],
+/// Every question both of you answered and shared, side by side, in the
+/// reveal's warm-first order (the small promises have their own place).
+List<RevealEntry> answeredTogether(List<RevealSection> sections) => [
+  for (final s in sections)
+    for (final e in s.entries)
+      if (e.item.modality != ReviewModality.request) e,
+];
+
+/// A postcard's questions and both answers, as the Biz list carries them.
+List<RevealEntry> cardEntries(MonthlyCard card) {
+  final mine = {for (final a in card.myAnswers) a.key: a};
+  final theirs = {for (final a in card.theirAnswers) a.key: a};
+  final keys = [
+    ...card.plan,
+    for (final k in mine.keys)
+      if (!card.plan.contains(k)) k,
   ];
+  return answeredTogether(
+    buildReveal(
+      ReviewState(
+        month: card.month,
+        plan: keys,
+        mine: [for (final k in keys) ?mine[k]],
+        theirs: [for (final k in keys) ?theirs[k]],
+      ),
+    ),
+  );
+}
+
+/// The one question a keepsake shows: the topic you chose to talk about,
+/// else the month's word, else the best moment, else the first one.
+RevealEntry? featuredEntry(MonthlyCard card) {
+  final entries = cardEntries(card);
+  if (entries.isEmpty) return null;
+  for (final key in [card.topic, 'opn_01', 'opn_02']) {
+    for (final e in entries) {
+      if (e.item.key == key) return e;
+    }
+  }
+  return entries.first;
+}
+
+/// What one answer says, as words: a heart's word, the chosen option, or
+/// what was written.
+String answerText(ReviewItem item, ReviewAnswer a) {
+  if (item.isHeart) return heartWords[((a.heart ?? 1) - 1).clamp(0, 4)];
+  if (item.isChoice) {
+    final i = a.choice ?? -1;
+    return i >= 0 && i < item.options.length ? item.options[i] : '';
+  }
+  return a.body ?? '';
 }
 
 /// The postcard for a review, built from what you can see of it: the words

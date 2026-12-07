@@ -3,7 +3,6 @@ import 'package:atcha/features/dates/presentation/date_ideas_screen.dart';
 import 'package:atcha/features/play/domain/game_session.dart';
 import 'package:atcha/features/play/presentation/game_screen.dart';
 import 'package:atcha/features/play/presentation/hub/explore_blocks.dart';
-import 'package:atcha/features/play/presentation/hub/play_visuals.dart';
 import 'package:atcha/features/play/presentation/play_screen.dart';
 import 'package:atcha/features/play/presentation/session_screen.dart';
 import 'package:atcha/features/question/domain/activity_item.dart';
@@ -199,7 +198,8 @@ void main() {
         expect(kit.play.started.single.pack, 'derin');
         expect(kit.play.started.single.clientId, isNotEmpty);
         expect(find.text('Bugünlük ücretsiz turlar bitti.'), findsOneWidget);
-        expect(find.text("Atcha+'a bakın"), findsOneWidget);
+        // No way to a paywall: the server's words are the whole answer.
+        expect(find.textContaining('Atcha+'), findsNothing);
         await tester.pump(const Duration(seconds: 1));
       },
     );
@@ -235,7 +235,7 @@ void main() {
       expect(find.textContaining('Beş soru'), findsNothing);
     });
 
-    testWidgets('locked topics stay visible but cannot be chosen', (
+    testWidgets('every topic is offered, with no lock or paywall', (
       tester,
     ) async {
       await pumpPlay(
@@ -244,8 +244,9 @@ void main() {
         const GameScreen(gameTypeId: 'predict'),
       );
       await openThemes(tester);
+      expect(find.text('Derin'), findsOneWidget);
       expect(find.text('Para'), findsOneWidget);
-      expect(find.byType(LockDot), findsNWidgets(2));
+      expect(find.textContaining('Atcha+'), findsNothing);
     });
 
     testWidgets('without a partner the action is the invite', (tester) async {
@@ -363,12 +364,10 @@ void main() {
       expect(find.byType(FamilyRow), findsNothing);
     });
 
-    testWidgets('premium couples see no free-tier note', (tester) async {
-      final kit = PlayKit(
-        play: FakePlayRepository(catalog: PlayFixtures.catalog(premium: true)),
-      );
-      await pumpPlay(tester, kit, const PlayScreen());
+    testWidgets('no free-tier note and no Atcha+ badge', (tester) async {
+      await pumpPlay(tester, PlayKit(), const PlayScreen());
       expect(find.textContaining('Ücretsiz planda'), findsNothing);
+      expect(find.textContaining('Atcha+'), findsNothing);
     });
   });
 

@@ -60,37 +60,26 @@ void main() {
     Milestone m(MilestoneKind kind, [int value = 0]) =>
         Milestone(kind: kind, date: DateTime.utc(2025, 4, 19), value: value);
 
-    test('Turkish numerals and labels', () {
+    test('Turkish numerals and titles', () {
       String both(Milestone x) =>
-          '${milestoneNumeral(tr, x)} ${milestoneLabel(tr, x)}';
-      expect(both(m(MilestoneKind.dayCount, 100)), '100. gününüz');
-      expect(both(m(MilestoneKind.anniversary, 2)), '2. yılınız');
+          '${milestoneNumeral(tr, x)} | ${milestoneTitle(tr, x)}';
+      expect(both(m(MilestoneKind.dayCount, 100)), '100. | Birlikte 100 gün');
+      expect(both(m(MilestoneKind.anniversary, 2)), '2. | 2. yılınız');
       expect(
         both(m(MilestoneKind.answersTogether, 50)),
-        '50 soruyu birlikte cevapladınız',
+        '50 | Bu kadar soruyu birlikte cevapladınız',
       );
-      expect(both(m(MilestoneKind.firstAnswer)), 'İlk cevabınız');
-      expect(both(m(MilestoneKind.onThisDay, 1)), '1 yıl önce bugün');
-      expect(
-        both(m(MilestoneKind.storyStart, 1)),
-        '1. gün · Hikâyeniz başladı',
-      );
+      expect(both(m(MilestoneKind.firstAnswer)), 'İlk | İlk cevabınız');
+      expect(both(m(MilestoneKind.onThisDay, 1)), '1 yıl | 1 yıl önce bugün');
+      expect(both(m(MilestoneKind.storyStart, 1)), '1. | Hikâyeniz başladı');
       expect(
         both(m(MilestoneKind.connected, 525)),
-        "525. gün · Atcha'da buluştunuz",
+        '2025 | Atcha’da buluştunuz',
       );
-      expect(both(m(MilestoneKind.connected)), "2025 Atcha'da buluştunuz");
+      expect(both(m(MilestoneKind.connected)), '2025 | Atcha’da buluştunuz');
     });
 
-    test('English', () {
-      expect(
-        milestoneLabel(en, m(MilestoneKind.anniversary, 1)),
-        'year together',
-      );
-      expect(
-        milestoneLabel(en, m(MilestoneKind.connected, 1)),
-        'Day one · you joined Atcha HS together',
-      );
+    test('English numerals', () {
       expect(milestoneNumeral(en, m(MilestoneKind.onThisDay, 2)), '2 years');
     });
   });

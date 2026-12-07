@@ -97,14 +97,6 @@ void main() {
       expect(RailState.both.lineBelow, 1);
       expect(RailState.both.lineAbove, 1);
     });
-
-    test('a locked step never takes the current dot', () {
-      expect(todayRailStates([o, o, o], locked: {0}), [
-        RailState.upcoming,
-        RailState.current,
-        RailState.upcoming,
-      ]);
-    });
   });
 
   group('the day\'s card', () {
@@ -125,7 +117,9 @@ void main() {
       // The warm-up is a game, by its name.
       expect(find.text('Isınma · Hızlı Tur'), findsOne);
       expect(find.text('Isınmayla başla'), findsOne);
-      // The journey step is inside the card: a thing to talk about.
+      // The question is what comes after the warm-up, and says so.
+      expect(find.text('Isınmadan sonra'), findsOne);
+      // The journey step is inside the card, a way into its guide session.
       expect(
         find.descendant(
           of: find.byKey(const ValueKey('today-flow')),
@@ -134,8 +128,14 @@ void main() {
         findsOne,
       );
       expect(find.text('İlk buluşmanın bir ayrıntısı'), findsOne);
-      expect(find.byKey(const ValueKey('today-journey-cta')), findsNothing);
-      expect(find.text('Bugünün konusu: Anılar'), findsOne);
+      expect(find.text('Birlikte yap'), findsOne);
+      // What the day is about, in its own words, on one line.
+      expect(find.text('Birlikte biriktirdiklerimiz'), findsOne);
+      expect(
+        find.bySemanticsLabel('Bugünün konusu: Birlikte biriktirdiklerimiz'),
+        findsOne,
+      );
+      expect(find.textContaining('Bugünün konusu'), findsNothing);
       // No counts, durations or reassurance.
       for (final s in ['adım', 'acele', 'kart', ' dk', 'mühür', 'bekleniyor']) {
         expect(find.textContaining(s), findsNothing, reason: s);
@@ -195,39 +195,10 @@ void main() {
         findsOne,
       );
       expect(_path(tester), everyElement(RailState.both));
-      expect(find.text('Bugünü birlikte tamamladınız.'), findsOne);
+      expect(find.text('Bugün ikiniz de anlattınız.'), findsOne);
       expect(find.byKey(const ValueKey('today-flow-cta')), findsNothing);
       expect(find.byKey(const ValueKey('today-tomorrow')), findsOne);
       expect(find.byType(MonthlyReviewTodayLine), findsOne);
-    });
-  });
-
-  group('free plan', () {
-    testWidgets('everything on Today is open; nothing asks for Atcha+', (
-      tester,
-    ) async {
-      final raw = Fixtures.todayPayload().toJson();
-      final payload = TodayPayload.fromJson({
-        ...raw,
-        'today': {
-          ...(raw['today'] as Map),
-          'rounds': rounds(),
-          'journey': journey(),
-          'access': const {
-            'state': 'free',
-            'order': ['quiz', 'question', 'game'],
-            'free_slot': 'question',
-            'free_slots': ['quiz', 'question', 'journey'],
-            'locked': <String>[],
-          },
-        },
-      });
-      final env = await _env(payload);
-      await pumpScreen(tester, env.scope(const TodayScreen()));
-      await tester.pump(const Duration(seconds: 1));
-      expect(_path(tester).first, RailState.current);
-      expect(find.text('Isınmayla başla'), findsOne);
-      expect(find.textContaining('Atcha+ ile açılır'), findsNothing);
     });
   });
 
@@ -255,20 +226,13 @@ void main() {
       expect(find.byType(TodayWeekStrip), findsNothing);
     });
 
-    test('the payload reads the week and the open slots of the free plan', () {
+    test('the payload reads the week', () {
       final w = TodayWeek.fromJson(const {
         'start': '2026-11-09',
         'days': [true, false, false, false, false, false, false],
       });
       expect(w.start, DateTime(2026, 11, 9));
       expect(w.days.first, isTrue);
-      final a = TodayAccess.fromJson(const {
-        'state': 'free',
-        'free_slots': ['quiz', 'question'],
-        'locked': ['game'],
-      });
-      expect(a.freeSlots, {'quiz', 'question'});
-      expect(a.locked, {'game'});
     });
 
     test('the payload reads the journey step and the topic', () {
@@ -278,7 +242,21 @@ void main() {
       final p = TodayPayload.fromJson(raw);
       expect(p.journey!.title.resolve('tr'), 'İlk buluşmanın bir ayrıntısı');
       expect(p.topic!.title.resolve('tr'), 'Anılar');
+      expect(p.topic!.describe('tr'), 'Birlikte biriktirdiklerimiz');
       expect(p.topic!.game, 'hizli_tur');
     });
+  });
+
+  test('a folded answer is cut between words', () {
+    const text =
+        'Geçen kış elektrikler kesildiğinde mum ışığında makarna '
+        'yaptığımız akşam.';
+    InlineSpan span(String t) =>
+        TextSpan(text: t, style: const TextStyle(fontSize: 14));
+    expect(wordClip('Kısa.', span, maxWidth: 300, maxLines: 1), 'Kısa.');
+    final cut = wordClip(text, span, maxWidth: 160, maxLines: 1);
+    expect(cut, endsWith('…'));
+    final kept = cut.substring(0, cut.length - 1).split(' ');
+    expect(text.split(' ').take(kept.length).toList(), kept);
   });
 }

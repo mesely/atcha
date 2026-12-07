@@ -15,11 +15,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../fakes/cast_faces.dart';
 import '../../helpers/board_shot.dart';
 import '../../helpers/golden.dart';
 import '../../helpers/pump.dart';
 import 'fake_review_repository.dart';
-import 'mementos_test.dart' show card, journey, pumpMementos;
+import 'mementos_test.dart' show card, journey, october, pumpMementos;
 import 'review_harness.dart';
 
 class _FakeYear implements YearRepository {
@@ -310,7 +311,10 @@ void main() {
         device: AtchaDevice.standard.withHeight(2200, name: 'tall'),
         variant: variant,
         forGolden: true,
+        // The fixture couple with the pictures they chose.
+        extra: castFaces(),
       );
+      await precacheCastFaces(tester);
       await settle(tester, 8);
       await golden(tester, 'kartpostal', variant);
     });
@@ -409,14 +413,8 @@ void main() {
     testWidgets('Hatıralarımız$look', (tester) async {
       final repo = FakeMonthlyReviewRepository()
         ..cardList = [
-          card(
-            10,
-            words: const [
-              CardWord(mine: true, text: 'Yoğun'),
-              CardWord(mine: false, text: 'Tatlı'),
-            ],
-          ),
-          card(9, seal: SealLevel.half, scene: 'picnic'),
+          october(),
+          card(9, seal: SealLevel.half, scene: 'picnic', topic: 'tme_02'),
         ];
       await pumpMementos(
         tester,

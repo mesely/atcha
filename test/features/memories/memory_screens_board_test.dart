@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../fakes/biz_fixtures.dart';
+import '../../fakes/cast_faces.dart';
 import '../../fakes/fake_round4_repositories.dart';
 import '../../fakes/fake_session_repository.dart';
 import '../../fakes/fake_us_repository.dart';
@@ -44,6 +45,25 @@ Future<void> _settle(WidgetTester tester) async {
   }
 }
 
+/// Both people's sealed capsules, as `capsule_json` lists them.
+List<CapsuleInfo> _sealedOf(CapsuleInfo? mine, CapsuleInfo? partner) =>
+    [
+      for (final (c, own) in [(mine, true), (partner, false)])
+        if (c != null && c.sealed)
+          CapsuleInfo(
+            id: c.id,
+            opensOn: c.opensOn,
+            hasPhoto: c.hasPhoto,
+            ready: c.ready,
+            daysLeft: c.daysLeft,
+            mine: own,
+          ),
+    ]..sort(
+      (a, b) => a.opensOn == null || b.opensOn == null
+          ? 0
+          : a.opensOn!.compareTo(b.opensOn!),
+    );
+
 class _Capsules implements CapsuleRepository {
   _Capsules({this.mine, this.partner, this.opened = const []});
 
@@ -55,6 +75,7 @@ class _Capsules implements CapsuleRepository {
     today: DateTime(2026, 10, 14),
     mine: mine,
     partner: partner,
+    sealed: _sealedOf(mine, partner),
     opened: opened,
   );
 
@@ -85,11 +106,15 @@ void main() {
         final kit = SpaceKit();
         await pumpScreen(
           tester,
-          await kit.wrap(const MemoryDetailScreen(memoryId: 'm-1')),
+          await kit.wrap(
+            const MemoryDetailScreen(memoryId: 'm-1'),
+            extra: castFaces(),
+          ),
           device: AtchaDevice.standard.withHeight(1300),
           variant: variant,
           forGolden: true,
         );
+        await precacheCastFaces(tester);
         await _settle(tester);
         expect(tester.takeException(), isNull);
         await _golden(tester, 'memory_detail_$name');
@@ -109,11 +134,15 @@ void main() {
         );
         await pumpScreen(
           tester,
-          await kit.wrap(const MemoryDetailScreen(memoryId: 'm-2')),
+          await kit.wrap(
+            const MemoryDetailScreen(memoryId: 'm-2'),
+            extra: castFaces(),
+          ),
           device: AtchaDevice.standard.withHeight(1000),
           variant: variant,
           forGolden: true,
         );
+        await precacheCastFaces(tester);
         await _settle(tester);
         expect(tester.takeException(), isNull);
         await _golden(tester, 'memory_detail_words_$name');
@@ -122,11 +151,12 @@ void main() {
       testWidgets('editor, new', (tester) async {
         await pumpScreen(
           tester,
-          await SpaceKit().wrap(const MemoryEditorScreen()),
+          await SpaceKit().wrap(const MemoryEditorScreen(), extra: castFaces()),
           device: AtchaDevice.standard.withHeight(1400),
           variant: variant,
           forGolden: true,
         );
+        await precacheCastFaces(tester);
         await _settle(tester);
         expect(tester.takeException(), isNull);
         await _golden(tester, 'memory_editor_new_$name');
@@ -148,6 +178,7 @@ void main() {
           variant: variant,
           forGolden: true,
         );
+        await precacheCastFaces(tester);
         await _settle(tester);
         expect(tester.takeException(), isNull);
         await _golden(tester, 'saved_$name');
@@ -168,6 +199,7 @@ void main() {
           variant: variant,
           forGolden: true,
         );
+        await precacheCastFaces(tester);
         await _settle(tester);
         expect(tester.takeException(), isNull);
         await _golden(tester, 'saved_empty_$name');
@@ -179,6 +211,7 @@ void main() {
           ProviderScope(
             overrides: [
               ...await PlayKit().overrides(),
+              ...castFaces(),
               capsuleRepositoryProvider.overrideWithValue(_Capsules()),
             ],
             child: const CapsuleScreen(),
@@ -187,8 +220,10 @@ void main() {
           variant: variant,
           forGolden: true,
         );
+        await precacheCastFaces(tester);
         await _settle(tester);
         await tester.tap(find.byKey(const ValueKey('capsule-write')));
+        await precacheCastFaces(tester);
         await _settle(tester);
         expect(tester.takeException(), isNull);
         await _golden(tester, 'capsule_write_$name');
@@ -200,6 +235,7 @@ void main() {
           ProviderScope(
             overrides: [
               ...await PlayKit().overrides(),
+              ...castFaces(),
               capsuleRepositoryProvider.overrideWithValue(
                 _Capsules(
                   mine: CapsuleInfo(
@@ -226,9 +262,67 @@ void main() {
           variant: variant,
           forGolden: true,
         );
+        await precacheCastFaces(tester);
         await _settle(tester);
         expect(tester.takeException(), isNull);
         await _golden(tester, 'capsule_sealed_$name');
+      }, tags: 'golden');
+
+      testWidgets('capsule, both sealed', (tester) async {
+        await pumpScreen(
+          tester,
+          ProviderScope(
+            overrides: [
+              ...await PlayKit().overrides(),
+              ...castFaces(),
+              capsuleRepositoryProvider.overrideWithValue(
+                _Capsules(
+                  mine: CapsuleInfo(
+                    id: 'm1',
+                    opensOn: DateTime(2027, 2, 14),
+                    hasPhoto: true,
+                    ready: false,
+                    daysLeft: 123,
+                  ),
+                  partner: CapsuleInfo(
+                    id: 'p1',
+                    opensOn: DateTime(2026, 12, 24),
+                    hasPhoto: false,
+                    ready: false,
+                    daysLeft: 71,
+                  ),
+                ),
+              ),
+            ],
+            child: const CapsuleScreen(),
+          ),
+          variant: variant,
+          forGolden: true,
+        );
+        await precacheCastFaces(tester);
+        await _settle(tester);
+        expect(find.textContaining('24 Aralık’ta açılır'), findsOneWidget);
+        expect(find.textContaining('14 Şubat 2027’de açılır'), findsOneWidget);
+        expect(find.byKey(const ValueKey('capsule-write')), findsNothing);
+        // Each capsule wears its author's own face: Selman (you) Selo,
+        // Hilal Hilo. Only your own row has the small menu.
+        expect(
+          faceAssetBeside(tester, 'Sen yazdın'),
+          'assets/atcha/cast/avatar_selo.webp',
+        );
+        expect(
+          faceAssetBeside(tester, 'Hilal yazdı'),
+          'assets/atcha/cast/avatar_hilo.webp',
+        );
+        expect(
+          find.descendant(
+            of: find.byKey(const ValueKey('capsule-mine')),
+            matching: find.byKey(const ValueKey('capsule-more')),
+          ),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
+        await _golden(tester, 'capsule_list_$name');
       }, tags: 'golden');
     });
   }

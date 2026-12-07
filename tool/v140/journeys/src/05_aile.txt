@@ -1,0 +1,238 @@
+# Sesli Yolculuklar r1 — aile, kayın aile, evlilik, düğün, gelenek.
+
+== aile
+
+@bit gs_aile_01 thread=bayram_sofrasi_taklidi frame=sofra_taklidi score=91
+title: Bizim sofrada kim ne der?
+sub: Ailenizin bir bayram sofrasını, herkesin sesiyle tek başınıza canlandırmaya ne dersiniz?
+read: Her ailenin bir sofra düzeni vardır: hep geç kalan bir amca, “Yesene!” diyen bir teyze, telefondan başını kaldırmayan bir kuzen.
+do: Tek kişilik sofra | Biriniz ailesinin bir bayram sofrasını tek başına canlandırsın; herkesi kendi sesiyle ve en sık söylediği cümleyle konuştursun. Diğeri kimin kim olduğunu tahmin etsin. Sonra sıra öbürünün sofrasına geçsin.
+ask text: Onun tek kişilik sofrasında en çok kimin taklidi tuttu?
+
+@bit gs_aile_02 thread=aile_kadrosu frame=kadro score=90
+title: Ailemin maç kadrosu
+sub: Ailenizi bir futbol takımı gibi, mevkileriyle birbirinize tanıtmaya ne dersiniz?
+read: Her ailenin bir kalecisi, bir golcüsü, bir de hep yedek kulübesinde oturanı vardır. Bu akşam kadrolar açıklanıyor.
+do: Kadro açıklaması | Biriniz ailesini maç öncesi kadro açıklayan bir spiker gibi tanıtsın: “Kalede babam, hiçbir şey kaçırmaz! Orta sahada annem, oyunu o kurar…” Diğeri teknik direktör gibi sorular sorsun ve en sonda kendisine kadroda nasıl bir mevki düştüğünü öğrensin. Sonra sıra öbürünün kadrosuna geçsin.
+ask text: Onun ailesinin kadrosunda sana verdiği mevki neydi, nasıl geldi?
+
+@bit gs_aile_03 thread=cocukluk_evi_turu frame=muze score=90
+title: Çocukluk evinde müze turu
+sub: Birbirinizi çocukluk evinizde bir müze rehberi gibi gezdirmeye ne dersiniz?
+read: Çocukluk evinin her köşesi küçük bir müze gibidir. Bu akşam rehber de müzenin sahibi de sizsiniz.
+do: Müze turu | Biriniz rehber olsun ve öbürünü çocukluk evinde gezdirsin: “Bu salonda, küçükken bütün halıyı boyadığım o meşhur günü görüyorsunuz…” Ziyaretçi sorular sorabilir, bir eşyanın önünde durmak isteyebilir. Sonra sıra öbürünün müzesine geçsin.
+ask text: Onun çocukluk evinde en çok hangi odada kalmak isterdin?
+
+@bit gs_aile_04 thread=aile_efsanesi frame=meddah score=90
+title: Meddah anlatıyor
+sub: Ailenizin efsane hikâyesini bir meddah gibi, herkesi konuşturarak anlatmaya ne dersiniz?
+read: Meddahlar kahvehanede tek başına bütün karakterleri konuştururdu; elinde bir mendil, omzunda bir sopa. Her ailenin de onlara layık bir efsanesi vardır.
+do: Hikâye başlıyor | Biriniz meddah olsun ve ailesinin efsane hikâyesini anlatsın: kahramanı kim, nerede oldu, herkes ne dedi? Her karakterin sesini değiştirsin. Diğeri kahvehanedeki dinleyici gibi “Eee, sonra?” diye araya girsin. Sonra sıra öbürünün efsanesine geçsin.
+ask text: Onun anlattığı aile efsanesinde en çok hangi kahramanı sevdin?
+
+@bit gs_aile_07 thread=aile_tarifi frame=tarif score=91
+title: Göz kararı
+sub: Ailenizin meşhur bir yemeğinin tarifini, onu yapan kişinin sesiyle vermeye ne dersiniz?
+read: Aile tariflerinde ölçü olmaz: “Göz kararı kızım, bir tutam, kıvamına gelince anlarsın.” Asıl sır, tarifi yapan kişidedir.
+do: Mutfak | Biriniz ailesinin meşhur bir yemeğini, onu yapan kişinin sesiyle ve tavrıyla anlatsın: hangi tencere, hangi şarkı, hangi tembih. Diğeri çırak gibi sorular sorsun: “Ne zaman kıvamına gelir?” Sonra sıra öbürünün aile tarifine geçsin.
+ask text: Onun aile tarifinde, o evi en çok anlatan püf noktası neydi?
+
+@full gs_aile_y01 thread=ceyiz_sandigi frame=ceyiz_sandigi score=90
+title: Bizim sandığımız
+sub: Ailelerinizin sandığından aldıklarınızı tanıtıp kendi sandığınızı doldurmaya ne dersiniz?
+read: Eskiden yeni bir ev kurulurken bir sandık hazırlanırdı. Bu akşam sandığa eşya değil, ailelerden gelen alışkanlıklar giriyor.
+do: Sandık açılıyor | Biriniz ailesinin sandığından bir alışkanlık, bir tarif ya da bir gelenek çıkarsın ve çeyiz serer gibi gururla tanıtsın: “Bu da annemin pazar kahvaltısı, el emeği.” Diğeri de kendi ailesinin sandığından bir şey çıkarsın.
+do: Sandıkta kalacaklar | Şimdi sırayla, eski sandıkta kalmasını istediğiniz bir şeyi de nazikçe söyleyebilirsiniz; suçlamadan, yalnızca yanınıza almak istemediğiniz için.
+do: Bizim sandık | Son olarak ikinizin sandığından birer şey seçip kendi sandığınıza koyabilirsiniz; bir de ikinizin icadı olan yeni bir şey.
+ask text: Onun ailesinin sandığından çıkardığı hangi şeyi sizin sandığınıza koymak istersin?
+
+== kayin_aile
+
+@bit gs_kayin_aile_01 thread=bayram_ziyareti_provasi frame=bayram_sorulari score=90
+title: Ee, ne zaman?
+sub: Bayram ziyaretindeki o meşhur soruları sorup gülerek cevap vermeyi prova etmeye ne dersiniz?
+read: “Ee, ne zaman evleniyorsunuz?”, “Ee, çocuk ne zaman?”, “Ee, maaşlar nasıl?” Her bayramın bir “Ee”si vardır.
+do: Bayram provası | Biriniz kendi ailesinden meraklı bir akrabayı canlandırsın ve o meşhur soruları sorsun; diğeri tatlı, kısa ve gülümseten cevaplar bulsun. Sonra roller değişsin. Sonunda ikinizin de rahatça söyleyebileceği ortak bir cevap seçilebilir.
+ask text: Provada onun bulduğu en işe yarar cevap hangisiydi?
+
+@bit gs_kayin_aile_02 thread=anne_baba_karsilamasi frame=aileden_ses score=90
+title: Hoş geldin evladım
+sub: Kendi annenizin ya da babanızın öbürünü kapıda karşılayışını taklit etmeye ne dersiniz?
+read: “Hoş geldin evladım, aç mısın?” Her ebeveynin kapıda kendine has bir karşılama töreni vardır.
+do: Kapıda karşılama | Biriniz kendi annesinin ya da babasının öbürünü kapıda karşılayışını taklit etsin: ilk cümle, ilk soru, ilk ikram. Diğeri o sahneyi kendisi gibi oynasın. Sonra sıra öbürünün ailesine geçsin.
+ask text: Onun taklidinde ailesini en çok ele veren cümle hangisiydi?
+
+@bit gs_kayin_aile_05 thread=bayram_diplomasisi frame=diplomasi score=90
+title: Bayram diplomasisi
+sub: Ailelerin bayram davetlerini, birer diplomat gibi müzakere masasına yatırmaya ne dersiniz?
+read: Bayram yaklaşırken davetler her yönden gelir. Bu akşam müzakere masasında diplomatlar var.
+do: Zirve | Biriniz bir ailenin, diğeri öbür ailenin diplomatı olsun; bayramı nasıl paylaşacağınızı resmî ve abartılı bir diplomasi diliyle müzakere edilsin: “Heyetimiz bayramın ilk sabahını talep ediyor; karşılığında baklava önerebiliriz.” Sonunda ortak bir bildiri okunsun.
+ask text: Onun diplomat olarak masaya koyduğu en tatlı teklif neydi?
+
+@bit gs_kayin_aile_07 thread=sevgi_kilavuzu frame=kilavuz score=91
+title: Ailemin sevgi kılavuzu
+sub: Ailenizin sevgisini nasıl gizlice gösterdiğini bir kullanım kılavuzu gibi okumaya ne dersiniz?
+read: Bazı aileler “Seni seviyorum” demez; arabanın lastiğine bakar, tabağa bir köfte daha koyar. Bu dili bilmeyen için bir kılavuz şart.
+do: Kılavuz | Biriniz kendi ailesinin sevgi kılavuzunu okusun: “Babam: sevgisini arabanın yağını kontrol ederek gösterir. Annem: ‘Üşüme’ dediğinde aslında ‘Seni çok seviyorum’ der.” Diğeri sorular sorsun. Sonra kılavuzu öbürü okusun.
+ask text: Onun ailesinin sevgisini gösterme biçimlerinden hangisi seni en çok şaşırttı?
+
+@bit gs_kayin_aile_08 thread=komsuya_ovgu frame=komsuya_ovgu score=91
+title: Bizim gelin, bizim damat
+sub: Annenizi ya da babanızı oynayıp komşulara öbürünü överken canlandırmaya ne dersiniz?
+read: Anneler ve babalar komşularla konuşurken övünmeyi çok sever: “Bizim gelin var ya…”, “Bizim damat öyle değildir…”
+do: Kapı önü | Biriniz kendi annesini ya da babasını oynasın ve komşulara öbürünü gururla anlatsın: hangi huyunu sever, kime benzetir, neyini hep anlatır? Övülen yan odada duymuyormuş gibi yapsın. Sonra sıra öbürünün ailesine geçsin.
+ask text: Onun anne ya da babasının ağzından seni överken söylediği hangi şey seni gülümsetti?
+
+@full gs_kayin_aile_y01 thread=pazar_ziyareti_operasyonu frame=operasyon score=90
+title: Operasyon: pazar ziyareti
+sub: Aile ziyaretini bir görev brifingiyle hazırlayıp sahada prova etmeye ne dersiniz?
+read: Her aile ziyareti küçük bir görevdir: hassas konular, güvenli bölgeler, övülmesi gereken bir tatlı. Bu akşam brifing var.
+do: Brifing | Ailesine gidilecek olan, komutan gibi brifing versin: kim kimdir, hangi konu tehlikeli, hangi konu herkesi mutlu eder, hangi tatlı övülmeli. Diğeri soru sorsun; ikinize ait gizli bir destek işareti de belirlensin.
+do: Saha | Şimdi ziyaret oynansın: brifingi veren ailesinden birkaç kişiyi canlandırsın, diğeri öğrendiklerini kullansın. Zor bir anda gizli işaret denensin.
+do: Sıra öbüründe | Sonra roller değişsin ve öbürünün ailesine operasyon düzenlensin.
+ask text: Onun brifinginde ailesi hakkında öğrendiğin en işe yarar bilgi neydi?
+
+== evlilik
+
+@bit gs_evlilik_01 thread=yil_donumu_konusmasi frame=kadeh_konusmasi score=90
+title: Yıllar sonraki yıl dönümü
+sub: Yıllar sonraki bir yıl dönümünde yapılacak kadeh konuşmasını şimdiden yapmaya ne dersiniz?
+read: Yıllar sonra, kalabalık bir sofrada biri kadeh kaldırıyor ve sizin hikâyenizi anlatıyor. O kişi sizsiniz.
+do: Yıl dönümü konuşması | Biriniz yıllar sonraki bir yıl dönümünde kalkıp konuşma yapıyormuş gibi anlatsın: neler yaşadınız, neye birlikte güldünüz, neyi birlikte aştınız? Bu “gelecek anılar” hayalî ama çok tanıdık olsun. Diğeri dinlesin, sonra kendi konuşmasını yapsın.
+ask text: Onun konuşmasında en çok hangi “gelecek anı” içini ısıttı?
+
+@bit gs_evlilik_04 thread=yasli_cift_tavsiyesi frame=yaslilik score=90
+title: Yaşlı çiftin tavsiyeleri
+sub: Yıllardır evli, bilge ve biraz huysuz bir çift gibi gençlere tavsiye vermeye ne dersiniz?
+read: Yıllardır evli çiftlerin tavsiyeleri hem bilge hem komiktir: “Kızgınken yatma, ama aç da yatma.”
+do: Bilge çift | Bu akşam ikiniz yıllardır evli, bilge ve biraz huysuz bir çiftsiniz. Sırayla gençlere tavsiyeler verebilir, araya birbirinize takılmayı da serpiştirebilirsiniz; tavsiyelerin içine gerçek düşünceleriniz de gizlenebilir.
+ask text: Onun verdiği tavsiyelerden hangisini gerçekten tutmak istersin?
+
+@bit gs_evlilik_05 thread=pazar_sabahi_sitcom frame=sitcom score=90
+title: Pazar sabahı, seyirci önünde
+sub: Evli bir çiftin pazar sabahını, seyirci kahkahalı bir dizi bölümü gibi oynamaya ne dersiniz?
+read: Pazar sabahları bir çiftin en gerçek hâlini gösterir. Dizilerde bu sahneler hep seyirci kahkahasıyla izlenir.
+do: Çekim başladı | Biriniz güne erkenden başlayan, diğeri yataktan çıkmak istemeyen eş olsun. Sabah kendi akışında oynansın: kahvaltı, gün için plan, küçük bir atışma, bir öpücük. Komik bir replik gelince ikiniz de seyirci kahkahası efektini yapabilirsiniz. Sonra roller değişsin.
+ask text: Onun bu bölümdeki en sevdiğin repliği hangisiydi?
+
+@bit gs_evlilik_06 thread=iliskimizin_rehberi frame=gezi_rehberi score=91
+title: İlişkimizin gezi rehberi
+sub: İlişkinizi ziyarete gelecek turistler için sesli bir gezi rehberi hazırlamaya ne dersiniz?
+read: Her gezi rehberinde yerel gelenekler, dikkat edilmesi gereken bölgeler ve en güzel mevsim yazar. Sizin ilişkinizin rehberi nasıl olurdu?
+do: Rehber okuması | Biriniz rehberin bir bölümünü okusun: “Yerel gelenekler: Pazar sabahları kimse alarm kurmaz. Dikkat: aç olan taraf kolayca sinirlenebilir.” Diğeri yeni bir bölüm eklesin. Sırayla rehberi büyütebilirsiniz.
+ask text: Onun rehbere eklediği hangi “yerel gelenek” en çok hoşuna gitti?
+
+@bit gs_evlilik_08 thread=evlilik_ehliyeti frame=ehliyet_sinavi score=90
+title: Evlilik ehliyeti
+sub: Biriniz ehliyet sınavı görevlisi, öbürü direksiyondaki aday olsun; yollar evliliğin yolları.
+read: Ehliyet sınavında görevli yan koltukta oturur ve her hamleyi not eder. Bu sınavın kavşakları ise biraz farklı.
+do: Direksiyonda | Biriniz görevli olsun ve sorular sorsun: “Kavşakta ikiniz de yorgunsanız geçiş hakkı kimde? Bulaşık makinesi dolmuşsa sinyal veriyor musunuz?” Aday hem cevap versin hem direksiyonu çeviriyormuş gibi yapsın. Sonra roller değişsin.
+ask text: Onun sorularından hangisi aranızdaki gerçek bir kuralı ele verdi?
+
+@full gs_evlilik_y01 thread=yemin_provasi frame=suflor score=90
+title: Yemin provası
+sub: Nikâhta söyleyeceğiniz sözleri, öbürü suflör kulübesinden fısıldarken prova etmeye ne dersiniz?
+read: Bazı çiftler nikâhta kendi sözlerini söyler. İyi bir yeminin içinde hem büyük sözler hem gündelik huylar vardır.
+do: İlk taslak | Biriniz yeminini sesli denesin. Diğeri suflör kulübesinden onun gerçek huylarını hatırlatan ekler fısıldasın: “…ve uykum gelince huysuzlanmayacağım.” Yemin sahibi beğendiklerini eklesin.
+do: Sıra öbüründe | Şimdi roller değişsin; öbürü yeminini denesin, suflör bu kez öbür taraf olsun.
+do: Temiz kopya | Son olarak ikiniz de yemininizin son hâlini suflörsüz, birbirinizin gözüne bakarak söyleyebilirsiniz.
+ask text: Onun yemininin son hâlinde seni en çok duygulandıran söz hangisiydi?
+
+== dugun_nisan
+
+@bit gs_dugun_nisan_01 thread=kiz_isteme_provasi frame=kiz_isteme score=90
+title: Tuzlu kahve
+sub: Kız isteme sahnesini, tuzlu kahvesi ve meşhur cümleleriyle oynamaya ne dersiniz?
+read: Kız istemenin kendine has bir dili vardır: tuzlu kahve, sessiz bekleyişler, o meşhur cümle. Bu akşam provası var.
+do: Sahne | Biriniz kahveyi hazırlayan olsun; fincana ne kadar tuz koyduğunu fısıltıyla anlatsın ve büyüklerin seslerini de o yapsın. Diğeri tuzlu kahveyi içen aday olsun ve yüzünü bozmadan büyüklerin sorularına cevap versin. Sonra roller değişsin.
+ask text: Onun tuzlu kahveyi içerken verdiği cevaplardan hangisi seni güldürdü?
+
+@bit gs_dugun_nisan_02 thread=dugun_konusmasi frame=kadeh_konusmasi score=90
+title: Düğünde kürsüdeki dayı
+sub: Düğününüzde mikrofonu kapan neşeli bir akraba gibi ikiniz için konuşma yapmaya ne dersiniz?
+read: Her düğünde mikrofonu kapıp bırakmayan bir dayı ya da teyze vardır. Bu akşam o mikrofon sizde.
+do: Mikrofon sizde | Biriniz neşeli bir akraba gibi ikiniz için düğün konuşması yapsın: nasıl tanıştınız, onları ilk gördüğünde ne düşündü, en çok neyi takdir ediyor? Diğeri gelin ya da damat olarak dinlesin. Sonra mikrofon el değiştirsin.
+ask text: Onun konuşmasındaki hangi cümle seni en çok güldürdü ya da duygulandırdı?
+
+@bit gs_dugun_nisan_03 thread=ilk_dans_sarkisi frame=mirildanma score=90
+title: İlk dans şarkısı
+sub: İlk dans için önerdiğiniz şarkıyı mırıldanıp birbirinize satmaya ne dersiniz?
+read: İlk dans şarkısı bir düğünün en çok konuşulan kararlarından biridir. Bu akşam adaylar dinleniyor.
+do: Aday şarkılar | Biriniz ilk dans için önerdiği şarkıyı mırıldansın ve neden o şarkı olması gerektiğini anlatsın. Diğeri kendi adayını sunsun. Sonra her şarkıyla birkaç adım atılabilir.
+ask text: Onun şarkısının hikâyesinde seni en çok ne etkiledi?
+
+@bit gs_dugun_nisan_04 thread=nikah_memuru frame=nikah_memuru score=91
+title: Nikâh memurunun ek soruları
+sub: Biriniz nikâh memuru olup “evet” demeden önce öbürüne beklenmedik sorular sorsun.
+read: Nikâh memuru bu kez sadece “Evet mi?” diye sormuyor. Önce birkaç ek sorusu var.
+do: Nikâh masası | Biriniz nikâh memuru olsun ve öbürüne “evet” demeden önce sorsun: “Kumandayı paylaşacak mısınız? Onun en kötü şakasına da gülecek misiniz?” Diğeri tören ciddiyetiyle cevap versin. Sonra roller değişsin.
+ask text: Nikâh memurunun hangi sorusuna onun verdiği cevap hoşuna gitti?
+
+@bit gs_dugun_nisan_05 thread=dugun_fotografcisi frame=fotografci score=90
+title: Düğün fotoğrafçısı
+sub: Biriniz fazla yönlendirici bir düğün fotoğrafçısı olsun, öbürü o pozları vermeye çalışsın.
+read: Düğün fotoğrafçıları her şeyi bilir: “Çeneyi biraz sola, gözler gelecekte, gülümseme doğal!” Bu akşam çekim var.
+do: Poz sırası | Biriniz fotoğrafçı olup öbürüne en komik yönlendirmelerle poz verdirsin: “Şimdi gözler bana, kalpler birbirine!” Diğeri o pozları vermeye çalışsın. Sonra roller değişsin.
+ask text: Onun verdirdiği pozlardan hangisi gerçekten bir fotoğrafa değerdi?
+
+@bit gs_dugun_nisan_06 thread=taki_merasimi frame=taki_anonsu score=90
+title: Takı merasimi anonsu
+sub: Biriniz takı merasiminin anonsçusu olsun, öbürü çağrılan misafirleri oynayıp dilek getirsin.
+read: “Damadın dayısından bir çeyrek altın!” Takı merasimleri anonsçusuz olmaz. Bu akşam takılar hayalî, dilekler gerçek.
+do: Anons | Biriniz anonsçu olsun ve hayalî misafirleri coşkuyla tek tek çağırsın. Diğeri her çağrılan misafir olup öbürüne hayalî bir takı takarken o misafirin ağzından gerçek bir dilekte bulunsun. Sonra roller değişsin.
+ask text: Onun getirdiği takıların yanındaki dileklerden hangisi seni en çok etkiledi?
+
+@full gs_dugun_nisan_y01 thread=hayal_dugunu frame=dugun_dj score=90
+title: Hayalimizdeki düğün
+sub: Hayal ettiğiniz düğünü, girişten son halaya kadar sesle kurmaya ne dersiniz?
+read: Düğün hayalleri bazen çok farklıdır: biri kalabalık bir köy düğünü düşler, öbürü küçük bir bahçe. Bu akşam ikisi de dinleniyor.
+do: Giriş anonsu | Biriniz düğünün sunucusu gibi girişi anons etsin: mekân, ışıklar, giriş müziği, çiftin hangi hâlle içeri girdiği. Diğeri kendi hayalindeki girişi anons etsin.
+do: Masalar | Şimdi sırayla masalardaki misafirleri oynayabilirsiniz: çift hakkında fısıldaşan teyzeler, ağlayan bir arkadaş, pastaya göz diken bir çocuk.
+do: Son halay | Son olarak hayalî bir halayın başında mendili sırayla birbirinize uzatıp düğün gecesinin son dileğini söyleyebilirsiniz.
+ask text: Onun hayalinden kendi düğününüze almak istediğin ayrıntı ne?
+
+== gelenek_degerler
+
+@bit gs_gelenek_degerler_02 thread=bayram_sabahi_rituel frame=bayram_sabahi score=90
+title: Bizim evde bayram sabahı
+sub: Çocukluğunuzdaki bayram sabahlarını, evdekilerin sesleriyle canlandırmaya ne dersiniz?
+read: Bayram sabahının kendine has bir sesi vardır: erken kalkan bir anne, ütülenen gömlekler, kapıdaki ilk misafir.
+do: Bayram sabahı | Biriniz çocukluğundaki bir bayram sabahını, evdekilerin sesleriyle canlandırsın: kim ilk kalkardı, ne pişerdi, kim ne derdi? Diğeri o sabah kapıyı çalan ilk misafir olsun ve evdekilerin sesleriyle karşılansın. Sonra sıra öbürünün bayram sabahına geçsin.
+ask text: Onun bayram sabahından kendi evinize ne almak istersin?
+
+@bit gs_gelenek_degerler_04 thread=torunlara_konusma frame=torunlar score=90
+title: Torunlara bir konuşma
+sub: Yıllar sonra torunlarınıza en çok değer verdiğiniz şeyi anlatmaya ne dersiniz?
+read: Yıllar sonra, bir bayram akşamı, torunlar etrafınızda oturuyor. Onlara hangi değeri bırakmak isterdiniz?
+do: Torunlar dinliyor | Biriniz torunlarına konuşuyormuş gibi, çok değer verdiği bir şeyi bir hikâyeyle anlatsın. Diğeri meraklı ve biraz yaramaz bir torun olup sorular sorsun: “Peki sen hiç kurallara uymadın mı?” Sonra roller değişsin.
+ask text: Onun torunlara bırakmak istediği değer sana nasıl geldi?
+
+@bit gs_gelenek_degerler_06 thread=yeni_gelenek_tellal frame=tellal score=90
+title: Duyduk duymadık demeyin
+sub: Kendinize yeni bir gelenek icat edip onu bir tellal gibi ilan etmeye ne dersiniz?
+read: Eski zamanlarda tellallar meydanda “Duyduk duymadık demeyin!” diye bağırırdı. Bu akşam bir ilanınız var.
+do: İlan | Biriniz ikinize ait yeni bir gelenek önersin: her ilk karda bir yürüyüş, her bayram arifesinde balkonda çay gibi. Diğeri onu bir ayrıntıyla geliştirsin. Sonunda biriniz tellal gibi geleneği bütün mahalleye ilan etsin.
+ask text: Onun geleneğinize kattığı en tatlı ayrıntı neydi?
+
+@bit gs_gelenek_degerler_07 thread=muavin_molasi frame=muavin score=91
+title: Kolonya, mola, memleket
+sub: Otobüs öbürünün memleketine yaklaşırken muavin olup orayı anons etmeye ne dersiniz?
+read: Uzun yol otobüslerinde muavin kolonya döker, molayı ve yaklaşılan şehrin meşhurlarını anons eder. Bu otobüs karşınızdakinin memleketine gidiyor.
+do: Anons | Biriniz muavin olsun ve öbürünün memleketini, ondan dinlediği kadarıyla anons etsin: meşhur yemeği, çocukluk sokağı, her gidişte uğranan yer. Memleketin sahibi yolcu koltuğundan düzeltsin ve bir ayrıntı eklesin. Sonra otobüs öbürünün memleketine gitsin.
+ask text: Onun memleketin hakkında bildiklerinden hangisi seni şaşırttı?
+
+@bit gs_gelenek_degerler_08 thread=hoca_hukmu frame=nasreddin score=91
+title: Hocanın hükmü
+sub: Evdeki küçük bir meseleyi Nasreddin Hoca'ya götürüp hükmünü dinlemeye ne dersiniz?
+read: Nasreddin Hoca'nın hükümleri hem güldürür hem düşündürür: “Sen de haklısın.” Bu akşam kadı efendi sizin evde.
+do: Kadılık | Biriniz Nasreddin Hoca olsun; öbürü ona evden gerçek ama küçük bir mesele getirsin: son lokmayı kim yer, kumanda kimde kalır? Hoca kısa bir hikâye anlatıp hükmünü versin. Sonra kavuk öbürüne geçsin.
+ask text: Onun Hoca olarak verdiği hüküm neydi, sana nasıl geldi?
+
+@full gs_gelenek_degerler_y01 thread=hidirellez frame=hidirellez score=90
+title: Hıdırellez gecesi
+sub: Hıdırellez gecesi gibi niyet tutup mani okumaya, gül dalına dilek bağlamaya ne dersiniz?
+read: Hıdırellez gecesi niyetler bir küpe atılır, sabah maniler okunur ve dilekler gül dalına bağlanır. Bu gece küp de gül dalı da hayalî.
+do: Niyet | Sırayla hayalî küpe bir niyet atabilirsiniz; ne olduğunu söylemeden, yalnızca içinizden.
+do: Maniler | Şimdi sırayla kısa maniler okuyabilirsiniz; kafiye tutmasa da olur. Niyet sahibi, hangi maninin niyetine uyduğunu gülerek söylesin.
+do: Gül dalı | Son olarak sırayla, öbürü için bir dileği gül dalına bağlıyormuş gibi sesli söyleyebilirsiniz.
+ask text: Onun gül dalına senin için bağladığı dilek neydi?

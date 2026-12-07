@@ -1,0 +1,4636 @@
+[
+ {
+  "id": "gs_gunluk_01",
+  "pack": "gunluk",
+  "is_bit": true,
+  "thread": "telefon_acisi",
+  "frame": "taklit",
+  "self_score": 92,
+  "judge_score": 89,
+  "title": "Alo, kim o?",
+  "subtitle": "Birbirinizin telefonu açışını taklit etmeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Herkes telefonu açarken bambaşka biri olur. Annesi arayınca başka, kargocu arayınca başka."
+   },
+   {
+    "kind": "together",
+    "title": "Taklit sırası",
+    "body": "Biriniz öbürünün telefonu açışını canlandırsın: önce annesi arıyor, sonra tanımadığı bir numara, en son da sevgilisi yani siz. Sonra sıra diğerine geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun taklidinde “Bunu gerçekten yapıyorum” dediğin an hangisiydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_gunluk_07",
+  "pack": "gunluk",
+  "is_bit": true,
+  "thread": "yarinin_kaptani",
+  "frame": "pilot_anonsu",
+  "self_score": 91,
+  "judge_score": 87,
+  "title": "Kaptanınız konuşuyor",
+  "subtitle": "Yarınki gününüzü bir kaptan pilot anonsu gibi birbirinize duyurmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "“Sayın yolcularımız, kaptanınız konuşuyor.” Bu ses en türbülanslı yolculukta bile insanı sakinleştirir."
+   },
+   {
+    "kind": "together",
+    "title": "Anons",
+    "body": "Biriniz yarınki gününü bir kaptan anonsu gibi duyursun: hangi ruh hâliyle kalkış yapılacak, yolda hangi türbülanslar var, varışta hava nasıl. Diğeri yolcu olarak kabin ekibinden bir şey istesin. Sonra anons öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun yarınki uçuşunun hangi anında yanında olmak isterdin?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_gunluk_09",
+  "pack": "gunluk",
+  "is_bit": true,
+  "thread": "onceki_bolumlerde",
+  "frame": "dizi_ozeti",
+  "self_score": 92,
+  "judge_score": 88,
+  "title": "Önceki bölümlerde",
+  "subtitle": "Birbirinizin haftasını bir dizinin “Önceki bölümlerde…” özeti gibi anlatmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Diziler her bölüme dramatik bir özetle başlar: “Önceki bölümlerde…” Bu haftanızın da bir özeti olmalı."
+   },
+   {
+    "kind": "together",
+    "title": "Özet sesi",
+    "body": "Biriniz öbürünün bu haftasını o dramatik dizi sesiyle özetlesin: gerilimli toplantı, şaşırtan mesaj, yarım kalan çay. Haftanın sahibi kaçan sahneyi eklesin. Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Senin haftanı özetlerken onun atlamadığı küçük ayrıntı neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_gunluk_10",
+  "pack": "gunluk",
+  "is_bit": true,
+  "thread": "kargo_takibi",
+  "frame": "kargo_takibi",
+  "self_score": 91,
+  "judge_score": 87,
+  "title": "Kargonuz yolda",
+  "subtitle": "Bugünkü hâlinizi bir kargo takip ekranı gibi anlatmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "“Gönderiniz aktarma merkezinde bekliyor.” Bazı günler insan tam olarak böyle hisseder."
+   },
+   {
+    "kind": "together",
+    "title": "Takip ekranı",
+    "body": "Biriniz bugünkü hâlini kargo takibi gibi anlatsın: ne zaman yola çıktı, nerede bekledi, biraz hırpalandı mı? Diğeri müşteri hizmetleri olsun ve paketin mutlu teslim edilmesi için ne gerektiğini sorsun. Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun kargosunun bu akşam mutlu teslim edilmesi için ne gerekiyor?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_gunluk_11",
+  "pack": "gunluk",
+  "is_bit": true,
+  "thread": "dedektif_ipucu",
+  "frame": "dedektif",
+  "self_score": 92,
+  "judge_score": 87,
+  "title": "Dedektif iş başında",
+  "subtitle": "Birbirinizin gününü küçük ipuçlarından bir dedektif gibi çıkarmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Ünlü dedektifler bir ayakkabı tozundan bütün bir günü çıkarır. Sizin de karşınızda bir sürü ipucu var."
+   },
+   {
+    "kind": "together",
+    "title": "Çıkarım",
+    "body": "Biriniz dedektif olsun ve öbürünün gününü ipuçlarından anlatsın: “Saçların dağınık, demek ki rüzgârlı bir yerden geldin; sesin yorgun, demek ki uzun bir toplantı…” Diğeri doğrulasın ya da gülerek itiraz etsin. Sonra büyüteç el değiştirsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun çıkarımlarından hangisi seni gerçekten şaşırttı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_eglenceli_01",
+  "pack": "eglenceli",
+  "is_bit": true,
+  "thread": "siparis_taklidi",
+  "frame": "restoran",
+  "self_score": 92,
+  "judge_score": 86,
+  "title": "Siparişi sen ver",
+  "subtitle": "Biriniz garson olsun, diğeri sevgilisinin sipariş verişini canlandırsın.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Menüye bakan herkesin içinde küçük bir dram vardır. Kimi ilk sayfada karar verir, kimi garsonu defalarca geri çağırır."
+   },
+   {
+    "kind": "together",
+    "title": "Garson geldi",
+    "body": "Biriniz garson olsun, öbürü sevgilisinin sipariş verişini canlandırsın: menüde kayboluşunu, sorduğu soruları, en sonda verdiği kararı. Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun canlandırmasında “Bunu gerçekten yapıyorum” dediğin an hangisiydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_eglenceli_02",
+  "pack": "eglenceli",
+  "is_bit": true,
+  "thread": "kahve_fali",
+  "frame": "fal",
+  "self_score": 92,
+  "judge_score": 90,
+  "title": "Fincanda ne var?",
+  "subtitle": "Biriniz falcı, diğeri müşteri olsun; kahve yok ama fal bol.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Kahve falının asıl sırrı, falcının karşısındakini ne kadar tanıdığıdır. Fincan hayalî olabilir."
+   },
+   {
+    "kind": "together",
+    "title": "Fal sırası",
+    "body": "Biriniz hayalî fincanı çevirip öbürünün önümüzdeki günlerine bakan meraklı bir falcı olsun: “Bak burada bir yol var, bir de bir tatlı görüyorum…” Bildiklerini sezdirerek, bolca abartarak. Sonra fincan el değiştirsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun falında hangi şey seni ne kadar iyi tanıdığını ele verdi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_eglenceli_03",
+  "pack": "eglenceli",
+  "is_bit": true,
+  "thread": "tuhaf_huy_savunmasi",
+  "frame": "mahkeme",
+  "self_score": 92,
+  "judge_score": 88,
+  "title": "Müvekkilim masumdur",
+  "subtitle": "Biriniz tuhaf bir huyunu itiraf etsin, diğeri onu ateşli bir avukat gibi savunsun.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Herkesin savunulmayı bekleyen tuhaf bir huyu vardır. Bu akşam o huyun en iyi avukatı karşınızda."
+   },
+   {
+    "kind": "together",
+    "title": "Duruşma",
+    "body": "Biriniz tuhaf bir huyunu söylesin: çorabı yatakta çıkarmak, yemeği renk renk yemek gibi. Diğeri hayalî jüriye dönüp o huyu dünyanın en mantıklı şeyiymiş gibi savunsun. Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun savunmasında seni en çok güldüren argüman neydi?",
+    "format": "text"
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun savunmasından sonra jüri seni ne yapardı?",
+    "format": "binary",
+    "options": [
+     "Beraat, oy birliğiyle",
+     "Suçlu ama çok sevimli"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gs_eglenceli_06",
+  "pack": "eglenceli",
+  "is_bit": true,
+  "thread": "mac_spikeri",
+  "frame": "spiker_mac",
+  "self_score": 92,
+  "judge_score": 85,
+  "title": "Ve gol!",
+  "subtitle": "Biriniz sıradan bir şey yapsın, diğeri onu heyecanlı bir maç spikeri gibi anlatsın.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Kanepeden kalkmak bile doğru spikerle tarihî bir an olur. Biriniz sahada, diğeri anlatım kabininde."
+   },
+   {
+    "kind": "together",
+    "title": "Canlı yayın",
+    "body": "Biriniz sıradan bir hareket yapsın: kanepeden kalkmak, bardağı masaya koymak, ayakkabı bağlamak. Diğeri bunu son anda gol atan bir oyuncu gibi avaz avaz anlatsın. Sonra sahaya öbürü çıksın."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun anlatımında en çok hangi ana kahkaha attın?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_eglenceli_08",
+  "pack": "eglenceli",
+  "is_bit": true,
+  "thread": "karagoz_hacivat",
+  "frame": "karagoz",
+  "self_score": 93,
+  "judge_score": 85,
+  "title": "Karagöz ile Hacivat",
+  "subtitle": "Evinizin küçük bir meselesini Karagöz ile Hacivat gibi tartışmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Hacivat süslü kelimelerle konuşur, Karagöz her şeyi yanlış anlar. Perde açılıyor ve konu sizin evden."
+   },
+   {
+    "kind": "together",
+    "title": "Perde",
+    "body": "Biriniz Hacivat olsun, diğeri Karagöz; konu aranızdaki küçük bir mesele olsun: son ekmeği kimin bitirdiği, kumandanın kayıp olduğu gün. Hacivat ağdalı konuşsun, Karagöz her lafı ters anlasın. Sonra perdeler değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun Karagöz’ünde ya da Hacivat’ında seni en çok güldüren laf neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_eglenceli_09",
+  "pack": "eglenceli",
+  "is_bit": true,
+  "thread": "temel_fikrasi",
+  "frame": "fikra",
+  "self_score": 92,
+  "judge_score": 87,
+  "title": "Bizim fıkramız",
+  "subtitle": "Aranızda yaşanmış komik bir anı Temel ile Dursun fıkrasına çevirmeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "“Temel ile Dursun bir gün…” diye başlayınca her şey fıkra olur. Sizin de fıkralık anılarınız var."
+   },
+   {
+    "kind": "together",
+    "title": "Fıkra saati",
+    "body": "Biriniz ikinizin başına gelmiş komik bir olayı Temel ile Dursun fıkrası gibi anlatsın; Karadeniz şivesi denemek serbest. Diğeri gülerek dinlesin, sonra kendi fıkrasını anlatsın."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun fıkrasında gerçeği en çok hangi ayrıntı ele veriyordu?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_bizim_evde_01",
+  "pack": "bizim_evde",
+  "is_bit": true,
+  "thread": "kullanim_kilavuzu",
+  "frame": "kilavuz",
+  "self_score": 92,
+  "judge_score": 88,
+  "title": "Benim kullanım kılavuzum",
+  "subtitle": "Kendi kullanım kılavuzunuzu, uyarılarıyla birlikte sesli okumaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Her cihazın bir kılavuzu var da insanınki yok. Acıkınca, yorulunca, sabah kalkınca nasıl kullanılır?"
+   },
+   {
+    "kind": "together",
+    "title": "Kılavuz okuması",
+    "body": "Biriniz kendi kullanım kılavuzunu resmî bir sesle okusun: “Uyarı: kahveden önce soru sormayınız. Arıza hâlinde sarılınız.” Diğeri müşteri hizmetleri gibi sorular sorsun. Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun kılavuzundaki hangi uyarı bundan sonra işine yarayacak?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_bizim_evde_02",
+  "pack": "bizim_evde",
+  "is_bit": true,
+  "thread": "misafir_ugurlama",
+  "frame": "misafir_sahnesi",
+  "self_score": 93,
+  "judge_score": 93,
+  "title": "Bir çay daha alırsınız",
+  "subtitle": "Biriniz ısrarcı ev sahibi, diğeri kalkmaya çalışan misafir olsun.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Misafirin “Artık kalkalım” demesiyle ev sahibinin “Daha erken!” demesi arasında koca bir kültür yatar."
+   },
+   {
+    "kind": "together",
+    "title": "Kapıya kadar",
+    "body": "Biriniz gitmeye çalışan misafir olsun, öbürü her bahaneye bir ikramla karşılık veren ısrarcı ev sahibi. Misafir kapıya varabilirse kazanır. Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Ev sahipliği yaparken onu en çok kime benzettin?",
+    "format": "text"
+   },
+   {
+    "kind": "answer",
+    "prompt": "Misafirken o kapıdan çıkabildi mi?",
+    "format": "choice",
+    "options": [
+     "Çıktı, ama elinde tabakla",
+     "Çıkamadı, yatıya kaldı",
+     "Kapıda bir çay daha içti"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gs_bizim_evde_03",
+  "pack": "bizim_evde",
+  "is_bit": true,
+  "thread": "emlakci_ev_turu",
+  "frame": "emlakci",
+  "self_score": 91,
+  "judge_score": 89,
+  "title": "Bu köşe kaçmaz",
+  "subtitle": "Biriniz abartılı bir emlakçı, diğeri titiz bir alıcı olsun; bulunduğunuz yer satılık.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Emlakçının dilinde her köşe “güneşi bol”, her dolap “ferah”tır. Oturduğunuz yer bu akşam satılık."
+   },
+   {
+    "kind": "together",
+    "title": "Ev turu",
+    "body": "Biriniz bulunduğunuz yeri hiç kalkmadan emlakçı ağzıyla tanıtsın; ama her köşeyi öbürünün orada yaptığı bir şeyle satsın: “Bu koltuk, efendim, beyefendinin pazar uykusunun efsanevi mekânıdır.” Diğeri titiz bir alıcı gibi kusur arasın. Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun satışında hangi köşenin hikâyesi seni gülümsetti?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_bizim_evde_04",
+  "pack": "bizim_evde",
+  "is_bit": true,
+  "thread": "ev_isi_ihalesi",
+  "frame": "ihale",
+  "self_score": 91,
+  "judge_score": 87,
+  "title": "Ev işleri ihalesi",
+  "subtitle": "Sevilmeyen ev işlerini açık artırmaya çıkarıp en yaratıcı teklifi vermeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Kimsenin sevmediği işler bu akşam açık artırmada. Teklifler para değil, iyilik ve pazarlıkla."
+   },
+   {
+    "kind": "together",
+    "title": "Açık artırma",
+    "body": "Biriniz açık artırmacı olsun ve sevilmeyen bir işi masaya koysun: “Bulaşık! Kim alır?” Diğeri teklif versin: “Alırım, ama çöpler sende.” Pazarlık bitince tokmak vurulsun, sonra sıra öbürünün işine gelsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "İhalede onun verdiği en cömert teklif neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_bizim_evde_05",
+  "pack": "bizim_evde",
+  "is_bit": true,
+  "thread": "evin_sesleri",
+  "frame": "ses_arsivi",
+  "self_score": 91,
+  "judge_score": 87,
+  "title": "Evin sesleri",
+  "subtitle": "Birbirinizin evde çıkardığı sesleri taklit edip buldurmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bir evin sesi, içinde yaşayanların sesidir. Biri kapıyı hep aynı kapatır, biri bulaşık yıkarken hep aynı şarkıyı mırıldanır."
+   },
+   {
+    "kind": "together",
+    "title": "Ses arşivi",
+    "body": "Biriniz öbürünün evde çıkardığı bir sesi taklit etsin; diğeri bunun kendi hangi anı olduğunu bulsun. Bulunca sıra ona geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Evden uzak kalsan onun hangi sesini özlerdin?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_bizim_evde_07",
+  "pack": "bizim_evde",
+  "is_bit": true,
+  "thread": "cay_ocagi",
+  "frame": "cayci",
+  "self_score": 91,
+  "judge_score": 87,
+  "title": "Çay ocağından sipariş",
+  "subtitle": "Biriniz çaycı olsun, diğerinin her zamanki çayını sormadan söylesin.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "İyi bir çaycı müşterisini tanır: kim tavşan kanı ister, kim açık, kim bol şekerli. Bu akşam çay ocağı sizin."
+   },
+   {
+    "kind": "together",
+    "title": "Sipariş",
+    "body": "Biriniz çay ocağının hızlı çaycısı olsun ve öbürünün siparişini sormadan sıralasın: demi, şekeri, bardağı, yanına ne istediği, akşamları nasıl içtiği. Diğeri düzeltmeler yapsın. Sonra ocak öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun ezbere bildiği ama seni şaşırtan ayrıntı neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_sosyal_hayat_01",
+  "pack": "sosyal_hayat",
+  "is_bit": true,
+  "thread": "kacis_parolasi",
+  "frame": "gizli_kod",
+  "self_score": 92,
+  "judge_score": 88,
+  "title": "Kaçış parolası",
+  "subtitle": "Sıkıcı bir davette birbirinize “Gidelim artık” demenin gizli yolunu bulmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Herkesin sıkıldığı ama kimsenin kalkmadığı davetler vardır. Böyle bir gecede ikinizin gizli bir dili olsa?"
+   },
+   {
+    "kind": "together",
+    "title": "Gizli işaret",
+    "body": "Biriniz kalabalık bir sofrada “Kalkalım” demek için masum görünen bir cümleyi ya da işareti canlandırsın: “Yarın erken kalkacaktım galiba…” Diğeri anlamaya çalışsın. Sonra sıra öbürüne geçsin ve ortak parolanız belli olsun."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun önerdiği işaretlerden hangisi seni en çok güldürdü?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_sosyal_hayat_03",
+  "pack": "sosyal_hayat",
+  "is_bit": true,
+  "thread": "disari_mi_evde_mi",
+  "frame": "munazara",
+  "self_score": 91,
+  "judge_score": 85,
+  "title": "Bu akşam dışarıda mı, evde mi?",
+  "subtitle": "Biriniz dışarı çıkmayı, diğeri evde kalmayı tüm ikna gücüyle savunsun.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Her çiftin cumartesi akşamı bir pazarlığı vardır. Bu kez taraflar en güçlü argümanlarını sunuyor."
+   },
+   {
+    "kind": "together",
+    "title": "Münazara",
+    "body": "Biriniz dışarı çıkmanın, diğeri evde kalmanın sözcüsü olsun; sırayla en ikna edici konuşmasını yapsın: müzikler, battaniyeler, kalabalıklar, pijamalar. Sonra taraf değiştirip aynı tartışma tersinden yapılsın."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun konuşmasında seni en çok ikna eden cümle hangisiydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_sosyal_hayat_07",
+  "pack": "sosyal_hayat",
+  "is_bit": true,
+  "thread": "komsu_dedikodusu",
+  "frame": "komsu_dedikodusu",
+  "self_score": 91,
+  "judge_score": 90,
+  "title": "Kapı önü dedikodusu",
+  "subtitle": "Mahallenin meraklı komşuları olup “bu ikisi” hakkında dedikodu yapmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Her mahallede her şeyi bilen komşular vardır. Bu akşam dedikodunun konusu sizsiniz."
+   },
+   {
+    "kind": "together",
+    "title": "Kapı önü",
+    "body": "Bu akşam ikiniz de kapı önünde oturan meraklı komşularsınız: “Gördün mü, dün yine el ele geldiler…” Sırayla “bu ikisi” hakkında duyulan tatlı dedikoduları anlatabilir, arada birbirinize “Yok canım!” diyebilirsiniz."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun anlattığı dedikodulardan hangisi aslında çok doğruydu?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_sosyal_hayat_08",
+  "pack": "sosyal_hayat",
+  "is_bit": true,
+  "thread": "taksici_sohbeti",
+  "frame": "taksici",
+  "self_score": 92,
+  "judge_score": 91,
+  "title": "Taksici her şeyi bilir",
+  "subtitle": "Biriniz geveze bir taksici olsun, diğeri davetten eve dönen yolcu.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Gece taksicileri yolcunun gönlünü hemen okur ve istenmeden aşk tavsiyesi verir. Bu gece yolcu eve, sevdiğinin yanına dönüyor."
+   },
+   {
+    "kind": "together",
+    "title": "Arka koltuk",
+    "body": "Biriniz taksici olsun ve yolcuya evde onu kimin beklediğini sorsun: “Abla, abi, o kim? Anlat bakalım.” Yolcu sevgilisini, yani tam karşısındaki taksiciyi anlatsın. Taksici bol bol yorum yapsın. Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Yolcuyken seni anlatışında en sevdiğin cümle neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_sosyal_hayat_09",
+  "pack": "sosyal_hayat",
+  "is_bit": true,
+  "thread": "sosyal_hakem",
+  "frame": "hakem",
+  "self_score": 92,
+  "judge_score": 89,
+  "title": "Davet sonrası hakem raporu",
+  "subtitle": "Bir davetten sonra birbirinize sarı kart ve fair play ödülü dağıtmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Her davetin küçük faulleri vardır: telefona dalmak, kalabalıkta yalnız bırakmak. Ve güzel hareketleri."
+   },
+   {
+    "kind": "together",
+    "title": "Kartlar",
+    "body": "Biriniz hakem olsun ve son davetten öbürüne kartlarını göstersin: “Ev sahibinin yemeğine ikinci kez övgü: fair play! Beni teyzeyle yalnız bırakmak: sarı kart!” Diğeri itiraz edebilir. Sonra düdük öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun verdiği kartlardan hangisi en haklısıydı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_iyi_haber_01",
+  "pack": "iyi_haber",
+  "is_bit": true,
+  "thread": "haberi_buyut",
+  "frame": "haber_bulteni",
+  "self_score": 91,
+  "judge_score": 85,
+  "title": "Manşet sensin",
+  "subtitle": "Birinizin küçük iyi haberini diğeri dev bir manşet gibi duyursun.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Küçük sevinçler çoğu zaman bir “Aa, güzel” ile geçip gider. Bu akşam her biri manşet olmayı hak ediyor."
+   },
+   {
+    "kind": "together",
+    "title": "Özel haber",
+    "body": "Biriniz bu hafta başına gelen küçük ama güzel bir şeyi anlatsın. Diğeri onu ana haber bülteninin açılışı gibi, olabildiğince büyük bir sesle duyursun. Sonra sıra öbürünün haberine geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun duyurusunda haberine eklediği en abartılı ayrıntı neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_iyi_haber_07",
+  "pack": "iyi_haber",
+  "is_bit": true,
+  "thread": "tebrik_telesekreteri",
+  "frame": "telesekreter",
+  "self_score": 92,
+  "judge_score": 89,
+  "title": "Tebrik mesajlarınız var",
+  "subtitle": "Birinizin küçük başarısı için diğeri farklı kişilerin ağzından tebrik mesajları bıraksın.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Telesekreterde birikmiş tebrikler: mahalle bakkalı, ilkokul öğretmeni, eski bir sınıf arkadaşı. Herkes duymuş."
+   },
+   {
+    "kind": "together",
+    "title": "Mesajları dinliyoruz",
+    "body": "Biriniz bu aralar sevindiği küçük bir şeyi söylesin. Diğeri o başarıyı duyan farklı kişilerin ağzından, sesini değiştirerek tebrik mesajları bıraksın: “Merhaba, ben bakkal Hüsnü, haberi duydum…” Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun bıraktığı mesajlardan hangisi seni en çok güldürdü?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_iyi_haber_09",
+  "pack": "iyi_haber",
+  "is_bit": true,
+  "thread": "basari_heykeli",
+  "frame": "heykel",
+  "self_score": 91,
+  "judge_score": 88,
+  "title": "Meydana bir heykel",
+  "subtitle": "Birbirinizin küçük bir başarısı için şehir meydanına dikilecek heykeli anlatmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Büyük başarılara heykel dikilir; küçüklerine kimse dikmez. Bu akşam belediye başkanı sizsiniz."
+   },
+   {
+    "kind": "together",
+    "title": "Açılış töreni",
+    "body": "Biriniz öbürünün son zamanlardaki küçük bir başarısı için heykel açılışı yapsın: heykel nasıl duruyor, elinde ne var, altındaki yazıda ne yazıyor? Diğeri kurdeleyi kesip kısa bir teşekkür konuşması yapsın. Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun heykelinin altına yazdığı sözlerden en çok hangisini sevdin?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_iyi_haber_10",
+  "pack": "iyi_haber",
+  "is_bit": true,
+  "thread": "kutlama_marsi",
+  "frame": "mars",
+  "self_score": 90,
+  "judge_score": 85,
+  "title": "Senin marşın",
+  "subtitle": "Birbirinizin bir sevinci için uydurma bir marş besteleyip birlikte söylemeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Her zaferin bir marşı olmalı; bando yoksa da olur. Melodiyi bildiğiniz bir şarkıdan ödünç alabilirsiniz."
+   },
+   {
+    "kind": "together",
+    "title": "Marş",
+    "body": "Biriniz öbürünün bu haftaki bir sevinci için tanıdık bir melodiye kısa bir marş uydursun ve coşkuyla söylesin. Diğeri nakaratı tekrar etsin. Sonra marş sırası öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun marşındaki hangi söz aklından çıkmayacak?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_iyi_haber_y01",
+  "pack": "iyi_haber",
+  "is_bit": false,
+  "thread": "kucuk_zaferler",
+  "frame": "kutlama_ritueli",
+  "self_score": 91,
+  "judge_score": 85,
+  "title": "Küçük zaferler gecesi",
+  "subtitle": "Haftanın küçük zaferlerini anlatıp ikinize özel bir kutlama bulmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Büyük başarılar zaten kutlanır; küçükler çoğu zaman sessizce geçer. Bu gece onların gecesi."
+   },
+   {
+    "kind": "together",
+    "title": "Zafer anlatısı",
+    "body": "Biriniz bu haftaki küçük bir zaferini anlatsın: ertelenen bir işi bitirmek, zor bir konuşmayı yapmak. Diğeri merakla sorsun: “Nasıl başardın? En zor yeri neresiydi?” Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "together",
+    "title": "Unvan",
+    "body": "Şimdi sırayla öbürünün zaferine bir unvan verilsin: “Bu haftanın Ertelemeyen İnsanı”, “Zor Telefonların Fatihi”. Alkış serbest."
+   },
+   {
+    "kind": "together",
+    "title": "Bizim kutlamamız",
+    "body": "Son olarak ikinize ait bir kutlama hareketi uydurabilirsiniz: bir el şakı, bir dans adımı, bir söz. Bundan sonra her küçük zaferde bu hareket sizi bekliyor."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun zaferini dinlerken onda en çok neyle gurur duydun?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_birlikte_yasam_02",
+  "pack": "birlikte_yasam",
+  "is_bit": true,
+  "thread": "gece_nobeti",
+  "frame": "nobetci_raporu",
+  "self_score": 92,
+  "judge_score": 88,
+  "title": "Gece nöbeti raporu",
+  "subtitle": "Birbirinizin uyurken neler yaptığını bir gece bekçisi raporu gibi anlatmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Gece yarısı yatakta ilginç olaylar yaşanır: yorganlar el değiştirir, yastıklar kaybolur. Bir bekçi hepsini not etti."
+   },
+   {
+    "kind": "together",
+    "title": "Rapor",
+    "body": "Biriniz gece bekçisi gibi resmî bir sesle raporunu okusun: “Gecenin bir yarısı şüpheli, yorganın tamamını ele geçirdi. Sabaha karşı uykusunda gülüp bir şey mırıldandı.” Diğeri ifade versin. Sonra nöbet öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun raporundaki en büyük “suçun” neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_birlikte_yasam_03",
+  "pack": "birlikte_yasam",
+  "is_bit": true,
+  "thread": "ev_arkadasi_mulakati",
+  "frame": "mulakat",
+  "self_score": 91,
+  "judge_score": 85,
+  "title": "Ev arkadaşı aranıyor",
+  "subtitle": "Birbirinizle ev arkadaşı adayı gibi mülakat yapmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Ev arkadaşı ilanlarının dili bellidir: “Temiz, düzenli, sessiz.” Bakalım karşınızdaki aday bu ilana uyuyor mu?"
+   },
+   {
+    "kind": "together",
+    "title": "Mülakat",
+    "body": "Biriniz ev sahibi olsun ve öbürüne ev arkadaşı adayı gibi sorular sorsun: “Bulaşık hakkında genel görüşleriniz nelerdir?” Aday elinden geldiğince parlak cevaplar versin. Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Mülakatta onun hangi cevabı seni en çok güldürdü?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_birlikte_yasam_06",
+  "pack": "birlikte_yasam",
+  "is_bit": true,
+  "thread": "ev_baskanligi_secimi",
+  "frame": "secim_mitingi",
+  "self_score": 91,
+  "judge_score": 86,
+  "title": "Evin başkanlığı seçimi",
+  "subtitle": "Evin başkanlığı için birbirinize seçim konuşması yapmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Seçim zamanı geldi ve evin başkanlığı için adaylar sahnede. Vaatler büyük, bütçe küçük."
+   },
+   {
+    "kind": "together",
+    "title": "Miting",
+    "body": "Biriniz aday olsun ve coşkulu bir miting konuşması yapsın: “Seçilirsem bulaşık makinesini her akşam ben boşaltacağım!” Diğeri seçmen olarak sorular sorsun. Sonra öbürü kendi mitingini yapsın."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun hangi seçim vaadini gerçekten istiyorsun?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_birlikte_yasam_08",
+  "pack": "birlikte_yasam",
+  "is_bit": true,
+  "thread": "akilli_ev_asistani",
+  "frame": "sesli_asistan",
+  "self_score": 92,
+  "judge_score": 86,
+  "title": "Akıllı ev asistanı",
+  "subtitle": "Biriniz evin sesli asistanı olsun ve diğerinin alışkanlıklarını ezbere bilsin.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Akıllı ev asistanları her şeyi hatırlar: ne zaman kalkılır, hangi şarkı açılır, şemsiye nerede unutulur."
+   },
+   {
+    "kind": "together",
+    "title": "Asistan devrede",
+    "body": "Biriniz evin asistanı olsun ve öbürünü güne hazırlasın: “Günaydın. Kahven demlendi, dışarıda yağmur var, şemsiyeni kapının yanına koydum, bu sabah moralin için şu şarkıyı açıyorum.” Diğeri ona komutlar versin. Sonra asistan değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Asistanın senin hakkında bildiği hangi ayrıntı seni gülümsetti?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_romantik_01",
+  "pack": "romantik",
+  "is_bit": true,
+  "thread": "film_fragmani",
+  "frame": "fragman",
+  "self_score": 92,
+  "judge_score": 91,
+  "title": "Bizim filmin fragmanı",
+  "subtitle": "Aşk hikâyenizi o derin sinema sesiyle bir film fragmanı gibi anlatmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Her fragman aynı sesle başlar: “Bir şehir… Birbirinden habersiz yabancılar…” Bu akşam o filmin konusu sizsiniz."
+   },
+   {
+    "kind": "together",
+    "title": "Fragman sesi",
+    "body": "Biriniz hikâyenizin fragmanını o derin, dramatik sesle anlatsın: tanışma sahnesi, ilk kriz, kimsenin bilmediği tatlı bir an. Diğeri fragmanın müziğini mırıldanabilir. Sonra sıra öbürünün fragmanına geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun fragmanındaki film hangi türdendi?",
+    "format": "choice",
+    "options": [
+     "Romantik komedi",
+     "Dram",
+     "Macera",
+     "Müzikal"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun fragmanında seni en çok gülümseten sahne hangisiydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_romantik_05",
+  "pack": "romantik",
+  "is_bit": true,
+  "thread": "mirildanilan_sarki",
+  "frame": "mirildanma",
+  "self_score": 91,
+  "judge_score": 89,
+  "title": "Bu şarkı seni anlatıyor",
+  "subtitle": "Size birbirinizi hatırlatan şarkıyı mırıldanıp öbürüne buldurmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bazı şarkılar çaldığında aklınıza hep aynı kişi gelir. İyi şarkı söylemek gerekmiyor, mırıldanmak yeter."
+   },
+   {
+    "kind": "together",
+    "title": "Mırıldanma",
+    "body": "Biriniz ona öbürünü hatırlatan bir şarkıyı mırıldansın; diğeri hangi şarkı olduğunu bulmaya çalışsın. Bulunca ya da pes edince, mırıldanan şarkının ona neden öbürünü hatırlattığını anlatsın. Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun seçtiği şarkının hikâyesinde seni en çok ne duygulandırdı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_romantik_06",
+  "pack": "romantik",
+  "is_bit": true,
+  "thread": "balkon_sahnesi",
+  "frame": "balkon_sahnesi",
+  "self_score": 91,
+  "judge_score": 90,
+  "title": "Balkon sahnesi",
+  "subtitle": "En abartılı, en dramatik aşk ilanını bir tiyatro sahnesindeymiş gibi yapmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Eski oyunlarda aşk, balkonun altından avaz avaz ilan edilirdi. Bu akşam yalnızca karşınızdaki duysa yeter."
+   },
+   {
+    "kind": "together",
+    "title": "Perde açılıyor",
+    "body": "Biriniz öbürüne dramatik bir aşk ilanı yapsın: dizler üstüne çökmek, göğe bakmak, titreyen bir ses, ne gerekiyorsa. Abartının arasına gerçekten içinden gelen bir cümle de saklasın. Diğeri balkondaki kişi olarak cevap versin. Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun abartılı ilanının içinde gerçekten doğru olan cümle hangisiydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_romantik_07",
+  "pack": "romantik",
+  "is_bit": true,
+  "thread": "avm_anonsu",
+  "frame": "kayip_anonsu",
+  "self_score": 92,
+  "judge_score": 90,
+  "title": "Sevgilisini arayan var",
+  "subtitle": "Birbirinizi bir AVM anonsunda, yalnızca sizin bildiğiniz ayrıntılarla tarif etmeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "“Sayın ziyaretçilerimiz, danışma bankosunda sevgilisini arayan biri var.” Bu anonsu yapan kişi, aradığını çok iyi tanımalı."
+   },
+   {
+    "kind": "together",
+    "title": "Anons",
+    "body": "Biriniz anons sesiyle öbürünü tarif etsin: dış görünüşünden çok, onu kalabalıkta ele verecek huylarını. Nasıl yürür, neye gülümser, hangi vitrinde oyalanır? Tarif edilen “bulunmuş” gibi danışmaya gelsin. Sonra anons öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun anonsundaki hangi ayrıntı seni ne kadar iyi tanıdığını gösterdi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_romantik_08",
+  "pack": "romantik",
+  "is_bit": true,
+  "thread": "sozle_portre",
+  "frame": "portre",
+  "self_score": 91,
+  "judge_score": 85,
+  "title": "Sözle portre",
+  "subtitle": "Birbirinizin portresini bir ressam gibi sözle çizmeye, tabloya bir de ad koymaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "İyi bir portre yüzden çok bakışı yakalar. Bu akşam fırça yerine söz var."
+   },
+   {
+    "kind": "together",
+    "title": "Tuval",
+    "body": "Biriniz öbürünün portresini sözle çizsin: hangi ışıkta duruyor, yüzünde hangi ifade var, arka planda ne görünüyor, elinde ne tutuyor. En sonda tabloya bir ad koysun. Modelin poz vermesi serbest. Sonra fırça el değiştirsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun çizdiği portrede kendini en çok nerede tanıdın?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_romantik_y01",
+  "pack": "romantik",
+  "is_bit": false,
+  "thread": "ilk_bulusma_ic_ses",
+  "frame": "ic_ses",
+  "self_score": 92,
+  "judge_score": 92,
+  "title": "İlk buluşmanın iç sesi",
+  "subtitle": "İlk buluşmanızı yeniden oynayıp o an içinizden geçenleri de sesli söylemeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "İlk buluşmada söylenenler bir yana, içinizden geçenler bambaşka bir hikâyedir. Bu akşam ikisi de duyulacak."
+   },
+   {
+    "kind": "together",
+    "title": "O gün",
+    "body": "Önce birlikte ilk buluşmanızı hatırlayabilirsiniz: nerede oturdunuz, ilk ne konuştunuz, kim ne giymişti. Anlaşamadığınız ayrıntı olursa ikisi de geçerli."
+   },
+   {
+    "kind": "together",
+    "title": "İç sesle yeniden",
+    "body": "Şimdi o ilk konuşma yeniden oynansın: biriniz o günkü gibi bir cümle söylesin, ardından o an içinden geçeni “iç ses” diye eklesin. Diğeri de aynı şekilde cevap versin."
+   },
+   {
+    "kind": "together",
+    "title": "Bugünden bir cümle",
+    "body": "Son olarak sırayla, o ilk buluşmadaki kendinize bugünden bir cümle söyleyebilirsiniz: “Merak etme, o kahve dökülecek ama her şey çok güzel olacak.”"
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun iç sesinden duyduğun en tatlı şey neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_anilar_02",
+  "pack": "anilar",
+  "is_bit": true,
+  "thread": "tanik_kursusu",
+  "frame": "mahkeme",
+  "self_score": 91,
+  "judge_score": 91,
+  "title": "Tanık kürsüsü",
+  "subtitle": "Farklı hatırladığınız ortak bir anıyı, mahkemede ifade verir gibi anlatmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Her çiftin “Hayır, öyle olmadı!” diye tartıştığı bir anısı vardır. Bu akşam o anı kürsüye çıkıyor."
+   },
+   {
+    "kind": "together",
+    "title": "İfade sırası",
+    "body": "Ayrıntılarında anlaşamadığınız ortak bir anı yeter; biriniz tanık kürsüsüne çıkıp kendi versiyonunu anlatsın, diğeri çapraz sorgu yapsın: “O gün hava gerçekten güneşli miydi?” Sonra kürsüye öbürü çıksın."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun ifadesinden sonra hüküm ne oldu?",
+    "format": "choice",
+    "options": [
+     "Onun versiyonu kazandı",
+     "Benimki kazandı",
+     "İkimiz de biraz süsledik"
+    ]
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun ifadesinde seni en çok güldüren iddia neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_anilar_03",
+  "pack": "anilar",
+  "is_bit": true,
+  "thread": "esyanin_gozunden",
+  "frame": "esya_konusuyor",
+  "self_score": 91,
+  "judge_score": 89,
+  "title": "Masanın gözünden",
+  "subtitle": "Ortak bir anınızı, o an orada bulunan bir eşyanın ağzından anlatmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "O gün oradaki masa, şemsiye ya da araba her şeyi gördü. Belki sizin fark etmediklerinizi de."
+   },
+   {
+    "kind": "together",
+    "title": "Eşya konuşuyor",
+    "body": "Biriniz ortak bir anınızı orada bulunan bir eşyanın ağzından anlatsın: “Ben o kafenin köşe masasıydım ve o gün bu ikisi…” Eşya sizin kaçırdıklarınızı da görmüş olabilir: titreyen bir el, kaçamak bir bakış. Sonra öbürü başka bir anıyı başka bir eşyanın ağzından anlatsın."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun konuşturduğu eşya, o gün sende neyi fark etmişti?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_anilar_05",
+  "pack": "anilar",
+  "is_bit": true,
+  "thread": "gecmise_mesaj",
+  "frame": "zaman_mesaji",
+  "self_score": 90,
+  "judge_score": 90,
+  "title": "O günkü kendine",
+  "subtitle": "Tanıştığınız günkü kendinize bugünden sesli bir mesaj bırakmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "O gün ne olacağını bilmiyordunuz. Şimdi biliyorsunuz."
+   },
+   {
+    "kind": "together",
+    "title": "Geçmişe sesli mesaj",
+    "body": "Biriniz tanıştığınız günkü kendine bir sesli mesaj bıraksın: “Merhaba, ben gelecekteki sen. Birazdan biriyle tanışacaksın ve…” Diğeri dinlesin, sonra o da kendi mesajını bıraksın."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun geçmişteki kendine söylediği hangi cümle sana dokundu?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_anilar_07",
+  "pack": "anilar",
+  "is_bit": true,
+  "thread": "dede_korkut_destani",
+  "frame": "destan",
+  "self_score": 91,
+  "judge_score": 91,
+  "title": "Boy boylayıp soy soylayalım",
+  "subtitle": "Ortak küçük bir maceranızı, Dede Korkut gibi bir ozan ağzıyla destana çevirmeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Eski ozanlar en küçük yolculuğu bile destana çevirirdi. Kahramanlara da unutulmaz lakaplar takarlardı."
+   },
+   {
+    "kind": "together",
+    "title": "Ozan sözü",
+    "body": "Biriniz ozan olsun ve ortak bir maceranızı destan diliyle anlatsın: kayıp anahtar savaşı, ilk dolap kurulumu seferi, yağmurda kalınan gece. Kahramana bir lakap da taksın: “Yol Bilmez Bey”, “Sabrı Taşmaz Hatun”. Sonra söz öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun destanında sana taktığı lakap neydi, ne kadar yakıştı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_anilar_y01",
+  "pack": "anilar",
+  "is_bit": false,
+  "thread": "animizin_yonetmeni",
+  "frame": "yonetmen",
+  "self_score": 91,
+  "judge_score": 86,
+  "title": "Anılarımızın yönetmeni",
+  "subtitle": "Ortak bir anınızı film setindeymiş gibi yeniden kurmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bir yönetmen sahnenin her ayrıntısını bilir. Bu akşam anılarınızın yönetmeni sizsiniz."
+   },
+   {
+    "kind": "together",
+    "title": "Set kuruluyor",
+    "body": "Biriniz yönetmen olsun ve ikinizin güzel bir anısını sahneye koysun: mekân, ışık, arka planda çalan müzik, kim nerede duruyor. Diğeri soru sorarak sahneyi tamamlasın."
+   },
+   {
+    "kind": "together",
+    "title": "Kamera, motor!",
+    "body": "Şimdi sahne o günkü gibi oynansın. Yönetmen beğenmezse “Kestik! Bir daha, bu kez daha aşık!” diyebilir."
+   },
+   {
+    "kind": "together",
+    "title": "Koltuk değişiyor",
+    "body": "Sonra yönetmen koltuğuna öbürü geçsin ve başka bir anıyı sahnelesin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun sahnelediği anıda en çok hangi ayrıntıyı sevdin?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_anilar_y02",
+  "pack": "anilar",
+  "is_bit": false,
+  "thread": "bizim_gazete",
+  "frame": "gazete",
+  "self_score": 90,
+  "judge_score": 88,
+  "title": "Bizim gazete",
+  "subtitle": "Birlikte geçen yılınızı manşetten başyazıya bir gazete gibi anlatmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bir gazetenin her sayfası başka bir sesle konuşur. Bu akşam o gazete ikinizin geçen yılını yazıyor."
+   },
+   {
+    "kind": "together",
+    "title": "Manşet",
+    "body": "Biriniz geçen yılınızın en büyük haberini manşet sesiyle duyursun: “Son baskı! Çift sonunda ortak bir kanepe seçti!” Diğeri ikinci manşeti eklesin."
+   },
+   {
+    "kind": "together",
+    "title": "Magazin sayfası",
+    "body": "Şimdi magazin muhabiri ağzıyla birbirinizin küçük huylarını ifşa edebilirsiniz: “Kaynaklarımıza göre bir taraf gece yarısı gizlice dondurma yiyor…”"
+   },
+   {
+    "kind": "together",
+    "title": "Başyazı",
+    "body": "Son sayfa başyazı: sırayla, öbürü hakkında ciddi ve sıcak bir köşe yazısını sesli “yazabilirsiniz”. Konusu onun bu yıl sizin için ne olduğu."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun başyazısında seni en çok duygulandıran cümle hangisiydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_dokunus_01",
+  "pack": "dokunus",
+  "is_bit": true,
+  "thread": "sarilma_elestirmeni",
+  "frame": "elestirmen",
+  "self_score": 91,
+  "judge_score": 89,
+  "title": "Sarılma eleştirmeni",
+  "subtitle": "Sarılıp o sarılmayı bir restoran eleştirmeni ciddiyetiyle değerlendirmeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Restoran eleştirmenleri her lokmayı uzun uzun anlatır. Bir sarılma da en az o kadar ilgiyi hak eder."
+   },
+   {
+    "kind": "together",
+    "title": "Tadım notları",
+    "body": "Önce güzel bir sarılma; ardından biriniz o sarılmayı eleştirmen gibi anlatsın: “Giriş biraz çekingen, orta kısımda tam kıvamında, kapanış unutulmaz…” Sonra bir sarılma daha, bu kez eleştirmen öbürü."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun tadım notlarından hangisini bir daha duymak istersin?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_dokunus_02",
+  "pack": "dokunus",
+  "is_bit": true,
+  "thread": "el_haritasi",
+  "frame": "kasif",
+  "self_score": 90,
+  "judge_score": 89,
+  "title": "Elinin haritası",
+  "subtitle": "Biriniz gözleri kapalı, öbürünün elini bir kâşif gibi parmak uçlarıyla anlatsın.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Her gün tuttuğunuz el aslında hiç keşfedilmemiş bir haritadır. Tepeleri, nehirleri, gizli koyları var."
+   },
+   {
+    "kind": "together",
+    "title": "Keşif turu",
+    "body": "Biriniz gözlerini kapatıp öbürünün elini parmak uçlarıyla gezsin ve gördüklerini bir kâşif gibi anlatsın. Bulduğu yerlere ad da koysun: “Gamze Tepesi”, “Yüzük Koyu”, “Nasır Vadisi”. Sonra eller yer değiştirsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun senin eline koyduğu adlardan hangisi seni gülümsetti?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_dokunus_04",
+  "pack": "dokunus",
+  "is_bit": true,
+  "thread": "sesli_yol_tarifi",
+  "frame": "navigasyon",
+  "self_score": 91,
+  "judge_score": 88,
+  "title": "Biraz daha sola",
+  "subtitle": "Biriniz omuz ovarken, ovulan bir navigasyon cihazı gibi yol tarif etsin.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Navigasyon cihazları hiç sabırsızlanmaz: “Rotanız yeniden hesaplanıyor.” Bir omuz masajı için mükemmel bir rehber."
+   },
+   {
+    "kind": "together",
+    "title": "Rota oluşturuldu",
+    "body": "Biriniz öbürünün omuzlarını ovsun; ovulan da navigasyon sesiyle yol tarif etsin: “Biraz ileride sağa… Bu bölgede yavaşlayın… Hedefe vardınız.” Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun navigasyon sesinde seni en çok güldüren cümle neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_dokunus_07",
+  "pack": "dokunus",
+  "is_bit": true,
+  "thread": "ani_heykeli",
+  "frame": "heykel",
+  "self_score": 91,
+  "judge_score": 86,
+  "title": "Heykeltıraş",
+  "subtitle": "Biriniz öbürüne nazikçe poz verdirip ortak bir anınızın heykelini yapsın, diğeri anıyı bulsun.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Heykeltıraşlar mermere dokunarak hikâye anlatır. Bu akşam mermer, karşınızdaki."
+   },
+   {
+    "kind": "together",
+    "title": "Yontma",
+    "body": "Biriniz heykeltıraş olsun; öbürünün kollarını, başını, yüz ifadesini nazikçe yerleştirerek ortak bir anınızı heykele dönüştürsün. Heykel bitince tahmin etsin: hangi anı bu? Bilemezse heykeltıraş ipucu verebilir. Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun yaptığı heykelde seni en çok gülümseten ayrıntı neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_dokunus_y01",
+  "pack": "dokunus",
+  "is_bit": false,
+  "thread": "dokunus_sozlugu",
+  "frame": "dokunus_sozlugu",
+  "self_score": 90,
+  "judge_score": 85,
+  "title": "Dokunuş sözlüğümüz",
+  "subtitle": "Aranızdaki küçük dokunuşların anlamını konuşup sözlüğe yeni kelimeler eklemeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Elin sırta konması, art arda sıkılan bir el, alına bırakılan bir öpücük. Her çiftin kelimesiz bir sözlüğü vardır."
+   },
+   {
+    "kind": "together",
+    "title": "Bildiğimiz kelimeler",
+    "body": "Biriniz aranızdaki bir dokunuşu göstersin ve kendisi için ne anlama geldiğini söylesin. Diğeri aynı dokunuşun onun için ne demek olduğunu anlatsın."
+   },
+   {
+    "kind": "together",
+    "title": "Sırta telgraf",
+    "body": "Şimdi biriniz öbürünün sırtına ya da avucuna yalnızca dokunuşla küçük bir mesaj göndersin; alan mesajı sesli çözsün: “Sanırım bu, ‘Seni özledim’ demek.” Sonra telgraf yön değiştirsin."
+   },
+   {
+    "kind": "together",
+    "title": "Yeni kelimeler",
+    "body": "Son olarak sözlüğe yeni dokunuşlar ekleyebilirsiniz: biri “Şu an sana ihtiyacım var” için, biri kalabalıkta “Hadi eve gidelim” için. Biriniz önersin, diğeri hayalî bir sofrada denesin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun sözlüğe eklediği dokunuşlardan hangisi en çok hoşuna gitti?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_flortoz_02",
+  "pack": "flortoz",
+  "is_bit": true,
+  "thread": "kotu_tavlama_sozleri",
+  "frame": "duello",
+  "self_score": 90,
+  "judge_score": 88,
+  "title": "Tavlama sözü düellosu",
+  "subtitle": "Yalnızca öbürüne uyan, kötü ama tatlı tavlama sözlerini sırayla söylemeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "“Haritan var mı? Gözlerinde kayboldum da.” Bu kadar kötüsü bile doğru kişiye söylenince işe yarar."
+   },
+   {
+    "kind": "together",
+    "title": "Düello",
+    "body": "Biriniz öbürüne özel bir tavlama sözü uydursun: mesleğinden, huyundan, sevdiği yemekten yola çıkarak, olabildiğince ciddi bir yüzle. Sonra öbürü karşılık versin. Önce gülen turu kaybetsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun sana özel uydurduğu sözlerden hangisi kötü ama işe yarar türdendi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_flortoz_03",
+  "pack": "flortoz",
+  "is_bit": true,
+  "thread": "ayni_cumle_tonlar",
+  "frame": "ton_denemesi",
+  "self_score": 90,
+  "judge_score": 86,
+  "title": "Bu akşam ne yapıyorsun?",
+  "subtitle": "Aynı cümleyle başlayan küçük sahneleri utangaç, gizemli ya da jön tonunda oynamaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "“Bu akşam ne yapıyorsun?” sıradan bir sorudur. Doğru tonla söylenince sıradanlıktan çıkar."
+   },
+   {
+    "kind": "together",
+    "title": "Ton denemesi",
+    "body": "Biriniz bu cümleyi bir tonda söylesin: utangaç, gizemli, eski film jönü ya da fazla kendinden emin. Diğeri aynı tonla cevap versin ve sahne birkaç replik sürsün. Sonra yeni bir ton, yeni bir sahne; ilk cümleyi bu kez öbürü kursun."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun hangi tonunu bir daha duymak istersin?",
+    "format": "choice",
+    "options": [
+     "Utangaç",
+     "Gizemli",
+     "Eski film jönü",
+     "Fazla kendinden emin"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gs_flortoz_06",
+  "pack": "flortoz",
+  "is_bit": true,
+  "thread": "gizli_ajan_flort",
+  "frame": "ajan",
+  "self_score": 91,
+  "judge_score": 91,
+  "title": "Gizli görev",
+  "subtitle": "Bir davette karşılaşan gizli ajanlar gibi, şifreli cümlelerle iltifatlaşmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Gizli ajanlar kalabalık bir davette buluşuyor. Herkes sıradan bir sohbet duyuyor ama aslında her cümle bir iltifat."
+   },
+   {
+    "kind": "together",
+    "title": "Şifreli sohbet",
+    "body": "Biriniz masum görünen ama aslında öbürüne iltifat olan şifreli bir cümle söylesin: “Bu akşam salondaki ışıklar biraz sönük, sanırım biri hepsini topladı.” Diğeri şifreyi çözüp aynı şekilde karşılık versin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun şifreli cümlelerinden hangisi en çok hoşuna gitti?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_flortoz_y01",
+  "pack": "flortoz",
+  "is_bit": false,
+  "thread": "flortun_rovansi",
+  "frame": "rovans",
+  "self_score": 90,
+  "judge_score": 87,
+  "title": "Flörtün rövanşı",
+  "subtitle": "İlk kur yapışınızı abartarak canlandırıp sonra “olması gereken” hâlini oynamaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "İlk flörtler genellikle biraz sakar, biraz utangaçtır. Bu akşam rövanş zamanı."
+   },
+   {
+    "kind": "together",
+    "title": "Aslında böyleydi",
+    "body": "Biriniz başlarda öbürüne nasıl kur yaptığını biraz abartarak canlandırsın. Diğeri o günkü gibi tepki versin; sonra aynı sahnenin “olması gereken” hâlini oynasın: daha cesur, daha havalı ya da çok daha komik."
+   },
+   {
+    "kind": "together",
+    "title": "Sıra öbüründe",
+    "body": "Şimdi roller değişsin: öbürü kendi ilk girişimini canlandırsın, karşısındaki de o sahnenin rövanşını oynasın."
+   },
+   {
+    "kind": "together",
+    "title": "İşte o an",
+    "body": "Son olarak sırayla, ilk flörtün işe yaradığını anladığınız anı birbirinize anlatabilirsiniz."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun “işe yaradı” dediği an hangisiydi, sana nasıl geldi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_takdir_minnet_01",
+  "pack": "takdir_minnet",
+  "is_bit": true,
+  "thread": "odul_toreni",
+  "frame": "odul",
+  "self_score": 90,
+  "judge_score": 88,
+  "title": "Haftanın ödül töreni",
+  "subtitle": "Birbirinize bu haftadan küçük bir şey için ödül verip kabul konuşmasını dinlemeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bu akşam kırmızı halı serildi ve tek bir aday var. Ödülün adı da sebebi de sizden."
+   },
+   {
+    "kind": "together",
+    "title": "Zarf açılıyor",
+    "body": "Biriniz bir ödül uydursun: “Bu haftanın En Sabırlı Kuyruk Bekleyeni ödülü gidiyor…” ve sebebini anlatsın. Ödülü alan heyecanlı bir kabul konuşması yapsın. Sonra sunucu değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun sana uydurduğu ödülün en çok hangi tarafı hoşuna gitti?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_takdir_minnet_02",
+  "pack": "takdir_minnet",
+  "is_bit": true,
+  "thread": "gorunmeyen_emek_belgeseli",
+  "frame": "belgesel",
+  "self_score": 92,
+  "judge_score": 91,
+  "title": "Görünmeyen emeğin belgeseli",
+  "subtitle": "Birbirinizin fark edilmeyen emeklerini bir doğa belgeseli sesiyle anlatmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Belgesellerde en küçük canlının emeği bile hayranlıkla anlatılır. Görünmeyen işler de bu ilgiyi hak ediyor."
+   },
+   {
+    "kind": "together",
+    "title": "Belgesel sesi",
+    "body": "Biriniz öbürünün kimsenin görmediği küçük bir emeğini belgesel sesiyle anlatsın: “Herkes uyurken bu canlı, ertesi günün kahvaltısını hazırlar…” Sonra kamera öbürüne dönsün."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun belgeselinde fark edildiğini en çok hangi sahnede hissettin?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_takdir_minnet_09",
+  "pack": "takdir_minnet",
+  "is_bit": true,
+  "thread": "super_kahraman",
+  "frame": "super_kahraman",
+  "self_score": 91,
+  "judge_score": 88,
+  "title": "Gizli kimliğin",
+  "subtitle": "Birbirinizi bir süper kahraman olarak, gücü ve zaafıyla tanıtmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Her süper kahramanın bir gücü, bir gizli kimliği, bir de zaafı vardır. Sizin evde de bir tane yaşıyor."
+   },
+   {
+    "kind": "together",
+    "title": "Kahraman tanıtımı",
+    "body": "Biriniz öbürünü bir çizgi roman anlatıcısı gibi tanıtsın: süper gücü ne, gündüz hangi kılıkta dolaşıyor, zaafı ne, hangi gün şehri kurtardı? Kahraman da imza repliğini söylesin. Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun sana verdiği süper gücün hikâyesinde en çok neye güldün?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_takdir_minnet_y01",
+  "pack": "takdir_minnet",
+  "is_bit": false,
+  "thread": "gorunmez_hediyeler",
+  "frame": "hediye_paketi",
+  "self_score": 90,
+  "judge_score": 89,
+  "title": "Görünmez hediyeler",
+  "subtitle": "Öbürünün size fark ettirmeden verdiği şeyleri hayalî paketlere koyup geri vermeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bazı hediyeler paketlenmez: bir bekleyiş, bir sabır, bir tamir. Bu akşam onlara kurdele bağlanıyor."
+   },
+   {
+    "kind": "together",
+    "title": "Paket hazırlanıyor",
+    "body": "Biriniz hayalî bir kutuyu özenle paketlesin ve içine ne koyduğunu anlatsın: öbürünün ona bir zaman fark ettirmeden verdiği bir şey. Kötü bir günde getirilen çay, söylenmeyen bir “ben demiştim”."
+   },
+   {
+    "kind": "together",
+    "title": "Paket açılıyor",
+    "body": "Hediyeyi alan kutuyu açsın ve içinden çıkanın hangi güne ait olduğunu tahmin etsin. Paketleyen o günü kendi gözünden anlatsın."
+   },
+   {
+    "kind": "together",
+    "title": "Sıra öbüründe",
+    "body": "Şimdi paketleme sırası öbürüne geçsin; kurdele bu kez öbür taraftan bağlansın."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun paketlediği görünmez hediyelerden hangisi seni en çok şaşırttı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_derin_01",
+  "pack": "derin",
+  "is_bit": true,
+  "thread": "cocukluk_halin",
+  "frame": "cocuk_hali",
+  "self_score": 91,
+  "judge_score": 88,
+  "title": "Küçük hâlinle tanışmak",
+  "subtitle": "Biriniz çocukluk hâline bürünsün, diğeri o çocukla ilk kez tanışsın.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Hepimizin içinde hâlâ konuşan küçük bir çocuk var. Bu akşam o çocuk sahneye çıkıyor."
+   },
+   {
+    "kind": "together",
+    "title": "Merhaba küçük",
+    "body": "Biriniz küçükken nasılsa öyle konuşsun: neyi severdi, neden korkardı, en büyük hayali neydi. Diğeri o çocukla yeni tanışan sevecen bir büyük gibi sorular sorsun ve ona küçük bir söz versin. Sonra sıra öbürünün küçük hâline geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun küçük hâli sana, büyük hâlinin hiç anlatmadığı neyi anlattı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_derin_07",
+  "pack": "derin",
+  "is_bit": true,
+  "thread": "paralel_evren",
+  "frame": "paralel_evren",
+  "self_score": 91,
+  "judge_score": 86,
+  "title": "Başka bir evrende",
+  "subtitle": "Hiç tanışmadığınız bir evrende öbürünün nasıl bir hayat sürdüğünü anlatmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bir yerlerde, sizin hiç tanışmadığınız bir evren var. Orada da aynı kişi, aynı gülüşle başka bir hayat sürüyor."
+   },
+   {
+    "kind": "together",
+    "title": "Öbür evren",
+    "body": "Biriniz o evrendeki öbürünü anlatsın: hangi şehirde yaşıyor, ne iş yapıyor, akşamları ne yapıyor, ne değişmemiş? Sonra o evrende yollarınızın nasıl kesişeceğini de anlatsın. Ardından sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun anlattığı evrende sende hiç değişmeyen şey neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_derin_09",
+  "pack": "derin",
+  "is_bit": true,
+  "thread": "gumruk_beyani",
+  "frame": "gumruk",
+  "self_score": 91,
+  "judge_score": 89,
+  "title": "Beyan edilecek eşyanız var mı?",
+  "subtitle": "Bu ilişkiye geçmişten yanınızda getirdiklerinizi gümrükte beyan etmeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Herkes bir ilişkiye bavulla gelir: bir korku, bir alışkanlık, aileden kalma bir cümle. Gümrük memuru bu akşam çok meraklı."
+   },
+   {
+    "kind": "together",
+    "title": "Gümrük",
+    "body": "Biriniz yolcu olsun ve getirdiklerini beyan etsin: “Bir adet terk edilme korkusu, kişisel kullanım için.” Diğeri memur gibi sorsun: “Bu ne zamandan beri sizde? Yanında başka ne var?” En sonunda hangisinin geçebileceğine, hangisinin hafifletilmesi gerektiğine birlikte karar verilsin. Sonra yolcu değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun beyan ettiklerinden hangisini ilk kez duydun?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_derin_10",
+  "pack": "derin",
+  "is_bit": true,
+  "thread": "aski_sergisi",
+  "frame": "muze",
+  "self_score": 90,
+  "judge_score": 89,
+  "title": "Bir aşkın eşyaları",
+  "subtitle": "Yıllar sonra bir müzede sergilenecek gündelik eşyalarınızın etiketlerini okumaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Müzelerde sıradan bir kupa bile camın ardında ve altında bir etiketle durur. Etiket, eşyanın sahibini anlatır."
+   },
+   {
+    "kind": "together",
+    "title": "Vitrin",
+    "body": "Biriniz küratör olsun; öbürünün gündelik bir eşyasını vitrine koysun ve etiketini sesli okusun: “Mavi kupa. Sahibi her sabah ondan içer, kötü günlerde avuçlarıyla sarardı…” Eşyanın sahibi bir not eklesin. Sonra küratör değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun vitrine koyduğu eşyanın etiketinde seni en çok ne duygulandırdı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_derin_11",
+  "pack": "derin",
+  "is_bit": true,
+  "thread": "sesli_kitap_bolumu",
+  "frame": "sesli_kitap",
+  "self_score": 90,
+  "judge_score": 86,
+  "title": "Hayatının sesli kitabı",
+  "subtitle": "Öbürünün hayatından bildiğiniz bir bölümü, sesli kitap anlatıcısı gibi okumaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Sesli kitap anlatıcıları her bölüme bir başlıkla başlar. Karşınızdakinin hayatının da dinlediğiniz bölümleri var."
+   },
+   {
+    "kind": "together",
+    "title": "Bölüm okunuyor",
+    "body": "Biriniz öbürünün hayatından ondan dinlediği bir anıyı bölüm başlığıyla okusun: “Bölüm: Bisikletten düştüğü yaz.” Hatırladığı kadarını anlatıcı sesiyle anlatsın; hayatın sahibi eksik yerleri doldursun. Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun okuduğu bölümde, hikâyende fark ettiği ve senin hiç düşünmediğin şey neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_derin_y01",
+  "pack": "derin",
+  "is_bit": false,
+  "thread": "hayat_haritasi",
+  "frame": "tur_rehberi",
+  "self_score": 91,
+  "judge_score": 85,
+  "title": "Hayatımın tur rehberi",
+  "subtitle": "Birbirinizi hayatınızın önemli yerlerinde gezdiren bir tur rehberi olmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Her hayatın bir haritası var: bir çocukluk sokağı, bir okul bahçesi, bir ilk ev. Bu akşam o haritada tur var."
+   },
+   {
+    "kind": "together",
+    "title": "Tur başlıyor",
+    "body": "Biriniz rehber olsun ve öbürünü hayatının önemli bir durağına götürsün: “Sağınızda, küçükken saklandığım bahçeyi görüyorsunuz…” Turist merak ettiği her şeyi sorabilir, bir durak daha isteyebilir."
+   },
+   {
+    "kind": "together",
+    "title": "Rehber değişiyor",
+    "body": "Şimdi roller değişsin; öbürü kendi hayatının haritasında bir tur yaptırsın."
+   },
+   {
+    "kind": "together",
+    "title": "Ortak durak",
+    "body": "Son olarak sırayla, öbürünü hayatınızda en çok götürmek istediğiniz yeri söyleyebilirsiniz; gerçekte de olur, hayalde de."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun turunda en çok hangi durakta kalmak isterdin?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_derin_y02",
+  "pack": "derin",
+  "is_bit": false,
+  "thread": "yaslilik_telefonu",
+  "frame": "yaslilik",
+  "self_score": 90,
+  "judge_score": 90,
+  "title": "Yıllar sonra bir telefon",
+  "subtitle": "Çok yaşlanmış hâlinizle birbirinizi arayıp bugünleri anmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Yıllar sonra bir akşam, saçlarınız ağarmış, sesleriniz biraz titrek. Telefon çalıyor ve arayan o."
+   },
+   {
+    "kind": "together",
+    "title": "Telefon çalıyor",
+    "body": "Biriniz yaşlı hâliyle öbürünü arasın: “Alo? Gözlüğümü bulamadım ama seni aradım.” Diğeri de yaşlı hâliyle açsın ve bugünler anılsın: “Hatırlıyor musun, o zamanlar ne şeyler için kavga ederdik…”"
+   },
+   {
+    "kind": "together",
+    "title": "Gençlerin dedikodusu",
+    "body": "Şimdi ikiniz de yaşlı hâlinizle bugünkü hâlinizin dedikodusunu yapabilirsiniz: “O zamanlar ne kadar ciddiydik!” Hangi huyunuz sizi güldürürdü, hangi gün hiç unutulmadı?"
+   },
+   {
+    "kind": "together",
+    "title": "Bugüne bir tavsiye",
+    "body": "Son olarak sırayla, yaşlı hâlinizle öbürünün bugünkü hâline bir tavsiye verebilirsiniz."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun yaşlı hâlinin bugünkü sana verdiği tavsiye neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_iletisim_02",
+  "pack": "iletisim",
+  "is_bit": true,
+  "thread": "sikayetten_istege",
+  "frame": "sikayet_dilek",
+  "self_score": 90,
+  "judge_score": 86,
+  "title": "Şikâyetten dileğe",
+  "subtitle": "Abartılı bir şikâyeti söyleyip öbürünün onu tatlı bir dileğe çevirmesine ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "“Yine çorabını ortada bırakmışsın!” ile “Çoraplar sepete gitse çok sevinirim” aynı şeyi söyler. Ama biri kalbe dokunur."
+   },
+   {
+    "kind": "together",
+    "title": "Çeviri",
+    "body": "Biriniz gerçek ama küçük bir şikâyetini huysuz bir sesle abartarak söylesin. Diğeri aynı şikâyeti önce resmî bir dilekçe gibi, sonra en tatlı hâliyle bir dilek gibi geri söylesin. Sonra sıra öbürünün şikâyetine geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Senin şikâyetini onun dileğe çevirişinde seni en çok ne yumuşattı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_iletisim_04",
+  "pack": "iletisim",
+  "is_bit": true,
+  "thread": "canli_tercuman",
+  "frame": "ceviri",
+  "self_score": 91,
+  "judge_score": 89,
+  "title": "Canlı tercüman",
+  "subtitle": "Birinizin gizli anlamlı cümlelerini öbürü simultane tercüman gibi anında çevirsin.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "“Bir şey yok” bazen “Biraz ilgilen benimle” demektir. Her çiftin kendi gizli dili var."
+   },
+   {
+    "kind": "together",
+    "title": "Simultane çeviri",
+    "body": "Biriniz sık kullandığı ama başka bir anlam taşıyan cümleleri söylesin: “Bir şey yok”, “Sen bilirsin”, “Acıktım”. Diğeri hemen tercüman gibi “Tercümesi: …” diye çevirsin. Yanlış çeviride asıl sahibi düzeltsin. Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun çevirilerinden hangisi tam isabetti?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_iletisim_06",
+  "pack": "iletisim",
+  "is_bit": true,
+  "thread": "uydurma_dil",
+  "frame": "uydurma_dil",
+  "self_score": 90,
+  "judge_score": 87,
+  "title": "Uydurma dilde dertleşme",
+  "subtitle": "Gerçek bir şeyi uydurma bir dilde anlatıp öbürünün yalnızca tondan anlamasına ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Kelimeler olmasa da insan çok şey anlatır: tonla, yüzle, ellerle. Bu akşam kelimeler tamamen uydurma."
+   },
+   {
+    "kind": "together",
+    "title": "Tercüme",
+    "body": "Biriniz bu haftaki gerçek bir şeyi tamamen uydurma bir dilde anlatsın; ses tonu, yüz ifadesi ve elleri her şeyi taşısın. Diğeri ne anladığını kendi diliyle anlatsın, sonra asıl anlatan gerçeği söylesin. Ardından sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun uydurma dilinden neyi doğru anladın, en çok neye güldün?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_iletisim_08",
+  "pack": "iletisim",
+  "is_bit": true,
+  "thread": "suflor",
+  "frame": "suflor",
+  "self_score": 90,
+  "judge_score": 85,
+  "title": "Suflör kulübesi",
+  "subtitle": "Zor bir cümlede takılan oyuncuya suflör gibi en yumuşak repliği fısıldamaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Tiyatroda oyuncu repliğini unutunca suflör usulca fısıldar. Hayatta da bazı cümleler boğazda takılır."
+   },
+   {
+    "kind": "together",
+    "title": "Perde",
+    "body": "Biriniz söylemesi zor bir şeyi söylemeye çalışan oyuncu olsun: “Bugün biraz kırıldım”, “Bana biraz zaman lazım”, “Bunu gerçekten istiyorum.” Takıldığı yerde diğeri suflör gibi yumuşak bir cümle fısıldasın; oyuncu beğendiğini tekrarlasın. Sonra sahne öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun fısıldadığı cümlelerden hangisini gerçek hayatta da kullanmak istersin?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_iletisim_y01",
+  "pack": "iletisim",
+  "is_bit": false,
+  "thread": "bizim_dilimiz",
+  "frame": "ortak_dil",
+  "self_score": 90,
+  "judge_score": 90,
+  "title": "Sadece bizim dilimiz",
+  "subtitle": "Yalnızca sizin anladığınız kelimeleri hatırlayıp sözlüğe yeni bir ifade eklemeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Her çiftin kendine has kelimeleri, lakapları, şakaları vardır. Bu dil sizin dışınızda kimsede yok."
+   },
+   {
+    "kind": "together",
+    "title": "Sözlük çıkıyor",
+    "body": "Sırayla aranızda kullandığınız bir kelimeyi ya da ifadeyi söyleyip nereden çıktığını anlatabilirsiniz. Hikâyesini hatırlamayan olursa diğeri tamamlasın."
+   },
+   {
+    "kind": "together",
+    "title": "Bir sahne",
+    "body": "Şimdi bu kelimeleri kalabalık bir sofrada kullanıyormuş gibi kısa bir sahne oynayabilirsiniz; başkaları hiçbir şey anlamasın, siz her şeyi."
+   },
+   {
+    "kind": "together",
+    "title": "Yeni kelime",
+    "body": "Son olarak sözlüğe birlikte yeni bir ifade ekleyebilirsiniz: “Şu an konuşamam ama seni çok seviyorum” demenin kısa ve gizli bir yolu."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun hatırladığı kelimelerden hangisi sana en çok “biz” hissini veriyor?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_onarim_baglanma_03",
+  "pack": "onarim_baglanma",
+  "is_bit": true,
+  "thread": "ozur_sanati",
+  "frame": "kotu_iyi",
+  "self_score": 91,
+  "judge_score": 88,
+  "title": "Kötü özür, iyi özür",
+  "subtitle": "Önce dünyanın en kötü özrünü, sonra gerçekten iyi bir özrü birbirinize sunmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "“Özür dilerim ama sen de…” diye başlayan özürler hepimize tanıdıktır. İyisini duymak ise bambaşka."
+   },
+   {
+    "kind": "together",
+    "title": "Özür sırası",
+    "body": "Biriniz küçük, gerçek bir şey için önce olabildiğince kötü bir özür dilesin; bol bahaneli, bol “ama”lı. Ardından aynı şey için gerçekten iyi bir özür dilesin. Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun gerçek özründe sana en çok dokunan cümle hangisiydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_onarim_baglanma_05",
+  "pack": "onarim_baglanma",
+  "is_bit": true,
+  "thread": "ic_ses",
+  "frame": "ic_ses",
+  "self_score": 90,
+  "judge_score": 85,
+  "title": "Asıl söylemek istediğim",
+  "subtitle": "Çoktan geçmiş küçük bir gerginliği iç sesleriyle yeniden oynamaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "“Sana mı soracağım?” bazen “Çok yoruldum” demektir. İç ses çoğu zaman söyleneni değiştirir."
+   },
+   {
+    "kind": "together",
+    "title": "İç ses",
+    "body": "Artık gülümseyerek hatırladığınız küçük bir gerginliği yeniden oynayabilirsiniz. Bu kez her cümleden sonra söyleyen kişi “İç ses:” diye o an asıl hissettiğini eklesin. Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun iç sesinden ilk kez duyduğun şey neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_onarim_baglanma_06",
+  "pack": "onarim_baglanma",
+  "is_bit": true,
+  "thread": "sicak_soguk_baris",
+  "frame": "sicak_soguk",
+  "self_score": 91,
+  "judge_score": 87,
+  "title": "Sıcak, soğuk, barış",
+  "subtitle": "Biriniz şakadan küssün, öbürü barışmanın yolunu “sıcak-soğuk” oyunuyla bulsun.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Küsen kişiye doğru yaklaşım her insanda farklıdır. Bunu bulmanın en eğlenceli yolu çocukluktaki sıcak-soğuk oyunu olabilir."
+   },
+   {
+    "kind": "together",
+    "title": "Sıcak mı, soğuk mu?",
+    "body": "Biriniz şakadan küsmüş gibi yapsın. Diğeri farklı yaklaşımlar denesin: bir şaka, bir soru, bir dokunuş, biraz bekleyiş. Küsen “soğuk”, “ılık”, “sıcak” diye yol göstersin. Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Küstüğünde onun denediği yollardan hangisi seni gerçekten ısıttı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_onarim_baglanma_07",
+  "pack": "onarim_baglanma",
+  "is_bit": true,
+  "thread": "iliski_tamircisi",
+  "frame": "oto_tamirci",
+  "self_score": 90,
+  "judge_score": 90,
+  "title": "Usta, bir tıkırtı var",
+  "subtitle": "Aranızda arada bir çıkan küçük bir tıkırtıyı sanayi ustasına göstermeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Sanayi ustaları sesi dinleyip arızayı bilir: “Rampa çıkarken mi yapıyor, soğukta mı?” Bazı küçük sürtüşmeler de böyle tıkırdar."
+   },
+   {
+    "kind": "together",
+    "title": "Kaputu açalım",
+    "body": "Biriniz arabasını getiren müşteri olsun ve aranızda arada bir çıkan küçük bir sürtüşmeyi araba arızası gibi anlatsın: “Aç karnına eve gelince tıkırdıyor.” Diğeri usta gibi dinleyip sorular sorsun ve tamir önersin: “Önce bir yağ değişimi, yani bir tost.” Sonra müşteri değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun usta olarak koyduğu teşhis ve önerdiği tamir neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_onarim_baglanma_y01",
+  "pack": "onarim_baglanma",
+  "is_bit": false,
+  "thread": "var_incelemesi",
+  "frame": "hakem",
+  "self_score": 90,
+  "judge_score": 88,
+  "title": "VAR incelemesi",
+  "subtitle": "Çözülmüş küçük bir tartışmayı öbürünün kamerasından, ağır çekimde izlemeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Maçlarda tartışmalı pozisyonlar yavaş çekimle yeniden izlenir. Bu akşam artık çözülmüş, küçük bir tartışmanız inceleniyor."
+   },
+   {
+    "kind": "together",
+    "title": "Pozisyon",
+    "body": "Sırayla, o anı kendi kameranızdan, kısaca ve bol ağır çekimle anlatabilirsiniz. Diğeri araya girmeden izlesin."
+   },
+   {
+    "kind": "together",
+    "title": "Öbür kamera",
+    "body": "Şimdi biriniz aynı pozisyonu öbürünün kamerasından anlatsın: “Bu açıdan bakınca, yorgun gelmiş ve bir şey söylemek istiyor…” Doğru yakalanmayan yeri kameranın sahibi düzeltsin. Sonra öbür kamera."
+   },
+   {
+    "kind": "together",
+    "title": "Karar",
+    "body": "Son olarak hakem kararını birlikte açıklayabilirsiniz: kimseye kart yok; onun yerine bir centilmenlik jesti ve bir dahaki maç için yeni bir kural."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun senin kameradan anlattığı hangi an sana anlaşıldığını hissettirdi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_yanimda_01",
+  "pack": "yanimda",
+  "is_bit": true,
+  "thread": "taraftar_tezahurati",
+  "frame": "tezahurat",
+  "self_score": 91,
+  "judge_score": 90,
+  "title": "Tribün seninle",
+  "subtitle": "Birinizin zorlandığı bir şey için öbürü koca bir tribün gibi tezahürat yapsın.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Zor bir şeyin önünde dururken arkada bağıran bir tribün iyi gelir. Bu akşam tribün tek kişilik ama sesi kocaman."
+   },
+   {
+    "kind": "together",
+    "title": "Tezahürat",
+    "body": "Biriniz bu aralar onu zorlayan bir şeyi kısaca anlatsın. Diğeri onun için bir tezahürat uydurup tüm tribün o olmuş gibi bağırsın: adını, gücünü, kazanacağını. Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun tezahüratından aklında kalan cümle hangisi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_yanimda_02",
+  "pack": "yanimda",
+  "is_bit": true,
+  "thread": "gece_radyosu",
+  "frame": "gece_radyosu",
+  "self_score": 90,
+  "judge_score": 87,
+  "title": "Gece yarısı radyosu",
+  "subtitle": "Biriniz gece radyosunun sakin sunucusu, öbürü derdini anlatan dinleyici olsun.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Gece radyolarında sunucunun sesi hep sakindir ve dinleyiciler içini döker. Bu gece hat açık."
+   },
+   {
+    "kind": "together",
+    "title": "Hat açık",
+    "body": "Biriniz sıcak sesli bir gece radyosu sunucusu olsun, diğeri programı arayıp bu haftaki küçük bir derdini anlatsın. Sunucu dinlesin, sonra ona bir şarkı ithaf etsin ve nedenini söylesin. Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun sana ithaf ettiği şarkı neydi, neden onu seçti sence?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_yanimda_03",
+  "pack": "yanimda",
+  "is_bit": true,
+  "thread": "havaalaninda_mahsur",
+  "frame": "tek_telefon",
+  "self_score": 90,
+  "judge_score": 86,
+  "title": "Tek arama hakkı",
+  "subtitle": "Gece yarısı mahsur kalmış birinin tek aramasında, ne istediğini tahmin etmeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Gece yarısı, uçuşunuz iptal, şarjınız bitmek üzere. Yalnızca bir kez arayabiliyorsunuz."
+   },
+   {
+    "kind": "together",
+    "title": "Tek arama",
+    "body": "Biriniz öbürünü arayıp yalnızca durumu anlatsın, ne istediğini söylemesin. Diğeri o an ona en çok neyin iyi geleceğini tahmin edip öyle davransın: yola mı çıkar, sakinleştirir mi, plan mı kurar, güldürür mü? Arayan sonra gerçekte ne istediğini söylesin. Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun tahmini, senin o an gerçekten istediğine ne kadar yakındı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_yanimda_04",
+  "pack": "yanimda",
+  "is_bit": true,
+  "thread": "yuk_tarifi",
+  "frame": "veteriner",
+  "self_score": 90,
+  "judge_score": 87,
+  "title": "Sırtımdaki fil",
+  "subtitle": "Bu haftaki yükünüzü bir hayvan gibi tarif edip öbürünü veteriner yapmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bazı haftalar sırtımızda uykulu bir fil taşıyor gibiyizdir. Ona bir isim koymak bile biraz hafifletir."
+   },
+   {
+    "kind": "together",
+    "title": "Muayene",
+    "body": "Biriniz bu haftaki yükünü bir hayvan gibi tarif etsin: ne kadar ağır, ne zaman kıpırdıyor, neyle besleniyor? Diğeri şefkatli bir veteriner gibi muayene etsin ve bakım önersin: “Bu fil akşamları yürüyüşe çıkmak istiyor, ben de gelirim.” Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun veteriner olarak yüküne önerdiği bakım neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_yanimda_06",
+  "pack": "yanimda",
+  "is_bit": true,
+  "thread": "teselli_sanati",
+  "frame": "kotu_iyi",
+  "self_score": 90,
+  "judge_score": 88,
+  "title": "Teselli, kötüsü ve iyisi",
+  "subtitle": "Önce dünyanın en kötü tesellisini, sonra gerçekten iyi gelecek olanı söylemeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "“Boş ver, daha kötüleri var” hiç kimseyi rahatlatmamıştır. Ama doğru cümle insanın içini ısıtır."
+   },
+   {
+    "kind": "together",
+    "title": "Teselli sırası",
+    "body": "Biriniz küçük, gerçek bir dert anlatsın. Diğeri önce en kötü teselliyi versin; ikiniz de güldükten sonra gerçekten iyi gelecek olanı söylesin. Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun gerçek tesellisinden aklında kalan cümle hangisi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_yanimda_07",
+  "pack": "yanimda",
+  "is_bit": true,
+  "thread": "gorev_kontrol",
+  "frame": "gorev_kontrol",
+  "self_score": 91,
+  "judge_score": 86,
+  "title": "Houston, bir sorunumuz var",
+  "subtitle": "Biriniz uzaydaki astronot, öbürü sakin sesli görev kontrol merkezi olsun.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Uzayda bir şey ters gidince astronot telsize sarılır ve dünyadan sakin bir ses cevap verir. Bu akşam o ses sizde."
+   },
+   {
+    "kind": "together",
+    "title": "Telsiz",
+    "body": "Biriniz astronot olsun ve bu haftaki küçük bir arızasını cızırtılı telsiz sesiyle bildirsin: “Houston, motivasyon motoru tekliyor.” Diğeri görev kontrol gibi sakin ve adım adım yol göstersin: “Anlaşıldı. Önce oksijen: bir bardak su.” Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun görev kontrolden verdiği hangi talimat seni gerçekten rahatlattı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_sinirlar_01",
+  "pack": "sinirlar",
+  "is_bit": true,
+  "thread": "kapi_tabelasi",
+  "frame": "tabela",
+  "self_score": 90,
+  "judge_score": 87,
+  "title": "Kapıdaki tabela",
+  "subtitle": "Farklı ruh hâllerinizde kapınıza asacağınız tabelaları sesli okumaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Otel kapılarındaki “Rahatsız etmeyin” tabelası bazen yetmez. Sizin tabelalarınız biraz daha ayrıntılı olabilir."
+   },
+   {
+    "kind": "together",
+    "title": "Tabela okuması",
+    "body": "Biriniz farklı ruh hâllerinde kapısına asacağı tabelaları okusun: “Rahatsız etmeyin, ama çay getirebilirsiniz.” “Sessizlik lazım, yanıma oturmak serbest.” Diğeri hangi tabelada nasıl davranacağını söylesin. Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun tabelalarından hangisi sana en çok yol gösterdi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_sinirlar_07",
+  "pack": "sinirlar",
+  "is_bit": true,
+  "thread": "tapu_dairesi",
+  "frame": "tapu",
+  "self_score": 91,
+  "judge_score": 90,
+  "title": "Tapu dairesi",
+  "subtitle": "Evdeki küçük alanlarınızı tapu memuruna tescil ettirmeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Her evde kimsenin yazmadığı tapular vardır: koltuğun sol köşesi, sabahın ilk sessizliği, dolabın üst rafı."
+   },
+   {
+    "kind": "together",
+    "title": "Tescil",
+    "body": "Biriniz tapu memuru olsun, öbürü kendi “arsalarını” tescil ettirsin: hangi köşe, hangi zaman dilimi, hangi eşya onun. Memur resmî sorular sorsun: “Bu arsada başkasına geçiş hakkı var mı? Çayla girilirse?” Sonra memur değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun tescil ettirdiği alanlardan hangisini ilk kez öğrendin?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_sinirlar_08",
+  "pack": "sinirlar",
+  "is_bit": true,
+  "thread": "menajer_aciklamasi",
+  "frame": "menajer",
+  "self_score": 90,
+  "judge_score": 86,
+  "title": "Sanatçım bu akşam",
+  "subtitle": "Biriniz öbürünün menajeri olup onun adına sınırlarını basına açıklasın.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Ünlülerin menajerleri hep aynı ciddiyetle konuşur: “Sanatçımız bu akşam röportaj vermiyor.” Sizin evde de bir sanatçı var."
+   },
+   {
+    "kind": "together",
+    "title": "Açıklama",
+    "body": "Biriniz öbürünün menajeri olsun ve onun adına açıklama yapsın: “Sanatçım işten dönünce ilk anlarda soru almıyor, ama sarılma kabul ediyor.” Sanatçı yanından düzeltmeler fısıldasın. Sonra menajer değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun senin adına söylediği hangi sınır tam isabetti?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_sinirlar_y01",
+  "pack": "sinirlar",
+  "is_bit": false,
+  "thread": "bizim_anayasamiz",
+  "frame": "meclis",
+  "self_score": 90,
+  "judge_score": 85,
+  "title": "Bizim anayasamız",
+  "subtitle": "Kendi alanınızla ilgili maddeleri bir meclis oturumunda önerip oylamaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Her evin yazılmamış kuralları vardır. Bu akşam meclis toplanıyor ve kurallar sesli yazılıyor."
+   },
+   {
+    "kind": "together",
+    "title": "Önerge",
+    "body": "Biriniz kürsüye çıkıp kendi alanıyla ilgili bir madde önersin: “Madde: Sabah kahvesinden önce kimse kimseye soru sormaz.” Neden önemli olduğunu da anlatsın."
+   },
+   {
+    "kind": "together",
+    "title": "Muhalefet şerhi",
+    "body": "Diğeri söz alıp maddeyi desteklesin ya da tatlı bir şerh düşsün: “Hafta sonları kahve uzun sürdüğü için madde esnetilmeli.” Sonra kendi maddesini sunsun."
+   },
+   {
+    "kind": "together",
+    "title": "Oylama",
+    "body": "Son olarak maddeleri oylayabilirsiniz; kabul edilenleri resmî bir sesle okumak da size kalmış."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun önerdiği maddelerden hangisi seni en çok düşündürdü ya da güldürdü?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_kiskanclik_01",
+  "pack": "kiskanclik",
+  "is_bit": true,
+  "thread": "yesil_gozlu_canavar",
+  "frame": "canavar",
+  "self_score": 91,
+  "judge_score": 86,
+  "title": "Yeşil gözlü canavar",
+  "subtitle": "Kıskançlığınızı küçük bir canavar gibi konuşturup öbürünün onu yatıştırmasına ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Herkesin içinde ara sıra uyanan küçük, yeşil gözlü bir canavar vardır. Bu akşam ona ses veriyorsunuz."
+   },
+   {
+    "kind": "together",
+    "title": "Canavar konuşuyor",
+    "body": "Biriniz kendi kıskançlık canavarının sesiyle konuşsun: neye kızar, ne zaman uyanır, ne duyunca yatışır? Diğeri o canavarla konuşup onu sakinleştirmeye çalışsın. Sonra öbürünün canavarı söz alsın."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun senin canavarına söylediği hangi söz onu gerçekten yatıştırdı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_kiskanclik_03",
+  "pack": "kiskanclik",
+  "is_bit": true,
+  "thread": "en_sacma_kiskanclik",
+  "frame": "yarisma",
+  "self_score": 90,
+  "judge_score": 86,
+  "title": "En saçma kıskançlığım",
+  "subtitle": "Yaşadığınız en saçma kıskançlığı bir yarışma programında itiraf etmeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bir kedinin kucağa tercih edilmesi, bir garsonun gülümsemesi, bir şarkıcının posteri. Saçma kıskançlıklar en tatlılarıdır."
+   },
+   {
+    "kind": "together",
+    "title": "İtiraf koltuğu",
+    "body": "Biriniz coşkulu bir yarışma sunucusu olsun ve öbürünü itiraf koltuğuna davet etsin. Koltuktaki kişi en saçma kıskançlığını anlatsın; sunucu efekt seslerini de yaparak yorumlasın. Sonra koltuk değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun itirafında seni en çok güldüren ayrıntı neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_kiskanclik_05",
+  "pack": "kiskanclik",
+  "is_bit": true,
+  "thread": "tatli_rakip",
+  "frame": "rakip_konusuyor",
+  "self_score": 90,
+  "judge_score": 90,
+  "title": "Rakibim bir börek",
+  "subtitle": "Tatlı tatlı kıskandığınız “rakibi” öbürüne oynatıp onunla yüzleşmeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bazı rakipler çok masumdur: bir kedi, bir telefon, bir dizi karakteri, annenin börekleri. Ama yine de insan biraz kıskanır."
+   },
+   {
+    "kind": "together",
+    "title": "Yüzleşme",
+    "body": "Biriniz öbürünün hayatında tatlı tatlı kıskandığı bir şeyi söylesin. Diğeri o “rakibi” canlandırıp kendini savunsun: “Ben sadece bir börekim, beni de anlayın.” Sonra rolünden çıkıp karşısındakine o rakipten daha önemli olduğunu kendi cümlesiyle söylesin. Ardından sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Rakibi oynadıktan sonra onun sana söylediği cümle neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_kiskanclik_07",
+  "pack": "kiskanclik",
+  "is_bit": true,
+  "thread": "kiskanclik_recetesi",
+  "frame": "doktor",
+  "self_score": 90,
+  "judge_score": 87,
+  "title": "Doktor, bende kıskançlık var",
+  "subtitle": "Biriniz kıskançlık şikâyetiyle gelen hasta, öbürü tatlı bir reçete yazan doktor olsun.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Belirtiler tanıdık: göğüste hafif bir sıkışma, telefona fazla bakma, kaşlarda çatılma. Neyse ki doktor çok anlayışlı."
+   },
+   {
+    "kind": "together",
+    "title": "Muayene",
+    "body": "Biriniz hasta olsun ve en son neyi kıskandığını belirtileriyle anlatsın. Diğeri doktor olarak dinlesin, sonra bir reçete yazsın: “Akşamları bol sarılma, gerektiğinde sesli mesaj.” Sonra muayene sırası öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun sana yazdığı reçetede en çok hangi ilaç hoşuna gitti?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_uzak_mesafe_01",
+  "pack": "uzak_mesafe",
+  "is_bit": true,
+  "thread": "odami_anlatiyorum",
+  "frame": "canli_baglanti",
+  "self_score": 90,
+  "judge_score": 86,
+  "title": "Muhabirimiz bulunduğu yerden",
+  "subtitle": "Şu an bulunduğunuz yeri bir muhabir gibi anlatıp öbürünü oraya taşımaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Aradaki yollar, iyi bir anlatımla bir anlığına kaybolur. Bu akşam ikiniz de canlı yayındasınız."
+   },
+   {
+    "kind": "together",
+    "title": "Canlı bağlantı",
+    "body": "Biriniz bulunduğu yeri muhabir gibi anlatsın: “Şu an buradayız, sağımda yarım kalmış bir çay, solumda pencereden giren sokak sesi…” Diğeri stüdyodan yalnızca onun fark edeceği bir ayrıntıyı sorsun. Bağlantı kopmadan, orada birlikte olsanız ne yapacağınızı da söylesin. Sonra bağlantı öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun anlattığı yerde seni en çok ne yanına çekti?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_uzak_mesafe_02",
+  "pack": "uzak_mesafe",
+  "is_bit": true,
+  "thread": "kavusma_provasi",
+  "frame": "kavusma",
+  "self_score": 90,
+  "judge_score": 88,
+  "title": "Kavuşma, ağır çekim",
+  "subtitle": "Bir sonraki buluşmanızın ilk anını bir film sahnesi gibi ağır çekimde anlatmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Kavuşma anı hep hayal edilir ama hiç prova edilmez. Filmlerde o an hep ağır çekimdir ve arkada bir müzik çalar."
+   },
+   {
+    "kind": "together",
+    "title": "Peronda",
+    "body": "Biriniz kavuşma anını kendi gözünden, ağır çekimde anlatsın: gelen kişiyi ilk gördüğü an, kim koşuyor, ilk sarılma. Diğeri sahneye müziğini mırıldansın ve kendi ilk cümlesini söylesin. Sonra sıra öbürünün kavuşma sahnesine geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun kavuşmada sana söylediği ilk cümle neydi, sende ne uyandırdı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_uzak_mesafe_03",
+  "pack": "uzak_mesafe",
+  "is_bit": true,
+  "thread": "jeton_bitiyor",
+  "frame": "jeton",
+  "self_score": 91,
+  "judge_score": 89,
+  "title": "Jeton bitmek üzere",
+  "subtitle": "Eski bir telefon kulübesinden, jetonunuz bitmeden en önemli şeyleri söylemeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Eskiden uzaktaki biriyle konuşmak jetonla ölçülürdü. Jeton bitmeden söylenmesi gereken şeyler hep en önemlileriydi."
+   },
+   {
+    "kind": "together",
+    "title": "Son jeton",
+    "body": "Biriniz son jetonuyla arıyormuş gibi telaşla en önemli şeyleri söylesin: nasıl olduğunu, neyi özlediğini, ne söylemeden kapatmak istemediğini. Diğeri araya kısa cevaplar sıkıştırsın. Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun jeton bitmeden söylediği en önemli şey neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_uzak_mesafe_07",
+  "pack": "uzak_mesafe",
+  "is_bit": true,
+  "thread": "nobetci_eczane",
+  "frame": "doktor",
+  "self_score": 91,
+  "judge_score": 87,
+  "title": "Nöbetçi eczane",
+  "subtitle": "Gece yarısı özlemle nöbetçi eczaneye gelen birine uzaktan ilaç vermeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Gece yarısı bir tek nöbetçi eczanenin ışığı yanar. Bu gece gelen hastanın şikâyeti tanıdık: özlem."
+   },
+   {
+    "kind": "together",
+    "title": "Eczane",
+    "body": "Biriniz hasta olsun ve özlem belirtilerini anlatsın: “Akşamları ekrana bakıp duruyorum, onun kazağını koklamışım.” Diğeri eczacı olarak uzaktan alınabilecek ilaçlar versin: “Sabah aç karnına bir sesli mesaj, yatmadan bir şarkı.” Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun verdiği ilaçlardan hangisini bu hafta gerçekten istiyorsun?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_uzak_mesafe_y01",
+  "pack": "uzak_mesafe",
+  "is_bit": false,
+  "thread": "uzaktan_aksam_yemegi",
+  "frame": "sofra",
+  "self_score": 90,
+  "judge_score": 87,
+  "title": "Aynı sofrada, ayrı şehirlerde",
+  "subtitle": "Ayrı şehirlerden aynı sofraya oturup bir akşam yemeği canlandırmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Ayrı şehirlerde de aynı sofraya oturulabilir. Sofrayı sözle kurmak yeter."
+   },
+   {
+    "kind": "together",
+    "title": "Haftanın yemeği",
+    "body": "Sırayla, sofraya haftanızı anlatan bir yemek koyabilirsiniz: “Bu haftam biraz yanmış ama içi yumuşak bir börek.” Öbürü tadına bakıp yorumlasın."
+   },
+   {
+    "kind": "together",
+    "title": "Sofra sohbeti",
+    "body": "Şimdi gerçekten aynı masadaymışsınız gibi sohbet edebilirsiniz: tuzu uzatma şakası, ekmeğin son dilimi kavgası, “Bugün sana neler oldu?” sorusu."
+   },
+   {
+    "kind": "together",
+    "title": "Tatlı ve son cümle",
+    "body": "Sofra tatlıyla kapanır. Sırayla, öbürüne söylemek istediğiniz son cümleyi tatlının yanında ikram edebilirsiniz."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun tatlıyla birlikte ikram ettiği son cümle sana nasıl geldi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_gelecek_06",
+  "pack": "gelecek",
+  "is_bit": true,
+  "thread": "gelecekten_kartpostal",
+  "frame": "kartpostal",
+  "self_score": 90,
+  "judge_score": 87,
+  "title": "Gelecekten kartpostal",
+  "subtitle": "Henüz gitmediğiniz bir yerden birbirinize kartpostal okumaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Kartpostallar hep aynı başlar: “Buradan selamlar…” Bu kartpostal ise henüz gitmediğiniz bir yerden geliyor."
+   },
+   {
+    "kind": "together",
+    "title": "Kartpostal",
+    "body": "Biriniz gelecekte birlikte gittiğiniz hayalî bir yerden kartpostal okusun: nerede kaldınız, ne yediniz, en komik ne oldu? Sonuna bir de “Not:” eklesin ve küçük bir itiraf saklasın. Diğeri başka bir yerden cevap kartpostalı okusun."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun kartpostalındaki hangi ayrıntı seni oraya hemen götürdü?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_gelecek_07",
+  "pack": "gelecek",
+  "is_bit": true,
+  "thread": "lambadaki_cin",
+  "frame": "cin",
+  "self_score": 91,
+  "judge_score": 87,
+  "title": "Lambadaki cin",
+  "subtitle": "Lambadan çıkan cin olup öbürünün dileklerini o söylemeden tahmin etmeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Masallardaki cin dilekleri dinler. Bu akşamki cin biraz farklı: dilekleri sahibinden önce bilmeye çalışıyor."
+   },
+   {
+    "kind": "together",
+    "title": "Lamba ovuldu",
+    "body": "Biriniz lambadan çıkan cin olsun ve öbürünün dileklerini tahmin etsin: “Efendim, bence ilk dileğiniz denize bakan bir balkon. İkincisi…” Dileğin sahibi “sıcak” ya da “soğuk” desin, sonra gerçek dileğini söylesin. Sonra lamba el değiştirsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun tahmin ettiği dileklerden hangisi tam içinden geçendi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_gelecek_08",
+  "pack": "gelecek",
+  "is_bit": true,
+  "thread": "hazine_haritasi",
+  "frame": "hazine_haritasi",
+  "self_score": 90,
+  "judge_score": 85,
+  "title": "Hazine haritası",
+  "subtitle": "Ortak bir hayalinize giden yolu bir korsan haritası gibi tarif etmeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Her hazine haritasında bir bataklık, uyuyan bir dev ve büyük bir X vardır. Sizin hayallerinizin de bir haritası var."
+   },
+   {
+    "kind": "together",
+    "title": "Harita açılıyor",
+    "body": "Biriniz ortak bir hayalinize giden yolu korsan ağzıyla tarif etsin: hangi bataklıktan geçilecek, hangi dev uyandırılmayacak, X nerede ve sandıkta ne var. Diğeri yol arkadaşı olarak bir kısayol önersin. Sonra harita öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun haritasındaki hazine neydi, seni ne kadar heyecanlandırdı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_gelecek_09",
+  "pack": "gelecek",
+  "is_bit": true,
+  "thread": "sans_kurabiyesi",
+  "frame": "sans_kurabiyesi",
+  "self_score": 90,
+  "judge_score": 87,
+  "title": "Şans kurabiyesi",
+  "subtitle": "Öbürü için gelecek haftaya özel kehanetleri şans kurabiyesinden okumaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Şans kurabiyesinin içinden çıkan not hep biraz gizemlidir. Bu kurabiyeleri yapan kişi ise sizi çok iyi tanıyor."
+   },
+   {
+    "kind": "together",
+    "title": "Kurabiye kırılıyor",
+    "body": "Biriniz hayalî bir kurabiyeyi kırıp öbürü için içinden çıkan notu okusun; kehanetler ona özel olsun: “Salı günü bir toplantıda haklı çıkacaksın, akşam biri seni tatlıyla bekliyor.” Sonra kurabiye sırası öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun kırdığı kurabiyeden çıkan hangi kehanet en çok içini ısıttı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_kariyer_01",
+  "pack": "kariyer",
+  "is_bit": true,
+  "thread": "isini_cocuga_anlat",
+  "frame": "ama_neden",
+  "self_score": 90,
+  "judge_score": 86,
+  "title": "Küçük bir çocuğa işini anlat",
+  "subtitle": "İşinizi, her şeyi soran meraklı bir çocuğa anlatır gibi anlatmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Küçük çocuklar her cevaba “Ama neden?” diye karşılık verir. İşinizi en iyi böyle anlatırsınız."
+   },
+   {
+    "kind": "together",
+    "title": "Neden sorusu",
+    "body": "Biriniz işini anlatsın, diğeri meraklı küçük bir çocuk olup her cevaba “Ama neden?” desin. Anlatan sabrını kaybetmeden, sade kelimelerle cevap versin. Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun anlatışında işini ilk kez neyiyle gerçekten anladın?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_kariyer_02",
+  "pack": "kariyer",
+  "is_bit": true,
+  "thread": "is_telefonu_taklidi",
+  "frame": "taklit",
+  "self_score": 90,
+  "judge_score": 90,
+  "title": "İş telefonundaki sen",
+  "subtitle": "Birbirinizin iş telefonlarındaki hâlini taklit etmeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "İş telefonundaki ses, evdekinden bambaşkadır. Kimi ciddileşir, kimi aşırı nazikleşir."
+   },
+   {
+    "kind": "together",
+    "title": "Toplantı başlıyor",
+    "body": "Biriniz öbürünün bir iş görüşmesindeki hâlini taklit etsin: ses tonu, sık kullandığı kelimeler, “Sesim geliyor mu?” anları. Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun taklidinde seni en çok güldüren kelime neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_kariyer_03",
+  "pack": "kariyer",
+  "is_bit": true,
+  "thread": "zor_cumle_provasi",
+  "frame": "patron_provasi",
+  "self_score": 90,
+  "judge_score": 85,
+  "title": "Patronla prova",
+  "subtitle": "İşte söylemekte zorlandığınız bir cümleyi, öbürü patronunuzu oynarken prova etmeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Zam istemek, izin istemek, “Bu işi yapamam” demek. Bazı cümleler prova istiyor."
+   },
+   {
+    "kind": "together",
+    "title": "Prova odası",
+    "body": "Biriniz söylemekte zorlandığı bir iş cümlesini anlatsın. Diğeri önce her şeye “Tabii canım” diyen hayal patronu oynasın, sonra gerçekçi patronu: itiraz eden, soru soran. En sonda patron rolünden çıkıp bir taktik versin. Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun patron rolünden çıkınca verdiği taktik neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_kariyer_06",
+  "pack": "kariyer",
+  "is_bit": true,
+  "thread": "kahve_makinesi",
+  "frame": "kahve_makinesi",
+  "self_score": 90,
+  "judge_score": 86,
+  "title": "Kahve makinesinin başında",
+  "subtitle": "Biriniz öbürünün iş arkadaşlarını oynayıp kahve makinesinin başında onu çekiştirsin.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "İş yerinde insanlar en dürüst sohbetleri kahve makinesinin başında yapar. Sizi orada nasıl anlatırlar?"
+   },
+   {
+    "kind": "together",
+    "title": "Mola sohbeti",
+    "body": "Biriniz öbürünün iş arkadaşlarından ikisini birden oynasın ve kahve makinesinin başında onu konuşsun: işte nasıl biri, en çok neyiyle bilinir, herkes ona neden danışır, hangi huyu herkesi güldürür? Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun iş arkadaşı gözünden seni anlatışında en çok ne hoşuna gitti?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_kariyer_07",
+  "pack": "kariyer",
+  "is_bit": true,
+  "thread": "karakter_karti",
+  "frame": "oyun_karakteri",
+  "self_score": 91,
+  "judge_score": 86,
+  "title": "Karakter seçim ekranı",
+  "subtitle": "Birbirinizi bir oyun karakteri gibi yetenekleri ve enerji barıyla tanıtmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Oyunlarda karakter seçerken her birinin bir sınıfı, özel yeteneği ve zayıf noktası yazar. İş hayatında da öyle."
+   },
+   {
+    "kind": "together",
+    "title": "Seçim ekranı",
+    "body": "Biriniz öbürünü iş hayatındaki bir oyun karakteri gibi tanıtsın: sınıfı ne, özel yeteneği ne, enerji barını ne dolduruyor, hangi bölüm sonu canavarında zorlanıyor, en son hangi rozeti kazandı? Karakter imza hareketini yapsın. Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun karakter kartında sana verdiği özel yetenek neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_kariyer_y01",
+  "pack": "kariyer",
+  "is_bit": false,
+  "thread": "devir_teslim",
+  "frame": "devir_teslim",
+  "self_score": 90,
+  "judge_score": 86,
+  "title": "Devir teslim",
+  "subtitle": "İşinizi bir süreliğine öbürüne devrediyormuş gibi bir brifing vermeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Biri işi devralacaksa her şey anlatılır: kim kimdir, hangi toplantıda ne denir, kahve nereden alınır. Bu akşam iş el değiştiriyor."
+   },
+   {
+    "kind": "together",
+    "title": "Brifing",
+    "body": "Biriniz işini öbürüne devrediyormuş gibi anlatsın: zor müşteri kim, hangi cümle herkesi sakinleştirir, gün içindeki gizli tuzaklar neler. Devralan not alıyormuş gibi soru sorsun."
+   },
+   {
+    "kind": "together",
+    "title": "İlk gün",
+    "body": "Şimdi devralan, ertesi sabahın ilk toplantısını öbürünün yerine oynasın; işin asıl sahibi de zor müşteri olsun."
+   },
+   {
+    "kind": "together",
+    "title": "Sıra öbüründe",
+    "body": "Sonra roller değişsin; öbürü kendi işini devretsin ve aynı prova yapılsın."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun brifinginde işi hakkında ilk kez öğrendiğin şey neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_para_01",
+  "pack": "para",
+  "is_bit": true,
+  "thread": "cuzdanin_sesi",
+  "frame": "esya_konusuyor",
+  "self_score": 90,
+  "judge_score": 87,
+  "title": "Cüzdanın itirafları",
+  "subtitle": "Cüzdanınızı konuşturup sahibinin harcama huylarını onun ağzından anlatmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Cüzdanlar her şeyi görür: gece yarısı siparişlerini, unutulan abonelikleri, kasada son anda alınan çikolataları."
+   },
+   {
+    "kind": "together",
+    "title": "Cüzdan konuşuyor",
+    "body": "Biriniz kendi cüzdanının sesiyle konuşsun: “Ben bu insanın cüzdanıyım ve kahvecilerden çok korkarım…” Diğeri bir sunucu gibi cüzdana sorular sorsun. Sonra öbürünün cüzdanı söz alsın."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun cüzdanı en çok neden şikâyet etti?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_para_02",
+  "pack": "para",
+  "is_bit": true,
+  "thread": "pazar_pazarligi",
+  "frame": "pazarlik",
+  "self_score": 90,
+  "judge_score": 88,
+  "title": "Pazarda pazarlık",
+  "subtitle": "Biriniz pazarcı olup öbürünün en sevdiği eşyayı ona geri satmaya çalışsın.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Pazarlık bir sanattır ve herkesin bu sanatta bir tarzı vardır. Asıl zor olan, çok sevdiğin bir şey için pazarlık etmektir."
+   },
+   {
+    "kind": "together",
+    "title": "Tezgâh başı",
+    "body": "Biriniz pazarcı olsun ve öbürünün evdeki en sevdiği eşyayı ona satmaya çalışsın: “Abla bu kupa başka yerde yok, sabah kahvesi bunda başka içilir!” Diğeri sıkı bir pazarlığa girsin. Sonra tezgâh el değiştirsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun pazarcı olarak senin eşyan hakkında bildiği hangi şey seni şaşırttı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_para_03",
+  "pack": "para",
+  "is_bit": true,
+  "thread": "en_sacma_alisveris",
+  "frame": "reklam",
+  "self_score": 90,
+  "judge_score": 86,
+  "title": "Bu ürün kaçmaz",
+  "subtitle": "En gereksiz alışverişinizi bir televizyon satış programındaki gibi satmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Herkesin çekmecesinde “Neden aldım bunu?” dediği bir şey vardır. Doğru sunulursa belki hâlâ satılabilir."
+   },
+   {
+    "kind": "together",
+    "title": "Satış programı",
+    "body": "Biriniz son zamanlarda aldığı en gereksiz şeyi televizyon satış programı sunucusu gibi tanıtsın: “Ama bekleyin, dahası var!” Diğeri telefonla arayan kararsız bir müşteri olsun. Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun satış konuşmasında en ikna edici cümle hangisiydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_para_06",
+  "pack": "para",
+  "is_bit": true,
+  "thread": "hayali_alisveris_turu",
+  "frame": "vitrin",
+  "self_score": 90,
+  "judge_score": 85,
+  "title": "Senin için alışveriş turu",
+  "subtitle": "Sınırsız ama hayalî bir sepetle öbürü için alışveriş turuna çıkmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Birine hediye seçmek, onu ne kadar tanıdığını gösterir. Bu akşam sınırsız ama hayalî bir sepet var."
+   },
+   {
+    "kind": "together",
+    "title": "Vitrin vitrin",
+    "body": "Biriniz öbürünü hayalî bir çarşıda gezdirsin ve onun için seçtiği şeyleri anlatsın: neden bu, neden bu renk, onun hangi hâlini düşündü? Diğeri beğenip beğenmediğini söylesin. Sonra tur öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun senin için seçtiklerinden hangisi seni en çok tanıdığını gösterdi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_para_08",
+  "pack": "para",
+  "is_bit": true,
+  "thread": "veresiye_defteri",
+  "frame": "veresiye",
+  "self_score": 91,
+  "judge_score": 90,
+  "title": "Veresiye defteri",
+  "subtitle": "Aranızdaki parasız borçları bakkalın veresiye defterinden sesli okumaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Mahalle bakkalının defterinde kimin neyi borçlu olduğu yazar. Sizin evin defterinde ise para hiç geçmiyor."
+   },
+   {
+    "kind": "together",
+    "title": "Defter açılıyor",
+    "body": "Biriniz bakkal olsun ve öbürünün hesabını okusun: “Salı akşamı bir sırt kaşıma, ödenmedi. Geçen ay bir sabır, faiziyle birlikte…” Borçlu itiraz etsin ya da hemen ödesin. Sonra defter öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun defterinde senin hesabına yazılmış en tatlı borç neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_para_hayat_01",
+  "pack": "para_hayat",
+  "is_bit": true,
+  "thread": "ailenin_para_cumlesi",
+  "frame": "aileden_ses",
+  "self_score": 90,
+  "judge_score": 87,
+  "title": "Evdeki para cümlesi",
+  "subtitle": "Çocukken evde duyduğunuz para cümlelerini söyleyenin sesiyle canlandırmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "“Para ağaçta mı yetişiyor?” Her evin parayla ilgili kendi cümleleri vardı."
+   },
+   {
+    "kind": "together",
+    "title": "Evden sesler",
+    "body": "Biriniz çocukken evde duyduğu bir para cümlesini, söyleyen kişinin ses tonuyla canlandırsın. Ardından o cümlenin bugün ona ne kadar etki ettiğini anlatsın. Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun ailesinden duyduğun cümle sana onun hakkında neyi anlattı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_para_hayat_02",
+  "pack": "para_hayat",
+  "is_bit": true,
+  "thread": "ciddi_butce_toplantisi",
+  "frame": "yonetim_kurulu",
+  "self_score": 90,
+  "judge_score": 85,
+  "title": "Çok ciddi bütçe toplantısı",
+  "subtitle": "Çok küçük harcamaları son derece ciddi bir yönetim kurulunda konuşmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bu akşam yönetim kurulu toplanıyor ve gündem çok ağır: simit harcamaları."
+   },
+   {
+    "kind": "together",
+    "title": "Kurul toplantısı",
+    "body": "Biriniz kurul başkanı olsun ve son derece ciddi bir sesle küçük bir harcamayı gündeme getirsin: “Geçen haftaki fazladan kahve…” Diğeri savunma yapsın. Sonra başkanlık el değiştirsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Toplantıda onun hangi savunması seni en çok güldürdü?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_aile_01",
+  "pack": "aile",
+  "is_bit": true,
+  "thread": "bayram_sofrasi_taklidi",
+  "frame": "sofra_taklidi",
+  "self_score": 91,
+  "judge_score": 90,
+  "title": "Bizim sofrada kim ne der?",
+  "subtitle": "Ailenizin bir bayram sofrasını, herkesin sesiyle tek başınıza canlandırmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Her ailenin bir sofra düzeni vardır: hep geç kalan bir amca, “Yesene!” diyen bir teyze, telefondan başını kaldırmayan bir kuzen."
+   },
+   {
+    "kind": "together",
+    "title": "Tek kişilik sofra",
+    "body": "Biriniz ailesinin bir bayram sofrasını tek başına canlandırsın; herkesi kendi sesiyle ve en sık söylediği cümleyle konuştursun. Diğeri kimin kim olduğunu tahmin etsin. Sonra sıra öbürünün sofrasına geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun tek kişilik sofrasında en çok kimin taklidi tuttu?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_aile_02",
+  "pack": "aile",
+  "is_bit": true,
+  "thread": "aile_kadrosu",
+  "frame": "kadro",
+  "self_score": 90,
+  "judge_score": 88,
+  "title": "Ailemin maç kadrosu",
+  "subtitle": "Ailenizi bir futbol takımı gibi, mevkileriyle birbirinize tanıtmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Her ailenin bir kalecisi, bir golcüsü, bir de hep yedek kulübesinde oturanı vardır. Bu akşam kadrolar açıklanıyor."
+   },
+   {
+    "kind": "together",
+    "title": "Kadro açıklaması",
+    "body": "Biriniz ailesini maç öncesi kadro açıklayan bir spiker gibi tanıtsın: “Kalede babam, hiçbir şey kaçırmaz! Orta sahada annem, oyunu o kurar…” Diğeri teknik direktör gibi sorular sorsun ve en sonda kendisine kadroda nasıl bir mevki düştüğünü öğrensin. Sonra sıra öbürünün kadrosuna geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun ailesinin kadrosunda sana verdiği mevki neydi, nasıl geldi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_aile_04",
+  "pack": "aile",
+  "is_bit": true,
+  "thread": "aile_efsanesi",
+  "frame": "meddah",
+  "self_score": 90,
+  "judge_score": 85,
+  "title": "Meddah anlatıyor",
+  "subtitle": "Ailenizin efsane hikâyesini bir meddah gibi, herkesi konuşturarak anlatmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Meddahlar kahvehanede tek başına bütün karakterleri konuştururdu; elinde bir mendil, omzunda bir sopa. Her ailenin de onlara layık bir efsanesi vardır."
+   },
+   {
+    "kind": "together",
+    "title": "Hikâye başlıyor",
+    "body": "Biriniz meddah olsun ve ailesinin efsane hikâyesini anlatsın: kahramanı kim, nerede oldu, herkes ne dedi? Her karakterin sesini değiştirsin. Diğeri kahvehanedeki dinleyici gibi “Eee, sonra?” diye araya girsin. Sonra sıra öbürünün efsanesine geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun anlattığı aile efsanesinde en çok hangi kahramanı sevdin?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_aile_07",
+  "pack": "aile",
+  "is_bit": true,
+  "thread": "aile_tarifi",
+  "frame": "tarif",
+  "self_score": 91,
+  "judge_score": 89,
+  "title": "Göz kararı",
+  "subtitle": "Ailenizin meşhur bir yemeğinin tarifini, onu yapan kişinin sesiyle vermeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Aile tariflerinde ölçü olmaz: “Göz kararı kızım, bir tutam, kıvamına gelince anlarsın.” Asıl sır, tarifi yapan kişidedir."
+   },
+   {
+    "kind": "together",
+    "title": "Mutfak",
+    "body": "Biriniz ailesinin meşhur bir yemeğini, onu yapan kişinin sesiyle ve tavrıyla anlatsın: hangi tencere, hangi şarkı, hangi tembih. Diğeri çırak gibi sorular sorsun: “Ne zaman kıvamına gelir?” Sonra sıra öbürünün aile tarifine geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun aile tarifinde, o evi en çok anlatan püf noktası neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_kayin_aile_01",
+  "pack": "kayin_aile",
+  "is_bit": true,
+  "thread": "bayram_ziyareti_provasi",
+  "frame": "bayram_sorulari",
+  "self_score": 90,
+  "judge_score": 89,
+  "title": "Ee, ne zaman?",
+  "subtitle": "Bayram ziyaretindeki o meşhur soruları sorup gülerek cevap vermeyi prova etmeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "“Ee, ne zaman evleniyorsunuz?”, “Ee, çocuk ne zaman?”, “Ee, maaşlar nasıl?” Her bayramın bir “Ee”si vardır."
+   },
+   {
+    "kind": "together",
+    "title": "Bayram provası",
+    "body": "Biriniz kendi ailesinden meraklı bir akrabayı canlandırsın ve o meşhur soruları sorsun; diğeri tatlı, kısa ve gülümseten cevaplar bulsun. Sonra roller değişsin. Sonunda ikinizin de rahatça söyleyebileceği ortak bir cevap seçilebilir."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Provada onun bulduğu en işe yarar cevap hangisiydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_kayin_aile_02",
+  "pack": "kayin_aile",
+  "is_bit": true,
+  "thread": "anne_baba_karsilamasi",
+  "frame": "aileden_ses",
+  "self_score": 90,
+  "judge_score": 89,
+  "title": "Hoş geldin evladım",
+  "subtitle": "Kendi annenizin ya da babanızın öbürünü kapıda karşılayışını taklit etmeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "“Hoş geldin evladım, aç mısın?” Her ebeveynin kapıda kendine has bir karşılama töreni vardır."
+   },
+   {
+    "kind": "together",
+    "title": "Kapıda karşılama",
+    "body": "Biriniz kendi annesinin ya da babasının öbürünü kapıda karşılayışını taklit etsin: ilk cümle, ilk soru, ilk ikram. Diğeri o sahneyi kendisi gibi oynasın. Sonra sıra öbürünün ailesine geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun taklidinde ailesini en çok ele veren cümle hangisiydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_kayin_aile_05",
+  "pack": "kayin_aile",
+  "is_bit": true,
+  "thread": "bayram_diplomasisi",
+  "frame": "diplomasi",
+  "self_score": 90,
+  "judge_score": 86,
+  "title": "Bayram diplomasisi",
+  "subtitle": "Ailelerin bayram davetlerini, birer diplomat gibi müzakere masasına yatırmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bayram yaklaşırken davetler her yönden gelir. Bu akşam müzakere masasında diplomatlar var."
+   },
+   {
+    "kind": "together",
+    "title": "Zirve",
+    "body": "Biriniz bir ailenin, diğeri öbür ailenin diplomatı olsun; bayramı nasıl paylaşacağınızı resmî ve abartılı bir diplomasi diliyle müzakere edilsin: “Heyetimiz bayramın ilk sabahını talep ediyor; karşılığında baklava önerebiliriz.” Sonunda ortak bir bildiri okunsun."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun diplomat olarak masaya koyduğu en tatlı teklif neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_kayin_aile_07",
+  "pack": "kayin_aile",
+  "is_bit": true,
+  "thread": "sevgi_kilavuzu",
+  "frame": "kilavuz",
+  "self_score": 91,
+  "judge_score": 87,
+  "title": "Ailemin sevgi kılavuzu",
+  "subtitle": "Ailenizin sevgisini nasıl gizlice gösterdiğini bir kullanım kılavuzu gibi okumaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bazı aileler “Seni seviyorum” demez; arabanın lastiğine bakar, tabağa bir köfte daha koyar. Bu dili bilmeyen için bir kılavuz şart."
+   },
+   {
+    "kind": "together",
+    "title": "Kılavuz",
+    "body": "Biriniz kendi ailesinin sevgi kılavuzunu okusun: “Babam: sevgisini arabanın yağını kontrol ederek gösterir. Annem: ‘Üşüme’ dediğinde aslında ‘Seni çok seviyorum’ der.” Diğeri sorular sorsun. Sonra kılavuzu öbürü okusun."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun ailesinin sevgisini gösterme biçimlerinden hangisi seni en çok şaşırttı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_kayin_aile_08",
+  "pack": "kayin_aile",
+  "is_bit": true,
+  "thread": "komsuya_ovgu",
+  "frame": "komsuya_ovgu",
+  "self_score": 91,
+  "judge_score": 89,
+  "title": "Bizim gelin, bizim damat",
+  "subtitle": "Annenizi ya da babanızı oynayıp komşulara öbürünü överken canlandırmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Anneler ve babalar komşularla konuşurken övünmeyi çok sever: “Bizim gelin var ya…”, “Bizim damat öyle değildir…”"
+   },
+   {
+    "kind": "together",
+    "title": "Kapı önü",
+    "body": "Biriniz kendi annesini ya da babasını oynasın ve komşulara öbürünü gururla anlatsın: hangi huyunu sever, kime benzetir, neyini hep anlatır? Övülen yan odada duymuyormuş gibi yapsın. Sonra sıra öbürünün ailesine geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun anne ya da babasının ağzından seni överken söylediği hangi şey seni gülümsetti?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_kayin_aile_y01",
+  "pack": "kayin_aile",
+  "is_bit": false,
+  "thread": "pazar_ziyareti_operasyonu",
+  "frame": "operasyon",
+  "self_score": 90,
+  "judge_score": 89,
+  "title": "Operasyon: pazar ziyareti",
+  "subtitle": "Aile ziyaretini bir görev brifingiyle hazırlayıp sahada prova etmeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Her aile ziyareti küçük bir görevdir: hassas konular, güvenli bölgeler, övülmesi gereken bir tatlı. Bu akşam brifing var."
+   },
+   {
+    "kind": "together",
+    "title": "Brifing",
+    "body": "Ailesine gidilecek olan, komutan gibi brifing versin: kim kimdir, hangi konu tehlikeli, hangi konu herkesi mutlu eder, hangi tatlı övülmeli. Diğeri soru sorsun; ikinize ait gizli bir destek işareti de belirlensin."
+   },
+   {
+    "kind": "together",
+    "title": "Saha",
+    "body": "Şimdi ziyaret oynansın: brifingi veren ailesinden birkaç kişiyi canlandırsın, diğeri öğrendiklerini kullansın. Zor bir anda gizli işaret denensin."
+   },
+   {
+    "kind": "together",
+    "title": "Sıra öbüründe",
+    "body": "Sonra roller değişsin ve öbürünün ailesine operasyon düzenlensin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun brifinginde ailesi hakkında öğrendiğin en işe yarar bilgi neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_evlilik_01",
+  "pack": "evlilik",
+  "is_bit": true,
+  "thread": "yil_donumu_konusmasi",
+  "frame": "kadeh_konusmasi",
+  "self_score": 90,
+  "judge_score": 88,
+  "title": "Yıllar sonraki yıl dönümü",
+  "subtitle": "Yıllar sonraki bir yıl dönümünde yapılacak kadeh konuşmasını şimdiden yapmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Yıllar sonra, kalabalık bir sofrada biri kadeh kaldırıyor ve sizin hikâyenizi anlatıyor. O kişi sizsiniz."
+   },
+   {
+    "kind": "together",
+    "title": "Yıl dönümü konuşması",
+    "body": "Biriniz yıllar sonraki bir yıl dönümünde kalkıp konuşma yapıyormuş gibi anlatsın: neler yaşadınız, neye birlikte güldünüz, neyi birlikte aştınız? Bu “gelecek anılar” hayalî ama çok tanıdık olsun. Diğeri dinlesin, sonra kendi konuşmasını yapsın."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun konuşmasında en çok hangi “gelecek anı” içini ısıttı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_evlilik_04",
+  "pack": "evlilik",
+  "is_bit": true,
+  "thread": "yasli_cift_tavsiyesi",
+  "frame": "yaslilik",
+  "self_score": 90,
+  "judge_score": 89,
+  "title": "Yaşlı çiftin tavsiyeleri",
+  "subtitle": "Yıllardır evli, bilge ve biraz huysuz bir çift gibi gençlere tavsiye vermeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Yıllardır evli çiftlerin tavsiyeleri hem bilge hem komiktir: “Kızgınken yatma, ama aç da yatma.”"
+   },
+   {
+    "kind": "together",
+    "title": "Bilge çift",
+    "body": "Bu akşam ikiniz yıllardır evli, bilge ve biraz huysuz bir çiftsiniz. Sırayla gençlere tavsiyeler verebilir, araya birbirinize takılmayı da serpiştirebilirsiniz; tavsiyelerin içine gerçek düşünceleriniz de gizlenebilir."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun verdiği tavsiyelerden hangisini gerçekten tutmak istersin?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_evlilik_05",
+  "pack": "evlilik",
+  "is_bit": true,
+  "thread": "pazar_sabahi_sitcom",
+  "frame": "sitcom",
+  "self_score": 90,
+  "judge_score": 85,
+  "title": "Pazar sabahı, seyirci önünde",
+  "subtitle": "Evli bir çiftin pazar sabahını, seyirci kahkahalı bir dizi bölümü gibi oynamaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Pazar sabahları bir çiftin en gerçek hâlini gösterir. Dizilerde bu sahneler hep seyirci kahkahasıyla izlenir."
+   },
+   {
+    "kind": "together",
+    "title": "Çekim başladı",
+    "body": "Biriniz güne erkenden başlayan, diğeri yataktan çıkmak istemeyen eş olsun. Sabah kendi akışında oynansın: kahvaltı, gün için plan, küçük bir atışma, bir öpücük. Komik bir replik gelince ikiniz de seyirci kahkahası efektini yapabilirsiniz. Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun bu bölümdeki en sevdiğin repliği hangisiydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_evlilik_06",
+  "pack": "evlilik",
+  "is_bit": true,
+  "thread": "iliskimizin_rehberi",
+  "frame": "gezi_rehberi",
+  "self_score": 91,
+  "judge_score": 90,
+  "title": "İlişkimizin gezi rehberi",
+  "subtitle": "İlişkinizi ziyarete gelecek turistler için sesli bir gezi rehberi hazırlamaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Her gezi rehberinde yerel gelenekler, dikkat edilmesi gereken bölgeler ve en güzel mevsim yazar. Sizin ilişkinizin rehberi nasıl olurdu?"
+   },
+   {
+    "kind": "together",
+    "title": "Rehber okuması",
+    "body": "Biriniz rehberin bir bölümünü okusun: “Yerel gelenekler: Pazar sabahları kimse alarm kurmaz. Dikkat: aç olan taraf kolayca sinirlenebilir.” Diğeri yeni bir bölüm eklesin. Sırayla rehberi büyütebilirsiniz."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun rehbere eklediği hangi “yerel gelenek” en çok hoşuna gitti?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_evlilik_08",
+  "pack": "evlilik",
+  "is_bit": true,
+  "thread": "evlilik_ehliyeti",
+  "frame": "ehliyet_sinavi",
+  "self_score": 90,
+  "judge_score": 87,
+  "title": "Evlilik ehliyeti",
+  "subtitle": "Biriniz ehliyet sınavı görevlisi, öbürü direksiyondaki aday olsun; yollar evliliğin yolları.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Ehliyet sınavında görevli yan koltukta oturur ve her hamleyi not eder. Bu sınavın kavşakları ise biraz farklı."
+   },
+   {
+    "kind": "together",
+    "title": "Direksiyonda",
+    "body": "Biriniz görevli olsun ve sorular sorsun: “Kavşakta ikiniz de yorgunsanız geçiş hakkı kimde? Bulaşık makinesi dolmuşsa sinyal veriyor musunuz?” Aday hem cevap versin hem direksiyonu çeviriyormuş gibi yapsın. Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun sorularından hangisi aranızdaki gerçek bir kuralı ele verdi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_evlilik_y01",
+  "pack": "evlilik",
+  "is_bit": false,
+  "thread": "yemin_provasi",
+  "frame": "suflor",
+  "self_score": 90,
+  "judge_score": 86,
+  "title": "Yemin provası",
+  "subtitle": "Nikâhta söyleyeceğiniz sözleri, öbürü suflör kulübesinden fısıldarken prova etmeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bazı çiftler nikâhta kendi sözlerini söyler. İyi bir yeminin içinde hem büyük sözler hem gündelik huylar vardır."
+   },
+   {
+    "kind": "together",
+    "title": "İlk taslak",
+    "body": "Biriniz yeminini sesli denesin. Diğeri suflör kulübesinden onun gerçek huylarını hatırlatan ekler fısıldasın: “…ve uykum gelince huysuzlanmayacağım.” Yemin sahibi beğendiklerini eklesin."
+   },
+   {
+    "kind": "together",
+    "title": "Sıra öbüründe",
+    "body": "Şimdi roller değişsin; öbürü yeminini denesin, suflör bu kez öbür taraf olsun."
+   },
+   {
+    "kind": "together",
+    "title": "Temiz kopya",
+    "body": "Son olarak ikiniz de yemininizin son hâlini suflörsüz, birbirinizin gözüne bakarak söyleyebilirsiniz."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun yemininin son hâlinde seni en çok duygulandıran söz hangisiydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_dugun_nisan_01",
+  "pack": "dugun_nisan",
+  "is_bit": true,
+  "thread": "kiz_isteme_provasi",
+  "frame": "kiz_isteme",
+  "self_score": 90,
+  "judge_score": 88,
+  "title": "Tuzlu kahve",
+  "subtitle": "Kız isteme sahnesini, tuzlu kahvesi ve meşhur cümleleriyle oynamaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Kız istemenin kendine has bir dili vardır: tuzlu kahve, sessiz bekleyişler, o meşhur cümle. Bu akşam provası var."
+   },
+   {
+    "kind": "together",
+    "title": "Sahne",
+    "body": "Biriniz kahveyi hazırlayan olsun; fincana ne kadar tuz koyduğunu fısıltıyla anlatsın ve büyüklerin seslerini de o yapsın. Diğeri tuzlu kahveyi içen aday olsun ve yüzünü bozmadan büyüklerin sorularına cevap versin. Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun tuzlu kahveyi içerken verdiği cevaplardan hangisi seni güldürdü?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_dugun_nisan_02",
+  "pack": "dugun_nisan",
+  "is_bit": true,
+  "thread": "dugun_konusmasi",
+  "frame": "kadeh_konusmasi",
+  "self_score": 90,
+  "judge_score": 89,
+  "title": "Düğünde kürsüdeki dayı",
+  "subtitle": "Düğününüzde mikrofonu kapan neşeli bir akraba gibi ikiniz için konuşma yapmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Her düğünde mikrofonu kapıp bırakmayan bir dayı ya da teyze vardır. Bu akşam o mikrofon sizde."
+   },
+   {
+    "kind": "together",
+    "title": "Mikrofon sizde",
+    "body": "Biriniz neşeli bir akraba gibi ikiniz için düğün konuşması yapsın: nasıl tanıştınız, onları ilk gördüğünde ne düşündü, en çok neyi takdir ediyor? Diğeri gelin ya da damat olarak dinlesin. Sonra mikrofon el değiştirsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun konuşmasındaki hangi cümle seni en çok güldürdü ya da duygulandırdı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_dugun_nisan_04",
+  "pack": "dugun_nisan",
+  "is_bit": true,
+  "thread": "nikah_memuru",
+  "frame": "nikah_memuru",
+  "self_score": 91,
+  "judge_score": 91,
+  "title": "Nikâh memurunun ek soruları",
+  "subtitle": "Biriniz nikâh memuru olup “evet” demeden önce öbürüne beklenmedik sorular sorsun.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Nikâh memuru bu kez sadece “Evet mi?” diye sormuyor. Önce birkaç ek sorusu var."
+   },
+   {
+    "kind": "together",
+    "title": "Nikâh masası",
+    "body": "Biriniz nikâh memuru olsun ve öbürüne “evet” demeden önce sorsun: “Kumandayı paylaşacak mısınız? Onun en kötü şakasına da gülecek misiniz?” Diğeri tören ciddiyetiyle cevap versin. Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Nikâh memurunun hangi sorusuna onun verdiği cevap hoşuna gitti?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_dugun_nisan_05",
+  "pack": "dugun_nisan",
+  "is_bit": true,
+  "thread": "dugun_fotografcisi",
+  "frame": "fotografci",
+  "self_score": 90,
+  "judge_score": 86,
+  "title": "Düğün fotoğrafçısı",
+  "subtitle": "Biriniz fazla yönlendirici bir düğün fotoğrafçısı olsun, öbürü o pozları vermeye çalışsın.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Düğün fotoğrafçıları her şeyi bilir: “Çeneyi biraz sola, gözler gelecekte, gülümseme doğal!” Bu akşam çekim var."
+   },
+   {
+    "kind": "together",
+    "title": "Poz sırası",
+    "body": "Biriniz fotoğrafçı olup öbürüne en komik yönlendirmelerle poz verdirsin: “Şimdi gözler bana, kalpler birbirine!” Diğeri o pozları vermeye çalışsın. Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun verdirdiği pozlardan hangisi gerçekten bir fotoğrafa değerdi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_dugun_nisan_06",
+  "pack": "dugun_nisan",
+  "is_bit": true,
+  "thread": "taki_merasimi",
+  "frame": "taki_anonsu",
+  "self_score": 90,
+  "judge_score": 90,
+  "title": "Takı merasimi anonsu",
+  "subtitle": "Biriniz takı merasiminin anonsçusu olsun, öbürü çağrılan misafirleri oynayıp dilek getirsin.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "“Damadın dayısından bir çeyrek altın!” Takı merasimleri anonsçusuz olmaz. Bu akşam takılar hayalî, dilekler gerçek."
+   },
+   {
+    "kind": "together",
+    "title": "Anons",
+    "body": "Biriniz anonsçu olsun ve hayalî misafirleri coşkuyla tek tek çağırsın. Diğeri her çağrılan misafir olup öbürüne hayalî bir takı takarken o misafirin ağzından gerçek bir dilekte bulunsun. Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun getirdiği takıların yanındaki dileklerden hangisi seni en çok etkiledi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_dugun_nisan_y01",
+  "pack": "dugun_nisan",
+  "is_bit": false,
+  "thread": "hayal_dugunu",
+  "frame": "dugun_dj",
+  "self_score": 90,
+  "judge_score": 86,
+  "title": "Hayalimizdeki düğün",
+  "subtitle": "Hayal ettiğiniz düğünü, girişten son halaya kadar sesle kurmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Düğün hayalleri bazen çok farklıdır: biri kalabalık bir köy düğünü düşler, öbürü küçük bir bahçe. Bu akşam ikisi de dinleniyor."
+   },
+   {
+    "kind": "together",
+    "title": "Giriş anonsu",
+    "body": "Biriniz düğünün sunucusu gibi girişi anons etsin: mekân, ışıklar, giriş müziği, çiftin hangi hâlle içeri girdiği. Diğeri kendi hayalindeki girişi anons etsin."
+   },
+   {
+    "kind": "together",
+    "title": "Masalar",
+    "body": "Şimdi sırayla masalardaki misafirleri oynayabilirsiniz: çift hakkında fısıldaşan teyzeler, ağlayan bir arkadaş, pastaya göz diken bir çocuk."
+   },
+   {
+    "kind": "together",
+    "title": "Son halay",
+    "body": "Son olarak hayalî bir halayın başında mendili sırayla birbirinize uzatıp düğün gecesinin son dileğini söyleyebilirsiniz."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun hayalinden kendi düğününüze almak istediğin ayrıntı ne?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_gelenek_degerler_02",
+  "pack": "gelenek_degerler",
+  "is_bit": true,
+  "thread": "bayram_sabahi_rituel",
+  "frame": "bayram_sabahi",
+  "self_score": 90,
+  "judge_score": 87,
+  "title": "Bizim evde bayram sabahı",
+  "subtitle": "Çocukluğunuzdaki bayram sabahlarını, evdekilerin sesleriyle canlandırmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bayram sabahının kendine has bir sesi vardır: erken kalkan bir anne, ütülenen gömlekler, kapıdaki ilk misafir."
+   },
+   {
+    "kind": "together",
+    "title": "Bayram sabahı",
+    "body": "Biriniz çocukluğundaki bir bayram sabahını, evdekilerin sesleriyle canlandırsın: kim ilk kalkardı, ne pişerdi, kim ne derdi? Diğeri o sabah kapıyı çalan ilk misafir olsun ve evdekilerin sesleriyle karşılansın. Sonra sıra öbürünün bayram sabahına geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun bayram sabahından kendi evinize ne almak istersin?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_gelenek_degerler_04",
+  "pack": "gelenek_degerler",
+  "is_bit": true,
+  "thread": "torunlara_konusma",
+  "frame": "torunlar",
+  "self_score": 90,
+  "judge_score": 86,
+  "title": "Torunlara bir konuşma",
+  "subtitle": "Yıllar sonra torunlarınıza en çok değer verdiğiniz şeyi anlatmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Yıllar sonra, bir bayram akşamı, torunlar etrafınızda oturuyor. Onlara hangi değeri bırakmak isterdiniz?"
+   },
+   {
+    "kind": "together",
+    "title": "Torunlar dinliyor",
+    "body": "Biriniz torunlarına konuşuyormuş gibi, çok değer verdiği bir şeyi bir hikâyeyle anlatsın. Diğeri meraklı ve biraz yaramaz bir torun olup sorular sorsun: “Peki sen hiç kurallara uymadın mı?” Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun torunlara bırakmak istediği değer sana nasıl geldi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_gelenek_degerler_07",
+  "pack": "gelenek_degerler",
+  "is_bit": true,
+  "thread": "muavin_molasi",
+  "frame": "muavin",
+  "self_score": 91,
+  "judge_score": 91,
+  "title": "Kolonya, mola, memleket",
+  "subtitle": "Otobüs öbürünün memleketine yaklaşırken muavin olup orayı anons etmeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Uzun yol otobüslerinde muavin kolonya döker, molayı ve yaklaşılan şehrin meşhurlarını anons eder. Bu otobüs karşınızdakinin memleketine gidiyor."
+   },
+   {
+    "kind": "together",
+    "title": "Anons",
+    "body": "Biriniz muavin olsun ve öbürünün memleketini, ondan dinlediği kadarıyla anons etsin: meşhur yemeği, çocukluk sokağı, her gidişte uğranan yer. Memleketin sahibi yolcu koltuğundan düzeltsin ve bir ayrıntı eklesin. Sonra otobüs öbürünün memleketine gitsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun memleketin hakkında bildiklerinden hangisi seni şaşırttı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_gelenek_degerler_08",
+  "pack": "gelenek_degerler",
+  "is_bit": true,
+  "thread": "hoca_hukmu",
+  "frame": "nasreddin",
+  "self_score": 91,
+  "judge_score": 85,
+  "title": "Hocanın hükmü",
+  "subtitle": "Evdeki küçük bir meseleyi Nasreddin Hoca'ya götürüp hükmünü dinlemeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Nasreddin Hoca'nın hükümleri hem güldürür hem düşündürür: “Sen de haklısın.” Bu akşam kadı efendi sizin evde."
+   },
+   {
+    "kind": "together",
+    "title": "Kadılık",
+    "body": "Biriniz Nasreddin Hoca olsun; öbürü ona evden gerçek ama küçük bir mesele getirsin: son lokmayı kim yer, kumanda kimde kalır? Hoca kısa bir hikâye anlatıp hükmünü versin. Sonra kavuk öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun Hoca olarak verdiği hüküm neydi, sana nasıl geldi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_yakinlik_02",
+  "pack": "yakinlik",
+  "is_bit": true,
+  "thread": "yakinlik_haritasi",
+  "frame": "hazine_haritasi",
+  "self_score": 90,
+  "judge_score": 88,
+  "title": "Gizli patikalar",
+  "subtitle": "Dokunulmayı en çok sevdiğiniz yerleri bir hazine haritası gibi tarif etmeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Herkesin bedeninde gizli patikalar ve saklı hazineler vardır. Bu haritayı en iyi sahibi bilir."
+   },
+   {
+    "kind": "together",
+    "title": "Harita",
+    "body": "Biriniz kendi haritasını tarif etsin: “Enseden başlayan gizli bir patika, omuzda dinlenme noktası, X ise…” Kapalı bölgeleri de söylesin. Diğeri haritayı tekrar okusun ve izin verilen rotada yavaşça yola çıksın. Sonra harita el değiştirsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun haritasında seni en çok şaşırtan durak neresiydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_yakinlik_04",
+  "pack": "yakinlik",
+  "is_bit": true,
+  "thread": "yakinlik_menusu",
+  "frame": "restoran",
+  "self_score": 91,
+  "judge_score": 88,
+  "title": "Bu akşamın menüsü",
+  "subtitle": "Bu akşamki yakınlık seçeneklerini bir garson gibi sunup öbürünün sipariş vermesine ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Her akşam aynı şey istenmez. Bazen sarılıp uyumak, bazen uzun bir masaj, bazen daha fazlası."
+   },
+   {
+    "kind": "together",
+    "title": "Garson sizde",
+    "body": "Biriniz şık bir restoranın garsonu gibi bu akşamki “menüyü” sunsun: başlangıçlar, ana yemekler, tatlılar. Diğeri istediğini sipariş etsin; menü dışı istekler de, “bu akşam yalnızca çorba” demek de serbest. Sonra garson değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun menüsünde seni en çok cezbeden seçenek neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_yakinlik_05",
+  "pack": "yakinlik",
+  "is_bit": true,
+  "thread": "utanilan_kelimeler",
+  "frame": "haber_bulteni",
+  "self_score": 90,
+  "judge_score": 87,
+  "title": "Ciddi haber bülteni",
+  "subtitle": "Söylemeye utandığınız yakınlık kelimelerini bir haber spikeri ciddiyetiyle okumaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bazı kelimeleri yüksek sesle söylemek insanı kızartır. Bir haber spikeri ciddiyetiyle söylenince hem kolaylaşır hem komikleşir."
+   },
+   {
+    "kind": "together",
+    "title": "Bülten",
+    "body": "Biriniz yakınlıkla ilgili söylemekte zorlandığı bir kelimeyi ya da isteği son derece ciddi bir haber spikeri gibi okusun: “Yurdun her yerinde ense öpücüğü talebi artıyor.” Diğeri gülmeden muhabir olarak devam etsin. Önce gülen sırayı devretsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun bülteninde en çok hangi habere güldün, hangisi seni kızarttı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_yakinlik_y01",
+  "pack": "yakinlik",
+  "is_bit": false,
+  "thread": "yakinlik_sohbeti",
+  "frame": "fisilti",
+  "self_score": 90,
+  "judge_score": 86,
+  "title": "Fısıltıyla bir akşam",
+  "subtitle": "Bütün akşam yalnızca fısıltıyla konuşup arzularınızı ve sınırlarınızı anlatmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Fısıltı, yüksek sesle söylenemeyenleri kolaylaştırır. Bu akşam bütün konuşma fısıltıyla."
+   },
+   {
+    "kind": "together",
+    "title": "Sevdiğim",
+    "body": "Biriniz öbürünün kulağına, yakınlığınızda en çok sevdiği şeyi fısıldasın. Diğeri dinleyip kendi sevdiğini fısıldasın."
+   },
+   {
+    "kind": "together",
+    "title": "Merak ettiğim",
+    "body": "Şimdi sırayla, merak ettiğiniz ama henüz söylemediğiniz bir şeyi fısıldayabilirsiniz. Diğeri “evet”, “belki” ya da “şimdilik değil” diye fısıldasın; hepsi geçerli."
+   },
+   {
+    "kind": "together",
+    "title": "Benim sınırım",
+    "body": "Son olarak sırayla, sizin için önemli bir sınırı nazikçe fısıldayabilirsiniz. Diğeri teşekkür ederek dinlesin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun fısıldadıklarından hangisi seni en çok yakınlaştırdı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_arzu_01",
+  "pack": "arzu",
+  "is_bit": true,
+  "thread": "agir_cekim_opucuk",
+  "frame": "agir_cekim",
+  "self_score": 90,
+  "judge_score": 86,
+  "title": "Ağır çekim",
+  "subtitle": "İstediğiniz bir öpücüğü bir film sahnesi gibi, ağır çekimde anlatmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Filmlerde en güzel öpücükler hep ağır çekimdedir. Işık, müzik, o son yaklaşma anı."
+   },
+   {
+    "kind": "together",
+    "title": "Sahne anlatısı",
+    "body": "Biriniz istediği bir öpücüğü ağır çekim bir sahne gibi anlatsın: nerede, ışık nasıl, kim yaklaşıyor, eller nerede? Diğeri sahnenin müziğini mırıldansın; isterse sahne o an gerçeğe dönüşebilir. Sonra sıra öbürünün sahnesine geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun ağır çekim sahnesinde seni en çok heyecanlandıran an hangisiydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_arzu_04",
+  "pack": "arzu",
+  "is_bit": true,
+  "thread": "bakis_dili",
+  "frame": "ceviri",
+  "self_score": 91,
+  "judge_score": 88,
+  "title": "Bu bakış ne demek?",
+  "subtitle": "Arzuladığınızda attığınız bakışı yapıp öbürüne kelimelere çevirtmeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bazı bakışlar bir cümleden fazlasını söyler: “Kapıyı kilitle” ya da “Eve gidelim.”"
+   },
+   {
+    "kind": "together",
+    "title": "Bakış çevirisi",
+    "body": "Biriniz o anlarda attığı bir bakışı yapsın; diğeri o bakışı kelimelere çevirsin. Çeviri yanlışsa bakan doğrusunu kulağına fısıldasın. Sonra sıra öbürünün bakışına geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun bakışlarından hangisinin çevirisi seni en çok heyecanlandırdı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_arzu_06",
+  "pack": "arzu",
+  "is_bit": true,
+  "thread": "sesli_yonlendirme",
+  "frame": "sesli_yonlendirme",
+  "self_score": 90,
+  "judge_score": 86,
+  "title": "Sesle yol göster",
+  "subtitle": "Birinizin öpücüklerine öbürü yalnızca sesiyle yol göstersin.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "İstediğini söylemek her zaman kolay değildir. Ama sesle yol göstermek bir oyun gibi olunca kolaylaşır."
+   },
+   {
+    "kind": "together",
+    "title": "Yol gösterme",
+    "body": "Biriniz öbürünü yalnızca sesle yönlendirsin: “Biraz daha aşağı… boynuna… daha yavaş…” Diğeri yönlendirmeyi takip etsin. İstemediği bir yeri pas geçmek her ikisi için de serbest. Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun sesle yol gösterirken istediği hangi şey seni şaşırttı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_arzu_07",
+  "pack": "arzu",
+  "is_bit": true,
+  "thread": "parfum_reklami",
+  "frame": "reklam",
+  "self_score": 91,
+  "judge_score": 88,
+  "title": "Kokunun reklamı",
+  "subtitle": "Birbirinizin kokusunu bir parfüm reklamı gibi anlatmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Parfüm reklamlarında koku hep notalarla anlatılır: üst notalar, kalp notaları, kalıcı notalar. Sizin en sevdiğiniz koku ise tam karşınızda."
+   },
+   {
+    "kind": "together",
+    "title": "Reklam",
+    "body": "Biriniz öbürünün kokusunu parfüm reklamı sesiyle anlatsın: “Üst notalarda sabah kahvesi, kalpte temiz çarşaf, sonunda hafif bir yaramazlık…” Anlatırken yaklaşmak serbest. Sonra sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun senin kokunu anlatırken kullandığı hangi nota hoşuna gitti?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_arzu_08",
+  "pack": "arzu",
+  "is_bit": true,
+  "thread": "opucuk_tadimi",
+  "frame": "elestirmen",
+  "self_score": 90,
+  "judge_score": 89,
+  "title": "Öpücük tadımı",
+  "subtitle": "Öpücükleri bir tadım uzmanının ciddiyetiyle, notalarıyla birlikte anlatmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Tadım uzmanları her yudumu uzun uzun anlatır: gövde, aroma, bitiş. Bir öpücük de en az bu kadar özeni hak eder."
+   },
+   {
+    "kind": "together",
+    "title": "Tadım",
+    "body": "Biriniz öbürünün alnına, yanağına ya da dudağına bir öpücük bıraksın; öpücüğü alan uzman ciddiyetiyle tadım notunu söylesin: “Hafif, meyvemsi bir giriş; uzun ve sıcak bir bitiş.” İstenmeyen yer pas geçilsin. Sonra uzman değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun tadım notlarından hangisi seni en çok kızarttı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_arzu_y01",
+  "pack": "arzu",
+  "is_bit": false,
+  "thread": "arzu_aksami",
+  "frame": "evet_belki",
+  "self_score": 90,
+  "judge_score": 87,
+  "title": "Mmm, hmm, pas",
+  "subtitle": "Arzularınızı anlatıp “mmm”, “hmm” ya da “pas” diye cevaplar almaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Arzu konuşuldukça büyür. Bu akşamın küçük bir dili var: “mmm” evet demek, “hmm” belki, “pas” ise şimdilik değil."
+   },
+   {
+    "kind": "together",
+    "title": "Beni çeken",
+    "body": "Biriniz onu öbürüne en çok neyin çektiğini anlatsın: bir hâl, bir ses, bir bakış. Diğeri her birine “mmm”, “hmm” ya da “pas” ile karşılık versin; sonra kendi cevabını anlatsın."
+   },
+   {
+    "kind": "together",
+    "title": "Hayalimdeki gece",
+    "body": "Şimdi sırayla hayal ettiğiniz bir geceyi anlatabilirsiniz: nerede, nasıl başlıyor, ne giyiliyor? Dinleyen yine aynı küçük dille cevap versin; anlatmak istemediğiniz yeri boş bırakmak serbest."
+   },
+   {
+    "kind": "together",
+    "title": "Bu gece",
+    "body": "Son olarak sırayla, yakında denemek istediğiniz küçük bir şeyi söyleyebilirsiniz. Cevap ne olursa olsun teşekkürle karşılansın."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun hayalindeki gecede seni en çok çeken ayrıntı neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_cesur_gece_02",
+  "pack": "cesur_gece",
+  "is_bit": true,
+  "thread": "yonetmen_koltugu",
+  "frame": "yonetmen",
+  "self_score": 90,
+  "judge_score": 86,
+  "title": "Yönetmen koltuğu",
+  "subtitle": "Biriniz romantik bir sahnenin yönetmeni olsun, öbürü o sahneyi doğaçlama oynasın.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Yönetmen her şeyi belirler: ışık, ses, adımlar. Oyuncu ise sahneye kendinden bir şey katar."
+   },
+   {
+    "kind": "together",
+    "title": "Sahne",
+    "body": "Biriniz yönetmen olsun ve sahneyi sesle kursun: “Işıklar kısık, kapıdan giriyorsun, beni görünce duruyorsun…” Diğeri sahneyi doğaçlama oynasın; istemediği bir yönlendirmeyi geri çevirebilir. Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun yönettiği sahnede en çok hangi an hoşuna gitti?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_cesur_gece_07",
+  "pack": "cesur_gece",
+  "is_bit": true,
+  "thread": "sen_ben_ol",
+  "frame": "rol_degisimi",
+  "self_score": 90,
+  "judge_score": 88,
+  "title": "Bu gece sen ben ol",
+  "subtitle": "Birbirinizin yakınlaşmaya başlayış hâlini taklit edip rolleri değiştirmeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Herkesin bir yaklaşma tarzı vardır: bir bakış, bir cümle, bir dokunuş. Bu gece o tarzlar el değiştiriyor."
+   },
+   {
+    "kind": "together",
+    "title": "Rol değişimi",
+    "body": "Biriniz öbürünün yakınlaşmaya başlarken yaptıklarını canlandırsın: ilk cümlesi, bakışı, ilk dokunuşu. Diğeri kendini izlesin, sonra o da karşısındakini canlandırsın. Her adımda istemediğiniz yeri geçmek serbest."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun seni canlandırışında en çok hangi ayrıntı hoşuna gitti?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_cesur_gece_y01",
+  "pack": "cesur_gece",
+  "is_bit": false,
+  "thread": "soygun_plani",
+  "frame": "soygun",
+  "self_score": 90,
+  "judge_score": 88,
+  "title": "Büyük vurgun",
+  "subtitle": "Cesur bir geceyi bir soygun filmi ekibi gibi, iptal koduyla planlamaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Soygun filmlerinde ekip masanın başında toplanır, herkesin bir uzmanlığı vardır ve bir de iptal kodu. Bu gecenin hedefi ise ikinize ait bir gece."
+   },
+   {
+    "kind": "together",
+    "title": "Ekip toplanıyor",
+    "body": "Biriniz uzmanlığını ve bu gecenin hayalini anlatsın: atmosfer, oyun, roller. Diğeri her parçaya “evet”, “belki” ya da “hayır” desin. Sonra öbürü kendi hayalini anlatsın."
+   },
+   {
+    "kind": "together",
+    "title": "İptal kodu",
+    "body": "Şimdi ikinizin de kolayca hatırlayacağı komik bir iptal kodu seçilsin: “Ananas!” gibi. Kod söylendiği an her şey durur, kimse sebep sormaz."
+   },
+   {
+    "kind": "together",
+    "title": "Plan",
+    "body": "Son olarak ikinizin de “evet” dediği parçaları birleştirip planı film anlatıcısı gibi sesli özetleyebilirsiniz."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun plana eklediği hangi parça seni en çok heyecanlandırdı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_cesur_gece_08",
+  "pack": "cesur_gece",
+  "is_bit": true,
+  "thread": "yesilcam_sahnesi",
+  "frame": "yesilcam",
+  "self_score": 91,
+  "judge_score": 89,
+  "new_r3": true,
+  "title": "Yeşilçam'da bir gece",
+  "subtitle": "Yeşilçam jönü ve yıldızı olup dublaj sesiyle ateşli bir sahne oynamaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Yeşilçam'da her aşk sahnesinin bir dublaj sesi, bir yağmuru ve unutulmaz bir repliği vardır. Bu gecenin filmi sizin evde çekiliyor."
+   },
+   {
+    "kind": "together",
+    "title": "Motor!",
+    "body": "Biriniz jön ya da yıldız olsun ve o tok dublaj sesiyle öbürüne yaklaşsın: “Sen benim her şeyimsin, gözlerinde kayboldum…” Diğeri en dramatik hâliyle karşılık versin. Sahne, ikisi de istediği sürece ilerlesin; “Kestik!” diyen sahneyi o an bitirir. Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun Yeşilçam repliklerinden hangisi seni gerçekten etkiledi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_cesur_gece_09",
+  "pack": "cesur_gece",
+  "is_bit": true,
+  "thread": "gazel_ve_ferman",
+  "frame": "divan_sairi",
+  "self_score": 91,
+  "judge_score": 87,
+  "new_r3": true,
+  "title": "Gazel ve ferman",
+  "subtitle": "Biriniz divan şairi gibi gazel okusun, öbürü sultan olup lütfunu fermanla bildirsin.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Divan şairleri sevgilinin kaşını yaya, kirpiğini oka benzetirdi. Sultanın tek bir fermanı ise her şeyi belirlerdi."
+   },
+   {
+    "kind": "together",
+    "title": "Saray",
+    "body": "Biriniz şair olsun ve öbürünün güzelliğine abartılı bir gazel okusun: “Kaşların keman, bakışın ok, gönlüm talan…” Sultan olan dinlesin ve fermanını bildirsin: “Fermanımdır, şair yanağa bir öpücük kondurabilir.” Ferman “şimdilik bu kadar” da diyebilir. Sonra taht el değiştirsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun gazelindeki hangi benzetme seni en çok kızarttı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_cesur_gece_11",
+  "pack": "cesur_gece",
+  "is_bit": true,
+  "thread": "dans_hocasi",
+  "frame": "dans_hocasi",
+  "self_score": 90,
+  "judge_score": 87,
+  "new_r3": true,
+  "title": "Dans hocası çok ciddi",
+  "subtitle": "Biriniz fazla ciddi bir tango hocası olsun, öbürüne yakın ve ağır bir dans öğretsin.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Dans hocaları hep dramatiktir, her adımı bir aşk sahnesi gibi anlatırlar. Bu akşam müzik mırıldanılsa da olur."
+   },
+   {
+    "kind": "together",
+    "title": "Ders",
+    "body": "Biriniz hoca olsun, öbürünü yavaş bir dansa kaldırsın ve dramatik talimatlar versin: “Bakış kesilmez! Elini belime. Daha yakın. Gözlerin bende, nefesin bende.” Öğrenci istemediği figürü “Başka figür!” diyerek değiştirebilir. Sonra hoca değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun hocalığında hangi talimat seni en çok heyecanlandırdı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_para_hayat_09",
+  "pack": "para_hayat",
+  "is_bit": true,
+  "thread": "hayal_kredisi",
+  "frame": "banka_kredisi",
+  "self_score": 91,
+  "judge_score": 85,
+  "new_r3": true,
+  "title": "Hayal kredisi",
+  "subtitle": "Biriniz banka şubesinde kredi uzmanı olsun, öbürü ortak bir hayal için kredi istesin.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Bankada sıra numarası alınır, uzman gözlüğünü indirip “Teminat?” diye sorar. Bu şubede krediler hayallere veriliyor."
+   },
+   {
+    "kind": "together",
+    "title": "Gişe",
+    "body": "Biriniz ortak bir hayal için başvursun: bir yolculuk, bir ev, küçük bir dükkân. Uzman resmî ama tatlı sorular sorsun: “Teminat olarak ne gösteriyorsunuz? Pazar kahvaltıları sayılır mı? Bu hayal için nelerden vazgeçmeyi göze alırsınız?” Sonunda krediyi onaylasın ya da “Biraz daha biriktirelim” desin. Sonra masa değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun kredi istediği hayalde seni en çok ne heyecanlandırdı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_para_hayat_10",
+  "pack": "para_hayat",
+  "is_bit": true,
+  "thread": "dugun_zarflari",
+  "frame": "zarf_sayimi",
+  "self_score": 91,
+  "judge_score": 87,
+  "new_r3": true,
+  "title": "Zarflar açılıyor",
+  "subtitle": "Hayalî bir düğünden sonra zarfları açıp parayı nereye ayıracağınızı konuşmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Düğünden sonraki gece zarflar açılır ve herkesin bir yorumu olur: “Bu teyzeden daha kalın beklerdim.” Asıl heyecan, paranın nereye gideceğidir."
+   },
+   {
+    "kind": "together",
+    "title": "Zarf zarf",
+    "body": "Biriniz zarfları tek tek açıyormuş gibi yapsın ve hayalî akrabaların zarflarını yorumlasın: kimin zarfında not var, kim ne yazmış. Her zarftan sonra öbürü o parayı nereye ayırmak istediğini söylesin: bir yolculuk, bir borç, kara gün için bir kenar. Sonra zarflar öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun parayı ayırdığı yerler arasında seni en çok şaşırtan hangisiydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_para_hayat_11",
+  "pack": "para_hayat",
+  "is_bit": true,
+  "thread": "almanci_dayi",
+  "frame": "almanci_dayi",
+  "self_score": 90,
+  "judge_score": 88,
+  "new_r3": true,
+  "title": "Almanya'dan dayı geldi",
+  "subtitle": "Biriniz izne gelmiş Almancı bir dayı olup öbürüne birikim tavsiyeleri versin.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "İzne gelen dayının tavsiyeleri hep hazırdır: “Bak yeğenim, orada herkes kenara koyar.” Yarısı Almanca, yarısı çok tanıdık."
+   },
+   {
+    "kind": "together",
+    "title": "Bavul açıldı",
+    "body": "Biriniz dayı olsun ve yeğeninin, yani öbürünün, gerçek bir para alışkanlığını duyup tavsiye versin: “Kahveyi dışarıda mı içiyorsun? Ordnung lazım, Ordnung!” Yeğen kendini savunsun ve dayıya bir şey sorsun. En sonda dayı bavulundan hayalî bir hediye çıkarsın. Sonra dayılık öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun dayı ağzıyla verdiği tavsiyelerden hangisi aslında çok doğru?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_para_hayat_12",
+  "pack": "para_hayat",
+  "is_bit": true,
+  "thread": "emekli_olunca",
+  "frame": "kiraathane",
+  "self_score": 90,
+  "judge_score": 86,
+  "new_r3": true,
+  "title": "Emekli olunca",
+  "subtitle": "Kahvehanedeki emekliler gibi, emeklilik planlarınızı çay içerek tartışmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Kahvehanede emekliler çay söyler ve planlar hep aynı cümleyle başlar: “Emekli olunca…” Kimi Ayvalık'ta zeytin der, kimi karavan."
+   },
+   {
+    "kind": "together",
+    "title": "Ocakçı, çaylar!",
+    "body": "Biriniz yaşlı bir emekli olup emeklilik planını anlatsın: nerede yaşıyorsunuz, günler nasıl geçiyor, birikim nereden geldi? Diğeri masadaki öbür emekli olsun, kendi planını anlatsın ve arada “Ocakçı, çaylar tazelensin!” diye seslensin. Sonunda planlarda ortak bir köşe bulunsun."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun emeklilik planında seni en çok gülümseten ayrıntı neydi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_flortoz_08",
+  "pack": "flortoz",
+  "is_bit": true,
+  "thread": "tavla_atismasi",
+  "frame": "tavla",
+  "self_score": 91,
+  "judge_score": 89,
+  "new_r3": true,
+  "title": "Tavla da tavlamak da",
+  "subtitle": "Hayalî bir tavla oynarken birbirinize flörtöz atışmalar yapmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Tavla masasında söz zarlardan hızlı gider: “Kapını alırım, gönlünü de!” Masa da zar da hayalî, atışma gerçek."
+   },
+   {
+    "kind": "together",
+    "title": "Zarlar atıldı",
+    "body": "Biriniz hayalî zarı atsın ve hamlesini bir tavlama cümlesiyle söylesin: “Düşeş geldi; sen karşıma oturunca hep böyle olur.” Diğeri pulunu oynarken cevabını yapıştırsın. Kim önce gülerse mars olsun; rövanş serbest."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun atışmalarından hangisi seni hem güldürdü hem tavladı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_flortoz_09",
+  "pack": "flortoz",
+  "is_bit": true,
+  "thread": "balkon_sepeti",
+  "frame": "balkon_sepeti",
+  "self_score": 90,
+  "judge_score": 89,
+  "new_r3": true,
+  "title": "Sepet iniyor",
+  "subtitle": "Karşılıklı balkonlardaki komşular gibi, iple inen sepetle birbirinize laf atmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Eski mahallelerde balkondan iple sepet sarkıtılır; içine ekmek de konur, gizli not da. Bu akşam karşı balkonda çok tatlı biri var."
+   },
+   {
+    "kind": "together",
+    "title": "Balkondan balkona",
+    "body": "Biriniz hayalî sepeti sarkıtsın ve içine ne koyduğunu sesli söylesin: “İçinde bir simit, bir de ‘Akşam çay içelim mi?’ notu var.” Diğeri sepeti çekip cevabını koysun, biraz naz da katsın. Sepet gidip geldikçe laflar cesurlaşsın."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun sepetle gönderdiği hangi söz seni gerçekten tavladı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_sinirlar_09",
+  "pack": "sinirlar",
+  "is_bit": true,
+  "thread": "kapida_satis",
+  "frame": "israrci_satici",
+  "self_score": 90,
+  "judge_score": 85,
+  "new_r3": true,
+  "title": "Kapıda satış var",
+  "subtitle": "Biriniz kapıya gelen ısrarcı satıcı olsun, öbürü tatlı ama net bir hayır demeyi denesin.",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Eskiden kapıya ansiklopedi satıcıları gelirdi: “Bu kitaplarla çocuklar profesör olur!” Israrcı satıcıya kibar bir hayır demek bir sanattır."
+   },
+   {
+    "kind": "together",
+    "title": "Zil çaldı",
+    "body": "Biriniz satıcı olsun ve öbürüne, onun gerçekte zorlandığı paketleri satmaya çalışsın: “Pazar sabahı erken kalkış paketi”, “habersiz misafir paketi”, “yorgunken uzun telefon paketi”. Ev sahibi istediğini alsın, istemediğine tatlı ama net bir hayır desin. Sonra satıcı değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun hayırlarından hangisi sana hem net hem sıcak geldi?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_takdir_minnet_10",
+  "pack": "takdir_minnet",
+  "is_bit": true,
+  "thread": "tesekkur_hesap_kavgasi",
+  "frame": "hesap_kavgasi",
+  "self_score": 91,
+  "judge_score": 91,
+  "new_r3": true,
+  "title": "Bu teşekkür benden",
+  "subtitle": "Restoranda hesabı kapmaya çalışanlar gibi, teşekkür etmek için kapışmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Sofranın en tatlı kavgası hesap kavgasıdır: “Olmaz, bu benden!” Bu akşam kapışılan şey hesap değil, teşekkür."
+   },
+   {
+    "kind": "together",
+    "title": "Hesap gelsin",
+    "body": "Biriniz hayalî hesabı kapıp ilk teşekkürü “ödesin”: “Geçen hafta beni istasyondan aldığın için, bu benden!” Diğeri hesabı elinden alıp daha büyük bir teşekkürle karşılık versin. Kavga tatlı tatlı büyüsün, biri pes edene kadar."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Hesap kavgasında onun ödediği hangi teşekkür seni en çok şaşırttı?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_takdir_minnet_11",
+  "pack": "takdir_minnet",
+  "is_bit": true,
+  "thread": "buyuk_duasi",
+  "frame": "buyuk_duasi",
+  "self_score": 90,
+  "judge_score": 90,
+  "new_r3": true,
+  "title": "Ellerine sağlık evladım",
+  "subtitle": "Bir büyüğünüzün sesiyle öbürüne dualarla teşekkür etmeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Büyüklerimiz teşekkürü dualarla yapar: “Ellerin dert görmesin, Allah senden razı olsun.” Bu akşam o dualar sizin evde."
+   },
+   {
+    "kind": "together",
+    "title": "Dua yağmuru",
+    "body": "Biriniz babaannesinin, dedesinin ya da annesinin sesine bürünsün ve öbürünün son zamanlarda yaptığı bir iyilik için duaları sıralasın: “Ayağına taş değmesin, gönlün hep ferah olsun…” Sonra kendi sesine dönüp aynı teşekkürü kendi cümlesiyle söylesin. Ardından sıra öbürüne geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun büyük ağzıyla ettiği dualardan hangisi sana en çok dokundu?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_yakinlik_09",
+  "pack": "yakinlik",
+  "is_bit": true,
+  "thread": "ozel_ninni",
+  "frame": "ninni",
+  "self_score": 91,
+  "judge_score": 88,
+  "new_r3": true,
+  "title": "Dandini dandini",
+  "subtitle": "Başı kucağınızda yatan öbürüne, ona özel uydurduğunuz bir ninniyi söylemeye ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Ninniler hep tatlı bir abartıdır: “Dandini dandini dastana, danalar girmiş bostana.” En güzeli, kişiye özel uydurulanıdır."
+   },
+   {
+    "kind": "together",
+    "title": "Kucakta",
+    "body": "Biriniz başını öbürünün kucağına koysun. Diğeri saçını okşarken ona özel bir ninni uydursun: onun gününden, huylarından, sevdiği şeylerden dizeler; kafiye tutmazsa da olur. Sonra baş öbür kucağa geçsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun senin için uydurduğu ninnide seni en çok ne gülümsetti?",
+    "format": "text"
+   }
+  ]
+ },
+ {
+  "id": "gs_yakinlik_10",
+  "pack": "yakinlik",
+  "is_bit": true,
+  "thread": "yorgan_pazarligi",
+  "frame": "yorgan",
+  "self_score": 90,
+  "judge_score": 87,
+  "new_r3": true,
+  "title": "Yorgan pazarlığı",
+  "subtitle": "Yorganın ağzından konuşup geceleri nasıl sarılarak uyuyacağınızı pazarlığa açmaya ne dersiniz?",
+  "steps": [
+   {
+    "kind": "read",
+    "body": "Her yatakta gizli bir savaş vardır: yorgan bir yana çekilir, ayaklar buz, biri kenara sıkışmış. Bu gece yorganın da söyleyecekleri var."
+   },
+   {
+    "kind": "together",
+    "title": "Yorgan konuşuyor",
+    "body": "Biriniz yorgan olsun ve şikâyet etsin: “Her gece beni bir tarafa çekiyorlar, ayaklar da buz gibi!” Sonra yorgandan çıkıp öbürüyle uyku pazarlığı yapsın: kaşık mı, sırt sırta mı, el ele mi, yoksa önce sarılıp sonra herkes kendi köşesine mi? Sonra roller değişsin."
+   },
+   {
+    "kind": "answer",
+    "prompt": "Onun pazarlıkta istediği uyku hâli neydi, sana nasıl geldi?",
+    "format": "text"
+   }
+  ]
+ }
+]

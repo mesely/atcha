@@ -17,9 +17,10 @@ abstract final class PlayShowcase {
       flirty || row['tone'] != 'flirty';
 
   /// `pack_catalog` for a couple: the daily pool left out, flirty only when
-  /// both opted in, premium themes locked unless [premium].
+  /// both opted in, premium themes locked only when [premium] is false (the server no
+  /// longer locks anything: every couple has everything).
   static Map<String, Object?> packCatalogJson({
-    bool premium = false,
+    bool premium = true,
     bool flirty = false,
   }) => {
     'is_premium': premium,
@@ -69,7 +70,7 @@ abstract final class PlayShowcase {
     };
   }
 
-  static PackCatalog packCatalog({bool premium = false, bool flirty = false}) =>
+  static PackCatalog packCatalog({bool premium = true, bool flirty = false}) =>
       PackCatalog.fromJson(packCatalogJson(premium: premium, flirty: flirty));
 
   static List<Map<String, Object?>> _steps(Map<String, Object?> g) =>
@@ -78,7 +79,7 @@ abstract final class PlayShowcase {
   /// `guide_catalog`: [active] maps a guide id to its unfinished session,
   /// [completed] to how often the couple finished it.
   static GuideCatalog guideCatalog({
-    bool premium = false,
+    bool premium = true,
     bool flirty = false,
     Map<String, String> active = const {},
     Map<String, int> completed = const {},
@@ -116,14 +117,16 @@ abstract final class PlayShowcase {
 
   /// The item rows of a started guide's answer steps. Positions in [mine] /
   /// [partner] are answered by you / your partner; both = revealed.
+  /// [json] is the guide's own row when it is not one of the seed's.
   static List<Map<String, Object?>> guideItemsJson(
     String guideId, {
     required String activityId,
     Set<int> mine = const {},
     Set<int> partner = const {},
     Set<int> opened = const {},
+    Map<String, Object?>? json,
   }) {
-    final g = guideJson(guideId);
+    final g = json ?? guideJson(guideId);
     return [
       for (final s in _steps(g))
         if (s['kind'] == 'answer')
@@ -154,21 +157,24 @@ abstract final class PlayShowcase {
     ];
   }
 
-  /// `get_session` of a started guide.
+  /// `get_session` of a started guide; [json] as in [guideItemsJson].
   static GuideSession guideSession(
     String guideId, {
     String activityId = 'guide-act-1',
     Set<int> mine = const {},
     Set<int> partner = const {},
     Set<int> opened = const {},
+    Map<String, Object?>? json,
+    String? dailySlot,
   }) {
-    final g = guideJson(guideId);
+    final g = json ?? guideJson(guideId);
     final items = guideItemsJson(
       guideId,
       activityId: activityId,
       mine: mine,
       partner: partner,
       opened: opened,
+      json: g,
     );
     final complete = items.every((i) => i['revealed'] == true);
     return GuideSession.fromJson({
@@ -179,6 +185,7 @@ abstract final class PlayShowcase {
       'created_at': '2026-10-24T19:00:00Z',
       'completed_at': complete ? '2026-10-24T19:30:00Z' : null,
       'created_by_me': true,
+      'daily_slot': dailySlot,
       'guide': {
         for (final k in [
           'id',
@@ -235,7 +242,7 @@ abstract final class PlayShowcase {
   }
 
   /// The date ideas a couple can read, with art and duration.
-  static List<DateIdea> dateIdeas({bool premium = false}) => [
+  static List<DateIdea> dateIdeas({bool premium = true}) => [
     for (final i in SeedContent.dateIdeas)
       if (premium || i['is_premium'] != true)
         DateIdea.fromJson({...i, ...?SeedPlayContent.ideaArt[i['id']]}),

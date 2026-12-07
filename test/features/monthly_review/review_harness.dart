@@ -66,6 +66,7 @@ Future<GoRouter> pumpReview(
   bool forGolden = false,
   YearSharer? sharer,
   AtchaThemeVariant variant = AtchaThemeVariant.red,
+  List<Override> extra = const [],
 }) async {
   final router = GoRouter(
     initialLocation: month == null
@@ -89,12 +90,15 @@ Future<GoRouter> pumpReview(
   await pumpScreen(
     tester,
     ProviderScope(
-      overrides: await reviewOverrides(
-        repo: repo,
-        now: now,
-        session: session,
-        sharer: sharer,
-      ),
+      overrides: [
+        ...await reviewOverrides(
+          repo: repo,
+          now: now,
+          session: session,
+          sharer: sharer,
+        ),
+        ...extra,
+      ],
       child: Router.withConfig(config: router),
     ),
     device: device,

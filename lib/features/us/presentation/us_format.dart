@@ -39,10 +39,10 @@ String? horizonText(AppLocalizations l10n, CoupleClock clock) {
 
 /// Big numeral of a milestone entry.
 String milestoneNumeral(AppLocalizations l10n, Milestone m) => switch (m.kind) {
-  // A connection before the given start date has no day number: its year.
-  MilestoneKind.connected when m.value < 1 => '${m.date.year}',
+  // The day you met on Atcha is stamped with its year: a day number beside
+  // it would read as a count with no meaning.
+  MilestoneKind.connected => '${m.date.year}',
   MilestoneKind.storyStart ||
-  MilestoneKind.connected ||
   MilestoneKind.dayCount ||
   MilestoneKind.anniversary => l10n.milestoneOrdinal(m.value),
   MilestoneKind.answersTogether => '${m.value}',
@@ -50,16 +50,15 @@ String milestoneNumeral(AppLocalizations l10n, Milestone m) => switch (m.kind) {
   MilestoneKind.onThisDay => l10n.milestoneOnThisDayNumeral(m.value),
 };
 
-/// Small label under the numeral (natural case; rendered uppercase).
-String milestoneLabel(AppLocalizations l10n, Milestone m) => switch (m.kind) {
-  MilestoneKind.storyStart => l10n.milestoneStoryStartLabel,
-  MilestoneKind.connected when m.value < 1 => l10n.milestoneConnectedYearLabel,
-  MilestoneKind.connected => l10n.milestoneConnectedLabel(m.value),
-  MilestoneKind.dayCount => l10n.milestoneDayLabel,
-  MilestoneKind.anniversary => l10n.milestoneYearLabel(m.value),
-  MilestoneKind.answersTogether => l10n.milestoneAnswersLabel(m.value),
-  MilestoneKind.firstAnswer => l10n.milestoneFirstAnswerLabel,
-  MilestoneKind.onThisDay => l10n.milestoneOnThisDayLabel,
+/// What the day marks, as a whole sentence beside the stamp's numeral.
+String milestoneTitle(AppLocalizations l10n, Milestone m) => switch (m.kind) {
+  MilestoneKind.storyStart => l10n.milestoneStoryStartTitle,
+  MilestoneKind.connected => l10n.milestoneConnectedTitle,
+  MilestoneKind.dayCount => l10n.milestoneDayTitle(m.value),
+  MilestoneKind.anniversary => l10n.milestoneYearTitle(m.value),
+  MilestoneKind.answersTogether => l10n.milestoneAnswersTitle,
+  MilestoneKind.firstAnswer => l10n.milestoneFirstAnswerTitle,
+  MilestoneKind.onThisDay => l10n.milestoneOnThisDayTitle(m.value),
 };
 
 /// "24 Ekim 2025".

@@ -16,16 +16,14 @@ import '../../session/presentation/session_controller.dart';
 import '../data/play_repository.dart';
 import '../domain/play_catalog.dart';
 import 'hub/atolye_looks.dart';
-import 'hub/play_visuals.dart' show LockDot;
 import 'hub/topic_tiles.dart';
 import 'play_format.dart';
 import 'play_providers.dart';
 import 'widgets/rounds/round_look.dart';
 
 /// One game family: how it works and "Başla", with a topic as an
-/// optional choice folded under it. Locked topics stay visible (once the
-/// choice is open) and open the paywall; everything else is enforced again
-/// by `start_game`.
+/// optional choice folded under it. Everything is enforced again by
+/// `start_game`.
 class GameScreen extends ConsumerStatefulWidget {
   const GameScreen({super.key, required this.gameTypeId});
 
@@ -50,8 +48,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   @override
   void initState() {
     super.initState();
-    // Locks are the server's call and may have changed since the tab
-    // loaded (the partner subscribed): read the catalog fresh.
+    // The catalog may have changed since the tab loaded: read it fresh.
     unawaited(Future.microtask(() => ref.invalidate(playCatalogProvider)));
   }
 
@@ -194,9 +191,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // A refusal with a way forward (the free rounds are used up, a
-          // partner is needed): that way is the action; starting again
-          // could only be refused again.
+          // A refusal with a way forward (a partner is needed): that way is
+          // the action; starting again could only be refused again.
           if (blocked != null)
             AtButton(
               label: blocked.$1,
@@ -325,7 +321,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                 );
                 final lines = topicNameLines(context, [
                   l10n.gamePackMixed,
-                  for (final p in game.packs) localized(context, p.title),
+                  for (final p in open) localized(context, p.title),
                 ], cell);
                 // The tiles keep their size; the row's spare room goes
                 // between them, so a full row still spans the page.
@@ -344,21 +340,17 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                         selected: selected == null,
                         onPressed: () => setState(() => _pack = null),
                       ),
-                    for (final pack in game.packs)
+                    for (final pack in open)
                       _PackTile(
                         key: ValueKey('topic-${pack.id}'),
                         title: localized(context, pack.title),
                         topicId: pack.id,
                         width: cell,
                         lines: lines,
-                        locked: pack.locked,
                         selected:
-                            !pack.locked &&
-                            (selected == pack.id ||
-                                (open.length == 1 && selected == null)),
-                        onPressed: pack.locked
-                            ? () => context.push(Routes.premium(source: 'pack'))
-                            : () => setState(() => _pack = pack.id),
+                            selected == pack.id ||
+                            (open.length == 1 && selected == null),
+                        onPressed: () => setState(() => _pack = pack.id),
                       ),
                   ],
                 );
@@ -366,19 +358,12 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             ),
           ],
         ],
-        // The free plan's line lives on Keşfet only; a refused start says
-        // it again, with the way forward, when it matters.
       ],
     );
   }
 
   /// The one way forward a refusal offers, if any.
   (String, VoidCallback)? _actionFor(AppFailure failure) => switch (failure) {
-    BackendFailure(code: BackendCode.freeLimitReached) ||
-    BackendFailure(code: BackendCode.premiumRequired) => (
-      context.l10n.gameFreeLimitAction,
-      () => context.push(Routes.premium(source: 'game_limit')),
-    ),
     BackendFailure(code: BackendCode.partnerRequired) => (
       context.l10n.gameInviteAction,
       () => context.push(Routes.connect),
@@ -400,6 +385,7 @@ String? gameLine(AppLocalizations l10n, String gameId) => switch (gameId) {
   'red_green' => l10n.gameLineRedGreen,
   'bize_gore' => l10n.gameLineBizeGore,
   'fark_ettim' => l10n.gameLineFarkEttim,
+  'merdiven' => l10n.gameLineMerdiven,
   _ => null,
 };
 
@@ -614,9 +600,8 @@ class _LetterCard extends StatelessWidget {
 
 /// A topic to play, cut from paper as on Keşfet: the pair's medallion on a
 /// tile of the topic's tint, its name in the serif under it. Chosen
-/// it wears a ring in the topic's hue and a tick; a premium topic a free
-/// couple can see stays visible with a quiet lock and leads to the paywall,
-/// never to a dead end. "Karışık" is a plain tile with a shuffle mark.
+/// it wears a ring in the topic's hue and a tick. "Karışık" is a plain tile
+/// with a shuffle mark.
 class _PackTile extends StatelessWidget {
   const _PackTile({
     super.key,
@@ -626,7 +611,6 @@ class _PackTile extends StatelessWidget {
     required this.width,
     required this.lines,
     this.topicId,
-    this.locked = false,
   });
 
   final String title;
@@ -635,7 +619,6 @@ class _PackTile extends StatelessWidget {
   final double width;
   final int lines;
   final String? topicId;
-  final bool locked;
 
   @override
   Widget build(BuildContext context) {
@@ -650,16 +633,14 @@ class _PackTile extends StatelessWidget {
     final nameStyle = AtType.lead.copyWith(
       fontSize: 17,
       height: 20 / 17,
-      color: locked ? at.ivory2 : at.ivory,
+      color: at.ivory,
     );
     return AtchaPressable(
       onPressed: onPressed,
-      selected: locked ? null : selected,
-      inMutuallyExclusiveGroup: !locked,
-      selectionHaptic: !locked,
-      semanticLabel: locked
-          ? '$title. ${context.l10n.gamePackLockedHint}'
-          : title,
+      selected: selected,
+      inMutuallyExclusiveGroup: true,
+      selectionHaptic: true,
+      semanticLabel: title,
       excludeChildSemantics: true,
       borderRadius: shape,
       pressScale: motion.pressScaleSubtle,
@@ -711,32 +692,29 @@ class _PackTile extends StatelessWidget {
                         )
                       : TopicMedal(topicId!, size: TopicTile.medal),
                 ),
-                if (locked)
-                  const Positioned(right: 4, top: 4, child: LockDot())
-                else
-                  // Inside the tile's rounded corner, clear of its edge.
-                  Positioned(
-                    right: 12,
-                    bottom: 12,
-                    child: AnimatedScale(
-                      duration: motion.slow,
-                      curve: motion.snapCurve,
-                      scale: selected ? 1 : 0,
-                      child: Container(
-                        width: 26,
-                        height: 26,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: tone.ink,
-                        ),
-                        child: const AtIcon(
-                          AtIcons.check,
-                          size: 16,
-                          color: RoundLook.onHue,
-                        ),
+                // Inside the tile's rounded corner, clear of its edge.
+                Positioned(
+                  right: 12,
+                  bottom: 12,
+                  child: AnimatedScale(
+                    duration: motion.slow,
+                    curve: motion.snapCurve,
+                    scale: selected ? 1 : 0,
+                    child: Container(
+                      width: 26,
+                      height: 26,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: tone.ink,
+                      ),
+                      child: const AtIcon(
+                        AtIcons.check,
+                        size: 16,
+                        color: RoundLook.onHue,
                       ),
                     ),
                   ),
+                ),
               ],
             ),
             Padding(

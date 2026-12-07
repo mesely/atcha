@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../../core/text/tr_case.dart';
 import '../../../../design/design.dart';
 import '../../domain/review_accent.dart';
-import '../../domain/review_items.dart';
-import '../../domain/review_models.dart';
 import '../../domain/review_reveal.dart';
 import '../../domain/tr_month.dart';
 import 'stage_env.dart';
@@ -339,7 +337,7 @@ class PositionBlock extends StatelessWidget {
             name: myName,
             starred: entry.starredByMe,
             env: env,
-            text: _standingText(entry.mine, item),
+            text: answerText(item, entry.mine),
           ),
           const SizedBox(height: 8),
           _Standing(
@@ -347,7 +345,7 @@ class PositionBlock extends StatelessWidget {
             name: theirName,
             starred: entry.starredByThem,
             env: env,
-            text: _standingText(entry.theirs, item),
+            text: answerText(item, entry.theirs),
           ),
           if (caption != null) ...[
             const SizedBox(height: 14),
@@ -366,12 +364,6 @@ class PositionBlock extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  static String _standingText(ReviewAnswer a, ReviewItem item) {
-    if (item.isHeart) return heartWords[(a.heart ?? 1) - 1];
-    final i = a.choice ?? 0;
-    return i >= 0 && i < item.options.length ? item.options[i] : '';
   }
 }
 

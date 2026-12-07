@@ -1,0 +1,3889 @@
+[
+ {
+  "id": "w140_md_by_01",
+  "score": 85,
+  "note": "Eğlenceli, paralel seçenekler; aşk kanıtı açısı tatlı."
+ },
+ {
+  "id": "w140_md_by_02",
+  "score": 85,
+  "note": "Gerçekçi ve komik; bir seçenek biçimce farklı."
+ },
+ {
+  "id": "w140_md_by_03",
+  "score": 86,
+  "note": "Sıcak; 'kapıdaki' iki kez tekrar ediyor."
+ },
+ {
+  "id": "w140_md_by_04",
+  "score": 89,
+  "note": "Komik, çok tanıdık; sıralaması keyifli tartışma açar."
+ },
+ {
+  "id": "w140_fe_by_01",
+  "score": 78,
+  "note": "Ölçek uçları tutarsız; 'video izlemek' isteksizlik değil."
+ },
+ {
+  "id": "w140_fe_by_02",
+  "score": 85,
+  "note": "Takdir doğurur, uçlar net."
+ },
+ {
+  "id": "w140_fe_by_03",
+  "score": 87,
+  "note": "Küçük, tatlı ve spesifik bir incelik."
+ },
+ {
+  "id": "w140_ht_by_01",
+  "score": 87,
+  "note": "Gerçek çift ikilemi, çok tanıdık."
+ },
+ {
+  "id": "w140_ht_by_02",
+  "score": 88,
+  "note": "Komik, gerçek ev tartışması."
+ },
+ {
+  "id": "w140_ht_by_03",
+  "score": 81,
+  "note": "Net ama sıradan; bulaşık teması tekrar ediyor."
+ },
+ {
+  "id": "w140_ht_by_04",
+  "score": 88,
+  "note": "Sandalye detayı nefis, çok tanıdık."
+ },
+ {
+  "id": "w140_ht_by_05",
+  "score": 79,
+  "note": "Her yatak duvara dayalı değil; sohbet sığ."
+ },
+ {
+  "id": "w140_hg_by_01",
+  "score": 90,
+  "note": "Çok Türk, kahkaha garantili."
+ },
+ {
+  "id": "w140_hg_by_02",
+  "score": 86,
+  "note": "Komik; biraz klişe ama ikisine de uyar."
+ },
+ {
+  "id": "w140_hg_by_03",
+  "score": 88,
+  "note": "Tanıdık bahane, güldürür."
+ },
+ {
+  "id": "w140_hg_by_04",
+  "score": 84,
+  "note": "Tanıdık ama cümle uzun."
+ },
+ {
+  "id": "w140_bb_by_01",
+  "score": 82,
+  "note": "Cevap fazla belli, tartışma az."
+ },
+ {
+  "id": "w140_bb_by_02",
+  "score": 87,
+  "note": "Zekice ironi, gülümsetir ve tartıştırır."
+ },
+ {
+  "id": "v120_n3_bl_by_03",
+  "score": 88,
+  "note": "Gerçekten bölücü, gerçek bir mesele."
+ },
+ {
+  "id": "v120_n3_bl_by_09",
+  "score": 88,
+  "note": "Komik ve çok gerçek ev anı."
+ },
+ {
+  "id": "w140_md_ai_01",
+  "score": 90,
+  "note": "Çok Türk; her seçenek gerçek bir bayram travması."
+ },
+ {
+  "id": "w140_md_ai_02",
+  "score": 89,
+  "note": "Yerli, komik seçenekler; aileyi konuşturur."
+ },
+ {
+  "id": "w140_md_ai_03",
+  "score": 87,
+  "note": "Tanıdık, sıralamaya değer seçenekler."
+ },
+ {
+  "id": "w140_md_ai_04",
+  "score": 87,
+  "note": "Sıcak; ortak ev hayali konuşturur."
+ },
+ {
+  "id": "w140_fe_ai_01",
+  "score": 87,
+  "note": "Takdir dolu ve komik uçlar."
+ },
+ {
+  "id": "w140_fe_ai_02",
+  "score": 86,
+  "note": "Tatlı, uçlar eğlenceli."
+ },
+ {
+  "id": "w140_fe_ai_03",
+  "score": 81,
+  "note": "Alt uç aslında ilgili; biraz sınar gibi."
+ },
+ {
+  "id": "w140_fe_ai_04",
+  "score": 85,
+  "note": "Sıcak, 'bizden biri oldu' güzel."
+ },
+ {
+  "id": "w140_ht_ai_01",
+  "score": 82,
+  "note": "Yerli ama ikilem hafif, sohbet kısa."
+ },
+ {
+  "id": "w140_ht_ai_02",
+  "score": 87,
+  "note": "Çok tanıdık anne repliği, gülümsetir."
+ },
+ {
+  "id": "w140_ht_ai_03",
+  "score": 77,
+  "note": "Gerçek ikilem değil, iki seçenek de zorlama."
+ },
+ {
+  "id": "w140_ht_ai_04",
+  "score": 89,
+  "note": "Çok Türk sahne, kahkaha garantili."
+ },
+ {
+  "id": "w140_ht_ai_05",
+  "score": 86,
+  "note": "Çocukluk anısı açar, eğlenceli."
+ },
+ {
+  "id": "w140_hg_ai_01",
+  "score": 88,
+  "note": "Klasik ama çok tanıdık, güldürür."
+ },
+ {
+  "id": "w140_hg_ai_02",
+  "score": 86,
+  "note": "Tatlı; lakap hikâyesi açar."
+ },
+ {
+  "id": "v120_n3_ai_hg_06",
+  "score": 85,
+  "note": "Sevimli, tanıdık; biraz uzun."
+ },
+ {
+  "id": "v120_n3_ai_hg_08",
+  "score": 88,
+  "note": "Çok Türk, spesifik ve komik."
+ },
+ {
+  "id": "v120_n3_ai_by_02",
+  "score": 88,
+  "note": "Komik, gerçek ve tartışmalı."
+ },
+ {
+  "id": "v120_n3_ai_by_05",
+  "score": 89,
+  "note": "Gerçekten bölücü aile meselesi."
+ },
+ {
+  "id": "w140_md_be_01",
+  "score": 86,
+  "note": "Komik ve yerli; şarj biraz dışarıda."
+ },
+ {
+  "id": "w140_md_be_02",
+  "score": 87,
+  "note": "Sıcak, duyusal ve spesifik."
+ },
+ {
+  "id": "w140_md_be_03",
+  "score": 86,
+  "note": "'Misafir gidince' nefis; güzel seçenekler."
+ },
+ {
+  "id": "w140_fe_be_01",
+  "score": 83,
+  "note": "Eğlenceli ama kalp ölçeğiyle tam oturmuyor."
+ },
+ {
+  "id": "w140_fe_be_02",
+  "score": 75,
+  "note": "Bencilliğe kalp vermek ters; ölçek kafa karıştırır."
+ },
+ {
+  "id": "w140_fe_be_03",
+  "score": 84,
+  "note": "Uçlar komik, takdir doğurur."
+ },
+ {
+  "id": "w140_fe_be_04",
+  "score": 75,
+  "note": "Telaşa kalp vermek anlamsız; ölçek ters."
+ },
+ {
+  "id": "w140_ht_be_01",
+  "score": 89,
+  "note": "Çok Türk, annenin sesi kahkaha getirir."
+ },
+ {
+  "id": "w140_ht_be_02",
+  "score": 86,
+  "note": "Gerçek tercih farkı, tanıdık."
+ },
+ {
+  "id": "w140_ht_be_03",
+  "score": 86,
+  "note": "Komik ve dürüst bir ikilem."
+ },
+ {
+  "id": "w140_ht_be_04",
+  "score": 84,
+  "note": "Komik ama seçenekler paralel değil."
+ },
+ {
+  "id": "w140_hg_be_01",
+  "score": 91,
+  "note": "Baba repliği, tam Türk; kahkaha garanti."
+ },
+ {
+  "id": "w140_bb_be_01",
+  "score": 86,
+  "note": "Çok Türk, komik; bayrak tartışması hafif."
+ },
+ {
+  "id": "v120_n3_be_hg_02",
+  "score": 87,
+  "note": "Tanıdık ve tatlı, ikisine de uyar."
+ },
+ {
+  "id": "v120_n3_be_hg_06",
+  "score": 88,
+  "note": "Artan vida detayı komik ve spesifik."
+ },
+ {
+  "id": "v120_n3_be_hg_07",
+  "score": 87,
+  "note": "Sevimli, çok spesifik bir an."
+ },
+ {
+  "id": "v120_n3_be_by_01",
+  "score": 86,
+  "note": "Gerçek, tartışma doğurur."
+ },
+ {
+  "id": "v120_n3_be_by_05",
+  "score": 87,
+  "note": "'İki saniye' komik; gerçek huy."
+ },
+ {
+  "id": "w140_md_ph_01",
+  "score": 86,
+  "note": "Gerçekçi, değerleri konuşturur."
+ },
+ {
+  "id": "w140_md_ph_02",
+  "score": 82,
+  "note": "Makul ama biraz genel."
+ },
+ {
+  "id": "w140_md_ph_03",
+  "score": 83,
+  "note": "İyi konu; 'rahatsın' ile sıralama biraz eğreti."
+ },
+ {
+  "id": "w140_md_ph_04",
+  "score": 79,
+  "note": "'Ev almak' ile 'köyde ev' örtüşüyor."
+ },
+ {
+  "id": "w140_fe_ph_01",
+  "score": 85,
+  "note": "Takdir doğurur, uçlar sevimli."
+ },
+ {
+  "id": "w140_fe_ph_02",
+  "score": 84,
+  "note": "Uçlar güzel; hafif sınama hissi."
+ },
+ {
+  "id": "w140_fe_ph_03",
+  "score": 84,
+  "note": "Komik, 'zafer ilan eder' güzel."
+ },
+ {
+  "id": "w140_ht_ph_01",
+  "score": 89,
+  "note": "Deyimsel, çok Türk, net ikilem."
+ },
+ {
+  "id": "w140_ht_ph_02",
+  "score": 81,
+  "note": "Net ama sıradan."
+ },
+ {
+  "id": "w140_ht_ph_03",
+  "score": 87,
+  "note": "Çok yerli, anne kuşağı göndermesi güzel."
+ },
+ {
+  "id": "w140_hg_ph_01",
+  "score": 83,
+  "note": "Klişe ve uzun."
+ },
+ {
+  "id": "w140_bb_ph_01",
+  "score": 85,
+  "note": "Gri alan, tartışma açar."
+ },
+ {
+  "id": "w140_bb_ph_02",
+  "score": 89,
+  "note": "Çok gerçek, bölücü bir para meselesi."
+ },
+ {
+  "id": "w140_bb_ph_03",
+  "score": 88,
+  "note": "Bahane komik, gerçekten tartışmalı."
+ },
+ {
+  "id": "v120_n3_ph_ht_02",
+  "score": 83,
+  "note": "Önemli konu; 'evlenince' evli çifte eğreti."
+ },
+ {
+  "id": "v120_n3_ph_hg_03",
+  "score": 88,
+  "note": "Çok tanıdık çelişki, güldürür."
+ },
+ {
+  "id": "v120_n3_ph_hg_06",
+  "score": 86,
+  "note": "Yerli, sıcak ve spesifik."
+ },
+ {
+  "id": "v120_n3_ph_by_05",
+  "score": 87,
+  "note": "Bölücü, gerçek bir aile-para meselesi."
+ },
+ {
+  "id": "w140_md_ev_01",
+  "score": 83,
+  "note": "Fikir iyi; 'komik' sıralaması biraz zorlama."
+ },
+ {
+  "id": "w140_md_ev_02",
+  "score": 86,
+  "note": "Sıcak; anıları konuşturur."
+ },
+ {
+  "id": "w140_md_ev_03",
+  "score": 86,
+  "note": "Güzel seçenekler, 'inadımız' gülümsetir."
+ },
+ {
+  "id": "w140_fe_ev_01",
+  "score": 77,
+  "note": "Genel, karne verir gibi."
+ },
+ {
+  "id": "w140_fe_ev_02",
+  "score": 85,
+  "note": "Sıcak, 'bayram eder' güzel."
+ },
+ {
+  "id": "w140_fe_ev_03",
+  "score": 85,
+  "note": "Uçlar tatlı ve komik."
+ },
+ {
+  "id": "w140_ht_ev_01",
+  "score": 81,
+  "note": "Makul ama sıradan."
+ },
+ {
+  "id": "w140_ht_ev_02",
+  "score": 87,
+  "note": "Sevimli hayal, gülümsetir."
+ },
+ {
+  "id": "w140_ht_ev_03",
+  "score": 79,
+  "note": "Kuru, cevap belli."
+ },
+ {
+  "id": "w140_hg_ev_01",
+  "score": 87,
+  "note": "'Sinsice bekler' komik ve tanıdık."
+ },
+ {
+  "id": "w140_bb_ev_01",
+  "score": 87,
+  "note": "Gerçekçi gri alan; tartıştırır."
+ },
+ {
+  "id": "w140_bb_ev_02",
+  "score": 85,
+  "note": "İnce, dürüstlük üzerine güzel sohbet."
+ },
+ {
+  "id": "w140_bb_ev_03",
+  "score": 86,
+  "note": "Klasik ama gerçekten bölücü."
+ },
+ {
+  "id": "v120_n3_ev_ht_07",
+  "score": 87,
+  "note": "Yerli söz, gerçek görüş farkı."
+ },
+ {
+  "id": "v120_n3_ev_hg_06",
+  "score": 88,
+  "note": "Tatlı, gülümsetir, anı açar."
+ },
+ {
+  "id": "v120_n3_ev_hg_09",
+  "score": 89,
+  "note": "Çok spesifik, duygusal ve sevimli."
+ },
+ {
+  "id": "w140_md_gd_01",
+  "score": 86,
+  "note": "Eğlenceli, çok yerli; batıl inanç sohbeti açar."
+ },
+ {
+  "id": "w140_md_gd_02",
+  "score": 86,
+  "note": "Nostaljik, sıcak; çocukluk bayramlarını konuşturur."
+ },
+ {
+  "id": "w140_md_gd_03",
+  "score": 75,
+  "note": "Takı töreni ile takı anonsu çakışıyor."
+ },
+ {
+  "id": "w140_md_gd_04",
+  "score": 88,
+  "note": "Islak saç, ekmeksiz yeme: kahkaha ve anı garantili."
+ },
+ {
+  "id": "w140_fe_gd_01",
+  "score": 77,
+  "note": "Kolonya ucu komik ama kutlamaya karne gibi."
+ },
+ {
+  "id": "w140_fe_gd_02",
+  "score": 80,
+  "note": "Babaanne modu tatlı; her çifte uymayabilir."
+ },
+ {
+  "id": "w140_fe_gd_03",
+  "score": 79,
+  "note": "Sana dair değil, genel misafir davranışı."
+ },
+ {
+  "id": "w140_fe_gd_04",
+  "score": 82,
+  "note": "Teyzelerin favorisi tatlı; uçlar tam paralel değil."
+ },
+ {
+  "id": "w140_ht_gd_01",
+  "score": 81,
+  "note": "Komik ama tercih değil, durum tespiti."
+ },
+ {
+  "id": "w140_ht_gd_02",
+  "score": 84,
+  "note": "Tombala ve mandalina çok yerli, net ikilem."
+ },
+ {
+  "id": "w140_ht_gd_03",
+  "score": 85,
+  "note": "Kahve falı detayı güldürür, sohbet açar."
+ },
+ {
+  "id": "w140_hg_gd_01",
+  "score": 87,
+  "note": "Tanıdık Türk refleksi; biraz uzun."
+ },
+ {
+  "id": "w140_hg_gd_02",
+  "score": 91,
+  "note": "Klasik Türk misafirliği, kahkaha garantili."
+ },
+ {
+  "id": "w140_hg_gd_03",
+  "score": 85,
+  "note": "Çok yerli ama ev işi gibi, ikisi de yapabilir."
+ },
+ {
+  "id": "w140_bb_gd_01",
+  "score": 79,
+  "note": "Tartışma doğurmaz; büyük ölçüde yeşil bayrak."
+ },
+ {
+  "id": "w140_bb_gd_02",
+  "score": 80,
+  "note": "Bayrağın kime verileceği belirsiz."
+ },
+ {
+  "id": "v120_n3_gd_ht_16",
+  "score": 88,
+  "note": "Sandalyede uyumak nefis; çocukluk anısı canlanır."
+ },
+ {
+  "id": "v120_n3_gd_hg_02",
+  "score": 88,
+  "note": "Komik, tanıdık; ikisine de uyar."
+ },
+ {
+  "id": "v120_n3_gd_by_08",
+  "score": 87,
+  "note": "Hazır bayram görseli: güncel, komik, tartışmalı."
+ },
+ {
+  "id": "v120_n3_gd_by_09",
+  "score": 88,
+  "note": "Gerçek aile meselesi, bölücü ve derin."
+ },
+ {
+  "id": "w140_md_ro_01",
+  "score": 85,
+  "note": "Gece kokoreç, sahilde simit: yerli ve keyifli."
+ },
+ {
+  "id": "w140_md_ro_02",
+  "score": 89,
+  "note": "İhtiyacı açığa çıkarır; 'yemeğin harika' güldürür."
+ },
+ {
+  "id": "w140_md_ro_03",
+  "score": 83,
+  "note": "Sıcak ama bildik; bazı seçenekler varsayımsal."
+ },
+ {
+  "id": "w140_md_ro_04",
+  "score": 81,
+  "note": "Tatlı ama klişe; 'yürüyüşüne' eğreti."
+ },
+ {
+  "id": "w140_fe_ro_01",
+  "score": 84,
+  "note": "'Salıyı bayram eder' sevimli, takdir ettirir."
+ },
+ {
+  "id": "w140_fe_ro_02",
+  "score": 77,
+  "note": "Çoğu kişi yapmaz; düşük puan sınar gibi."
+ },
+ {
+  "id": "w140_fe_ro_03",
+  "score": 86,
+  "note": "Sıcak, suçlamasız; güzel bir fark ediş."
+ },
+ {
+  "id": "w140_ht_ro_01",
+  "score": 85,
+  "note": "Mumlu menemen komik ve tatlı bir ikilem."
+ },
+ {
+  "id": "w140_ht_ro_02",
+  "score": 81,
+  "note": "Net ama biraz sıradan."
+ },
+ {
+  "id": "w140_ht_ro_03",
+  "score": 84,
+  "note": "Mutfakta pijamayla dans güzel imge."
+ },
+ {
+  "id": "w140_ht_ro_04",
+  "score": 79,
+  "note": "Klasik, genel geçer soru."
+ },
+ {
+  "id": "w140_hg_ro_01",
+  "score": 88,
+  "note": "Tanıdık, gülümsetir; ikisine de uyar."
+ },
+ {
+  "id": "w140_hg_ro_02",
+  "score": 86,
+  "note": "Tatlı, takdir doğuran detay."
+ },
+ {
+  "id": "w140_bb_ro_01",
+  "score": 87,
+  "note": "Gizlilik ve sürpriz: gerçekten bölücü."
+ },
+ {
+  "id": "w140_bb_ro_02",
+  "score": 89,
+  "note": "Çok gerçek tuzak; hem komik hem tartışmalı."
+ },
+ {
+  "id": "w140_bb_ro_03",
+  "score": 88,
+  "note": "Mahremiyet tartışması; çok güncel."
+ },
+ {
+  "id": "v120_n3_ro_hg_01",
+  "score": 87,
+  "note": "Tatlı ve tanıdık, güldürür."
+ },
+ {
+  "id": "v120_n3_ro_hg_05",
+  "score": 88,
+  "note": "Komik, kesin telefonlar çıkarılır."
+ },
+ {
+  "id": "v120_n3_ro_by_03",
+  "score": 89,
+  "note": "'Bıdığım' nefis; utanç ve tartışma garantili."
+ },
+ {
+  "id": "w140_md_gl_01",
+  "score": 87,
+  "note": "Ekşi maya, balkonda domates: kendine gülme fırsatı."
+ },
+ {
+  "id": "w140_md_gl_02",
+  "score": 81,
+  "note": "'Hayalimizi yaşadık' muğlak; seçenekler genel."
+ },
+ {
+  "id": "w140_md_gl_03",
+  "score": 78,
+  "note": "Seçenekler varsayımsal, çifte uymayabilir."
+ },
+ {
+  "id": "w140_fe_gl_01",
+  "score": 84,
+  "note": "Uçlar sevimli; destek takdirini konuşturur."
+ },
+ {
+  "id": "w140_fe_gl_02",
+  "score": 81,
+  "note": "Bir öncekine yakın; 'ilk alkış' güzel."
+ },
+ {
+  "id": "w140_fe_gl_03",
+  "score": 80,
+  "note": "Spesifik ama dar; her çifte uymaz."
+ },
+ {
+  "id": "w140_ht_gl_01",
+  "score": 86,
+  "note": "Ayvalık zeytinliği spesifik, hayal kurdurur."
+ },
+ {
+  "id": "w140_ht_gl_02",
+  "score": 84,
+  "note": "Eğlenceli; seçenekler tam aynı eksende değil."
+ },
+ {
+  "id": "w140_ht_gl_03",
+  "score": 83,
+  "note": "Gerçek karakter farkı çıkarır."
+ },
+ {
+  "id": "w140_ht_gl_04",
+  "score": 80,
+  "note": "Net ama bildik ikilem."
+ },
+ {
+  "id": "w140_ht_gl_05",
+  "score": 79,
+  "note": "Biraz kuru; az sohbet doğurur."
+ },
+ {
+  "id": "w140_hg_gl_01",
+  "score": 89,
+  "note": "Çok tanıdık, gülümsetir."
+ },
+ {
+  "id": "w140_hg_gl_02",
+  "score": 78,
+  "note": "Heves alıp bırakma esprisi tekrarı.",
+  "dup_of": "v120_n3_gl_hg_06"
+ },
+ {
+  "id": "w140_bb_gl_01",
+  "score": 88,
+  "note": "'Allah kerim' çok yerli, gerçekten bölücü."
+ },
+ {
+  "id": "w140_bb_gl_02",
+  "score": 88,
+  "note": "İnce, dürüst; derin sohbet açar."
+ },
+ {
+  "id": "w140_bb_gl_03",
+  "score": 87,
+  "note": "Komik ve tartışmalı; sınır meselesi."
+ },
+ {
+  "id": "v120_n3_gl_hg_06",
+  "score": 88,
+  "note": "Tanıdık heves halleri, kahkaha garantili."
+ },
+ {
+  "id": "v120_n3_gl_by_04",
+  "score": 87,
+  "note": "Gerçekçi, destek ile temkin arasında tartışma."
+ },
+ {
+  "id": "w140_md_ar_01",
+  "score": 87,
+  "note": "Komşunun matkabı güldürür; sıralanmaya değer."
+ },
+ {
+  "id": "w140_md_ar_02",
+  "score": 86,
+  "note": "Kırmızı ışıkta öpücük tatlı; iyi seçenekler."
+ },
+ {
+  "id": "w140_md_ar_03",
+  "score": 87,
+  "note": "Çekici bulunan hâller güzel sohbet açar."
+ },
+ {
+  "id": "w140_md_ar_04",
+  "score": 86,
+  "note": "Mahrem iletişimi nazikçe konuşturur."
+ },
+ {
+  "id": "w140_fe_ar_01",
+  "score": 79,
+  "note": "Alt uç suçlayıcı okunabilir."
+ },
+ {
+  "id": "w140_fe_ar_02",
+  "score": 82,
+  "note": "Sıcak ama biraz dar bir an."
+ },
+ {
+  "id": "w140_fe_ar_03",
+  "score": 83,
+  "note": "Sıcak; uçlar net."
+ },
+ {
+  "id": "w140_ht_ar_01",
+  "score": 82,
+  "note": "Çapkın ama ikilem zayıfça."
+ },
+ {
+  "id": "w140_ht_ar_02",
+  "score": 85,
+  "note": "Arzu dilini konuşturur, net ikilem."
+ },
+ {
+  "id": "w140_hg_ar_01",
+  "score": 90,
+  "note": "Muzip, tanıdık; kahkaha garantili."
+ },
+ {
+  "id": "w140_hg_ar_02",
+  "score": 87,
+  "note": "Tatlı bahane, gülümsetir."
+ },
+ {
+  "id": "w140_bb_ar_01",
+  "score": 84,
+  "note": "Komik ama bariz kırmızı; az tartışma."
+ },
+ {
+  "id": "v120_n3_ar_wh_01",
+  "score": 86,
+  "note": "Gerçek ve komik bir sabah ikilemi."
+ },
+ {
+  "id": "v120_n3_ar_wh_02",
+  "score": 85,
+  "note": "Muzip, ayrı çiftlere tanıdık."
+ },
+ {
+  "id": "v120_n3_ar_wh_03",
+  "score": 86,
+  "note": "Net, çapkın ikilem."
+ },
+ {
+  "id": "v120_n3_ar_by_04",
+  "score": 87,
+  "note": "Gerçek, iki tarafı da haklı; tartışma açar."
+ },
+ {
+  "id": "v120_n3_ar_by_07",
+  "score": 85,
+  "note": "Önemli konu; cümle biraz uzun."
+ },
+ {
+  "id": "w140_md_ob_01",
+  "score": 89,
+  "note": "Açlık seçeneği güldürür; gerçek öz-farkındalık."
+ },
+ {
+  "id": "w140_md_ob_02",
+  "score": 87,
+  "note": "Derin sohbet; seçenekler hafif paralel değil."
+ },
+ {
+  "id": "w140_md_ob_03",
+  "score": 87,
+  "note": "Gerçek, ilişkiyi besleyen sıralama."
+ },
+ {
+  "id": "w140_fe_ob_01",
+  "score": 81,
+  "note": "Alt uç düşük değil; ölçek tutarsız."
+ },
+ {
+  "id": "w140_fe_ob_02",
+  "score": 84,
+  "note": "Çok Türk, sevimli; uçlar ikili gibi."
+ },
+ {
+  "id": "w140_fe_ob_03",
+  "score": 80,
+  "note": "Sıcak ama sıradan; çay tekrarı."
+ },
+ {
+  "id": "w140_ht_ob_01",
+  "score": 87,
+  "note": "Komik ve gerçek bir küslük ikilemi."
+ },
+ {
+  "id": "w140_ht_ob_02",
+  "score": 83,
+  "note": "Net; özür dili farkını açar."
+ },
+ {
+  "id": "w140_ht_ob_03",
+  "score": 87,
+  "note": "Çok güncel, barışma tarzını konuşturur."
+ },
+ {
+  "id": "w140_hg_ob_01",
+  "score": 91,
+  "note": "Nefis küslük detayı, kahkaha garantili."
+ },
+ {
+  "id": "w140_hg_ob_02",
+  "score": 86,
+  "note": "Tanıdık ama biraz batabilir."
+ },
+ {
+  "id": "w140_bb_ob_01",
+  "score": 89,
+  "note": "Çok yerli özür dili; gerçekten bölücü."
+ },
+ {
+  "id": "w140_bb_ob_02",
+  "score": 86,
+  "note": "İki taraflı, gerçek bir gerilim."
+ },
+ {
+  "id": "w140_bb_ob_03",
+  "score": 87,
+  "note": "Gerçek ve tartışma doğuran."
+ },
+ {
+  "id": "w140_bb_ob_04",
+  "score": 86,
+  "note": "Tanıdık aracı meselesi, tartışmalı."
+ },
+ {
+  "id": "v120_n3_ob_hg_05",
+  "score": 90,
+  "note": "Herkesin yaşadığı an, kesin güldürür."
+ },
+ {
+  "id": "v120_n3_ob_ht_11",
+  "score": 85,
+  "note": "Naz detayı tatlı, net ikilem."
+ },
+ {
+  "id": "w140_md_dn_01",
+  "score": 85,
+  "note": "Çok yerli âdetler; sıralaması keyifli ama biraz düz."
+ },
+ {
+  "id": "w140_md_dn_02",
+  "score": 85,
+  "note": "'Annelerin fikirleri' güldürür; gerçek bir tartışma açar."
+ },
+ {
+  "id": "w140_md_dn_03",
+  "score": 85,
+  "note": "Kuşak bağlama çok yerli; 'arkadaş sürprizi' zayıf kalıyor."
+ },
+ {
+  "id": "w140_md_dn_04",
+  "score": 82,
+  "note": "Seçenekler paralel değil; halay şıkkı tatlı."
+ },
+ {
+  "id": "w140_fe_dn_01",
+  "score": 86,
+  "note": "'Mendil elinde' harika; suçlamadan, eğlenceli."
+ },
+ {
+  "id": "w140_fe_dn_02",
+  "score": 82,
+  "note": "Düğünle ilgisiz, genel; 'stres ilacı' sevimli."
+ },
+ {
+  "id": "w140_fe_dn_03",
+  "score": 86,
+  "note": "'Davetiye fontuna kadar' çok komik ve spesifik."
+ },
+ {
+  "id": "w140_ht_dn_01",
+  "score": 86,
+  "note": "Net ikilem; sayılar sahneyi canlandırıyor."
+ },
+ {
+  "id": "w140_ht_dn_02",
+  "score": 88,
+  "note": "Kına türküsü çok yerli; tatlı bir ikilem."
+ },
+ {
+  "id": "w140_ht_dn_03",
+  "score": 78,
+  "note": "Takı-balayı maddesinin zayıf versiyonu.",
+  "dup_of": "w140_bb_dn_01"
+ },
+ {
+  "id": "w140_ht_dn_04",
+  "score": 86,
+  "note": "Pilav üstü et çok Türk; komik ikilem."
+ },
+ {
+  "id": "w140_hg_dn_01",
+  "score": 90,
+  "note": "Tanıdık çelişki, kesin güldürür; ikisine uyar."
+ },
+ {
+  "id": "w140_hg_dn_02",
+  "score": 91,
+  "note": "Peçete rengi detayı nefis; çok tanıdık."
+ },
+ {
+  "id": "w140_hg_dn_03",
+  "score": 90,
+  "note": "Takı töreni hafızası çok Türk, kahkaha garantili."
+ },
+ {
+  "id": "w140_bb_dn_01",
+  "score": 90,
+  "note": "Altın ve aile güvencesi: gerçek, bölücü bir mesele."
+ },
+ {
+  "id": "w140_bb_dn_02",
+  "score": 87,
+  "note": "Tartışma doğurur ama bildik bir senaryo."
+ },
+ {
+  "id": "w140_bb_dn_03",
+  "score": 84,
+  "note": "Hafif ve tatlı; bayrak tartışması zayıf."
+ },
+ {
+  "id": "v120_n3_dn_ht_08",
+  "score": 89,
+  "note": "Güncel, çok Türk; gerçek görüş ayrılığı çıkarır."
+ },
+ {
+  "id": "v120_n3_dn_hg_09",
+  "score": 89,
+  "note": "Nikâh şekeri detayı tatlı ve tanıdık."
+ },
+ {
+  "id": "v120_n3_dn_by_01",
+  "score": 90,
+  "note": "Çok gerçek bir Türk düğün gerilimi."
+ },
+ {
+  "id": "w140_md_kr_01",
+  "score": 83,
+  "note": "Börek güzel; 'senden gelen mesaj' zorlama."
+ },
+ {
+  "id": "w140_md_kr_02",
+  "score": 80,
+  "note": "Ofis odaklı; diş hekimine pek uymaz, paralel değil."
+ },
+ {
+  "id": "w140_md_kr_03",
+  "score": 88,
+  "note": "Pratik ve öğretici; gerçek ihtiyaç konuşması açar."
+ },
+ {
+  "id": "w140_md_kr_04",
+  "score": 84,
+  "note": "Derin ama seçenekler biraz genel."
+ },
+ {
+  "id": "w140_fe_kr_01",
+  "score": 85,
+  "note": "'Gizli ajan gibi' sevimli; hafif sınar gibi."
+ },
+ {
+  "id": "w140_fe_kr_02",
+  "score": 86,
+  "note": "'Pasta söyler' tatlı; takdir odaklı."
+ },
+ {
+  "id": "w140_fe_kr_03",
+  "score": 84,
+  "note": "İyi fikir ama soru uzun."
+ },
+ {
+  "id": "w140_fe_kr_04",
+  "score": 88,
+  "note": "'Benden iyi anlatır' çok sıcak; gurur verir."
+ },
+ {
+  "id": "w140_ht_kr_01",
+  "score": 81,
+  "note": "Net ama sıradan bir ikilem."
+ },
+ {
+  "id": "w140_ht_kr_02",
+  "score": 82,
+  "note": "Komik ama herkese uymuyor, sığ."
+ },
+ {
+  "id": "w140_ht_kr_03",
+  "score": 78,
+  "note": "Şezlong maddesinin daha zayıf hâli.",
+  "dup_of": "w140_hg_kr_04"
+ },
+ {
+  "id": "w140_ht_kr_04",
+  "score": 82,
+  "note": "Net ama ilişkiye az dokunuyor."
+ },
+ {
+  "id": "w140_hg_kr_01",
+  "score": 90,
+  "note": "Çok tanıdık çelişki, kesin güldürür."
+ },
+ {
+  "id": "w140_hg_kr_02",
+  "score": 91,
+  "note": "Telefon sesi değişimi nefis gözlem."
+ },
+ {
+  "id": "w140_hg_kr_03",
+  "score": 90,
+  "note": "Dedikodu dizisi benzetmesi çok komik."
+ },
+ {
+  "id": "w140_hg_kr_04",
+  "score": 88,
+  "note": "Şezlongda toplantı komik; bildik tema."
+ },
+ {
+  "id": "w140_bb_kr_01",
+  "score": 88,
+  "note": "Gerçek bir tartışma; ince bir değer çatışması."
+ },
+ {
+  "id": "v120_n3_kr_by_03",
+  "score": 87,
+  "note": "Sadakat mi körlük mü; iyi tartışma."
+ },
+ {
+  "id": "v120_n3_kr_by_07",
+  "score": 88,
+  "note": "İyi niyetli kontrol; nüanslı, tartışma doğurur."
+ },
+ {
+  "id": "w140_md_eg_01",
+  "score": 87,
+  "note": "'Ciddi yerde göz göze' çok tanıdık; güldürür."
+ },
+ {
+  "id": "w140_md_eg_02",
+  "score": 88,
+  "note": "'Bütün gün haklısın' komik; sıralaması eğlenceli."
+ },
+ {
+  "id": "w140_md_eg_03",
+  "score": 83,
+  "note": "Tatlı ama seçenekler bildik."
+ },
+ {
+  "id": "w140_md_eg_04",
+  "score": 79,
+  "note": "Korkuları sıralamak genel, pek eğlenceli değil."
+ },
+ {
+  "id": "w140_fe_eg_01",
+  "score": 88,
+  "note": "Uç etiketleri harika; sıcak ve komik."
+ },
+ {
+  "id": "w140_fe_eg_02",
+  "score": 70,
+  "note": "Mızıkçılığa kalp vermek ters; suçlayıcı.",
+  "dup_of": "w140_bb_eg_01"
+ },
+ {
+  "id": "w140_fe_eg_03",
+  "score": 87,
+  "note": "Çok spesifik, sevgi dolu bir gözlem."
+ },
+ {
+  "id": "w140_fe_eg_04",
+  "score": 85,
+  "note": "'Şov başlatır' tatlı; biraz uzun."
+ },
+ {
+  "id": "w140_ht_eg_01",
+  "score": 78,
+  "note": "Kural değiştirme maddesiyle aynı tema.",
+  "dup_of": "w140_bb_eg_01"
+ },
+ {
+  "id": "w140_ht_eg_02",
+  "score": 84,
+  "note": "Net, eğlenceli; biraz bildik."
+ },
+ {
+  "id": "w140_ht_eg_03",
+  "score": 82,
+  "note": "Uzun cümle; ikilem sıradan."
+ },
+ {
+  "id": "w140_ht_eg_04",
+  "score": 85,
+  "note": "Çocukluk anısı açar; sevimli."
+ },
+ {
+  "id": "w140_ht_eg_05",
+  "score": 87,
+  "note": "Karpuz-peynir klasik Türk tartışması."
+ },
+ {
+  "id": "w140_bb_eg_01",
+  "score": 90,
+  "note": "'Bizim evde böyle oynanır' çok tanıdık, komik."
+ },
+ {
+  "id": "w140_bb_eg_03",
+  "score": 89,
+  "note": "Mahremiyet mi şaka mı; komik ve bölücü."
+ },
+ {
+  "id": "v120_n3_eg_hg_01",
+  "score": 90,
+  "note": "Çok tanıdık an; kahkaha garantili."
+ },
+ {
+  "id": "v120_n3_eg_hg_05",
+  "score": 89,
+  "note": "Kedi sesi detayı tatlı ve gerçek."
+ },
+ {
+  "id": "v120_n3_eg_by_04",
+  "score": 90,
+  "note": "'Serbest zaman' sütunu nefis; tartışma çıkar."
+ },
+ {
+  "id": "w140_md_tm_01",
+  "score": 87,
+  "note": "Küçük, spesifik iyilikler; sıralamaya değer."
+ },
+ {
+  "id": "w140_md_tm_02",
+  "score": 80,
+  "note": "Genel, bildik hediye seçenekleri."
+ },
+ {
+  "id": "w140_md_tm_03",
+  "score": 86,
+  "note": "Görülmek istenen emeği açığa çıkarır."
+ },
+ {
+  "id": "w140_md_tm_04",
+  "score": 84,
+  "note": "Sıcak ama sözler birbirine yakın."
+ },
+ {
+  "id": "w140_fe_tm_01",
+  "score": 84,
+  "note": "Sıcak takdir; etiketler biraz düz."
+ },
+ {
+  "id": "w140_fe_tm_02",
+  "score": 84,
+  "note": "'Çoktan halletmiş' güzel; biraz sıradan."
+ },
+ {
+  "id": "w140_fe_tm_03",
+  "score": 81,
+  "note": "Zevk tutturma hafif test gibi okunur."
+ },
+ {
+  "id": "w140_ht_tm_01",
+  "score": 83,
+  "note": "Net ama biraz kuru bir ikilem."
+ },
+ {
+  "id": "w140_ht_tm_02",
+  "score": 87,
+  "note": "Gerçek ikilem; şaşırtıcı cevaplar çıkarır."
+ },
+ {
+  "id": "w140_ht_tm_03",
+  "score": 86,
+  "note": "Tabağı sıyırmak çok Türk ve sevimli."
+ },
+ {
+  "id": "w140_hg_tm_01",
+  "score": 90,
+  "note": "'Ne gerek vardı' çelişkisi çok tanıdık."
+ },
+ {
+  "id": "w140_hg_tm_02",
+  "score": 87,
+  "note": "Çay tazeleme çok yerli, sıcak bir takdir."
+ },
+ {
+  "id": "w140_hg_tm_03",
+  "score": 85,
+  "note": "Tatlı ama daha az komik."
+ },
+ {
+  "id": "w140_bb_tm_01",
+  "score": 88,
+  "note": "Takdirin rutinleşmesi; gerçek bir sohbet açar."
+ },
+ {
+  "id": "w140_bb_tm_02",
+  "score": 86,
+  "note": "İyi niyet mi mahcubiyet mi; tatlı."
+ },
+ {
+  "id": "w140_bb_tm_03",
+  "score": 90,
+  "note": "Hesap mı minnet mi; çok tartışmalı."
+ },
+ {
+  "id": "v120_n3_tm_ht_03",
+  "score": 87,
+  "note": "Gerçek ikilem, itiraf ettirir."
+ },
+ {
+  "id": "v120_n3_tm_hg_06",
+  "score": 86,
+  "note": "Komik ama 'durumu kurtarır' biraz eğreti."
+ },
+ {
+  "id": "w140_md_ym_01",
+  "score": 87,
+  "note": "'Bir çay koyayım' çok yerli; sıralamaya değer."
+ },
+ {
+  "id": "w140_md_ym_02",
+  "score": 85,
+  "note": "İşe yarar bilgi; 'saçma dans' tatlı."
+ },
+ {
+  "id": "w140_md_ym_03",
+  "score": 89,
+  "note": "Mükemmel seçenekler; gerçek sohbet açar."
+ },
+ {
+  "id": "w140_fe_ym_01",
+  "score": 87,
+  "note": "'Sesimden anlar' çok sıcak."
+ },
+ {
+  "id": "w140_fe_ym_02",
+  "score": 85,
+  "note": "'Hemşire kesilir' sevimli; biraz bildik."
+ },
+ {
+  "id": "w140_fe_ym_03",
+  "score": 84,
+  "note": "Sıcak ama ağır; etiketler paralel değil."
+ },
+ {
+  "id": "w140_ht_ym_01",
+  "score": 84,
+  "note": "Peynir domates ekmek çok yerli, tatlı."
+ },
+ {
+  "id": "w140_ht_ym_02",
+  "score": 85,
+  "note": "Faydalı tercih; birbirini tanıtır."
+ },
+ {
+  "id": "w140_ht_ym_03",
+  "score": 86,
+  "note": "Spesifik ve komik stres tepkileri."
+ },
+ {
+  "id": "w140_ht_ym_04",
+  "score": 85,
+  "note": "Destek tarzını netleştirir; iyi ikilem."
+ },
+ {
+  "id": "w140_hg_ym_01",
+  "score": 90,
+  "note": "Çok tanıdık, sevgi dolu ve komik."
+ },
+ {
+  "id": "w140_hg_ym_02",
+  "score": 83,
+  "note": "Bildik 'uyuyakalma' teması; tekrar hissi."
+ },
+ {
+  "id": "w140_bb_ym_01",
+  "score": 84,
+  "note": "Tartışma zayıf; bayrak açık gibi."
+ },
+ {
+  "id": "w140_bb_ym_02",
+  "score": 89,
+  "note": "Anneye dert anlatmak çok Türk, bölücü."
+ },
+ {
+  "id": "w140_bb_ym_03",
+  "score": 88,
+  "note": "İnce, gerçek bir güven tartışması."
+ },
+ {
+  "id": "v120_n3_ym_hg_01",
+  "score": 90,
+  "note": "'Bana çorba' sahnesi kahkaha garantili."
+ },
+ {
+  "id": "w140_md_um_01",
+  "score": 80,
+  "note": "Sarılma ve koku örtüşüyor; havalimanında koşmak film gibi.",
+  "dup_of": ""
+ },
+ {
+  "id": "w140_md_um_02",
+  "score": 87,
+  "note": "Komik ve gerçek; çene açısı nefis detay."
+ },
+ {
+  "id": "w140_md_um_03",
+  "score": 82,
+  "note": "Duygulu ama 'ayrılık' bitmiş ilişki gibi okunabilir."
+ },
+ {
+  "id": "w140_md_um_04",
+  "score": 85,
+  "note": "Tatlı seçenekler; gerçek özlemi sıralatıyor."
+ },
+ {
+  "id": "w140_fe_um_01",
+  "score": 84,
+  "note": "Sıcak; 'İlaç gibi' güzel, alt uç zaten olumlu."
+ },
+ {
+  "id": "w140_fe_um_02",
+  "score": 80,
+  "note": "Genel ve bildik; özgünlüğü az."
+ },
+ {
+  "id": "w140_fe_um_03",
+  "score": 85,
+  "note": "Manşet/canlı yayın etiketleri çok tatlı."
+ },
+ {
+  "id": "w140_fe_um_04",
+  "score": 80,
+  "note": "Kimin geldiği muğlak; etiketler eğlenceli."
+ },
+ {
+  "id": "w140_ht_um_01",
+  "score": 84,
+  "note": "Net ikilem, romantik; biraz bildik."
+ },
+ {
+  "id": "w140_ht_um_02",
+  "score": 87,
+  "note": "Uzak çiftin gerçek alışkanlığı, net seçim."
+ },
+ {
+  "id": "w140_hg_um_01",
+  "score": 88,
+  "note": "Tanıdık ve tatlı; ikisine de uyar."
+ },
+ {
+  "id": "w140_hg_um_02",
+  "score": 89,
+  "note": "Herkesin yaptığı şey; kesin güldürür."
+ },
+ {
+  "id": "w140_hg_um_03",
+  "score": 86,
+  "note": "Spesifik ve sevimli bir özlem ritüeli."
+ },
+ {
+  "id": "w140_bb_um_01",
+  "score": 87,
+  "note": "Gerçekten bölücü, güncel bir mesele."
+ },
+ {
+  "id": "v120_n3_um_ht_07",
+  "score": 84,
+  "note": "Tatlı ama seçenekler pek birbirini dışlamıyor."
+ },
+ {
+  "id": "v120_n3_um_ht_09",
+  "score": 82,
+  "note": "Sıcak; bakış açısı karışık, çorba uzaktan tuhaf."
+ },
+ {
+  "id": "v120_n3_um_hg_07",
+  "score": 89,
+  "note": "Çok tatlı, spesifik; gülümsetir."
+ },
+ {
+  "id": "v120_n3_um_by_04",
+  "score": 87,
+  "note": "İyi haber ama tek taraflı karar; tartışma açar."
+ },
+ {
+  "id": "v120_n3_um_by_06",
+  "score": 85,
+  "note": "Gerçek bir kırgınlık, ince bir mesele."
+ },
+ {
+  "id": "v120_n3_um_wb_03",
+  "score": 86,
+  "note": "İlginç, bölücü; iki taraf da haklı görünür."
+ },
+ {
+  "id": "w140_md_sh_01",
+  "score": 86,
+  "note": "Komik, Türk davet kültürüne uygun bahaneler."
+ },
+ {
+  "id": "w140_md_sh_02",
+  "score": 85,
+  "note": "Tanıdık sosyal kaygılar; sıralamaya değer."
+ },
+ {
+  "id": "w140_md_sh_03",
+  "score": 86,
+  "note": "Eğlenceli; dedikodu seçeneği çok gerçek."
+ },
+ {
+  "id": "w140_md_sh_04",
+  "score": 87,
+  "note": "Paralel, sıcak seçenekler; ihtiyaçları konuşturur."
+ },
+ {
+  "id": "w140_fe_sh_01",
+  "score": 86,
+  "note": "İncelikli fark ediş; 'sosyal pil' biraz ödünç."
+ },
+ {
+  "id": "w140_fe_sh_02",
+  "score": 84,
+  "note": "Sıcak, 'Gölgem gibi' güzel; biraz bildik."
+ },
+ {
+  "id": "w140_fe_sh_03",
+  "score": 85,
+  "note": "Üst uç etiketi komik ve sevimli."
+ },
+ {
+  "id": "w140_fe_sh_04",
+  "score": 85,
+  "note": "Takdir doğurur; etiketler net."
+ },
+ {
+  "id": "w140_ht_sh_01",
+  "score": 86,
+  "note": "Tatlı detay, net ikilem."
+ },
+ {
+  "id": "w140_ht_sh_02",
+  "score": 87,
+  "note": "Gerçek sınır sohbeti açar; doğal dil."
+ },
+ {
+  "id": "w140_ht_sh_03",
+  "score": 84,
+  "note": "Net ve tanıdık; seçenekler biraz uzun."
+ },
+ {
+  "id": "w140_ht_sh_04",
+  "score": 85,
+  "note": "Gerçek tercih farkı çıkarır."
+ },
+ {
+  "id": "w140_bb_sh_01",
+  "score": 82,
+  "note": "Fazla net kırmızı; 'nasıldı' bükümü zayıf."
+ },
+ {
+  "id": "w140_bb_sh_02",
+  "score": 86,
+  "note": "Beyaz yalan tartışması; gerçekçi."
+ },
+ {
+  "id": "w140_bb_sh_03",
+  "score": 89,
+  "note": "Çok gerçek, gerçekten bölücü."
+ },
+ {
+  "id": "v120_n3_sh_hg_02",
+  "score": 89,
+  "note": "Spesifik, komik, çok tanıdık bir kaçış."
+ },
+ {
+  "id": "v120_n3_sh_hg_07",
+  "score": 90,
+  "note": "Herkesin gizli sevinci; kahkaha garanti."
+ },
+ {
+  "id": "v120_n3_sh_hg_10",
+  "score": 88,
+  "note": "Çiftin ortak dilini güzel yakalar."
+ },
+ {
+  "id": "v120_n3_sh_by_03",
+  "score": 88,
+  "note": "Sır ve sadakat çatışması; iyi tartışma."
+ },
+ {
+  "id": "w140_md_ka_01",
+  "score": 86,
+  "note": "Kahve sınavı çok Türk; 'kayınlar' biraz gevşek."
+ },
+ {
+  "id": "w140_md_ka_02",
+  "score": 80,
+  "note": "Genel; seçenekler bildik."
+ },
+ {
+  "id": "w140_md_ka_03",
+  "score": 84,
+  "note": "Komik emirler; 'Annemi öv' güldürür."
+ },
+ {
+  "id": "w140_md_ka_04",
+  "score": 85,
+  "note": "Gerçek bir denge meselesi, konuşturur."
+ },
+ {
+  "id": "w140_fe_ka_01",
+  "score": 83,
+  "note": "Eğlenceli etiketler ama hafif sınar gibi."
+ },
+ {
+  "id": "w140_fe_ka_02",
+  "score": 84,
+  "note": "Önemli his; 'Kalkan gibi' güçlü."
+ },
+ {
+  "id": "w140_fe_ka_03",
+  "score": 78,
+  "note": "Dar; her çifte uymaz, karne kokuyor."
+ },
+ {
+  "id": "w140_ht_ka_01",
+  "score": 89,
+  "note": "Çok Türk, gerçek bir ikilem."
+ },
+ {
+  "id": "w140_ht_ka_02",
+  "score": 85,
+  "note": "Tanıdık ve net seçim."
+ },
+ {
+  "id": "w140_ht_ka_03",
+  "score": 86,
+  "note": "Komik çerçeve, dürüst cevap çıkarır."
+ },
+ {
+  "id": "w140_ht_ka_04",
+  "score": 84,
+  "note": "Komik ama cevabı tahmin edilebilir."
+ },
+ {
+  "id": "w140_ht_ka_05",
+  "score": 86,
+  "note": "Çok Türk bir an; net ikilem."
+ },
+ {
+  "id": "w140_hg_ka_01",
+  "score": 88,
+  "note": "Tanıdık, komik misafirlik refleksi."
+ },
+ {
+  "id": "w140_bb_ka_01",
+  "score": 89,
+  "note": "Çok gerçek kayınvalide meselesi; bölücü."
+ },
+ {
+  "id": "v120_n3_ka_hg_06",
+  "score": 88,
+  "note": "Sevimli, tanıdık; ikisine de uyar."
+ },
+ {
+  "id": "v120_n3_ka_hg_07",
+  "score": 91,
+  "note": "Tam Türk anne evi sahnesi; kahkaha."
+ },
+ {
+  "id": "v120_n3_ka_by_03",
+  "score": 89,
+  "note": "Komik ve çok tanıdık bir idare."
+ },
+ {
+  "id": "v120_n3_ka_by_04",
+  "score": 87,
+  "note": "Gerçek, bölücü bir aile anı."
+ },
+ {
+  "id": "w140_md_dr_01",
+  "score": 85,
+  "note": "Derin ama hafif; alarm iyi denge."
+ },
+ {
+  "id": "w140_md_dr_02",
+  "score": 80,
+  "note": "Bildik korkular; sohbet açar ama sıradan."
+ },
+ {
+  "id": "w140_fe_dr_01",
+  "score": 82,
+  "note": "Sıcak ama genel."
+ },
+ {
+  "id": "w140_fe_dr_02",
+  "score": 85,
+  "note": "İnce bir yakınlık; güzel fark ediş."
+ },
+ {
+  "id": "w140_fe_dr_03",
+  "score": 82,
+  "note": "Sıcak; alt uç zaten çok olumlu."
+ },
+ {
+  "id": "w140_ht_dr_01",
+  "score": 84,
+  "note": "Faydalı ama klasik bir ikilem."
+ },
+ {
+  "id": "w140_ht_dr_02",
+  "score": 86,
+  "note": "Derin, net; güzel sohbet açar."
+ },
+ {
+  "id": "w140_ht_dr_03",
+  "score": 87,
+  "note": "Spesifik, pratik; çifte yararlı."
+ },
+ {
+  "id": "w140_hg_dr_01",
+  "score": 89,
+  "note": "Tanıdık çelişki; kesin güldürür."
+ },
+ {
+  "id": "w140_hg_dr_02",
+  "score": 87,
+  "note": "Komik ve sevimli gece hâli."
+ },
+ {
+  "id": "w140_bb_dr_01",
+  "score": 86,
+  "note": "İnce mesele; biraz uzun."
+ },
+ {
+  "id": "w140_bb_dr_02",
+  "score": 87,
+  "note": "Bölücü ve merak uyandırıcı."
+ },
+ {
+  "id": "w140_bb_dr_03",
+  "score": 88,
+  "note": "Nüanslı; iyi niyet ile sınır çatışıyor."
+ },
+ {
+  "id": "v120_n3_dr_ht_10",
+  "score": 84,
+  "note": "Sevimli; 'gözüme bir şey kaçtı' doğal."
+ },
+ {
+  "id": "v120_n3_dr_hg_04",
+  "score": 86,
+  "note": "Tatlı, gülümsetir."
+ },
+ {
+  "id": "v120_n3_dr_hg_05",
+  "score": 88,
+  "note": "Spesifik, çok tatlı bir çift anı."
+ },
+ {
+  "id": "v120_n3_dr_by_01",
+  "score": 88,
+  "note": "Gerçek ve nüanslı; derin sohbet açar."
+ },
+ {
+  "id": "w140_md_pa_01",
+  "score": 87,
+  "note": "Komik, tanıdık; sıralaması eğlenceli."
+ },
+ {
+  "id": "w140_md_pa_02",
+  "score": 80,
+  "note": "Kıyafet ve internet alışverişi örtüşüyor."
+ },
+ {
+  "id": "w140_md_pa_03",
+  "score": 87,
+  "note": "Derin, cesur; gerçek para sohbeti."
+ },
+ {
+  "id": "w140_fe_pa_01",
+  "score": 82,
+  "note": "Komik etiket ama ilişkiyle bağı zayıf."
+ },
+ {
+  "id": "w140_fe_pa_02",
+  "score": 86,
+  "note": "Sıcak; 'Makarnayla ziyafet' harika."
+ },
+ {
+  "id": "w140_fe_pa_03",
+  "score": 80,
+  "note": "Ölçek uçları tuhaf; hazır almak kötü gibi."
+ },
+ {
+  "id": "w140_ht_pa_01",
+  "score": 88,
+  "note": "Çok Türk hesap kavgası; net ikilem."
+ },
+ {
+  "id": "w140_ht_pa_02",
+  "score": 84,
+  "note": "Net, tanıdık ama sıradan."
+ },
+ {
+  "id": "w140_ht_pa_03",
+  "score": 84,
+  "note": "Net ikilem; biraz kuru."
+ },
+ {
+  "id": "w140_hg_pa_01",
+  "score": 90,
+  "note": "Çok tanıdık, kesin güldürür."
+ },
+ {
+  "id": "w140_hg_pa_02",
+  "score": 84,
+  "note": "Kısa, tanıdık; az spesifik."
+ },
+ {
+  "id": "w140_bb_pa_01",
+  "score": 89,
+  "note": "Komik ve bölücü; çok gerçek."
+ },
+ {
+  "id": "w140_bb_pa_02",
+  "score": 85,
+  "note": "Gerçek ortak hesap tartışması."
+ },
+ {
+  "id": "v120_n3_pa_ht_12",
+  "score": 86,
+  "note": "Komik ve dürüst bir itiraf."
+ },
+ {
+  "id": "v120_n3_pa_hg_03",
+  "score": 88,
+  "note": "'Kutusunda eskitir' nefis; çok tanıdık."
+ },
+ {
+  "id": "v120_n3_pa_by_03",
+  "score": 87,
+  "note": "Türk hesap kültürü; gerçek tartışma."
+ },
+ {
+  "id": "v120_n3_pa_by_05",
+  "score": 88,
+  "note": "Komik, gerçek; hem incelik hem sorun."
+ },
+ {
+  "id": "w140_md_fl_01",
+  "score": 81,
+  "note": "Tatlı ama 'gözlerine bakamıyorum' muğlak."
+ },
+ {
+  "id": "w140_md_fl_02",
+  "score": 82,
+  "note": "Sıcak; fotoğraf seçeneği mesajlarla paralel değil."
+ },
+ {
+  "id": "w140_md_fl_03",
+  "score": 86,
+  "note": "Gizli işaretler spesifik, güzel sıralanır."
+ },
+ {
+  "id": "w140_md_fl_04",
+  "score": 83,
+  "note": "Seçenekler hoş; 'hangi flört' biraz eğreti."
+ },
+ {
+  "id": "w140_fe_fl_01",
+  "score": 86,
+  "note": "Domates gibi ucu komik, sıcak."
+ },
+ {
+  "id": "w140_fe_fl_02",
+  "score": 76,
+  "dup_of": "w140_fe_yk_04",
+  "note": "Lakap sorusuyla aynı kalıp; biraz karne gibi."
+ },
+ {
+  "id": "w140_fe_fl_03",
+  "score": 83,
+  "note": "Demlik esprisi tatlı, sahne biraz zorlama."
+ },
+ {
+  "id": "w140_fe_fl_04",
+  "score": 82,
+  "note": "Hoş uçlar; 'süslenmiş' erkeğe pek uymaz."
+ },
+ {
+  "id": "w140_ht_fl_01",
+  "score": 84,
+  "note": "Net ikilem, gerçek tercih farkı çıkarır."
+ },
+ {
+  "id": "w140_ht_fl_02",
+  "score": 83,
+  "note": "Eğlenceli; yapar mısın, sever misin belirsiz."
+ },
+ {
+  "id": "w140_ht_fl_03",
+  "score": 86,
+  "note": "Muzip, oynanabilir, güldürür."
+ },
+ {
+  "id": "w140_ht_fl_04",
+  "score": 85,
+  "note": "İş yeri paniği çok tanıdık, komik."
+ },
+ {
+  "id": "w140_hg_fl_01",
+  "score": 88,
+  "note": "İnkâr eden romantik; tanıdık ve tatlı."
+ },
+ {
+  "id": "w140_hg_fl_02",
+  "score": 75,
+  "dup_of": "v120_n3_fl_hg_06",
+  "note": "Sesli mesaj maddesine yakın, daha uzun ve genel."
+ },
+ {
+  "id": "w140_hg_fl_03",
+  "score": 88,
+  "note": "Çay karıştırma detayı nefis, çok Türk."
+ },
+ {
+  "id": "w140_bb_fl_01",
+  "score": 79,
+  "note": "Cevabı belli kırmızı; tartışma az."
+ },
+ {
+  "id": "w140_bb_fl_02",
+  "score": 86,
+  "note": "'Odaya gidin' komik, gerçekten bölücü."
+ },
+ {
+  "id": "w140_bb_fl_03",
+  "score": 76,
+  "dup_of": "w140_bb_fl_02",
+  "note": "Arkadaş önünde flört temasının zayıf tekrarı."
+ },
+ {
+  "id": "v120_n3_fl_wh_10",
+  "score": 86,
+  "note": "Çifte ayna tutar, güzel sohbet açar."
+ },
+ {
+  "id": "v120_n3_fl_hg_02",
+  "score": 88,
+  "note": "'Bir daha söyle' çok tatlı ve tanıdık."
+ },
+ {
+  "id": "v120_n3_fl_hg_03",
+  "score": 88,
+  "note": "Arabada şarkı sahnesi canlı, güldürür."
+ },
+ {
+  "id": "v120_n3_fl_hg_06",
+  "score": 87,
+  "note": "Gizli dinleme tatlı bir itiraf doğurur."
+ },
+ {
+  "id": "w140_md_an_01",
+  "score": 85,
+  "note": "Nostaljik; ilk iki seçenek biraz örtüşüyor."
+ },
+ {
+  "id": "w140_md_an_02",
+  "score": 86,
+  "note": "Büyük-küçük karışımı gerçek sohbet açar."
+ },
+ {
+  "id": "w140_md_an_03",
+  "score": 86,
+  "note": "Pijama seçeneği komik, sıralamaya değer."
+ },
+ {
+  "id": "w140_fe_an_01",
+  "score": 84,
+  "note": "Müze kurmuş ucu eğlenceli."
+ },
+ {
+  "id": "w140_fe_an_02",
+  "score": 83,
+  "note": "Tatlı ama 'ne kadar zor bitiriyor' aksak."
+ },
+ {
+  "id": "w140_fe_an_03",
+  "score": 85,
+  "note": "Sıcak, uçlar yerinde."
+ },
+ {
+  "id": "w140_ht_an_01",
+  "score": 87,
+  "note": "'O saç neydi' kesin güldürür."
+ },
+ {
+  "id": "w140_ht_an_02",
+  "score": 87,
+  "note": "Güzel anı canlandırır, merak uyandırır."
+ },
+ {
+  "id": "w140_ht_an_03",
+  "score": 87,
+  "note": "Komik, ilk izlenim sohbeti açar."
+ },
+ {
+  "id": "w140_ht_an_04",
+  "score": 83,
+  "note": "Net ikilem ama uzun."
+ },
+ {
+  "id": "w140_ht_an_05",
+  "score": 81,
+  "note": "Net ama sıradan."
+ },
+ {
+  "id": "w140_hg_an_01",
+  "score": 90,
+  "note": "'Hayır öyle olmadı' tam isabet."
+ },
+ {
+  "id": "w140_hg_an_02",
+  "score": 87,
+  "note": "Komik ve tanıdık çelişki."
+ },
+ {
+  "id": "w140_hg_an_03",
+  "score": 88,
+  "note": "Ekranı büyütme detayı çok canlı."
+ },
+ {
+  "id": "w140_bb_an_01",
+  "score": 85,
+  "note": "Saklamak mı saygı mı, iyi tartışma."
+ },
+ {
+  "id": "w140_bb_an_02",
+  "score": 89,
+  "note": "Gerçekten bölücü, replik çok iyi."
+ },
+ {
+  "id": "w140_bb_an_03",
+  "score": 77,
+  "note": "Fazla uzun, sahne dağınık."
+ },
+ {
+  "id": "v120_n3_an_hg_01",
+  "score": 87,
+  "note": "Sınava çekme komik ve tanıdık."
+ },
+ {
+  "id": "w140_md_ks_01",
+  "score": 85,
+  "note": "Masum kıskançlıklar eğlenceli sıralanır."
+ },
+ {
+  "id": "w140_md_ks_02",
+  "score": 80,
+  "note": "Gerçekçi ama genel ve biraz riskli."
+ },
+ {
+  "id": "w140_md_ks_03",
+  "score": 83,
+  "note": "Faydalı; seçenekler biraz bildik."
+ },
+ {
+  "id": "w140_fe_ks_01",
+  "score": 76,
+  "note": "Ölçek karışık: tatlılık mı belli etmek mi?"
+ },
+ {
+  "id": "w140_fe_ks_02",
+  "score": 76,
+  "note": "Uçlar paralel değil, karne gibi."
+ },
+ {
+  "id": "w140_fe_ks_03",
+  "score": 80,
+  "note": "Yüzük ucu komik; 'ne kadar komik' uyumsuz."
+ },
+ {
+  "id": "w140_ht_ks_01",
+  "score": 86,
+  "note": "Gerçek bir ikilem, tartışma garantili."
+ },
+ {
+  "id": "w140_ht_ks_02",
+  "score": 85,
+  "note": "Kendini tanıtır; 'kurar kurar patlarım' doğal."
+ },
+ {
+  "id": "w140_ht_ks_03",
+  "score": 83,
+  "note": "Tuz biber güzel; konu bildik."
+ },
+ {
+  "id": "w140_ht_ks_04",
+  "score": 84,
+  "note": "Net ve gerçek tercih farkı."
+ },
+ {
+  "id": "w140_hg_ks_01",
+  "score": 87,
+  "note": "Boyun uzatma imgesi komik."
+ },
+ {
+  "id": "w140_hg_ks_02",
+  "score": 87,
+  "note": "'Tatlı tatlı sert bakar' çok iyi."
+ },
+ {
+  "id": "w140_hg_ks_03",
+  "score": 88,
+  "note": "Dizi karakterini kıskanmak kahkaha getirir."
+ },
+ {
+  "id": "w140_bb_ks_01",
+  "score": 84,
+  "note": "Bölücü; 'kendi hesabından' biraz muğlak."
+ },
+ {
+  "id": "v120_n3_kk_ht_07",
+  "score": 87,
+  "note": "Ortak şaka sahiplenmesi özgün ve tatlı."
+ },
+ {
+  "id": "v120_n3_kk_hg_01",
+  "score": 90,
+  "note": "Çok tanıdık çelişki, kesin güldürür."
+ },
+ {
+  "id": "v120_n3_kk_by_02",
+  "score": 87,
+  "note": "Gerçek, ince ve tartışma doğuran."
+ },
+ {
+  "id": "v120_n3_kk_by_03",
+  "score": 89,
+  "note": "'Arşiv' klasörü detayı harika, bölücü."
+ },
+ {
+  "id": "w140_md_ih_01",
+  "score": 86,
+  "note": "Simit ve yeşil ışık çok sevimli."
+ },
+ {
+  "id": "w140_md_ih_02",
+  "score": 88,
+  "note": "Gerçek ihtiyaçları konuşturur, seçenekler iyi."
+ },
+ {
+  "id": "w140_md_ih_03",
+  "score": 85,
+  "note": "Kargo takibi komik, bayram arifesi yerli."
+ },
+ {
+  "id": "w140_fe_ih_01",
+  "score": 73,
+  "dup_of": "w140_fe_ih_02",
+  "note": "'Senin için' aksak; alt uç düşük değil."
+ },
+ {
+  "id": "w140_fe_ih_02",
+  "score": 84,
+  "note": "'Bayram ilan eder' sıcak ve yerli."
+ },
+ {
+  "id": "w140_fe_ih_03",
+  "score": 84,
+  "note": "Uçlar canlı, tatlı."
+ },
+ {
+  "id": "w140_ht_ih_01",
+  "score": 88,
+  "note": "Sana mı annene mi; çok Türk, tartışmalı."
+ },
+ {
+  "id": "w140_ht_ih_02",
+  "score": 80,
+  "note": "Eğlenceli ama ilişkiyle bağı zayıf."
+ },
+ {
+  "id": "w140_ht_ih_03",
+  "score": 87,
+  "note": "Nazar detayı çok yerli ve gerçek."
+ },
+ {
+  "id": "w140_ht_ih_04",
+  "score": 84,
+  "note": "Net ikilem, iyi tercih farkı."
+ },
+ {
+  "id": "w140_hg_ih_01",
+  "score": 87,
+  "note": "Tanıdık, hafif sitemli gülüş."
+ },
+ {
+  "id": "w140_hg_ih_02",
+  "score": 84,
+  "note": "Komik ama iyi haber temasından uzak."
+ },
+ {
+  "id": "v120_n3_ih_hg_01",
+  "score": 89,
+  "note": "'Otur önce' çok Türk, güldürür."
+ },
+ {
+  "id": "w140_bb_ih_01",
+  "score": 86,
+  "note": "Gerçekçi, iki tarafı da haklı."
+ },
+ {
+  "id": "w140_bb_ih_02",
+  "score": 87,
+  "note": "İnce, düşündüren bir ikilem."
+ },
+ {
+  "id": "v120_n3_ih_by_08",
+  "score": 85,
+  "note": "İyi niyet mi sınır ihlali mi, güzel."
+ },
+ {
+  "id": "v120_n3_ih_wb_01",
+  "score": 84,
+  "note": "Gerçek ama cevabı fazla belli."
+ },
+ {
+  "id": "w140_md_yk_01",
+  "score": 85,
+  "note": "Yerli hitaplar, sıcak sıralama."
+ },
+ {
+  "id": "w140_md_yk_02",
+  "score": 79,
+  "note": "'İlk kez' yerleşik çifte eğreti; seçenekler örtüşüyor."
+ },
+ {
+  "id": "w140_md_yk_03",
+  "score": 85,
+  "note": "Derin; 'ben hastayken' kimin belirsiz."
+ },
+ {
+  "id": "w140_fe_yk_01",
+  "score": 86,
+  "note": "Koca bir roman ucu çok güzel."
+ },
+ {
+  "id": "w140_fe_yk_02",
+  "score": 78,
+  "note": "Genel, biraz sınar gibi."
+ },
+ {
+  "id": "w140_fe_yk_03",
+  "score": 84,
+  "note": "Tatlı, uçlar sevimli."
+ },
+ {
+  "id": "w140_fe_yk_04",
+  "score": 85,
+  "note": "Lakap fabrikası komik, sıcak."
+ },
+ {
+  "id": "w140_ht_yk_01",
+  "score": 86,
+  "note": "Cesur, gerçek sohbet açar."
+ },
+ {
+  "id": "w140_ht_yk_02",
+  "score": 85,
+  "note": "Sevimli, gülümsetir."
+ },
+ {
+  "id": "w140_ht_yk_03",
+  "score": 88,
+  "note": "Banyoda su detayı çok gerçek, samimi."
+ },
+ {
+  "id": "w140_ht_yk_04",
+  "score": 84,
+  "note": "Tatlı; ikilem biraz zayıf."
+ },
+ {
+  "id": "w140_hg_yk_01",
+  "score": 90,
+  "note": "'Uyudun mu?' tam isabet, güldürür."
+ },
+ {
+  "id": "w140_hg_yk_02",
+  "score": 86,
+  "note": "Sıcak, ince bir gözlem."
+ },
+ {
+  "id": "w140_hg_yk_03",
+  "score": 87,
+  "note": "İnkâr eden el tutma çok tatlı."
+ },
+ {
+  "id": "w140_bb_yk_01",
+  "score": 83,
+  "note": "İlginç ama tartışma sınırlı."
+ },
+ {
+  "id": "w140_bb_yk_02",
+  "score": 86,
+  "note": "Çok tanıdık, gerçekten bölücü."
+ },
+ {
+  "id": "w140_bb_yk_03",
+  "score": 86,
+  "note": "İtiraf dürüstlük mü ihlal mi, güzel."
+ },
+ {
+  "id": "w140_md_dk_01",
+  "score": 84,
+  "note": "Samimi ve sıralanır; 'favorin' biraz çeviri kokuyor."
+ },
+ {
+  "id": "w140_md_dk_02",
+  "score": 84,
+  "note": "Tatlı seçenekler, soru biraz genel."
+ },
+ {
+  "id": "w140_md_dk_03",
+  "score": 86,
+  "note": "İşe yarar, birbirini tanıtan güzel seçenekler."
+ },
+ {
+  "id": "w140_md_dk_04",
+  "score": 88,
+  "note": "Derin ve sıcak; dokunuşun dilini konuşturur."
+ },
+ {
+  "id": "w140_fe_dk_01",
+  "score": 89,
+  "note": "Buz ayaklar çok tanıdık, uçlar komik."
+ },
+ {
+  "id": "w140_fe_dk_02",
+  "score": 85,
+  "note": "Oyunbaz uçlar, 'masör kesilir' güzel."
+ },
+ {
+  "id": "w140_fe_dk_03",
+  "score": 76,
+  "note": "'Bir saniye daha' maddesiyle aynı; o daha iyi.",
+  "dup_of": "v120_n3_dk_hg_01"
+ },
+ {
+  "id": "w140_fe_dk_04",
+  "score": 88,
+  "note": "'Ahtapot gibi' tatlı ve güldürür."
+ },
+ {
+  "id": "w140_ht_dk_01",
+  "score": 81,
+  "note": "Net ama sıradan bir tercih."
+ },
+ {
+  "id": "w140_ht_dk_02",
+  "score": 85,
+  "note": "Sevimli, gerçek bir kanepe ikilemi."
+ },
+ {
+  "id": "w140_ht_dk_03",
+  "score": 86,
+  "note": "Serçe parmak detayı spesifik ve tatlı."
+ },
+ {
+  "id": "w140_ht_dk_04",
+  "score": 85,
+  "note": "Eğlenceli, oyunbaz ikilem."
+ },
+ {
+  "id": "w140_hg_dk_01",
+  "score": 89,
+  "note": "Çok tanıdık, gülümsetir."
+ },
+ {
+  "id": "w140_hg_dk_02",
+  "score": 90,
+  "note": "Battaniye klasiği, kahkaha garantili."
+ },
+ {
+  "id": "w140_hg_dk_03",
+  "score": 90,
+  "note": "'Yol parası' çok Türkçe ve tatlı."
+ },
+ {
+  "id": "w140_bb_dk_01",
+  "score": 87,
+  "note": "Aile yanında mesafe, gerçek Türk meselesi."
+ },
+ {
+  "id": "w140_bb_dk_02",
+  "score": 85,
+  "note": "Tatlı, hafif tartışmalı; çoğu yeşil der."
+ },
+ {
+  "id": "w140_bb_dk_03",
+  "score": 76,
+  "note": "Açıkça kırmızı, tartışma doğurmaz."
+ },
+ {
+  "id": "v120_n3_dk_wh_05",
+  "score": 90,
+  "note": "Anne usulü ateş ölçme; çok yerli, sıcak."
+ },
+ {
+  "id": "v120_n3_dk_hg_01",
+  "score": 88,
+  "note": "Tatlı, tanıdık sarılma anı."
+ },
+ {
+  "id": "w140_md_il_01",
+  "score": 88,
+  "note": "Çiftin kendi dilini konuşturur, eğlenceli."
+ },
+ {
+  "id": "w140_md_il_02",
+  "score": 78,
+  "note": "Dedikodu ile 'kim kime ne dedi' örtüşüyor."
+ },
+ {
+  "id": "w140_md_il_03",
+  "score": 88,
+  "note": "Çay seçeneği yerli; işe yarar sohbet."
+ },
+ {
+  "id": "w140_md_il_04",
+  "score": 87,
+  "note": "Derin; 'yalnızlık istediğimi' biraz eğreti."
+ },
+ {
+  "id": "w140_fe_il_01",
+  "score": 82,
+  "note": "Hafif sınar gibi, uçlar iyi."
+ },
+ {
+  "id": "w140_fe_il_02",
+  "score": 85,
+  "note": "'Aklımı okur' tatlı, eğlenceli."
+ },
+ {
+  "id": "w140_fe_il_03",
+  "score": 83,
+  "note": "Fena değil, biraz soyut."
+ },
+ {
+  "id": "w140_fe_il_04",
+  "score": 83,
+  "note": "Uzun; alt uç aslında olumlu."
+ },
+ {
+  "id": "w140_ht_il_01",
+  "score": 74,
+  "note": "Seçenekler gerçek bir ikilem kurmuyor."
+ },
+ {
+  "id": "w140_ht_il_02",
+  "score": 84,
+  "note": "Klasik ama gerçekten işe yarar."
+ },
+ {
+  "id": "w140_ht_il_03",
+  "score": 78,
+  "note": "'Konuşmamız lazım' maddesiyle aynı tema.",
+  "dup_of": "v120_n3_il_by_05"
+ },
+ {
+  "id": "w140_hg_il_01",
+  "score": 90,
+  "note": "Çok tanıdık, kesin güldürür."
+ },
+ {
+  "id": "w140_hg_il_02",
+  "score": 89,
+  "note": "Yaz-sil-'tamam' çok gerçek, komik."
+ },
+ {
+  "id": "w140_hg_il_03",
+  "score": 88,
+  "note": "İç dil, tatlı utanç; biraz uzun."
+ },
+ {
+  "id": "w140_bb_il_01",
+  "score": 87,
+  "note": "İnce, gerçekten bölücü bir durum."
+ },
+ {
+  "id": "w140_bb_il_02",
+  "score": 82,
+  "note": "Yeşil belli; terapi dili kokuyor."
+ },
+ {
+  "id": "v120_n3_il_wh_08",
+  "score": 88,
+  "note": "'Fırının oradan sağa' çok yerli, komik."
+ },
+ {
+  "id": "v120_n3_il_by_03",
+  "score": 88,
+  "note": "Gerçek, düşündüren bir iletişim kalıbı."
+ },
+ {
+  "id": "v120_n3_il_by_05",
+  "score": 89,
+  "note": "Herkesi geren mesaj; tartışma garantili."
+ },
+ {
+  "id": "w140_md_cg_01",
+  "score": 85,
+  "note": "Romantik, sıralanmaya değer seçenekler."
+ },
+ {
+  "id": "w140_md_cg_02",
+  "score": 82,
+  "note": "Seçenekler biraz dengesiz, fikir iyi."
+ },
+ {
+  "id": "w140_md_cg_03",
+  "score": 86,
+  "note": "Önemli, güven konuşturan seçenekler."
+ },
+ {
+  "id": "w140_md_cg_04",
+  "score": 89,
+  "note": "Derin; çekinceleri nazikçe açtırır."
+ },
+ {
+  "id": "w140_fe_cg_01",
+  "score": 83,
+  "note": "'Zarı hep o atar' hoş, soru genel."
+ },
+ {
+  "id": "w140_fe_cg_02",
+  "score": 79,
+  "note": "Alt uç olumlu; ölçek zayıf."
+ },
+ {
+  "id": "w140_fe_cg_03",
+  "score": 76,
+  "note": "Yastığa gömme maddesiyle aynı anlam.",
+  "dup_of": "w140_hg_cg_02"
+ },
+ {
+  "id": "w140_ht_cg_01",
+  "score": 86,
+  "note": "Gerçek ve önemli bir ikilem."
+ },
+ {
+  "id": "w140_ht_cg_02",
+  "score": 84,
+  "note": "Net ikilem, hayal kurdurur."
+ },
+ {
+  "id": "w140_ht_cg_03",
+  "score": 87,
+  "note": "Cesur ve tatlı, net seçenekler."
+ },
+ {
+  "id": "w140_ht_cg_04",
+  "score": 89,
+  "note": "Komik ve dürüst, kahkaha çıkarır."
+ },
+ {
+  "id": "w140_hg_cg_01",
+  "score": 86,
+  "note": "Sevimli, sabırsızlığı güldürür."
+ },
+ {
+  "id": "w140_hg_cg_02",
+  "score": 87,
+  "note": "Tatlı utanç anı, iyi görsel."
+ },
+ {
+  "id": "w140_bb_cg_01",
+  "score": 89,
+  "note": "'Bir arkadaşım' bahanesi komik, tartışmalı."
+ },
+ {
+  "id": "v120_n3_cg_hg_02",
+  "score": 85,
+  "note": "Komik, hazırlıklı tarafı ele verir."
+ },
+ {
+  "id": "v120_n3_cg_hg_04",
+  "score": 87,
+  "note": "Muzip; 'diyen olur' biraz aksak."
+ },
+ {
+  "id": "v120_n3_cg_by_04",
+  "score": 87,
+  "note": "Bölücü ve gerçek; iyi sohbet açar."
+ },
+ {
+  "id": "v120_n3_cg_by_05",
+  "score": 86,
+  "note": "Rıza meselesi; ciddi ama değerli."
+ },
+ {
+  "id": "w140_md_si_01",
+  "score": 88,
+  "note": "Son lokma ve kumanda; komik sıralama."
+ },
+ {
+  "id": "w140_md_si_02",
+  "score": 82,
+  "note": "Güçlü içerik; 'Annene' bakış açısı karışık."
+ },
+ {
+  "id": "w140_md_si_03",
+  "score": 80,
+  "note": "Sıralanır ama bildik seçenekler."
+ },
+ {
+  "id": "w140_fe_si_01",
+  "score": 83,
+  "note": "Nazik, ama hafif sınar gibi."
+ },
+ {
+  "id": "w140_fe_si_02",
+  "score": 84,
+  "note": "'Pazarlık ustası' eğlenceli."
+ },
+ {
+  "id": "w140_fe_si_03",
+  "score": 82,
+  "note": "Biraz karne havası, uçlar yumuşak."
+ },
+ {
+  "id": "w140_ht_si_01",
+  "score": 82,
+  "note": "Gerçek fark çıkarır, ama genel."
+ },
+ {
+  "id": "w140_ht_si_02",
+  "score": 86,
+  "note": "Dürüst ve tatlı bir ikilem."
+ },
+ {
+  "id": "w140_hg_si_01",
+  "score": 89,
+  "note": "'Sen karar ver... ama' çok tanıdık."
+ },
+ {
+  "id": "w140_bb_si_01",
+  "score": 88,
+  "note": "Spesifik, gerçekten tartışmalı."
+ },
+ {
+  "id": "w140_bb_si_02",
+  "score": 85,
+  "note": "Kapı kartı komik, tartışma açar."
+ },
+ {
+  "id": "w140_bb_si_03",
+  "score": 90,
+  "note": "Pazar daveti; çok Türk, bölücü."
+ },
+ {
+  "id": "v120_n3_si_ht_02",
+  "score": 84,
+  "note": "Gerçek bir kaygı farkını gösterir."
+ },
+ {
+  "id": "v120_n3_si_ht_09",
+  "score": 85,
+  "note": "Dürüst cevap ister, sıcak."
+ },
+ {
+  "id": "v120_n3_si_ht_12",
+  "score": 87,
+  "note": "Patates hırsızlığı; komik ve gerçek."
+ },
+ {
+  "id": "v120_n3_si_hg_01",
+  "score": 78,
+  "note": "'Sen karar ver' maddesinin benzeri.",
+  "dup_of": "w140_hg_si_01"
+ },
+ {
+  "id": "v120_n3_si_hg_04",
+  "score": 88,
+  "note": "Tatlı çelişki, gülümsetir."
+ },
+ {
+  "id": "v120_n3_si_hg_05",
+  "score": 90,
+  "note": "'Belki uğrarız' tam Türk klasiği."
+ },
+ {
+  "id": "w140_md_gn_01",
+  "score": 86,
+  "note": "Eğlenceli, gerçek bir kapı ritüeli."
+ },
+ {
+  "id": "w140_md_gn_02",
+  "score": 84,
+  "note": "'Küs uyanmak' güzel dokunuş."
+ },
+ {
+  "id": "w140_md_gn_03",
+  "score": 81,
+  "note": "Hoş ama bildik pazar seçenekleri."
+ },
+ {
+  "id": "w140_fe_gn_01",
+  "score": 88,
+  "note": "'Tencere kapağı' çok komik, sevgi dolu."
+ },
+ {
+  "id": "w140_fe_gn_02",
+  "score": 89,
+  "note": "'Annem gibi bulur' çok yerli, komik."
+ },
+ {
+  "id": "w140_fe_gn_03",
+  "score": 87,
+  "note": "Sıcak, takdir ettirir."
+ },
+ {
+  "id": "w140_ht_gn_01",
+  "score": 82,
+  "note": "Net, biraz sıradan."
+ },
+ {
+  "id": "w140_ht_gn_02",
+  "score": 87,
+  "note": "Ekmek bahanesi herkesin hâli, komik."
+ },
+ {
+  "id": "w140_ht_gn_03",
+  "score": 84,
+  "note": "Gerçek bir gece alışkanlığı farkı."
+ },
+ {
+  "id": "w140_ht_gn_04",
+  "score": 82,
+  "note": "İşe yarar ama sıradan."
+ },
+ {
+  "id": "w140_hg_gn_01",
+  "score": 85,
+  "note": "Tanıdık, hafif komik."
+ },
+ {
+  "id": "w140_hg_gn_02",
+  "score": 88,
+  "note": "'Hazırım' yalanı çok tanıdık."
+ },
+ {
+  "id": "w140_hg_gn_03",
+  "score": 87,
+  "note": "Buzdolabı ritüeli komik, klasik."
+ },
+ {
+  "id": "w140_bb_gn_01",
+  "score": 86,
+  "note": "Şarj kavgası komik ve tartışmalı."
+ },
+ {
+  "id": "w140_bb_gn_02",
+  "score": 87,
+  "note": "Not detayı tatlı, bölücü."
+ },
+ {
+  "id": "w140_bb_gn_03",
+  "score": 86,
+  "note": "Şarkılı uyandırma; komik, tartışmalı."
+ },
+ {
+  "id": "w140_md_fl_05",
+  "score": 70,
+  "note": "Cinsiyetçi jestler; 'elini öpmem' eğreti, iki kişiye uymuyor."
+ },
+ {
+  "id": "w140_md_fl_06",
+  "score": 76,
+  "note": "'Hangim' eğreti; seçenekler eğlenceli, yazım hatası güzel."
+ },
+ {
+  "id": "w140_fe_fl_05",
+  "score": 78,
+  "note": "'Kalp sıkıştırmak' biraz tuhaf; uçlar tatlı."
+ },
+ {
+  "id": "w140_fe_fl_08",
+  "score": 72,
+  "note": "Mesaj flörtüyle neredeyse aynı; daha kuru.",
+  "dup_of": "w140_fe_fl_05"
+ },
+ {
+  "id": "w140_fe_fl_06",
+  "score": 74,
+  "note": "Tanışma hikâyesi maddesiyle neredeyse aynı.",
+  "dup_of": "w140_fe_an_07"
+ },
+ {
+  "id": "w140_fe_fl_07",
+  "score": 84,
+  "note": "Muzip, sıcak; uç etiketi biraz zayıf."
+ },
+ {
+  "id": "w140_ht_fl_05",
+  "score": 84,
+  "note": "İlk zamanları güzel hatırlatır, tatlı tartışma."
+ },
+ {
+  "id": "w140_ht_fl_06",
+  "score": 85,
+  "note": "Sevimli, gülümsetir; net ikilem."
+ },
+ {
+  "id": "w140_hg_fl_04",
+  "score": 85,
+  "note": "Tatlı, iki kişiye de uyar."
+ },
+ {
+  "id": "w140_hg_fl_05",
+  "score": 87,
+  "note": "Çok tanıdık 'bir daha' ısrarı, güldürür."
+ },
+ {
+  "id": "w140_bb_fl_04",
+  "score": 78,
+  "note": "Açıkça yeşil; tartışma doğurmaz."
+ },
+ {
+  "id": "w140_bb_fl_05",
+  "score": 83,
+  "note": "Gerçek ikilem, tartışma açar."
+ },
+ {
+  "id": "w140_bb_fl_06",
+  "score": 79,
+  "note": "Tatlı ama tartışmasız yeşil."
+ },
+ {
+  "id": "w140_bb_fl_07",
+  "score": 80,
+  "note": "Sevimli ama tek doğru cevaplı."
+ },
+ {
+  "id": "w140_fe_gd_05",
+  "score": 77,
+  "note": "Biraz sınar gibi; 'usulen' alt uç yargılayıcı."
+ },
+ {
+  "id": "w140_fe_gd_06",
+  "score": 72,
+  "note": "Kimin büyükleri belirsiz; cümle aksak."
+ },
+ {
+  "id": "w140_fe_gd_07",
+  "score": 78,
+  "note": "Etiketler yerli, ama ilişkiyle bağı zayıf."
+ },
+ {
+  "id": "w140_fe_gd_08",
+  "score": 80,
+  "note": "Çok Türk ve komik; ilişkiye az dokunur."
+ },
+ {
+  "id": "w140_fe_gd_09",
+  "score": 80,
+  "note": "Eğlenceli çay ritüeli, bağ kurması sınırlı."
+ },
+ {
+  "id": "w140_fe_gd_10",
+  "score": 82,
+  "note": "'Boncuk takar' tatlı ve yerli."
+ },
+ {
+  "id": "w140_ht_gd_04",
+  "score": 80,
+  "note": "Net, bayram anısı; biraz sıradan."
+ },
+ {
+  "id": "w140_ht_gd_05",
+  "score": 74,
+  "note": "Genel geçer, sohbet doğurmaz."
+ },
+ {
+  "id": "w140_bb_gd_03",
+  "score": 87,
+  "note": "Çok gerçek Türk aile meselesi, tartışma açar."
+ },
+ {
+  "id": "w140_bb_gd_04",
+  "score": 86,
+  "note": "Altın mı kitap mı; yerli ve bölücü."
+ },
+ {
+  "id": "w140_fe_um_05",
+  "score": 80,
+  "note": "Sıcak ama sıradan; uçlar iyi."
+ },
+ {
+  "id": "w140_fe_um_06",
+  "score": 80,
+  "note": "'Kapıma kurye' hoş; biraz genel."
+ },
+ {
+  "id": "w140_fe_um_07",
+  "score": 82,
+  "note": "Tatlı, geri sayım detayı güzel."
+ },
+ {
+  "id": "w140_fe_um_08",
+  "score": 83,
+  "note": "'Komşunu bile bilir' gülümsetir."
+ },
+ {
+  "id": "w140_ht_um_03",
+  "score": 80,
+  "note": "Net ama sıradan tercih."
+ },
+ {
+  "id": "w140_ht_um_04",
+  "score": 81,
+  "note": "Gerçek veda farkı; seçenek mekânları uyumsuz."
+ },
+ {
+  "id": "w140_ht_um_05",
+  "score": 74,
+  "note": "Film 'hediye' olarak eğreti."
+ },
+ {
+  "id": "w140_ht_um_06",
+  "score": 76,
+  "note": "Pratik ama heyecansız."
+ },
+ {
+  "id": "w140_ht_um_07",
+  "score": 79,
+  "note": "Net, sıradan."
+ },
+ {
+  "id": "w140_ht_um_08",
+  "score": 70,
+  "note": "İki olumlu seçenek; gerçek ikilem yok."
+ },
+ {
+  "id": "w140_fe_an_04",
+  "score": 76,
+  "note": "Hafıza testi gibi; sınayıcı."
+ },
+ {
+  "id": "w140_fe_an_05",
+  "score": 75,
+  "note": "Uzun ve aksak cümle."
+ },
+ {
+  "id": "w140_fe_an_06",
+  "score": 83,
+  "note": "İç şakaları canlandırır, sıcak."
+ },
+ {
+  "id": "w140_fe_an_07",
+  "score": 84,
+  "note": "'Film gibi anlatır' sevimli, takdir doğurur."
+ },
+ {
+  "id": "w140_ht_an_06",
+  "score": 87,
+  "note": "İlk buluşma anısı, kahkaha doğurur."
+ },
+ {
+  "id": "w140_ht_an_07",
+  "score": 78,
+  "note": "Tercih mi gerçek mi belirsiz."
+ },
+ {
+  "id": "w140_bb_an_04",
+  "score": 86,
+  "note": "Çok gerçek, tartışma garantili."
+ },
+ {
+  "id": "w140_bb_an_05",
+  "score": 79,
+  "note": "Romantik ama tartışmasız yeşil."
+ },
+ {
+  "id": "w140_fe_dr_04",
+  "score": 82,
+  "note": "'Bir daha anlat' sıcak; biraz genel."
+ },
+ {
+  "id": "w140_fe_dr_05",
+  "score": 80,
+  "note": "'Arifesinde' resmi; 'kanat takar' güzel."
+ },
+ {
+  "id": "w140_fe_dr_06",
+  "score": 74,
+  "note": "Çift 'ne kadar', aksak cümle."
+ },
+ {
+  "id": "w140_fe_dr_07",
+  "score": 82,
+  "note": "'Liman gibi' sıcak ve yerinde."
+ },
+ {
+  "id": "w140_ht_dr_04",
+  "score": 80,
+  "note": "Net, biraz genel."
+ },
+ {
+  "id": "w140_ht_dr_05",
+  "score": 83,
+  "note": "Güzel iç dünya sohbeti açar."
+ },
+ {
+  "id": "w140_ht_dr_06",
+  "score": 82,
+  "note": "Derin, ama ikiliğe sıkıştırılmış."
+ },
+ {
+  "id": "w140_ht_dr_07",
+  "score": 81,
+  "note": "Hoş ama tanıdık ikilem."
+ },
+ {
+  "id": "w140_md_gn_04",
+  "score": 84,
+  "note": "Paralel, tanıdık küçük keyifler."
+ },
+ {
+  "id": "w140_md_gn_05",
+  "score": 81,
+  "note": "Tatlı ama saat sıralamak düz."
+ },
+ {
+  "id": "w140_ht_gn_05",
+  "score": 74,
+  "note": "'Havaya mı' eğreti; sıradan."
+ },
+ {
+  "id": "w140_ht_gn_06",
+  "score": 80,
+  "note": "Klasik ikilem, sıradan."
+ },
+ {
+  "id": "w140_ht_gn_07",
+  "score": 82,
+  "note": "Gerçek ev tartışması, gülümsetir."
+ },
+ {
+  "id": "w140_ht_gn_08",
+  "score": 72,
+  "note": "Kişisel, ilişkiye bağı yok."
+ },
+ {
+  "id": "w140_fe_be_05",
+  "score": 74,
+  "note": "Cümle aksak; sınar gibi."
+ },
+ {
+  "id": "w140_fe_be_06",
+  "score": 84,
+  "note": "Komik etiketler, tanıdık sahne."
+ },
+ {
+  "id": "w140_fe_be_07",
+  "score": 83,
+  "note": "'Tuzu uzatır' güldürür."
+ },
+ {
+  "id": "w140_fe_be_08",
+  "score": 85,
+  "note": "Sıcak, 'pijamama bile' tatlı."
+ },
+ {
+  "id": "w140_fe_be_09",
+  "score": 82,
+  "note": "'Arada bir simit' çok yerli."
+ },
+ {
+  "id": "w140_fe_be_10",
+  "score": 83,
+  "note": "'Mikrofonu kapar' eğlenceli."
+ },
+ {
+  "id": "w140_fe_yk_05",
+  "score": 82,
+  "note": "Tatlı, uçlar komik."
+ },
+ {
+  "id": "w140_fe_yk_06",
+  "score": 83,
+  "note": "Sıcak, tanıdık uçlar."
+ },
+ {
+  "id": "w140_ht_yk_05",
+  "score": 83,
+  "note": "Ayak değmesi detayı tatlı."
+ },
+ {
+  "id": "w140_ht_yk_06",
+  "score": 76,
+  "note": "Fark çıkarmaz, sıradan."
+ },
+ {
+  "id": "w140_bb_yk_04",
+  "score": 82,
+  "note": "İnce, tartışma açar."
+ },
+ {
+  "id": "w140_bb_yk_05",
+  "score": 84,
+  "note": "Gerçek, tanıdık ve tartışmalı."
+ },
+ {
+  "id": "w140_fe_by_04",
+  "score": 82,
+  "note": "'Benden iyi bilir' gülümsetir."
+ },
+ {
+  "id": "w140_fe_by_05",
+  "score": 85,
+  "note": "Battaniye savaşı komik ve tanıdık."
+ },
+ {
+  "id": "w140_ht_sh_05",
+  "score": 83,
+  "note": "Gerçek Türk çift tartışması."
+ },
+ {
+  "id": "w140_ht_sh_06",
+  "score": 81,
+  "note": "Net, sosyal pil farkını açar."
+ },
+ {
+  "id": "w140_fe_ih_04",
+  "score": 79,
+  "note": "Kimin sonucu belirsiz; etiketler hoş."
+ },
+ {
+  "id": "w140_fe_ih_05",
+  "score": 84,
+  "note": "Etiketler güzel, 'yüzümden anlar' sıcak."
+ },
+ {
+  "id": "w140_fe_ih_06",
+  "score": 81,
+  "note": "'Sahne kurar' tatlı; 'sürprizli' biraz eğreti."
+ },
+ {
+  "id": "w140_fe_ih_07",
+  "score": 84,
+  "note": "'Benimle zıplar' sevimli, canlı bir an."
+ },
+ {
+  "id": "w140_fe_ih_08",
+  "score": 79,
+  "note": "Fena değil ama genel kalıyor."
+ },
+ {
+  "id": "w140_fe_ih_09",
+  "score": 77,
+  "note": "Etiketler zayıf, genel bir soru."
+ },
+ {
+  "id": "w140_ht_ih_05",
+  "score": 82,
+  "note": "Net ikilem, gerçek tercih farkı çıkarır."
+ },
+ {
+  "id": "w140_ht_ih_06",
+  "score": 71,
+  "note": "Geçmiş olgu soruyor, ikilem değil; yapı aksak."
+ },
+ {
+  "id": "w140_ht_ih_07",
+  "score": 86,
+  "note": "Eğlenceli, karakter gösteren bir ikilem."
+ },
+ {
+  "id": "w140_ht_ih_08",
+  "score": 84,
+  "note": "Tanıdık, net, kişiliği yansıtır."
+ },
+ {
+  "id": "w140_hg_ih_03",
+  "score": 86,
+  "note": "Tatlı, tanıdık, ikisine de uyar."
+ },
+ {
+  "id": "w140_hg_ih_04",
+  "score": 73,
+  "note": "Fiziksel olarak tek tarafa uyar."
+ },
+ {
+  "id": "w140_md_ks_04",
+  "score": 66,
+  "note": "'Anlatmam' olumsuz okunur; bakış açısı karışık."
+ },
+ {
+  "id": "w140_md_ks_05",
+  "score": 85,
+  "note": "Seçenekler gerçekten farklı, sohbet açar."
+ },
+ {
+  "id": "w140_fe_ks_04",
+  "score": 82,
+  "note": "Etiketler paralel ve anlamlı."
+ },
+ {
+  "id": "w140_fe_ks_05",
+  "score": 79,
+  "note": "Sahiplenme ölçeği belirsiz, etiketler pek sıralı değil."
+ },
+ {
+  "id": "w140_fe_ks_06",
+  "score": 79,
+  "note": "'Bin kez anlatır' tatlı; kıskançlığı varsayıyor."
+ },
+ {
+  "id": "w140_fe_ks_07",
+  "score": 85,
+  "note": "Komik, tanıdık; suçlamadan gülümsetir."
+ },
+ {
+  "id": "w140_fe_ks_08",
+  "score": 75,
+  "dup_of": "w140_fe_ks_04",
+  "note": "ks_04 ile aynı fikir, etiketler zayıf."
+ },
+ {
+  "id": "w140_fe_ks_09",
+  "score": 79,
+  "note": "Net ama 'dobra' tekrarı kuru."
+ },
+ {
+  "id": "w140_bb_ks_02",
+  "score": 88,
+  "note": "Komik, tartışma doğuran, gerçekçi sahne."
+ },
+ {
+  "id": "w140_bb_ks_03",
+  "score": 90,
+  "note": "Çok tanıdık Türk çift meselesi, bölücü."
+ },
+ {
+  "id": "w140_fe_ro_04",
+  "score": 86,
+  "note": "'Kuyrukta bile söyler' çok tatlı."
+ },
+ {
+  "id": "w140_fe_ro_05",
+  "score": 83,
+  "note": "Sıcak; cevaplayanın gözlemi, hoş."
+ },
+ {
+  "id": "w140_fe_ro_06",
+  "score": 82,
+  "note": "Etiketler iyi, ritüelleri konuşturur."
+ },
+ {
+  "id": "w140_fe_ro_07",
+  "score": 77,
+  "note": "'Takvimi oyar' doğal değil."
+ },
+ {
+  "id": "w140_ht_ro_05",
+  "score": 85,
+  "note": "'Bizim köfteci' çok yerli ve sıcak."
+ },
+ {
+  "id": "w140_ht_ro_06",
+  "score": 81,
+  "note": "Net ama biraz klişe."
+ },
+ {
+  "id": "w140_ht_ro_07",
+  "score": 77,
+  "note": "Aynı evde mesaj seçeneği dengesiz."
+ },
+ {
+  "id": "w140_ht_ro_08",
+  "score": 84,
+  "note": "Tatlı, kişisel, iltifat doğurur."
+ },
+ {
+  "id": "w140_ht_ro_09",
+  "score": 77,
+  "note": "Söz mü bakış mı: klişe."
+ },
+ {
+  "id": "w140_ht_ro_10",
+  "score": 80,
+  "note": "Eğlenceli ama bildik."
+ },
+ {
+  "id": "w140_md_ph_05",
+  "score": 77,
+  "note": "'Kumbara biriktirmek' eğreti; seçenekler karışık."
+ },
+ {
+  "id": "w140_md_ph_06",
+  "score": 85,
+  "note": "Somut, gerçek, sıralamaya değer."
+ },
+ {
+  "id": "w140_fe_ph_04",
+  "score": 80,
+  "note": "Etiketler hoş, biraz karne havası."
+ },
+ {
+  "id": "w140_fe_ph_05",
+  "score": 73,
+  "note": "'Birlikte bakarız' düşük uç olamaz; ölçek bozuk."
+ },
+ {
+  "id": "w140_fe_ph_06",
+  "score": 80,
+  "note": "'Çay sohbeti gibi' güzel; alt uç sitemli."
+ },
+ {
+  "id": "w140_fe_ph_07",
+  "score": 73,
+  "dup_of": "w140_fe_ih_09",
+  "note": "ih_09 ile aynı; etiketler neredeyse aynı."
+ },
+ {
+  "id": "w140_ht_ph_04",
+  "score": 85,
+  "note": "Gerçek Türk ikilemi, ciddi sohbet açar."
+ },
+ {
+  "id": "w140_ht_ph_05",
+  "score": 83,
+  "note": "Net, tanıdık, karakter gösterir."
+ },
+ {
+  "id": "w140_fe_ar_04",
+  "score": 86,
+  "note": "'Her şey bahane' tatlı ve muzip."
+ },
+ {
+  "id": "w140_fe_ar_05",
+  "score": 84,
+  "note": "Sıcak an, etiketler iyi."
+ },
+ {
+  "id": "w140_fe_ar_06",
+  "score": 85,
+  "note": "Spesifik, çekici, iltifat doğurur."
+ },
+ {
+  "id": "w140_fe_ar_07",
+  "score": 83,
+  "note": "Mum etiketi hoş, zarif."
+ },
+ {
+  "id": "w140_fe_ar_08",
+  "score": 79,
+  "note": "Biraz muğlak ama bağlamda çalışır."
+ },
+ {
+  "id": "w140_fe_ar_09",
+  "score": 79,
+  "note": "ar_04'e yakın; 'uyandırıyor' varsayımlı."
+ },
+ {
+  "id": "w140_bb_ar_02",
+  "score": 79,
+  "note": "Açıkça yeşil; tartışma az, anchor'a yakın."
+ },
+ {
+  "id": "w140_bb_ar_03",
+  "score": 77,
+  "note": "Bayrak ikilemi zayıf, kurgu dağınık."
+ },
+ {
+  "id": "w140_fe_pa_04",
+  "score": 84,
+  "note": "'Simit için bile' komik ve yerli."
+ },
+ {
+  "id": "w140_fe_pa_05",
+  "score": 82,
+  "note": "'Köşede bir zarf' sıcak detay."
+ },
+ {
+  "id": "w140_fe_pa_06",
+  "score": 84,
+  "note": "Çok Türk, şefkatli küçük detay."
+ },
+ {
+  "id": "w140_fe_pa_07",
+  "score": 75,
+  "note": "'Dayanabiliyor' ile üst uç ters düşüyor."
+ },
+ {
+  "id": "w140_ht_pa_04",
+  "score": 75,
+  "note": "'Küçük ama çok' belirsiz seçenek."
+ },
+ {
+  "id": "w140_ht_pa_05",
+  "score": 83,
+  "note": "Net, uç seçenekler, eğlenceli."
+ },
+ {
+  "id": "w140_hg_pa_03",
+  "score": 87,
+  "note": "Klasik 'indirimdeydi', kesin güldürür."
+ },
+ {
+  "id": "w140_hg_pa_04",
+  "score": 81,
+  "note": "Tanıdık ama sıradan."
+ },
+ {
+  "id": "w140_fe_ka_04",
+  "score": 84,
+  "note": "'Annemle dertleşir' sıcak ve yerli."
+ },
+ {
+  "id": "w140_fe_ka_05",
+  "score": 74,
+  "note": "Hassas; 'ortayı bulur' düşük sayılıyor, sınar gibi."
+ },
+ {
+  "id": "w140_fe_ka_06",
+  "score": 82,
+  "note": "Etiketler somut ve paralel."
+ },
+ {
+  "id": "w140_fe_ka_07",
+  "score": 82,
+  "note": "Takdir doğurur, etiketler iyi."
+ },
+ {
+  "id": "w140_fe_ka_08",
+  "score": 77,
+  "note": "Baba varsayımı riskli; dar kapsam."
+ },
+ {
+  "id": "w140_fe_ka_09",
+  "score": 87,
+  "note": "'Dolabı kendi açar' çok Türk, komik."
+ },
+ {
+  "id": "w140_fe_ym_04",
+  "score": 80,
+  "note": "Sıcak ama sıradan."
+ },
+ {
+  "id": "w140_fe_ym_05",
+  "score": 82,
+  "note": "Güzel an, etiketler net."
+ },
+ {
+  "id": "w140_ht_ym_05",
+  "score": 80,
+  "note": "Net ama genel."
+ },
+ {
+  "id": "w140_ht_ym_06",
+  "score": 84,
+  "note": "Önemli ihtiyaç, gerçek sohbet açar."
+ },
+ {
+  "id": "w140_bb_ym_04",
+  "score": 79,
+  "note": "Bariz yeşil, tartışma az."
+ },
+ {
+  "id": "w140_bb_ym_05",
+  "score": 88,
+  "note": "İnce, gerçekten bölücü bir durum."
+ },
+ {
+  "id": "w140_fe_dn_04",
+  "score": 75,
+  "note": "Uzun, etiketler zayıf ayrışıyor."
+ },
+ {
+  "id": "w140_fe_dn_05",
+  "score": 77,
+  "note": "Alt etiket sabırla ilgisiz; dar senaryo."
+ },
+ {
+  "id": "w140_bb_dk_04",
+  "score": 86,
+  "note": "Komik, tanıdık, tatlı tartışma."
+ },
+ {
+  "id": "w140_bb_dk_05",
+  "score": 87,
+  "note": "Gerçekçi çelişki, güzel tartışma açar."
+ },
+ {
+  "id": "w140_md_gl_04",
+  "score": 81,
+  "note": "Seçenekler paralel ama 'sınav' yetişkin çifte biraz eğreti."
+ },
+ {
+  "id": "w140_md_gl_05",
+  "score": 77,
+  "note": "Genel hedef listesi; 'daha çok dinlenmek' tek tatlı nokta."
+ },
+ {
+  "id": "w140_fe_gl_04",
+  "score": 77,
+  "note": "'Rüzgârım olur' yapay şiirsel; soru biraz sınar gibi."
+ },
+ {
+  "id": "w140_fe_gl_05",
+  "score": 82,
+  "note": "Uçlar güzel; yine de karne verme havası var."
+ },
+ {
+  "id": "w140_fe_gl_06",
+  "score": 84,
+  "note": "'İlk derse o da gelir' sevimli ve somut."
+ },
+ {
+  "id": "w140_fe_gl_07",
+  "score": 68,
+  "note": "'Âdet' kelimesi yanlış anlaşılabilir; soru da genel."
+ },
+ {
+  "id": "w140_fe_gl_08",
+  "score": 80,
+  "note": "Takvim detayı hoş; 'tebessüm' biraz resmî."
+ },
+ {
+  "id": "w140_fe_gl_09",
+  "score": 73,
+  "note": "Uçlar sabırla uyuşmuyor; 'öğretmen kesilir' olumsuz okunabilir."
+ },
+ {
+  "id": "w140_ht_gl_06",
+  "score": 80,
+  "note": "Net ikilem ama sıradan tatil sorusu."
+ },
+ {
+  "id": "w140_ht_gl_07",
+  "score": 82,
+  "note": "Spesifik ve eğlenceli; gerçek bir tercih."
+ },
+ {
+  "id": "w140_ht_gl_08",
+  "score": 79,
+  "note": "Klasik kafa-kalp ikilemi, bildik."
+ },
+ {
+  "id": "w140_ht_gl_09",
+  "score": 82,
+  "note": "Uzun kahvaltı seçeneği sıcak, güzel ikilem."
+ },
+ {
+  "id": "w140_ht_gl_10",
+  "score": 79,
+  "note": "Bildik ev tartışması, özgünlüğü düşük."
+ },
+ {
+  "id": "w140_ht_gl_11",
+  "score": 85,
+  "note": "Tavla detayı çok yerli, gülümsetir."
+ },
+ {
+  "id": "w140_hg_gl_03",
+  "score": 86,
+  "note": "Doğal cümle, tanıdık; ikisine de uyar."
+ },
+ {
+  "id": "w140_hg_gl_04",
+  "score": 83,
+  "note": "Tanıdık ama biraz klişe yılbaşı esprisi."
+ },
+ {
+  "id": "w140_fe_il_05",
+  "score": 84,
+  "note": "'Bir çay boyu' çok Türkçe, sıcak uçlar."
+ },
+ {
+  "id": "w140_fe_il_06",
+  "score": 86,
+  "note": "Çifte özel dili kutlar, sıcak."
+ },
+ {
+  "id": "w140_fe_il_07",
+  "score": 82,
+  "note": "Güzel uçlar, ama biraz sınar gibi."
+ },
+ {
+  "id": "w140_fe_il_08",
+  "score": 86,
+  "note": "Çok güncel ve tanıdık; gülümsetir."
+ },
+ {
+  "id": "w140_ht_il_04",
+  "score": 81,
+  "note": "Gerçek iletişim tercihi, biraz kuru."
+ },
+ {
+  "id": "w140_ht_il_05",
+  "score": 84,
+  "note": "Gerçek tartışma tarzı farkını açar."
+ },
+ {
+  "id": "w140_ht_il_06",
+  "score": 73,
+  "note": "Kim kime sesleniyor belirsiz; bakış açısı karışık."
+ },
+ {
+  "id": "w140_ht_il_07",
+  "score": 86,
+  "note": "Dürüst, konuşturan bir ikilem."
+ },
+ {
+  "id": "w140_ht_il_08",
+  "score": 85,
+  "note": "Anı canlandırır, sıcak ve net."
+ },
+ {
+  "id": "w140_ht_il_09",
+  "score": 84,
+  "note": "Pratik, ilişkiye doğrudan yarar sağlar."
+ },
+ {
+  "id": "w140_md_kr_05",
+  "score": 76,
+  "note": "Kurumsal ve genel; diş hekimine pek uymuyor."
+ },
+ {
+  "id": "w140_md_kr_06",
+  "score": 79,
+  "note": "'Patrona hayır' komik; diğerleri kurumsal klişe."
+ },
+ {
+  "id": "w140_ht_kr_05",
+  "score": 82,
+  "note": "Gerçek bir alışkanlık farkını ortaya çıkarır."
+ },
+ {
+  "id": "w140_ht_kr_06",
+  "score": 79,
+  "note": "Klasik ikilem, sıradan."
+ },
+ {
+  "id": "w140_ht_kr_07",
+  "score": 74,
+  "note": "Çift bağına az katkı, kuru."
+ },
+ {
+  "id": "w140_ht_kr_08",
+  "score": 76,
+  "note": "Klişe masa sorusu."
+ },
+ {
+  "id": "w140_ht_kr_09",
+  "score": 78,
+  "note": "Hafif komik ama yüzeysel."
+ },
+ {
+  "id": "w140_ht_kr_10",
+  "score": 86,
+  "note": "Gerçek bir 'bunu konuşmalıyız' ikilemi."
+ },
+ {
+  "id": "w140_md_si_04",
+  "score": 86,
+  "note": "'Tabağına' şahane; gülümseten, sıralanır seçenekler."
+ },
+ {
+  "id": "w140_md_si_05",
+  "score": 83,
+  "note": "Sınır konusunu hafif ve net açar."
+ },
+ {
+  "id": "w140_fe_si_04",
+  "score": 80,
+  "note": "Önemli konu; karne verme havası var."
+ },
+ {
+  "id": "w140_fe_si_05",
+  "score": 70,
+  "note": "Karne gibi; eşya sorusunun daha iyisi merdivende.",
+  "dup_of": "w140_md_si_04"
+ },
+ {
+  "id": "w140_fe_si_06",
+  "score": 74,
+  "note": "Suçlayıcı okunabilir; uçlar kuru."
+ },
+ {
+  "id": "w140_fe_si_07",
+  "score": 76,
+  "note": "Konu değerli; 'Hazır olunca der' öznesi belirsiz."
+ },
+ {
+  "id": "w140_fe_si_08",
+  "score": 62,
+  "note": "Çiftte ayrı oda tuhaf; kuru ve sınar gibi."
+ },
+ {
+  "id": "w140_fe_si_09",
+  "score": 76,
+  "note": "Uçlar zayıf; 'önce bir sorar' olumsuz değil."
+ },
+ {
+  "id": "w140_fe_cg_04",
+  "score": 82,
+  "note": "Sıcak; 'utancımı eritir' hoş."
+ },
+ {
+  "id": "w140_fe_cg_05",
+  "score": 75,
+  "note": "Genel, belirsiz; neyi denemek?"
+ },
+ {
+  "id": "w140_fe_cg_06",
+  "score": 83,
+  "note": "'Pazarlık ister' tatlı, muzip."
+ },
+ {
+  "id": "w140_fe_cg_07",
+  "score": 85,
+  "note": "Muzip, iki ucu da gülümsetir."
+ },
+ {
+  "id": "w140_fe_cg_08",
+  "score": 80,
+  "note": "Çekici fikir; uçlar paralel değil, ikisi de olumlu."
+ },
+ {
+  "id": "w140_fe_cg_09",
+  "score": 84,
+  "note": "Rızayı sıcak işler; 'sarılıp uyutur' tatlı."
+ },
+ {
+  "id": "w140_ht_cg_05",
+  "score": 83,
+  "note": "Spontanlık farkını eğlenceli açar."
+ },
+ {
+  "id": "w140_ht_cg_06",
+  "score": 62,
+  "note": "Mum ışığı da loş; gerçek ikilem yok."
+ },
+ {
+  "id": "w140_fe_tm_04",
+  "score": 79,
+  "note": "Düzgün ama sıradan teşekkür sorusu."
+ },
+ {
+  "id": "w140_fe_tm_05",
+  "score": 82,
+  "note": "Takdir doğurur; uçlar net."
+ },
+ {
+  "id": "w140_fe_tm_06",
+  "score": 84,
+  "note": "Sevimli, iki tarafa ayna tutar."
+ },
+ {
+  "id": "w140_fe_tm_07",
+  "score": 85,
+  "note": "'Sıradan bir salı bile' çok tatlı."
+ },
+ {
+  "id": "w140_fe_tm_08",
+  "score": 73,
+  "note": "Sevgi sözü sorusunun zayıf tekrarı.",
+  "dup_of": "w140_fe_tm_07"
+ },
+ {
+  "id": "w140_fe_tm_09",
+  "score": 75,
+  "note": "Yük alma sorusunun neredeyse aynısı.",
+  "dup_of": "w140_fe_tm_05"
+ },
+ {
+  "id": "w140_ht_tm_04",
+  "score": 79,
+  "note": "Tatlı ama heyecansız ikilem."
+ },
+ {
+  "id": "w140_ht_tm_05",
+  "score": 80,
+  "note": "Bildik hediye ikilemi, yine de konuşturur."
+ },
+ {
+  "id": "w140_fe_ob_04",
+  "score": 80,
+  "note": "Önemli konu; biraz sınar gibi."
+ },
+ {
+  "id": "w140_fe_ob_05",
+  "score": 81,
+  "note": "'Çiçekle kapıda' sevimli, biraz klişe."
+ },
+ {
+  "id": "w140_fe_ob_06",
+  "score": 84,
+  "note": "'Yanıma sokulur' çok sıcak."
+ },
+ {
+  "id": "w140_fe_ob_07",
+  "score": 73,
+  "note": "Söylemediğini duyma sorusunun tekrarı.",
+  "dup_of": "w140_fe_il_07"
+ },
+ {
+  "id": "w140_fe_ob_08",
+  "score": 86,
+  "note": "'Çay demlenene kadar' nefis, çok yerli."
+ },
+ {
+  "id": "w140_fe_ob_09",
+  "score": 71,
+  "note": "Uçlar düz; kısa-uzun sarılma yavan."
+ },
+ {
+  "id": "w140_fe_ev_04",
+  "score": 83,
+  "note": "Sıcak; 'ilk günkü gibi' tanıdık."
+ },
+ {
+  "id": "w140_fe_ev_05",
+  "score": 80,
+  "note": "Takım ruhu güzel; min uç suçlayıcı."
+ },
+ {
+  "id": "w140_ht_ev_04",
+  "score": 82,
+  "note": "Gerçek ritüel tercihi, net."
+ },
+ {
+  "id": "w140_ht_ev_05",
+  "score": 83,
+  "note": "Spesifik, gerçek bir küçük tartışma."
+ },
+ {
+  "id": "w140_ht_eg_06",
+  "score": 77,
+  "note": "Hafif, bağ katkısı az."
+ },
+ {
+  "id": "w140_ht_eg_07",
+  "score": 85,
+  "note": "Anı ve kahkaha doğurur."
+ },
+ {
+  "id": "w140_ht_eg_08",
+  "score": 85,
+  "note": "Dolap açıp kapatmak çok komik, tanıdık."
+ },
+ {
+  "id": "w140_ht_eg_09",
+  "score": 77,
+  "note": "Plan-spontan klişesi, sıradan."
+ },
+ {
+  "id": "w140_md_gl_06",
+  "score": 79,
+  "note": "Hoş imgeler ama seçenekler paralel değil, karışık."
+ },
+ {
+  "id": "w140_md_gl_07",
+  "score": 85,
+  "note": "Yılbaşı tombalası tatlı; ritüel sohbeti açar, Pazar kahvaltısı klişe."
+ },
+ {
+  "id": "w140_md_gl_08",
+  "score": 75,
+  "note": "'Benden cesaret istersin' eğreti; hayaller herkese uymayabilir."
+ },
+ {
+  "id": "w140_md_fl_07",
+  "score": 80,
+  "note": "Seçenekler iyi; 'kızartır' tek başına muğlak kalıyor."
+ },
+ {
+  "id": "w140_md_fl_08",
+  "score": 85,
+  "note": "'Yeniden tavlamak' muzip ve doğal; seçenekler eğlenceli."
+ },
+ {
+  "id": "w140_md_fl_09",
+  "score": 81,
+  "note": "Flörtöz ama bakış seçenekleri birbirine çok yakın."
+ },
+ {
+  "id": "w140_fe_yk_07",
+  "score": 85,
+  "note": "Sıcak, spesifik, suçlamadan takdir ettiriyor."
+ },
+ {
+  "id": "w140_fe_yk_08",
+  "score": 72,
+  "note": "Ölçek uçları tutarsız; 'bir sarılmayı' eğreti, hesap tutturuyor."
+ },
+ {
+  "id": "w140_bb_yk_06",
+  "score": 87,
+  "note": "Gerçek, tanıdık ve bölücü; 'yan yana yalnızlık' güzel."
+ },
+ {
+  "id": "w140_bb_yk_07",
+  "score": 75,
+  "note": "Cevap belli, yeşil; tartışma doğurmaz."
+ }
+]

@@ -117,19 +117,27 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('capsule-seal')));
         await tester.pump(const Duration(milliseconds: 200));
         // The confirmation says it cannot be edited.
-        expect(find.textContaining('düzenlenemez'), findsOneWidget);
-        await tester.tap(find.text('Mühürle').last);
+        expect(find.textContaining('değiştiremezsin'), findsOneWidget);
+        await tester.tap(find.text('Kapsülü kapat').last);
         await tester.pump(const Duration(milliseconds: 300));
         await tester.pump(const Duration(milliseconds: 300));
         expect(repo.sealedBody, 'Bir yıl sonra bunu birlikte okuyalım.');
         expect(find.byKey(const ValueKey('capsule-mine')), findsOneWidget);
-        expect(find.textContaining('gün kaldı'), findsOneWidget);
+        expect(find.textContaining('açılır'), findsOneWidget);
         // The body is not on the screen again: sealed means sealed.
         expect(find.textContaining('birlikte okuyalım'), findsNothing);
         await preview(tester, 'capsule-sealed-${theme.name}');
-        await reveal(tester, find.byKey(const ValueKey('capsule-delete')));
+        // Deleting sits behind the row's small menu.
+        await reveal(tester, find.byKey(const ValueKey('capsule-more')));
+        await tester.tap(find.byKey(const ValueKey('capsule-more')));
+        for (var i = 0; i < 6; i++) {
+          await tester.pump(const Duration(milliseconds: 150));
+        }
+        expect(find.byKey(const ValueKey('capsule-delete')), findsOneWidget);
         await tester.tap(find.byKey(const ValueKey('capsule-delete')));
-        await tester.pump(const Duration(milliseconds: 200));
+        for (var i = 0; i < 8; i++) {
+          await tester.pump(const Duration(milliseconds: 150));
+        }
         expect(find.text('Kapsül silinsin mi?'), findsOneWidget);
         await tester.tap(find.text('Kapsülü sil').last);
         await tester.pump(const Duration(milliseconds: 300));
@@ -179,7 +187,7 @@ void main() {
         await reveal(tester, find.byKey(const ValueKey('capsule-seal')));
         await tester.tap(find.byKey(const ValueKey('capsule-seal')));
         await tester.pump(const Duration(milliseconds: 200));
-        await tester.tap(find.text('Mühürle').last);
+        await tester.tap(find.text('Kapsülü kapat').last);
         await tester.pump(const Duration(milliseconds: 300));
         await tester.pump(const Duration(milliseconds: 300));
         expect(repo.sealedBody, '$title\n\nBunu okurken yine gülüyor olalım.');
@@ -315,6 +323,25 @@ void main() {
   }
 }
 
+/// Both people's sealed capsules, as `capsule_json` lists them.
+List<CapsuleInfo> _sealedOf(CapsuleInfo? mine, CapsuleInfo? partner) =>
+    [
+      for (final (c, own) in [(mine, true), (partner, false)])
+        if (c != null && c.sealed)
+          CapsuleInfo(
+            id: c.id,
+            opensOn: c.opensOn,
+            hasPhoto: c.hasPhoto,
+            ready: c.ready,
+            daysLeft: c.daysLeft,
+            mine: own,
+          ),
+    ]..sort(
+      (a, b) => a.opensOn == null || b.opensOn == null
+          ? 0
+          : a.opensOn!.compareTo(b.opensOn!),
+    );
+
 class _FakeCapsules implements CapsuleRepository {
   CapsuleInfo? mine;
   CapsuleInfo? partner;
@@ -327,6 +354,7 @@ class _FakeCapsules implements CapsuleRepository {
     today: DateTime(2026, 10, 14),
     mine: mine,
     partner: partner,
+    sealed: _sealedOf(mine, partner),
     openedId: openedId,
   );
 

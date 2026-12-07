@@ -62,7 +62,7 @@ if ((await q(`select count(*)::int n from quiz_sets where is_active`))[0].n < 2)
 const start = new Date('2026-11-16T00:00:00Z'); // a Monday
 const dayOf = (i) => new Date(start.getTime() + i * 864e5).toISOString().slice(0, 10);
 for (const [name, c] of Object.entries(COUPLES)) {
-  let coherent = 0, days = 0, journeys = 0, prevGame = null, plusDays = 0, lastWritten = null;
+  let coherent = 0, days = 0, journeys = 0, prevGame = null, plusDays = 0;
   const games = new Set(), topics = [];
   for (let i = 0; i < 21; i++) {
     const day = dayOf(i);
@@ -82,13 +82,7 @@ for (const [name, c] of Object.entries(COUPLES)) {
     assert.equal(warm.pack_id, topic.pack_id, `${name} ${day}: the warm-up is off the topic`);
     assert.ok(['hizli_tur', 'who_more', 'red_green', 'fark_ettim', 'merdiven'].includes(warm.game_type_id));
     assert.notEqual(warm.game_type_id, prevGame, `${name} ${day}: yesterday's game again`);
-    // written warm-ups: never on the weekend, never within three days of another
-    if (['fark_ettim', 'merdiven'].includes(warm.game_type_id)) {
-      const dow = new Date(day).getUTCDay();
-      assert.ok(dow !== 0 && dow !== 6, `${name} ${day}: a written warm-up on the weekend`);
-      assert.ok(lastWritten === null || i - lastWritten > 3, `${name} ${day}: written warm-ups ${i - lastWritten} days apart`);
-      lastWritten = i;
-    }
+    // Fark Ettim and Merdiven are tap games since 1.4 (v140_warmup_formats): no weekend or weekly pacing
     prevGame = warm.game_type_id;
     games.add(warm.game_type_id);
     topics.push(topic.pack_id);

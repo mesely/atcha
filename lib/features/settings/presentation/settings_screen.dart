@@ -17,7 +17,6 @@ import '../../couple/domain/connected_moment_rule.dart' show daysTogether;
 import '../../notifications/presentation/push_coordinator.dart';
 import '../../onboarding/presentation/widgets/date_field.dart'
     show earliestStartDate;
-import '../../premium/data/entitlement_repository.dart';
 import '../../session/data/session_repository.dart';
 import '../../session/domain/session_snapshot.dart';
 import '../../session/presentation/avatar_providers.dart';
@@ -31,7 +30,7 @@ import 'settings_providers.dart';
 import 'widgets/settings_parts.dart';
 import 'widgets/toggle_row.dart';
 
-/// Profile, partner link, question tone, notifications, premium and the
+/// Profile, partner link, question tone, notifications and the
 /// privacy controls, grouped from most to least used. Every destructive
 /// action explains itself and asks; unlinking and deleting need a typed
 /// word.
@@ -54,7 +53,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     super.initState();
     _lifecycle = AppLifecycleListener(
       // The permission may have changed in the phone settings, and the
-      // partner may have changed shared state (mutual consent, premium).
+      // partner may have changed shared state (mutual consent).
       onResume: _refreshShared,
     );
     // Settings shows shared state; read it fresh when opened.
@@ -62,9 +61,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   }
 
   Future<void> _refreshShared() async {
-    ref
-      ..invalidate(pushPermissionProvider)
-      ..invalidate(entitlementProvider);
+    ref.invalidate(pushPermissionProvider);
     await ref.read(sessionProvider.notifier).refresh();
     if (mounted) {
       unawaited(
@@ -277,7 +274,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final session = ref.watch(sessionProvider).value;
-    final premium = ref.watch(isPremiumProvider);
     final locale = Localizations.localeOf(context).toLanguageTag();
 
     if (session == null) {
@@ -475,20 +471,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ),
             ],
           ),
-        Padding(
-          padding: const EdgeInsets.only(top: 20),
-          child: SettingsRow(
-            key: const ValueKey('settings-premium'),
-            title: l10n.settingsPremium,
-            icon: AtIcons.star,
-            hue: AtHue.saffron,
-            sub: premium
-                ? l10n.settingsPremiumActiveDetail
-                : l10n.settingsPremiumTeaser,
-            value: premium ? l10n.settingsPremiumOn : null,
-            onPressed: () => context.push(Routes.premium(source: 'settings')),
-          ),
-        ),
         SettingsGroup(
           title: l10n.settingsSectionLegal,
           children: [

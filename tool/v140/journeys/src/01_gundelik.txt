@@ -1,0 +1,307 @@
+# Sesli Yolculuklar r1 — gündelik konular. Every frame at most twice in the whole set.
+
+== gunluk
+
+@bit gs_gunluk_01 thread=telefon_acisi frame=taklit score=92
+title: Alo, kim o?
+sub: Birbirinizin telefonu açışını taklit etmeye ne dersiniz?
+read: Herkes telefonu açarken bambaşka biri olur. Annesi arayınca başka, kargocu arayınca başka.
+do: Taklit sırası | Biriniz öbürünün telefonu açışını canlandırsın: önce annesi arıyor, sonra tanımadığı bir numara, en son da sevgilisi yani siz. Sonra sıra diğerine geçsin.
+ask text: Onun taklidinde “Bunu gerçekten yapıyorum” dediğin an hangisiydi?
+
+@bit gs_gunluk_02 thread=gunun_turu frame=tur_degistirme score=91
+title: Günün tür seçimi
+sub: Bugünün en sıradan anını korku filmi ya da doğa belgeseli gibi anlatmaya ne dersiniz?
+read: En sıradan an bile doğru türde anlatılınca film olur. Kuyrukta beklemek, çay demlemek, otobüsü kaçırmak.
+do: Tür sizden, sahne onun | Biriniz bugünden sıradan bir an seçsin; diğeri ona bir tür versin: korku filmi, romantik komedi, polisiye. Anlatan o türde anlatsın, sonra roller değişsin.
+ask text: O sıradan anı onun ağzından dinlerken en çok neye güldün?
+
+@bit gs_gunluk_07 thread=yarinin_kaptani frame=pilot_anonsu score=91
+title: Kaptanınız konuşuyor
+sub: Yarınki gününüzü bir kaptan pilot anonsu gibi birbirinize duyurmaya ne dersiniz?
+read: “Sayın yolcularımız, kaptanınız konuşuyor.” Bu ses en türbülanslı yolculukta bile insanı sakinleştirir.
+do: Anons | Biriniz yarınki gününü bir kaptan anonsu gibi duyursun: hangi ruh hâliyle kalkış yapılacak, yolda hangi türbülanslar var, varışta hava nasıl. Diğeri yolcu olarak kabin ekibinden bir şey istesin. Sonra anons öbürüne geçsin.
+ask text: Onun yarınki uçuşunun hangi anında yanında olmak isterdin?
+
+@bit gs_gunluk_09 thread=onceki_bolumlerde frame=dizi_ozeti score=92
+title: Önceki bölümlerde
+sub: Birbirinizin haftasını bir dizinin “Önceki bölümlerde…” özeti gibi anlatmaya ne dersiniz?
+read: Diziler her bölüme dramatik bir özetle başlar: “Önceki bölümlerde…” Bu haftanızın da bir özeti olmalı.
+do: Özet sesi | Biriniz öbürünün bu haftasını o dramatik dizi sesiyle özetlesin: gerilimli toplantı, şaşırtan mesaj, yarım kalan çay. Haftanın sahibi kaçan sahneyi eklesin. Sonra sıra öbürüne geçsin.
+ask text: Senin haftanı özetlerken onun atlamadığı küçük ayrıntı neydi?
+
+@bit gs_gunluk_10 thread=kargo_takibi frame=kargo_takibi score=91
+title: Kargonuz yolda
+sub: Bugünkü hâlinizi bir kargo takip ekranı gibi anlatmaya ne dersiniz?
+read: “Gönderiniz aktarma merkezinde bekliyor.” Bazı günler insan tam olarak böyle hisseder.
+do: Takip ekranı | Biriniz bugünkü hâlini kargo takibi gibi anlatsın: ne zaman yola çıktı, nerede bekledi, biraz hırpalandı mı? Diğeri müşteri hizmetleri olsun ve paketin mutlu teslim edilmesi için ne gerektiğini sorsun. Sonra sıra öbürüne geçsin.
+ask text: Onun kargosunun bu akşam mutlu teslim edilmesi için ne gerekiyor?
+
+@bit gs_gunluk_11 thread=dedektif_ipucu frame=dedektif score=92
+title: Dedektif iş başında
+sub: Birbirinizin gününü küçük ipuçlarından bir dedektif gibi çıkarmaya ne dersiniz?
+read: Ünlü dedektifler bir ayakkabı tozundan bütün bir günü çıkarır. Sizin de karşınızda bir sürü ipucu var.
+do: Çıkarım | Biriniz dedektif olsun ve öbürünün gününü ipuçlarından anlatsın: “Saçların dağınık, demek ki rüzgârlı bir yerden geldin; sesin yorgun, demek ki uzun bir toplantı…” Diğeri doğrulasın ya da gülerek itiraz etsin. Sonra büyüteç el değiştirsin.
+ask text: Onun çıkarımlarından hangisi seni gerçekten şaşırttı?
+
+@full gs_gunluk_y01 thread=gunu_onun_agzindan frame=rol_degisimi score=91
+title: Senin günün, benim ağzımdan
+sub: Gününüzü anlatıp sonra onu öbürünün ağzından, “ben” diye dinlemeye ne dersiniz?
+read: Kendi gününü başkasının ağzından dinlemek tuhaf ve tatlı bir aynadır. Bu akşam bunu deneyebilirsiniz.
+do: Gün anlatılsın | Biriniz bugününü anlatsın: iyi anını, sinir olduğu anı, kimseye söylemediği küçük bir şeyi. Diğeri yalnızca dinlesin.
+do: Şimdi “ben” | Dinleyen o günü kendi günüymüş gibi “ben” diye anlatsın; ses tonunu, yüz ifadesini de ödünç alabilir. Günün sahibi gülümseyerek düzeltsin.
+do: Sıra öbüründe | Şimdi roller değişsin: öbürü gününü anlatsın, sonra o gün diğerinin ağzından “ben” diye anlatılsın.
+ask text: Senin gününü onun ağzından dinlerken en çok neye güldün?
+
+== eglenceli
+
+@bit gs_eglenceli_01 thread=siparis_taklidi frame=restoran score=92
+title: Siparişi sen ver
+sub: Biriniz garson olsun, diğeri sevgilisinin sipariş verişini canlandırsın.
+read: Menüye bakan herkesin içinde küçük bir dram vardır. Kimi ilk sayfada karar verir, kimi garsonu defalarca geri çağırır.
+do: Garson geldi | Biriniz garson olsun, öbürü sevgilisinin sipariş verişini canlandırsın: menüde kayboluşunu, sorduğu soruları, en sonda verdiği kararı. Sonra roller değişsin.
+ask text: Onun canlandırmasında “Bunu gerçekten yapıyorum” dediğin an hangisiydi?
+
+@bit gs_eglenceli_02 thread=kahve_fali frame=fal score=92
+title: Fincanda ne var?
+sub: Biriniz falcı, diğeri müşteri olsun; kahve yok ama fal bol.
+read: Kahve falının asıl sırrı, falcının karşısındakini ne kadar tanıdığıdır. Fincan hayalî olabilir.
+do: Fal sırası | Biriniz hayalî fincanı çevirip öbürünün önümüzdeki günlerine bakan meraklı bir falcı olsun: “Bak burada bir yol var, bir de bir tatlı görüyorum…” Bildiklerini sezdirerek, bolca abartarak. Sonra fincan el değiştirsin.
+ask text: Onun falında hangi şey seni ne kadar iyi tanıdığını ele verdi?
+
+@bit gs_eglenceli_03 thread=tuhaf_huy_savunmasi frame=mahkeme score=92
+title: Müvekkilim masumdur
+sub: Biriniz tuhaf bir huyunu itiraf etsin, diğeri onu ateşli bir avukat gibi savunsun.
+read: Herkesin savunulmayı bekleyen tuhaf bir huyu vardır. Bu akşam o huyun en iyi avukatı karşınızda.
+do: Duruşma | Biriniz tuhaf bir huyunu söylesin: çorabı yatakta çıkarmak, yemeği renk renk yemek gibi. Diğeri hayalî jüriye dönüp o huyu dünyanın en mantıklı şeyiymiş gibi savunsun. Sonra roller değişsin.
+ask text: Onun savunmasında seni en çok güldüren argüman neydi?
+ask binary: Onun savunmasından sonra jüri seni ne yapardı? | Beraat, oy birliğiyle / Suçlu ama çok sevimli
+
+@bit gs_eglenceli_06 thread=mac_spikeri frame=spiker_mac score=92
+title: Ve gol!
+sub: Biriniz sıradan bir şey yapsın, diğeri onu heyecanlı bir maç spikeri gibi anlatsın.
+read: Kanepeden kalkmak bile doğru spikerle tarihî bir an olur. Biriniz sahada, diğeri anlatım kabininde.
+do: Canlı yayın | Biriniz sıradan bir hareket yapsın: kanepeden kalkmak, bardağı masaya koymak, ayakkabı bağlamak. Diğeri bunu son anda gol atan bir oyuncu gibi avaz avaz anlatsın. Sonra sahaya öbürü çıksın.
+ask text: Onun anlatımında en çok hangi ana kahkaha attın?
+
+@bit gs_eglenceli_08 thread=karagoz_hacivat frame=karagoz score=93
+title: Karagöz ile Hacivat
+sub: Evinizin küçük bir meselesini Karagöz ile Hacivat gibi tartışmaya ne dersiniz?
+read: Hacivat süslü kelimelerle konuşur, Karagöz her şeyi yanlış anlar. Perde açılıyor ve konu sizin evden.
+do: Perde | Biriniz Hacivat olsun, diğeri Karagöz; konu aranızdaki küçük bir mesele olsun: son ekmeği kimin bitirdiği, kumandanın kayıp olduğu gün. Hacivat ağdalı konuşsun, Karagöz her lafı ters anlasın. Sonra perdeler değişsin.
+ask text: Onun Karagöz’ünde ya da Hacivat’ında seni en çok güldüren laf neydi?
+
+@bit gs_eglenceli_09 thread=temel_fikrasi frame=fikra score=92
+title: Bizim fıkramız
+sub: Aranızda yaşanmış komik bir anı Temel ile Dursun fıkrasına çevirmeye ne dersiniz?
+read: “Temel ile Dursun bir gün…” diye başlayınca her şey fıkra olur. Sizin de fıkralık anılarınız var.
+do: Fıkra saati | Biriniz ikinizin başına gelmiş komik bir olayı Temel ile Dursun fıkrası gibi anlatsın; Karadeniz şivesi denemek serbest. Diğeri gülerek dinlesin, sonra kendi fıkrasını anlatsın.
+ask text: Onun fıkrasında gerçeği en çok hangi ayrıntı ele veriyordu?
+
+@full gs_eglenceli_y01 thread=gece_programi frame=talk_show score=91
+title: Gece yarısı programı
+sub: Sırayla birbirinizin talk show'una konuk olmaya ne dersiniz?
+read: Bu akşam küçük bir stüdyo kuruluyor; seyirci yok ama alkış serbest. Sunucu da konuk da sizsiniz.
+do: Açılış konuşması | Biriniz sunucu olsun ve konuğunu abartılı bir açılış konuşmasıyla tanıtsın. Ardından ona dair merak ettiği ama hiç sormadığı şeyleri sorsun.
+do: Koltuklar değişir | Şimdi konuk sunucu koltuğuna geçsin; kendi programına bir ad koyup öbürünü ağırlasın. Sorular bu kez biraz daha kişisel olabilir.
+do: Kapanış jeneriği | Program bir jenerikle kapansın: ikinizin o an uydurduğu bir jenerik müziğini birlikte mırıldanarak, seyirciye el sallayarak.
+ask text: Onun sana sorduğu hangi soru hoşuna gitti?
+
+== bizim_evde
+
+@bit gs_bizim_evde_01 thread=kullanim_kilavuzu frame=kilavuz score=92
+title: Benim kullanım kılavuzum
+sub: Kendi kullanım kılavuzunuzu, uyarılarıyla birlikte sesli okumaya ne dersiniz?
+read: Her cihazın bir kılavuzu var da insanınki yok. Acıkınca, yorulunca, sabah kalkınca nasıl kullanılır?
+do: Kılavuz okuması | Biriniz kendi kullanım kılavuzunu resmî bir sesle okusun: “Uyarı: kahveden önce soru sormayınız. Arıza hâlinde sarılınız.” Diğeri müşteri hizmetleri gibi sorular sorsun. Sonra sıra öbürüne geçsin.
+ask text: Onun kılavuzundaki hangi uyarı bundan sonra işine yarayacak?
+
+@bit gs_bizim_evde_02 thread=misafir_ugurlama frame=misafir_sahnesi score=93
+title: Bir çay daha alırsınız
+sub: Biriniz ısrarcı ev sahibi, diğeri kalkmaya çalışan misafir olsun.
+read: Misafirin “Artık kalkalım” demesiyle ev sahibinin “Daha erken!” demesi arasında koca bir kültür yatar.
+do: Kapıya kadar | Biriniz gitmeye çalışan misafir olsun, öbürü her bahaneye bir ikramla karşılık veren ısrarcı ev sahibi. Misafir kapıya varabilirse kazanır. Sonra roller değişsin.
+ask text: Ev sahipliği yaparken onu en çok kime benzettin?
+ask choice: Misafirken o kapıdan çıkabildi mi? | Çıktı, ama elinde tabakla / Çıkamadı, yatıya kaldı / Kapıda bir çay daha içti
+
+@bit gs_bizim_evde_03 thread=emlakci_ev_turu frame=emlakci score=91
+title: Bu köşe kaçmaz
+sub: Biriniz abartılı bir emlakçı, diğeri titiz bir alıcı olsun; bulunduğunuz yer satılık.
+read: Emlakçının dilinde her köşe “güneşi bol”, her dolap “ferah”tır. Oturduğunuz yer bu akşam satılık.
+do: Ev turu | Biriniz bulunduğunuz yeri hiç kalkmadan emlakçı ağzıyla tanıtsın; ama her köşeyi öbürünün orada yaptığı bir şeyle satsın: “Bu koltuk, efendim, beyefendinin pazar uykusunun efsanevi mekânıdır.” Diğeri titiz bir alıcı gibi kusur arasın. Sonra roller değişsin.
+ask text: Onun satışında hangi köşenin hikâyesi seni gülümsetti?
+
+@bit gs_bizim_evde_04 thread=ev_isi_ihalesi frame=ihale score=91
+title: Ev işleri ihalesi
+sub: Sevilmeyen ev işlerini açık artırmaya çıkarıp en yaratıcı teklifi vermeye ne dersiniz?
+read: Kimsenin sevmediği işler bu akşam açık artırmada. Teklifler para değil, iyilik ve pazarlıkla.
+do: Açık artırma | Biriniz açık artırmacı olsun ve sevilmeyen bir işi masaya koysun: “Bulaşık! Kim alır?” Diğeri teklif versin: “Alırım, ama çöpler sende.” Pazarlık bitince tokmak vurulsun, sonra sıra öbürünün işine gelsin.
+ask text: İhalede onun verdiği en cömert teklif neydi?
+
+@bit gs_bizim_evde_05 thread=evin_sesleri frame=ses_arsivi score=91
+title: Evin sesleri
+sub: Birbirinizin evde çıkardığı sesleri taklit edip buldurmaya ne dersiniz?
+read: Bir evin sesi, içinde yaşayanların sesidir. Biri kapıyı hep aynı kapatır, biri bulaşık yıkarken hep aynı şarkıyı mırıldanır.
+do: Ses arşivi | Biriniz öbürünün evde çıkardığı bir sesi taklit etsin; diğeri bunun kendi hangi anı olduğunu bulsun. Bulunca sıra ona geçsin.
+ask text: Evden uzak kalsan onun hangi sesini özlerdin?
+
+@bit gs_bizim_evde_07 thread=cay_ocagi frame=cayci score=91
+title: Çay ocağından sipariş
+sub: Biriniz çaycı olsun, diğerinin her zamanki çayını sormadan söylesin.
+read: İyi bir çaycı müşterisini tanır: kim tavşan kanı ister, kim açık, kim bol şekerli. Bu akşam çay ocağı sizin.
+do: Sipariş | Biriniz çay ocağının hızlı çaycısı olsun ve öbürünün siparişini sormadan sıralasın: demi, şekeri, bardağı, yanına ne istediği, akşamları nasıl içtiği. Diğeri düzeltmeler yapsın. Sonra ocak öbürüne geçsin.
+ask text: Onun ezbere bildiği ama seni şaşırtan ayrıntı neydi?
+
+@full gs_bizim_evde_y01 thread=ev_belgeseli frame=belgesel score=91
+title: Evin belgeseli
+sub: Ev hâlinizi bir doğa belgeseli gibi anlatıp sonraki bölümü birlikte yazmaya ne dersiniz?
+read: Belgesellerdeki o derin ses en sıradan ev hâlini bile büyüleyici yapar. Bu akşam belgeselin konusu sizsiniz.
+do: Doğal ortamında | Biriniz öbürünün evdeki bir alışkanlığını belgesel sesiyle anlatsın: “Burada, doğal ortamında, kumandayı arayan bir canlı görüyoruz…” Anlatılan gülmeden dinlemeye çalışsın.
+do: Kamera döner | Şimdi kamera öbürüne dönsün ve o da diğerinin ev hâlinden bir sahneyi aynı sesle anlatsın.
+do: Gelecek bölüm | Son sahneyi birlikte seslendirebilirsiniz: belgeselin bir sonraki bölümünde görmek istediğiniz yeni bir ev alışkanlığını, aynı derin sesle.
+ask text: Belgeselde onun senin hakkında anlattığı en tatlı sahne hangisiydi?
+
+== sosyal_hayat
+
+@bit gs_sosyal_hayat_01 thread=kacis_parolasi frame=gizli_kod score=92
+title: Kaçış parolası
+sub: Sıkıcı bir davette birbirinize “Gidelim artık” demenin gizli yolunu bulmaya ne dersiniz?
+read: Herkesin sıkıldığı ama kimsenin kalkmadığı davetler vardır. Böyle bir gecede ikinizin gizli bir dili olsa?
+do: Gizli işaret | Biriniz kalabalık bir sofrada “Kalkalım” demek için masum görünen bir cümleyi ya da işareti canlandırsın: “Yarın erken kalkacaktım galiba…” Diğeri anlamaya çalışsın. Sonra sıra öbürüne geçsin ve ortak parolanız belli olsun.
+ask text: Onun önerdiği işaretlerden hangisi seni en çok güldürdü?
+
+@bit gs_sosyal_hayat_03 thread=disari_mi_evde_mi frame=munazara score=91
+title: Bu akşam dışarıda mı, evde mi?
+sub: Biriniz dışarı çıkmayı, diğeri evde kalmayı tüm ikna gücüyle savunsun.
+read: Her çiftin cumartesi akşamı bir pazarlığı vardır. Bu kez taraflar en güçlü argümanlarını sunuyor.
+do: Münazara | Biriniz dışarı çıkmanın, diğeri evde kalmanın sözcüsü olsun; sırayla en ikna edici konuşmasını yapsın: müzikler, battaniyeler, kalabalıklar, pijamalar. Sonra taraf değiştirip aynı tartışma tersinden yapılsın.
+ask text: Onun konuşmasında seni en çok ikna eden cümle hangisiydi?
+
+@bit gs_sosyal_hayat_07 thread=komsu_dedikodusu frame=komsu_dedikodusu score=91
+title: Kapı önü dedikodusu
+sub: Mahallenin meraklı komşuları olup “bu ikisi” hakkında dedikodu yapmaya ne dersiniz?
+read: Her mahallede her şeyi bilen komşular vardır. Bu akşam dedikodunun konusu sizsiniz.
+do: Kapı önü | Bu akşam ikiniz de kapı önünde oturan meraklı komşularsınız: “Gördün mü, dün yine el ele geldiler…” Sırayla “bu ikisi” hakkında duyulan tatlı dedikoduları anlatabilir, arada birbirinize “Yok canım!” diyebilirsiniz.
+ask text: Onun anlattığı dedikodulardan hangisi aslında çok doğruydu?
+
+@bit gs_sosyal_hayat_08 thread=taksici_sohbeti frame=taksici score=92
+title: Taksici her şeyi bilir
+sub: Biriniz geveze bir taksici olsun, diğeri davetten eve dönen yolcu.
+read: Gece taksicileri yolcunun gönlünü hemen okur ve istenmeden aşk tavsiyesi verir. Bu gece yolcu eve, sevdiğinin yanına dönüyor.
+do: Arka koltuk | Biriniz taksici olsun ve yolcuya evde onu kimin beklediğini sorsun: “Abla, abi, o kim? Anlat bakalım.” Yolcu sevgilisini, yani tam karşısındaki taksiciyi anlatsın. Taksici bol bol yorum yapsın. Sonra roller değişsin.
+ask text: Yolcuyken seni anlatışında en sevdiğin cümle neydi?
+
+@bit gs_sosyal_hayat_09 thread=sosyal_hakem frame=hakem score=92
+title: Davet sonrası hakem raporu
+sub: Bir davetten sonra birbirinize sarı kart ve fair play ödülü dağıtmaya ne dersiniz?
+read: Her davetin küçük faulleri vardır: telefona dalmak, kalabalıkta yalnız bırakmak. Ve güzel hareketleri.
+do: Kartlar | Biriniz hakem olsun ve son davetten öbürüne kartlarını göstersin: “Ev sahibinin yemeğine ikinci kez övgü: fair play! Beni teyzeyle yalnız bırakmak: sarı kart!” Diğeri itiraz edebilir. Sonra düdük öbürüne geçsin.
+ask text: Onun verdiği kartlardan hangisi en haklısıydı?
+
+@full gs_sosyal_hayat_y01 thread=davet_donusu frame=donus_yolu score=91
+title: Davetten dönerken
+sub: Hayalî bir davetten dönerken gecenin özetini çıkarmaya ne dersiniz?
+read: Bir davetin en güzel kısmı bazen dönüş yolundaki sohbettir. Bu akşam hayalî bir daveti baştan sona yaşıyorsunuz.
+do: Kapıda | Biriniz son anda yetişmeye çalışan telaşlı ev sahibi olsun, diğeri geç kalmış ama bahanesi hazır misafir. Kapıdaki karşılaşma sahnesi başlasın.
+do: Dönüş yolu | Şimdi davet bitti ve eve dönüyorsunuz. Maç sonu yorumcuları gibi gecenin özetini çıkarabilirsiniz: en iyi an, en tuhaf sohbet, gecenin oyuncusu.
+do: Kalabalıkta sen | Son olarak sırayla, o kalabalıkta öbürünün yaptığı ve gizlice gurur duyduğunuz bir şeyi birbirinize söyleyebilirsiniz.
+ask text: Onun senin için gurur duyduğunu söylediği şey neydi?
+
+== iyi_haber
+
+@bit gs_iyi_haber_01 thread=haberi_buyut frame=haber_bulteni score=91
+title: Manşet sensin
+sub: Birinizin küçük iyi haberini diğeri dev bir manşet gibi duyursun.
+read: Küçük sevinçler çoğu zaman bir “Aa, güzel” ile geçip gider. Bu akşam her biri manşet olmayı hak ediyor.
+do: Özel haber | Biriniz bu hafta başına gelen küçük ama güzel bir şeyi anlatsın. Diğeri onu ana haber bülteninin açılışı gibi, olabildiğince büyük bir sesle duyursun. Sonra sıra öbürünün haberine geçsin.
+ask text: Onun duyurusunda haberine eklediği en abartılı ayrıntı neydi?
+
+@bit gs_iyi_haber_04 thread=ilk_arama frame=muje_telefonu score=91
+title: İlk seni aradım
+sub: Kocaman bir iyi haber aldığınızı ve ilk birbirinizi aradığınızı canlandırmaya ne dersiniz?
+read: Hayalî ama güzel bir haber: hayalindeki iş, bir ödül, bir kabul mektubu. Ve ilk aklına gelen kişi karşında.
+do: Telefon çalıyor | Biriniz kocaman bir iyi haber uydursun ve öbürünü arıyormuş gibi müjdeyi versin. Diğeri gerçekten nasıl tepki verecekse öyle karşılık versin. Sonra sıra öbürünün müjdesine geçsin.
+ask text: Müjdeyi duyunca onun ilk söylediği şey sana nasıl geldi?
+
+@bit gs_iyi_haber_07 thread=tebrik_telesekreteri frame=telesekreter score=92
+title: Tebrik mesajlarınız var
+sub: Birinizin küçük başarısı için diğeri farklı kişilerin ağzından tebrik mesajları bıraksın.
+read: Telesekreterde birikmiş tebrikler: mahalle bakkalı, ilkokul öğretmeni, eski bir sınıf arkadaşı. Herkes duymuş.
+do: Mesajları dinliyoruz | Biriniz bu aralar sevindiği küçük bir şeyi söylesin. Diğeri o başarıyı duyan farklı kişilerin ağzından, sesini değiştirerek tebrik mesajları bıraksın: “Merhaba, ben bakkal Hüsnü, haberi duydum…” Sonra sıra öbürüne geçsin.
+ask text: Onun bıraktığı mesajlardan hangisi seni en çok güldürdü?
+
+@bit gs_iyi_haber_09 thread=basari_heykeli frame=heykel score=91
+title: Meydana bir heykel
+sub: Birbirinizin küçük bir başarısı için şehir meydanına dikilecek heykeli anlatmaya ne dersiniz?
+read: Büyük başarılara heykel dikilir; küçüklerine kimse dikmez. Bu akşam belediye başkanı sizsiniz.
+do: Açılış töreni | Biriniz öbürünün son zamanlardaki küçük bir başarısı için heykel açılışı yapsın: heykel nasıl duruyor, elinde ne var, altındaki yazıda ne yazıyor? Diğeri kurdeleyi kesip kısa bir teşekkür konuşması yapsın. Sonra sıra öbürüne geçsin.
+ask text: Onun heykelinin altına yazdığı sözlerden en çok hangisini sevdin?
+
+@bit gs_iyi_haber_10 thread=kutlama_marsi frame=mars score=90
+title: Senin marşın
+sub: Birbirinizin bir sevinci için uydurma bir marş besteleyip birlikte söylemeye ne dersiniz?
+read: Her zaferin bir marşı olmalı; bando yoksa da olur. Melodiyi bildiğiniz bir şarkıdan ödünç alabilirsiniz.
+do: Marş | Biriniz öbürünün bu haftaki bir sevinci için tanıdık bir melodiye kısa bir marş uydursun ve coşkuyla söylesin. Diğeri nakaratı tekrar etsin. Sonra marş sırası öbürüne geçsin.
+ask text: Onun marşındaki hangi söz aklından çıkmayacak?
+
+@full gs_iyi_haber_y01 thread=kucuk_zaferler frame=kutlama_ritueli score=91
+title: Küçük zaferler gecesi
+sub: Haftanın küçük zaferlerini anlatıp ikinize özel bir kutlama bulmaya ne dersiniz?
+read: Büyük başarılar zaten kutlanır; küçükler çoğu zaman sessizce geçer. Bu gece onların gecesi.
+do: Zafer anlatısı | Biriniz bu haftaki küçük bir zaferini anlatsın: ertelenen bir işi bitirmek, zor bir konuşmayı yapmak. Diğeri merakla sorsun: “Nasıl başardın? En zor yeri neresiydi?” Sonra sıra öbürüne geçsin.
+do: Unvan | Şimdi sırayla öbürünün zaferine bir unvan verilsin: “Bu haftanın Ertelemeyen İnsanı”, “Zor Telefonların Fatihi”. Alkış serbest.
+do: Bizim kutlamamız | Son olarak ikinize ait bir kutlama hareketi uydurabilirsiniz: bir el şakı, bir dans adımı, bir söz. Bundan sonra her küçük zaferde bu hareket sizi bekliyor.
+ask text: Onun zaferini dinlerken onda en çok neyle gurur duydun?
+
+== birlikte_yasam
+
+@bit gs_birlikte_yasam_02 thread=gece_nobeti frame=nobetci_raporu score=92
+title: Gece nöbeti raporu
+sub: Birbirinizin uyurken neler yaptığını bir gece bekçisi raporu gibi anlatmaya ne dersiniz?
+read: Gece yarısı yatakta ilginç olaylar yaşanır: yorganlar el değiştirir, yastıklar kaybolur. Bir bekçi hepsini not etti.
+do: Rapor | Biriniz gece bekçisi gibi resmî bir sesle raporunu okusun: “Gecenin bir yarısı şüpheli, yorganın tamamını ele geçirdi. Sabaha karşı uykusunda gülüp bir şey mırıldandı.” Diğeri ifade versin. Sonra nöbet öbürüne geçsin.
+ask text: Onun raporundaki en büyük “suçun” neydi?
+
+@bit gs_birlikte_yasam_03 thread=ev_arkadasi_mulakati frame=mulakat score=91
+title: Ev arkadaşı aranıyor
+sub: Birbirinizle ev arkadaşı adayı gibi mülakat yapmaya ne dersiniz?
+read: Ev arkadaşı ilanlarının dili bellidir: “Temiz, düzenli, sessiz.” Bakalım karşınızdaki aday bu ilana uyuyor mu?
+do: Mülakat | Biriniz ev sahibi olsun ve öbürüne ev arkadaşı adayı gibi sorular sorsun: “Bulaşık hakkında genel görüşleriniz nelerdir?” Aday elinden geldiğince parlak cevaplar versin. Sonra roller değişsin.
+ask text: Mülakatta onun hangi cevabı seni en çok güldürdü?
+
+@bit gs_birlikte_yasam_04 thread=tasinma_esyasi frame=tasinma score=91
+title: Bu eşya benimle gelir
+sub: Yeni eve kesinlikle götüreceğiniz eşyayı birbirinize savunmaya ne dersiniz?
+read: Her taşınmada bir eşya yüzünden tartışma çıkar: eski bir koltuk, bir kutu dolusu kablo, çocukluktan kalma bir oyuncak.
+do: Taşınma pazarlığı | Biriniz yeni eve götürmek istediği eşyayı anlatsın ve onu tüm kalbiyle savunsun: hikâyesini, neden vazgeçilmez olduğunu. Diğeri pazarlık etsin. Sonra sıra öbürünün eşyasına geçsin.
+ask text: Onun vazgeçemediği eşyanın hikâyesinde seni en çok ne etkiledi?
+
+@bit gs_birlikte_yasam_06 thread=ev_baskanligi_secimi frame=secim_mitingi score=91
+title: Evin başkanlığı seçimi
+sub: Evin başkanlığı için birbirinize seçim konuşması yapmaya ne dersiniz?
+read: Seçim zamanı geldi ve evin başkanlığı için adaylar sahnede. Vaatler büyük, bütçe küçük.
+do: Miting | Biriniz aday olsun ve coşkulu bir miting konuşması yapsın: “Seçilirsem bulaşık makinesini her akşam ben boşaltacağım!” Diğeri seçmen olarak sorular sorsun. Sonra öbürü kendi mitingini yapsın.
+ask text: Onun hangi seçim vaadini gerçekten istiyorsun?
+
+@bit gs_birlikte_yasam_07 thread=arka_koltuk_soforu frame=arka_koltuk score=91
+title: Karışmasam olmaz
+sub: Biriniz evde bir iş yapsın, diğeri önce her şeye karışsın, sonra sevgiyle yardım etsin.
+read: Arabada arka koltuktan yol tarif edenler gibi, evde de bir işe karışmadan duramayanlar vardır.
+do: Karışan ve yardım eden | Biriniz evde bir iş yapıyormuş gibi canlandırsın: makarna haşlamak, dolap kurmak. Diğeri önce her şeye karışsın: “Tuz az, vida ters!” Sonra aynı sahne bu kez tatlı ve yardımsever bir sesle tekrar oynansın. Ardından roller değişsin.
+ask text: Onun yardımsever hâlinden hangi cümle gerçekten işine yarar?
+
+@bit gs_birlikte_yasam_08 thread=akilli_ev_asistani frame=sesli_asistan score=92
+title: Akıllı ev asistanı
+sub: Biriniz evin sesli asistanı olsun ve diğerinin alışkanlıklarını ezbere bilsin.
+read: Akıllı ev asistanları her şeyi hatırlar: ne zaman kalkılır, hangi şarkı açılır, şemsiye nerede unutulur.
+do: Asistan devrede | Biriniz evin asistanı olsun ve öbürünü güne hazırlasın: “Günaydın. Kahven demlendi, dışarıda yağmur var, şemsiyeni kapının yanına koydum, bu sabah moralin için şu şarkıyı açıyorum.” Diğeri ona komutlar versin. Sonra asistan değişsin.
+ask text: Asistanın senin hakkında bildiği hangi ayrıntı seni gülümsetti?
+
+@full gs_birlikte_yasam_y01 thread=ilk_ortak_aksam frame=otel_resepsiyonu score=90
+title: Ortak evin ilk akşamı
+sub: Ortak evinizin ilk akşamını canlandırıp alışkanlıklarınızı tanıştırmaya ne dersiniz?
+read: Yeni bir eve taşınan çiftin ilk akşamı hep biraz komik, biraz heyecanlıdır. Bu akşam o evdesiniz.
+do: İlk akşam | Biriniz yeni evdeki ilk akşamınızı canlandırarak başlasın: kutuların arasında ne yenir, kim nerede oturur, ilk ne söylenir? Diğeri sahneye katılsın.
+do: Resepsiyon | Şimdi sırayla, öbürünün bu evde karşılaşacağı alışkanlıklarınızı bir otel resepsiyonisti gibi tanıtabilirsiniz: “Sabahları misafirlerimize kahve ikram edilir, ama sessizlik içinde.”
+do: İlk ev kuralı | Son olarak ikinizin de gülerek kabul edeceği ilk ev kuralını birlikte ilan edebilirsiniz.
+ask text: Onun tanıttığı alışkanlıklardan hangisi seni en çok eğlendirdi?

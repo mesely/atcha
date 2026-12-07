@@ -30,6 +30,7 @@ class Postcard extends StatelessWidget {
     this.brief = false,
     this.leftImage,
     this.rightImage,
+    this.status,
   });
 
   final MonthlyCard card;
@@ -51,6 +52,10 @@ class Postcard extends StatelessWidget {
   /// The two faces in the corner (Hilo and Selo until the couple's own).
   final ImageProvider? leftImage;
   final ImageProvider? rightImage;
+
+  /// Where an unfinished card stands, said on the card under its month (in
+  /// place of the words it does not have yet).
+  final String? status;
 
   @override
   Widget build(BuildContext context) {
@@ -151,6 +156,18 @@ class Postcard extends StatelessWidget {
                     if (wordsText != null) ...[
                       const SizedBox(height: 4),
                       wordsText,
+                    ],
+                    if (status != null) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        status!,
+                        style: AtType.lead.copyWith(
+                          color: at.ink2,
+                          fontSize: 17,
+                          height: 22 / 17,
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
                     ],
                   ],
                 ),

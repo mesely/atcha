@@ -1078,10 +1078,7 @@ class _MessageComposerState extends State<MessageComposer> {
               ),
             ),
           ),
-          AnimatedOpacity(
-            duration: context.motion.fast,
-            opacity: ready ? 1 : 0.6,
-            child: AtchaPressable(
+          AtchaPressable(
               key: const ValueKey('message-send'),
               onPressed: ready ? widget.onSend : null,
               semanticLabel: l10n.discussSend,
@@ -1094,20 +1091,32 @@ class _MessageComposerState extends State<MessageComposer> {
                 width: 52,
                 height: 52,
                 child: Center(
-                  child: Container(
+                  // Two clear states: a quiet outlined circle while there is
+                  // nothing to send, the full rose once there is.
+                  child: AnimatedContainer(
+                    duration: context.motion.fast,
                     width: 40,
                     height: 40,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: rose.ink,
+                      color: ready ? rose.ink : Colors.transparent,
+                      border: ready
+                          ? null
+                          : Border.all(
+                              color: at.ivory.withValues(alpha: .3),
+                              width: 1.4,
+                            ),
                     ),
                     alignment: Alignment.center,
-                    child: AtIcon(AtIcons.send, size: 20, color: at.ink),
+                    child: AtIcon(
+                      AtIcons.send,
+                      size: 20,
+                      color: ready ? at.ink : at.ivory2,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
         ],
       ),
     );

@@ -20,7 +20,7 @@ void main() {
     final packs = FakePackCatalogRepository()..together = {'eglenceli': 5};
     await pumpScreen(
       tester,
-      const Scaffold(body: BondHero(locked: false)),
+      const Scaffold(body: BondHero()),
       overrides: [
         ...await kit.overrides(),
         packCatalogRepositoryProvider.overrideWithValue(packs),
@@ -46,27 +46,6 @@ void main() {
     expect(kit.play.started.single.game, 'would_you_rather');
     expect(kit.play.started.single.pack, 'eglenceli');
     await tester.pumpAndSettle();
-  });
-
-  testWidgets('the locked free plan leads to Plus, not to a refusal', (
-    tester,
-  ) async {
-    final kit = PlayKit();
-    await pumpScreen(
-      tester,
-      const Scaffold(body: BondHero(locked: true)),
-      overrides: [
-        ...await kit.overrides(),
-        packCatalogRepositoryProvider.overrideWithValue(
-          FakePackCatalogRepository(),
-        ),
-      ],
-    );
-    for (var i = 0; i < 6; i++) {
-      await tester.pump(const Duration(milliseconds: 50));
-    }
-    expect(find.byKey(const ValueKey('bond-play')), findsOneWidget);
-    expect(kit.play.started, isEmpty);
   });
 
   testWidgets('a topic tile shows its stars and its stage', (tester) async {
@@ -108,7 +87,7 @@ void main() {
     await pumpScreen(
       tester,
       const Scaffold(
-        body: SingleChildScrollView(child: BondHero(locked: false)),
+        body: SingleChildScrollView(child: BondHero()),
       ),
       overrides: [
         ...await kit.overrides(),
@@ -152,7 +131,7 @@ void main() {
     await pumpScreen(
       tester,
       const Scaffold(
-        body: SingleChildScrollView(child: BondHero(locked: false)),
+        body: SingleChildScrollView(child: BondHero()),
       ),
       overrides: [
         ...await kit.overrides(),

@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/realtime/couple_pulse.dart';
 import '../../../core/supabase/failure.dart';
-import '../../premium/data/entitlement_repository.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/today_repository.dart';
 import '../domain/today_payload.dart';
@@ -47,19 +46,12 @@ class TodayController extends AsyncNotifier<TodayView> {
       sessionProvider.selectAsync((s) => s?.userId),
     );
     if (userId == null) throw const AuthFailure(AuthFailureKind.sessionExpired);
-    // The partner answered, a round moved, or the couple's Atcha+ access
-    // changed: re-read in place (what is on screen stays until it lands).
-    void onPulse(int? _, int _) => unawaited(refresh());
-    ref
-      ..listen(pulseProvider(PulseTopic.today), onPulse)
-      ..listen(pulseProvider(PulseTopic.access), onPulse);
-    ref.listen(entitlementProvider, (previous, next) {
-      if (previous?.value != null &&
-          next.value != null &&
-          previous?.value?.access != next.value?.access) {
-        unawaited(refresh());
-      }
-    });
+    // The partner answered or a round moved: re-read in place (what is on
+    // screen stays until it lands).
+    ref.listen(
+      pulseProvider(PulseTopic.today),
+      (int? _, int _) => unawaited(refresh()),
+    );
     final cached = ref.read(todayRepositoryProvider).cached(userId);
     if (cached != null) {
       unawaited(Future.microtask(refresh));

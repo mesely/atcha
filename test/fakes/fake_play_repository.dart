@@ -186,7 +186,7 @@ abstract final class PlayFixtures {
     'question_count': count,
   };
 
-  static PlayCatalog catalog({bool premium = false}) => PlayCatalog.fromJson({
+  static PlayCatalog catalog({bool premium = true}) => PlayCatalog.fromJson({
     'is_premium': premium,
     'free_games_per_day': 2,
     'date_ideas': {'available': 26, 'locked': premium ? 0 : 15},

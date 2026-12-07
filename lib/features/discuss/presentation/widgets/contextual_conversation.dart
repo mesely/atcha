@@ -195,6 +195,7 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
                 ),
             ],
             partnerName: partnerName,
+            addLabel: true,
             onToggle: (emoji, on) => unawaited(_toggle(emoji, on)),
           ),
           const SizedBox(height: 20),

@@ -24,6 +24,7 @@ class RoundStage extends StatelessWidget {
     this.maxWidth = 560,
     this.fill = false,
     this.center = false,
+    this.lean = 0,
   });
 
   final RoundLook look;
@@ -52,6 +53,11 @@ class RoundStage extends StatelessWidget {
   /// (no band of empty canvas under a short card); a taller child scrolls.
   final bool center;
 
+  /// With [center], how far a short child leans from the middle towards the
+  /// pinned action (0 the middle, 1 right above it), so a tall control (a
+  /// ladder) ends near the button it fills.
+  final double lean;
+
   @override
   Widget build(BuildContext context) {
     if (center && !fill) {
@@ -78,17 +84,20 @@ class RoundStage extends StatelessWidget {
                   // already keep their own distance from it.
                   child: Padding(
                     padding: const EdgeInsets.only(bottom: 8),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (presence != null)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 14),
-                            child: Center(child: presence),
-                          ),
-                        child,
-                      ],
+                    child: Align(
+                      alignment: Alignment(0, lean),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (presence != null)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 14),
+                              child: Center(child: presence),
+                            ),
+                          child,
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -148,16 +157,16 @@ class RoundStage extends StatelessWidget {
   }
 }
 
-/// Your progress and your partner's through the round: your arc outside, your
-/// partner's inside (in the family's hue), "2/5" in the middle. The size of a
-/// bar button.
+/// Where you are in the round and how far your partner is: your arc outside
+/// (as far as the card you are on, so "3/3" is a full ring), your partner's
+/// inside (in the family's hue), "2/5" in the middle. The size of a bar
+/// button.
 class RoundOrbit extends StatelessWidget {
   const RoundOrbit({
     super.key,
     required this.look,
     required this.index,
     required this.total,
-    required this.mine,
     required this.partner,
     this.size = 44,
   });
@@ -168,8 +177,7 @@ class RoundOrbit extends StatelessWidget {
   final int index;
   final int total;
 
-  /// Items you have answered, and your partner (status only).
-  final int mine;
+  /// Items your partner has answered (status only).
   final int partner;
   final double size;
 
@@ -180,7 +188,7 @@ class RoundOrbit extends StatelessWidget {
     final safe = total == 0 ? 1 : total;
     return ProgressOrbit(
       size: size,
-      progress: mine / safe,
+      progress: index / safe,
       partnerProgress: partner / safe,
       color: at.ivory,
       partnerColor: at.hue(look.hue).ink,

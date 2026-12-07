@@ -51,6 +51,8 @@ void main() {
     expect(find.textContaining('Toplam'), findsNothing);
     expect(find.textContaining(' adım'), findsNothing);
     expect(find.textContaining(' dk'), findsNothing);
+    expect(find.textContaining('İlk soru'), findsNothing);
+    expect(find.textContaining('Atcha+'), findsNothing);
     expect(find.text('Cevaplar ikiniz de yazınca açılır.'), findsNothing);
   });
 
@@ -62,9 +64,9 @@ void main() {
       guides,
       const GuideSessionScreen(activityId: 'guide-act-1'),
     );
-    // To the question step (read, together, answer).
-    for (var i = 0; i < 2; i++) {
-      await tester.tap(find.text('Devam'));
+    // To the question step (the setup, the part said out loud, the answer).
+    for (final button in ['Hazırız', 'Konuştuk']) {
+      await tester.tap(find.text(button));
       await tester.pump(const Duration(milliseconds: 500));
     }
     expect(find.textContaining('henüz başlamadı'), findsNothing);

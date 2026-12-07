@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../../design/art/love.dart';
 import '../../../../design/design.dart';
 import '../../../play/presentation/hub/atolye_looks.dart';
-import '../../../premium/presentation/widgets/atcha_plus_pill.dart';
 import '../../../question/presentation/widgets/answer_frame.dart';
 import '../../../question/presentation/widgets/session_faces.dart';
 import 'today_loop.dart';
-import 'today_peek.dart';
 
 /// Which of the board's four hero cards the day's open step is.
 enum TodayHeroKind {
@@ -42,6 +39,7 @@ class TodayHero extends StatelessWidget {
     this.sealedTitle,
     this.sealedBody,
     this.caption,
+    this.quietCta = false,
   });
 
   final TodayEntry entry;
@@ -56,6 +54,10 @@ class TodayHero extends StatelessWidget {
 
   /// The line beside the two faces (the invitation and a round's card).
   final String? caption;
+
+  /// The card's action as a quiet link on its paper, when the page's one
+  /// main action is elsewhere (the invitation, before your partner joins).
+  final bool quietCta;
 
   bool get _question => entry.slot == TodaySlot.question;
 
@@ -99,7 +101,7 @@ class TodayHero extends StatelessWidget {
     // padding with it (the board's link sits 16 pt under the button).
     final padding = waiting
         ? const EdgeInsets.fromLTRB(24, 26, 24, 24)
-        : EdgeInsets.fromLTRB(26, 28, 26, footer == null ? 22 : 6);
+        : EdgeInsets.fromLTRB(26, 28, 26, footer == null && !quietCta ? 22 : 6);
     final size = waiting ? 24.0 : 29.0;
     final line = waiting ? 30.0 : 35.0;
     final (object, objectHue) = _sticker;
@@ -138,12 +140,6 @@ class TodayHero extends StatelessWidget {
           radius: radius,
           padding: padding,
           tapes: [tapeSpec],
-          under: [
-            TodayPeek(
-              love: pickLove(LoveSpot.today, loveClock()),
-              stickerOnCorner: invite,
-            ),
-          ],
           over: [
             if (sticker != null)
               Positioned(
@@ -158,12 +154,7 @@ class TodayHero extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  Expanded(child: AtEyebrow(e.label, onPaper: true)),
-                  if (e.locked) const AtchaPlusPill(onPaper: true, dense: true),
-                ],
-              ),
+              AtEyebrow(e.label, onPaper: true),
               SizedBox(height: waiting ? 10 : 12),
               QuestionText(
                 e.title,
@@ -197,12 +188,25 @@ class TodayHero extends StatelessWidget {
                   ),
                   const SizedBox(height: 20),
                 ],
-                AtButton(
-                  key: ValueKey('today-focus-cta-${e.slot.name}'),
-                  label: e.cta,
-                  icon: e.locked ? AtIcons.key : null,
-                  onPressed: e.onOpen,
-                ),
+                if (quietCta)
+                  // A 48 pt target, the link at its middle.
+                  SizedBox(
+                    height: 48,
+                    child: Center(
+                      child: AtLink(
+                        e.cta,
+                        key: ValueKey('today-focus-cta-${e.slot.name}'),
+                        onPaper: true,
+                        onPressed: e.onOpen,
+                      ),
+                    ),
+                  )
+                else
+                  AtButton(
+                    key: ValueKey('today-focus-cta-${e.slot.name}'),
+                    label: e.cta,
+                    onPressed: e.onOpen,
+                  ),
                 if (footer != null) ...[
                   const SizedBox(height: 4),
                   Center(child: footer),

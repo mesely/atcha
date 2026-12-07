@@ -8,7 +8,6 @@ import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../dates/presentation/ideas/date_ideas_controller.dart';
 import '../../../guides/presentation/guide_providers.dart';
-import '../../../premium/data/entitlement_repository.dart';
 import '../play_format.dart';
 import '../play_providers.dart';
 import 'atolye_looks.dart';
@@ -153,23 +152,14 @@ class _ExploreSearchScreenState extends ConsumerState<ExploreSearchScreen> {
               title: localized(context, p.title),
               hue: topicLook(p.id).hue,
               leading: TopicMedal(p.id, size: 46),
-              onPressed: () => context.push(
-                p.locked
-                    ? Routes.premium(source: 'explore_topic')
-                    : Routes.theme(p.id),
-              ),
+              onPressed: () => context.push(Routes.theme(p.id)),
             ),
         ]),
         group(l10n.exploreSearchGames, [
           for (final g in gameHits)
             FamilyRow(
               game: g,
-              locked: ref.read(exploreLockedProvider),
-              onPressed: () => context.push(
-                ref.read(exploreLockedProvider)
-                    ? Routes.premium(source: 'explore_family')
-                    : Routes.game(g.id),
-              ),
+              onPressed: () => context.push(Routes.game(g.id)),
             ),
         ]),
         group(l10n.exploreSearchJourneys, [

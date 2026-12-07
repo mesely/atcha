@@ -8,7 +8,7 @@ import '../../../../design/design.dart';
 import '../../domain/activity_item.dart';
 
 /// One to five hearts (1/5 … 5/5), drawn with the board's thread-line heart:
-/// the hearts you give are lit with a patch of the hue behind them, the rest
+/// the hearts you give are filled with the hue inside their line, the rest
 /// stay a faint outline. "Kaç Kalp?" starts at one heart; only the monthly
 /// check-in keeps an explicit "Hiç" ([allowZero]).
 class HeartsComposer extends StatelessWidget {
@@ -21,10 +21,14 @@ class HeartsComposer extends StatelessWidget {
     this.accent,
     this.onPaper = false,
     this.allowZero = false,
+    this.caption = true,
   });
 
   final int? value;
   final ValueChanged<int> onChanged;
+
+  /// The line over the hearts ("Kalplere dokun", then the value in words).
+  final bool caption;
 
   /// Show the "Hiç" chip (0 hearts). Off for Kaç Kalp? answers.
   final bool allowZero;
@@ -34,6 +38,9 @@ class HeartsComposer extends StatelessWidget {
   /// The hue of the lit hearts; the heart colour (nar) when null.
   final Color? accent;
   final bool onPaper;
+
+  /// One heart's tap target.
+  static const double _cell = 56;
 
   @override
   Widget build(BuildContext context) {
@@ -45,22 +52,27 @@ class HeartsComposer extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Semantics(
-          liveRegion: true,
-          child: Text(
-            v == null ? context.l10n.heartsTapHearts : heartsLabel(context, v),
-            textAlign: TextAlign.center,
-            style: AtType.lead.copyWith(
-              fontStyle: FontStyle.italic,
-              color: v == null ? soft : ink,
+        if (caption) ...[
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              v == null
+                  ? context.l10n.heartsTapHearts
+                  : heartsLabel(context, v),
+              textAlign: TextAlign.center,
+              style: AtType.lead.copyWith(
+                fontStyle: FontStyle.italic,
+                color: v == null ? soft : ink,
+              ),
             ),
           ),
-        ),
-        const SizedBox(height: 14),
+          const SizedBox(height: 14),
+        ],
         FittedBox(
           fit: BoxFit.scaleDown,
           child: Row(
             mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (allowZero) ...[
                 _ZeroChip(
@@ -71,57 +83,101 @@ class HeartsComposer extends StatelessWidget {
                 ),
                 const SizedBox(width: 6),
               ],
-              for (var i = 1; i <= 5; i++)
-                AtchaPressable(
-                  key: ValueKey('heart-$i'),
-                  semanticLabel: context.l10n.heartsHearts(i),
-                  selected: v != null && v >= i,
-                  haptic: AtchaHaptic.selection,
-                  borderRadius: BorderRadius.circular(26),
-                  onPressed: () => onChanged(i),
-                  builder: (context, state) => SizedBox.square(
-                    dimension: 56,
-                    child: Center(
-                      child: AnimatedScale(
-                        duration: context.motion.fast,
-                        scale: v == i ? 1.14 : 1,
-                        child: _Heart(
-                          lit: v != null && v >= i,
-                          size: 40,
-                          color: lit,
-                          onPaper: onPaper,
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (var i = 1; i <= 5; i++)
+                        AtchaPressable(
+                          key: ValueKey('heart-$i'),
+                          semanticLabel: context.l10n.heartsHearts(i),
+                          selected: v != null && v >= i,
+                          haptic: AtchaHaptic.selection,
+                          borderRadius: BorderRadius.circular(26),
+                          onPressed: () => onChanged(i),
+                          builder: (context, state) => SizedBox.square(
+                            dimension: _cell,
+                            child: Center(
+                              child: AnimatedScale(
+                                duration: context.motion.fast,
+                                scale: v == i ? 1.14 : 1,
+                                child: _Heart(
+                                  lit: v != null && v >= i,
+                                  size: 40,
+                                  color: lit,
+                                  onPaper: onPaper,
+                                ),
+                              ),
+                            ),
+                          ),
                         ),
+                    ],
+                  ),
+                  // The ends' words stand under the first and the last
+                  // heart, not at the page's edges.
+                  if (minLabel.isNotEmpty || maxLabel.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    SizedBox(
+                      width: 5 * _cell,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _EndLabel(minLabel, color: soft),
+                          const Spacer(),
+                          _EndLabel(maxLabel, color: soft, end: true),
+                        ],
                       ),
                     ),
-                  ),
-                ),
+                  ],
+                ],
+              ),
             ],
           ),
         ),
-        if (minLabel.isNotEmpty || maxLabel.isNotEmpty) ...[
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(
-                child: Text(minLabel, style: AtType.cap.copyWith(color: soft)),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Text(
-                  maxLabel,
-                  textAlign: TextAlign.end,
-                  style: AtType.cap.copyWith(color: soft),
-                ),
-              ),
-            ],
-          ),
-        ],
       ],
     );
   }
 }
 
-/// One heart: lit (a patch of [color] behind the line) or a faint outline.
+/// A word under an end heart: centred under it while it is short, reaching
+/// inward (never past the outer heart) when it is long.
+class _EndLabel extends StatelessWidget {
+  const _EndLabel(this.text, {required this.color, this.end = false});
+
+  final String text;
+  final Color color;
+  final bool end;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = AtType.cap.copyWith(color: color);
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: style),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    final short = painter.width <= HeartsComposer._cell;
+    painter.dispose();
+    return SizedBox(
+      width: short ? HeartsComposer._cell : 2.2 * HeartsComposer._cell,
+      child: Text(
+        text,
+        maxLines: 2,
+        textAlign: short
+            ? TextAlign.center
+            : (end ? TextAlign.end : TextAlign.start),
+        style: style,
+      ),
+    );
+  }
+}
+
+/// One heart: lit (filled with [color] inside its line, the line in the ink
+/// of the place it sits on: the paper's wine, the night's cream, the sun's
+/// brown) or a faint outline.
 class _Heart extends StatelessWidget {
   const _Heart({
     required this.lit,
@@ -138,27 +194,63 @@ class _Heart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final at = context.at;
-    final dark = onPaper ? at.ink : const Color(0xFF3A0F22);
-    return AtIcon(
+    final line = onPaper ? at.ink : at.ivory;
+    final icon = AtIcon(
       AtIcons.heart,
       size: size,
-      color: lit ? dark : (onPaper ? at.ink : at.ivory).withValues(alpha: .38),
-      blob: lit ? 'a' : null,
-      blobColor: color,
+      color: lit ? line : line.withValues(alpha: onPaper ? .38 : .5),
     );
+    if (!lit) return icon;
+    return CustomPaint(painter: _HeartFill(color), child: icon);
   }
+}
+
+/// The inside of the board's heart (`heart.svg`, on its 24 grid), so the
+/// fill sits exactly in the line.
+class _HeartFill extends CustomPainter {
+  const _HeartFill(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()
+      ..moveTo(12, 19.6)
+      ..cubicTo(6.4, 15.7, 3.8, 12.7, 3.8, 9.2)
+      ..cubicTo(3.8, 7, 5.5, 5.3, 7.6, 5.3)
+      ..cubicTo(9.3, 5.3, 10.8, 6.2, 12, 8)
+      ..cubicTo(13.2, 6.2, 14.7, 5.3, 16.4, 5.3)
+      ..cubicTo(18.5, 5.3, 20.2, 7, 20.2, 9.2)
+      ..cubicTo(20.2, 12.7, 17.6, 15.7, 12, 19.6)
+      ..close();
+    canvas
+      ..scale(size.width / 24)
+      ..drawPath(path, Paint()..color = color);
+  }
+
+  @override
+  bool shouldRepaint(_HeartFill old) => old.color != color;
 }
 
 /// A Kaç Kalp? answer as the scale it was given on: the hearts it gave lit,
 /// the rest a faint outline, no "3 kalp" on screen. Screen readers hear the
 /// number ([heartsLabel]). An old 0 (before 1.0.6) shows every heart faint.
 class HeartsAnswer extends StatelessWidget {
-  const HeartsAnswer({super.key, required this.value, this.size = 20});
+  const HeartsAnswer({
+    super.key,
+    required this.value,
+    this.size = 20,
+    this.onPaper,
+  });
 
   final int value;
 
   /// Width of one heart.
   final double size;
+
+  /// Drawn on paper (ink outlines); null asks the surface around it
+  /// ([AtchaPaperContext.onPaper]), which the board's [AtPaper] does not set.
+  final bool? onPaper;
 
   @override
   Widget build(BuildContext context) {
@@ -181,7 +273,7 @@ class HeartsAnswer extends StatelessWidget {
                   lit: i <= value,
                   size: size,
                   color: lit,
-                  onPaper: context.onPaper,
+                  onPaper: onPaper ?? context.onPaper,
                 ),
               ),
           ],

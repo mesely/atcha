@@ -4,7 +4,7 @@ import 'package:atcha/core/analytics/analytics.dart';
 import 'package:atcha/core/storage/preferences.dart';
 import 'package:atcha/core/supabase/failure.dart';
 import 'package:atcha/core/time/clock.dart';
-import 'package:atcha/design/design.dart' show AtButton;
+import 'package:atcha/features/celebration/celebration.dart';
 import 'package:atcha/features/dates/data/important_dates_repository.dart';
 import 'package:atcha/features/dates/domain/important_date.dart';
 import 'package:atcha/features/dates/presentation/important_dates_screen.dart';
@@ -13,6 +13,7 @@ import 'package:atcha/features/memories/data/memory_repository.dart';
 import 'package:atcha/features/memories/data/photo_picker.dart';
 import 'package:atcha/features/memories/data/photo_processor.dart';
 import 'package:atcha/features/memories/domain/memory.dart';
+import 'package:atcha/features/memories/domain/memory_streak.dart';
 import 'package:atcha/features/memories/presentation/memories_screen.dart';
 import 'package:atcha/features/memories/presentation/memory_detail_screen.dart';
 import 'package:atcha/features/memories/presentation/memory_editor_screen.dart';
@@ -21,6 +22,7 @@ import 'package:atcha/features/memories/presentation/photo_viewer_screen.dart';
 import 'package:atcha/features/session/data/session_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -80,7 +82,7 @@ class SpaceKit {
   /// The memory's conversation (comments and reactions) under the detail.
   final discussion = FakeDiscussionRepository();
 
-  Future<Widget> wrap(Widget child) async {
+  Future<Widget> wrap(Widget child, {List<Override> extra = const []}) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     return ProviderScope(
@@ -96,6 +98,7 @@ class SpaceKit {
         discussionRepositoryProvider.overrideWithValue(discussion),
         analyticsProvider.overrideWithValue(analytics),
         clockProvider.overrideWithValue(() => DateTime(2026, 10, 2, 10)),
+        ...extra,
       ],
       child: child,
     );
@@ -135,13 +138,15 @@ void main() {
       'saving needs a title; a new memory is created in the couple with its photos',
       (tester) async {
         final kit = SpaceKit()..picker.next = [photoBytes, photoBytes];
+        final memoriesBefore = kit.memories.memories.length;
         await pumpSpace(tester, kit, const MemoryEditorScreen());
-        final save = find.widgetWithText(AtButton, 'Kaydet');
-        expect(
-          tester.widget<AtButton>(save).onPressed,
-          isNull,
-          reason: 'nothing to save yet: a title is needed',
-        );
+        // Nothing to save yet: the button says a title is enough, and
+        // nothing is sent.
+        await tester.ensureVisible(find.text('Kaydet'));
+        await tester.tap(find.text('Kaydet'));
+        await tester.pump();
+        expect(find.text('Kaydetmek için bir başlık yeter.'), findsOneWidget);
+        expect(kit.memories.memories, hasLength(memoriesBefore));
 
         await tester.tap(find.bySemanticsLabel('Fotoğraf ekle'));
         await tester.pump();
@@ -167,6 +172,77 @@ void main() {
         expect(kit.analytics.names, contains(AnalyticsEvent.memoryCreated));
       },
     );
+
+    testWidgets(
+      'the first memory of the week: a small party, and the streak grows',
+      (tester) async {
+        Celebrations.enabled = true;
+        addTearDown(() => Celebrations.enabled = false);
+        final kit = SpaceKit();
+        kit.memories.streak = MemoryStreak(
+          weeks: 2,
+          thisWeek: false,
+          weekStart: DateTime(2026, 9, 28),
+          recent: const [false, false, false, true, true, false],
+        );
+        await pumpSpace(tester, kit, const MemoryEditorScreen());
+        await tester.enterText(find.byType(EditableText).first, 'Pazar');
+        await tester.pump();
+        await tester.ensureVisible(find.text('Kaydet'));
+        await tester.tap(find.text('Kaydet'));
+        for (var i = 0; i < 12; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        expect(find.text('Bu hafta da bir anı biriktirdiniz'), findsOneWidget);
+        expect(
+          find.bySemanticsLabel(RegExp('3 haftadır her hafta bir anı')),
+          findsOneWidget,
+          reason: 'the streak grew by this week',
+        );
+        await tester.pump(const Duration(seconds: 5));
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(find.text('Bu hafta da bir anı biriktirdiniz'), findsNothing);
+
+      },
+    );
+
+    testWidgets('a week that already has its memory: no second party', (
+      tester,
+    ) async {
+      Celebrations.enabled = true;
+      addTearDown(() => Celebrations.enabled = false);
+      final kit = SpaceKit();
+      await pumpSpace(tester, kit, const MemoryEditorScreen());
+      await tester.enterText(find.byType(EditableText).first, 'Akşam');
+      await tester.pump();
+      await tester.ensureVisible(find.text('Kaydet'));
+      await tester.tap(find.text('Kaydet'));
+      for (var i = 0; i < 12; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(kit.memories.created, hasLength(1));
+      expect(find.textContaining('hafta'), findsNothing);
+    });
+
+    testWidgets('editing an old memory never throws the party', (tester) async {
+      Celebrations.enabled = true;
+      addTearDown(() => Celebrations.enabled = false);
+      final kit = SpaceKit();
+      kit.memories.streak = MemoryStreak(
+        weeks: 2,
+        thisWeek: false,
+        weekStart: DateTime(2026, 9, 28),
+      );
+      await pumpSpace(tester, kit, const MemoryEditorScreen(memoryId: 'm-1'));
+      await tester.enterText(find.byType(EditableText).first, 'Yeni başlık');
+      await tester.pump();
+      await tester.ensureVisible(find.text('Kaydet'));
+      await tester.tap(find.text('Kaydet'));
+      for (var i = 0; i < 12; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(find.textContaining('hafta'), findsNothing);
+    });
 
     testWidgets(
       'a save that lands before the next frame closes the editor without '
@@ -284,7 +360,11 @@ void main() {
         find.text('Bu fotoğraf açılamadı. Başka bir tane dene.'),
         findsOneWidget,
       );
-      expect(find.text('0/10'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel('Fotoğraf ekle'),
+        findsOneWidget,
+        reason: 'still the empty photo well',
+      );
     });
 
     testWidgets(
@@ -348,7 +428,7 @@ void main() {
       expect(
         find.bySemanticsLabel('Anı ekle'),
         findsOneWidget,
-        reason: 'one + only: the round button at the top',
+        reason: 'one way to add: the card\'s button (no second plus)',
       );
       expect(
         find.byKey(const ValueKey('memories-prompt')),
@@ -358,13 +438,23 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('the memory idea is always there, with a plus; no close', (
-      tester,
-    ) async {
+    testWidgets('the memory idea is always there, with one add button; no '
+        'close', (tester) async {
       final kit = SpaceKit();
       await pumpSpace(tester, kit, const MemoriesScreen());
-      expect(find.byKey(const ValueKey('memories-add')), findsOneWidget);
-      expect(find.text('ANI EKLE'), findsOneWidget);
+      expect(find.byKey(const ValueKey('memories-prompt-add')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('memories-add')),
+        findsNothing,
+        reason: 'the card carries the add; no second plus at the top',
+      );
+      expect(
+        find.bySemanticsLabel('3 haftadır her hafta bir anı'),
+        findsOneWidget,
+        reason: 'this week has one: the streak, said quietly',
+      );
+      expect(find.byKey(const ValueKey('memory-week-add')), findsNothing);
+      expect(find.text('BU HAFTA'), findsOneWidget);
       expect(
         find.text(memorySuggestion('tr', DateTime(2026, 10, 2, 10))),
         findsOneWidget,

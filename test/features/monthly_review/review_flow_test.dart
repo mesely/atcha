@@ -155,7 +155,7 @@ void main() {
     expect(find.text('Ayın özeti'), findsNothing);
     // The month in a few descriptive lines, further down.
     for (final label in [
-      'Bu ayı şöyle gördünüz',
+      'Sorular ve cevaplarınız',
       'Burada farklı yerlerde durmuş olabilirsiniz',
       'Yeniden dönmek istediğiniz',
     ]) {
@@ -353,7 +353,7 @@ void main() {
       );
       expect(
         tester.widget<Text>(key('monthly-seal-caption')).data,
-        'Mühürlendi.',
+        'İkiniz de konuştunuz, kartpostalınız tamam.',
       );
       expect(find.text('Saklayın'), findsOneWidget);
     });

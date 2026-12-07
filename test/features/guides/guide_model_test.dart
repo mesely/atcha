@@ -18,7 +18,6 @@ void main() {
       expect(first.title.resolve('tr'), 'Üç güzel şey');
       expect(first.title.resolve('en'), 'Three good things');
       expect(first.category, GuideCategory.appreciation);
-      expect(first.minutes, 5);
       expect(first.art, 'sparkles');
       expect(first.stepCount, 4);
       expect(first.answerCount, 1);
@@ -44,7 +43,6 @@ void main() {
         'category': 'astrology',
       });
       expect(g.category, GuideCategory.conversation);
-      expect(g.minutes, 0);
       expect(g.art, '');
       expect(g.activeSessionId, isNull);
       expect(GuideCatalog.fromJson(const {}).guides, isEmpty);
@@ -81,7 +79,7 @@ void main() {
       final read = g.steps[0] as ReadStep;
       expect(read.title!.resolve('tr'), 'Nasıl işler?');
       final together = g.steps[1] as TogetherStep;
-      expect(together.timer, const Duration(minutes: 2));
+      expect(together.body.resolve('tr'), isNotEmpty);
       final answer = g.steps[2] as AnswerStep;
       expect(answer.format, AnswerFormat.text);
       expect(answer.itemId, isNull, reason: 'catalog steps carry no item');

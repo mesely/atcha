@@ -11,22 +11,21 @@ import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../../play/presentation/hub/atolye_looks.dart';
 import '../../play/presentation/hub/explore_header.dart';
 import '../../play/presentation/hub/play_visuals.dart';
 import '../../play/presentation/play_format.dart';
+import '../../question/domain/activity_item.dart' show AnswerFormat;
 import '../../session/presentation/session_controller.dart';
 import '../data/guides_repository.dart';
 import '../domain/guide.dart';
 import 'guide_providers.dart';
 import 'journey_bits.dart';
-import 'journey_meta.dart';
 
-/// A guide's intro: its cover on a taped plate with the pair looking over it,
-/// its title and promise, the intro text, how long it takes, how it works, a
-/// preview of the steps (read / together / answer) and one way in: start,
-/// continue, unlock or invite. The server decides what opens
-/// (`premium_required`, `tone_not_enabled`).
+/// A journey's intro: its cover on a taped plate with the pair looking over
+/// it, its title and promise, the intro text, the way it goes (a setup, a
+/// part you say out loud together, your thoughts on what the other said) and
+/// one way in: start, continue or invite. The server decides what opens
+/// (`tone_not_enabled`).
 class GuideScreen extends ConsumerStatefulWidget {
   const GuideScreen({super.key, required this.guideId});
 
@@ -79,30 +78,19 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
     final l10n = context.l10n;
     final at = context.at;
     final catalog = ref.watch(guideCatalogProvider);
-    final progressById = ref.watch(guideProgressProvider);
     final summary = catalog.value?.guide(widget.guideId);
-    final locked = summary?.locked ?? false;
-    // A locked guide's steps stay on the server: don't even ask.
     final guide = catalog.isLoading && summary == null
-        ? null
-        : locked
         ? null
         : ref.watch(guideProvider(widget.guideId));
 
     final error = guide?.error;
-    if (error != null && summary == null) {
+    if (error != null) {
       return _ErrorPage(failure: mapError(error), guideId: widget.guideId);
     }
     final full = guide?.value;
     if (summary == null && full == null) {
       return const AtPage(children: [_IntroSkeleton()]);
     }
-    final refusal = error == null ? null : mapError(error);
-    if (refusal == const BackendFailure(BackendCode.toneNotEnabled)) {
-      return _ErrorPage(failure: refusal!, guideId: widget.guideId);
-    }
-    final isLocked =
-        locked || refusal == const BackendFailure(BackendCode.premiumRequired);
 
     final connected = ref.watch(sessionProvider).value?.isConnected ?? false;
     final title = localized(context, full?.title ?? summary!.title);
@@ -116,32 +104,11 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
     final art = full?.art ?? summary!.art;
     final active = summary?.activeSessionId;
     final failure = _failure;
-    final (object, hue) = journeyLook(category);
+    final (object, hue) = journeyObject(category, art);
     final tone = at.hue(hue);
 
-    // Where you are (open, done, Atcha+): nothing when there is nothing.
-    final meta = JourneyMeta(
-      progress: active == null
-          ? null
-          : progressById[widget.guideId] ??
-                const JourneyProgress(done: 0, total: 0),
-      done: active == null && (summary?.completedCount ?? 0) > 0,
-      locked: isLocked,
-      center: true,
-      wide: true,
-      showBar: true,
-      hue: hue,
-    );
-
     final Widget bottom;
-    if (isLocked) {
-      bottom = AtButton(
-        label: l10n.guideUnlock,
-        kind: AtButtonKind.hue,
-        icon: AtIcons.key,
-        onPressed: () => context.push(Routes.premium(source: 'guide')),
-      );
-    } else if (active != null) {
+    if (active != null) {
       bottom = AtButton(
         label: l10n.guideContinue,
         kind: AtButtonKind.canvas,
@@ -188,7 +155,6 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
             guideId: widget.guideId,
             category: category,
             art: art,
-            height: 170,
             radius: 14,
           ),
         ).atchaEntrance(),
@@ -214,31 +180,26 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 300),
             // Balanced lines: never one word left alone on the last.
-            child: _BalancedText(
+            child: BalancedText(
               subtitle,
               style: AtType.small.copyWith(color: at.ivory2),
             ),
           ),
         ),
-        if (meta.visible) ...[const SizedBox(height: 18), meta],
         // The intro on its taped paper, unless it only says the promise
         // again in more words.
         if (!introRepeats(subtitle, intro)) ...[
-          const SizedBox(height: 28),
+          const SizedBox(height: 24),
           AtPaper(
-            padding: const EdgeInsets.fromLTRB(22, 22, 22, 24),
             tapes: [AtTapeSpec(hue, left: 24, top: -11, tilt: -4, width: 72)],
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AtIcon(AtIcons.quote, size: 22, color: at.ink3),
-                const SizedBox(height: 10),
-                Text(
-                  intro,
-                  style: AtType.lead.copyWith(color: at.ink),
-                  textScaler: AtchaType.displayScaler(context),
-                ),
-              ],
+            child: Text(
+              intro,
+              style: AtType.lead.copyWith(
+                color: at.ink,
+                fontSize: 18,
+                height: 25 / 18,
+              ),
+              textScaler: AtchaType.displayScaler(context),
             ),
           ),
         ],
@@ -337,28 +298,27 @@ class _StepsPreview extends StatelessWidget {
     final l10n = context.l10n;
     final at = context.at;
     final tone = at.hue(hue);
-    // Each question has its own name, by its order among the questions; the
-    // first says how they are answered, the next ones how they are opened.
-    // Every step carries a line under its name, so the rows keep one rhythm.
-    var asked = 0;
-    final labels = <(String, String?)>[
-      for (final step in steps)
+    // The way it goes, never counted: the setup, the part said out loud (by
+    // its own title), then your thoughts on what the other said, each named
+    // by how it is given; the last one says they open side by side. Every
+    // step carries a line under its name, so the rows keep one rhythm.
+    final last = steps.lastIndexWhere((s) => s is AnswerStep);
+    String? titleOf(GuideStep step) =>
+        step.title == null ? null : localized(context, step.title!);
+    final labels = <(String, String)>[
+      for (final (i, step) in steps.indexed)
         switch (step) {
-          AnswerStep() => (
-            l10n.guideStepQuestion('${++asked}'),
-            step.title == null
-                ? (asked == 1 ? l10n.guideStepAnswer : l10n.guideStepAnswerMore)
-                : localized(context, step.title!),
-          ),
           ReadStep() => (
-            stepKindLabel(l10n, step),
-            step.title == null
-                ? l10n.guideStepReadHint
-                : localized(context, step.title!),
+            l10n.guideStepRead,
+            titleOf(step) ?? l10n.guideStepReadHint,
           ),
-          _ => (
-            stepKindLabel(l10n, step),
-            step.title == null ? null : localized(context, step.title!),
+          TogetherStep() => (
+            titleOf(step) ?? l10n.guideStepTogether,
+            l10n.guideStepTogetherHint,
+          ),
+          AnswerStep() => (
+            titleOf(step) ?? answerStepLabel(l10n, step),
+            i == last ? l10n.guideStepAnswerMore : l10n.guideStepAnswerHint,
           ),
         },
     ];
@@ -418,13 +378,11 @@ class _StepsPreview extends StatelessWidget {
                             labels[i].$1,
                             style: AtType.rowTitle.copyWith(color: at.ivory),
                           ),
-                          if (labels[i].$2 case final t?) ...[
-                            const SizedBox(height: 2),
-                            Text(
-                              t,
-                              style: AtType.cap.copyWith(color: at.ivory3),
-                            ),
-                          ],
+                          const SizedBox(height: 2),
+                          Text(
+                            labels[i].$2,
+                            style: AtType.cap.copyWith(color: at.ivory3),
+                          ),
                         ],
                       ),
                     ),
@@ -463,18 +421,24 @@ class _ThreadPainter extends CustomPainter {
   bool shouldRepaint(_ThreadPainter old) => old.color != color;
 }
 
-/// The board's icon of a step by its kind.
+/// The board's icon of a step: by its kind, an answer by how it is given.
 String stepIcon(GuideStep step) => switch (step) {
   ReadStep() => AtIcons.book,
-  TogetherStep() => AtIcons.us,
-  AnswerStep() => AtIcons.edit,
+  TogetherStep() => AtIcons.talk,
+  AnswerStep(hearts: true) => AtIcons.heart,
+  AnswerStep(format: AnswerFormat.text) => AtIcons.edit,
+  AnswerStep(format: AnswerFormat.scale) => AtIcons.star,
+  AnswerStep() => AtIcons.check,
 };
 
-String stepKindLabel(AppLocalizations l10n, GuideStep step) => switch (step) {
-  ReadStep() => l10n.guideStepRead,
-  TogetherStep() => l10n.guideStepTogether,
-  AnswerStep() => l10n.guideStepAnswer,
-};
+/// An answer step's name in the intro: how it is given.
+String answerStepLabel(AppLocalizations l10n, AnswerStep step) =>
+    switch (step) {
+      AnswerStep(hearts: true) => l10n.guideStepAnswerHearts,
+      AnswerStep(format: AnswerFormat.text) => l10n.guideStepAnswerText,
+      AnswerStep(format: AnswerFormat.scale) => l10n.guideStepAnswerScale,
+      AnswerStep() => l10n.guideStepAnswerPick,
+    };
 
 /// Not openable: flirty without both opting in, gone, or a load failure.
 class _ErrorPage extends ConsumerWidget {
@@ -499,8 +463,8 @@ class _ErrorPage extends ConsumerWidget {
           BackendFailure(code: BackendCode.notFound) => JourneyNote(
             title: l10n.guideNotFoundTitle,
             message: l10n.sessionNotFoundBody,
-            actionLabel: l10n.guideBackToGuides,
-            onAction: () => context.go(Routes.guides),
+            actionLabel: l10n.guideLeave,
+            onAction: () => leaveJourney(context),
           ),
           _ => Padding(
             padding: const EdgeInsets.only(top: 32),
@@ -546,61 +510,6 @@ class _IntroSkeleton extends StatelessWidget {
           SkeletonBox(width: 180, height: 12),
         ],
       ),
-    );
-  }
-}
-
-/// Centred text whose lines are as even as they can be at the same line
-/// count (CSS `text-wrap: balance`): the narrowest width that still takes as
-/// few lines as the full width, so the last line never holds a lone word.
-class _BalancedText extends StatelessWidget {
-  const _BalancedText(this.text, {required this.style});
-
-  final String text;
-  final TextStyle style;
-
-  @override
-  Widget build(BuildContext context) {
-    final scaler = MediaQuery.textScalerOf(context);
-    final direction = Directionality.of(context);
-    return LayoutBuilder(
-      builder: (context, c) {
-        final painter = TextPainter(
-          text: TextSpan(text: text, style: style),
-          textAlign: TextAlign.center,
-          textDirection: direction,
-          textScaler: scaler,
-        );
-        int lines(double w) {
-          painter.layout(maxWidth: w);
-          return painter.computeLineMetrics().length;
-        }
-
-        var width = c.maxWidth;
-        if (width.isFinite) {
-          final target = lines(width);
-          if (target > 1) {
-            var lo = width / 2;
-            var hi = width;
-            while (hi - lo > 1) {
-              final mid = (lo + hi) / 2;
-              if (lines(mid) <= target) {
-                hi = mid;
-              } else {
-                lo = mid;
-              }
-            }
-            width = hi.ceilToDouble();
-          }
-        }
-        painter.dispose();
-        return Center(
-          child: SizedBox(
-            width: width.isFinite ? width : null,
-            child: Text(text, textAlign: TextAlign.center, style: style),
-          ),
-        );
-      },
     );
   }
 }

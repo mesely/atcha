@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../../../../design/design.dart';
 import '../../data/history_repository.dart';
 import '../../domain/memory.dart';
+import 'memory_category.dart';
 import 'memory_cover.dart';
 
 /// One dated thing on a Geçmiş page: a memory, or a day on which one of you
@@ -69,11 +70,11 @@ class HistoryPlate extends StatelessWidget {
   final void Function(Memory memory) onOpenMemory;
   final void Function(HistoryDay day) onOpenDay;
 
-  /// The corners of the tiles: none, a photo grid is a wall of squares.
-  static const double radius = 0;
+  /// The corners of the tiles: the cards' own, softened.
+  static const double radius = 18;
 
   /// The gap between tiles.
-  static const double gap = 3;
+  static const double gap = 10;
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +84,7 @@ class HistoryPlate extends StatelessWidget {
     final memory = entry.memory;
     final long = DateFormat.yMMMMd(locale).format(entry.when);
     final title = memory != null
-        ? memory.title
+        ? plateTitle(context, memory)
         : l10n.historyLearnedAbout(partnerName);
     final label = memory != null
         ? l10n.memoriesTileLabel(memory.title, long)
@@ -171,10 +172,12 @@ class HistoryPlate extends StatelessWidget {
           memory != null ? onOpenMemory(memory) : onOpenDay(entry.day!),
       semanticLabel: label,
       excludeChildSemantics: true,
-      borderRadius: BorderRadius.zero,
+      borderRadius: BorderRadius.circular(radius),
       pressScale: context.motion.pressScaleSubtle,
       minSize: Size.zero,
-      builder: (context, state) => ColoredBox(
+      builder: (context, state) => ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: ColoredBox(
         color: hasPhoto ? at.felt : tone.paper,
         child: Stack(
           fit: StackFit.expand,
@@ -213,8 +216,21 @@ class HistoryPlate extends StatelessWidget {
           ],
         ),
       ),
+      ),
     );
   }
+}
+
+/// The words on a memory's tile: its title, else the first words of its
+/// story, else its kind.
+String plateTitle(BuildContext context, Memory m) {
+  final title = m.title.trim();
+  if (title.isNotEmpty) return title;
+  final words = (m.body ?? '').trim().split(RegExp(r'\s+'));
+  if (words.first.isNotEmpty) {
+    return words.length > 5 ? '${words.take(5).join(' ')}…' : words.join(' ');
+  }
+  return memoryCategoryName(context.l10n, m.category);
 }
 
 /// The day over the month on a small dark plate (a plate of ink on a tile
@@ -303,8 +319,8 @@ class _CountPill extends StatelessWidget {
 }
 
 /// The page's tiles by year, newest first: the year as a quiet header, then
-/// its tiles two across (three and four on a wide window), edge to edge, a
-/// hair of canvas between them. Rows are built (and their photos signed and
+/// its tiles two across (three and four on a wide window) with rounded
+/// corners and a little canvas between them. Rows are built (and their photos signed and
 /// decoded) only as they scroll into view.
 class SliverHistoryPlates extends StatelessWidget {
   const SliverHistoryPlates({
@@ -313,7 +329,7 @@ class SliverHistoryPlates extends StatelessWidget {
     required this.partnerName,
     required this.onOpenMemory,
     required this.onOpenDay,
-    this.side = 24,
+    this.side = 0,
   });
 
   final List<PlateEntry> entries;
@@ -321,7 +337,7 @@ class SliverHistoryPlates extends StatelessWidget {
   final void Function(Memory memory) onOpenMemory;
   final void Function(HistoryDay day) onOpenDay;
 
-  /// The inset of the year headers (the tiles themselves reach the edges).
+  /// The inset of the year headers from the tiles' edge.
   final double side;
 
   /// The entries grouped by year, newest first (a day with a saved

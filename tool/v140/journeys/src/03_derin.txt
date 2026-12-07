@@ -1,0 +1,300 @@
+# Sesli Yolculuklar r1 — derin, iletişim, onarım, yanımda, sınırlar, kıskançlık.
+
+== derin
+
+@bit gs_derin_01 thread=cocukluk_halin frame=cocuk_hali score=91
+title: Küçük hâlinle tanışmak
+sub: Biriniz çocukluk hâline bürünsün, diğeri o çocukla ilk kez tanışsın.
+read: Hepimizin içinde hâlâ konuşan küçük bir çocuk var. Bu akşam o çocuk sahneye çıkıyor.
+do: Merhaba küçük | Biriniz küçükken nasılsa öyle konuşsun: neyi severdi, neden korkardı, en büyük hayali neydi. Diğeri o çocukla yeni tanışan sevecen bir büyük gibi sorular sorsun ve ona küçük bir söz versin. Sonra sıra öbürünün küçük hâline geçsin.
+ask text: Onun küçük hâli sana, büyük hâlinin hiç anlatmadığı neyi anlattı?
+
+@bit gs_derin_07 thread=paralel_evren frame=paralel_evren score=91
+title: Başka bir evrende
+sub: Hiç tanışmadığınız bir evrende öbürünün nasıl bir hayat sürdüğünü anlatmaya ne dersiniz?
+read: Bir yerlerde, sizin hiç tanışmadığınız bir evren var. Orada da aynı kişi, aynı gülüşle başka bir hayat sürüyor.
+do: Öbür evren | Biriniz o evrendeki öbürünü anlatsın: hangi şehirde yaşıyor, ne iş yapıyor, akşamları ne yapıyor, ne değişmemiş? Sonra o evrende yollarınızın nasıl kesişeceğini de anlatsın. Ardından sıra öbürüne geçsin.
+ask text: Onun anlattığı evrende sende hiç değişmeyen şey neydi?
+
+@bit gs_derin_09 thread=gumruk_beyani frame=gumruk score=91
+title: Beyan edilecek eşyanız var mı?
+sub: Bu ilişkiye geçmişten yanınızda getirdiklerinizi gümrükte beyan etmeye ne dersiniz?
+read: Herkes bir ilişkiye bavulla gelir: bir korku, bir alışkanlık, aileden kalma bir cümle. Gümrük memuru bu akşam çok meraklı.
+do: Gümrük | Biriniz yolcu olsun ve getirdiklerini beyan etsin: “Bir adet terk edilme korkusu, kişisel kullanım için.” Diğeri memur gibi sorsun: “Bu ne zamandan beri sizde? Yanında başka ne var?” En sonunda hangisinin geçebileceğine, hangisinin hafifletilmesi gerektiğine birlikte karar verilsin. Sonra yolcu değişsin.
+ask text: Onun beyan ettiklerinden hangisini ilk kez duydun?
+
+@bit gs_derin_10 thread=aski_sergisi frame=muze score=90
+title: Bir aşkın eşyaları
+sub: Yıllar sonra bir müzede sergilenecek gündelik eşyalarınızın etiketlerini okumaya ne dersiniz?
+read: Müzelerde sıradan bir kupa bile camın ardında ve altında bir etiketle durur. Etiket, eşyanın sahibini anlatır.
+do: Vitrin | Biriniz küratör olsun; öbürünün gündelik bir eşyasını vitrine koysun ve etiketini sesli okusun: “Mavi kupa. Sahibi her sabah ondan içer, kötü günlerde avuçlarıyla sarardı…” Eşyanın sahibi bir not eklesin. Sonra küratör değişsin.
+ask text: Onun vitrine koyduğu eşyanın etiketinde seni en çok ne duygulandırdı?
+
+@bit gs_derin_11 thread=sesli_kitap_bolumu frame=sesli_kitap score=90
+title: Hayatının sesli kitabı
+sub: Öbürünün hayatından bildiğiniz bir bölümü, sesli kitap anlatıcısı gibi okumaya ne dersiniz?
+read: Sesli kitap anlatıcıları her bölüme bir başlıkla başlar. Karşınızdakinin hayatının da dinlediğiniz bölümleri var.
+do: Bölüm okunuyor | Biriniz öbürünün hayatından ondan dinlediği bir anıyı bölüm başlığıyla okusun: “Bölüm: Bisikletten düştüğü yaz.” Hatırladığı kadarını anlatıcı sesiyle anlatsın; hayatın sahibi eksik yerleri doldursun. Sonra sıra öbürüne geçsin.
+ask text: Onun okuduğu bölümde, hikâyende fark ettiği ve senin hiç düşünmediğin şey neydi?
+
+@full gs_derin_y01 thread=hayat_haritasi frame=tur_rehberi score=91
+title: Hayatımın tur rehberi
+sub: Birbirinizi hayatınızın önemli yerlerinde gezdiren bir tur rehberi olmaya ne dersiniz?
+read: Her hayatın bir haritası var: bir çocukluk sokağı, bir okul bahçesi, bir ilk ev. Bu akşam o haritada tur var.
+do: Tur başlıyor | Biriniz rehber olsun ve öbürünü hayatının önemli bir durağına götürsün: “Sağınızda, küçükken saklandığım bahçeyi görüyorsunuz…” Turist merak ettiği her şeyi sorabilir, bir durak daha isteyebilir.
+do: Rehber değişiyor | Şimdi roller değişsin; öbürü kendi hayatının haritasında bir tur yaptırsın.
+do: Ortak durak | Son olarak sırayla, öbürünü hayatınızda en çok götürmek istediğiniz yeri söyleyebilirsiniz; gerçekte de olur, hayalde de.
+ask text: Onun turunda en çok hangi durakta kalmak isterdin?
+
+@full gs_derin_y02 thread=yaslilik_telefonu frame=yaslilik score=90
+title: Yıllar sonra bir telefon
+sub: Çok yaşlanmış hâlinizle birbirinizi arayıp bugünleri anmaya ne dersiniz?
+read: Yıllar sonra bir akşam, saçlarınız ağarmış, sesleriniz biraz titrek. Telefon çalıyor ve arayan o.
+do: Telefon çalıyor | Biriniz yaşlı hâliyle öbürünü arasın: “Alo? Gözlüğümü bulamadım ama seni aradım.” Diğeri de yaşlı hâliyle açsın ve bugünler anılsın: “Hatırlıyor musun, o zamanlar ne şeyler için kavga ederdik…”
+do: Gençlerin dedikodusu | Şimdi ikiniz de yaşlı hâlinizle bugünkü hâlinizin dedikodusunu yapabilirsiniz: “O zamanlar ne kadar ciddiydik!” Hangi huyunuz sizi güldürürdü, hangi gün hiç unutulmadı?
+do: Bugüne bir tavsiye | Son olarak sırayla, yaşlı hâlinizle öbürünün bugünkü hâline bir tavsiye verebilirsiniz.
+ask text: Onun yaşlı hâlinin bugünkü sana verdiği tavsiye neydi?
+
+== iletisim
+
+@bit gs_iletisim_02 thread=sikayetten_istege frame=sikayet_dilek score=90
+title: Şikâyetten dileğe
+sub: Abartılı bir şikâyeti söyleyip öbürünün onu tatlı bir dileğe çevirmesine ne dersiniz?
+read: “Yine çorabını ortada bırakmışsın!” ile “Çoraplar sepete gitse çok sevinirim” aynı şeyi söyler. Ama biri kalbe dokunur.
+do: Çeviri | Biriniz gerçek ama küçük bir şikâyetini huysuz bir sesle abartarak söylesin. Diğeri aynı şikâyeti önce resmî bir dilekçe gibi, sonra en tatlı hâliyle bir dilek gibi geri söylesin. Sonra sıra öbürünün şikâyetine geçsin.
+ask text: Senin şikâyetini onun dileğe çevirişinde seni en çok ne yumuşattı?
+
+@bit gs_iletisim_04 thread=canli_tercuman frame=ceviri score=91
+title: Canlı tercüman
+sub: Birinizin gizli anlamlı cümlelerini öbürü simultane tercüman gibi anında çevirsin.
+read: “Bir şey yok” bazen “Biraz ilgilen benimle” demektir. Her çiftin kendi gizli dili var.
+do: Simultane çeviri | Biriniz sık kullandığı ama başka bir anlam taşıyan cümleleri söylesin: “Bir şey yok”, “Sen bilirsin”, “Acıktım”. Diğeri hemen tercüman gibi “Tercümesi: …” diye çevirsin. Yanlış çeviride asıl sahibi düzeltsin. Sonra sıra öbürüne geçsin.
+ask text: Onun çevirilerinden hangisi tam isabetti?
+
+@bit gs_iletisim_06 thread=uydurma_dil frame=uydurma_dil score=90
+title: Uydurma dilde dertleşme
+sub: Gerçek bir şeyi uydurma bir dilde anlatıp öbürünün yalnızca tondan anlamasına ne dersiniz?
+read: Kelimeler olmasa da insan çok şey anlatır: tonla, yüzle, ellerle. Bu akşam kelimeler tamamen uydurma.
+do: Tercüme | Biriniz bu haftaki gerçek bir şeyi tamamen uydurma bir dilde anlatsın; ses tonu, yüz ifadesi ve elleri her şeyi taşısın. Diğeri ne anladığını kendi diliyle anlatsın, sonra asıl anlatan gerçeği söylesin. Ardından sıra öbürüne geçsin.
+ask text: Onun uydurma dilinden neyi doğru anladın, en çok neye güldün?
+
+@bit gs_iletisim_07 thread=nedeni_ne frame=neden_avi score=90
+title: Sence neden böyle yapıyorum?
+sub: Bir alışkanlığınızı söyleyip öbürünün onun gizli nedenini bulmaya çalışmasına ne dersiniz?
+read: Bazı alışkanlıkların arkasında hiç sorulmamış bir neden yatar. Kapıyı defalarca kontrol etmek ya da en sevilen lokmayı sona bırakmak gibi.
+do: Neden avı | Biriniz bir alışkanlığını söylesin; diğeri bir yarışmacı gibi şıklar sunsun: biri saçma, biri tatlı, biri gerçekten olabilecek bir neden. Alışkanlığın sahibi doğru şıkkı açıklasın ve asıl hikâyeyi anlatsın. Sonra sıra öbürüne geçsin.
+ask text: Onun alışkanlığının gerçek nedenini duyunca o huyuna nasıl bakıyorsun?
+
+@bit gs_iletisim_08 thread=suflor frame=suflor score=90
+title: Suflör kulübesi
+sub: Zor bir cümlede takılan oyuncuya suflör gibi en yumuşak repliği fısıldamaya ne dersiniz?
+read: Tiyatroda oyuncu repliğini unutunca suflör usulca fısıldar. Hayatta da bazı cümleler boğazda takılır.
+do: Perde | Biriniz söylemesi zor bir şeyi söylemeye çalışan oyuncu olsun: “Bugün biraz kırıldım”, “Bana biraz zaman lazım”, “Bunu gerçekten istiyorum.” Takıldığı yerde diğeri suflör gibi yumuşak bir cümle fısıldasın; oyuncu beğendiğini tekrarlasın. Sonra sahne öbürüne geçsin.
+ask text: Onun fısıldadığı cümlelerden hangisini gerçek hayatta da kullanmak istersin?
+
+@full gs_iletisim_y01 thread=bizim_dilimiz frame=ortak_dil score=90
+title: Sadece bizim dilimiz
+sub: Yalnızca sizin anladığınız kelimeleri hatırlayıp sözlüğe yeni bir ifade eklemeye ne dersiniz?
+read: Her çiftin kendine has kelimeleri, lakapları, şakaları vardır. Bu dil sizin dışınızda kimsede yok.
+do: Sözlük çıkıyor | Sırayla aranızda kullandığınız bir kelimeyi ya da ifadeyi söyleyip nereden çıktığını anlatabilirsiniz. Hikâyesini hatırlamayan olursa diğeri tamamlasın.
+do: Bir sahne | Şimdi bu kelimeleri kalabalık bir sofrada kullanıyormuş gibi kısa bir sahne oynayabilirsiniz; başkaları hiçbir şey anlamasın, siz her şeyi.
+do: Yeni kelime | Son olarak sözlüğe birlikte yeni bir ifade ekleyebilirsiniz: “Şu an konuşamam ama seni çok seviyorum” demenin kısa ve gizli bir yolu.
+ask text: Onun hatırladığı kelimelerden hangisi sana en çok “biz” hissini veriyor?
+
+== onarim_baglanma
+
+@bit gs_onarim_baglanma_02 thread=kavga_spikeri frame=spiker_mac score=90
+title: Tekrar izliyoruz
+sub: Artık gülebildiğiniz küçük bir tartışmayı maç tekrarı gibi anlatmaya ne dersiniz?
+read: Bazı tartışmalar zamanla komik bir anıya dönüşür. Kim haklıydı, artık pek önemli değil.
+do: Maç tekrarı | Artık gülerek hatırladığınız küçük bir tartışmayı seçebilirsiniz. Biriniz spiker gibi anlatsın: “Ve burada kritik bir hamle, poşetin unutulduğu an…” Diğeri yorumcu olarak araya girsin. Sonra roller değişsin.
+ask text: Onun spiker anlatımında seni en çok gülümseten an hangisiydi?
+
+@bit gs_onarim_baglanma_03 thread=ozur_sanati frame=kotu_iyi score=91
+title: Kötü özür, iyi özür
+sub: Önce dünyanın en kötü özrünü, sonra gerçekten iyi bir özrü birbirinize sunmaya ne dersiniz?
+read: “Özür dilerim ama sen de…” diye başlayan özürler hepimize tanıdıktır. İyisini duymak ise bambaşka.
+do: Özür sırası | Biriniz küçük, gerçek bir şey için önce olabildiğince kötü bir özür dilesin; bol bahaneli, bol “ama”lı. Ardından aynı şey için gerçekten iyi bir özür dilesin. Sonra sıra öbürüne geçsin.
+ask text: Onun gerçek özründe sana en çok dokunan cümle hangisiydi?
+
+@bit gs_onarim_baglanma_04 thread=sakinlesme_kodu frame=gizli_kod score=90
+title: Mola kelimesi
+sub: Tartışma kızışınca söylenecek komik bir mola kelimesi bulup denemeye ne dersiniz?
+read: Ses yükselmeye başladığında komik bir kelime bütün havayı değiştirebilir. Mesela “Patlıcan!”
+do: Mola provası | Biriniz önemsiz bir konuda abartılı, sahte bir tartışma başlatsın, diğeri de katılsın. Ortam kızışınca biriniz mola kelimesini söylesin ve ikiniz de duraklasın. Birkaç kelime deneyip en çok güldüreni seçebilirsiniz.
+ask text: Onun önerdiği mola kelimelerinden hangisi sizin olmalı, neden?
+
+@bit gs_onarim_baglanma_05 thread=ic_ses frame=ic_ses score=90
+title: Asıl söylemek istediğim
+sub: Çoktan geçmiş küçük bir gerginliği iç sesleriyle yeniden oynamaya ne dersiniz?
+read: “Sana mı soracağım?” bazen “Çok yoruldum” demektir. İç ses çoğu zaman söyleneni değiştirir.
+do: İç ses | Artık gülümseyerek hatırladığınız küçük bir gerginliği yeniden oynayabilirsiniz. Bu kez her cümleden sonra söyleyen kişi “İç ses:” diye o an asıl hissettiğini eklesin. Sonra sıra öbürüne geçsin.
+ask text: Onun iç sesinden ilk kez duyduğun şey neydi?
+
+@bit gs_onarim_baglanma_06 thread=sicak_soguk_baris frame=sicak_soguk score=91
+title: Sıcak, soğuk, barış
+sub: Biriniz şakadan küssün, öbürü barışmanın yolunu “sıcak-soğuk” oyunuyla bulsun.
+read: Küsen kişiye doğru yaklaşım her insanda farklıdır. Bunu bulmanın en eğlenceli yolu çocukluktaki sıcak-soğuk oyunu olabilir.
+do: Sıcak mı, soğuk mu? | Biriniz şakadan küsmüş gibi yapsın. Diğeri farklı yaklaşımlar denesin: bir şaka, bir soru, bir dokunuş, biraz bekleyiş. Küsen “soğuk”, “ılık”, “sıcak” diye yol göstersin. Sonra roller değişsin.
+ask text: Küstüğünde onun denediği yollardan hangisi seni gerçekten ısıttı?
+
+@bit gs_onarim_baglanma_07 thread=iliski_tamircisi frame=oto_tamirci score=90
+title: Usta, bir tıkırtı var
+sub: Aranızda arada bir çıkan küçük bir tıkırtıyı sanayi ustasına göstermeye ne dersiniz?
+read: Sanayi ustaları sesi dinleyip arızayı bilir: “Rampa çıkarken mi yapıyor, soğukta mı?” Bazı küçük sürtüşmeler de böyle tıkırdar.
+do: Kaputu açalım | Biriniz arabasını getiren müşteri olsun ve aranızda arada bir çıkan küçük bir sürtüşmeyi araba arızası gibi anlatsın: “Aç karnına eve gelince tıkırdıyor.” Diğeri usta gibi dinleyip sorular sorsun ve tamir önersin: “Önce bir yağ değişimi, yani bir tost.” Sonra müşteri değişsin.
+ask text: Onun usta olarak koyduğu teşhis ve önerdiği tamir neydi?
+
+@full gs_onarim_baglanma_y01 thread=var_incelemesi frame=hakem score=90
+title: VAR incelemesi
+sub: Çözülmüş küçük bir tartışmayı öbürünün kamerasından, ağır çekimde izlemeye ne dersiniz?
+read: Maçlarda tartışmalı pozisyonlar yavaş çekimle yeniden izlenir. Bu akşam artık çözülmüş, küçük bir tartışmanız inceleniyor.
+do: Pozisyon | Sırayla, o anı kendi kameranızdan, kısaca ve bol ağır çekimle anlatabilirsiniz. Diğeri araya girmeden izlesin.
+do: Öbür kamera | Şimdi biriniz aynı pozisyonu öbürünün kamerasından anlatsın: “Bu açıdan bakınca, yorgun gelmiş ve bir şey söylemek istiyor…” Doğru yakalanmayan yeri kameranın sahibi düzeltsin. Sonra öbür kamera.
+do: Karar | Son olarak hakem kararını birlikte açıklayabilirsiniz: kimseye kart yok; onun yerine bir centilmenlik jesti ve bir dahaki maç için yeni bir kural.
+ask text: Onun senin kameradan anlattığı hangi an sana anlaşıldığını hissettirdi?
+
+== yanimda
+
+@bit gs_yanimda_01 thread=taraftar_tezahurati frame=tezahurat score=91
+title: Tribün seninle
+sub: Birinizin zorlandığı bir şey için öbürü koca bir tribün gibi tezahürat yapsın.
+read: Zor bir şeyin önünde dururken arkada bağıran bir tribün iyi gelir. Bu akşam tribün tek kişilik ama sesi kocaman.
+do: Tezahürat | Biriniz bu aralar onu zorlayan bir şeyi kısaca anlatsın. Diğeri onun için bir tezahürat uydurup tüm tribün o olmuş gibi bağırsın: adını, gücünü, kazanacağını. Sonra sıra öbürüne geçsin.
+ask text: Onun tezahüratından aklında kalan cümle hangisi?
+
+@bit gs_yanimda_02 thread=gece_radyosu frame=gece_radyosu score=90
+title: Gece yarısı radyosu
+sub: Biriniz gece radyosunun sakin sunucusu, öbürü derdini anlatan dinleyici olsun.
+read: Gece radyolarında sunucunun sesi hep sakindir ve dinleyiciler içini döker. Bu gece hat açık.
+do: Hat açık | Biriniz sıcak sesli bir gece radyosu sunucusu olsun, diğeri programı arayıp bu haftaki küçük bir derdini anlatsın. Sunucu dinlesin, sonra ona bir şarkı ithaf etsin ve nedenini söylesin. Sonra roller değişsin.
+ask text: Onun sana ithaf ettiği şarkı neydi, neden onu seçti sence?
+
+@bit gs_yanimda_03 thread=havaalaninda_mahsur frame=tek_telefon score=90
+title: Tek arama hakkı
+sub: Gece yarısı mahsur kalmış birinin tek aramasında, ne istediğini tahmin etmeye ne dersiniz?
+read: Gece yarısı, uçuşunuz iptal, şarjınız bitmek üzere. Yalnızca bir kez arayabiliyorsunuz.
+do: Tek arama | Biriniz öbürünü arayıp yalnızca durumu anlatsın, ne istediğini söylemesin. Diğeri o an ona en çok neyin iyi geleceğini tahmin edip öyle davransın: yola mı çıkar, sakinleştirir mi, plan mı kurar, güldürür mü? Arayan sonra gerçekte ne istediğini söylesin. Sonra roller değişsin.
+ask text: Onun tahmini, senin o an gerçekten istediğine ne kadar yakındı?
+
+@bit gs_yanimda_04 thread=yuk_tarifi frame=veteriner score=90
+title: Sırtımdaki fil
+sub: Bu haftaki yükünüzü bir hayvan gibi tarif edip öbürünü veteriner yapmaya ne dersiniz?
+read: Bazı haftalar sırtımızda uykulu bir fil taşıyor gibiyizdir. Ona bir isim koymak bile biraz hafifletir.
+do: Muayene | Biriniz bu haftaki yükünü bir hayvan gibi tarif etsin: ne kadar ağır, ne zaman kıpırdıyor, neyle besleniyor? Diğeri şefkatli bir veteriner gibi muayene etsin ve bakım önersin: “Bu fil akşamları yürüyüşe çıkmak istiyor, ben de gelirim.” Sonra sıra öbürüne geçsin.
+ask text: Onun veteriner olarak yüküne önerdiği bakım neydi?
+
+@bit gs_yanimda_06 thread=teselli_sanati frame=kotu_iyi score=90
+title: Teselli, kötüsü ve iyisi
+sub: Önce dünyanın en kötü tesellisini, sonra gerçekten iyi gelecek olanı söylemeye ne dersiniz?
+read: “Boş ver, daha kötüleri var” hiç kimseyi rahatlatmamıştır. Ama doğru cümle insanın içini ısıtır.
+do: Teselli sırası | Biriniz küçük, gerçek bir dert anlatsın. Diğeri önce en kötü teselliyi versin; ikiniz de güldükten sonra gerçekten iyi gelecek olanı söylesin. Sonra sıra öbürüne geçsin.
+ask text: Onun gerçek tesellisinden aklında kalan cümle hangisi?
+
+@bit gs_yanimda_07 thread=gorev_kontrol frame=gorev_kontrol score=91
+title: Houston, bir sorunumuz var
+sub: Biriniz uzaydaki astronot, öbürü sakin sesli görev kontrol merkezi olsun.
+read: Uzayda bir şey ters gidince astronot telsize sarılır ve dünyadan sakin bir ses cevap verir. Bu akşam o ses sizde.
+do: Telsiz | Biriniz astronot olsun ve bu haftaki küçük bir arızasını cızırtılı telsiz sesiyle bildirsin: “Houston, motivasyon motoru tekliyor.” Diğeri görev kontrol gibi sakin ve adım adım yol göstersin: “Anlaşıldı. Önce oksijen: bir bardak su.” Sonra roller değişsin.
+ask text: Onun görev kontrolden verdiği hangi talimat seni gerçekten rahatlattı?
+
+@full gs_yanimda_y01 thread=zor_gun_provasi frame=yeniden_cekim score=91
+title: Kötü bir günün provası
+sub: Kötü bir günün akşamını canlandırıp o an gerçekten neyin iyi geldiğini bulmaya ne dersiniz?
+read: Kötü bir günün akşamı, eve gelen kişinin ne istediği her zaman belli olmaz. Prova etmek bunu görmenin güzel bir yolu.
+do: Kapıdan giriş | Biriniz çok kötü bir gün geçirmiş gibi “eve” gelsin. Diğeri genelde nasıl karşılıyorsa öyle karşılasın: sorular, öneriler, bir çay.
+do: Yeniden çekim | Şimdi kötü gün geçiren kişi gerçekten neye ihtiyacı olduğunu söylesin: belki sessizlik, belki bir sarılma, belki dertleşmek. Sahne bu kez öyle oynansın.
+do: Sıra öbüründe | Sonra roller değişsin ve aynı sahne öbürünün kötü günü için oynansın.
+ask text: Onun kötü gününde gerçekten ihtiyaç duyduğu şey seni şaşırttı mı?
+
+== sinirlar
+
+@bit gs_sinirlar_01 thread=kapi_tabelasi frame=tabela score=90
+title: Kapıdaki tabela
+sub: Farklı ruh hâllerinizde kapınıza asacağınız tabelaları sesli okumaya ne dersiniz?
+read: Otel kapılarındaki “Rahatsız etmeyin” tabelası bazen yetmez. Sizin tabelalarınız biraz daha ayrıntılı olabilir.
+do: Tabela okuması | Biriniz farklı ruh hâllerinde kapısına asacağı tabelaları okusun: “Rahatsız etmeyin, ama çay getirebilirsiniz.” “Sessizlik lazım, yanıma oturmak serbest.” Diğeri hangi tabelada nasıl davranacağını söylesin. Sonra sıra öbürüne geçsin.
+ask text: Onun tabelalarından hangisi sana en çok yol gösterdi?
+
+@bit gs_sinirlar_02 thread=seytan_melek frame=seytan_melek score=90
+title: Omzumdaki melek
+sub: Sofrada titreyen telefona bakıp bakmamayı omuzdaki şeytanla meleğe tartıştırmaya ne dersiniz?
+read: Akşam yemeği, telefon titriyor. Bir omuzda “Bir bakıver” diyen şeytan, öbüründe “Gözleri sende” diyen melek.
+do: Omuz omuza | Biriniz sofradaki kişi olsun; diğeri omuzdaki sesleri sırayla oynasın: önce şeytan olup onu telefona baktırmaya çalışsın, sonra melek olup karşısındakine döndürsün. Sofradaki kişi hangisine uyduğunu söylesin. Sonra roller değişsin; en sonda ikinize ait tatlı bir “buradayım” işareti bulabilirsiniz.
+ask text: Onun meleğinin söylediği hangi cümle sana en çok iyi geldi?
+
+@bit gs_sinirlar_06 thread=gece_yarisi_misafir frame=gece_kapisi score=90
+title: Gece yarısı kapı çalarsa
+sub: Bir arkadaşın gece yarısı habersiz gelmesini canlandırıp kapıdaki kararı görmeye ne dersiniz?
+read: Gece yarısı kapı çalıyor; bir arkadaşınız ağlamaklı ve kalacak yer arıyor. Ama yarın sizin de erken bir işiniz var.
+do: Kapıda | Biriniz o arkadaşı canlandırsın, diğeri kapıyı açan kişi olsun ve gerçekten ne yapacaksa yapsın: hem arkadaşı kırmadan hem de ikinizin yarınını koruyarak. Sonra roller değişsin ve öbürü kapıyı açsın.
+ask text: Onun kapıdaki kararında seni en çok ne rahatlattı?
+
+@bit gs_sinirlar_07 thread=tapu_dairesi frame=tapu score=91
+title: Tapu dairesi
+sub: Evdeki küçük alanlarınızı tapu memuruna tescil ettirmeye ne dersiniz?
+read: Her evde kimsenin yazmadığı tapular vardır: koltuğun sol köşesi, sabahın ilk sessizliği, dolabın üst rafı.
+do: Tescil | Biriniz tapu memuru olsun, öbürü kendi “arsalarını” tescil ettirsin: hangi köşe, hangi zaman dilimi, hangi eşya onun. Memur resmî sorular sorsun: “Bu arsada başkasına geçiş hakkı var mı? Çayla girilirse?” Sonra memur değişsin.
+ask text: Onun tescil ettirdiği alanlardan hangisini ilk kez öğrendin?
+
+@bit gs_sinirlar_08 thread=menajer_aciklamasi frame=menajer score=90
+title: Sanatçım bu akşam
+sub: Biriniz öbürünün menajeri olup onun adına sınırlarını basına açıklasın.
+read: Ünlülerin menajerleri hep aynı ciddiyetle konuşur: “Sanatçımız bu akşam röportaj vermiyor.” Sizin evde de bir sanatçı var.
+do: Açıklama | Biriniz öbürünün menajeri olsun ve onun adına açıklama yapsın: “Sanatçım işten dönünce ilk anlarda soru almıyor, ama sarılma kabul ediyor.” Sanatçı yanından düzeltmeler fısıldasın. Sonra menajer değişsin.
+ask text: Onun senin adına söylediği hangi sınır tam isabetti?
+
+@full gs_sinirlar_y01 thread=bizim_anayasamiz frame=meclis score=90
+title: Bizim anayasamız
+sub: Kendi alanınızla ilgili maddeleri bir meclis oturumunda önerip oylamaya ne dersiniz?
+read: Her evin yazılmamış kuralları vardır. Bu akşam meclis toplanıyor ve kurallar sesli yazılıyor.
+do: Önerge | Biriniz kürsüye çıkıp kendi alanıyla ilgili bir madde önersin: “Madde: Sabah kahvesinden önce kimse kimseye soru sormaz.” Neden önemli olduğunu da anlatsın.
+do: Muhalefet şerhi | Diğeri söz alıp maddeyi desteklesin ya da tatlı bir şerh düşsün: “Hafta sonları kahve uzun sürdüğü için madde esnetilmeli.” Sonra kendi maddesini sunsun.
+do: Oylama | Son olarak maddeleri oylayabilirsiniz; kabul edilenleri resmî bir sesle okumak da size kalmış.
+ask text: Onun önerdiği maddelerden hangisi seni en çok düşündürdü ya da güldürdü?
+
+== kiskanclik
+
+@bit gs_kiskanclik_01 thread=yesil_gozlu_canavar frame=canavar score=91
+title: Yeşil gözlü canavar
+sub: Kıskançlığınızı küçük bir canavar gibi konuşturup öbürünün onu yatıştırmasına ne dersiniz?
+read: Herkesin içinde ara sıra uyanan küçük, yeşil gözlü bir canavar vardır. Bu akşam ona ses veriyorsunuz.
+do: Canavar konuşuyor | Biriniz kendi kıskançlık canavarının sesiyle konuşsun: neye kızar, ne zaman uyanır, ne duyunca yatışır? Diğeri o canavarla konuşup onu sakinleştirmeye çalışsın. Sonra öbürünün canavarı söz alsın.
+ask text: Onun senin canavarına söylediği hangi söz onu gerçekten yatıştırdı?
+
+@bit gs_kiskanclik_03 thread=en_sacma_kiskanclik frame=yarisma score=90
+title: En saçma kıskançlığım
+sub: Yaşadığınız en saçma kıskançlığı bir yarışma programında itiraf etmeye ne dersiniz?
+read: Bir kedinin kucağa tercih edilmesi, bir garsonun gülümsemesi, bir şarkıcının posteri. Saçma kıskançlıklar en tatlılarıdır.
+do: İtiraf koltuğu | Biriniz coşkulu bir yarışma sunucusu olsun ve öbürünü itiraf koltuğuna davet etsin. Koltuktaki kişi en saçma kıskançlığını anlatsın; sunucu efekt seslerini de yaparak yorumlasın. Sonra koltuk değişsin.
+ask text: Onun itirafında seni en çok güldüren ayrıntı neydi?
+
+@bit gs_kiskanclik_05 thread=tatli_rakip frame=rakip_konusuyor score=90
+title: Rakibim bir börek
+sub: Tatlı tatlı kıskandığınız “rakibi” öbürüne oynatıp onunla yüzleşmeye ne dersiniz?
+read: Bazı rakipler çok masumdur: bir kedi, bir telefon, bir dizi karakteri, annenin börekleri. Ama yine de insan biraz kıskanır.
+do: Yüzleşme | Biriniz öbürünün hayatında tatlı tatlı kıskandığı bir şeyi söylesin. Diğeri o “rakibi” canlandırıp kendini savunsun: “Ben sadece bir börekim, beni de anlayın.” Sonra rolünden çıkıp karşısındakine o rakipten daha önemli olduğunu kendi cümlesiyle söylesin. Ardından sıra öbürüne geçsin.
+ask text: Rakibi oynadıktan sonra onun sana söylediği cümle neydi?
+
+@bit gs_kiskanclik_07 thread=kiskanclik_recetesi frame=doktor score=90
+title: Doktor, bende kıskançlık var
+sub: Biriniz kıskançlık şikâyetiyle gelen hasta, öbürü tatlı bir reçete yazan doktor olsun.
+read: Belirtiler tanıdık: göğüste hafif bir sıkışma, telefona fazla bakma, kaşlarda çatılma. Neyse ki doktor çok anlayışlı.
+do: Muayene | Biriniz hasta olsun ve en son neyi kıskandığını belirtileriyle anlatsın. Diğeri doktor olarak dinlesin, sonra bir reçete yazsın: “Akşamları bol sarılma, gerektiğinde sesli mesaj.” Sonra muayene sırası öbürüne geçsin.
+ask text: Onun sana yazdığı reçetede en çok hangi ilaç hoşuna gitti?
+
+@bit gs_kiskanclik_09 thread=kiskanclik_dublaji frame=dublaj score=91
+title: Dublaj stüdyosu
+sub: Bir kıskançlık sahnesini önce dramatik, sonra sakin bir çift gibi seslendirmeye ne dersiniz?
+read: Dizilerde kıskançlık sahneleri hep aynıdır: kapı çarpar, bardak kırılır, müzik yükselir. Dublaj stüdyosunda her şey değişebilir.
+do: Kayıt | Biriniz telefonda gelen geç bir mesajla başlayan bir dizi sahnesini en dramatik hâliyle seslendirsin. Sonra diğeri aynı sahneyi birbirine güvenen bir çiftin sakin, tatlı replikleriyle yeniden dublajlasın. Ardından sahne değişsin.
+ask text: Onun ikinci dublajdaki repliklerinden hangisi gerçek hayatta da işe yarar?
+
+@full gs_kiskanclik_y01 thread=senaryo_odasi frame=senaryo_odasi score=90
+title: Senaryo odası
+sub: Hafif bir kıskançlık anınızı, bir dizinin senaristleri gibi yeniden yazmaya ne dersiniz?
+read: Senaristler bir sahneyi yazarken karakterin içinden geçenleri de bilir. Bu akşam sahnenin karakterleri sizsiniz.
+do: Olay | Biriniz artık gülümseyerek hatırladığınız hafif bir kıskançlık anını anlatıcı sesiyle kısaca anlatsın. Diğeri yalnızca dinlesin.
+do: Karakterin iç sesi | Şimdi diğeri, o sahnedeki öbürünün iç sesini yazsın ve sesli okusun: “O an içinden şöyle geçti…” Sahnenin sahibi düzeltsin ya da onaylasın.
+do: Final sahnesi | Son olarak sahnenin güven veren finalini birlikte yazıp oynayabilirsiniz: kim neyi söylüyor, hangi dokunuşla bitiyor. Sonra isterseniz sıra öbürünün anısına gelebilir.
+ask text: Onun senin karakterine yazdığı iç ses, o an hissettiğine ne kadar yakındı?

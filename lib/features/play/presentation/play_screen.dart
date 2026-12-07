@@ -15,7 +15,6 @@ import '../../dates/presentation/ideas/date_ideas_controller.dart';
 import '../../duel/duel_data.dart';
 import '../../guides/presentation/guide_providers.dart';
 import '../../monthly_review/presentation/review_entry.dart';
-import '../../premium/data/entitlement_repository.dart';
 import '../../quiz/quiz_data.dart';
 import '../../quiz/quiz_entry.dart';
 import '../../session/presentation/session_controller.dart';
@@ -44,8 +43,7 @@ import 'solo_round_screen.dart';
 /// games before "Tüm oyunlar", one suggestion in the band. Every row and card
 /// is one whole target of 48 pt or more (Fitts). The time capsule lives on
 /// Biz, not here. No counts, minutes or kinds of round
-/// anywhere on the page. Nothing here competes with Today; locked things read
-/// as locked and lead to the paywall only from themselves.
+/// anywhere on the page. Nothing here competes with Today.
 class PlayScreen extends ConsumerStatefulWidget {
   const PlayScreen({super.key, this.section});
 
@@ -90,15 +88,11 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
     BuildContext context, {
     required List<GameFamily> games,
     required double side,
-    required bool locked,
-    required bool plus,
   }) {
     final l10n = context.l10n;
     final shown = _allFamilies ? games : games.take(_glance).toList();
     final more = !_allFamilies && games.length > _glance;
-    // Your own question is a row like the games, the last of them; a plain
-    // Atcha+ badge on it until you have Plus (it never competes with "Oyna").
-    final askLocked = locked || !plus;
+    // Your own question is a row like the games, the last of them.
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: side),
       child: Column(
@@ -108,23 +102,13 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
           for (var i = 0; i < shown.length; i++)
             FamilyRow(
               game: shown[i],
-              locked: locked,
-              onPressed: () => context.push(
-                locked
-                    ? Routes.premium(source: 'explore_family')
-                    : Routes.game(shown[i].id),
-              ),
+              onPressed: () => context.push(Routes.game(shown[i].id)),
             ),
           Semantics(
             button: true,
             container: true,
-            label: [
-              l10n.exploreAskTitle,
-              if (askLocked) l10n.atchaPlus,
-            ].join('. '),
-            onTap: () => context.push(
-              askLocked ? Routes.premium(source: 'explore_ask') : Routes.ask,
-            ),
+            label: l10n.exploreAskTitle,
+            onTap: () => context.push(Routes.ask),
             child: ExcludeSemantics(
               child: AtRow(
                 key: const ValueKey('explore-ask'),
@@ -133,15 +117,8 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
                 // Your own words: a speech bubble (the bell is for
                 // notifications).
                 icon: AtIcons.talk,
-                // Inset like the chevrons of the rows above it, so the
-                // right edges line up.
-                trailing: askLocked ? const PlusTrailing() : null,
                 divider: false,
-                onPressed: () => context.push(
-                  askLocked
-                      ? Routes.premium(source: 'explore_ask')
-                      : Routes.ask,
-                ),
+                onPressed: () => context.push(Routes.ask),
               ),
             ),
           ),
@@ -163,7 +140,6 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
     final session = ref.watch(sessionProvider).value;
     final catalog = ref.watch(playCatalogProvider);
     final l10n = context.l10n;
-    final at = context.at;
     final side = hubSide(context);
 
     Future<void> refresh() async {
@@ -183,7 +159,6 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
     }
 
     final connected = session?.isConnected ?? false;
-    final locked = ref.watch(exploreLockedProvider);
     final data = catalog.value;
     Widget padded(Widget child) => Padding(
       padding: EdgeInsets.symmetric(horizontal: side),
@@ -226,33 +201,6 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
           ),
           _TopicsShelf(side: side),
         ] else ...[
-          if (locked) ...[
-            const SizedBox(height: AtchaSpace.lg),
-            padded(
-              AtPaper(
-                padding: const EdgeInsets.fromLTRB(22, 20, 22, 18),
-                tapes: const [AtTapeSpec(AtHue.cini, right: 28, tilt: 4)],
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.exploreLockedTitle,
-                      style: AtType.lead.copyWith(
-                        color: at.ink,
-                        fontSize: 22,
-                        height: 27 / 22,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      l10n.exploreLockedBody,
-                      style: AtType.small.copyWith(color: at.ink2),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
           // The month's review (it draws nothing outside its last five days
           // and carries its own margins), then the next step: a topic, its
           // stars, one tap to play. Haftanın Quizi heads the page until this
@@ -262,22 +210,14 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
           const SizedBox(height: 12),
           padded(const TodayTopicContinue()),
           const SizedBox(height: 9),
-          padded(BondHero(locked: locked)),
+          padded(const BondHero()),
           _TopicsShelf(side: side),
-          _quick(
-            context,
-            games: games,
-            side: side,
-            locked: locked,
-            plus: data.isPremium,
-          ),
+          _quick(context, games: games, side: side),
         ],
         _Together(
           connected: connected,
           side: side,
           deepKey: _deepKey,
-          catalog: data,
-          locked: locked,
           yearSeason: yearSeason,
         ),
         // The page ends with the two of you lying on a blanket.
@@ -339,22 +279,17 @@ class _Together extends ConsumerWidget {
     required this.connected,
     required this.side,
     required this.deepKey,
-    required this.catalog,
-    required this.locked,
     required this.yearSeason,
   });
 
   final bool connected;
   final double side;
   final GlobalKey deepKey;
-  final PlayCatalog catalog;
-  final bool locked;
   final bool yearSeason;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final at = context.at;
     Widget inset(Widget child) => Padding(
       padding: EdgeInsets.symmetric(horizontal: side),
       child: child,
@@ -396,20 +331,9 @@ class _Together extends ConsumerWidget {
             ),
           ],
         ],
-        // The page's last band: the free plan's one line (only here, never
-        // again on a game's page), then the couple, a section's gap below
-        // the cards like every other band.
-        if (connected && !catalog.isPremium && !locked) ...[
-          const SizedBox(height: atchaSectionGap),
-          inset(
-            Text(
-              l10n.playFreeNote(catalog.freeGamesPerDay),
-              textAlign: TextAlign.center,
-              style: AtType.cap.copyWith(color: at.ivory3),
-            ),
-          ),
-        ] else
-          const SizedBox(height: atchaSectionGap - AtchaSpace.xl),
+        // Then the couple, a section's gap below the cards like every other
+        // band.
+        const SizedBox(height: atchaSectionGap - AtchaSpace.xl),
       ],
     );
   }
@@ -609,11 +533,7 @@ class _TopicsShelf extends ConsumerWidget {
           packs: packs,
           bondOf: (p) =>
               TopicBond(together: bonds[p.id] ?? 0, total: p.questionCount),
-          onSelected: (p) => context.push(
-            p.locked
-                ? Routes.premium(source: 'explore_topic')
-                : Routes.theme(p.id),
-          ),
+          onSelected: (p) => context.push(Routes.theme(p.id)),
         ),
       ],
     );

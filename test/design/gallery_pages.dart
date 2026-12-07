@@ -103,7 +103,7 @@ class ButtonsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return GalleryScaffold(
       title: 'Butonlar',
-      lead: 'Primary · secondary · tertiary · destructive · premium',
+      lead: 'Primary · secondary · tertiary · destructive',
       children: [
         const AtchaButton.primary(label: 'Cevapla', onPressed: _noop),
         _gap,
@@ -122,12 +122,6 @@ class ButtonsPage extends StatelessWidget {
         _gap,
         const Center(
           child: AtchaButton.tertiary(label: 'Şimdilik geç', onPressed: _noop),
-        ),
-        _gap,
-        const AtchaButton.premium(
-          label: 'Atcha+ ile devam et',
-          icon: AtchaIcons.sparkle,
-          onPressed: _noop,
         ),
         _section,
         const _Label('Yükleniyor · pasif'),

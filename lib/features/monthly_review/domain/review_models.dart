@@ -316,10 +316,16 @@ class MonthlyCard {
     this.topic,
     this.plan = const [],
     this.sealedAt,
+    this.myAnswers = const [],
+    this.theirAnswers = const [],
   });
 
   factory MonthlyCard.fromJson(Map<String, Object?> json) {
     final month = DateTime.parse(json['month']! as String);
+    final answers = [
+      for (final a in (json['answers'] as List?) ?? const [])
+        if (a is Map) a.cast<String, Object?>(),
+    ];
     return MonthlyCard(
       id: json['id']! as String,
       month: DateTime.utc(month.year, month.month),
@@ -345,6 +351,14 @@ class MonthlyCard {
               text: p['text']! as String,
             ),
       ],
+      myAnswers: [
+        for (final a in answers)
+          if (a['mine'] == true) ReviewAnswer.fromJson(a),
+      ],
+      theirAnswers: [
+        for (final a in answers)
+          if (a['mine'] != true) ReviewAnswer.fromJson(a),
+      ],
     );
   }
 
@@ -363,6 +377,11 @@ class MonthlyCard {
   final List<String> plan;
   final List<CardWord> words;
   final List<CardPromise> promises;
+
+  /// The month's questions both of you answered and shared, once the answers
+  /// opened: yours and your partner's (the promises are [promises]).
+  final List<ReviewAnswer> myAnswers;
+  final List<ReviewAnswer> theirAnswers;
 
   String get monthKey => ReviewWindow.monthKeyOf(month);
   bool get sealed => seal == SealLevel.full;

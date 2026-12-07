@@ -19,6 +19,7 @@ import '../../session/presentation/session_controller.dart';
 import '../data/history_repository.dart';
 import '../domain/memory.dart';
 import '../domain/memory_albums.dart';
+import '../domain/memory_streak.dart';
 import 'answer_echo.dart';
 import 'memory_providers.dart';
 import 'memory_resurfacing.dart';
@@ -26,6 +27,7 @@ import 'memory_suggestions.dart';
 import 'widgets/history_plates.dart';
 import 'widgets/history_widgets.dart';
 import 'widgets/memory_albums_shelf.dart';
+import 'widgets/memory_week.dart';
 
 /// Geçmiş (the board's frame): "Geçmiş" and the plus, a line under it, the
 /// taped "Bir an ekleyin" paper with the pair, then the months with their
@@ -75,6 +77,7 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
     final session = ref.watch(sessionProvider).value;
     final partnerName = session?.partner?.firstName;
     final memories = async.value;
+    final streak = ref.watch(memoryStreakProvider).value;
 
     Future<void> add() async {
       await context.push(Routes.newMemory);
@@ -85,14 +88,15 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
         ..invalidate(memoriesProvider)
         ..invalidate(historyProvider)
         ..invalidate(savedItemsProvider)
-        ..invalidate(memoryResurfacingProvider);
+        ..invalidate(memoryResurfacingProvider)
+        ..invalidate(memoryStreakProvider);
       await ref
           .read(memoriesProvider.future)
           .catchError((Object _) => const <Memory>[]);
     }
 
-    // The page in three parts: what sits in the gutter above the tiles, the
-    // tiles (edge to edge), and what follows them.
+    // The page in three parts: what sits above the tiles, the tiles, and
+    // what follows them.
     final List<Widget> lead;
     Widget? plates;
     var tail = <Widget>[];
@@ -126,7 +130,7 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
                 if (album.contains(m, start)) m,
             ];
       lead = [
-        SliverToBoxAdapter(child: _PromptPaper(onAdd: add)),
+        SliverToBoxAdapter(child: _WeekTop(streak: streak, onAdd: add)),
         const SliverToBoxAdapter(child: AnswerEchoPaper()),
         if (rewindAlbum != null)
           SliverToBoxAdapter(
@@ -234,12 +238,16 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
               title: l10n.navTimeline,
               side: gutter,
               leading: const BellTopButton(scope: 'timeline'),
-              trailing: AtIconButton(
-                AtIcons.plus,
-                key: const ValueKey('memories-add'),
-                semanticLabel: l10n.memoriesAdd,
-                onPressed: add,
-              ),
+              // The card below carries the one way to add; the plus stands
+              // in only while there is no card yet.
+              trailing: memories == null
+                  ? AtIconButton(
+                      AtIcons.plus,
+                      key: const ValueKey('memories-add'),
+                      semanticLabel: l10n.memoriesAdd,
+                      onPressed: add,
+                    )
+                  : null,
             ),
             SliverPadding(
               padding: EdgeInsets.symmetric(horizontal: gutter),
@@ -250,11 +258,10 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
                 ],
               ),
             ),
-            // The tiles reach the edges of the screen (on a wide window, the
-            // edges of the column).
+            // The tiles keep the cards' margins.
             if (plates != null)
-              SliverReadable(
-                maxWidth: width < AtchaSpace.hub ? width : AtchaSpace.hub,
+              SliverPadding(
+                padding: EdgeInsets.symmetric(horizontal: gutter),
                 sliver: plates,
               ),
             SliverPadding(
@@ -273,59 +280,22 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
   }
 }
 
-/// The memory idea at the top of Geçmiş: a different line every eight hours
-/// on a taped paper with the pair reading their album. Pressing it adds.
-class _PromptPaper extends ConsumerWidget {
-  const _PromptPaper({required this.onAdd});
+/// The top of Geçmiş: the week's card, with the day's memory idea.
+class _WeekTop extends ConsumerWidget {
+  const _WeekTop({required this.streak, required this.onAdd});
 
+  final MemoryStreak? streak;
   final VoidCallback onAdd;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final at = context.at;
-    final suggestion = memorySuggestion(
+  Widget build(BuildContext context, WidgetRef ref) => MemoryWeekCard(
+    streak: streak,
+    suggestion: memorySuggestion(
       Localizations.localeOf(context).languageCode,
       ref.read(clockProvider)(),
-    );
-    return AtPaper(
-      key: const ValueKey('memories-prompt'),
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-      tapes: const [AtTapeSpec(AtHue.kraft, right: 26, tilt: 4)],
-      onPressed: onAdd,
-      semanticLabel: '$suggestion ${l10n.memoriesAdd}',
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AtEyebrow(l10n.memoriesPromptEyebrow, onPaper: true),
-                const SizedBox(height: 4),
-                Text(
-                  suggestion,
-                  maxLines: 4,
-                  overflow: TextOverflow.ellipsis,
-                  style: AtType.lead.copyWith(
-                    fontSize: 18,
-                    height: 23 / 18,
-                    color: at.ink,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 12),
-          // The pair reading their album: art beside the words, never on them.
-          Image.asset(
-            AtchaLove.album.asset,
-            height: 84,
-            excludeFromSemantics: true,
-          ),
-        ],
-      ),
-    );
-  }
+    ),
+    onAdd: onAdd,
+  );
 }
 
 /// No memories yet: the same taped paper, larger, with the album scene and

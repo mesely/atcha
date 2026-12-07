@@ -21,7 +21,8 @@ class TodayTopicContinue extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final item = ref.watch(todayControllerProvider).value?.payload.item;
+    final payload = ref.watch(todayControllerProvider).value?.payload;
+    final item = payload?.item;
     final packId = item?.packId;
     if (item == null || packId == null || !item.status.revealed) {
       return const SizedBox.shrink();
@@ -32,18 +33,26 @@ class TodayTopicContinue extends ConsumerWidget {
     }
     final l10n = context.l10n;
     final lang = Localizations.localeOf(context).languageCode;
-    final title = l10n.exploreContinueTitle(pack.title.resolve(lang));
+    // What the day is about, as Today says it; the topic's name under it.
+    final topic = payload?.topic;
+    final name = l10n.exploreContinueTitle(pack.title.resolve(lang));
+    final line = topic != null && topic.id == packId
+        ? topic.describe(lang)
+        : null;
+    final title = line ?? name;
+    final meta = line == null ? null : name;
     final (object, hue) = topicSticker(packId);
     return Padding(
       padding: const EdgeInsets.only(bottom: 18),
       child: AtchaPressable(
         key: const ValueKey('explore-continue'),
         onPressed: () => unawaited(context.push(Routes.theme(packId))),
-        semanticLabel: title,
+        semanticLabel: [title, ?meta].join('. '),
         excludeChildSemantics: true,
         scaleOnPress: false,
         builder: (context, _) => AtRow(
           title: title,
+          meta: meta,
           hue: hue,
           object: object,
           divider: false,

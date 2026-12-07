@@ -23,9 +23,6 @@ enum AtchaButtonVariant {
 
   /// Restrained: terracotta ink on a veil, never a filled red block.
   destructive,
-
-  /// Champagne, for premium only (the paywall's purchase action).
-  premium,
 }
 
 /// Pill button. 56 dp (44 dp [compact]), full width by default (except
@@ -33,8 +30,8 @@ enum AtchaButtonVariant {
 ///
 /// **Why ivory for primary:** on deep wine the ivory pill is the highest
 /// contrast surface on the screen (17:1 ink), it reads as the same material
-/// as the paper card it acts on, and it leaves rose free to mean "partner"
-/// and champagne to mean "premium". A rose pill would compete with both.
+/// as the paper card it acts on, and it leaves rose free to mean "partner".
+/// A rose pill would compete with it.
 ///
 /// States: pressed (sinks to 0.97, springs back), focused (ring), disabled
 /// (a muted veil, label at 45 %), loading (a fine spinner replaces the
@@ -111,20 +108,6 @@ class AtchaButton extends StatelessWidget {
     this.haptic = AtchaHaptic.none,
   }) : variant = AtchaButtonVariant.destructive;
 
-  const AtchaButton.premium({
-    super.key,
-    required this.label,
-    required this.onPressed,
-    this.icon,
-    this.trailingIcon,
-    this.loading = false,
-    this.expand = true,
-    this.compact = false,
-    this.focusNode,
-    this.autofocus = false,
-    this.haptic = AtchaHaptic.light,
-  }) : variant = AtchaButtonVariant.premium;
-
   final String label;
   final VoidCallback? onPressed;
   final AtchaButtonVariant variant;
@@ -143,7 +126,7 @@ class AtchaButton extends StatelessWidget {
   final bool autofocus;
 
   /// Haptic on press. Screens usually play their own submit haptic, so the
-  /// default is none (premium: light).
+  /// default is none.
   final AtchaHaptic haptic;
 
   @override
@@ -231,12 +214,10 @@ class AtchaButton extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: AtchaRadius.pillAll,
               color: live ? skin.fill : skin.disabledFill,
-              gradient: live ? skin.gradient : null,
               border: switch (live ? skin.border : skin.disabledBorder) {
                 final color? => Border.all(color: color),
                 null => null,
               },
-              boxShadow: live && !compact ? skin.shadow : null,
             ),
             foregroundDecoration: overlay == null
                 ? null
@@ -273,16 +254,12 @@ class _ButtonSkin {
     required this.disabledForeground,
     this.disabledBorder,
     this.fill,
-    this.gradient,
     this.border,
-    this.shadow,
   });
 
   final Color foreground;
   final Color? fill;
-  final Gradient? gradient;
   final Color? border;
-  final List<BoxShadow>? shadow;
   final Color pressTint;
   final Color disabledFill;
   final Color disabledForeground;
@@ -352,22 +329,6 @@ class _ButtonSkin {
           disabledFill: danger.withValues(alpha: 0.04),
           disabledForeground: danger.withValues(alpha: 0.45),
           disabledBorder: danger.withValues(alpha: 0.16),
-        );
-      case AtchaButtonVariant.premium:
-        return _ButtonSkin(
-          foreground: c.onChampagne,
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Color.lerp(c.champagneFill, c.paperHighlight, 0.35)!,
-              c.champagneFill,
-            ],
-          ),
-          shadow: c.glowShadow(c.champagneFill, strength: 1.2),
-          pressTint: c.onChampagne.withValues(alpha: 0.08),
-          disabledFill: disabledFill,
-          disabledForeground: disabledFg,
         );
     }
   }

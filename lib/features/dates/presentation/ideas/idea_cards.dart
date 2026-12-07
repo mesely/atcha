@@ -1,14 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/realtime/couple_pulse.dart';
-import '../../../../core/supabase/supabase_providers.dart';
 import '../../../../design/design.dart';
 import '../../../play/presentation/hub/atolye_looks.dart';
 import '../../../play/presentation/hub/hub_sections.dart';
 import '../../../play/presentation/play_format.dart';
-import '../../../premium/presentation/widgets/atcha_plus_pill.dart';
-import '../../../session/presentation/session_controller.dart';
 import '../../domain/date_idea.dart';
 import 'date_ideas_controller.dart';
 
@@ -301,140 +296,6 @@ class IdeaFeatureCard extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-/// Premium ideas a free couple can't read: one quiet paper invitation, never
-/// a wall of locked cards.
-class LockedIdeasCard extends StatelessWidget {
-  const LockedIdeasCard({
-    super.key,
-    required this.count,
-    required this.onPressed,
-  });
-
-  final int count;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final at = context.at;
-    final title = l10n.ideasLockedTitle(count);
-    return AtchaPressable(
-      onPressed: onPressed,
-      semanticLabel: title,
-      excludeChildSemantics: true,
-      borderRadius: BorderRadius.circular(22),
-      pressScale: context.motion.pressScaleSubtle,
-      builder: (context, state) => AtPaper(
-        color: state.pressed ? at.paper2 : null,
-        padding: const EdgeInsets.fromLTRB(22, 20, 18, 20),
-        tapes: const [
-          AtTapeSpec(
-            AtHue.saffron,
-            right: 28,
-            top: -9,
-            tilt: 3,
-            width: 60,
-            height: 20,
-          ),
-        ],
-        child: Row(
-          children: [
-            const ExcludeSemantics(
-              child: AtObject('key', AtHue.saffron, size: 52),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const AtchaPlusPill(onPaper: true, dense: true),
-                  const SizedBox(height: 6),
-                  Text(
-                    title,
-                    style: AtType.lead.copyWith(
-                      fontSize: 19,
-                      height: 24 / 19,
-                      color: at.ink,
-                    ),
-                    textScaler: AtchaType.displayScaler(context),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    l10n.ideasLockedBody,
-                    style: AtType.small.copyWith(color: at.ink2),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 6),
-            AtIcon(AtIcons.chevR, size: 20, color: at.ink3),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Premium ideas a free couple can't open yet: their plates with the key
-/// mark and the title readable, so it is clear what Atcha+ adds. Never the
-/// body.
-final lockedIdeasProvider = FutureProvider<List<DateIdea>>((ref) async {
-  ref.watch(sessionProvider.select((s) => s.value?.couple?.id));
-  ref.watch(pulseProvider(PulseTopic.access));
-  final rows = await ref
-      .read(supabaseClientProvider)
-      .rpc<Object?>('locked_date_ideas')
-      .timeout(const Duration(seconds: 20));
-  return [
-    for (final r in (rows as List?) ?? const [])
-      if (r is Map)
-        DateIdea.fromJson({
-          ...r.cast<String, Object?>(),
-          'body': const {'tr': ''},
-        }),
-  ];
-}, retry: (_, _) => null);
-
-class LockedIdeasShelf extends ConsumerWidget {
-  const LockedIdeasShelf({super.key, required this.onPressed, this.side = 24});
-
-  final VoidCallback onPressed;
-
-  /// The page's gutter: the first plate starts on it, the last runs off.
-  final double side;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final ideas = ref.watch(lockedIdeasProvider).value ?? const [];
-    if (ideas.isEmpty) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.only(top: 18),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        clipBehavior: Clip.none,
-        padding: EdgeInsets.symmetric(horizontal: side),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            for (final (i, idea) in ideas.indexed) ...[
-              if (i > 0) const SizedBox(width: 12),
-              SizedBox(
-                width: 170,
-                child: IdeaTeaserCard(
-                  key: ValueKey('locked-idea-${idea.id}'),
-                  idea: idea,
-                  locked: true,
-                  onPressed: onPressed,
-                ),
-              ),
-            ],
-          ],
-        ),
-      ),
     );
   }
 }

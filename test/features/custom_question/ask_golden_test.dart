@@ -5,8 +5,6 @@ import 'package:atcha/design/design.dart';
 import 'package:atcha/features/custom_question/data/custom_question_repository.dart';
 import 'package:atcha/features/custom_question/domain/custom_question.dart';
 import 'package:atcha/features/custom_question/presentation/ask_screen.dart';
-import 'package:atcha/features/premium/data/entitlement_repository.dart';
-import 'package:atcha/features/premium/domain/entitlement.dart';
 import 'package:atcha/features/session/domain/session_snapshot.dart';
 import 'package:atcha/features/session/presentation/session_controller.dart';
 import 'package:flutter/material.dart';
@@ -54,7 +52,6 @@ void main() {
     AtchaDevice device = AtchaDevice.standard,
     double textScale = 1,
     SessionSnapshot? session,
-    bool premium = true,
     List<AskedQuestion> list = const [],
   }) async {
     await pumpScreen(
@@ -65,13 +62,8 @@ void main() {
           sessionProvider.overrideWith(
             () => FixedSession(session ?? TestSessions.connected()),
           ),
-          entitlementProvider.overrideWith(
-            (ref) async => premium
-                ? const Entitlement(isPremium: true, purchasedByMe: true)
-                : Entitlement.free,
-          ),
           customQuestionRepositoryProvider.overrideWithValue(
-            FakeCustomQuestionRepository(premium: premium, asked: [...list]),
+            FakeCustomQuestionRepository(asked: [...list]),
           ),
         ],
         child: const AskScreen(),
@@ -128,11 +120,6 @@ void main() {
       await tester.enterText(find.byType(EditableText).at(1), 'Kaş');
       await tester.pump(const Duration(milliseconds: 300));
       await shot(tester, 'options$look');
-    });
-
-    testWidgets('Atcha+ asks first$look', (tester) async {
-      await pumpAsk(tester, variant: variant, premium: false);
-      await shot(tester, 'premium$look');
     });
 
     testWidgets('no partner yet$look', (tester) async {

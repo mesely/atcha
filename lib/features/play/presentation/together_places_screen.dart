@@ -10,20 +10,14 @@ import '../../dates/presentation/ideas/date_ideas_controller.dart';
 import '../../dates/presentation/ideas/idea_sheet.dart';
 import '../../guides/domain/guide.dart';
 import '../../guides/presentation/guide_providers.dart';
-import '../../premium/data/entitlement_repository.dart';
+import '../../guides/presentation/journey_bits.dart'
+    show curlyQuotes, journeyObject;
 import 'hub/atolye_looks.dart';
 import 'hub/play_visuals.dart' show guideCategoryLabel;
 import 'play_format.dart';
 
-/// Opens a date idea on its paper sheet from anywhere (a locked one that you
-/// have not kept leads to the paywall instead).
+/// Opens a date idea on its paper sheet from anywhere.
 void openDateIdea(BuildContext context, WidgetRef ref, DateIdea idea) {
-  final saved =
-      ref.read(dateIdeasProvider).value?.saved.contains(idea.id) ?? false;
-  if (ref.read(exploreLockedProvider) && !saved) {
-    context.push(Routes.premium(source: 'date_idea'));
-    return;
-  }
   showIdeaSheet(
     context,
     idea: idea,
@@ -49,12 +43,8 @@ class TogetherPlacesScreen extends ConsumerStatefulWidget {
 class _TogetherPlacesScreenState extends ConsumerState<TogetherPlacesScreen> {
   late bool _ideas = widget.ideas;
 
-  /// The one you are in the middle of first, finished ones last.
-  int _rank(GuideSummary g) => g.activeSessionId != null
-      ? 0
-      : g.completedCount == 0
-      ? 1
-      : 2;
+  /// Finished ones last.
+  int _rank(GuideSummary g) => g.completedCount == 0 ? 0 : 1;
 
   /// Where an idea happens: the class it is listed under.
   IdeaTag? _place(DateIdea idea) {
@@ -71,13 +61,19 @@ class _TogetherPlacesScreenState extends ConsumerState<TogetherPlacesScreen> {
   List<Widget> _classed(
     BuildContext context, {
     required List<(String, List<Widget> Function(bool last))> groups,
+    bool eyebrows = false,
   }) {
     final out = <Widget>[];
     for (final (title, rows) in groups) {
       final list = rows(true);
       if (list.isEmpty) continue;
       out.add(
-        AtSectionHeader(title, top: out.isEmpty ? 18 : 24, bottom: 2),
+        eyebrows
+            ? Padding(
+                padding: EdgeInsets.only(top: out.isEmpty ? 22 : 26),
+                child: AtEyebrow(title),
+              )
+            : AtSectionHeader(title, top: out.isEmpty ? 18 : 24, bottom: 2),
       );
       out.addAll(list);
     }
@@ -93,25 +89,32 @@ class _TogetherPlacesScreenState extends ConsumerState<TogetherPlacesScreen> {
 
     final List<Widget> content;
     if (!_ideas) {
-      content = _classed(
-        context,
-        groups: [
-          for (final c in GuideCategory.values)
-            (
-              guideCategoryLabel(l10n, c),
-              (last) {
-                final list = [
-                  for (final g in guides)
-                    if (g.category == c) g,
-                ]..sort((a, b) => _rank(a).compareTo(_rank(b)));
-                return [
-                  for (final (i, g) in list.indexed)
-                    _journeyRow(context, g, divider: i < list.length - 1),
-                ];
-              },
-            ),
-        ],
-      );
+      // The ones you are in the middle of lead, on a card of their own; the
+      // rest follow by kind, under small eyebrows.
+      content = [
+        for (final g in guides)
+          if (g.activeSessionId != null) _openJourney(context, g),
+        ..._classed(
+          context,
+          eyebrows: true,
+          groups: [
+            for (final c in GuideCategory.values)
+              (
+                guideCategoryLabel(l10n, c),
+                (last) {
+                  final list = [
+                    for (final g in guides)
+                      if (g.category == c && g.activeSessionId == null) g,
+                  ]..sort((a, b) => _rank(a).compareTo(_rank(b)));
+                  return [
+                    for (final (i, g) in list.indexed)
+                      _journeyRow(context, g, divider: i < list.length - 1),
+                  ];
+                },
+              ),
+          ],
+        ),
+      ];
     } else {
       content = _classed(
         context,
@@ -178,22 +181,62 @@ class _TogetherPlacesScreenState extends ConsumerState<TogetherPlacesScreen> {
     BuildContext context,
     GuideSummary g, {
     required bool divider,
+    Widget? trailing,
   }) {
-    final (object, hue) = journeyLook(g.category);
+    final (object, hue) = journeyObject(g.category, g.art);
     final active = g.activeSessionId;
+    // What the two of you will talk about, in its own words.
     return AtRow(
       key: ValueKey('places-journey-${g.id}'),
       title: localized(context, g.title),
+      sub: curlyQuotes(localized(context, g.subtitle)),
       hue: hue,
       object: object,
+      trailing: trailing,
       done: active == null && g.completedCount > 0,
       divider: divider,
       onPressed: () => context.push(
-        g.locked
-            ? Routes.premium(source: 'journeys')
-            : active != null
-            ? Routes.guideSession(active)
-            : Routes.guide(g.id),
+        active != null ? Routes.guideSession(active) : Routes.guide(g.id),
+      ),
+    );
+  }
+
+  /// A journey you are in the middle of: its row on a felt card ringed in
+  /// saffron, "Devam ediyor" in place of the chevron.
+  Widget _openJourney(BuildContext context, GuideSummary g) {
+    final at = context.at;
+    final tone = at.hue(AtHue.saffron);
+    return Padding(
+      padding: const EdgeInsets.only(top: 20),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        decoration: BoxDecoration(
+          color: at.felt,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: tone.ink.withValues(alpha: .8), width: 1.5),
+        ),
+        child: _journeyRow(
+          context,
+          g,
+          divider: false,
+          trailing: Container(
+            height: 26,
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: tone.ink,
+              borderRadius: BorderRadius.circular(13),
+            ),
+            child: Text(
+              context.l10n.guideInProgressBadge,
+              maxLines: 1,
+              style: AtType.cap.copyWith(
+                color: const Color(0xFF2B0B17),
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

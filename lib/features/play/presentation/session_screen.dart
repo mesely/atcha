@@ -132,7 +132,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
     // for "Gönder", so the whole round can still be looked over) and on a
     // card with a note (you are taking your time there).
     final noted = (_notes[item.id] ?? '').isNotEmpty;
-    if (item.format != AnswerFormat.text && value != null && !last && !noted) {
+    if (_quick(item) && value != null && !last && !noted) {
       _advance = Timer(const Duration(milliseconds: 230), () {
         if (mounted) unawaited(_next());
       });
@@ -160,6 +160,11 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
     );
     return true;
   }
+
+  /// A card answered with one tap moves on by itself; words and a ladder
+  /// are finished with a button.
+  bool _quick(ActivityItem item) =>
+      item.format != AnswerFormat.text && item.format != AnswerFormat.rank;
 
   bool _valid(ActivityItem item) {
     final v = _values[item.id];
@@ -422,14 +427,14 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
   }) {
     final l10n = context.l10n;
     final total = data.session.items.length;
-    final answered = data.session.items.where((i) => _answered(data, i)).length;
     final index = (_position ?? 0) + 1;
     final current = _values[item.id];
     final valid = _valid(item);
     final last = index == total;
-    // Quick picks move on by themselves; text, and the last card, have a
-    // button (and so does a card with a note: it no longer moves on alone).
-    final button = item.format == AnswerFormat.text || last;
+    // Quick picks move on by themselves; text, a ladder and the last card
+    // have a button (and so does a card with a note: it no longer moves on
+    // alone).
+    final button = !_quick(item) || last;
     // With the keyboard up the button rides above it alone; the two quiet
     // ways around it come back with the room.
     final typing = MediaQuery.viewInsetsOf(context).bottom > 0;
@@ -453,6 +458,8 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       // A short card sits in the middle of the page, not under the bar with
       // a band of empty canvas beneath it.
       center: true,
+      // A ladder ends close to the "Devam" it fills.
+      lean: item.format == AnswerFormat.rank ? .7 : 0,
       // Your partner shows up once they have played a card; before that
       // there is nothing to say.
       presence: data.session.partnerAnsweredCount == 0
@@ -466,7 +473,6 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
         look: look,
         index: index,
         total: total,
-        mine: answered,
         partner: data.session.partnerAnsweredCount,
       ),
       bottom: Column(
@@ -491,15 +497,20 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
               alignment: MainAxisAlignment.spaceBetween,
               overflowAlignment: OverflowBarAlignment.center,
               children: [
-                _RoundLink(
-                  label: l10n.roundPrevious,
-                  onPressed: index > 1 && !_finishing
-                      ? () {
-                          _advance?.cancel();
-                          setState(() => _position = index - 2);
-                        }
-                      : null,
-                ),
+                // On the first card there is nowhere back to: no link at
+                // all rather than a dead one ("Atla" keeps its side).
+                if (index > 1)
+                  _RoundLink(
+                    label: l10n.roundPrevious,
+                    onPressed: _finishing
+                        ? null
+                        : () {
+                            _advance?.cancel();
+                            setState(() => _position = index - 2);
+                          },
+                  )
+                else
+                  const SizedBox.shrink(),
                 _RoundLink(
                   label: last ? l10n.roundFinish : l10n.roundSkip,
                   onPressed: _finishing ? null : () => _next(skipped: true),
@@ -518,8 +529,14 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
             children: [
               RoundComposer(turn: turn),
               // "Not ekle" sits with the card (it scrolls with it), never
-              // in the fixed bar where it would crowd the main action.
-              if (item.format != AnswerFormat.text && !item.status.revealed)
+              // in the fixed bar where it would crowd the main action. A
+              // ladder takes one once it is whole: until then its own line
+              // under it says what a tap does.
+              if (item.format != AnswerFormat.text &&
+                  !item.status.revealed &&
+                  (item.format != AnswerFormat.rank ||
+                      valid ||
+                      (_notes[item.id] ?? item.myNote ?? '').isNotEmpty))
                 Padding(
                   padding: const EdgeInsets.only(top: 16),
                   child: Align(

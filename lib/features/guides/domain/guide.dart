@@ -45,12 +45,10 @@ sealed class GuideStep {
           body: LocalizedText.fromJson(json['body']),
         );
       case 'together':
-        final seconds = (json['timer_seconds'] as num?)?.toInt();
         return TogetherStep(
           position: position,
           title: title,
           body: LocalizedText.fromJson(json['body']),
-          timer: seconds == null ? null : Duration(seconds: seconds),
         );
       case 'answer':
         final labels = json['scale_labels'];
@@ -69,6 +67,7 @@ sealed class GuideStep {
           scaleMax: labels is Map
               ? LocalizedText.fromJson(labels['max'])
               : null,
+          hearts: labels is Map && labels['kind'] == 'hearts',
           itemId: json['item_id'] as String?,
         );
     }
@@ -86,18 +85,16 @@ final class ReadStep extends GuideStep {
   final LocalizedText body;
 }
 
-/// Do or say this together; nothing is stored. [timer] is a suggested
-/// duration for a timed exercise.
+/// Said out loud together, the phone put down; nothing is stored. [body]
+/// says who talks, how and in what order.
 final class TogetherStep extends GuideStep {
   const TogetherStep({
     required super.position,
     required this.body,
     super.title,
-    this.timer,
   });
 
   final LocalizedText body;
-  final Duration? timer;
 }
 
 /// A private answer, revealed when both partners answered.
@@ -110,6 +107,7 @@ final class AnswerStep extends GuideStep {
     this.options = const [],
     this.scaleMin,
     this.scaleMax,
+    this.hearts = false,
     this.itemId,
   });
 
@@ -118,6 +116,9 @@ final class AnswerStep extends GuideStep {
   final List<ItemOption> options;
   final LocalizedText? scaleMin;
   final LocalizedText? scaleMax;
+
+  /// A scale given in hearts (1–5) rather than numbers.
+  final bool hearts;
 
   /// The activity item of a started guide; null in the catalog.
   final String? itemId;
@@ -147,7 +148,6 @@ class GuideSummary {
     required this.title,
     required this.subtitle,
     required this.intro,
-    required this.minutes,
     required this.tone,
     required this.isPremium,
     required this.locked,
@@ -166,7 +166,6 @@ class GuideSummary {
     title: LocalizedText.fromJson(json['title']),
     subtitle: LocalizedText.fromJson(json['subtitle']),
     intro: LocalizedText.fromJson(json['intro']),
-    minutes: (json['minutes'] as num?)?.toInt() ?? 0,
     tone: Tone.parse(json['tone']),
     isPremium: json['is_premium'] == true,
     locked: json['locked'] == true,
@@ -184,8 +183,6 @@ class GuideSummary {
   final LocalizedText subtitle;
   final LocalizedText intro;
 
-  /// Approximate duration.
-  final int minutes;
   final Tone tone;
   final bool isPremium;
 
@@ -247,7 +244,6 @@ class Guide {
     required this.title,
     required this.subtitle,
     required this.intro,
-    required this.minutes,
     required this.tone,
     required this.isPremium,
     required this.art,
@@ -262,7 +258,6 @@ class Guide {
     title: LocalizedText.fromJson(json['title']),
     subtitle: LocalizedText.fromJson(json['subtitle']),
     intro: LocalizedText.fromJson(json['intro']),
-    minutes: (json['minutes'] as num?)?.toInt() ?? 0,
     tone: Tone.parse(json['tone']),
     isPremium: json['is_premium'] == true,
     art: (json['art'] as String?) ?? '',
@@ -275,7 +270,6 @@ class Guide {
   final LocalizedText title;
   final LocalizedText subtitle;
   final LocalizedText intro;
-  final int minutes;
   final Tone tone;
   final bool isPremium;
   final String art;
@@ -294,7 +288,6 @@ class GuideSession {
     this.title = const LocalizedText({}),
     this.subtitle = const LocalizedText({}),
     this.category = GuideCategory.conversation,
-    this.minutes = 0,
     this.tone = Tone.light,
     this.art = '',
   });
@@ -308,7 +301,6 @@ class GuideSession {
       title: LocalizedText.fromJson(guide['title']),
       subtitle: LocalizedText.fromJson(guide['subtitle']),
       category: GuideCategory.parse(guide['category']),
-      minutes: (guide['minutes'] as num?)?.toInt() ?? 0,
       tone: Tone.parse(guide['tone']),
       art: (guide['art'] as String?) ?? '',
     );
@@ -322,7 +314,6 @@ class GuideSession {
   final LocalizedText title;
   final LocalizedText subtitle;
   final GuideCategory category;
-  final int minutes;
   final Tone tone;
   final String art;
 
@@ -357,7 +348,6 @@ class GuideSessionSummary {
     this.title = const LocalizedText({}),
     this.art = '',
     this.category = GuideCategory.conversation,
-    this.minutes = 0,
     this.completedAt,
     this.createdByMe = false,
   });
@@ -370,7 +360,6 @@ class GuideSessionSummary {
       title: LocalizedText.fromJson(guide['title']),
       art: (guide['art'] as String?) ?? '',
       category: GuideCategory.parse(guide['category']),
-      minutes: (guide['minutes'] as num?)?.toInt() ?? 0,
       total: (json['total'] as num?)?.toInt() ?? 0,
       myAnswered: (json['my_answered'] as num?)?.toInt() ?? 0,
       partnerAnswered: (json['partner_answered'] as num?)?.toInt() ?? 0,
@@ -387,7 +376,6 @@ class GuideSessionSummary {
   final LocalizedText title;
   final String art;
   final GuideCategory category;
-  final int minutes;
   final int total;
   final int myAnswered;
   final int partnerAnswered;
@@ -400,51 +388,6 @@ class GuideSessionSummary {
   bool get completed => completedAt != null;
 
   bool get yourTurn => !completed && myAnswered < total;
-}
-
-/// Where a couple is in a journey it has begun: the answers you gave of the
-/// ones asked ([total]), and your partner's. The "where are we" of a journey's
-/// card: shown only while a session is open.
-@immutable
-class JourneyProgress {
-  const JourneyProgress({
-    required this.done,
-    required this.total,
-    this.partnerDone = 0,
-  });
-
-  /// The progress of an open session.
-  factory JourneyProgress.of(GuideSessionSummary s) => JourneyProgress(
-    done: s.myAnswered,
-    total: s.total,
-    partnerDone: s.partnerAnswered,
-  );
-
-  /// Questions you have answered.
-  final int done;
-
-  /// Questions the journey asks.
-  final int total;
-
-  /// Questions your partner has answered.
-  final int partnerDone;
-
-  /// Whether the counts mean anything (a session that reports no total
-  /// shows only "Devam ediyor").
-  bool get known => total > 0;
-
-  /// 0..1, your share.
-  double get value => known ? (done / total).clamp(0.0, 1.0) : 0;
-
-  @override
-  bool operator ==(Object other) =>
-      other is JourneyProgress &&
-      other.done == done &&
-      other.total == total &&
-      other.partnerDone == partnerDone;
-
-  @override
-  int get hashCode => Object.hash(done, total, partnerDone);
 }
 
 DateTime? _date(Object? v) => v is String ? DateTime.tryParse(v) : null;

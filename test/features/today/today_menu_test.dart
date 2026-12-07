@@ -44,9 +44,6 @@ Map<String, Object?> journey({
   'title': {'tr': 'İlk buluşmanın bir ayrıntısı'},
   'parent_title': null,
   'minutes': 3,
-  'first_prompt': {
-    'tr': 'İlk buluşmamızdan hâlâ aklında kalan küçük ayrıntı ne?',
-  },
   'total': 1,
   'my_answered': mine,
   'partner_answered': partner,
@@ -57,6 +54,7 @@ Map<String, Object?> journey({
 Map<String, Object?> topic() => {
   'id': 'anilar',
   'title': {'tr': 'Anılar'},
+  'line': {'tr': 'Birlikte biriktirdiklerimiz'},
   'game': 'hizli_tur',
 };
 
@@ -129,6 +127,20 @@ void main() {
     await tester.pumpAndSettle();
     // The warm-up hands over to the day's question when it ends.
     expect(find.text('session activity-quiz then item-1'), findsOneWidget);
+    expect(env.server.calls, isEmpty);
+  });
+
+  testWidgets('the journey foot opens its guide session; the day goes on '
+      'without it', (tester) async {
+    final env = await _env();
+    await pumpRitualApp(tester, env);
+    await tester.ensureVisible(find.byKey(const ValueKey('today-journey')));
+    await tester.tap(find.byKey(const ValueKey('today-journey')));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('guide session aaaaaaaa-0000-0000-0000-00000000j001'),
+      findsOneWidget,
+    );
     expect(env.server.calls, isEmpty);
   });
 }

@@ -5,7 +5,6 @@ import 'package:atcha/features/dates/domain/date_idea.dart';
 import 'package:atcha/features/dates/presentation/date_ideas_screen.dart';
 import 'package:atcha/features/dates/presentation/ideas/date_ideas_controller.dart';
 import 'package:atcha/features/dates/presentation/ideas/idea_cards.dart';
-import 'package:atcha/features/play/presentation/hub/hub_sections.dart';
 import 'package:atcha/features/play/presentation/play_screen.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -50,11 +49,11 @@ void main() {
         final ideas = FakeDateIdeasRepository()..gate = Completer<void>();
         await pumpPlay(tester, PlayKit(ideas: ideas), const PlayScreen());
         expect(find.byKey(const ValueKey('explore-places')), findsOneWidget);
-        expect(find.byType(IdeaTeaserCard), findsNothing);
+        expect(find.byType(IdeaTile), findsNothing);
         expect(find.bySemanticsLabel('Yükleniyor'), findsNothing);
         ideas.gate!.complete();
         await tester.pump();
-        expect(find.byType(IdeaTeaserCard), findsNothing);
+        expect(find.byType(IdeaTile), findsNothing);
       },
     );
   });
@@ -101,26 +100,24 @@ void main() {
   });
 
   group('mosaic plan', () {
-    test('phones: pair, pair, wide; the invitation lands after 4', () {
-      expect(ideaMosaicPlan(7, columns: 2, phone: true, lockedAt: 4), [
+    test('phones: pair, pair, wide', () {
+      expect(ideaMosaicPlan(7, columns: 2, phone: true), [
         [0, 1],
         [2, 3],
-        'locked',
         'wide:4',
         [5, 6],
       ]);
     });
 
-    test('wide: rows of columns stop at the invitation', () {
-      expect(ideaMosaicPlan(7, columns: 3, phone: false, lockedAt: 4), [
+    test('wide: rows of columns', () {
+      expect(ideaMosaicPlan(7, columns: 3, phone: false), [
         [0, 1, 2],
-        [3],
-        'locked',
-        [4, 5, 6],
+        [3, 4, 5],
+        [6],
       ]);
     });
 
-    test('without an invitation every idea is placed once', () {
+    test('every idea is placed once', () {
       final plan = ideaMosaicPlan(66, columns: 2, phone: true);
       final placed = [
         for (final r in plan)

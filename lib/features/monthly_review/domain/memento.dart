@@ -105,33 +105,41 @@ List<Memento> buildMementos({
   return out;
 }
 
-/// Keepsakes of one month, under a month-and-year header.
+/// Keepsakes under one heading: a month and year for postcards and
+/// journeys, the year alone ([month] null) for a run of milestones.
 @immutable
 class MementoGroup {
-  const MementoGroup({
-    required this.year,
-    required this.month,
-    required this.items,
-  });
+  const MementoGroup({required this.year, this.month, required this.items});
 
   final int year;
-  final int month;
+
+  /// Null for a year's run of milestones: each carries its own date.
+  final int? month;
   final List<Memento> items;
 }
 
-/// The collection grouped by month (newest first), so it reads as a
-/// chronology and not as an inventory.
+/// The collection under headings (newest first), so it reads as a
+/// chronology and not as an inventory. Postcards and journeys sit under
+/// their month; milestones gather in one tight run under their year, unless
+/// they share a month that already has a heading.
 List<MementoGroup> groupMementos(List<Memento> mementos) {
   final groups = <MementoGroup>[];
   for (final m in mementos) {
+    final stamp = m.kind == MementoKind.milestone;
     final last = groups.isEmpty ? null : groups.last;
-    if (last != null &&
+    final fits =
+        last != null &&
         last.year == m.date.year &&
-        last.month == m.date.month) {
+        (last.month == m.date.month || (stamp && last.month == null));
+    if (fits) {
       last.items.add(m);
     } else {
       groups.add(
-        MementoGroup(year: m.date.year, month: m.date.month, items: [m]),
+        MementoGroup(
+          year: m.date.year,
+          month: stamp ? null : m.date.month,
+          items: [m],
+        ),
       );
     }
   }

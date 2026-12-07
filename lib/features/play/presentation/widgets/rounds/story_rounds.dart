@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../../design/design.dart';
 import '../../../../question/domain/activity_item.dart';
-import '../../../../question/presentation/widgets/answer_composer.dart'
-    show LetterComposer, ScaleComposer;
-import '../../../../question/presentation/widgets/hearts_rank.dart';
 import '../../play_format.dart';
 import 'person_rounds.dart';
 import 'round_choices.dart';
@@ -277,7 +274,6 @@ class GuessComposer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final ink = context.at.hue(turn.look.hue).ink;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -288,39 +284,7 @@ class GuessComposer extends StatelessWidget {
               : l10n.roundStepYou,
         ),
         const SizedBox(height: 26),
-        switch (turn.item.format) {
-          AnswerFormat.scale when turn.item.hearts => HeartsComposer(
-            value: turn.scale,
-            onChanged: (v) => turn.onChanged(ScaleAnswer(v)),
-            minLabel: turn.scaleLabel(context, max: false),
-            maxLabel: turn.scaleLabel(context, max: true),
-            accent: ink,
-          ),
-          AnswerFormat.scale => ScaleComposer(
-            value: turn.scale,
-            onChanged: (v) => turn.onChanged(ScaleAnswer(v)),
-            minLabel: turn.scaleLabel(context, max: false),
-            maxLabel: turn.scaleLabel(context, max: true),
-            accent: ink,
-          ),
-          AnswerFormat.text => RoundPeekOver(
-            index: turn.index,
-            child: LetterComposer(
-              controller: turn.textController,
-              hint: l10n.answerTextHint,
-              onChanged: (text) =>
-                  turn.onChanged(text.trim().isEmpty ? null : TextAnswer(text)),
-            ),
-          ),
-          AnswerFormat.choice || AnswerFormat.binary => _GuessGrid(turn: turn),
-          AnswerFormat.who => RoundWhoPair(turn: turn),
-          AnswerFormat.rank => RankComposer(
-            item: turn.item,
-            value: turn.rank,
-            onChanged: (order) => turn.onChanged(RankAnswer(order)),
-            accent: ink,
-          ),
-        },
+        roundInstrument(context, turn, choices: _GuessGrid(turn: turn)),
       ],
     );
   }

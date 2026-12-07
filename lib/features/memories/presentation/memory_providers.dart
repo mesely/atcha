@@ -13,6 +13,7 @@ import '../data/memory_repository.dart';
 import '../data/photo_processor.dart';
 import '../data/stored_photo_image.dart';
 import '../domain/memory.dart';
+import '../domain/memory_streak.dart';
 
 /// The couple's memories for the gallery, the most recent day first.
 /// Empty without a couple space (nothing to show yet).
@@ -75,6 +76,17 @@ class MemoriesController extends AsyncNotifier<List<Memory>> {
     }
   }
 }
+
+/// The couple's weekly memory streak (Geçmiş's header). Refreshes when
+/// either of you adds a memory.
+final memoryStreakProvider = FutureProvider<MemoryStreak?>((ref) async {
+  final coupleId = await ref.watch(
+    sessionProvider.selectAsync((s) => s?.couple?.id),
+  );
+  if (coupleId == null) return null;
+  ref.watch(pulseProvider(PulseTopic.memories));
+  return ref.watch(memoryRepositoryProvider).weekStreak();
+}, retry: (_, _) => null);
 
 /// One memory for the detail screen.
 final memoryProvider = FutureProvider.autoDispose.family<Memory, String>(
@@ -309,7 +321,8 @@ class MemoryEditorController extends AsyncNotifier<MemoryEditorState> {
     _set((state.value ?? current).copyWith(saving: false));
     ref
       ..invalidate(usTimelineProvider)
-      ..invalidate(memoriesProvider);
+      ..invalidate(memoriesProvider)
+      ..invalidate(memoryStreakProvider);
     if (memoryId != null) ref.invalidate(memoryProvider(memoryId!));
     return ok;
   }
@@ -392,6 +405,7 @@ class MemoryEditorController extends AsyncNotifier<MemoryEditorState> {
     await _repo.delete(id);
     ref
       ..invalidate(usTimelineProvider)
-      ..invalidate(memoriesProvider);
+      ..invalidate(memoriesProvider)
+      ..invalidate(memoryStreakProvider);
   }
 }

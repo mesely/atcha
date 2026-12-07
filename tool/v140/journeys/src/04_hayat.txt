@@ -1,0 +1,222 @@
+# Sesli Yolculuklar r1 — uzak mesafe, gelecek, kariyer, para.
+
+== uzak_mesafe
+
+@bit gs_uzak_mesafe_01 thread=odami_anlatiyorum frame=canli_baglanti score=90
+title: Muhabirimiz bulunduğu yerden
+sub: Şu an bulunduğunuz yeri bir muhabir gibi anlatıp öbürünü oraya taşımaya ne dersiniz?
+read: Aradaki yollar, iyi bir anlatımla bir anlığına kaybolur. Bu akşam ikiniz de canlı yayındasınız.
+do: Canlı bağlantı | Biriniz bulunduğu yeri muhabir gibi anlatsın: “Şu an buradayız, sağımda yarım kalmış bir çay, solumda pencereden giren sokak sesi…” Diğeri stüdyodan yalnızca onun fark edeceği bir ayrıntıyı sorsun. Bağlantı kopmadan, orada birlikte olsanız ne yapacağınızı da söylesin. Sonra bağlantı öbürüne geçsin.
+ask text: Onun anlattığı yerde seni en çok ne yanına çekti?
+
+@bit gs_uzak_mesafe_02 thread=kavusma_provasi frame=kavusma score=90
+title: Kavuşma, ağır çekim
+sub: Bir sonraki buluşmanızın ilk anını bir film sahnesi gibi ağır çekimde anlatmaya ne dersiniz?
+read: Kavuşma anı hep hayal edilir ama hiç prova edilmez. Filmlerde o an hep ağır çekimdir ve arkada bir müzik çalar.
+do: Peronda | Biriniz kavuşma anını kendi gözünden, ağır çekimde anlatsın: gelen kişiyi ilk gördüğü an, kim koşuyor, ilk sarılma. Diğeri sahneye müziğini mırıldansın ve kendi ilk cümlesini söylesin. Sonra sıra öbürünün kavuşma sahnesine geçsin.
+ask text: Onun kavuşmada sana söylediği ilk cümle neydi, sende ne uyandırdı?
+
+@bit gs_uzak_mesafe_03 thread=jeton_bitiyor frame=jeton score=91
+title: Jeton bitmek üzere
+sub: Eski bir telefon kulübesinden, jetonunuz bitmeden en önemli şeyleri söylemeye ne dersiniz?
+read: Eskiden uzaktaki biriyle konuşmak jetonla ölçülürdü. Jeton bitmeden söylenmesi gereken şeyler hep en önemlileriydi.
+do: Son jeton | Biriniz son jetonuyla arıyormuş gibi telaşla en önemli şeyleri söylesin: nasıl olduğunu, neyi özlediğini, ne söylemeden kapatmak istemediğini. Diğeri araya kısa cevaplar sıkıştırsın. Sonra sıra öbürüne geçsin.
+ask text: Onun jeton bitmeden söylediği en önemli şey neydi?
+
+@bit gs_uzak_mesafe_04 thread=sesli_yuruyus frame=sesli_yuruyus score=90
+title: Sesli bir yürüyüş
+sub: Birbirinizin şehrinde, sevdiğiniz sokaklarda sesli bir yürüyüşe çıkmaya ne dersiniz?
+read: Yan yana yürüyemiyorsanız yürüyüşü sesle yapabilirsiniz. Bir sokak, bir fırın, bir köşe başı.
+do: Birlikte yürümek | Biriniz kendi şehrinde öbürünü yürüyüşe çıkarsın: “Şu köşeden dönüyoruz, fırının kokusu geliyor, şurada hep bir kedi uyur…” Diğeri yürüyüşe katılıp nerede durmak istediğini söylesin. Sonra yürüyüş öbürünün şehrine geçsin.
+ask text: Onun yürüyüşünde en çok hangi durakta onunla olmak isterdin?
+
+@bit gs_uzak_mesafe_07 thread=nobetci_eczane frame=doktor score=91
+title: Nöbetçi eczane
+sub: Gece yarısı özlemle nöbetçi eczaneye gelen birine uzaktan ilaç vermeye ne dersiniz?
+read: Gece yarısı bir tek nöbetçi eczanenin ışığı yanar. Bu gece gelen hastanın şikâyeti tanıdık: özlem.
+do: Eczane | Biriniz hasta olsun ve özlem belirtilerini anlatsın: “Akşamları ekrana bakıp duruyorum, onun kazağını koklamışım.” Diğeri eczacı olarak uzaktan alınabilecek ilaçlar versin: “Sabah aç karnına bir sesli mesaj, yatmadan bir şarkı.” Sonra roller değişsin.
+ask text: Onun verdiği ilaçlardan hangisini bu hafta gerçekten istiyorsun?
+
+@full gs_uzak_mesafe_y01 thread=uzaktan_aksam_yemegi frame=sofra score=90
+title: Aynı sofrada, ayrı şehirlerde
+sub: Ayrı şehirlerden aynı sofraya oturup bir akşam yemeği canlandırmaya ne dersiniz?
+read: Ayrı şehirlerde de aynı sofraya oturulabilir. Sofrayı sözle kurmak yeter.
+do: Haftanın yemeği | Sırayla, sofraya haftanızı anlatan bir yemek koyabilirsiniz: “Bu haftam biraz yanmış ama içi yumuşak bir börek.” Öbürü tadına bakıp yorumlasın.
+do: Sofra sohbeti | Şimdi gerçekten aynı masadaymışsınız gibi sohbet edebilirsiniz: tuzu uzatma şakası, ekmeğin son dilimi kavgası, “Bugün sana neler oldu?” sorusu.
+do: Tatlı ve son cümle | Sofra tatlıyla kapanır. Sırayla, öbürüne söylemek istediğiniz son cümleyi tatlının yanında ikram edebilirsiniz.
+ask text: Onun tatlıyla birlikte ikram ettiği son cümle sana nasıl geldi?
+
+== gelecek
+
+@bit gs_gelecek_01 thread=gelecekten_telefon frame=zaman_mesaji score=91
+title: Gelecekten bir telefon
+sub: Biriniz yıllar sonrasından arayıp öbürüne o günlerden haberler versin.
+read: Telefon çalıyor ve arayan, yıllar sonraki sevgiliniz. Size gelecekten haberleri var.
+do: Gelecekten arama | Biriniz gelecekten arıyormuş gibi o günlerdeki hayatınızı anlatsın: nerede yaşıyorsunuz, sabahlar nasıl, en çok neye gülüyorsunuz? Diğeri merakla sorular sorsun. Sonra telefon öbürüne geçsin.
+ask text: Onun gelecekten getirdiği haberlerden hangisinin gerçek olmasını en çok istersin?
+
+@bit gs_gelecek_06 thread=gelecekten_kartpostal frame=kartpostal score=90
+title: Gelecekten kartpostal
+sub: Henüz gitmediğiniz bir yerden birbirinize kartpostal okumaya ne dersiniz?
+read: Kartpostallar hep aynı başlar: “Buradan selamlar…” Bu kartpostal ise henüz gitmediğiniz bir yerden geliyor.
+do: Kartpostal | Biriniz gelecekte birlikte gittiğiniz hayalî bir yerden kartpostal okusun: nerede kaldınız, ne yediniz, en komik ne oldu? Sonuna bir de “Not:” eklesin ve küçük bir itiraf saklasın. Diğeri başka bir yerden cevap kartpostalı okusun.
+ask text: Onun kartpostalındaki hangi ayrıntı seni oraya hemen götürdü?
+
+@bit gs_gelecek_07 thread=lambadaki_cin frame=cin score=91
+title: Lambadaki cin
+sub: Lambadan çıkan cin olup öbürünün dileklerini o söylemeden tahmin etmeye ne dersiniz?
+read: Masallardaki cin dilekleri dinler. Bu akşamki cin biraz farklı: dilekleri sahibinden önce bilmeye çalışıyor.
+do: Lamba ovuldu | Biriniz lambadan çıkan cin olsun ve öbürünün dileklerini tahmin etsin: “Efendim, bence ilk dileğiniz denize bakan bir balkon. İkincisi…” Dileğin sahibi “sıcak” ya da “soğuk” desin, sonra gerçek dileğini söylesin. Sonra lamba el değiştirsin.
+ask text: Onun tahmin ettiği dileklerden hangisi tam içinden geçendi?
+
+@bit gs_gelecek_08 thread=hazine_haritasi frame=hazine_haritasi score=90
+title: Hazine haritası
+sub: Ortak bir hayalinize giden yolu bir korsan haritası gibi tarif etmeye ne dersiniz?
+read: Her hazine haritasında bir bataklık, uyuyan bir dev ve büyük bir X vardır. Sizin hayallerinizin de bir haritası var.
+do: Harita açılıyor | Biriniz ortak bir hayalinize giden yolu korsan ağzıyla tarif etsin: hangi bataklıktan geçilecek, hangi dev uyandırılmayacak, X nerede ve sandıkta ne var. Diğeri yol arkadaşı olarak bir kısayol önersin. Sonra harita öbürüne geçsin.
+ask text: Onun haritasındaki hazine neydi, seni ne kadar heyecanlandırdı?
+
+@bit gs_gelecek_09 thread=sans_kurabiyesi frame=sans_kurabiyesi score=90
+title: Şans kurabiyesi
+sub: Öbürü için gelecek haftaya özel kehanetleri şans kurabiyesinden okumaya ne dersiniz?
+read: Şans kurabiyesinin içinden çıkan not hep biraz gizemlidir. Bu kurabiyeleri yapan kişi ise sizi çok iyi tanıyor.
+do: Kurabiye kırılıyor | Biriniz hayalî bir kurabiyeyi kırıp öbürü için içinden çıkan notu okusun; kehanetler ona özel olsun: “Salı günü bir toplantıda haklı çıkacaksın, akşam biri seni tatlıyla bekliyor.” Sonra kurabiye sırası öbürüne geçsin.
+ask text: Onun kırdığı kurabiyeden çıkan hangi kehanet en çok içini ısıttı?
+
+@full gs_gelecek_y01 thread=hayal_evi_turu frame=mimar score=90
+title: Hayallerimizin evi
+sub: Bir gün yaşamak istediğiniz evi, mimar sunumu yapar gibi oda oda kurmaya ne dersiniz?
+read: Hayal edilen ev, aslında hayal edilen bir hayattır. Hangi odada ne konuşulur, hangi pencereden ne görünür?
+do: Kapı açılıyor | Biriniz mimar olsun ve hayal evinizin kapısını açıp ilk odayı sunsun: nasıl kokuyor, ne renk, içinde neler var. Diğeri müşteri gibi bir ayrıntı istesin.
+do: Oda oda | Sırayla birer oda daha ekleyebilirsiniz; her oda bir alışkanlığı anlatsın: kitap köşesi, misafir odası, belki bahçede bir masa.
+do: Pencereden | Son olarak o evin bir penceresinden dışarı bakıyormuş gibi, sırayla ne gördüğünüzü anlatabilirsiniz.
+ask text: Onun eklediği odalardan hangisi sana en çok ev gibi geldi?
+
+== kariyer
+
+@bit gs_kariyer_01 thread=isini_cocuga_anlat frame=ama_neden score=90
+title: Küçük bir çocuğa işini anlat
+sub: İşinizi, her şeyi soran meraklı bir çocuğa anlatır gibi anlatmaya ne dersiniz?
+read: Küçük çocuklar her cevaba “Ama neden?” diye karşılık verir. İşinizi en iyi böyle anlatırsınız.
+do: Neden sorusu | Biriniz işini anlatsın, diğeri meraklı küçük bir çocuk olup her cevaba “Ama neden?” desin. Anlatan sabrını kaybetmeden, sade kelimelerle cevap versin. Sonra roller değişsin.
+ask text: Onun anlatışında işini ilk kez neyiyle gerçekten anladın?
+
+@bit gs_kariyer_02 thread=is_telefonu_taklidi frame=taklit score=90
+title: İş telefonundaki sen
+sub: Birbirinizin iş telefonlarındaki hâlini taklit etmeye ne dersiniz?
+read: İş telefonundaki ses, evdekinden bambaşkadır. Kimi ciddileşir, kimi aşırı nazikleşir.
+do: Toplantı başlıyor | Biriniz öbürünün bir iş görüşmesindeki hâlini taklit etsin: ses tonu, sık kullandığı kelimeler, “Sesim geliyor mu?” anları. Sonra sıra öbürüne geçsin.
+ask text: Onun taklidinde seni en çok güldüren kelime neydi?
+
+@bit gs_kariyer_03 thread=zor_cumle_provasi frame=patron_provasi score=90
+title: Patronla prova
+sub: İşte söylemekte zorlandığınız bir cümleyi, öbürü patronunuzu oynarken prova etmeye ne dersiniz?
+read: Zam istemek, izin istemek, “Bu işi yapamam” demek. Bazı cümleler prova istiyor.
+do: Prova odası | Biriniz söylemekte zorlandığı bir iş cümlesini anlatsın. Diğeri önce her şeye “Tabii canım” diyen hayal patronu oynasın, sonra gerçekçi patronu: itiraz eden, soru soran. En sonda patron rolünden çıkıp bir taktik versin. Sonra sıra öbürüne geçsin.
+ask text: Onun patron rolünden çıkınca verdiği taktik neydi?
+
+@bit gs_kariyer_06 thread=kahve_makinesi frame=kahve_makinesi score=90
+title: Kahve makinesinin başında
+sub: Biriniz öbürünün iş arkadaşlarını oynayıp kahve makinesinin başında onu çekiştirsin.
+read: İş yerinde insanlar en dürüst sohbetleri kahve makinesinin başında yapar. Sizi orada nasıl anlatırlar?
+do: Mola sohbeti | Biriniz öbürünün iş arkadaşlarından ikisini birden oynasın ve kahve makinesinin başında onu konuşsun: işte nasıl biri, en çok neyiyle bilinir, herkes ona neden danışır, hangi huyu herkesi güldürür? Sonra sıra öbürüne geçsin.
+ask text: Onun iş arkadaşı gözünden seni anlatışında en çok ne hoşuna gitti?
+
+@bit gs_kariyer_07 thread=karakter_karti frame=oyun_karakteri score=91
+title: Karakter seçim ekranı
+sub: Birbirinizi bir oyun karakteri gibi yetenekleri ve enerji barıyla tanıtmaya ne dersiniz?
+read: Oyunlarda karakter seçerken her birinin bir sınıfı, özel yeteneği ve zayıf noktası yazar. İş hayatında da öyle.
+do: Seçim ekranı | Biriniz öbürünü iş hayatındaki bir oyun karakteri gibi tanıtsın: sınıfı ne, özel yeteneği ne, enerji barını ne dolduruyor, hangi bölüm sonu canavarında zorlanıyor, en son hangi rozeti kazandı? Karakter imza hareketini yapsın. Sonra sıra öbürüne geçsin.
+ask text: Onun karakter kartında sana verdiği özel yetenek neydi?
+
+@full gs_kariyer_y01 thread=devir_teslim frame=devir_teslim score=90
+title: Devir teslim
+sub: İşinizi bir süreliğine öbürüne devrediyormuş gibi bir brifing vermeye ne dersiniz?
+read: Biri işi devralacaksa her şey anlatılır: kim kimdir, hangi toplantıda ne denir, kahve nereden alınır. Bu akşam iş el değiştiriyor.
+do: Brifing | Biriniz işini öbürüne devrediyormuş gibi anlatsın: zor müşteri kim, hangi cümle herkesi sakinleştirir, gün içindeki gizli tuzaklar neler. Devralan not alıyormuş gibi soru sorsun.
+do: İlk gün | Şimdi devralan, ertesi sabahın ilk toplantısını öbürünün yerine oynasın; işin asıl sahibi de zor müşteri olsun.
+do: Sıra öbüründe | Sonra roller değişsin; öbürü kendi işini devretsin ve aynı prova yapılsın.
+ask text: Onun brifinginde işi hakkında ilk kez öğrendiğin şey neydi?
+
+== para
+
+@bit gs_para_01 thread=cuzdanin_sesi frame=esya_konusuyor score=90
+title: Cüzdanın itirafları
+sub: Cüzdanınızı konuşturup sahibinin harcama huylarını onun ağzından anlatmaya ne dersiniz?
+read: Cüzdanlar her şeyi görür: gece yarısı siparişlerini, unutulan abonelikleri, kasada son anda alınan çikolataları.
+do: Cüzdan konuşuyor | Biriniz kendi cüzdanının sesiyle konuşsun: “Ben bu insanın cüzdanıyım ve kahvecilerden çok korkarım…” Diğeri bir sunucu gibi cüzdana sorular sorsun. Sonra öbürünün cüzdanı söz alsın.
+ask text: Onun cüzdanı en çok neden şikâyet etti?
+
+@bit gs_para_02 thread=pazar_pazarligi frame=pazarlik score=90
+title: Pazarda pazarlık
+sub: Biriniz pazarcı olup öbürünün en sevdiği eşyayı ona geri satmaya çalışsın.
+read: Pazarlık bir sanattır ve herkesin bu sanatta bir tarzı vardır. Asıl zor olan, çok sevdiğin bir şey için pazarlık etmektir.
+do: Tezgâh başı | Biriniz pazarcı olsun ve öbürünün evdeki en sevdiği eşyayı ona satmaya çalışsın: “Abla bu kupa başka yerde yok, sabah kahvesi bunda başka içilir!” Diğeri sıkı bir pazarlığa girsin. Sonra tezgâh el değiştirsin.
+ask text: Onun pazarcı olarak senin eşyan hakkında bildiği hangi şey seni şaşırttı?
+
+@bit gs_para_03 thread=en_sacma_alisveris frame=reklam score=90
+title: Bu ürün kaçmaz
+sub: En gereksiz alışverişinizi bir televizyon satış programındaki gibi satmaya ne dersiniz?
+read: Herkesin çekmecesinde “Neden aldım bunu?” dediği bir şey vardır. Doğru sunulursa belki hâlâ satılabilir.
+do: Satış programı | Biriniz son zamanlarda aldığı en gereksiz şeyi televizyon satış programı sunucusu gibi tanıtsın: “Ama bekleyin, dahası var!” Diğeri telefonla arayan kararsız bir müşteri olsun. Sonra sıra öbürüne geçsin.
+ask text: Onun satış konuşmasında en ikna edici cümle hangisiydi?
+
+@bit gs_para_06 thread=hayali_alisveris_turu frame=vitrin score=90
+title: Senin için alışveriş turu
+sub: Sınırsız ama hayalî bir sepetle öbürü için alışveriş turuna çıkmaya ne dersiniz?
+read: Birine hediye seçmek, onu ne kadar tanıdığını gösterir. Bu akşam sınırsız ama hayalî bir sepet var.
+do: Vitrin vitrin | Biriniz öbürünü hayalî bir çarşıda gezdirsin ve onun için seçtiği şeyleri anlatsın: neden bu, neden bu renk, onun hangi hâlini düşündü? Diğeri beğenip beğenmediğini söylesin. Sonra tur öbürüne geçsin.
+ask text: Onun senin için seçtiklerinden hangisi seni en çok tanıdığını gösterdi?
+
+@bit gs_para_08 thread=veresiye_defteri frame=veresiye score=91
+title: Veresiye defteri
+sub: Aranızdaki parasız borçları bakkalın veresiye defterinden sesli okumaya ne dersiniz?
+read: Mahalle bakkalının defterinde kimin neyi borçlu olduğu yazar. Sizin evin defterinde ise para hiç geçmiyor.
+do: Defter açılıyor | Biriniz bakkal olsun ve öbürünün hesabını okusun: “Salı akşamı bir sırt kaşıma, ödenmedi. Geçen ay bir sabır, faiziyle birlikte…” Borçlu itiraz etsin ya da hemen ödesin. Sonra defter öbürüne geçsin.
+ask text: Onun defterinde senin hesabına yazılmış en tatlı borç neydi?
+
+@full gs_para_y01 thread=piyango_senaryosu frame=ikramiye score=90
+title: Büyük ikramiye çıktı
+sub: Büyük ikramiye size çıksa neyin değişip neyin değişmeyeceğini konuşmaya ne dersiniz?
+read: Bir sabah haber geliyor: büyük ikramiye size çıkmış. Peki şimdi ne olacak?
+do: Müjde | Biriniz haberi alan kişi olsun ve öbürünü arayıp müjdeyi versin; ilk tepkiler tamamen içinizden geldiği gibi olabilir.
+do: İlk harcama tahmini | Şimdi sırayla, öbürünün ilk ne yapacağını tahmin edebilirsiniz; sonra o, gerçek planını anlatsın: büyük bir hayal, küçük bir keyif, belki birine yardım.
+do: Değişmeyecek olan | Son olarak sırayla, bu kadar para gelse bile değişmesini istemediğiniz bir alışkanlığınızı söyleyebilirsiniz.
+ask text: Onun değişmesini istemediği şey sana ne hissettirdi?
+
+== para_hayat
+
+@bit gs_para_hayat_01 thread=ailenin_para_cumlesi frame=aileden_ses score=90
+title: Evdeki para cümlesi
+sub: Çocukken evde duyduğunuz para cümlelerini söyleyenin sesiyle canlandırmaya ne dersiniz?
+read: “Para ağaçta mı yetişiyor?” Her evin parayla ilgili kendi cümleleri vardı.
+do: Evden sesler | Biriniz çocukken evde duyduğu bir para cümlesini, söyleyen kişinin ses tonuyla canlandırsın. Ardından o cümlenin bugün ona ne kadar etki ettiğini anlatsın. Sonra sıra öbürüne geçsin.
+ask text: Onun ailesinden duyduğun cümle sana onun hakkında neyi anlattı?
+
+@bit gs_para_hayat_02 thread=ciddi_butce_toplantisi frame=yonetim_kurulu score=90
+title: Çok ciddi bütçe toplantısı
+sub: Çok küçük harcamaları son derece ciddi bir yönetim kurulunda konuşmaya ne dersiniz?
+read: Bu akşam yönetim kurulu toplanıyor ve gündem çok ağır: simit harcamaları.
+do: Kurul toplantısı | Biriniz kurul başkanı olsun ve son derece ciddi bir sesle küçük bir harcamayı gündeme getirsin: “Geçen haftaki fazladan kahve…” Diğeri savunma yapsın. Sonra başkanlık el değiştirsin.
+ask text: Toplantıda onun hangi savunması seni en çok güldürdü?
+
+@bit gs_para_hayat_06 thread=kayip_ilani_maas frame=ilan score=90
+title: Kayıp ilanı: maaş
+sub: Ay sonunda kaybolan maaşınız için gazeteye verilmiş kayıp ilanını sesli okumaya ne dersiniz?
+read: “Ayın başında görülen maaşımız ortadan kayboldu. Gören, duyan…” Her ay aynı ilan.
+do: İlan okuması | Biriniz kendi maaşı için kayıp ilanını dramatik bir sesle okusun: en son nerede görüldü, kimlerle birlikteydi, eşkâli nasıldı? Diğeri polis memuru gibi ipuçlarını sorsun ve tatlı bir şüpheliyi ortaya çıkarsın. Sonra sıra öbürüne geçsin.
+ask text: Onun ilanındaki eşkâl tarifinde en çok neye güldün?
+
+@bit gs_para_hayat_07 thread=yil_sonu_raporu frame=mali_musavir score=91
+title: Yıl sonu raporu
+sub: İkinizin parasız gelir-gider tablosunu bir mali müşavir ciddiyetiyle okumaya ne dersiniz?
+read: Mali müşavirler yıl sonunda gelirleri ve giderleri tek tek okur. Sizin defterinizdeki satırlar ise biraz farklı.
+do: Rapor | Biriniz mali müşavir olsun ve ikinizin yılını okusun: “Gelirler: bol kahkaha, pazar kahvaltıları. Giderler: uykusuz bir gece, bir taşınma. Net kâr: …” Diğeri gözden kaçan bir satır eklesin. Sonra raporu öbürü okusun.
+ask text: Onun raporunda ikinizin en büyük geliri neydi?
+
+@bit gs_para_hayat_08 thread=butce_tarifi frame=tarif score=90
+title: Bu ayın tarifi
+sub: Bu ayın bütçesini bir yemek tarifi gibi, malzemesiyle ve püf noktasıyla anlatmaya ne dersiniz?
+read: İyi bir ay da iyi bir yemek gibidir: doğru malzeme, biraz sabır, bir tutam keyif. Yanarsa da yeniden denenir.
+do: Mutfak | Biriniz bu ayın tarifini yemek programı sunucusu gibi anlatsın: “Malzemeler: bir maaş, bolca sabır, bir tutam çılgınlık. Fazla dışarıdan sipariş eklemeyin, ay kesilir.” Diğeri tarife kendi malzemesini katsın. Sonra tarifi öbürü anlatsın.
+ask text: Onun tarifine kattığı malzeme neydi, sana nasıl geldi?

@@ -18,6 +18,7 @@ import '../domain/tr_month.dart';
 import 'monthly_review_providers.dart';
 import 'widgets/bab_frame.dart';
 import 'widgets/postcard.dart';
+import 'widgets/question_answers.dart';
 import 'widgets/stage_env.dart';
 
 /// The month's postcard and, under it, the month in a few lines: what you
@@ -159,38 +160,26 @@ class _CardViewState extends ConsumerState<CardView> {
       ],
     );
 
-    final moment = summary.bestMoment;
+    final answered = answeredTogether(buildReveal(state));
     final sections = <Widget>[
-      if (summary.words.isNotEmpty)
+      if (answered.isNotEmpty)
         section(
-          l10n.monthlySumWords,
-          Text.rich(
-            TextSpan(
-              children: [
-                for (var i = 0; i < summary.words.length; i++) ...[
-                  if (i > 0) const TextSpan(text: ' & '),
-                  TextSpan(
-                    text: summary.words[i].text,
-                    style: const TextStyle(fontStyle: FontStyle.italic),
-                  ),
-                ],
+          l10n.monthlySumAnswers,
+          Column(
+            key: const ValueKey('monthly-card-answers'),
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (i, e) in answered.indexed) ...[
+                if (i > 0) const SizedBox(height: 14),
+                QuestionAnswers(entry: e),
               ],
-            ),
-            style: AtType.h3.copyWith(color: at.ivory),
+            ],
           ),
         ),
       if (summary.apart.isNotEmpty)
         section(
           l10n.monthlySumApart,
           Text(summary.apart.map((i) => i.topic).join('  ·  '), style: serif),
-        ),
-      if (moment != null)
-        section(
-          l10n.monthlySumMoment,
-          lines([
-            (true, moment.mine.body ?? ''),
-            (false, moment.theirs.body ?? ''),
-          ]),
         ),
       if (summary.promises.isNotEmpty)
         section(

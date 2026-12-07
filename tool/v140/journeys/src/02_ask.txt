@@ -1,0 +1,256 @@
+# Sesli Yolculuklar r1 — romantik, anılar, dokunuş, flört, takdir.
+
+== romantik
+
+@bit gs_romantik_01 thread=film_fragmani frame=fragman score=92
+title: Bizim filmin fragmanı
+sub: Aşk hikâyenizi o derin sinema sesiyle bir film fragmanı gibi anlatmaya ne dersiniz?
+read: Her fragman aynı sesle başlar: “Bir şehir… Birbirinden habersiz yabancılar…” Bu akşam o filmin konusu sizsiniz.
+do: Fragman sesi | Biriniz hikâyenizin fragmanını o derin, dramatik sesle anlatsın: tanışma sahnesi, ilk kriz, kimsenin bilmediği tatlı bir an. Diğeri fragmanın müziğini mırıldanabilir. Sonra sıra öbürünün fragmanına geçsin.
+ask choice: Onun fragmanındaki film hangi türdendi? | Romantik komedi / Dram / Macera / Müzikal
+ask text: Onun fragmanında seni en çok gülümseten sahne hangisiydi?
+
+@bit gs_romantik_04 thread=randevu_teklifi frame=ikna_teklifi score=90
+title: Teklifim masada
+sub: Hayalinizdeki randevuyu, öbürünün en sevdiği şeylerle süsleyerek teklif etmeye ne dersiniz?
+read: İyi bir randevu teklifi, karşındakini ne kadar tanıdığını ele verir. Bu akşam ikiniz de pazarlık masasındasınız.
+do: Teklif sunumu | Biriniz hayalindeki randevuyu anlatıp öbürünü ikna etmeye çalışsın; içine onun gizlice çok sevdiği bir ayrıntıyı da saklasın. Diğeri pazarlık etsin: “Tatlıyı kaldırırsan gelmem.” Sonra teklif sırası öbürüne geçsin.
+ask text: Onun teklifine sakladığı, seni ne kadar tanıdığını gösteren ayrıntı neydi?
+
+@bit gs_romantik_05 thread=mirildanilan_sarki frame=mirildanma score=91
+title: Bu şarkı seni anlatıyor
+sub: Size birbirinizi hatırlatan şarkıyı mırıldanıp öbürüne buldurmaya ne dersiniz?
+read: Bazı şarkılar çaldığında aklınıza hep aynı kişi gelir. İyi şarkı söylemek gerekmiyor, mırıldanmak yeter.
+do: Mırıldanma | Biriniz ona öbürünü hatırlatan bir şarkıyı mırıldansın; diğeri hangi şarkı olduğunu bulmaya çalışsın. Bulunca ya da pes edince, mırıldanan şarkının ona neden öbürünü hatırlattığını anlatsın. Sonra sıra öbürüne geçsin.
+ask text: Onun seçtiği şarkının hikâyesinde seni en çok ne duygulandırdı?
+
+@bit gs_romantik_06 thread=balkon_sahnesi frame=balkon_sahnesi score=91
+title: Balkon sahnesi
+sub: En abartılı, en dramatik aşk ilanını bir tiyatro sahnesindeymiş gibi yapmaya ne dersiniz?
+read: Eski oyunlarda aşk, balkonun altından avaz avaz ilan edilirdi. Bu akşam yalnızca karşınızdaki duysa yeter.
+do: Perde açılıyor | Biriniz öbürüne dramatik bir aşk ilanı yapsın: dizler üstüne çökmek, göğe bakmak, titreyen bir ses, ne gerekiyorsa. Abartının arasına gerçekten içinden gelen bir cümle de saklasın. Diğeri balkondaki kişi olarak cevap versin. Sonra roller değişsin.
+ask text: Onun abartılı ilanının içinde gerçekten doğru olan cümle hangisiydi?
+
+@bit gs_romantik_07 thread=avm_anonsu frame=kayip_anonsu score=92
+title: Sevgilisini arayan var
+sub: Birbirinizi bir AVM anonsunda, yalnızca sizin bildiğiniz ayrıntılarla tarif etmeye ne dersiniz?
+read: “Sayın ziyaretçilerimiz, danışma bankosunda sevgilisini arayan biri var.” Bu anonsu yapan kişi, aradığını çok iyi tanımalı.
+do: Anons | Biriniz anons sesiyle öbürünü tarif etsin: dış görünüşünden çok, onu kalabalıkta ele verecek huylarını. Nasıl yürür, neye gülümser, hangi vitrinde oyalanır? Tarif edilen “bulunmuş” gibi danışmaya gelsin. Sonra anons öbürüne geçsin.
+ask text: Onun anonsundaki hangi ayrıntı seni ne kadar iyi tanıdığını gösterdi?
+
+@bit gs_romantik_08 thread=sozle_portre frame=portre score=91
+title: Sözle portre
+sub: Birbirinizin portresini bir ressam gibi sözle çizmeye, tabloya bir de ad koymaya ne dersiniz?
+read: İyi bir portre yüzden çok bakışı yakalar. Bu akşam fırça yerine söz var.
+do: Tuval | Biriniz öbürünün portresini sözle çizsin: hangi ışıkta duruyor, yüzünde hangi ifade var, arka planda ne görünüyor, elinde ne tutuyor. En sonda tabloya bir ad koysun. Modelin poz vermesi serbest. Sonra fırça el değiştirsin.
+ask text: Onun çizdiği portrede kendini en çok nerede tanıdın?
+
+@full gs_romantik_y01 thread=ilk_bulusma_ic_ses frame=ic_ses score=92
+title: İlk buluşmanın iç sesi
+sub: İlk buluşmanızı yeniden oynayıp o an içinizden geçenleri de sesli söylemeye ne dersiniz?
+read: İlk buluşmada söylenenler bir yana, içinizden geçenler bambaşka bir hikâyedir. Bu akşam ikisi de duyulacak.
+do: O gün | Önce birlikte ilk buluşmanızı hatırlayabilirsiniz: nerede oturdunuz, ilk ne konuştunuz, kim ne giymişti. Anlaşamadığınız ayrıntı olursa ikisi de geçerli.
+do: İç sesle yeniden | Şimdi o ilk konuşma yeniden oynansın: biriniz o günkü gibi bir cümle söylesin, ardından o an içinden geçeni “iç ses” diye eklesin. Diğeri de aynı şekilde cevap versin.
+do: Bugünden bir cümle | Son olarak sırayla, o ilk buluşmadaki kendinize bugünden bir cümle söyleyebilirsiniz: “Merak etme, o kahve dökülecek ama her şey çok güzel olacak.”
+ask text: Onun iç sesinden duyduğun en tatlı şey neydi?
+
+== anilar
+
+@bit gs_anilar_01 thread=ilk_izlenim frame=ilk_izlenim_tahmini score=90
+title: İlk izlenim tahmini
+sub: Öbürünün sizi ilk gördüğünde ne düşündüğünü tahmin edip gerçeğini dinlemeye ne dersiniz?
+read: Herkes ilk izlenimini bildiğini sanır. Asıl sürpriz, karşındakinin o gün gerçekten ne düşündüğüdür.
+do: Tahmin | Biriniz iddialı bir sesle tahmin etsin: “Beni ilk gördüğünde kesin şunu düşündün…” Diğeri doğrulamadan önce kendi gerçeğini anlatsın: nerede, ne giyiyordunuz, aklından geçen ilk dürüst cümle neydi? Sonra “ve bugün…” diye bitirsin. Ardından sıra öbürüne geçsin.
+ask text: Onun ilk izlenimi, senin tahmininden ne kadar farklı çıktı?
+
+@bit gs_anilar_02 thread=tanik_kursusu frame=mahkeme score=91
+title: Tanık kürsüsü
+sub: Farklı hatırladığınız ortak bir anıyı, mahkemede ifade verir gibi anlatmaya ne dersiniz?
+read: Her çiftin “Hayır, öyle olmadı!” diye tartıştığı bir anısı vardır. Bu akşam o anı kürsüye çıkıyor.
+do: İfade sırası | Ayrıntılarında anlaşamadığınız ortak bir anı yeter; biriniz tanık kürsüsüne çıkıp kendi versiyonunu anlatsın, diğeri çapraz sorgu yapsın: “O gün hava gerçekten güneşli miydi?” Sonra kürsüye öbürü çıksın.
+ask choice: Onun ifadesinden sonra hüküm ne oldu? | Onun versiyonu kazandı / Benimki kazandı / İkimiz de biraz süsledik
+ask text: Onun ifadesinde seni en çok güldüren iddia neydi?
+
+@bit gs_anilar_03 thread=esyanin_gozunden frame=esya_konusuyor score=91
+title: Masanın gözünden
+sub: Ortak bir anınızı, o an orada bulunan bir eşyanın ağzından anlatmaya ne dersiniz?
+read: O gün oradaki masa, şemsiye ya da araba her şeyi gördü. Belki sizin fark etmediklerinizi de.
+do: Eşya konuşuyor | Biriniz ortak bir anınızı orada bulunan bir eşyanın ağzından anlatsın: “Ben o kafenin köşe masasıydım ve o gün bu ikisi…” Eşya sizin kaçırdıklarınızı da görmüş olabilir: titreyen bir el, kaçamak bir bakış. Sonra öbürü başka bir anıyı başka bir eşyanın ağzından anlatsın.
+ask text: Onun konuşturduğu eşya, o gün sende neyi fark etmişti?
+
+@bit gs_anilar_05 thread=gecmise_mesaj frame=zaman_mesaji score=90
+title: O günkü kendine
+sub: Tanıştığınız günkü kendinize bugünden sesli bir mesaj bırakmaya ne dersiniz?
+read: O gün ne olacağını bilmiyordunuz. Şimdi biliyorsunuz.
+do: Geçmişe sesli mesaj | Biriniz tanıştığınız günkü kendine bir sesli mesaj bıraksın: “Merhaba, ben gelecekteki sen. Birazdan biriyle tanışacaksın ve…” Diğeri dinlesin, sonra o da kendi mesajını bıraksın.
+ask text: Onun geçmişteki kendine söylediği hangi cümle sana dokundu?
+
+@bit gs_anilar_06 thread=sesli_fotograf frame=fotograf_karesi score=90
+title: Karenin dışında
+sub: Sevdiğiniz bir fotoğrafın öncesini ve sonrasını birlikte tamamlamaya ne dersiniz?
+read: Her fotoğrafın bir öncesi ve bir sonrası vardır. Ama karede yalnızca o an görünür.
+do: Karenin öncesi | Biriniz ikinizin sevdiği bir fotoğrafı ezbere anlatsın: kim nerede duruyor, ne giymiş, arkada ne var. Diğeri o kare çekilmeden hemen önce ve hemen sonra ne olduğunu anlatsın. Sonra sıra öbürünün fotoğrafına geçsin.
+ask text: Onun hatırladığı ama senin unuttuğun ayrıntı neydi?
+
+@bit gs_anilar_07 thread=dede_korkut_destani frame=destan score=91
+title: Boy boylayıp soy soylayalım
+sub: Ortak küçük bir maceranızı, Dede Korkut gibi bir ozan ağzıyla destana çevirmeye ne dersiniz?
+read: Eski ozanlar en küçük yolculuğu bile destana çevirirdi. Kahramanlara da unutulmaz lakaplar takarlardı.
+do: Ozan sözü | Biriniz ozan olsun ve ortak bir maceranızı destan diliyle anlatsın: kayıp anahtar savaşı, ilk dolap kurulumu seferi, yağmurda kalınan gece. Kahramana bir lakap da taksın: “Yol Bilmez Bey”, “Sabrı Taşmaz Hatun”. Sonra söz öbürüne geçsin.
+ask text: Onun destanında sana taktığı lakap neydi, ne kadar yakıştı?
+
+@full gs_anilar_y01 thread=animizin_yonetmeni frame=yonetmen score=91
+title: Anılarımızın yönetmeni
+sub: Ortak bir anınızı film setindeymiş gibi yeniden kurmaya ne dersiniz?
+read: Bir yönetmen sahnenin her ayrıntısını bilir. Bu akşam anılarınızın yönetmeni sizsiniz.
+do: Set kuruluyor | Biriniz yönetmen olsun ve ikinizin güzel bir anısını sahneye koysun: mekân, ışık, arka planda çalan müzik, kim nerede duruyor. Diğeri soru sorarak sahneyi tamamlasın.
+do: Kamera, motor! | Şimdi sahne o günkü gibi oynansın. Yönetmen beğenmezse “Kestik! Bir daha, bu kez daha aşık!” diyebilir.
+do: Koltuk değişiyor | Sonra yönetmen koltuğuna öbürü geçsin ve başka bir anıyı sahnelesin.
+ask text: Onun sahnelediği anıda en çok hangi ayrıntıyı sevdin?
+
+@full gs_anilar_y02 thread=bizim_gazete frame=gazete score=90
+title: Bizim gazete
+sub: Birlikte geçen yılınızı manşetten başyazıya bir gazete gibi anlatmaya ne dersiniz?
+read: Bir gazetenin her sayfası başka bir sesle konuşur. Bu akşam o gazete ikinizin geçen yılını yazıyor.
+do: Manşet | Biriniz geçen yılınızın en büyük haberini manşet sesiyle duyursun: “Son baskı! Çift sonunda ortak bir kanepe seçti!” Diğeri ikinci manşeti eklesin.
+do: Magazin sayfası | Şimdi magazin muhabiri ağzıyla birbirinizin küçük huylarını ifşa edebilirsiniz: “Kaynaklarımıza göre bir taraf gece yarısı gizlice dondurma yiyor…”
+do: Başyazı | Son sayfa başyazı: sırayla, öbürü hakkında ciddi ve sıcak bir köşe yazısını sesli “yazabilirsiniz”. Konusu onun bu yıl sizin için ne olduğu.
+ask text: Onun başyazısında seni en çok duygulandıran cümle hangisiydi?
+
+== dokunus
+
+@bit gs_dokunus_01 thread=sarilma_elestirmeni frame=elestirmen score=91
+title: Sarılma eleştirmeni
+sub: Sarılıp o sarılmayı bir restoran eleştirmeni ciddiyetiyle değerlendirmeye ne dersiniz?
+read: Restoran eleştirmenleri her lokmayı uzun uzun anlatır. Bir sarılma da en az o kadar ilgiyi hak eder.
+do: Tadım notları | Önce güzel bir sarılma; ardından biriniz o sarılmayı eleştirmen gibi anlatsın: “Giriş biraz çekingen, orta kısımda tam kıvamında, kapanış unutulmaz…” Sonra bir sarılma daha, bu kez eleştirmen öbürü.
+ask text: Onun tadım notlarından hangisini bir daha duymak istersin?
+
+@bit gs_dokunus_02 thread=el_haritasi frame=kasif score=90
+title: Elinin haritası
+sub: Biriniz gözleri kapalı, öbürünün elini bir kâşif gibi parmak uçlarıyla anlatsın.
+read: Her gün tuttuğunuz el aslında hiç keşfedilmemiş bir haritadır. Tepeleri, nehirleri, gizli koyları var.
+do: Keşif turu | Biriniz gözlerini kapatıp öbürünün elini parmak uçlarıyla gezsin ve gördüklerini bir kâşif gibi anlatsın. Bulduğu yerlere ad da koysun: “Gamze Tepesi”, “Yüzük Koyu”, “Nasır Vadisi”. Sonra eller yer değiştirsin.
+ask text: Onun senin eline koyduğu adlardan hangisi seni gülümsetti?
+
+@bit gs_dokunus_04 thread=sesli_yol_tarifi frame=navigasyon score=91
+title: Biraz daha sola
+sub: Biriniz omuz ovarken, ovulan bir navigasyon cihazı gibi yol tarif etsin.
+read: Navigasyon cihazları hiç sabırsızlanmaz: “Rotanız yeniden hesaplanıyor.” Bir omuz masajı için mükemmel bir rehber.
+do: Rota oluşturuldu | Biriniz öbürünün omuzlarını ovsun; ovulan da navigasyon sesiyle yol tarif etsin: “Biraz ileride sağa… Bu bölgede yavaşlayın… Hedefe vardınız.” Sonra roller değişsin.
+ask text: Onun navigasyon sesinde seni en çok güldüren cümle neydi?
+
+@bit gs_dokunus_06 thread=fisilti_iltifat frame=fisilti score=90
+title: Gülmeden dinle
+sub: Kulağa iltifat fısıldarken öbürünün gülmemeye çalışmasına ne dersiniz?
+read: Kulağa fısıldanan bir iltifatı ciddi yüzle dinlemek sanıldığından zordur. Bu akşam deneme sırası sizde.
+do: Fısıltı | Biriniz öbürünün kulağına içten iltifatlar fısıldasın; dinleyen gülmeden, kızarmadan durmaya çalışsın. Gülünce sıra öbürüne geçsin.
+ask text: Onun fısıldadığı iltifatlardan hangisi hâlâ aklında?
+
+@bit gs_dokunus_07 thread=ani_heykeli frame=heykel score=91
+title: Heykeltıraş
+sub: Biriniz öbürüne nazikçe poz verdirip ortak bir anınızın heykelini yapsın, diğeri anıyı bulsun.
+read: Heykeltıraşlar mermere dokunarak hikâye anlatır. Bu akşam mermer, karşınızdaki.
+do: Yontma | Biriniz heykeltıraş olsun; öbürünün kollarını, başını, yüz ifadesini nazikçe yerleştirerek ortak bir anınızı heykele dönüştürsün. Heykel bitince tahmin etsin: hangi anı bu? Bilemezse heykeltıraş ipucu verebilir. Sonra roller değişsin.
+ask text: Onun yaptığı heykelde seni en çok gülümseten ayrıntı neydi?
+
+@full gs_dokunus_y01 thread=dokunus_sozlugu frame=dokunus_sozlugu score=90
+title: Dokunuş sözlüğümüz
+sub: Aranızdaki küçük dokunuşların anlamını konuşup sözlüğe yeni kelimeler eklemeye ne dersiniz?
+read: Elin sırta konması, art arda sıkılan bir el, alına bırakılan bir öpücük. Her çiftin kelimesiz bir sözlüğü vardır.
+do: Bildiğimiz kelimeler | Biriniz aranızdaki bir dokunuşu göstersin ve kendisi için ne anlama geldiğini söylesin. Diğeri aynı dokunuşun onun için ne demek olduğunu anlatsın.
+do: Sırta telgraf | Şimdi biriniz öbürünün sırtına ya da avucuna yalnızca dokunuşla küçük bir mesaj göndersin; alan mesajı sesli çözsün: “Sanırım bu, ‘Seni özledim’ demek.” Sonra telgraf yön değiştirsin.
+do: Yeni kelimeler | Son olarak sözlüğe yeni dokunuşlar ekleyebilirsiniz: biri “Şu an sana ihtiyacım var” için, biri kalabalıkta “Hadi eve gidelim” için. Biriniz önersin, diğeri hayalî bir sofrada denesin.
+ask text: Onun sözlüğe eklediği dokunuşlardan hangisi en çok hoşuna gitti?
+
+== flortoz
+
+@bit gs_flortoz_01 thread=yabanci_kafede frame=yabanci_tanisma score=90
+title: Kafedeki yabancı
+sub: Birbirinizi ilk kez görüyormuş gibi bir kafede tanışıp flört etmeye ne dersiniz?
+read: Bu akşam birbirinizi hiç tanımıyorsunuz. Aynı kafede, yan yana masalardasınız.
+do: İlk cümle | Biriniz yan masadaki bu çekici yabancıya yaklaşıp bir sohbet açsın: uydurma bir isim, bir bahane, bir tavlama cümlesi. Diğeri biraz naz yapabilir. Sohbet ısınınca roller değişsin ve bu kez öbürü yaklaşsın.
+ask text: Onun hangi repliği seni gerçekten yakaladı?
+
+@bit gs_flortoz_02 thread=kotu_tavlama_sozleri frame=duello score=90
+title: Tavlama sözü düellosu
+sub: Yalnızca öbürüne uyan, kötü ama tatlı tavlama sözlerini sırayla söylemeye ne dersiniz?
+read: “Haritan var mı? Gözlerinde kayboldum da.” Bu kadar kötüsü bile doğru kişiye söylenince işe yarar.
+do: Düello | Biriniz öbürüne özel bir tavlama sözü uydursun: mesleğinden, huyundan, sevdiği yemekten yola çıkarak, olabildiğince ciddi bir yüzle. Sonra öbürü karşılık versin. Önce gülen turu kaybetsin.
+ask text: Onun sana özel uydurduğu sözlerden hangisi kötü ama işe yarar türdendi?
+
+@bit gs_flortoz_03 thread=ayni_cumle_tonlar frame=ton_denemesi score=90
+title: Bu akşam ne yapıyorsun?
+sub: Aynı cümleyle başlayan küçük sahneleri utangaç, gizemli ya da jön tonunda oynamaya ne dersiniz?
+read: “Bu akşam ne yapıyorsun?” sıradan bir sorudur. Doğru tonla söylenince sıradanlıktan çıkar.
+do: Ton denemesi | Biriniz bu cümleyi bir tonda söylesin: utangaç, gizemli, eski film jönü ya da fazla kendinden emin. Diğeri aynı tonla cevap versin ve sahne birkaç replik sürsün. Sonra yeni bir ton, yeni bir sahne; ilk cümleyi bu kez öbürü kursun.
+ask choice: Onun hangi tonunu bir daha duymak istersin? | Utangaç / Gizemli / Eski film jönü / Fazla kendinden emin
+
+@bit gs_flortoz_06 thread=gizli_ajan_flort frame=ajan score=91
+title: Gizli görev
+sub: Bir davette karşılaşan gizli ajanlar gibi, şifreli cümlelerle iltifatlaşmaya ne dersiniz?
+read: Gizli ajanlar kalabalık bir davette buluşuyor. Herkes sıradan bir sohbet duyuyor ama aslında her cümle bir iltifat.
+do: Şifreli sohbet | Biriniz masum görünen ama aslında öbürüne iltifat olan şifreli bir cümle söylesin: “Bu akşam salondaki ışıklar biraz sönük, sanırım biri hepsini topladı.” Diğeri şifreyi çözüp aynı şekilde karşılık versin.
+ask text: Onun şifreli cümlelerinden hangisi en çok hoşuna gitti?
+
+@bit gs_flortoz_07 thread=arayan_ilani frame=ilan score=91
+title: Aranıyor
+sub: Tam olarak öbürünü arayan bir gazete ilanı okuyup ilana flörtöz bir cevap vermeye ne dersiniz?
+read: Eski gazetelerde “Hayat arkadaşı aranıyor” ilanları vardı. Bu akşamki ilan, tek bir kişiyi tarif ediyor.
+do: İlan | Biriniz ilanı sesli okusun: “Aranıyor: sabahları konuşmayan ama gece yarısı felsefe yapan, çayı tavşan kanı seven biri…” Tarif tıpatıp öbürü olmalı. Diğeri ilana telefonla başvuruyormuş gibi flörtöz bir cevap versin. Sonra yeni ilanı öbürü okusun.
+ask text: Onun ilanındaki hangi özellik sana tıpatıp uydu?
+
+@full gs_flortoz_y01 thread=flortun_rovansi frame=rovans score=90
+title: Flörtün rövanşı
+sub: İlk kur yapışınızı abartarak canlandırıp sonra “olması gereken” hâlini oynamaya ne dersiniz?
+read: İlk flörtler genellikle biraz sakar, biraz utangaçtır. Bu akşam rövanş zamanı.
+do: Aslında böyleydi | Biriniz başlarda öbürüne nasıl kur yaptığını biraz abartarak canlandırsın. Diğeri o günkü gibi tepki versin; sonra aynı sahnenin “olması gereken” hâlini oynasın: daha cesur, daha havalı ya da çok daha komik.
+do: Sıra öbüründe | Şimdi roller değişsin: öbürü kendi ilk girişimini canlandırsın, karşısındaki de o sahnenin rövanşını oynasın.
+do: İşte o an | Son olarak sırayla, ilk flörtün işe yaradığını anladığınız anı birbirinize anlatabilirsiniz.
+ask text: Onun “işe yaradı” dediği an hangisiydi, sana nasıl geldi?
+
+== takdir_minnet
+
+@bit gs_takdir_minnet_01 thread=odul_toreni frame=odul score=90
+title: Haftanın ödül töreni
+sub: Birbirinize bu haftadan küçük bir şey için ödül verip kabul konuşmasını dinlemeye ne dersiniz?
+read: Bu akşam kırmızı halı serildi ve tek bir aday var. Ödülün adı da sebebi de sizden.
+do: Zarf açılıyor | Biriniz bir ödül uydursun: “Bu haftanın En Sabırlı Kuyruk Bekleyeni ödülü gidiyor…” ve sebebini anlatsın. Ödülü alan heyecanlı bir kabul konuşması yapsın. Sonra sunucu değişsin.
+ask text: Onun sana uydurduğu ödülün en çok hangi tarafı hoşuna gitti?
+
+@bit gs_takdir_minnet_02 thread=gorunmeyen_emek_belgeseli frame=belgesel score=92
+title: Görünmeyen emeğin belgeseli
+sub: Birbirinizin fark edilmeyen emeklerini bir doğa belgeseli sesiyle anlatmaya ne dersiniz?
+read: Belgesellerde en küçük canlının emeği bile hayranlıkla anlatılır. Görünmeyen işler de bu ilgiyi hak ediyor.
+do: Belgesel sesi | Biriniz öbürünün kimsenin görmediği küçük bir emeğini belgesel sesiyle anlatsın: “Herkes uyurken bu canlı, ertesi günün kahvaltısını hazırlar…” Sonra kamera öbürüne dönsün.
+ask text: Onun belgeselinde fark edildiğini en çok hangi sahnede hissettin?
+
+@bit gs_takdir_minnet_03 thread=kulak_misafiri_ovgu frame=kulak_misafiri score=91
+title: Kulak misafiri
+sub: Biriniz hayalî bir arkadaşı arayıp öbürünü övsün, diğeri de duymuyormuş gibi yapsın.
+read: Bir övgüyü en güzel, sanki duymuyormuşsunuz gibi kulak misafiri olunca duyarsınız. Bu akşam bunu bilerek yapıyorsunuz.
+do: Telefonda övgü | Biriniz bir arkadaşını arıyormuş gibi yapıp öbüründen gururla bahsetsin: son zamanlarda yaptığı bir şey, onda en çok neyi beğendiği. Diğeri yan odadaymış gibi duymamaya çalışsın. Sonra sıra öbürüne geçsin.
+ask text: Onun telefonda anlattıklarından hangi övgü en çok hoşuna gitti?
+
+@bit gs_takdir_minnet_08 thread=usta_cirak frame=usta_cirak score=90
+title: Ustam benim
+sub: Biriniz çırak olup öbürünün çok iyi yaptığı bir işin sırrını ustasından öğrenmeye gelsin.
+read: Eski çarşılarda çıraklar ustanın elinden işin sırrını kapmaya çalışırdı. Sizin evde de bir usta var.
+do: Dükkân açık | Biriniz çırak olsun ve öbürünün çok iyi yaptığı bir işi öğrenmeye gelsin: çay demlemek, kavgayı yatıştırmak, valizi tek seferde kapatmak. Çırak ustanın elinden neden öğrenmek istediğini anlatsın; usta işin sırrını esnaf ağzıyla versin. Sonra dükkân el değiştirsin.
+ask text: Çırak olduğunda onun senin ustalığın için söylediği hangi şey seni gururlandırdı?
+
+@bit gs_takdir_minnet_09 thread=super_kahraman frame=super_kahraman score=91
+title: Gizli kimliğin
+sub: Birbirinizi bir süper kahraman olarak, gücü ve zaafıyla tanıtmaya ne dersiniz?
+read: Her süper kahramanın bir gücü, bir gizli kimliği, bir de zaafı vardır. Sizin evde de bir tane yaşıyor.
+do: Kahraman tanıtımı | Biriniz öbürünü bir çizgi roman anlatıcısı gibi tanıtsın: süper gücü ne, gündüz hangi kılıkta dolaşıyor, zaafı ne, hangi gün şehri kurtardı? Kahraman da imza repliğini söylesin. Sonra sıra öbürüne geçsin.
+ask text: Onun sana verdiği süper gücün hikâyesinde en çok neye güldün?
+
+@full gs_takdir_minnet_y01 thread=gorunmez_hediyeler frame=hediye_paketi score=90
+title: Görünmez hediyeler
+sub: Öbürünün size fark ettirmeden verdiği şeyleri hayalî paketlere koyup geri vermeye ne dersiniz?
+read: Bazı hediyeler paketlenmez: bir bekleyiş, bir sabır, bir tamir. Bu akşam onlara kurdele bağlanıyor.
+do: Paket hazırlanıyor | Biriniz hayalî bir kutuyu özenle paketlesin ve içine ne koyduğunu anlatsın: öbürünün ona bir zaman fark ettirmeden verdiği bir şey. Kötü bir günde getirilen çay, söylenmeyen bir “ben demiştim”.
+do: Paket açılıyor | Hediyeyi alan kutuyu açsın ve içinden çıkanın hangi güne ait olduğunu tahmin etsin. Paketleyen o günü kendi gözünden anlatsın.
+do: Sıra öbüründe | Şimdi paketleme sırası öbürüne geçsin; kurdele bu kez öbür taraftan bağlansın.
+ask text: Onun paketlediği görünmez hediyelerden hangisi seni en çok şaşırttı?

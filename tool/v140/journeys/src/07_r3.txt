@@ -1,0 +1,126 @@
+# Sesli Yolculuklar r3 — fresh bits for the packs that fell under four after the calibrated round.
+# Two candidates per missing slot; the coordinator judges only these (new_r3 in journeys.json).
+
+== cesur_gece
+
+@bit gs_cesur_gece_08 thread=yesilcam_sahnesi frame=yesilcam round=r3 score=91
+title: Yeşilçam'da bir gece
+sub: Yeşilçam jönü ve yıldızı olup dublaj sesiyle ateşli bir sahne oynamaya ne dersiniz?
+read: Yeşilçam'da her aşk sahnesinin bir dublaj sesi, bir yağmuru ve unutulmaz bir repliği vardır. Bu gecenin filmi sizin evde çekiliyor.
+do: Motor! | Biriniz jön ya da yıldız olsun ve o tok dublaj sesiyle öbürüne yaklaşsın: “Sen benim her şeyimsin, gözlerinde kayboldum…” Diğeri en dramatik hâliyle karşılık versin. Sahne, ikisi de istediği sürece ilerlesin; “Kestik!” diyen sahneyi o an bitirir. Sonra roller değişsin.
+ask text: Onun Yeşilçam repliklerinden hangisi seni gerçekten etkiledi?
+
+@bit gs_cesur_gece_09 thread=gazel_ve_ferman frame=divan_sairi round=r3 score=91
+title: Gazel ve ferman
+sub: Biriniz divan şairi gibi gazel okusun, öbürü sultan olup lütfunu fermanla bildirsin.
+read: Divan şairleri sevgilinin kaşını yaya, kirpiğini oka benzetirdi. Sultanın tek bir fermanı ise her şeyi belirlerdi.
+do: Saray | Biriniz şair olsun ve öbürünün güzelliğine abartılı bir gazel okusun: “Kaşların keman, bakışın ok, gönlüm talan…” Sultan olan dinlesin ve fermanını bildirsin: “Fermanımdır, şair yanağa bir öpücük kondurabilir.” Ferman “şimdilik bu kadar” da diyebilir. Sonra taht el değiştirsin.
+ask text: Onun gazelindeki hangi benzetme seni en çok kızarttı?
+
+@bit gs_cesur_gece_10 thread=hamam_ustasi frame=hamam round=r3 score=90
+title: Kese, köpük, usta
+sub: Biriniz geveze bir hamam ustası olup öbürüne evde köpüklü bir masaj yapsın.
+read: Hamam ustaları ne keseyi bırakır ne sohbeti: “Sert mi olsun, yumuşak mı?” Bu gece hamam sizin evde, kurna hayalî.
+do: Kurna başı | Biriniz usta olsun ve öbürünün sırtına, omuzlarına köpük köpük bir masaj yapsın; bir yandan da usta ağzıyla konuşsun: “Bu omuzlar çok yük taşımış maşallah.” Her yeni bölgeden önce “Buraya da geçelim mi?” diye sorsun; cevap neyse öyle olsun. Sonra roller değişsin.
+ask text: Onun ustalık sohbetinde seni en çok gevşeten söz hangisiydi?
+
+@bit gs_cesur_gece_11 thread=dans_hocasi frame=dans_hocasi round=r3 score=90
+title: Dans hocası çok ciddi
+sub: Biriniz fazla ciddi bir tango hocası olsun, öbürüne yakın ve ağır bir dans öğretsin.
+read: Dans hocaları hep dramatiktir, her adımı bir aşk sahnesi gibi anlatırlar. Bu akşam müzik mırıldanılsa da olur.
+do: Ders | Biriniz hoca olsun, öbürünü yavaş bir dansa kaldırsın ve dramatik talimatlar versin: “Bakış kesilmez! Elini belime. Daha yakın. Gözlerin bende, nefesin bende.” Öğrenci istemediği figürü “Başka figür!” diyerek değiştirebilir. Sonra hoca değişsin.
+ask text: Onun hocalığında hangi talimat seni en çok heyecanlandırdı?
+
+== para_hayat
+
+@bit gs_para_hayat_09 thread=hayal_kredisi frame=banka_kredisi round=r3 score=91
+title: Hayal kredisi
+sub: Biriniz banka şubesinde kredi uzmanı olsun, öbürü ortak bir hayal için kredi istesin.
+read: Bankada sıra numarası alınır, uzman gözlüğünü indirip “Teminat?” diye sorar. Bu şubede krediler hayallere veriliyor.
+do: Gişe | Biriniz ortak bir hayal için başvursun: bir yolculuk, bir ev, küçük bir dükkân. Uzman resmî ama tatlı sorular sorsun: “Teminat olarak ne gösteriyorsunuz? Pazar kahvaltıları sayılır mı? Bu hayal için nelerden vazgeçmeyi göze alırsınız?” Sonunda krediyi onaylasın ya da “Biraz daha biriktirelim” desin. Sonra masa değişsin.
+ask text: Onun kredi istediği hayalde seni en çok ne heyecanlandırdı?
+
+@bit gs_para_hayat_10 thread=dugun_zarflari frame=zarf_sayimi round=r3 score=91
+title: Zarflar açılıyor
+sub: Hayalî bir düğünden sonra zarfları açıp parayı nereye ayıracağınızı konuşmaya ne dersiniz?
+read: Düğünden sonraki gece zarflar açılır ve herkesin bir yorumu olur: “Bu teyzeden daha kalın beklerdim.” Asıl heyecan, paranın nereye gideceğidir.
+do: Zarf zarf | Biriniz zarfları tek tek açıyormuş gibi yapsın ve hayalî akrabaların zarflarını yorumlasın: kimin zarfında not var, kim ne yazmış. Her zarftan sonra öbürü o parayı nereye ayırmak istediğini söylesin: bir yolculuk, bir borç, kara gün için bir kenar. Sonra zarflar öbürüne geçsin.
+ask text: Onun parayı ayırdığı yerler arasında seni en çok şaşırtan hangisiydi?
+
+@bit gs_para_hayat_11 thread=almanci_dayi frame=almanci_dayi round=r3 score=90
+title: Almanya'dan dayı geldi
+sub: Biriniz izne gelmiş Almancı bir dayı olup öbürüne birikim tavsiyeleri versin.
+read: İzne gelen dayının tavsiyeleri hep hazırdır: “Bak yeğenim, orada herkes kenara koyar.” Yarısı Almanca, yarısı çok tanıdık.
+do: Bavul açıldı | Biriniz dayı olsun ve yeğeninin, yani öbürünün, gerçek bir para alışkanlığını duyup tavsiye versin: “Kahveyi dışarıda mı içiyorsun? Ordnung lazım, Ordnung!” Yeğen kendini savunsun ve dayıya bir şey sorsun. En sonda dayı bavulundan hayalî bir hediye çıkarsın. Sonra dayılık öbürüne geçsin.
+ask text: Onun dayı ağzıyla verdiği tavsiyelerden hangisi aslında çok doğru?
+
+@bit gs_para_hayat_12 thread=emekli_olunca frame=kiraathane round=r3 score=90
+title: Emekli olunca
+sub: Kahvehanedeki emekliler gibi, emeklilik planlarınızı çay içerek tartışmaya ne dersiniz?
+read: Kahvehanede emekliler çay söyler ve planlar hep aynı cümleyle başlar: “Emekli olunca…” Kimi Ayvalık'ta zeytin der, kimi karavan.
+do: Ocakçı, çaylar! | Biriniz yaşlı bir emekli olup emeklilik planını anlatsın: nerede yaşıyorsunuz, günler nasıl geçiyor, birikim nereden geldi? Diğeri masadaki öbür emekli olsun, kendi planını anlatsın ve arada “Ocakçı, çaylar tazelensin!” diye seslensin. Sonunda planlarda ortak bir köşe bulunsun.
+ask text: Onun emeklilik planında seni en çok gülümseten ayrıntı neydi?
+
+== flortoz
+
+@bit gs_flortoz_08 thread=tavla_atismasi frame=tavla round=r3 score=91
+title: Tavla da tavlamak da
+sub: Hayalî bir tavla oynarken birbirinize flörtöz atışmalar yapmaya ne dersiniz?
+read: Tavla masasında söz zarlardan hızlı gider: “Kapını alırım, gönlünü de!” Masa da zar da hayalî, atışma gerçek.
+do: Zarlar atıldı | Biriniz hayalî zarı atsın ve hamlesini bir tavlama cümlesiyle söylesin: “Düşeş geldi; sen karşıma oturunca hep böyle olur.” Diğeri pulunu oynarken cevabını yapıştırsın. Kim önce gülerse mars olsun; rövanş serbest.
+ask text: Onun atışmalarından hangisi seni hem güldürdü hem tavladı?
+
+@bit gs_flortoz_09 thread=balkon_sepeti frame=balkon_sepeti round=r3 score=90
+title: Sepet iniyor
+sub: Karşılıklı balkonlardaki komşular gibi, iple inen sepetle birbirinize laf atmaya ne dersiniz?
+read: Eski mahallelerde balkondan iple sepet sarkıtılır; içine ekmek de konur, gizli not da. Bu akşam karşı balkonda çok tatlı biri var.
+do: Balkondan balkona | Biriniz hayalî sepeti sarkıtsın ve içine ne koyduğunu sesli söylesin: “İçinde bir simit, bir de ‘Akşam çay içelim mi?’ notu var.” Diğeri sepeti çekip cevabını koysun, biraz naz da katsın. Sepet gidip geldikçe laflar cesurlaşsın.
+ask text: Onun sepetle gönderdiği hangi söz seni gerçekten tavladı?
+
+== sinirlar
+
+@bit gs_sinirlar_09 thread=kapida_satis frame=israrci_satici round=r3 score=90
+title: Kapıda satış var
+sub: Biriniz kapıya gelen ısrarcı satıcı olsun, öbürü tatlı ama net bir hayır demeyi denesin.
+read: Eskiden kapıya ansiklopedi satıcıları gelirdi: “Bu kitaplarla çocuklar profesör olur!” Israrcı satıcıya kibar bir hayır demek bir sanattır.
+do: Zil çaldı | Biriniz satıcı olsun ve öbürüne, onun gerçekte zorlandığı paketleri satmaya çalışsın: “Pazar sabahı erken kalkış paketi”, “habersiz misafir paketi”, “yorgunken uzun telefon paketi”. Ev sahibi istediğini alsın, istemediğine tatlı ama net bir hayır desin. Sonra satıcı değişsin.
+ask text: Onun hayırlarından hangisi sana hem net hem sıcak geldi?
+
+@bit gs_sinirlar_10 thread=berber_koltugu frame=berber round=r3 score=91
+title: Ense nasıl olsun?
+sub: Biriniz geveze bir berber olsun, öbürü bugün nasıl bir ilgi istediğini kesim gibi tarif etsin.
+read: Berber koltuğuna oturan herkes bir şey ister: kimi sohbet, kimi sessizlik, kimi yalnızca uçlarından alınmasını. İlgi de böyle kesilir.
+do: Koltuk | Biriniz berber olsun ve öbürünü koltuğa buyur etsin: “Hoş geldin, nasıl olsun bugün?” Müşteri bugün ne kadar ilgi, ne kadar yalnızlık istediğini kesim gibi tarif etsin: “Sohbet az olsun, çay bol; sadece uçlarından, yani bir soru sor, gerisi yarın.” Berber de ona göre davransın. Sonra koltuk değişsin.
+ask text: Onun berber koltuğunda tarif ettiği kesim sana onun hakkında ne öğretti?
+
+== takdir_minnet
+
+@bit gs_takdir_minnet_10 thread=tesekkur_hesap_kavgasi frame=hesap_kavgasi round=r3 score=91
+title: Bu teşekkür benden
+sub: Restoranda hesabı kapmaya çalışanlar gibi, teşekkür etmek için kapışmaya ne dersiniz?
+read: Sofranın en tatlı kavgası hesap kavgasıdır: “Olmaz, bu benden!” Bu akşam kapışılan şey hesap değil, teşekkür.
+do: Hesap gelsin | Biriniz hayalî hesabı kapıp ilk teşekkürü “ödesin”: “Geçen hafta beni istasyondan aldığın için, bu benden!” Diğeri hesabı elinden alıp daha büyük bir teşekkürle karşılık versin. Kavga tatlı tatlı büyüsün, biri pes edene kadar.
+ask text: Hesap kavgasında onun ödediği hangi teşekkür seni en çok şaşırttı?
+
+@bit gs_takdir_minnet_11 thread=buyuk_duasi frame=buyuk_duasi round=r3 score=90
+title: Ellerine sağlık evladım
+sub: Bir büyüğünüzün sesiyle öbürüne dualarla teşekkür etmeye ne dersiniz?
+read: Büyüklerimiz teşekkürü dualarla yapar: “Ellerin dert görmesin, Allah senden razı olsun.” Bu akşam o dualar sizin evde.
+do: Dua yağmuru | Biriniz babaannesinin, dedesinin ya da annesinin sesine bürünsün ve öbürünün son zamanlarda yaptığı bir iyilik için duaları sıralasın: “Ayağına taş değmesin, gönlün hep ferah olsun…” Sonra kendi sesine dönüp aynı teşekkürü kendi cümlesiyle söylesin. Ardından sıra öbürüne geçsin.
+ask text: Onun büyük ağzıyla ettiği dualardan hangisi sana en çok dokundu?
+
+== yakinlik
+
+@bit gs_yakinlik_09 thread=ozel_ninni frame=ninni round=r3 score=91
+title: Dandini dandini
+sub: Başı kucağınızda yatan öbürüne, ona özel uydurduğunuz bir ninniyi söylemeye ne dersiniz?
+read: Ninniler hep tatlı bir abartıdır: “Dandini dandini dastana, danalar girmiş bostana.” En güzeli, kişiye özel uydurulanıdır.
+do: Kucakta | Biriniz başını öbürünün kucağına koysun. Diğeri saçını okşarken ona özel bir ninni uydursun: onun gününden, huylarından, sevdiği şeylerden dizeler; kafiye tutmazsa da olur. Sonra baş öbür kucağa geçsin.
+ask text: Onun senin için uydurduğu ninnide seni en çok ne gülümsetti?
+
+@bit gs_yakinlik_10 thread=yorgan_pazarligi frame=yorgan round=r3 score=90
+title: Yorgan pazarlığı
+sub: Yorganın ağzından konuşup geceleri nasıl sarılarak uyuyacağınızı pazarlığa açmaya ne dersiniz?
+read: Her yatakta gizli bir savaş vardır: yorgan bir yana çekilir, ayaklar buz, biri kenara sıkışmış. Bu gece yorganın da söyleyecekleri var.
+do: Yorgan konuşuyor | Biriniz yorgan olsun ve şikâyet etsin: “Her gece beni bir tarafa çekiyorlar, ayaklar da buz gibi!” Sonra yorgandan çıkıp öbürüyle uyku pazarlığı yapsın: kaşık mı, sırt sırta mı, el ele mi, yoksa önce sarılıp sonra herkes kendi köşesine mi? Sonra roller değişsin.
+ask text: Onun pazarlıkta istediği uyku hâli neydi, sana nasıl geldi?

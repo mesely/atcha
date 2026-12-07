@@ -8,6 +8,7 @@ import 'package:atcha/features/memories/data/memory_repository.dart';
 import 'package:atcha/features/memories/data/photo_picker.dart';
 import 'package:atcha/features/memories/data/photo_processor.dart';
 import 'package:atcha/features/memories/domain/memory.dart';
+import 'package:atcha/features/memories/domain/memory_streak.dart';
 
 /// In-memory memories. Photos "upload" into [stored]; [failUploads] makes
 /// the next uploads fail (one per entry).
@@ -30,6 +31,16 @@ class FakeMemoryRepository implements MemoryRepository {
 
   /// When set, [list] throws it (the gallery's error state).
   AppFailure? listFailure;
+
+  /// The weekly streak as the server would count it; [create] adds this
+  /// week to it, as a new memory does.
+  /// By default this week already has one (three weeks in a row).
+  MemoryStreak streak = MemoryStreak(
+    weeks: 3,
+    thisWeek: true,
+    weekStart: DateTime(2026, 9, 28),
+    recent: const [false, true, false, true, true, true],
+  );
 
   @override
   Future<Memory> fetch(String id) async {
@@ -69,6 +80,14 @@ class FakeMemoryRepository implements MemoryRepository {
     if (f != null) throw f;
     final id = 'm-${_seq++}';
     created.add((coupleId, draft));
+    if (!streak.thisWeek) {
+      streak = MemoryStreak(
+        weeks: streak.weeks + 1,
+        thisWeek: true,
+        weekStart: streak.weekStart,
+        recent: [...streak.recent.take(streak.recent.length - 1), true],
+      );
+    }
     memories[id] = Memory(
       id: id,
       title: draft.title.trim(),
@@ -110,6 +129,9 @@ class FakeMemoryRepository implements MemoryRepository {
   @override
   Future<void> removePhoto(MemoryPhoto photo) async =>
       removedPhotos.add(photo.id);
+
+  @override
+  Future<MemoryStreak> weekStreak() async => streak;
 
   /// Never resolves to a real image in tests: tiles show their placeholder.
   @override

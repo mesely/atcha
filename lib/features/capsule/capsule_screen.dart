@@ -14,6 +14,7 @@ import '../../design/design.dart';
 import '../memories/data/photo_picker.dart';
 import '../memories/data/photo_processor.dart';
 import '../memories/presentation/widgets/busy_button.dart';
+import '../question/presentation/widgets/session_faces.dart';
 import '../session/presentation/session_controller.dart';
 import 'capsule_data.dart';
 import 'capsule_nudge.dart' show capsuleStagesProvider;
@@ -210,12 +211,10 @@ class _CapsuleScreenState extends ConsumerState<CapsuleScreen> {
     final partnerName = session?.partner?.firstName.isNotEmpty == true
         ? session!.partner!.firstName
         : l10n.partnerFallbackName;
-    final locale = Localizations.localeOf(context).toLanguageTag();
-    String date(DateTime d) => DateFormat.yMMMMd(locale).format(d);
     final state = async.value;
     final ready = state?.anyReady ?? false;
     return AtPage(
-      title: l10n.capsuleEyebrow,
+      title: l10n.capsuleMemoryTitle,
       notice:
           _notice ??
           (async.hasError ? mapError(async.error!).message(l10n) : null),
@@ -228,54 +227,28 @@ class _CapsuleScreenState extends ConsumerState<CapsuleScreen> {
             radius: BorderRadius.all(Radius.circular(22)),
           )
         else ...[
-          if (state.partner case final p?) ...[
-            _Card(
-              key: const ValueKey('capsule-partner'),
-              eyebrow: p.ready ? l10n.capsuleReadyTitle : l10n.capsuleSealed,
-              body: p.ready
-                  ? l10n.capsulePartnerReady(partnerName)
-                  : l10n.capsulePartnerSealed(
-                      partnerName,
-                      p.opensOn == null ? '' : date(p.opensOn!),
-                    ),
-              action: p.ready
-                  ? BusyAtButton(
-                      key: const ValueKey('capsule-open-partner'),
-                      label: l10n.capsuleOpenPartner(partnerName),
-                      kind: AtButtonKind.canvas,
-                      busy: _busy,
-                      onPressed: _busy ? null : () => _open(p),
-                    )
-                  : null,
+          // Writing is possible: the way to it stands first, in view.
+          if (state.canWrite && !_writing) ...[
+            AtButton(
+              key: const ValueKey('capsule-write'),
+              label: l10n.capsuleWrite,
+              icon: AtIcons.edit,
+              onPressed: () => setState(() => _writing = true),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 28),
           ],
-          if (state.mine case final m? when m.sealed)
-            _Card(
-              key: const ValueKey('capsule-mine'),
-              eyebrow: m.ready ? l10n.capsuleReadyTitle : l10n.capsuleSealed,
-              body: m.ready
-                  ? l10n.capsuleReadyBody
-                  : '${l10n.capsuleOpensOn(date(m.opensOn!))} · ${l10n.capsuleDaysLeft(m.daysLeft)}'
-                        '${m.hasPhoto ? ' · ${l10n.capsuleHasPhoto}' : ''}',
-              action: m.ready
-                  ? BusyAtButton(
-                      key: const ValueKey('capsule-open-mine'),
-                      label: l10n.capsuleOpenMine,
-                      kind: AtButtonKind.canvas,
-                      busy: _busy,
-                      onPressed: _busy ? null : () => _open(m),
-                    )
-                  : Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: AtLink(
-                        l10n.capsuleDelete,
-                        key: const ValueKey('capsule-delete'),
-                        onPressed: _busy ? null : () => _delete(m),
-                      ),
-                    ),
-            )
-          else if (_writing)
+          if (state.sealed.isNotEmpty) ...[
+            _SealedList(
+              capsules: state.sealed,
+              today: state.today,
+              partnerName: partnerName,
+              busy: _busy,
+              onOpen: _open,
+              onDelete: _delete,
+            ),
+            const SizedBox(height: 28),
+          ],
+          if (state.canWrite && _writing)
             _Composer(
               body: _body,
               topic: _topic,
@@ -296,14 +269,6 @@ class _CapsuleScreenState extends ConsumerState<CapsuleScreen> {
               }),
               onChanged: () => setState(() {}),
               onSeal: _seal,
-            )
-          else
-            AtButton(
-              key: const ValueKey('capsule-write'),
-              label: l10n.capsuleWrite,
-              kind: AtButtonKind.canvas,
-              icon: AtIcons.edit,
-              onPressed: () => setState(() => _writing = true),
             ),
           if (state.opened.isNotEmpty) ...[
             AtSectionHeader(l10n.capsuleOpenedTitle, top: 36, bottom: 4),
@@ -313,13 +278,13 @@ class _CapsuleScreenState extends ConsumerState<CapsuleScreen> {
                 hue: AtHue.lav,
                 object: 'letter',
                 title: o.mine
-                    ? l10n.capsuleOpenedMine
-                    : l10n.capsuleOpenedPartner(partnerName),
+                    ? l10n.capsuleWroteMine
+                    : l10n.capsuleWrotePartner(partnerName),
                 meta: l10n.capsuleOpenedDetail,
                 onPressed: () => context.push(Routes.memory(o.id)),
               ),
           ],
-          const LoveInterlude(LoveSpot.capsule),
+          const _LitInterlude(),
         ],
       ],
     );
@@ -384,33 +349,226 @@ class _Intro extends StatelessWidget {
   }
 }
 
-class _Card extends StatelessWidget {
-  const _Card({
-    super.key,
-    required this.eyebrow,
-    required this.body,
-    this.action,
+/// Every sealed capsule of both of you, the soonest first: whose it is (a
+/// face and a name) and the day it opens. Never what it says. One that may
+/// be opened today carries the button; your own can still be deleted.
+class _SealedList extends ConsumerWidget {
+  const _SealedList({
+    required this.capsules,
+    required this.today,
+    required this.partnerName,
+    required this.busy,
+    required this.onOpen,
+    required this.onDelete,
   });
 
-  final String eyebrow;
-  final String body;
+  final List<CapsuleInfo> capsules;
+  final DateTime today;
+  final String partnerName;
+  final bool busy;
+  final ValueChanged<CapsuleInfo> onOpen;
+  final ValueChanged<CapsuleInfo> onDelete;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    return Column(
+      key: const ValueKey('capsule-sealed-list'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AtEyebrow(l10n.capsuleSealedListTitle),
+        const SizedBox(height: 14),
+        for (final (i, c) in capsules.indexed) ...[
+          if (i > 0) const SizedBox(height: 12),
+          _SealedRow(
+            key: ValueKey(c.mine ? 'capsule-mine' : 'capsule-partner'),
+            face: SessionFace(partner: !c.mine, size: 44, onPaper: true),
+            title: c.mine
+                ? l10n.capsuleWroteMine
+                : l10n.capsuleWrotePartner(partnerName),
+            when: c.ready
+                ? l10n.capsuleOpensToday
+                : c.opensOn == null
+                ? ''
+                : l10n.capsuleOpensAt(capsuleOpensDay(c.opensOn!, today)),
+            ready: c.ready,
+            action: c.ready
+                ? BusyAtButton(
+                    key: ValueKey(
+                      c.mine ? 'capsule-open-mine' : 'capsule-open-partner',
+                    ),
+                    label: c.mine
+                        ? l10n.capsuleOpenMine
+                        : l10n.capsuleOpenPartner(partnerName),
+                    busy: busy,
+                    onPressed: busy ? null : () => onOpen(c),
+                  )
+                : null,
+            // Your own, before its day, can still be taken back: the whole
+            // row opens its menu (and deleting asks first).
+            onMore: c.mine && !c.ready && !busy
+                ? () => _more(context, () => onDelete(c))
+                : null,
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _SealedRow extends StatelessWidget {
+  const _SealedRow({
+    super.key,
+    required this.face,
+    required this.title,
+    required this.when,
+    required this.ready,
+    this.action,
+    this.onMore,
+  });
+
+  final Widget face;
+  final String title;
+  final String when;
+  final bool ready;
   final Widget? action;
+
+  /// Your own unopened capsule: the whole row opens its menu (deleting it).
+  final VoidCallback? onMore;
 
   @override
   Widget build(BuildContext context) {
     final at = context.at;
-    return AtFelt(
-      padding: const EdgeInsets.all(20),
-      radius: 20,
+    final more = onMore;
+    Widget paper(bool pressed) => AtPaper(
+      stitched: false,
+      padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AtEyebrow(eyebrow, color: at.hue(AtHue.rose).deep),
-          const SizedBox(height: 8),
-          Text(body, style: AtType.body.copyWith(color: at.ivory)),
-          if (action != null) ...[const SizedBox(height: 16), action!],
+          Row(
+            children: [
+              Expanded(
+                child: Semantics(
+                  container: more == null,
+                  label: more == null ? '$title. $when' : null,
+                  child: ExcludeSemantics(
+                    child: Row(
+                      children: [
+                        face,
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                title,
+                                style: AtType.rowTitle.copyWith(color: at.ink),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                when,
+                                style: AtType.small.copyWith(
+                                  color: ready
+                                      ? at.hue(AtHue.nar).deep
+                                      : at.ink2,
+                                  fontWeight: ready ? FontWeight.w600 : null,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              if (more != null)
+                // The row itself is the button; the dots only say so.
+                ExcludeSemantics(
+                  child: Container(
+                    width: 36,
+                    height: 36,
+                    margin: const EdgeInsets.only(right: 4),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: at.ink.withValues(alpha: pressed ? .1 : .05),
+                    ),
+                    child: Center(
+                      child: AtIcon(AtIcons.more, size: 20, color: at.ink2),
+                    ),
+                  ),
+                )
+              else
+                const SizedBox(width: 10),
+              ExcludeSemantics(
+                child: AtObject(
+                  ready ? 'star' : 'letter',
+                  ready ? AtHue.saffron : AtHue.lav,
+                  size: 40,
+                ),
+              ),
+            ],
+          ),
+          if (action case final a?) ...[const SizedBox(height: 12), a],
         ],
       ),
+    );
+    if (more == null) return paper(false);
+    return AtchaPressable(
+      key: const ValueKey('capsule-more'),
+      onPressed: more,
+      semanticLabel: '$title. $when',
+      semanticHint: context.l10n.capsuleMore,
+      excludeChildSemantics: true,
+      pressScale: context.motion.pressScaleSubtle,
+      borderRadius: BorderRadius.circular(22),
+      builder: (context, state) => paper(state.highlighted),
+    );
+  }
+}
+
+/// Your own capsule's menu: deleting it (which asks once more).
+Future<void> _more(BuildContext context, VoidCallback onDelete) async {
+  final l10n = context.l10n;
+  final delete = await showAtchaBottomSheet<bool>(
+    context,
+    title: l10n.capsuleOpenedMine,
+    builder: (c) => Padding(
+      padding: const EdgeInsets.only(top: 8, bottom: 8),
+      child: AtButton(
+        key: const ValueKey('capsule-delete'),
+        label: l10n.capsuleDelete,
+        kind: AtButtonKind.ghost,
+        icon: AtIcons.trash,
+        onPressed: () => Navigator.of(c).pop(true),
+      ),
+    ),
+  );
+  if (delete ?? false) onDelete();
+}
+
+/// The page's closing couple, with a soft light under them on the wine so
+/// the figures do not sink into it.
+class _LitInterlude extends StatelessWidget {
+  const _LitInterlude();
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: RadialGradient(
+          // Fades out inside its own box: no edge where the box ends.
+          center: const Alignment(0, .15),
+          radius: .42,
+          colors: [
+            at.ivory.withValues(alpha: at.sun ? 0 : .16),
+            at.ivory.withValues(alpha: 0),
+          ],
+        ),
+      ),
+      child: const LoveInterlude(LoveSpot.capsule),
     );
   }
 }

@@ -192,6 +192,11 @@ Future<GoRouter> pumpRitualApp(
         ),
       ),
       GoRoute(
+        path: '/guides/session/:id',
+        builder: (_, state) =>
+            stub('guide session ${state.pathParameters['id']}'),
+      ),
+      GoRoute(
         path: '/guides/:id',
         builder: (_, state) => stub('guide ${state.pathParameters['id']}'),
       ),

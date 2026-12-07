@@ -1,0 +1,462 @@
+# Atcha 1.4 — every active day question after 20261208000500_v140_day_bank.sql (Bugün'ün sorusu).
+# Built by tool/v140/day/build_day.py. Second round, after the strict judge panel (review_day.json): only what
+# reaches the anchors' level (anchors_90.json) is here; every other day question is switched off.
+#
+# One line per question:  id | status | thread | depth | construct | score | prompt
+#   status   unchanged  judged 90+ last round, text kept as it is
+#            rewritten  same id, new wording (a v120_* id is updated in place; a d140_* id was never shipped)
+#            new        a fresh idea
+#   thread   one of the pack's threads, or - for an unthreaded pack
+#   depth    1 light · 2 personal · 3 vulnerable (after the couple has 30 reveals)
+#   score    our own 0–100; `rank=N` after it puts the row in the starter run (daily_rank ≤ 14)
+# Every day question is text now: the judges read the hearts statements and most taps as a survey.
+
+## aile
+d140_ai_01 | unchanged | - | 1 | play | 90 | Ailende yemek masasında hep aynı kişinin anlattığı, herkesin ezbere bildiği hikâye hangisi?
+d140_ai_02 | unchanged | - | 1 | self_disclosure | 91 | Kendini annen ya da baban gibi konuşurken yakaladığın son an neydi?
+v120_n3_ai_gs_03 | rewritten | - | 1 | play | 90 | Ailende herkese normal gelen ama misafirlerin hep şaşırdığı bir alışkanlık var mı?
+d140_ai_06 | rewritten | - | 1 | play | 90 | Ailende hâlâ anlatılan ve seni her seferinde kızartan çocukluk hikâyen hangisi?
+d140_ai_13 | rewritten | - | 1 | play | 92 | Çocukken yaptığın hangi yaramazlık hâlâ bayram sofralarında anlatılıyor?
+d140_ai_30 | new | - | 1 | play | 91 | Annen ya da baban kapıdan çıkarken eline en son ne tutuşturdu?
+d140_ai_31 | new | - | 1 | play | 90 | Ailende fotoğraf çekilirken hep aynı pozu veren kim, nasıl bir poz?
+d140_ai_32 | new | - | 1 | play | 91 | Ailende bir şey bozulunca "dur ben bakarım" deyip her şeyi daha da bozan kim?
+d140_ai_33 | new | - | 1 | play | 91 | Ailende her bayram aynı tartışmayı başlatan konu hangisi?
+d140_ai_34 | new | - | 1 | play | 91 | Ailenin bize "ne zaman…" diye başlayıp sormaya çekindiği soru hangisi?
+d140_ai_35 | new | - | 1 | self_disclosure | 90 | Ailenin seninle ilgili hâlâ yanlış bildiği komik bir şey var mı?
+d140_ai_36 | new | - | 1 | shared_meaning | 90 | Bir aile düğününde ya da bayramında yaşanan ve herkesin hâlâ konuştuğu olay neydi?
+d140_ai_37 | new | - | 1 | play | 90 | Ailende telefonda "hadi kapatıyorum" deyip en uzun vedalaşan kim?
+
+## anilar
+d140_an_04 | unchanged | zamanla_biz | 1 | self_disclosure | 90 | Eskiden yanımda çekinip artık hiç düşünmeden yaptığın şey ne?
+v120_n3_an_gs_01 | rewritten | bize_hatirlatanlar | 2 | shared_meaning | 90 | Fotoğrafını çekmediğimiz ama gözünün önünden gitmeyen bir anımız hangisi?
+d140_an_05 | rewritten | bize_hatirlatanlar | 1 | play | 90 | Bizim bir müzemiz olsa, vitrindeki ilk eşya ne olurdu: bir bilet mi, bir peçete mi?
+d140_an_01 | rewritten | beklenmedik_anlar | 1 | play | 91 | Her şeyin ters gittiği ama şimdi en çok güldüğümüz gün hangisiydi?
+v120_n3_an_wd_02 | rewritten | ilk_zamanlar | 1 | shared_meaning | 92 | Tanışma hikâyemizi anlatırken senin versiyonunla benimki nerede ayrılıyor?
+d140_an_30 | new | ilk_zamanlar | 1 | play | 92 | İlk zamanlarda bana söylediğin ve şimdi hatırlayınca güldüğün bir yalan var mı? "Ben de çok severim" gibi.
+d140_an_31 | new | bize_hatirlatanlar | 1 | play | 91 | Telefonunda hâlâ silemediğin, bize ait en komik fotoğraf hangisi?
+d140_an_32 | new | beklenmedik_anlar | 1 | play | 90 | Birlikte yolu şaşırdığımız ya da yanlış yere gittiğimiz bir gün hatırlıyor musun?
+d140_an_33 | new | ilk_zamanlar | 1 | play | 91 | Birlikte izlediğimiz ilk filmden aklında filmin kendisi dışında ne kalmış?
+d140_an_34 | new | unutulmaz_gunler | 1 | shared_meaning | 91 rank=13 | Bizim yıllar sonra da anlatacağımız o "bir keresinde…" hikâyesi hangisi?
+d140_an_35 | new | ilk_zamanlar | 1 | appreciation | 90 | Sana aldığım ilk hediyeyi açarken içinden ne geçmişti?
+d140_an_36 | new | zamanla_biz | 2 | self_disclosure | 90 | Beni ilk kez gerçekten kızgın ya da üzgün gördüğün günü hatırlıyor musun?
+d140_an_37 | new | unutulmaz_gunler | 1 | shared_meaning | 90 | Birlikte geçirdiğimiz bir günü baştan yaşayabilsen, hangi saatinden başlardın?
+
+## arzu
+d140_ar_01 | unchanged | cekicilik | 1 | appreciation | 90 | Hiç uğraşmadığım sıradan bir anda beni en çekici bulduğun an hangisiydi?
+d140_ar_08 | rewritten | bas_basa_gece | 1 | shared_meaning | 90 | Hangi gecemizin ertesi sabahı yüzündeki gülümseme bütün gün geçmedi?
+v120_n3_ar_wd_01 | rewritten | opucuk | 1 | play | 91 | Beni öpmek için uydurduğun en tatlı bahane neydi?
+v120_n3_ar_gs_02 | rewritten | ozlem_bekleyis | 1 | sexual_communication | 91 | En son nerede, kimlerin arasındayken içinden "keşke şimdi baş başa olsak" dedin?
+v120_n3_ar_wd_09 | rewritten | arzuyu_konusmak | 1 | play | 91 | Seni baştan çıkarmak istesem, ilk hangi hamlemde pes edersin?
+d140_ar_09 | rewritten | cekicilik | 1 | play | 92 | Üzerimde görünce "bugün dışarı çıkmasak mı" dediğin kıyafet hangisi?
+v120_n3_ar_wd_04 | rewritten | opucuk | 1 | play | 90 | İlk öpüşmemizde bir şey ters gitti mi, yoksa sadece ben mi öyle hatırlıyorum?
+d140_ar_30 | new | ozlem_bekleyis | 1 | sexual_communication | 90 | Bir gün işten erken çıkıp eve gelsem, kapıyı açtığında ne görmek isterdin?
+d140_ar_31 | new | ozlem_bekleyis | 1 | self_disclosure | 90 | Hangi kokum aklına gelince bir anda beni özlüyorsun?
+d140_ar_32 | new | arzuyu_konusmak | 1 | sexual_communication | 90 | Bana attığın en cesur mesaj hangisiydi?
+d140_ar_33 | new | arzuyu_konusmak | 1 | sexual_communication | 91 | Bir akşam beni tek bir cümleyle eve çağırsan, o cümle ne olurdu?
+d140_ar_34 | new | bas_basa_gece | 1 | sexual_communication | 90 | Yanına uzanırken yaptığım hangi küçük hareket sana "tamam, anladım" dedirtiyor?
+d140_ar_35 | new | cekicilik | 1 | appreciation | 90 | Telefonda hangi ses tonumu duyunca aklın hemen başka yerlere gidiyor?
+
+## birlikte_yasam
+d140_bl_02 | rewritten | - | 1 | play | 91 | Aynı evde ilk hafta, benim hangi alışkanlığıma "bu nasıl bir insan" diye bakardın?
+d140_bl_07 | rewritten | - | 1 | play | 91 | Aynı evde buzdolabının kapısına bana kızıp ilk hangi notu yapıştırırdın?
+d140_bl_09 | rewritten | - | 1 | play | 92 | Bizim evden çıkan misafirler arabada bizim hakkımızda ne konuşurdu?
+v120_n3_bl_gs_01 | rewritten | - | 1 | responsiveness | 90 | Eve girer girmez, ayakkabılar daha çıkmadan yaptığın ilk şey ne?
+d140_bl_30 | new | - | 1 | play | 90 | Aynı evde benim uykumda yaptığım hangi şey seni gece uyandırırdı sence?
+d140_bl_31 | new | - | 1 | play | 91 | Aynı evde "bu benim kupam" deyip kimseye kullandırmayacağın şey ne olurdu?
+d140_bl_32 | new | - | 1 | shared_meaning | 91 | Ortak evimizin ilk akşamında, daha eşyalar gelmemişken yerde oturup ne yerdik?
+d140_bl_33 | new | - | 1 | play | 92 | Aynı evde benim hangi eşyamı "bunu atalım artık" diye gizlice ortadan kaldırırdın?
+d140_bl_34 | new | - | 1 | play | 90 | Aynı evde benim mutfakta yaptığım hangi şeye kapıdan bakıp gülerdin?
+d140_bl_35 | new | - | 1 | shared_meaning | 90 | Ortak evimize gelen ilk misafir kim olurdu, kapıdan girerken ne derdi?
+d140_bl_36 | new | - | 1 | play | 92 | Gece acıkıp buzdolabının önünde birbirimize yakalansak, elimizde ne olurdu?
+d140_bl_37 | new | - | 1 | appreciation | 92 | Ev arkadaşı olarak beni birine nasıl tavsiye ederdin?
+d140_bl_38 | new | - | 1 | play | 90 | Kumanda mı, yorgan mı, son lokma mı: aynı çatı altında en çok neyin kavgası çıkar bizde?
+
+## bizim_evde
+d140_be_02 | rewritten | - | 1 | shared_meaning | 91 | Evimize ilk kez gelen biri hangi ayrıntıdan "bu ev kesin bu ikisinin" derdi?
+d140_be_06 | rewritten | - | 1 | shared_meaning | 90 | Evde hiç konuşmadan, tam bir takım gibi yaptığımız iş hangisi?
+d140_be_08 | rewritten | - | 1 | play | 90 | Evde kaybolan bir şeyi ararken ilk nereye bakarsın, benim cebime mi?
+d140_be_04 | rewritten | - | 1 | appreciation | 90 | Evde benim yaptığım hangi işi gizlice izleyip "bunu benden iyi yapıyor" diyorsun?
+d140_be_30 | new | - | 1 | play | 91 | Çay demlerken benim yaptığım ve seni deli eden şey ne?
+d140_be_31 | new | - | 1 | play | 92 | Misafir zili çaldığında ortadaki dağınıklığı genelde nereye tıkıştırıyoruz?
+d140_be_32 | new | - | 1 | play | 92 | Bulaşık makinesini benim yerleştirişimle ilgili hiç söylemediğin bir yorumun var mı?
+d140_be_33 | new | - | 1 | play | 90 | Evde hangi eşyanın yerini ben değiştirince hemen fark ediyorsun?
+d140_be_34 | new | - | 1 | play | 91 | Evde terliksiz dolaştığımı görünce içinden ne geçiyor?
+d140_be_35 | new | - | 1 | play | 91 | Evde bir şey bozulunca, "usta çağıralım" demeden önce benim yaptığım ilk şey ne?
+d140_be_36 | new | - | 1 | appreciation | 90 | Evde benim çıkardığım en sevdiğin ses hangisi? Mutfakta mırıldanmam, merdivendeki ayak seslerim…
+d140_be_37 | new | - | 1 | play | 92 | Misafir gidince kapı kapanır kapanmaz söylediğimiz ilk cümle genelde ne oluyor?
+d140_be_38 | new | - | 1 | play | 90 | Evde "beş dakikada hallederim" deyip bütün günümü alan işim hangisiydi?
+
+## cesur_gece
+d140_cg_05 | rewritten | oyun_rol | 1 | play | 90 | Bir otel barında tanışmıyormuş gibi yapsak, bana atacağın ilk laf ne olurdu?
+d140_cg_01 | rewritten | guven | 2 | sexual_communication | 90 | Yakınken "yavaş" demek için sadece ikimizin bileceği bir işaret olsa ne olurdu?
+d140_cg_08 | rewritten | yakinken | 1 | self_disclosure | 91 | Hangi gecemiz aklına gelince gün ortasında yüzün kızarıyor?
+d140_cg_03 | rewritten | yeni_denemek | 2 | sexual_communication | 90 | Bana hiç söylemediğin bir fantezine tek kelimelik bir ipucu versen, o kelime ne olurdu?
+v120_n3_cg_w2_03 | rewritten | macera_kacamak | 1 | play | 90 | Seni gece yarısı uyandırsam, hangi sebebe "iyi ki uyandırdın" derdin?
+d140_cg_30 | new | istek_fisilti | 1 | sexual_communication | 90 | Bir akşam evde kuralları sen koysan, ilk kural ne olurdu?
+d140_cg_31 | new | oyun_rol | 1 | play | 91 | Bir gece rolleri değişsek, benim hangi hareketimi taklit ederdin?
+d140_cg_32 | new | istek_fisilti | 1 | play | 90 | Telefonda "şu an ne giyiyorsun?" diye sorsam, cevabın komik mi olurdu cesur mu?
+d140_cg_33 | new | macera_kacamak | 1 | play | 92 | Bir sabah alarmı kapatıp işe geç kalmayı göze alacağın tek sebep ne olurdu?
+d140_cg_34 | new | istek_fisilti | 1 | play | 91 | Yatak odasının kapısına bir "rahatsız etmeyin" kartı assak, arkasına ne yazardın?
+d140_cg_35 | new | yakinken | 1 | self_disclosure | 91 | Yakınken söylediğin ve sonra "bunu ben mi dedim" diye utandığın bir cümle var mı?
+d140_cg_36 | new | yeni_denemek | 1 | sexual_communication | 90 | Birlikte denemek istediğin bir şeyi bana açmanın en kolay yolu ne: yemekte mi, yatakta mı, mesajla mı?
+d140_cg_37 | new | macera_kacamak | 1 | play | 91 | Bir hafta sonu telefonları kapatıp bir otele kaçsak, odadan ilk ne zaman çıkardık?
+
+## derin
+v120_n3_dr_f2_01 | rewritten | icimizden_gecenler | 1 | play | 92 | Duşta ya da yolda kafanda kurduğun ve hep kazandığın tartışma kiminle oluyor?
+v120_n3_dr_f2_08 | rewritten | seni_sekillendirenler | 1 | self_disclosure | 90 | Bugün bayıldığın bir şarkıyı, yemeği ya da yeri sana ilk kim sevdirdi?
+d140_dr_03 | rewritten | zor_gunler_ve_cesaret | 2 | self_disclosure | 90 | Bana hep kısaca anlattığın ama aslında uzun bir hikâyesi olan dönem hangisi?
+d140_dr_01 | rewritten | dunden_bugune | 1 | play | 92 rank=3 | On beş yaşındaki sen benim fotoğrafımı görse ne derdi?
+v120_n3_dr_w2_08 | rewritten | huzur_ve_ev_hissi | 1 | self_disclosure | 90 | Hangi ses sana çocukluğundaki evi hatırlatıyor? Bir çaydanlık, bir kapı gıcırtısı…
+d140_dr_30 | new | dunden_bugune | 2 | shared_meaning | 91 | Benimle tanışmasaydın, şu an hayatında farklı olacak en küçük şey ne olurdu?
+d140_dr_31 | new | icimizden_gecenler | 2 | curiosity | 90 | Bana hiç sormadığın ama içinden "acaba ne düşünüyor" dediğin bir konu var mı?
+d140_dr_32 | new | zor_gunler_ve_cesaret | 2 | self_disclosure | 90 | Hayatında "iyi ki o gün hayır demişim" dediğin bir an var mı?
+d140_dr_33 | new | huzur_ve_ev_hissi | 1 | play | 90 | Kaybetsen gerçekten yas tutacağın eşyan hangisi?
+d140_dr_34 | new | seni_sekillendirenler | 1 | shared_meaning | 92 | Hayatını anlatan bir kitap yazsan, benim girdiğim bölümün adı ne olurdu?
+d140_dr_35 | new | dunden_bugune | 2 | self_disclosure | 90 | Benimle tanışmadan önceki son akşamını hatırlıyor musun?
+d140_dr_36 | new | seni_sekillendirenler | 1 | self_disclosure | 90 | Çocukken bir öğretmenin sana söylediği ve hâlâ aklında kalan cümle ne?
+d140_dr_37 | new | icimizden_gecenler | 2 | self_disclosure | 90 | Bana anlatmayı hep erteleyip sonra "neyse, boş ver" dediğin bir şey var mı?
+
+## dokunus
+d140_dk_07 | unchanged | bizim_dokunusumuz | 1 | shared_meaning | 91 | Bizden başka kimsenin anlamayacağı bir dokunuşumuz var mı? Bir el sıkma, bir dürtme…
+d140_dk_03 | rewritten | dokunusun_dili | 1 | empathic_accuracy | 90 | Elimi tutuşumdan keyfimin yerinde olmadığını anladığın oldu mu?
+v120_n3_dk_w2_02 | rewritten | bizim_dokunusumuz | 1 | play | 90 | Kalabalıkta gözlerin kapalı olsa, beni elimden tanır mıydın?
+d140_dk_06 | rewritten | dokunusun_dili | 1 | responsiveness | 90 | Hiçbir şey söylemeden sadece omzuna dokunduğum ve her şeyin geçtiği bir an hatırlıyor musun?
+v120_n3_dk_wd_07 | rewritten | oyunbaz_dokunus | 1 | play | 90 | Seni güldürmek için yaptığım dokunuşlardan hangisi hâlâ her seferinde işe yarıyor?
+v120_n3_dk_wd_05 | rewritten | el_ele | 1 | play | 91 | İlk el ele tutuştuğumuzda ellerimizden biri terlemiş miydi?
+d140_dk_30 | new | sarilma | 1 | shared_meaning | 90 | Bir filmde görüp "bunu biz de yapmalıyız" dediğin bir sarılma var mı?
+d140_dk_31 | new | el_ele | 1 | play | 90 | Elimi bırakmamak için en son ne zaman bir kapıdan yan yan geçtik?
+d140_dk_32 | new | el_ele | 1 | play | 91 | Annenin ya da babanın yanında elini tutmaya çekindiğim bir an hatırlıyor musun?
+d140_dk_33 | new | kanepe_uyku | 1 | shared_meaning | 90 | Başını omzuma koyup uyuyakaldığın en uzun yolculuk hangisiydi?
+d140_dk_34 | new | kanepe_uyku | 1 | play | 91 | Sabah uyanınca ilk dokunduğun şey ne oluyor: ben mi, telefonun mu?
+d140_dk_35 | new | sarilma | 1 | play | 90 | Sarıldığımızda başını hep aynı yere mi koyuyorsun, neresi orası?
+d140_dk_36 | new | oyunbaz_dokunus | 1 | play | 90 | Seni gıdıklamamı durdurmak için kullandığın gizli silahın ne?
+
+## dugun_nisan
+d140_dn_03 | rewritten | - | 1 | play | 90 | Bir düğünde gördüğün ve "bizimkinde asla" dediğin şey hangisiydi?
+d140_dn_07 | rewritten | - | 1 | play | 91 | Bizim düğünde mikrofonu kim kaparsa ortalık karışır sence?
+d140_dn_05 | rewritten | - | 2 | appreciation | 91 | Nikâh masasında "evet"ten hemen sonra kulağıma ne fısıldardın?
+d140_dn_10 | rewritten | - | 1 | self_disclosure | 90 | Gittiğin bir düğünde yaşanan ve hâlâ anlattığın olay ne?
+d140_dn_14 | rewritten | - | 1 | play | 91 | Düğün fotoğraflarımızda kesin gözü kapalı çıkacak kişi kim olurdu?
+d140_dn_02 | rewritten | - | 2 | shared_meaning | 91 | Düğünün ortasında beş dakikalığına herkesten kaçsak, nereye kaçardık?
+d140_dn_30 | new | - | 1 | play | 92 | Takı töreninde kimin ne taktığını yüksek sesle okuyan o akraba bizim tarafta kim olurdu?
+d140_dn_31 | new | - | 1 | play | 91 | Kına gecesinde hangi türkü çalınsa sen hemen gözyaşlarına boğulursun?
+d140_dn_32 | new | - | 1 | play | 91 | Düğünümüzde bizi en çok utandıracak anıyı kim anlatırdı?
+d140_dn_33 | new | - | 1 | shared_meaning | 90 | Düğün sabahı gözünü açınca ilk kime mesaj atardın?
+d140_dn_34 | new | - | 1 | play | 90 | Pasta kesilirken yüzüne krema bulaştırsam, intikamın ne olurdu?
+d140_dn_35 | new | - | 1 | play | 91 | Davetli listesinde "onu çağırmasak olmaz mı" diye tartışacağımız kişi kim olurdu?
+d140_dn_36 | new | - | 1 | play | 91 | İlk dansımızda ayağına bassam, sen ne yapardın?
+
+## eglenceli
+d140_eg_02 | unchanged | gulme_halleri | 1 | play | 90 | En son ne zaman ikimiz de gülmekten konuşamaz olduk, neye?
+v120_n3_eg_f1_08 | unchanged | sakalar_ve_iddialar | 1 | shared_meaning | 90 | Aramızdaki en saçma iç şaka hangisi, nereden çıkmıştı?
+v120_n3_eg_w2_03 | rewritten | gulme_halleri | 1 | play | 90 | Mesajda yanlış anlaşılan en komik cümlemiz hangisiydi?
+d140_eg_03 | rewritten | sakalar_ve_iddialar | 1 | play | 90 | Sana yaptığım hangi şakanın intikamını hâlâ almadın?
+v120_n3_eg_wd_06 | rewritten | birlikte_macera | 1 | self_expansion | 90 | İkimiz bir dükkân açsak, tabelasında ne yazardı?
+v120_n3_eg_f1_13 | rewritten | tuhafliklarimiz | 1 | self_disclosure | 90 | Örümcek, asansör, karanlık… Benim yanımda saklayamadığın en saçma korkun hangisi?
+v120_n3_eg_w2_15 | rewritten | tuhafliklarimiz | 1 | play | 91 | Ünlü olsam, magazin muhabirleri beni en çok neyle yakalardı?
+d140_eg_30 | new | birlikte_macera | 1 | play | 90 | Bir yarışma programına çıksak, hangi soruda birbirimize düşerdik?
+d140_eg_31 | new | gulme_halleri | 1 | play | 90 | Seni en son ne zaman bir dans hareketimle utandırdım?
+d140_eg_32 | new | gulme_halleri | 1 | play | 90 | Kalabalıkta sadece göz göze gelip güldüğümüz en son an neydi?
+d140_eg_33 | new | ic_cocuk | 1 | play | 91 | Bir karaoke gecesinde bana hangi şarkıyı söyletmek için her şeyi yapardın?
+d140_eg_34 | new | sakalar_ve_iddialar | 1 | play | 91 | Aramızda girdiğimiz en saçma iddia neydi, kaybeden ne yaptı?
+d140_eg_35 | new | ic_cocuk | 1 | play | 90 | Bir lunaparkta beni hangi oyuncağa binmeye asla ikna edemezsin?
+
+## evlilik
+d140_ev_06 | rewritten | - | 1 | shared_meaning | 90 | Evimizin duvarına tek bir kural assak, ne yazardı?
+d140_ev_01 | rewritten | - | 2 | shared_meaning | 91 | Yıllar sonra biri bize "sizin sırrınız ne?" diye sorsa, ne cevap verirdin?
+d140_ev_04 | rewritten | - | 1 | play | 92 | Evli bir çift olarak annelerimize birbirimizi en çok neyle şikâyet ederdik?
+d140_ev_02 | rewritten | - | 2 | shared_meaning | 90 | Hangi yaşlı çifti izleyip "biz de böyle olalım" dedin, ne yapıyorlardı?
+d140_ev_03 | rewritten | - | 1 | play | 91 | Kırk yıl sonra bir sabah kahvaltısında bana hâlâ hangi konuda takılıyor olacaksın?
+v120_n3_ev_gs_04 | rewritten | - | 2 | shared_meaning | 91 | Ellinci yıl dönümümüzde kalkıp bir konuşma yapsan, ilk cümlen ne olurdu?
+d140_ev_30 | new | - | 1 | play | 90 | Evlenince bize soyadı yerine ortak bir lakap verilse ne olurdu?
+d140_ev_31 | new | - | 1 | play | 91 | Yıl dönümümüzü unutsam, beni nasıl bir sürprizle cezalandırırdın?
+d140_ev_32 | new | - | 1 | play | 90 | Evlendiğimizi duyunca annenin vereceği ilk tepki ne olur, ya da ne olmuştu?
+d140_ev_33 | new | - | 1 | shared_meaning | 90 | Evlilik cüzdanımızın arasına küçük bir not koysak, ne yazardın?
+d140_ev_34 | new | - | 1 | play | 91 | Kırk yıllık evli bir çift olsak, birbirimize durmadan tekrarladığımız cümle ne olurdu?
+d140_ev_35 | new | - | 1 | shared_meaning | 90 | Her yıl dönümünde aynı şarkıyla dans etsek, hangi şarkı olurdu?
+d140_ev_36 | new | - | 1 | play | 91 | Evlendikten sonra hangi huyum için "bunu evlenmeden söylemeliydin" diye takılırsın?
+
+## flortoz
+d140_fl_01 | rewritten | mesajlasma | 1 | play | 90 | Telefonunda benim adım nasıl kayıtlı, o ismi ne zaman koydun?
+d140_fl_06 | rewritten | ilk_kivilcim | 1 | play | 90 | Tanıştığımız ilk zamanlarda yanıma gelmek için uydurduğun bahane neydi?
+v120_n3_fl_wd_07 | rewritten | ilk_kivilcim | 1 | shared_meaning | 90 | Sence ilk kim âşık oldu, hangi gün ele verdi?
+d140_fl_04 | rewritten | mesajlasma | 1 | play | 90 | İlk mesajlaştığımız günlerde bir mesajımı kaç kez okuduğun oldu?
+d140_fl_07 | rewritten | oyunbaz_kur | 1 | play | 90 | Beni yeniden tavlaman gerekse arabada hangi şarkıyı açardın?
+v120_n3_fl_gs_01 | rewritten | bakislar_ve_isaretler | 1 | play | 92 | Hangi bakışımı görünce "eyvah, bir şey isteyecek" diyorsun?
+d140_fl_30 | new | oyunbaz_kur | 1 | play | 91 | Bir kafede beni ilk kez görsen, garsonla bana ne yazıp yollardın?
+d140_fl_31 | new | mesajlasma | 1 | empathic_accuracy | 90 | Mesajlarımda hangi emojiyi görünce keyfimin yerinde olduğunu anlıyorsun?
+d140_fl_32 | new | romantik_jestler | 1 | play | 91 | İlk zamanlarda beni etkilemek için yaptığın ama hiç sana göre olmayan şey neydi?
+d140_fl_33 | new | ilk_kivilcim | 1 | shared_meaning | 91 | Bana ilk "canım" dediğin anı hatırlıyor musun?
+d140_fl_34 | new | cekicilik_ve_iltifat | 1 | appreciation | 91 | Hangi fotoğrafıma bakınca hâlâ "bu benim sevgilim mi" diyorsun?
+d140_fl_35 | new | romantik_jestler | 1 | play | 90 | Beni etkilemek için giydiğin ama benim hiç fark etmediğim bir kıyafet oldu mu?
+d140_fl_36 | new | bakislar_ve_isaretler | 1 | play | 91 | Kalabalıkta bana "gidelim artık" demek için yaptığın gizli işaret ne?
+
+## gelecek
+d140_gl_02 | unchanged | yillar_sonra_biz | 1 | shared_meaning | 90 | Seksen yaşındayız, bir bankta oturuyoruz: sence hâlâ neye gülüyoruz?
+v120_n3_gl_gs_02 | rewritten | bizim_adetlerimiz | 1 | shared_meaning | 90 | Son zamanlarda hangi sıradan anımızda içinden "yaşlanınca da böyle olsun" dedin?
+v120_n3_gl_f1_05 | rewritten | yeni_bir_ugras | 1 | play | 90 | Yarın "bir şeye başladım" desem, hangisine hiç şaşırmazsın: saksafon mu, maraton mu?
+d140_gl_05 | rewritten | yeni_bir_ugras | 1 | play | 91 rank=12 | Benim yapmamı görmek için para vereceğin bir şey var mı?
+v120_n3_gl_f1_19 | rewritten | bizim_adetlerimiz | 1 | shared_meaning | 90 | Doğum günlerimizde her yıl olsun dediğin, biraz da saçma bir gelenek ne olurdu?
+v120_n3_gl_wd_02 | rewritten | yillar_sonra_biz | 1 | play | 90 | On yıl sonra bugünkü fotoğraflarımıza bakınca en çok neye güleceğiz?
+d140_gl_30 | new | yillar_sonra_biz | 1 | play | 91 | Yaşlanınca hangi huyum sence iyice abartılı hâle gelecek?
+d140_gl_31 | new | yillar_sonra_biz | 1 | shared_meaning | 90 | Yaşlanınca yeğenlere bizim hakkımızda anlatılacak efsane ne olurdu?
+d140_gl_32 | new | onumuzdeki_yil | 1 | self_expansion | 90 | Önümüzdeki yaz için kafanda kurduğun ama bana henüz söylemediğin bir plan var mı?
+d140_gl_33 | new | yillar_sonra_biz | 1 | shared_meaning | 90 | Yıllar sonra birbirimize hâlâ hangi lakapla sesleniyor olacağız?
+d140_gl_34 | new | hayallerimiz | 1 | self_expansion | 90 rank=11 | Bir gün bana "hadi yapalım" diyeceğin en çılgın plan ne olabilir?
+d140_gl_35 | new | onumuzdeki_yil | 1 | shared_meaning | 90 | Seneye bu zaman hangi fotoğrafımıza bakıp "iyi ki yapmışız" diyelim istersin?
+d140_gl_36 | new | cesaret_ve_destek | 1 | support | 90 | Hangi hayaline başladığında ilk alkışlayan ben olayım istersin?
+
+## gelenek_degerler
+d140_gd_12 | rewritten | - | 1 | play | 90 | Memleketinin ağzından bana öğretmek istediğin, en çok güldüren laf hangisi?
+d140_gd_01 | rewritten | - | 1 | self_disclosure | 90 | Memleketinden bir günlüğüne buraya getirebilsen, hangi kahvaltıyı getirirdin?
+d140_gd_03 | rewritten | - | 1 | play | 91 | Büyüklerden duyup hâlâ gizlice uyduğun batıl inanç hangisi?
+d140_gd_05 | rewritten | - | 1 | empathic_accuracy | 90 | Büyüdüğün yerden sende kalan ve benim ilk gördüğümde şaşırdığım huy hangisi sence?
+d140_gd_10 | rewritten | - | 1 | self_disclosure | 90 | Çocukken bayram harçlığını toplayınca ilk neye koşardın?
+d140_gd_30 | new | - | 1 | self_disclosure | 91 | Bayramda el öpmeye gittiğin evlerden hangisinin ikramı hâlâ aklında?
+d140_gd_31 | new | - | 1 | self_disclosure | 91 | Çocukken giydiğin bayramlıklardan hangisini hiç unutmuyorsun?
+d140_gd_32 | new | - | 1 | curiosity | 90 | Büyüklerin "bizim zamanımızda…" diye anlattığı hikâyelerden hangisi sana hâlâ inanılmaz geliyor?
+d140_gd_33 | new | - | 1 | play | 90 | Bayramlarda evinizde her yıl tekrarlanan komik bir sahne var mı?
+d140_gd_34 | new | - | 1 | self_disclosure | 90 | Komşuluk denince aklına gelen ilk kişi kim, kapıya ne getirirdi?
+d140_gd_35 | new | - | 1 | shared_meaning | 90 | Bizim evde ilk bayramda kapıyı çalan çocuklara ne verirdik?
+d140_gd_36 | new | - | 1 | self_disclosure | 90 | Senin büyüdüğün evde misafire hep ikram edilen şey neydi?
+d140_gd_37 | new | - | 1 | self_disclosure | 90 | Bayram sabahı evinizde ilk duyulan ses neydi?
+
+## gunluk
+v120_n3_gn_gs_11 | rewritten | - | 1 | responsiveness | 90 | Bu hafta markette, yolda ya da telefonda neyi görünce aklına ben geldim?
+v120_n3_gn_gx_43 | rewritten | - | 1 | play | 91 | Hangi tuhaflığımı arkadaşlarına anlatırken gülmekten anlatamıyorsun?
+v120_n3_gn_gz_15 | rewritten | - | 1 | play | 91 | Yarın bir günlüğüne yer değiştirsek, benim günümün hangi saatinde pes ederdin?
+v120_n3_gn_gs_19 | rewritten | - | 1 | appreciation | 90 | Benim kimsenin bilmediği, sadece senin bildiğin gizli yeteneğim ne?
+v120_n3_gn_gx_82 | rewritten | - | 1 | self_expansion | 91 | Benimle tanışmasan hayatında hiç yapmayacağın şey ne?
+v120_n3_gn_gx_41 | rewritten | - | 1 | appreciation | 90 | Birine benden bahsederken hep anlattığın hikâye hangisi?
+v120_n3_gn_gy_03 | rewritten | - | 1 | appreciation | 91 | Benim hangi hikâyemi on kere dinlesen yine gülüyorsun?
+v120_n3_gn_gz_06 | rewritten | - | 1 | responsiveness | 90 | Bugün biri sana "nasılsın" dese, "iyiyim" yerine dürüst cevabın ne olurdu?
+v120_n3_gn_gx_03 | rewritten | - | 1 | support | 90 | Kafan çok doluyken benim hiç yapmamam gereken şey ne?
+v120_n3_gn_gs_26 | rewritten | - | 1 | capitalization | 90 | Benim bir başarıma benden daha çok sevindiğin gün hangisiydi?
+v120_n3_gn_gx_80 | rewritten | - | 1 | support | 90 | Zor bir günün sonunda kapıyı açtığımda yüzümde görmek istediğin ilk şey ne?
+d140_gn_30 | new | - | 1 | play | 91 | Telefonundaki son ekran görüntüsü neydi, neden çektin?
+d140_gn_31 | new | - | 1 | capitalization | 90 | Bugün kimseye söylemediğin küçük bir zafer kazandın mı?
+
+## iletisim
+d140_il_03 | unchanged | bizim_dilimiz | 1 | play | 92 | Beni taklit etsen hangi cümlemi kurardın?
+d140_il_01 | rewritten | gun_icinden_paylasmak | 1 | curiosity | 90 | Gün içinde "bunu akşam ona anlatayım" deyip unuttuğun son şey neydi?
+v120_n3_il_w2_08 | rewritten | anlasmazlik_ve_yumusama | 1 | play | 90 | Beni bir şeye ikna etmek için kullandığın ve hep işe yarayan taktik ne?
+v120_n3_il_w2_11 | rewritten | bizim_dilimiz | 1 | play | 91 | Benim sana günde on kere sorduğum soru ne?
+v120_n3_il_w2_03 | rewritten | satir_aralari | 1 | empathic_accuracy | 92 | Telefonu açtığımda sadece "alo"mdan neyi anlıyorsun?
+v120_n3_il_w2_10 | rewritten | anlatirken_dinlerken | 2 | responsiveness | 90 | Sen anlatırken benim yaptığım hangi şey seni susturuyor?
+d140_il_02 | rewritten | gun_icinden_paylasmak | 1 | play | 90 | "Günün nasıl geçti?" diye sorduğumda verdiğin klasik cevap ne?
+d140_il_30 | new | satir_aralari | 1 | play | 92 | "Bir şey diyeceğim ama kızma" dediğimde aklından ilk ne geçiyor?
+d140_il_31 | new | anlatirken_dinlerken | 1 | appreciation | 90 | Bir şeyi sana üçüncü kez anlattığımı fark edip yine de dinlediğin oldu mu?
+d140_il_32 | new | satir_aralari | 1 | play | 92 | Benim "tamam" dememin kaç farklı anlamı var sence?
+d140_il_33 | new | uzun_sohbetler | 1 | play | 91 | Hangi konuyu açtığımda "eyvah, bu uzun sürecek" diyorsun?
+d140_il_34 | new | bizim_dilimiz | 1 | play | 91 | Sadece ikimizin anladığı, başkası duysa hiçbir şey anlamayacağı bir kelimemiz var mı?
+d140_il_35 | new | anlasmazlik_ve_yumusama | 1 | shared_meaning | 90 | Mesajla başlayıp "bunu yüz yüze konuşalım" dediğimiz bir konu oldu mu?
+
+## iyi_haber
+v120_n3_ih_wd_05 | rewritten | kutlamak | 1 | capitalization | 90 | Bu ay kutlamayı hak eden ama atladığımız küçük şey ne?
+d140_ih_06 | rewritten | beklenti_heyecan | 1 | play | 91 | Güzel bir haberi beklerken nazar değmesin diye kimden saklarsın?
+d140_ih_03 | rewritten | sevinc_anilari | 1 | play | 90 | Sevinçten zıplarken birinin seni gördüğü ve utandığın bir an var mı?
+d140_ih_04 | rewritten | mujde_vermek | 1 | appreciation | 91 | Sana bir müjde verirken yüzümde nasıl bir ifade oluyor?
+d140_ih_30 | new | mujde_vermek | 1 | play | 91 | İyi bir haberi bana söylemeden önce kime söylediğini itiraf eder misin?
+d140_ih_31 | new | kutlamak | 1 | capitalization | 90 | Bir sevincini kutlamak için kendine aldığın en saçma ödül neydi?
+d140_ih_32 | new | sevince_ortak_olmak | 1 | appreciation | 90 | Benim bir başarımı birine anlatırken biraz abarttığın oldu mu?
+d140_ih_33 | new | sevince_ortak_olmak | 1 | appreciation | 90 | Sana güzel bir haber verdiğimde ilk tepkin genelde ne oluyor?
+d140_ih_34 | new | beklenti_heyecan | 1 | play | 91 | Telefonda "bir haberim var" dediğimde aklından geçen ilk ihtimal ne?
+d140_ih_35 | new | sevinc_anilari | 1 | capitalization | 92 rank=10 | Çocukken karne günü eve nasıl girerdin?
+d140_ih_36 | new | sevinc_anilari | 1 | capitalization | 90 | İlk maaşını aldığın gün ilk kimi aradın?
+d140_ih_37 | new | kucuk_sevincler | 1 | capitalization | 90 | Bu hafta seni sevindiren ama "bunu anlatmaya değmez" diye bana söylemediğin şey ne?
+d140_ih_38 | new | sevince_ortak_olmak | 1 | empathic_accuracy | 90 | Benim sevindiğimi hangi hareketimden anlıyorsun?
+
+## kariyer
+d140_kr_06 | rewritten | - | 1 | play | 91 | Benim işimde bir gün çalışsan, öğle arasına kadar dayanabilir miydin?
+d140_kr_11 | rewritten | - | 1 | play | 91 | İşinle ilgili insanların sorduğu ve artık gözünü devirdiğin soru ne?
+d140_kr_01 | rewritten | - | 1 | play | 90 | İş yerinde arkandan sana takılan lakap sence ne?
+d140_kr_02 | rewritten | - | 1 | curiosity | 91 | İşinden bir günü gizli kamerayla izlesem, en çok hangi anına gülerdim?
+d140_kr_30 | new | - | 1 | appreciation | 90 | Bir toplantının ortasında aklın bana kaydığı oldu mu?
+d140_kr_31 | new | - | 1 | appreciation | 90 | İş yerindeki masanda ya da dolabında benimle ilgili bir şey var mı?
+d140_kr_32 | new | - | 1 | self_disclosure | 91 | Çocukken oynadığın hangi oyun aslında bugünkü işinin provasıydı?
+d140_kr_33 | new | - | 1 | curiosity | 90 | İşinde benim hiç anlamadığım ama senin bayıldığın şey ne?
+d140_kr_34 | new | - | 1 | self_disclosure | 90 | İlk iş gününde başına gelen en tuhaf şey neydi?
+d140_kr_35 | new | - | 1 | play | 91 | Patronun olsam, beni hangi konuda hemen uyarırdın?
+d140_kr_36 | new | - | 1 | appreciation | 90 | İş yerinde herkesin "bunu ancak o bilir" deyip sana koştuğu konu ne?
+d140_kr_37 | new | - | 1 | play | 90 | İş yerindeki bir toplantıyı bana film gibi anlatsan, kötü karakter kim olurdu?
+d140_kr_38 | new | - | 1 | self_disclosure | 90 | İşinde birine yardım edip onun gününü tamamen değiştirdiğin bir an oldu mu?
+
+## kayin_aile
+d140_ka_04 | rewritten | - | 2 | shared_meaning | 90 | Benim ailemle bir sofrada "tamam, ben de artık buranın çocuğuyum" dediğin an hangisiydi?
+d140_ka_07 | rewritten | - | 1 | play | 90 | Benim ailemden kaptığın ve artık senin de ağzından çıkan bir laf var mı?
+v120_n3_ka_gs_02 | rewritten | - | 1 | play | 90 | Annenin sana hâlâ küçük çocuk gibi davrandığı, benim gördüğüm en komik an hangisi?
+d140_ka_10 | rewritten | - | 1 | play | 91 | Ailelerimiz bir otobüs turuna çıksa, arka koltukta kim kiminle fısıldaşırdı?
+d140_ka_01 | rewritten | - | 1 | play | 90 | Benim ailemden kimin taklidini yapmak sana çok kolay geliyor?
+d140_ka_02 | rewritten | - | 1 | appreciation | 90 | Annemin sana verdiği tavsiyelerden hangisini gizlice uyguluyorsun?
+d140_ka_30 | new | - | 1 | play | 91 | Ailemle ilk yemekte tabağındakini bitirmek için ne kadar zorlandın?
+d140_ka_31 | new | - | 1 | appreciation | 90 | Benim ailemde sana "evladım" diye seslenmeye ilk kim başladı?
+d140_ka_32 | new | - | 1 | play | 92 | Ailemin evinde rahatladığını ilk neden anladın: terliği mi giydin, buzdolabını mı açtın?
+d140_ka_33 | new | - | 1 | play | 90 | Benim ailemin mesaj grubundaki yazışmaları görsen en çok neye gülerdin?
+d140_ka_34 | new | - | 1 | play | 90 | Ailelerimiz bir gün tartışsa, araya girip konuyu yemeğe bağlayacak kişi kim olurdu?
+d140_ka_35 | new | - | 1 | play | 91 | Benim ailemin bayram sofrasında seni en çok şaşırtan şey neydi?
+d140_ka_36 | new | - | 1 | appreciation | 90 | Benim ailemden kimin yaptığı yemeği en çok seviyorsun?
+
+## kiskanclik
+d140_kk_05 | rewritten | - | 1 | play | 90 | Beni kıskandığın en saçma şey neydi: bir dizi karakteri mi, bir kedi mi?
+v120_n3_kk_gs_02 | rewritten | - | 1 | play | 90 | Seni kıskandığımı en son nerede yakaladın?
+v120_n3_kk_gs_01 | rewritten | - | 1 | empathic_accuracy | 90 | Biri yanında bana iltifat ettiğinde yüzünde nasıl bir ifade oluyor sence?
+d140_kk_02 | rewritten | - | 1 | empathic_accuracy | 90 | Kıskandığında bunu ilk neyinden anlarım: sesinden mi, mesajlarından mı?
+d140_kk_01 | rewritten | - | 1 | play | 91 | Hangi ünlü ekranda çıkınca kanalı değiştirmek istiyorsun?
+d140_kk_30 | new | - | 1 | play | 90 | Benim hangi arkadaşımın adı geçince kaşın hafifçe kalkıyor?
+d140_kk_31 | new | - | 1 | self_disclosure | 90 | Kıskandığını itiraf etmek yerine yaptığın en tatlı hamle ne?
+d140_kk_32 | new | - | 1 | play | 91 | "Kıskanmadım" deyip bütün akşam o konuyu sorduğun bir gece oldu mu?
+d140_kk_33 | new | - | 1 | play | 91 | Bir kafede garson bana fazla gülümsese, sen ne yapardın?
+d140_kk_34 | new | - | 1 | appreciation | 90 | Benim kıskançlıklarımdan hangisi sana hâlâ çok tatlı geliyor?
+d140_kk_35 | new | - | 1 | play | 92 | Kıskandığını belli etmemek için ağzından çıkan klasik cümle ne? "Yok, ne alakası var" gibi.
+d140_kk_36 | new | - | 1 | empathic_accuracy | 90 | Ben bir arkadaşımla telefonda uzun uzun konuşunca senin yaptığın ilk şey ne?
+d140_kk_37 | new | - | 1 | play | 90 | Kıskandığın bir anda bana attığın mesajı şimdi okusan güler misin?
+
+## onarim_baglanma
+v120_n3_ob_gs_02 | unchanged | - | 2 | self_disclosure | 90 | “Barışalım” demeden barışmak istediğini nasıl belli edersin?
+d140_ob_07 | rewritten | - | 1 | play | 91 | Bana "haklısın" demek yerine söylediğin klasik cümle ne?
+d140_ob_08 | rewritten | - | 1 | play | 90 | Küsken ilk kim dayanamayıp konuştu, ne demişti?
+v120_n3_ob_gs_01 | rewritten | - | 2 | repair | 90 | Gerginken ağzımdan çıkınca seni anında yumuşatan kelime ne?
+d140_ob_10 | rewritten | - | 2 | shared_meaning | 90 | Bir tartışmadan sonra "iyi ki konuşmuşuz" dediğin gece hangisiydi?
+d140_ob_03 | rewritten | - | 1 | play | 90 | Tartışırken söylediğin ve sonra ikimizin de güldüğü en komik cümle neydi?
+d140_ob_30 | new | - | 2 | repair | 90 | Tartıştıktan sonra, daha kızgınken beni ilk ne zaman özledin?
+d140_ob_31 | new | - | 1 | play | 91 | Bir tartışmanın ortasında aklına komik bir şey gelip gülmemek için kendini zor tuttuğun oldu mu?
+d140_ob_32 | new | - | 2 | empathic_accuracy | 90 | Tartışmadan sonra "bir şey yok" dediğimde aslında neyi bekliyordum sence?
+d140_ob_33 | new | - | 1 | play | 91 | Bir tartışmamızı bir arkadaşına anlatırken kimi haklı çıkardın?
+d140_ob_34 | new | - | 1 | play | 91 | Kızgınken yemeği reddedip sonra gizlice mutfağa gittiğin oldu mu?
+d140_ob_35 | new | - | 1 | play | 91 | Kavgadan sonra barışma yemeğimiz sence ne olmalı?
+d140_ob_36 | new | - | 2 | empathic_accuracy | 90 | Ben kırıldığımda bunu ilk neyimden anlıyorsun?
+
+## para
+d140_pa_01 | unchanged | - | 1 | self_disclosure | 91 | Para harcarken içindeki ses kime benziyor, annene mi babana mı?
+d140_pa_05 | unchanged | - | 1 | shared_meaning | 90 | Neredeyse hiç para harcamadan en çok eğlendiğimiz gün hangisiydi?
+d140_pa_03 | rewritten | - | 1 | appreciation | 90 | Benim yaptığım hangi harcamaya önce kaş kaldırıp sonra "iyi ki almış" dedin?
+d140_pa_13 | rewritten | - | 1 | self_disclosure | 91 | Çocukken kumbarayı kırıp aldığın ilk şey neydi?
+d140_pa_08 | rewritten | - | 1 | play | 90 | Bana pazardan alabileceğin en saçma ama beni en çok güldürecek hediye ne?
+d140_pa_11 | rewritten | - | 1 | play | 90 | Piyango bize çıksa, bana haberi hangi cümleyle verirdin?
+d140_pa_06 | rewritten | - | 1 | play | 91 | Birlikte alışverişe çıkınca beni hangi reyonda kaybediyorsun?
+d140_pa_12 | rewritten | - | 1 | play | 91 | "Keşke almasaydım" deyip hâlâ dolapta duran şey ne?
+d140_pa_30 | new | - | 1 | play | 90 | Kasada hesap gelince benim yaptığım hangi hareket seni güldürüyor?
+d140_pa_31 | new | - | 1 | appreciation | 90 | Benim için alıp fiyatını hiç söylemediğin bir şey var mı?
+d140_pa_32 | new | - | 1 | play | 91 | Bana hediye alırken bütçeyi aştığın oldu mu, nasıl gizledin?
+d140_pa_33 | new | - | 1 | play | 90 | İndirim görünce gözümde yanan ışığı en son nerede gördün?
+d140_pa_34 | new | - | 1 | shared_meaning | 90 | Bir kumbaramız olsa, üstüne hangi hayalimizin adını yazardık?
+
+## para_hayat
+v120_n3_ph_gs_03 | rewritten | - | 1 | self_expansion | 90 | Para dert olmasa, bir salı sabahı ilk neyi yapmayı bırakırdın?
+d140_ph_08 | rewritten | - | 2 | self_disclosure | 91 | Çocukken alınamadığı için ağladığın oyuncak hangisiydi?
+d140_ph_11 | rewritten | - | 1 | self_disclosure | 90 | Bana sormadan aldığın en pahalı şey neydi, bana nasıl söyledin?
+d140_ph_30 | new | - | 1 | play | 90 | Bir ceketin cebinde unutulmuş para bulmak seni en son ne zaman sevindirdi?
+d140_ph_31 | new | - | 1 | empathic_accuracy | 90 | Fatura günü geldiğinde benim yüzümden ne okuyorsun?
+d140_ph_32 | new | - | 1 | self_expansion | 91 | İkimiz de işi bırakıp bir kasabaya taşınsak, geçimimizi neyle sağlardık?
+d140_ph_33 | new | - | 2 | self_disclosure | 90 | Çocukken evde para konuşulurken odadan çıkarıldığın oldu mu?
+d140_ph_34 | new | - | 1 | shared_meaning | 90 | Bir gün kendi evimizin anahtarını alsak, kapıyı açınca ilk ne yapardık?
+d140_ph_35 | new | - | 2 | self_disclosure | 90 | Ailene ya da bir sevdiğine yaptığın ve kimsenin bilmediği bir yardım var mı?
+d140_ph_36 | new | - | 1 | shared_meaning | 90 | Seninle ilk ortak harcamamızı hatırlıyor musun?
+d140_ph_37 | new | - | 1 | play | 91 | Para biriktirmek için denediğin en tuhaf yöntem neydi?
+d140_ph_38 | new | - | 1 | play | 90 | Ailende parayı en iyi saklayan kimdi, nereye saklardı?
+d140_ph_39 | new | - | 1 | self_disclosure | 90 | Kendi paranla aldığın ilk büyük şey neydi?
+
+## romantik
+d140_ro_08 | rewritten | kucuk_rituellerimiz | 1 | play | 90 | Biri bizi bir hafta gizlice izlese, en çok hangi alışkanlığımıza gülerdi?
+d140_ro_06 | rewritten | jest_surpriz | 1 | play | 90 | Benim için hazırladığın bir sürprizde ters giden ne olmuştu?
+d140_ro_07 | rewritten | hayranlik | 1 | appreciation | 90 | Beni bir işi yaparken izleyip içinden "vay be" dediğin an hangisiydi?
+d140_ro_03 | rewritten | hayranlik | 1 | appreciation | 90 | Benim hangi hâlimin fotoğrafını çekip herkese göstermek isterdin?
+v120_n3_ro_gs_01 | rewritten | hayranlik | 1 | appreciation | 90 | Bende sadece senin fark ettiğin küçük bir ayrıntı var mı? Bir ben, bir kelime, bir gülüş…
+d140_ro_30 | new | bizim_hikayemiz | 1 | shared_meaning | 90 | Bana ilk "seni seviyorum" dediğinde neredeydik?
+d140_ro_31 | new | sevildigini_hissetmek | 1 | appreciation | 90 | Telefonunda sakladığın, benden gelen en sevdiğin sesli mesaj hangisi?
+d140_ro_32 | new | kucuk_rituellerimiz | 1 | shared_meaning | 90 | Benimle ilgili hangi küçük şeyi cüzdanında ya da telefonunda taşıyorsun?
+d140_ro_33 | new | jest_surpriz | 1 | responsiveness | 90 | Bir sabah yastığında benden bir not bulsan, ne yazmasını isterdin?
+d140_ro_34 | new | bizim_hikayemiz | 1 | shared_meaning | 90 | Birlikte yağmura yakalandığımız bir gün hatırlıyor musun?
+d140_ro_35 | new | bizim_hikayemiz | 1 | shared_meaning | 91 | Bir film izlerken bana dönüp "biz de böyleyiz" dediğin sahne hangisiydi?
+d140_ro_36 | new | bas_basa_zaman | 1 | shared_meaning | 90 | Hangi akşamımızı "hiçbir şey yapmadık ama çok güzeldi" diye hatırlıyorsun?
+d140_ro_37 | new | sevildigini_hissetmek | 1 | appreciation | 90 | Benim yaptığım hangi küçük şey sana "beni gerçekten seviyor" dedirtti?
+
+## sinirlar
+d140_si_08 | rewritten | - | 1 | play | 90 | Benim eşyalarımdan izin almadan kullanıp yerine koymadığın bir şey var mı?
+v120_n3_si_gs_01 | rewritten | - | 1 | shared_meaning | 90 | Hiç konuşmadan koyduğumuz ve ikimizin de uyduğu ev kuralımız hangisi? Kimin hangi tarafta yattığı gibi.
+d140_si_02 | rewritten | - | 1 | shared_meaning | 90 | Sosyal medyada paylaşmadığın ama telefonunda saklı tuttuğun bize ait an hangisi?
+d140_si_03 | rewritten | - | 1 | play | 91 | Yemekte telefona bakana bir ceza olsa, ceza ne olmalı?
+v120_n3_si_gs_02 | rewritten | - | 1 | self_disclosure | 90 | Ben evde yokken kendine yaptığın ve bana söylemediğin küçük keyif ne?
+d140_si_06 | rewritten | - | 1 | play | 90 | Telefona dalmışken bana "hı hı" dediğin anlardan biri aklında mı?
+d140_si_07 | rewritten | - | 1 | autonomy | 90 | Arkadaşların bizimle ilgili bir şey sorunca, nereye kadar anlatıyorsun?
+d140_si_30 | new | - | 1 | play | 90 | Ben uyurken yaptığın ve bilmemi istemediğin bir şey var mı?
+d140_si_31 | new | - | 1 | play | 90 | Telefonunda bana göstermeye utandığın bir uygulama ya da liste var mı?
+d140_si_32 | new | - | 1 | play | 90 | Ben ortalığı topladıktan sonra aradığını bulamadığın oldu mu?
+d140_si_33 | new | - | 1 | play | 91 | Benim hangi eşyam yavaş yavaş senin tarafına yayılıyor: şarj aletim mi, kitaplarım mı?
+d140_si_34 | new | - | 1 | autonomy | 90 | Kendine ayırdığın bir akşam olsa, o akşam evde tek başına ne yapardın?
+d140_si_35 | new | - | 1 | play | 91 | Tabağımdan izinsiz alınan lokmayı hangi yemekte asla affetmem?
+
+## sosyal_hayat
+v120_n3_sh_w2_03 | unchanged | arkadas_cevremiz | 1 | self_disclosure | 91 | Arkadaşlarına benden ilk bahsettiğinde ne demiştin?
+v120_n3_sh_w2_08 | rewritten | kalabalikta_biz | 1 | empathic_accuracy | 90 | Bir düğünde ortadan kaybolsam, beni ilk nerede ararsın: büfede mi, balkonda mı?
+v120_n3_sh_w2_01 | rewritten | arkadas_cevremiz | 1 | shared_meaning | 90 | Arkadaşlarımla ilk tanıştığın gün eve dönerken içinden ne geçiyordu?
+d140_sh_01 | rewritten | grup_keyfi | 1 | play | 91 | Arkadaşlarla tabu oynarken benim anlatışım sana nasıl geliyor?
+v120_n3_sh_f4_03 | rewritten | dostluklar | 1 | play | 91 | Arkadaşlarından hangisi benimle tartışsa kesin benim tarafımı tutar?
+d140_sh_30 | new | kalabalikta_biz | 1 | play | 91 | Kalabalık bir masada bana attığın en komik mesaj neydi?
+d140_sh_31 | new | dostluklar | 1 | play | 90 | Arkadaşlarımdan hangisinin hikâyelerini benimkilerden daha çok seviyorsun?
+d140_sh_32 | new | davetler | 1 | play | 90 | Bir davetten dönerken arabada ilk yaptığımız yorum genelde ne oluyor?
+d140_sh_33 | new | arkadas_cevremiz | 1 | play | 92 | Arkadaşlarımın sana benimle ilgili anlattığı en utanç verici hikâye neydi?
+d140_sh_34 | new | dostluklar | 2 | self_disclosure | 90 | Bir arkadaşının "sen eskiden böyle değildin" dediği bir değişikliğin var mı?
+d140_sh_35 | new | arkadas_cevremiz | 1 | shared_meaning | 90 | Bizi ilk kez yan yana gören bir arkadaşın ne demişti?
+d140_sh_36 | new | sosyal_enerji | 1 | empathic_accuracy | 90 | Bir davette sıkıldığımı ilk neyimden anlıyorsun?
+d140_sh_37 | new | grup_keyfi | 1 | play | 90 | Arkadaş grubumuzda bizim rolümüz ne: hep geç kalan çift mi, tatlıyı getiren çift mi?
+
+## takdir_minnet
+v120_n3_tm_w2_11 | unchanged | senden_bana_gecen | 1 | play | 90 | Benim hangi alışkanlığım zamanla sana da bulaştı?
+v120_n3_tm_w2_10 | unchanged | sende_sevdigim | 1 | appreciation | 90 | Hangi huyumu ilk başta garip bulup sonra sevmeye başladın?
+d140_tm_06 | rewritten | hediye_jest | 1 | play | 91 | Sana aldığım hediyelerden hangisine önce "bu ne şimdi" deyip sonra en çok sen kullandın?
+d140_tm_01 | rewritten | hediye_jest | 1 | appreciation | 90 | Benden kalan ve hâlâ sakladığın küçük bir şey var mı: bir fiş, bir bilet, bir peçete?
+d140_tm_03 | rewritten | iyi_ki | 1 | appreciation | 90 | Benim farkında olmadan yaptığım ve her seferinde içinden "iyi ki" dediğin şey ne?
+v120_n3_tm_gs_04 | rewritten | iyi_ki | 1 | appreciation | 91 | Benden duyup ekran görüntüsünü aldığın ya da bir yere not ettiğin bir cümle oldu mu?
+d140_tm_30 | new | sende_sevdigim | 1 | appreciation | 91 | Annene ya da bir arkadaşına benimle ilgili en son ne için övündün?
+d140_tm_31 | new | tesekkur_etmek | 1 | appreciation | 92 | Benim yaptığım bir yemeğe ilk "eline sağlık" dediğinde aslında ne düşünüyordun?
+d140_tm_32 | new | senden_bana_gecen | 1 | appreciation | 90 | Benim sayemde tanıştığın ve "iyi ki tanımışım" dediğin biri var mı?
+d140_tm_02 | rewritten | gorulen_emek | 1 | appreciation | 90 | Benim için yaptığın ve hiç teşekkür alamadığın bir iyilik var mı?
+d140_tm_33 | new | hediye_jest | 1 | play | 91 | Benden gelen bir hediyeyi başkalarına gösterip hava attığın oldu mu?
+d140_tm_34 | new | kucuk_iyilikler | 1 | appreciation | 90 | Benim hangi alışkanlığım sayesinde hayatın biraz kolaylaştı?
+d140_tm_35 | new | tesekkur_etmek | 1 | appreciation | 90 | Bana içinden teşekkür edip yüksek sesle söylemediğin son şey neydi?
+
+## uzak_mesafe
+v120_n3_um_wd_02 | rewritten | kavusma | 1 | shared_meaning | 90 | Bir sonraki buluşmamızda havalimanında ya da otogarda bana ilk ne söyleyeceksin?
+v120_n3_um_wd_06 | rewritten | aramalarimiz | 1 | play | 91 | Görüntülü konuşurken görüntü donduğunda yüzüm en komik nasıl kaldı?
+v120_n3_um_wd_09 | rewritten | iki_sehir | 1 | self_disclosure | 90 | Senin şehrinde hangi köşeden geçerken aklına ben geliyorum?
+v120_n3_um_w2_01 | rewritten | uzaktan_ozen | 1 | appreciation | 90 | Uzaktayken benden gelen hangi mesajı birine gösterdin?
+v120_n3_um_wd_01 | rewritten | iki_sehir | 1 | self_expansion | 90 | Senin şehrinde bana göstermek için sakladığın yer neresi?
+d140_um_02 | rewritten | ozlem_ve_veda | 1 | self_disclosure | 90 | Beni özlediğinde kimsenin aklına gelmeyecek hangi şeyimi özlüyorsun?
+d140_um_30 | new | ozlem_ve_veda | 1 | self_disclosure | 90 | Benden kalan hangi eşyayı uzaktayken yanından ayırmıyorsun?
+d140_um_31 | new | bu_donem_ve_sonrasi | 1 | shared_meaning | 90 | Aynı şehirde yaşadığımızda, şu an özlediğin hangi sıradan şeyi her gün yapacağız?
+d140_um_32 | new | ozlem_ve_veda | 1 | self_disclosure | 90 | Vedalaşırken söylemeyi unutup sonra mesajla yazdığın şey neydi?
+d140_um_33 | new | uzaktan_ozen | 1 | play | 91 | Uzaktayken benim yerime sarıldığın yastığın ya da kazağın bir adı var mı?
+d140_um_34 | new | aramalarimiz | 1 | play | 90 | Telefonu kapatırken "sen kapat", "yok sen kapat" faslını en son kim kazandı?
+d140_um_35 | new | gunun_icinden | 1 | curiosity | 90 | Bugün senin şehrinde benim göremediğim hangi küçük şey oldu?
+d140_um_36 | new | kavusma | 1 | shared_meaning | 90 | Kavuştuğumuz ilk akşam ne yemek istersin, nerede?
+
+## yakinlik
+d140_yk_07 | rewritten | tatli_sozler | 1 | play | 91 | Sana taktığım lakaplardan hangisini kimse duymasın istersin?
+v120_n3_yk_wd_07 | rewritten | bakislar | 1 | play | 90 | Sana uzun uzun baktığımda, "ne var?" diye sormadan önce aklından ne geçiyor?
+v120_n3_yk_wd_05 | rewritten | acilmak | 2 | self_disclosure | 90 | Bana ilk kez gerçekten açıldığın gece neredeydik?
+v120_n3_yk_w2_03 | rewritten | bakislar | 1 | appreciation | 90 | Ben bir şeye dalmışken beni izlediğin son an ne yapıyordum?
+d140_yk_30 | new | gece_uyku | 1 | responsiveness | 91 | Yatmadan önce bana söylediğin ama uyuyakaldığım için duymadığım bir şey oldu mu?
+d140_yk_31 | new | gece_uyku | 1 | responsiveness | 91 | Gece uyanıp beni üstümü açmış bulduğunda ne yapıyorsun?
+d140_yk_32 | new | yan_yana | 2 | support | 90 | Kötü bir günde yanıma kıvrılıp hiçbir şey söylemediğin bir akşam hatırlıyor musun?
+d140_yk_33 | new | ilk_adim | 1 | play | 90 | Beni nereden öpersen gülmeye başladığımı biliyor musun?
+d140_yk_34 | new | gece_uyku | 1 | play | 90 | Uyumadan önce son konuştuğumuz konu genelde ne oluyor?
+d140_yk_35 | new | acilmak | 2 | responsiveness | 90 | Yanında ilk ağladığım anı hatırlıyor musun, ne yapmıştın?
+d140_yk_36 | new | yan_yana | 1 | play | 90 | Benim kokumun en çok sindiği eşya hangisi sence?
+d140_yk_37 | new | tatli_sozler | 1 | appreciation | 90 | Benden duymaktan hiç bıkmadığın tatlı söz hangisi?
+d140_yk_38 | new | ilk_adim | 1 | play | 90 | Bana sokulmak istediğinde yaptığın o küçük hareketin farkında mısın?
+
+## yanimda
+v120_n3_ym_f1_01 | rewritten | iyi_gelen_teselli | 2 | responsiveness | 90 | Derdini anlatırken benim hangi cümlemden sonra rahatladığını hissediyorsun?
+d140_ym_01 | rewritten | yalniz_degilim | 1 | support | 90 rank=1 | Zor bir günde telefonuna benden hangi tek kelimelik mesaj gelse yüzün güler?
+d140_ym_05 | rewritten | yorgunluk_ve_mola | 1 | support | 90 | Yorulduğunda benden istemeye çekindiğin ama yapsam çok sevineceğin iş ne?
+d140_ym_02 | rewritten | moral_bozukken | 1 | play | 90 | Moralin sıfırken seni güldürmeyi başaran en saçma hareketim neydi?
+v120_n3_ym_f6_01 | rewritten | iyi_gelen_teselli | 1 | responsiveness | 91 | Üzgün olduğumu görünce ilk elin neye gidiyor: çaya mı, çikolataya mı, bana mı?
+d140_ym_06 | rewritten | yalniz_degilim | 2 | empathic_accuracy | 90 | Benim zor bir günümde yaptığın ve hâlâ unutmadığım şey sence ne?
+d140_ym_30 | new | moral_bozukken | 1 | shared_meaning | 90 | Zor bir anında aklına gelip seni gülümseten bir anımız var mı?
+v120_n3_ym_f1_18 | rewritten | zor_anda_cesaret | 2 | self_disclosure | 90 | Zor bir anında birinin sana söylediği ve hâlâ unutmadığın cümle ne?
+d140_ym_31 | new | iyi_gelen_teselli | 1 | play | 91 | Beni teselli ederken kendi kendine "bu çok saçma oldu" dediğin bir an var mı?
+d140_ym_32 | new | moral_bozukken | 1 | play | 91 | Seni en son ne zaman ağlarken güldürmeyi başardım?
+d140_ym_33 | new | icini_acmak | 2 | self_disclosure | 90 | Bana bir derdini anlatmadan önce kafanda prova ettiğin oldu mu?
+d140_ym_34 | new | yorgunluk_ve_mola | 1 | support | 90 | Çok yorulduğun bir akşam senin için yapabileceğim en küçük ama en güzel şey ne?
+d140_ym_35 | new | zor_anda_cesaret | 1 | support | 90 | Zor bir işe girmeden hemen önce benden duymak istediğin cümle ne?

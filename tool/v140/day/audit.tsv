@@ -1,0 +1,161 @@
+id	pack	thread	depth	daily_rank	score	prompt	note
+v120_n3_ai_gs_03	aile		1	9001	92	Ailende herkese normal gelen ama dışarıdan tuhaf görünen bir alışkanlık hangisi?	specific, funny family quirk, invites stories
+v120_n3_an_gs_02	anilar	ilk_zamanlar	2	13	86	İçinden "bu iş ciddi" dediğin ilk an hangisiydi?	near-duplicate of evlilik merdiven v120_n3_ev_md_03 ("bu iş ciddi")
+v120_n3_an_wd_02	anilar	ilk_zamanlar	1	14	92	Nasıl tanıştığımızı birine anlatırken en sevdiğin kısım hangisi?	retelling our story, warm
+v120_n3_an_gs_01	anilar	bize_hatirlatanlar	2	9002	95	Fotoğrafını hiç çekmediğimiz ama unutmadığın an hangisi?	unphotographed moment, very evocative
+v120_n3_an_wd_03	anilar	unutulmaz_gunler	1	9005	91	Bu yıl birlikte yaşadıklarımızdan hangisini yılın anısı seçerdin?	year's memory, good comparison
+v120_n3_an_wd_05	anilar	bize_hatirlatanlar	1	9006	91	Sana bizi hatırlatan bir koku ya da tat hangisi?	senses, specific
+v120_n3_an_wd_06	anilar	ilk_zamanlar	1	9007	86	Birlikte ilk kez yaptığımız şeylerden hangisi hâlâ aklında?	generic, overlaps gn_gx_82 (first time with me)
+v120_n3_ar_gs_02	arzu	ozlem_bekleyis	1	9008	92	En son ne zaman içinden "keşke şimdi baş başa olsak" dedin?	longing, flirty and real
+v120_n3_ar_wd_01	arzu	opucuk	1	9009	93	Beni öpmek için en sevdiğin bahane ne?	playful, specific
+v120_n3_ar_wd_04	arzu	opucuk	1	9010	91	İlk öpüşmemizi hatırlayınca aklına ilk ne geliyor?	first kiss memory
+v120_n3_ar_wd_06	arzu	cekicilik	1	9011	93	Hangi hâlim sana “gel buraya” dedirtiyor?	flirty, specific
+v120_n3_ar_wd_09	arzu	arzuyu_konusmak	1	9012	91	Seni baştan çıkarmak istesem işe nereden başlamalıyım?	playful seduction map
+v120_n3_ar_wd_10	arzu	bas_basa_gece	1	9013	87	Son zamanlarda aklına gelince gülümsediğin baş başa anımız hangisi?	generic recall, weaker than the rest of the pack
+v120_n3_bl_gs_01	birlikte_yasam		1	9014	90	Eve geldiğinde ilk on dakikanın nasıl geçmesini istersin?	practical and caring, good for routines
+v120_n3_cg_gs_01	cesur_gece	istek_fisilti	2	9015	90	Bir geceyi baştan sona sen planlasan, nasıl başlardı?	opens a plan, ok
+v120_n3_cg_wd_03	cesur_gece	oyun_rol	1	9016	91	Bizim gizli bir parolamız olsa ne olurdu?	fun secret code
+v120_n3_cg_wd_09	cesur_gece	macera_kacamak	1	9017	86	Birlikte yapsak bizi hem güldürecek hem heyecanlandıracak şey ne?	vague, hard to answer
+v120_n3_cg_wd_10	cesur_gece	oyun_rol	1	9018	90	Doğruluk mu cesaret mi oynasak, bana hangi cesareti verirdin?	playful dare
+v120_n3_cg_w2_03	cesur_gece	macera_kacamak	1	9019	93	Seni gece yarısı uyandırsam, hangi sebebe kızmazdın?	funny, specific
+v120_n3_cg_w2_05	cesur_gece	macera_kacamak	1	9020	92	Beni etkilemek için yaptığın en çılgın şey neydi?	story about courtship
+v120_n3_dr_wd_06	derin	huzur_ve_ev_hissi	2	3	84	Bu hafta kendini en çok ne zaman huzurlu hissettin?	generic mood check, self only
+v120_n3_dr_w2_03	derin	seni_sekillendirenler	2	9022	91	Hayatında küçük bir tesadüfün büyük fark yarattığı an hangisi?	story invite
+v120_n3_dr_w2_08	derin	huzur_ve_ev_hissi	2	9023	90	Hangi sesi duyunca kendini evde gibi hissedersin?	sensory, home feeling
+v120_n3_dr_f1_20	derin	zor_gunler_ve_cesaret	2	9024	76	Önemli bir sonucu beklerken o bekleyişi nasıl geçirirsin?	flat, little bond or story
+v120_n3_dr_f2_01	derin	icimizden_gecenler	1	9025	92	Yolda ya da duşta kafanda en çok kurduğun senaryo ne?	funny inner world
+v120_n3_dr_f2_03	derin	icimizden_gecenler	2	9026	92	Kimseye pek söylemediğin küçük bir hayalin ne?	small secret dream
+v120_n3_dr_f2_08	derin	seni_sekillendirenler	2	9027	93	Bugün çok sevdiğin bir şeyi sana ilk kim sevdirmişti?	lovely origin story
+v120_n3_dk_wd_03	dokunus	bizim_dokunusumuz	1	9028	90	Sana durduk yere dokunduğum anlardan hangisi aklında kaldı?	sweet recall
+v120_n3_dk_wd_05	dokunus	el_ele	1	9029	91	İlk el ele tutuştuğumuz an aklında nasıl kalmış?	first hand-hold
+v120_n3_dk_wd_07	dokunus	oyunbaz_dokunus	1	9030	90	Hangi dokunuşum seni anında güldürüyor?	playful
+v120_n3_dk_w2_01	dokunus	oyunbaz_dokunus	1	9031	90	Bende dokunmayı en çok sevdiğin yer neresi?	tender, direct
+v120_n3_dk_w2_02	dokunus	bizim_dokunusumuz	1	9032	93	Gözün kapalı olsa beni hangi dokunuşumdan tanırdın?	imaginative, fun
+v120_n3_dk_w2_05	dokunus	kanepe_uyku	1	9033	91	Hangi dokunuşu biraz daha sık yapsam hoşuna gider?	actionable request
+v120_n3_dn_gs_06	dugun_nisan		2	9034	87	Düğün geleneklerinden hangisini yaşatmak, hangisini geride bırakmak isterdin?	two questions in one, dry
+v120_n3_eg_wd_06	eglenceli	birlikte_macera	1	9035	92	İkimiz birlikte küçük bir dükkân açsak ne satardık?	fun shared fantasy
+v120_n3_eg_w2_01	eglenceli	sakalar_ve_iddialar	1	9036	90	Son zamanlarda sana yaptığım en komik şey neydi?	laugh, recent
+v120_n3_eg_w2_03	eglenceli	gulme_halleri	1	9037	92	Aramızda yaşanan en komik yanlış anlaşılma hangisiydi?	funny shared story
+v120_n3_eg_w2_15	eglenceli	tuhafliklarimiz	1	9038	91	Ünlü olsam sence neyle meşhur olurdum?	playful perception
+v120_n3_eg_f1_08	eglenceli	sakalar_ve_iddialar	1	9039	94	Aramızdaki en saçma iç şaka hangisi, nereden çıkmıştı?	inside joke origin
+v120_n3_eg_f1_13	eglenceli	tuhafliklarimiz	1	9040	90	Sana bile saçma gelen küçük bir korkun ne?	light vulnerability
+v120_n3_eg_f1_19	eglenceli	sakalar_ve_iddialar	1	9041	90	Bana karşı oynasan kesin kazanacağını bildiğin oyun hangisi?	playful rivalry
+v120_n3_ev_gs_04	evlilik		1	9042	91	Ellinci yıl dönümümüzü nasıl kutlamak isterdin?	sweet far-future
+v120_n3_fl_gs_01	flortoz	bakislar_ve_isaretler	1	9043	92	Hangi bakışımı görünce ne demek istediğimi hemen anlıyorsun?	flirty, specific
+v120_n3_fl_wd_02	flortoz	oyunbaz_kur	1	9044	92	Bugün ilk kez tanışsak bana nasıl yaklaşırdın?	playful reimagining
+v120_n3_fl_wd_06	flortoz	romantik_jestler	1	9045	92	Hangi fotoğrafımıza bakınca “ne yakışıyoruz” diyorsun?	pride in us
+v120_n3_fl_wd_07	flortoz	ilk_kivilcim	1	9046	94	Sence ilk kim âşık oldu, neden öyle düşünüyorsun?	great debate starter
+v120_n3_fl_wd_09	flortoz	ilk_kivilcim	1	9047	90	Bende ilk dikkatini çeken şey neydi?	classic but good
+v120_n3_gl_gs_03	gelecek	hayallerimiz	1	10	90	Eskiden hayalini kurduğun ve sonunda gerçek olan küçük bir şey ne?	dream come true
+v120_n3_gl_gs_02	gelecek	bizim_adetlerimiz	1	9048	93	Son zamanlarda içinden “yaşlanınca da hep böyle olsun” dediğin bir an oldu mu?	tender, future in the present
+v120_n3_gl_wd_02	gelecek	bizim_adetlerimiz	1	9050	93	Yıllar sonra bugünlere dönüp baksak, en çok neye güleriz sence?	nostalgic humor
+v120_n3_gl_f1_01	gelecek	cesaret_ve_destek	1	9051	90	Önümüzdeki aylarda bana müjdesini vermek istediğin haber ne olurdu?	hopeful, capitalization
+v120_n3_gl_f1_02	gelecek	cesaret_ve_destek	1	9052	87	Biri sana "bunu yapamazsın" dese, neyi yapıp onu yanıltmak isterdin?	not relational, self only
+v120_n3_gl_f1_05	gelecek	cesaret_ve_destek	1	9053	91	Yarın "şuna başladım" desem, hangi şeye hiç şaşırmazsın?	empathic accuracy, playful
+v120_n3_gl_f1_14	gelecek	yeni_bir_ugras	1	9054	87	Yarım bıraktığın hangi heves sence bir şans daha hak ediyor?	self only, generic
+v120_n3_gl_f1_19	gelecek	bizim_adetlerimiz	1	9055	91	Doğum günlerimizde her yıl tekrarlansın istediğin küçük bir şey ne?	ritual making
+v120_n3_gd_gs_06	gelenek_degerler		1	9056	90	Senin için bir sofrayı “bayram sofrası” yapan şey ne?	warm, cultural
+v120_n3_gn_gs_11	gunluk		1	2	93	Son zamanlarda neyi görünce aklına ben geldim?	tender, specific
+v120_n3_gn_gs_19	gunluk		1	7	93	Sence ben neyi kimsenin bilmediği kadar iyi yapıyorum?	appreciation with a twist
+v120_n3_gn_gx_41	gunluk		1	8	92	Birine benden bahsederken en çok neyi anlatıyorsun?	how I talk about you
+v120_n3_gn_gs_26	gunluk		1	9	92	Benim adıma en çok sevindiğin gün hangisiydi?	capitalization memory
+v120_n3_gn_gs_48	gunluk		1	11	91	Bize çok yakışacağını düşündüğün ama hiç yapmadığımız bir şey ne?	shared expansion
+v120_n3_gn_gs_01	gunluk		1	9057	86	Şu sıralar hayatında seni en çok heyecanlandıran şey ne?	generic small talk
+v120_n3_gn_gs_03	gunluk		1	9058	91	Hangi konu açılsa saatlerce konuşursun ama kimse pek açmıyor?	curiosity, good
+v120_n3_gn_gs_08	gunluk		1	9059	85	Hep denemek isteyip bir türlü başlamadığın bir şey ne?	generic
+v120_n3_gn_gs_12	gunluk		1	9061	88	Hangi şarkı seni bir anda yıllar öncesine götürüyor?	nice but common, self only
+v120_n3_gn_gs_41	gunluk		1	9064	86	Eskiden çok sevip artık yapmadığın bir şey ne?	generic
+v120_n3_gn_gs_54	gunluk		1	9066	90	Bu aralar ikimiz için en çok neyi dört gözle bekliyorsun?	anticipation together
+v120_n3_gn_gx_03	gunluk		1	9067	93	Kafan doluyken senin için yapabileceğim en küçük ama en işe yarar şey ne?	practical care
+v120_n3_gn_gx_04	gunluk		1	9068	91	Hastalandığında sana nasıl bakılmasını seversin?	care preference
+v120_n3_gn_gx_05	gunluk		1	9069	90	En çok hangi konuda biraz şımartılmak hoşuna gider?	sweet
+v120_n3_gn_gx_28	gunluk		1	9070	94	Hayatımız bir dizi olsa, hangi günümüz sezon finali olurdu?	playful frame, great
+v120_n3_gn_gx_39	gunluk		1	9071	91	Bende sana en çok güven veren huy hangisi?	trust appreciation
+v120_n3_gn_gx_43	gunluk		1	9073	91	Seni en çok hangi tuhaflığım güldürüyor?	laugh
+v120_n3_gn_gx_49	gunluk		1	9074	88	Hangi konuda ilk benim fikrimi almak istersin?	flat
+v120_n3_gn_gx_54	gunluk		1	9075	87	Birlikte kutladığımız en güzel şey neydi?	generic
+v120_n3_gn_gx_74	gunluk		1	9076	85	“Bizim yerimiz” dediğin yer neresi?	duplicates guide gb_an_bizim_yerimiz
+v120_n3_gn_gx_75	gunluk		1	9077	91	Birlikte aldığımız en iyi karar hangisiydi?	pride in a shared choice
+v120_n3_gn_gx_78	gunluk		1	9078	85	Birlikte yediğimiz en unutulmaz yemek hangisiydi?	near-duplicate of guide gb_an_r8_kotu_yemek (en kötü yemek)
+v120_n3_gn_gx_80	gunluk		1	9079	93	Zor bir günün sonunda benden duymak istediğin tek cümle ne?	one sentence I need, very caring
+v120_n3_gn_gx_81	gunluk		1	9080	87	Birlikte gittiğimiz yerlerden hangisine tekrar gitmek isterdin?	generic
+v120_n3_gn_gx_82	gunluk		1	9081	91	Hayatında ilk kez benimle yaptığın bir şey hangisi?	first-with-me
+v120_n3_gn_gx_86	gunluk		1	9082	90	Sence bu aralar beni en çok ne mutlu ediyor?	empathic accuracy
+v120_n3_gn_gx_89	gunluk		1	9083	90	Bu aralar bana göstermek istediğin şey ne? Bir video, bir yer, bir şarkı…	sharing impulse
+v120_n3_gn_gx_90	gunluk		1	9084	91	Benden öğrendiğin en işe yarar şey ne?	appreciation
+v120_n3_gn_gx_92	gunluk		1	9085	91	Aramızdaki hangi farkı seviyorsun?	appreciation of difference
+v120_n3_gn_gx_93	gunluk		1	9086	91	Yanımdayken seni en çok ne sakinleştiriyor?	soothing
+v120_n3_gn_gx_99	gunluk		1	9087	91	Canın sıkkın olduğunda bunu en kolay neyinden anlayabilirim?	attunement
+v120_n3_gn_gy_01	gunluk		1	9088	91	Birlikte yaptığımız en güzel plansız şey neydi?	spontaneous memory
+v120_n3_gn_gy_03	gunluk		1	9089	93	Hangi hikâyemi dinlemekten hiç sıkılmıyorsun?	lovely
+v120_n3_gn_gz_06	gunluk		2	9090	91	Bu aralar biri sana “nasılsın” dese, dürüst cevabın ne olurdu?	honest check-in
+v120_n3_gn_gz_15	gunluk		1	9091	93	Yarın bir günlüğüne yer değiştirsek, benim günümde en çok neyi zor bulurdun?	playful empathy
+v120_n3_gn_gz_25	gunluk		1	9092	88	Bu haftanın en güzel beş dakikası hangisiydi?	minute count, self only
+v120_n3_gn_gz_49	gunluk		1	9093	86	Bu aralar en çok neyin hayalini kuruyorsun?	generic
+v120_n3_gn_gz_57	gunluk		1	9094	90	Bu aralar hangi konuda hâlâ çocuk gibisin?	playful
+v120_n3_gn_gz_63	gunluk		1	9095	92	Şu sıralar bende tatlı tatlı kıskandığın şey ne?	sweet jealousy
+v120_n3_gn_gz_75	gunluk		1	9096	90	Yarın ikimizin de hiçbir işi olmasa, ilk nereye giderdik?	shared escape
+v120_n3_il_w2_11	iletisim	bizim_dilimiz	1	6	92	Benim sana en sık sorduğum soru ne sence?	funny attunement
+v120_n3_il_w2_03	iletisim	satir_aralari	1	9097	91	Sadece sesimden neyi hemen anlıyorsun?	attunement
+v120_n3_il_w2_08	iletisim	anlasmazlik_ve_yumusama	1	9098	92	Beni bir şeye ikna etmek istediğinde hangi taktiğini kullanırsın?	playful self-awareness
+v120_n3_il_w2_10	iletisim	anlatirken_dinlerken	2	9099	91	Sen anlatırken ben ne yapınca daha çok anlatmak istiyorsun?	responsive listening
+v120_n3_il_f1_19	iletisim	anlatirken_dinlerken	1	9101	90	Hangi konuyu bana anlatırken kendini öğretmen gibi hissediyorsun?	playful
+v120_n3_il_f3_04	iletisim	uzun_sohbetler	1	9102	90	Benimle konuştuktan sonra fikrin değişen bir şey ne oldu?	influence, respect
+v120_n3_il_f4_03	iletisim	uzun_sohbetler	1	9103	90	Hangi konuda aynı fikirde olmasak da benimle konuşmayı seviyorsun?	respectful disagreement
+v120_n3_ih_gs_02	iyi_haber	mujde_vermek	1	12	88	Şu sıralar hangi haber gelse seni en çok sevindirirdi?	generic wish
+v120_n3_ih_wd_04	iyi_haber	kucuk_sevincler	1	9105	90	Bu hafta kendine “aferin” dediğin an hangisiydi?	self-pride, light
+v120_n3_ih_wd_05	iyi_haber	kutlamak	1	9106	92	Bu ay kutlamayı hak eden ama kutlamadığımız şey ne?	uncelebrated wins
+v120_n3_ih_w3_01	iyi_haber	sevinc_anilari	1	9107	90	En son ne zaman bir şeye çocuk gibi sevindin?	childlike joy
+v120_n3_ih_w4_03	iyi_haber	kucuk_sevincler	2	9108	88	Bizimle ilgili son zamanlarda seni sevindiren küçük bir şey ne?	generic
+v120_n3_ih_w5_03	iyi_haber	beklenti_heyecan	1	9109	88	Bu haftanın sonunda “güzel bir haftaydı” demen için ne olması yeter?	flat
+v120_n3_kr_gs_01	kariyer		1	9110	88	Bu aralar işte ya da okulda seni en çok ne güldürdü?	light but little bond
+v120_n3_ka_gs_02	kayin_aile		1	9111	92	Ailenin sana hâlâ küçük bir çocukmuşsun gibi davrandığı konu hangisi?	funny, specific
+v120_n3_kk_gs_01	kiskanclik		2	9112	91	Biri yanında bana iltifat etse içinden ilk ne geçer?	honest, light
+v120_n3_kk_gs_02	kiskanclik		1	9113	93	Seni azıcık kıskandığımı fark edip için için sevindiğin bir an oldu mu?	sweet confession
+v120_n3_ob_gs_01	onarim_baglanma		2	9114	91	Aramız gerilince benden ne duymak sana iyi gelir?	repair need
+v120_n3_ob_gs_02	onarim_baglanma		2	9115	94	“Barışalım” demeden barışmak istediğini nasıl belli edersin?	repair bids, insightful
+v120_n3_ob_gs_04	onarim_baglanma		1	9116	93	Sonradan düşününce güldüğün tartışmamız hangisi?	laugh after conflict
+v120_n3_ph_gs_01	para_hayat		1	9117	90	Bugüne kadar en iyi harcadığın para neye gitti?	values via money
+v120_n3_ph_gs_03	para_hayat		1	9118	91	Para hiç dert olmasaydı sıradan bir salı günün nasıl geçerdi?	imaginative
+v120_n3_ph_gs_04	para_hayat		1	9119	87	Başka bir hayatın olsa hangi işi yapıyor olmak isterdin?	off-topic, generic
+v120_n3_ro_gs_01	romantik	hayranlik	2	9120	94	Bende başkasının fark etmeyeceği hangi ayrıntıyı seviyorsun?	tender detail
+v120_n3_ro_gs_02	romantik	bizim_hikayemiz	2	9121	93	Birlikte geçirdiğimiz en sıradan ama en güzel gün hangisiydi?	ordinary-beautiful day
+v120_n3_ro_gs_08	romantik	kucuk_rituellerimiz	2	9122	91	Yıllar sonra da sürsün istediğin küçük bir alışkanlığımız hangisi?	ritual
+v120_n3_ro_wd_04	romantik	bas_basa_zaman	2	9123	86	Önümüzdeki günlerde benimle baş başa ne yapmak isterdin?	generic
+v120_n3_ro_wd_06	romantik	bas_basa_zaman	2	9124	86	Bu kış hayalindeki bir akşamımız nasıl geçerdi?	seasonal, wrong half the year
+v120_n3_ro_wd_09	romantik	bas_basa_zaman	2	9125	88	Bu hafta sonu birlikte bir yere kaçsak nereye giderdik?	generic weekend plan
+v120_n3_si_gs_01	sinirlar		1	9126	93	Hiç konuşmadığımız ama ikimizin de uyduğu kuralımız hangisi?	unspoken rule, insightful
+v120_n3_si_gs_02	sinirlar		1	9127	90	Kimse yokken evde kendine yaptığın küçük bir keyif ne?	small private joy
+v120_n3_sh_w2_03	sosyal_hayat	arkadas_cevremiz	1	4	94	Arkadaşlarına benden ilk bahsettiğinde ne demiştin?	lovely confession
+v120_n3_sh_w2_01	sosyal_hayat	arkadas_cevremiz	1	9128	91	Arkadaşlarımla ilk tanıştığın gün en çok neyi hatırlıyorsun?	memory
+v120_n3_sh_w2_08	sosyal_hayat	sosyal_enerji	1	9130	93	Bir davette ortadan kaybolsam beni nerede bulursun sence?	funny, knows me
+v120_n3_sh_f1_03	sosyal_hayat	dostluklar	1	9131	89	En komik tanışma hikâyen hangi arkadaşınla?	self only story
+v120_n3_sh_f1_15	sosyal_hayat	kalabalikta_biz	1	9132	91	Hangi ortamda beni görünce "tam onun yeri" diyorsun?	appreciation
+v120_n3_sh_f1_18	sosyal_hayat	kalabalikta_biz	1	9133	90	Henüz beni götürmediğin ama götürmek istediğin bir ortam ne?	inclusion
+v120_n3_sh_f2_01	sosyal_hayat	dostluklar	1	9134	87	Bir arkadaşının sana yaptığı en tatlı sürpriz neydi?	not about us
+v120_n3_sh_f4_03	sosyal_hayat	dostluklar	1	9135	92	Arkadaşlarından hangisi bana en çok benziyor?	fun comparison
+v120_n3_tm_w2_11	takdir_minnet	senden_bana_gecen	1	5	93	Benim hangi alışkanlığım zamanla sana da bulaştı?	sweet, funny
+v120_n3_tm_gs_03	takdir_minnet	gorulen_emek	2	9136	91	Bu aralar emek verdiğin ama pek kimsenin görmediği şey ne?	seen effort
+v120_n3_tm_gs_04	takdir_minnet	iyi_ki	2	9137	92	Benden duyduğun hangi güzel söz hâlâ aklında?	remembered praise
+v120_n3_tm_w2_05	takdir_minnet	tesekkur_etmek	1	9138	92	Bana bir teşekkür notu yazsan ilk cümlesi ne olurdu?	thank-you note
+v120_n3_tm_w2_10	takdir_minnet	sende_sevdigim	1	9139	94	Hangi huyumu ilk başta garip bulup sonra sevmeye başladın?	lovely arc
+v120_n3_um_wd_01	uzak_mesafe	iki_sehir	1	9141	91	Senin şehrinde bana göstermek istediğin, henüz gitmediğimiz bir yer neresi?	sharing worlds
+v120_n3_um_wd_02	uzak_mesafe	kavusma	1	9142	92	Bir sonraki görüşmemizde yüzüme bakarak söylemek istediğin şey ne?	reunion words
+v120_n3_um_wd_05	uzak_mesafe	bu_donem_ve_sonrasi	2	9143	91	Uzak olmanın bize kattığı, beklemediğin bir şey ne oldu?	meaning in distance
+v120_n3_um_wd_06	uzak_mesafe	aramalarimiz	1	9144	91	Görüntülü konuşurken benim hangi hâlime gülümsüyorsun?	appreciation
+v120_n3_um_wd_08	uzak_mesafe	bu_donem_ve_sonrasi	1	9145	90	Bir gün bu dönemi anlatırken en çok hangi anımızı anlatacağız sence?	shared story
+v120_n3_um_wd_09	uzak_mesafe	iki_sehir	1	9146	91	Senin şehrinde aklına en çok ben nerede geliyorum?	presence in absence
+v120_n3_um_w2_01	uzak_mesafe	uzaktan_ozen	1	9147	90	Bu aralar benden gelen hangi mesaj seni en çok gülümsetti?	appreciation
+v120_n3_yk_gs_01	yakinlik	yan_yana	2	9148	91	Son zamanlarda bana en yakın hissettiğin an hangisiydi?	closeness recall
+v120_n3_yk_wd_02	yakinlik	gece_uyku	1	9149	88	Bu aralar uyumadan önce aklından neler geçiyor?	vague
+v120_n3_yk_wd_05	yakinlik	acilmak	2	9150	92	Bana ilk kez gerçekten açıldığın an hangisiydi?	first opening up
+v120_n3_yk_wd_06	yakinlik	yan_yana	1	9151	93	Bende sana “evdeyim” dedirten şey ne?	home feeling
+v120_n3_yk_wd_07	yakinlik	bakislar	1	9152	92	Sana uzun uzun baktığımda aklımdan ne geçiyor sence?	playful mind reading
+v120_n3_yk_w2_03	yakinlik	bakislar	1	9153	92	Ben fark etmeden beni izlediğin son an neydi?	tender
+v120_n3_ym_wd_01	yanimda	yorgunluk_ve_mola	1	1	90	Bu hafta seni en çok ne yordu, en çok ne dinlendirdi?	good check-in
+v120_n3_ym_wd_06	yanimda	zor_anda_cesaret	1	9155	88	Bu aralar hangi konuda bir türlü karar veremiyorsun?	self only
+v120_n3_ym_f1_01	yanimda	iyi_gelen_teselli	2	9156	91	Bir derdini anlatırken hangi tepkim sana "beni anladı" dedirtiyor?	being understood
+v120_n3_ym_f1_16	yanimda	icini_acmak	2	9157	93	Bana anlattığın için "iyi ki söylemişim" dediğin bir şey ne?	glad I told you
+v120_n3_ym_f1_18	yanimda	yalniz_degilim	2	9158	90	Biri "yanındayım" dediğinde bunun laf olmadığını neyden anlarsın?	trust signals
+v120_n3_ym_f2_02	yanimda	moral_bozukken	1	9159	88	Keyifsiz bir günü birden düzelten en son şey ne oldu?	generic
+v120_n3_ym_f6_01	yanimda	iyi_gelen_teselli	2	9160	91	Üzgün olduğumu görünce ilk içinden ne yapmak geliyor?	caring impulse

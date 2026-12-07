@@ -5,10 +5,11 @@ import 'package:flutter/material.dart';
 import '../../../design/design.dart';
 
 /// The frame of the step player in the board's language (`_hd` and `_step` of
-/// the "Bu Ay Biz" frames): a round exit on the left, the journey's name as an
-/// eyebrow in the middle, an optional round button on the right, thin segments
-/// of progress (one per step), then the content on a 24 pt gutter and the
-/// action pinned in thumb reach.
+/// the "Bu Ay Biz" frames): a round back on the left while there is a step to
+/// go back to, the journey's name as an eyebrow in the middle, the round
+/// close on the right on every page, thin segments of progress (one per
+/// step), then the content on a 24 pt gutter and the action pinned in thumb
+/// reach.
 ///
 /// The canvas behind it is the route's backdrop; the page itself is
 /// transparent.
@@ -17,9 +18,8 @@ class JourneyFrame extends StatelessWidget {
     super.key,
     required this.children,
     this.title,
-    this.close = false,
-    this.onExit,
-    this.trailing,
+    this.onBack,
+    this.onClose,
     this.steps,
     this.filled = 0,
     this.hue = AtHue.cini,
@@ -36,12 +36,11 @@ class JourneyFrame extends StatelessWidget {
   /// The eyebrow in the bar's middle (upper-cased for you).
   final String? title;
 
-  /// A close glyph instead of back.
-  final bool close;
-  final VoidCallback? onExit;
+  /// One step back; no button (the same room) when null.
+  final VoidCallback? onBack;
 
-  /// A round [AtIconButton] on the right; a 44 pt gap when null.
-  final Widget? trailing;
+  /// Leaves the journey; no button when null.
+  final VoidCallback? onClose;
 
   /// How many segments the progress line has (none when null or 0) and how
   /// many of them are filled.
@@ -123,12 +122,14 @@ class JourneyFrame extends StatelessWidget {
                 height: 44,
                 child: Row(
                   children: [
-                    AtIconButton(
-                      close ? AtIcons.close : AtIcons.back,
-                      semanticLabel: close ? l10n.commonClose : l10n.commonBack,
-                      onPressed:
-                          onExit ?? () => Navigator.of(context).maybePop(),
-                    ),
+                    if (onBack case final back?)
+                      AtIconButton(
+                        AtIcons.back,
+                        semanticLabel: l10n.commonBack,
+                        onPressed: back,
+                      )
+                    else
+                      const SizedBox(width: 44),
                     Expanded(
                       child: title == null
                           ? const SizedBox.shrink()
@@ -150,7 +151,14 @@ class JourneyFrame extends StatelessWidget {
                               ),
                             ),
                     ),
-                    trailing ?? const SizedBox(width: 44),
+                    if (onClose case final close?)
+                      AtIconButton(
+                        AtIcons.close,
+                        semanticLabel: l10n.commonClose,
+                        onPressed: close,
+                      )
+                    else
+                      const SizedBox(width: 44),
                   ],
                 ),
               ),

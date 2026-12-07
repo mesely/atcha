@@ -20,6 +20,7 @@ class CapsuleInfo {
     required this.ready,
     required this.daysLeft,
     this.sealed = true,
+    this.mine = false,
   });
 
   factory CapsuleInfo.fromJson(Map<String, Object?> json) => CapsuleInfo(
@@ -31,6 +32,7 @@ class CapsuleInfo {
     ready: json['ready'] == true,
     daysLeft: (json['days_left'] as num?)?.toInt() ?? 0,
     sealed: json['sealed'] != false,
+    mine: json['mine'] == true,
   );
 
   final String id;
@@ -41,6 +43,9 @@ class CapsuleInfo {
 
   /// False for a draft whose photo is still being added.
   final bool sealed;
+
+  /// Yours (in [CapsuleState.sealed], where both of you are listed).
+  final bool mine;
 }
 
 @immutable
@@ -57,6 +62,7 @@ class CapsuleState {
     required this.today,
     this.mine,
     this.partner,
+    this.sealed = const [],
     this.opened = const [],
     this.openedId,
   });
@@ -70,6 +76,10 @@ class CapsuleState {
       today: DateTime.parse(json['today']! as String),
       mine: mine == null ? null : CapsuleInfo.fromJson(mine),
       partner: partner == null ? null : CapsuleInfo.fromJson(partner),
+      sealed: [
+        for (final c in (json['sealed'] as List?) ?? const [])
+          if (c is Map) CapsuleInfo.fromJson(c.cast<String, Object?>()),
+      ],
       opened: [
         for (final o in (json['opened'] as List?) ?? const [])
           OpenedCapsule(
@@ -86,13 +96,17 @@ class CapsuleState {
   /// Your open capsule (a sealed one, or null when you have none).
   final CapsuleInfo? mine;
   final CapsuleInfo? partner;
+
+  /// Every sealed capsule of both of you not opened yet, the soonest first:
+  /// who wrote it and when it opens, never what it says.
+  final List<CapsuleInfo> sealed;
   final List<OpenedCapsule> opened;
 
   /// Set right after opening one: the memory it became.
   final String? openedId;
 
   bool get canWrite => mine == null || !mine!.sealed;
-  bool get anyReady => (mine?.ready ?? false) || (partner?.ready ?? false);
+  bool get anyReady => sealed.any((c) => c.ready);
 }
 
 /// The server's rules, mirrored for the composer (the server decides).
@@ -206,4 +220,36 @@ DateTime? nextAnniversary(DateTime? start, DateTime today) {
     if (!candidate.isBefore(min) && !candidate.isAfter(max)) return candidate;
   }
   return null;
+}
+
+/// The day a capsule opens, said the way a sentence needs it: `14 Şubat’ta`,
+/// or `14 Şubat 2027’de` when it is not this year. Month and year suffixes
+/// are written out (vowel harmony is never guessed for a name).
+String capsuleOpensDay(DateTime opens, DateTime today) {
+  const months = [
+    ('Ocak', 'Ocak’ta'),
+    ('Şubat', 'Şubat’ta'),
+    ('Mart', 'Mart’ta'),
+    ('Nisan', 'Nisan’da'),
+    ('Mayıs', 'Mayıs’ta'),
+    ('Haziran', 'Haziran’da'),
+    ('Temmuz', 'Temmuz’da'),
+    ('Ağustos', 'Ağustos’ta'),
+    ('Eylül', 'Eylül’de'),
+    ('Ekim', 'Ekim’de'),
+    ('Kasım', 'Kasım’da'),
+    ('Aralık', 'Aralık’ta'),
+  ];
+  final (name, at) = months[opens.month - 1];
+  if (opens.year == today.year) return '${opens.day} $at';
+  // A year is read by its last word: 2026 "altı" → 'da, 2027 "yedi" → 'de.
+  const ones = ['', 'de', 'de', 'te', 'te', 'te', 'da', 'de', 'de', 'da'];
+  const tens = ['', 'da', 'de', 'da', 'ta', 'de', 'ta', 'te', 'de', 'da'];
+  final y = opens.year;
+  final suffix = y % 10 != 0
+      ? ones[y % 10]
+      : y % 100 != 0
+      ? tens[(y ~/ 10) % 10]
+      : 'de';
+  return '${opens.day} $name $y’$suffix';
 }

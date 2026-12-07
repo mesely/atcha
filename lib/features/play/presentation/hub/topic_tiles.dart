@@ -9,7 +9,6 @@ import '../../domain/topic_bond.dart';
 import '../play_format.dart';
 import 'atolye_looks.dart';
 import 'bond_blocks.dart';
-import 'play_visuals.dart';
 
 /// How many of the five stars of a topic are lit: none until the two of you
 /// have answered something in it, then the stages you have reached.
@@ -181,15 +180,14 @@ class TopicTile extends StatelessWidget {
     final radius = (shape ?? look.shape).radius;
     final tone = at.hue(look.hue);
     final title = localized(context, pack.title);
-    final lit = bond == null || pack.locked ? 0 : litStars(bond!);
+    final lit = bond == null ? 0 : litStars(bond!);
     return AtchaPressable(
       onPressed: onPressed,
       semanticLabel: [
-        if (bond != null && !pack.locked)
+        if (bond != null)
           l10n.bondCoverSemantics(bondStageName(l10n, bond!.stage), title)
         else
           title,
-        if (pack.locked) l10n.playLockedPremium,
       ].join(', '),
       excludeChildSemantics: true,
       borderRadius: radius,
@@ -209,9 +207,7 @@ class TopicTile extends StatelessWidget {
                   width: width,
                   child: _Medal(packId: pack.id, size: medal),
                 ),
-                if (pack.locked)
-                  const Positioned(right: 4, top: 4, child: LockDot())
-                else if (started)
+                if (started)
                   const Positioned(left: -6, top: -9, child: _StartedTag()),
               ],
             ),

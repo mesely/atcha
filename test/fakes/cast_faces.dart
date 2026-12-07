@@ -1,3 +1,4 @@
+import 'package:atcha/features/question/presentation/widgets/session_faces.dart';
 import 'package:atcha/features/session/presentation/avatar_providers.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -29,4 +30,20 @@ Future<void> precacheCastFaces(WidgetTester tester) async {
     }
   });
   await tester.pump();
+}
+
+/// The cast asset of the face next to [name]: the nearest row holding that
+/// name and a face ([FaceDisc]). Null when the face shows a photo that is
+/// not a cast asset, or a letter.
+String? faceAssetBeside(WidgetTester tester, String name, {Finder? within}) {
+  var text = find.text(name);
+  if (within != null) text = find.descendant(of: within, matching: text);
+  final row = find.ancestor(of: text, matching: find.byType(Row)).first;
+  final disc = tester.widget<FaceDisc>(
+    find.descendant(of: row, matching: find.byType(FaceDisc)).first,
+  );
+  return switch (disc.image) {
+    final AssetImage a => a.assetName,
+    _ => null,
+  };
 }

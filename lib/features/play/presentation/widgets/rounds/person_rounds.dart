@@ -10,14 +10,15 @@ import '../../../../question/presentation/widgets/answer_frame.dart'
     show QuestionText;
 import '../../../../question/presentation/widgets/hearts_rank.dart';
 import '../../../../question/presentation/widgets/session_faces.dart';
+import 'ladder_rounds.dart';
 import 'round_choices.dart';
 import 'round_turn.dart';
 
 /// Ne Kadar Benziyoruz?: the question on taped paper under your own face (a
 /// bust looking over it), answered for yourself on the page below; your
 /// partner answers theirs, and the round's end sets the two side by side.
-/// Words, a scale, hearts and a ranking take the board's own instruments
-/// instead of a card of choices.
+/// Words, a scale and hearts take the board's own instruments instead of a
+/// card of choices.
 class PredictComposer extends StatelessWidget {
   const PredictComposer({super.key, required this.turn});
 
@@ -26,45 +27,11 @@ class PredictComposer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final at = context.at;
     final eyebrow = turn.aboutPartner
         ? aboutLabel(context, turn.partnerName)
         : l10n.roundStepYou;
     final prompt = turn.prompt(context);
-    final ink = at.hue(turn.look.hue).ink;
-    final input = switch (turn.item.format) {
-      AnswerFormat.text => RoundPeekOver(
-        index: turn.index,
-        child: LetterComposer(
-          controller: turn.textController,
-          hint: l10n.answerTextHint,
-          onChanged: (text) =>
-              turn.onChanged(text.trim().isEmpty ? null : TextAnswer(text)),
-        ),
-      ),
-      AnswerFormat.scale when turn.item.hearts => HeartsComposer(
-        value: turn.scale,
-        onChanged: (v) => turn.onChanged(ScaleAnswer(v)),
-        minLabel: turn.scaleLabel(context, max: false),
-        maxLabel: turn.scaleLabel(context, max: true),
-        accent: ink,
-      ),
-      AnswerFormat.rank => RankComposer(
-        item: turn.item,
-        value: turn.rank,
-        onChanged: (order) => turn.onChanged(RankAnswer(order)),
-        accent: ink,
-      ),
-      AnswerFormat.scale => ScaleComposer(
-        value: turn.scale,
-        onChanged: (v) => turn.onChanged(ScaleAnswer(v)),
-        minLabel: turn.scaleLabel(context, max: false),
-        maxLabel: turn.scaleLabel(context, max: true),
-        accent: ink,
-      ),
-      AnswerFormat.who => RoundWhoPair(turn: turn),
-      AnswerFormat.choice || AnswerFormat.binary => _Choices(turn: turn),
-    };
+    final input = roundInstrument(context, turn, choices: _Choices(turn: turn));
     final onCard =
         turn.item.format == AnswerFormat.choice ||
         turn.item.format == AnswerFormat.binary ||
@@ -87,6 +54,45 @@ class PredictComposer extends StatelessWidget {
       ],
     );
   }
+}
+
+/// The board's instrument for an item's format: ruled paper for words, coins
+/// for a scale, hearts, the two of you, the ladder for a ranking; [choices]
+/// for a card of options.
+Widget roundInstrument(
+  BuildContext context,
+  RoundTurn turn, {
+  required Widget choices,
+}) {
+  final ink = context.at.hue(turn.look.hue).ink;
+  return switch (turn.item.format) {
+    AnswerFormat.text => RoundPeekOver(
+      index: turn.index,
+      child: LetterComposer(
+        controller: turn.textController,
+        hint: context.l10n.answerTextHint,
+        onChanged: (text) =>
+            turn.onChanged(text.trim().isEmpty ? null : TextAnswer(text)),
+      ),
+    ),
+    AnswerFormat.scale when turn.item.hearts => HeartsComposer(
+      value: turn.scale,
+      onChanged: (v) => turn.onChanged(ScaleAnswer(v)),
+      minLabel: turn.scaleLabel(context, max: false),
+      maxLabel: turn.scaleLabel(context, max: true),
+      accent: ink,
+    ),
+    AnswerFormat.scale => ScaleComposer(
+      value: turn.scale,
+      onChanged: (v) => turn.onChanged(ScaleAnswer(v)),
+      minLabel: turn.scaleLabel(context, max: false),
+      maxLabel: turn.scaleLabel(context, max: true),
+      accent: ink,
+    ),
+    AnswerFormat.who => RoundWhoPair(turn: turn),
+    AnswerFormat.rank => RoundLadder(turn: turn),
+    AnswerFormat.choice || AnswerFormat.binary => choices,
+  };
 }
 
 /// "Bora hakkında": the card is about the partner (Bizim Quizimiz).

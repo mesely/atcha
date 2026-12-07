@@ -134,7 +134,7 @@ void main() {
         ..cardList = [card(10, seal: SealLevel.half)];
       await pumpBiz(tester, reviews: half, now: windowNow);
       expect(
-        find.text('Mühür, ikiniz de konuştuğunuzda tamamlanır.'),
+        find.text('İkiniz de konuştuğunuzda kartpostal tamamlanır.'),
         findsOneWidget,
       );
       final open = FakeMonthlyReviewRepository()

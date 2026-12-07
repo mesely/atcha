@@ -28,6 +28,14 @@ enum RoundGrammar {
   /// A meter, a grid, an index card: Bizim Quizimiz, and the retired 1.0.5
   /// family whose rounds stay readable in history.
   guess,
+
+  /// Merdiven: the options climb your own ladder, the first one you tap on
+  /// the top rung.
+  ladder,
+
+  /// Fark Ettim: hearts for what you noticed in the other, with their face
+  /// on the question.
+  hearts,
 }
 
 /// Everything a round screen needs to look like its family: the grammar and
@@ -49,18 +57,23 @@ class RoundLook {
     AnswerFormat? format,
   }) {
     final family = AtchaFamily.fromKey(gameTypeId);
-    final grammar = switch (family) {
-      AtchaFamily.predict => RoundGrammar.predict,
-      AtchaFamily.whoMore => RoundGrammar.whoMore,
-      AtchaFamily.wouldYouRather => RoundGrammar.wouldYouRather,
-      AtchaFamily.thisOrThat => RoundGrammar.thisOrThat,
-      AtchaFamily.whatWouldYouDo => RoundGrammar.scenario,
-      AtchaFamily.redGreen => RoundGrammar.flags,
-      AtchaFamily.guess => RoundGrammar.guess,
-      AtchaFamily.guides || null => switch ((mode, format)) {
-        (CompareMode.who, _) || (_, AnswerFormat.who) => RoundGrammar.whoMore,
-        (_, AnswerFormat.binary) => RoundGrammar.wouldYouRather,
-        _ => RoundGrammar.scenario,
+    final grammar = switch (gameTypeId) {
+      // 1.4: the two warm-ups that were written are a ladder and hearts.
+      'merdiven' => RoundGrammar.ladder,
+      'fark_ettim' => RoundGrammar.hearts,
+      _ => switch (family) {
+        AtchaFamily.predict => RoundGrammar.predict,
+        AtchaFamily.whoMore => RoundGrammar.whoMore,
+        AtchaFamily.wouldYouRather => RoundGrammar.wouldYouRather,
+        AtchaFamily.thisOrThat => RoundGrammar.thisOrThat,
+        AtchaFamily.whatWouldYouDo => RoundGrammar.scenario,
+        AtchaFamily.redGreen => RoundGrammar.flags,
+        AtchaFamily.guess => RoundGrammar.guess,
+        AtchaFamily.guides || null => switch ((mode, format)) {
+          (CompareMode.who, _) || (_, AnswerFormat.who) => RoundGrammar.whoMore,
+          (_, AnswerFormat.binary) => RoundGrammar.wouldYouRather,
+          _ => RoundGrammar.scenario,
+        },
       },
     };
     return RoundLook(
@@ -68,13 +81,14 @@ class RoundLook {
       family:
           family ??
           switch (grammar) {
-            RoundGrammar.predict => AtchaFamily.predict,
+            RoundGrammar.predict || RoundGrammar.hearts => AtchaFamily.predict,
             RoundGrammar.whoMore => AtchaFamily.whoMore,
             RoundGrammar.wouldYouRather => AtchaFamily.wouldYouRather,
             RoundGrammar.thisOrThat => AtchaFamily.thisOrThat,
             RoundGrammar.scenario => AtchaFamily.whatWouldYouDo,
             RoundGrammar.flags => AtchaFamily.redGreen,
             RoundGrammar.guess => AtchaFamily.guess,
+            RoundGrammar.ladder => AtchaFamily.guides,
           },
       gameTypeId: gameTypeId,
     );

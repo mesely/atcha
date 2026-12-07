@@ -10,8 +10,6 @@ import '../../../design/design.dart';
 import '../../play/presentation/hub/explore_header.dart';
 import '../../play/presentation/hub/paper_bits.dart';
 import '../../play/presentation/play_format.dart';
-import '../../premium/data/entitlement_repository.dart';
-import '../../premium/presentation/widgets/atcha_plus_pill.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/custom_question_repository.dart';
@@ -102,12 +100,8 @@ class _AskScreenState extends ConsumerState<AskScreen> {
     final l10n = context.l10n;
     final at = context.at;
     final session = ref.watch(sessionProvider).value;
-    final entitlement = ref.watch(entitlementProvider);
     final questions = ref.watch(askedQuestionsProvider);
     final connected = session?.isConnected == true;
-    final premium = entitlement.value?.isPremium == true;
-    final canWrite =
-        connected && premium && !entitlement.isLoading && !entitlement.hasError;
     final locale = Localizations.localeOf(context).languageCode;
     final myName = session?.me.firstName ?? '';
     final partnerName = session?.partner?.firstName.isNotEmpty == true
@@ -126,24 +120,6 @@ class _AskScreenState extends ConsumerState<AskScreen> {
         child: _SheetMessage(
           sample: l10n.askLockedSample,
           message: l10n.askPartnerRequired,
-        ),
-      );
-    } else if (entitlement.isLoading) {
-      sheet = Skeleton(child: SkeletonBox.lines(3));
-    } else if (entitlement.hasError) {
-      sheet = ErrorState(
-        message: mapError(entitlement.error!).message(l10n),
-        onRetry: () => ref.invalidate(entitlementProvider),
-      );
-    } else if (!premium) {
-      sheet = _QuestionSheet(
-        myImage: myImage,
-        partnerName: partnerName,
-        partnerImage: partnerImage,
-        child: _SheetMessage(
-          sample: l10n.askLockedSample,
-          message: l10n.askPremium,
-          premium: true,
         ),
       );
     } else {
@@ -210,28 +186,17 @@ class _AskScreenState extends ConsumerState<AskScreen> {
       );
     }
 
-    final Widget? action = !connected
+    final action = !connected
         ? AtButton(
             label: l10n.todayInvite,
             kind: AtButtonKind.canvas,
             onPressed: () => context.push(Routes.connect),
           )
-        : canWrite
-        ? AtButton(
+        : AtButton(
             label: l10n.askSend,
             kind: AtButtonKind.canvas,
             onPressed: _draft.isValid && !_sending ? _send : null,
-          )
-        : !premium && !entitlement.isLoading && !entitlement.hasError
-        ? AtButton(
-            label: l10n.askExplorePremium,
-            kind: AtButtonKind.canvas,
-            onPressed: () async {
-              await context.push(Routes.premium(source: 'custom_question'));
-              if (mounted) ref.invalidate(entitlementProvider);
-            },
-          )
-        : null;
+          );
 
     return AtPage(
       title: l10n.askTitle,
@@ -262,7 +227,7 @@ class _AskScreenState extends ConsumerState<AskScreen> {
           style: AtType.small.copyWith(color: at.ivory2),
         ),
         sheet,
-        if (canWrite) ...[
+        if (connected) ...[
           ExploreSectionHeader(l10n.askFormatLabel, top: 36, bottom: 14),
           _FormatPicker(
             selected: _format,
@@ -555,15 +520,10 @@ class _RulesPainter extends CustomPainter {
 
 /// A sheet you can't write on yet: a sample question, faded, and why.
 class _SheetMessage extends StatelessWidget {
-  const _SheetMessage({
-    required this.sample,
-    required this.message,
-    this.premium = false,
-  });
+  const _SheetMessage({required this.sample, required this.message});
 
   final String sample;
   final String message;
-  final bool premium;
 
   @override
   Widget build(BuildContext context) {
@@ -589,10 +549,6 @@ class _SheetMessage extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           Text(message, style: AtType.small.copyWith(color: at.ink2)),
-          if (premium) ...[
-            const SizedBox(height: 12),
-            const AtchaPlusPill(onPaper: true),
-          ],
         ],
       ),
     );

@@ -22,7 +22,7 @@ void main() {
       // Geçmiş is a tab of its own: Biz carries no link to it.
       expect(find.byKey(const ValueKey('biz-history')), findsNothing);
       expect(find.byKey(const ValueKey('biz-capsule')), findsOneWidget);
-      expect(find.byKey(const ValueKey('biz-premium')), findsOneWidget);
+      expect(find.byKey(const ValueKey('biz-premium')), findsNothing);
       expect(
         find.byKey(const ValueKey('top-actions-settings')),
         findsOneWidget,

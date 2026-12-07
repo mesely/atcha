@@ -42,21 +42,6 @@ final guideSessionsProvider =
       return ref.watch(guidesRepositoryProvider).listSessions();
     });
 
-/// Where the couple is in each journey it has open, by guide id: the card's
-/// "Devam ediyor 3/7". Empty until the sessions load or without a partner.
-final guideProgressProvider =
-    Provider.autoDispose<Map<String, JourneyProgress>>((ref) {
-      final guides = ref.watch(guideCatalogProvider).value?.guides ?? const [];
-      final sessions = ref.watch(guideSessionsProvider).value ?? const [];
-      return {
-        for (final g in guides)
-          if (g.activeSessionId != null)
-            for (final s in sessions)
-              if (s.id == g.activeSessionId && !s.completed)
-                g.id: JourneyProgress.of(s),
-      };
-    });
-
 /// A started guide as the step player shows it.
 @immutable
 class GuideRun {

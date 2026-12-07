@@ -2,10 +2,8 @@
 // date ideas are quiet doors (not shelves served to you), the topics alternate
 // oval and square with painted stars, and a topic's page is a few decks you
 // start in one tap.
-import 'package:atcha/design/design.dart';
-import 'package:atcha/features/guides/presentation/guides_screen.dart';
+import 'package:atcha/features/dates/presentation/ideas/idea_cards.dart';
 import 'package:atcha/features/play/presentation/hub/atolye_looks.dart';
-import 'package:atcha/features/play/presentation/hub/hub_sections.dart';
 import 'package:atcha/features/play/presentation/hub/topic_decks.dart';
 import 'package:atcha/features/play/presentation/hub/topic_tiles.dart';
 import 'package:atcha/features/play/presentation/play_screen.dart';
@@ -48,7 +46,7 @@ void main() {
       expect(find.byKey(const ValueKey('explore-journeys')), findsNothing);
       expect(find.byKey(const ValueKey('explore-ideas')), findsNothing);
       // No journey shelf, no idea plates.
-      expect(find.byType(IdeaTeaserCard), findsNothing);
+      expect(find.byType(IdeaTile), findsNothing);
       expect(tester.takeException(), isNull);
     });
 
@@ -158,8 +156,6 @@ void main() {
       expect(a.width, closeTo(b.width, 1));
       expect(a.width + b.width, greaterThan(300));
       expect(find.text('Birlikte'), findsOneWidget);
-      // The items are in classes, each with its own header.
-      expect(find.byType(AtSectionHeader), findsAtLeast(1));
       final journeyRows = find.byWidgetPredicate(
         (w) =>
             w.key is ValueKey<String> &&
@@ -179,32 +175,6 @@ void main() {
       expect(ideaRows, findsAtLeast(1));
       expect(journeyRows, findsNothing);
       expect(tester.takeException(), isNull);
-    });
-  });
-
-  group('Yolculuklar', () {
-    testWidgets('what you finished waits at the end, not among the rest', (
-      tester,
-    ) async {
-      await pumpPlay(tester, PlayKit.showcase(), const GuidesScreen());
-      await settle(tester);
-      // The page is a long lazy list: walk down to the end of it.
-      final scrollable = find.byType(Scrollable).first;
-      await tester.scrollUntilVisible(
-        find.text('Tamamladıklarınız'),
-        500,
-        scrollable: scrollable,
-      );
-      expect(find.text('Tamamladıklarınız'), findsOneWidget);
-      // "Üç güzel şey" was finished together: it is under that header.
-      await tester.scrollUntilVisible(
-        find.text('Üç güzel şey'),
-        200,
-        scrollable: scrollable,
-      );
-      final header = tester.getTopLeft(find.text('Tamamladıklarınız')).dy;
-      final done = tester.getTopLeft(find.text('Üç güzel şey')).dy;
-      expect(done, greaterThan(header));
     });
   });
 }

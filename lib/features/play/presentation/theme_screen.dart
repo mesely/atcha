@@ -13,6 +13,7 @@ import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../guides/domain/guide.dart';
 import '../../guides/presentation/guide_providers.dart';
+import '../../guides/presentation/journey_bits.dart' show journeyObject;
 import '../../session/presentation/session_controller.dart';
 import '../domain/pack_catalog.dart';
 import 'hub/atolye_looks.dart';
@@ -150,8 +151,8 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
           for (final (i, g) in guides.indexed)
             DeckPickRow(
               title: localized(context, g.title),
-              hue: journeyLook(g.category).$2,
-              object: journeyLook(g.category).$1,
+              hue: journeyObject(g.category, g.art).$2,
+              object: journeyObject(g.category, g.art).$1,
               last: i == guides.length - 1,
               onPressed: () => Navigator.of(sheet).pop(g),
             ),
@@ -186,8 +187,6 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
             a.activeSessionId != null ? 1 : 0,
           ),
         );
-    final locked = pack.locked;
-    void premium() => context.push(Routes.premium(source: 'theme'));
 
     Widget gameDeck(_DeckKind kind, String title, List<ThemeGame> list) {
       final pick = list[_roll(kind, list.length)];
@@ -202,13 +201,11 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
         startLabel: l10n.deckPlay,
         onStart: _starting != null
             ? null
-            : locked
-            ? premium
             : connected
             ? () => unawaited(_start(pick))
             : null,
         chooseLabel: list.length > 1 ? l10n.deckOtherGame : null,
-        onChoose: list.length > 1 && !locked && connected
+        onChoose: list.length > 1 && connected
             ? () => unawaited(_chooseGame(list, l10n.deckChooseTitle))
             : null,
       );
@@ -223,7 +220,7 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
             final pick = journeys.first.activeSessionId != null
                 ? journeys.first
                 : journeys[_roll(_DeckKind.journeys, journeys.length)];
-            final (object, hue) = journeyLook(pick.category);
+            final (object, hue) = journeyObject(pick.category, pick.art);
             final resuming = pick.activeSessionId != null;
             return TopicDeck(
               key: const ValueKey('deck-journeys'),
@@ -235,17 +232,15 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
               startIcon: resuming ? AtIcons.forward : null,
               // The games deck above holds the page's filled button.
               primary: games.isEmpty,
-              onStart: locked
-                  ? premium
-                  : () => unawaited(
-                      context.push(
-                        resuming
-                            ? Routes.guideSession(pick.activeSessionId!)
-                            : Routes.guide(pick.id),
-                      ),
-                    ),
+              onStart: () => unawaited(
+                context.push(
+                  resuming
+                      ? Routes.guideSession(pick.activeSessionId!)
+                      : Routes.guide(pick.id),
+                ),
+              ),
               chooseLabel: journeys.length > 1 ? l10n.deckOtherJourney : null,
-              onChoose: journeys.length > 1 && !locked
+              onChoose: journeys.length > 1
                   ? () => unawaited(
                       _chooseGuide(journeys, l10n.deckChooseJourney),
                     )
@@ -310,20 +305,10 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
     final guides =
         ref.watch(guideCatalogProvider).value?.forPack(pack.id) ?? const [];
     final failure = _failure;
-    final planRefusal = isPlanRefusal(failure);
-    final action = failure == null || planRefusal
-        ? null
-        : refusalAction(context, failure);
+    final action = failure == null ? null : refusalAction(context, failure);
 
     Widget? bottom;
-    if (pack.locked) {
-      bottom = AtButton(
-        label: l10n.guideUnlock,
-        onPressed: () => context.push(Routes.premium(source: 'theme')),
-      );
-    } else if (failure != null && planRefusal) {
-      bottom = FreeLimitCard(failure: failure).atchaEntrance();
-    } else if (action != null) {
+    if (action != null) {
       bottom = AtButton(
         label: action.$1,
         kind: AtButtonKind.canvas,
@@ -341,7 +326,7 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
     final title = localized(context, pack.title);
     final titleStyle = AtType.h2.copyWith(color: at.ivory);
     return AtPage(
-      notice: planRefusal ? null : failure?.message(l10n),
+      notice: failure?.message(l10n),
       bottom: bottom,
       children: [
         Padding(
@@ -384,28 +369,7 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
             ),
           ),
         ),
-        if (!pack.locked && connected) ...[
-          const SizedBox(height: 22),
-          BondSummary(pack: pack),
-        ],
-        if (pack.locked) ...[
-          const SizedBox(height: 22),
-          AtPaper(
-            padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
-            child: Row(
-              children: [
-                const AtTile(hue: AtHue.saffron, icon: AtIcons.key, size: 40),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Text(
-                    l10n.themeLockedTitle,
-                    style: AtType.rowTitle.copyWith(color: at.ink),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+        if (connected) ...[const SizedBox(height: 22), BondSummary(pack: pack)],
         const SizedBox(height: 26),
         for (final deck in _decks(context, pack, guides, connected: connected))
           Padding(padding: const EdgeInsets.only(bottom: 18), child: deck),

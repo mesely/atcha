@@ -9,27 +9,20 @@ import '../../../../core/analytics/analytics.dart';
 import '../../../../design/design.dart';
 
 /// Today before the partner joins (docs/research/deep-research-2026-10,
-/// report 6 "bekleme odası"): the user's own side of the first question,
-/// then three small things to do instead of an empty page. No guilt copy:
-/// nothing here says the partner is late.
-///
-/// Drawn as the board's rows: a tile, a title, a chevron. When the user has
-/// not answered yet, one quiet line leads in; once they have, the headline
-/// above says what is happening and the rows follow it.
-class WaitingRoomCard extends ConsumerStatefulWidget {
-  const WaitingRoomCard({super.key, required this.answered, this.partnerName});
+/// report 6 "bekleme odası"): the user's own side of the first question in
+/// the card, and under it the one other thing worth doing now, the
+/// invitation. No guilt copy: nothing here says the partner is late.
+class TodayInvite extends ConsumerStatefulWidget {
+  const TodayInvite({super.key, required this.answered});
 
   /// The user has left their answer to today's question.
   final bool answered;
 
-  /// The invited partner's name when known.
-  final String? partnerName;
-
   @override
-  ConsumerState<WaitingRoomCard> createState() => _WaitingRoomCardState();
+  ConsumerState<TodayInvite> createState() => _TodayInviteState();
 }
 
-class _WaitingRoomCardState extends ConsumerState<WaitingRoomCard> {
+class _TodayInviteState extends ConsumerState<TodayInvite> {
   @override
   void initState() {
     super.initState();
@@ -47,58 +40,16 @@ class _WaitingRoomCardState extends ConsumerState<WaitingRoomCard> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const SizedBox(height: 22),
-        _Action(
-          icon: AtIcons.share,
-          hue: AtHue.coral,
-          label: l10n.waitingRoomShare,
-          onPressed: () => context.push(Routes.connect),
-        ),
-        _Action(
-          object: 'mug',
-          hue: AtHue.kraft,
-          label: l10n.waitingRoomIdea,
-          onPressed: () => context.push(Routes.dateIdeas),
-        ),
-        _Action(
-          icon: AtIcons.calendar,
-          hue: AtHue.lav,
-          label: l10n.waitingRoomDate,
-          onPressed: () => context.push(Routes.importantDates),
-        ),
-      ],
-    );
-  }
-}
-
-class _Action extends StatelessWidget {
-  const _Action({
-    this.icon,
-    this.object,
-    required this.hue,
-    required this.label,
-    required this.onPressed,
-  });
-
-  final String? icon;
-  final String? object;
-  final AtHue hue;
-  final String label;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    return AtchaPressable(
-      onPressed: onPressed,
-      semanticLabel: label,
-      excludeChildSemantics: true,
-      scaleOnPress: false,
-      builder: (context, state) =>
-          AtRow(title: label, hue: hue, icon: icon, object: object),
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: AtButton(
+        key: const ValueKey('today-invite'),
+        // The page's one main action before your partner joins: filled.
+        kind: AtButtonKind.canvas,
+        icon: AtIcons.share,
+        label: context.l10n.waitingRoomShare,
+        onPressed: () => unawaited(context.push(Routes.connect)),
+      ),
     );
   }
 }

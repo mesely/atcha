@@ -28,6 +28,8 @@ import 'hub/atolye_looks.dart';
 import 'hub/bond_blocks.dart';
 import 'hub/paper_bits.dart';
 import 'play_format.dart' show personalizePrompt;
+import 'widgets/rounds/hearts_rounds.dart';
+import 'widgets/rounds/ladder_rounds.dart';
 
 /// A round's result (the board's `sonuc`): the two of you standing, the
 /// sentence that says where you met ("Beş sorunun dördünde aynı yerdeydiniz":
@@ -113,13 +115,18 @@ class _GameResultScreenState extends ConsumerState<GameResultScreen> {
         exit: AtchaPageExit.close,
         title: title,
         actions: [
-          AtIconButton(
-            AtIcons.flag,
-            key: const ValueKey('result-report'),
-            semanticLabel: l10n.reportTitle,
-            onPressed: () => unawaited(
-              context.push(
-                Routes.report(kind: 'activity', target: widget.activityId),
+          // The flag reports the round; a long press says so in words.
+          Tooltip(
+            message: l10n.reportTitle,
+            excludeFromSemantics: true,
+            child: AtIconButton(
+              AtIcons.flag,
+              key: const ValueKey('result-report'),
+              semanticLabel: l10n.reportTitle,
+              onPressed: () => unawaited(
+                context.push(
+                  Routes.report(kind: 'activity', target: widget.activityId),
+                ),
               ),
             ),
           ),
@@ -248,6 +255,15 @@ class _Hero extends StatelessWidget {
     final s = detail.summary;
     final same = s.same;
     if (!s.revealed) return l10n.resultHeadlineWaiting;
+    // A ladder and gifts of hearts are not a count of agreements.
+    final items = detail.items.map((e) => e.item);
+    if (s.gameTypeId == 'merdiven' &&
+        items.any((i) => i.format == AnswerFormat.rank)) {
+      return l10n.resultHeadlineLadder;
+    }
+    if (s.gameTypeId == 'fark_ettim' && items.any((i) => i.hearts)) {
+      return l10n.resultHeadlineHearts;
+    }
     if (same == null) return l10n.resultHeadlineOpen;
     final turkish = Localizations.localeOf(context).languageCode == 'tr';
     if (same.total == 1) {
@@ -352,7 +368,7 @@ class _AnswerPaper extends ConsumerWidget {
               myFace: mine,
               partnerFace: theirs,
               last: i == detail.items.length - 1,
-              redGreen: detail.summary.gameTypeId == 'red_green',
+              gifts: detail.summary.gameTypeId == 'fark_ettim',
             ),
         ],
       ),
@@ -368,7 +384,7 @@ class _Slip extends StatelessWidget {
     required this.myFace,
     required this.partnerFace,
     required this.last,
-    required this.redGreen,
+    required this.gifts,
     this.talk = true,
   });
 
@@ -379,7 +395,9 @@ class _Slip extends StatelessWidget {
   final ImageProvider myFace;
   final ImageProvider partnerFace;
   final bool last;
-  final bool redGreen;
+
+  /// Fark Ettim: the hearts are gifts to each other, not two opinions.
+  final bool gifts;
 
   @override
   Widget build(BuildContext context) {
@@ -400,8 +418,14 @@ class _Slip extends StatelessWidget {
             myName: myName,
             partnerName: partnerName,
           );
-    final same = entry.same;
-    final insight = resultInsight(context, entry, partnerName);
+    final mine = entry.mine;
+    final theirs = entry.partner;
+    // A ladder and gifts of hearts say where you met in their own line.
+    final ladder = mine is RankAnswer;
+    final hearts = gifts && item.hearts && mine is ScaleAnswer;
+    final own = ladder || hearts;
+    final same = own ? null : entry.same;
+    final insight = own ? null : resultInsight(context, entry, partnerName);
     final sage = Color.lerp(at.hue(AtHue.sage).ink, at.ink, .38)!;
     // "≈" (close, not the same) is read as a mark, not a decoration: darker
     // than the tick's sage so it holds on the paper.
@@ -430,15 +454,35 @@ class _Slip extends StatelessWidget {
                       color: at.ink,
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  _Voices(
-                    myFace: myFace,
-                    partnerFace: partnerFace,
-                    mine: say(entry.mine, mine: true),
-                    theirs: say(entry.partner, mine: false),
-                    myName: myName,
-                    partnerName: partnerName,
-                  ),
+                  SizedBox(height: own ? 12 : 8),
+                  if (mine is RankAnswer)
+                    LadderReveal(
+                      item: item,
+                      mine: mine.order,
+                      theirs: theirs is RankAnswer ? theirs.order : null,
+                      myName: myName,
+                      partnerName: partnerName,
+                      myFace: myFace,
+                      partnerFace: partnerFace,
+                    )
+                  else if (hearts)
+                    HeartsGiftReveal(
+                      itemId: item.id,
+                      given: mine.value,
+                      received: theirs is ScaleAnswer ? theirs.value : null,
+                      partnerName: partnerName,
+                      myFace: myFace,
+                      partnerFace: partnerFace,
+                    )
+                  else
+                    _Voices(
+                      myFace: myFace,
+                      partnerFace: partnerFace,
+                      mine: say(mine, mine: true),
+                      theirs: say(theirs, mine: false),
+                      myName: myName,
+                      partnerName: partnerName,
+                    ),
                   for (final n in notes)
                     Padding(
                       padding: const EdgeInsets.only(top: 6),

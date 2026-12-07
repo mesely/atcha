@@ -199,58 +199,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get milestoneStoryStartLabel => 'День перший · ваша історія почалася';
-
-  @override
-  String milestoneConnectedLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'дня разом в Atcha HS',
-      many: 'днів разом в Atcha HS',
-      few: 'дні разом в Atcha HS',
-      one: 'день разом в Atcha HS',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get milestoneConnectedYearLabel => 'Ви разом в Atcha HS';
-
-  @override
-  String get milestoneDayLabel => 'днів разом';
-
-  @override
-  String milestoneYearLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'року разом',
-      many: 'років разом',
-      few: 'роки разом',
-      one: 'рік разом',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String milestoneAnswersLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'питання ви відповіли разом',
-      many: 'питань ви відповіли разом',
-      few: 'питання ви відповіли разом',
-      one: 'питання ви відповіли разом',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get milestoneFirstAnswerNumeral => 'Перша';
-
-  @override
-  String get milestoneFirstAnswerLabel => 'спільна відповідь';
 
   @override
   String milestoneOnThisDayNumeral(int count) {
@@ -266,7 +215,31 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get milestoneOnThisDayLabel => 'цього ж дня';
+  String get milestoneStoryStartTitle => 'Hikâyeniz başladı';
+
+  @override
+  String get milestoneConnectedTitle => 'Atcha’da buluştunuz';
+
+  @override
+  String milestoneDayTitle(int count) {
+    return 'Birlikte $count gün';
+  }
+
+  @override
+  String milestoneYearTitle(int count) {
+    return '$count. yılınız';
+  }
+
+  @override
+  String get milestoneAnswersTitle => 'Bu kadar soruyu birlikte cevapladınız';
+
+  @override
+  String get milestoneFirstAnswerTitle => 'İlk cevabınız';
+
+  @override
+  String milestoneOnThisDayTitle(int count) {
+    return '$count yıl önce bugün';
+  }
 
   @override
   String get commonRetry => 'Спробувати ще раз';
@@ -954,14 +927,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get playStart => 'Грати';
 
   @override
-  String get playLockedPremium => 'Atcha+';
-
-  @override
-  String playFreeNote(int count) {
-    return 'У безкоштовному плані можна зіграти $count раунди на день.';
-  }
-
-  @override
   String get playLoadErrorTitle => 'Не вдалося завантажити ігри.';
 
   @override
@@ -972,9 +937,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get gamePackMixed => 'Мікс';
-
-  @override
-  String get gamePackLockedHint => 'Відкривається з Atcha+';
 
   @override
   String get gameLinePredict =>
@@ -1009,10 +971,11 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get gameLineFarkEttim =>
-      'Onda fark ettiğin güzel bir şey ve bunun onun hakkında söyledikleri.';
+      'Onda fark ettiklerine kalp verirsin, o da sana.';
 
   @override
-  String get gameFreeLimitAction => 'Переглянути Atcha+';
+  String get gameLineMerdiven =>
+      'Seçenekleri kendi merdivenine dizersin, bir numaran en üste. Sonra iki merdiven yan yana.';
 
   @override
   String get gameInviteAction => 'Запроси свою половинку';
@@ -1181,10 +1144,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get memoryLocationHint => 'Біля моря';
 
   @override
-  String get memoryLocationNote =>
-      'Зберігається лише те, що ти напишеш; геолокацію ми не збираємо.';
-
-  @override
   String get memoryFieldBody => 'Історія (необов’язково)';
 
   @override
@@ -1205,8 +1164,14 @@ class AppLocalizationsUk extends AppLocalizations {
   String get memoryRemovePhoto => 'Прибрати фото';
 
   @override
-  String get memoryPhotoPrivacy =>
-      'Фото бачите лише ви двоє. Перед завантаженням ми прибираємо геолокацію та дані пристрою.';
+  String get memoryPrivacyNote =>
+      'Bu anıyı yalnızca ikiniz görürsünüz. Fotoğraflardaki konum ve cihaz bilgileri silinir; yer olarak yalnızca yazdığınız kalır.';
+
+  @override
+  String get memoryTitleNeeded => 'Kaydetmek için bir başlık yeter.';
+
+  @override
+  String get memoryImportPlan => 'Planlardan aktar';
 
   @override
   String get memoryPhotoUploading => 'Завантажується';
@@ -1407,87 +1372,6 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get premiumEyebrow => 'Atcha+';
-
-  @override
-  String get premiumLead =>
-      'Спогади, розмови й гра тижня завжди безкоштовні. Atcha+ відкриває всі три речі в «Сьогодні» та весь розділ «Відкрити» для вас обох.';
-
-  @override
-  String get premiumPlansTitle => 'Обери план';
-
-  @override
-  String get premiumMonthly => 'Щомісяця';
-
-  @override
-  String get premiumYearly => 'Щороку';
-
-  @override
-  String get premiumContinue => 'Далі';
-
-  @override
-  String get premiumRestore => 'Відновити покупки';
-
-  @override
-  String get premiumTerms =>
-      'Підписка поновлюється наприкінці кожного періоду, доки її не скасовано. Скасувати можна будь-коли в налаштуваннях App Store або Google Play; вона діятиме до кінця періоду.';
-
-  @override
-  String get premiumStoreUnavailable =>
-      'Магазин зараз не відповідає. Спробуй трохи згодом, щоб побачити ціни.';
-
-  @override
-  String get premiumStoreUnavailableShort => 'Магазин недоступний';
-
-  @override
-  String get premiumPending =>
-      'Магазин обробляє твою оплату. Atcha+ відкриється сам, щойно її підтвердять.';
-
-  @override
-  String get premiumReceiptInUse =>
-      'Підписка цього облікового запису магазину належить іншому обліковому запису Atcha HS.';
-
-  @override
-  String get premiumInvalid =>
-      'Не вдалося підтвердити покупку. Якщо кошти списано, звернися до підтримки.';
-
-  @override
-  String get premiumTryLater =>
-      'Зараз не вдається підтвердити покупку. Якщо кошти списано, не хвилюйся: ми автоматично спробуємо ще раз.';
-
-  @override
-  String get premiumUnknownError =>
-      'Не вдалося завершити покупку. Кошти не списано.';
-
-  @override
-  String get premiumNothingToRestore => 'Не знайдено підписки для відновлення.';
-
-  @override
-  String get premiumActiveByMe =>
-      'Atcha+ для вас обох відкрито з твого облікового запису.';
-
-  @override
-  String premiumActiveByPartner(String name) {
-    return '$name: Atcha+ відкрито для вас обох.';
-  }
-
-  @override
-  String premiumRenews(String date) {
-    return 'Поновиться $date.';
-  }
-
-  @override
-  String premiumEnds(String date) {
-    return 'Поновлення вимкнено; діє до $date.';
-  }
-
-  @override
-  String get premiumManage => 'Керувати підпискою';
-
-  @override
-  String get premiumWelcome => 'Atcha+ відкрито для вас обох.';
-
-  @override
   String get settingsName => 'Твоє ім’я';
 
   @override
@@ -1566,12 +1450,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsNotifReminder => 'Щоденні нагадування';
-
-  @override
-  String get settingsPremium => 'Atcha+';
-
-  @override
-  String get settingsPremiumOn => 'Увімкнено';
 
   @override
   String get settingsExport => 'Завантажити мої дані';
@@ -1787,12 +1665,6 @@ class AppLocalizationsUk extends AppLocalizations {
       'Спершу з’єднайся зі своєю половинкою, щоб поділитися цим питанням.';
 
   @override
-  String get askPremium => 'Власні питання доступні з Atcha+.';
-
-  @override
-  String get askExplorePremium => 'Переглянути Atcha+';
-
-  @override
   String get askYourTurn => 'Твоя черга';
 
   @override
@@ -1842,28 +1714,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get guideCategoryRitual => 'Ритуал';
 
   @override
-  String get guideCompletedBadge => 'Завершено';
-
-  @override
   String get guideInProgressBadge => 'Триває';
-
-  @override
-  String get guidesTitle => 'Мандрівки';
-
-  @override
-  String get guidesFeaturedEyebrow => 'На цей вечір';
-
-  @override
-  String get guidesContinueEyebrow => 'З того місця, де ви зупинилися';
-
-  @override
-  String get guidesLoadErrorTitle => 'Не вдалося завантажити мандрівки.';
-
-  @override
-  String get guidesEmptyTitle => 'Поки що немає мандрівок.';
-
-  @override
-  String get guidesEmptyMessage => 'Нові мандрівки з’являтимуться тут.';
 
   @override
   String get guideStepsTitle => 'Кроки';
@@ -1875,40 +1726,34 @@ class AppLocalizationsUk extends AppLocalizations {
   String get guideStepTogether => 'Зробіть разом';
 
   @override
-  String get guideStepAnswer => 'Відповідайте обоє';
+  String get guideStepTogetherHint => 'Telefon kenarda, sırayla konuşuyorsunuz';
 
   @override
-  String get guideStepAnswerMore => 'Cevaplar birlikte açılır';
+  String get guideStepAnswerHearts => 'Kalplerle bir puan';
+
+  @override
+  String get guideStepAnswerText => 'Birkaç cümle';
+
+  @override
+  String get guideStepAnswerPick => 'Bir seçim';
+
+  @override
+  String get guideStepAnswerScale => 'Bir puan';
+
+  @override
+  String get guideStepAnswerHint => 'Ayrı ayrı cevaplıyorsunuz';
+
+  @override
+  String get guideStepAnswerMore => 'Sonra yan yana açılıyor';
 
   @override
   String get guideStepReadHint => 'Kısa bir yazı';
-
-  @override
-  String guideStepQuestion(String n) {
-    String _temp0 = intl.Intl.selectLogic(n, {
-      '1': 'İlk soru',
-      '2': 'İkinci soru',
-      '3': 'Üçüncü soru',
-      '4': 'Dördüncü soru',
-      '5': 'Beşinci soru',
-      'other': 'Bir soru daha',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String guideSealedTurn(String nameAt) {
-    return 'Sıra $nameAt';
-  }
 
   @override
   String get guideStart => 'Почати мандрівку';
 
   @override
   String get guideContinue => 'Продовжити';
-
-  @override
-  String get guideUnlock => 'Відкрити з Atcha+';
 
   @override
   String get guideToneTitle => 'Пікантні питання зараз вимкнено.';
@@ -1924,10 +1769,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get guideNotFoundTitle => 'Цієї мандрівки вже немає.';
 
   @override
-  String get guideLoadErrorTitle => 'Не вдалося завантажити мандрівку.';
+  String get guideLeave => 'Geri dön';
 
   @override
-  String get guideBackToGuides => 'Назад до мандрівок';
+  String get guideLoadErrorTitle => 'Не вдалося завантажити мандрівку.';
 
   @override
   String guideSessionProgressSemantics(int index, int total) {
@@ -1938,56 +1783,65 @@ class AppLocalizationsUk extends AppLocalizations {
   String get guideReadEyebrow => 'Прочитайте';
 
   @override
-  String get guideTogetherEyebrow => 'Разом';
+  String get guideSetupReady => 'Hazırız';
 
   @override
-  String get guideAnswerEyebrow => 'Лише твоя відповідь';
+  String get guideHeartsLow => 'Pek değil';
 
   @override
-  String get guideNext => 'Далі';
+  String get guideHeartsSome => 'Biraz';
 
   @override
-  String get guideFinish => 'Завершити';
+  String get guideHeartsHalf => 'Yarı yarıya';
 
   @override
-  String get guideTimerStart => 'Запустити таймер';
+  String get guideHeartsMuch => 'Epey';
 
   @override
-  String get guideTimerPause => 'Пауза';
+  String get guideHeartsFull => 'Tam';
 
   @override
-  String get guideTimerResume => 'Продовжити';
-
-  @override
-  String get guideTimerDone => 'Час минув';
-
-  @override
-  String guideTimerSemantics(String time) {
-    return 'Залишилося $time';
+  String guideAnswerAbout(String nameTo) {
+    return '$nameTo dair';
   }
 
   @override
-  String get guideSealedTitle => 'Твою відповідь запечатано.';
+  String get guideTogetherEyebrow => 'Разом';
 
   @override
-  String get guideReadyTitle => 'Ви обоє відповіли.';
+  String get guideTalkHint => 'Telefon biraz kenarda dursun.';
 
   @override
-  String get guideReveal => 'Відкрити відповіді';
+  String get guideTalkDone => 'Konuştuk';
 
   @override
-  String get guideDoneTitle => 'Ви завершили разом.';
+  String guideTurn(String nameAt) {
+    return 'Sıra $nameAt';
+  }
+
+  @override
+  String guideTurnPass(String nameTo) {
+    return 'Sıra $nameTo geçsin';
+  }
 
   @override
   String get guideWaitingTitle => 'Твою частину завершено.';
 
   @override
-  String guidePartnerProgress(String name, int done, int total) {
-    return '$name · $done/$total';
+  String guideWaitingLine(String nameToo) {
+    return '$nameToo yazınca cevaplarınız yan yana açılacak.';
   }
 
   @override
-  String get guideAnswersTitle => 'Ваші відповіді';
+  String get guideRevealTitle => 'İkinizin <i>gözünden</i>';
+
+  @override
+  String guideRevealBy(String nameTo) {
+    return '$nameTo göre';
+  }
+
+  @override
+  String get guideRevealKept => 'Bu yolculuk artık Hatıralarımız\'da.';
 
   @override
   String get themesTitle => 'Теми';
@@ -1996,13 +1850,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get themesLoadErrorTitle => 'Не вдалося завантажити теми.';
 
   @override
-  String get themeLockedTitle => 'Ця тема — в Atcha+.';
-
-  @override
   String get themeNotFoundTitle => 'Цієї теми вже немає.';
-
-  @override
-  String get gameLimitTitle => 'На сьогодні все.';
 
   @override
   String get ideasFeaturedEyebrow => 'На цей тиждень';
@@ -2037,22 +1885,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get ideasBudgetMid => 'Середній бюджет';
-
-  @override
-  String ideasLockedTitle(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Ще $count ідеї з Atcha+',
-      many: 'Ще $count ідей з Atcha+',
-      few: 'Ще $count ідеї з Atcha+',
-      one: 'Ще $count ідея з Atcha+',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get ideasLockedBody => 'Від вихідних утеч до сюрпризів удома.';
 
   @override
   String ideasSaveSemantics(String title) {
@@ -2285,53 +2117,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get lockedWaitMemoryTitle => 'Додай спогад';
 
   @override
-  String get premiumForBoth => 'Одна підписка — для вас обох.';
-
-  @override
-  String premiumForBothDetail(String name) {
-    return 'Платити окремо не потрібно: $name теж має доступ.';
-  }
-
-  @override
-  String get premiumForBothSolo =>
-      'Коли твоя половинка приєднається, усе відкриється і для неї.';
-
-  @override
-  String get premiumFeaturesTitle => 'З Atcha+';
-
-  @override
-  String get premiumFeatIdeas => 'Усі ідеї для побачень';
-
-  @override
-  String get premiumFeatIdeasDetail => 'Удома, надворі чи на відстані';
-
-  @override
-  String get premiumMonthlyDetail => 'Поновлюється щомісяця';
-
-  @override
-  String get premiumYearlyDetail => 'Поновлюється раз на рік';
-
-  @override
-  String get premiumPendingTitle => 'Очікує на підтвердження';
-
-  @override
-  String get premiumErrorTitle => 'Покупку не завершено';
-
-  @override
-  String get premiumRestoreTitle => 'Підписку не знайдено';
-
-  @override
-  String get premiumSuccessEyebrow => 'Вітаємо';
-
-  @override
-  String get premiumActiveUnlocked => 'Відкрито для вас обох';
-
-  @override
-  String premiumActiveManagedBy(String name) {
-    return 'Підпискою керує $name.';
-  }
-
-  @override
   String get settingsHeaderEdit => 'Редагувати профіль';
 
   @override
@@ -2349,13 +2134,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsLicensesDetail => 'Шрифти, ілюстрації та відкритий код';
-
-  @override
-  String get settingsPremiumTeaser =>
-      'Усі три з «Сьогодні», усі ігри й мандрівки';
-
-  @override
-  String get settingsPremiumActiveDetail => 'Відкрито для вас обох';
 
   @override
   String get profileTitle => 'Твій профіль';
@@ -2481,9 +2259,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get gameThemeOptional => 'Тема';
-
-  @override
-  String get premiumPrivateBeta => 'Доступ до закритої бети';
 
   @override
   String get navExplore => 'Відкривати';
@@ -2620,16 +2395,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get todayRoundDone => 'Результати відкрито';
 
   @override
-  String get bizPremiumTitle => 'Atcha+';
-
-  @override
-  String get bizPremiumActive => 'Відкрито для вас обох.';
-
-  @override
-  String get bizPremiumUpsell =>
-      'Усі три з «Сьогодні», увесь розділ «Відкривати».';
-
-  @override
   String get todayQuestionLabel => 'Питання дня';
 
   @override
@@ -2692,23 +2457,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String waitingRoomBody(String name) {
-    return 'Коли $name приєднається, ваші відповіді відкриються разом. А поки що:';
-  }
-
-  @override
-  String get waitingRoomBodyAnonymous =>
-      'Коли твоя половинка приєднається, ваші відповіді відкриються разом. А поки що:';
-
-  @override
   String get waitingRoomShare => 'Поділитися запрошенням';
-
-  @override
-  String get waitingRoomIdea => 'Зберегти ідею для побачення';
-
-  @override
-  String get waitingRoomDate =>
-      'Додати дату початку стосунків або особливий день';
 
   @override
   String get dailySkip => 'Пропустити це питання';
@@ -2793,19 +2542,6 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get safetyProfessional =>
       'Коли щось дається важко, розмова з психологом чи сімейним терапевтом може бути добрим кроком.';
-
-  @override
-  String get premiumFreeTitle => 'Завжди безкоштовно';
-
-  @override
-  String premiumYearlyRenewal(String price, String date) {
-    return 'Разом $price, раз на рік. Якщо почнеш сьогодні, поновиться $date; із безкоштовним пробним періодом перший платіж буде після нього.';
-  }
-
-  @override
-  String premiumMonthlyRenewal(String price, String date) {
-    return '$price, раз на місяць. Якщо почнеш сьогодні, поновиться $date.';
-  }
 
   @override
   String get ideasNoneTitle => 'Поки що немає ідей для показу.';
@@ -2944,47 +2680,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get discussUnreadSemantics => 'Нове повідомлення';
-
-  @override
-  String get premiumFeatToday => 'Усе «Сьогодні»';
-
-  @override
-  String get premiumFeatTodayDetail => 'Питання, квіз і гра — усі три щодня';
-
-  @override
-  String get premiumFeatExplore => 'Увесь розділ «Відкривати»';
-
-  @override
-  String get premiumFeatExploreDetail =>
-      'Усі ігри, вікторини й подорожі, власні запитання та особливі пакети';
-
-  @override
-  String get premiumFeatNew => 'Новий вміст Atcha+';
-
-  @override
-  String get premiumFeatNewDetail =>
-      'Нові теми й мандрівки, щойно вони з’являються';
-
-  @override
-  String get atchaPlus => 'Atcha+';
-
-  @override
-  String get todayLockedStatus => 'Відкривається з Atcha+';
-
-  @override
-  String get exploreLockedTitle => 'Розділ «Відкривати» доступний з Atcha+';
-
-  @override
-  String get exploreLockedBody =>
-      'Ігри, квізи, мандрівки та ідеї для побачень відкриваються для вас обох з Atcha+. Тут можна роззирнутися.';
-
-  @override
-  String previewPaywallNote(String date) {
-    return 'Ваш триденний вітальний доступ завершується $date. Після цього одна активність із «Сьогодні» лишиться відкритою; з Atcha+ — усе.';
-  }
-
-  @override
-  String get previewTitle => 'Вітальний доступ активний';
 
   @override
   String get personalizationTitle => 'Для вас';
@@ -3779,19 +3474,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get gameStartOurQuiz => 'Почати наш квіз';
 
   @override
-  String todayHLeft(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other: 'Залишилося $hours години',
-      many: 'Залишилося $hours годин',
-      few: 'Залишилося $hours години',
-      one: 'Залишилася $hours година',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get settingsTopicsPreferences => 'Теми й уподобання';
 
   @override
@@ -4252,6 +3934,9 @@ class AppLocalizationsUk extends AppLocalizations {
       'Лист вам обом у майбутньому: до 1000 символів і одне фото. Після запечатування його не прочитає ніхто, навіть ви. Коли настане день, ви відкриєте його разом, і він стане спогадом.';
 
   @override
+  String get capsuleMore => 'Kapsül seçenekleri';
+
+  @override
   String get capsuleWrite => 'Підготувати капсулу';
 
   @override
@@ -4304,34 +3989,6 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get capsuleSealed => 'Запечатано';
-
-  @override
-  String capsuleDaysLeft(int n) {
-    return 'Залишилось $n дн.';
-  }
-
-  @override
-  String get capsuleHasPhoto => 'є фото';
-
-  @override
-  String capsulePartnerSealed(String name, String date) {
-    return '$name теж запечатав(-ла) капсулу. Відкриється $date';
-  }
-
-  @override
-  String capsulePartnerReady(String name) {
-    return 'Капсула від $name відкривається сьогодні.';
-  }
-
-  @override
-  String get capsuleReadyTitle => 'Готова до відкриття';
-
-  @override
-  String get capsuleReadyBody =>
-      'Настав день твоєї капсули. Відкрийте її разом.';
-
-  @override
   String get capsuleOpenMine => 'Відкрити мою капсулу';
 
   @override
@@ -4348,6 +4005,25 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get capsuleDeleteConfirmBody =>
       'Вміст буде видалено назавжди. Це не можна скасувати.';
+
+  @override
+  String get capsuleSealedListTitle => 'Açılacak kapsüller';
+
+  @override
+  String get capsuleWroteMine => 'Sen yazdın';
+
+  @override
+  String capsuleWrotePartner(String name) {
+    return '$name yazdı';
+  }
+
+  @override
+  String capsuleOpensAt(String date) {
+    return '$date açılır';
+  }
+
+  @override
+  String get capsuleOpensToday => 'Bugün açılabilir';
 
   @override
   String get capsuleOpenedTitle => 'Відкриті капсули';
@@ -4373,8 +4049,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get bizCapsuleDetail => 'Лист вам у майбутньому';
 
   @override
-  String bizCapsuleSealedDetail(int n) {
-    return 'Запечатано · залишилось $n дн.';
+  String bizCapsuleSealedDetail(String date) {
+    return '$date açılıyor';
   }
 
   @override
@@ -4499,30 +4175,6 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get settingsIntimateMutual =>
       'Ви обоє це ввімкнули. Пакет з’являється в «Відкрити» та «Сьогодні»; вимкни — і він одразу зникне.';
-
-  @override
-  String get premiumFreeToday =>
-      'Щодня одна річ із «Сьогодні»: запитання, вікторина або гра';
-
-  @override
-  String get premiumFreeWeekly =>
-      'Haftanın oyunu: düello, sıralama ve açık artırma';
-
-  @override
-  String get premiumFreeTalk => 'Розмови та всі ваші діалоги';
-
-  @override
-  String get premiumFreeMemories => 'Спогади й фото, «Цього дня»';
-
-  @override
-  String get premiumFreeDays => 'Важливі дні та ваші плани';
-
-  @override
-  String get premiumFreeUs => 'Наш рік і Капсула часу';
-
-  @override
-  String get premiumFreeYou =>
-      'Персоналізація, безпека, налаштування акаунта й експорт даних';
 
   @override
   String get authReviewSignIn => 'Вхід для перевірки магазину';
@@ -4744,11 +4396,6 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String journeyProgressSemantics(int done, int total) {
-    return 'Devam ediyor. Yanıtlanan soru: $done, toplam: $total';
-  }
-
-  @override
   String get bondWhy => 'Neden bu?';
 
   @override
@@ -4813,6 +4460,81 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get weeklyRankingTruth => 'Gerçek sıra';
+
+  @override
+  String get ladderEyebrow => 'Senin merdivenin';
+
+  @override
+  String get ladderHintStart => 'İlk dokunduğun en üst basamağa yerleşir';
+
+  @override
+  String get ladderHintNext => 'Sıradaki seçimin bir alt basamağa yerleşir';
+
+  @override
+  String get ladderHintLift => 'Bir basamağa dokunursan aşağı iner';
+
+  @override
+  String ladderRung(int number, String label) {
+    return '$number. basamak: $label';
+  }
+
+  @override
+  String get ladderLineSame => 'Merdivenleriniz birebir aynı';
+
+  @override
+  String get ladderLineTop => 'İlk basamakta anlaştınız';
+
+  @override
+  String ladderLineOne(String label) {
+    return '“$label” ikinizde de aynı basamakta';
+  }
+
+  @override
+  String get ladderLineEnds => 'İlk ve son basamakta anlaştınız';
+
+  @override
+  String ladderLineMany(String labels) {
+    return '$labels ikinizde de aynı basamakta';
+  }
+
+  @override
+  String get ladderLineApart =>
+      'Basamaklarınız hep ayrı; konuşacak çok şey var';
+
+  @override
+  String get heartsFromYou => 'Senden';
+
+  @override
+  String heartsReceived(String name, int count) {
+    return '$name sana $count kalp verdi';
+  }
+
+  @override
+  String heartsGiven(String name, int count) {
+    return 'Sen $name $count kalp verdin';
+  }
+
+  @override
+  String get heartsLineGenerous => 'İkiniz de dolu dolu kalp verdiniz';
+
+  @override
+  String get heartsLineFew => 'Bu sefer kalpler az; belki konuşmak iyi gelir';
+
+  @override
+  String get heartsLineEven => 'Kalpler denk geldi';
+
+  @override
+  String get heartsLineApart => 'Kalpleriniz arasında biraz mesafe var';
+
+  @override
+  String heartsYouTo(String nameTo) {
+    return 'Sen $nameTo';
+  }
+
+  @override
+  String heartsToYou(String name) {
+    return '$name sana';
+  }
 
   @override
   String roundsAbout(String partnerName) {
@@ -4889,9 +4611,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String inboxTalkTopic(String name) {
     return '$name konuşmak istediği bir konu bıraktı';
   }
-
-  @override
-  String get convoGuideLater => 'Yolculuk bitince burada konuşabilirsiniz.';
 
   @override
   String get monthlyTitle => 'Bu Ay Biz';
@@ -4990,7 +4709,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get monthlyChapterTalk => 'Konuşma';
 
   @override
-  String get monthlyChapterSeal => 'Mühür';
+  String get monthlyChapterSeal => 'Kartpostal';
 
   @override
   String monthlyPathStep(int n, int total, String chapter) {
@@ -5212,17 +4931,17 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get monthlySealNone => 'Konuştuktan sonra mühürlenir.';
+  String get monthlySealNone => 'Konuştuktan sonra tamamlanır.';
 
   @override
   String get monthlySealHalf => 'İkiniz de “Konuştuk” deyince tamamlanır.';
 
   @override
-  String get monthlySealFull => 'Mühürlendi.';
+  String get monthlySealFull => 'İkiniz de konuştunuz, kartpostalınız tamam.';
 
   @override
   String monthlySealSemantics(String state) {
-    return 'Mühür: $state';
+    return 'Kartpostal: $state';
   }
 
   @override
@@ -5235,13 +4954,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get monthlySealStateFull => 'tam';
 
   @override
-  String get monthlySumWords => 'Bu ayı şöyle gördünüz';
+  String get monthlySumAnswers => 'Sorular ve cevaplarınız';
+
+  @override
+  String get monthlyMementoQuestion => 'Ayın sorusu';
+
+  @override
+  String get monthlyMementoTopicQuestion => 'Konuşmak için seçtiğiniz';
 
   @override
   String get monthlySumApart => 'Burada farklı yerlerde durmuş olabilirsiniz';
-
-  @override
-  String get monthlySumMoment => 'En sevdiğiniz ortak an';
 
   @override
   String get monthlySumContinue => 'Devam etmek istediğiniz';
@@ -5259,7 +4981,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get monthlyBizSealedBody =>
-      'İkiniz de baktınız; kartpostal mühürlendi.';
+      'İkiniz de baktınız; kartpostalınız tamam.';
 
   @override
   String monthlyBizHalfTitle(String month) {
@@ -5268,7 +4990,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get monthlyBizHalfBody =>
-      'Mühür, ikiniz de konuştuğunuzda tamamlanır.';
+      'İkiniz de konuştuğunuzda kartpostal tamamlanır.';
 
   @override
   String monthlyBizOpenTitle(String month) {
@@ -5276,7 +4998,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get monthlyBizOpenBody => 'Konuştuğunuzda mühürlenir.';
+  String get monthlyBizOpenBody => 'Konuştuğunuzda tamamlanır.';
 
   @override
   String get monthlyBizDeck => 'Kartpostallarımız';
@@ -5305,13 +5027,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String get monthlyMementoJourney => 'Yolculuğu tamamladınız';
 
   @override
-  String get monthlyMementoJourneyBody => 'Birlikte tamamladınız.';
+  String get monthlyMementoSealHalf => 'Kartpostalın yarısı hazır';
 
   @override
-  String get monthlyMementoSealHalf => 'Mührün yarısı hazır';
+  String monthlyMementoSealHalfNamed(String nameAt) {
+    return 'Sen “Konuştuk” dedin, sıra $nameAt';
+  }
 
   @override
-  String get monthlyMementoSealOpen => 'Konuştuğunuzda mühürlenir';
+  String get monthlyMementoSealOpen => 'Konuştuğunuzda tamamlanır';
 
   @override
   String get monthlyErrorTitle => 'Bu Ay Biz açılamadı';
@@ -5344,6 +5068,52 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get memoriesEmptyHeadline =>
       'İlk anınızı birlikte <i>saklamak</i> ister misiniz?';
+
+  @override
+  String get memoryWeekEyebrow => 'Bu hafta';
+
+  @override
+  String memoryWeekStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count haftadır her hafta bir anı',
+      one: 'Bu haftanın anısı eklendi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String memoryWeekAlive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count haftadır her hafta bir <i>anı</i>',
+      one: 'Geçen hafta bir anı eklediniz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memoryWeekAliveBody =>
+      'Bu haftadan küçük bir an bile yeter, seriniz sürsün.';
+
+  @override
+  String get memoryWeekStartTitle =>
+      'Her hafta bir <i>anı</i> biriktirmeye ne dersiniz?';
+
+  @override
+  String get memoryWeekAdd => 'Bu haftanın anısını ekle';
+
+  @override
+  String get memoryWeekCelebrateFirst =>
+      'Her hafta bir anı: ilk haftanız tamam';
+
+  @override
+  String get memoryWeekCelebrate => 'Bu hafta da bir anı biriktirdiniz';
+
+  @override
+  String get memoryWeekUnit => 'hafta üst üste';
 
   @override
   String get konusEmptyTitle => 'Henüz konuşmadınız';
@@ -5523,6 +5293,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get resultHeadlineOpen => 'İkinizin cevapları <i>yan yana</i>';
 
   @override
+  String get resultHeadlineHearts => 'Birbirinize <i>kalp</i> verdiniz';
+
+  @override
+  String get resultHeadlineLadder => 'İki sıralama <i>yan yana</i>';
+
+  @override
   String get resultLater => 'Sonra';
 
   @override
@@ -5697,12 +5473,6 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get paywallBoardTitle => 'Birlikte <i>daha fazlası</i>.';
-
-  @override
-  String get paywallBoardActiveTitle => 'Atcha+ <i>açık</i>.';
-
-  @override
   String get capsuleBoardTitle => 'Zaman <i>kapsülü</i>';
 
   @override
@@ -5774,9 +5544,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get askHeadline => 'Ne <i>sormak</i> istersin?';
-
-  @override
-  String get guidesDoneSection => 'Tamamladıklarınız';
 
   @override
   String get deckGamesTitle => 'Oyunlar';
@@ -5901,9 +5668,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get flowBridgeLater => 'Sonra';
 
   @override
-  String get todayFlowEyebrow => 'Bugünün turu';
-
-  @override
   String todayFlowWarmup(String game) {
     return 'Isınma · $game';
   }
@@ -5975,22 +5739,10 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get todayFullBody => 'Bugünü birlikte tamamladınız.';
+  String get todayFullBody => 'Bugün ikiniz de anlattınız.';
 
   @override
-  String todayRhythm(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count günlük ritim',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String todayMonthDays(int count) {
-    return 'Bu ay birlikte $count gün';
-  }
+  String get todayRhythmOn => 'Ritim sürüyor';
 
   @override
   String get flagHintRed => 'Olmaz';
@@ -6011,6 +5763,18 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get todayJourneyEyebrow => 'Yolculuk';
+
+  @override
+  String get todayJourneyDo => 'Birlikte yap';
+
+  @override
+  String get todayJourneyDone => 'Yaptınız';
+
+  @override
+  String get todayFlowQuestionNext => 'Isınmadan sonra';
+
+  @override
+  String get todayFlowQuestionAnswered => 'Cevabını verdin';
 
   @override
   String get quizTitle => 'Haftanın Quizi';

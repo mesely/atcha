@@ -1,0 +1,139 @@
+# Sesli Yolculuklar r1 — yakınlık, arzu, cesur gece. Her adımda “hayır” ve “şimdilik değil” serbest.
+
+== yakinlik
+
+@bit gs_yakinlik_02 thread=yakinlik_haritasi frame=hazine_haritasi score=90
+title: Gizli patikalar
+sub: Dokunulmayı en çok sevdiğiniz yerleri bir hazine haritası gibi tarif etmeye ne dersiniz?
+read: Herkesin bedeninde gizli patikalar ve saklı hazineler vardır. Bu haritayı en iyi sahibi bilir.
+do: Harita | Biriniz kendi haritasını tarif etsin: “Enseden başlayan gizli bir patika, omuzda dinlenme noktası, X ise…” Kapalı bölgeleri de söylesin. Diğeri haritayı tekrar okusun ve izin verilen rotada yavaşça yola çıksın. Sonra harita el değiştirsin.
+ask text: Onun haritasında seni en çok şaşırtan durak neresiydi?
+
+@bit gs_yakinlik_03 thread=en_cok_istendigim_an frame=odul score=91
+title: En çok istendiğim an ödülü
+sub: Kendinizi en çok istenmiş hissettiğiniz an için öbürüne bir ödül vermeye ne dersiniz?
+read: Bazen bir bakış, bir dokunuş ya da tek bir cümle insana çok istendiğini hissettirir. O anın sahibi bir ödülü hak ediyor.
+do: Zarf açılıyor | Biriniz ödül sunucusu gibi zarfı açsın: “Beni En Çok İsteten An ödülü gidiyor…” O anı anlatsın: öbürü ne yaptı, nasıl baktı, ne söyledi? Ödülü alan kısık sesli bir kabul konuşması yapsın. Sonra sunucu değişsin.
+ask text: Onun ödüllendirdiği an hangisiydi, o an seni nasıl anlattı?
+
+@bit gs_yakinlik_04 thread=yakinlik_menusu frame=restoran score=91
+title: Bu akşamın menüsü
+sub: Bu akşamki yakınlık seçeneklerini bir garson gibi sunup öbürünün sipariş vermesine ne dersiniz?
+read: Her akşam aynı şey istenmez. Bazen sarılıp uyumak, bazen uzun bir masaj, bazen daha fazlası.
+do: Garson sizde | Biriniz şık bir restoranın garsonu gibi bu akşamki “menüyü” sunsun: başlangıçlar, ana yemekler, tatlılar. Diğeri istediğini sipariş etsin; menü dışı istekler de, “bu akşam yalnızca çorba” demek de serbest. Sonra garson değişsin.
+ask text: Onun menüsünde seni en çok cezbeden seçenek neydi?
+
+@bit gs_yakinlik_05 thread=utanilan_kelimeler frame=haber_bulteni score=90
+title: Ciddi haber bülteni
+sub: Söylemeye utandığınız yakınlık kelimelerini bir haber spikeri ciddiyetiyle okumaya ne dersiniz?
+read: Bazı kelimeleri yüksek sesle söylemek insanı kızartır. Bir haber spikeri ciddiyetiyle söylenince hem kolaylaşır hem komikleşir.
+do: Bülten | Biriniz yakınlıkla ilgili söylemekte zorlandığı bir kelimeyi ya da isteği son derece ciddi bir haber spikeri gibi okusun: “Yurdun her yerinde ense öpücüğü talebi artıyor.” Diğeri gülmeden muhabir olarak devam etsin. Önce gülen sırayı devretsin.
+ask text: Onun bülteninde en çok hangi habere güldün, hangisi seni kızarttı?
+
+@bit gs_yakinlik_08 thread=isik_ustasi frame=isik_ustasi score=90
+title: Işık ustası
+sub: Bu akşamki sahnenin ışığını, sesini ve kokusunu bir set ustası gibi kurmaya ne dersiniz?
+read: Film setlerinde ışık ustası sahnenin havasını belirler. Bu akşamki sahnenin ustası sizsiniz.
+do: Set | Biriniz ışık ustası olsun ve sahneyi tarif etsin: “Tek bir mum, perdeler yarı açık, çok uzaktan bir şarkı, çarşafta lavanta kokusu.” Diğeri sahnenin içinde ne hissettiğini anlatsın. İsterseniz oda gerçekten de öyle kurulabilir. Sonra usta değişsin.
+ask text: Onun kurduğu sahnede seni en çok çeken ayrıntı neydi?
+
+@full gs_yakinlik_y01 thread=yakinlik_sohbeti frame=fisilti score=90
+title: Fısıltıyla bir akşam
+sub: Bütün akşam yalnızca fısıltıyla konuşup arzularınızı ve sınırlarınızı anlatmaya ne dersiniz?
+read: Fısıltı, yüksek sesle söylenemeyenleri kolaylaştırır. Bu akşam bütün konuşma fısıltıyla.
+do: Sevdiğim | Biriniz öbürünün kulağına, yakınlığınızda en çok sevdiği şeyi fısıldasın. Diğeri dinleyip kendi sevdiğini fısıldasın.
+do: Merak ettiğim | Şimdi sırayla, merak ettiğiniz ama henüz söylemediğiniz bir şeyi fısıldayabilirsiniz. Diğeri “evet”, “belki” ya da “şimdilik değil” diye fısıldasın; hepsi geçerli.
+do: Benim sınırım | Son olarak sırayla, sizin için önemli bir sınırı nazikçe fısıldayabilirsiniz. Diğeri teşekkür ederek dinlesin.
+ask text: Onun fısıldadıklarından hangisi seni en çok yakınlaştırdı?
+
+== arzu
+
+@bit gs_arzu_01 thread=agir_cekim_opucuk frame=agir_cekim score=90
+title: Ağır çekim
+sub: İstediğiniz bir öpücüğü bir film sahnesi gibi, ağır çekimde anlatmaya ne dersiniz?
+read: Filmlerde en güzel öpücükler hep ağır çekimdedir. Işık, müzik, o son yaklaşma anı.
+do: Sahne anlatısı | Biriniz istediği bir öpücüğü ağır çekim bir sahne gibi anlatsın: nerede, ışık nasıl, kim yaklaşıyor, eller nerede? Diğeri sahnenin müziğini mırıldansın; isterse sahne o an gerçeğe dönüşebilir. Sonra sıra öbürünün sahnesine geçsin.
+ask text: Onun ağır çekim sahnesinde seni en çok heyecanlandıran an hangisiydi?
+
+@bit gs_arzu_04 thread=bakis_dili frame=ceviri score=91
+title: Bu bakış ne demek?
+sub: Arzuladığınızda attığınız bakışı yapıp öbürüne kelimelere çevirtmeye ne dersiniz?
+read: Bazı bakışlar bir cümleden fazlasını söyler: “Kapıyı kilitle” ya da “Eve gidelim.”
+do: Bakış çevirisi | Biriniz o anlarda attığı bir bakışı yapsın; diğeri o bakışı kelimelere çevirsin. Çeviri yanlışsa bakan doğrusunu kulağına fısıldasın. Sonra sıra öbürünün bakışına geçsin.
+ask text: Onun bakışlarından hangisinin çevirisi seni en çok heyecanlandırdı?
+
+@bit gs_arzu_06 thread=sesli_yonlendirme frame=sesli_yonlendirme score=90
+title: Sesle yol göster
+sub: Birinizin öpücüklerine öbürü yalnızca sesiyle yol göstersin.
+read: İstediğini söylemek her zaman kolay değildir. Ama sesle yol göstermek bir oyun gibi olunca kolaylaşır.
+do: Yol gösterme | Biriniz öbürünü yalnızca sesle yönlendirsin: “Biraz daha aşağı… boynuna… daha yavaş…” Diğeri yönlendirmeyi takip etsin. İstemediği bir yeri pas geçmek her ikisi için de serbest. Sonra roller değişsin.
+ask text: Onun sesle yol gösterirken istediği hangi şey seni şaşırttı?
+
+@bit gs_arzu_07 thread=parfum_reklami frame=reklam score=91
+title: Kokunun reklamı
+sub: Birbirinizin kokusunu bir parfüm reklamı gibi anlatmaya ne dersiniz?
+read: Parfüm reklamlarında koku hep notalarla anlatılır: üst notalar, kalp notaları, kalıcı notalar. Sizin en sevdiğiniz koku ise tam karşınızda.
+do: Reklam | Biriniz öbürünün kokusunu parfüm reklamı sesiyle anlatsın: “Üst notalarda sabah kahvesi, kalpte temiz çarşaf, sonunda hafif bir yaramazlık…” Anlatırken yaklaşmak serbest. Sonra sıra öbürüne geçsin.
+ask text: Onun senin kokunu anlatırken kullandığı hangi nota hoşuna gitti?
+
+@bit gs_arzu_08 thread=opucuk_tadimi frame=elestirmen score=90
+title: Öpücük tadımı
+sub: Öpücükleri bir tadım uzmanının ciddiyetiyle, notalarıyla birlikte anlatmaya ne dersiniz?
+read: Tadım uzmanları her yudumu uzun uzun anlatır: gövde, aroma, bitiş. Bir öpücük de en az bu kadar özeni hak eder.
+do: Tadım | Biriniz öbürünün alnına, yanağına ya da dudağına bir öpücük bıraksın; öpücüğü alan uzman ciddiyetiyle tadım notunu söylesin: “Hafif, meyvemsi bir giriş; uzun ve sıcak bir bitiş.” İstenmeyen yer pas geçilsin. Sonra uzman değişsin.
+ask text: Onun tadım notlarından hangisi seni en çok kızarttı?
+
+@full gs_arzu_y01 thread=arzu_aksami frame=evet_belki score=90
+title: Mmm, hmm, pas
+sub: Arzularınızı anlatıp “mmm”, “hmm” ya da “pas” diye cevaplar almaya ne dersiniz?
+read: Arzu konuşuldukça büyür. Bu akşamın küçük bir dili var: “mmm” evet demek, “hmm” belki, “pas” ise şimdilik değil.
+do: Beni çeken | Biriniz onu öbürüne en çok neyin çektiğini anlatsın: bir hâl, bir ses, bir bakış. Diğeri her birine “mmm”, “hmm” ya da “pas” ile karşılık versin; sonra kendi cevabını anlatsın.
+do: Hayalimdeki gece | Şimdi sırayla hayal ettiğiniz bir geceyi anlatabilirsiniz: nerede, nasıl başlıyor, ne giyiliyor? Dinleyen yine aynı küçük dille cevap versin; anlatmak istemediğiniz yeri boş bırakmak serbest.
+do: Bu gece | Son olarak sırayla, yakında denemek istediğiniz küçük bir şeyi söyleyebilirsiniz. Cevap ne olursa olsun teşekkürle karşılansın.
+ask text: Onun hayalindeki gecede seni en çok çeken ayrıntı neydi?
+
+== cesur_gece
+
+@bit gs_cesur_gece_02 thread=yonetmen_koltugu frame=yonetmen score=90
+title: Yönetmen koltuğu
+sub: Biriniz romantik bir sahnenin yönetmeni olsun, öbürü o sahneyi doğaçlama oynasın.
+read: Yönetmen her şeyi belirler: ışık, ses, adımlar. Oyuncu ise sahneye kendinden bir şey katar.
+do: Sahne | Biriniz yönetmen olsun ve sahneyi sesle kursun: “Işıklar kısık, kapıdan giriyorsun, beni görünce duruyorsun…” Diğeri sahneyi doğaçlama oynasın; istemediği bir yönlendirmeyi geri çevirebilir. Sonra roller değişsin.
+ask text: Onun yönettiği sahnede en çok hangi an hoşuna gitti?
+
+@bit gs_cesur_gece_03 thread=rol_secmeleri frame=secmeler score=90
+title: Bu geceki rol için seçmeler
+sub: Biriniz seçme yapan yönetmen, öbürü bu gecenin rollerine kısa repliklerle aday olsun.
+read: Otel barında bir yabancı, gizemli bir komşu, hiç tanışmamış gibi davranan bir çift. Bu gecenin rolleri için seçmeler var.
+do: Seçmeler | Biriniz rol dağıtan kişi olsun ve bir rol okusun: kim, nerede, ne istiyor? Diğeri o role kısa bir replikle aday olsun. Rolü okuyan da “evet”, “belki” ya da “şimdilik değil” desin. Sonra masa değişsin.
+ask text: Onun seçmelerde oynadığı rollerden hangisi seni meraklandırdı?
+
+@bit gs_cesur_gece_04 thread=kontrolu_vermek frame=kontrol score=90
+title: Kontrol sende
+sub: Biriniz tatlı istekler söylesin, öbürü her birine “evet” ya da “hayır” desin.
+read: Kontrolü biraz bırakmak, güvenen biri için heyecanlı olabilir. Her istekte son söz yine size ait.
+do: İstek ve cevap | Biriniz tatlı ve oyunbaz istekler söylesin: “Gözlerini kapat”, “Yalnızca fısıltıyla konuş”, “Ellerini avuçlarıma bırak”, “Bana bir sır söyle”. Diğeri her birine “evet” ya da “hayır” diye karşılık versin. İstekler bitince roller değişsin.
+ask text: Onun isteklerinden hangisine evet demek en çok hoşuna gitti?
+
+@bit gs_cesur_gece_05 thread=cesaret_itirafi frame=itiraf score=90
+title: Söylemeye cesaret edemiyordum
+sub: Denemek istediğiniz cesur bir şeyi, sonunda söyleyerek itiraf etmeye ne dersiniz?
+read: Bazı istekler uzun süre içimizde bekler. Doğru cümleyle başlamak çoğu zaman yeter.
+do: İtiraf | Biriniz “Bunu söylemeye cesaret edemiyordum ama…” diye başlayıp denemek istediği bir şeyi söylesin. Diğeri dürüstçe karşılık versin: “Evet”, “Belki, konuşalım” ya da “Şimdilik değil.” Sonra sıra öbürüne geçsin.
+ask text: Onun itirafında seni en çok ne etkiledi?
+
+@bit gs_cesur_gece_07 thread=sen_ben_ol frame=rol_degisimi score=90
+title: Bu gece sen ben ol
+sub: Birbirinizin yakınlaşmaya başlayış hâlini taklit edip rolleri değiştirmeye ne dersiniz?
+read: Herkesin bir yaklaşma tarzı vardır: bir bakış, bir cümle, bir dokunuş. Bu gece o tarzlar el değiştiriyor.
+do: Rol değişimi | Biriniz öbürünün yakınlaşmaya başlarken yaptıklarını canlandırsın: ilk cümlesi, bakışı, ilk dokunuşu. Diğeri kendini izlesin, sonra o da karşısındakini canlandırsın. Her adımda istemediğiniz yeri geçmek serbest.
+ask text: Onun seni canlandırışında en çok hangi ayrıntı hoşuna gitti?
+
+@full gs_cesur_gece_y01 thread=soygun_plani frame=soygun score=90
+title: Büyük vurgun
+sub: Cesur bir geceyi bir soygun filmi ekibi gibi, iptal koduyla planlamaya ne dersiniz?
+read: Soygun filmlerinde ekip masanın başında toplanır, herkesin bir uzmanlığı vardır ve bir de iptal kodu. Bu gecenin hedefi ise ikinize ait bir gece.
+do: Ekip toplanıyor | Biriniz uzmanlığını ve bu gecenin hayalini anlatsın: atmosfer, oyun, roller. Diğeri her parçaya “evet”, “belki” ya da “hayır” desin. Sonra öbürü kendi hayalini anlatsın.
+do: İptal kodu | Şimdi ikinizin de kolayca hatırlayacağı komik bir iptal kodu seçilsin: “Ananas!” gibi. Kod söylendiği an her şey durur, kimse sebep sormaz.
+do: Plan | Son olarak ikinizin de “evet” dediği parçaları birleştirip planı film anlatıcısı gibi sesli özetleyebilirsiniz.
+ask text: Onun plana eklediği hangi parça seni en çok heyecanlandırdı?

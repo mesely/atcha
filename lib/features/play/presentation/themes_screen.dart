@@ -84,12 +84,10 @@ class _ThemesScreenState extends ConsumerState<ThemesScreen> {
     final together = ref.watch(topicBondsProvider).value ?? const {};
     TopicBond bondOf(ThemePack p) =>
         TopicBond(together: together[p.id] ?? 0, total: p.questionCount);
-    void open(ThemePack p) => context.push(
-      p.locked ? Routes.premium(source: 'topic') : Routes.theme(p.id),
-    );
+    void open(ThemePack p) => context.push(Routes.theme(p.id));
     final started = [
       for (final p in sorted)
-        if (!p.locked && bondOf(p).started) p,
+        if (bondOf(p).started) p,
     ];
     final rest = [
       for (final p in sorted)

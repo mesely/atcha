@@ -1,0 +1,582 @@
+{
+"g_kesintisiz_dinleme": {
+"score": 82
+},
+"gs_aile_01": {
+"score": 90
+},
+"gs_aile_02": {
+"score": 88
+},
+"gs_aile_03": {
+"score": 84
+},
+"gs_aile_04": {
+"score": 85
+},
+"gs_aile_07": {
+"score": 89
+},
+"gs_aile_y01": {
+"score": 83
+},
+"gs_anilar_01": {
+"score": 81
+},
+"gs_anilar_02": {
+"score": 91
+},
+"gs_anilar_03": {
+"score": 89
+},
+"gs_anilar_05": {
+"score": 90
+},
+"gs_anilar_06": {
+"score": 82
+},
+"gs_anilar_07": {
+"score": 91
+},
+"gs_anilar_y01": {
+"score": 86
+},
+"gs_anilar_y02": {
+"score": 88
+},
+"gs_arzu_01": {
+"score": 86
+},
+"gs_arzu_04": {
+"score": 88
+},
+"gs_arzu_06": {
+"score": 86
+},
+"gs_arzu_07": {
+"score": 88
+},
+"gs_arzu_08": {
+"score": 89
+},
+"gs_arzu_y01": {
+"score": 87
+},
+"gs_birlikte_yasam_02": {
+"score": 88
+},
+"gs_birlikte_yasam_03": {
+"score": 85
+},
+"gs_birlikte_yasam_04": {
+"score": 82
+},
+"gs_birlikte_yasam_06": {
+"score": 86
+},
+"gs_birlikte_yasam_07": {
+"score": 82
+},
+"gs_birlikte_yasam_08": {
+"score": 86
+},
+"gs_birlikte_yasam_y01": {
+"score": 82
+},
+"gs_bizim_evde_01": {
+"score": 88
+},
+"gs_bizim_evde_02": {
+"score": 93
+},
+"gs_bizim_evde_03": {
+"score": 89
+},
+"gs_bizim_evde_04": {
+"score": 87
+},
+"gs_bizim_evde_05": {
+"score": 87
+},
+"gs_bizim_evde_07": {
+"score": 87
+},
+"gs_bizim_evde_y01": {
+"dup_of": "gs_takdir_minnet_02",
+"score": 80
+},
+"gs_cesur_gece_02": {
+"score": 86
+},
+"gs_cesur_gece_03": {
+"score": 83
+},
+"gs_cesur_gece_04": {
+"score": 82
+},
+"gs_cesur_gece_05": {
+"score": 82
+},
+"gs_cesur_gece_07": {
+"score": 88
+},
+"gs_cesur_gece_y01": {
+"score": 88
+},
+"gs_derin_01": {
+"score": 88
+},
+"gs_derin_07": {
+"score": 86
+},
+"gs_derin_09": {
+"score": 89
+},
+"gs_derin_10": {
+"score": 89
+},
+"gs_derin_11": {
+"score": 86
+},
+"gs_derin_y01": {
+"score": 85
+},
+"gs_derin_y02": {
+"score": 90
+},
+"gs_dokunus_01": {
+"score": 89
+},
+"gs_dokunus_02": {
+"score": 89
+},
+"gs_dokunus_04": {
+"score": 88
+},
+"gs_dokunus_06": {
+"score": 84
+},
+"gs_dokunus_07": {
+"score": 86
+},
+"gs_dokunus_y01": {
+"score": 85
+},
+"gs_dugun_nisan_01": {
+"score": 88
+},
+"gs_dugun_nisan_02": {
+"score": 89
+},
+"gs_dugun_nisan_03": {
+"score": 80
+},
+"gs_dugun_nisan_04": {
+"score": 91
+},
+"gs_dugun_nisan_05": {
+"score": 86
+},
+"gs_dugun_nisan_06": {
+"score": 90
+},
+"gs_dugun_nisan_y01": {
+"score": 86
+},
+"gs_eglenceli_01": {
+"score": 86
+},
+"gs_eglenceli_02": {
+"score": 90
+},
+"gs_eglenceli_03": {
+"score": 88
+},
+"gs_eglenceli_06": {
+"score": 85
+},
+"gs_eglenceli_08": {
+"score": 85
+},
+"gs_eglenceli_09": {
+"score": 87
+},
+"gs_eglenceli_y01": {
+"score": 81
+},
+"gs_evlilik_01": {
+"score": 88
+},
+"gs_evlilik_04": {
+"score": 89
+},
+"gs_evlilik_05": {
+"score": 85
+},
+"gs_evlilik_06": {
+"score": 90
+},
+"gs_evlilik_08": {
+"score": 87
+},
+"gs_evlilik_y01": {
+"score": 86
+},
+"gs_flortoz_01": {
+"score": 84
+},
+"gs_flortoz_02": {
+"score": 88
+},
+"gs_flortoz_03": {
+"score": 86
+},
+"gs_flortoz_06": {
+"score": 91
+},
+"gs_flortoz_07": {
+"dup_of": "gs_romantik_07",
+"score": 79
+},
+"gs_flortoz_y01": {
+"score": 87
+},
+"gs_gelecek_01": {
+"dup_of": "gs_derin_y02",
+"score": 78
+},
+"gs_gelecek_06": {
+"score": 87
+},
+"gs_gelecek_07": {
+"score": 87
+},
+"gs_gelecek_08": {
+"score": 85
+},
+"gs_gelecek_09": {
+"score": 87
+},
+"gs_gelecek_y01": {
+"score": 84
+},
+"gs_gelenek_degerler_02": {
+"score": 87
+},
+"gs_gelenek_degerler_04": {
+"score": 86
+},
+"gs_gelenek_degerler_06": {
+"score": 84
+},
+"gs_gelenek_degerler_07": {
+"score": 91
+},
+"gs_gelenek_degerler_08": {
+"score": 85
+},
+"gs_gelenek_degerler_y01": {
+"score": 84
+},
+"gs_gunluk_01": {
+"score": 89
+},
+"gs_gunluk_02": {
+"score": 83
+},
+"gs_gunluk_07": {
+"score": 87
+},
+"gs_gunluk_09": {
+"score": 88
+},
+"gs_gunluk_10": {
+"score": 87
+},
+"gs_gunluk_11": {
+"score": 87
+},
+"gs_gunluk_y01": {
+"score": 83
+},
+"gs_iletisim_02": {
+"score": 86
+},
+"gs_iletisim_04": {
+"score": 89
+},
+"gs_iletisim_06": {
+"score": 87
+},
+"gs_iletisim_07": {
+"score": 84
+},
+"gs_iletisim_08": {
+"score": 85
+},
+"gs_iletisim_y01": {
+"score": 90
+},
+"gs_iyi_haber_01": {
+"score": 85
+},
+"gs_iyi_haber_04": {
+"score": 84
+},
+"gs_iyi_haber_07": {
+"score": 89
+},
+"gs_iyi_haber_09": {
+"score": 88
+},
+"gs_iyi_haber_10": {
+"score": 85
+},
+"gs_iyi_haber_y01": {
+"score": 85
+},
+"gs_kariyer_01": {
+"score": 86
+},
+"gs_kariyer_02": {
+"score": 90
+},
+"gs_kariyer_03": {
+"score": 85
+},
+"gs_kariyer_06": {
+"score": 86
+},
+"gs_kariyer_07": {
+"score": 86
+},
+"gs_kariyer_y01": {
+"score": 86
+},
+"gs_kayin_aile_01": {
+"score": 89
+},
+"gs_kayin_aile_02": {
+"score": 89
+},
+"gs_kayin_aile_05": {
+"score": 86
+},
+"gs_kayin_aile_07": {
+"score": 87
+},
+"gs_kayin_aile_08": {
+"score": 89
+},
+"gs_kayin_aile_y01": {
+"score": 89
+},
+"gs_kiskanclik_01": {
+"score": 86
+},
+"gs_kiskanclik_03": {
+"score": 86
+},
+"gs_kiskanclik_05": {
+"score": 90
+},
+"gs_kiskanclik_07": {
+"score": 87
+},
+"gs_kiskanclik_09": {
+"score": 83
+},
+"gs_kiskanclik_y01": {
+"score": 83
+},
+"gs_onarim_baglanma_02": {
+"dup_of": "gs_onarim_baglanma_y01",
+"score": 76
+},
+"gs_onarim_baglanma_03": {
+"score": 88
+},
+"gs_onarim_baglanma_04": {
+"score": 84
+},
+"gs_onarim_baglanma_05": {
+"score": 85
+},
+"gs_onarim_baglanma_06": {
+"score": 87
+},
+"gs_onarim_baglanma_07": {
+"score": 90
+},
+"gs_onarim_baglanma_y01": {
+"score": 88
+},
+"gs_para_01": {
+"score": 87
+},
+"gs_para_02": {
+"score": 88
+},
+"gs_para_03": {
+"score": 86
+},
+"gs_para_06": {
+"score": 85
+},
+"gs_para_08": {
+"score": 90
+},
+"gs_para_hayat_01": {
+"score": 87
+},
+"gs_para_hayat_02": {
+"score": 85
+},
+"gs_para_hayat_06": {
+"score": 83
+},
+"gs_para_hayat_07": {
+"dup_of": "gs_para_08",
+"score": 78
+},
+"gs_para_hayat_08": {
+"score": 84
+},
+"gs_para_y01": {
+"score": 80
+},
+"gs_romantik_01": {
+"score": 91
+},
+"gs_romantik_04": {
+"score": 84
+},
+"gs_romantik_05": {
+"score": 89
+},
+"gs_romantik_06": {
+"score": 90
+},
+"gs_romantik_07": {
+"score": 90
+},
+"gs_romantik_08": {
+"score": 85
+},
+"gs_romantik_y01": {
+"score": 92
+},
+"gs_sinirlar_01": {
+"score": 87
+},
+"gs_sinirlar_02": {
+"score": 84
+},
+"gs_sinirlar_06": {
+"score": 80
+},
+"gs_sinirlar_07": {
+"score": 90
+},
+"gs_sinirlar_08": {
+"score": 86
+},
+"gs_sinirlar_y01": {
+"score": 85
+},
+"gs_sosyal_hayat_01": {
+"score": 88
+},
+"gs_sosyal_hayat_03": {
+"score": 85
+},
+"gs_sosyal_hayat_07": {
+"score": 90
+},
+"gs_sosyal_hayat_08": {
+"score": 91
+},
+"gs_sosyal_hayat_09": {
+"score": 89
+},
+"gs_sosyal_hayat_y01": {
+"score": 80
+},
+"gs_takdir_minnet_01": {
+"score": 88
+},
+"gs_takdir_minnet_02": {
+"score": 91
+},
+"gs_takdir_minnet_03": {
+"dup_of": "gs_kayin_aile_08",
+"score": 79
+},
+"gs_takdir_minnet_08": {
+"score": 84
+},
+"gs_takdir_minnet_09": {
+"score": 88
+},
+"gs_takdir_minnet_y01": {
+"score": 89
+},
+"gs_uzak_mesafe_01": {
+"score": 86
+},
+"gs_uzak_mesafe_02": {
+"score": 88
+},
+"gs_uzak_mesafe_03": {
+"score": 89
+},
+"gs_uzak_mesafe_04": {
+"dup_of": "gs_uzak_mesafe_01",
+"score": 79
+},
+"gs_uzak_mesafe_07": {
+"score": 87
+},
+"gs_uzak_mesafe_y01": {
+"score": 87
+},
+"gs_yakinlik_02": {
+"score": 88
+},
+"gs_yakinlik_03": {
+"score": 82
+},
+"gs_yakinlik_04": {
+"score": 88
+},
+"gs_yakinlik_05": {
+"score": 87
+},
+"gs_yakinlik_08": {
+"score": 84
+},
+"gs_yakinlik_y01": {
+"score": 86
+},
+"gs_yanimda_01": {
+"score": 90
+},
+"gs_yanimda_02": {
+"score": 87
+},
+"gs_yanimda_03": {
+"score": 86
+},
+"gs_yanimda_04": {
+"score": 87
+},
+"gs_yanimda_06": {
+"score": 88
+},
+"gs_yanimda_07": {
+"score": 86
+},
+"gs_yanimda_y01": {
+"score": 84
+}
+}

@@ -10,6 +10,7 @@ import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../discuss/presentation/widgets/contextual_conversation.dart';
+import '../../question/presentation/widgets/session_faces.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
 import '../../us/presentation/us_providers.dart';
@@ -296,13 +297,10 @@ class _TitleBlock extends StatelessWidget {
         l10n.memoryEditedBy(nameOf(editor)),
     ].join(' · ');
     final meta = AtType.small.copyWith(color: at.ivory2);
-    final face =
-        (mine ? people.myImage : people.partnerImage) ??
-        AssetImage(
-          mine
-              ? 'assets/atcha/cast/avatar_hilo.webp'
-              : 'assets/atcha/cast/avatar_selo.webp',
-        );
+    // Their own picture, else their initial: Hilo and Selo are never
+    // guessed for someone who has not chosen one.
+    final image = mine ? people.myImage : people.partnerImage;
+    final name = mine ? people.myName : people.partnerName;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -326,14 +324,12 @@ class _TitleBlock extends StatelessWidget {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Container(
-                  width: 24,
-                  height: 24,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: at.felt,
-                    image: DecorationImage(image: face, fit: BoxFit.cover),
-                  ),
+                FaceDisc(
+                  key: const ValueKey('memory-author-face'),
+                  image: image,
+                  letter: Avatar.initialsOf(name),
+                  size: 24,
+                  ringWidth: 0,
                 ),
                 const SizedBox(width: 8),
                 Flexible(
@@ -377,7 +373,6 @@ class _Body extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final at = context.at;
-    final locale = Localizations.localeOf(context).toLanguageTag();
     final mine = people.isMine(memory);
     final signer = mine
         ? people.myName
@@ -396,16 +391,7 @@ class _Body extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    AtIcon(AtIcons.quote, size: 22, color: at.ink2),
-                    const Spacer(),
-                    AtEyebrow(
-                      DateFormat.MMMMEEEEd(locale).format(memory.happenedOn),
-                      onPaper: true,
-                    ),
-                  ],
-                ),
+                AtIcon(AtIcons.quote, size: 22, color: at.ink2),
                 const SizedBox(height: 14),
                 Text(body, style: AtType.lead.copyWith(color: at.ink)),
                 if (signer.isNotEmpty) ...[
@@ -427,87 +413,65 @@ class _Body extends StatelessWidget {
           ).atchaEntrance(index: 1),
         ],
         if (photos.length > 1) ...[
-          AtSectionHeader(
-            l10n.memoryPhotosTitle,
-            meta: l10n.memoriesPhotoCount(photos.length),
-            top: 36,
-            bottom: 14,
-          ),
-          _PhotoStrip(photos: photos, onOpen: onOpenPhoto),
+          AtSectionHeader(l10n.memoryPhotosTitle, top: 36, bottom: 14),
+          _PhotoGrid(photos: photos, onOpen: onOpenPhoto),
         ],
       ],
     );
   }
 }
 
-/// The whole set as small prints of their natural shape, swiped sideways.
+/// The whole set as square prints, two across inside the page's margins.
 /// The first print has no Hero (the page's photo carries it).
-class _PhotoStrip extends StatelessWidget {
-  const _PhotoStrip({required this.photos, required this.onOpen});
+class _PhotoGrid extends StatelessWidget {
+  const _PhotoGrid({required this.photos, required this.onOpen});
 
   final List<MemoryPhoto> photos;
   final void Function(int index) onOpen;
-
-  static const _tilts = [-1.4, 1.1, -0.8, 1.5];
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final at = context.at;
-    const height = 150.0;
-    // Aligned with the page's gutter, bleeding to the screen edge.
-    final screen = MediaQuery.sizeOf(context).width;
-    final gutter = math.max(0.0, (screen - 560) / 2) + 24;
-    return SizedBox(
-      height: height + 12,
-      child: OverflowBox(
-        maxWidth: screen,
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          clipBehavior: Clip.none,
-          padding: EdgeInsets.fromLTRB(gutter, 6, gutter, 6),
-          itemCount: photos.length,
-          separatorBuilder: (_, _) => const SizedBox(width: 12),
-          itemBuilder: (context, i) {
-            final p = photos[i];
-            final w = height * p.aspectRatio.clamp(0.72, 1.5);
-            final image = MemoryCoverImage(path: p.storagePath);
-            return Transform.rotate(
-              angle: _tilts[i % _tilts.length] * math.pi / 180,
-              child: AtchaPressable(
-                onPressed: () => onOpen(i),
-                semanticLabel: l10n.memoryPhotoOf(i + 1),
-                excludeChildSemantics: true,
-                borderRadius: BorderRadius.circular(14),
-                minSize: Size.zero,
-                builder: (context, _) => Container(
-                  width: w,
-                  padding: const EdgeInsets.all(4),
-                  decoration: BoxDecoration(
-                    color: at.paper,
-                    borderRadius: BorderRadius.circular(14),
-                    boxShadow: const [
-                      BoxShadow(color: Color(0x4D14020A), offset: Offset(0, 2)),
-                      BoxShadow(
-                        color: Color(0x99000000),
-                        offset: Offset(0, 12),
-                        blurRadius: 14,
-                        spreadRadius: -10,
-                      ),
-                    ],
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: i == 0
-                        ? image
-                        : Hero(tag: memoryPhotoHeroTag(p.id), child: image),
-                  ),
-                ),
-              ),
-            );
-          },
-        ),
+    return GridView.builder(
+      shrinkWrap: true,
+      padding: EdgeInsets.zero,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        mainAxisSpacing: 12,
+        crossAxisSpacing: 12,
       ),
+      itemCount: photos.length,
+      itemBuilder: (context, i) {
+        final p = photos[i];
+        final image = MemoryCoverImage(path: p.storagePath);
+        return AtchaPressable(
+          onPressed: () => onOpen(i),
+          semanticLabel: l10n.memoryPhotoOf(i + 1),
+          excludeChildSemantics: true,
+          borderRadius: BorderRadius.circular(16),
+          minSize: Size.zero,
+          builder: (context, _) => Container(
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(
+              color: at.paper,
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: const [
+                BoxShadow(color: Color(0x4D14020A), offset: Offset(0, 2)),
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: SizedBox.expand(
+                child: i == 0
+                    ? image
+                    : Hero(tag: memoryPhotoHeroTag(p.id), child: image),
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

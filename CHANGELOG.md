@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.4.0+60 — Sesli yolculuklar, yeni ısınmalar, anı serisi (2026-12-07)
+
+### Değişti
+- **Yolculuklar:** hepsi artık birlikte, sesli yapılan etkinlikler: taklit, canlandırma, rol değişimi, kadeh konuşması, haber bülteni… Ekipman gerekmez; sonra ikiniz de birbirinizin anlattığı hakkında kısa bir şey yazarsınız, cevaplar yan yana açılır. 162 yolculuk (142 kısa, 20 uzun), her konuda en az dört.
+  - Akış: giriş → hazırlık → konuşma sahnesi (sıra değiştirme) → yansıma → yan yana açılış.
+  - "Yolculuklara dön" artık Birlikte'deki yolculuklara gider; eski yolculuk sayfaları kaldırıldı.
+- **Isınmalar:** açık uçlu kart kalmadı.
+  - Merdiven: dört seçeneği basamaklara dizersiniz, sıralamalar yan yana açılır.
+  - Fark Ettim: birbirinize 1–5 kalp verirsiniz ("Hilal bu hafta seni ne kadar dinledi?").
+  - 323 yeni kart, 87 eski kart yeniden yazıldı, 331 eski kart kaldırıldı.
+- **Günün sorusu:** 255 soru, bağ kurmaya odaklı; 104 eski soru kaldırıldı, 51'i yeniden yazıldı.
+- **Bugün:** tek ekrana sığıyor. Konu satırı tek satırlık tarif ("Bugünün konusu: Bir gün yapacaklarımız").
+- **Geçmiş:** haftada en az bir anı ekleyince süren haftalık seri. Anı ekleme, detay ve düzenleme ekranları yenilendi.
+- **Hatıralarımız:** hangi soruyu cevapladığınız ve iki cevap görünüyor.
+- **Zaman kapsülü:** ikinizin hazırladığı kapsüller ve açılış tarihleri, açılmadan da listede.
+
+### İçerik kalitesi
+- Tüm yeni ve yeniden yazılan kartlar kalibre jüri panelinden geçti; 85'in altındakiler alınmadı. Oyunlar, günün soruları ve yolculuklar arasında aynı soru yok.
+
+### Kaldırıldı
+- Atcha+: ödeme ekranı ve tüm Atcha+ girişleri; her şey herkese açık.
+- Eski yolculuk listesi (GuidesScreen) ve journey_meta.
+
 ## 1.3.0+59 — Sade Bugün, net Keşfet, rozetler (2026-12-07)
 
 ### Değişti

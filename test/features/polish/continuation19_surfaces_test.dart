@@ -1,8 +1,5 @@
 import 'package:atcha/design/art/art.dart';
 import 'package:atcha/design/design.dart';
-import 'package:atcha/features/guides/domain/guide.dart';
-import 'package:atcha/features/guides/presentation/guide_providers.dart';
-import 'package:atcha/features/guides/presentation/guides_screen.dart';
 import 'package:atcha/features/play/domain/pack_catalog.dart';
 import 'package:atcha/features/play/presentation/game_screen.dart';
 import 'package:atcha/features/play/presentation/hub/theme_providers.dart';
@@ -93,7 +90,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
     testWidgets(
-      'topic and journey primary images ${theme.name} are distinct and fill panels',
+      'topic primary images ${theme.name} are distinct and fill panels',
       (tester) async {
         final catalog = PackCatalog.fromJson({
           'packs': [
@@ -127,41 +124,6 @@ void main() {
         }
         expect(find.byType(TopicMedal), findsNWidgets(3));
         await capture(tester, 'topics-${theme.name}');
-        final guides = GuideCatalog.fromJson({
-          'guides': [
-            for (final e in [
-              ('g_uc_guzel_sey', 'Üç güzel şey'),
-              ('g_gunun_sonunda', 'Günün sonunda'),
-              ('g_ilk_zamanlar', 'İlk zamanlar'),
-            ])
-              {
-                'id': e.$1,
-                'title': {'tr': e.$2},
-                'category': 'conversation',
-                'minutes': 5,
-                'intro': {},
-                'subtitle': {},
-              },
-          ],
-        });
-        await pumpScreen(
-          tester,
-          ProviderScope(
-            key: const ValueKey('journeys'),
-            overrides: [
-              ...await PlayKit().overrides(),
-              guideCatalogProvider.overrideWith((ref) async => guides),
-            ],
-            child: const GuidesScreen(),
-          ),
-          variant: theme,
-          captureBoundary: true,
-        );
-        for (var i = 0; i < 5; i++) {
-          await tester.pump(const Duration(milliseconds: 50));
-        }
-        expect(find.byType(GuideArt), findsWidgets);
-        await capture(tester, 'journeys-${theme.name}');
         expect(tester.takeException(), isNull);
       },
     );

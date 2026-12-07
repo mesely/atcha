@@ -3,8 +3,6 @@ import 'package:atcha/design/design.dart';
 import 'package:atcha/features/custom_question/data/custom_question_repository.dart';
 import 'package:atcha/features/custom_question/domain/custom_question.dart';
 import 'package:atcha/features/custom_question/presentation/ask_screen.dart';
-import 'package:atcha/features/premium/data/entitlement_repository.dart';
-import 'package:atcha/features/premium/domain/entitlement.dart';
 import 'package:atcha/features/session/domain/session_snapshot.dart';
 import 'package:atcha/features/session/presentation/session_controller.dart';
 import 'package:atcha/l10n/generated/app_localizations.dart';
@@ -22,7 +20,6 @@ import '../../helpers/pump.dart';
 Future<FakeCustomQuestionRepository> pumpAsk(
   WidgetTester tester, {
   SessionSnapshot? session,
-  bool premium = true,
   List<AskedQuestion> asked = const [],
   AtchaDevice device = AtchaDevice.standard,
   double textScale = 1,
@@ -34,10 +31,7 @@ Future<FakeCustomQuestionRepository> pumpAsk(
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   addTearDown(view.reset);
 
-  final repo = FakeCustomQuestionRepository(
-    premium: premium,
-    asked: [...asked],
-  );
+  final repo = FakeCustomQuestionRepository(asked: [...asked]);
   Widget stub(String name) => Scaffold(body: Center(child: Text(name)));
   final router = GoRouter(
     initialLocation: Routes.ask,
@@ -48,7 +42,6 @@ Future<FakeCustomQuestionRepository> pumpAsk(
         builder: (_, state) => stub('answer ${state.pathParameters['itemId']}'),
       ),
       GoRoute(path: Routes.connect, builder: (_, _) => stub('connect')),
-      GoRoute(path: '/premium', builder: (_, _) => stub('premium')),
     ],
   );
   addTearDown(router.dispose);
@@ -58,11 +51,6 @@ Future<FakeCustomQuestionRepository> pumpAsk(
       overrides: [
         sessionProvider.overrideWith(
           () => FixedSession(session ?? TestSessions.connected()),
-        ),
-        entitlementProvider.overrideWith(
-          (ref) async => premium
-              ? const Entitlement(isPremium: true, purchasedByMe: true)
-              : Entitlement.free,
         ),
         customQuestionRepositoryProvider.overrideWithValue(repo),
       ],
@@ -87,7 +75,7 @@ Future<FakeCustomQuestionRepository> pumpAsk(
 }
 
 void main() {
-  testWidgets('premium: write, pick a format, send, land on the answer', (
+  testWidgets('write, pick a format, send, land on the answer', (
     tester,
   ) async {
     final repo = await pumpAsk(tester);
@@ -235,20 +223,6 @@ void main() {
     Rect of(String key) => tester.getRect(find.byKey(ValueKey(key)));
     expect(of('ask-format-text').top, of('ask-format-choice').top);
     expect(of('ask-format-choice').top, of('ask-format-binary').top);
-  });
-
-  testWidgets('not premium: a sample sheet and the way to Atcha+', (
-    tester,
-  ) async {
-    await pumpAsk(tester, premium: false);
-    expect(find.byType(EditableText), findsNothing);
-    expect(
-      find.text("Kendi sorularınızı sormak Atcha+'a dahil."),
-      findsOneWidget,
-    );
-    await tester.tap(find.text("Atcha+'a bakın"));
-    await tester.pumpAndSettle();
-    expect(find.text('premium'), findsOneWidget);
   });
 
   testWidgets('no partner: the invite, nothing to write yet', (tester) async {

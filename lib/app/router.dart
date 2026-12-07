@@ -23,7 +23,6 @@ import '../features/discuss/presentation/discussion_screen.dart';
 import '../features/duel/duel_screen.dart';
 import '../features/guides/presentation/guide_screen.dart';
 import '../features/guides/presentation/guide_session_screen.dart';
-import '../features/guides/presentation/guides_screen.dart';
 import '../features/inbox/presentation/inbox_screen.dart';
 import '../features/memories/presentation/memories_screen.dart';
 import '../features/memories/presentation/memory_detail_screen.dart';
@@ -44,7 +43,6 @@ import '../features/play/presentation/solo_round_screen.dart';
 import '../features/play/presentation/theme_screen.dart';
 import '../features/play/presentation/themes_screen.dart';
 import '../features/play/presentation/together_places_screen.dart';
-import '../features/premium/presentation/paywall_screen.dart';
 import '../features/question/presentation/answer_screen.dart';
 import '../features/question/presentation/open_items_screen.dart';
 import '../features/quiz/quiz_entry.dart';
@@ -161,7 +159,6 @@ abstract final class Routes {
   /// Küçük jest: a small thing the partner asked for, if you like.
   static const jest = '/jest';
   static String soloRound(String gameTypeId) => '/play/solo/$gameTypeId';
-  static const guides = '/guides';
   static const ask = '/ask';
   static const saved = '/saved';
   static const inbox = '/notifications';
@@ -204,17 +201,6 @@ abstract final class Routes {
   static String guide(String guideId) => '/guides/$guideId';
   static String guideSession(String activityId) =>
       '/guides/session/$activityId';
-
-  /// The Atcha+ paywall. With [returnOnSuccess] it closes itself with
-  /// `true` once a purchase is verified, so the caller can continue into
-  /// what was locked; closing it returns to where it was opened.
-  static String premium({String? source, bool returnOnSuccess = false}) => Uri(
-    path: '/premium',
-    queryParameters: {
-      'source': ?source,
-      if (returnOnSuccess) 'then': '1',
-    }.nullIfEmpty,
-  ).toString();
 
   static String join(String code) => '/join/${Uri.encodeComponent(code)}';
   static String answer(String itemId) => '/answer/$itemId';
@@ -528,10 +514,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) =>
             _page(state, ThemeScreen(packId: state.pathParameters['packId']!)),
       ),
-      GoRoute(
-        path: Routes.guides,
-        pageBuilder: (context, state) => _page(state, const GuidesScreen()),
-      ),
+      // The old journeys page is gone: its links land on Birlikte's
+      // journeys.
+      GoRoute(path: '/guides', redirect: (_, _) => Routes.togetherPlaces),
       GoRoute(
         path: '/guides/session/:activityId',
         pageBuilder: (context, state) => _page(
@@ -544,16 +529,6 @@ final routerProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) => _page(
           state,
           GuideScreen(guideId: state.pathParameters['guideId']!),
-        ),
-      ),
-      GoRoute(
-        path: '/premium',
-        pageBuilder: (context, state) => _page(
-          state,
-          PaywallScreen(
-            source: state.uri.queryParameters['source'],
-            returnOnSuccess: state.uri.queryParameters['then'] == '1',
-          ),
         ),
       ),
       GoRoute(
@@ -853,8 +828,4 @@ class _ArtPrecacheState extends State<_ArtPrecache> {
 
   @override
   Widget build(BuildContext context) => widget.child;
-}
-
-extension on Map<String, String> {
-  Map<String, String>? get nullIfEmpty => isEmpty ? null : this;
 }

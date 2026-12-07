@@ -113,7 +113,7 @@ void main() {
 
   testWidgets('no topic begun yet: no shelf at all', (tester) async {
     await pumpBiz(tester);
-    await scrollTo(tester, 'biz-premium');
+    await scrollTo(tester, 'board-entry');
     expect(key('biz-badges'), findsNothing);
     expect(find.text('Rozetlerimiz'), findsNothing);
   });

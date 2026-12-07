@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../design/design.dart';
 import '../../../dates/domain/date_idea.dart';
-import '../../../premium/presentation/widgets/atcha_plus_pill.dart';
-import '../play_format.dart';
-import 'atolye_looks.dart';
 
 /// How long a date idea takes, as the board says it ("2 saat", "45 dk"); the
 /// place when the catalogue does not say ("Evde", "Dışarıda"); nothing else.
@@ -22,97 +19,6 @@ String ideaWhen(BuildContext context, DateIdea idea) {
   if (idea.tags.contains(IdeaTag.evde)) return l10n.ideasTagEvde;
   if (idea.tags.contains(IdeaTag.disarida)) return l10n.ideasTagDisarida;
   return '';
-}
-
-/// A date idea on Keşfet (the board's `kesfet-dates` plate): a big
-/// paper-cut object on a tinted plate, the idea's name in the serif, and how
-/// long it takes.
-class IdeaTeaserCard extends StatelessWidget {
-  const IdeaTeaserCard({
-    super.key,
-    required this.idea,
-    required this.onPressed,
-    this.panelHeight = 130,
-    this.locked = false,
-  });
-
-  final DateIdea idea;
-  final VoidCallback onPressed;
-  final double panelHeight;
-  final bool locked;
-
-  @override
-  Widget build(BuildContext context) {
-    final at = context.at;
-    final title = localized(context, idea.title);
-    final when = ideaWhen(context, idea);
-    final (object, hue) = ideaLook(idea.id, idea.art);
-    return AtchaPressable(
-      onPressed: onPressed,
-      semanticLabel: [
-        title,
-        if (when.isNotEmpty) when,
-        if (locked) context.l10n.playLockedPremium,
-      ].join(', '),
-      excludeChildSemantics: true,
-      borderRadius: BorderRadius.circular(22),
-      pressScale: context.motion.pressScaleSubtle,
-      builder: (context, state) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              Container(
-                height: panelHeight,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: at.hue(hue).paper,
-                  borderRadius: BorderRadius.circular(22),
-                  boxShadow: const [
-                    BoxShadow(color: Color(0x4714020A), offset: Offset(0, 2)),
-                    BoxShadow(
-                      color: Color(0x990A0005),
-                      offset: Offset(0, 12),
-                      blurRadius: 16,
-                      spreadRadius: -10,
-                    ),
-                  ],
-                ),
-                child: AtObject(object, hue, size: 84),
-              ),
-              if (locked)
-                const Positioned(
-                  top: 8,
-                  right: 8,
-                  child: AtchaPlusPill(dense: true, onPaper: true),
-                ),
-            ],
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(2, 10, 2, 0),
-            child: Text(
-              title,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: AtType.lead.copyWith(
-                fontSize: 18,
-                height: 22 / 18,
-                color: at.ivory,
-              ),
-              textScaler: AtchaType.displayScaler(context),
-            ),
-          ),
-          if (when.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(2, 3, 2, 0),
-              child: Text(when, style: AtType.cap.copyWith(color: at.ivory3)),
-            ),
-        ],
-      ),
-    );
-  }
 }
 
 /// The last plate of the ideas shelf: how many more wait.

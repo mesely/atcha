@@ -183,6 +183,7 @@ DiscussionDetail roundResultDetail(
   GameSession session,
   List<AnswerRecord> answers, {
   int? partnerAnswered,
+  String title = 'Yan Yana',
 }) {
   final open = partnerAnswered == null;
   Object? valueOf(String item, String user) => answers
@@ -200,7 +201,7 @@ DiscussionDetail roundResultDetail(
     'kind': 'game',
     'category': 'game',
     'game_type_id': session.gameTypeId,
-    'title': const {'tr': 'Yan Yana'},
+    'title': {'tr': title},
     'total': session.items.length,
     'my_answered': session.items.length,
     'partner_answered': partnerAnswered ?? session.items.length,
@@ -221,6 +222,12 @@ DiscussionDetail roundResultDetail(
                 'label': {'tr': option.label.resolve('tr')},
               },
           ],
+          if (item.hearts)
+            'scale_labels': {
+              'kind': 'hearts',
+              'min': {'tr': item.scaleMin?.resolve('tr') ?? ''},
+              'max': {'tr': item.scaleMax?.resolve('tr') ?? ''},
+            },
           'revealed': open,
           'mine': valueOf(item.id, TestSessions.me),
           if (open) 'partner': valueOf(item.id, TestSessions.partnerId),

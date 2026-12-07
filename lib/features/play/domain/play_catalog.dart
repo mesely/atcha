@@ -96,37 +96,27 @@ class GameFamily {
 class PlayCatalog {
   const PlayCatalog({
     required this.isPremium,
-    required this.freeGamesPerDay,
     required this.games,
     this.dateIdeasAvailable = 0,
-    this.dateIdeasLocked = 0,
   });
 
   factory PlayCatalog.fromJson(Map<String, Object?> json) {
     final ideas = (json['date_ideas'] as Map?)?.cast<String, Object?>();
     return PlayCatalog(
       isPremium: json['is_premium'] == true,
-      freeGamesPerDay: (json['free_games_per_day'] as num?)?.toInt() ?? 2,
       games: [
         for (final g in (json['games'] as List?) ?? const [])
           GameFamily.fromJson((g as Map).cast<String, Object?>()),
       ],
       dateIdeasAvailable: (ideas?['available'] as num?)?.toInt() ?? 0,
-      dateIdeasLocked: (ideas?['locked'] as num?)?.toInt() ?? 0,
     );
   }
 
-  static const empty = PlayCatalog(
-    isPremium: false,
-    freeGamesPerDay: 2,
-    games: [],
-  );
+  static const empty = PlayCatalog(isPremium: false, games: []);
 
   final bool isPremium;
-  final int freeGamesPerDay;
   final List<GameFamily> games;
   final int dateIdeasAvailable;
-  final int dateIdeasLocked;
 
   GameFamily? game(String id) {
     for (final g in games) {

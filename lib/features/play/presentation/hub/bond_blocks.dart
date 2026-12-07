@@ -36,10 +36,7 @@ String bondStageName(AppLocalizations l10n, BondStage stage) => switch (stage) {
 /// couple's bond with the stage they stand for ("Güven aşaması"), a quiet
 /// "Neden bu?" beside them, and one full-width button under it all to play.
 class BondHero extends ConsumerStatefulWidget {
-  const BondHero({super.key, required this.locked, this.after});
-
-  /// The free plan is used up or Keşfet is locked: the button leads to Plus.
-  final bool locked;
+  const BondHero({super.key, this.after});
 
   /// The topic just played (tests start from it).
   final String? after;
@@ -58,10 +55,6 @@ class _BondHeroState extends ConsumerState<BondHero> {
   final _less = <String>{};
 
   Future<void> _play(BondSuggestion s) async {
-    if (widget.locked) {
-      unawaited(context.push(Routes.premium(source: 'explore_hero')));
-      return;
-    }
     if (_busy) return;
     setState(() => _busy = true);
     try {
@@ -83,16 +76,11 @@ class _BondHeroState extends ConsumerState<BondHero> {
       ref.invalidate(topicBondsProvider);
     } on Object catch (e) {
       if (!mounted) return;
-      final failure = mapError(e);
-      if (isPlanRefusal(failure)) {
-        unawaited(context.push(Routes.premium(source: 'game_limit')));
-      } else {
-        Toast.show(
-          context,
-          failure.message(context.l10n),
-          kind: ToastKind.error,
-        );
-      }
+      Toast.show(
+        context,
+        mapError(e).message(context.l10n),
+        kind: ToastKind.error,
+      );
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -484,16 +472,11 @@ class _NextBondCardState extends ConsumerState<NextBondCard> {
       context.pushReplacement(Routes.session(id));
     } on Object catch (e) {
       if (!mounted) return;
-      final failure = mapError(e);
-      if (isPlanRefusal(failure)) {
-        unawaited(context.push(Routes.premium(source: 'game_limit')));
-      } else {
-        Toast.show(
-          context,
-          failure.message(context.l10n),
-          kind: ToastKind.error,
-        );
-      }
+      Toast.show(
+        context,
+        mapError(e).message(context.l10n),
+        kind: ToastKind.error,
+      );
     } finally {
       if (mounted) setState(() => _busy = false);
     }

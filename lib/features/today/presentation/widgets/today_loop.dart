@@ -25,7 +25,6 @@ class TodayEntry {
     this.topicId,
     this.step = TodayStep.open,
     this.gameTypeId,
-    this.locked = false,
     this.unread = 0,
     this.ready = false,
     this.done = false,
@@ -62,7 +61,6 @@ class TodayEntry {
   final FaceState partner;
   final VoidCallback onOpen;
   final String? gameTypeId;
-  final bool locked;
   final int unread;
 
   /// Both answered, not opened here yet.
@@ -86,19 +84,16 @@ class TodayEntry {
 
 /// The progress rail's state for each of the day's steps, in the day's order:
 /// both done is `both`, your part alone is `mine`, and the first step still
-/// open for you (and not locked) is `current`; the others wait.
-List<RailState> todayRailStates(
-  List<TodayStep> steps, {
-  Set<int> locked = const {},
-}) {
+/// open for you is `current`; the others wait.
+List<RailState> todayRailStates(List<TodayStep> steps) {
   final states = <RailState>[];
   var currentGiven = false;
-  for (final (i, step) in steps.indexed) {
+  for (final step in steps) {
     if (step == TodayStep.both) {
       states.add(RailState.both);
     } else if (step == TodayStep.mine) {
       states.add(RailState.mine);
-    } else if (!currentGiven && !locked.contains(i)) {
+    } else if (!currentGiven) {
       currentGiven = true;
       states.add(RailState.current);
     } else {

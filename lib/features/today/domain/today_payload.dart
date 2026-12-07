@@ -22,7 +22,6 @@ class TodayPayload {
     this.followUp,
     this.rounds,
     this.discussion,
-    this.access,
     this.talkTopics = const [],
     this.habitHour,
     this.week,
@@ -64,9 +63,6 @@ class TodayPayload {
           : null,
       discussion: today['discussion'] is Map
           ? TodayDiscussion.fromJson((today['discussion']! as Map).cast())
-          : null,
-      access: today['access'] is Map
-          ? TodayAccess.fromJson((today['access']! as Map).cast())
           : null,
       talkTopics: TalkTopic.listFromJson(today['talk_topics']),
       habitHour: (today['habit_hour'] as num?)?.toInt(),
@@ -119,10 +115,6 @@ class TodayPayload {
   /// Reactions and message count on today's question, once you answered.
   final TodayDiscussion? discussion;
 
-  /// Which of today's three experiences are open (Atcha+ access); null
-  /// from an older server or cache: nothing is locked then.
-  final TodayAccess? access;
-
   /// Bu akşam konuşalım: open topics first, then recently talked ones.
   final List<TalkTopic> talkTopics;
 
@@ -153,9 +145,6 @@ class TodayPayload {
   /// step share it). Null from an older server.
   final TodayTopic? topic;
 
-  /// Whether Today's [slot] (`question`, `quiz`, `game`) is locked.
-  bool locked(String slot) => access?.locked.contains(slot) ?? false;
-
   Map<String, Object?> toJson() => raw;
 
   AnswerRecord? answerOf(String userId) {
@@ -171,51 +160,6 @@ class TodayPayload {
     }
     return null;
   }
-}
-
-/// Today's access, decided by the server for the couple and the couple-day
-/// (`today_access`): the same for both partners.
-@immutable
-class TodayAccess {
-  const TodayAccess({
-    required this.state,
-    required this.order,
-    required this.locked,
-    this.freeSlot,
-    this.freeSlots = const {},
-    this.previewExpiresAt,
-  });
-
-  factory TodayAccess.fromJson(Map<String, Object?> json) => TodayAccess(
-    state: (json['state'] as String?) ?? 'paid',
-    order: [for (final s in (json['order'] as List?) ?? const []) '$s'],
-    locked: {for (final s in (json['locked'] as List?) ?? const []) '$s'},
-    freeSlot: json['free_slot'] as String?,
-    freeSlots: {
-      for (final s in (json['free_slots'] as List?) ?? const []) '$s',
-    },
-    previewExpiresAt: json['preview_expires_at'] is String
-        ? DateTime.tryParse(json['preview_expires_at']! as String)
-        : null,
-  );
-
-  /// `paid`, `preview`, `free` or `solo`.
-  final String state;
-
-  /// Today's order of `question`, `quiz`, `game`.
-  final List<String> order;
-
-  /// The experiences the free plan keeps closed today.
-  final Set<String> locked;
-
-  /// The one that is open on the free plan (older servers).
-  final String? freeSlot;
-
-  /// The ones open on the free plan: the warm-up and the question (1.2).
-  final Set<String> freeSlots;
-  final DateTime? previewExpiresAt;
-
-  bool get freePlan => state == 'free';
 }
 
 /// The week strip's data: Monday's date and, for each of the seven days,
@@ -296,17 +240,33 @@ class TodayTogether {
 /// journey step are about, and the warm-up game drawn for the day.
 @immutable
 class TodayTopic {
-  const TodayTopic({required this.id, required this.title, this.game});
+  const TodayTopic({
+    required this.id,
+    required this.title,
+    this.line,
+    this.game,
+  });
 
   factory TodayTopic.fromJson(Map<String, Object?> json) => TodayTopic(
     id: '${json['id']}',
     title: LocalizedText.fromJson(json['title']),
+    line: json['line'] is Map ? LocalizedText.fromJson(json['line']) : null,
     game: json['game'] as String?,
   );
 
   final String id;
   final LocalizedText title;
+
+  /// What the day is about, in one short line ("Zor günde yan yana olmak");
+  /// null from an older server.
+  final LocalizedText? line;
   final String? game;
+
+  /// The line, or the topic's name when there is no line.
+  String describe(String languageCode) {
+    final said = line?.resolve(languageCode).trim() ?? '';
+    return said.isEmpty ? title.resolve(languageCode) : said;
+  }
 }
 
 /// One step of a journey for the day (`daily_journey_json`): a single
@@ -319,7 +279,6 @@ class TodayJourney {
     required this.title,
     this.parentTitle,
     this.minutes = 5,
-    this.firstPrompt,
     this.total = 0,
     this.myAnswered = 0,
     this.partnerAnswered = 0,
@@ -333,9 +292,6 @@ class TodayJourney {
         ? null
         : LocalizedText.fromJson(json['parent_title']),
     minutes: (json['minutes'] as num?)?.toInt() ?? 5,
-    firstPrompt: json['first_prompt'] == null
-        ? null
-        : LocalizedText.fromJson(json['first_prompt']),
     total: (json['total'] as num?)?.toInt() ?? 0,
     myAnswered: (json['my_answered'] as num?)?.toInt() ?? 0,
     partnerAnswered: (json['partner_answered'] as num?)?.toInt() ?? 0,
@@ -348,7 +304,6 @@ class TodayJourney {
   /// The journey it comes from, when it comes from one.
   final LocalizedText? parentTitle;
   final int minutes;
-  final LocalizedText? firstPrompt;
   final int total;
   final int myAnswered;
   final int partnerAnswered;

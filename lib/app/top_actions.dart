@@ -11,10 +11,14 @@ import '../features/session/presentation/session_controller.dart';
 import 'router.dart';
 
 /// The top row of Bugün (the board's `topbar`): the bell with its unread dot
-/// on the left, the pair's round photos on the right (they open Biz). The
-/// other tabs draw their own top row (see [AtTabHeader]) with the same bell.
+/// and the day's date on the left, the pair's round photos on the right (they
+/// open Biz). The other tabs draw their own top row (see [AtTabHeader]) with
+/// the same bell.
 class TodayTopRow extends ConsumerWidget {
-  const TodayTopRow({super.key});
+  const TodayTopRow({super.key, this.date});
+
+  /// "24 Ekim · Cumartesi", as an eyebrow beside the bell.
+  final String? date;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -25,9 +29,20 @@ class TodayTopRow extends ConsumerWidget {
     final mine = ref.watch(myAvatarImageProvider);
     final theirs = hasPartner ? ref.watch(partnerAvatarImageProvider) : null;
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         const BellTopButton(),
+        const SizedBox(width: 14),
+        Expanded(
+          child: date == null
+              ? const SizedBox.shrink()
+              : Semantics(
+                  key: const ValueKey('today-date'),
+                  label: date,
+                  excludeSemantics: true,
+                  child: AtEyebrow(date!),
+                ),
+        ),
+        const SizedBox(width: 8),
         Semantics(
           button: true,
           label: l10n.navUs,
@@ -40,13 +55,17 @@ class TodayTopRow extends ConsumerWidget {
             child: SizedBox(
               height: 48,
               child: Center(
-                child: AtAvPair(
-                  size: 40,
-                  first: mine ?? _hilo,
-                  // Never the same face twice: without a partner's own
-                  // picture, the other one of the pair.
-                  second: theirs ?? _otherCast(mine),
-                ),
+                child: hasPartner
+                    ? AtAvPair(
+                        size: 40,
+                        first: mine ?? _hilo,
+                        // Never the same face twice: without a partner's own
+                        // picture, the other one of the pair.
+                        second: theirs ?? _otherCast(mine),
+                      )
+                    // Before the partner joins: your face and an empty
+                    // place beside it, never a stand-in partner.
+                    : _FaceAndPlace(mine: mine ?? _hilo),
               ),
             ),
           ),
@@ -60,6 +79,59 @@ const _hilo = AssetImage('assets/atcha/cast/avatar_hilo.webp');
 const _selo = AssetImage('assets/atcha/cast/avatar_selo.webp');
 
 ImageProvider _otherCast(ImageProvider? mine) => mine == _selo ? _hilo : _selo;
+
+/// Your round photo and a stitched empty disc where your partner's will be.
+class _FaceAndPlace extends StatelessWidget {
+  const _FaceAndPlace({required this.mine});
+
+  final ImageProvider mine;
+
+  static const _size = 40.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    return SizedBox(
+      width: _size * 2 - 10,
+      height: _size,
+      child: Stack(
+        children: [
+          Positioned(
+            left: _size - 10,
+            child: SizedBox.square(
+              key: const ValueKey('top-actions-empty-place'),
+              dimension: _size,
+              child: CustomPaint(
+                painter: AtStitchPainter(
+                  color: at.ivory.withValues(alpha: .45),
+                  radius: _size / 2 - 1,
+                  inset: 1,
+                  width: 1.4,
+                  dash: 3.6,
+                  gap: 3,
+                ),
+              ),
+            ),
+          ),
+          Container(
+            width: _size,
+            height: _size,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: at.felt,
+              border: Border.all(color: at.wine1, width: 2),
+              image: DecorationImage(
+                image: mine,
+                fit: BoxFit.cover,
+                onError: (_, _) {},
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
 /// The bell with its unread dot: Bugün, Keşfet, Geçmiş and Biz each put it on
 /// the left of their top row; it opens the inbox.

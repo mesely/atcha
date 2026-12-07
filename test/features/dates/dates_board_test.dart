@@ -121,15 +121,6 @@ void main() {
     debugDisableShadows = true;
   });
 
-  testWidgets('ideas, further down: the Atcha+ invitation', (tester) async {
-    await pumpIdeas(tester, height: 1000);
-    await tester.drag(find.byType(Scrollable).first, const Offset(0, -2600));
-    await settle(tester);
-    expect(tester.takeException(), isNull);
-    await boardShot(tester, 'dates-ideas-locked');
-    debugDisableShadows = true;
-  });
-
   testWidgets('ideas filtered: a note when nothing fits', (tester) async {
     await pumpIdeas(tester, height: 1000);
     for (final facet in ['Uzak mesafe', 'Ücretsiz', 'Yemek']) {

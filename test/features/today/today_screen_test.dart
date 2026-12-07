@@ -65,7 +65,7 @@ void main() {
       'day that closes on the conversation', (tester) async {
     await pumpRitualApp(tester, await doneDay(partnerDone: false));
     expect(find.byKey(const ValueKey('today-reveal')), findsOneWidget);
-    expect(find.text('Bugünü birlikte tamamladınız.'), findsOneWidget);
+    expect(find.text('Bugün ikiniz de anlattınız.'), findsOneWidget);
     // The day's game is not on Today any more, whoever played it.
     expect(find.byKey(const ValueKey('today-row-game')), findsNothing);
     expect(find.byKey(const ValueKey('today-explore-cta')), findsNothing);
@@ -74,7 +74,7 @@ void main() {
   testWidgets('both done: both answers on Today and the conversation one tap '
       'away', (tester) async {
     await pumpRitualApp(tester, await doneDay(partnerDone: true));
-    expect(find.text('Bugünü birlikte tamamladınız.'), findsOneWidget);
+    expect(find.text('Bugün ikiniz de anlattınız.'), findsOneWidget);
     // The answers open inside the day's card, the path still under them.
     expect(
       find.descendant(
@@ -303,31 +303,28 @@ void main() {
     },
   );
 
-  testWidgets(
-    'state 0 is a waiting room: own answer first, then three small things',
-    (tester) async {
-      final env = RitualEnv(
-        session: TestSessions.solo(),
-        today: FakeTodayRepository(payload: Fixtures.todayPayload(solo: true)),
-      );
-      await env.init();
-      await pumpRitualApp(tester, env);
-      expect(find.text('Cevapla'), findsOneWidget);
-      expect(
-        find.text('Bugünün sorusunu şimdiden cevaplayabilirsin.'),
-        findsNothing,
-      );
-      expect(find.text('Bir buluşma fikri kaydet'), findsOneWidget);
-      expect(
-        find.text('Özel bir tarih ekle'),
-        findsOneWidget,
-      );
-      // No guilt copy while the partner has not joined.
-      expect(find.textContaining('bekliyor'), findsNothing);
-      await tester.ensureVisible(find.text('Davetini paylaş'));
-      await tester.tap(find.text('Davetini paylaş'));
-      await tester.pumpAndSettle();
-      expect(find.text('connect'), findsOneWidget);
-    },
-  );
+  testWidgets('state 0: own answer first, the invitation the one other thing', (
+    tester,
+  ) async {
+    final env = RitualEnv(
+      session: TestSessions.solo(),
+      today: FakeTodayRepository(payload: Fixtures.todayPayload(solo: true)),
+    );
+    await env.init();
+    await pumpRitualApp(tester, env);
+    expect(find.text('Cevapla'), findsOneWidget);
+    // No stand-in partner beside your face, and nothing else to pick.
+    expect(
+      find.byKey(const ValueKey('top-actions-empty-place')),
+      findsOneWidget,
+    );
+    expect(find.text('Bir buluşma fikri kaydet'), findsNothing);
+    // No guilt copy while the partner has not joined.
+    expect(find.textContaining('bekliyor'), findsNothing);
+    expect(find.textContaining('gelene kadar'), findsNothing);
+    await tester.ensureVisible(find.text('Sevgilini davet et'));
+    await tester.tap(find.text('Sevgilini davet et'));
+    await tester.pumpAndSettle();
+    expect(find.text('connect'), findsOneWidget);
+  });
 }

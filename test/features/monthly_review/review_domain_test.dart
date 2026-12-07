@@ -389,8 +389,8 @@ void main() {
       expect(cardOf(state(mine: const [], revealed: false)), isNull);
     });
 
-    test('the summary is descriptive: words, where you stood apart, the best '
-        'moment, the topic', () {
+    test('the summary is descriptive: where you stood apart, the topic; the '
+        'questions keep both answers', () {
       final s = state(
         mine: [
           heart('rsp_02', 5),
@@ -405,10 +405,14 @@ void main() {
         topic: 'rsp_02',
       );
       final sum = ReviewSummary.of(s, cardOf(s));
-      expect(sum.words.map((w) => w.text), ['Yoğun', 'Tatlı']);
       expect(sum.apart.map((i) => i.key), ['rsp_02']);
-      expect(sum.bestMoment!.theirs.body, 'Makarna');
       expect(sum.topic!.key, 'rsp_02');
+      final answered = answeredTogether(buildReveal(s));
+      expect(answered.map((e) => e.item.key), ['opn_01', 'opn_02', 'rsp_02']);
+      expect(
+        answered.map((e) => answerText(e.item, e.theirs)),
+        ['Tatlı', 'Makarna', 'Nadiren'],
+      );
       expect(
         ReviewSummary.of(state(mine: const [], theirs: const [], topic: 'none'))
             .topic,
@@ -703,6 +707,35 @@ void main() {
       );
     });
 
+    test('milestones gather under their year, in one run', () {
+      final groups = groupMementos(
+        buildMementos(
+          cards: [card(10)],
+          milestones: [
+            Milestone(
+              kind: MilestoneKind.dayCount,
+              date: DateTime.utc(2026, 6, 3),
+              value: 500,
+            ),
+            Milestone(
+              kind: MilestoneKind.anniversary,
+              date: DateTime.utc(2026, 4, 19),
+              value: 1,
+            ),
+            Milestone(
+              kind: MilestoneKind.storyStart,
+              date: DateTime.utc(2025, 4, 19),
+              value: 1,
+            ),
+          ],
+        ),
+      );
+      expect(
+        [for (final g in groups) (g.year, g.month, g.items.length)],
+        [(2026, 10, 1), (2026, null, 2), (2025, null, 1)],
+      );
+    });
+
     test('a month with no postcard leaves no hole, and nothing is counted', () {
       final list = buildMementos(cards: [card(10), card(8)]);
       expect(list, hasLength(2));
@@ -814,6 +847,54 @@ void main() {
         'starred': false,
       });
       expect(heart('rsp_02', 3, starred: true).toJson()['heart'], 3);
+    });
+  });
+
+  group('a keepsake keeps its question and both answers', () {
+    MonthlyCard card({String? topic}) => MonthlyCard.fromJson({
+      'id': 'c1',
+      'month': '2026-10-01',
+      'scene': 'lying',
+      'seal': 2,
+      'topic': topic,
+      'plan': const ['rsp_02', 'opn_02', 'opn_01', 'opn_12'],
+      'answers': const [
+        {'key': 'opn_01', 'mine': true, 'body': 'Huzur'},
+        {'key': 'opn_01', 'mine': false, 'body': 'Kahve'},
+        {'key': 'opn_02', 'mine': true, 'body': 'Kadıköy'},
+        {'key': 'opn_02', 'mine': false, 'body': 'Kahvaltı'},
+        {'key': 'rsp_02', 'mine': true, 'heart': 4},
+        {'key': 'rsp_02', 'mine': false, 'heart': 2},
+      ],
+    });
+
+    test('the answers are read as yours and theirs', () {
+      final c = card();
+      expect(c.myAnswers.map((a) => a.key), ['opn_01', 'opn_02', 'rsp_02']);
+      expect(c.theirAnswers.map((a) => a.body), ['Kahve', 'Kahvaltı', null]);
+      expect(cardEntries(c), hasLength(3));
+    });
+
+    test('the topic you chose leads, else the month\'s word', () {
+      expect(featuredEntry(card(topic: 'rsp_02'))!.item.key, 'rsp_02');
+      final word = featuredEntry(card())!;
+      expect(word.item.key, 'opn_01');
+      expect(answerText(word.item, word.mine), 'Huzur');
+      expect(answerText(word.item, word.theirs), 'Kahve');
+    });
+
+    test('an older card without answers has no question to show', () {
+      expect(
+        featuredEntry(
+          MonthlyCard(
+            id: 'c0',
+            month: DateTime.utc(2026, 9),
+            scene: 'lying',
+            seal: SealLevel.full,
+          ),
+        ),
+        isNull,
+      );
     });
   });
 }
