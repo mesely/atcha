@@ -61,7 +61,7 @@ void main() {
     final oldest = tester.getTopLeft(key('deck-2026-08')).dy;
     expect(older - newest, closeTo(110, 1));
     expect(oldest - older, closeTo(110, 1));
-    expect(find.textContaining('Her ayın bir sahnesi'), findsOneWidget);
+    expect(find.textContaining('Her ayın bir sahnesi'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

@@ -58,17 +58,6 @@ class PostcardDeckScreen extends ConsumerWidget {
             message: l10n.monthlyDeckEmpty,
           )
         else ...[
-          Align(
-            alignment: Alignment.centerLeft,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 290),
-              child: Text(
-                l10n.monthlyDeckLead,
-                style: AtType.small.copyWith(color: context.at.ivory2),
-              ),
-            ),
-          ),
-          const SizedBox(height: 10),
           PostcardDeck(
             cards: cards,
             left: ref.watch(myAvatarImageProvider),

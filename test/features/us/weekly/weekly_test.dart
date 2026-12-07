@@ -131,7 +131,7 @@ void main() {
       ),
     );
     await tester.pump();
-    expect(find.textContaining('Eşleştiğinizde haftanız'), findsOneWidget);
+    expect(find.textContaining('Partnerin katılınca haftanız'), findsOneWidget);
     await pumpScreen(
       tester,
       ProviderScope(
@@ -145,7 +145,7 @@ void main() {
       ),
     );
     await tester.pump();
-    expect(find.textContaining('Eşleştiğinizde haftanız'), findsNothing);
+    expect(find.textContaining('Partnerin katılınca haftanız'), findsNothing);
     expect(find.byType(ErrorState), findsOneWidget);
     expect(find.byType(SkeletonBox), findsNothing);
     expect(tester.takeException(), isNull);
@@ -172,7 +172,7 @@ void main() {
       expect(find.text('Ortak cevap'), findsOneWidget);
       // Counts, never shares: more equal answers is not "healthier".
       expect(find.text('14 Aynı'), findsOneWidget);
-      expect(find.text('4 Açık uçlu'), findsOneWidget);
+      expect(find.text('4 Yazılı'), findsOneWidget);
       expect(find.textContaining('%'), findsNothing);
       expect(find.textContaining('benzerlik'), findsNothing);
       expect(find.byType(SwitchListTile), findsNothing);
@@ -225,10 +225,7 @@ void main() {
     expect(tester.takeException(), isNull);
     // A week that has not started says so in words: no zeros, no empty bar.
     expect(find.byKey(const ValueKey('week-quiet')), findsOneWidget);
-    expect(
-      find.text('Bu haftanın ilk ortak anı burada görünecek.'),
-      findsOneWidget,
-    );
+    expect(find.text('Bu hafta henüz bir şey yok.'), findsOneWidget);
     expect(find.text('0'), findsNothing);
     expect(find.textContaining('%'), findsNothing);
     expect(find.byType(WeeklyAlignment), findsNothing);

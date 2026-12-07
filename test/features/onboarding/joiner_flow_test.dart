@@ -44,10 +44,7 @@ void main() {
   void expectCodeEntryFirst() {
     expect(find.byType(EnterCodePanel), findsOneWidget);
     expect(find.byType(InvitePanel), findsNothing);
-    expect(
-      find.text('Eşinizin gönderdiği 8 karakterlik kodu yazın.'),
-      findsOneWidget,
-    );
+    expect(find.text('Partnerinin gönderdiği kodu yaz.'), findsOneWidget);
   }
 
   testWidgets('welcome → auth → name → "Davet kodum var" → code entry, '
@@ -84,7 +81,7 @@ void main() {
     await tester.enterText(find.byType(TextField), 'h3lalx9q');
     await settle(tester);
     expect(
-      find.text('Hilal size bir soru bıraktı.', findRichText: true),
+      find.text('Hilal sana bir soru bıraktı.', findRichText: true),
       findsOneWidget,
     );
     await tester.tap(find.text('Katıl'));
@@ -184,7 +181,7 @@ void main() {
       prefs: {'onboarding.connect_intent': 'enter'},
     );
     await nameStep(tester);
-    await tester.tap(find.text('Eşimi ben davet edeyim'));
+    await tester.tap(find.text('Partnerimi ben davet edeyim'));
     await settle(tester);
     expect(find.byType(InvitePanel), findsOneWidget);
     expect(fakes.prefs.getString('onboarding.connect_intent'), isNull);
@@ -208,7 +205,7 @@ void main() {
     expect(router.state.uri.path, Routes.connect);
     expectCodeEntryFirst();
     expect(fakes.couple.created, 0);
-    // Used up: a later "Eşinizi davet edin" opens the invite half.
+    // Used up: a later "Partnerini davet et" opens the invite half.
     expect(fakes.prefs.getString('onboarding.connect_intent'), isNull);
   });
 
@@ -249,7 +246,7 @@ void main() {
       findsNothing,
     );
     expect(
-      find.text('Hilal size bir soru bıraktı.', findRichText: true),
+      find.text('Hilal sana bir soru bıraktı.', findRichText: true),
       findsOneWidget,
     );
   });

@@ -1,13 +1,10 @@
 import 'package:atcha/app/top_actions.dart';
 import 'package:atcha/core/storage/preferences.dart';
 import 'package:atcha/design/art/art.dart';
-import 'package:atcha/design/atolye/atolye.dart' show AtObject;
 import 'package:atcha/design/tokens.dart';
-import 'package:atcha/features/guides/domain/guide.dart';
 import 'package:atcha/features/inbox/presentation/inbox_providers.dart';
 import 'package:atcha/features/personalization/personalization_screen.dart';
 import 'package:atcha/features/play/domain/pack_catalog.dart';
-import 'package:atcha/features/play/presentation/hub/hub_cards.dart';
 import 'package:atcha/features/play/presentation/hub/theme_providers.dart';
 import 'package:atcha/features/play/presentation/themes_screen.dart';
 import 'package:atcha/features/session/domain/session_snapshot.dart';
@@ -150,40 +147,5 @@ void main() {
     expect(profile.right, lessThanOrEqualTo(393 - 24));
     expect(bell.center.dx, lessThan(profile.center.dx));
     expect(tester.takeException(), isNull);
-  });
-  testWidgets('journey cover appears before opening and card grows at 2x', (
-    tester,
-  ) async {
-    final guide = GuideSummary.fromJson(const {
-      'id': 'g_v103_once_anla',
-      'category': 'communication',
-      'title': {'tr': 'Önce birbirimizi anlayalım'},
-      'subtitle': {'tr': 'Kısa bir sohbetle aynı yerden başlayın.'},
-      'minutes': 10,
-      'step_count': 4,
-    });
-    await pumpScreen(
-      tester,
-      Scaffold(
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: GuideCard(guide: guide, onPressed: () {}),
-          ),
-        ),
-      ),
-      device: AtchaDevice.small.withHeight(1200),
-      textScale: 2,
-      forGolden: true,
-    );
-    await settleImages(tester, finishArtFade: true);
-    // The journey's paper-cut object is stuck on the card's corner.
-    expect(find.byType(AtObject), findsOneWidget);
-    expect(tester.takeException(), isNull);
-    await expectLater(
-      find.byType(MaterialApp),
-      matchesGoldenFile('goldens/journey_text2x.png'),
-    );
-    debugDisableShadows = true;
   });
 }

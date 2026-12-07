@@ -230,7 +230,7 @@ class _SealedStrip extends StatelessWidget {
     return Semantics(
       container: true,
       liveRegion: true,
-      label: '$title. $body',
+      label: body.isEmpty ? title : '$title. $body',
       excludeSemantics: true,
       child: Container(
         padding: const EdgeInsets.all(14),
@@ -254,8 +254,10 @@ class _SealedStrip extends StatelessWidget {
                       color: at.ink,
                     ),
                   ),
-                  const SizedBox(height: 2),
-                  Text(body, style: AtType.cap.copyWith(color: at.ink2)),
+                  if (body.isNotEmpty) ...[
+                    const SizedBox(height: 2),
+                    Text(body, style: AtType.cap.copyWith(color: at.ink2)),
+                  ],
                 ],
               ),
             ),

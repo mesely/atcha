@@ -112,9 +112,13 @@ class RitualEnv {
     ...extra,
   ];
 
-  /// [child] in a provider scope, for `pumpScreen` renders.
-  Widget scope(Widget child) =>
-      ProviderScope(overrides: overrides, retry: (_, _) => null, child: child);
+  /// [child] in a provider scope, for `pumpScreen` renders; [more] adds
+  /// overrides for this render only (the couple's faces, say).
+  Widget scope(Widget child, {List<Override> more = const []}) => ProviderScope(
+    overrides: [...overrides, ...more],
+    retry: (_, _) => null,
+    child: child,
+  );
 }
 
 /// Today inside a stand-in for the app shell's bottom navigation, so the

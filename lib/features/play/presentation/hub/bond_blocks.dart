@@ -16,7 +16,6 @@ import '../../domain/suggestion_reasons.dart';
 import '../../domain/topic_bond.dart';
 import '../play_format.dart';
 import 'atolye_looks.dart';
-import 'explore_time_chips.dart';
 import 'game_start.dart';
 import 'paper_bits.dart';
 import 'theme_providers.dart';
@@ -31,18 +30,11 @@ String bondStageName(AppLocalizations l10n, BondStage stage) => switch (stage) {
   BondStage.deepBond => l10n.bondStageDeepBond,
 };
 
-/// What is left to the next stage, said to invite one more round; at the
-/// deepest stage, what you have reached.
-String bondNextText(AppLocalizations l10n, TopicBond bond) {
-  final next = bond.nextStage;
-  if (next == null) return l10n.bondDeepest;
-  return l10n.bondRemaining(bond.remaining);
-}
-
 /// Keşfet's "Sıradaki adım" (the board's `kesfet-top`): a taped paper with
-/// the topic's stage on its left (the pair in its place, under an arch), the
-/// topic's name, the stars of the couple's bond and what is left to the next
-/// one, one tap to play it, and two quiet links: why this, and less of it.
+/// the topic's stage on its left (the pair in its place, under an arch; a
+/// smaller arch on a narrow phone), the topic's name, the stars of the
+/// couple's bond with the stage they stand for ("Güven aşaması"), a quiet
+/// "Neden bu?" beside them, and one full-width button under it all to play.
 class BondHero extends ConsumerStatefulWidget {
   const BondHero({super.key, required this.locked, this.after});
 
@@ -110,7 +102,6 @@ class _BondHeroState extends ConsumerState<BondHero> {
   Widget build(BuildContext context) {
     final packs = ref.watch(packCatalogProvider).value?.packs ?? const [];
     final together = ref.watch(topicBondsProvider).value ?? const {};
-    final time = ref.watch(exploreTimeProvider);
     final after = _after ?? widget.after;
     final fresh = [
       for (final p in packs)
@@ -122,7 +113,6 @@ class _BondHeroState extends ConsumerState<BondHero> {
       now: ref.watch(clockProvider)(),
       after: after,
       nudge: _nudge,
-      time: time,
     );
     if (suggestion == null) return const SizedBox.shrink();
     final l10n = context.l10n;
@@ -130,7 +120,6 @@ class _BondHeroState extends ConsumerState<BondHero> {
     final topic = localized(context, suggestion.pack.title);
     final stage = bondStageName(l10n, suggestion.bond.stage);
     final game = localized(context, suggestion.game.title);
-    final count = suggestion.game.roundSize;
     final look = topicLook(suggestion.pack.id);
     final lead = after == null
         ? null
@@ -143,12 +132,35 @@ class _BondHeroState extends ConsumerState<BondHero> {
 
     final card = LayoutBuilder(
       builder: (context, c) {
-        // Large text or a narrow window: the words take the card, and the
-        // stage (art) yields.
+        // A narrow window keeps the pair on a smaller stage; at large text
+        // the words take the card and the stage yields.
         final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
-        final staged = c.maxWidth >= 330 && scale <= 1.3;
+        final staged = scale <= 1.3;
+        final wide = c.maxWidth >= 330;
+        // "Neden bu?" sits with the topic it explains, away from the button;
+        // "Daha az göster" lives in its sheet (the topics are right below
+        // for another pick).
+        final why = Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AtIcon(AtIcons.info, size: 16, color: at.ink2),
+            const SizedBox(width: 6),
+            AtLink(
+              l10n.bondWhy,
+              key: const ValueKey('bond-why'),
+              onPaper: true,
+              onPressed: () => showBondWhy(
+                context,
+                suggestion: suggestion,
+                after: lead,
+                onAnother: _busy ? null : another,
+              ),
+            ),
+          ],
+        );
         final texts = Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
             Text(
               topic,
@@ -166,104 +178,69 @@ class _BondHeroState extends ConsumerState<BondHero> {
                   size: 14,
                   onPaper: true,
                 ),
-                Text(stage, style: AtType.cap.copyWith(color: at.ink2)),
+                // The stars are the level; the words name it.
+                Text(
+                  l10n.bondStageLine(stage),
+                  style: AtType.cap.copyWith(color: at.ink2),
+                ),
               ],
             ),
-            const SizedBox(height: 8),
-            Text(
-              bondNextText(l10n, suggestion.bond),
-              style: AtType.small.copyWith(color: at.ink2),
-            ),
-            const SizedBox(height: 16),
-            AtButton(
-              key: const ValueKey('bond-play'),
-              label: l10n.bondPlayNow,
-              semanticLabel:
-                  '${l10n.bondPlayNow}. ${l10n.bondPlaying(game, count)}',
-              small: true,
-              onPressed: _busy ? null : () => _play(suggestion),
-            ),
+            const SizedBox(height: 4),
+            why,
           ],
         );
-        final links = Padding(
-          padding: const EdgeInsets.fromLTRB(22, 0, 22, 2),
-          child: Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  AtIcon(AtIcons.info, size: 16, color: at.ink2),
-                  const SizedBox(width: 6),
-                  AtLink(
-                    l10n.bondWhy,
-                    key: const ValueKey('bond-why'),
-                    onPaper: true,
-                    onPressed: () => showBondWhy(
-                      context,
-                      suggestion: suggestion,
-                      after: lead,
-                      onAnother: _busy ? null : another,
-                    ),
-                  ),
-                ],
-              ),
-              AtLink(
-                l10n.bondLess,
-                key: const ValueKey('bond-another'),
-                onPaper: true,
-                onPressed: _busy ? null : another,
-              ),
-            ],
-          ),
+        // The one primary action of the page: the card's full width, at the
+        // bottom of the card, where the thumb is.
+        final play = AtButton(
+          key: const ValueKey('bond-play'),
+          label: l10n.bondPlayNow,
+          semanticLabel: '${l10n.bondPlayNow}. $game',
+          onPressed: _busy ? null : () => _play(suggestion),
         );
         return Semantics(
           container: true,
           child: AtPaper(
-            padding: EdgeInsets.zero,
+            padding: EdgeInsets.fromLTRB(
+              staged ? 18 : 22,
+              staged ? 18 : 22,
+              staged ? 18 : 22,
+              18,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (staged)
                   Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(18, 18, 0, 18),
-                        child: AtStage(
-                          arch: true,
-                          radius: 18,
-                          width: 128,
-                          height: 200,
-                          wall: at.hue(AtHue.cini).felt,
-                          floor: const Color(0x33000000),
-                          sceneHeightFactor: .92,
-                          sceneBottomFactor: .04,
-                          scene: SizedBox.expand(
-                            child: Image.asset(
-                              look.scene.asset,
-                              fit: BoxFit.contain,
-                              gaplessPlayback: true,
-                              excludeFromSemantics: true,
-                            ),
+                      AtStage(
+                        arch: true,
+                        radius: wide ? 18 : 14,
+                        width: wide ? 112 : 76,
+                        height: wide ? 160 : 112,
+                        wall: at.hue(AtHue.cini).felt,
+                        floor: const Color(0x33000000),
+                        sceneHeightFactor: .92,
+                        sceneBottomFactor: .04,
+                        scene: SizedBox.expand(
+                          // Keyed by the picture: another topic's scene never
+                          // lingers while this one's decodes.
+                          child: Image.asset(
+                            look.scene.asset,
+                            key: ValueKey(look.scene.asset),
+                            fit: BoxFit.contain,
+                            gaplessPlayback: true,
+                            excludeFromSemantics: true,
                           ),
                         ),
                       ),
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(18, 22, 20, 6),
-                          child: texts,
-                        ),
-                      ),
+                      SizedBox(width: wide ? 18 : 14),
+                      Expanded(child: texts),
                     ],
                   )
                 else
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(22, 22, 22, 6),
-                    child: texts,
-                  ),
-                links,
+                  texts,
+                const SizedBox(height: 18),
+                play,
               ],
             ),
           ),
@@ -309,8 +286,8 @@ Future<void> showBondWhy(
 }
 
 /// The content of the "Neden bu?" sheet: the title with its
-/// italic word and the pair beside it, the sentence, the reasons as icon-tile
-/// rows, "Anladım" and "Daha az göster".
+/// italic word and the pair beside it, the reasons as icon-tile rows,
+/// "Anladım" and "Daha az göster".
 class BondWhyBody extends StatelessWidget {
   const BondWhyBody({super.key, required this.reasons, this.onAnother});
 
@@ -328,7 +305,7 @@ class BondWhyBody extends StatelessWidget {
       ),
       SuggestionSignal.nearNext => (
         l10n.bondWhyNearTitle,
-        l10n.bondRemaining(r.remaining),
+        l10n.bondWhyNearDetail(bondStageName(l10n, r.stage!)),
       ),
       SuggestionSignal.started => (
         l10n.bondWhyStartedTitle,
@@ -346,10 +323,6 @@ class BondWhyBody extends StatelessWidget {
         l10n.bondWhyVarietyTitle,
         l10n.bondWhyVarietyDetail,
       ),
-      SuggestionSignal.fitsTime => (
-        l10n.bondWhyTimeTitle,
-        l10n.bondWhyTimeDetail(r.minutes),
-      ),
     };
   }
 
@@ -360,7 +333,6 @@ class BondWhyBody extends StatelessWidget {
     SuggestionSignal.fresh => (AtIcons.sprout, AtHue.sage),
     SuggestionSignal.deepest => (AtIcons.heart, AtHue.nar),
     SuggestionSignal.variety => (AtIcons.shuffle, AtHue.lav),
-    SuggestionSignal.fitsTime => (AtIcons.clock, AtHue.cini),
   };
 
   @override
@@ -400,8 +372,6 @@ class BondWhyBody extends StatelessWidget {
             const LoveFigure(AtchaLove.point, height: 96, settle: false),
           ],
         ),
-        const SizedBox(height: 8),
-        Text(l10n.bondWhyLead, style: AtType.small.copyWith(color: at.ink2)),
         const SizedBox(height: 8),
         for (final r in reasons)
           _ReasonRow(
@@ -539,7 +509,6 @@ class _NextBondCardState extends ConsumerState<NextBondCard> {
       now: ref.watch(clockProvider)(),
       after: widget.after,
       excluding: widget.after,
-      time: ref.watch(exploreTimeProvider),
     );
     if (s == null) return const SizedBox.shrink();
     final l10n = context.l10n;
@@ -555,25 +524,11 @@ class _NextBondCardState extends ConsumerState<NextBondCard> {
           TopicMedal(s.pack.id, size: 52),
           const SizedBox(width: 14),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AtEyebrow(l10n.bondKeepGoing),
-                const SizedBox(height: 2),
-                Text(
-                  l10n.bondNextTopic(topic),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AtType.rowTitle.copyWith(color: at.ivory),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  bondNextText(l10n, s.bond),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AtType.cap.copyWith(color: at.ivory3),
-                ),
-              ],
+            child: Text(
+              l10n.bondNextTopic(topic),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: AtType.rowTitle.copyWith(color: at.ivory),
             ),
           ),
           const SizedBox(width: 8),
@@ -590,8 +545,8 @@ class _NextBondCardState extends ConsumerState<NextBondCard> {
 }
 
 /// A topic's bond on its own page (the board's `konu` panel): the five stages
-/// as five stars, each with its name (the one you are in is lit and bright),
-/// and a line that says the stars are not a grade. At large text the names
+/// as five stars, each with its name (the one you are in is lit and bright).
+/// At large text the names
 /// would not fit five across, so the panel falls back to the stars and the
 /// stage you are in.
 class BondSummary extends ConsumerWidget {
@@ -611,9 +566,7 @@ class BondSummary extends ConsumerWidget {
     final stages = [for (final s in BondStage.values) bondStageName(l10n, s)];
     return Semantics(
       container: true,
-      label:
-          '${l10n.bondStageLine(bondStageName(l10n, bond.stage))}. '
-          '${bondNextText(l10n, bond)}',
+      label: l10n.bondStageLine(bondStageName(l10n, bond.stage)),
       excludeSemantics: true,
       child: AtFelt(
         key: const ValueKey('bond-summary'),
@@ -658,12 +611,6 @@ class BondSummary extends ConsumerWidget {
                 ),
               ),
             ],
-            const SizedBox(height: 10),
-            Text(
-              l10n.bondStarsCaption,
-              textAlign: TextAlign.center,
-              style: AtType.cap.copyWith(color: at.ivory2),
-            ),
           ],
         ),
       ),

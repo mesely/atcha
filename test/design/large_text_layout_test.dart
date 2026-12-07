@@ -1,11 +1,8 @@
 import 'package:atcha/features/couple/domain/invite.dart';
 import 'package:atcha/features/couple/presentation/widgets/invite_views.dart';
-import 'package:atcha/features/guides/domain/guide.dart';
 import 'package:atcha/features/memories/domain/memory.dart';
 import 'package:atcha/features/memories/presentation/widgets/memory_mosaic.dart';
 import 'package:atcha/features/onboarding/presentation/widgets/flow_layout.dart';
-import 'package:atcha/features/play/presentation/hub/hub_cards.dart';
-import 'package:atcha/features/play/presentation/hub/hub_sections.dart';
 import 'package:atcha/features/question/presentation/widgets/answer_composer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderParagraph;
@@ -20,57 +17,6 @@ import '../helpers/pump.dart';
 void main() {
   for (final scale in [1.0, 2.0]) {
     group('${scale}x text, 360 pt', () {
-      testWidgets('guide shelf sizes to its tallest card', (tester) async {
-        final guides = [
-          for (final (i, title) in [
-            'Üç güzel şey',
-            'Gün sonu sohbeti ve küçük bir teşekkür',
-          ].indexed)
-            GuideSummary.fromJson({
-              'id': 'g-$i',
-              'category': 'appreciation',
-              'title': {'tr': title},
-              'subtitle': const {
-                'tr':
-                    'Bu haftadan birbirinize üç küçük şey anlatın, '
-                    'acele etmeden.',
-              },
-              'intro': const {'tr': ''},
-              'minutes': 10,
-              'tone': 'light',
-              'art': '',
-              'step_count': 4,
-              'active_session': i == 1 ? 's-1' : null,
-            }),
-        ];
-        await pumpScreen(
-          tester,
-          ProviderScope(
-            child: Scaffold(
-              body: SingleChildScrollView(
-                child: ShelfOrGrid(
-                  side: 24,
-                  itemWidth: 300,
-                  equalHeight: true,
-                  children: [
-                    for (final g in guides)
-                      GuideCard(guide: g, onPressed: () {}),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          device: AtchaDevice.small,
-          textScale: scale,
-        );
-        expect(tester.takeException(), isNull);
-        final heights = tester
-            .widgetList<GuideCard>(find.byType(GuideCard))
-            .map((w) => tester.getSize(find.byWidget(w)).height)
-            .toSet();
-        // Stretched to the tallest: every card has the same height.
-        expect(heights, hasLength(1));
-      });
 
       testWidgets('invite paper keeps link, expiry and share readable', (
         tester,

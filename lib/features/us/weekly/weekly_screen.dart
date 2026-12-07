@@ -14,10 +14,16 @@ import 'week_rhythm.dart';
 import 'weekly_data.dart';
 import 'weekly_shared_insights.dart';
 
-String weekRange(BuildContext c, DateTime start) {
+String weekRange(BuildContext c, DateTime start, {bool long = false}) {
   final locale = Localizations.localeOf(c).toString();
   final end = start.add(const Duration(days: 6));
-  return '${DateFormat('d MMM', locale).format(start)} – ${DateFormat('d MMM', locale).format(end)}';
+  // [long]: the months in full ("28 Eylül – 4 Ekim"), and once when the
+  // week stays in one month ("5 – 11 Ekim").
+  final day = DateFormat(long ? 'd MMMM' : 'd MMM', locale);
+  if (long && start.month == end.month) {
+    return '${start.day} – ${day.format(end)}';
+  }
+  return '${day.format(start)} – ${day.format(end)}';
 }
 
 String weekTitle(BuildContext c, Object? title, [String fallback = '']) {

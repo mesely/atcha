@@ -330,7 +330,7 @@ void main() {
       );
       await pumpSpace(tester, kit, const MemoriesScreen());
       expect(find.text('Geçmiş'), findsOneWidget, reason: 'the page title');
-      expect(find.text('Birlikte biriktirdikleriniz.'), findsOneWidget);
+      expect(find.text('Birlikte biriktirdikleriniz.'), findsNothing);
       expect(find.text('2024'), findsOneWidget, reason: 'the year header');
       // A plate speaks its title and day (the plate shows the date only).
       expect(
@@ -364,7 +364,7 @@ void main() {
       final kit = SpaceKit();
       await pumpSpace(tester, kit, const MemoriesScreen());
       expect(find.byKey(const ValueKey('memories-add')), findsOneWidget);
-      expect(find.text('BİR AN EKLEYİN'), findsOneWidget);
+      expect(find.text('ANI EKLE'), findsOneWidget);
       expect(
         find.text(memorySuggestion('tr', DateTime(2026, 10, 2, 10))),
         findsOneWidget,

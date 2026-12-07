@@ -129,8 +129,8 @@ class StarRow extends StatelessWidget {
 }
 
 /// A topic as the board cuts it from paper (`_topic_tile`): the pair's
-/// medallion on a tile in the topic's tint (its corners are the topic's
-/// shape), the name in the serif under it, and the five stars of the couple's
+/// medallion on a tile in the topic's tint, the name in the serif under it
+/// (on up to [nameLines] lines, one size), and the five stars of the couple's
 /// bond. A locked topic wears the lock on the tile's corner.
 class TopicTile extends StatelessWidget {
   const TopicTile({
@@ -140,6 +140,9 @@ class TopicTile extends StatelessWidget {
     this.bond,
     this.width = 104,
     this.shape,
+    this.nameLines = 1,
+    this.holdLines = false,
+    this.started = false,
   });
 
   final ThemePack pack;
@@ -149,14 +152,23 @@ class TopicTile extends StatelessWidget {
   final TopicBond? bond;
   final double width;
 
-  /// The tile's cut. Null: the topic's own; the shelf and the grid give them
-  /// in turn (an oval, a square, an oval ...) so the page stays balanced.
+  /// The tile's cut. Null: the topic's own; the shelf and the grid give
+  /// every tile [cut], so a row of topics reads as one set.
   final TopicShape? shape;
 
-  /// The cut of the tile at [index] in a shelf or a grid: ovals and squares
-  /// in turn.
-  static TopicShape shapeAt(int index) =>
-      index.isEven ? TopicShape.pill : TopicShape.rounded;
+  /// The most lines the name may take (see [topicNameLines]).
+  final int nameLines;
+
+  /// The name keeps the height of [nameLines] even when it is shorter, so
+  /// the stars of a grid's row sit at one height.
+  final bool holdLines;
+
+  /// A topic the two of you are in the middle of: a small "Devam" tag on the
+  /// tile's corner sets it apart from the ones still to discover.
+  final bool started;
+
+  /// The one cut of a topic tile on a shelf or in a grid.
+  static const TopicShape cut = TopicShape.rounded;
 
   static const double height = 112;
   static const double medal = 84;
@@ -198,12 +210,18 @@ class TopicTile extends StatelessWidget {
                   child: _Medal(packId: pack.id, size: medal),
                 ),
                 if (pack.locked)
-                  const Positioned(right: 4, top: 4, child: LockDot()),
+                  const Positioned(right: 4, top: 4, child: LockDot())
+                else if (started)
+                  const Positioned(left: -6, top: -9, child: _StartedTag()),
               ],
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(2, 10, 2, 4),
-              child: _TopicName(title: title, width: width - 4),
+              child: _TopicName(
+                title: title,
+                lines: nameLines,
+                hold: holdLines,
+              ),
             ),
             if (bond != null)
               Padding(
@@ -211,6 +229,36 @@ class TopicTile extends StatelessWidget {
                 child: StarRow(lit, hue: look.hue, size: 11),
               ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "Devam": a dark tag on a started topic's tile, in the paper's cream, so it
+/// reads on every tint.
+class _StartedTag extends StatelessWidget {
+  const _StartedTag();
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    return ExcludeSemantics(
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(8, 3, 9, 4),
+        decoration: BoxDecoration(
+          color: at.ink,
+          borderRadius: BorderRadius.circular(999),
+        ),
+        child: Text(
+          context.l10n.themesStartedTag,
+          textScaler: TextScaler.noScaling,
+          style: AtType.cap.copyWith(
+            fontSize: 11,
+            height: 14 / 11,
+            fontWeight: FontWeight.w700,
+            color: at.paper,
+          ),
         ),
       ),
     );
@@ -309,52 +357,48 @@ class _Medal extends StatelessWidget {
   }
 }
 
-/// A topic's name in the serif, on one line: a long name is set a little
-/// smaller to fit (never below 80 %) and then ends in an ellipsis, so every
-/// row of stars sits at one height whatever the names. The tile's semantics
-/// carry the whole name.
+/// A topic's name in the serif at one size, on up to [lines] lines: a long
+/// name wraps (never set smaller, never cut while the lines are enough). With
+/// [hold] the box is [lines] tall whatever the name (a grid's row, whose
+/// stars line up); without, the stars follow right under it (a shelf). The
+/// tile's semantics carry the whole name.
 class _TopicName extends StatelessWidget {
-  const _TopicName({required this.title, required this.width});
+  const _TopicName({
+    required this.title,
+    required this.lines,
+    required this.hold,
+  });
 
   final String title;
-  final double width;
+  final int lines;
+  final bool hold;
 
   @override
   Widget build(BuildContext context) {
     final scaler = AtchaType.displayScaler(context);
-    final base = AtType.lead.copyWith(fontSize: 17, height: 20 / 17);
-    final painter = TextPainter(
-      text: TextSpan(text: title, style: base),
-      textDirection: TextDirection.ltr,
+    final text = Text(
+      title,
+      maxLines: lines,
+      overflow: TextOverflow.ellipsis,
+      style: _topicNameStyle.copyWith(color: context.at.ivory),
       textScaler: scaler,
-      maxLines: 1,
-    )..layout();
-    final natural = painter.width;
-    painter.dispose();
-    final k = natural <= width ? 1.0 : (width / natural).clamp(.8, 1.0);
-    return SizedBox(
-      height: scaler.scale(20),
-      child: Text(
-        title,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: base.copyWith(fontSize: 17 * k, color: context.at.ivory),
-        textScaler: scaler,
-      ),
     );
+    if (!hold) return text;
+    return SizedBox(height: scaler.scale(20) * lines, child: text);
   }
 }
+
+final _topicNameStyle = AtType.lead.copyWith(fontSize: 17, height: 20 / 17);
 
 /// The lines a topic's name takes in a tile of [width]: the longest of
 /// [titles] decides (for a grid of tiles whose names may wrap, as the topic
 /// choice of a game's page does).
 int topicNameLines(BuildContext context, List<String> titles, double width) {
-  final style = AtType.lead.copyWith(fontSize: 17, height: 20 / 17);
   final scaler = AtchaType.displayScaler(context);
   var most = 1;
   for (final t in titles) {
     final p = TextPainter(
-      text: TextSpan(text: t, style: style),
+      text: TextSpan(text: t, style: _topicNameStyle),
       textDirection: TextDirection.ltr,
       textScaler: scaler,
       maxLines: 2,
@@ -365,9 +409,11 @@ int topicNameLines(BuildContext context, List<String> titles, double width) {
   return most;
 }
 
-/// Topics in a row you can scroll sideways (Keşfet's "Konular"): the board's
-/// 104 pt tiles, the last one half out of the page.
-class TopicShelf extends StatelessWidget {
+/// Topics in a row you can scroll sideways (Keşfet's "Konular"): tiles of one
+/// cut and one width on every phone ([TopicShelf.tile], the width of a topic
+/// on a game's page too); a narrow screen shows fewer of them and the row
+/// scrolls, so a tile never grows to fill the space.
+class TopicShelf extends StatefulWidget {
   const TopicShelf({
     super.key,
     required this.packs,
@@ -381,47 +427,151 @@ class TopicShelf extends StatelessWidget {
   final ValueChanged<ThemePack> onSelected;
   final double side;
 
+  static const double _gap = 12;
+
+  /// The one width of a topic tile on a shelf and on a game's page.
+  static const double tile = 96;
+
+  /// The width at large text, where a name needs the room.
+  static const double tileLarge = 140;
+
+  /// The part of the shelf's right edge a tile only peeks into, when the
+  /// row is scrolled to its start: from where the first tile that does not
+  /// fit begins to the edge. Zero when the row fits, or when the cut falls
+  /// in a gap (no tile is cut, so none fades).
+  static double peekWidth({
+    required double viewport,
+    required double side,
+    required double tileWidth,
+    required int count,
+  }) {
+    final content =
+        side * 2 + count * tileWidth + math.max(0, count - 1) * _gap;
+    if (content <= viewport + .5) return 0;
+    for (var i = 0; i < count; i++) {
+      final start = side + i * (tileWidth + _gap);
+      final end = start + tileWidth;
+      if (end > viewport + .5) {
+        return start < viewport ? viewport - start : 0;
+      }
+    }
+    return 0;
+  }
+
+  @override
+  State<TopicShelf> createState() => _TopicShelfState();
+}
+
+class _TopicShelfState extends State<TopicShelf> {
+  final _scroll = ScrollController();
+
+  /// Whether there is still a tile beyond the right edge.
+  final _more = ValueNotifier<bool>(true);
+
+  @override
+  void initState() {
+    super.initState();
+    _scroll.addListener(_track);
+  }
+
+  void _track() {
+    if (!_scroll.hasClients) return;
+    final p = _scroll.position;
+    _more.value = p.maxScrollExtent - p.pixels > .5;
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    _more.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final big = MediaQuery.textScalerOf(context).scale(12) / 12 >= 1.4;
-    final width = big ? 140.0 : 104.0;
-    return SingleChildScrollView(
+    final width = big ? TopicShelf.tileLarge : TopicShelf.tile;
+    final side = widget.side;
+    final row = SingleChildScrollView(
+      controller: _scroll,
       scrollDirection: Axis.horizontal,
       padding: EdgeInsets.symmetric(horizontal: side),
       clipBehavior: Clip.none,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final (i, p) in packs.indexed) ...[
-            if (i > 0) const SizedBox(width: 12),
+          for (final (i, p) in widget.packs.indexed) ...[
+            if (i > 0) const SizedBox(width: TopicShelf._gap),
             TopicTile(
               key: ValueKey('topic-${p.id}'),
               pack: p,
-              bond: bondOf(p),
+              bond: widget.bondOf(p),
               width: width,
-              shape: TopicTile.shapeAt(i),
-              onPressed: () => onSelected(p),
+              shape: TopicTile.cut,
+              nameLines: 2,
+              onPressed: () => widget.onSelected(p),
             ),
           ],
         ],
       ),
     );
+    return LayoutBuilder(
+      builder: (context, c) {
+        final viewport = c.maxWidth;
+        final peek = TopicShelf.peekWidth(
+          viewport: viewport,
+          side: side,
+          tileWidth: width,
+          count: widget.packs.length,
+        );
+        // Only a tile cut by the edge fades out there (its art says there is
+        // more, its name is never read cut off); a row that fits, or a tile
+        // shown whole, keeps its colour.
+        // (The mask stays in the tree either way, so the row keeps its
+        // scroll as the fade comes and goes.)
+        final from = 1 - peek / viewport;
+        return ValueListenableBuilder<bool>(
+          valueListenable: _more,
+          child: row,
+          builder: (context, more, child) {
+            final fade = more && peek > 0;
+            return ShaderMask(
+              blendMode: BlendMode.dstIn,
+              shaderCallback: (bounds) => LinearGradient(
+                colors: [
+                  const Color(0xFFFFFFFF),
+                  const Color(0xFFFFFFFF),
+                  fade ? const Color(0x00FFFFFF) : const Color(0xFFFFFFFF),
+                ],
+                stops: [0, fade ? from : 1, 1],
+              ).createShader(bounds),
+              child: child,
+            );
+          },
+        );
+      },
+    );
   }
 }
 
-/// All the topics, three across (two at large text), a short last row in the
-/// middle (never a hole at the end of the grid).
+/// All the topics, three across (two at large text), in reading order: a
+/// short last row starts at the left like every other row. One cut for every
+/// tile; names wrap to two lines rather than shrink.
 class TopicGrid extends StatelessWidget {
   const TopicGrid({
     super.key,
     required this.packs,
     required this.bondOf,
     required this.onSelected,
+    this.started = false,
   });
 
   final List<ThemePack> packs;
   final TopicBond Function(ThemePack) bondOf;
   final ValueChanged<ThemePack> onSelected;
+
+  /// The grid of the topics you began: each tile wears its "Devam" tag.
+  final bool started;
 
   /// How many tiles sit across a row of [width]: three (four on a wide
   /// window), two when large text would break a name inside itself.
@@ -436,14 +586,21 @@ class TopicGrid extends StatelessWidget {
       builder: (context, c) {
         final columns = columnsFor(context, c.maxWidth);
         const gap = 14.0;
-        final cell = (c.maxWidth - gap * (columns - 1)) / columns;
-        return BalancedGrid(
-          columns: columns,
-          minTileWidth: 72,
+        // A hair under the exact cell, so three always fit on a row.
+        final cell = ((c.maxWidth - gap * (columns - 1)) / columns)
+            .floorToDouble();
+        // Each row's names take the lines its longest one needs, so a row of
+        // short names stays short and the stars of a row line up.
+        final rowLines = <int>[
+          for (var i = 0; i < packs.length; i += columns)
+            topicNameLines(context, [
+              for (final p in packs.skip(i).take(columns))
+                localized(context, p.title),
+            ], cell),
+        ];
+        return Wrap(
           spacing: gap,
           runSpacing: 22,
-          evenRows: true,
-          partialRow: PartialRow.center,
           children: [
             for (final (i, p) in packs.indexed)
               TopicTile(
@@ -451,7 +608,10 @@ class TopicGrid extends StatelessWidget {
                 pack: p,
                 bond: bondOf(p),
                 width: cell,
-                shape: TopicTile.shapeAt(i),
+                shape: TopicTile.cut,
+                nameLines: rowLines[i ~/ columns],
+                holdLines: true,
+                started: started,
                 onPressed: () => onSelected(p),
               ),
           ],

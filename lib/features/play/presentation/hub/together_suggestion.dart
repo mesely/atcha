@@ -12,12 +12,14 @@ import '../../../guides/presentation/guide_providers.dart';
 import '../play_format.dart';
 import '../together_places_screen.dart';
 import 'atolye_looks.dart';
+import 'paper_bits.dart';
 import 'play_visuals.dart' show guideCategoryLabel;
 
-/// Keşfet's "Birlikte" band shows one thing, the suggested one, in full and
-/// one tap from its page: the journey you are in the middle of, else a
-/// journey or a date idea that rotates with the day. Everything else lives on
-/// the page behind the button under it.
+/// Keşfet's "Birlikte" band, one block: the suggested thing in full and one
+/// tap from its page (the journey you are in the middle of, else a journey or
+/// a date idea that rotates with the day), and under it, on the same paper,
+/// the way to every journey and date idea. Two targets, each a whole part of
+/// the paper.
 class TogetherSuggestion extends ConsumerWidget {
   const TogetherSuggestion({super.key});
 
@@ -54,7 +56,42 @@ class TogetherSuggestion extends ConsumerWidget {
     } else if (fresh.isNotEmpty) {
       journey = fresh[day % fresh.length];
     }
-    if (journey == null && idea == null) return const SizedBox.shrink();
+
+    // Every journey and every date idea, the last part of the block.
+    final places = AtchaPressable(
+      key: const ValueKey('explore-places'),
+      onPressed: () => context.push(Routes.togetherPlaces),
+      semanticLabel: l10n.explorePlacesButton,
+      excludeChildSemantics: true,
+      scaleOnPress: false,
+      borderRadius: BorderRadius.circular(14),
+      builder: (context, _) => ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 52),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 12, 8, 12),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.explorePlacesButton,
+                  style: AtType.rowTitle.copyWith(color: at.ink),
+                ),
+              ),
+              const SizedBox(width: 8),
+              AtIcon(AtIcons.chevR, size: 20, color: at.ink2),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    if (journey == null && idea == null) {
+      return AtPaper(
+        padding: const EdgeInsets.all(8),
+        stitched: false,
+        child: places,
+      );
+    }
 
     final String eyebrow;
     final String title;
@@ -73,11 +110,8 @@ class TogetherSuggestion extends ConsumerWidget {
           ? l10n.exploreSuggestResumeEyebrow
           : l10n.exploreSuggestEyebrow;
       title = localized(context, g.title);
-      meta = [
-        guideCategoryLabel(l10n, g.category),
-        l10n.guideMinutes(g.minutes),
-        l10n.guideStepCount(g.stepCount),
-      ].join(' · ');
+      // What it is about, never how long or how many steps.
+      meta = guideCategoryLabel(l10n, g.category);
       action = active != null ? l10n.guideContinue : l10n.exploreSuggestStart;
       open = () => context.push(
         active != null ? Routes.guideSession(active) : Routes.guide(g.id),
@@ -89,57 +123,78 @@ class TogetherSuggestion extends ConsumerWidget {
       hue = look.$2;
       eyebrow = l10n.exploreSuggestEyebrow;
       title = localized(context, i.title);
-      meta = i.minutes == null
-          ? l10n.ideasTitle
-          : '${l10n.ideasTitle} · ${l10n.guideMinutes(i.minutes!)}';
+      meta = l10n.ideasTitle;
       action = l10n.exploreSuggestIdea;
       open = () => openDateIdea(context, ref, i);
     }
 
-    return AtPaper(
+    final suggestion = AtchaPressable(
       key: const ValueKey('explore-suggestion'),
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
-      tapes: [AtTapeSpec(hue, right: 28, tilt: 4, width: 76)],
       onPressed: open,
       semanticLabel: '$eyebrow. $title. $meta',
-      child: Row(
-        children: [
-          AtObject(object, hue, size: 56),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AtEyebrow(eyebrow, onPaper: true),
-                const SizedBox(height: 6),
-                Text(
-                  title,
-                  style: AtType.h3.copyWith(
-                    color: at.ink,
-                    fontSize: 22,
-                    height: 27 / 22,
-                  ),
-                  textScaler: AtchaType.displayScaler(context),
-                ),
-                const SizedBox(height: 4),
-                Text(meta, style: AtType.cap.copyWith(color: at.ink2)),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Text(
-                      action,
-                      style: AtType.link.copyWith(
-                        color: at.ink,
-                        fontWeight: FontWeight.w600,
-                      ),
+      excludeChildSemantics: true,
+      scaleOnPress: false,
+      borderRadius: BorderRadius.circular(16),
+      builder: (context, _) => Padding(
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 14),
+        child: Row(
+          children: [
+            AtObject(object, hue, size: 56),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AtEyebrow(eyebrow, onPaper: true),
+                  const SizedBox(height: 6),
+                  Text(
+                    title,
+                    style: AtType.h3.copyWith(
+                      color: at.ink,
+                      fontSize: 22,
+                      height: 27 / 22,
                     ),
-                    const SizedBox(width: 4),
-                    AtIcon(AtIcons.chevR, size: 18, color: at.ink),
-                  ],
-                ),
-              ],
+                    textScaler: AtchaType.displayScaler(context),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(meta, style: AtType.cap.copyWith(color: at.ink2)),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      Text(
+                        action,
+                        style: AtType.link.copyWith(
+                          color: at.ink,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      AtIcon(AtIcons.chevR, size: 18, color: at.ink),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    return AtPaper(
+      padding: const EdgeInsets.fromLTRB(8, 10, 8, 6),
+      tapes: [AtTapeSpec(hue, right: 28, tilt: 4, width: 76)],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          suggestion,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: DashedRuleBelow(
+              color: at.ink.withValues(alpha: .16),
+              child: const SizedBox(height: 2),
             ),
           ),
+          places,
         ],
       ),
     );

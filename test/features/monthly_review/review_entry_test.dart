@@ -27,7 +27,7 @@ void main() {
         find.text('Ekim nasıl geçti?', findRichText: true),
         findsOneWidget,
       );
-      expect(find.text('Yaklaşık 6 dakika'), findsOneWidget);
+      expect(find.text('Yaklaşık 6 dakika'), findsNothing);
       expect(find.text('Başlayalım'), findsOneWidget);
       for (final shout in ['SON', 'KAÇIRMA', 'gün kaldı', 'Son ', '!']) {
         expect(find.textContaining(shout), findsNothing, reason: shout);
@@ -88,7 +88,7 @@ void main() {
       await pumpEntry(tester, repo: waiting);
       expect(key('monthly-entry-waiting'), findsOneWidget);
       expect(
-        find.text('Cevaplarınız kapalı zarfta', findRichText: true),
+        find.text('Sen bitirdin', findRichText: true),
         findsOneWidget,
       );
       // Nothing is asked of you while you wait: not on Today either.
@@ -101,7 +101,13 @@ void main() {
         ..partnerSubmitted = true
         ..revealed = true;
       await pumpEntry(tester, repo: opened);
-      expect(find.text('Cevaplar açıldı', findRichText: true), findsOneWidget);
+      expect(
+        find.descendant(
+          of: key('monthly-entry'),
+          matching: find.text('Cevaplar açıldı', findRichText: true),
+        ),
+        findsOneWidget,
+      );
       expect(key('monthly-today-line'), findsOneWidget);
 
       final talk = FakeMonthlyReviewRepository()

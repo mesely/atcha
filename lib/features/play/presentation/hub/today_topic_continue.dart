@@ -39,12 +39,11 @@ class TodayTopicContinue extends ConsumerWidget {
       child: AtchaPressable(
         key: const ValueKey('explore-continue'),
         onPressed: () => unawaited(context.push(Routes.theme(packId))),
-        semanticLabel: '$title. ${l10n.exploreContinueMeta}',
+        semanticLabel: title,
         excludeChildSemantics: true,
         scaleOnPress: false,
         builder: (context, _) => AtRow(
           title: title,
-          meta: l10n.exploreContinueMeta,
           hue: hue,
           object: object,
           divider: false,

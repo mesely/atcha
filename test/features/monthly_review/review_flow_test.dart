@@ -71,7 +71,7 @@ void main() {
     expect(repo.meSubmitted, isTrue);
     expect(repo.mine.keys.toSet(), testPlan.toSet());
     expect(
-      find.text('Cevaplarınız kapalı zarfta', findRichText: true),
+      find.text('Sen bitirdin', findRichText: true),
       findsOneWidget,
     );
     // No nudge, no "waiting for you" language, no countdown.
@@ -151,7 +151,7 @@ void main() {
     expect(find.text('Ekim sizinle geçti', findRichText: true), findsOneWidget);
     expect(key('monthly-seal-caption'), findsOneWidget);
     final caption = tester.widget<Text>(key('monthly-seal-caption')).data;
-    expect(caption, startsWith('Mührünüzün yarısı hazır'));
+    expect(caption, startsWith('İkiniz de “Konuştuk” deyince'));
     expect(find.text('Ayın özeti'), findsNothing);
     // The month in a few descriptive lines, further down.
     for (final label in [
@@ -244,7 +244,7 @@ void main() {
       await settle(tester);
       expect(repo.meSubmitted, isTrue);
       expect(
-        find.text('Cevaplarınız kapalı zarfta', findRichText: true),
+        find.text('Sen bitirdin', findRichText: true),
         findsOneWidget,
       );
     });
@@ -374,7 +374,7 @@ void main() {
       await pumpReview(tester, repo: repo);
       expect(
         tester.widget<Text>(key('monthly-seal-caption')).data,
-        startsWith('Mührünüzün yarısı hazır'),
+        startsWith('İkiniz de “Konuştuk” deyince'),
       );
       expect(find.textContaining('henüz'), findsNothing);
       expect(find.textContaining('bekl'), findsNothing);
@@ -490,7 +490,7 @@ void main() {
       );
       expect(
         find.text('Çözmek gerekmiyor. Birbirinizi duymak yeter.'),
-        findsOneWidget,
+        findsNothing,
       );
     });
   });

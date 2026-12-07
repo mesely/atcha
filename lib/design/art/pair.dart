@@ -97,7 +97,10 @@ const _topicMedals = <String, AtchaHue>{
 
 /// Topics that share another topic's medallion until they get their own
 /// ("Dokunuş" wears the hands-in-a-heart of "Yakınlık").
-const _medalAlias = <String, String>{'dokunus': 'yakinlik'};
+const _medalAlias = <String, String>{
+  'dokunus': 'yakinlik',
+  'yanimda': 'yemek',
+};
 
 /// The medallion asset and hue for the topic [id]. A topic without its own
 /// takes one of the six, the same one every time.

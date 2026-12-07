@@ -36,7 +36,7 @@ class SaidLine extends StatelessWidget {
                 Text(
                   name,
                   style: AtType.cap.copyWith(
-                    color: at.ink2,
+                    color: at.ink.withValues(alpha: .74),
                     fontWeight: FontWeight.w600,
                   ),
                 ),

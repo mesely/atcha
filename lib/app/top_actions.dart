@@ -42,12 +42,10 @@ class TodayTopRow extends ConsumerWidget {
               child: Center(
                 child: AtAvPair(
                   size: 40,
-                  first:
-                      mine ??
-                      const AssetImage('assets/atcha/cast/avatar_hilo.webp'),
-                  second:
-                      theirs ??
-                      const AssetImage('assets/atcha/cast/avatar_selo.webp'),
+                  first: mine ?? _hilo,
+                  // Never the same face twice: without a partner's own
+                  // picture, the other one of the pair.
+                  second: theirs ?? _otherCast(mine),
                 ),
               ),
             ),
@@ -57,6 +55,11 @@ class TodayTopRow extends ConsumerWidget {
     );
   }
 }
+
+const _hilo = AssetImage('assets/atcha/cast/avatar_hilo.webp');
+const _selo = AssetImage('assets/atcha/cast/avatar_selo.webp');
+
+ImageProvider _otherCast(ImageProvider? mine) => mine == _selo ? _hilo : _selo;
 
 /// The bell with its unread dot: Bugün, Keşfet, Geçmiş and Biz each put it on
 /// the left of their top row; it opens the inbox.

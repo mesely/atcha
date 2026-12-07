@@ -15,6 +15,7 @@ import 'package:atcha/features/question/presentation/open_items_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../fakes/activity_fixtures.dart';
+import '../../fakes/cast_faces.dart';
 import '../../fakes/daily_ritual_harness.dart';
 import '../../fakes/fake_answer_repository.dart';
 import '../../fakes/fake_outbox.dart';
@@ -260,12 +261,19 @@ void main() {
     await env.init(prefs);
     await pumpScreen(
       tester,
-      env.scope(AnswerScreen(itemId: itemId)),
+      env.scope(AnswerScreen(itemId: itemId), more: castFaces()),
       device: device,
       variant: variant,
       textScale: textScale,
       forGolden: true,
     );
+    // pumpScreen jumps a second in one frame, and the page under the loaded
+    // item is first built in that frame: give its entrance (the options of
+    // a pick fading up) the frames a phone would draw.
+    await precacheCastFaces(tester);
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
     if (act != null) await act();
     expect(tester.takeException(), isNull);
     await expectRitualGolden(goldenName ?? name, device);

@@ -17,8 +17,7 @@ import 'widgets/bab_frame.dart';
 /// Küçük jest (the board's `jest`): a calm page, "Bugün küçük bir şey?", and
 /// one paper with what the partner themselves wrote after the monthly talk:
 /// a small wish of theirs, or a small thing they meant to do for you. Never
-/// inferred from their answers, never a task: "İsterseniz", and three ways
-/// out: done ("Yaptım"), "Başka bir fikir", "Bugün olmasın". Nothing is sent
+/// inferred from their answers, never a task, and three ways out: done ("Yaptım"), "Başka bir fikir", "Bugün olmasın". Nothing is sent
 /// to anyone; what you mark stays on this phone.
 class SmallGestureScreen extends ConsumerStatefulWidget {
   const SmallGestureScreen({super.key});
@@ -77,7 +76,6 @@ class _SmallGestureScreenState extends ConsumerState<SmallGestureScreen> {
               ? _CalmPaper(
                   key: const ValueKey('jest-done'),
                   title: l10n.jestDoneTitle,
-                  body: l10n.jestDoneBody,
                   onClose: _leave,
                   love: large ? null : AtchaLove.hairstroke,
                 )
@@ -166,8 +164,6 @@ class _IdeaPaper extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AtEyebrow(l10n.jestPaperEyebrow, onPaper: true),
-          const SizedBox(height: 10),
           Text(
             '“${idea.text}”',
             key: const ValueKey('jest-text'),
@@ -225,13 +221,13 @@ class _CalmPaper extends StatelessWidget {
   const _CalmPaper({
     super.key,
     required this.title,
-    required this.body,
     required this.onClose,
+    this.body,
     this.love,
   });
 
   final String title;
-  final String body;
+  final String? body;
   final VoidCallback onClose;
   final AtchaLove? love;
 
@@ -256,8 +252,10 @@ class _CalmPaper extends StatelessWidget {
             ),
             textScaler: AtchaType.displayScaler(context),
           ),
-          const SizedBox(height: 12),
-          Text(body, style: AtType.small.copyWith(color: at.ink2)),
+          if (body != null) ...[
+            const SizedBox(height: 12),
+            Text(body!, style: AtType.small.copyWith(color: at.ink2)),
+          ],
           const SizedBox(height: 18),
           AtButton(
             key: const ValueKey('jest-close'),
@@ -283,7 +281,6 @@ class SmallGestureTodayLine extends ConsumerWidget {
     return AtRow(
       key: const ValueKey('small-gesture-line'),
       title: l10n.jestTodayTitle,
-      meta: l10n.jestTodayMeta,
       hue: AtHue.coral,
       icon: AtIcons.gift,
       onPressed: () => unawaited(context.push(Routes.jest)),

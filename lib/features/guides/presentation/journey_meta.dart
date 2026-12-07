@@ -8,156 +8,19 @@ import '../../play/presentation/hub/atolye_looks.dart';
 import '../../premium/presentation/widgets/atcha_plus_pill.dart';
 import '../domain/guide.dart';
 
-/// The facts of a journey, in the same places on every card.
+/// Where the couple is in a journey, the same on every card.
 ///
-/// [JourneyFacts] are two chips in fixed slots, the same width whatever the
-/// words: **how long** first (with the clock), **how many steps** second, on
-/// one baseline, never wrapping, with tabular figures so "5 dk" and "15 dk"
-/// keep their digits in one column. [JourneyStateBadge] is where the couple
-/// is, kept apart: nothing when they have not begun, a ring and "3/7" (or
-/// "Devam ediyor 3/7") while a session is open, a check when they finished,
-/// the Atcha+ pill when it is locked. The hierarchy of a card is title, why,
-/// how long, how many steps, where we are; these are its last three, quiet by
-/// design.
+/// [JourneyStateBadge] draws nothing when they have not begun, a ring that
+/// fills (and "Devam ediyor") while a session is open, a check when they
+/// finished, the Atcha+ pill when it is locked. How long a journey takes and
+/// how many steps it has are not spelled out.
 ///
-/// [JourneyMeta] is the two together in one place (a list row, the featured
-/// paper and the intro page). Nothing here reads the width it is given (so it
-/// lives inside intrinsic-height rows): when large text leaves too little
-/// room, the facts shrink as one piece instead of wrapping.
-class JourneyFacts extends StatelessWidget {
-  const JourneyFacts({
-    super.key,
-    required this.minutes,
-    required this.steps,
-    this.center = false,
-    this.onPaper = false,
-    this.dense = false,
-  });
-
-  final int minutes;
-  final int steps;
-
-  /// Centred (the intro page) instead of leading.
-  final bool center;
-
-  /// On paper (ink on a light ground) instead of on the canvas.
-  final bool onPaper;
-
-  /// Plain words in the same two slots, no chips: for a list row.
-  final bool dense;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return FittedBox(
-      fit: BoxFit.scaleDown,
-      alignment: center ? Alignment.center : AlignmentDirectional.centerStart,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _FactChip(
-            icon: AtIcons.clock,
-            text: l10n.guideMinutes(minutes),
-            sample: l10n.guideMinutes(88),
-            onPaper: onPaper,
-            dense: dense,
-          ),
-          SizedBox(width: dense ? 14 : 10),
-          _FactChip(
-            text: l10n.guideStepCount(steps),
-            sample: l10n.guideStepCount(88),
-            onPaper: onPaper,
-            dense: dense,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// One fact as a chip whose width is its widest plausible words ("88 dk",
-/// "88 adım"), so the second chip starts at the same x on every card.
-class _FactChip extends StatelessWidget {
-  const _FactChip({
-    required this.text,
-    required this.sample,
-    required this.onPaper,
-    required this.dense,
-    this.icon,
-  });
-
-  final String text;
-  final String sample;
-  final String? icon;
-  final bool onPaper;
-  final bool dense;
-
-  @override
-  Widget build(BuildContext context) {
-    final at = context.at;
-    final fg = onPaper ? at.ink : at.ivory;
-    final style = AtType.cap.copyWith(
-      color: dense ? (onPaper ? at.ink2 : at.ivory3) : fg,
-      fontFeatures: const [FontFeature.tabularFigures()],
-    );
-    double measure(String s) {
-      final p = TextPainter(
-        text: TextSpan(text: s, style: style),
-        textDirection: TextDirection.ltr,
-        textScaler: MediaQuery.textScalerOf(context),
-        maxLines: 1,
-      )..layout();
-      final w = p.width;
-      p.dispose();
-      return w;
-    }
-
-    final words = math.max(measure(sample), measure(text));
-    if (dense) {
-      // Plain words in a slot as wide as the widest plausible ones.
-      return SizedBox(
-        width: (icon == null ? 0 : 20) + words,
-        child: Row(
-          children: [
-            if (icon != null) ...[
-              AtIcon(icon!, size: 14, color: style.color),
-              const SizedBox(width: 6),
-            ],
-            Text(text, maxLines: 1, softWrap: false, style: style),
-          ],
-        ),
-      );
-    }
-    final inner = (icon == null ? 0 : 22) + words;
-    // 30 high, and taller when the text is: a chip never cuts its words.
-    return Container(
-      constraints: const BoxConstraints(minHeight: 30),
-      width: inner + (icon == null ? 28 : 24),
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      alignment: Alignment.center,
-      decoration: ShapeDecoration(
-        color: fg.withValues(alpha: onPaper ? .06 : .08),
-        shape: StadiumBorder(
-          side: BorderSide(color: fg.withValues(alpha: .2), width: 1.2),
-        ),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (icon != null) ...[
-            AtIcon(icon!, size: 16, color: onPaper ? at.ink2 : at.ivory2),
-            const SizedBox(width: 6),
-          ],
-          Text(text, maxLines: 1, softWrap: false, style: style),
-        ],
-      ),
-    );
-  }
-}
-
+/// [JourneyMeta] is the badge or, on [showBar] with counts known, a hairline
+/// of progress in its place (the featured paper and the intro page). [JourneyMeta.visible]
+/// says whether it draws anything, so a caller leaves no gap for it.
 /// Where the couple is in a journey: draws nothing when there is nothing to
-/// say. [wide] spells it out ("Devam ediyor 3/7", "Tamamladınız"); otherwise
-/// it is the ring and "3/7", or a check.
+/// say. A ring and "Devam ediyor" while open; a check, and with [wide]
+/// "Tamamladınız", when done. Never a count in words.
 class JourneyStateBadge extends StatelessWidget {
   const JourneyStateBadge({
     super.key,
@@ -192,7 +55,6 @@ class JourneyStateBadge extends StatelessWidget {
     final tone = at.hue(hue);
     final fg = onPaper ? at.ink : at.ivory;
     if (p != null) {
-      final counts = p.known ? l10n.journeyProgress(p.done, p.total) : null;
       return Container(
         height: 26,
         padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -203,7 +65,7 @@ class JourneyStateBadge extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (counts != null) ...[
+            if (p.known) ...[
               _Ring(
                 value: p.value,
                 color: onPaper ? at.ink : tone.ink,
@@ -212,16 +74,12 @@ class JourneyStateBadge extends StatelessWidget {
               const SizedBox(width: 6),
             ],
             Text(
-              [
-                if (wide || counts == null) l10n.guideInProgressBadge,
-                ?counts,
-              ].join(' '),
+              l10n.guideInProgressBadge,
               maxLines: 1,
               softWrap: false,
               style: AtType.cap.copyWith(
                 color: fg,
                 fontWeight: FontWeight.w600,
-                fontFeatures: const [FontFeature.tabularFigures()],
               ),
             ),
           ],
@@ -249,14 +107,11 @@ class JourneyStateBadge extends StatelessWidget {
   }
 }
 
-/// The facts and the state of a journey in one place: how long and how many
-/// steps in their fixed slots, the state at the trailing end (or under them
-/// when [center]ed), and, with [showBar], a hairline of progress.
+/// The state of a journey (leading, or [center]ed) and, with [showBar], a
+/// hairline of progress under it.
 class JourneyMeta extends StatelessWidget {
   const JourneyMeta({
     super.key,
-    required this.minutes,
-    required this.steps,
     this.progress,
     this.done = false,
     this.locked = false,
@@ -264,11 +119,10 @@ class JourneyMeta extends StatelessWidget {
     this.wide = false,
     this.showBar = false,
     this.onPaper = false,
-    this.dense = false,
     this.hue = AtHue.cini,
   });
 
-  /// The facts of a catalogued journey.
+  /// The state of a catalogued journey.
   JourneyMeta.of(
     GuideSummary guide, {
     Key? key,
@@ -277,11 +131,8 @@ class JourneyMeta extends StatelessWidget {
     bool wide = false,
     bool showBar = false,
     bool onPaper = false,
-    bool dense = false,
   }) : this(
          key: key,
-         minutes: guide.minutes,
-         steps: guide.stepCount,
          progress: guide.activeSessionId == null
              ? null
              : (progress ?? const JourneyProgress(done: 0, total: 0)),
@@ -291,12 +142,9 @@ class JourneyMeta extends StatelessWidget {
          wide: wide,
          showBar: showBar,
          onPaper: onPaper,
-         dense: dense,
          hue: journeyLook(guide.category).$2,
        );
 
-  final int minutes;
-  final int steps;
   final JourneyProgress? progress;
   final bool done;
   final bool locked;
@@ -306,19 +154,14 @@ class JourneyMeta extends StatelessWidget {
   final bool wide;
   final bool showBar;
   final bool onPaper;
-
-  /// Plain words instead of chips for the facts (a list row).
-  final bool dense;
   final AtHue hue;
 
-  bool get _hasState => locked || progress != null || done;
+  /// Draws something: the journey is open, done or locked.
+  bool get visible => locked || progress != null || done;
 
-  /// What a screen reader says for the facts and the state.
-  String semanticLabel(AppLocalizations l10n) => [
-    l10n.guideMinutes(minutes),
-    l10n.guideStepCount(steps),
-    ?stateLabel(l10n, progress: progress, done: done, locked: locked),
-  ].join(', ');
+  /// What a screen reader says for the state, or null when there is none.
+  String? semanticLabel(AppLocalizations l10n) =>
+      stateLabel(l10n, progress: progress, done: done, locked: locked);
 
   /// The state in words, or null when there is none.
   static String? stateLabel(
@@ -339,13 +182,7 @@ class JourneyMeta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final facts = JourneyFacts(
-      minutes: minutes,
-      steps: steps,
-      center: center,
-      onPaper: onPaper,
-      dense: dense,
-    );
+    if (!visible) return const SizedBox.shrink();
     final state = JourneyStateBadge(
       progress: progress,
       done: done,
@@ -355,49 +192,26 @@ class JourneyMeta extends StatelessWidget {
       hue: hue,
     );
     final p = progress;
-    final Widget row = center || !_hasState
-        ? Column(
-            crossAxisAlignment: center
-                ? CrossAxisAlignment.center
-                : CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              facts,
-              if (_hasState) ...[const SizedBox(height: 10), state],
-            ],
-          )
-        // The state goes to the far end of the line; when large text leaves
-        // no room for both, it takes a line of its own (the facts never
-        // shrink to make way for it).
-        : Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 10,
-            runSpacing: 8,
-            children: [facts, state],
-          );
+    // A bar that shows how far you are says "in progress" on its own: the
+    // word would only repeat it.
+    final bar = showBar && p != null && p.known;
     return Semantics(
       container: true,
       label: semanticLabel(context.l10n),
       excludeSemantics: true,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: center
+            ? CrossAxisAlignment.center
+            : CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          row,
-          if (showBar && p != null && p.known)
-            Padding(
-              padding: const EdgeInsets.only(top: 12),
-              child: Align(
-                alignment: center
-                    ? Alignment.center
-                    : AlignmentDirectional.centerStart,
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: center ? 240 : 1000),
-                  child: JourneyBar(value: p.value, hue: hue, onPaper: onPaper),
-                ),
-              ),
-            ),
+          if (bar)
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: center ? 240 : 1000),
+              child: JourneyBar(value: p.value, hue: hue, onPaper: onPaper),
+            )
+          else
+            state,
         ],
       ),
     );

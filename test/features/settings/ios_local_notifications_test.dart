@@ -35,7 +35,7 @@ void main() {
         'hour': 13,
         'language': 'tr',
         // The reminder's words come from the ARB files, in the app language.
-        'body': 'Günün soruları için küçük bir zaman?',
+        'body': 'Bugünün sorusu hazır.',
       });
       await service.sync(
         const NotificationPrefs(reminderHour: 13),
@@ -44,7 +44,7 @@ void main() {
       expect(
         (calls.last.arguments as Map)['body'],
         // 1.1 is Turkish only: a stored 'uk' still gets the Turkish words.
-        'Günün soruları için küçük bir zaman?',
+        'Bugünün sorusu hazır.',
       );
       await service.sync(
         const NotificationPrefs(enabled: false),

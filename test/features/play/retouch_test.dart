@@ -5,7 +5,6 @@
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/guides/presentation/guides_screen.dart';
 import 'package:atcha/features/play/presentation/hub/atolye_looks.dart';
-import 'package:atcha/features/play/presentation/hub/hub_cards.dart';
 import 'package:atcha/features/play/presentation/hub/hub_sections.dart';
 import 'package:atcha/features/play/presentation/hub/topic_decks.dart';
 import 'package:atcha/features/play/presentation/hub/topic_tiles.dart';
@@ -49,7 +48,6 @@ void main() {
       expect(find.byKey(const ValueKey('explore-journeys')), findsNothing);
       expect(find.byKey(const ValueKey('explore-ideas')), findsNothing);
       // No journey shelf, no idea plates.
-      expect(find.byType(GuideCard), findsNothing);
       expect(find.byType(IdeaTeaserCard), findsNothing);
       expect(tester.takeException(), isNull);
     });
@@ -60,20 +58,23 @@ void main() {
       await pumpHub(tester);
       // The last things on the page exist before anyone has scrolled.
       expect(
-        find.byKey(const ValueKey('explore-capsule'), skipOffstage: false),
+        find.byKey(const ValueKey('explore-places'), skipOffstage: false),
         findsOneWidget,
       );
       expect(
         find.byKey(const ValueKey('explore-ask'), skipOffstage: false),
         findsOneWidget,
       );
+      // The capsule is Biz's, not repeated here.
+      expect(
+        find.byKey(const ValueKey('explore-capsule'), skipOffstage: false),
+        findsNothing,
+      );
     });
   });
 
   group('the topics', () {
-    testWidgets('alternate oval and square, and the deepest come first', (
-      tester,
-    ) async {
+    testWidgets('share one cut, and the deepest come first', (tester) async {
       await pumpHub(tester);
       final tiles = [
         for (final e in find.byType(TopicTile).evaluate())
@@ -81,22 +82,14 @@ void main() {
       ];
       expect(tiles.length, greaterThan(4));
       for (final (i, t) in tiles.indexed) {
-        expect(t.shape, i.isEven ? TopicShape.pill : TopicShape.rounded);
+        expect(t.shape, TopicTile.cut, reason: 'tile $i');
       }
       // The showcase's deepest bond is İletişim (40 answered together).
       expect(tiles.first.pack.id, 'iletisim');
     });
 
-    test('the cut at an index is an oval, then a square, then an oval', () {
-      expect(
-        [for (var i = 0; i < 4; i++) TopicTile.shapeAt(i)],
-        [
-          TopicShape.pill,
-          TopicShape.rounded,
-          TopicShape.pill,
-          TopicShape.rounded,
-        ],
-      );
+    test('the one cut is the rounded square', () {
+      expect(TopicTile.cut, TopicShape.rounded);
     });
 
     testWidgets('every star is painted: five on each tile, lit or not', (
@@ -128,8 +121,8 @@ void main() {
     testWidgets('each deck has one start and a way to choose', (tester) async {
       await pumpTopic(tester);
       expect(find.byType(TopicDeck), findsAtLeast(1));
-      expect(find.text('Rastgele başla'), findsAtLeast(1));
-      expect(find.text('Kendim seçeyim'), findsAtLeast(1));
+      expect(find.text('Oyna'), findsAtLeast(1));
+      expect(find.text('Başka oyun'), findsAtLeast(1));
       // Not a long list of rows to choose among.
       expect(find.byType(DeckPickRow), findsNothing);
       expect(tester.takeException(), isNull);
@@ -142,9 +135,9 @@ void main() {
       expect(find.text('Quizler'), findsNothing);
     });
 
-    testWidgets('"Kendim seçeyim" opens the deck to pick from', (tester) async {
+    testWidgets('"Başka oyun" opens the deck to pick from', (tester) async {
       await pumpTopic(tester);
-      await tester.tap(find.text('Kendim seçeyim').first);
+      await tester.tap(find.text('Başka oyun').first);
       await settle(tester);
       expect(find.text('Hangisini oynayalım?'), findsOneWidget);
       expect(find.byType(DeckPickRow), findsAtLeast(2));

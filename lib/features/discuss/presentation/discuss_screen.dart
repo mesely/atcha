@@ -18,8 +18,8 @@ import 'widgets/talk_topic_cards.dart';
 
 /// Konuş: everything you answered together, newest first, and the
 /// conversations on it, as the Atölye board draws it: the title with the
-/// pencil, one line, tonight's taped paper with the two of you standing on
-/// its corner, then the conversations. Each row opens its result and its
+/// pencil, tonight's taped paper with the two of you standing on its corner,
+/// then the conversations. Each row opens its result and its
 /// thread.
 class DiscussScreen extends ConsumerStatefulWidget {
   const DiscussScreen({super.key});
@@ -139,6 +139,14 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
                 ),
               ),
             ),
+            // What you kept, a small action beside the pencil.
+            AtIconButton(
+              AtIcons.bookmark,
+              key: const ValueKey('konus-saved'),
+              semanticLabel: l10n.konusSavedLink,
+              onPressed: () => unawaited(context.push(Routes.saved)),
+            ),
+            const SizedBox(width: 10),
             // "Konuşalım mı?": something to talk about, in your words or at
             // a time.
             AtIconButton(
@@ -181,15 +189,6 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
       ),
     );
 
-    final savedLink = Padding(
-      padding: const EdgeInsets.only(top: 20),
-      child: AtLink(
-        l10n.konusSavedLink,
-        key: const ValueKey('konus-saved'),
-        onPressed: () => unawaited(context.push(Routes.saved)),
-      ),
-    );
-
     final List<Widget> body;
     if (data == null) {
       body = [
@@ -202,18 +201,18 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
           const _HistorySkeleton(),
       ];
     } else if (empty) {
-      body = [_KonusEmpty(savedLink: savedLink)];
+      body = const [_KonusEmpty()];
     } else {
       body = [
-        // The board's order: the line, then the paper, then the rows.
-        Padding(
-          padding: EdgeInsets.only(bottom: hasTopics ? 46 : 14),
-          child: Text(
-            l10n.konusLead,
-            style: AtType.small.copyWith(color: at.ivory2),
-          ),
-        ),
-        if (hasTopics) const TalkTopicsSection(),
+        // The paper, then the rows. The pair standing on the paper's corner
+        // keeps clear of the round buttons above it.
+        if (hasTopics)
+          const Padding(
+            padding: EdgeInsets.only(top: 68),
+            child: TalkTopicsSection(),
+          )
+        else
+          const SizedBox(height: 8),
         if (showFilters)
           Padding(
             padding: const EdgeInsets.only(top: 4, bottom: 6),
@@ -251,7 +250,6 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
                   )
                 : const Center(child: AtchaPairLoader()),
           ),
-        savedLink,
       ];
     }
 
@@ -286,11 +284,9 @@ class _DiscussScreenState extends ConsumerState<DiscussScreen> {
 }
 
 /// The empty Konuş: the pair under a blanket on their couch in an arch, one
-/// serif line, why, and one cream button to the day's question.
+/// serif line and one cream button to the day's question.
 class _KonusEmpty extends StatelessWidget {
-  const _KonusEmpty({required this.savedLink});
-
-  final Widget savedLink;
+  const _KonusEmpty();
 
   @override
   Widget build(BuildContext context) {
@@ -320,15 +316,6 @@ class _KonusEmpty extends StatelessWidget {
             textScaler: AtchaType.displayScaler(context),
           ),
         ),
-        const SizedBox(height: 10),
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 270),
-          child: Text(
-            l10n.konusEmptyBody,
-            textAlign: TextAlign.center,
-            style: AtType.small.copyWith(color: at.ivory2),
-          ),
-        ),
         const SizedBox(height: 26),
         SizedBox(
           width: 220,
@@ -339,7 +326,6 @@ class _KonusEmpty extends StatelessWidget {
             onPressed: () => context.go(Routes.today),
           ),
         ),
-        savedLink,
       ],
     );
   }

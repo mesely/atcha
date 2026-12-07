@@ -13,7 +13,6 @@ import '../../../design/design.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../play/presentation/hub/atolye_looks.dart';
 import '../../play/presentation/hub/explore_header.dart';
-import '../../play/presentation/hub/paper_bits.dart';
 import '../../play/presentation/hub/play_visuals.dart';
 import '../../play/presentation/play_format.dart';
 import '../../session/presentation/session_controller.dart';
@@ -107,16 +106,32 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
 
     final connected = ref.watch(sessionProvider).value?.isConnected ?? false;
     final title = localized(context, full?.title ?? summary!.title);
-    final subtitle = localized(context, full?.subtitle ?? summary!.subtitle);
-    final intro = localized(context, full?.intro ?? summary!.intro);
+    final subtitle = curlyQuotes(
+      localized(context, full?.subtitle ?? summary!.subtitle),
+    );
+    final intro = curlyQuotes(
+      localized(context, full?.intro ?? summary!.intro),
+    );
     final category = full?.category ?? summary!.category;
     final art = full?.art ?? summary!.art;
-    final minutes = full?.minutes ?? summary!.minutes;
-    final stepCount = full?.steps.length ?? summary!.stepCount;
     final active = summary?.activeSessionId;
     final failure = _failure;
     final (object, hue) = journeyLook(category);
     final tone = at.hue(hue);
+
+    // Where you are (open, done, Atcha+): nothing when there is nothing.
+    final meta = JourneyMeta(
+      progress: active == null
+          ? null
+          : progressById[widget.guideId] ??
+                const JourneyProgress(done: 0, total: 0),
+      done: active == null && (summary?.completedCount ?? 0) > 0,
+      locked: isLocked,
+      center: true,
+      wide: true,
+      showBar: true,
+      hue: hue,
+    );
 
     final Widget bottom;
     if (isLocked) {
@@ -149,7 +164,9 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
 
     return AtPage(
       notice: failure?.message(l10n),
-      bottom: bottom,
+      // The steps scroll under a short fade of the canvas, never flush
+      // against the button.
+      bottom: _Scrimmed(child: bottom),
       children: [
         // The pair's heads rise over the plate's top edge; the room for
         // them is kept clear of everything else.
@@ -196,70 +213,33 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
         Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 300),
-            child: Text(
+            // Balanced lines: never one word left alone on the last.
+            child: _BalancedText(
               subtitle,
-              textAlign: TextAlign.center,
               style: AtType.small.copyWith(color: at.ivory2),
             ),
           ),
         ),
-        const SizedBox(height: 18),
-        // How long, how many steps, where you are: the same slots as on
-        // every card.
-        JourneyMeta(
-          minutes: minutes,
-          steps: stepCount,
-          progress: active == null
-              ? null
-              : progressById[widget.guideId] ??
-                    const JourneyProgress(done: 0, total: 0),
-          done: active == null && (summary?.completedCount ?? 0) > 0,
-          locked: isLocked,
-          center: true,
-          wide: true,
-          showBar: true,
-          hue: hue,
-        ),
-        const SizedBox(height: 28),
-        AtPaper(
-          padding: const EdgeInsets.fromLTRB(22, 22, 22, 24),
-          tapes: [AtTapeSpec(hue, left: 24, top: -11, tilt: -4, width: 72)],
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AtIcon(AtIcons.quote, size: 22, color: at.ink3),
-              const SizedBox(height: 10),
-              Text(
-                intro,
-                style: AtType.lead.copyWith(color: at.ink),
-                textScaler: AtchaType.displayScaler(context),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 30),
-        GuideHowItWorks(
-          answers: full == null
-              ? (summary?.answerCount ?? 0)
-              : full.steps.whereType<AnswerStep>().length,
-          together: full?.steps.whereType<TogetherStep>().length ?? 0,
-          minutes: minutes,
-          hue: hue,
-        ),
-        if (isLocked) ...[
-          const SizedBox(height: 24),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const AtTile(hue: AtHue.saffron, icon: AtIcons.key, size: 40),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Text(
-                  l10n.guideLockedNote,
-                  style: AtType.small.copyWith(color: at.ivory2),
+        if (meta.visible) ...[const SizedBox(height: 18), meta],
+        // The intro on its taped paper, unless it only says the promise
+        // again in more words.
+        if (!introRepeats(subtitle, intro)) ...[
+          const SizedBox(height: 28),
+          AtPaper(
+            padding: const EdgeInsets.fromLTRB(22, 22, 22, 24),
+            tapes: [AtTapeSpec(hue, left: 24, top: -11, tilt: -4, width: 72)],
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AtIcon(AtIcons.quote, size: 22, color: at.ink3),
+                const SizedBox(height: 10),
+                Text(
+                  intro,
+                  style: AtType.lead.copyWith(color: at.ink),
+                  textScaler: AtchaType.displayScaler(context),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
         if (full != null && full.steps.isNotEmpty) ...[
@@ -271,107 +251,75 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
   }
 }
 
-/// "Nasıl yapılıyor?": who does what, how long, and what completes the
-/// guide — read off the steps themselves, so every guide (old and new)
-/// says it the same clear way. A line each, on felt, with a dashed rule
-/// between.
-class GuideHowItWorks extends StatelessWidget {
-  const GuideHowItWorks({
-    super.key,
-    required this.answers,
-    required this.together,
-    required this.minutes,
-    this.hue = AtHue.cini,
-  });
-
-  final int answers;
-  final int together;
-  final int minutes;
-  final AtHue hue;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final at = context.at;
-    final tone = at.hue(hue);
-    final lines = <(String, String)>[
-      if (answers > 0) (AtIcons.edit, l10n.guideHowAnswers(answers)),
-      if (together > 0) (AtIcons.us, l10n.guideHowTogether(together)),
-      if (minutes > 0) (AtIcons.hourglass, l10n.guideHowTime(minutes)),
-      (AtIcons.check, l10n.guideHowDone),
-    ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(
-            l10n.guideHowTitle,
-            style: AtType.section.copyWith(color: at.ivory),
-            textScaler: AtchaType.displayScaler(context),
-          ),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          l10n.guideHowIntro,
-          style: AtType.small.copyWith(color: at.ivory2),
-        ),
-        const SizedBox(height: 14),
-        AtFelt(
-          radius: 22,
-          padding: const EdgeInsets.symmetric(horizontal: 18),
-          child: Column(
-            children: [
-              for (final (i, line) in lines.indexed)
-                _HowLine(
-                  icon: line.$1,
-                  text: line.$2,
-                  color: tone.deep,
-                  last: i == lines.length - 1,
-                ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
+/// Whether a journey's [intro] mostly says its [subtitle] again: at least
+/// four of the subtitle's words, and three in four of them, are in it (by
+/// their first letters, so "söz" finds "sözü"; little words don't count).
+/// Then the intro's paper would only repeat the promise above it.
+bool introRepeats(String subtitle, String intro) {
+  Set<String> stems(String text) => {
+    for (final w
+        in text
+            .replaceAll('İ', 'i')
+            .replaceAll('I', 'ı')
+            .toLowerCase()
+            .split(RegExp('[^a-zçğıöşü]+')))
+      if (w.length >= 3 && !_littleWords.contains(w))
+        w.length > 4 ? w.substring(0, 4) : w,
+  };
+  final said = stems(subtitle);
+  if (said.isEmpty) return false;
+  final told = stems(intro);
+  final shared = said
+      .where((s) => told.any((t) => t.startsWith(s) || s.startsWith(t)))
+      .length;
+  return shared >= 4 && shared / said.length >= .75;
 }
 
-class _HowLine extends StatelessWidget {
-  const _HowLine({
-    required this.icon,
-    required this.text,
-    required this.color,
-    required this.last,
-  });
+const _littleWords = {
+  'bir', 'için', 'ile', 'gibi', 'daha', 'çok', 'olan', 'kadar', 'her', //
+  'şey', 'sonra', 'önce', 'biraz', 'ama', 'yerine', 'olarak', 'değil',
+  'neler', 'nasıl',
+};
 
-  final String icon;
-  final String text;
-  final Color color;
-  final bool last;
+/// The pinned action with a short fade of the canvas above it: what scrolls
+/// under it dissolves before it meets the button.
+class _Scrimmed extends StatelessWidget {
+  const _Scrimmed({required this.child});
+
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
+    // The canvas near the foot of the page (its gradient is almost at its
+    // deep end there), so the fade has no edge of its own.
     final at = context.at;
-    final row = Padding(
-      padding: const EdgeInsets.symmetric(vertical: 14),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(top: 1),
-            child: AtIcon(icon, size: 22, color: color),
+    final canvas = Color.lerp(at.wine2, at.wine0, .9)!;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Positioned(
+          left: -24,
+          right: -24,
+          top: -44,
+          height: 44,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    canvas.withValues(alpha: 0),
+                    canvas.withValues(alpha: .9),
+                  ],
+                ),
+              ),
+            ),
           ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Text(text, style: AtType.small.copyWith(color: at.ivory)),
-          ),
-        ],
-      ),
+        ),
+        child,
+      ],
     );
-    return last
-        ? row
-        : DashedRuleBelow(color: at.ivory.withValues(alpha: .12), child: row);
   }
 }
 
@@ -389,6 +337,31 @@ class _StepsPreview extends StatelessWidget {
     final l10n = context.l10n;
     final at = context.at;
     final tone = at.hue(hue);
+    // Each question has its own name, by its order among the questions; the
+    // first says how they are answered, the next ones how they are opened.
+    // Every step carries a line under its name, so the rows keep one rhythm.
+    var asked = 0;
+    final labels = <(String, String?)>[
+      for (final step in steps)
+        switch (step) {
+          AnswerStep() => (
+            l10n.guideStepQuestion('${++asked}'),
+            step.title == null
+                ? (asked == 1 ? l10n.guideStepAnswer : l10n.guideStepAnswerMore)
+                : localized(context, step.title!),
+          ),
+          ReadStep() => (
+            stepKindLabel(l10n, step),
+            step.title == null
+                ? l10n.guideStepReadHint
+                : localized(context, step.title!),
+          ),
+          _ => (
+            stepKindLabel(l10n, step),
+            step.title == null ? null : localized(context, step.title!),
+          ),
+        },
+    ];
     return Column(
       children: [
         for (final (i, step) in steps.indexed)
@@ -404,16 +377,16 @@ class _StepsPreview extends StatelessWidget {
                         width: 40,
                         height: 40,
                         alignment: Alignment.center,
+                        // One colour for every step: the icon tells them
+                        // apart.
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: step is AnswerStep ? tone.ink : tone.felt,
+                          color: tone.felt,
                         ),
                         child: AtIcon(
                           stepIcon(step),
                           size: 20,
-                          color: step is AnswerStep
-                              ? const Color(0xFF2B0B17)
-                              : tone.deep,
+                          color: tone.deep,
                         ),
                       ),
                       if (i < steps.length - 1)
@@ -442,19 +415,13 @@ class _StepsPreview extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            stepKindLabel(l10n, step),
+                            labels[i].$1,
                             style: AtType.rowTitle.copyWith(color: at.ivory),
                           ),
-                          if (step.title case final t?) ...[
+                          if (labels[i].$2 case final t?) ...[
                             const SizedBox(height: 2),
                             Text(
-                              localized(context, t),
-                              style: AtType.cap.copyWith(color: at.ivory3),
-                            ),
-                          ] else if (step is AnswerStep) ...[
-                            const SizedBox(height: 2),
-                            Text(
-                              l10n.guideStepAnswerHint,
+                              t,
                               style: AtType.cap.copyWith(color: at.ivory3),
                             ),
                           ],
@@ -579,6 +546,61 @@ class _IntroSkeleton extends StatelessWidget {
           SkeletonBox(width: 180, height: 12),
         ],
       ),
+    );
+  }
+}
+
+/// Centred text whose lines are as even as they can be at the same line
+/// count (CSS `text-wrap: balance`): the narrowest width that still takes as
+/// few lines as the full width, so the last line never holds a lone word.
+class _BalancedText extends StatelessWidget {
+  const _BalancedText(this.text, {required this.style});
+
+  final String text;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+    return LayoutBuilder(
+      builder: (context, c) {
+        final painter = TextPainter(
+          text: TextSpan(text: text, style: style),
+          textAlign: TextAlign.center,
+          textDirection: direction,
+          textScaler: scaler,
+        );
+        int lines(double w) {
+          painter.layout(maxWidth: w);
+          return painter.computeLineMetrics().length;
+        }
+
+        var width = c.maxWidth;
+        if (width.isFinite) {
+          final target = lines(width);
+          if (target > 1) {
+            var lo = width / 2;
+            var hi = width;
+            while (hi - lo > 1) {
+              final mid = (lo + hi) / 2;
+              if (lines(mid) <= target) {
+                hi = mid;
+              } else {
+                lo = mid;
+              }
+            }
+            width = hi.ceilToDouble();
+          }
+        }
+        painter.dispose();
+        return Center(
+          child: SizedBox(
+            width: width.isFinite ? width : null,
+            child: Text(text, textAlign: TextAlign.center, style: style),
+          ),
+        );
+      },
     );
   }
 }

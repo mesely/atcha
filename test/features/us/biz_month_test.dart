@@ -42,21 +42,25 @@ void main() {
     child: child,
   );
 
-  group('Biz says what happened between the two of you', () {
-    testWidgets('a couple with nothing yet: no zeros, no empty slots, just '
-        'when the ritual comes round', (tester) async {
+  group('outside the month\'s end there is no month card', () {
+    testWidgets('a couple with nothing yet: no card, no promise of one; the '
+        'week leads under the two of you', (tester) async {
       await pumpBiz(tester);
-      expect(key('biz-month'), findsOneWidget);
+      expect(key('biz-month'), findsNothing);
+      expect(find.text('Bu ay'), findsNothing);
       expect(
-        find.text(
-          'Her ayın son günlerinde birlikte dönüp bakabilirsiniz',
-          findRichText: true,
-        ),
-        findsOneWidget,
+        find.textContaining('dönüp bak', findRichText: true),
+        findsNothing,
       );
       expect(find.text('0'), findsNothing);
       expect(find.textContaining('%'), findsNothing);
       expect(find.text('Kartpostallarımız'), findsNothing);
+      // "Bu hafta biz" takes the place: right under the hero, before
+      // Yaklaşan.
+      expect(key('biz-week'), findsOneWidget);
+      final week = tester.getTopLeft(key('biz-week')).dy;
+      expect(week, lessThan(tester.getTopLeft(find.text('Yaklaşan')).dy));
+      expect(week, greaterThan(tester.getBottomLeft(key('biz-day-count')).dy));
       // The collection is always reachable.
       await tester.scrollUntilVisible(
         key('biz-mementos'),
@@ -66,10 +70,39 @@ void main() {
       expect(find.text('Hatıralarımız'), findsOneWidget);
     });
 
-    testWidgets('a sealed postcard: its seal, its words, and the shelf', (
+    testWidgets('a postcard of this month lives in the shelf, not on a card', (
       tester,
     ) async {
       final repo = FakeMonthlyReviewRepository(windowOpen: false)
+        ..cardList = [card(10), card(9)];
+      await pumpBiz(tester, reviews: repo);
+      expect(key('biz-month'), findsNothing);
+      expect(
+        find.text('Ekim kartpostalınız hazır', findRichText: true),
+        findsNothing,
+      );
+      await tester.scrollUntilVisible(
+        key('biz-postcards'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('Kartpostallarımız'), findsOneWidget);
+    });
+
+    testWidgets('the middle of the next month: still no card', (tester) async {
+      await pumpBiz(tester, now: DateTime.utc(2026, 11, 14, 9));
+      expect(key('biz-month'), findsNothing);
+      expect(key('biz-week'), findsOneWidget);
+    });
+  });
+
+  group('at the month\'s end the card leads', () {
+    testWidgets('a sealed postcard: its seal, its words, above the week', (
+      tester,
+    ) async {
+      final repo = FakeMonthlyReviewRepository()
+        ..plan = testPlan
+        ..meDone = true
         ..cardList = [
           card(
             10,
@@ -80,33 +113,35 @@ void main() {
           ),
           card(9),
         ];
-      await pumpBiz(tester, reviews: repo);
+      await pumpBiz(tester, reviews: repo, now: windowNow);
       expect(
         find.text('Ekim kartpostalınız hazır', findRichText: true),
         findsOneWidget,
       );
       expect(find.text('Yoğun & Tatlı'), findsWidgets);
-      await tester.scrollUntilVisible(
-        key('biz-postcards'),
-        300,
-        scrollable: find.byType(Scrollable).first,
+      expect(
+        tester.getTopLeft(key('biz-month')).dy,
+        lessThan(tester.getTopLeft(key('biz-week')).dy),
       );
-      expect(find.text('Kartpostallarımız'), findsOneWidget);
     });
 
     testWidgets('half sealed and still open say so without any pressure', (
       tester,
     ) async {
-      final half = FakeMonthlyReviewRepository(windowOpen: false)
+      final half = FakeMonthlyReviewRepository()
+        ..plan = testPlan
+        ..meDone = true
         ..cardList = [card(10, seal: SealLevel.half)];
-      await pumpBiz(tester, reviews: half);
+      await pumpBiz(tester, reviews: half, now: windowNow);
       expect(
         find.text('Mühür, ikiniz de konuştuğunuzda tamamlanır.'),
         findsOneWidget,
       );
-      final open = FakeMonthlyReviewRepository(windowOpen: false)
+      final open = FakeMonthlyReviewRepository()
+        ..plan = testPlan
+        ..meDone = true
         ..cardList = [card(10, seal: SealLevel.none)];
-      await pumpBiz(tester, reviews: open);
+      await pumpBiz(tester, reviews: open, now: windowNow);
       await tester.pump(const Duration(milliseconds: 300));
       expect(
         find.text('Ekim kartpostalınız açıldı', findRichText: true),
@@ -114,21 +149,13 @@ void main() {
       );
     });
 
-    testWidgets('an old postcard is in the shelf, not on the month card', (
+    testWidgets('the two quiet days after the month keep it, quietly', (
       tester,
     ) async {
-      final repo = FakeMonthlyReviewRepository(windowOpen: false)
-        ..cardList = [card(7)];
-      await pumpBiz(tester, reviews: repo);
+      await pumpBiz(tester, now: DateTime.utc(2026, 11, 1, 9));
+      expect(key('biz-month'), findsOneWidget);
       expect(
-        find.text('Temmuz kartpostalınız hazır', findRichText: true),
-        findsNothing,
-      );
-      expect(
-        find.text(
-          'Her ayın son günlerinde birlikte dönüp bakabilirsiniz',
-          findRichText: true,
-        ),
+        find.textContaining('biraz daha vaktiniz var', findRichText: true),
         findsOneWidget,
       );
     });
@@ -174,10 +201,7 @@ void main() {
         repo.mine[k] = ReviewAnswer.skip(k);
       }
       await pumpBiz(tester, reviews: repo, now: windowNow);
-      expect(
-        find.text('Cevaplarınız kapalı zarfta', findRichText: true),
-        findsOneWidget,
-      );
+      expect(find.text('Sen bitirdin', findRichText: true), findsOneWidget);
       expect(
         find.text('Hilal de bitirince birlikte açarsınız.'),
         findsOneWidget,

@@ -78,13 +78,8 @@ void main() {
     final env = await open(tester, [
       msg('p-1', 'Bu akşam deniz kenarı?', mine: false),
     ]);
-    expect(
-      find.text(
-        'Bir mesajı sağa çekerek yanıtlayabilir, basılı tutarak daha '
-        'fazlasını görebilirsiniz.',
-      ),
-      findsOneWidget,
-    );
+    // The gesture is found, not taught: no instruction under the thread.
+    expect(find.text('Yanıtlamak için mesajı sağa kaydır.'), findsNothing);
     // A short pull springs back and does nothing.
     await tester.drag(find.text('Bu akşam deniz kenarı?'), const Offset(30, 0));
     await tester.pumpAndSettle();

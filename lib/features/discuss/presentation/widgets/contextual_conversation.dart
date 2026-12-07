@@ -23,8 +23,14 @@ class ContextualConversation extends ConsumerStatefulWidget {
     super.key,
     required this.activityId,
     this.waitingNote,
+    this.compact = false,
   });
   final String activityId;
+
+  /// A conversation that is one part of a longer page (a journey's
+  /// reveal): a small eyebrow instead of the section title, no "no messages
+  /// yet" line, and the input right under the last message.
+  final bool compact;
 
   /// Said quietly in place of the conversation while it is not open to you
   /// yet (the rest of a journey still to answer). Nothing when null.
@@ -194,13 +200,15 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
           const SizedBox(height: 20),
         ],
         Padding(
-          padding: const EdgeInsets.only(bottom: 14),
+          padding: EdgeInsets.only(bottom: widget.compact ? 10 : 14),
           child: Semantics(
             header: true,
-            child: Text(
-              l10n.discussThreadLabel,
-              style: AtType.section.copyWith(color: context.at.ivory),
-            ),
+            child: widget.compact
+                ? AtEyebrow(l10n.discussThreadLabel)
+                : Text(
+                    l10n.discussThreadLabel,
+                    style: AtType.section.copyWith(color: context.at.ivory),
+                  ),
           ),
         ),
         if (detail.summary.messageCount > detail.messages.length &&
@@ -212,19 +220,20 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
               onPressed: _older ? null : _loadOlder,
             ),
           ),
-        MessageThread(
-          onReply: reply,
-          onEdit: edit,
-          onDelete: (m) => unawaited(delete(m)),
-          onReact: (m, e) => unawaited(react(m, e)),
-          myUserId: ref.watch(sessionProvider).value?.userId,
-          messages: detail.messages,
-          myName: myName,
-          partnerName: partnerName,
-          myImage: ref.watch(myAvatarImageProvider),
-          partnerImage: ref.watch(partnerAvatarImageProvider),
-          onRetry: (id) => unawaited(_controller.retry(id)),
-        ),
+        if (!widget.compact || detail.messages.isNotEmpty)
+          MessageThread(
+            onReply: reply,
+            onEdit: edit,
+            onDelete: (m) => unawaited(delete(m)),
+            onReact: (m, e) => unawaited(react(m, e)),
+            myUserId: ref.watch(sessionProvider).value?.userId,
+            messages: detail.messages,
+            myName: myName,
+            partnerName: partnerName,
+            myImage: ref.watch(myAvatarImageProvider),
+            partnerImage: ref.watch(partnerAvatarImageProvider),
+            onRetry: (id) => unawaited(_controller.retry(id)),
+          ),
         AnimatedSize(
           duration: context.motion.fast,
           alignment: Alignment.topLeft,
@@ -232,7 +241,7 @@ class _ContextualConversationState extends ConsumerState<ContextualConversation>
               ? TypingBubble(name: partnerName)
               : const SizedBox(width: double.infinity),
         ),
-        const SizedBox(height: 16),
+        SizedBox(height: widget.compact ? 8 : 16),
         MessageComposer(
           controller: _input,
           focusNode: _focus,

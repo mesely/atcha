@@ -3,7 +3,6 @@ import 'dart:convert';
 
 import 'package:atcha/core/storage/preferences.dart';
 import 'package:atcha/core/supabase/failure.dart';
-import 'package:atcha/design/design.dart';
 import 'package:atcha/features/play/presentation/hub/bond_blocks.dart';
 import 'package:atcha/features/play/presentation/hub/explore_blocks.dart';
 import 'package:atcha/features/play/presentation/play_screen.dart';
@@ -12,11 +11,9 @@ import 'package:atcha/features/premium/data/purchase_coordinator.dart';
 import 'package:atcha/features/premium/domain/entitlement.dart';
 import 'package:atcha/features/premium/domain/store.dart';
 import 'package:atcha/features/premium/presentation/paywall_screen.dart';
-import 'package:atcha/features/premium/presentation/widgets/atcha_plus_pill.dart';
 import 'package:atcha/features/session/presentation/session_controller.dart';
 import 'package:atcha/features/today/domain/today_payload.dart';
 import 'package:atcha/features/today/presentation/today_screen.dart';
-import 'package:atcha/features/today/presentation/widgets/daily_question_invitation.dart';
 import 'package:atcha/features/today/presentation/widgets/today_flow.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -118,34 +115,6 @@ void main() {
       throwsA(isA<OfflineFailure>()),
     );
   });
-  for (final variant in AtchaThemeVariant.values) {
-    testWidgets(
-      'locked question remains visible, actionable, accessible in $variant',
-      (tester) async {
-        var taps = 0;
-        await pumpScreen(
-          tester,
-          DailyQuestionInvitation(
-            prompt: 'Birlikte ne deneyelim?',
-            status: 'Cevapla',
-            locked: true,
-            onPressed: () => taps++,
-          ),
-          variant: variant,
-          textScale: 2,
-        );
-        expect(find.text('Birlikte ne deneyelim?'), findsOneWidget);
-        expect(find.byType(AtchaPlusPill), findsOneWidget);
-        expect(
-          find.bySemanticsLabel(RegExp('Atcha\\+ gerektirir')),
-          findsOneWidget,
-        );
-        await tester.tap(find.byType(DailyQuestionInvitation));
-        expect(taps, 1);
-        expect(tester.takeException(), isNull);
-      },
-    );
-  }
   testWidgets(
     'Today on an older server\'s free plan (game open, question and quiz '
     'closed): the path says what is closed',

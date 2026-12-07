@@ -6,10 +6,11 @@ import '../../../discuss/presentation/widgets/konus_row.dart' show KonusTime;
 import '../../../notifications/presentation/widgets/activity_nudge.dart';
 import '../../../play/domain/together.dart';
 import '../../../play/presentation/play_format.dart';
+import 'inbox_line.dart';
 
 /// One open activity ("Sıra sende"), in the app's one list grammar: its art
-/// on the left, the title in the middle, the time at the top right and whose
-/// move it is below. Only a row that needs you carries the rose dot.
+/// on the left, the title in the middle, the time on the title's line and
+/// whose move it is below. Only a row that needs you carries the rose dot.
 class TogetherRow extends StatelessWidget {
   const TogetherRow({
     super.key,
@@ -25,7 +26,6 @@ class TogetherRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final at = context.at;
     final kind = switch (activity.kind) {
       TogetherKind.quiz => l10n.togetherKindQuiz,
       TogetherKind.game => l10n.togetherKindGame,
@@ -46,11 +46,10 @@ class TogetherRow extends StatelessWidget {
           button: true,
           excludeSemantics: true,
           onTap: onPressed,
-          child: AtRow(
+          child: InboxLine(
             title: title,
             meta: kind,
             sub: status,
-            hue: activity.kind == TogetherKind.guide ? AtHue.cini : AtHue.lav,
             // Bespoke family/guide art only (never the emoji-like objects);
             // AtchaArt reserves the size while it decodes.
             leading: SizedBox(
@@ -64,27 +63,12 @@ class TogetherRow extends StatelessWidget {
                 maxHeight: 56,
               ),
             ),
-            trailing: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                KonusTime(
-                  key: const ValueKey('together-time'),
-                  at: activity.at,
-                ),
-                if (activity.needsYou) ...[
-                  const SizedBox(height: 8),
-                  Container(
-                    width: 9,
-                    height: 9,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: at.hue(AtHue.rose).deep,
-                    ),
-                  ),
-                ],
-              ],
+            time: KonusTime(
+              key: const ValueKey('together-time'),
+              at: activity.at,
+              firm: true,
             ),
+            dot: activity.needsYou,
             onPressed: onPressed,
           ),
         ),

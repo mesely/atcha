@@ -280,9 +280,19 @@ abstract final class PlayFixtures {
   static const prompts = [
     'Yorgun bir akşam en çok neye ihtiyaç duyarım?',
     'Bir tatilde ilk gün ne yapmak isterim?',
-    'Moralim bozukken beni en çok ne iyi gelir?',
+    'Moralim bozukken bana en çok ne iyi gelir?',
     'Hafta sonu sabahı ilk ne yaparım?',
     'Hangi hediye beni en çok şaşırtır?',
+  ];
+
+  /// The questions of a "Hangimiz Daha…?" round: each is answered with one
+  /// of the two of you.
+  static const whoPrompts = [
+    'Hangimiz sabahları daha zor uyanır?',
+    'Hangimiz yolu daha sık kaybeder?',
+    'Hangimiz bir tartışmadan sonra ilk adımı atar?',
+    'Hangimiz hediyeyi son güne bırakır?',
+    'Hangimiz bir filmde daha çok ağlar?',
   ];
 
   /// A five-item round in the given state.
@@ -308,7 +318,7 @@ abstract final class PlayFixtures {
           'position': i,
           'format': mode == 'who' ? 'who' : 'choice',
           'mode': mode,
-          'prompt': _t(prompts[i]),
+          'prompt': _t(mode == 'who' ? whoPrompts[i] : prompts[i]),
           'options': mode == 'who'
               ? null
               : [
@@ -327,6 +337,11 @@ abstract final class PlayFixtures {
     ],
   });
 
+  /// The picks of [revealedRound], card by card: the same on the even
+  /// cards, apart on the odd ones, and no two cards alike.
+  static const _mine = ['a', 'b', 'b', 'a', 'c'];
+  static const _theirs = ['a', 'c', 'b', 'b', 'c'];
+
   /// A revealed round of five choice items: you and your partner agree on
   /// the even ones and part on the odd ones.
   static (GameSession, List<AnswerRecord>) revealedRound() {
@@ -340,12 +355,12 @@ abstract final class PlayFixtures {
         AnswerRecord(
           itemId: 'it-$i',
           userId: TestSessions.me,
-          value: ChoiceAnswer(i.isEven ? 'a' : 'b'),
+          value: ChoiceAnswer(_mine[i]),
         ),
         AnswerRecord(
           itemId: 'it-$i',
           userId: TestSessions.partnerId,
-          value: ChoiceAnswer(i.isEven ? 'a' : 'c'),
+          value: ChoiceAnswer(_theirs[i]),
         ),
       ],
     ];

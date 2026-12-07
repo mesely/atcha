@@ -22,8 +22,7 @@ import 'why_this_question.dart';
 /// taped, tilted papers (unveiled by the ceremony the first time), the round
 /// reactions, a few starters and the message field: the conversation is part
 /// of the result, so you can write the moment you have read them. Its thread
-/// follows the starters; the field sits right under them while it is empty
-/// and rides at the bottom of the page once there are messages.
+/// follows the starters; the field rides at the bottom of the page.
 class RevealedBody extends ConsumerStatefulWidget {
   const RevealedBody({
     super.key,
@@ -241,18 +240,20 @@ class _RevealedBodyState extends ConsumerState<RevealedBody> {
         ),
         const SizedBox(height: 18),
         RevealBridge(itemId: widget.itemId, activityId: widget.activityId),
-        if (pinned) ...[const SizedBox(height: 24), thread],
-        if (!pinned && composer != null) ...[
-          const SizedBox(height: 14),
-          composer,
+        if (pinned) ...[
+          const SizedBox(height: 24),
+          thread,
+        ] else if (composer != null) ...[
           const SizedBox(height: 6),
           Center(child: TalkLaterChip(activityId: widget.activityId)),
         ],
       ],
     );
 
+    // The message field always waits at the bottom edge, in thumb reach,
+    // whether the thread above it has started or not.
     return AnswerPage(
-      bottom: pinned ? composer : null,
+      bottom: composer,
       children: [
         QuestionText(widget.prompt, size: 22, line: 28),
         const SizedBox(height: 22),

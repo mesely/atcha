@@ -65,7 +65,7 @@ void main() {
       'day that closes on the conversation', (tester) async {
     await pumpRitualApp(tester, await doneDay(partnerDone: false));
     expect(find.byKey(const ValueKey('today-reveal')), findsOneWidget);
-    expect(find.text('Bugün tam gün'), findsOneWidget);
+    expect(find.text('Bugünü birlikte tamamladınız.'), findsOneWidget);
     // The day's game is not on Today any more, whoever played it.
     expect(find.byKey(const ValueKey('today-row-game')), findsNothing);
     expect(find.byKey(const ValueKey('today-explore-cta')), findsNothing);
@@ -74,11 +74,15 @@ void main() {
   testWidgets('both done: both answers on Today and the conversation one tap '
       'away', (tester) async {
     await pumpRitualApp(tester, await doneDay(partnerDone: true));
-    expect(find.byKey(const ValueKey('today-reveal')), findsOneWidget);
-    expect(find.text('Bugün tam gün'), findsOneWidget);
-    expect(find.byKey(const ValueKey('today-flow')), findsNothing);
-    // What you finished: the warm-up, as a row.
-    expect(find.byKey(const ValueKey('today-row-quiz')), findsOne);
+    expect(find.text('Bugünü birlikte tamamladınız.'), findsOneWidget);
+    // The answers open inside the day's card, the path still under them.
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('today-flow')),
+        matching: find.byKey(const ValueKey('today-reveal')),
+      ),
+      findsOneWidget,
+    );
     // The opened question is the day's conversation.
     await tester.ensureVisible(find.byKey(const ValueKey('today-reveal-open')));
     await tester.tap(find.byKey(const ValueKey('today-reveal-open')));
@@ -180,8 +184,7 @@ void main() {
     await env.init();
     await pumpRitualApp(tester, env);
 
-    expect(find.text('Hilal cevapladı'), findsOneWidget);
-    expect(find.text('Sıra sende. İstediğin zaman.'), findsOneWidget);
+    expect(find.text('Hilal cevapladı, sıra sende'), findsOneWidget);
     expect(find.byType(OfflineBanner), findsOneWidget);
     expect(find.textContaining('Çevrimdışısın'), findsOneWidget);
     expect(env.today.fetchCount, greaterThanOrEqualTo(1));
@@ -219,7 +222,7 @@ void main() {
     await env.init();
     await pumpRitualApp(tester, env);
     final before = repo.fetchCount;
-    expect(find.text('Senin cevabın mühürlendi'), findsOneWidget);
+    expect(find.text('Hilal henüz cevaplamadı'), findsNothing);
 
     await tester.pump(todayPollInterval);
     await tester.pump();
@@ -295,7 +298,7 @@ void main() {
       }
 
       expect(find.text('Cevapla'), findsNothing);
-      expect(find.text('Senin cevabın mühürlendi'), findsOneWidget);
+      expect(find.text('Hilal henüz cevaplamadı'), findsNothing);
       expect(env.server.calls, isEmpty, reason: 'nothing leaves while offline');
     },
   );
@@ -311,14 +314,12 @@ void main() {
       await pumpRitualApp(tester, env);
       expect(find.text('Cevapla'), findsOneWidget);
       expect(
-        find.text(
-          'Önce bugünün sorusuna kendi cevabını bırak; partnerin gelince ikinizinki birlikte açılır.',
-        ),
-        findsOneWidget,
+        find.text('Bugünün sorusunu şimdiden cevaplayabilirsin.'),
+        findsNothing,
       );
       expect(find.text('Bir buluşma fikri kaydet'), findsOneWidget);
       expect(
-        find.text('Başlangıç tarihinizi ya da özel bir günü ekle'),
+        find.text('Özel bir tarih ekle'),
         findsOneWidget,
       );
       // No guilt copy while the partner has not joined.

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../../../../design/design.dart';
@@ -20,6 +22,8 @@ class RoundStage extends StatelessWidget {
     this.onExit,
     this.back = false,
     this.maxWidth = 560,
+    this.fill = false,
+    this.center = false,
   });
 
   final RoundLook look;
@@ -40,8 +44,90 @@ class RoundStage extends StatelessWidget {
   final bool back;
   final double maxWidth;
 
+  /// The child is given the page's whole height (it scrolls only when it is
+  /// taller), so it can share out the room itself, a [Spacer] at a time.
+  final bool fill;
+
+  /// The presence line and the child sit in the middle of the page's height
+  /// (no band of empty canvas under a short card); a taller child scrolls.
+  final bool center;
+
   @override
   Widget build(BuildContext context) {
+    if (center && !fill) {
+      return AtPage(
+        title: title,
+        exit: back ? AtchaPageExit.back : AtchaPageExit.close,
+        onExit: onExit,
+        actions: [?trailing],
+        bottom: bottom,
+        maxWidth: maxWidth,
+        padding: const EdgeInsets.symmetric(horizontal: 24),
+        slivers: [
+          SliverLayoutBuilder(
+            builder: (context, constraints) {
+              // The room under the bar; the air above the pinned action is
+              // kept inside it.
+              final room =
+                  constraints.viewportMainAxisExtent -
+                  constraints.precedingScrollExtent;
+              return SliverToBoxAdapter(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: math.max(0, room)),
+                  // Even air above and below: the links under the room
+                  // already keep their own distance from it.
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (presence != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 14),
+                            child: Center(child: presence),
+                          ),
+                        child,
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
+      );
+    }
+    if (fill) {
+      return AtPage(
+        title: title,
+        exit: back ? AtchaPageExit.back : AtchaPageExit.close,
+        onExit: onExit,
+        actions: [?trailing],
+        bottom: bottom,
+        maxWidth: maxWidth,
+        padding: const EdgeInsets.symmetric(horizontal: 24),
+        slivers: [
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 28),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (presence != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 14),
+                      child: Center(child: presence),
+                    ),
+                  Expanded(child: child),
+                ],
+              ),
+            ),
+          ),
+        ],
+      );
+    }
     return AtPage(
       title: title,
       exit: back ? AtchaPageExit.back : AtchaPageExit.close,
@@ -113,9 +199,9 @@ class RoundOrbit extends StatelessWidget {
   }
 }
 
-/// Your partner, present in the round: their face and where they are
-/// ("Emre · 3/5", "Emre henüz başlamadı", "Emre bitirdi, seni bekliyor") on a
-/// quiet felt pill. Status only; never content.
+/// Your partner, present in the round once they have played: their face and
+/// where they are ("Emre · 3/5", "Emre bitirdi") on a quiet felt pill.
+/// Status only; never content. Not shown before they start.
 class PartnerPresence extends StatelessWidget {
   const PartnerPresence({
     super.key,
@@ -135,8 +221,6 @@ class PartnerPresence extends StatelessWidget {
     final finished = total > 0 && done >= total;
     final label = finished
         ? l10n.roundPartnerDone(partnerName)
-        : done == 0
-        ? l10n.roundPartnerNotStarted(partnerName)
         : l10n.roundPartnerProgress(done, total, partnerName);
     return Semantics(
       label: label,

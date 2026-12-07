@@ -2,28 +2,14 @@ import 'package:flutter/material.dart';
 
 import '../../../../design/design.dart';
 import '../../../premium/presentation/widgets/atcha_plus_pill.dart';
-import '../../domain/explore_time.dart';
 import '../../domain/play_catalog.dart';
 import '../play_format.dart';
 import 'atolye_looks.dart';
 
-/// "Eşleşme · 5 soru · 3 dk": what kind of round it is, how many questions,
-/// how long (the board's second line of a game row).
-String gameMetaLine(BuildContext context, GameFamily game) {
-  final l10n = context.l10n;
-  return [
-    playModeLabel(l10n, game.mode),
-    l10n.playRoundSize(game.roundSize),
-    l10n.guideMinutes(roundMinutes(game.mode, game.roundSize)),
-  ].join(' · ');
-}
-
-/// The minutes a family's round takes (for the time chips).
-int gameFamilyMinutes(GameFamily game) =>
-    roundMinutes(game.mode, game.roundSize);
-
 /// One quick activity as a row on the canvas (the board's `row()`): its
-/// paper-cut object or icon on a felt tile, its name, a line, a dashed rule.
+/// paper-cut object or icon on a felt tile, its name, a dashed rule. No
+/// counts, minutes or kind of round under the name: the name says enough, and
+/// the whole row is the target.
 class FamilyRow extends StatelessWidget {
   const FamilyRow({
     super.key,
@@ -42,25 +28,36 @@ class FamilyRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final title = localized(context, game.title);
-    final meta = gameMetaLine(context, game);
     final look = gameLook(game.id);
     return Semantics(
       button: true,
       container: true,
-      label: [title, meta, if (locked) l10n.playLockedPremium].join('. '),
+      label: [title, if (locked) l10n.playLockedPremium].join('. '),
       onTap: onPressed,
       child: ExcludeSemantics(
         child: AtRow(
           title: title,
-          meta: meta,
           hue: look.hue,
           object: look.object,
           icon: look.icon,
-          trailing: locked ? const AtchaPlusPill(dense: true) : null,
+          trailing: locked ? const PlusTrailing() : null,
           divider: !last,
           onPressed: onPressed,
         ),
       ),
     );
   }
+}
+
+/// The Atcha+ pill at a row's end, inset as far as a row's chevron draws
+/// (its stroke ends 6 pt inside its box), so a column of rows keeps one right
+/// edge.
+class PlusTrailing extends StatelessWidget {
+  const PlusTrailing({super.key});
+
+  @override
+  Widget build(BuildContext context) => const Padding(
+    padding: EdgeInsets.only(right: 6),
+    child: AtchaPlusPill(dense: true),
+  );
 }

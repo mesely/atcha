@@ -9,7 +9,9 @@ import 'package:atcha/features/us/domain/timeline_entry.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../fakes/fake_round4_repositories.dart';
 import '../../fakes/fake_us_repository.dart';
+import '../../fakes/play_showcase.dart';
 import '../../helpers/pump.dart';
 import 'us_test_harness.dart';
 
@@ -26,6 +28,17 @@ void main() {
     insights: UsFixtures.insights(),
   );
 
+  // Four topics begun, at different depths (one with a long name), so the
+  // Rozetlerimiz shelf is in the rich renders.
+  FakePackCatalogRepository topics() =>
+      FakePackCatalogRepository(catalog: PlayShowcase.packCatalog())
+        ..together = const {
+          'romantik': 22,
+          'kayin_aile': 9,
+          'derin': 6,
+          'gelecek': 2,
+        };
+
   for (final device in [
     AtchaDevice.small,
     AtchaDevice.standard,
@@ -38,6 +51,7 @@ void main() {
           session: UsFixtures.richSession(),
           repository: rich(),
           prefs: await testPrefs(),
+          packs: topics(),
         ),
         device: device,
         forGolden: true,
@@ -54,6 +68,7 @@ void main() {
         session: UsFixtures.richSession(),
         repository: rich(),
         prefs: await testPrefs(),
+        packs: topics(),
       ),
       brightness: Brightness.dark,
       forGolden: true,
@@ -73,6 +88,7 @@ void main() {
         session: UsFixtures.richSession(),
         repository: rich(),
         prefs: await testPrefs(),
+        packs: topics(),
       ),
       device: device,
       forGolden: true,
@@ -92,6 +108,7 @@ void main() {
         session: UsFixtures.richSession(),
         repository: rich(),
         prefs: await testPrefs(),
+        packs: topics(),
       ),
       device: device,
       textScale: 2,
@@ -140,6 +157,15 @@ void main() {
         session: UsFixtures.newSession(),
         repository: FakeUsRepository(insights: UsFixtures.emptyInsights()),
         prefs: await testPrefs(),
+        // Their first day: nothing shared this week yet.
+        weekly: FakeWeeklyRepository(
+          week: const {
+            'answered_together': 0,
+            'same': 0,
+            'different': 0,
+            'games': 0,
+          },
+        ),
       ),
       forGolden: true,
     );

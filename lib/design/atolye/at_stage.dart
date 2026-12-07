@@ -20,6 +20,7 @@ class AtStage extends StatelessWidget {
     this.height,
     this.sceneHeightFactor = .88,
     this.sceneBottomFactor = .06,
+    this.softFloor = false,
   });
 
   final Widget scene;
@@ -38,6 +39,10 @@ class AtStage extends StatelessWidget {
   /// bottom edge.
   final double sceneHeightFactor;
   final double sceneBottomFactor;
+
+  /// No floor band: a soft oval of shade under the scene's feet instead, in
+  /// [floor]'s colour (a stage that should read as one wall, not two).
+  final bool softFloor;
 
   @override
   Widget build(BuildContext context) {
@@ -61,20 +66,30 @@ class AtStage extends StatelessWidget {
               return Stack(
                 fit: StackFit.expand,
                 children: [
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    height: h * .34,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: floor ?? const Color(0x2E000000),
-                        border: const Border(
-                          top: BorderSide(color: Color(0x14FFEFE4)),
+                  if (softFloor)
+                    Positioned.fill(
+                      child: CustomPaint(
+                        painter: _SoftFloor(
+                          color: floor ?? const Color(0x2E000000),
+                          feet: sceneBottomFactor,
+                        ),
+                      ),
+                    )
+                  else
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      height: h * .34,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: floor ?? const Color(0x2E000000),
+                          border: const Border(
+                            top: BorderSide(color: Color(0x14FFEFE4)),
+                          ),
                         ),
                       ),
                     ),
-                  ),
                   Positioned.fill(
                     child: DecoratedBox(
                       decoration: BoxDecoration(
@@ -116,6 +131,48 @@ class AtStage extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A soft oval of shade where the scene stands: a blurred ellipse (convex,
+/// so a plain blur and never a drawShadow), darker in the middle.
+class _SoftFloor extends CustomPainter {
+  const _SoftFloor({required this.color, required this.feet});
+
+  final Color color;
+
+  /// The scene's feet above the bottom edge, as a share of the height.
+  final double feet;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final centre = Offset(size.width / 2, size.height * (1 - feet) - 2);
+    final wide = Rect.fromCenter(
+      center: centre,
+      width: size.width * .86,
+      height: size.height * .2,
+    );
+    final core = Rect.fromCenter(
+      center: centre,
+      width: size.width * .5,
+      height: size.height * .07,
+    );
+    canvas
+      ..drawOval(
+        wide,
+        Paint()
+          ..color = color
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, size.height * .05),
+      )
+      ..drawOval(
+        core,
+        Paint()
+          ..color = color
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, size.height * .02),
+      );
+  }
+
+  @override
+  bool shouldRepaint(_SoftFloor old) => old.color != color || old.feet != feet;
 }
 
 /// Hilo and Selo's heads over the top edge of a card, looking at it

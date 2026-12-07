@@ -363,10 +363,7 @@ void main() {
         mine: const ScaleAnswer(5),
         partner: const ScaleAnswer(1),
       );
-      expect(
-        resultInsight(ctx, hearts, 'Bora'),
-        '4 kalp fark var: konuşmaya değer',
-      );
+      expect(resultInsight(ctx, hearts, 'Bora'), '4 kalp fark var');
     });
 
     testWidgets(

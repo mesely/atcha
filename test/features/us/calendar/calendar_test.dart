@@ -104,7 +104,7 @@ void main() {
         expect(t.takeException(), isNull);
       },
     );
-    testWidgets('compact Biz ${theme.name}: the month card fits above nav', (
+    testWidgets('compact Biz ${theme.name}: the week starts above nav', (
       t,
     ) async {
       final overrides = usOverrides(
@@ -149,12 +149,13 @@ void main() {
       for (var i = 0; i < 6; i++) {
         await t.pump(const Duration(milliseconds: 50));
       }
-      // 1.1: what happened between the two of you this month leads; the
-      // week follows below the upcoming days.
-      expect(find.byKey(const ValueKey('biz-month')), findsOneWidget);
+      // 1.2: outside the month's end there is no month card; the week
+      // leads under the two of you, its title above the nav.
+      expect(find.byKey(const ValueKey('biz-month')), findsNothing);
+      expect(find.byKey(const ValueKey('biz-week')), findsOneWidget);
       expect(
-        t.getBottomRight(find.byKey(const ValueKey('biz-month'))).dy,
-        lessThanOrEqualTo(748),
+        t.getTopLeft(find.byKey(const ValueKey('biz-week'))).dy,
+        lessThanOrEqualTo(700),
       );
       // 1.0.9: Biz flows (no pinned first-screen geometry); what follows
       // the calendar is built lazily and may peek in, never pushes it off.

@@ -82,6 +82,9 @@ class CapsuleNudge extends ConsumerWidget {
     final route = win != null
         ? Routes.capsuleWrite(title: title, prompt: prompt)
         : Routes.capsuleWrite(topic: topic);
+    // After a game or a journey it asks once, in one line, and the topic is
+    // a prompt to write from (in the serif's italic), not a labelled field.
+    final quiz = source == 'quiz';
     return LayoutBuilder(
       builder: (context, c) => AtPaper(
         key: const ValueKey('capsule-nudge'),
@@ -104,29 +107,43 @@ class CapsuleNudge extends ConsumerWidget {
             AtEyebrow(l10n.capsuleTitle, onPaper: true),
             const SizedBox(height: 8),
             Text(
-              l10n.capsuleNudgeTitle,
+              quiz ? l10n.capsuleNudgeTitle : l10n.capsuleNudgeToday,
               style: AtType.lead.copyWith(
                 color: at.ink,
                 fontSize: 20,
                 height: 25 / 20,
               ),
             ),
-            const SizedBox(height: 6),
-            Text(
-              source == 'quiz' ? l10n.capsuleNudgeQuiz : l10n.capsuleNudgeBody,
-              style: AtType.small.copyWith(color: at.ink2, height: 1.4),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              // After the quiz the moment itself is the topic: its sentence,
-              // with the winner in it, says more than a title.
-              win != null ? prompt : l10n.capsuleNudgeTopic(title),
-              key: const ValueKey('capsule-nudge-topic'),
-              style: AtType.cap.copyWith(
-                color: at.ink,
-                fontWeight: FontWeight.w600,
+            if (quiz) ...[
+              const SizedBox(height: 6),
+              Text(
+                l10n.capsuleNudgeQuiz,
+                style: AtType.small.copyWith(color: at.ink2, height: 1.4),
               ),
-            ),
+            ],
+            const SizedBox(height: 10),
+            if (quiz || win != null)
+              Text(
+                // After the quiz the moment itself is the topic: its
+                // sentence, with the winner in it, says more than a title.
+                win != null ? prompt : l10n.capsuleNudgeTopic(title),
+                key: const ValueKey('capsule-nudge-topic'),
+                style: AtType.cap.copyWith(
+                  color: at.ink,
+                  fontWeight: FontWeight.w600,
+                ),
+              )
+            else
+              Text(
+                '\u201C$title\u201D',
+                key: const ValueKey('capsule-nudge-topic'),
+                style: AtType.lead.copyWith(
+                  color: at.ink2,
+                  fontSize: 17,
+                  height: 23 / 17,
+                  fontStyle: FontStyle.italic,
+                ),
+              ),
             const SizedBox(height: 14),
             AtButton(
               key: const ValueKey('capsule-nudge-write'),

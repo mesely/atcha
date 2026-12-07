@@ -248,36 +248,46 @@ class _TalkTopicCardState extends ConsumerState<TalkTopicCard> {
                 ),
               ),
             ),
-          const SizedBox(height: 4),
-          // Who set it on the left, the two actions on the right; at large
-          // text the actions drop under the line instead of cutting it.
+          const SizedBox(height: 10),
+          // Who set it on the left; on the right "Konuştuk" as a small pill
+          // and the quiet "···" a step away from it. At large text the two
+          // drop under the line instead of cutting it.
           Wrap(
             alignment: WrapAlignment.spaceBetween,
             crossAxisAlignment: WrapCrossAlignment.center,
+            runSpacing: 4,
             children: [
-              Text(byline, style: AtType.cap.copyWith(color: at.ink2)),
+              Padding(
+                padding: const EdgeInsets.only(right: 12),
+                child: Text(byline, style: AtType.cap.copyWith(color: at.ink2)),
+              ),
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  AtLink(
-                    l10n.talkDone,
-                    key: const ValueKey('talk-done'),
-                    onPaper: true,
-                    onPressed: _busy
-                        ? null
-                        : () => unawaited(_finish(done: true)),
+                  Opacity(
+                    opacity: _busy ? .5 : 1,
+                    child: AtChip(
+                      l10n.talkDone,
+                      key: const ValueKey('talk-done'),
+                      icon: AtIcons.check,
+                      onPaper: true,
+                      onPressed: _busy
+                          ? null
+                          : () => unawaited(_finish(done: true)),
+                    ),
                   ),
+                  const SizedBox(width: 6),
                   AtchaPressable(
                     key: const ValueKey('talk-more'),
                     onPressed: _busy ? null : () => unawaited(_more()),
                     semanticLabel: l10n.talkMoreSemantics,
                     excludeChildSemantics: true,
-                    borderRadius: BorderRadius.circular(24),
+                    borderRadius: BorderRadius.circular(22),
                     builder: (context, state) => SizedBox(
-                      width: 48,
+                      width: 40,
                       height: 48,
                       child: Center(
-                        child: AtIcon(AtIcons.more, size: 22, color: at.ink2),
+                        child: AtIcon(AtIcons.more, size: 20, color: at.ink2),
                       ),
                     ),
                   ),
@@ -285,6 +295,7 @@ class _TalkTopicCardState extends ConsumerState<TalkTopicCard> {
               ),
             ],
           ),
+          const SizedBox(height: 6),
         ],
       ),
     );

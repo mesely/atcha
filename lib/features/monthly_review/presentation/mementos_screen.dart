@@ -63,10 +63,6 @@ class MementosScreen extends ConsumerWidget {
             message: l10n.monthlyMementosEmptyBody,
           )
         else ...[
-          Text(
-            l10n.monthlyMementosLead,
-            style: AtType.small.copyWith(color: context.at.ivory2),
-          ),
           MementoTimeline(
             mementos: mementos,
             left: ref.watch(myAvatarImageProvider),

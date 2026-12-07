@@ -34,6 +34,7 @@ import '../../fakes/fake_round4_repositories.dart';
 import '../../fakes/fake_session_repository.dart';
 import '../../fakes/play_showcase.dart';
 import '../../fakes/recording_analytics.dart';
+import '../../helpers/golden.dart';
 import '../../helpers/pump.dart';
 
 /// Everything a Play screen reads, faked in memory.
@@ -117,6 +118,9 @@ class PlayKit {
   final analytics = RecordingAnalytics();
   bool online = true;
 
+  /// More overrides a test needs (the couple's faces, say).
+  List<Override> extra = const [];
+
   Future<List<Override>> overrides() async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
@@ -139,6 +143,7 @@ class PlayKit {
       isOnlineProvider.overrideWithValue(online),
       analyticsProvider.overrideWithValue(analytics),
       clockProvider.overrideWithValue(() => DateTime(2026, 10, 2, 10)),
+      ...extra,
     ];
   }
 }
@@ -165,6 +170,10 @@ Future<void> pumpPlay(
   for (var i = 0; i < 6; i++) {
     await tester.pump(const Duration(milliseconds: 50));
   }
+  // What arrived in those frames (the bonds, and with them the hero's
+  // topic) brings pictures of its own: decode them too, so the first golden
+  // of a file is drawn like the rest.
+  if (forGolden) await settleImages(tester);
 }
 
 /// The discussion detail of [session] as `get_discussion` returns it: side

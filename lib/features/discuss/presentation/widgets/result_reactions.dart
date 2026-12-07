@@ -6,7 +6,7 @@ import '../../../../design/design.dart';
 
 /// What the two of you put on a result: round chips (the emoji, how many,
 /// yours lit in the section's rose) and a last one that opens the emoji
-/// picker. Tapping a chip puts your own reaction with that emoji on or off.
+/// picker. The chips are solid, so they can hang on the edge of a paper. Tapping a chip puts your own reaction with that emoji on or off.
 /// The heart and the smile are the board's own icons.
 class ResultReactions extends StatelessWidget {
   const ResultReactions({
@@ -104,35 +104,44 @@ class _Chip extends StatelessWidget {
       minSize: const Size(36, 48),
       semanticLabel: l10n.reactionChipSemantics(r.emoji, r.count, who),
       excludeChildSemantics: true,
-      builder: (context, state) => Container(
-        height: 34,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        decoration: ShapeDecoration(
-          color: r.mine
-              ? rose.ink.withValues(alpha: 0.22)
-              : at.ivory.withValues(alpha: 0.08),
-          shape: StadiumBorder(
-            side: BorderSide(
-              color: r.mine ? rose.ink : at.ivory.withValues(alpha: 0.2),
-              width: r.mine ? 1.5 : 1.2,
+      // The chip keeps its 34 pt; the 48 pt target is around it.
+      builder: (context, state) => Center(
+        widthFactor: 1,
+        heightFactor: 1,
+        child: Container(
+          height: 34,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          decoration: ShapeDecoration(
+            // Solid: the chips sit half on the paper they hang from.
+            color: Color.alphaBlend(
+              r.mine
+                  ? rose.ink.withValues(alpha: 0.22)
+                  : at.ivory.withValues(alpha: 0.08),
+              at.wine1,
+            ),
+            shape: StadiumBorder(
+              side: BorderSide(
+                color: r.mine ? rose.ink : at.ivory.withValues(alpha: 0.2),
+                width: r.mine ? 1.5 : 1.2,
+              ),
             ),
           ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _glyph(context, r.emoji, 17),
-            if (r.count > 1) ...[
-              const SizedBox(width: 6),
-              Text(
-                '${r.count}',
-                style: AtType.cap.copyWith(
-                  color: r.mine ? at.ivory : at.ivory2,
-                  fontWeight: FontWeight.w600,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _glyph(context, r.emoji, 17),
+              if (r.count > 1) ...[
+                const SizedBox(width: 6),
+                Text(
+                  '${r.count}',
+                  style: AtType.cap.copyWith(
+                    color: r.mine ? at.ivory : at.ivory2,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
-              ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );
@@ -154,24 +163,30 @@ class _Add extends StatelessWidget {
       minSize: const Size(36, 48),
       semanticLabel: context.l10n.reactionAdd,
       excludeChildSemantics: true,
-      builder: (context, state) => Container(
-        height: 34,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        decoration: ShapeDecoration(
-          shape: StadiumBorder(
-            side: BorderSide(
-              color: at.ivory.withValues(alpha: 0.2),
-              width: 1.2,
+      // The chip keeps its 34 pt; the 48 pt target is around it.
+      builder: (context, state) => Center(
+        widthFactor: 1,
+        heightFactor: 1,
+        child: Container(
+          height: 34,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          decoration: ShapeDecoration(
+            color: at.wine1,
+            shape: StadiumBorder(
+              side: BorderSide(
+                color: at.ivory.withValues(alpha: 0.2),
+                width: 1.2,
+              ),
             ),
           ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            AtIcon(AtIcons.smile, size: 17, color: at.ivory2),
-            const SizedBox(width: 3),
-            AtIcon(AtIcons.plus, size: 12, color: at.ivory2),
-          ],
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AtIcon(AtIcons.smile, size: 17, color: at.ivory2),
+              const SizedBox(width: 3),
+              AtIcon(AtIcons.plus, size: 12, color: at.ivory2),
+            ],
+          ),
         ),
       ),
     );

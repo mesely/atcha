@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../question/presentation/widgets/session_faces.dart';
 import '../domain/guide.dart';
 
 /// A pair scene (a cut-out of Hilo and Selo) at [height], pre-sized to what
@@ -28,6 +29,23 @@ class JourneyScene extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Catalogue text set with Turkish typographic quotes: each pair of straight
+/// `"` becomes “…”, so a quoted word reads as print, not as typing.
+String curlyQuotes(String text) {
+  if (!text.contains('"')) return text;
+  var open = true;
+  final out = StringBuffer();
+  for (final ch in text.split('')) {
+    if (ch == '"') {
+      out.write(open ? '\u201C' : '\u201D');
+      open = !open;
+    } else {
+      out.write(ch);
+    }
+  }
+  return out.toString();
 }
 
 /// The scene a journey stands in (the pair, by what it is about): the same one
@@ -145,52 +163,26 @@ class JourneyNote extends StatelessWidget {
 
 /// One of the two as a round picture (your photo or your partner's) with a
 /// ring in the colour of the ground it sits on; without a photo, the first
-/// letter of the name on the person's tone.
+/// letter of the name in the one letter style every face shares.
 class JourneyFace extends StatelessWidget {
   const JourneyFace({
     super.key,
     required this.name,
-    required this.hue,
     this.image,
     this.size = 30,
     this.onPaper = false,
   });
 
   final String name;
-  final AtHue hue;
   final ImageProvider? image;
   final double size;
   final bool onPaper;
 
   @override
-  Widget build(BuildContext context) {
-    final at = context.at;
-    final tone = at.hue(hue);
-    return ExcludeSemantics(
-      child: Container(
-        width: size,
-        height: size,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: tone.ink,
-          border: Border.all(color: onPaper ? at.paper : at.wine1, width: 2),
-          image: image == null
-              ? null
-              : DecorationImage(image: image!, fit: BoxFit.cover),
-        ),
-        child: image == null
-            ? Text(
-                Avatar.initialsOf(name),
-                style: AtType.cap.copyWith(
-                  color: const Color(0xFF2B0B17),
-                  fontWeight: FontWeight.w700,
-                  fontSize: size * .42,
-                  height: 1,
-                ),
-              )
-            : null,
-      ),
-    );
-  }
+  Widget build(BuildContext context) => FaceDisc(
+    image: image,
+    letter: Avatar.initialsOf(name),
+    size: size,
+    onPaper: onPaper,
+  );
 }

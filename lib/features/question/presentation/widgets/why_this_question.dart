@@ -82,8 +82,7 @@ class WhyThisQuestionSheet extends ConsumerWidget {
 
 /// Under a reveal: a few one-tap starters that turn the answers into a
 /// conversation ("Neden bunu seçtin?"), as chips; each goes into the item's
-/// conversation as a message. When the question has a follow-up kind, one
-/// quiet line above them says what is worth asking.
+/// conversation as a message.
 class RevealBridge extends ConsumerStatefulWidget {
   const RevealBridge({
     super.key,
@@ -112,32 +111,18 @@ class _RevealBridgeState extends ConsumerState<RevealBridge> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final at = context.at;
-    final followup = ref
-        .watch(questionContextProvider(widget.itemId))
-        .value
-        ?.followupType;
-    final bridge = followup == null ? '' : l10n.revealBridge(followup);
-    final starters = [
-      l10n.revealStarterWhy,
-      l10n.microDidntKnow,
-      l10n.revealStarterRemind,
-    ];
+    // Two starters, no line telling you what to ask: the chips say it.
+    final starters = [l10n.revealStarterWhy, l10n.microDidntKnow];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (bridge.isNotEmpty) ...[
-          Text(
-            bridge,
-            textAlign: TextAlign.center,
-            style: AtType.small.copyWith(color: at.ivory2),
-          ),
-          const SizedBox(height: 10),
-        ],
+        // Each chip answers a 48 pt touch around its 30 pt pill: the rows
+        // are drawn as close as the chips are side by side (8 pt of air).
         Wrap(
           alignment: WrapAlignment.center,
-          spacing: 6,
-          runSpacing: 8,
+          spacing: 8,
+          runSpacing: -10,
           children: [
             for (final m in starters)
               AtChip(

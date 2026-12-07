@@ -1,6 +1,5 @@
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/discuss/domain/discussion.dart';
-import 'package:atcha/features/today/presentation/widgets/today_closure.dart';
 import 'package:atcha/features/together/data/presence.dart';
 import 'package:atcha/features/together/data/together_repository.dart';
 import 'package:atcha/features/together/domain/together.dart';
@@ -222,34 +221,4 @@ void main() {
     });
   });
 
-  group('the day closes warmly', () {
-    testWidgets('closure: the conversation first, three ways to begin it, and '
-        'no count of what was missed', (t) async {
-      final tapped = <String>[];
-      var opened = 0;
-      await pumpScreen(
-        t,
-        Scaffold(
-          body: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: TodayClosurePaper(
-              prompt: 'Bizim bir şarkımız olsa hangisi olurdu?',
-              onOpen: () => opened++,
-              onStarter: tapped.add,
-            ),
-          ),
-        ),
-      );
-      await t.pump(const Duration(milliseconds: 300));
-      expect(find.byKey(const ValueKey('today-closure')), findsOneWidget);
-      expect(find.text('Neden bunu seçtin?'), findsOneWidget);
-      await t.tap(find.text('Bunu bilmiyordum'));
-      expect(tapped, ['Bunu bilmiyordum']);
-      expect(opened, 0, reason: 'a chip is not a tap on the paper');
-      await t.tap(find.text('Bizim bir şarkımız olsa hangisi olurdu?'));
-      expect(opened, 1);
-      // Positive framing only: nothing here counts what was missed.
-      expect(find.textContaining('kaçırd'), findsNothing);
-    });
-  });
 }

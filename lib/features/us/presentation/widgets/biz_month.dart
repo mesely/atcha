@@ -9,6 +9,7 @@ import '../../../../design/design.dart';
 import '../../../monthly_review/domain/biz_month.dart';
 import '../../../monthly_review/domain/review_entry_rules.dart';
 import '../../../monthly_review/domain/review_models.dart';
+import '../../../monthly_review/domain/review_window.dart';
 import '../../../monthly_review/domain/tr_month.dart';
 import '../../../monthly_review/presentation/monthly_review_providers.dart';
 import '../../../monthly_review/presentation/widgets/postcard_shelf.dart';
@@ -19,22 +20,30 @@ import '../us_providers.dart';
 /// Biz's "Bu ay" card (the board's `biz`): a taped, stitched paper saying
 /// what happened between the two of you this month: "Ekim kartpostalınız
 /// hazır", the two faces and a line. A review in reach is offered by the
-/// same paper (one tap); and when there is nothing yet it says, in words,
-/// when the ritual comes round: never a zero.
+/// same paper (one tap).
+///
+/// Only at the month's end: the card exists inside the review window (the
+/// month's last days and the quiet two after it, see [ReviewWindow]) and
+/// only when it has something to say. The rest of the month there is no
+/// card at all, and the week leads Biz.
 class BizMonthCard extends ConsumerWidget {
   const BizMonthCard({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final window = ref.watch(reviewWindowProvider);
+    if (window.isNone) return const SizedBox.shrink();
     final entry = ref.watch(reviewEntryProvider);
     final cards = ref.watch(monthlyCardsProvider);
     final today = ref.watch(usTodayProvider);
-    final window = ref.watch(reviewWindowProvider);
     // While either read is on its way, hold the card's place so Biz does not
     // jump; a failed read simply leaves it out.
     if ((entry.isLoading && !entry.hasValue) ||
         (cards.isLoading && !cards.hasValue)) {
-      return const Skeleton(child: SkeletonBox(height: 112));
+      return const Padding(
+        padding: EdgeInsets.only(top: _gap),
+        child: Skeleton(child: SkeletonBox(height: 112)),
+      );
     }
     final month = bizMonth(
       entry: entry.value?.kind ?? ReviewEntryKind.none,
@@ -52,10 +61,15 @@ class BizMonthCard extends ConsumerWidget {
         monthKey: entry.value?.window.monthKey ?? window.monthKey,
       ),
       BizMonthKind.card => _CardRow(card: month.card!),
-      BizMonthKind.idle => const _IdleRow(),
+      // Inside the window with nothing to say (the month hidden, or done
+      // with no postcard to show): no card.
+      BizMonthKind.idle => const SizedBox.shrink(),
     };
   }
 }
+
+/// The space between the hero and the card, the tape's room included.
+const double _gap = 8;
 
 class _Frame extends ConsumerWidget {
   const _Frame({
@@ -75,8 +89,8 @@ class _Frame extends ConsumerWidget {
     final l10n = context.l10n;
     final at = context.at;
     return Padding(
-      // Room for the tape above the paper.
-      padding: const EdgeInsets.only(top: 12),
+      // The gap under the hero, and room for the tape above the paper.
+      padding: const EdgeInsets.only(top: _gap + 12),
       child: AtPaper(
         onPressed: onPressed,
         semanticLabel: onPressed == null
@@ -214,20 +228,6 @@ class _CardRow extends StatelessWidget {
       title: title,
       body: body,
       onPressed: () => context.push(Routes.monthlyCard(card.monthKey)),
-    );
-  }
-}
-
-class _IdleRow extends StatelessWidget {
-  const _IdleRow();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return _Frame(
-      key: const ValueKey('biz-month'),
-      title: l10n.monthlyBizIdleTitle,
-      body: l10n.monthlyBizIdleBody,
     );
   }
 }

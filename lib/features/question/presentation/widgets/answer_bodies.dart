@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -11,6 +13,7 @@ import '../format_identity.dart';
 import '../question_accent.dart';
 import 'answer_frame.dart';
 import 'envelope.dart';
+import 'queued_pill.dart';
 
 /// What the compose, sealed and ready pages share: the page the answer is
 /// written on and the words around it.
@@ -26,12 +29,11 @@ class ComposeBody extends StatelessWidget {
     required this.prompt,
     required this.face,
     required this.composer,
-    required this.reassurance,
     required this.actionLabel,
     required this.onSubmit,
     this.lead,
     this.onPaper = false,
-    this.meter,
+    this.questionOnPaper = false,
     this.note,
     this.onLater,
     this.keyboardUp = false,
@@ -41,20 +43,19 @@ class ComposeBody extends StatelessWidget {
   final DailyFace face;
   final Widget composer;
 
-  /// "{name} cevaplayana kadar cevabın gizli kalır."
-  final String reassurance;
-
   /// The composer is the opaque paper of a written answer: only then does the
   /// bust look over its edge (felt options are translucent, a scale is a row
   /// of dots: nothing to sit behind).
   final bool onPaper;
 
+  /// A list of options: the question itself is set on a taped paper with the
+  /// two of you looking over it (the options are felt, nothing to sit
+  /// behind), so the pick reads as one card and its answers.
+  final bool questionOnPaper;
+
   /// A tiny challenge's task, a line of its own between the question and the
   /// paper.
   final Widget? lead;
-
-  /// Written answers only: the bar of stars that fills as you write.
-  final Widget? meter;
 
   /// "Not ekle" under a pick; null for written answers.
   final Widget? note;
@@ -77,7 +78,6 @@ class ComposeBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final at = context.at;
     final width = MediaQuery.sizeOf(context).width;
     final column =
         (width < AtchaSpace.readable ? width : AtchaSpace.readable) -
@@ -88,65 +88,88 @@ class ComposeBody extends StatelessWidget {
       kind: AtButtonKind.canvas,
       onPressed: onSubmit,
     );
-    final small = AtType.small.copyWith(
-      fontSize: 13,
-      height: 18 / 13,
-      color: at.ivory3,
-    );
     // The bust looks over the paper's top edge, in a gap that is only theirs
     // (never over the words); it steps aside at large text and while typing.
     final peek = onPaper && !largeText && !keyboardUp;
+    final at = context.at;
+    final question = questionOnPaper
+        ? AtPaper(
+            width: double.infinity,
+            // Deep enough that the two looking over it stay behind it even
+            // when the question is a single line.
+            padding: const EdgeInsets.fromLTRB(24, 32, 24, 32),
+            tapes: const [AtTapeSpec(AtHue.saffron, right: 30, tilt: 4)],
+            under: largeText || keyboardUp
+                ? const []
+                : const [AtPeek(size: 88, left: 30, top: -60, alt: true)],
+            child: Semantics(
+              header: true,
+              child: Text.rich(
+                atRich(
+                  accentQuestion(prompt),
+                  AtType.h3.copyWith(
+                    fontSize: 24,
+                    height: 30 / 24,
+                    color: at.ink,
+                  ),
+                ),
+                textScaler: AtchaType.displayScaler(context),
+              ),
+            ),
+          )
+        : QuestionText(prompt, maxWidth: column < 342 ? column - 40 : 280);
+    final items = <Widget>[
+      question,
+      if (lead != null) ...[const SizedBox(height: 14), lead!],
+      SizedBox(height: peek ? 26 + 40 : 26),
+      Stack(
+        clipBehavior: Clip.none,
+        children: [
+          if (peek)
+            AtPeek(
+              who: _who(face),
+              alt: true,
+              size: 88,
+              tilt: 4,
+              top: -58,
+              left: column - 118,
+            ),
+          composer,
+        ],
+      ),
+      if (note != null) ...[const SizedBox(height: 14), note!],
+      if (!keyboardUp) ...[
+        const SizedBox(height: 24),
+        button,
+        if (onLater != null) ...[
+          const SizedBox(height: 12),
+          AtLink(context.l10n.answerLater, onPressed: onLater),
+        ],
+      ],
+    ];
+    // A written answer at rest is one block in the middle of the room, not
+    // a column under the bar with a band of canvas below it.
+    final block = onPaper && !keyboardUp;
     return AnswerPage(
       // Short page under the keyboard: less air above and below, so the
       // question is not pushed up under the bar.
-      top: keyboardUp ? 12 : 40,
+      top: keyboardUp
+          ? 12
+          : questionOnPaper && !largeText
+          ? 96
+          : block
+          ? 8
+          : 40,
       tight: keyboardUp,
-      // While you type the keyboard takes most of the page: the stars ride
-      // with the button above it, where you can see them fill.
-      bottom: keyboardUp
-          ? Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (meter != null) ...[meter!, const SizedBox(height: 12)],
-                button,
-              ],
-            )
-          : null,
+      // The same tree with the keyboard up or down (the field keeps its
+      // focus); only whether the free height is shared out changes.
+      centerLast: true,
+      spread: block,
+      // While you type the keyboard takes most of the page: the button rides
+      // above it.
+      bottom: keyboardUp ? button : null,
       children: [
-        QuestionText(prompt, maxWidth: column < 342 ? column - 40 : 280),
-        if (lead != null) ...[const SizedBox(height: 14), lead!],
-        SizedBox(height: peek ? 26 + 40 : 26),
-        Stack(
-          clipBehavior: Clip.none,
-          children: [
-            if (peek)
-              AtPeek(
-                who: _who(face),
-                alt: true,
-                size: 88,
-                tilt: 4,
-                top: -58,
-                left: column - 118,
-              ),
-            composer,
-          ],
-        ),
-        if (meter != null && !keyboardUp) ...[
-          const SizedBox(height: 16),
-          meter!,
-        ],
-        const SizedBox(height: 6),
-        Text(reassurance, style: small),
-        if (note != null) ...[const SizedBox(height: 14), note!],
-        if (!keyboardUp) ...[
-          const SizedBox(height: 24),
-          button,
-          if (onLater != null) ...[
-            const SizedBox(height: 12),
-            AtLink(context.l10n.answerLater, onPressed: onLater),
-          ],
-        ],
+        Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: items),
       ],
     );
   }
@@ -166,11 +189,11 @@ class SealedBody extends StatelessWidget {
     required this.yourText,
     required this.partnerAnswered,
     required this.connected,
-    required this.copy,
     required this.pending,
     required this.onRetry,
     required this.onEdit,
     required this.onDone,
+    this.copy,
     this.note,
     this.activityId,
     this.onPlay,
@@ -184,8 +207,8 @@ class SealedBody extends StatelessWidget {
   final bool partnerAnswered;
   final bool connected;
 
-  /// One sentence about where the two of you are.
-  final String copy;
+  /// "{name} cevapladı": only when it is news; null leaves the title alone.
+  final String? copy;
   final PendingAnswer? pending;
   final VoidCallback? onRetry;
   final VoidCallback onEdit;
@@ -206,8 +229,14 @@ class SealedBody extends StatelessWidget {
     final at = context.at;
     final l10n = context.l10n;
     final status = _statusLine(context);
+    final largeText = MediaQuery.textScalerOf(context).scale(14) > 14 * 1.3;
+    final waitEntries = onPlay != null || onMemory != null;
     return AnswerPage(
       top: 8,
+      // With nothing to do while you wait, the card and your words sit in
+      // the middle of the room between the title and the button, rather
+      // than leaving a band above the button.
+      centerLast: !waitEntries,
       bottom: AtButton(
         label: l10n.commonDone,
         kind: AtButtonKind.ghost,
@@ -221,40 +250,64 @@ class SealedBody extends StatelessWidget {
             textScaler: AtchaType.displayScaler(context),
           ),
         ),
-        const SizedBox(height: 10),
-        Semantics(
-          liveRegion: true,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 300),
-            child: Text(copy, style: AtType.small.copyWith(color: at.ivory2)),
+        if (copy != null) ...[
+          const SizedBox(height: 10),
+          Semantics(
+            liveRegion: true,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 300),
+              child: Text(
+                copy!,
+                style: AtType.small.copyWith(color: at.ivory2),
+              ),
+            ),
           ),
-        ),
-        SizedBox(
-          height: MediaQuery.textScalerOf(context).scale(14) > 14 * 1.3
-              ? 28
-              : 96,
-        ),
-        AtPaper(
-          padding: const EdgeInsets.fromLTRB(24, 26, 24, 24),
-          tapes: const [AtTapeSpec(AtHue.rose, right: 30, tilt: 4)],
-          under: MediaQuery.textScalerOf(context).scale(14) > 14 * 1.3
-              ? const []
-              : const [
-                  AtPeek(
-                    who: AtPeekWho.selo,
-                    size: 104,
-                    tilt: 4,
-                    top: -70,
-                    left: 34,
-                    alt: true,
+        ],
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Selo alone stands taller over the card than the two of you:
+            // his hair keeps clear of the title.
+            SizedBox(
+              height: largeText
+                  ? 28
+                  : partnerAnswered
+                  ? 74
+                  : 98,
+            ),
+            AtPaper(
+              padding: const EdgeInsets.fromLTRB(24, 26, 24, 24),
+              tapes: const [AtTapeSpec(AtHue.rose, right: 30, tilt: 4)],
+              // Once your partner has answered too, the two of you look over it.
+              under: largeText
+                  ? const []
+                  : [
+                      if (partnerAnswered)
+                        const AtPeek(size: 92, left: 34, alt: true)
+                      else
+                        const AtPeek(
+                          who: AtPeekWho.selo,
+                          size: 104,
+                          tilt: 4,
+                          top: -70,
+                          left: 34,
+                          alt: true,
+                        ),
+                    ],
+              // The bar already names the question and the title says it is
+              // answered: the paper holds the question alone, its letter sealed
+              // on the corner.
+              over: const [
+                Positioned(
+                  right: 18,
+                  bottom: -14,
+                  child: AtSticker(
+                    tilt: -6,
+                    child: AtObject('letter', AtHue.rose, size: 46),
                   ),
-                ],
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AtEyebrow(face.label(context), onPaper: true),
-              const SizedBox(height: 10),
-              Text.rich(
+                ),
+              ],
+              child: Text.rich(
                 atRich(
                   accentQuestion(prompt),
                   AtType.h3.copyWith(
@@ -265,106 +318,83 @@ class SealedBody extends StatelessWidget {
                 ),
                 textScaler: AtchaType.displayScaler(context),
               ),
-              const SizedBox(height: 18),
-              Container(
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  color: at.ink.withValues(alpha: .06),
-                ),
-                child: Row(
-                  children: [
-                    const AtObject('letter', AtHue.rose, size: 54),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l10n.answerSealedPanelTitle,
-                            style: AtType.rowTitle.copyWith(
-                              fontSize: 14,
-                              height: 19 / 14,
-                              color: at.ink,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            l10n.answerSealedPanelBody,
-                            style: AtType.cap.copyWith(color: at.ink2),
-                          ),
-                        ],
+            ),
+            if (status != null) ...[
+              const SizedBox(height: 16),
+              Center(child: status),
+            ],
+            if (connected && !partnerAnswered && activityId != null) ...[
+              const SizedBox(height: 12),
+              ActivityNudge(activityId: activityId!),
+            ],
+            const SizedBox(height: 18),
+            AtFelt(
+              flat: true,
+              radius: 18,
+              padding: const EdgeInsets.fromLTRB(18, 14, 8, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(child: AtEyebrow(l10n.lockedYourCopy)),
+                      AtLink(l10n.answerEdit, onPressed: onEdit),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(end: 10),
+                    child: Text(
+                      yourText,
+                      maxLines: 4,
+                      overflow: TextOverflow.ellipsis,
+                      style: AtType.lead.copyWith(
+                        fontSize: 19,
+                        height: 26 / 19,
+                        color: at.ivory,
                       ),
                     ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-        if (status != null) ...[
-          const SizedBox(height: 16),
-          Center(child: status),
-        ],
-        if (connected && !partnerAnswered && activityId != null) ...[
-          const SizedBox(height: 12),
-          ActivityNudge(activityId: activityId!),
-        ],
-        const SizedBox(height: 22),
-        AtFelt(
-          flat: true,
-          radius: 18,
-          padding: const EdgeInsets.fromLTRB(18, 14, 8, 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  Expanded(child: AtEyebrow(l10n.lockedYourCopy)),
-                  AtLink(l10n.answerEdit, onPressed: onEdit),
+                  ),
+                  if (note != null) ...[const SizedBox(height: 12), note!],
                 ],
               ),
-              const SizedBox(height: 4),
-              Padding(
-                padding: const EdgeInsetsDirectional.only(end: 10),
-                child: Text(
-                  yourText,
-                  maxLines: 4,
-                  overflow: TextOverflow.ellipsis,
-                  style: AtType.lead.copyWith(
-                    fontSize: 19,
-                    height: 26 / 19,
-                    color: at.ivory,
-                  ),
-                ),
+            ),
+            if (waitEntries) ...[
+              const SizedBox(height: 22),
+              AtEyebrow(l10n.lockedWaitEyebrow),
+              const SizedBox(height: 10),
+              // Side by side, two small tiles: a way to spend the wait, never a
+              // list to work through.
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (onPlay != null)
+                    Expanded(
+                      child: _WaitTile(
+                        title: l10n.lockedWaitPlayTitle,
+                        hue: AtHue.coral,
+                        object: 'cards',
+                        onPressed: onPlay!,
+                      ).atchaEntrance(index: 1),
+                    ),
+                  if (onPlay != null && onMemory != null)
+                    const SizedBox(width: 12),
+                  if (onMemory != null)
+                    Expanded(
+                      child: _WaitTile(
+                        title: l10n.lockedWaitMemoryTitle,
+                        hue: AtHue.kraft,
+                        object: 'camera',
+                        onPressed: onMemory!,
+                      ).atchaEntrance(index: 2),
+                    ),
+                ],
               ),
-              if (note != null) ...[const SizedBox(height: 12), note!],
+              // 48 pt to the button once the page is scrolled to its end.
+              const SizedBox(height: 4),
             ],
-          ),
+          ],
         ),
-        if (onPlay != null || onMemory != null) ...[
-          const SizedBox(height: 28),
-          AtEyebrow(l10n.lockedWaitEyebrow),
-          const SizedBox(height: 4),
-          if (onPlay != null)
-            AtRow(
-              title: l10n.lockedWaitPlayTitle,
-              meta: l10n.lockedWaitPlayBody,
-              hue: AtHue.coral,
-              object: 'cards',
-              divider: onMemory != null,
-              onPressed: onPlay,
-            ).atchaEntrance(index: 1),
-          if (onMemory != null)
-            AtRow(
-              title: l10n.lockedWaitMemoryTitle,
-              meta: l10n.lockedWaitMemoryBody,
-              hue: AtHue.kraft,
-              object: 'camera',
-              divider: false,
-              onPressed: onMemory,
-            ).atchaEntrance(index: 2),
-        ],
       ],
     );
   }
@@ -376,9 +406,10 @@ class SealedBody extends StatelessWidget {
       OutboxStatus.queued ||
       OutboxStatus.sending => const StatusLine(kind: StatusKind.sending),
       OutboxStatus.sent => const StatusLine(kind: StatusKind.sent),
+      // Offline, the answer waits on this phone: say it goes out by itself.
       OutboxStatus.waiting =>
         p.failure is OfflineFailure
-            ? const StatusLine(kind: StatusKind.offline)
+            ? QueuedPill(label: context.l10n.answerQueuedOffline)
             : const StatusLine(kind: StatusKind.waiting),
       OutboxStatus.failed => StatusLine(
         kind: StatusKind.failed,
@@ -386,6 +417,51 @@ class SealedBody extends StatelessWidget {
         onRetry: onRetry,
       ),
     };
+  }
+}
+
+/// One way to spend the wait: a small felt tile with its paper-cut object
+/// and a short title.
+class _WaitTile extends StatelessWidget {
+  const _WaitTile({
+    required this.title,
+    required this.hue,
+    required this.object,
+    required this.onPressed,
+  });
+
+  final String title;
+  final AtHue hue;
+  final String object;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    return AtchaPressable(
+      onPressed: onPressed,
+      semanticLabel: title,
+      excludeChildSemantics: true,
+      borderRadius: BorderRadius.circular(18),
+      builder: (context, state) => AtFelt(
+        radius: 18,
+        padding: const EdgeInsets.fromLTRB(12, 12, 14, 12),
+        child: Row(
+          children: [
+            AtObject(object, hue, size: 40),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: AtType.rowTitle.copyWith(color: at.ivory),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 
@@ -419,6 +495,11 @@ class ReadyBody extends StatelessWidget {
     final largeText = MediaQuery.textScalerOf(context).scale(14) > 14 * 1.3;
     return AnswerPage(
       top: 8,
+      centerLast: true,
+      // The letters sit near the card, well above the button: card,
+      // letters, then the way to open them.
+      lastHigh: true,
+      lift: 4,
       bottom: AtButton(
         key: ValueKey(together ? 'reveal-together' : 'reveal'),
         label: together ? l10n.togetherOpen : l10n.todayReveal,
@@ -435,19 +516,20 @@ class ReadyBody extends StatelessWidget {
             textScaler: AtchaType.displayScaler(context),
           ),
         ),
-        const SizedBox(height: 10),
-        Semantics(
-          liveRegion: true,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 300),
-            child: Text(
-              together ? l10n.togetherOpenHint : l10n.readyLead,
-              style: AtType.small.copyWith(
-                color: together ? at.hue(AtHue.rose).ink : at.ivory2,
+        // Only news gets a line: your partner is here with you right now.
+        if (together) ...[
+          const SizedBox(height: 10),
+          Semantics(
+            liveRegion: true,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 300),
+              child: Text(
+                l10n.togetherOpenHint,
+                style: AtType.small.copyWith(color: at.hue(AtHue.rose).ink),
               ),
             ),
           ),
-        ),
+        ],
         SizedBox(height: largeText ? 28 : 88),
         AtPaper(
           padding: const EdgeInsets.fromLTRB(26, 28, 26, 26),
@@ -455,30 +537,26 @@ class ReadyBody extends StatelessWidget {
           under: largeText
               ? const []
               : const [AtPeek(size: 92, left: 96, alt: true)],
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AtEyebrow(face.label(context), onPaper: true),
-              const SizedBox(height: 10),
-              Text.rich(
-                atRich(
-                  accentQuestion(prompt),
-                  AtType.h3.copyWith(
-                    fontSize: 24,
-                    height: 30 / 24,
-                    color: at.ink,
-                  ),
-                ),
-                textScaler: AtchaType.displayScaler(context),
-              ),
-            ],
+          child: Text.rich(
+            atRich(
+              accentQuestion(prompt),
+              AtType.h3.copyWith(fontSize: 24, height: 30 / 24, color: at.ink),
+            ),
+            textScaler: AtchaType.displayScaler(context),
           ),
         ),
-        const SizedBox(height: 40),
-        Center(
-          child: LayoutBuilder(
-            builder: (context, constraints) => EnvelopePairReady(
-              width: envelopeWidthFor(constraints.maxWidth) + 12,
+        // The two letters wait in the middle of the room between the card
+        // and the button.
+        Padding(
+          padding: const EdgeInsets.only(top: 12, bottom: 24),
+          child: Center(
+            child: LayoutBuilder(
+              builder: (context, constraints) => EnvelopePairReady(
+                width: math.min(
+                  (envelopeWidthFor(constraints.maxWidth) + 12) * 1.3,
+                  constraints.maxWidth / 1.9,
+                ),
+              ),
             ),
           ),
         ),

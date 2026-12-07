@@ -8,7 +8,6 @@ import '../../../core/supabase/failure.dart';
 import '../../../design/design.dart';
 import '../../discuss/presentation/discussion_labels.dart';
 import '../../discuss/presentation/discussion_providers.dart';
-import '../../discuss/presentation/widgets/reply_choice.dart';
 import '../data/together_repository.dart';
 import 'talk_topic_sheet.dart';
 
@@ -35,11 +34,12 @@ class TalkLaterChip extends ConsumerWidget {
     final l10n = context.l10n;
     final topic = detail.summary.talkTopic;
     if (topic == null) {
-      return ReplyChoice(
+      // A small pill: an invitation beside the conversation's name, never
+      // as loud as the name itself.
+      return AtChip(
+        l10n.talkLaterChip,
         key: const ValueKey('talk-later'),
-        label: l10n.talkLaterChip,
         icon: AtIcons.clock,
-        hug: true,
         onPressed: () => unawaited(
           showTalkTopicSheet(
             context,

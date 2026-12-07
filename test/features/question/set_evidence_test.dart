@@ -72,9 +72,7 @@ void main() {
           null,
         ),
       );
-      await tester.tap(
-        find.text('Bu etkinlik ilişkinizi güçlendirmeye nasıl yardım ediyor?'),
-      );
+      await tester.tap(find.text('Neden bu?'));
       await tester.pumpAndSettle();
       // 1.0.5 (23): no section headers; the italic citation is the link.
       expect(find.text('KISACA'), findsNothing);

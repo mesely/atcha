@@ -41,7 +41,7 @@ class TodayPeek extends StatelessWidget {
 
   /// How much room the card needs above it for [love]: what shows, and air
   /// between the words above and the heads.
-  static double reserve(AtchaLove love) => above(love) + 18;
+  static double reserve(AtchaLove love) => above(love);
 
   @override
   Widget build(BuildContext context) {

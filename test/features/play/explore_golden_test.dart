@@ -58,7 +58,7 @@ void main() {
   }
 
   testWidgets('topics', (tester) async {
-    await shot(tester, 'themes', const ThemesScreen(), height: 2600);
+    await shot(tester, 'themes', const ThemesScreen());
   });
 
   testWidgets('topics small', (tester) async {
@@ -67,7 +67,6 @@ void main() {
       'themes',
       const ThemesScreen(),
       device: AtchaDevice.small,
-      height: 2600,
     );
   });
 
@@ -82,7 +81,12 @@ void main() {
   });
 
   testWidgets('a topic', (tester) async {
-    await shot(tester, 'theme', const ThemeScreen(packId: 'iletisim'));
+    await shot(
+      tester,
+      'theme',
+      const ThemeScreen(packId: 'iletisim'),
+      height: 1350,
+    );
   });
 
   testWidgets('a topic, the light theme', (tester) async {
@@ -109,7 +113,7 @@ void main() {
       tester,
       PlayKit.showcase(),
       const GameScreen(gameTypeId: 'predict'),
-      device: AtchaDevice.standard.withHeight(1500),
+      device: AtchaDevice.standard.withHeight(1250),
       forGolden: true,
     );
     await settle(tester);

@@ -21,6 +21,7 @@ class AtTabHeader extends StatelessWidget {
     this.trailing,
     this.large = true,
     this.side = 24,
+    this.titleGap = 0,
   });
 
   final String title;
@@ -37,6 +38,10 @@ class AtTabHeader extends StatelessWidget {
 
   /// The horizontal inset of the bar and the big title.
   final double side;
+
+  /// Extra room between the bar's buttons and the big title (a page whose
+  /// title would otherwise sit right under its round buttons).
+  final double titleGap;
 
   /// Height of the bar itself (a 44 pt button and 4 pt above and below).
   static const double bar = 52;
@@ -55,6 +60,7 @@ class AtTabHeader extends StatelessWidget {
         trailing: trailing,
         large: large,
         side: side,
+        titleGap: large ? titleGap : 0,
         top: top,
         at: context.at,
         displayScaler: MediaQuery.textScalerOf(context),
@@ -70,6 +76,7 @@ class _TabHeaderDelegate extends SliverPersistentHeaderDelegate {
     required this.trailing,
     required this.large,
     required this.side,
+    required this.titleGap,
     required this.top,
     required this.at,
     required this.displayScaler,
@@ -80,6 +87,7 @@ class _TabHeaderDelegate extends SliverPersistentHeaderDelegate {
   final Widget? trailing;
   final bool large;
   final double side;
+  final double titleGap;
   final double top;
   final AtColors at;
   final TextScaler displayScaler;
@@ -89,7 +97,7 @@ class _TabHeaderDelegate extends SliverPersistentHeaderDelegate {
 
   @override
   double get maxExtent =>
-      top + AtTabHeader.bar + (large ? AtTabHeader.bigTitle : 0);
+      top + AtTabHeader.bar + (large ? AtTabHeader.bigTitle + titleGap : 0);
 
   @override
   Widget build(
@@ -99,7 +107,7 @@ class _TabHeaderDelegate extends SliverPersistentHeaderDelegate {
   ) {
     // 0 at the top of the page, 1 once the big title has left.
     final t = large
-        ? (shrinkOffset / AtTabHeader.bigTitle).clamp(0.0, 1.0)
+        ? (shrinkOffset / (AtTabHeader.bigTitle + titleGap)).clamp(0.0, 1.0)
         : 1.0;
     // The ground shows once the page is under the bar.
     final wash = large
@@ -200,7 +208,7 @@ class _TabHeaderDelegate extends SliverPersistentHeaderDelegate {
           Positioned(
             left: side,
             right: side,
-            top: top + AtTabHeader.bar - 6,
+            top: top + AtTabHeader.bar - 6 + titleGap,
             height: AtTabHeader.bigTitle,
             child: Opacity(
               opacity: 1 - t,
@@ -230,6 +238,7 @@ class _TabHeaderDelegate extends SliverPersistentHeaderDelegate {
       trailing != old.trailing ||
       large != old.large ||
       side != old.side ||
+      titleGap != old.titleGap ||
       top != old.top ||
       at != old.at ||
       displayScaler != old.displayScaler;

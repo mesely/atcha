@@ -184,7 +184,7 @@ abstract class AppLocalizations {
   /// No description provided for @usSoloMessage.
   ///
   /// In tr, this message translates to:
-  /// **'Partnerin katıldığında hikâyeniz burada birikecek.'**
+  /// **'Partnerin katılınca anılarınız burada olacak.'**
   String get usSoloMessage;
 
   /// No description provided for @usSoloAction.
@@ -385,12 +385,6 @@ abstract class AppLocalizations {
   /// **'Yükleniyor'**
   String get commonLoading;
 
-  /// No description provided for @commonSkipForNow.
-  ///
-  /// In tr, this message translates to:
-  /// **'Şimdilik geç'**
-  String get commonSkipForNow;
-
   /// No description provided for @navToday.
   ///
   /// In tr, this message translates to:
@@ -436,7 +430,7 @@ abstract class AppLocalizations {
   /// No description provided for @answerHiddenAnswered.
   ///
   /// In tr, this message translates to:
-  /// **'Cevaplandı, ikiniz de cevaplayınca açılacak'**
+  /// **'Cevaplandı'**
   String get answerHiddenAnswered;
 
   /// No description provided for @revealCompleted.
@@ -444,12 +438,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Cevaplar açıldı'**
   String get revealCompleted;
-
-  /// No description provided for @reactionMeToo.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ben de'**
-  String get reactionMeToo;
 
   /// No description provided for @statusSending.
   ///
@@ -478,7 +466,7 @@ abstract class AppLocalizations {
   /// No description provided for @statusOffline.
   ///
   /// In tr, this message translates to:
-  /// **'Çevrimdışı, cevabın cihazında saklı'**
+  /// **'Çevrimdışı'**
   String get statusOffline;
 
   /// No description provided for @offlineBanner.
@@ -622,7 +610,7 @@ abstract class AppLocalizations {
   /// No description provided for @failureFreeLimitReached.
   ///
   /// In tr, this message translates to:
-  /// **'Bugünlük ücretsiz turlar bitti. Yarın yine buradayız.'**
+  /// **'Bugünlük ücretsiz turlar bitti.'**
   String get failureFreeLimitReached;
 
   /// No description provided for @failurePartnerRequired.
@@ -646,7 +634,7 @@ abstract class AppLocalizations {
   /// No description provided for @failureRateLimited.
   ///
   /// In tr, this message translates to:
-  /// **'Biraz yavaşlayalım. Birkaç dakika sonra tekrar dene.'**
+  /// **'Birkaç dakika sonra tekrar dene.'**
   String get failureRateLimited;
 
   /// No description provided for @failureNotFound.
@@ -730,13 +718,13 @@ abstract class AppLocalizations {
   /// No description provided for @authEmailBody.
   ///
   /// In tr, this message translates to:
-  /// **'Size 6 haneli bir giriş kodu göndereceğiz. Şifre yok, hatırlamanız gereken bir şey yok.'**
+  /// **'Sana 6 haneli bir kod göndereceğiz. Şifre yok.'**
   String get authEmailBody;
 
   /// No description provided for @authEmailLabel.
   ///
   /// In tr, this message translates to:
-  /// **'E-posta adresiniz'**
+  /// **'E-posta adresin'**
   String get authEmailLabel;
 
   /// No description provided for @authEmailHint.
@@ -748,7 +736,7 @@ abstract class AppLocalizations {
   /// No description provided for @authEmailInvalid.
   ///
   /// In tr, this message translates to:
-  /// **'Bu adres eksik görünüyor. Bir kez daha bakar mısınız?'**
+  /// **'Bu adres eksik görünüyor.'**
   String get authEmailInvalid;
 
   /// No description provided for @authSendCode.
@@ -778,7 +766,7 @@ abstract class AppLocalizations {
   /// No description provided for @authPrivacyNote.
   ///
   /// In tr, this message translates to:
-  /// **'Adresinizi yalnızca giriş için kullanırız. Cevaplarınız ikinizin arasında kalır.'**
+  /// **'Adresini yalnızca giriş için kullanırız.'**
   String get authPrivacyNote;
 
   /// No description provided for @authRateLimited.
@@ -796,7 +784,7 @@ abstract class AppLocalizations {
   /// No description provided for @authCodeTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Kodunuz <i>yolda</i>'**
+  /// **'Kodun <i>yolda</i>'**
   String get authCodeTitle;
 
   /// No description provided for @authCodeSentTo.
@@ -814,7 +802,7 @@ abstract class AppLocalizations {
   /// No description provided for @authCodeWrong.
   ///
   /// In tr, this message translates to:
-  /// **'Bu kod tutmadı ya da süresi doldu. Yeni bir kod isteyebilirsiniz.'**
+  /// **'Bu kod tutmadı ya da süresi doldu.'**
   String get authCodeWrong;
 
   /// No description provided for @authVerify.
@@ -850,7 +838,7 @@ abstract class AppLocalizations {
   /// No description provided for @authCodeSpamHint.
   ///
   /// In tr, this message translates to:
-  /// **'Gelmediyse gereksiz klasörüne de bakabilirsiniz.'**
+  /// **'Gelmediyse spam klasörüne de bakabilirsin.'**
   String get authCodeSpamHint;
 
   /// No description provided for @onboardingBack.
@@ -862,19 +850,19 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingNameTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Size nasıl <i>seslenelim</i>?'**
+  /// **'Sana nasıl <i>seslenelim</i>?'**
   String get onboardingNameTitle;
 
   /// No description provided for @onboardingNameBody.
   ///
   /// In tr, this message translates to:
-  /// **'Adınız yeterli. Eşiniz sizi bu adla görecek.'**
+  /// **'Partnerin seni bu adla görecek.'**
   String get onboardingNameBody;
 
   /// No description provided for @onboardingNameHint.
   ///
   /// In tr, this message translates to:
-  /// **'Adınız'**
+  /// **'Adın'**
   String get onboardingNameHint;
 
   /// No description provided for @onboardingUsTitle.
@@ -886,7 +874,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingUsBody.
   ///
   /// In tr, this message translates to:
-  /// **'İsterseniz başlangıç tarihinizi ekleyin, özel günlerinizi biz hatırlayalım. Bu tarihi yalnızca ikiniz görürsünüz.'**
+  /// **'Özel günlerinizi biz hatırlatalım. Bu tarihi yalnızca ikiniz görürsünüz.'**
   String get onboardingUsBody;
 
   /// No description provided for @onboardingDateLabel.
@@ -940,25 +928,25 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingConnectTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Eşinizi <i>davet</i> edin'**
+  /// **'Partnerini <i>davet</i> et'**
   String get onboardingConnectTitle;
 
   /// No description provided for @connectTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Eşinizi <i>davet</i> edin'**
+  /// **'Partnerini <i>davet</i> et'**
   String get connectTitle;
 
   /// No description provided for @connectInviteBody.
   ///
   /// In tr, this message translates to:
-  /// **'Bağlantıyı paylaşın; eşiniz katılınca burada göreceksiniz.'**
+  /// **'Partnerin katılınca burada görünür.'**
   String get connectInviteBody;
 
   /// No description provided for @connectEnterBody.
   ///
   /// In tr, this message translates to:
-  /// **'Eşinizin gönderdiği 8 karakterlik kodu yazın.'**
+  /// **'Partnerinin gönderdiği kodu yaz.'**
   String get connectEnterBody;
 
   /// No description provided for @connectCodeSemantics.
@@ -1066,19 +1054,19 @@ abstract class AppLocalizations {
   /// No description provided for @connectInvitedYou.
   ///
   /// In tr, this message translates to:
-  /// **'<i>{name}</i> size bir soru bıraktı.'**
+  /// **'<i>{name}</i> sana bir soru bıraktı.'**
   String connectInvitedYou(String name);
 
   /// No description provided for @connectInvitedYouAnonymous.
   ///
   /// In tr, this message translates to:
-  /// **'Size bir soru bırakıldı.'**
+  /// **'Sana bir soru bırakıldı.'**
   String get connectInvitedYouAnonymous;
 
   /// No description provided for @connectJoinBody.
   ///
   /// In tr, this message translates to:
-  /// **'Siz de cevaplayınca ikinizin cevabı birlikte açılacak. Sonra her gün yeni bir soru sizi bekler.'**
+  /// **'Sen de cevaplayınca ikinizin cevabı birlikte açılır.'**
   String get connectJoinBody;
 
   /// No description provided for @connectJoin.
@@ -1297,41 +1285,23 @@ abstract class AppLocalizations {
   /// **'Cevapla'**
   String get todayAnswer;
 
-  /// No description provided for @todaySoloAnsweredCopy.
+  /// Under 'Cevapladın' once the partner answered too. {too} is the conjunction de/da in harmony with the name (Hilal de, Selman da).
   ///
   /// In tr, this message translates to:
-  /// **'Cevabın saklandı. Partnerin katılınca birlikte açacaksınız.'**
-  String get todaySoloAnsweredCopy;
+  /// **'{name} {too} cevapladı.'**
+  String lockedPartnerToo(String name, String too);
 
-  /// No description provided for @todayPartnerAnsweredCopy.
+  /// No description provided for @answerScaleMiddle.
   ///
   /// In tr, this message translates to:
-  /// **'{name} cevapladı. Seninki de gelince ikisi birlikte açılır.'**
-  String todayPartnerAnsweredCopy(String name);
-
-  /// No description provided for @todayAlmostCopy.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name} cevapladı. Cevabın ulaşınca ikisi birlikte açılacak.'**
-  String todayAlmostCopy(String name);
+  /// **'Tam ortada'**
+  String get answerScaleMiddle;
 
   /// No description provided for @todayReveal.
   ///
   /// In tr, this message translates to:
   /// **'Cevapları aç'**
   String get todayReveal;
-
-  /// No description provided for @todayReact.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tepki bırak'**
-  String get todayReact;
-
-  /// No description provided for @todayReactedCopy.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugünlük bu kadar. Yarın yeni bir soru gelecek.'**
-  String get todayReactedCopy;
 
   /// No description provided for @todayInvite.
   ///
@@ -1350,18 +1320,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Biraz sonra burada olacak.'**
   String get todayEmptyBody;
-
-  /// No description provided for @answerPrivacy.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name} cevaplayana kadar cevabın gizli kalır.'**
-  String answerPrivacy(String name);
-
-  /// No description provided for @answerPrivacySolo.
-  ///
-  /// In tr, this message translates to:
-  /// **'Cevabın, partnerin katılıp cevaplayana kadar gizli kalır.'**
-  String get answerPrivacySolo;
 
   /// No description provided for @answerTextHint.
   ///
@@ -1396,7 +1354,7 @@ abstract class AppLocalizations {
   /// No description provided for @answerDiscardBody.
   ///
   /// In tr, this message translates to:
-  /// **'Düzenlediğin hâli kaydedilmeyecek; önceki cevabın aynen kalır.'**
+  /// **'Önceki cevabın kalır.'**
   String get answerDiscardBody;
 
   /// No description provided for @answerDiscardConfirm.
@@ -1416,12 +1374,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{value}/{steps} · {label}'**
   String answerScaleWithLabel(int value, int steps, String label);
-
-  /// No description provided for @revealAddNote.
-  ///
-  /// In tr, this message translates to:
-  /// **'Not ekle'**
-  String get revealAddNote;
 
   /// No description provided for @openTitle.
   ///
@@ -1477,12 +1429,6 @@ abstract class AppLocalizations {
   /// **'Bağlantı eskimiş ya da hatalı olabilir. Bugünün sorusu seni bekliyor.'**
   String get answerNotFoundBody;
 
-  /// No description provided for @todayViewAnswers.
-  ///
-  /// In tr, this message translates to:
-  /// **'Cevaplara bak'**
-  String get todayViewAnswers;
-
   /// A line quoted back from the past, with typographic quotes.
   ///
   /// In tr, this message translates to:
@@ -1498,7 +1444,7 @@ abstract class AppLocalizations {
   /// No description provided for @playSoloMessage.
   ///
   /// In tr, this message translates to:
-  /// **'Partnerin katılınca birlikte oynayabilir, birbirinizi ne kadar tanıdığınızı görebilirsiniz.'**
+  /// **'Partnerin katılınca birlikte oynayabilirsiniz.'**
   String get playSoloMessage;
 
   /// No description provided for @playSoloAction.
@@ -1512,12 +1458,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Oyna'**
   String get playStart;
-
-  /// No description provided for @playRoundSize.
-  ///
-  /// In tr, this message translates to:
-  /// **'{count, plural, other{{count} soru}}'**
-  String playRoundSize(int count);
 
   /// No description provided for @playLockedPremium.
   ///
@@ -1540,13 +1480,13 @@ abstract class AppLocalizations {
   /// No description provided for @playModeMatch.
   ///
   /// In tr, this message translates to:
-  /// **'Eşleşme'**
+  /// **'Aynı soru, iki cevap'**
   String get playModeMatch;
 
   /// No description provided for @playModeWho.
   ///
   /// In tr, this message translates to:
-  /// **'Hangimiz'**
+  /// **'İkinizden biri'**
   String get playModeWho;
 
   /// No description provided for @gamePackMixed.
@@ -1561,11 +1501,59 @@ abstract class AppLocalizations {
   /// **'Atcha+ ile açılır'**
   String get gamePackLockedHint;
 
-  /// No description provided for @gameStart.
+  /// No description provided for @gameLinePredict.
   ///
   /// In tr, this message translates to:
-  /// **'Başla'**
-  String get gameStart;
+  /// **'İkiniz de kendinizi anlatırsınız; farklar sohbeti açar.'**
+  String get gameLinePredict;
+
+  /// No description provided for @gameLineWhoMore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen mi, o mu? İkiniz de seçersiniz, sonra yan yana bakarsınız.'**
+  String get gameLineWhoMore;
+
+  /// No description provided for @gameLineThisOrThat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hızlı ikilikler. Aynı tarafta mısınız?'**
+  String get gameLineThisOrThat;
+
+  /// No description provided for @gameLineWouldYouRather.
+  ///
+  /// In tr, this message translates to:
+  /// **'İki seçenek, bir tercih. Asıl sohbet, nedeninde.'**
+  String get gameLineWouldYouRather;
+
+  /// No description provided for @gameLineWhatWouldYouDo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Küçük senaryolar. İkiniz de kendi yolunuzu seçersiniz, sonra karşılaştırırsınız.'**
+  String get gameLineWhatWouldYouDo;
+
+  /// No description provided for @gameLineHizliTur.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hızlı ikilikler; ilk aklınıza gelen en doğrusu.'**
+  String get gameLineHizliTur;
+
+  /// No description provided for @gameLineRedGreen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Durumlar ve bayraklar: kırmızı, gri ya da yeşil. Asıl mesele, nedeni.'**
+  String get gameLineRedGreen;
+
+  /// No description provided for @gameLineBizeGore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her durum için karar sizin: bize uyar mı, konuşalım mı, yoksa bize göre değil mi?'**
+  String get gameLineBizeGore;
+
+  /// No description provided for @gameLineFarkEttim.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onda fark ettiğin güzel bir şey ve bunun onun hakkında söyledikleri.'**
+  String get gameLineFarkEttim;
 
   /// No description provided for @gameFreeLimitAction.
   ///
@@ -1609,23 +1597,11 @@ abstract class AppLocalizations {
   /// **'Gönder'**
   String get sessionSend;
 
-  /// No description provided for @sessionPrivacy.
-  ///
-  /// In tr, this message translates to:
-  /// **'Cevapların, iki taraf da bitirene kadar gizli kalır.'**
-  String get sessionPrivacy;
-
   /// No description provided for @sessionWaitingTitle.
   ///
   /// In tr, this message translates to:
   /// **'Senin turun tamam.'**
   String get sessionWaitingTitle;
-
-  /// No description provided for @sessionWaitingBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sıra {name} tarafında. O da oynayınca sonuçlar ikiniz için birlikte açılacak.'**
-  String sessionWaitingBody(String name);
 
   /// No description provided for @sessionPartnerProgress.
   ///
@@ -1645,17 +1621,11 @@ abstract class AppLocalizations {
   /// **'Gönderiliyor'**
   String get sessionSending;
 
-  /// No description provided for @sessionQueued.
+  /// No description provided for @answerQueuedOffline.
   ///
   /// In tr, this message translates to:
-  /// **'Bağlantı gelince gönderilecek'**
-  String get sessionQueued;
-
-  /// No description provided for @sessionPlayAgain.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bir tur daha'**
-  String get sessionPlayAgain;
+  /// **'Bağlantı gelince gönderilir'**
+  String get answerQueuedOffline;
 
   /// No description provided for @sessionNotFoundTitle.
   ///
@@ -1692,12 +1662,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Buluşma fikirleri'**
   String get ideasTitle;
-
-  /// No description provided for @ideasLead.
-  ///
-  /// In tr, this message translates to:
-  /// **'Birlikte yapacak küçük şeyler. Yeri ve zamanı siz seçersiniz.'**
-  String get ideasLead;
 
   /// No description provided for @ideasPlaceAll.
   ///
@@ -2110,7 +2074,7 @@ abstract class AppLocalizations {
   /// No description provided for @datesEmptyMessage.
   ///
   /// In tr, this message translates to:
-  /// **'Doğum günlerini ya da ilk buluşmanızı ekleyin; yaklaşınca sakin bir hatırlatma görürsünüz.'**
+  /// **'Doğum günleri, ilk buluşmanız… Yaklaşınca hatırlatırız.'**
   String get datesEmptyMessage;
 
   /// No description provided for @datesKindAnniversary.
@@ -2239,12 +2203,6 @@ abstract class AppLocalizations {
   /// **'Günler yüklenemedi.'**
   String get datesLoadErrorTitle;
 
-  /// No description provided for @usAddMemory.
-  ///
-  /// In tr, this message translates to:
-  /// **'Anı ekle'**
-  String get usAddMemory;
-
   /// No description provided for @usDatesLink.
   ///
   /// In tr, this message translates to:
@@ -2268,12 +2226,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Atcha+'**
   String get premiumEyebrow;
-
-  /// No description provided for @premiumTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Birlikte daha fazlası.'**
-  String get premiumTitle;
 
   /// No description provided for @premiumLead.
   ///
@@ -2364,12 +2316,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Geri yüklenecek bir abonelik bulunamadı.'**
   String get premiumNothingToRestore;
-
-  /// No description provided for @premiumActiveTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Atcha+ açık.'**
-  String get premiumActiveTitle;
 
   /// No description provided for @premiumActiveByMe.
   ///
@@ -2497,12 +2443,6 @@ abstract class AppLocalizations {
   /// **'Bağlantı kaldırıldı.'**
   String get settingsUnlinked;
 
-  /// No description provided for @settingsSectionQuestions.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sorular'**
-  String get settingsSectionQuestions;
-
   /// No description provided for @settingsFlirty.
   ///
   /// In tr, this message translates to:
@@ -2568,12 +2508,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Açık'**
   String get settingsPremiumOn;
-
-  /// No description provided for @settingsSectionData.
-  ///
-  /// In tr, this message translates to:
-  /// **'Gizlilik ve veriler'**
-  String get settingsSectionData;
 
   /// No description provided for @settingsExport.
   ///
@@ -2644,7 +2578,7 @@ abstract class AppLocalizations {
   /// No description provided for @pushPromptBody.
   ///
   /// In tr, this message translates to:
-  /// **'Partnerin cevapladığında, yazdığında ve günün sorusu hazır olduğunda. Günde en fazla iki hatırlatma; Ayarlar\'dan istediğin zaman değiştirebilirsin.'**
+  /// **'Partnerin cevaplayınca ya da yazınca haber veririz. Günde en fazla iki hatırlatma.'**
   String get pushPromptBody;
 
   /// No description provided for @pushPromptAllow.
@@ -2731,24 +2665,6 @@ abstract class AppLocalizations {
   /// **'ya da'**
   String get faceOr;
 
-  /// No description provided for @faceChallengeThen.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sonra yaz'**
-  String get faceChallengeThen;
-
-  /// No description provided for @faceConversationHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'Önce yazmak, sonra yüz yüze konuşmak iyi gelebilir.'**
-  String get faceConversationHint;
-
-  /// No description provided for @todayGreeting.
-  ///
-  /// In tr, this message translates to:
-  /// **'{greeting}, {name}'**
-  String todayGreeting(String greeting, String name);
-
   /// No description provided for @todayGreetingMorning.
   ///
   /// In tr, this message translates to:
@@ -2772,66 +2688,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'İyi geceler'**
   String get todayGreetingNight;
-
-  /// No description provided for @presenceNeither.
-  ///
-  /// In tr, this message translates to:
-  /// **'İkinizi de bekliyor'**
-  String get presenceNeither;
-
-  /// No description provided for @presencePartnerAnswered.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name} cevapladı, sıra sende'**
-  String presencePartnerAnswered(String name);
-
-  /// No description provided for @presenceYouAnswered.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name} cevaplayınca ikisi birlikte açılır'**
-  String presenceYouAnswered(String name);
-
-  /// No description provided for @presenceAlmost.
-  ///
-  /// In tr, this message translates to:
-  /// **'Cevabın yolda; ulaşınca ikisi birlikte açılır'**
-  String get presenceAlmost;
-
-  /// No description provided for @presenceBoth.
-  ///
-  /// In tr, this message translates to:
-  /// **'İkiniz de cevapladınız. Birlikte açmaya ne dersiniz?'**
-  String get presenceBoth;
-
-  /// No description provided for @presenceRevealed.
-  ///
-  /// In tr, this message translates to:
-  /// **'Cevaplar açıldı. Bir tepki bırak.'**
-  String get presenceRevealed;
-
-  /// No description provided for @presenceSolo.
-  ///
-  /// In tr, this message translates to:
-  /// **'Partnerin katılınca birlikte açacaksınız'**
-  String get presenceSolo;
-
-  /// No description provided for @presenceSoloSealed.
-  ///
-  /// In tr, this message translates to:
-  /// **'Mühürlü; partnerin katılınca birlikte açacaksınız'**
-  String get presenceSoloSealed;
-
-  /// No description provided for @sealedYours.
-  ///
-  /// In tr, this message translates to:
-  /// **'Cevabın mühürlendi'**
-  String get sealedYours;
-
-  /// No description provided for @sealedTheirs.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name} cevabını mühürledi'**
-  String sealedTheirs(String name);
 
   /// No description provided for @voicesSame.
   ///
@@ -2863,12 +2719,6 @@ abstract class AppLocalizations {
   /// **'ya da'**
   String get roundOr;
 
-  /// No description provided for @roundPartnerNotStarted.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name} henüz başlamadı'**
-  String roundPartnerNotStarted(String name);
-
   /// No description provided for @roundPartnerProgress.
   ///
   /// In tr, this message translates to:
@@ -2878,26 +2728,20 @@ abstract class AppLocalizations {
   /// No description provided for @roundPartnerDone.
   ///
   /// In tr, this message translates to:
-  /// **'{name} bitirdi, seni bekliyor'**
+  /// **'{name} bitirdi'**
   String roundPartnerDone(String name);
 
   /// No description provided for @roundStepYou.
   ///
   /// In tr, this message translates to:
-  /// **'Senin cevabın'**
+  /// **'Senin hakkında'**
   String get roundStepYou;
 
   /// No description provided for @roundTotHint.
   ///
   /// In tr, this message translates to:
-  /// **'Dokun ya da kaydır; seçince sıradakine geçer'**
+  /// **'Dokun ya da kaydır'**
   String get roundTotHint;
-
-  /// No description provided for @roundWhoHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'İkinizden birini seç'**
-  String get roundWhoHint;
 
   /// No description provided for @roundFlagAsk.
   ///
@@ -2916,36 +2760,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Sen ne yapardın?'**
   String get roundScenarioYou;
-
-  /// No description provided for @roundSealedCount.
-  ///
-  /// In tr, this message translates to:
-  /// **'{count, plural, =1{1 cevabın mühürlendi} other{{count} cevabın mühürlendi}}'**
-  String roundSealedCount(int count);
-
-  /// No description provided for @roundSealedNote.
-  ///
-  /// In tr, this message translates to:
-  /// **'İkiniz de bitirince birlikte açılacak.'**
-  String get roundSealedNote;
-
-  /// No description provided for @deckOpen.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kartı aç'**
-  String get deckOpen;
-
-  /// No description provided for @deckNext.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sonraki kart'**
-  String get deckNext;
-
-  /// No description provided for @deckToSummary.
-  ///
-  /// In tr, this message translates to:
-  /// **'Neler keşfettik?'**
-  String get deckToSummary;
 
   /// No description provided for @scalePickHint.
   ///
@@ -2971,18 +2785,6 @@ abstract class AppLocalizations {
   /// **'Senin cevabın'**
   String get lockedYourCopy;
 
-  /// No description provided for @readyMoment.
-  ///
-  /// In tr, this message translates to:
-  /// **'İki zarf da hazır.'**
-  String get readyMoment;
-
-  /// No description provided for @readyLead.
-  ///
-  /// In tr, this message translates to:
-  /// **'İkiniz de cevapladınız. Yan yanaysanız aynı anda açmak güzel olur.'**
-  String get readyLead;
-
   /// No description provided for @askTitle.
   ///
   /// In tr, this message translates to:
@@ -3001,46 +2803,16 @@ abstract class AppLocalizations {
   /// **'{name} ile birlikte'**
   String introWithPartner(String name);
 
-  /// No description provided for @introSecret.
-  ///
-  /// In tr, this message translates to:
-  /// **'Seçimin gizli kalır; sıra partnerine geçer.'**
-  String get introSecret;
-
-  /// No description provided for @introTot1.
-  ///
-  /// In tr, this message translates to:
-  /// **'Hızlı tur: dokun ya da kaydır, sıradakine geçer.'**
-  String get introTot1;
-
-  /// No description provided for @introWho2.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bakalım aynı kişiyi gösterecek misiniz?'**
-  String get introWho2;
-
-  /// No description provided for @introFlags2.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kırmızı mı, yeşil mi? Bayrağını dik.'**
-  String get introFlags2;
-
-  /// No description provided for @gamePackMixedShort.
-  ///
-  /// In tr, this message translates to:
-  /// **'Hepsinden biraz'**
-  String get gamePackMixedShort;
-
   /// No description provided for @introStepYouAnswer.
   ///
   /// In tr, this message translates to:
-  /// **'Sen cevapla'**
+  /// **'Önce sen'**
   String get introStepYouAnswer;
 
   /// No description provided for @introStepYouPick.
   ///
   /// In tr, this message translates to:
-  /// **'Sen seç'**
+  /// **'Önce sen'**
   String get introStepYouPick;
 
   /// No description provided for @introStepThenPartner.
@@ -3187,47 +2959,11 @@ abstract class AppLocalizations {
   /// **'Daha fazlasını göster'**
   String get savedMore;
 
-  /// No description provided for @todayTogetherTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Biraz daha biz'**
-  String get todayTogetherTitle;
-
   /// No description provided for @playHubGuidesTitle.
   ///
   /// In tr, this message translates to:
   /// **'Yolculuklar'**
   String get playHubGuidesTitle;
-
-  /// No description provided for @playHubGuidesSubtitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bir konuya birkaç adımla, birlikte. Ara verip sonra devam edebilirsiniz.'**
-  String get playHubGuidesSubtitle;
-
-  /// No description provided for @playHubIdeasSubtitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Birlikte yapacak küçük şeyler'**
-  String get playHubIdeasSubtitle;
-
-  /// No description provided for @playHubIdeasMore.
-  ///
-  /// In tr, this message translates to:
-  /// **'{count, plural, other{+{count} fikir}}'**
-  String playHubIdeasMore(int count);
-
-  /// No description provided for @playHubAskTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kendi sorunu sor'**
-  String get playHubAskTitle;
-
-  /// No description provided for @playHubAskBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Aklındaki soruyu yaz. İkiniz de cevaplayınca birlikte açılır.'**
-  String get playHubAskBody;
 
   /// No description provided for @playHubSoloEyebrow.
   ///
@@ -3271,18 +3007,6 @@ abstract class AppLocalizations {
   /// **'Ritüel'**
   String get guideCategoryRitual;
 
-  /// No description provided for @guideMinutes.
-  ///
-  /// In tr, this message translates to:
-  /// **'{count} dk'**
-  String guideMinutes(int count);
-
-  /// No description provided for @guideStepCount.
-  ///
-  /// In tr, this message translates to:
-  /// **'{count, plural, other{{count} adım}}'**
-  String guideStepCount(int count);
-
   /// No description provided for @guideCompletedBadge.
   ///
   /// In tr, this message translates to:
@@ -3300,12 +3024,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Yolculuklar'**
   String get guidesTitle;
-
-  /// No description provided for @guidesLead.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bir konuya tek soruyla değil, birkaç adımla birlikte bakarsınız. İstediğiniz yerde ara verebilirsiniz; sonunda cevaplarınız yan yana durur.'**
-  String get guidesLead;
 
   /// No description provided for @guidesFeaturedEyebrow.
   ///
@@ -3346,7 +3064,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideStepRead.
   ///
   /// In tr, this message translates to:
-  /// **'Birlikte okumak için'**
+  /// **'Birlikte okuyun'**
   String get guideStepRead;
 
   /// No description provided for @guideStepTogether.
@@ -3358,14 +3076,32 @@ abstract class AppLocalizations {
   /// No description provided for @guideStepAnswer.
   ///
   /// In tr, this message translates to:
-  /// **'İkiniz de cevaplarsınız'**
+  /// **'İkiniz de cevaplıyorsunuz'**
   String get guideStepAnswer;
 
-  /// No description provided for @guideStepAnswerHint.
+  /// No description provided for @guideStepAnswerMore.
   ///
   /// In tr, this message translates to:
-  /// **'Cevaplar ikiniz de yazınca açılır.'**
-  String get guideStepAnswerHint;
+  /// **'Cevaplar birlikte açılır'**
+  String get guideStepAnswerMore;
+
+  /// No description provided for @guideStepReadHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısa bir yazı'**
+  String get guideStepReadHint;
+
+  /// An answer step in a journey's step list, by its order among the questions.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n, select, 1{İlk soru} 2{İkinci soru} 3{Üçüncü soru} 4{Dördüncü soru} 5{Beşinci soru} other{Bir soru daha}}'**
+  String guideStepQuestion(String n);
+
+  /// Whose turn it is on a sealed journey question; {nameAt} is the name with its locative ending (Hilal'de, Selman'da).
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıra {nameAt}'**
+  String guideSealedTurn(String nameAt);
 
   /// No description provided for @guideStart.
   ///
@@ -3384,12 +3120,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Atcha+ ile aç'**
   String get guideUnlock;
-
-  /// No description provided for @guideLockedNote.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yolculuklar Atcha+ ile açılıyor: teşekkür etmekten tartışma sonrasına, hepsi.'**
-  String get guideLockedNote;
 
   /// No description provided for @guideToneTitle.
   ///
@@ -3427,12 +3157,6 @@ abstract class AppLocalizations {
   /// **'Yolculuklara dön'**
   String get guideBackToGuides;
 
-  /// No description provided for @guideSessionProgress.
-  ///
-  /// In tr, this message translates to:
-  /// **'{index}/{total}'**
-  String guideSessionProgress(int index, int total);
-
   /// No description provided for @guideSessionProgressSemantics.
   ///
   /// In tr, this message translates to:
@@ -3454,7 +3178,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideAnswerEyebrow.
   ///
   /// In tr, this message translates to:
-  /// **'Sadece senin cevabın'**
+  /// **'Senin cevabın'**
   String get guideAnswerEyebrow;
 
   /// No description provided for @guideNext.
@@ -3502,26 +3226,14 @@ abstract class AppLocalizations {
   /// No description provided for @guideSealedTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Cevabın <i>mühürlendi.</i>'**
+  /// **'<i>Cevapladın</i>'**
   String get guideSealedTitle;
-
-  /// No description provided for @guideSealedBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name} cevaplayınca ikiniz de görürsünüz. Bu arada devam edebilirsin.'**
-  String guideSealedBody(String name);
 
   /// No description provided for @guideReadyTitle.
   ///
   /// In tr, this message translates to:
-  /// **'İkiniz de <i>cevapladınız.</i>'**
+  /// **'İkiniz de <i>cevapladınız</i>'**
   String get guideReadyTitle;
-
-  /// No description provided for @guideReadyBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Hazır olduğunuzda cevapları birlikte açabilirsiniz.'**
-  String get guideReadyBody;
 
   /// No description provided for @guideReveal.
   ///
@@ -3529,53 +3241,23 @@ abstract class AppLocalizations {
   /// **'Cevapları aç'**
   String get guideReveal;
 
-  /// No description provided for @guideSave.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kaydet'**
-  String get guideSave;
-
-  /// No description provided for @guideSaved.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kaydedildi'**
-  String get guideSaved;
-
   /// No description provided for @guideDoneTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Birlikte <i>tamamladınız.</i>'**
+  /// **'Birlikte <i>tamamladınız</i>'**
   String get guideDoneTitle;
-
-  /// No description provided for @guideDoneBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'{count, plural, other{{count} cevap birlikte açıldı. Kaydettikleriniz Biz\'de sizi bekliyor.}}'**
-  String guideDoneBody(int count);
 
   /// No description provided for @guideWaitingTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Senin kısmın <i>tamam.</i>'**
+  /// **'Senin kısmın <i>tamam</i>'**
   String get guideWaitingTitle;
-
-  /// No description provided for @guideWaitingBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name} bitirince cevaplar ikiniz için açılır.'**
-  String guideWaitingBody(String name);
 
   /// No description provided for @guidePartnerProgress.
   ///
   /// In tr, this message translates to:
   /// **'{name} · {done}/{total}'**
   String guidePartnerProgress(String name, int done, int total);
-
-  /// No description provided for @guideBackToPlay.
-  ///
-  /// In tr, this message translates to:
-  /// **'Keşfet\'e dön'**
-  String get guideBackToPlay;
 
   /// No description provided for @guideAnswersTitle.
   ///
@@ -3589,53 +3271,17 @@ abstract class AppLocalizations {
   /// **'Konular'**
   String get themesTitle;
 
-  /// No description provided for @themesLead.
-  ///
-  /// In tr, this message translates to:
-  /// **'İsterseniz bir konu seçip oyunlarla ve yolculuklarla yakından bakabilirsiniz. Yıldızlar, birlikte ne kadar yol aldığınızı gösterir; bir not değildir.'**
-  String get themesLead;
-
   /// No description provided for @themesLoadErrorTitle.
   ///
   /// In tr, this message translates to:
   /// **'Konular yüklenemedi.'**
   String get themesLoadErrorTitle;
 
-  /// No description provided for @themePlayAsTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu konuyu nasıl oynamak istersiniz?'**
-  String get themePlayAsTitle;
-
-  /// No description provided for @themeFullRound.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tam tur'**
-  String get themeFullRound;
-
-  /// No description provided for @themeShortRound.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kısa tur'**
-  String get themeShortRound;
-
-  /// No description provided for @themeGuidesTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu konunun yolculukları'**
-  String get themeGuidesTitle;
-
   /// No description provided for @themeLockedTitle.
   ///
   /// In tr, this message translates to:
   /// **'Bu konu Atcha+\'ta.'**
   String get themeLockedTitle;
-
-  /// No description provided for @themeLockedBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Atcha+ ile tüm konular, oyunlar ve yolculuklar ikinize açılır.'**
-  String get themeLockedBody;
 
   /// No description provided for @themeNotFoundTitle.
   ///
@@ -3658,14 +3304,8 @@ abstract class AppLocalizations {
   /// No description provided for @ideasShortShelf.
   ///
   /// In tr, this message translates to:
-  /// **'Kısa ve keyifli'**
+  /// **'Kısa olanlar'**
   String get ideasShortShelf;
-
-  /// No description provided for @ideasShortShelfSubtitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bir saatten kısa'**
-  String get ideasShortShelfSubtitle;
 
   /// No description provided for @ideasSavedShelf.
   ///
@@ -3684,18 +3324,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{count, plural, other{{count} fikir}}'**
   String ideasResultCount(int count);
-
-  /// No description provided for @ideasMinutes.
-  ///
-  /// In tr, this message translates to:
-  /// **'{count} dk'**
-  String ideasMinutes(int count);
-
-  /// No description provided for @ideasHours.
-  ///
-  /// In tr, this message translates to:
-  /// **'{count} sa'**
-  String ideasHours(int count);
 
   /// No description provided for @ideasBudgetFree.
   ///
@@ -3754,7 +3382,7 @@ abstract class AppLocalizations {
   /// No description provided for @askFormatLabel.
   ///
   /// In tr, this message translates to:
-  /// **'Nasıl cevaplasınız?'**
+  /// **'Nasıl cevaplansın?'**
   String get askFormatLabel;
 
   /// No description provided for @askLockedSample.
@@ -3778,14 +3406,8 @@ abstract class AppLocalizations {
   /// No description provided for @askSoloLead.
   ///
   /// In tr, this message translates to:
-  /// **'Partnerin katılınca sorular ikinizin arasında gidip gelir.'**
+  /// **'Partnerin katılınca sorabilirsin.'**
   String get askSoloLead;
-
-  /// No description provided for @memoriesTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Geçmişiniz'**
-  String get memoriesTitle;
 
   /// No description provided for @memoriesCount.
   ///
@@ -3799,28 +3421,16 @@ abstract class AppLocalizations {
   /// **'{count, plural, other{{count} fotoğraf}}'**
   String memoriesPhotoCount(int count);
 
-  /// No description provided for @memoriesOnlyYou.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sadece ikinize görünür'**
-  String get memoriesOnlyYou;
-
   /// No description provided for @memoriesAdd.
   ///
   /// In tr, this message translates to:
   /// **'Anı ekle'**
   String get memoriesAdd;
 
-  /// No description provided for @memoriesEmptyTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'İlk anınızı birlikte saklamak ister misiniz?'**
-  String get memoriesEmptyTitle;
-
   /// No description provided for @memoriesEmptyBody.
   ///
   /// In tr, this message translates to:
-  /// **'Bir fotoğraf, birkaç satır, küçük bir gün. Buraya koyduğunuz her şey yalnızca ikinize görünür.'**
+  /// **'Buraya eklediklerinizi yalnızca ikiniz görürsünüz.'**
   String get memoriesEmptyBody;
 
   /// No description provided for @memoriesEmptyAction.
@@ -3865,12 +3475,6 @@ abstract class AppLocalizations {
   /// **'Fotoğrafları tam ekran aç'**
   String get memoryOpenPhotos;
 
-  /// No description provided for @usSinceDate.
-  ///
-  /// In tr, this message translates to:
-  /// **'{date} tarihinden beri'**
-  String usSinceDate(String date);
-
   /// No description provided for @usUpcomingTitle.
   ///
   /// In tr, this message translates to:
@@ -3880,13 +3484,13 @@ abstract class AppLocalizations {
   /// No description provided for @usDatesEmptyTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Unutulmaması gereken günler'**
+  /// **'Özel günleriniz'**
   String get usDatesEmptyTitle;
 
   /// No description provided for @usDatesEmptyBody.
   ///
   /// In tr, this message translates to:
-  /// **'Doğum günleri, yıldönümünüz ve size özel günler burada durabilir; yaklaştıkça öne çıkarlar.'**
+  /// **'Doğum günleri, yıldönümünüz, size özel tarihler. Yaklaştıkça burada görünür.'**
   String get usDatesEmptyBody;
 
   /// No description provided for @usDatesEmptyAction.
@@ -3894,12 +3498,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Tarih ekle'**
   String get usDatesEmptyAction;
-
-  /// No description provided for @usDateAdd.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yeni tarih'**
-  String get usDateAdd;
 
   /// No description provided for @usCountdownDays.
   ///
@@ -3919,30 +3517,6 @@ abstract class AppLocalizations {
   /// **'{title}, {date}, {distance}'**
   String usCountdownSemantics(String title, String date, String distance);
 
-  /// No description provided for @usMemoriesEmptyTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'İlk anınız burada duracak'**
-  String get usMemoriesEmptyTitle;
-
-  /// No description provided for @usMemoriesEmptyBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bir fotoğraf, bir yer, bir cümle. Biriktirdikleriniz yalnızca ikinize görünür.'**
-  String get usMemoriesEmptyBody;
-
-  /// No description provided for @usInsightsAnsweredLabel.
-  ///
-  /// In tr, this message translates to:
-  /// **'{count, plural, other{soruyu birlikte cevapladınız}}'**
-  String usInsightsAnsweredLabel(int count);
-
-  /// No description provided for @usInsightsEarly.
-  ///
-  /// In tr, this message translates to:
-  /// **'Birkaç soru daha cevapladığınızda burada sizi anlatan küçük notlar belirecek.'**
-  String get usInsightsEarly;
-
   /// No description provided for @timelineGuide.
   ///
   /// In tr, this message translates to:
@@ -3954,24 +3528,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Kendi sorunuz'**
   String get timelineAsk;
-
-  /// No description provided for @insightsMonthDays.
-  ///
-  /// In tr, this message translates to:
-  /// **'{count, plural, =0{Bu ayın ilk ortak cevabı sizi bekliyor.} other{Bu ay {count} gün ikiniz de cevap verdiniz.}}'**
-  String insightsMonthDays(int count);
-
-  /// No description provided for @insightsThemesThisMonth.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu ay en çok {pack} hakkında konuştunuz.'**
-  String insightsThemesThisMonth(String pack);
-
-  /// No description provided for @insightsLearnedSentence.
-  ///
-  /// In tr, this message translates to:
-  /// **'{count, plural, other{Birbiriniz hakkında {count} yeni şey öğrendiniz.}}'**
-  String insightsLearnedSentence(int count);
 
   /// No description provided for @savedUnsave.
   ///
@@ -4072,32 +3628,20 @@ abstract class AppLocalizations {
   /// No description provided for @lockedWaitEyebrow.
   ///
   /// In tr, this message translates to:
-  /// **'Beklerken'**
+  /// **'Bu arada'**
   String get lockedWaitEyebrow;
 
   /// No description provided for @lockedWaitPlayTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Birlikte bir oyun'**
+  /// **'Bir oyun'**
   String get lockedWaitPlayTitle;
-
-  /// No description provided for @lockedWaitPlayBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kısa bir tur başlat; sırası gelince o da oynar.'**
-  String get lockedWaitPlayBody;
 
   /// No description provided for @lockedWaitMemoryTitle.
   ///
   /// In tr, this message translates to:
   /// **'Bir anı ekle'**
   String get lockedWaitMemoryTitle;
-
-  /// No description provided for @lockedWaitMemoryBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugünden bir fotoğraf ikinizin hikâyesinde kalsın.'**
-  String get lockedWaitMemoryBody;
 
   /// No description provided for @premiumForBoth.
   ///
@@ -4189,12 +3733,6 @@ abstract class AppLocalizations {
   /// **'Profilini düzenle'**
   String get settingsHeaderEdit;
 
-  /// No description provided for @settingsCoupleNames.
-  ///
-  /// In tr, this message translates to:
-  /// **'{you} ve {partner}'**
-  String settingsCoupleNames(String you, String partner);
-
   /// No description provided for @settingsSectionRelationship.
   ///
   /// In tr, this message translates to:
@@ -4207,41 +3745,11 @@ abstract class AppLocalizations {
   /// **'Hesap'**
   String get settingsSectionAccount;
 
-  /// No description provided for @settingsNotifSummaryAsk.
-  ///
-  /// In tr, this message translates to:
-  /// **'İzin bekliyor'**
-  String get settingsNotifSummaryAsk;
-
   /// No description provided for @settingsFlirtyExplain.
   ///
   /// In tr, this message translates to:
   /// **'Seçimin gizli kalır. Biriniz kapatırsa flörtöz sorular ikiniz için de durur.'**
   String get settingsFlirtyExplain;
-
-  /// No description provided for @settingsFlirtyYou.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sen'**
-  String get settingsFlirtyYou;
-
-  /// No description provided for @settingsFlirtyStateOn.
-  ///
-  /// In tr, this message translates to:
-  /// **'Açık'**
-  String get settingsFlirtyStateOn;
-
-  /// No description provided for @settingsFlirtyStateOff.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kapalı'**
-  String get settingsFlirtyStateOff;
-
-  /// No description provided for @settingsFlirtyStateHidden.
-  ///
-  /// In tr, this message translates to:
-  /// **'Gizli'**
-  String get settingsFlirtyStateHidden;
 
   /// No description provided for @settingsLicenses.
   ///
@@ -4381,23 +3889,11 @@ abstract class AppLocalizations {
   /// **'Hakkında'**
   String get profileSectionAbout;
 
-  /// No description provided for @notifLead.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yalnızca ikiniz için anlamlı olanlar. Gerisi sessiz kalır.'**
-  String get notifLead;
-
   /// No description provided for @notifGrantedTitle.
   ///
   /// In tr, this message translates to:
   /// **'Bu telefonda açık'**
   String get notifGrantedTitle;
-
-  /// No description provided for @notifGrantedDetail.
-  ///
-  /// In tr, this message translates to:
-  /// **'Hangilerinin geleceğini aşağıdan seç.'**
-  String get notifGrantedDetail;
 
   /// No description provided for @notifDeniedNote.
   ///
@@ -4420,26 +3916,20 @@ abstract class AppLocalizations {
   /// No description provided for @connectedNextDaily.
   ///
   /// In tr, this message translates to:
-  /// **'Bugünün sorusu ikinizi bekliyor'**
+  /// **'Bugünün sorusu hazır'**
   String get connectedNextDaily;
 
   /// No description provided for @connectedNextPlay.
   ///
   /// In tr, this message translates to:
-  /// **'Birlikte oynayacağınız oyunlar açıldı'**
+  /// **'Oyunlar açıldı'**
   String get connectedNextPlay;
 
   /// No description provided for @connectedNextUs.
   ///
   /// In tr, this message translates to:
-  /// **'Anılarınız ve önemli günleriniz Biz\'de birikecek'**
+  /// **'Anılar ve önemli günler Biz\'de'**
   String get connectedNextUs;
-
-  /// No description provided for @settingsSectionAppearance.
-  ///
-  /// In tr, this message translates to:
-  /// **'Görünüm'**
-  String get settingsSectionAppearance;
 
   /// No description provided for @settingsThemeRed.
   ///
@@ -4498,13 +3988,13 @@ abstract class AppLocalizations {
   /// No description provided for @gameStartMixed.
   ///
   /// In tr, this message translates to:
-  /// **'Karışık başla'**
+  /// **'Başla'**
   String get gameStartMixed;
 
   /// No description provided for @gameStartWithTheme.
   ///
   /// In tr, this message translates to:
-  /// **'Başla · {theme}'**
+  /// **'{theme} ile başla'**
   String gameStartWithTheme(String theme);
 
   /// No description provided for @gameThemeOptional.
@@ -4618,7 +4108,7 @@ abstract class AppLocalizations {
   /// No description provided for @discussAnswerFirst.
   ///
   /// In tr, this message translates to:
-  /// **'Önce sen cevapla. Sonra ikinizin cevabını ve konuşmanızı burada görürsün.'**
+  /// **'Cevaplayınca konuşmayı görürsün.'**
   String get discussAnswerFirst;
 
   /// No description provided for @discussAnswerAction.
@@ -4663,12 +4153,6 @@ abstract class AppLocalizations {
   /// **'{name} henüz cevaplamadı'**
   String discussPartnerPending(String name);
 
-  /// No description provided for @discussPartnerPendingShort.
-  ///
-  /// In tr, this message translates to:
-  /// **'bekleniyor'**
-  String get discussPartnerPendingShort;
-
   /// No description provided for @discussSame.
   ///
   /// In tr, this message translates to:
@@ -4684,7 +4168,7 @@ abstract class AppLocalizations {
   /// No description provided for @discussThreadEmpty.
   ///
   /// In tr, this message translates to:
-  /// **'Henüz kimse yazmadı. İlk sözü siz söylemek ister misiniz?'**
+  /// **'Henüz mesaj yok.'**
   String get discussThreadEmpty;
 
   /// No description provided for @discussToday.
@@ -4729,18 +4213,6 @@ abstract class AppLocalizations {
   /// **'Gönder'**
   String get discussSend;
 
-  /// No description provided for @discussSaved.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kaydedilenler'**
-  String get discussSaved;
-
-  /// No description provided for @discussSubtitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Birlikte cevapladıklarınız ve üzerine konuştuklarınız.'**
-  String get discussSubtitle;
-
   /// No description provided for @discussFilterAll.
   ///
   /// In tr, this message translates to:
@@ -4765,40 +4237,16 @@ abstract class AppLocalizations {
   /// **'Oyunlar'**
   String get discussFilterGames;
 
-  /// No description provided for @discussEmptyTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Burada henüz bir şey yok'**
-  String get discussEmptyTitle;
-
-  /// No description provided for @discussEmptyBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugünün sorusunu cevaplayınca burada belirir; üzerine birlikte konuşabilirsiniz.'**
-  String get discussEmptyBody;
-
-  /// No description provided for @discussEmptyFilteredBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu türden cevapladığınız bir şey henüz yok.'**
-  String get discussEmptyFilteredBody;
-
-  /// No description provided for @discussMessageCount.
-  ///
-  /// In tr, this message translates to:
-  /// **'{count} mesaj'**
-  String discussMessageCount(int count);
-
   /// No description provided for @todayQuizLabel.
   ///
   /// In tr, this message translates to:
-  /// **'Bugünün Quiz\'i'**
+  /// **'Bugünün quizi'**
   String get todayQuizLabel;
 
   /// No description provided for @todayGameLabel.
   ///
   /// In tr, this message translates to:
-  /// **'Bugünün Oyunu'**
+  /// **'Bugünün oyunu'**
   String get todayGameLabel;
 
   /// No description provided for @todayRoundWaiting.
@@ -4813,48 +4261,6 @@ abstract class AppLocalizations {
   /// **'Sonuçlar açık'**
   String get todayRoundDone;
 
-  /// No description provided for @todayRoundNeedsPartner.
-  ///
-  /// In tr, this message translates to:
-  /// **'Partnerin katılınca her gün bir quiz ve bir oyun burada sizi bekler.'**
-  String get todayRoundNeedsPartner;
-
-  /// No description provided for @todayRoundNone.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugün için hazırlanamadı. Keşfet\'te başka şeyler var.'**
-  String get todayRoundNone;
-
-  /// No description provided for @introSideBySide.
-  ///
-  /// In tr, this message translates to:
-  /// **'İkiniz de kendiniz için cevaplarsınız; sonunda yan yana görürsünüz.'**
-  String get introSideBySide;
-
-  /// No description provided for @exploreQuizzesTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Quiz\'ler'**
-  String get exploreQuizzesTitle;
-
-  /// No description provided for @exploreQuizzesSubtitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Her biri beş soru. Sonunda cevaplarınızı yan yana görürsünüz.'**
-  String get exploreQuizzesSubtitle;
-
-  /// No description provided for @exploreGamesTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Oyunlar'**
-  String get exploreGamesTitle;
-
-  /// No description provided for @exploreGamesSubtitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Hızlı seçimler. Bakalım aynı tarafta mısınız?'**
-  String get exploreGamesSubtitle;
-
   /// No description provided for @bizPremiumTitle.
   ///
   /// In tr, this message translates to:
@@ -4864,19 +4270,19 @@ abstract class AppLocalizations {
   /// No description provided for @bizPremiumActive.
   ///
   /// In tr, this message translates to:
-  /// **'İkiniz için açık.'**
+  /// **'İkiniz için açık'**
   String get bizPremiumActive;
 
   /// No description provided for @bizPremiumUpsell.
   ///
   /// In tr, this message translates to:
-  /// **'Keşfet\'in tamamı, tüm yolculuklar.'**
+  /// **'Keşfet\'in tamamı, tüm yolculuklar'**
   String get bizPremiumUpsell;
 
   /// No description provided for @todayQuestionLabel.
   ///
   /// In tr, this message translates to:
-  /// **'Günün Sorusu'**
+  /// **'Günün sorusu'**
   String get todayQuestionLabel;
 
   /// No description provided for @roundPrevious.
@@ -4918,7 +4324,7 @@ abstract class AppLocalizations {
   /// No description provided for @memoryConversation.
   ///
   /// In tr, this message translates to:
-  /// **'Bu anı üzerine konuşmak'**
+  /// **'Bu anı hakkında'**
   String get memoryConversation;
 
   /// No description provided for @settingsNotifMessages.
@@ -4981,29 +4387,17 @@ abstract class AppLocalizations {
   /// **'{hour}.00'**
   String settingsNotifReminderAt(String hour);
 
-  /// No description provided for @waitingRoomTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Senin tarafın tamam'**
-  String get waitingRoomTitle;
-
   /// No description provided for @waitingRoomBody.
   ///
   /// In tr, this message translates to:
-  /// **'{name} katılınca cevaplarınız birlikte açılacak. Bu arada:'**
+  /// **'{name} gelene kadar bunlara bakabilirsin:'**
   String waitingRoomBody(String name);
 
   /// No description provided for @waitingRoomBodyAnonymous.
   ///
   /// In tr, this message translates to:
-  /// **'Partnerin katılınca cevaplarınız birlikte açılacak. Bu arada:'**
+  /// **'Partnerin gelene kadar bunlara bakabilirsin:'**
   String get waitingRoomBodyAnonymous;
-
-  /// No description provided for @waitingRoomAnswerFirst.
-  ///
-  /// In tr, this message translates to:
-  /// **'Önce bugünün sorusuna kendi cevabını bırak; partnerin gelince ikinizinki birlikte açılır.'**
-  String get waitingRoomAnswerFirst;
 
   /// No description provided for @waitingRoomShare.
   ///
@@ -5020,7 +4414,7 @@ abstract class AppLocalizations {
   /// No description provided for @waitingRoomDate.
   ///
   /// In tr, this message translates to:
-  /// **'Başlangıç tarihinizi ya da özel bir günü ekle'**
+  /// **'Özel bir tarih ekle'**
   String get waitingRoomDate;
 
   /// No description provided for @dailySkip.
@@ -5038,7 +4432,7 @@ abstract class AppLocalizations {
   /// No description provided for @dailySkipBody.
   ///
   /// In tr, this message translates to:
-  /// **'Yerine yeni bir soru gelir; ikiniz de onu görürsünüz. Günde bir soru geçebilirsiniz.'**
+  /// **'Yerine yeni bir soru gelir. Günde bir kez değiştirebilirsiniz.'**
   String get dailySkipBody;
 
   /// No description provided for @dailySkipAnother.
@@ -5056,7 +4450,7 @@ abstract class AppLocalizations {
   /// No description provided for @dailySkipNotForUsDetail.
   ///
   /// In tr, this message translates to:
-  /// **'Bu soru size bir daha gelmez; içerik ekibimiz de bunu görür.'**
+  /// **'Bu soru bir daha gelmez.'**
   String get dailySkipNotForUsDetail;
 
   /// No description provided for @failureAlreadyAnswered.
@@ -5074,7 +4468,7 @@ abstract class AppLocalizations {
   /// No description provided for @failureNotToday.
   ///
   /// In tr, this message translates to:
-  /// **'Bu soru artık bugünün sorusu değil. Sayfayı yenileyin.'**
+  /// **'Bu soru artık bugünün sorusu değil. Sayfayı yenile.'**
   String get failureNotToday;
 
   /// No description provided for @failureQuestionChanged.
@@ -5101,35 +4495,11 @@ abstract class AppLocalizations {
   /// **'Bu soruyu bir araştırmaya bağlamadık; amacı sohbet ve keyif.'**
   String get whyNoEvidence;
 
-  /// No description provided for @revealBridge.
-  ///
-  /// In tr, this message translates to:
-  /// **'{followup, select, capitalize{İyi haberi büyüt: en güzel kısmı neydi?} validate{Çözmeden önce: ne anladığını bir cümleyle söyle.} curiosity{Bunu neden seçtiğini merak ediyor musun?} action{Bunu bu hafta küçük bir adıma çevirmek ister misiniz?} other{}}'**
-  String revealBridge(String followup);
-
-  /// No description provided for @microUnderstood.
-  ///
-  /// In tr, this message translates to:
-  /// **'Seni anladım'**
-  String get microUnderstood;
-
   /// No description provided for @microDidntKnow.
   ///
   /// In tr, this message translates to:
   /// **'Bunu bilmiyordum'**
   String get microDidntKnow;
-
-  /// No description provided for @microCurious.
-  ///
-  /// In tr, this message translates to:
-  /// **'Daha çok merak ettim'**
-  String get microCurious;
-
-  /// No description provided for @microFeelsGood.
-  ///
-  /// In tr, this message translates to:
-  /// **'İyi geldi'**
-  String get microFeelsGood;
 
   /// No description provided for @microSent.
   ///
@@ -5161,12 +4531,6 @@ abstract class AppLocalizations {
   /// **'Hep ücretsiz kalanlar'**
   String get premiumFreeTitle;
 
-  /// No description provided for @premiumFreeList.
-  ///
-  /// In tr, this message translates to:
-  /// **'Her gün Bugünün turu · Haftanın oyunu · Konuş ve bütün sohbetleriniz · Anılar ve fotoğraflar · Geçen yıl bugün · Önemli günler ve planlarınız · Bizim yılımız ve Zaman kapsülü · Kişiselleştirme, güvenlik ve hesap ayarları · Verilerini dışa aktarma'**
-  String get premiumFreeList;
-
   /// No description provided for @premiumYearlyRenewal.
   ///
   /// In tr, this message translates to:
@@ -5190,18 +4554,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Fikirler birazdan burada olur. Biraz sonra tekrar bakabilirsiniz.'**
   String get ideasNoneMessage;
-
-  /// No description provided for @ideasShelfError.
-  ///
-  /// In tr, this message translates to:
-  /// **'Buluşma fikirleri yüklenemedi.'**
-  String get ideasShelfError;
-
-  /// No description provided for @ideasShelfEmpty.
-  ///
-  /// In tr, this message translates to:
-  /// **'Şu an gösterilecek buluşma fikri yok.'**
-  String get ideasShelfEmpty;
 
   /// No description provided for @planMake.
   ///
@@ -5437,60 +4789,6 @@ abstract class AppLocalizations {
   /// **'{kind}: {title}. {status}'**
   String togetherSemantics(String kind, String title, String status);
 
-  /// No description provided for @guideHowTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Nasıl yapılıyor?'**
-  String get guideHowTitle;
-
-  /// No description provided for @guideHowAnswers.
-  ///
-  /// In tr, this message translates to:
-  /// **'{count, plural, =1{Bir soruyu ikiniz de ayrı ayrı cevaplıyorsunuz.} other{{count} soruyu ikiniz de ayrı ayrı cevaplıyorsunuz.}} Cevaplar, ikiniz de yazınca birlikte açılır.'**
-  String guideHowAnswers(int count);
-
-  /// No description provided for @guideHowTogether.
-  ///
-  /// In tr, this message translates to:
-  /// **'{count, plural, =1{Bir adımı birlikte yapıyorsunuz:} other{{count} adımı birlikte yapıyorsunuz:}} yan yana ya da aramada, konuşarak.'**
-  String guideHowTogether(int count);
-
-  /// No description provided for @guideHowTime.
-  ///
-  /// In tr, this message translates to:
-  /// **'Toplam {minutes} dakika kadar. İstediğiniz an ara verip sonra devam edebilirsiniz.'**
-  String guideHowTime(int minutes);
-
-  /// Konuş is the conversations tab name
-  ///
-  /// In tr, this message translates to:
-  /// **'İkinizin de cevapları açılınca yolculuk tamamlanır ve Konuş\'ta kalır.'**
-  String get guideHowDone;
-
-  /// No description provided for @guideAnswerInstruction.
-  ///
-  /// In tr, this message translates to:
-  /// **'Cevabını {name} şimdilik göremez; ikiniz de cevaplayınca birlikte açılır.'**
-  String guideAnswerInstruction(String name);
-
-  /// No description provided for @guidePartnerNotStarted.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name} henüz başlamadı'**
-  String guidePartnerNotStarted(String name);
-
-  /// No description provided for @guidePartnerAnswering.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name} cevaplıyor · {done}/{total}'**
-  String guidePartnerAnswering(String name, int done, int total);
-
-  /// No description provided for @guidePartnerDone.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name} cevaplarını bitirdi'**
-  String guidePartnerDone(String name);
-
   /// No description provided for @discussUnreadSemantics.
   ///
   /// In tr, this message translates to:
@@ -5545,18 +4843,6 @@ abstract class AppLocalizations {
   /// **'Atcha+ ile açılır'**
   String get todayLockedStatus;
 
-  /// No description provided for @todayLockedSemantics.
-  ///
-  /// In tr, this message translates to:
-  /// **'{title}. Atcha+ gerektirir. Atcha+\'ı görmek için dokun.'**
-  String todayLockedSemantics(String title);
-
-  /// No description provided for @todayFreeNote.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugün\'ün hepsi her gün sizin. Keşfet\'in tamamı Atcha+ ile.'**
-  String get todayFreeNote;
-
   /// No description provided for @exploreLockedTitle.
   ///
   /// In tr, this message translates to:
@@ -5566,7 +4852,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreLockedBody.
   ///
   /// In tr, this message translates to:
-  /// **'Oyunlar, quizler, yolculuklar ve buluşma fikirleri Atcha+ ile ikinize açılır. Neler olduğuna buradan göz atabilirsiniz.'**
+  /// **'Oyunlar, quizler, yolculuklar ve buluşma fikirleri Atcha+\'ta.'**
   String get exploreLockedBody;
 
   /// No description provided for @previewPaywallNote.
@@ -5590,7 +4876,7 @@ abstract class AppLocalizations {
   /// No description provided for @personalizationLead.
   ///
   /// In tr, this message translates to:
-  /// **'Birkaç küçük tercih. İkinizin seçimleri önerilere birlikte yön verir; başka konulara da yer kalır.'**
+  /// **'Önerileri ikinizin seçimlerine göre ayarlarız.'**
   String get personalizationLead;
 
   /// No description provided for @personalizationStage.
@@ -5598,12 +4884,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'İlişkinizin şu anı'**
   String get personalizationStage;
-
-  /// No description provided for @personalizationOptional.
-  ///
-  /// In tr, this message translates to:
-  /// **'İsteğe bağlı; istediğinde değiştirebilirsin.'**
-  String get personalizationOptional;
 
   /// No description provided for @stageDiscovering.
   ///
@@ -5761,12 +5041,6 @@ abstract class AppLocalizations {
   /// **'Bildirimler'**
   String get inboxTitle;
 
-  /// No description provided for @inboxLead.
-  ///
-  /// In tr, this message translates to:
-  /// **'Partnerinin son hareketleri ve sırası sende olanlar.'**
-  String get inboxLead;
-
   /// No description provided for @inboxEmptyTitle.
   ///
   /// In tr, this message translates to:
@@ -5866,7 +5140,7 @@ abstract class AppLocalizations {
   /// No description provided for @inboxGameTurn.
   ///
   /// In tr, this message translates to:
-  /// **'{name} turunu bitirdi · Sıra sende'**
+  /// **'{name} turunu bitirdi, sıra sende'**
   String inboxGameTurn(String name);
 
   /// No description provided for @inboxGameResults.
@@ -5884,7 +5158,7 @@ abstract class AppLocalizations {
   /// No description provided for @inboxGuideTurn.
   ///
   /// In tr, this message translates to:
-  /// **'{name} yolculuktaki adımlarını bitirdi · Sıra sende'**
+  /// **'{name} yolculukta kendi kısmını bitirdi'**
   String inboxGuideTurn(String name);
 
   /// No description provided for @inboxGuideResults.
@@ -5902,7 +5176,7 @@ abstract class AppLocalizations {
   /// No description provided for @inboxJoined.
   ///
   /// In tr, this message translates to:
-  /// **'{name} katıldı · Artık ikinizsiniz'**
+  /// **'{name} katıldı'**
   String inboxJoined(String name);
 
   /// No description provided for @inboxPremium.
@@ -5932,14 +5206,8 @@ abstract class AppLocalizations {
   /// No description provided for @strengthenTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Bu etkinlik ilişkinizi güçlendirmeye nasıl yardım ediyor?'**
+  /// **'Neden bu?'**
   String get strengthenTitle;
-
-  /// No description provided for @settingsTogetherDays.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name} ile {days} gündür birliktesiniz.'**
-  String settingsTogetherDays(String name, int days);
 
   /// No description provided for @settingsSectionLegal.
   ///
@@ -5974,7 +5242,7 @@ abstract class AppLocalizations {
   /// No description provided for @inboxWeeklyReport.
   ///
   /// In tr, this message translates to:
-  /// **'Haftalık raporunuz hazır.'**
+  /// **'Haftanızın özeti hazır'**
   String get inboxWeeklyReport;
 
   /// No description provided for @memoryEditedBy.
@@ -6037,23 +5305,11 @@ abstract class AppLocalizations {
   /// **'Daha fazla oyun Keşfet’te'**
   String get todayExploreCta;
 
-  /// No description provided for @historyAnswerLabel.
-  ///
-  /// In tr, this message translates to:
-  /// **'Cevap'**
-  String get historyAnswerLabel;
-
   /// No description provided for @duelDuelWeek.
   ///
   /// In tr, this message translates to:
   /// **'Haftanın Düellosu'**
   String get duelDuelWeek;
-
-  /// No description provided for @duelDuelWeek2.
-  ///
-  /// In tr, this message translates to:
-  /// **'HAFTANIN DÜELLOSU'**
-  String get duelDuelWeek2;
 
   /// No description provided for @duelOptions.
   ///
@@ -6070,13 +5326,13 @@ abstract class AppLocalizations {
   /// No description provided for @duelJoinedWaitingFor.
   ///
   /// In tr, this message translates to:
-  /// **'Sen katıldın · {partner} bekleniyor'**
+  /// **'{partner} henüz gelmedi'**
   String duelJoinedWaitingFor(String partner);
 
   /// No description provided for @duelJoinedWaitingFor2.
   ///
   /// In tr, this message translates to:
-  /// **'{partner} katıldı · seni bekliyor'**
+  /// **'{partner} geldi'**
   String duelJoinedWaitingFor2(String partner);
 
   /// No description provided for @duelWaitingForBoth.
@@ -6088,7 +5344,7 @@ abstract class AppLocalizations {
   /// No description provided for @duelDuelStartsWhenAre.
   ///
   /// In tr, this message translates to:
-  /// **'Düello ikiniz de buradayken başlar. Her turda ikiniz de aynı seçeneği seçince ilerlersiniz.'**
+  /// **'İkiniz de gelince başlar.'**
   String get duelDuelStartsWhenAre;
 
   /// No description provided for @duelAgree.
@@ -6100,7 +5356,7 @@ abstract class AppLocalizations {
   /// No description provided for @duelDifferPickAgainUntil.
   ///
   /// In tr, this message translates to:
-  /// **'Farklı seçtiniz: sen “{value}”, {partner} “{value2}”. Anlaşana kadar yeniden seçebilirsiniz.'**
+  /// **'Farklı seçtiniz: sen “{value}”, {partner} “{value2}”.'**
   String duelDifferPickAgainUntil(String value, String partner, String value2);
 
   /// No description provided for @duelChoosing.
@@ -6172,7 +5428,7 @@ abstract class AppLocalizations {
   /// No description provided for @duelNewTopicEveryWeek.
   ///
   /// In tr, this message translates to:
-  /// **'Her hafta yeni bir konu: seçenekleri birlikte eleyip ortak favorinizi bulmaya ne dersiniz?'**
+  /// **'Her hafta yeni bir konu.'**
   String get duelNewTopicEveryWeek;
 
   /// No description provided for @duelNotificationSent.
@@ -6220,14 +5476,8 @@ abstract class AppLocalizations {
   /// No description provided for @soloOnOnePhone.
   ///
   /// In tr, this message translates to:
-  /// **'TEK TELEFONDA'**
+  /// **'Tek telefonda'**
   String get soloOnOnePhone;
-
-  /// No description provided for @soloOneAnswersThenHands.
-  ///
-  /// In tr, this message translates to:
-  /// **'Önce biriniz cevaplar, telefonu öbürüne verir; ikiniz de bitirince cevaplarınız birlikte açılır.'**
-  String get soloOneAnswersThenHands;
 
   /// No description provided for @soloFirstPlayer.
   ///
@@ -6253,12 +5503,6 @@ abstract class AppLocalizations {
   /// **'Telefonu {secondDative} ver'**
   String soloHandPhone(String second, String secondDative);
 
-  /// No description provided for @soloSAnswersStayClosed.
-  ///
-  /// In tr, this message translates to:
-  /// **'{firstGenitive} cevapları kapalı; ikiniz de bitirince birlikte açılacak.'**
-  String soloSAnswersStayClosed(String first, String firstGenitive);
-
   /// No description provided for @soloNext.
   ///
   /// In tr, this message translates to:
@@ -6274,7 +5518,7 @@ abstract class AppLocalizations {
   /// No description provided for @soloSTurn.
   ///
   /// In tr, this message translates to:
-  /// **'SIRA {player}'**
+  /// **'Sıra: {player}'**
   String soloSTurn(String player);
 
   /// No description provided for @soloDone.
@@ -6286,14 +5530,8 @@ abstract class AppLocalizations {
   /// No description provided for @soloAnswers.
   ///
   /// In tr, this message translates to:
-  /// **'İKİNİZİN CEVAPLARI'**
+  /// **'İkinizin cevapları'**
   String get soloAnswers;
-
-  /// No description provided for @soloOncePartnerLinksFrom.
-  ///
-  /// In tr, this message translates to:
-  /// **'Partnerin kendi telefonundan bağlanınca her gün yeni sorular, mühürlü cevaplar ve ortak Geçmiş açılır. Bu tur da Geçmiş\'inize geçer.'**
-  String get soloOncePartnerLinksFrom;
 
   /// No description provided for @soloInvitePartner.
   ///
@@ -6306,12 +5544,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Tek telefonda da oynayabilirsiniz'**
   String get soloPlayOnOnePhone;
-
-  /// No description provided for @soloSideBySideTake.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yan yana olduğunuzda sırayla cevaplayıp sonda birlikte açabilirsiniz.'**
-  String get soloSideBySideTake;
 
   /// No description provided for @checkinCloseness.
   ///
@@ -6388,7 +5620,7 @@ abstract class AppLocalizations {
   /// No description provided for @checkinLeftRightPartnerWorth.
   ///
   /// In tr, this message translates to:
-  /// **'Solda sen, sağda partnerin. Şu konuyu konuşabilirsiniz: “{topic}”.'**
+  /// **'Solda sen, sağda partnerin. Konuşmak için: “{topic}”'**
   String checkinLeftRightPartnerWorth(String topic);
 
   /// No description provided for @heartsTapHearts.
@@ -6445,22 +5677,10 @@ abstract class AppLocalizations {
   /// **'Sıralamam bu'**
   String get heartsThisMyOrder;
 
-  /// No description provided for @resultAnswersSideBySide.
-  ///
-  /// In tr, this message translates to:
-  /// **'İkinizin cevapları yan yana.'**
-  String get resultAnswersSideBySide;
-
-  /// No description provided for @resultAnswersAreReady.
-  ///
-  /// In tr, this message translates to:
-  /// **'Senin cevapların hazır.'**
-  String get resultAnswersAreReady;
-
   /// No description provided for @resultFoundCommonGroundThis.
   ///
   /// In tr, this message translates to:
-  /// **'Bu turda hep aynı yerdeydiniz.'**
+  /// **'Bu turda hep aynı fikirdeydiniz.'**
   String get resultFoundCommonGroundThis;
 
   /// No description provided for @resultDifferentPerspectivesCanOpen.
@@ -6472,7 +5692,7 @@ abstract class AppLocalizations {
   /// No description provided for @resultSomeAnswersMatchedOthers.
   ///
   /// In tr, this message translates to:
-  /// **'Bazı cevaplarda buluştunuz, bazılarında birbirinizi keşfedebilirsiniz.'**
+  /// **'Bazılarında aynı, bazılarında farklı düşündünüz.'**
   String get resultSomeAnswersMatchedOthers;
 
   /// No description provided for @resultBothKnewIt.
@@ -6520,7 +5740,7 @@ abstract class AppLocalizations {
   /// No description provided for @resultHeartsApartWorthTalking.
   ///
   /// In tr, this message translates to:
-  /// **'{gap} kalp fark var: konuşmaya değer'**
+  /// **'{gap} kalp fark var'**
   String resultHeartsApartWorthTalking(int gap);
 
   /// No description provided for @resultSameNumberHearts.
@@ -6604,13 +5824,13 @@ abstract class AppLocalizations {
   /// No description provided for @weeklyColorsOurAnswers.
   ///
   /// In tr, this message translates to:
-  /// **'Cevaplarımızın renkleri'**
+  /// **'Cevaplarımız'**
   String get weeklyColorsOurAnswers;
 
   /// No description provided for @weeklySameDifferentOpenAnswers.
   ///
   /// In tr, this message translates to:
-  /// **'{same} aynı, {different} farklı, {openText} açık uçlu cevap'**
+  /// **'{same} aynı, {different} farklı, {openText} yazılı cevap'**
   String weeklySameDifferentOpenAnswers(int same, int different, int openText);
 
   /// No description provided for @weeklySame.
@@ -6628,7 +5848,7 @@ abstract class AppLocalizations {
   /// No description provided for @weeklyOpenAnswers.
   ///
   /// In tr, this message translates to:
-  /// **'Açık uçlu'**
+  /// **'Yazılı'**
   String get weeklyOpenAnswers;
 
   /// No description provided for @weeklyCanTryAgain.
@@ -6664,7 +5884,7 @@ abstract class AppLocalizations {
   /// No description provided for @weeklyWeekTakesShapeHere.
   ///
   /// In tr, this message translates to:
-  /// **'Eşleştiğinizde haftanız burada birlikte şekillenecek.'**
+  /// **'Partnerin katılınca haftanız burada görünür.'**
   String get weeklyWeekTakesShapeHere;
 
   /// No description provided for @weeklyOurPastWeeks.
@@ -6700,13 +5920,13 @@ abstract class AppLocalizations {
   /// No description provided for @weeklyRecentOpenEndedAnswers.
   ///
   /// In tr, this message translates to:
-  /// **'Son açık uçlu paylaşımlarınız'**
+  /// **'Son yazdıklarınız'**
   String get weeklyRecentOpenEndedAnswers;
 
   /// No description provided for @weeklyOpenQuestionsBothAnswer.
   ///
   /// In tr, this message translates to:
-  /// **'İkinizin de cevapladığı açık uçlu sorular burada yer alacak.'**
+  /// **'Henüz yazılı cevap yok.'**
   String get weeklyOpenQuestionsBothAnswer;
 
   /// No description provided for @usOurCalendar.
@@ -6736,14 +5956,8 @@ abstract class AppLocalizations {
   /// No description provided for @calendarConnectWithPartnerSee.
   ///
   /// In tr, this message translates to:
-  /// **'Takvim için partnerinle bağlan.'**
+  /// **'Partnerin katılınca takvim burada.'**
   String get calendarConnectWithPartnerSee;
-
-  /// No description provided for @calendarDayStreak.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ritminiz: {streak} gün'**
-  String calendarDayStreak(int streak);
 
   /// No description provided for @calendarPreviousMonth.
   ///
@@ -6814,7 +6028,7 @@ abstract class AppLocalizations {
   /// No description provided for @calendarTodayDone.
   ///
   /// In tr, this message translates to:
-  /// **'Bugünün soruları tamamlandı'**
+  /// **'Bugün cevapladınız'**
   String get calendarTodayDone;
 
   /// No description provided for @calendarRhythmContinues.
@@ -6832,7 +6046,7 @@ abstract class AppLocalizations {
   /// No description provided for @weeklyNoDistributionSaved.
   ///
   /// In tr, this message translates to:
-  /// **'Bu eski haftada dağılım kaydedilmemiş.'**
+  /// **'Bu hafta için bilgi yok.'**
   String get weeklyNoDistributionSaved;
 
   /// No description provided for @weeklyNoSharedAnswersYet.
@@ -6852,36 +6066,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Birlikte geçen haftamız'**
   String get weeklyTitlePastWeek;
-
-  /// No description provided for @historyAnswersAlikeDifferent.
-  ///
-  /// In tr, this message translates to:
-  /// **'{structured} sorudan {same} tanesinde aynı, {different} tanesinde farklı düşündünüz.'**
-  String historyAnswersAlikeDifferent(int structured, int same, int different);
-
-  /// No description provided for @historyOpenedAnswersTogether.
-  ///
-  /// In tr, this message translates to:
-  /// **'{answered} cevabı birlikte açtınız.'**
-  String historyOpenedAnswersTogether(int answered);
-
-  /// No description provided for @historyWhatLearned.
-  ///
-  /// In tr, this message translates to:
-  /// **'Öğrendiğin: {text}'**
-  String historyWhatLearned(String text);
-
-  /// No description provided for @historyQuestionDay.
-  ///
-  /// In tr, this message translates to:
-  /// **'Günün sorusu'**
-  String get historyQuestionDay;
-
-  /// No description provided for @historyOnePhoneAlike.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tek telefondan · {same} aynı, {different} farklı'**
-  String historyOnePhoneAlike(int same, int different);
 
   /// No description provided for @historyHowWas.
   ///
@@ -6973,12 +6157,6 @@ abstract class AppLocalizations {
   /// **'Quizimizi başlat'**
   String get gameStartOurQuiz;
 
-  /// No description provided for @discussConversations.
-  ///
-  /// In tr, this message translates to:
-  /// **'Konuşmalarınız'**
-  String get discussConversations;
-
   /// No description provided for @todayHLeft.
   ///
   /// In tr, this message translates to:
@@ -6990,12 +6168,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Konular ve tercihler'**
   String get settingsTopicsPreferences;
-
-  /// No description provided for @settingsSupport.
-  ///
-  /// In tr, this message translates to:
-  /// **'Destek'**
-  String get settingsSupport;
 
   /// No description provided for @settingsThanks.
   ///
@@ -7093,53 +6265,11 @@ abstract class AppLocalizations {
   /// **'Bugünün turunu birlikte bitirdiniz.'**
   String get todaySummaryAllDone;
 
-  /// No description provided for @todaySummaryWaitingFor.
-  ///
-  /// In tr, this message translates to:
-  /// **'Senin tarafın tamam, {name} bekleniyor.'**
-  String todaySummaryWaitingFor(String name);
-
   /// No description provided for @todaySummaryPartnerFallback.
   ///
   /// In tr, this message translates to:
   /// **'Partnerin'**
   String get todaySummaryPartnerFallback;
-
-  /// No description provided for @todaySummaryQuestion.
-  ///
-  /// In tr, this message translates to:
-  /// **'Günün sorusu sizi bekliyor.'**
-  String get todaySummaryQuestion;
-
-  /// No description provided for @todaySummaryQuiz.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugünün quiz’i sizi bekliyor.'**
-  String get todaySummaryQuiz;
-
-  /// No description provided for @todaySummaryGame.
-  ///
-  /// In tr, this message translates to:
-  /// **'Oyun sizi bekliyor.'**
-  String get todaySummaryGame;
-
-  /// No description provided for @todaySummaryQuizAndGame.
-  ///
-  /// In tr, this message translates to:
-  /// **'Quiz ve oyun sizi bekliyor.'**
-  String get todaySummaryQuizAndGame;
-
-  /// No description provided for @todaySummaryQuestionAndQuiz.
-  ///
-  /// In tr, this message translates to:
-  /// **'Günün sorusu ve quiz sizi bekliyor.'**
-  String get todaySummaryQuestionAndQuiz;
-
-  /// No description provided for @todaySummaryQuestionAndGame.
-  ///
-  /// In tr, this message translates to:
-  /// **'Günün sorusu ve oyun sizi bekliyor.'**
-  String get todaySummaryQuestionAndGame;
 
   /// No description provided for @settingsLanguage.
   ///
@@ -7150,7 +6280,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsLanguageSystem.
   ///
   /// In tr, this message translates to:
-  /// **'Telefon Varsayılanı'**
+  /// **'Telefonun dili'**
   String get settingsLanguageSystem;
 
   /// No description provided for @settingsLanguageSelected.
@@ -7162,7 +6292,7 @@ abstract class AppLocalizations {
   /// No description provided for @localReminderBody.
   ///
   /// In tr, this message translates to:
-  /// **'Günün soruları için küçük bir zaman?'**
+  /// **'Bugünün sorusu hazır.'**
   String get localReminderBody;
 
   /// No description provided for @widgetStateBoth.
@@ -7275,7 +6405,7 @@ abstract class AppLocalizations {
   /// No description provided for @widgetActionDefault.
   ///
   /// In tr, this message translates to:
-  /// **'Ortak alanınız sizi bekliyor'**
+  /// **'Bugünün turu hazır'**
   String get widgetActionDefault;
 
   /// No description provided for @widgetJustNow.
@@ -7349,12 +6479,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{count}/6 seçildi'**
   String personalizationTopicCount(int count);
-
-  /// No description provided for @albumsTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Albümler'**
-  String get albumsTitle;
 
   /// No description provided for @albumAll.
   ///
@@ -7458,23 +6582,11 @@ abstract class AppLocalizations {
   /// **'Yanıtlanan · {name}: {text}'**
   String discussQuoteSemantics(String name, String text);
 
-  /// No description provided for @discussReplyHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bir mesajı sağa çekerek yanıtlayabilir, basılı tutarak daha fazlasını görebilirsiniz.'**
-  String get discussReplyHint;
-
   /// No description provided for @todayUnreadMessages.
   ///
   /// In tr, this message translates to:
   /// **'{count, plural, =1{1 yeni mesaj} other{{count} yeni mesaj}}'**
   String todayUnreadMessages(int count);
-
-  /// No description provided for @todayInviteStart.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugün sizi üç küçük şey bekliyor.'**
-  String get todayInviteStart;
 
   /// No description provided for @duelBothChose.
   ///
@@ -7503,7 +6615,7 @@ abstract class AppLocalizations {
   /// No description provided for @checkinSkipped.
   ///
   /// In tr, this message translates to:
-  /// **'Bu ayı geçtin. İstersen yine doldurabilirsin.'**
+  /// **'Bu ayı geçtin.'**
   String get checkinSkipped;
 
   /// No description provided for @checkinFillAnyway.
@@ -7515,7 +6627,7 @@ abstract class AppLocalizations {
   /// No description provided for @checkinPartnerDoneYourTurn.
   ///
   /// In tr, this message translates to:
-  /// **'{partner} doldurdu. Seninki de gelince yan yana açılır.'**
+  /// **'{partner} doldurdu.'**
   String checkinPartnerDoneYourTurn(String partner);
 
   /// No description provided for @discussCopy.
@@ -7587,7 +6699,7 @@ abstract class AppLocalizations {
   /// No description provided for @weeklyEntryAuctionLine.
   ///
   /// In tr, this message translates to:
-  /// **'Bu hafta: aynı bütçeyle birer kadro, sonra hangisi daha iyi diye bir oylama.'**
+  /// **'Aynı bütçe, iki kadro. Hangisi daha iyi?'**
   String get weeklyEntryAuctionLine;
 
   /// No description provided for @weeklyEmpty.
@@ -7599,19 +6711,19 @@ abstract class AppLocalizations {
   /// No description provided for @weeklyAnswerSealed.
   ///
   /// In tr, this message translates to:
-  /// **'Cevabın kilitlendi'**
+  /// **'Cevapladın'**
   String get weeklyAnswerSealed;
 
   /// No description provided for @weeklyWaitingFor.
   ///
   /// In tr, this message translates to:
-  /// **'{name} henüz cevaplamadı. İkiniz de cevaplayınca birlikte görürsünüz.'**
+  /// **'{name} henüz cevaplamadı.'**
   String weeklyWaitingFor(String name);
 
   /// No description provided for @weeklyPartnerAnswered.
   ///
   /// In tr, this message translates to:
-  /// **'{name} cevapladı. Sıra sende.'**
+  /// **'{name} cevapladı.'**
   String weeklyPartnerAnswered(String name);
 
   /// No description provided for @weeklyPoints.
@@ -7659,7 +6771,7 @@ abstract class AppLocalizations {
   /// No description provided for @weeklyAuctionVoted.
   ///
   /// In tr, this message translates to:
-  /// **'Oyunu verdin. {name} da oy verince sonuç görünür.'**
+  /// **'Oyunu verdin.'**
   String weeklyAuctionVoted(String name);
 
   /// No description provided for @weeklyAuctionWinner.
@@ -7683,7 +6795,7 @@ abstract class AppLocalizations {
   /// No description provided for @weeklyNextWeek.
   ///
   /// In tr, this message translates to:
-  /// **'Gelecek hafta sıradaki oyun gelir.'**
+  /// **'Gelecek hafta yeni oyun var.'**
   String get weeklyNextWeek;
 
   /// No description provided for @failureOverBudget.
@@ -7917,7 +7029,7 @@ abstract class AppLocalizations {
   /// No description provided for @bizCapsuleSealedDetail.
   ///
   /// In tr, this message translates to:
-  /// **'Mühürlü · {n} gün kaldı'**
+  /// **'{n} gün sonra açılıyor'**
   String bizCapsuleSealedDetail(int n);
 
   /// No description provided for @bizCapsuleReadyDetail.
@@ -7929,7 +7041,7 @@ abstract class AppLocalizations {
   /// No description provided for @inboxCapsule.
   ///
   /// In tr, this message translates to:
-  /// **'Zaman kapsülünüz bugün açılıyor.'**
+  /// **'Zaman kapsülünüz bugün açılıyor'**
   String get inboxCapsule;
 
   /// No description provided for @failureCapsuleExists.
@@ -7944,22 +7056,10 @@ abstract class AppLocalizations {
   /// **'Bizim yılımız'**
   String get yearTitle;
 
-  /// No description provided for @yearEyebrow.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yılın özeti'**
-  String get yearEyebrow;
-
-  /// No description provided for @yearHeading.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bizim {year}'**
-  String yearHeading(int year);
-
   /// No description provided for @yearEmpty.
   ///
   /// In tr, this message translates to:
-  /// **'Bu yıldan gösterilecek bir şey henüz birikmedi. Cevapladıkça ve oynadıkça burada görünür.'**
+  /// **'Bu yıldan henüz bir şey yok.'**
   String get yearEmpty;
 
   /// No description provided for @yearDaysTogether.
@@ -7983,7 +7083,7 @@ abstract class AppLocalizations {
   /// No description provided for @yearAnswersLine.
   ///
   /// In tr, this message translates to:
-  /// **'cevap verdiniz, ikiniz birlikte'**
+  /// **'cevap, birlikte'**
   String get yearAnswersLine;
 
   /// No description provided for @yearRounds.
@@ -8172,12 +7272,6 @@ abstract class AppLocalizations {
   /// **'Mağaza incelemesi girişi'**
   String get authReviewSignIn;
 
-  /// No description provided for @authReviewTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Mağaza incelemesi girişi'**
-  String get authReviewTitle;
-
   /// No description provided for @authReviewBody.
   ///
   /// In tr, this message translates to:
@@ -8196,12 +7290,6 @@ abstract class AppLocalizations {
   /// **'Giriş yap'**
   String get authReviewContinue;
 
-  /// No description provided for @todaySummaryBrowse.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugünün listesi burada.'**
-  String get todaySummaryBrowse;
-
   /// No description provided for @presenceHere.
   ///
   /// In tr, this message translates to:
@@ -8211,7 +7299,7 @@ abstract class AppLocalizations {
   /// No description provided for @presenceOnThis.
   ///
   /// In tr, this message translates to:
-  /// **'İkiniz de şu an buradasınız'**
+  /// **'İkiniz de buradasınız'**
   String get presenceOnThis;
 
   /// No description provided for @togetherOpen.
@@ -8225,12 +7313,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'İkiniz de buradasınız: ikinizin ekranında aynı anda açılır.'**
   String get togetherOpenHint;
-
-  /// No description provided for @togetherOpenedBy.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name} açtı'**
-  String togetherOpenedBy(Object name);
 
   /// No description provided for @settingsPresenceTitle.
   ///
@@ -8250,24 +7332,6 @@ abstract class AppLocalizations {
   /// **'Not ekle'**
   String get noteAdd;
 
-  /// No description provided for @noteEdit.
-  ///
-  /// In tr, this message translates to:
-  /// **'Notu düzenle'**
-  String get noteEdit;
-
-  /// No description provided for @noteSheetTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Cevabına bir not'**
-  String get noteSheetTitle;
-
-  /// No description provided for @noteHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'Neden bunu seçtin? Aklına gelen bir an?'**
-  String get noteHint;
-
   /// No description provided for @noteSealed.
   ///
   /// In tr, this message translates to:
@@ -8280,41 +7344,11 @@ abstract class AppLocalizations {
   /// **'Cevaplar açık: {name} notunu hemen görür.'**
   String noteVisible(Object name);
 
-  /// No description provided for @noteRemove.
-  ///
-  /// In tr, this message translates to:
-  /// **'Notu kaldır'**
-  String get noteRemove;
-
   /// No description provided for @noteSemantics.
   ///
   /// In tr, this message translates to:
   /// **'Not: {note}'**
   String noteSemantics(Object note);
-
-  /// No description provided for @noteAdded.
-  ///
-  /// In tr, this message translates to:
-  /// **'Not eklendi'**
-  String get noteAdded;
-
-  /// No description provided for @talkTonight.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu akşam konuşalım'**
-  String get talkTonight;
-
-  /// No description provided for @talkTonightSaved.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu akşama ayrıldı'**
-  String get talkTonightSaved;
-
-  /// No description provided for @talkTonightTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu akşam konuşalım'**
-  String get talkTonightTitle;
 
   /// No description provided for @talkTonightByPartner.
   ///
@@ -8334,12 +7368,6 @@ abstract class AppLocalizations {
   /// **'Konuştuk'**
   String get talkDone;
 
-  /// No description provided for @talkDoneState.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bunu konuştunuz'**
-  String get talkDoneState;
-
   /// No description provided for @talkLimit.
   ///
   /// In tr, this message translates to:
@@ -8355,7 +7383,7 @@ abstract class AppLocalizations {
   /// No description provided for @localTonightBody.
   ///
   /// In tr, this message translates to:
-  /// **'Bu akşam konuşmak için ayırdığınız bir konu var.'**
+  /// **'Bu akşam konuşacağınız bir konu var.'**
   String get localTonightBody;
 
   /// No description provided for @todayFocusReady.
@@ -8394,18 +7422,6 @@ abstract class AppLocalizations {
   /// **'Konuşmayı aç'**
   String get todayOpenConversation;
 
-  /// No description provided for @todayClosureTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugünün <i>sohbeti</i>'**
-  String get todayClosureTitle;
-
-  /// No description provided for @todayClosureBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Üçünü de bitirdiniz. Asıl güzel kısım, cevaplarınız üzerine konuşmak.'**
-  String get todayClosureBody;
-
   /// No description provided for @deepAnniversaryTitle.
   ///
   /// In tr, this message translates to:
@@ -8415,7 +7431,7 @@ abstract class AppLocalizations {
   /// No description provided for @deepAnniversaryBody.
   ///
   /// In tr, this message translates to:
-  /// **'Geleceğinize bir zaman kapsülü yazmak ister misiniz? Gün gelince birlikte açarsınız.'**
+  /// **'Gelecek yıla bir zaman kapsülü bırakmak ister misiniz?'**
   String get deepAnniversaryBody;
 
   /// No description provided for @deepYearTitle.
@@ -8427,7 +7443,7 @@ abstract class AppLocalizations {
   /// No description provided for @deepYearBody.
   ///
   /// In tr, this message translates to:
-  /// **'Bu yıl birlikte neler cevapladınız, neler yaşadınız.'**
+  /// **'Bu yılın özeti.'**
   String get deepYearBody;
 
   /// No description provided for @deepTimeTitle.
@@ -8442,89 +7458,17 @@ abstract class AppLocalizations {
   /// **'Uzun bir oyun, bir yolculuk ya da bir buluşma planı.'**
   String get deepTimeBody;
 
-  /// No description provided for @exploreLead.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugünün üçü bittiyse ya da birlikte vaktiniz varsa.'**
-  String get exploreLead;
-
   /// No description provided for @exploreQuickTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Etkinlik seç'**
+  /// **'Oyunlar'**
   String get exploreQuickTitle;
-
-  /// No description provided for @exploreQuickSubtitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Üç dört soru, birkaç dakika.'**
-  String get exploreQuickSubtitle;
-
-  /// No description provided for @exploreAllGames.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tüm oyunlar ({count})'**
-  String exploreAllGames(int count);
-
-  /// No description provided for @exploreFewerGames.
-  ///
-  /// In tr, this message translates to:
-  /// **'Daha az göster'**
-  String get exploreFewerGames;
-
-  /// No description provided for @exploreDeepTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Birlikte vaktiniz varsa'**
-  String get exploreDeepTitle;
-
-  /// No description provided for @exploreDeepSubtitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bir akşam ya da bir hafta sonu için.'**
-  String get exploreDeepSubtitle;
-
-  /// No description provided for @exploreCapsuleTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Zaman kapsülü'**
-  String get exploreCapsuleTitle;
-
-  /// No description provided for @exploreCapsuleBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Geleceğinize bir mektup.'**
-  String get exploreCapsuleBody;
 
   /// No description provided for @exploreAskTitle.
   ///
   /// In tr, this message translates to:
   /// **'Kendi sorunu sor'**
   String get exploreAskTitle;
-
-  /// No description provided for @exploreAskBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'İkiniz de cevaplayınca açılır.'**
-  String get exploreAskBody;
-
-  /// No description provided for @konusTurnTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sıra sende'**
-  String get konusTurnTitle;
-
-  /// No description provided for @konusTonightTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu akşam'**
-  String get konusTonightTitle;
-
-  /// No description provided for @konusAllTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tüm konuşmalar'**
-  String get konusAllTitle;
 
   /// No description provided for @konusFilterUnread.
   ///
@@ -8553,13 +7497,13 @@ abstract class AppLocalizations {
   /// No description provided for @konusRowNoMessages.
   ///
   /// In tr, this message translates to:
-  /// **'Henüz konuşmadınız'**
+  /// **'Henüz mesaj yok'**
   String get konusRowNoMessages;
 
   /// No description provided for @settingsReminderAuto.
   ///
   /// In tr, this message translates to:
-  /// **'Ritmime göre'**
+  /// **'Otomatik'**
   String get settingsReminderAuto;
 
   /// No description provided for @settingsReminderAutoHint.
@@ -8567,12 +7511,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Genelde cevapladığın saatte, günde en fazla bir kez.'**
   String get settingsReminderAutoHint;
-
-  /// No description provided for @konusStartersTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Konuşmayı başlat'**
-  String get konusStartersTitle;
 
   /// No description provided for @konusStarterWhy.
   ///
@@ -8592,52 +7530,10 @@ abstract class AppLocalizations {
   /// **'Bu bana bir şey hatırlattı…'**
   String get konusStarterRemind;
 
-  /// No description provided for @bizHistoryTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Geçmiş'**
-  String get bizHistoryTitle;
-
-  /// No description provided for @bizHistoryDetail.
-  ///
-  /// In tr, this message translates to:
-  /// **'Anılarınız, birlikte verdiğiniz cevaplar ve konuştuklarınız.'**
-  String get bizHistoryDetail;
-
-  /// No description provided for @todayClosureTomorrow.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yarın sizi yeni bir soru bekliyor.'**
-  String get todayClosureTomorrow;
-
-  /// No description provided for @exploreHeroEyebrow.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu akşam için'**
-  String get exploreHeroEyebrow;
-
-  /// No description provided for @weeklyInsightAnswers.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu hafta {answers, plural, other{{answers} soruyu birlikte cevapladınız.}}'**
-  String weeklyInsightAnswers(int answers);
-
-  /// No description provided for @weeklyInsightSame.
-  ///
-  /// In tr, this message translates to:
-  /// **'{same, plural, other{{same} tanesinde aynı yerdeydiniz.}}'**
-  String weeklyInsightSame(int same);
-
-  /// No description provided for @weeklyInsightPlay.
-  ///
-  /// In tr, this message translates to:
-  /// **'{games, plural, other{Bu hafta birlikte {games} oyun oynadınız.}}'**
-  String weeklyInsightPlay(int games);
-
   /// No description provided for @usCalendarDetail.
   ///
   /// In tr, this message translates to:
-  /// **'Ritminiz, önemli günler ve planlar'**
+  /// **'Birlikte yaptığınız planlar'**
   String get usCalendarDetail;
 
   /// No description provided for @discussNewMessages.
@@ -8712,47 +7608,17 @@ abstract class AppLocalizations {
   /// **'{stage} aşaması'**
   String bondStageLine(String stage);
 
-  /// No description provided for @bondNextLine.
-  ///
-  /// In tr, this message translates to:
-  /// **'{stage} aşamasına {n} soru kaldı'**
-  String bondNextLine(int n, String stage);
-
-  /// No description provided for @bondDeepest.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu konuda en derin aşamadasınız'**
-  String get bondDeepest;
-
   /// No description provided for @bondHeroEyebrow.
   ///
   /// In tr, this message translates to:
-  /// **'Sıradaki adım'**
+  /// **'Sıradaki konu'**
   String get bondHeroEyebrow;
 
   /// No description provided for @bondPlayNow.
   ///
   /// In tr, this message translates to:
-  /// **'Hemen oyna'**
+  /// **'Oyna'**
   String get bondPlayNow;
-
-  /// No description provided for @bondAnother.
-  ///
-  /// In tr, this message translates to:
-  /// **'Başka bir konu'**
-  String get bondAnother;
-
-  /// No description provided for @bondPlaying.
-  ///
-  /// In tr, this message translates to:
-  /// **'{game} · {n} soru'**
-  String bondPlaying(String game, int n);
-
-  /// No description provided for @bondKeepGoing.
-  ///
-  /// In tr, this message translates to:
-  /// **'Devam etmek isterseniz'**
-  String get bondKeepGoing;
 
   /// No description provided for @bondNextTopic.
   ///
@@ -8766,41 +7632,17 @@ abstract class AppLocalizations {
   /// **'{topic}, {stage}'**
   String bondCoverSemantics(String stage, String topic);
 
-  /// No description provided for @journeyProgress.
-  ///
-  /// In tr, this message translates to:
-  /// **'{done}/{total}'**
-  String journeyProgress(int done, int total);
-
   /// No description provided for @journeyProgressSemantics.
   ///
   /// In tr, this message translates to:
   /// **'Devam ediyor. Yanıtlanan soru: {done}, toplam: {total}'**
   String journeyProgressSemantics(int done, int total);
 
-  /// No description provided for @guideHowIntro.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yolculuk, bir konuya tek soruyla değil, birkaç adımla birlikte bakmaktır.'**
-  String get guideHowIntro;
-
   /// No description provided for @bondWhy.
   ///
   /// In tr, this message translates to:
   /// **'Neden bu?'**
   String get bondWhy;
-
-  /// No description provided for @bondWhyTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu konuyu neden önerdik?'**
-  String get bondWhyTitle;
-
-  /// No description provided for @bondWhyLead.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bir not ya da puan değil; yalnızca Atcha\'da birlikte yaptıklarınıza bakıyoruz.'**
-  String get bondWhyLead;
 
   /// No description provided for @bondWhyKinTitle.
   ///
@@ -8811,7 +7653,7 @@ abstract class AppLocalizations {
   /// No description provided for @bondWhyKinDetail.
   ///
   /// In tr, this message translates to:
-  /// **'Bu konu ona yakın duruyor.'**
+  /// **'Bu da ona yakın bir konu.'**
   String get bondWhyKinDetail;
 
   /// No description provided for @bondWhyNearTitle.
@@ -8880,12 +7722,6 @@ abstract class AppLocalizations {
   /// **'Quiz\'ler'**
   String get themesQuizzes;
 
-  /// No description provided for @bondStarsNote.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yıldızlar, bu konuda birlikte ne kadar yol aldığınızı gösterir; bir not değildir.'**
-  String get bondStarsNote;
-
   /// No description provided for @weeklyRankingName.
   ///
   /// In tr, this message translates to:
@@ -8895,13 +7731,13 @@ abstract class AppLocalizations {
   /// No description provided for @weeklyEntryRankingLine.
   ///
   /// In tr, this message translates to:
-  /// **'Bu hafta bir listeyi doğru sıraya dizmek ister misiniz? Sonra sonucu birlikte görürsünüz.'**
+  /// **'Bu haftanın listesi: doğru sıra hangisi?'**
   String get weeklyEntryRankingLine;
 
   /// No description provided for @weeklyRankingHint.
   ///
   /// In tr, this message translates to:
-  /// **'Sürükleyerek ya da oklarla sıralayabilirsiniz. En üstte, sizce listenin başında olan yer alsın.'**
+  /// **'Sürükleyerek sırala.'**
   String get weeklyRankingHint;
 
   /// No description provided for @weeklyRankingExact.
@@ -8928,12 +7764,6 @@ abstract class AppLocalizations {
   /// **'{count} kart'**
   String todayRoundSize(int count);
 
-  /// No description provided for @todayAnswerKept.
-  ///
-  /// In tr, this message translates to:
-  /// **'Cevabın saklandı'**
-  String get todayAnswerKept;
-
   /// No description provided for @talkSheetTitle.
   ///
   /// In tr, this message translates to:
@@ -8943,7 +7773,7 @@ abstract class AppLocalizations {
   /// No description provided for @talkSheetLead.
   ///
   /// In tr, this message translates to:
-  /// **'Bir konu yazabilir ya da bir saat seçebilirsin. {name} de görür.'**
+  /// **'{name} de görecek.'**
   String talkSheetLead(String name);
 
   /// No description provided for @talkFieldTopic.
@@ -9048,12 +7878,6 @@ abstract class AppLocalizations {
   /// **'Kaldır'**
   String get talkRemove;
 
-  /// No description provided for @talkSaveFailed.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kaydedilemedi. Bir daha dener misin?'**
-  String get talkSaveFailed;
-
   /// No description provided for @inboxTalkTopic.
   ///
   /// In tr, this message translates to:
@@ -9063,14 +7887,8 @@ abstract class AppLocalizations {
   /// No description provided for @convoGuideLater.
   ///
   /// In tr, this message translates to:
-  /// **'Bütün adımları bitirince burada konuşabilirsiniz.'**
+  /// **'Yolculuk bitince burada konuşabilirsiniz.'**
   String get convoGuideLater;
-
-  /// No description provided for @bondInvite.
-  ///
-  /// In tr, this message translates to:
-  /// **'Birbirinizi bu konuda biraz daha tanımak ister misiniz?'**
-  String get bondInvite;
 
   /// No description provided for @monthlyTitle.
   ///
@@ -9083,12 +7901,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bu Ay Biz'**
   String get monthlyEntryEyebrow;
-
-  /// No description provided for @monthlyEntryInviteBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sekiz kısa adım; önce ayrı ayrı, sonra birlikte. İsterseniz bir adımı atlayabilirsiniz.'**
-  String get monthlyEntryInviteBody;
 
   /// No description provided for @monthlyEntryStart.
   ///
@@ -9117,7 +7929,7 @@ abstract class AppLocalizations {
   /// No description provided for @monthlyEntryWaitingTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Cevaplarınız <i>kapalı zarfta</i>'**
+  /// **'Sen <i>bitirdin</i>'**
   String get monthlyEntryWaitingTitle;
 
   /// No description provided for @monthlyEntryWaitingBody.
@@ -9173,12 +7985,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{month} nasıl <i>geçti?</i>'**
   String monthlyIntroTitle(String month);
-
-  /// No description provided for @monthlyIntroBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Her soruyu önce kendi başınıza yanıtlarsınız. Sonunda ikiniz birlikte açarsınız.'**
-  String get monthlyIntroBody;
 
   /// No description provided for @monthlyIntroOpenUntil.
   ///
@@ -9270,12 +8076,6 @@ abstract class AppLocalizations {
   /// **'Bu Ay Biz yolu: {chapter}'**
   String monthlyPathSemantics(String chapter);
 
-  /// No description provided for @monthlyHeartHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'Doğru ya da yanlış yok; yalnızca bu ay nasıl hissettiğiniz.'**
-  String get monthlyHeartHint;
-
   /// No description provided for @monthlyWordHint.
   ///
   /// In tr, this message translates to:
@@ -9300,12 +8100,6 @@ abstract class AppLocalizations {
   /// **'Yalnızca bende kalsın'**
   String get monthlyPrivateLabel;
 
-  /// No description provided for @monthlyPrivateHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'Cevabınız açılışta görünmez.'**
-  String get monthlyPrivateHint;
-
   /// No description provided for @monthlySkip.
   ///
   /// In tr, this message translates to:
@@ -9323,12 +8117,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Gönder'**
   String get monthlySend;
-
-  /// No description provided for @monthlyStartersLabel.
-  ///
-  /// In tr, this message translates to:
-  /// **'İsterseniz bunlardan biriyle başlayabilirsiniz:'**
-  String get monthlyStartersLabel;
 
   /// No description provided for @monthlyStarter1.
   ///
@@ -9357,14 +8145,8 @@ abstract class AppLocalizations {
   /// No description provided for @monthlyWaitTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Cevaplarınız <i>kapalı zarfta</i>'**
+  /// **'Sen <i>bitirdin</i>'**
   String get monthlyWaitTitle;
-
-  /// No description provided for @monthlyWaitBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'{partner} de bitirince ikiniz birlikte açarsınız. Acele yok.'**
-  String monthlyWaitBody(String partner);
 
   /// No description provided for @monthlyWaitPartner.
   ///
@@ -9486,12 +8268,6 @@ abstract class AppLocalizations {
   /// **'Bu ay üzerine <i>konuşmak</i> ister misiniz?'**
   String get monthlyTopicTitle;
 
-  /// No description provided for @monthlyTopicLead.
-  ///
-  /// In tr, this message translates to:
-  /// **'Cevaplarınızdan birkaç öneri; hiçbirini seçmeyebilirsiniz.'**
-  String get monthlyTopicLead;
-
   /// No description provided for @monthlyReasonStarred.
   ///
   /// In tr, this message translates to:
@@ -9552,12 +8328,6 @@ abstract class AppLocalizations {
   /// **'Bir yere <i>oturup</i> konuşmak ister misiniz?'**
   String get monthlyPauseTitle;
 
-  /// No description provided for @monthlyPauseLead.
-  ///
-  /// In tr, this message translates to:
-  /// **'Çözmek gerekmiyor. Birbirinizi duymak yeter.'**
-  String get monthlyPauseLead;
-
   /// No description provided for @monthlyPauseTopic.
   ///
   /// In tr, this message translates to:
@@ -9594,12 +8364,6 @@ abstract class AppLocalizations {
   /// **'Konuştuktan <i>sonra</i>'**
   String get monthlyAfterTitle;
 
-  /// No description provided for @monthlyAfterLead.
-  ///
-  /// In tr, this message translates to:
-  /// **'İsterseniz küçük bir dilek ve küçük bir niyet bırakabilirsiniz. İkisi de boş kalabilir.'**
-  String get monthlyAfterLead;
-
   /// No description provided for @monthlyAfterWish.
   ///
   /// In tr, this message translates to:
@@ -9629,12 +8393,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Kartpostala eklensin'**
   String get monthlyAfterShare;
-
-  /// No description provided for @monthlyAfterShareHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kapatırsanız yalnızca sizde kalır.'**
-  String get monthlyAfterShareHint;
 
   /// No description provided for @monthlyAfterContinue.
   ///
@@ -9672,18 +8430,6 @@ abstract class AppLocalizations {
   /// **'Paylaşın'**
   String get monthlyCardShare;
 
-  /// No description provided for @monthlyCardPrivate.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kelimeleriniz ve ayın bir sahnesi. Yalnızca ikinizin görebileceği bir yerde saklanır.'**
-  String get monthlyCardPrivate;
-
-  /// No description provided for @monthlyCardShareNote.
-  ///
-  /// In tr, this message translates to:
-  /// **'Paylaşırsanız yalnızca kartpostalda görünen sözcükler gider.'**
-  String get monthlyCardShareNote;
-
   /// No description provided for @monthlyCardPromise.
   ///
   /// In tr, this message translates to:
@@ -9711,7 +8457,7 @@ abstract class AppLocalizations {
   /// No description provided for @monthlySealHalf.
   ///
   /// In tr, this message translates to:
-  /// **'Mührünüzün yarısı hazır. Mühür, ikiniz de konuştuğunuzu söylediğinizde tamamlanır.'**
+  /// **'İkiniz de “Konuştuk” deyince tamamlanır.'**
   String get monthlySealHalf;
 
   /// No description provided for @monthlySealFull.
@@ -9789,7 +8535,7 @@ abstract class AppLocalizations {
   /// No description provided for @monthlyBizSealedBody.
   ///
   /// In tr, this message translates to:
-  /// **'Birlikte baktığınız bir ay daha.'**
+  /// **'İkiniz de baktınız; kartpostal mühürlendi.'**
   String get monthlyBizSealedBody;
 
   /// No description provided for @monthlyBizHalfTitle.
@@ -9837,7 +8583,7 @@ abstract class AppLocalizations {
   /// No description provided for @monthlyBizMementosDetail.
   ///
   /// In tr, this message translates to:
-  /// **'Kartpostallar, tamamladığınız yolculuklar ve özel günler.'**
+  /// **'Kartpostallar, yolculuklar, özel günler'**
   String get monthlyBizMementosDetail;
 
   /// No description provided for @monthlyMementosTitle.
@@ -9845,12 +8591,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Hatıralarımız'**
   String get monthlyMementosTitle;
-
-  /// No description provided for @monthlyMementosLead.
-  ///
-  /// In tr, this message translates to:
-  /// **'Birlikte biriktirdiğiniz kartpostallar, yolculuklar ve özel günler.'**
-  String get monthlyMementosLead;
 
   /// No description provided for @monthlyMementosEmptyTitle.
   ///
@@ -9930,40 +8670,16 @@ abstract class AppLocalizations {
   /// **'Seçenekler'**
   String get talkMoreSemantics;
 
-  /// No description provided for @monthlyWaitPrivate.
-  ///
-  /// In tr, this message translates to:
-  /// **'Cevaplarınız yalnızca ikiniz de bitirince açılır'**
-  String get monthlyWaitPrivate;
-
   /// No description provided for @weeklyQuietWeek.
   ///
   /// In tr, this message translates to:
-  /// **'Bu haftanın ilk ortak anı burada görünecek.'**
+  /// **'Bu hafta henüz bir şey yok.'**
   String get weeklyQuietWeek;
-
-  /// No description provided for @monthlyBizIdleTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Her ayın son günlerinde birlikte <i>dönüp bakabilirsiniz</i>'**
-  String get monthlyBizIdleTitle;
-
-  /// No description provided for @monthlyBizIdleBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Cevaplarınızdan ve iki kelimenizden bir kartpostal çıkar.'**
-  String get monthlyBizIdleBody;
-
-  /// No description provided for @memoriesSubtitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Birlikte biriktirdikleriniz.'**
-  String get memoriesSubtitle;
 
   /// No description provided for @memoriesPromptEyebrow.
   ///
   /// In tr, this message translates to:
-  /// **'Bir an ekleyin'**
+  /// **'Anı ekle'**
   String get memoriesPromptEyebrow;
 
   /// No description provided for @memoriesEmptyHeadline.
@@ -9972,23 +8688,11 @@ abstract class AppLocalizations {
   /// **'İlk anınızı birlikte <i>saklamak</i> ister misiniz?'**
   String get memoriesEmptyHeadline;
 
-  /// No description provided for @konusLead.
-  ///
-  /// In tr, this message translates to:
-  /// **'Cevaplarınızın üzerine, kendi hızınızda.'**
-  String get konusLead;
-
   /// No description provided for @konusEmptyTitle.
   ///
   /// In tr, this message translates to:
   /// **'Henüz konuşmadınız'**
   String get konusEmptyTitle;
-
-  /// No description provided for @konusEmptyBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bir cevabı açtığınızda, üzerine konuşmak için burada bir yer olur.'**
-  String get konusEmptyBody;
 
   /// No description provided for @konusEmptyAction.
   ///
@@ -9999,13 +8703,13 @@ abstract class AppLocalizations {
   /// No description provided for @konusPickedByPartner.
   ///
   /// In tr, this message translates to:
-  /// **'{name} bu saati seçti'**
+  /// **'Saati {name} seçti'**
   String konusPickedByPartner(String name);
 
   /// No description provided for @konusPickedByMe.
   ///
   /// In tr, this message translates to:
-  /// **'Bu saati siz seçtiniz'**
+  /// **'Saati sen seçtin'**
   String get konusPickedByMe;
 
   /// No description provided for @konusThreadMore.
@@ -10014,28 +8718,16 @@ abstract class AppLocalizations {
   /// **'Seçenekler'**
   String get konusThreadMore;
 
-  /// No description provided for @konusThreadBack.
-  ///
-  /// In tr, this message translates to:
-  /// **'Geri'**
-  String get konusThreadBack;
-
-  /// No description provided for @konusSendSemantics.
-  ///
-  /// In tr, this message translates to:
-  /// **'Gönder'**
-  String get konusSendSemantics;
-
   /// No description provided for @konusSavedLink.
   ///
   /// In tr, this message translates to:
-  /// **'Kaydettiğiniz cevaplar'**
+  /// **'Kaydedilenler'**
   String get konusSavedLink;
 
   /// No description provided for @konusFilterEmpty.
   ///
   /// In tr, this message translates to:
-  /// **'Bu türden bir konuşmanız henüz yok.'**
+  /// **'Burada henüz konuşma yok.'**
   String get konusFilterEmpty;
 
   /// No description provided for @welcomeAtTitle1.
@@ -10059,7 +8751,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeAtBody2.
   ///
   /// In tr, this message translates to:
-  /// **'Siz yazarken eşiniz göremez. Cevabınız mühürlü kalır.'**
+  /// **'Sen yazarken partnerin göremez.'**
   String get welcomeAtBody2;
 
   /// No description provided for @welcomeAtTitle3.
@@ -10071,7 +8763,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeAtBody3.
   ///
   /// In tr, this message translates to:
-  /// **'İkiniz de yazınca cevaplar aynı anda açılır. Gülmek, şaşırmak, konuşmak size kalmış.'**
+  /// **'İkiniz de yazınca cevaplar aynı anda açılır.'**
   String get welcomeAtBody3;
 
   /// No description provided for @welcomeAtTitle4.
@@ -10101,25 +8793,25 @@ abstract class AppLocalizations {
   /// No description provided for @authCodeEyebrow.
   ///
   /// In tr, this message translates to:
-  /// **'Giriş kodunuz'**
+  /// **'Giriş kodun'**
   String get authCodeEyebrow;
 
   /// No description provided for @onboardingNameLabel.
   ///
   /// In tr, this message translates to:
-  /// **'Adınız'**
+  /// **'Adın'**
   String get onboardingNameLabel;
 
   /// No description provided for @onboardingInviteBody.
   ///
   /// In tr, this message translates to:
-  /// **'Bir bağlantı paylaşın; o da katılınca sorular başlar. Beklerken tek başınıza da başlayabilirsiniz.'**
+  /// **'Partnerin katılınca sorular başlar. Bu arada tek başına da bakabilirsin.'**
   String get onboardingInviteBody;
 
   /// No description provided for @connectEnterTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Davet <i>kodunuzu</i> girin'**
+  /// **'Davet <i>kodu</i>'**
   String get connectEnterTitle;
 
   /// No description provided for @connectLinkEyebrow.
@@ -10155,7 +8847,7 @@ abstract class AppLocalizations {
   /// No description provided for @connectShowInvite.
   ///
   /// In tr, this message translates to:
-  /// **'Eşimi ben davet edeyim'**
+  /// **'Partnerimi ben davet edeyim'**
   String get connectShowInvite;
 
   /// No description provided for @connectInviterEyebrow.
@@ -10206,30 +8898,6 @@ abstract class AppLocalizations {
   /// **'Buluşma fikirleri'**
   String get exploreSearchIdeas;
 
-  /// No description provided for @exploreTimeQuestion.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugün birbiriniz için ne kadar vaktiniz var?'**
-  String get exploreTimeQuestion;
-
-  /// No description provided for @exploreTimeEvening.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bir akşam'**
-  String get exploreTimeEvening;
-
-  /// No description provided for @exploreTimeSemantics.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugünkü vakit: {label}'**
-  String exploreTimeSemantics(String label);
-
-  /// No description provided for @exploreQuickMeta.
-  ///
-  /// In tr, this message translates to:
-  /// **'Üç dört soru, birkaç dakika'**
-  String get exploreQuickMeta;
-
   /// No description provided for @exploreQuickMore.
   ///
   /// In tr, this message translates to:
@@ -10241,12 +8909,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Birlikte'**
   String get exploreTogetherTitle;
-
-  /// No description provided for @exploreTogetherLead.
-  ///
-  /// In tr, this message translates to:
-  /// **'Acele etmeden; canınız isteyince.'**
-  String get exploreTogetherLead;
 
   /// No description provided for @exploreIdeaHours.
   ///
@@ -10260,12 +8922,6 @@ abstract class AppLocalizations {
   /// **'{count} dk'**
   String exploreIdeaMinutes(int count);
 
-  /// No description provided for @bondRemaining.
-  ///
-  /// In tr, this message translates to:
-  /// **'Birbirinizi bu konuda tanımak için {n} soru kaldı.'**
-  String bondRemaining(int n);
-
   /// No description provided for @bondLess.
   ///
   /// In tr, this message translates to:
@@ -10275,20 +8931,8 @@ abstract class AppLocalizations {
   /// No description provided for @bondWhySheetTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Size bunu <i>önerdik</i>'**
+  /// **'Neden <i>bu</i>?'**
   String get bondWhySheetTitle;
-
-  /// No description provided for @bondWhyTimeTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Seçtiğiniz süreye uygun'**
-  String get bondWhyTimeTitle;
-
-  /// No description provided for @bondWhyTimeDetail.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu tur yaklaşık {n} dakika sürer.'**
-  String bondWhyTimeDetail(int n);
 
   /// No description provided for @bondStarsCaption.
   ///
@@ -10296,23 +8940,11 @@ abstract class AppLocalizations {
   /// **'Birlikte ne kadar yol aldığınızı gösterir; bir not değildir.'**
   String get bondStarsCaption;
 
-  /// No description provided for @bondStagesSemantics.
-  ///
-  /// In tr, this message translates to:
-  /// **'Aşamalar: {stages}'**
-  String bondStagesSemantics(String stages);
-
   /// No description provided for @themeEyebrow.
   ///
   /// In tr, this message translates to:
   /// **'Konu'**
   String get themeEyebrow;
-
-  /// No description provided for @themeMoreLabel.
-  ///
-  /// In tr, this message translates to:
-  /// **'Diğer'**
-  String get themeMoreLabel;
 
   /// No description provided for @themesFilterTitle.
   ///
@@ -10329,13 +8961,19 @@ abstract class AppLocalizations {
   /// No description provided for @resultHeadlineSome.
   ///
   /// In tr, this message translates to:
-  /// **'{total} sorunun <i>{same}</i>\naynı yerdeydiniz'**
+  /// **'<i>Bazılarında</i> aynı fikirdeydiniz'**
   String resultHeadlineSome(String total, String same);
+
+  /// No description provided for @resultHeadlineMost.
+  ///
+  /// In tr, this message translates to:
+  /// **'<i>Çoğunda</i> aynı fikirdeydiniz'**
+  String resultHeadlineMost(String total, String same);
 
   /// No description provided for @resultHeadlineAll.
   ///
   /// In tr, this message translates to:
-  /// **'<i>Hepsinde</i> aynı yerdeydiniz;\nnedenleri de aynı mı?'**
+  /// **'<i>Hepsinde</i> aynı fikirdeydiniz'**
   String resultHeadlineAll(String total);
 
   /// No description provided for @resultHeadlineNone.
@@ -10347,7 +8985,7 @@ abstract class AppLocalizations {
   /// No description provided for @resultHeadlineOneSame.
   ///
   /// In tr, this message translates to:
-  /// **'Bu soruda <i>aynı yerdeydiniz</i>'**
+  /// **'Bu soruda <i>aynı fikirdeydiniz</i>'**
   String get resultHeadlineOneSame;
 
   /// No description provided for @resultHeadlineOneDiff.
@@ -10359,7 +8997,7 @@ abstract class AppLocalizations {
   /// No description provided for @resultHeadlineWaiting.
   ///
   /// In tr, this message translates to:
-  /// **'Senin cevapların <i>hazır</i>'**
+  /// **'<i>Bitirdin</i>'**
   String get resultHeadlineWaiting;
 
   /// No description provided for @resultHeadlineOpen.
@@ -10367,12 +9005,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'İkinizin cevapları <i>yan yana</i>'**
   String get resultHeadlineOpen;
-
-  /// No description provided for @resultLead.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu bir uyum puanı değil. Farklı cevaplar, birbirinizi tanımanın en kısa yolu.'**
-  String get resultLead;
 
   /// No description provided for @resultLater.
   ///
@@ -10398,12 +9030,6 @@ abstract class AppLocalizations {
   /// **'{name}: {note}'**
   String resultNoteFrom(String name, String note);
 
-  /// No description provided for @answerHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'Birkaç cümle yeter; istersen tek bir kelime de olur.'**
-  String get answerHint;
-
   /// No description provided for @answerLater.
   ///
   /// In tr, this message translates to:
@@ -10419,44 +9045,20 @@ abstract class AppLocalizations {
   /// No description provided for @answerSealedTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Cevabınız <i>kapalı zarfta</i>'**
+  /// **'<i>Cevapladın</i>'**
   String get answerSealedTitle;
-
-  /// No description provided for @answerSealedBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name} cevaplayınca ikiniz birlikte açarsınız. Acele yok.'**
-  String answerSealedBody(String name);
-
-  /// No description provided for @answerSealedPanelTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Senin cevabın mühürlendi'**
-  String get answerSealedPanelTitle;
-
-  /// No description provided for @answerSealedPanelBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yalnızca ikiniz açabilirsiniz'**
-  String get answerSealedPanelBody;
 
   /// No description provided for @answerReadyTitle.
   ///
   /// In tr, this message translates to:
-  /// **'İki zarf da <i>hazır</i>'**
+  /// **'İkiniz de <i>cevapladınız</i>'**
   String get answerReadyTitle;
 
   /// No description provided for @revealStarterWhy.
   ///
   /// In tr, this message translates to:
-  /// **'Neden bunu seçtin?'**
+  /// **'Neden bu?'**
   String get revealStarterWhy;
-
-  /// No description provided for @revealStarterRemind.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bana bir şey hatırlattı'**
-  String get revealStarterRemind;
 
   /// No description provided for @revealReactHeart.
   ///
@@ -10482,12 +9084,6 @@ abstract class AppLocalizations {
   /// **'Konuşalım'**
   String get revealReactTalk;
 
-  /// No description provided for @revealReactMore.
-  ///
-  /// In tr, this message translates to:
-  /// **'Başka bir tepki'**
-  String get revealReactMore;
-
   /// No description provided for @revealReactPartner.
   ///
   /// In tr, this message translates to:
@@ -10512,12 +9108,6 @@ abstract class AppLocalizations {
   /// **'Bu Ay Biz'**
   String get monthlyTodayTitle;
 
-  /// No description provided for @monthlyTodayMetaReady.
-  ///
-  /// In tr, this message translates to:
-  /// **'6 dk · ayrı ayrı'**
-  String get monthlyTodayMetaReady;
-
   /// No description provided for @monthlyTodayMetaContinue.
   ///
   /// In tr, this message translates to:
@@ -10527,13 +9117,13 @@ abstract class AppLocalizations {
   /// No description provided for @monthlyTodayMetaOpened.
   ///
   /// In tr, this message translates to:
-  /// **'Birlikte bakabilirsiniz'**
+  /// **'Cevaplar açıldı'**
   String get monthlyTodayMetaOpened;
 
   /// No description provided for @monthlyTodayMetaTalk.
   ///
   /// In tr, this message translates to:
-  /// **'Konuşma sizi bekliyor'**
+  /// **'Sıra konuşmada'**
   String get monthlyTodayMetaTalk;
 
   /// No description provided for @monthlyEyebrowWord.
@@ -10548,29 +9138,11 @@ abstract class AppLocalizations {
   /// **'{month} tek kelimeyle <i>anlatsan?</i>'**
   String monthlyWordTitle(String month);
 
-  /// No description provided for @monthlyWordNote.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sonra kartpostalınıza birlikte yazılır.'**
-  String get monthlyWordNote;
-
   /// No description provided for @monthlyScaleNone.
   ///
   /// In tr, this message translates to:
   /// **'Cevabınız'**
   String get monthlyScaleNone;
-
-  /// No description provided for @monthlySealedNote.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu cevap yalnızca ikiniz de bitirince açılır.'**
-  String get monthlySealedNote;
-
-  /// No description provided for @monthlyWhyShort.
-  ///
-  /// In tr, this message translates to:
-  /// **'Neden bunu soruyoruz?'**
-  String get monthlyWhyShort;
 
   /// No description provided for @monthlyRevealStar.
   ///
@@ -10589,12 +9161,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Önceki kartpostallar'**
   String get monthlyPrevCards;
-
-  /// No description provided for @monthlyDeckLead.
-  ///
-  /// In tr, this message translates to:
-  /// **'Her ayın bir sahnesi ve iki kelime. Yukarı kaydırarak eskilere dönebilirsiniz.'**
-  String get monthlyDeckLead;
 
   /// No description provided for @monthlyDeckEmpty.
   ///
@@ -10668,12 +9234,6 @@ abstract class AppLocalizations {
   /// **'Yalnızca uygulamada, ikinizin görebileceği bir yerde durur.'**
   String get yearBookPreviewNote;
 
-  /// No description provided for @yearBookCover.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kapak'**
-  String get yearBookCover;
-
   /// No description provided for @jestEyebrow.
   ///
   /// In tr, this message translates to:
@@ -10685,12 +9245,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bugün <i>küçük</i> bir şey?'**
   String get jestTitle;
-
-  /// No description provided for @jestPaperEyebrow.
-  ///
-  /// In tr, this message translates to:
-  /// **'İsterseniz'**
-  String get jestPaperEyebrow;
 
   /// No description provided for @jestFromWish.
   ///
@@ -10728,12 +9282,6 @@ abstract class AppLocalizations {
   /// **'Bugünlük <i>bu kadar</i> yeter'**
   String get jestDoneTitle;
 
-  /// No description provided for @jestDoneBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bunu yalnızca siz bilirsiniz.'**
-  String get jestDoneBody;
-
   /// No description provided for @jestEmptyTitle.
   ///
   /// In tr, this message translates to:
@@ -10751,12 +9299,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Küçük bir jest'**
   String get jestTodayTitle;
-
-  /// No description provided for @jestTodayMeta.
-  ///
-  /// In tr, this message translates to:
-  /// **'İsterseniz · bir dakika'**
-  String get jestTodayMeta;
 
   /// No description provided for @jestClose.
   ///
@@ -10824,88 +9366,22 @@ abstract class AppLocalizations {
   /// **'{greeting}, <i>{name}</i>'**
   String todayGreetingName(String greeting, String name);
 
-  /// No description provided for @todayHeadWaiting.
-  ///
-  /// In tr, this message translates to:
-  /// **'Cevabın <i>zarfta</i>'**
-  String get todayHeadWaiting;
-
-  /// No description provided for @todayHeadWaitingBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name} de cevaplayınca ikiniz birlikte açarsınız. Acele yok.'**
-  String todayHeadWaitingBody(String name);
-
-  /// No description provided for @todayHeadPartner.
-  ///
-  /// In tr, this message translates to:
-  /// **'<i>{name}</i> cevapladı'**
-  String todayHeadPartner(String name);
-
-  /// No description provided for @todayHeadPartnerBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sıra sende. İstediğin zaman.'**
-  String get todayHeadPartnerBody;
-
-  /// No description provided for @todayHeadReady.
-  ///
-  /// In tr, this message translates to:
-  /// **'İkiniz de <i>cevapladınız</i>'**
-  String get todayHeadReady;
-
-  /// No description provided for @todayHeadReadyBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Birlikte açmaya hazır. Acele yok.'**
-  String get todayHeadReadyBody;
-
-  /// No description provided for @todayInviteCaption.
-  ///
-  /// In tr, this message translates to:
-  /// **'Cevaplarınız ikiniz de bitirince açılır'**
-  String get todayInviteCaption;
-
-  /// No description provided for @todayNext.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugünün devamı'**
-  String get todayNext;
-
-  /// No description provided for @todayDoneList.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugün tamamladıklarınız'**
-  String get todayDoneList;
-
   /// No description provided for @todaySealedTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Senin cevabın mühürlendi'**
+  /// **'Cevapladın'**
   String get todaySealedTitle;
-
-  /// No description provided for @todaySealedBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yalnızca ikiniz açabilirsiniz'**
-  String get todaySealedBody;
-
-  /// No description provided for @todayStartersEyebrow.
-  ///
-  /// In tr, this message translates to:
-  /// **'Konuşmaya bir yerden başlamak için'**
-  String get todayStartersEyebrow;
 
   /// No description provided for @todayStarterRemind.
   ///
   /// In tr, this message translates to:
-  /// **'Bu bana bir şey hatırlattı'**
+  /// **'Aklıma bir şey geldi'**
   String get todayStarterRemind;
 
   /// No description provided for @settingsGroupForYou.
   ///
   /// In tr, this message translates to:
-  /// **'Sizin için'**
+  /// **'Kişisel'**
   String get settingsGroupForYou;
 
   /// No description provided for @settingsGroupData.
@@ -10977,68 +9453,14 @@ abstract class AppLocalizations {
   /// No description provided for @askHeadline.
   ///
   /// In tr, this message translates to:
-  /// **'Hangi <i>soruyu</i> sormak istersiniz?'**
+  /// **'Ne <i>sormak</i> istersin?'**
   String get askHeadline;
-
-  /// No description provided for @exploreTimeBusyTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugün yoğunum'**
-  String get exploreTimeBusyTitle;
-
-  /// No description provided for @exploreTimeBusyBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kısa, hafif bir şey yeter'**
-  String get exploreTimeBusyBody;
-
-  /// No description provided for @exploreTimeBalancedTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Dengeli bir gün'**
-  String get exploreTimeBalancedTitle;
-
-  /// No description provided for @exploreTimeBalancedBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Birkaç dakikamızı ayırabiliriz'**
-  String get exploreTimeBalancedBody;
-
-  /// No description provided for @exploreTimeFreeTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugün tamamen partnerimin olabilirim'**
-  String get exploreTimeFreeTitle;
-
-  /// No description provided for @exploreTimeFreeBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Uzun, derin bir şey olsun'**
-  String get exploreTimeFreeBody;
-
-  /// No description provided for @exploreJourneysDetail.
-  ///
-  /// In tr, this message translates to:
-  /// **'Birlikte, adım adım. Canınız isteyince'**
-  String get exploreJourneysDetail;
-
-  /// No description provided for @exploreIdeasDetail.
-  ///
-  /// In tr, this message translates to:
-  /// **'Buluşma ve gün fikirleri. İsterseniz bakın'**
-  String get exploreIdeasDetail;
 
   /// No description provided for @guidesDoneSection.
   ///
   /// In tr, this message translates to:
   /// **'Tamamladıklarınız'**
   String get guidesDoneSection;
-
-  /// No description provided for @deckQuizTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Quizler'**
-  String get deckQuizTitle;
 
   /// No description provided for @deckGamesTitle.
   ///
@@ -11052,29 +9474,11 @@ abstract class AppLocalizations {
   /// **'Yolculuklar'**
   String get deckJourneysTitle;
 
-  /// No description provided for @deckCount.
-  ///
-  /// In tr, this message translates to:
-  /// **'{count} seçenek'**
-  String deckCount(int count);
-
-  /// No description provided for @deckRandomStart.
-  ///
-  /// In tr, this message translates to:
-  /// **'Rastgele başla'**
-  String get deckRandomStart;
-
   /// No description provided for @deckNextUp.
   ///
   /// In tr, this message translates to:
   /// **'Bu sefer: {name}'**
   String deckNextUp(String name);
-
-  /// No description provided for @deckChoose.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kendim seçeyim'**
-  String get deckChoose;
 
   /// No description provided for @deckChooseTitle.
   ///
@@ -11087,6 +9491,96 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Hangi yolculuk?'**
   String get deckChooseJourney;
+
+  /// No description provided for @deckPlay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyna'**
+  String get deckPlay;
+
+  /// No description provided for @deckJourneyStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başla'**
+  String get deckJourneyStart;
+
+  /// No description provided for @deckOtherGame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka oyun'**
+  String get deckOtherGame;
+
+  /// No description provided for @deckOtherJourney.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka yolculuk'**
+  String get deckOtherJourney;
+
+  /// No description provided for @themesStartedGroup.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başladıklarınız'**
+  String get themesStartedGroup;
+
+  /// No description provided for @themesStartedTag.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam'**
+  String get themesStartedTag;
+
+  /// No description provided for @themesDiscoverGroup.
+  ///
+  /// In tr, this message translates to:
+  /// **'Keşfedilecekler'**
+  String get themesDiscoverGroup;
+
+  /// No description provided for @usFirstDay.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk gününüz'**
+  String get usFirstDay;
+
+  /// No description provided for @weeklyWordsAnswered.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soruları birlikte cevapladınız.'**
+  String get weeklyWordsAnswered;
+
+  /// No description provided for @weeklyWordsAllSame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soruları birlikte cevapladınız; hepsinde aynı düşündünüz.'**
+  String get weeklyWordsAllSame;
+
+  /// No description provided for @weeklyWordsMostlySameOneApart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soruların çoğunda aynı düşündünüz; birinde ayrıldınız.'**
+  String get weeklyWordsMostlySameOneApart;
+
+  /// No description provided for @weeklyWordsMostlySameSomeApart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soruların çoğunda aynı düşündünüz; birkaçında ayrıldınız.'**
+  String get weeklyWordsMostlySameSomeApart;
+
+  /// No description provided for @weeklyWordsOneApart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soruları birlikte cevapladınız; birinde farklı düşündünüz.'**
+  String get weeklyWordsOneApart;
+
+  /// No description provided for @weeklyWordsOftenApart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soruları birlikte cevapladınız; birçoğunda farklı düşündünüz.'**
+  String get weeklyWordsOftenApart;
+
+  /// No description provided for @weeklyWordsPlayed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birlikte oyun oynadınız.'**
+  String get weeklyWordsPlayed;
 
   /// No description provided for @celebrateStreakDays.
   ///
@@ -11106,18 +9600,6 @@ abstract class AppLocalizations {
   /// **'Bugün de birlikteydiniz'**
   String get celebrateWellDone;
 
-  /// No description provided for @celebrateLevelUp.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yeni yıldız: {stage}'**
-  String celebrateLevelUp(String stage);
-
-  /// No description provided for @celebrateLevelUpTopic.
-  ///
-  /// In tr, this message translates to:
-  /// **'{topic} konusunda'**
-  String celebrateLevelUpTopic(String topic);
-
   /// No description provided for @celebrateContinue.
   ///
   /// In tr, this message translates to:
@@ -11136,12 +9618,6 @@ abstract class AppLocalizations {
   /// **'gün üst üste'**
   String get celebrateStreakUnit;
 
-  /// No description provided for @explorePlacesTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yolculuklar ve buluşma fikirleri'**
-  String get explorePlacesTitle;
-
   /// No description provided for @explorePlacesButton.
   ///
   /// In tr, this message translates to:
@@ -11151,7 +9627,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreSuggestEyebrow.
   ///
   /// In tr, this message translates to:
-  /// **'Size bir öneri'**
+  /// **'Önerimiz'**
   String get exploreSuggestEyebrow;
 
   /// No description provided for @exploreSuggestResumeEyebrow.
@@ -11184,24 +9660,6 @@ abstract class AppLocalizations {
   /// **'Diğer fikirler'**
   String get explorePlacesOther;
 
-  /// No description provided for @answerDepthIdle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yazdıkça yıldızlar dolar'**
-  String get answerDepthIdle;
-
-  /// No description provided for @answerDepthStars.
-  ///
-  /// In tr, this message translates to:
-  /// **'{count} yıldızlı cevap'**
-  String answerDepthStars(int count);
-
-  /// No description provided for @answerDepthSemantics.
-  ///
-  /// In tr, this message translates to:
-  /// **'Cevabın ne kadar dolu olduğu'**
-  String get answerDepthSemantics;
-
   /// No description provided for @flowBridgeEyebrow.
   ///
   /// In tr, this message translates to:
@@ -11213,12 +9671,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Sırada <i>günün sorusu</i>'**
   String get flowBridgeTitle;
-
-  /// No description provided for @flowBridgeBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Isınma cevapların mühürlendi. İstersen şimdi günün sorusuna geçebilirsin; cevaplarınız ikiniz de bitirince birlikte açılır.'**
-  String get flowBridgeBody;
 
   /// No description provided for @flowBridgeNext.
   ///
@@ -11238,41 +9690,11 @@ abstract class AppLocalizations {
   /// **'Bugünün turu'**
   String get todayFlowEyebrow;
 
-  /// No description provided for @todayFlowMeta.
-  ///
-  /// In tr, this message translates to:
-  /// **'{count, plural, other{{count} adım · acele yok}}'**
-  String todayFlowMeta(int count);
-
   /// No description provided for @todayFlowWarmup.
   ///
   /// In tr, this message translates to:
   /// **'Isınma · {game}'**
   String todayFlowWarmup(String game);
-
-  /// No description provided for @todayFlowQuestion.
-  ///
-  /// In tr, this message translates to:
-  /// **'Günün sorusu'**
-  String get todayFlowQuestion;
-
-  /// No description provided for @todayFlowReveal.
-  ///
-  /// In tr, this message translates to:
-  /// **'Birlikte açılış'**
-  String get todayFlowReveal;
-
-  /// No description provided for @todayFlowRevealWaiting.
-  ///
-  /// In tr, this message translates to:
-  /// **'İkiniz de bitirince açılır'**
-  String get todayFlowRevealWaiting;
-
-  /// No description provided for @todayFlowRevealReady.
-  ///
-  /// In tr, this message translates to:
-  /// **'Açılmaya hazır'**
-  String get todayFlowRevealReady;
 
   /// No description provided for @todayFlowStart.
   ///
@@ -11285,30 +9707,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Soruya geç'**
   String get todayFlowToQuestion;
-
-  /// No description provided for @todayFlowBackToWarmup.
-  ///
-  /// In tr, this message translates to:
-  /// **'Isınmaya dön'**
-  String get todayFlowBackToWarmup;
-
-  /// No description provided for @todayFlowClosureBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Turu birlikte bitirdiniz. Asıl güzel kısım şimdi: cevaplarınız üzerine konuşmak.'**
-  String get todayFlowClosureBody;
-
-  /// No description provided for @todayRevealEyebrow.
-  ///
-  /// In tr, this message translates to:
-  /// **'Günün sorusu · açıldı'**
-  String get todayRevealEyebrow;
-
-  /// No description provided for @todayEncore.
-  ///
-  /// In tr, this message translates to:
-  /// **'İsterseniz bir tur daha'**
-  String get todayEncore;
 
   /// No description provided for @todayThemeLine.
   ///
@@ -11361,7 +9759,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayTomorrow.
   ///
   /// In tr, this message translates to:
-  /// **'Yarın <i>{theme}</i> günü. Yeni bir tur sizi bekliyor.'**
+  /// **'Yarın <i>yeni</i> bir tur var.'**
   String todayTomorrow(String theme);
 
   /// No description provided for @todayWeekDays.
@@ -11382,23 +9780,11 @@ abstract class AppLocalizations {
   /// **'Bu hafta yeni başlıyor.'**
   String get todayWeekSemanticsNone;
 
-  /// No description provided for @todayFlowShortWarmup.
-  ///
-  /// In tr, this message translates to:
-  /// **'Isınma'**
-  String get todayFlowShortWarmup;
-
   /// No description provided for @todayFlowShortQuestion.
   ///
   /// In tr, this message translates to:
   /// **'Soru'**
   String get todayFlowShortQuestion;
-
-  /// No description provided for @todayFlowShortReveal.
-  ///
-  /// In tr, this message translates to:
-  /// **'Açılış'**
-  String get todayFlowShortReveal;
 
   /// No description provided for @echoEyebrow.
   ///
@@ -11418,155 +9804,29 @@ abstract class AppLocalizations {
   /// **'Bir zamanlar böyle demiştiniz. Bugün olsa ne derdiniz?'**
   String get echoLead;
 
-  /// No description provided for @weeklyInsightDifferent.
-  ///
-  /// In tr, this message translates to:
-  /// **'{different, plural, other{{different} tanesinde farklı yerdeydiniz; en güzel sohbetler orada.}}'**
-  String weeklyInsightDifferent(int different);
-
   /// No description provided for @exploreContinueTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Bugünün sorusu {topic} konusundandı'**
+  /// **'Bugünün konusu: {topic}'**
   String exploreContinueTitle(String topic);
-
-  /// No description provided for @exploreContinueMeta.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu konuda bir tur daha ister misiniz?'**
-  String get exploreContinueMeta;
-
-  /// No description provided for @todayFullTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugün <i>tam gün</i>'**
-  String get todayFullTitle;
 
   /// No description provided for @todayFullBody.
   ///
   /// In tr, this message translates to:
-  /// **'Üçünü de birlikte yaptınız. Bugün ikiniz için güzel bir gündü.'**
+  /// **'Bugünü birlikte tamamladınız.'**
   String get todayFullBody;
-
-  /// No description provided for @todayCountedBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugün birlikte bir şey yaptınız, ritminiz sürüyor. Gerisi isterseniz burada.'**
-  String get todayCountedBody;
 
   /// No description provided for @todayRhythm.
   ///
   /// In tr, this message translates to:
-  /// **'{count, plural, other{Ritminiz: {count} gün}}'**
+  /// **'{count, plural, other{{count} günlük ritim}}'**
   String todayRhythm(int count);
-
-  /// No description provided for @togetherEyebrow.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu akşam birlikte'**
-  String get togetherEyebrow;
-
-  /// No description provided for @togetherMinutes.
-  ///
-  /// In tr, this message translates to:
-  /// **'{minutes} dk'**
-  String togetherMinutes(int minutes);
-
-  /// No description provided for @togetherAtHome.
-  ///
-  /// In tr, this message translates to:
-  /// **'evde'**
-  String get togetherAtHome;
-
-  /// No description provided for @togetherOutside.
-  ///
-  /// In tr, this message translates to:
-  /// **'dışarıda'**
-  String get togetherOutside;
-
-  /// No description provided for @togetherRemote.
-  ///
-  /// In tr, this message translates to:
-  /// **'uzaktan da olur'**
-  String get togetherRemote;
-
-  /// No description provided for @togetherAnywhere.
-  ///
-  /// In tr, this message translates to:
-  /// **'her yerde'**
-  String get togetherAnywhere;
-
-  /// No description provided for @togetherDone.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yaptık'**
-  String get togetherDone;
-
-  /// No description provided for @togetherSwap.
-  ///
-  /// In tr, this message translates to:
-  /// **'Başka bir fikir'**
-  String get togetherSwap;
-
-  /// No description provided for @togetherDidLine.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yaptınız. Bugün birlikte bir şey daha biriktirdiniz.'**
-  String get togetherDidLine;
-
-  /// No description provided for @togetherPhoto.
-  ///
-  /// In tr, this message translates to:
-  /// **'Fotoğrafını Geçmiş\'e ekle'**
-  String get togetherPhoto;
-
-  /// No description provided for @togetherUndo.
-  ///
-  /// In tr, this message translates to:
-  /// **'Geri al'**
-  String get togetherUndo;
-
-  /// No description provided for @todayFlowShortTogether.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu akşam'**
-  String get todayFlowShortTogether;
-
-  /// No description provided for @todayFlowTogether.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu akşam · {title}'**
-  String todayFlowTogether(String title);
-
-  /// No description provided for @togetherDoneShort.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yaptınız'**
-  String get togetherDoneShort;
-
-  /// No description provided for @todayFlowQuestionSealed.
-  ///
-  /// In tr, this message translates to:
-  /// **'Senin cevabın mühürlendi · {name} bekleniyor'**
-  String todayFlowQuestionSealed(String name);
-
-  /// No description provided for @todayFlowWarmupOptional.
-  ///
-  /// In tr, this message translates to:
-  /// **'Isınmayı bitir, istersen'**
-  String get todayFlowWarmupOptional;
 
   /// No description provided for @todayMonthDays.
   ///
   /// In tr, this message translates to:
   /// **'Bu ay birlikte {count} gün'**
   String todayMonthDays(int count);
-
-  /// No description provided for @togetherOnCall.
-  ///
-  /// In tr, this message translates to:
-  /// **'telefonda da olur'**
-  String get togetherOnCall;
 
   /// No description provided for @flagHintRed.
   ///
@@ -11592,36 +9852,6 @@ abstract class AppLocalizations {
   /// **'Ayrı evlerde yaşıyoruz'**
   String get stageLivesApart;
 
-  /// No description provided for @todayThemeTonight.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugün {theme} günü. Bu akşam: {title}.'**
-  String todayThemeTonight(String theme, String title);
-
-  /// No description provided for @todayFlowSeeTonight.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu arada bu akşama göz at'**
-  String get todayFlowSeeTonight;
-
-  /// No description provided for @todayFlowShortJourney.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yolculuk'**
-  String get todayFlowShortJourney;
-
-  /// No description provided for @todayFlowJourney.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yolculuk · {title}'**
-  String todayFlowJourney(String title);
-
-  /// No description provided for @todayFlowSeeJourney.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu arada yolculuk adımına göz at'**
-  String get todayFlowSeeJourney;
-
   /// No description provided for @todayTopicLine.
   ///
   /// In tr, this message translates to:
@@ -11631,32 +9861,8 @@ abstract class AppLocalizations {
   /// No description provided for @todayJourneyEyebrow.
   ///
   /// In tr, this message translates to:
-  /// **'Yolculuktan bir adım'**
+  /// **'Yolculuk'**
   String get todayJourneyEyebrow;
-
-  /// No description provided for @todayJourneyStart.
-  ///
-  /// In tr, this message translates to:
-  /// **'Adıma geç'**
-  String get todayJourneyStart;
-
-  /// No description provided for @todayJourneyFresh.
-  ///
-  /// In tr, this message translates to:
-  /// **'{minutes} dk · tek soru'**
-  String todayJourneyFresh(int minutes);
-
-  /// No description provided for @todayJourneyOpened.
-  ///
-  /// In tr, this message translates to:
-  /// **'Birlikte açtınız'**
-  String get todayJourneyOpened;
-
-  /// No description provided for @todayJourneyPartner.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name} cevapladı · sıra sende'**
-  String todayJourneyPartner(String name);
 
   /// No description provided for @quizTitle.
   ///
@@ -11697,7 +9903,7 @@ abstract class AppLocalizations {
   /// No description provided for @quizProgress.
   ///
   /// In tr, this message translates to:
-  /// **'{played}/{total} eşleşme'**
+  /// **'{played}/{total}'**
   String quizProgress(int played, int total);
 
   /// No description provided for @quizFinal.
@@ -11751,7 +9957,7 @@ abstract class AppLocalizations {
   /// No description provided for @quizHow.
   ///
   /// In tr, this message translates to:
-  /// **'Her eşleşmede iki seçenek var. İkiniz aynısını seçince o seçenek bir sonraki tura geçer; ayrı düşerseniz biraz konuşup birlikte karar verirsiniz.'**
+  /// **'İkiniz aynısını seçince o seçenek kalır; ayrı düşerseniz konuşup karar verirsiniz.'**
   String get quizHow;
 
   /// No description provided for @quizReady.
@@ -11763,13 +9969,13 @@ abstract class AppLocalizations {
   /// No description provided for @quizReadyWaiting.
   ///
   /// In tr, this message translates to:
-  /// **'Sen hazırsın; {name} hazır olunca başlıyor.'**
+  /// **'{name} hazır olunca başlıyor.'**
   String quizReadyWaiting(String name);
 
   /// No description provided for @quizApart.
   ///
   /// In tr, this message translates to:
-  /// **'Ayrı düştünüz. Biraz konuşunca biriniz fikrini değiştirebilir; isterseniz yazı tura da olur.'**
+  /// **'Ayrı düştünüz. Yazı tura da olur.'**
   String get quizApart;
 
   /// No description provided for @quizWaitingPick.
@@ -11787,7 +9993,7 @@ abstract class AppLocalizations {
   /// No description provided for @quizPickHint.
   ///
   /// In tr, this message translates to:
-  /// **'Hangisi sizin için daha önemli? Seçtiğin kartta yüzün belirir.'**
+  /// **'Hangisi daha önemli?'**
   String get quizPickHint;
 
   /// No description provided for @quizVs.
@@ -11805,7 +10011,7 @@ abstract class AppLocalizations {
   /// No description provided for @quizChampionBody.
   ///
   /// In tr, this message translates to:
-  /// **'İkinizin birlikte seçtiği. Neden bu olduğunu konuşmak ister misiniz?'**
+  /// **'İkiniz birlikte seçtiniz.'**
   String get quizChampionBody;
 
   /// No description provided for @quizEntryAgain.
@@ -11823,13 +10029,13 @@ abstract class AppLocalizations {
   /// No description provided for @quizEntryContinue.
   ///
   /// In tr, this message translates to:
-  /// **'Yarım kalan quiziniz kaldığı yerden devam ediyor.'**
+  /// **'Kaldığınız yerden devam.'**
   String get quizEntryContinue;
 
   /// No description provided for @quizEntryLine.
   ///
   /// In tr, this message translates to:
-  /// **'İki seçenek, tek kazanan. Her turu ikiniz birlikte seçiyorsunuz.'**
+  /// **'İki seçenek, tek kazanan.'**
   String get quizEntryLine;
 
   /// No description provided for @quizInvitedBy.
@@ -11856,17 +10062,17 @@ abstract class AppLocalizations {
   /// **'Bunu bir zaman kapsülüne koymak ister misin?'**
   String get capsuleNudgeTitle;
 
+  /// No description provided for @capsuleNudgeToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünü kapsüle koyalım mı?'**
+  String get capsuleNudgeToday;
+
   /// No description provided for @capsuleNudgeQuiz.
   ///
   /// In tr, this message translates to:
   /// **'Bu haftanın seçimini kapsülü açtığınız gün okumak çok tatlı olur.'**
   String get capsuleNudgeQuiz;
-
-  /// No description provided for @capsuleNudgeBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Az önce paylaştıklarınız tazeyken gelecekteki ikinize birkaç satır yazmaya ne dersin?'**
-  String get capsuleNudgeBody;
 
   /// No description provided for @capsuleNudgeTopic.
   ///
@@ -11901,7 +10107,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayTomorrowTopic.
   ///
   /// In tr, this message translates to:
-  /// **'Yarın <i>yeni bir konu</i>. Yeni bir tur sizi bekliyor.'**
+  /// **'Yarın <i>yeni bir konu</i> var.'**
   String get todayTomorrowTopic;
 
   /// No description provided for @quizCoin.
@@ -11970,18 +10176,6 @@ abstract class AppLocalizations {
   /// **'Ayrı yerlerdeyseniz telefonda konuşarak oynamak çok daha keyifli.'**
   String get quizApartHint;
 
-  /// No description provided for @todayFlowWarmupContinue.
-  ///
-  /// In tr, this message translates to:
-  /// **'Isınmayı bitir · {done}/{total}'**
-  String todayFlowWarmupContinue(int done, int total);
-
-  /// No description provided for @todayNextJourney.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sırada: yolculuktan bir adım'**
-  String get todayNextJourney;
-
   /// No description provided for @settingsSceneFigures.
   ///
   /// In tr, this message translates to:
@@ -11997,7 +10191,7 @@ abstract class AppLocalizations {
   /// No description provided for @quizChampionCoin.
   ///
   /// In tr, this message translates to:
-  /// **'Finali yazı tura seçti. Sizce doğru mu seçti?'**
+  /// **'Finali yazı tura belirledi.'**
   String get quizChampionCoin;
 
   /// No description provided for @boardTitle.
@@ -12009,7 +10203,7 @@ abstract class AppLocalizations {
   /// No description provided for @boardEntryLine.
   ///
   /// In tr, this message translates to:
-  /// **'İkiniz için bir masa oyunu: zar, kart ve biraz cesaret.'**
+  /// **'Zarlı, kartlı bir masa oyunu'**
   String get boardEntryLine;
 
   /// No description provided for @boardLocalLine.
@@ -12039,7 +10233,7 @@ abstract class AppLocalizations {
   /// No description provided for @boardIntro.
   ///
   /// In tr, this message translates to:
-  /// **'Zar atılır, taş ilerler. Her karede iki seçenek çıkar; biri seçilir, yapılır, puanı yazılır.'**
+  /// **'Her karede iki seçenek var; birini seçip yaparsınız.'**
   String get boardIntro;
 
   /// No description provided for @boardLength.
@@ -12075,7 +10269,7 @@ abstract class AppLocalizations {
   /// No description provided for @boardConsent.
   ///
   /// In tr, this message translates to:
-  /// **'Pas her zaman var; oyun istendiği an biter.'**
+  /// **'Her zaman pas geçebilir, oyunu istediğiniz an bitirebilirsiniz.'**
   String get boardConsent;
 
   /// No description provided for @boardTurnNow.
@@ -12291,13 +10485,13 @@ abstract class AppLocalizations {
   /// No description provided for @boardLeaveTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Oyunu bitir?'**
+  /// **'Oyun bitsin mi?'**
   String get boardLeaveTitle;
 
   /// No description provided for @boardLeaveBody.
   ///
   /// In tr, this message translates to:
-  /// **'Oyun ikiniz için de biter. İstediğiniz zaman yenisini kurabilirsiniz.'**
+  /// **'Oyun ikiniz için de biter.'**
   String get boardLeaveBody;
 
   /// No description provided for @boardLeaveConfirm.
@@ -12353,12 +10547,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'+{points} puan'**
   String boardPoints(int points);
-
-  /// No description provided for @boardPickedDone.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yaptık'**
-  String get boardPickedDone;
 
   /// No description provided for @boardPickFirst.
   ///
@@ -12455,6 +10643,72 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Pozisyon {n}'**
   String boardPozLabel(int n);
+
+  /// No description provided for @todayFlowBothIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkiniz de cevapladınız'**
+  String get todayFlowBothIn;
+
+  /// No description provided for @todayFlowWarmupFinish.
+  ///
+  /// In tr, this message translates to:
+  /// **'Isınmayı bitir'**
+  String get todayFlowWarmupFinish;
+
+  /// No description provided for @bondWhyNearDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sırada {stage} aşaması var.'**
+  String bondWhyNearDetail(String stage);
+
+  /// No description provided for @konusRowPartnerAnswered.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} cevapladı'**
+  String konusRowPartnerAnswered(String name);
+
+  /// No description provided for @konusRowYouAnswered.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen cevapladın'**
+  String get konusRowYouAnswered;
+
+  /// No description provided for @bizBadgesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rozetlerimiz'**
+  String get bizBadgesTitle;
+
+  /// No description provided for @bizForUsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bizim için'**
+  String get bizForUsTitle;
+
+  /// No description provided for @bizBadgesCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{{count} rozet}}'**
+  String bizBadgesCount(int count);
+
+  /// No description provided for @bizBadgeSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'{topic} rozeti, {stage} aşaması'**
+  String bizBadgeSemantics(String topic, String stage);
+
+  /// No description provided for @bizBadgeAnswered.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{Bu konuda {count} soruyu birlikte cevapladınız.}}'**
+  String bizBadgeAnswered(int count);
+
+  /// No description provided for @celebrateDayDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünü birlikte tamamladınız'**
+  String get celebrateDayDone;
 }
 
 class _AppLocalizationsDelegate

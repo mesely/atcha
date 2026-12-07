@@ -95,7 +95,7 @@ Deno.test('push-dispatch: renders localized copy from kind + first name; data is
   const byToken = Object.fromEntries(sender.sent.map((m) => [m.token, m]));
   assertEquals(
     byToken['tok-tr'].body,
-    'Hilal cevabını bıraktı. Sen de cevaplayınca ikinizinki birlikte açılacak.',
+    'Hilal bugünün sorusunu cevapladı.',
   );
   assertEquals(byToken['tok-en'].body, 'Hilal left their answer. Answer too and both open together.');
   assertEquals(sender.sent.filter((m) => m.kind === 'daily_ready').map((m) => m.body), [
@@ -219,7 +219,7 @@ Deno.test('push-dispatch: end-to-end with the FCM v1 client (OAuth + UNREGISTERE
     target_id: '',
   });
   assertEquals(sends[1].notification, {
-    body: 'Hilal cevabını bıraktı. Sen de cevaplayınca ikinizinki birlikte açılacak.',
+    body: 'Hilal bugünün sorusunu cevapladı.',
   });
   const dump = JSON.stringify(log.lines);
   assert(!dump.includes('live') && !dump.includes('Hilal'), 'no tokens or names in logs');

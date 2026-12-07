@@ -221,14 +221,6 @@ class _SoloRoundScreenState extends ConsumerState<SoloRoundScreen> {
             textScaler: AtchaType.displayScaler(context),
           ),
         ),
-        const SizedBox(height: 10),
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 320),
-          child: Text(
-            l10n.soloOneAnswersThenHands,
-            style: AtType.small.copyWith(color: at.ivory2),
-          ),
-        ),
         SizedBox(height: bust ? 84 : 28),
         AtPaper(
           padding: const EdgeInsets.fromLTRB(22, 24, 22, 24),
@@ -305,20 +297,6 @@ class _SoloRoundScreenState extends ConsumerState<SoloRoundScreen> {
             textAlign: TextAlign.center,
             style: AtType.h2.copyWith(color: at.ivory),
             textScaler: AtchaType.displayScaler(context),
-          ),
-        ),
-        const SizedBox(height: 10),
-        Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 320),
-            child: Text(
-              l10n.soloSAnswersStayClosed(
-                _first,
-                turkishCase(_first, TurkishCase.genitive),
-              ),
-              textAlign: TextAlign.center,
-              style: AtType.small.copyWith(color: at.ivory2),
-            ),
           ),
         ),
       ],
@@ -412,28 +390,14 @@ class _SoloRoundScreenState extends ConsumerState<SoloRoundScreen> {
           ),
         ),
         const SizedBox(height: 22),
-        // Here the partner's own phone matters: say so, once.
-        AtFelt(
-          flat: true,
-          radius: 20,
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l10n.soloOncePartnerLinksFrom,
-                style: AtType.small.copyWith(color: at.ivory2),
-              ),
-              const SizedBox(height: 16),
-              AtButton(
-                label: l10n.soloInvitePartner,
-                kind: AtButtonKind.hue,
-                hue: AtHue.cini,
-                small: true,
-                expand: false,
-                onPressed: () => unawaited(context.push(Routes.connect)),
-              ),
-            ],
+        Center(
+          child: AtButton(
+            label: l10n.soloInvitePartner,
+            kind: AtButtonKind.hue,
+            hue: AtHue.cini,
+            small: true,
+            expand: false,
+            onPressed: () => unawaited(context.push(Routes.connect)),
           ),
         ),
       ],
@@ -564,7 +528,6 @@ class SoloGamesShelf extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (games.isEmpty) return const SizedBox.shrink();
-    final at = context.at;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -573,11 +536,7 @@ class SoloGamesShelf extends StatelessWidget {
           top: 0,
           bottom: 6,
         ),
-        Text(
-          context.l10n.soloSideBySideTake,
-          style: AtType.small.copyWith(color: at.ivory2),
-        ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 4),
         for (final (i, (id, title)) in games.indexed)
           Builder(
             builder: (context) {

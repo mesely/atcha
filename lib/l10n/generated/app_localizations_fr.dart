@@ -263,9 +263,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get commonLoading => 'Chargement';
 
   @override
-  String get commonSkipForNow => 'Plus tard';
-
-  @override
   String get navToday => 'Aujourd’hui';
 
   @override
@@ -292,9 +289,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get revealCompleted => 'Réponses dévoilées';
-
-  @override
-  String get reactionMeToo => 'Moi aussi';
 
   @override
   String get statusSending => 'Envoi en cours';
@@ -830,28 +824,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get todayAnswer => 'Répondre';
 
   @override
-  String get todaySoloAnsweredCopy =>
-      'Ta réponse est enregistrée. Vous l’ouvrirez ensemble quand ta moitié vous aura rejoints.';
-
-  @override
-  String todayPartnerAnsweredCopy(String name) {
-    return '$name a répondu. Dès que ta réponse arrive, les deux s’ouvrent ensemble.';
+  String lockedPartnerToo(String name, String too) {
+    return '$name $too cevapladı.';
   }
 
   @override
-  String todayAlmostCopy(String name) {
-    return '$name a répondu. Dès que ta réponse arrive, les deux s’ouvrent ensemble.';
-  }
+  String get answerScaleMiddle => 'Tam ortada';
 
   @override
   String get todayReveal => 'Ouvrir les réponses';
-
-  @override
-  String get todayReact => 'Réagir';
-
-  @override
-  String get todayReactedCopy =>
-      'C’est tout pour aujourd’hui. Une nouvelle question demain.';
 
   @override
   String get todayInvite => 'Invite ta moitié';
@@ -861,15 +842,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get todayEmptyBody => 'Elle sera là dans un instant.';
-
-  @override
-  String answerPrivacy(String name) {
-    return 'Ta réponse reste cachée jusqu’à ce que $name réponde aussi.';
-  }
-
-  @override
-  String get answerPrivacySolo =>
-      'Ta réponse reste cachée jusqu’à ce que ta moitié vous rejoigne et réponde.';
 
   @override
   String get answerTextHint => 'Écris ce qui te vient…';
@@ -904,9 +876,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get revealAddNote => 'Ajouter une note';
-
-  @override
   String get openTitle => 'Questions ouvertes';
 
   @override
@@ -939,9 +908,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le lien est peut-être ancien ou erroné. La question du jour t’attend.';
 
   @override
-  String get todayViewAnswers => 'Voir les réponses';
-
-  @override
   String quoted(String text) {
     return '« $text »';
   }
@@ -958,17 +924,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get playStart => 'Jouer';
-
-  @override
-  String playRoundSize(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count questions',
-      one: '$count question',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get playLockedPremium => 'Atcha+';
@@ -994,7 +949,39 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gamePackLockedHint => 'Avec Atcha+';
 
   @override
-  String get gameStart => 'Commencer';
+  String get gameLinePredict =>
+      'İkiniz de kendinizi anlatırsınız; farklar sohbeti açar.';
+
+  @override
+  String get gameLineWhoMore =>
+      'Sen mi, o mu? İkiniz de seçersiniz, sonra yan yana bakarsınız.';
+
+  @override
+  String get gameLineThisOrThat => 'Hızlı ikilikler. Aynı tarafta mısınız?';
+
+  @override
+  String get gameLineWouldYouRather =>
+      'İki seçenek, bir tercih. Asıl sohbet, nedeninde.';
+
+  @override
+  String get gameLineWhatWouldYouDo =>
+      'Küçük senaryolar. İkiniz de kendi yolunuzu seçersiniz, sonra karşılaştırırsınız.';
+
+  @override
+  String get gameLineHizliTur =>
+      'Hızlı ikilikler; ilk aklınıza gelen en doğrusu.';
+
+  @override
+  String get gameLineRedGreen =>
+      'Durumlar ve bayraklar: kırmızı, gri ya da yeşil. Asıl mesele, nedeni.';
+
+  @override
+  String get gameLineBizeGore =>
+      'Her durum için karar sizin: bize uyar mı, konuşalım mı, yoksa bize göre değil mi?';
+
+  @override
+  String get gameLineFarkEttim =>
+      'Onda fark ettiğin güzel bir şey ve bunun onun hakkında söyledikleri.';
 
   @override
   String get gameFreeLimitAction => 'Voir Atcha+';
@@ -1022,16 +1009,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionSend => 'Envoyer';
 
   @override
-  String get sessionPrivacy =>
-      'Tes réponses restent cachées jusqu’à ce que vous ayez terminé tous les deux.';
-
-  @override
   String get sessionWaitingTitle => 'Ta manche est terminée.';
-
-  @override
-  String sessionWaitingBody(String name) {
-    return 'C’est au tour de $name. Ensuite, les résultats s’ouvriront pour vous deux.';
-  }
 
   @override
   String sessionPartnerProgress(int done, int total, String name) {
@@ -1045,11 +1023,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionSending => 'Envoi en cours';
 
   @override
-  String get sessionQueued =>
-      'Sera envoyé dès que tu seras de nouveau en ligne';
-
-  @override
-  String get sessionPlayAgain => 'Encore une manche';
+  String get answerQueuedOffline => 'Bağlantı gelince gönderilir';
 
   @override
   String get sessionNotFoundTitle => 'Impossible d’ouvrir cette manche.';
@@ -1068,10 +1042,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ideasTitle => 'Idées de rendez-vous';
-
-  @override
-  String get ideasLead =>
-      'Des petites choses à faire ensemble. À vous de choisir où et quand.';
 
   @override
   String get ideasPlaceAll => 'Toutes';
@@ -1391,9 +1361,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get datesLoadErrorTitle => 'Impossible de charger les dates.';
 
   @override
-  String get usAddMemory => 'Ajouter un souvenir';
-
-  @override
   String get usDatesLink => 'Dates importantes';
 
   @override
@@ -1406,9 +1373,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get premiumEyebrow => 'Atcha+';
-
-  @override
-  String get premiumTitle => 'Encore plus de vous, ensemble.';
 
   @override
   String get premiumLead =>
@@ -1462,9 +1426,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get premiumNothingToRestore => 'Aucun abonnement à restaurer.';
-
-  @override
-  String get premiumActiveTitle => 'Atcha+ est actif.';
 
   @override
   String get premiumActiveByMe => 'Tu as activé Atcha+ pour vous deux.';
@@ -1541,9 +1502,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsUnlinked => 'Déconnecté·e.';
 
   @override
-  String get settingsSectionQuestions => 'Questions';
-
-  @override
   String get settingsFlirty => 'Questions coquines';
 
   @override
@@ -1579,9 +1537,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsPremiumOn => 'Actif';
-
-  @override
-  String get settingsSectionData => 'Confidentialité et données';
 
   @override
   String get settingsExport => 'Télécharger mes données';
@@ -1665,18 +1620,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get faceOr => 'ou';
 
   @override
-  String get faceChallengeThen => 'Puis écris';
-
-  @override
-  String get faceConversationHint =>
-      'Écrivez d’abord, puis parlez-en face à face.';
-
-  @override
-  String todayGreeting(String greeting, String name) {
-    return '$greeting, $name';
-  }
-
-  @override
   String get todayGreetingMorning => 'Bonjour';
 
   @override
@@ -1687,47 +1630,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get todayGreetingNight => 'Bonne nuit';
-
-  @override
-  String get presenceNeither => 'Vous attend tous les deux';
-
-  @override
-  String presencePartnerAnswered(String name) {
-    return '$name a répondu, à toi';
-  }
-
-  @override
-  String presenceYouAnswered(String name) {
-    return 'S’ouvre dès que $name répond';
-  }
-
-  @override
-  String get presenceAlmost =>
-      'La tienne arrive ; ensuite, les deux s’ouvrent ensemble';
-
-  @override
-  String get presenceBoth =>
-      'Vous avez répondu tous les deux. Ouvrez-les ensemble.';
-
-  @override
-  String get presenceRevealed =>
-      'Les réponses sont ouvertes. Laisse une réaction.';
-
-  @override
-  String get presenceSolo =>
-      'Vous l’ouvrirez ensemble quand ta moitié vous aura rejoints';
-
-  @override
-  String get presenceSoloSealed =>
-      'Scellée ; vous l’ouvrirez ensemble quand ta moitié vous aura rejoints';
-
-  @override
-  String get sealedYours => 'Ta réponse est scellée';
-
-  @override
-  String sealedTheirs(String name) {
-    return '$name a scellé sa réponse';
-  }
 
   @override
   String get voicesSame => 'Même choix';
@@ -1743,11 +1645,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get roundOr => 'ou';
-
-  @override
-  String roundPartnerNotStarted(String name) {
-    return '$name n’a pas encore commencé';
-  }
 
   @override
   String roundPartnerProgress(int done, int total, String name) {
@@ -1767,9 +1664,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Touche ou glisse ; on passe à la suite dès que tu choisis';
 
   @override
-  String get roundWhoHint => 'Choisis l’un de vous deux';
-
-  @override
   String get roundFlagAsk => 'Pour toi, c’est quoi ?';
 
   @override
@@ -1779,30 +1673,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get roundScenarioYou => 'Que ferais-tu ?';
-
-  @override
-  String roundSealedCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count réponses scellées',
-      one: '$count réponse scellée',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get roundSealedNote =>
-      'Elles s’ouvrent quand vous avez fini tous les deux.';
-
-  @override
-  String get deckOpen => 'Retourner la carte';
-
-  @override
-  String get deckNext => 'Carte suivante';
-
-  @override
-  String get deckToSummary => 'Qu’avons-nous découvert ?';
 
   @override
   String get scalePickHint => 'Choisis le point le plus proche de toi';
@@ -1817,13 +1687,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lockedYourCopy => 'Ta réponse';
 
   @override
-  String get readyMoment => 'Les deux enveloppes sont là.';
-
-  @override
-  String get readyLead =>
-      'Vous avez répondu tous les deux. Ouvrez-les ensemble, au même moment si vous êtes côte à côte.';
-
-  @override
   String get askTitle => 'Pose ta propre question';
 
   @override
@@ -1833,23 +1696,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String introWithPartner(String name) {
     return 'Avec $name';
   }
-
-  @override
-  String get introSecret =>
-      'Ton choix reste caché ; ensuite, c’est au tour de ta moitié.';
-
-  @override
-  String get introTot1 =>
-      'Manche rapide : touche ou glisse, et on passe à la suite.';
-
-  @override
-  String get introWho2 => 'Allez-vous désigner la même personne ?';
-
-  @override
-  String get introFlags2 => 'Rouge ou vert ? Plante ton drapeau.';
-
-  @override
-  String get gamePackMixedShort => 'Un peu de tout';
 
   @override
   String get introStepYouAnswer => 'Tu réponds';
@@ -1938,34 +1784,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get savedMore => 'Afficher plus';
 
   @override
-  String get todayTogetherTitle => 'Un peu plus de nous';
-
-  @override
   String get playHubGuidesTitle => 'Parcours';
-
-  @override
-  String get playHubGuidesSubtitle => 'Sans se presser, pas à pas, ensemble';
-
-  @override
-  String get playHubIdeasSubtitle => 'Des petites choses à faire ensemble';
-
-  @override
-  String playHubIdeasMore(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '+$count idées',
-      one: '+$count idée',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get playHubAskTitle => 'Pose ta propre question';
-
-  @override
-  String get playHubAskBody =>
-      'Écris la question qui te trotte dans la tête. Elle s’ouvre quand vous avez répondu tous les deux.';
 
   @override
   String get playHubSoloEyebrow => 'D’abord, invite';
@@ -1989,22 +1808,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get guideCategoryRitual => 'Rituel';
 
   @override
-  String guideMinutes(int count) {
-    return '$count min';
-  }
-
-  @override
-  String guideStepCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count étapes',
-      one: '$count étape',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get guideCompletedBadge => 'Terminé';
 
   @override
@@ -2012,10 +1815,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guidesTitle => 'Parcours';
-
-  @override
-  String get guidesLead =>
-      'De courtes discussions et de petits rituels à faire ensemble, sans se presser. Chacun dure 5 à 15 minutes.';
 
   @override
   String get guidesFeaturedEyebrow => 'Pour ce soir';
@@ -2046,8 +1845,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get guideStepAnswer => 'Répondez tous les deux';
 
   @override
-  String get guideStepAnswerHint =>
-      'Les réponses s’ouvrent une fois que vous avez écrit tous les deux.';
+  String get guideStepAnswerMore => 'Cevaplar birlikte açılır';
+
+  @override
+  String get guideStepReadHint => 'Kısa bir yazı';
+
+  @override
+  String guideStepQuestion(String n) {
+    String _temp0 = intl.Intl.selectLogic(n, {
+      '1': 'İlk soru',
+      '2': 'İkinci soru',
+      '3': 'Üçüncü soru',
+      '4': 'Dördüncü soru',
+      '5': 'Beşinci soru',
+      'other': 'Bir soru daha',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String guideSealedTurn(String nameAt) {
+    return 'Sıra $nameAt';
+  }
 
   @override
   String get guideStart => 'Commencer le parcours';
@@ -2057,10 +1876,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guideUnlock => 'Débloquer avec Atcha+';
-
-  @override
-  String get guideLockedNote =>
-      'Les parcours se débloquent avec Atcha+ : de dire merci à l’après-dispute, tous.';
 
   @override
   String get guideToneTitle => 'Les questions coquines sont désactivées.';
@@ -2080,11 +1895,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guideBackToGuides => 'Retour aux parcours';
-
-  @override
-  String guideSessionProgress(int index, int total) {
-    return '$index/$total';
-  }
 
   @override
   String guideSessionProgressSemantics(int index, int total) {
@@ -2127,57 +1937,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get guideSealedTitle => 'Ta réponse est scellée.';
 
   @override
-  String guideSealedBody(String name) {
-    return 'Quand $name répondra, vous la verrez tous les deux. En attendant, tu peux continuer.';
-  }
-
-  @override
   String get guideReadyTitle => 'Vous avez répondu tous les deux.';
-
-  @override
-  String get guideReadyBody =>
-      'Ouvrez les réponses ensemble quand vous êtes prêts.';
 
   @override
   String get guideReveal => 'Ouvrir les réponses';
 
   @override
-  String get guideSave => 'Enregistrer';
-
-  @override
-  String get guideSaved => 'Enregistré';
-
-  @override
   String get guideDoneTitle => 'Vous l’avez terminé ensemble.';
-
-  @override
-  String guideDoneBody(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          '$count réponses ouvertes ensemble. Ce que vous avez enregistré vous attend dans Nous.',
-      one:
-          '$count réponse ouverte ensemble. Ce que vous avez enregistré vous attend dans Nous.',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get guideWaitingTitle => 'Ta part est faite.';
 
   @override
-  String guideWaitingBody(String name) {
-    return 'Quand $name aura terminé, les réponses s’ouvriront pour vous deux.';
-  }
-
-  @override
   String guidePartnerProgress(String name, int done, int total) {
     return '$name · $done/$total';
   }
-
-  @override
-  String get guideBackToPlay => 'Retour à Jouer';
 
   @override
   String get guideAnswersTitle => 'Vos réponses';
@@ -2186,30 +1960,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get themesTitle => 'Thèmes';
 
   @override
-  String get themesLead =>
-      'Choisissez un thème et explorez-le de plus près avec des jeux et des parcours.';
-
-  @override
   String get themesLoadErrorTitle => 'Impossible de charger les thèmes.';
 
   @override
-  String get themePlayAsTitle => 'Jouez ce thème en';
-
-  @override
-  String get themeFullRound => 'Manche complète';
-
-  @override
-  String get themeShortRound => 'Manche courte';
-
-  @override
-  String get themeGuidesTitle => 'Parcours de ce thème';
-
-  @override
   String get themeLockedTitle => 'Ce thème fait partie d’Atcha+.';
-
-  @override
-  String get themeLockedBody =>
-      'Avec Atcha+, tous les thèmes, jeux et parcours s’ouvrent pour vous deux.';
 
   @override
   String get themeNotFoundTitle => 'Ce thème n’existe plus.';
@@ -2222,9 +1976,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ideasShortShelf => 'Court et doux';
-
-  @override
-  String get ideasShortShelfSubtitle => 'Moins d’une heure';
 
   @override
   String get ideasSavedShelf => 'Vos idées enregistrées';
@@ -2241,16 +1992,6 @@ class AppLocalizationsFr extends AppLocalizations {
       one: '$count idée',
     );
     return '$_temp0';
-  }
-
-  @override
-  String ideasMinutes(int count) {
-    return '$count min';
-  }
-
-  @override
-  String ideasHours(int count) {
-    return '$count h';
   }
 
   @override
@@ -2315,9 +2056,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Quand ta moitié vous aura rejoints, les questions feront l’aller-retour entre vous deux.';
 
   @override
-  String get memoriesTitle => 'Votre historique';
-
-  @override
   String memoriesCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2340,13 +2078,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get memoriesOnlyYou => 'Visibles par vous deux seulement';
-
-  @override
   String get memoriesAdd => 'Ajouter un souvenir';
-
-  @override
-  String get memoriesEmptyTitle => 'Gardez ensemble votre premier souvenir.';
 
   @override
   String get memoriesEmptyBody =>
@@ -2382,11 +2114,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get memoryOpenPhotos => 'Ouvrir les photos en plein écran';
 
   @override
-  String usSinceDate(String date) {
-    return 'Depuis le $date';
-  }
-
-  @override
   String get usUpcomingTitle => 'Bientôt';
 
   @override
@@ -2398,9 +2125,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get usDatesEmptyAction => 'Ajouter une date';
-
-  @override
-  String get usDateAdd => 'Nouvelle date';
 
   @override
   String usCountdownDays(int count) {
@@ -2429,60 +2153,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get usMemoriesEmptyTitle => 'Votre premier souvenir vivra ici';
-
-  @override
-  String get usMemoriesEmptyBody =>
-      'Une photo, un lieu, une phrase. Ce que vous gardez n’est visible que par vous deux.';
-
-  @override
-  String usInsightsAnsweredLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'questions répondues ensemble',
-      one: 'question répondue ensemble',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get usInsightsEarly =>
-      'Répondez encore à quelques questions ensemble et de petites notes sur vous deux apparaîtront ici.';
-
-  @override
   String get timelineGuide => 'Parcours';
 
   @override
   String get timelineAsk => 'Votre propre question';
-
-  @override
-  String insightsMonthDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Ce mois-ci, vous avez répondu tous les deux $count jours.',
-      one: 'Ce mois-ci, vous avez répondu tous les deux $count jour.',
-      zero: 'La première réponse commune du mois vous attend.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String insightsThemesThisMonth(String pack) {
-    return 'Ce mois-ci, vous avez surtout parlé de $pack.';
-  }
-
-  @override
-  String insightsLearnedSentence(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Vous avez appris $count nouvelles choses l’un sur l’autre.',
-      one: 'Vous avez appris $count nouvelle chose l’un sur l’autre.',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get savedUnsave => 'Retirer des enregistrées';
@@ -2561,15 +2235,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lockedWaitPlayTitle => 'Un jeu à deux';
 
   @override
-  String get lockedWaitPlayBody =>
-      'Lance une petite manche ; ta moitié jouera quand ce sera son tour.';
-
-  @override
   String get lockedWaitMemoryTitle => 'Ajoute un souvenir';
-
-  @override
-  String get lockedWaitMemoryBody =>
-      'Qu’une photo d’aujourd’hui reste dans votre histoire.';
 
   @override
   String get premiumForBoth => 'Un seul abonnement, pour vous deux.';
@@ -2622,34 +2288,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsHeaderEdit => 'Modifier ton profil';
 
   @override
-  String settingsCoupleNames(String you, String partner) {
-    return '$you & $partner';
-  }
-
-  @override
   String get settingsSectionRelationship => 'Votre relation';
 
   @override
   String get settingsSectionAccount => 'Compte';
 
   @override
-  String get settingsNotifSummaryAsk => 'Pas encore autorisées';
-
-  @override
   String get settingsFlirtyExplain =>
       'Ton choix reste privé. Si l’un de vous les désactive, les questions coquines s’arrêtent pour vous deux.';
-
-  @override
-  String get settingsFlirtyYou => 'Toi';
-
-  @override
-  String get settingsFlirtyStateOn => 'Activées';
-
-  @override
-  String get settingsFlirtyStateOff => 'Désactivées';
-
-  @override
-  String get settingsFlirtyStateHidden => 'Privé';
 
   @override
   String get settingsLicenses => 'Licences et remerciements';
@@ -2728,15 +2374,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get profileSectionAbout => 'À propos de toi';
 
   @override
-  String get notifLead =>
-      'Seulement ce qui compte pour vous deux. Le reste reste silencieux.';
-
-  @override
   String get notifGrantedTitle => 'Activées sur ce téléphone';
-
-  @override
-  String get notifGrantedDetail =>
-      'Choisis ci-dessous celles que tu veux recevoir.';
 
   @override
   String get notifDeniedNote =>
@@ -2758,9 +2396,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get connectedNextUs =>
       'Vos souvenirs et vos dates se rassembleront dans Nous';
-
-  @override
-  String get settingsSectionAppearance => 'Apparence';
 
   @override
   String get settingsThemeRed => 'Bordeaux';
@@ -2883,9 +2518,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get discussPartnerPendingShort => 'en attente';
-
-  @override
   String get discussSame => 'Vous êtes sur la même longueur d’onde';
 
   @override
@@ -2916,13 +2548,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get discussSend => 'Envoyer';
 
   @override
-  String get discussSaved => 'Enregistrées';
-
-  @override
-  String get discussSubtitle =>
-      'Ce à quoi vous avez répondu ensemble, et ce que vous en avez dit.';
-
-  @override
   String get discussFilterAll => 'Tout';
 
   @override
@@ -2933,27 +2558,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get discussFilterGames => 'Jeux';
-
-  @override
-  String get discussEmptyTitle => 'Rien ici pour l’instant';
-
-  @override
-  String get discussEmptyBody =>
-      'Répondez à la question du jour : elle apparaîtra ici, prête à en parler.';
-
-  @override
-  String get discussEmptyFilteredBody => 'Rien de ce type pour l’instant.';
-
-  @override
-  String discussMessageCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count messages',
-      one: '$count message',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get todayQuizLabel => 'Quiz du jour';
@@ -2968,32 +2572,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get todayRoundDone => 'Résultats ouverts';
-
-  @override
-  String get todayRoundNeedsPartner =>
-      'Quand ta moitié vous aura rejoints, un quiz et un jeu vous attendront ici chaque jour.';
-
-  @override
-  String get todayRoundNone =>
-      'Rien n’a pu être préparé aujourd’hui. Il y a plus dans Explorer.';
-
-  @override
-  String get introSideBySide =>
-      'Chacun répond pour soi ; à la fin, vous voyez tout côte à côte.';
-
-  @override
-  String get exploreQuizzesTitle => 'Quiz';
-
-  @override
-  String get exploreQuizzesSubtitle =>
-      'Cinq questions chacun. À la fin, vos réponses côte à côte.';
-
-  @override
-  String get exploreGamesTitle => 'Jeux';
-
-  @override
-  String get exploreGamesSubtitle =>
-      'Cinq choix rapides. Serez-vous du même côté ?';
 
   @override
   String get bizPremiumTitle => 'Atcha+';
@@ -3067,9 +2645,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get waitingRoomTitle => 'Ta part est faite';
-
-  @override
   String waitingRoomBody(String name) {
     return 'Quand $name vous rejoindra, vos réponses s’ouvriront ensemble. En attendant :';
   }
@@ -3077,10 +2652,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get waitingRoomBodyAnonymous =>
       'Quand ta moitié vous rejoindra, vos réponses s’ouvriront ensemble. En attendant :';
-
-  @override
-  String get waitingRoomAnswerFirst =>
-      'Laisse d’abord ta réponse à la question du jour ; elle s’ouvrira avec celle de ta moitié quand elle vous rejoindra.';
 
   @override
   String get waitingRoomShare => 'Partager ton invitation';
@@ -3162,29 +2733,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Nous n’avons pas relié cette question à une étude ; elle est là pour discuter et se faire plaisir.';
 
   @override
-  String revealBridge(String followup) {
-    String _temp0 = intl.Intl.selectLogic(followup, {
-      'capitalize':
-          'Savourez la bonne nouvelle : quel a été le meilleur moment ?',
-      'validate': 'Avant de résoudre quoi que ce soit : dis en une phrase ce que tu as compris.',
-      'curiosity': 'Curieux·se de savoir pourquoi ce choix ?',
-      'action': 'Envie d’en faire un petit pas cette semaine ?',
-      'other': '',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String get microUnderstood => 'Je te comprends';
-
-  @override
   String get microDidntKnow => 'Je ne le savais pas';
-
-  @override
-  String get microCurious => 'Dis-m’en plus';
-
-  @override
-  String get microFeelsGood => 'Ça m’a fait du bien';
 
   @override
   String get microSent => 'Envoyé dans votre discussion';
@@ -3204,10 +2753,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get premiumFreeTitle => 'Toujours gratuit';
 
   @override
-  String get premiumFreeList =>
-      'Une expérience d’Aujourd’hui chaque jour · Le jeu de la semaine · Discussion et toutes vos conversations · Souvenirs et photos · Il y a un an · Jours importants et vos plans · Notre année et la Capsule temporelle · Personnalisation, sécurité et réglages du compte · Export de tes données';
-
-  @override
   String premiumYearlyRenewal(String price, String date) {
     return '$price au total, une fois par an. Si tu commences aujourd’hui, il se renouvelle le $date ; avec un essai gratuit, le premier paiement arrive après l’essai.';
   }
@@ -3223,13 +2768,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get ideasNoneMessage =>
       'Les idées arrivent bientôt. Reviens dans un petit moment.';
-
-  @override
-  String get ideasShelfError =>
-      'Impossible de charger les idées de rendez-vous.';
-
-  @override
-  String get ideasShelfEmpty => 'Aucune idée de rendez-vous pour l’instant.';
 
   @override
   String get planMake => 'En faire un projet';
@@ -3360,60 +2898,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get guideHowTitle => 'Comment ça marche';
-
-  @override
-  String guideHowAnswers(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Chacun répond seul à $count questions.',
-      one: 'Chacun répond seul à une question.',
-    );
-    return '$_temp0 Les réponses s’ouvrent ensemble une fois que vous avez répondu tous les deux.';
-  }
-
-  @override
-  String guideHowTogether(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count étapes à faire ensemble :',
-      one: 'Une étape à faire ensemble :',
-    );
-    return '$_temp0 côte à côte ou en appel, en discutant.';
-  }
-
-  @override
-  String guideHowTime(int minutes) {
-    return 'Environ $minutes minutes au total. Faites une pause quand vous voulez et reprenez plus tard.';
-  }
-
-  @override
-  String get guideHowDone =>
-      'Le parcours est terminé quand vos deux réponses sont ouvertes, et il reste dans Parler.';
-
-  @override
-  String guideAnswerInstruction(String name) {
-    return 'Écris ta propre réponse. $name ne peut pas encore la voir ; elle s’ouvre quand vous avez répondu tous les deux.';
-  }
-
-  @override
-  String guidePartnerNotStarted(String name) {
-    return '$name n’a pas encore commencé';
-  }
-
-  @override
-  String guidePartnerAnswering(String name, int done, int total) {
-    return '$name est en train de répondre · $done/$total';
-  }
-
-  @override
-  String guidePartnerDone(String name) {
-    return '$name a terminé ses réponses';
-  }
-
-  @override
   String get discussUnreadSemantics => 'Nouveau message';
 
   @override
@@ -3444,15 +2928,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get todayLockedStatus => 'Avec Atcha+';
 
   @override
-  String todayLockedSemantics(String title) {
-    return '$title. Nécessite Atcha+. Touche pour voir Atcha+.';
-  }
-
-  @override
-  String get todayFreeNote =>
-      'Une est ouverte pour vous aujourd’hui ; les trois avec Atcha+.';
-
-  @override
   String get exploreLockedTitle => 'Explorer se débloque avec Atcha+';
 
   @override
@@ -3476,10 +2951,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get personalizationStage => 'Votre relation en ce moment';
-
-  @override
-  String get personalizationOptional =>
-      'Facultatif ; modifiable à tout moment.';
 
   @override
   String get stageDiscovering => 'On vient de commencer';
@@ -3563,10 +3034,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get inboxTitle => 'Notifications';
-
-  @override
-  String get inboxLead =>
-      'Les dernières nouvelles de ta moitié et ce qui t’attend.';
 
   @override
   String get inboxEmptyTitle => 'Tu es à jour.';
@@ -3686,11 +3153,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Comment cette activité aide-t-elle à renforcer votre relation ?';
 
   @override
-  String settingsTogetherDays(String name, int days) {
-    return 'Ensemble avec $name depuis $days jours.';
-  }
-
-  @override
   String get settingsSectionLegal => 'Mentions légales';
 
   @override
@@ -3747,13 +3209,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get todayExploreCta => 'D’autres jeux vous attendent dans Explorer';
 
   @override
-  String get historyAnswerLabel => 'Réponse';
-
-  @override
   String get duelDuelWeek => 'Duel de la semaine';
-
-  @override
-  String get duelDuelWeek2 => 'DUEL DE LA SEMAINE';
 
   @override
   String duelOptions(int count) {
@@ -3873,10 +3329,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get soloOnOnePhone => 'SUR UN SEUL TÉLÉPHONE';
 
   @override
-  String get soloOneAnswersThenHands =>
-      'L’un répond puis passe le téléphone à l’autre ; quand vous avez fini tous les deux, vos réponses s’ouvrent ensemble.';
-
-  @override
   String get soloFirstPlayer => 'Joue en premier';
 
   @override
@@ -3890,11 +3342,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String soloHandPhone(String second, String secondDative) {
     return 'Passe le téléphone à $second';
-  }
-
-  @override
-  String soloSAnswersStayClosed(String first, String firstGenitive) {
-    return 'Les réponses de $first restent fermées jusqu’à ce que vous ayez fini tous les deux.';
   }
 
   @override
@@ -3915,18 +3362,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get soloAnswers => 'VOS RÉPONSES';
 
   @override
-  String get soloOncePartnerLinksFrom =>
-      'Quand ta moitié se connectera depuis son propre téléphone, les questions du jour, les réponses scellées et un Historique commun s’ouvriront. Cette manche y passera aussi.';
-
-  @override
   String get soloInvitePartner => 'Invite ta moitié';
 
   @override
   String get soloPlayOnOnePhone => 'Jouez sur un seul téléphone';
-
-  @override
-  String get soloSideBySideTake =>
-      'Côte à côte, chacun son tour ; ouvrez vos réponses ensemble.';
 
   @override
   String get checkinCloseness => 'Proximité';
@@ -4013,12 +3452,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get heartsThisMyOrder => 'Voilà mon classement';
-
-  @override
-  String get resultAnswersSideBySide => 'Vos réponses, côte à côte.';
-
-  @override
-  String get resultAnswersAreReady => 'Tes réponses sont prêtes.';
 
   @override
   String get resultFoundCommonGroundThis =>
@@ -4188,17 +3621,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Connecte-toi à ta moitié pour voir votre calendrier.';
 
   @override
-  String calendarDayStreak(int streak) {
-    String _temp0 = intl.Intl.pluralLogic(
-      streak,
-      locale: localeName,
-      other: '$streak jours',
-      one: '$streak jour',
-    );
-    return 'Votre rythme : $_temp0';
-  }
-
-  @override
   String get calendarPreviousMonth => 'Mois précédent';
 
   @override
@@ -4256,41 +3678,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get weeklyTitlePastWeek => 'Notre semaine ensemble';
 
   @override
-  String historyAnswersAlikeDifferent(int structured, int same, int different) {
-    String _temp0 = intl.Intl.pluralLogic(
-      structured,
-      locale: localeName,
-      other: 'Sur $structured réponses',
-      one: 'Sur $structured réponse',
-    );
-    return '$_temp0, $same identiques et $different différentes.';
-  }
-
-  @override
-  String historyOpenedAnswersTogether(int answered) {
-    String _temp0 = intl.Intl.pluralLogic(
-      answered,
-      locale: localeName,
-      other: 'Vous avez ouvert $answered réponses ensemble.',
-      one: 'Vous avez ouvert $answered réponse ensemble.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String historyWhatLearned(String text) {
-    return 'Ce que tu as appris : $text';
-  }
-
-  @override
-  String get historyQuestionDay => 'Question du jour';
-
-  @override
-  String historyOnePhoneAlike(int same, int different) {
-    return 'Un seul téléphone · $same identiques, $different différentes';
-  }
-
-  @override
   String historyHowWas(String title) {
     return 'Comment c’était, « $title » ?';
   }
@@ -4343,9 +3730,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gameStartOurQuiz => 'Lancer notre quiz';
 
   @override
-  String get discussConversations => 'Vos discussions';
-
-  @override
   String todayHLeft(int hours) {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
@@ -4358,9 +3742,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsTopicsPreferences => 'Thèmes et préférences';
-
-  @override
-  String get settingsSupport => 'Aide';
 
   @override
   String get settingsThanks => 'Merci';
@@ -4441,32 +3822,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aujourd’hui, vous avez fait les trois ensemble.';
 
   @override
-  String todaySummaryWaitingFor(String name) {
-    return 'Ta part est faite ; on attend $name.';
-  }
-
-  @override
   String get todaySummaryPartnerFallback => 'ta moitié';
-
-  @override
-  String get todaySummaryQuestion => 'La question du jour vous attend.';
-
-  @override
-  String get todaySummaryQuiz => 'Le quiz du jour vous attend.';
-
-  @override
-  String get todaySummaryGame => 'Le jeu vous attend.';
-
-  @override
-  String get todaySummaryQuizAndGame => 'Le quiz et le jeu vous attendent.';
-
-  @override
-  String get todaySummaryQuestionAndQuiz =>
-      'La question et le quiz du jour vous attendent.';
-
-  @override
-  String get todaySummaryQuestionAndGame =>
-      'La question du jour et le jeu vous attendent.';
 
   @override
   String get settingsLanguage => 'Langue';
@@ -4612,9 +3968,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get albumsTitle => 'Albums';
-
-  @override
   String get albumAll => 'Tout';
 
   @override
@@ -4691,10 +4044,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get discussReplyHint =>
-      'Glisse un message vers la droite pour répondre ; appui long pour plus d’options.';
-
-  @override
   String todayUnreadMessages(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -4704,10 +4053,6 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get todayInviteStart =>
-      'Trois petites choses vous attendent aujourd’hui.';
 
   @override
   String get duelBothChose => 'Vous l’avez choisi tous les deux';
@@ -4999,14 +4344,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get yearTitle => 'Notre année';
 
   @override
-  String get yearEyebrow => 'Le bilan de l’année';
-
-  @override
-  String yearHeading(int year) {
-    return 'Notre $year';
-  }
-
-  @override
   String get yearEmpty =>
       'Rien à montrer pour cette année pour l’instant. Cela se remplit à mesure que vous répondez et jouez.';
 
@@ -5145,9 +4482,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get authReviewSignIn => 'Connexion pour l’examen du magasin';
 
   @override
-  String get authReviewTitle => 'Connexion pour l’examen du magasin';
-
-  @override
   String authReviewBody(String email) {
     return 'Réservé aux deux comptes de démonstration des examinateurs. Saisis la phrase secrète d’examen pour $email.';
   }
@@ -5157,9 +4491,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get authReviewContinue => 'Se connecter';
-
-  @override
-  String get todaySummaryBrowse => 'Voici le programme du jour.';
 
   @override
   String presenceHere(Object name) {
@@ -5177,11 +4508,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous êtes là en même temps : ça s’ouvre sur vos deux écrans à la fois.';
 
   @override
-  String togetherOpenedBy(Object name) {
-    return '$name l’a ouvert';
-  }
-
-  @override
   String get settingsPresenceTitle => 'Montrer quand je suis là';
 
   @override
@@ -5190,15 +4516,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get noteAdd => 'Ajouter une note';
-
-  @override
-  String get noteEdit => 'Modifier la note';
-
-  @override
-  String get noteSheetTitle => 'Une note sur ta réponse';
-
-  @override
-  String get noteHint => 'Pourquoi celle-ci ? Un moment qu’elle te rappelle ?';
 
   @override
   String noteSealed(Object name) {
@@ -5211,24 +4528,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get noteRemove => 'Retirer la note';
-
-  @override
   String noteSemantics(Object note) {
     return 'Note : $note';
   }
-
-  @override
-  String get noteAdded => 'Note ajoutée';
-
-  @override
-  String get talkTonight => 'On en parle ce soir';
-
-  @override
-  String get talkTonightSaved => 'Gardé pour ce soir';
-
-  @override
-  String get talkTonightTitle => 'À se dire ce soir';
 
   @override
   String talkTonightByPartner(Object name) {
@@ -5240,9 +4542,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get talkDone => 'On en a parlé';
-
-  @override
-  String get talkDoneState => 'Vous en avez parlé';
 
   @override
   String get talkLimit => 'Vous pouvez garder jusqu’à trois sujets.';
@@ -5279,13 +4578,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get todayOpenConversation => 'Ouvrir la conversation';
 
   @override
-  String get todayClosureTitle => 'La conversation du jour';
-
-  @override
-  String get todayClosureBody =>
-      'Les trois sont faits. Le meilleur arrive : parler de vos réponses.';
-
-  @override
   String get deepAnniversaryTitle => 'Votre anniversaire approche';
 
   @override
@@ -5306,49 +4598,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un jeu plus long, un parcours ou un plan de rendez-vous.';
 
   @override
-  String get exploreLead =>
-      'Pour après les trois du jour, ou quand vous avez du temps à deux.';
-
-  @override
   String get exploreQuickTitle => 'Un petit moment';
 
   @override
-  String get exploreQuickSubtitle => 'Cinq questions, quelques minutes.';
-
-  @override
-  String exploreAllGames(int count) {
-    return 'Tous les jeux ($count)';
-  }
-
-  @override
-  String get exploreFewerGames => 'Afficher moins';
-
-  @override
-  String get exploreDeepTitle => 'Quand vous avez du temps à deux';
-
-  @override
-  String get exploreDeepSubtitle => 'Pour une soirée ou un week-end.';
-
-  @override
-  String get exploreCapsuleTitle => 'Capsule temporelle';
-
-  @override
-  String get exploreCapsuleBody => 'Une lettre à votre futur.';
-
-  @override
   String get exploreAskTitle => 'Pose ta propre question';
-
-  @override
-  String get exploreAskBody => 'S’ouvre quand vous avez répondu tous les deux.';
-
-  @override
-  String get konusTurnTitle => 'À toi';
-
-  @override
-  String get konusTonightTitle => 'Ce soir';
-
-  @override
-  String get konusAllTitle => 'Toutes les conversations';
 
   @override
   String get konusFilterUnread => 'Non lus';
@@ -5379,9 +4632,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vers l’heure où tu réponds d’habitude, une fois par jour au plus.';
 
   @override
-  String get konusStartersTitle => 'Lance la conversation';
-
-  @override
   String get konusStarterWhy => 'Pourquoi ça ?';
 
   @override
@@ -5389,53 +4639,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get konusStarterRemind => 'Ça me rappelle quelque chose…';
-
-  @override
-  String get bizHistoryTitle => 'Historique';
-
-  @override
-  String get bizHistoryDetail =>
-      'Vos souvenirs, vos réponses et ce dont vous avez parlé.';
-
-  @override
-  String get todayClosureTomorrow =>
-      'Demain, une nouvelle question vous attend.';
-
-  @override
-  String get exploreHeroEyebrow => 'Pour ce soir';
-
-  @override
-  String weeklyInsightAnswers(int answers) {
-    String _temp0 = intl.Intl.pluralLogic(
-      answers,
-      locale: localeName,
-      other: 'Cette semaine, vous avez répondu ensemble à $answers questions.',
-      one: 'Cette semaine, vous avez répondu ensemble à 1 question.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String weeklyInsightSame(int same) {
-    String _temp0 = intl.Intl.pluralLogic(
-      same,
-      locale: localeName,
-      other: 'Sur $same d’entre elles, vous pensiez pareil.',
-      one: 'Sur 1 d’entre elles, vous pensiez pareil.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String weeklyInsightPlay(int games) {
-    String _temp0 = intl.Intl.pluralLogic(
-      games,
-      locale: localeName,
-      other: 'Cette semaine, vous avez fait $games jeux ensemble.',
-      one: 'Cette semaine, vous avez fait 1 jeu ensemble.',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get usCalendarDetail =>
@@ -5482,29 +4685,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String bondNextLine(int n, String stage) {
-    return 'Encore $n questions pour atteindre $stage';
-  }
-
-  @override
-  String get bondDeepest => 'Vous êtes à l’étape la plus profonde ici';
-
-  @override
   String get bondHeroEyebrow => 'Votre prochaine étape';
 
   @override
   String get bondPlayNow => 'Jouer maintenant';
-
-  @override
-  String get bondAnother => 'Un autre thème';
-
-  @override
-  String bondPlaying(String game, int n) {
-    return '$game · $n questions';
-  }
-
-  @override
-  String get bondKeepGoing => 'Continuez';
 
   @override
   String bondNextTopic(String topic) {
@@ -5517,28 +4701,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String journeyProgress(int done, int total) {
-    return '$done/$total';
-  }
-
-  @override
   String journeyProgressSemantics(int done, int total) {
     return 'Devam ediyor. Yanıtlanan soru: $done, toplam: $total';
   }
 
   @override
-  String get guideHowIntro =>
-      'Yolculuk, bir konuya tek soruyla değil, birkaç adımla birlikte bakmaktır.';
-
-  @override
   String get bondWhy => 'Neden bu?';
-
-  @override
-  String get bondWhyTitle => 'Bu konuyu neden önerdik?';
-
-  @override
-  String get bondWhyLead =>
-      'Bir not ya da puan değil; yalnızca Atcha\'da birlikte yaptıklarınıza bakıyoruz.';
 
   @override
   String bondWhyKinTitle(String topic) {
@@ -5546,7 +4714,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get bondWhyKinDetail => 'Bu konu ona yakın duruyor.';
+  String get bondWhyKinDetail => 'Bu da ona yakın bir konu.';
 
   @override
   String get bondWhyNearTitle => 'Bir sonraki aşamaya yakınsınız';
@@ -5586,19 +4754,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get themesQuizzes => 'Quiz\'ler';
 
   @override
-  String get bondStarsNote =>
-      'Yıldızlar, bu konuda birlikte ne kadar yol aldığınızı gösterir; bir not değildir.';
-
-  @override
   String get weeklyRankingName => 'Haftanın Sıralama Oyunu';
 
   @override
   String get weeklyEntryRankingLine =>
-      'Bu hafta bir listeyi doğru sıraya dizmek ister misiniz? Sonra sonucu birlikte görürsünüz.';
+      'Bu haftanın listesi: doğru sıra hangisi?';
 
   @override
-  String get weeklyRankingHint =>
-      'Sürükleyerek ya da oklarla sıralayabilirsiniz. En üstte, sizce listenin başında olan yer alsın.';
+  String get weeklyRankingHint => 'Sürükleyerek sırala.';
 
   @override
   String weeklyRankingExact(int count) {
@@ -5619,14 +4782,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get todayAnswerKept => 'Cevabın saklandı';
-
-  @override
   String get talkSheetTitle => 'Konuşalım mı?';
 
   @override
   String talkSheetLead(String name) {
-    return 'Bir konu yazabilir ya da bir saat seçebilirsin. $name de görür.';
+    return '$name de görecek.';
   }
 
   @override
@@ -5683,30 +4843,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get talkRemove => 'Kaldır';
 
   @override
-  String get talkSaveFailed => 'Kaydedilemedi. Bir daha dener misin?';
-
-  @override
   String inboxTalkTopic(String name) {
     return '$name konuşmak istediği bir konu bıraktı';
   }
 
   @override
-  String get convoGuideLater =>
-      'Bütün adımları bitirince burada konuşabilirsiniz.';
-
-  @override
-  String get bondInvite =>
-      'Birbirinizi bu konuda biraz daha tanımak ister misiniz?';
+  String get convoGuideLater => 'Yolculuk bitince burada konuşabilirsiniz.';
 
   @override
   String get monthlyTitle => 'Bu Ay Biz';
 
   @override
   String get monthlyEntryEyebrow => 'Bu Ay Biz';
-
-  @override
-  String get monthlyEntryInviteBody =>
-      'Sekiz kısa adım; önce ayrı ayrı, sonra birlikte. İsterseniz bir adımı atlayabilirsiniz.';
 
   @override
   String get monthlyEntryStart => 'Başlayalım';
@@ -5722,7 +4870,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get monthlyEntryResume => 'Devam edelim';
 
   @override
-  String get monthlyEntryWaitingTitle => 'Cevaplarınız <i>kapalı zarfta</i>';
+  String get monthlyEntryWaitingTitle => 'Sen <i>bitirdin</i>';
 
   @override
   String monthlyEntryWaitingBody(String partner) {
@@ -5757,10 +4905,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String monthlyIntroTitle(String month) {
     return '$month nasıl <i>geçti?</i>';
   }
-
-  @override
-  String get monthlyIntroBody =>
-      'Her soruyu önce kendi başınıza yanıtlarsınız. Sonunda ikiniz birlikte açarsınız.';
 
   @override
   String monthlyIntroOpenUntil(String dateTo) {
@@ -5816,10 +4960,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get monthlyHeartHint =>
-      'Doğru ya da yanlış yok; yalnızca bu ay nasıl hissettiğiniz.';
-
-  @override
   String get monthlyWordHint => 'Tek bir kelime';
 
   @override
@@ -5832,9 +4972,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get monthlyPrivateLabel => 'Yalnızca bende kalsın';
 
   @override
-  String get monthlyPrivateHint => 'Cevabınız açılışta görünmez.';
-
-  @override
   String get monthlySkip => 'Bu soruyu atla';
 
   @override
@@ -5842,10 +4979,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get monthlySend => 'Gönder';
-
-  @override
-  String get monthlyStartersLabel =>
-      'İsterseniz bunlardan biriyle başlayabilirsiniz:';
 
   @override
   String get monthlyStarter1 => 'Bana çay yaptı';
@@ -5860,12 +4993,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get monthlyStarter4 => 'Bir şey fark etti';
 
   @override
-  String get monthlyWaitTitle => 'Cevaplarınız <i>kapalı zarfta</i>';
-
-  @override
-  String monthlyWaitBody(String partner) {
-    return '$partner de bitirince ikiniz birlikte açarsınız. Acele yok.';
-  }
+  String get monthlyWaitTitle => 'Sen <i>bitirdin</i>';
 
   @override
   String monthlyWaitPartner(String partner) {
@@ -5937,10 +5065,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Bu ay üzerine <i>konuşmak</i> ister misiniz?';
 
   @override
-  String get monthlyTopicLead =>
-      'Cevaplarınızdan birkaç öneri; hiçbirini seçmeyebilirsiniz.';
-
-  @override
   String get monthlyReasonStarred => 'İşaretlediğiniz bir şey';
 
   @override
@@ -5973,9 +5097,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Bir yere <i>oturup</i> konuşmak ister misiniz?';
 
   @override
-  String get monthlyPauseLead => 'Çözmek gerekmiyor. Birbirinizi duymak yeter.';
-
-  @override
   String monthlyPauseTopic(String topic) {
     return 'Konu: $topic';
   }
@@ -5997,10 +5118,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get monthlyAfterTitle => 'Konuştuktan <i>sonra</i>';
 
   @override
-  String get monthlyAfterLead =>
-      'İsterseniz küçük bir dilek ve küçük bir niyet bırakabilirsiniz. İkisi de boş kalabilir.';
-
-  @override
   String get monthlyAfterWish => 'Küçük bir dilek';
 
   @override
@@ -6015,9 +5132,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get monthlyAfterShare => 'Kartpostala eklensin';
-
-  @override
-  String get monthlyAfterShareHint => 'Kapatırsanız yalnızca sizde kalır.';
 
   @override
   String get monthlyAfterContinue => 'Kartpostala geç';
@@ -6042,14 +5156,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get monthlyCardShare => 'Paylaşın';
 
   @override
-  String get monthlyCardPrivate =>
-      'Kelimeleriniz ve ayın bir sahnesi. Yalnızca ikinizin görebileceği bir yerde saklanır.';
-
-  @override
-  String get monthlyCardShareNote =>
-      'Paylaşırsanız yalnızca kartpostalda görünen sözcükler gider.';
-
-  @override
   String get monthlyCardPromise => 'Söz';
 
   @override
@@ -6066,8 +5172,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get monthlySealNone => 'Konuştuktan sonra mühürlenir.';
 
   @override
-  String get monthlySealHalf =>
-      'Mührünüzün yarısı hazır. Mühür, ikiniz de konuştuğunuzu söylediğinizde tamamlanır.';
+  String get monthlySealHalf => 'İkiniz de “Konuştuk” deyince tamamlanır.';
 
   @override
   String get monthlySealFull => 'Mühürlendi.';
@@ -6110,7 +5215,8 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get monthlyBizSealedBody => 'Birlikte baktığınız bir ay daha.';
+  String get monthlyBizSealedBody =>
+      'İkiniz de baktınız; kartpostal mühürlendi.';
 
   @override
   String monthlyBizHalfTitle(String month) {
@@ -6140,14 +5246,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get monthlyBizMementosDetail =>
-      'Kartpostallar, tamamladığınız yolculuklar ve özel günler.';
+      'Kartpostallar, yolculuklar, özel günler';
 
   @override
   String get monthlyMementosTitle => 'Hatıralarımız';
-
-  @override
-  String get monthlyMementosLead =>
-      'Birlikte biriktirdiğiniz kartpostallar, yolculuklar ve özel günler.';
 
   @override
   String get monthlyMementosEmptyTitle => 'Hatıralarınız burada birikecek';
@@ -6191,65 +5293,37 @@ class AppLocalizationsFr extends AppLocalizations {
   String get talkMoreSemantics => 'Seçenekler';
 
   @override
-  String get monthlyWaitPrivate =>
-      'Cevaplarınız yalnızca ikiniz de bitirince açılır';
+  String get weeklyQuietWeek => 'Bu hafta henüz bir şey yok.';
 
   @override
-  String get weeklyQuietWeek => 'Bu haftanın ilk ortak anı burada görünecek.';
-
-  @override
-  String get monthlyBizIdleTitle =>
-      'Her ayın son günlerinde birlikte <i>dönüp bakabilirsiniz</i>';
-
-  @override
-  String get monthlyBizIdleBody =>
-      'Cevaplarınızdan ve iki kelimenizden bir kartpostal çıkar.';
-
-  @override
-  String get memoriesSubtitle => 'Birlikte biriktirdikleriniz.';
-
-  @override
-  String get memoriesPromptEyebrow => 'Bir an ekleyin';
+  String get memoriesPromptEyebrow => 'Anı ekle';
 
   @override
   String get memoriesEmptyHeadline =>
       'İlk anınızı birlikte <i>saklamak</i> ister misiniz?';
 
   @override
-  String get konusLead => 'Cevaplarınızın üzerine, kendi hızınızda.';
-
-  @override
   String get konusEmptyTitle => 'Henüz konuşmadınız';
-
-  @override
-  String get konusEmptyBody =>
-      'Bir cevabı açtığınızda, üzerine konuşmak için burada bir yer olur.';
 
   @override
   String get konusEmptyAction => 'Günün sorusuna git';
 
   @override
   String konusPickedByPartner(String name) {
-    return '$name bu saati seçti';
+    return 'Saati $name seçti';
   }
 
   @override
-  String get konusPickedByMe => 'Bu saati siz seçtiniz';
+  String get konusPickedByMe => 'Saati sen seçtin';
 
   @override
   String get konusThreadMore => 'Seçenekler';
 
   @override
-  String get konusThreadBack => 'Geri';
+  String get konusSavedLink => 'Kaydedilenler';
 
   @override
-  String get konusSendSemantics => 'Gönder';
-
-  @override
-  String get konusSavedLink => 'Kaydettiğiniz cevaplar';
-
-  @override
-  String get konusFilterEmpty => 'Bu türden bir konuşmanız henüz yok.';
+  String get konusFilterEmpty => 'Burada henüz konuşma yok.';
 
   @override
   String get welcomeAtTitle1 => 'İkiniz için,\n<i>sakin</i> bir yer';
@@ -6262,15 +5336,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get welcomeAtTitle2 => 'Önce <i>kendi</i>\ncevabınız';
 
   @override
-  String get welcomeAtBody2 =>
-      'Siz yazarken eşiniz göremez. Cevabınız mühürlü kalır.';
+  String get welcomeAtBody2 => 'Sen yazarken partnerin göremez.';
 
   @override
   String get welcomeAtTitle3 => 'Sonra <i>birlikte</i>\naçılır';
 
   @override
-  String get welcomeAtBody3 =>
-      'İkiniz de yazınca cevaplar aynı anda açılır. Gülmek, şaşırmak, konuşmak size kalmış.';
+  String get welcomeAtBody3 => 'İkiniz de yazınca cevaplar aynı anda açılır.';
 
   @override
   String get welcomeAtTitle4 => 'Hikâyeniz\n<i>birikir</i>';
@@ -6286,17 +5358,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get welcomeAtHaveAccount => 'Zaten hesabım var';
 
   @override
-  String get authCodeEyebrow => 'Giriş kodunuz';
+  String get authCodeEyebrow => 'Giriş kodun';
 
   @override
-  String get onboardingNameLabel => 'Adınız';
+  String get onboardingNameLabel => 'Adın';
 
   @override
   String get onboardingInviteBody =>
-      'Bir bağlantı paylaşın; o da katılınca sorular başlar. Beklerken tek başınıza da başlayabilirsiniz.';
+      'Partnerin katılınca sorular başlar. Bu arada tek başına da bakabilirsin.';
 
   @override
-  String get connectEnterTitle => 'Davet <i>kodunuzu</i> girin';
+  String get connectEnterTitle => 'Davet <i>kodu</i>';
 
   @override
   String get connectLinkEyebrow => 'Davet bağlantınız';
@@ -6316,7 +5388,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get connectHaveCode => 'Davet kodum var';
 
   @override
-  String get connectShowInvite => 'Eşimi ben davet edeyim';
+  String get connectShowInvite => 'Partnerimi ben davet edeyim';
 
   @override
   String get connectInviterEyebrow => 'Davet eden';
@@ -6343,28 +5415,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exploreSearchIdeas => 'Buluşma fikirleri';
 
   @override
-  String get exploreTimeQuestion =>
-      'Bugün birbiriniz için ne kadar vaktiniz var?';
-
-  @override
-  String get exploreTimeEvening => 'Bir akşam';
-
-  @override
-  String exploreTimeSemantics(String label) {
-    return 'Bugünkü vakit: $label';
-  }
-
-  @override
-  String get exploreQuickMeta => 'Üç dört soru, birkaç dakika';
-
-  @override
   String get exploreQuickMore => 'Tüm oyunlar';
 
   @override
   String get exploreTogetherTitle => 'Birlikte';
-
-  @override
-  String get exploreTogetherLead => 'Acele etmeden; canınız isteyince.';
 
   @override
   String exploreIdeaHours(String hours) {
@@ -6377,38 +5431,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String bondRemaining(int n) {
-    return 'Birbirinizi bu konuda tanımak için $n soru kaldı.';
-  }
-
-  @override
   String get bondLess => 'Daha az göster';
 
   @override
-  String get bondWhySheetTitle => 'Size bunu <i>önerdik</i>';
-
-  @override
-  String get bondWhyTimeTitle => 'Seçtiğiniz süreye uygun';
-
-  @override
-  String bondWhyTimeDetail(int n) {
-    return 'Bu tur yaklaşık $n dakika sürer.';
-  }
+  String get bondWhySheetTitle => 'Neden <i>bu</i>?';
 
   @override
   String get bondStarsCaption =>
       'Birlikte ne kadar yol aldığınızı gösterir; bir not değildir.';
 
   @override
-  String bondStagesSemantics(String stages) {
-    return 'Aşamalar: $stages';
-  }
-
-  @override
   String get themeEyebrow => 'Konu';
-
-  @override
-  String get themeMoreLabel => 'Diğer';
 
   @override
   String get themesFilterTitle => 'Neye bakmak istersiniz?';
@@ -6418,32 +5451,33 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String resultHeadlineSome(String total, String same) {
-    return '$total sorunun <i>$same</i>\naynı yerdeydiniz';
+    return '<i>Bazılarında</i> aynı fikirdeydiniz';
+  }
+
+  @override
+  String resultHeadlineMost(String total, String same) {
+    return '<i>Çoğunda</i> aynı fikirdeydiniz';
   }
 
   @override
   String resultHeadlineAll(String total) {
-    return '<i>Hepsinde</i> aynı yerdeydiniz;\nnedenleri de aynı mı?';
+    return '<i>Hepsinde</i> aynı fikirdeydiniz';
   }
 
   @override
   String get resultHeadlineNone => 'Bu turda <i>farklı yerlerdeydiniz</i>';
 
   @override
-  String get resultHeadlineOneSame => 'Bu soruda <i>aynı yerdeydiniz</i>';
+  String get resultHeadlineOneSame => 'Bu soruda <i>aynı fikirdeydiniz</i>';
 
   @override
   String get resultHeadlineOneDiff => 'Bu soruda <i>farklı yerlerdeydiniz</i>';
 
   @override
-  String get resultHeadlineWaiting => 'Senin cevapların <i>hazır</i>';
+  String get resultHeadlineWaiting => '<i>Bitirdin</i>';
 
   @override
   String get resultHeadlineOpen => 'İkinizin cevapları <i>yan yana</i>';
-
-  @override
-  String get resultLead =>
-      'Bu bir uyum puanı değil. Farklı cevaplar, birbirinizi tanımanın en kısa yolu.';
 
   @override
   String get resultLater => 'Sonra';
@@ -6460,37 +5494,19 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get answerHint =>
-      'Birkaç cümle yeter; istersen tek bir kelime de olur.';
-
-  @override
   String get answerLater => 'Sonra devam ederim';
 
   @override
   String get answerMoreWhy => 'Bu soru neden burada?';
 
   @override
-  String get answerSealedTitle => 'Cevabınız <i>kapalı zarfta</i>';
+  String get answerSealedTitle => '<i>Cevapladın</i>';
 
   @override
-  String answerSealedBody(String name) {
-    return '$name cevaplayınca ikiniz birlikte açarsınız. Acele yok.';
-  }
+  String get answerReadyTitle => 'İkiniz de <i>cevapladınız</i>';
 
   @override
-  String get answerSealedPanelTitle => 'Senin cevabın mühürlendi';
-
-  @override
-  String get answerSealedPanelBody => 'Yalnızca ikiniz açabilirsiniz';
-
-  @override
-  String get answerReadyTitle => 'İki zarf da <i>hazır</i>';
-
-  @override
-  String get revealStarterWhy => 'Neden bunu seçtin?';
-
-  @override
-  String get revealStarterRemind => 'Bana bir şey hatırlattı';
+  String get revealStarterWhy => 'Neden bu?';
 
   @override
   String get revealReactHeart => 'Kalp bırak';
@@ -6503,9 +5519,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get revealReactTalk => 'Konuşalım';
-
-  @override
-  String get revealReactMore => 'Başka bir tepki';
 
   @override
   String revealReactPartner(String name) {
@@ -6522,16 +5535,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get monthlyTodayTitle => 'Bu Ay Biz';
 
   @override
-  String get monthlyTodayMetaReady => '6 dk · ayrı ayrı';
-
-  @override
   String get monthlyTodayMetaContinue => 'Kaldığınız yerden';
 
   @override
-  String get monthlyTodayMetaOpened => 'Birlikte bakabilirsiniz';
+  String get monthlyTodayMetaOpened => 'Cevaplar açıldı';
 
   @override
-  String get monthlyTodayMetaTalk => 'Konuşma sizi bekliyor';
+  String get monthlyTodayMetaTalk => 'Sıra konuşmada';
 
   @override
   String get monthlyEyebrowWord => 'Tek kelime';
@@ -6542,17 +5552,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get monthlyWordNote => 'Sonra kartpostalınıza birlikte yazılır.';
-
-  @override
   String get monthlyScaleNone => 'Cevabınız';
-
-  @override
-  String get monthlySealedNote =>
-      'Bu cevap yalnızca ikiniz de bitirince açılır.';
-
-  @override
-  String get monthlyWhyShort => 'Neden bunu soruyoruz?';
 
   @override
   String get monthlyRevealStar => 'Aynı ayı iki <i>bakıştan</i> gördünüz';
@@ -6562,10 +5562,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get monthlyPrevCards => 'Önceki kartpostallar';
-
-  @override
-  String get monthlyDeckLead =>
-      'Her ayın bir sahnesi ve iki kelime. Yukarı kaydırarak eskilere dönebilirsiniz.';
 
   @override
   String get monthlyDeckEmpty =>
@@ -6612,16 +5608,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Yalnızca uygulamada, ikinizin görebileceği bir yerde durur.';
 
   @override
-  String get yearBookCover => 'Kapak';
-
-  @override
   String get jestEyebrow => 'Küçük bir jest';
 
   @override
   String get jestTitle => 'Bugün <i>küçük</i> bir şey?';
-
-  @override
-  String get jestPaperEyebrow => 'İsterseniz';
 
   @override
   String jestFromWish(String name) {
@@ -6646,9 +5636,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get jestDoneTitle => 'Bugünlük <i>bu kadar</i> yeter';
 
   @override
-  String get jestDoneBody => 'Bunu yalnızca siz bilirsiniz.';
-
-  @override
   String get jestEmptyTitle => 'Bugün için bir <i>istek</i> yok';
 
   @override
@@ -6657,9 +5644,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get jestTodayTitle => 'Küçük bir jest';
-
-  @override
-  String get jestTodayMeta => 'İsterseniz · bir dakika';
 
   @override
   String get jestClose => 'Tamam';
@@ -6702,50 +5686,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get todayHeadWaiting => 'Cevabın <i>zarfta</i>';
+  String get todaySealedTitle => 'Cevapladın';
 
   @override
-  String todayHeadWaitingBody(String name) {
-    return '$name de cevaplayınca ikiniz birlikte açarsınız. Acele yok.';
-  }
+  String get todayStarterRemind => 'Aklıma bir şey geldi';
 
   @override
-  String todayHeadPartner(String name) {
-    return '<i>$name</i> cevapladı';
-  }
-
-  @override
-  String get todayHeadPartnerBody => 'Sıra sende. İstediğin zaman.';
-
-  @override
-  String get todayHeadReady => 'İkiniz de <i>cevapladınız</i>';
-
-  @override
-  String get todayHeadReadyBody => 'Birlikte açmaya hazır. Acele yok.';
-
-  @override
-  String get todayInviteCaption => 'Cevaplarınız ikiniz de bitirince açılır';
-
-  @override
-  String get todayNext => 'Bugünün devamı';
-
-  @override
-  String get todayDoneList => 'Bugün tamamladıklarınız';
-
-  @override
-  String get todaySealedTitle => 'Senin cevabın mühürlendi';
-
-  @override
-  String get todaySealedBody => 'Yalnızca ikiniz açabilirsiniz';
-
-  @override
-  String get todayStartersEyebrow => 'Konuşmaya bir yerden başlamak için';
-
-  @override
-  String get todayStarterRemind => 'Bu bana bir şey hatırlattı';
-
-  @override
-  String get settingsGroupForYou => 'Sizin için';
+  String get settingsGroupForYou => 'Kişisel';
 
   @override
   String get settingsGroupData => 'Verileriniz';
@@ -6783,37 +5730,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsDayEvening => 'Akşam';
 
   @override
-  String get askHeadline => 'Hangi <i>soruyu</i> sormak istersiniz?';
-
-  @override
-  String get exploreTimeBusyTitle => 'Bugün yoğunum';
-
-  @override
-  String get exploreTimeBusyBody => 'Kısa, hafif bir şey yeter';
-
-  @override
-  String get exploreTimeBalancedTitle => 'Dengeli bir gün';
-
-  @override
-  String get exploreTimeBalancedBody => 'Birkaç dakikamızı ayırabiliriz';
-
-  @override
-  String get exploreTimeFreeTitle => 'Bugün tamamen partnerimin olabilirim';
-
-  @override
-  String get exploreTimeFreeBody => 'Uzun, derin bir şey olsun';
-
-  @override
-  String get exploreJourneysDetail => 'Birlikte, adım adım. Canınız isteyince';
-
-  @override
-  String get exploreIdeasDetail => 'Buluşma ve gün fikirleri. İsterseniz bakın';
+  String get askHeadline => 'Ne <i>sormak</i> istersin?';
 
   @override
   String get guidesDoneSection => 'Tamamladıklarınız';
-
-  @override
-  String get deckQuizTitle => 'Quizler';
 
   @override
   String get deckGamesTitle => 'Oyunlar';
@@ -6822,26 +5742,65 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deckJourneysTitle => 'Yolculuklar';
 
   @override
-  String deckCount(int count) {
-    return '$count seçenek';
-  }
-
-  @override
-  String get deckRandomStart => 'Rastgele başla';
-
-  @override
   String deckNextUp(String name) {
     return 'Bu sefer: $name';
   }
-
-  @override
-  String get deckChoose => 'Kendim seçeyim';
 
   @override
   String get deckChooseTitle => 'Hangisini oynayalım?';
 
   @override
   String get deckChooseJourney => 'Hangi yolculuk?';
+
+  @override
+  String get deckPlay => 'Oyna';
+
+  @override
+  String get deckJourneyStart => 'Başla';
+
+  @override
+  String get deckOtherGame => 'Başka oyun';
+
+  @override
+  String get deckOtherJourney => 'Başka yolculuk';
+
+  @override
+  String get themesStartedGroup => 'Başladıklarınız';
+
+  @override
+  String get themesStartedTag => 'Devam';
+
+  @override
+  String get themesDiscoverGroup => 'Keşfedilecekler';
+
+  @override
+  String get usFirstDay => 'İlk gününüz';
+
+  @override
+  String get weeklyWordsAnswered => 'Soruları birlikte cevapladınız.';
+
+  @override
+  String get weeklyWordsAllSame =>
+      'Soruları birlikte cevapladınız; hepsinde aynı düşündünüz.';
+
+  @override
+  String get weeklyWordsMostlySameOneApart =>
+      'Soruların çoğunda aynı düşündünüz; birinde ayrıldınız.';
+
+  @override
+  String get weeklyWordsMostlySameSomeApart =>
+      'Soruların çoğunda aynı düşündünüz; birkaçında ayrıldınız.';
+
+  @override
+  String get weeklyWordsOneApart =>
+      'Soruları birlikte cevapladınız; birinde farklı düşündünüz.';
+
+  @override
+  String get weeklyWordsOftenApart =>
+      'Soruları birlikte cevapladınız; birçoğunda farklı düşündünüz.';
+
+  @override
+  String get weeklyWordsPlayed => 'Birlikte oyun oynadınız.';
 
   @override
   String celebrateStreakDays(int count) {
@@ -6855,16 +5814,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get celebrateWellDone => 'Bugün de birlikteydiniz';
 
   @override
-  String celebrateLevelUp(String stage) {
-    return 'Yeni yıldız: $stage';
-  }
-
-  @override
-  String celebrateLevelUpTopic(String topic) {
-    return '$topic konusunda';
-  }
-
-  @override
   String get celebrateContinue => 'Devam';
 
   @override
@@ -6876,13 +5825,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get celebrateStreakUnit => 'gün üst üste';
 
   @override
-  String get explorePlacesTitle => 'Yolculuklar ve buluşma fikirleri';
-
-  @override
   String get explorePlacesButton => 'Yolculuklar ve buluşma fikirleri';
 
   @override
-  String get exploreSuggestEyebrow => 'Size bir öneri';
+  String get exploreSuggestEyebrow => 'Önerimiz';
 
   @override
   String get exploreSuggestResumeEyebrow => 'Kaldığınız yer';
@@ -6900,25 +5846,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get explorePlacesOther => 'Diğer fikirler';
 
   @override
-  String get answerDepthIdle => 'Yazdıkça yıldızlar dolar';
-
-  @override
-  String answerDepthStars(int count) {
-    return '$count yıldızlı cevap';
-  }
-
-  @override
-  String get answerDepthSemantics => 'Cevabın ne kadar dolu olduğu';
-
-  @override
   String get flowBridgeEyebrow => 'Isınma tamam';
 
   @override
   String get flowBridgeTitle => 'Sırada <i>günün sorusu</i>';
-
-  @override
-  String get flowBridgeBody =>
-      'Isınma cevapların mühürlendi. İstersen şimdi günün sorusuna geçebilirsin; cevaplarınız ikiniz de bitirince birlikte açılır.';
 
   @override
   String get flowBridgeNext => 'Soruya geç';
@@ -6930,50 +5861,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get todayFlowEyebrow => 'Bugünün turu';
 
   @override
-  String todayFlowMeta(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count adım · acele yok',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String todayFlowWarmup(String game) {
     return 'Isınma · $game';
   }
-
-  @override
-  String get todayFlowQuestion => 'Günün sorusu';
-
-  @override
-  String get todayFlowReveal => 'Birlikte açılış';
-
-  @override
-  String get todayFlowRevealWaiting => 'İkiniz de bitirince açılır';
-
-  @override
-  String get todayFlowRevealReady => 'Açılmaya hazır';
 
   @override
   String get todayFlowStart => 'Isınmayla başla';
 
   @override
   String get todayFlowToQuestion => 'Soruya geç';
-
-  @override
-  String get todayFlowBackToWarmup => 'Isınmaya dön';
-
-  @override
-  String get todayFlowClosureBody =>
-      'Turu birlikte bitirdiniz. Asıl güzel kısım şimdi: cevaplarınız üzerine konuşmak.';
-
-  @override
-  String get todayRevealEyebrow => 'Günün sorusu · açıldı';
-
-  @override
-  String get todayEncore => 'İsterseniz bir tur daha';
 
   @override
   String todayThemeLine(String theme) {
@@ -7003,7 +5899,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String todayTomorrow(String theme) {
-    return 'Yarın <i>$theme</i> günü. Yeni bir tur sizi bekliyor.';
+    return 'Yarın <i>yeni</i> bir tur var.';
   }
 
   @override
@@ -7018,13 +5914,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get todayWeekSemanticsNone => 'Bu hafta yeni başlıyor.';
 
   @override
-  String get todayFlowShortWarmup => 'Isınma';
-
-  @override
   String get todayFlowShortQuestion => 'Soru';
-
-  @override
-  String get todayFlowShortReveal => 'Açılış';
 
   @override
   String get echoEyebrow => 'Sözlerinizden';
@@ -7037,107 +5927,27 @@ class AppLocalizationsFr extends AppLocalizations {
       'Bir zamanlar böyle demiştiniz. Bugün olsa ne derdiniz?';
 
   @override
-  String weeklyInsightDifferent(int different) {
-    String _temp0 = intl.Intl.pluralLogic(
-      different,
-      locale: localeName,
-      other:
-          '$different tanesinde farklı yerdeydiniz; en güzel sohbetler orada.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String exploreContinueTitle(String topic) {
-    return 'Bugünün sorusu $topic konusundandı';
+    return 'Bugünün konusu: $topic';
   }
 
   @override
-  String get exploreContinueMeta => 'Bu konuda bir tur daha ister misiniz?';
-
-  @override
-  String get todayFullTitle => 'Bugün <i>tam gün</i>';
-
-  @override
-  String get todayFullBody =>
-      'Üçünü de birlikte yaptınız. Bugün ikiniz için güzel bir gündü.';
-
-  @override
-  String get todayCountedBody =>
-      'Bugün birlikte bir şey yaptınız, ritminiz sürüyor. Gerisi isterseniz burada.';
+  String get todayFullBody => 'Bugünü birlikte tamamladınız.';
 
   @override
   String todayRhythm(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Ritminiz: $count gün',
+      other: '$count günlük ritim',
     );
     return '$_temp0';
   }
 
   @override
-  String get togetherEyebrow => 'Bu akşam birlikte';
-
-  @override
-  String togetherMinutes(int minutes) {
-    return '$minutes dk';
-  }
-
-  @override
-  String get togetherAtHome => 'evde';
-
-  @override
-  String get togetherOutside => 'dışarıda';
-
-  @override
-  String get togetherRemote => 'uzaktan da olur';
-
-  @override
-  String get togetherAnywhere => 'her yerde';
-
-  @override
-  String get togetherDone => 'Yaptık';
-
-  @override
-  String get togetherSwap => 'Başka bir fikir';
-
-  @override
-  String get togetherDidLine =>
-      'Yaptınız. Bugün birlikte bir şey daha biriktirdiniz.';
-
-  @override
-  String get togetherPhoto => 'Fotoğrafını Geçmiş\'e ekle';
-
-  @override
-  String get togetherUndo => 'Geri al';
-
-  @override
-  String get todayFlowShortTogether => 'Bu akşam';
-
-  @override
-  String todayFlowTogether(String title) {
-    return 'Bu akşam · $title';
-  }
-
-  @override
-  String get togetherDoneShort => 'Yaptınız';
-
-  @override
-  String todayFlowQuestionSealed(String name) {
-    return 'Senin cevabın mühürlendi · $name bekleniyor';
-  }
-
-  @override
-  String get todayFlowWarmupOptional => 'Isınmayı bitir, istersen';
-
-  @override
   String todayMonthDays(int count) {
     return 'Bu ay birlikte $count gün';
   }
-
-  @override
-  String get togetherOnCall => 'telefonda da olur';
 
   @override
   String get flagHintRed => 'Olmaz';
@@ -7152,47 +5962,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stageLivesApart => 'Ayrı evlerde yaşıyoruz';
 
   @override
-  String todayThemeTonight(String theme, String title) {
-    return 'Bugün $theme günü. Bu akşam: $title.';
-  }
-
-  @override
-  String get todayFlowSeeTonight => 'Bu arada bu akşama göz at';
-
-  @override
-  String get todayFlowShortJourney => 'Yolculuk';
-
-  @override
-  String todayFlowJourney(String title) {
-    return 'Yolculuk · $title';
-  }
-
-  @override
-  String get todayFlowSeeJourney => 'Bu arada yolculuk adımına göz at';
-
-  @override
   String todayTopicLine(String topic) {
     return 'Bugünün konusu: $topic';
   }
 
   @override
-  String get todayJourneyEyebrow => 'Yolculuktan bir adım';
-
-  @override
-  String get todayJourneyStart => 'Adıma geç';
-
-  @override
-  String todayJourneyFresh(int minutes) {
-    return '$minutes dk · tek soru';
-  }
-
-  @override
-  String get todayJourneyOpened => 'Birlikte açtınız';
-
-  @override
-  String todayJourneyPartner(String name) {
-    return '$name cevapladı · sıra sende';
-  }
+  String get todayJourneyEyebrow => 'Yolculuk';
 
   @override
   String get quizTitle => 'Haftanın Quizi';
@@ -7221,7 +5996,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String quizProgress(int played, int total) {
-    return '$played/$total eşleşme';
+    return '$played/$total';
   }
 
   @override
@@ -7252,19 +6027,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quizHow =>
-      'Her eşleşmede iki seçenek var. İkiniz aynısını seçince o seçenek bir sonraki tura geçer; ayrı düşerseniz biraz konuşup birlikte karar verirsiniz.';
+      'İkiniz aynısını seçince o seçenek kalır; ayrı düşerseniz konuşup karar verirsiniz.';
 
   @override
   String get quizReady => 'Hazırım';
 
   @override
   String quizReadyWaiting(String name) {
-    return 'Sen hazırsın; $name hazır olunca başlıyor.';
+    return '$name hazır olunca başlıyor.';
   }
 
   @override
-  String get quizApart =>
-      'Ayrı düştünüz. Biraz konuşunca biriniz fikrini değiştirebilir; isterseniz yazı tura da olur.';
+  String get quizApart => 'Ayrı düştünüz. Yazı tura da olur.';
 
   @override
   String quizWaitingPick(String name) {
@@ -7277,8 +6051,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get quizPickHint =>
-      'Hangisi sizin için daha önemli? Seçtiğin kartta yüzün belirir.';
+  String get quizPickHint => 'Hangisi daha önemli?';
 
   @override
   String get quizVs => 'ya da';
@@ -7287,8 +6060,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quizChampionEyebrow => 'Bu haftanın kazananı';
 
   @override
-  String get quizChampionBody =>
-      'İkinizin birlikte seçtiği. Neden bu olduğunu konuşmak ister misiniz?';
+  String get quizChampionBody => 'İkiniz birlikte seçtiniz.';
 
   @override
   String get quizEntryAgain =>
@@ -7300,12 +6072,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get quizEntryContinue =>
-      'Yarım kalan quiziniz kaldığı yerden devam ediyor.';
+  String get quizEntryContinue => 'Kaldığınız yerden devam.';
 
   @override
-  String get quizEntryLine =>
-      'İki seçenek, tek kazanan. Her turu ikiniz birlikte seçiyorsunuz.';
+  String get quizEntryLine => 'İki seçenek, tek kazanan.';
 
   @override
   String quizInvitedBy(String name) {
@@ -7325,12 +6095,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Bunu bir zaman kapsülüne koymak ister misin?';
 
   @override
-  String get capsuleNudgeQuiz =>
-      'Bu haftanın seçimini kapsülü açtığınız gün okumak çok tatlı olur.';
+  String get capsuleNudgeToday => 'Bugünü kapsüle koyalım mı?';
 
   @override
-  String get capsuleNudgeBody =>
-      'Az önce paylaştıklarınız tazeyken gelecekteki ikinize birkaç satır yazmaya ne dersin?';
+  String get capsuleNudgeQuiz =>
+      'Bu haftanın seçimini kapsülü açtığınız gün okumak çok tatlı olur.';
 
   @override
   String capsuleNudgeTopic(String title) {
@@ -7350,8 +6119,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get capsuleTopicOwnHint => 'Konun ne olsun?';
 
   @override
-  String get todayTomorrowTopic =>
-      'Yarın <i>yeni bir konu</i>. Yeni bir tur sizi bekliyor.';
+  String get todayTomorrowTopic => 'Yarın <i>yeni bir konu</i> var.';
 
   @override
   String get quizCoin => 'Yazı tura atalım';
@@ -7392,14 +6160,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ayrı yerlerdeyseniz telefonda konuşarak oynamak çok daha keyifli.';
 
   @override
-  String todayFlowWarmupContinue(int done, int total) {
-    return 'Isınmayı bitir · $done/$total';
-  }
-
-  @override
-  String get todayNextJourney => 'Sırada: yolculuktan bir adım';
-
-  @override
   String get settingsSceneFigures => 'Sahnelerde Hilo & Selo';
 
   @override
@@ -7407,15 +6167,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Kapalıyken sahnelerde bir çift yerine küçük kâğıt nesneler görünür. Yalnızca bu telefonda.';
 
   @override
-  String get quizChampionCoin =>
-      'Finali yazı tura seçti. Sizce doğru mu seçti?';
+  String get quizChampionCoin => 'Finali yazı tura belirledi.';
 
   @override
   String get boardTitle => 'Atchapoly';
 
   @override
-  String get boardEntryLine =>
-      'İkiniz için bir masa oyunu: zar, kart ve biraz cesaret.';
+  String get boardEntryLine => 'Zarlı, kartlı bir masa oyunu';
 
   @override
   String boardLocalLine(String name) {
@@ -7435,7 +6193,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get boardIntro =>
-      'Zar atılır, taş ilerler. Her karede iki seçenek çıkar; biri seçilir, yapılır, puanı yazılır.';
+      'Her karede iki seçenek var; birini seçip yaparsınız.';
 
   @override
   String get boardLength => 'Ne kadar sürsün?';
@@ -7453,7 +6211,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get boardOpen => 'Oyunu kur';
 
   @override
-  String get boardConsent => 'Pas her zaman var; oyun istendiği an biter.';
+  String get boardConsent =>
+      'Her zaman pas geçebilir, oyunu istediğiniz an bitirebilirsiniz.';
 
   @override
   String get boardTurnNow => 'Sıra sende';
@@ -7591,11 +6350,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get boardNewGame => 'Yeni oyun';
 
   @override
-  String get boardLeaveTitle => 'Oyunu bitir?';
+  String get boardLeaveTitle => 'Oyun bitsin mi?';
 
   @override
-  String get boardLeaveBody =>
-      'Oyun ikiniz için de biter. İstediğiniz zaman yenisini kurabilirsiniz.';
+  String get boardLeaveBody => 'Oyun ikiniz için de biter.';
 
   @override
   String get boardLeaveConfirm => 'Bitir';
@@ -7629,9 +6387,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String boardPoints(int points) {
     return '+$points puan';
   }
-
-  @override
-  String get boardPickedDone => 'Yaptık';
 
   @override
   String get boardPickFirst => 'Önce bir seçenek';
@@ -7686,4 +6441,57 @@ class AppLocalizationsFr extends AppLocalizations {
   String boardPozLabel(int n) {
     return 'Pozisyon $n';
   }
+
+  @override
+  String get todayFlowBothIn => 'İkiniz de cevapladınız';
+
+  @override
+  String get todayFlowWarmupFinish => 'Isınmayı bitir';
+
+  @override
+  String bondWhyNearDetail(String stage) {
+    return 'Sırada $stage aşaması var.';
+  }
+
+  @override
+  String konusRowPartnerAnswered(String name) {
+    return '$name cevapladı';
+  }
+
+  @override
+  String get konusRowYouAnswered => 'Sen cevapladın';
+
+  @override
+  String get bizBadgesTitle => 'Rozetlerimiz';
+
+  @override
+  String get bizForUsTitle => 'Bizim için';
+
+  @override
+  String bizBadgesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rozet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bizBadgeSemantics(String topic, String stage) {
+    return '$topic rozeti, $stage aşaması';
+  }
+
+  @override
+  String bizBadgeAnswered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bu konuda $count soruyu birlikte cevapladınız.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get celebrateDayDone => 'Bugünü birlikte tamamladınız';
 }

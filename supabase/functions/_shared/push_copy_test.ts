@@ -13,33 +13,33 @@ Deno.test('push copy: exact Turkish strings', () => {
   assertEquals(tr('daily_ready'), 'Bugünün sorusu hazır.');
   assertEquals(
     tr('partner_answered'),
-    'Hilal cevabını bıraktı. Sen de cevaplayınca ikinizinki birlikte açılacak.',
+    'Hilal bugünün sorusunu cevapladı.',
   );
-  assertEquals(tr('reveal_ready'), 'İkiniz de cevapladınız. Cevaplarınız yan yana.');
+  assertEquals(tr('reveal_ready'), 'İkiniz de cevapladınız.');
   assertEquals(tr('partner_reacted'), 'Hilal cevabına tepki verdi.');
-  assertEquals(tr('game_started'), 'Hilal oyunu cevaplamaya başladı.');
-  assertEquals(tr('game_turn'), 'Hilal kendi turunu bitirdi. Sıra sende.');
-  assertEquals(tr('game_results'), 'Oyunun sonuçları açılmaya hazır.');
-  assertEquals(tr('guide_started'), 'Hilal yolculuğu cevaplamaya başladı.');
+  assertEquals(tr('game_started'), 'Hilal bir oyuna başladı.');
+  assertEquals(tr('game_turn'), 'Hilal turunu bitirdi, sıra sende.');
+  assertEquals(tr('game_results'), 'Oyunun sonuçları açıldı.');
+  assertEquals(tr('guide_started'), 'Hilal bir yolculuğa başladı.');
   assertEquals(tr('guide_turn'), 'Hilal yolculuktaki cevaplarını tamamladı.');
-  assertEquals(tr('guide_results'), 'Yolculuktaki cevaplar açılmaya hazır.');
+  assertEquals(tr('guide_results'), 'Yolculuktaki cevaplar açıldı.');
   assertEquals(tr('question_asked'), 'Hilal sana bir soru sordu.');
   assertEquals(tr('question_answered'), 'Hilal sorduğun soruyu cevapladı.');
-  assertEquals(tr('partner_joined'), 'Hilal katıldı. Artık ikiniz de buradasınız.');
+  assertEquals(tr('partner_joined'), 'Hilal katıldı.');
   assertEquals(tr('partner_left'), 'Ortak alanınız kapatıldı.');
   assertEquals(tr('anniversary'), 'Bugün sizin için özel bir gün.');
   assertEquals(tr('milestone'), 'Yeni bir dönüm noktası.');
-  assertEquals(tr('gentle_reminder'), 'Bugünün sorusu hazır. Birkaç dakikan varsa başlayalım.');
+  assertEquals(tr('gentle_reminder'), 'Bugünün sorusu hazır.');
   assertEquals(tr('premium_shared'), "Hilal Atcha+'ı ikiniz için açtı.");
   assertEquals(tr('date_plan_reminder'), 'Yarın birlikte bir planınız var.');
-  assertEquals(tr('weekly_report'), 'Haftalık raporunuz hazır. Geçen haftanıza birlikte bakmak ister misiniz?');
+  assertEquals(tr('weekly_report'), 'Haftanızın özeti hazır.');
   assertEquals(tr('important_date'), 'Bugün takviminizde özel bir gün var.');
   // The message card counts what it stands for; still no message text.
   assertEquals(renderPushCopy('discussion_message', 'Hilal', 'tr', 7), 'Hilal sana 7 yeni mesaj yazdı.');
   assertEquals(renderPushCopy('discussion_message', 'Hilal', 'tr', 1), 'Hilal sana bir mesaj yazdı.');
   assertEquals(
     renderPushCopy('reveal_ready', 'Hilal', 'tr', 5),
-    'İkiniz de cevapladınız. Cevaplarınız yan yana.',
+    'İkiniz de cevapladınız.',
   );
 });
 
@@ -103,7 +103,7 @@ Deno.test('push copy: every kind the outbox accepts has copy in both locales', (
   assertEquals(renderPushCopy('partner_mood', 'Can', 'tr'), 'Can bugün nasıl olduğunu paylaştı.');
   assertEquals(renderPushCopy('talk_topic', 'Can', 'en'), 'Can left something they’d like to talk about.');
   // 1.1: "Konuşalım mı?" — the reminder invites, never counts, never carries the topic.
-  assertEquals(renderPushCopy('talk_reminder', null, 'tr'), 'Birlikte konuşmak istediğiniz bir konu var. Konuşalım mı?');
+  assertEquals(renderPushCopy('talk_reminder', null, 'tr'), 'Bugün konuşmak istediğiniz bir konu var.');
   for (const loc of ['tr', 'en', 'es', 'pt-BR', 'de', 'fr', 'uk'] as const) {
     for (const k of ['partner_mood', 'mood_reply', 'talk_topic', 'talk_reminder'] as const) {
       assert(pushTemplates()[loc][k].length > 5, `${loc} ${k}`);
@@ -130,7 +130,7 @@ Deno.test('push copy: renderer only accepts kind + name + locale and never leaks
   }
   // A display name is reduced to a first name; anything after it is dropped.
   const out = renderPushCopy('partner_answered', 'Hilal Seni çok seviyorum gizli cevap', 'tr');
-  assertEquals(out, 'Hilal cevabını bıraktı. Sen de cevaplayınca ikinizinki birlikte açılacak.');
+  assertEquals(out, 'Hilal bugünün sorusunu cevapladı.');
   // Kinds without {name} never include it.
   assertEquals(renderPushCopy('daily_ready', 'Hilal', 'tr').includes('Hilal'), false);
 });
@@ -138,7 +138,7 @@ Deno.test('push copy: renderer only accepts kind + name + locale and never leaks
 Deno.test('push copy: name sanitising and fallbacks', () => {
   assertEquals(
     renderPushCopy('partner_answered', null, 'tr'),
-    'Partnerin cevabını bıraktı. Sen de cevaplayınca ikinizinki birlikte açılacak.',
+    'Partnerin bugünün sorusunu cevapladı.',
   );
   assertEquals(
     renderPushCopy('partner_answered', '   ', 'en'),

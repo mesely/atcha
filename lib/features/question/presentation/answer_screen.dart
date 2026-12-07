@@ -30,7 +30,6 @@ import 'format_identity.dart';
 import 'saved_reveals.dart';
 import 'widgets/answer_bodies.dart';
 import 'widgets/answer_composer.dart';
-import 'widgets/answer_depth_meter.dart';
 import 'widgets/answer_frame.dart';
 import 'widgets/flag_pick.dart';
 import 'widgets/reveal_body.dart';
@@ -131,7 +130,15 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
 
   void _setComposer(AnswerValue? value) {
     _value = value;
-    if (value is TextAnswer) _text.text = value.text;
+    // The caret goes after the words: a selection set here (not left for the
+    // focus to pick) keeps a drag handle from appearing under a draft that
+    // was only reopened, never touched.
+    if (value is TextAnswer) {
+      _text.value = TextEditingValue(
+        text: value.text,
+        selection: TextSelection.collapsed(offset: value.text.length),
+      );
+    }
   }
 
   void _saveDraft() {
@@ -461,7 +468,6 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
   /// The small centred line of the top bar: what this page is.
   String _barTitle(BuildContext context, AnswerData data, AnswerPhase phase) {
     final l10n = context.l10n;
-    if (phase == AnswerPhase.revealed && !_editing) return l10n.revealCompleted;
     final today = ref.read(clockProvider)();
     final eyebrow = itemEyebrow(context, data.item, today: today);
     final label = DailyFace.of(data.item).label(context);
@@ -558,6 +564,7 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
         face: face,
         keyboardUp: keyboardUp,
         onPaper: isText,
+        questionOnPaper: data.item.format == AnswerFormat.choice,
         lead: challenge == null
             ? null
             : Text(
@@ -578,10 +585,6 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
             _saveDraft();
           },
         ),
-        meter: isText ? AnswerDepthMeter(controller: _text) : null,
-        reassurance: connected
-            ? l10n.answerPrivacy(partnerName)
-            : l10n.answerPrivacySolo,
         note: isText || !connected
             ? null
             : NoteBox(
@@ -612,11 +615,9 @@ class _AnswerScreenState extends ConsumerState<AnswerScreen> {
           activityId: data.item.activityId.isEmpty
               ? null
               : data.item.activityId,
-          copy: !connected
-              ? l10n.todaySoloAnsweredCopy
-              : data.status.partnerAnswered
-              ? l10n.todayAlmostCopy(partnerName)
-              : l10n.answerSealedBody(partnerName),
+          copy: connected && data.status.partnerAnswered
+              ? l10n.lockedPartnerToo(partnerName, turkishToo(partnerName))
+              : null,
           pending: pending,
           onRetry: pending == null || pending.outboxId.isEmpty
               ? null

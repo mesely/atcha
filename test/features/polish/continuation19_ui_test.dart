@@ -97,7 +97,7 @@ void main() {
         for (var i = 0; i < 4; i++) {
           await tester.pump(const Duration(milliseconds: 50));
         }
-        expect(find.textContaining('İkinizin de cevapladığı'), findsOneWidget);
+        expect(find.text('Henüz yazılı cevap yok.'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );

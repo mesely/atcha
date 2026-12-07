@@ -18,7 +18,6 @@ import 'package:atcha/features/play/presentation/play_screen.dart';
 import 'package:atcha/features/question/data/set_evidence_repository.dart';
 import 'package:atcha/features/question/presentation/widgets/strengthen_link.dart';
 import 'package:atcha/features/session/presentation/avatar_providers.dart';
-import 'package:atcha/features/today/presentation/widgets/today_progress.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -168,18 +167,6 @@ void main() {
       ),
       "Hilal'in sesi ve Hilal'e bir not.",
     );
-  });
-
-  test('Today is complete only when both of you finished all three', () {
-    const mineOnly = [TodayStep.both, TodayStep.mine, TodayStep.both];
-    expect(todayAllDone(mineOnly), isFalse);
-    expect(
-      todaySummary(mineOnly, partnerName: 'Hilal'),
-      'Senin tarafın tamam, Hilal bekleniyor.',
-    );
-    const all = [TodayStep.both, TodayStep.both, TodayStep.both];
-    expect(todayAllDone(all), isTrue);
-    expect(todaySummary(all), 'Bugünün turunu birlikte bitirdiniz.');
   });
 
   test('Today art follows the topic, inside one pool', () {
@@ -339,7 +326,7 @@ void main() {
         }
 
         await pump();
-        expect(find.text('Sen katıldın · Hilal bekleniyor'), findsOneWidget);
+        expect(find.text('Hilal henüz gelmedi'), findsOneWidget);
         expect(find.text('64 seçenek'), findsOneWidget);
         expect(find.text("Hilal'i davet et"), findsOneWidget);
         await preview(tester, 'duel-lobby-${theme.name}');

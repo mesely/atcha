@@ -8,6 +8,7 @@ import 'package:atcha/features/question/domain/activity_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../fakes/cast_faces.dart';
 import '../../fakes/fake_session_repository.dart';
 import '../../fakes/play_showcase.dart';
 import '../../helpers/board_shot.dart';
@@ -45,7 +46,7 @@ void main() {
     Set<int> partner = const {},
     Set<int> opened = const {},
   }) {
-    final kit = PlayKit.showcase();
+    final kit = PlayKit.showcase()..extra = castFaces();
     final session = PlayShowcase.guideSession(
       guide,
       mine: mine,
@@ -93,15 +94,17 @@ void main() {
     PlayKit kit, {
     AtchaThemeVariant variant = AtchaThemeVariant.red,
     AtchaDevice device = AtchaDevice.standard,
-    double height = 1100,
+    double? height,
     double textScale = 1,
   }) async {
+    // A phone's own height: a page that only fills a taller canvas would
+    // show room no phone has.
     await pumpPlay(
       tester,
       kit,
       const GuideSessionScreen(activityId: activity),
       variant: variant,
-      device: device.withHeight(height),
+      device: height == null ? device : device.withHeight(height),
       textScale: textScale,
       forGolden: true,
     );
@@ -125,6 +128,7 @@ void main() {
     String name, {
     AtchaDevice device = AtchaDevice.standard,
   }) async {
+    await precacheCastFaces(tester);
     expect(tester.takeException(), isNull);
     await boardShot(tester, name);
     await golden(name, device);
@@ -173,7 +177,7 @@ void main() {
   });
 
   testWidgets('the answers opened, with the conversation', (tester) async {
-    await open(tester, kit(mine: {2}, partner: {2}, opened: {2}), height: 1500);
+    await open(tester, kit(mine: {2}, partner: {2}, opened: {2}));
     await back(tester);
     await shot(tester, 'reveal');
   });
@@ -183,7 +187,6 @@ void main() {
       tester,
       kit(mine: {2}, partner: {2}, opened: {2}),
       variant: AtchaThemeVariant.yellow,
-      height: 1500,
     );
     await back(tester);
     await shot(tester, 'reveal_sun');

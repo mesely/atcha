@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../design/art/art.dart';
 import '../../../../design/design.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../dates/domain/important_date.dart';
@@ -17,6 +18,10 @@ double scaledShelfHeight(BuildContext context, double base) {
 String _locale(BuildContext context) =>
     Localizations.localeOf(context).toLanguageTag();
 
+/// The one space above every section's title on Biz (from the foot of the
+/// section before it).
+const double bizSectionGap = 40;
+
 /// A section's serif title with a quiet link at the other end. At large text
 /// the link goes under the title instead of squeezing it into the word.
 class BizSectionHeader extends StatelessWidget {
@@ -25,7 +30,7 @@ class BizSectionHeader extends StatelessWidget {
     super.key,
     this.meta,
     this.onMeta,
-    this.top = 26,
+    this.top = bizSectionGap,
   });
 
   final String title;
@@ -37,7 +42,15 @@ class BizSectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final stacked = MediaQuery.textScalerOf(context).scale(14) / 14 > 1.3;
     if (!stacked || meta == null) {
-      return AtSectionHeader(title, meta: meta, onMeta: onMeta, top: top);
+      // The quiet words at the end in the full ivory: 13 pt reads as small
+      // text, so it keeps well above 4.5:1.
+      return AtSectionHeader(
+        title,
+        meta: meta,
+        onMeta: onMeta,
+        top: top,
+        metaColor: context.at.ivory,
+      );
     }
     return Padding(
       padding: EdgeInsets.only(top: top, bottom: 8),
@@ -180,7 +193,10 @@ class _NoDates extends StatelessWidget {
       child: AtPaper(
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
         tapes: const [AtTapeSpec(AtHue.saffron, left: 24, tilt: -4)],
+        // The two of them with their bunting stand on the button's line, at
+        // the foot of the paper (the cast's own 3D art, not a flat object).
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Expanded(
               child: Column(
@@ -210,7 +226,9 @@ class _NoDates extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            const AtObject('cake', AtHue.saffron, size: 56),
+            const ExcludeSemantics(
+              child: LoveFigure(AtchaLove.flags, height: 104),
+            ),
           ],
         ),
       ),

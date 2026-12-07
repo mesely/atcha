@@ -77,12 +77,7 @@ class _TogetherPlacesScreenState extends ConsumerState<TogetherPlacesScreen> {
       final list = rows(true);
       if (list.isEmpty) continue;
       out.add(
-        AtSectionHeader(
-          title,
-          meta: '${list.length}',
-          top: out.isEmpty ? 18 : 24,
-          bottom: 2,
-        ),
+        AtSectionHeader(title, top: out.isEmpty ? 18 : 24, bottom: 2),
       );
       out.addAll(list);
     }
@@ -184,16 +179,11 @@ class _TogetherPlacesScreenState extends ConsumerState<TogetherPlacesScreen> {
     GuideSummary g, {
     required bool divider,
   }) {
-    final l10n = context.l10n;
     final (object, hue) = journeyLook(g.category);
     final active = g.activeSessionId;
     return AtRow(
       key: ValueKey('places-journey-${g.id}'),
       title: localized(context, g.title),
-      meta: [
-        l10n.guideMinutes(g.minutes),
-        l10n.guideStepCount(g.stepCount),
-      ].join(' · '),
       hue: hue,
       object: object,
       done: active == null && g.completedCount > 0,
@@ -213,12 +203,10 @@ class _TogetherPlacesScreenState extends ConsumerState<TogetherPlacesScreen> {
     DateIdea idea, {
     required bool divider,
   }) {
-    final l10n = context.l10n;
     final (object, hue) = ideaLook(idea.id, idea.art);
     return AtRow(
       key: ValueKey('places-idea-${idea.id}'),
       title: localized(context, idea.title),
-      meta: idea.minutes == null ? null : l10n.guideMinutes(idea.minutes!),
       hue: hue,
       object: object,
       divider: divider,

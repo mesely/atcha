@@ -5,8 +5,6 @@ import 'package:atcha/design/design.dart';
 import 'package:atcha/features/discuss/presentation/widgets/message_thread.dart';
 import 'package:atcha/features/question/data/answer_draft_store.dart';
 import 'package:atcha/features/question/domain/activity_item.dart';
-import 'package:atcha/features/question/domain/answer_depth.dart';
-import 'package:atcha/features/question/presentation/widgets/answer_depth_meter.dart';
 import 'package:atcha/features/question/presentation/widgets/reveal_ceremony.dart';
 import 'package:atcha/features/question/presentation/widgets/reveal_reactions.dart';
 import 'package:flutter/widgets.dart';
@@ -80,41 +78,27 @@ void main() {
     expect(props, {AnalyticsProp.format: 'text'}, reason: 'never content');
   });
 
-  // Found by the real-backend E2E run (test_e2e/adversary_test.dart): two
-  // taps in one frame, or a tap on the composer while it fades out, queued
-  // the answer twice (two requests, two `activity_answered` events).
-  testWidgets('the bar of stars fills as you write and never blocks sending', (
+  testWidgets('no meter grades the length of an answer; any length sends', (
     tester,
   ) async {
     final env = envFor(Fixtures.text());
     await env.init();
     await pumpRitualApp(tester, env, initialLocation: answerPath);
 
-    // Nothing written: the invitation, not a score.
-    expect(find.text('Yazdıkça yıldızlar dolar'), findsOneWidget);
-    expect(find.textContaining('Birkaç cümle yeter'), findsNothing);
-
     Future<void> write(String text) async {
       await tester.enterText(find.byType(EditableText), text);
       await tester.pump(const Duration(milliseconds: 400));
     }
 
-    await write('Kısa bir cümle.');
-    expect(find.text('Yazdıkça yıldızlar dolar'), findsOneWidget);
-    await write('Bir cümle ama biraz daha uzun, bir şeyi anlatıyor.');
-    expect(find.text('1 yıldızlı cevap'), findsOneWidget);
-    await write('x' * 100);
-    expect(find.text('2 yıldızlı cevap'), findsOneWidget);
     await write('x' * 200);
-    expect(find.text('3 yıldızlı cevap'), findsOneWidget);
+    expect(find.textContaining('yıldız'), findsNothing);
     // One word is a fine answer: the button is live at any length.
     await write('Evet');
     expect(button(tester, 'Gönder').onPressed, isNotNull);
-    expect(AnswerDepth.stars('Evet'), 0);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('with the keyboard up the stars stay in sight above "Gönder"', (
+  testWidgets('with the keyboard up "Gönder" stays in sight above it', (
     tester,
   ) async {
     final env = envFor(Fixtures.text());
@@ -131,18 +115,14 @@ void main() {
 
     final screen = tester.view.physicalSize / tester.view.devicePixelRatio;
     final keyboardTop = screen.height - 336;
-    final meter = tester.getRect(find.byType(AnswerDepthMeter));
     final send = tester.getRect(find.widgetWithText(AtButton, 'Gönder'));
-    expect(meter.bottom, lessThanOrEqualTo(keyboardTop));
-    expect(meter.bottom, lessThanOrEqualTo(send.top));
     expect(send.bottom, lessThanOrEqualTo(keyboardTop));
-
-    await tester.enterText(find.byType(EditableText), 'x' * 60);
-    await tester.pump(const Duration(milliseconds: 400));
-    expect(find.text('2 yıldızlı cevap'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
+  // Found by the real-backend E2E run (test_e2e/adversary_test.dart): two
+  // taps in one frame, or a tap on the composer while it fades out, queued
+  // the answer twice (two requests, two `activity_answered` events).
   testWidgets('a double tap on "Gönder" submits once', (tester) async {
     final env = envFor(Fixtures.text());
     await env.init();
@@ -183,7 +163,8 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text('Çevrimdışı, cevabın cihazında saklı'), findsOneWidget);
+    // One short line: it goes out by itself once there is a connection.
+    expect(find.text('Bağlantı gelince gönderilir'), findsOneWidget);
     expect(env.server.calls, isEmpty);
     expect(env.store.saved.single.params['p_value'], {'text': Fixtures.myText});
   });
@@ -288,10 +269,10 @@ void main() {
     await pumpRitualApp(tester, env, initialLocation: answerPath);
     expect(find.text(Fixtures.myText), findsOneWidget);
     expect(find.text(Fixtures.partnerText), findsNothing);
-    // Closed in its envelope: the sealed panel says so, and no word of
-    // theirs is anywhere.
-    expect(find.text('Senin cevabın mühürlendi'), findsOneWidget);
-    expect(find.text('Yalnızca ikiniz açabilirsiniz'), findsOneWidget);
+    // Closed in its envelope: "Cevapladın", and no word of theirs is
+    // anywhere (nor a line explaining the seal).
+    expect(find.text('Cevapladın'), findsWidgets);
+    expect(find.text('Yalnızca ikiniz açabilirsiniz'), findsNothing);
   });
 
   testWidgets('locked: while waiting, a game or a memory is one tap away; '
@@ -306,7 +287,7 @@ void main() {
       env,
       initialLocation: answerPath,
     );
-    expect(find.text('Birlikte bir oyun'), findsOneWidget);
+    expect(find.text('Bir oyun'), findsOneWidget);
     await tester.ensureVisible(find.text('Bir anı ekle'));
     await tester.pump();
     await tester.tap(find.text('Bir anı ekle'));
@@ -314,9 +295,9 @@ void main() {
     expect(router.state.uri.path, '/memories/new');
     router.pop();
     await settle(tester);
-    await tester.ensureVisible(find.text('Birlikte bir oyun'));
+    await tester.ensureVisible(find.text('Bir oyun'));
     await tester.pump();
-    await tester.tap(find.text('Birlikte bir oyun'));
+    await tester.tap(find.text('Bir oyun'));
     await settle(tester);
     expect(router.state.uri.path, '/play');
 
@@ -326,7 +307,7 @@ void main() {
     );
     await answered.init();
     await pumpRitualApp(tester, answered, initialLocation: answerPath);
-    expect(find.text('Birlikte bir oyun'), findsNothing);
+    expect(find.text('Bir oyun'), findsNothing);
     expect(find.text('Bir anı ekle'), findsNothing);
   });
 
@@ -403,9 +384,8 @@ void main() {
     expect(env.answers.calls.where((c) => c.$1 == 'markOpened'), isEmpty);
   });
 
-  testWidgets('revealed: why this question, a bridge line, one-tap replies', (
-    tester,
-  ) async {
+  testWidgets('revealed: why this question and one-tap replies, no prompt '
+      'line', (tester) async {
     final env = envFor(
       Fixtures.text(
         status: s(my: true, partner: true, revealed: true, myOpened: true),
@@ -416,15 +396,13 @@ void main() {
     await pumpRitualApp(tester, env, initialLocation: answerPath);
     await settle(tester);
 
-    // The follow-up kind picks the line (capitalize in the fake context).
-    expect(
-      find.text('İyi haberi büyüt: en güzel kısmı neydi?'),
-      findsOneWidget,
-    );
-    await tester.ensureVisible(find.text('Neden bunu seçtin?'));
-    await tester.tap(find.text('Neden bunu seçtin?'));
+    // Two starters say what is worth asking; no line tells you to.
+    expect(find.text('En güzel kısmı neydi?'), findsNothing);
+    expect(find.text('Bana bir şey hatırlattı'), findsNothing);
+    await tester.ensureVisible(find.text('Neden bu?'));
+    await tester.tap(find.text('Neden bu?'));
     await settle(tester);
-    expect(env.discussion.messages.map((m) => m.body), ['Neden bunu seçtin?']);
+    expect(env.discussion.messages.map((m) => m.body), ['Neden bu?']);
     expect(find.text('Sohbete gönderildi'), findsOneWidget);
 
     await tester.tap(find.bySemanticsLabel('Bu soru neden burada?'));

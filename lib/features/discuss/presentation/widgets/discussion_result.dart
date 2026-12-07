@@ -25,10 +25,20 @@ class DiscussionResult extends StatelessWidget {
     required this.myName,
     required this.partnerName,
     this.recap = false,
+    this.showTitle = true,
+    this.reactions,
   });
+
+  /// The reactions on the result, pinned to the foot of the answers (your
+  /// partner's paper, or the round's paper), not floating under them.
+  final Widget? reactions;
 
   /// Geçmiş's read-only record: no nudge.
   final bool recap;
+
+  /// The question (or the round's name) heads the papers. Off where the page
+  /// already keeps it in sight (the thread's bar).
+  final bool showTitle;
 
   final DiscussionDetail detail;
   final String myName;
@@ -46,24 +56,26 @@ class DiscussionResult extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Semantics(
-          header: true,
-          child: Text(
-            title,
-            style: AtType.h3.copyWith(
-              fontSize: 22,
-              height: 28 / 22,
-              color: at.ivory,
+        if (showTitle) ...[
+          Semantics(
+            header: true,
+            child: Text(
+              title,
+              style: AtType.h3.copyWith(
+                fontSize: 22,
+                height: 28 / 22,
+                color: at.ivory,
+              ),
+              textScaler: AtchaType.displayScaler(context),
             ),
-            textScaler: AtchaType.displayScaler(context),
           ),
-        ),
-        if (subtitle != null && subtitle.isNotEmpty) ...[
-          const SizedBox(height: 6),
-          Text(subtitle, style: AtType.small.copyWith(color: at.ivory2)),
+          if (subtitle != null && subtitle.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(subtitle, style: AtType.small.copyWith(color: at.ivory2)),
+          ],
         ],
         if (!single && same != null) ...[
-          const SizedBox(height: 8),
+          SizedBox(height: showTitle ? 8 : 0),
           Text(
             same.same == same.total
                 ? (context.l10n.resultFoundCommonGroundThis)
@@ -73,24 +85,31 @@ class DiscussionResult extends StatelessWidget {
             style: AtType.cap.copyWith(color: at.ivory3),
           ),
         ],
-        const SizedBox(height: 22),
+        SizedBox(height: showTitle || (!single && same != null) ? 22 : 12),
         if (single)
           _SingleResult(
             entry: detail.items.first,
             myName: myName,
             partnerName: partnerName,
             redGreen: redGreen,
+            reactions: reactions,
           )
         else
-          _RoundPaper(
-            entries: detail.items,
-            myName: myName,
-            partnerName: partnerName,
-            redGreen: redGreen,
+          _PinnedReactions(
+            reactions: reactions,
+            child: _RoundPaper(
+              entries: detail.items,
+              myName: myName,
+              partnerName: partnerName,
+              redGreen: redGreen,
+            ),
           ),
         // The activity page's one evidence box, right above Dürt.
+        // (The box keeps its own 8 above and below when it shows; with no
+        // research for the set nothing is left of it but this gap, a small
+        // one under reactions, whose half under the paper is already air.)
         if (detail.items.isNotEmpty) ...[
-          const SizedBox(height: 20),
+          SizedBox(height: reactions == null ? 12 : 4),
           StrengthenLink(itemId: detail.items.first.item.id),
         ],
         if (!recap && s.myAnswered > 0 && !s.partnerDone && !s.revealed)
@@ -106,12 +125,14 @@ class _SingleResult extends StatelessWidget {
     required this.myName,
     required this.partnerName,
     this.redGreen = false,
+    this.reactions,
   });
 
   final DiscussionItem entry;
   final String myName;
   final String partnerName;
   final bool redGreen;
+  final Widget? reactions;
 
   @override
   Widget build(BuildContext context) {
@@ -124,12 +145,15 @@ class _SingleResult extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          RankCompare(
-            item: item,
-            mine: mineAnswer.order,
-            theirs: theirAnswer.order,
-            myName: myName,
-            partnerName: partnerName,
+          _PinnedReactions(
+            reactions: reactions,
+            child: RankCompare(
+              item: item,
+              mine: mineAnswer.order,
+              theirs: theirAnswer.order,
+              myName: myName,
+              partnerName: partnerName,
+            ),
           ),
           ..._notes(context, entry, myName, partnerName),
           if (resultInsight(context, entry, partnerName) case final note?) ...[
@@ -171,17 +195,72 @@ class _SingleResult extends StatelessWidget {
       waitingLabel: context.l10n.discussPartnerPending(partnerName),
     );
     final same = entry.same;
+    // Each note under the paper it belongs to, a breath below its tilt.
+    final mineNote = entry.mineNote ?? '';
+    final theirNote = entry.partnerNote ?? '';
+    final followUp = entry.revealed ? entry.item.followUp : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         mine,
-        const SizedBox(height: 22),
-        theirs,
-        ..._notes(context, entry, myName, partnerName),
+        if (mineNote.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          _NoteLine(note: mineNote, name: myName, onGlass: true),
+        ],
+        const SizedBox(height: 18),
+        _PinnedReactions(reactions: reactions, child: theirs),
+        if (theirNote.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          _NoteLine(
+            note: theirNote,
+            name: partnerName,
+            partner: true,
+            onGlass: true,
+          ),
+        ],
+        if (followUp != null) ...[
+          const SizedBox(height: 10),
+          TalkLine(
+            key: ValueKey('talk-${item.id}'),
+            text: followUp.resolve(
+              Localizations.localeOf(context).languageCode,
+            ),
+            onGlass: true,
+          ),
+        ],
         if (same != null) ...[
           const SizedBox(height: 18),
           _SameLine(same: same),
         ],
+      ],
+    );
+  }
+}
+
+/// [reactions] hung on the foot of the paper [child]: half on its edge, at
+/// its right-hand corner, like a reaction on a message. The whole 48 pt
+/// target stays inside the block, so all of it answers a tap.
+class _PinnedReactions extends StatelessWidget {
+  const _PinnedReactions({required this.child, this.reactions});
+
+  /// Half the 48 pt target: the 34 pt chip sits half on the paper's edge.
+  static const double _half = 24;
+
+  final Widget child;
+  final Widget? reactions;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = reactions;
+    if (r == null) return child;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: _half),
+          child: child,
+        ),
+        Positioned(right: 18, bottom: 0, child: r),
       ],
     );
   }
@@ -196,9 +275,9 @@ List<Widget> _notes(
   String partnerName,
 ) => [
   if ((entry.mineNote ?? '').isNotEmpty)
-    AnswerNoteLine(note: entry.mineNote!, name: myName, onGlass: true),
+    _NoteLine(note: entry.mineNote!, name: myName, onGlass: true),
   if ((entry.partnerNote ?? '').isNotEmpty)
-    AnswerNoteLine(
+    _NoteLine(
       note: entry.partnerNote!,
       name: partnerName,
       partner: true,
@@ -294,15 +373,17 @@ class _AnswerPaper extends StatelessWidget {
                 ),
               )
             : AtPaper(
-                tilt: partner ? 1.4 : -1.6,
+                // The two papers mirror each other: one tilt, one inset,
+                // one tape, each to its own side.
+                tilt: partner ? 1.6 : -1.6,
                 padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
                 tapes: [
                   if (partner)
                     const AtTapeSpec(
                       AtHue.cini,
-                      right: 22,
+                      right: 20,
                       top: -11,
-                      tilt: 5,
+                      tilt: 4,
                       width: 64,
                     )
                   else
@@ -536,7 +617,6 @@ class _Slip extends StatelessWidget {
                       hearts: _hearts(item, entry.partner),
                       flag: flagOf(item, entry.partner, redGreen: redGreen),
                       partner: true,
-                      pending: l10n.discussPartnerPendingShort,
                     ),
                   ),
                 ],
@@ -547,9 +627,9 @@ class _Slip extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   if ((entry.mineNote ?? '').isNotEmpty)
-                    AnswerNoteLine(note: entry.mineNote!, name: myName),
+                    _NoteLine(note: entry.mineNote!, name: myName),
                   if ((entry.partnerNote ?? '').isNotEmpty)
-                    AnswerNoteLine(
+                    _NoteLine(
                       note: entry.partnerNote!,
                       name: partnerName,
                       partner: true,
@@ -670,7 +750,6 @@ class _Pick extends StatelessWidget {
     required this.name,
     required this.text,
     required this.partner,
-    this.pending,
     this.hearts,
     this.flag,
   });
@@ -678,7 +757,6 @@ class _Pick extends StatelessWidget {
   final String name;
   final String? text;
   final bool partner;
-  final String? pending;
   final int? hearts;
 
   /// A Red/Green answer: the flag raised, drawn instead of its words.
@@ -713,7 +791,7 @@ class _Pick extends StatelessWidget {
                     child: FlagPick(flag: flag!, label: text!, height: 44),
                   )
                 : Text(
-                    text ?? pending ?? '',
+                    text ?? '',
                     style: AtType.cap.copyWith(
                       fontSize: 13,
                       height: 17 / 13,
@@ -731,3 +809,80 @@ class _Pick extends StatelessWidget {
 /// The hearts of a Kaç Kalp? answer, or null for any other answer.
 int? _hearts(ActivityItem item, AnswerValue? value) =>
     item.hearts && value is ScaleAnswer ? value.value : null;
+
+/// A note under an answer: an open quotation mark in the serif (a real "“",
+/// at 60 %), who wrote it, then the words in a quiet italic; read aloud as
+/// "Not: …". On the wine page by default, on paper with [onPaper].
+class _NoteLine extends StatelessWidget {
+  const _NoteLine({
+    required this.note,
+    required this.name,
+    this.partner = false,
+    this.onGlass = false,
+  });
+
+  final String note;
+  final String name;
+  final bool partner;
+
+  /// On the wine page (under a card) rather than on a slip of paper.
+  final bool onGlass;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final rose = at.hue(AtHue.rose);
+    final accent = onGlass
+        ? (partner ? rose.deep : at.ivory2)
+        : (partner ? (at.sun ? rose.deep : const Color(0xFF9C2F57)) : at.ink2);
+    final body = onGlass ? at.ivory2 : at.ink2;
+    return Semantics(
+      label: [name, context.l10n.noteSemantics(note)].join(', '),
+      excludeSemantics: true,
+      child: Padding(
+        padding: const EdgeInsets.only(top: 4),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // The mark's ink sits high in its line: set a size up and
+            // lowered onto the words' cap height.
+            Transform.translate(
+              offset: const Offset(0, 6),
+              child: Text(
+                '\u201C',
+                textScaler: TextScaler.noScaling,
+                style: AtType.lead.copyWith(
+                  fontSize: 32,
+                  height: 20 / 32,
+                  color: accent.withValues(alpha: accent.a * .6),
+                ),
+              ),
+            ),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: '$name  ',
+                      style: AtType.cap.copyWith(
+                        color: accent,
+                        fontWeight: FontWeight.w600,
+                        fontStyle: FontStyle.normal,
+                      ),
+                    ),
+                    TextSpan(text: note),
+                  ],
+                ),
+                style: AtType.small.copyWith(
+                  color: body,
+                  fontStyle: FontStyle.italic,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

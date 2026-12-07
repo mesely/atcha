@@ -148,13 +148,6 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
                 ),
               ),
             ),
-            const SizedBox(height: 4),
-            _pad(
-              Text(
-                l10n.ideasLead,
-                style: AtType.small.copyWith(color: at.ivory2),
-              ),
-            ),
             // The chips are 48 pt to touch and 30 to see: the 9 pt of air
             // above and below each row stands for the board's gaps.
             const SizedBox(height: 9),
@@ -367,19 +360,12 @@ class _DateIdeasScreenState extends ConsumerState<DateIdeasScreen> {
           ],
           if (short.length >= 3) ...[
             _pad(
-              ExploreSectionHeader(
-                l10n.ideasShortShelf,
-                meta: l10n.ideasShortShelfSubtitle,
-              ),
+              ExploreSectionHeader(l10n.ideasShortShelf),
             ),
             shelf(short, allSaved: false),
           ],
           _pad(
-            ExploreSectionHeader(
-              l10n.ideasAllTitle,
-              meta: l10n.ideasResultCount(data.ideas.length),
-              bottom: 16,
-            ),
+            ExploreSectionHeader(l10n.ideasAllTitle, bottom: 16),
           ),
         ],
       ),

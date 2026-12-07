@@ -10,6 +10,7 @@ import '../../../core/analytics/analytics.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../question/presentation/widgets/session_faces.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/play_repository.dart';
@@ -21,7 +22,7 @@ import 'play_format.dart';
 import 'play_providers.dart';
 import 'widgets/rounds/round_look.dart';
 
-/// One game family: how it works and "Karışık başla", with a topic as an
+/// One game family: how it works and "Başla", with a topic as an
 /// optional choice folded under it. Locked topics stay visible (once the
 /// choice is open) and open the paywall; everything else is enforced again
 /// by `start_game`.
@@ -243,10 +244,14 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           padding: const EdgeInsets.fromLTRB(52, 2, 52, 0),
           child: AtStage(
             arch: true,
-            height: 204,
-            wall: tone.felt,
-            floor: const Color(0x38000000),
-            sceneHeightFactor: love.rests ? .66 : .85,
+            height: 236,
+            // A step lighter than the felt, so the arch stands off the
+            // page's plum instead of melting into it; one wall, with a soft
+            // shade where the two of them stand.
+            wall: Color.lerp(tone.felt, const Color(0xFFFFFFFF), .08),
+            floor: const Color(0x52000000),
+            softFloor: true,
+            sceneHeightFactor: love.rests ? .72 : .92,
             scene: SizedBox.expand(
               child: Image.asset(
                 love.asset,
@@ -259,13 +264,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         ),
         const SizedBox(height: 18),
         Center(
-          child: AtEyebrow(
-            [
-              playModeLabel(l10n, game.mode),
-              l10n.playRoundSize(game.roundSize),
-            ].join('  ·  '),
-            color: tone.deep,
-          ),
+          child: AtEyebrow(playModeLabel(l10n, game.mode), color: tone.deep),
         ),
         const SizedBox(height: 6),
         Semantics(
@@ -281,9 +280,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 320),
-            child: Text(
-              localized(context, game.subtitle),
-              textAlign: TextAlign.center,
+            child: _EvenLines(
+              gameLine(l10n, game.id) ?? localized(context, game.subtitle),
               style: AtType.small.copyWith(color: at.ivory2),
             ),
           ),
@@ -314,18 +312,29 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               builder: (context, c) {
                 final columns = TopicGrid.columnsFor(context, c.maxWidth);
                 const gap = 14.0;
-                final cell = (c.maxWidth - gap * (columns - 1)) / columns;
+                // The tile of Keşfet's "Konular" (never wider), so a topic is
+                // one size wherever it is chosen; a short last row starts at
+                // the left, as in Konular.
+                final fit = ((c.maxWidth - gap * (columns - 1)) / columns)
+                    .floorToDouble();
+                final big =
+                    MediaQuery.textScalerOf(context).scale(12) / 12 >= 1.4;
+                final cell = fit.clamp(
+                  0.0,
+                  big ? TopicShelf.tileLarge : TopicShelf.tile,
+                );
                 final lines = topicNameLines(context, [
                   l10n.gamePackMixed,
                   for (final p in game.packs) localized(context, p.title),
                 ], cell);
-                return BalancedGrid(
-                  columns: columns,
-                  minTileWidth: 72,
-                  spacing: gap,
+                // The tiles keep their size; the row's spare room goes
+                // between them, so a full row still spans the page.
+                final spread = columns > 1
+                    ? (c.maxWidth - cell * columns) / (columns - 1)
+                    : gap;
+                return Wrap(
+                  spacing: spread.floorToDouble(),
                   runSpacing: 22,
-                  evenRows: true,
-                  partialRow: PartialRow.center,
                   children: [
                     if (open.length > 1)
                       _PackTile(
@@ -357,14 +366,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             ),
           ],
         ],
-        if (!data.isPremium && connected) ...[
-          const SizedBox(height: 22),
-          Text(
-            l10n.playFreeNote(data.freeGamesPerDay),
-            textAlign: TextAlign.center,
-            style: AtType.cap.copyWith(color: at.ivory3),
-          ),
-        ],
+        // The free plan's line lives on Keşfet only; a refused start says
+        // it again, with the way forward, when it matters.
       ],
     );
   }
@@ -384,9 +387,76 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   };
 }
 
+/// What a family is, in a line, without counts (the catalog's own lines
+/// open with "Beş soru"). Null for a family the app has no line for: the
+/// catalog's line stands.
+String? gameLine(AppLocalizations l10n, String gameId) => switch (gameId) {
+  'predict' => l10n.gameLinePredict,
+  'who_more' => l10n.gameLineWhoMore,
+  'this_or_that' => l10n.gameLineThisOrThat,
+  'would_you_rather' => l10n.gameLineWouldYouRather,
+  'what_would_you_do' => l10n.gameLineWhatWouldYouDo,
+  'hizli_tur' => l10n.gameLineHizliTur,
+  'red_green' => l10n.gameLineRedGreen,
+  'bize_gore' => l10n.gameLineBizeGore,
+  'fark_ettim' => l10n.gameLineFarkEttim,
+  _ => null,
+};
+
+/// A centred line of text whose lines come out about even: as narrow as it
+/// can be without taking another line, so no last word sits alone.
+class _EvenLines extends StatelessWidget {
+  const _EvenLines(this.text, {required this.style});
+
+  final String text;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    final scaler = MediaQuery.textScalerOf(context);
+    return LayoutBuilder(
+      builder: (context, c) {
+        final painter = TextPainter(
+          text: TextSpan(text: text, style: style),
+          textDirection: Directionality.of(context),
+          textScaler: scaler,
+        )..layout(maxWidth: c.maxWidth);
+        final lines = painter.computeLineMetrics().length;
+        var width = c.maxWidth;
+        if (lines > 1) {
+          var lo = c.maxWidth / 2;
+          var hi = c.maxWidth;
+          for (var i = 0; i < 12; i++) {
+            final mid = (lo + hi) / 2;
+            painter.layout(maxWidth: mid);
+            if (painter.computeLineMetrics().length > lines) {
+              lo = mid;
+            } else {
+              hi = mid;
+            }
+          }
+          width = hi.ceilToDouble().clamp(0, c.maxWidth);
+        }
+        painter.dispose();
+        return Center(
+          child: SizedBox(
+            width: width,
+            child: Text(
+              text,
+              textAlign: TextAlign.center,
+              style: style,
+              textScaler: scaler,
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
 /// How a round of this family goes, drawn rather than listed (the board's
 /// `reveal` papers): your card, your partner's, then the letter the two of you
-/// open together. One line under it says what makes this family different.
+/// open together.
 class _HowItWorks extends StatelessWidget {
   const _HowItWorks({required this.look, required this.partnerName});
 
@@ -411,29 +481,12 @@ class _HowItWorks extends StatelessWidget {
         card: _MiniCard(partner: true, tile: tile, tape: AtHue.cini),
         caption: l10n.introStepThenPartner(partnerName),
       ),
-      _MiniStep(
-        card: const SizedBox(
-          width: 72,
-          height: 88,
-          child: Center(child: AtObject('letter', AtHue.rose, size: 56)),
-        ),
-        caption: l10n.introStepReveal,
-      ),
+      _MiniStep(card: const _LetterCard(), caption: l10n.introStepReveal),
     ];
-    // How Alike Are We? already says it in its own line above.
-    final tip = switch (look.grammar) {
-      RoundGrammar.predict => null,
-      RoundGrammar.scenario || RoundGrammar.guess => l10n.introSideBySide,
-      RoundGrammar.wouldYouRather => l10n.introSecret,
-      RoundGrammar.thisOrThat => l10n.introTot1,
-      RoundGrammar.whoMore => l10n.introWho2,
-      RoundGrammar.flags => l10n.introFlags2,
-    };
-
     return Semantics(
       container: true,
       label:
-          '${l10n.introHowTitle}. ${steps.map((s) => s.caption).join(', ')}.${tip == null ? '' : ' $tip'}',
+          '${l10n.introHowTitle}. ${steps.map((s) => s.caption).join(', ')}.',
       excludeSemantics: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -453,14 +506,6 @@ class _HowItWorks extends StatelessWidget {
               ],
             ],
           ),
-          if (tip != null) ...[
-            const SizedBox(height: 18),
-            Text(
-              tip,
-              textAlign: TextAlign.center,
-              style: AtType.small.copyWith(color: at.ivory2),
-            ),
-          ],
         ],
       ),
     );
@@ -539,8 +584,36 @@ class _MiniCard extends StatelessWidget {
   }
 }
 
+/// The third step's card: the letter the two of you open, on a card of paper
+/// like the two before it (upright, under a saffron tape: it is shared).
+class _LetterCard extends StatelessWidget {
+  const _LetterCard();
+
+  @override
+  Widget build(BuildContext context) => const SizedBox(
+    width: 72,
+    height: 88,
+    child: AtPaper(
+      radius: 16,
+      stitched: false,
+      grain: false,
+      padding: EdgeInsets.zero,
+      tapes: [
+        AtTapeSpec.centre(
+          AtHue.saffron,
+          top: -7,
+          tilt: 2,
+          width: 34,
+          height: 14,
+        ),
+      ],
+      child: Center(child: AtObject('letter', AtHue.rose, size: 50)),
+    ),
+  );
+}
+
 /// A topic to play, cut from paper as on Keşfet: the pair's medallion on a
-/// tile of the topic's tint and shape, its name in the serif under it. Chosen
+/// tile of the topic's tint, its name in the serif under it. Chosen
 /// it wears a ring in the topic's hue and a tick; a premium topic a free
 /// couple can see stays visible with a quiet lock and leads to the paywall,
 /// never to a dead end. "Karışık" is a plain tile with a shuffle mark.
@@ -571,7 +644,8 @@ class _PackTile extends StatelessWidget {
     final mixed = topicId == null;
     final look = mixed ? null : topicLook(topicId!);
     final hue = look?.hue ?? AtHue.cini;
-    final shape = look?.shape.radius ?? BorderRadius.circular(22);
+    // One cut for every tile, as on Keşfet and in Konular.
+    final shape = TopicTile.cut.radius;
     final tone = at.hue(hue);
     final nameStyle = AtType.lead.copyWith(
       fontSize: 17,
@@ -635,14 +709,15 @@ class _PackTile extends StatelessWidget {
                             color: at.ink,
                           ),
                         )
-                      : TopicMedal(topicId!),
+                      : TopicMedal(topicId!, size: TopicTile.medal),
                 ),
                 if (locked)
                   const Positioned(right: 4, top: 4, child: LockDot())
                 else
+                  // Inside the tile's rounded corner, clear of its edge.
                   Positioned(
-                    right: 6,
-                    bottom: 6,
+                    right: 12,
+                    bottom: 12,
                     child: AnimatedScale(
                       duration: motion.slow,
                       curve: motion.snapCurve,

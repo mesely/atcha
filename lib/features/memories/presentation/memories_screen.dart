@@ -245,7 +245,7 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
               padding: EdgeInsets.symmetric(horizontal: gutter),
               sliver: SliverMainAxisGroup(
                 slivers: [
-                  SliverToBoxAdapter(child: _Subtitle()),
+                  const SliverToBoxAdapter(child: SizedBox(height: 18)),
                   ...lead,
                 ],
               ),
@@ -268,21 +268,6 @@ class _MemoriesScreenState extends ConsumerState<MemoriesScreen> {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-/// The quiet line under the page's title.
-class _Subtitle extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
-      child: Text(
-        l10n.memoriesSubtitle,
-        style: AtType.small.copyWith(color: context.at.ivory2),
       ),
     );
   }

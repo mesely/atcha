@@ -8,7 +8,6 @@ import '../../../app/router.dart';
 import '../../../design/art/love.dart';
 import '../../../design/design.dart';
 import '../../session/presentation/avatar_providers.dart';
-import '../../session/presentation/session_controller.dart';
 import '../domain/review_entry_rules.dart';
 import '../domain/tr_month.dart';
 import 'monthly_review_providers.dart';
@@ -57,8 +56,6 @@ class MonthlyReviewEntryCard extends ConsumerWidget {
               onPressed: () => _open(context, ref, entry),
             ),
             ReviewEntryKind.waiting => _WaitingRow(
-              partner:
-                  ref.watch(sessionProvider).value?.partner?.firstName ?? '',
               onPressed: () => _open(context, ref, entry),
             ),
             _ => _EntryHero(
@@ -110,28 +107,24 @@ class _EntryHero extends StatelessWidget {
     final l10n = context.l10n;
     final at = context.at;
     final tr = TrMonth.of1(month.month);
-    final (title, body, cta, love) = switch (kind) {
+    final (title, cta, love) = switch (kind) {
       ReviewEntryKind.resume => (
         l10n.monthlyEntryResumeTitle,
-        l10n.monthlyEntryResumeBody,
         l10n.monthlyEntryResume,
         AtchaLove.think,
       ),
       ReviewEntryKind.opened => (
         l10n.monthlyEntryOpenedTitle,
-        l10n.monthlyEntryOpenedBody,
         l10n.monthlyEntryOpened,
         AtchaLove.cheers,
       ),
       ReviewEntryKind.talk => (
         l10n.monthlyEntryTalkTitle,
-        l10n.monthlyEntryTalkBody,
         l10n.monthlyEntryResume,
         AtchaLove.earwhisper,
       ),
       _ => (
         l10n.monthlyIntroTitle(tr.name),
-        l10n.monthlyEntryInviteBody,
         l10n.monthlyEntryStart,
         AtchaLove.gaze,
       ),
@@ -191,40 +184,24 @@ class _EntryHero extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 6),
-                      ConstrainedBox(
-                        constraints: BoxConstraints(maxWidth: textMax),
-                        child: Text(
-                          body,
-                          style: AtType.small.copyWith(color: at.ink2),
-                        ),
-                      ),
                       if (invite) ...[
                         const SizedBox(height: 16),
-                        Row(
-                          children: [
-                            AtAvPair(
-                              size: 26,
-                              onPaper: true,
-                              first:
-                                  left ??
-                                  const AssetImage(
-                                    'assets/atcha/cast/avatar_hilo.webp',
-                                  ),
-                              second:
-                                  right ??
-                                  const AssetImage(
-                                    'assets/atcha/cast/avatar_selo.webp',
-                                  ),
-                            ),
-                            const SizedBox(width: 10),
-                            Flexible(
-                              child: Text(
-                                l10n.monthlyEntryMinutes,
-                                style: AtType.cap.copyWith(color: at.ink2),
-                              ),
-                            ),
-                          ],
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: AtAvPair(
+                            size: 26,
+                            onPaper: true,
+                            first:
+                                left ??
+                                const AssetImage(
+                                  'assets/atcha/cast/avatar_hilo.webp',
+                                ),
+                            second:
+                                right ??
+                                const AssetImage(
+                                  'assets/atcha/cast/avatar_selo.webp',
+                                ),
+                          ),
                         ),
                       ],
                       const SizedBox(height: 16),
@@ -281,9 +258,8 @@ class _EntryHero extends StatelessWidget {
 
 /// Your answers are in the envelope: one quiet row, no action asked.
 class _WaitingRow extends StatelessWidget {
-  const _WaitingRow({required this.partner, required this.onPressed});
+  const _WaitingRow({required this.onPressed});
 
-  final String partner;
   final VoidCallback onPressed;
 
   @override
@@ -302,27 +278,15 @@ class _WaitingRow extends StatelessWidget {
           const AtTile(hue: AtHue.nar, object: 'letter', size: 46),
           const SizedBox(width: 12),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text.rich(
-                  atRich(
-                    l10n.monthlyEntryWaitingTitle,
-                    AtType.lead.copyWith(
-                      fontSize: 18,
-                      height: 22 / 18,
-                      color: at.ivory,
-                    ),
-                  ),
+            child: Text.rich(
+              atRich(
+                l10n.monthlyEntryWaitingTitle,
+                AtType.lead.copyWith(
+                  fontSize: 18,
+                  height: 22 / 18,
+                  color: at.ivory,
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  l10n.monthlyEntryWaitingBody(
-                    partner.isEmpty ? l10n.partnerFallbackName : partner,
-                  ),
-                  style: AtType.cap.copyWith(color: at.ivory2),
-                ),
-              ],
+              ),
             ),
           ),
           const SizedBox(width: 12),
@@ -354,7 +318,7 @@ class _QuietRow extends StatelessWidget {
 }
 
 /// The thin "Bu Ay Biz hazır" row on Today (the board's `row('Bu Ay Biz
-/// hazır', '6 dk · ayrı ayrı', 'nar', stamp)`). Draws nothing outside the
+/// hazır', 'nar', stamp)`). Draws nothing outside the
 /// window, nothing while your answers wait in the envelope, and nothing once
 /// your part is done: it is there only when there is something for you to do.
 class MonthlyReviewTodayLine extends ConsumerWidget {
@@ -380,7 +344,7 @@ class MonthlyReviewTodayLine extends ConsumerWidget {
         l10n.monthlyTodayTitle,
         l10n.monthlyTodayMetaTalk,
       ),
-      _ => (l10n.monthlyTodayTitleReady, l10n.monthlyTodayMetaReady),
+      _ => (l10n.monthlyTodayTitleReady, null),
     };
     return AtRow(
       key: const ValueKey('monthly-today-line'),

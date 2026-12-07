@@ -9,7 +9,6 @@ import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../capsule/capsule_nudge.dart';
-import '../../celebration/celebration.dart';
 import '../../discuss/domain/discussion.dart';
 import '../../discuss/presentation/discussion_labels.dart';
 import '../../discuss/presentation/discussion_providers.dart';
@@ -46,8 +45,6 @@ class GameResultScreen extends ConsumerStatefulWidget {
 }
 
 class _GameResultScreenState extends ConsumerState<GameResultScreen> {
-  bool _levelChecked = false;
-
   Future<void> _toggle(String emoji, {required bool on}) async {
     try {
       await ref
@@ -99,22 +96,6 @@ class _GameResultScreenState extends ConsumerState<GameResultScreen> {
         ],
       );
     }
-    // A round that has just opened and carried you into a new star of its
-    // topic: the star is celebrated (once, and only for a fresh round).
-    if (!_levelChecked && detail.summary.revealed) {
-      _levelChecked = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted) return;
-        unawaited(
-          celebrateLevelUp(
-            context,
-            ref,
-            summary: detail.summary,
-            answered: detail.items.length,
-          ),
-        );
-      });
-    }
     final session = ref.watch(sessionProvider).value;
     final myName = (session?.me.firstName.isNotEmpty ?? false)
         ? session!.me.firstName
@@ -143,9 +124,11 @@ class _GameResultScreenState extends ConsumerState<GameResultScreen> {
             ),
           ),
         ],
-        bottom: parts.composer,
+        bottom: parts.composer == null
+            ? null
+            : _FadedAbove(child: parts.composer!),
         children: [
-          _Hero(detail: detail, partnerName: partnerName),
+          _Hero(detail: detail),
           const SizedBox(height: 22),
           _AnswerPaper(
             detail: detail,
@@ -209,16 +192,57 @@ class _GameResultScreenState extends ConsumerState<GameResultScreen> {
   }
 }
 
+/// The pinned message field with a 32 pt fade of the canvas rising above
+/// it, so the paper scrolling under it melts away instead of being cut.
+class _FadedAbove extends StatelessWidget {
+  const _FadedAbove({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    // The canvas near the foot of the page (wine2 at the top, wine0 at the
+    // bottom).
+    final ground = Color.lerp(at.wine2, at.wine0, .86)!;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        // Over the 12 pt above the field and 32 pt of the page; as wide as
+        // the screen, past the page's gutters.
+        Positioned(
+          left: -24,
+          right: -24,
+          top: -12 - 32,
+          height: 32 + 12,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [ground.withValues(alpha: 0), ground],
+                  stops: const [0, 32 / 44],
+                ),
+              ),
+            ),
+          ),
+        ),
+        child,
+      ],
+    );
+  }
+}
+
 /// The couple over the result and the sentence that says where you met.
 class _Hero extends StatelessWidget {
-  const _Hero({required this.detail, required this.partnerName});
+  const _Hero({required this.detail});
 
   final DiscussionDetail detail;
-  final String partnerName;
 
-  /// The sentence, its italic word marked: "Beş sorunun <i>dördünde</i> aynı
-  /// yerdeydiniz". Never a score; when your partner has not answered yet, only
-  /// that your answers are ready.
+  /// The sentence, its italic word marked: "<i>Çoğunda</i> aynı
+  /// yerdeydiniz". Never a score or a count; when your partner has not
+  /// answered yet, only that your answers are ready.
   String _headline(BuildContext context) {
     final l10n = context.l10n;
     final s = detail.summary;
@@ -236,20 +260,18 @@ class _Hero extends StatelessWidget {
         ? TrNumbers.word(same.total, capital: true)
         : '${same.total}';
     if (same.same == same.total) return l10n.resultHeadlineAll(total);
-    return l10n.resultHeadlineSome(
-      total,
-      turkish ? TrNumbers.shareIn(same.same) : '${same.same}',
-    );
+    final share = turkish ? TrNumbers.shareIn(same.same) : '${same.same}';
+    // "Most of them" is Turkish copy only so far: other languages keep
+    // their own "some" line rather than fall back to Turkish.
+    return turkish && same.same * 2 > same.total
+        ? l10n.resultHeadlineMost(total, share)
+        : l10n.resultHeadlineSome(total, share);
   }
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     final at = context.at;
     final s = detail.summary;
-    final lead = s.revealed
-        ? l10n.resultLead
-        : l10n.sessionWaitingBody(partnerName);
     // 1.2: an all-same round is not celebrated over a mixed one (agreement is
     // not compatibility; docs/release-1.2/ATCHA_1.2_NESTER.md §2.3): every
     // round stands under its own game's scene.
@@ -276,15 +298,6 @@ class _Hero extends StatelessWidget {
             atRich(_headline(context), AtType.h2.copyWith(color: at.ivory)),
             textAlign: TextAlign.center,
             textScaler: AtchaType.displayScaler(context),
-          ),
-        ),
-        const SizedBox(height: 8),
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 300),
-          child: Text(
-            lead,
-            textAlign: TextAlign.center,
-            style: AtType.small.copyWith(color: at.ivory2),
           ),
         ),
       ],
@@ -390,7 +403,9 @@ class _Slip extends StatelessWidget {
     final same = entry.same;
     final insight = resultInsight(context, entry, partnerName);
     final sage = Color.lerp(at.hue(AtHue.sage).ink, at.ink, .38)!;
-    final saffron = Color.lerp(at.hue(AtHue.saffron).ink, at.ink, .38)!;
+    // "≈" (close, not the same) is read as a mark, not a decoration: darker
+    // than the tick's sage so it holds on the paper.
+    final saffron = Color.lerp(at.hue(AtHue.saffron).ink, at.ink, .6)!;
     final notes = [
       if ((entry.mineNote ?? '').isNotEmpty)
         l10n.resultNoteFrom(myName, entry.mineNote!),
@@ -409,20 +424,18 @@ class _Slip extends StatelessWidget {
                 children: [
                   Text(
                     prompt,
-                    style: AtType.body.copyWith(
-                      fontSize: 13.5,
-                      height: 18 / 13.5,
-                      fontWeight: FontWeight.w500,
+                    style: AtType.lead.copyWith(
+                      fontSize: 17,
+                      height: 22 / 17,
                       color: at.ink,
                     ),
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 8),
                   _Voices(
                     myFace: myFace,
                     partnerFace: partnerFace,
                     mine: say(entry.mine, mine: true),
                     theirs: say(entry.partner, mine: false),
-                    pending: l10n.discussPartnerPendingShort,
                     myName: myName,
                     partnerName: partnerName,
                   ),
@@ -482,7 +495,6 @@ class _Voices extends StatelessWidget {
     required this.partnerFace,
     required this.mine,
     required this.theirs,
-    required this.pending,
     required this.myName,
     required this.partnerName,
   });
@@ -491,34 +503,32 @@ class _Voices extends StatelessWidget {
   final ImageProvider partnerFace;
   final String? mine;
   final String? theirs;
-  final String pending;
   final String myName;
   final String partnerName;
 
   @override
   Widget build(BuildContext context) {
     final at = context.at;
+    // Not answered yet: the face alone, faded; no word for it.
     Widget voice(ImageProvider face, String name, String? text) {
-      final waiting = text == null;
+      final avatar = Container(
+        width: 24,
+        height: 24,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: at.felt,
+          border: Border.all(color: at.paper, width: 2),
+          image: DecorationImage(image: face, fit: BoxFit.cover),
+        ),
+      );
+      if (text == null) return Opacity(opacity: .4, child: avatar);
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            width: 24,
-            height: 24,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: at.felt,
-              border: Border.all(color: at.paper, width: 2),
-              image: DecorationImage(image: face, fit: BoxFit.cover),
-            ),
-          ),
+          avatar,
           const SizedBox(width: 6),
           Flexible(
-            child: Text(
-              text ?? pending,
-              style: AtType.cap.copyWith(color: waiting ? at.ink3 : at.ink2),
-            ),
+            child: Text(text, style: AtType.cap.copyWith(color: at.ink2)),
           ),
         ],
       );

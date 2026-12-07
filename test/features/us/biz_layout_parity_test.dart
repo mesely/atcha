@@ -44,7 +44,7 @@ final _week = FakeWeeklyRepository(
 
 /// The parts whose place must not depend on the language.
 const _parts = {
-  'month': ValueKey<String>('biz-month'),
+  'week': ValueKey<String>('biz-week'),
   'count': ValueKey<String>('biz-day-count'),
 };
 
@@ -77,18 +77,15 @@ Future<Map<String, Rect>> _measure(
 }
 
 void _expectSame(Rect a, Rect b, String what) {
-  // The count is centred: its block's width follows the label, its centre
-  // does not. The month card grows with its sentence, so its height may
-  // follow the words; its place and width may not.
-  final centred = what.endsWith('count');
-  final week = what.endsWith('month');
+  // The count is set from the left: its block's width follows the label,
+  // its left edge does not. The week grows with its sentence, so its height
+  // may follow the words; its place and width may not.
+  final count = what.endsWith('count');
+  final week = what.endsWith('week');
   for (final (name, x, y) in [
-    if (centred)
-      ('centre', a.center.dx, b.center.dx)
-    else
-      ('left', a.left, b.left),
+    ('left', a.left, b.left),
     ('top', a.top, b.top),
-    if (!centred) ('width', a.width, b.width),
+    if (!count) ('width', a.width, b.width),
     if (!week) ('height', a.height, b.height),
   ]) {
     expect(
@@ -129,11 +126,12 @@ void main() {
       }
     });
 
-    testWidgets('what happened this month is on the first screen of the '
-        'reference iPhone', (tester) async {
+    testWidgets('the week is on the first screen of the reference iPhone', (
+      tester,
+    ) async {
       final r = await _measure(tester, locale: const Locale('tr'));
       final barTop = _reference.size.height - _reference.padding.bottom;
-      expect(r['month']!.top, lessThan(barTop - 120));
+      expect(r['week']!.top, lessThan(barTop - 120));
     });
 
     for (final device in [_reference, _small]) {
@@ -160,10 +158,7 @@ void main() {
       tester,
     ) async {
       await _measure(tester, locale: const Locale('tr'));
-      expect(
-        find.textContaining('soruyu birlikte cevapladınız'),
-        findsOneWidget,
-      );
+      expect(find.textContaining('aynı düşündünüz'), findsOneWidget);
       expect(find.text('0'), findsNothing);
     });
   });

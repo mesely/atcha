@@ -38,7 +38,7 @@ FakeGuidesRepository _guides() => FakeGuidesRepository(
 );
 
 void main() {
-  testWidgets('the intro says who does what, how long and what completes it', (
+  testWidgets('the intro shows the steps, not a lecture about them', (
     tester,
   ) async {
     await _pump(
@@ -46,34 +46,29 @@ void main() {
       _guides(),
       const GuideScreen(guideId: 'g_uc_guzel_sey'),
     );
-    await tester.scrollUntilVisible(find.text('Nasıl yapılıyor?'), 300);
-    expect(
-      find.textContaining('Bir soruyu ikiniz de ayrı ayrı cevaplıyorsunuz.'),
-      findsOneWidget,
-    );
-    expect(
-      find.textContaining('Bir adımı birlikte yapıyorsunuz'),
-      findsOneWidget,
-    );
-    expect(find.textContaining('Toplam 5 dakika kadar.'), findsOneWidget);
-    expect(
-      find.text(
-        "İkinizin de cevapları açılınca yolculuk tamamlanır ve Konuş'ta kalır.",
-      ),
-      findsOneWidget,
-    );
+    await tester.scrollUntilVisible(find.text('Adımlar'), 300);
+    expect(find.text('Nasıl yapılıyor?'), findsNothing);
+    expect(find.textContaining('Toplam'), findsNothing);
+    expect(find.textContaining(' adım'), findsNothing);
+    expect(find.textContaining(' dk'), findsNothing);
+    expect(find.text('Cevaplar ikiniz de yazınca açılır.'), findsNothing);
   });
 
-  testWidgets('the partner\'s progress updates live through the pulse', (
-    tester,
-  ) async {
+  testWidgets('your partner\'s answer is news, live through the pulse; '
+      'where they are otherwise is not narrated', (tester) async {
     final guides = _guides();
     await _pump(
       tester,
       guides,
       const GuideSessionScreen(activityId: 'guide-act-1'),
     );
-    expect(find.text('Hilal henüz başlamadı'), findsOneWidget);
+    // To the question step (read, together, answer).
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(find.text('Devam'));
+      await tester.pump(const Duration(milliseconds: 500));
+    }
+    expect(find.textContaining('henüz başlamadı'), findsNothing);
+    expect(find.text('Hilal cevapladı, sıra sende'), findsNothing);
 
     guides.sessions['guide-act-1'] = GuideFixtures.session(
       partnerAnswered: true,
@@ -84,6 +79,7 @@ void main() {
     for (var i = 0; i < 6; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }
-    expect(find.text('Hilal cevaplarını bitirdi'), findsOneWidget);
+    expect(find.text('Hilal cevapladı, sıra sende'), findsOneWidget);
+    expect(find.textContaining('cevaplarını bitirdi'), findsNothing);
   });
 }

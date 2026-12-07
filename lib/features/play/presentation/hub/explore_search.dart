@@ -176,10 +176,6 @@ class _ExploreSearchScreenState extends ConsumerState<ExploreSearchScreen> {
           for (final g in guideHits)
             AtRow(
               title: localized(context, g.title),
-              meta: [
-                l10n.guideMinutes(g.minutes),
-                l10n.guideStepCount(g.stepCount),
-              ].join(' · '),
               hue: journeyLook(g.category).$2,
               object: journeyLook(g.category).$1,
               onPressed: () => context.push(Routes.guide(g.id)),

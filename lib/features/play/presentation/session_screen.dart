@@ -10,7 +10,6 @@ import '../../../core/offline/connectivity.dart';
 import '../../../core/supabase/failure.dart';
 import '../../../design/art/art.dart' show AtchaStateKind;
 import '../../../design/design.dart';
-import '../../celebration/celebration.dart';
 import '../../question/data/answer_draft_store.dart';
 import '../../question/domain/activity_item.dart';
 import '../../question/domain/answer_rules.dart';
@@ -22,7 +21,6 @@ import '../domain/game_session.dart';
 import 'game_result_screen.dart';
 import 'play_format.dart';
 import 'play_providers.dart';
-import 'widgets/rounds/round_choices.dart' show RoundPrivacy;
 import 'widgets/rounds/round_composer.dart';
 import 'widgets/rounds/round_look.dart';
 import 'widgets/rounds/round_stage.dart';
@@ -263,10 +261,6 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
         ref.read(analyticsProvider).track(AnalyticsEvent.roundCompleted),
       );
       setState(() => _finished = true);
-      // Your part of the round is in: a small party, with the streak.
-      unawaited(
-        celebrateStreak(context, ref, key: 'round:${widget.activityId}'),
-      );
     }
   }
 
@@ -354,7 +348,12 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       if (item.format == AnswerFormat.text &&
           _text(item.id).text.isEmpty &&
           stored is TextAnswer) {
-        _text(item.id).text = stored.text;
+        // The caret after the words: a selection set here keeps a drag
+        // handle from showing under a draft that was only reopened.
+        _text(item.id).value = TextEditingValue(
+          text: stored.text,
+          selection: TextSelection.collapsed(offset: stored.text.length),
+        );
       }
       body = _buildPlay(
         context,
@@ -385,7 +384,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
         onExit: () => unawaited(Navigator.of(context).maybePop()),
         bottom: AtButton(
           label: l10n.commonDone,
-          kind: AtButtonKind.ghost,
+          kind: AtButtonKind.canvas,
           onPressed: () => unawaited(Navigator.of(context).maybePop()),
         ),
       );
@@ -451,11 +450,18 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       look: look,
       title: gameTitle,
       onExit: () => unawaited(Navigator.of(context).maybePop()),
-      presence: PartnerPresence(
-        partnerName: partnerName,
-        done: data.session.partnerAnsweredCount,
-        total: total,
-      ),
+      // A short card sits in the middle of the page, not under the bar with
+      // a band of empty canvas beneath it.
+      center: true,
+      // Your partner shows up once they have played a card; before that
+      // there is nothing to say.
+      presence: data.session.partnerAnsweredCount == 0
+          ? null
+          : PartnerPresence(
+              partnerName: partnerName,
+              done: data.session.partnerAnsweredCount,
+              total: total,
+            ),
       trailing: RoundOrbit(
         look: look,
         index: index,
@@ -533,7 +539,6 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
                     ),
                   ),
                 ),
-              const RoundPrivacy(),
             ],
           ),
         ),
@@ -568,11 +573,6 @@ class _FlowBridge extends StatelessWidget {
         Text.rich(
           atRich(l10n.flowBridgeTitle, AtType.h2.copyWith(color: at.ivory)),
           textScaler: AtchaType.displayScaler(context),
-        ),
-        const SizedBox(height: 10),
-        Text(
-          l10n.flowBridgeBody,
-          style: AtType.small.copyWith(color: at.ivory2),
         ),
         const SizedBox(height: 28),
         AtButton(

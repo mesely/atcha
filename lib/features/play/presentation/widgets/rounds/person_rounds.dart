@@ -1,9 +1,13 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../../../../design/design.dart';
 import '../../../../question/domain/activity_item.dart';
 import '../../../../question/presentation/widgets/answer_composer.dart'
     show LetterComposer, ScaleComposer;
+import '../../../../question/presentation/widgets/answer_frame.dart'
+    show QuestionText;
 import '../../../../question/presentation/widgets/hearts_rank.dart';
 import '../../../../question/presentation/widgets/session_faces.dart';
 import 'round_choices.dart';
@@ -119,9 +123,10 @@ class _Choices extends StatelessWidget {
   }
 }
 
-/// Hangimiz Daha…?: the question on the canvas, and the two of you as two
-/// tall tiles with your faces; the one you point at is filled with the
-/// family's hue.
+/// Hangimiz Daha…?: the question on a taped paper, like every other card of
+/// a round, and the two of you as two tall tiles with your faces under it;
+/// the one you point at is filled with the family's hue. Your faces are the
+/// answers here, so no bust looks over the paper.
 class WhoMoreComposer extends StatelessWidget {
   const WhoMoreComposer({super.key, required this.turn});
 
@@ -133,15 +138,18 @@ class WhoMoreComposer extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        RoundHeading(prompt: turn.prompt(context)),
-        const SizedBox(height: 30),
-        RoundWhoPair(turn: turn),
-        const SizedBox(height: 18),
-        Text(
-          context.l10n.roundWhoHint,
-          textAlign: TextAlign.center,
-          style: AtType.cap.copyWith(color: at.ivory3),
+        AtPaper(
+          padding: const EdgeInsets.fromLTRB(24, 26, 24, 26),
+          tapes: [AtTapeSpec(turn.look.hue, right: 30, tilt: 4)],
+          child: QuestionText(
+            turn.prompt(context),
+            size: 24,
+            line: 30,
+            color: at.ink,
+          ),
         ),
+        const SizedBox(height: 22),
+        RoundWhoPair(turn: turn),
       ],
     );
   }
@@ -188,9 +196,10 @@ class RoundWhoPair extends StatelessWidget {
             ),
           ],
         ),
-        const Positioned(
-          top: 42,
-          child: IgnorePointer(child: RoundOrCoin(size: 44)),
+        // On the seam, level with the two faces.
+        Positioned(
+          top: _Person.top + _Person.faceFor(context) / 2 - 22,
+          child: const IgnorePointer(child: RoundOrCoin(size: 44)),
         ),
       ],
     );
@@ -214,6 +223,15 @@ class _Person extends StatelessWidget {
   final bool dimmed;
   final VoidCallback onPressed;
 
+  /// The felt above the face: a portrait card, the face its subject.
+  static const double top = 36;
+
+  /// The face: large, as wide as half the page allows.
+  static double faceFor(BuildContext context) {
+    final page = math.min(MediaQuery.sizeOf(context).width, 560.0) - 48;
+    return math.min(116, (page - 12) / 2 - 28);
+  }
+
   @override
   Widget build(BuildContext context) {
     final at = context.at;
@@ -224,7 +242,7 @@ class _Person extends StatelessWidget {
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       style: AtType.rowTitle.copyWith(
-        fontSize: 16,
+        fontSize: 18,
         color: selected ? const Color(0xFF2B0B17) : at.ivory,
       ),
     );
@@ -237,30 +255,26 @@ class _Person extends StatelessWidget {
       excludeChildSemantics: true,
       borderRadius: BorderRadius.circular(22),
       minSize: const Size(double.infinity, 56),
-      builder: (context, state) => AnimatedScale(
-        duration: motion.slow,
-        curve: motion.snapCurve,
-        scale: selected ? 1.03 : (dimmed ? .97 : 1),
-        child: AnimatedOpacity(
-          duration: motion.base,
-          opacity: dimmed ? .62 : 1,
-          child: AtFelt(
-            radius: 22,
-            color: selected ? at.hue(hue).ink : null,
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 22),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                SessionFace(
-                  partner: partner,
-                  size: 84,
-                  onPaper: selected,
-                  ringWidth: 3,
-                ),
-                const SizedBox(height: 14),
-                text,
-              ],
-            ),
+      // The pick shows by its fill, never by growing over its neighbour.
+      builder: (context, state) => AnimatedOpacity(
+        duration: motion.base,
+        opacity: dimmed ? .62 : 1,
+        child: AtFelt(
+          radius: 22,
+          color: selected ? at.hue(hue).ink : null,
+          padding: const EdgeInsets.fromLTRB(10, top, 10, 32),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SessionFace(
+                partner: partner,
+                size: faceFor(context),
+                onPaper: selected,
+                ringWidth: 3,
+              ),
+              const SizedBox(height: 24),
+              text,
+            ],
           ),
         ),
       ),

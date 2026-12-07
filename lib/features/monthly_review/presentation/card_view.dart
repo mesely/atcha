@@ -280,30 +280,14 @@ class _CardViewState extends ConsumerState<CardView> {
         Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 290),
-            child: Column(
-              children: [
-                Text(
-                  l10n.monthlyCardPrivate,
-                  textAlign: TextAlign.center,
-                  style: AtType.small.copyWith(color: at.ivory2),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  sealText,
-                  key: const ValueKey('monthly-seal-caption'),
-                  textAlign: TextAlign.center,
-                  style: AtType.small.copyWith(
-                    color: at.ivory,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  l10n.monthlyCardShareNote,
-                  textAlign: TextAlign.center,
-                  style: AtType.cap.copyWith(color: at.ivory3),
-                ),
-              ],
+            child: Text(
+              sealText,
+              key: const ValueKey('monthly-seal-caption'),
+              textAlign: TextAlign.center,
+              style: AtType.small.copyWith(
+                color: at.ivory,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ),

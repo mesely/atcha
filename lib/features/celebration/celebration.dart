@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:io' show Platform;
-import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 
@@ -10,11 +9,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/storage/preferences.dart';
 import '../../design/design.dart';
-import '../discuss/domain/discussion.dart';
-import '../play/domain/topic_bond.dart';
-import '../play/presentation/hub/bond_blocks.dart' show bondStageName;
-import '../play/presentation/hub/theme_providers.dart';
-import '../play/presentation/play_format.dart';
 import '../us/calendar/calendar_data.dart';
 
 /// The parties are on, except under `flutter test` (a dialog and its timers
@@ -75,6 +69,7 @@ Future<void> celebrateStreak(
   BuildContext context,
   WidgetRef ref, {
   required String key,
+  String? line,
 }) async {
   if (!Celebrations.enabled || !context.mounted) return;
   try {
@@ -82,15 +77,15 @@ Future<void> celebrateStreak(
     final streak = await coupleStreak(ref);
     if (!context.mounted) return;
     final l10n = context.l10n;
-    final line = streak == 1
-        ? l10n.celebrateStreakFirst
-        : l10n.celebrateWellDone;
+    final said =
+        line ??
+        (streak == 1 ? l10n.celebrateStreakFirst : l10n.celebrateWellDone);
     await showAtCelebration(
       context,
-      line: line,
+      line: said,
       continueLabel: l10n.celebrateContinue,
       semanticsLabel: l10n.celebrateSemantics(
-        streak > 0 ? '${l10n.celebrateStreakDays(streak)}. $line' : line,
+        streak > 0 ? '${l10n.celebrateStreakDays(streak)}. $said' : said,
       ),
       count: streak > 0 ? streak : null,
       countLabel: streak > 0 ? l10n.celebrateStreakUnit : null,
@@ -100,53 +95,3 @@ Future<void> celebrateStreak(
   }
 }
 
-/// A round just opened: when it carried the couple into a new stage of its
-/// bond in that topic (a new star), the star is celebrated. Only for a round
-/// of the last few hours, and once.
-Future<void> celebrateLevelUp(
-  BuildContext context,
-  WidgetRef ref, {
-  required DiscussionSummary summary,
-  required int answered,
-}) async {
-  if (!Celebrations.enabled) return;
-  final packId = summary.packId;
-  final at = summary.at;
-  if (!summary.revealed || packId == null || answered <= 0) return;
-  if (at != null && DateTime.now().difference(at) > const Duration(hours: 6)) {
-    return;
-  }
-  final key = 'level:${summary.id}';
-  if (ref.read(celebratedProvider).has(key)) return;
-  try {
-    ref.invalidate(topicBondsProvider);
-    final bonds = await ref.read(topicBondsProvider.future);
-    final catalog = await ref.read(packCatalogProvider.future);
-    final pack = catalog.pack(packId);
-    if (pack == null) return;
-    final together = bonds[packId] ?? 0;
-    final after = TopicBond(together: together, total: pack.questionCount);
-    final before = TopicBond(
-      together: math.max(0, together - answered),
-      total: pack.questionCount,
-    );
-    // Whatever the outcome, this round has been looked at.
-    if (!await ref.read(celebratedProvider).take(key)) return;
-    if (after.stage.index <= before.stage.index) return;
-    if (!context.mounted) return;
-    final l10n = context.l10n;
-    final stage = bondStageName(l10n, after.stage);
-    final title = l10n.celebrateLevelUp(stage);
-    final topic = l10n.celebrateLevelUpTopic(localized(context, pack.title));
-    await showAtCelebration(
-      context,
-      line: l10n.celebrateWellDone,
-      continueLabel: l10n.celebrateContinue,
-      semanticsLabel: l10n.celebrateSemantics('$title. $topic'),
-      bonusTitle: title,
-      bonusLine: topic,
-    );
-  } on Object {
-    // A party is never worth an error on the result.
-  }
-}

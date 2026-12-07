@@ -14,13 +14,11 @@ import '../../../design/design.dart';
 import '../../guides/domain/guide.dart';
 import '../../guides/presentation/guide_providers.dart';
 import '../../session/presentation/session_controller.dart';
-import '../domain/explore_time.dart';
 import '../domain/pack_catalog.dart';
 import 'hub/atolye_looks.dart';
 import 'hub/bond_blocks.dart';
 import 'hub/game_start.dart';
 import 'hub/paper_bits.dart';
-import 'hub/play_visuals.dart' show guideCategoryLabel;
 import 'hub/theme_providers.dart';
 import 'hub/topic_decks.dart';
 import 'play_format.dart';
@@ -28,9 +26,10 @@ import 'play_format.dart';
 /// One topic (the board's `konu`): the pair in its place under an arch, the
 /// topic's name with its italic "&", what it is about, where you are in it
 /// (five stars, Merak to Derinlik), and then its decks (quizzes, games,
-/// journeys): one tap on a deck starts a random card of it through the same
-/// flow as a game's page, and "Kendim seçeyim" opens the whole deck. Quizzes
-/// and games are one deck, not two.
+/// journeys): one tap on a deck starts the card it shows ("Bu sefer: …")
+/// through the same flow as a game's page, and "Başka oyun" opens the whole
+/// deck. Quizzes and games are one deck, not two; only the first deck's button
+/// is filled.
 class ThemeScreen extends ConsumerStatefulWidget {
   const ThemeScreen({super.key, required this.packId});
 
@@ -151,10 +150,6 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
           for (final (i, g) in guides.indexed)
             DeckPickRow(
               title: localized(context, g.title),
-              meta: [
-                guideCategoryLabel(context.l10n, g.category),
-                context.l10n.guideMinutes(g.minutes),
-              ].join(' · '),
               hue: journeyLook(g.category).$2,
               object: journeyLook(g.category).$1,
               last: i == guides.length - 1,
@@ -178,7 +173,7 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
   }) {
     final l10n = context.l10n;
     // One deck of everything you can play on this topic (quizzes and games
-    // alike): "Rastgele başla" draws a card, "Kendim seçeyim" shows the list.
+    // alike): "Oyna" plays the card it shows, "Başka oyun" shows the list.
     final games = [...pack.games];
     // A journey you finished is not offered again here (it stays in
     // Yolculuklar); one you are in the middle of comes first.
@@ -197,23 +192,14 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
     Widget gameDeck(_DeckKind kind, String title, List<ThemeGame> list) {
       final pick = list[_roll(kind, list.length)];
       final look = gameLook(pick.id);
-      final questions = pick.fullRound
-          ? pick.roundSize
-          : pick.questionCount.clamp(1, pick.roundSize);
       return TopicDeck(
         key: ValueKey('deck-${kind.name}'),
         title: title,
-        countLabel: l10n.deckCount(list.length),
         hue: look.hue,
         object: look.object,
         icon: look.object == null ? look.icon : null,
         nextUp: l10n.deckNextUp(localized(context, pick.title)),
-        nextMeta: [
-          playModeLabel(l10n, pick.mode),
-          l10n.playRoundSize(questions),
-          l10n.guideMinutes(roundMinutes(pick.mode, questions)),
-        ].join(' · '),
-        startLabel: l10n.deckRandomStart,
+        startLabel: l10n.deckPlay,
         onStart: _starting != null
             ? null
             : locked
@@ -221,7 +207,7 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
             : connected
             ? () => unawaited(_start(pick))
             : null,
-        chooseLabel: list.length > 1 ? l10n.deckChoose : null,
+        chooseLabel: list.length > 1 ? l10n.deckOtherGame : null,
         onChoose: list.length > 1 && !locked && connected
             ? () => unawaited(_chooseGame(list, l10n.deckChooseTitle))
             : null,
@@ -242,15 +228,13 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
             return TopicDeck(
               key: const ValueKey('deck-journeys'),
               title: l10n.deckJourneysTitle,
-              countLabel: l10n.deckCount(journeys.length),
               hue: hue,
               object: object,
               nextUp: l10n.deckNextUp(localized(context, pick.title)),
-              nextMeta: [
-                guideCategoryLabel(l10n, pick.category),
-                l10n.guideMinutes(pick.minutes),
-              ].join(' · '),
-              startLabel: resuming ? l10n.guideContinue : l10n.deckRandomStart,
+              startLabel: resuming ? l10n.guideContinue : l10n.deckJourneyStart,
+              startIcon: resuming ? AtIcons.forward : null,
+              // The games deck above holds the page's filled button.
+              primary: games.isEmpty,
               onStart: locked
                   ? premium
                   : () => unawaited(
@@ -260,7 +244,7 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
                             : Routes.guide(pick.id),
                       ),
                     ),
-              chooseLabel: journeys.length > 1 ? l10n.deckChoose : null,
+              chooseLabel: journeys.length > 1 ? l10n.deckOtherJourney : null,
               onChoose: journeys.length > 1 && !locked
                   ? () => unawaited(
                       _chooseGuide(journeys, l10n.deckChooseJourney),
@@ -409,24 +393,13 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
           AtPaper(
             padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const AtTile(hue: AtHue.saffron, icon: AtIcons.key, size: 40),
                 const SizedBox(width: 14),
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.themeLockedTitle,
-                        style: AtType.rowTitle.copyWith(color: at.ink),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        l10n.themeLockedBody,
-                        style: AtType.cap.copyWith(color: at.ink2),
-                      ),
-                    ],
+                  child: Text(
+                    l10n.themeLockedTitle,
+                    style: AtType.rowTitle.copyWith(color: at.ink),
                   ),
                 ),
               ],
@@ -446,8 +419,8 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
 
 enum _DeckKind { games, journeys }
 
-/// A family of the "Kendim seçeyim" sheet: its object or icon, the title and
-/// "Eşleşme · 5 soru · 3 dk", on the paper of the sheet.
+/// A family of the "Başka oyun" sheet: its object or icon and the title,
+/// on the paper of the sheet.
 class _PickGameRow extends StatelessWidget {
   const _PickGameRow({
     required this.game,
@@ -461,18 +434,9 @@ class _PickGameRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final questions = game.fullRound
-        ? game.roundSize
-        : game.questionCount.clamp(1, game.roundSize);
     final look = gameLook(game.id);
     return DeckPickRow(
       title: localized(context, game.title),
-      meta: [
-        playModeLabel(l10n, game.mode),
-        l10n.playRoundSize(questions),
-        l10n.guideMinutes(roundMinutes(game.mode, questions)),
-      ].join(' · '),
       hue: look.hue,
       object: look.object,
       icon: look.object == null ? look.icon : null,

@@ -39,7 +39,6 @@ import 'widgets/today_hero.dart';
 import 'widgets/today_loop.dart';
 import 'widgets/today_peek.dart';
 import 'widgets/today_progress.dart';
-import 'widgets/today_rows.dart';
 import 'widgets/today_states.dart';
 import 'widgets/waiting_room.dart';
 
@@ -143,16 +142,24 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   /// three), so the moment it changes in front of you is felt once.
   (DateTime?, bool, bool)? _seenDay;
 
-  /// One thing done together marks the day (a firm tick); all three make it
-  /// a full day (the celebration, once a day).
+  /// One thing done together marks the day (a firm tick); the warm-up and
+  /// the opened question make it a full day: the party, once a day, the
+  /// first time Today shows it done.
   void _noteDay(DateTime? day, {required bool counted, required bool full}) {
     final before = _seenDay;
     _seenDay = (day, counted, full);
-    if (before == null || before.$1 != day || !_visible) return;
-    if (full && !before.$3) {
+    if (!_visible) return;
+    if (full && (before == null || before.$1 != day || !before.$3)) {
       final key = day?.toIso8601String().substring(0, 10) ?? 'today';
-      unawaited(celebrateStreak(context, ref, key: 'today-full:$key'));
-    } else if (counted && !before.$2) {
+      unawaited(
+        celebrateStreak(
+          context,
+          ref,
+          key: 'today-full:$key',
+          line: context.l10n.celebrateDayDone,
+        ),
+      );
+    } else if (before != null && before.$1 == day && counted && !before.$2) {
       unawaited(AtchaHaptics.medium());
     }
   }
@@ -440,8 +447,16 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         const SizedBox(height: 18),
         TodayHead(
           date: date,
-          headline: card.myAnswered ? l10n.todayHeadWaiting : greeting,
-          sub: card.myAnswered ? waitingBody : null,
+          headline: greeting,
+          sub: card.myAnswered
+              ? waitingBody
+              : (payload.topic == null
+                    ? null
+                    : l10n.todayTopicLine(
+                        payload.topic!.title.resolve(
+                          Localizations.localeOf(context).languageCode,
+                        ),
+                      )),
         ),
         SizedBox(
           height: _peekGap(
@@ -452,9 +467,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         TodayHero(
           entry: entry,
           kind: card.myAnswered ? TodayHeroKind.waiting : TodayHeroKind.invite,
-          caption: l10n.todayInviteCaption,
           sealedTitle: l10n.todaySealedTitle,
-          sealedBody: l10n.todaySealedBody,
           footer: skip,
         ),
         WaitingRoomCard(
@@ -464,9 +477,10 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       ]);
     }
 
-    // 1.2: the day is one path (docs/release-1.2/ATCHA_1.2_BUGUN.md): a short
-    // warm-up leads into the day's question, the two of you open it together
-    // and talk; the game is an optional "bir tur daha" after it.
+    // The day is one path on the day's topic: a warm-up game, then the day's
+    // question, opened together and talked about. The journey step sits at
+    // the foot of the card as something to talk about; the day is done
+    // without it.
     final quiz = payload.rounds?.quiz;
     final qEntry = item != null && card != null
         ? _questionEntry(context, payload, item, card, partnerName, presence)
@@ -490,37 +504,29 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final warmUsable = wEntry != null && !wEntry.locked;
     final warmMineDone =
         quiz == null || (quiz.total > 0 && quiz.myAnswered >= quiz.total);
+    final warmBoth = wEntry != null && wEntry.done;
     final questionLocked = qEntry?.locked ?? false;
     final journey = payload.journey;
     final topic = payload.topic;
     final dayOf = payload.day ?? ref.read(clockProvider)();
     final todayIdx = dayOf.weekday - 1;
     final week = payload.week;
-    // 1.2 Neşter III: any one thing the two of you did today marks the day
-    // (the rhythm goes on); all three make it a full day. Nothing on the page
-    // says the rest is owed.
-    final warmBoth = wEntry != null && wEntry.done;
+    // Any one thing done together marks the day (the rhythm goes on); the
+    // warm-up and the opened question together make it a full day.
     final counted =
         (week != null && todayIdx < week.days.length && week.days[todayIdx]) ||
         revealed ||
-        warmBoth ||
-        (journey?.bothDone ?? false);
+        warmBoth;
     final full =
         (week?.fullOn(todayIdx) ?? false) ||
-        (revealed &&
-            (quiz == null || wEntry!.locked || warmBoth) &&
-            (journey == null || journey.bothDone));
-    final closing = full;
-
-    final waiting = myQuestionDone && !partnerQuestionDone && !revealed;
+        (revealed && (quiz == null || wEntry!.locked || warmBoth));
 
     // Where each step stands, on the thread that fills as the day goes.
-    final pathSteps = [
-      if (wEntry != null) _roundStep(quiz),
-      if (qEntry != null) _questionStep(card!),
-    ];
-    final pathRail = todayRailStates(
-      pathSteps,
+    final rail = todayRailStates(
+      [
+        if (wEntry != null) _roundStep(quiz),
+        if (qEntry != null) _questionStep(card!),
+      ],
       locked: {if (wEntry != null && wEntry.locked) 0},
     );
     var railAt = 0;
@@ -528,18 +534,15 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       if (wEntry != null)
         TodayFlowStep(
           kind: TodayFlowKind.warmup,
-          short: l10n.todayFlowShortWarmup,
-          title: l10n.todayFlowWarmup(wEntry.title),
-          status: TodayRow.metaOf(context, wEntry),
-          line: '${wEntry.title} · ${TodayRow.metaOf(context, wEntry)}',
-          state: pathRail[railAt++],
+          label: l10n.todayFlowWarmup(_gameName(context, quiz!)),
+          state: rail[railAt++],
           locked: wEntry.locked,
           onOpen: wEntry.locked || !warmMineDone
               ? () => unawaited(
                   wEntry.locked
-                      ? _openAtchaPlus('quiz', () => _openRound(quiz!))
+                      ? _openAtchaPlus('quiz', () => _openRound(quiz))
                       : _openRound(
-                          quiz!,
+                          quiz,
                           then: myQuestionDone ? null : item?.id,
                         ),
                 )
@@ -548,38 +551,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       if (qEntry != null)
         TodayFlowStep(
           kind: TodayFlowKind.question,
-          short: l10n.todayFlowShortQuestion,
-          title: l10n.todayFlowQuestion,
-          // The opening is part of the question: sealed, ready, or opened.
-          status: questionLocked
-              ? l10n.todayLockedStatus
-              : ready
-              ? l10n.todayFlowRevealReady
-              : (myQuestionDone && !partnerQuestionDone)
-              ? l10n.todayFlowQuestionSealed(partnerName)
-              : qEntry.status,
+          label: l10n.todayFlowShortQuestion,
           // Both answered but not opened: the opening is still this step's.
-          state: ready ? RailState.current : pathRail[railAt++],
+          state: ready ? RailState.current : rail[railAt++],
           locked: questionLocked,
           onOpen: qEntry.onOpen,
-        ),
-      if (journey != null)
-        TodayFlowStep(
-          kind: TodayFlowKind.journey,
-          short: l10n.todayFlowShortJourney,
-          title: l10n.todayFlowJourney(journey.title.resolve(lang)),
-          status: _journeyStatus(context, journey, partnerName),
-          // One step is highlighted at a time: the journey once the rest of
-          // your part is done.
-          state: journey.bothDone
-              ? RailState.both
-              : journey.mineDone
-              ? RailState.mine
-              : ((revealed || waiting || qEntry == null) &&
-                    (!warmUsable || warmMineDone))
-              ? RailState.current
-              : RailState.upcoming,
-          onOpen: () => unawaited(_openJourney(journey)),
         ),
     ];
 
@@ -599,20 +575,20 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           : (wEntry == null ? l10n.todayAnswer : l10n.todayFlowToQuestion);
       ctaLocked = questionLocked;
       onCta = qEntry.onOpen;
+    } else if (warmUsable && !warmMineDone) {
+      // Your question is in: the warm-up is still yours to finish.
+      cta = l10n.todayFlowWarmupFinish;
+      onCta = () => unawaited(_openRound(quiz));
     }
-    // Your question is sealed and the warm-up is not finished: the envelope
-    // stays the card's main thing; the warm-up is offered, never owed.
-    // A real button under the envelope: what to do while you wait is always
-    // in reach (the panel scrolled to find it).
-    final warmOffer = cta == null && warmUsable && !warmMineDone
-        ? AtButton(
-            key: const ValueKey('today-flow-warmup-offer'),
-            label: quiz.total > 0
-                ? l10n.todayFlowWarmupContinue(quiz.myAnswered, quiz.total)
-                : l10n.todayFlowWarmupOptional,
-            onPressed: () => unawaited(_openRound(quiz)),
-          )
-        : null;
+
+    // One line on where the two of you are, only when there is news.
+    String? status;
+    if (ready) status = l10n.todayFlowBothIn;
+    if (!revealed && !ready && !questionLocked) {
+      if (partnerQuestionDone && !myQuestionDone) {
+        status = l10n.todayPartnerWaitingOnYou(partnerName);
+      }
+    }
 
     // The skip link, while nobody has touched the question; a line when your
     // partner is on the path right now.
@@ -625,20 +601,10 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         (quiz == null || quiz.myAnswered == 0);
     final partnerHere =
         (qEntry?.partnerHere ?? false) || (wEntry?.partnerHere ?? false);
-    // While you wait: the warm-up if it is left, else the journey step.
-    Widget? footer = waiting
-        ? (warmOffer ??
-              (journey != null && !journey.mineDone
-                  ? AtButton(
-                      key: const ValueKey('today-flow-see-journey'),
-                      label: l10n.todayFlowSeeJourney,
-                      onPressed: () => unawaited(_openJourney(journey)),
-                    )
-                  : null))
-        : null;
+    Widget? footer;
     if (cta != null && questionFresh) {
       footer = DailySkipLink(itemId: item.id, onSkipped: _today.refresh);
-    } else if (cta != null && partnerHere) {
+    } else if (partnerHere && !full) {
       footer = SizedBox(
         height: 44,
         child: Center(
@@ -650,64 +616,29 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       );
     }
 
-    // Which headline the day wears.
-    String headline = greeting;
-    String? sub;
-    var subWidth = 300.0;
-    if (closing) {
-      headline = l10n.todayFullTitle;
-      sub = l10n.todayFullBody;
-    } else if (ready) {
-      headline = l10n.todayHeadReady;
-      sub = l10n.todayHeadReadyBody;
-    } else if (waiting) {
-      headline = l10n.todayHeadWaiting;
-      sub = l10n.todayHeadWaitingBody(partnerName);
-      subWidth = 290;
-    } else if (partnerQuestionDone && !myQuestionDone && !questionLocked) {
-      headline = l10n.todayHeadPartner(partnerName);
-      sub = l10n.todayHeadPartnerBody;
-    }
-    if (sub == null && counted) {
-      sub = l10n.todayCountedBody;
-    }
-    final here = session?.isConnected == true && (presence?.inApp ?? false);
-    if (sub == null && here && !closing) {
-      sub = l10n.presenceHere(partnerName);
-    }
+    // The headline: the greeting; the line under it, the day's topic (or,
+    // once the day is done, that it is).
     final short = MediaQuery.sizeOf(context).height < 760;
-    if (sub == null && !(short && payload.week != null)) {
-      // The day's topic: the warm-up, the question and the journey step
-      // share it.
-      sub = topic != null
-          ? l10n.todayTopicLine(topic.title.resolve(lang))
-          : l10n.todayThemeLine(_theme(context, dayOf));
+    String? sub;
+    if (full) {
+      sub = l10n.todayFullBody;
+    } else if (topic != null) {
+      sub = l10n.todayTopicLine(topic.title.resolve(lang));
+    } else if (!(short && week != null)) {
+      sub = l10n.todayThemeLine(_theme(context, dayOf));
     }
 
-    // After the path: what is left of the day, then what you finished.
-    final rest = [if (revealed && wEntry != null && !wEntry.done) wEntry];
-    final finished = [if (revealed && wEntry != null && wEntry.done) wEntry];
-    final railOf = <TodaySlot, RailState>{
-      if (wEntry != null) TodaySlot.quiz: _railOf(_roundStep(quiz), wEntry),
-    };
-    List<RailState> statesOf(List<TodayEntry> list) => [
-      for (final e in list) railOf[e.slot]!,
-    ];
-    final deep = _deepTime(context, session, closing);
+    final deep = _deepTime(context, session, full);
     // At large text the pair steps off the shelf: the rows take the width.
     // The pair also stays home on a short screen, where it would reach the
     // paper above it.
     final room =
         MediaQuery.textScalerOf(context).scale(1) < 1.5 &&
         MediaQuery.sizeOf(context).height >= 760;
-    // The pair stands on the shelf once the day is done, unless the opened
-    // answers fill the page (they would stand on the paper).
-    final standing = closing && room && !revealed;
-    final stand = standing ? 104.0 : 0.0;
     final empty = item == null && wEntry == null && journey == null;
 
-    // The reveal on Today itself: both answers, the question's own line.
-    Widget? revealPaper;
+    // Both answers inside the card, once the question is opened.
+    TodayFlowReveal? reveal;
     if (revealed && item != null && session != null) {
       final myName = session.me.firstName.isEmpty
           ? l10n.you
@@ -727,16 +658,14 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           .firstOrNull;
       final unread = payload.discussion?.unreadCount ?? 0;
       final talk = (item.followUp ?? payload.followUp)?.resolve(lang);
-      revealPaper = TodayRevealPaper(
-        eyebrow: l10n.todayRevealEyebrow,
-        prompt: item.prompt.resolve(lang),
+      reveal = TodayFlowReveal(
         myName: myName,
         partnerName: partnerName,
         mine: said(mineRec, myName, partnerName),
         theirs: said(theirsRec, partnerName, myName),
         talk: talk == null || talk.trim().isEmpty ? null : talk,
         openLabel: unread > 0
-            ? '${l10n.todayOpenConversation} · ${l10n.todayUnreadMessages(unread)}'
+            ? l10n.todayUnreadMessages(unread)
             : l10n.todayOpenConversation,
         onOpen: () => unawaited(_openTalk(item)),
         onStarter: (text) => unawaited(_startWith(item, text)),
@@ -746,105 +675,56 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final children = <Widget>[
       top,
       const SizedBox(height: 18),
-      TodayHead(
-        date: date,
-        headline: headline,
-        sub: sub,
-        subMaxWidth: subWidth,
-      ),
+      TodayHead(date: date, headline: greeting, sub: sub),
       if (week != null && week.days.length == 7) ...[
         const SizedBox(height: 18),
         _weekStrip(context, week, dayOf, counted: counted, full: full),
       ],
       if (empty)
         TodayNotice(title: l10n.todayEmptyTitle, message: l10n.todayEmptyBody),
-      if (revealPaper != null) ...[
-        const SizedBox(height: 22),
-        revealPaper,
-        // The next step right under the opened answers, not below the fold.
-        if (journey != null && !journey.mineDone) ...[
-          const SizedBox(height: 14),
-          AtButton(
-            key: const ValueKey('today-next-journey'),
-            label: l10n.todayNextJourney,
-            kind: AtButtonKind.canvas,
-            icon: AtIcons.forward,
-            onPressed: () => unawaited(_openJourney(journey)),
-          ),
-        ],
-      ] else if (qEntry != null) ...[
-        // While you wait, the scene steps aside so what you can do meanwhile
-        // stays above the fold.
+      if (qEntry != null) ...[
+        // While you wait or read the answers, the scene steps aside so the
+        // card's words stay above the fold.
         SizedBox(
-          height: short || waiting
+          height: short || revealed
               ? 22
               : TodayPeek.reserve(pickLove(LoveSpot.today, loveClock())),
         ),
         TodayFlowCard(
-          peek: !short && !waiting,
-          eyebrow: l10n.todayFlowEyebrow,
-          meta: l10n.todayFlowMeta(flow.length),
+          peek: !short && !revealed,
+          eyebrow: flow.length > 1
+              ? l10n.todayFlowEyebrow
+              : l10n.todayQuestionLabel,
           prompt: item!.prompt.resolve(lang),
           steps: flow,
+          status: status,
           cta: cta,
           onCta: onCta,
           ctaLocked: ctaLocked,
-          sealedTitle: waiting ? l10n.todaySealedTitle : null,
-          // The header already says who opens it next; the envelope says how.
-          sealedBody: waiting ? l10n.todaySealedBody : null,
           footer: footer,
+          reveal: reveal,
+          journey: journey == null ? null : _journeyOf(context, journey),
           topicId: item.packId,
         ),
       ],
-      if (journey != null) ...[
-        const SizedBox(height: 26),
-        _journeyCard(context, journey, partnerName),
-      ],
-      if (rest.isNotEmpty) ...[
-        SizedBox(height: closing ? 22 : 28),
-        AtEyebrow(l10n.todayNext),
-        TodayRows(entries: rest, states: statesOf(rest), endPadding: stand),
-      ],
-      if (finished.isNotEmpty) ...[
-        SizedBox(height: rest.isNotEmpty ? 28 : 22),
-        AtEyebrow(l10n.todayDoneList),
-        TodayRows(
-          entries: finished,
-          states: statesOf(finished),
-          endPadding: stand,
-        ),
-      ],
       // The month's review, once its window opens (draws nothing before).
-      Padding(
-        padding: EdgeInsetsDirectional.only(top: 6, end: stand),
-        child: const MonthlyReviewTodayLine(),
+      const Padding(
+        padding: EdgeInsets.only(top: 6),
+        child: MonthlyReviewTodayLine(),
       ),
       // Haftanın Quizi on the weekend, while it waits (draws nothing else).
-      Padding(
-        padding: EdgeInsetsDirectional.only(end: stand),
-        child: const QuizTodayLine(),
-      ),
-      if (deep != null) ...[
+      const QuizTodayLine(),
+      if (deep != null) ...[const SizedBox(height: 22), deep],
+      if (full) ...[
         const SizedBox(height: 22),
-        Padding(
-          padding: EdgeInsetsDirectional.only(end: stand),
-          child: deep,
+        TodayTomorrowLine(
+          text: payload.topic != null
+              ? l10n.todayTomorrowTopic
+              : l10n.todayTomorrow(
+                  _theme(context, dayOf.add(const Duration(days: 1))),
+                ),
         ),
-      ],
-      if (counted) ...[
-        const SizedBox(height: 22),
-        Padding(
-          padding: EdgeInsetsDirectional.only(end: stand),
-          child: TodayTomorrowLine(
-            // Neşter IV: each day has its own topic, chosen that morning.
-            text: payload.topic != null
-                ? l10n.todayTomorrowTopic
-                : l10n.todayTomorrow(
-                    _theme(context, dayOf.add(const Duration(days: 1))),
-                  ),
-          ),
-        ),
-        if (room && closing)
+        if (room)
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Center(
@@ -855,14 +735,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
               ),
             ),
           ),
-      ],
-      if (payload.access?.freePlan ?? false) ...[
-        const SizedBox(height: 18),
-        Text(
-          l10n.todayFreeNote,
-          textAlign: TextAlign.center,
-          style: AtType.cap.copyWith(color: context.at.ivory3),
-        ),
       ],
       if (payload.access?.state == 'preview') ...[
         const SizedBox(height: 10),
@@ -876,20 +748,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       ],
       PushPromptOnFirstReveal(revealed: revealed),
     ];
-    return (
-      children: children,
-      standing: standing,
-      counted: counted,
-      full: full,
-    );
+    return (children: children, standing: false, counted: counted, full: full);
   }
 
-  /// A row's place on the thread: both done, your part done, or open.
-  static RailState _railOf(TodayStep step, TodayEntry e) => switch (step) {
-    TodayStep.both => RailState.both,
-    TodayStep.mine => RailState.mine,
-    _ => e.locked ? RailState.upcoming : RailState.current,
-  };
+  /// The warm-up's game, by its own name ("Merdiven", "Hızlı Tur").
+  static String _gameName(BuildContext context, DailyRound round) =>
+      localized(context, round.title);
 
   /// What the weekday is about (the daily arc, docs/release-1.2 §6).
   static String _theme(BuildContext context, DateTime day) {
@@ -905,54 +769,19 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     };
   }
 
-  /// Where the two of you are on the journey step, in one line.
-  String _journeyStatus(
-    BuildContext context,
-    TodayJourney j,
-    String partnerName,
-  ) {
-    final l10n = context.l10n;
-    if (j.opened) return l10n.todayJourneyOpened;
-    if (j.bothDone) return l10n.todayFlowRevealReady;
-    if (j.mineDone) return l10n.todayFlowQuestionSealed(partnerName);
-    if (j.partnerAnswered > 0) {
-      return l10n.todayJourneyPartner(partnerName);
-    }
-    return l10n.todayJourneyFresh(j.minutes);
-  }
-
-  /// The journey step on the page: under the path, and under the opened
-  /// answers once the path card gives way to them.
-  Widget _journeyCard(
-    BuildContext context,
-    TodayJourney j,
-    String partnerName,
-  ) {
+  /// The journey step as the card's foot: its name and what to talk about.
+  TodayFlowJourney _journeyOf(BuildContext context, TodayJourney j) {
     final l10n = context.l10n;
     final lang = Localizations.localeOf(context).languageCode;
-    final parent = j.parentTitle?.resolve(lang);
-    return TodayJourneyCard(
+    final parent = j.parentTitle?.resolve(lang).trim();
+    final prompt = j.firstPrompt?.resolve(lang).trim();
+    return TodayFlowJourney(
       eyebrow: parent == null || parent.isEmpty
-          ? '${l10n.todayJourneyEyebrow} · ${l10n.togetherMinutes(j.minutes)}'
+          ? l10n.todayJourneyEyebrow
           : '${l10n.todayJourneyEyebrow} · $parent',
       title: j.title.resolve(lang),
-      prompt: j.firstPrompt?.resolve(lang),
-      status: _journeyStatus(context, j, partnerName),
-      done: j.opened,
-      cta: j.opened
-          ? null
-          : j.bothDone
-          ? l10n.todayReveal
-          : j.mineDone
-          ? null
-          : (j.myAnswered > 0 ? l10n.commonContinue : l10n.todayJourneyStart),
-      onOpen: () => unawaited(_openJourney(j)),
+      prompt: prompt == null || prompt.isEmpty ? null : prompt,
     );
-  }
-
-  Future<void> _openJourney(TodayJourney j) async {
-    await context.push(Routes.guideSession(j.activityId));
-    if (mounted) await _today.refresh();
   }
 
   Widget _weekStrip(

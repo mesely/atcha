@@ -28,7 +28,7 @@ GameSession custom(
       [
         'Bir tatilde ilk gün ne yapmak isterim?',
         'Yorgun bir akşam en çok neye ihtiyaç duyarım?',
-        'Moralim bozukken beni en çok ne iyi gelir?',
+        'Moralim bozukken bana en çok ne iyi gelir?',
         'Hafta sonu sabahı ilk ne yaparım?',
         'Hangi hediye beni en çok şaşırtır?',
       ];
@@ -88,19 +88,19 @@ List<_Case> _cases() => [
       options: ['Uzun bir yürüyüş', 'Evde film', 'Arkadaşlarla yemek'],
     ),
     tap: 'Evde film',
-    heading: 'SENİN CEVABIN',
+    heading: 'SENİN HAKKINDA',
   ),
   (
     name: 'predict_text',
     session: custom('predict', format: 'text'),
     tap: null,
-    heading: 'SENİN CEVABIN',
+    heading: 'SENİN HAKKINDA',
   ),
   (
     name: 'predict_scale',
     session: custom('predict', format: 'scale'),
     tap: '4',
-    heading: 'SENİN CEVABIN',
+    heading: 'SENİN HAKKINDA',
   ),
   (
     name: 'who',
@@ -138,7 +138,7 @@ List<_Case> _cases() => [
       prompts: ['Mesajlara saatler sonra cevap vermek'],
     ),
     tap: 'Yeşil bayrak',
-    heading: 'SENİN CEVABIN',
+    heading: 'SENİN HAKKINDA',
   ),
   (
     // 1.2 Neşter II: Hangi Bayrak? with the grey flag between the two.
@@ -151,7 +151,7 @@ List<_Case> _cases() => [
       ],
     ),
     tap: 'Gri bayrak',
-    heading: 'SENİN CEVABIN',
+    heading: 'SENİN HAKKINDA',
   ),
   (
     name: 'scenario',
@@ -191,7 +191,7 @@ List<_Case> _cases() => [
     name: 'hearts',
     session: custom('kac_kalp', format: 'scale', hearts: true),
     tap: null,
-    heading: 'SENİN CEVABIN',
+    heading: 'SENİN HAKKINDA',
   ),
 ];
 
@@ -291,10 +291,6 @@ void main() {
       ),
     );
     expect(find.text('Hilal · 2/5'), findsOneWidget);
-    expect(
-      find.text('Cevapların, iki taraf da bitirene kadar gizli kalır.'),
-      findsOneWidget,
-    );
     expect(find.byType(SessionFace), findsWidgets);
   });
 
@@ -321,8 +317,7 @@ void main() {
     await tester.tap(find.text('Gönder'));
     await settle(tester);
     expect(find.text('Senin turun tamam.'), findsOneWidget);
-    expect(find.text('5 cevabın mühürlendi'), findsOneWidget);
-    expect(find.text('Bağlantı gelince gönderilecek'), findsOneWidget);
+    expect(find.text('Bağlantı gelince gönderilir'), findsOneWidget);
     expect(find.text('Hilal · 2/5'), findsOneWidget);
     await shot(tester, 'waiting_red');
     expect(tester.takeException(), isNull);

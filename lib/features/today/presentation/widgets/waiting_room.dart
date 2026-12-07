@@ -48,18 +48,10 @@ class _WaitingRoomCardState extends ConsumerState<WaitingRoomCard> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final at = context.at;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: 28),
-        if (!widget.answered) ...[
-          Text(
-            l10n.waitingRoomAnswerFirst,
-            style: AtType.small.copyWith(color: at.ivory2),
-          ),
-          const SizedBox(height: 6),
-        ],
+        const SizedBox(height: 22),
         _Action(
           icon: AtIcons.share,
           hue: AtHue.coral,

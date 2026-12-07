@@ -85,6 +85,8 @@ void main() {
       expect(find.textContaining('isteğe bağlı'), findsNothing);
       await capture(tester, 'prestart-${theme.name}');
       await tester.ensureVisible(find.text('Karışık'));
+      // The row may sit under the fold: lay the page out where it scrolled.
+      await tester.pump();
       await tester.tap(find.text('Karışık'));
       await tester.pump();
       expect(find.text('Derin'), findsOneWidget);

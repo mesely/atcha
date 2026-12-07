@@ -47,12 +47,7 @@ void main() {
     // A wrong code: one clear sentence, the field ready again.
     await tester.enterText(find.byType(TextField), '000000');
     await settle(tester);
-    expect(
-      find.text(
-        'Bu kod tutmadı ya da süresi doldu. Yeni bir kod isteyebilirsiniz.',
-      ),
-      findsOneWidget,
-    );
+    expect(find.text('Bu kod tutmadı ya da süresi doldu.'), findsOneWidget);
     expect(
       tester.widget<TextField>(find.byType(TextField)).controller!.text,
       isEmpty,
@@ -64,7 +59,7 @@ void main() {
     expect(fakes.auth.verifyAttempts, ['000000', '123456']);
     expect(router.state.uri.path, Routes.onboarding);
     expect(
-      find.text('Size nasıl seslenelim?', findRichText: true),
+      find.text('Sana nasıl seslenelim?', findRichText: true),
       findsOneWidget,
     );
   });
@@ -173,14 +168,8 @@ void main() {
     await tester.tap(find.text('Davet kodum var'));
     await settle(tester);
     expect(fakes.prefs.getString('onboarding.connect_intent'), 'enter');
-    expect(
-      find.text('Davet kodunuzu girin', findRichText: true),
-      findsOneWidget,
-    );
-    expect(
-      find.text('Eşinizin gönderdiği 8 karakterlik kodu yazın.'),
-      findsOneWidget,
-    );
+    expect(find.text('Davet kodu', findRichText: true), findsOneWidget);
+    expect(find.text('Partnerinin gönderdiği kodu yaz.'), findsOneWidget);
     expect(fakes.couple.created, 0, reason: 'no invite made for a joiner');
   });
 

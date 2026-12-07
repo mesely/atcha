@@ -28,6 +28,7 @@ class JourneyFrame extends StatelessWidget {
     this.notice,
     this.onRefresh,
     this.maxWidth = 560,
+    this.center = false,
   });
 
   final List<Widget> children;
@@ -59,6 +60,10 @@ class JourneyFrame extends StatelessWidget {
   final Future<void> Function()? onRefresh;
   final double maxWidth;
 
+  /// The content sits in the middle of the room between the progress and
+  /// the action (a pause page, short on purpose); taller content scrolls.
+  final bool center;
+
   @override
   Widget build(BuildContext context) {
     final at = context.at;
@@ -66,19 +71,42 @@ class JourneyFrame extends StatelessWidget {
     final inset = MediaQuery.paddingOf(context);
     final keyboard = MediaQuery.viewInsetsOf(context).bottom > 0;
     final segments = steps != null && steps! > 0;
-    Widget content = ListView(
-      physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-      children: [
-        for (final c in children)
-          Center(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: maxWidth),
-              child: SizedBox(width: double.infinity, child: c),
-            ),
+    const padding = EdgeInsets.fromLTRB(24, 0, 24, 24);
+    final column = [
+      for (final c in children)
+        Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: maxWidth),
+            child: SizedBox(width: double.infinity, child: c),
           ),
-      ],
-    );
+        ),
+    ];
+    Widget content = center
+        ? LayoutBuilder(
+            builder: (context, viewport) => ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: padding,
+              children: [
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight: math.max(
+                      0,
+                      viewport.maxHeight - padding.vertical,
+                    ),
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: column,
+                  ),
+                ),
+              ],
+            ),
+          )
+        : ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: padding,
+            children: column,
+          );
     if (onRefresh != null) {
       content = AtchaRefresh(onRefresh: onRefresh!, child: content);
     }

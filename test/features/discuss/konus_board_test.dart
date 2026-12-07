@@ -12,6 +12,7 @@ import 'package:atcha/features/together/domain/together.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../fakes/cast_faces.dart';
 import '../../fakes/daily_ritual_harness.dart';
 import '../../fakes/fake_together_repository.dart';
 import '../../helpers/board_shot.dart';
@@ -19,14 +20,14 @@ import '../../helpers/golden.dart';
 import '../../helpers/pump.dart';
 
 /// The three Konuş frames of the Atölye board (`konus-inbox`, `konus-thread`,
-/// `konus-empty`), rebuilt with the board's own words: Defne and Kerem, a
-/// Saturday evening. Goldens in `goldens/board_*`; compare with
+/// `konus-empty`), rebuilt with the board's own words: Selman and Hilal
+/// (the brand pair, as everywhere else), a Saturday evening. Goldens in `goldens/board_*`; compare with
 /// `tool/v111/compare_board.py`.
 final boardNow = DateTime(2026, 10, 24, 21, 30);
 
 final boardSession = SessionSnapshot(
-  userId: 'u-defne',
-  displayName: 'Defne',
+  userId: 'u-selman',
+  displayName: 'Selman',
   onboarded: true,
   allowFlirty: false,
   couple: CoupleInfo(
@@ -36,7 +37,7 @@ final boardSession = SessionSnapshot(
     relationshipStart: DateTime(2023, 5, 14),
     connectedAt: DateTime(2026, 9, 2),
   ),
-  partner: const Person(id: 'u-kerem', displayName: 'Kerem'),
+  partner: const Person(id: 'u-hilal', displayName: 'Hilal'),
 );
 
 String _iso(DateTime t) => t.toUtc().toIso8601String();
@@ -97,7 +98,7 @@ DiscussionDetail boardThread({int extra = 0}) => DiscussionDetail.fromJson({
       {
         'id': 'e$i',
         'activity_id': 'memory:m1',
-        'user_id': i.isEven ? 'u-kerem' : 'u-defne',
+        'user_id': i.isEven ? 'u-hilal' : 'u-selman',
         'body': i.isEven
             ? 'Bir sonraki tatilde hangi şehre gidelim, ne dersin?'
             : 'Lizbon olabilir; tramvaylara bayılırım.',
@@ -109,7 +110,7 @@ DiscussionDetail boardThread({int extra = 0}) => DiscussionDetail.fromJson({
     {
       'id': 'm1',
       'activity_id': 'memory:m1',
-      'user_id': 'u-kerem',
+      'user_id': 'u-hilal',
       'body':
           'Arabada yüksek sesle söylediğimiz o eski şarkı. '
           'Sözlerini yanlış bilsek de.',
@@ -121,8 +122,8 @@ DiscussionDetail boardThread({int extra = 0}) => DiscussionDetail.fromJson({
     {
       'id': 'm2',
       'activity_id': 'memory:m1',
-      'user_id': 'u-defne',
-      'body': 'Evet! İkimiz de refrene gelince aynı anda bağırıyoruz 😂',
+      'user_id': 'u-selman',
+      'body': 'Evet! İkimiz de refrene gelince aynı anda bağırıyoruz.',
       'client_id': 'm2',
       'created_at': _today(20, 42),
       'mine': true,
@@ -131,7 +132,7 @@ DiscussionDetail boardThread({int extra = 0}) => DiscussionDetail.fromJson({
     {
       'id': 'm3',
       'activity_id': 'memory:m1',
-      'user_id': 'u-kerem',
+      'user_id': 'u-hilal',
       'body': 'O şarkıyı bu hafta sonu yine açalım mı?',
       'client_id': 'm3',
       'created_at': _today(20, 43),
@@ -141,13 +142,13 @@ DiscussionDetail boardThread({int extra = 0}) => DiscussionDetail.fromJson({
           'emoji': '❤️',
           'count': 1,
           'mine': true,
-          'user_ids': ['u-defne'],
+          'user_ids': ['u-selman'],
         },
         {
           'emoji': '🙂',
           'count': 1,
           'mine': false,
-          'user_ids': ['u-kerem'],
+          'user_ids': ['u-hilal'],
         },
       ],
     },
@@ -210,7 +211,7 @@ void main() {
           'r1',
           'Bizim şarkımız',
           pack: 'eglenceli',
-          last: 'Sözlerini yanlış bilsek de 😄',
+          last: 'Sözlerini yanlış bilsek de.',
           mine: false,
           at: DateTime(2026, 10, 24, 21, 8),
           unread: true,
@@ -249,12 +250,15 @@ void main() {
         for (final o in env.overrides)
           if (!identical(o.origin, clockProvider)) o,
         clockProvider.overrideWithValue(() => boardNow),
+        // The couple's own pictures, as the app shows them once set.
+        ...castFaces(),
       ],
       device: device,
       variant: variant,
       textScale: textScale,
       forGolden: true,
     );
+    await precacheCastFaces(t);
     for (var i = 0; i < 6; i++) {
       await t.pump(const Duration(milliseconds: 50));
     }

@@ -12,9 +12,24 @@ const revealQuickReactions = <(String emoji, String icon, AtHue hue)>[
   ('💡', AtIcons.bulb, AtHue.cini),
 ];
 
+/// The board's own drawing for an emoji someone reacted with, so a reaction
+/// reads in the same line art as the buttons; null keeps the emoji itself.
+String? reactionIcon(String emoji) => switch (emoji) {
+  '😂' || '🤣' || '😄' || '😁' || '😊' || '🙂' || '😀' => AtIcons.smile,
+  '⭐' || '🌟' || '✨' => AtIcons.star,
+  '🎁' => AtIcons.gift,
+  '👋' => AtIcons.wave,
+  '🌱' => AtIcons.sprout,
+  '☀️' || '🌞' => AtIcons.sun,
+  '🌙' => AtIcons.moon,
+  '💌' || '✉️' => AtIcons.envelope,
+  _ => null,
+};
+
 /// The board's row of round reaction buttons: a heart, a hand, a bulb, and a
 /// speech bubble that takes you to the message field. A reaction of yours is
-/// filled with its hue; one your partner left carries their small face. Hold
+/// filled with its hue; every reaction carries the small face of whoever left
+/// it. Hold
 /// a button (or use the "+" next to other reactions) for any other emoji.
 class RevealReactions extends StatelessWidget {
   const RevealReactions({
@@ -56,51 +71,41 @@ class RevealReactions extends StatelessWidget {
       l10n.revealReactHand,
       l10n.revealReactBulb,
     ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    // One row: the round buttons, then any other reaction as a small chip
+    // and the "+" (wrapping, with the same gaps, only when it must).
+    return Wrap(
+      alignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 10,
+      runSpacing: 12,
       children: [
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 14,
-          runSpacing: 10,
-          children: [
-            for (final (i, q) in revealQuickReactions.indexed)
-              _RoundButton(
-                key: ValueKey('react-${q.$1}'),
-                icon: q.$2,
-                hue: q.$3,
-                label: labels[i],
-                reaction: _of(q.$1),
-                partnerName: partnerName,
-                onPressed: () => onToggle(q.$1, !(_of(q.$1)?.mine ?? false)),
-                onLongPress: onPickOther,
-              ),
-            _RoundButton(
-              key: const ValueKey('react-talk'),
-              icon: AtIcons.talk,
-              hue: AtHue.rose,
-              label: l10n.revealReactTalk,
-              onPressed: onTalk,
-              partnerName: partnerName,
-            ),
-          ],
+        for (final (i, q) in revealQuickReactions.indexed)
+          _RoundButton(
+            key: ValueKey('react-${q.$1}'),
+            icon: q.$2,
+            hue: q.$3,
+            label: labels[i],
+            reaction: _of(q.$1),
+            partnerName: partnerName,
+            onPressed: () => onToggle(q.$1, !(_of(q.$1)?.mine ?? false)),
+            onLongPress: onPickOther,
+          ),
+        _RoundButton(
+          key: const ValueKey('react-talk'),
+          icon: AtIcons.talk,
+          hue: AtHue.rose,
+          label: l10n.revealReactTalk,
+          onPressed: onTalk,
+          partnerName: partnerName,
         ),
         if (others.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          Wrap(
-            alignment: WrapAlignment.center,
-            spacing: 6,
-            runSpacing: 8,
-            children: [
-              for (final r in others)
-                _OtherChip(
-                  reaction: r,
-                  partnerName: partnerName,
-                  onPressed: () => onToggle(r.emoji, !r.mine),
-                ),
-              _AddChip(onPressed: onPickOther),
-            ],
-          ),
+          for (final r in others)
+            _OtherChip(
+              reaction: r,
+              partnerName: partnerName,
+              onPressed: () => onToggle(r.emoji, !r.mine),
+            ),
+          _AddChip(onPressed: onPickOther),
         ],
       ],
     );
@@ -175,11 +180,11 @@ class _RoundButton extends StatelessWidget {
                   blobColor: tone.ink.withValues(alpha: .35),
                 ),
               ),
-              if (partner)
-                const Positioned(
+              if (mine || partner)
+                Positioned(
                   top: -3,
                   right: -3,
-                  child: SessionFace(partner: true, size: 18, ringWidth: 1.5),
+                  child: _Owners(mine: mine, partner: partner),
                 ),
             ],
           ),
@@ -217,34 +222,80 @@ class _OtherChip extends StatelessWidget {
       borderRadius: BorderRadius.circular(15),
       semanticLabel: context.l10n.reactionChipSemantics(r.emoji, r.count, who),
       excludeChildSemantics: true,
-      builder: (context, state) => Container(
-        height: 30,
-        padding: const EdgeInsets.symmetric(horizontal: 10),
-        decoration: ShapeDecoration(
-          color: r.mine ? tone.felt : at.ivory.withValues(alpha: .08),
-          shape: StadiumBorder(
-            side: BorderSide(
-              color: r.mine ? tone.ink : at.ivory.withValues(alpha: .2),
-              width: 1.2,
+      builder: (context, state) => Stack(
+        clipBehavior: Clip.none,
+        fit: StackFit.passthrough,
+        children: [
+          Container(
+            height: 30,
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            decoration: ShapeDecoration(
+              color: r.mine ? tone.felt : at.ivory.withValues(alpha: .08),
+              shape: StadiumBorder(
+                side: BorderSide(
+                  color: r.mine ? tone.ink : at.ivory.withValues(alpha: .2),
+                  width: 1.2,
+                ),
+              ),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (reactionIcon(r.emoji) case final icon?)
+                  AtIcon(icon, size: 16, color: r.mine ? tone.ink : at.ivory)
+                else
+                  Text(
+                    r.emoji,
+                    style: const TextStyle(fontSize: 15, height: 1),
+                    textScaler: TextScaler.noScaling,
+                  ),
+                if (r.count > 1) ...[
+                  const SizedBox(width: 6),
+                  Text(
+                    '${r.count}',
+                    style: AtType.cap.copyWith(color: at.ivory),
+                  ),
+                ],
+              ],
             ),
           ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              r.emoji,
-              style: const TextStyle(fontSize: 15, height: 1),
-              textScaler: TextScaler.noScaling,
-            ),
-            if (r.count > 1) ...[
-              const SizedBox(width: 6),
-              Text('${r.count}', style: AtType.cap.copyWith(color: at.ivory)),
-            ],
-          ],
-        ),
+          Positioned(
+            top: -3,
+            right: -3,
+            child: _Owners(mine: r.mine, partner: r.partner),
+          ),
+        ],
       ),
     );
+  }
+}
+
+/// Whose reaction it is: the small face of each of you who left it (yours,
+/// then your partner's over it), on the button's corner.
+class _Owners extends StatelessWidget {
+  const _Owners({required this.mine, required this.partner});
+
+  final bool mine;
+  final bool partner;
+
+  @override
+  Widget build(BuildContext context) {
+    const size = 18.0;
+    const face = SessionFace(size: size, ringWidth: 1.5);
+    const theirs = SessionFace(partner: true, size: size, ringWidth: 1.5);
+    if (mine && partner) {
+      return const SizedBox(
+        width: size * 2 - 7,
+        height: size,
+        child: Stack(
+          children: [
+            Positioned(left: 0, child: face),
+            Positioned(right: 0, child: theirs),
+          ],
+        ),
+      );
+    }
+    return mine ? face : theirs;
   }
 }
 

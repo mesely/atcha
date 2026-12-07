@@ -66,8 +66,7 @@ class _NotificationSettingsScreenState
     return AtPage(
       title: l10n.settingsSectionNotifications,
       children: [
-        Text(l10n.notifLead, style: AtType.small.copyWith(color: at.ivory2)),
-        const SizedBox(height: 22),
+        const SizedBox(height: 8),
         AnimatedSwitcher(
           duration: context.motion.base,
           child: KeyedSubtree(
@@ -89,7 +88,6 @@ class _NotificationSettingsScreenState
                 object: 'bell',
                 hue: AtHue.sage,
                 title: l10n.notifGrantedTitle,
-                body: l10n.notifGrantedDetail,
               ),
               PushPermission.denied => _PermissionPaper(
                 object: 'moon',
@@ -143,14 +141,14 @@ class _PermissionPaper extends StatelessWidget {
     required this.object,
     required this.hue,
     required this.title,
-    required this.body,
+    this.body,
     this.action,
   });
 
   final String object;
   final AtHue hue;
   final String title;
-  final String body;
+  final String? body;
   final Widget? action;
 
   @override
@@ -179,8 +177,13 @@ class _PermissionPaper extends StatelessWidget {
                           color: at.ink,
                         ),
                       ),
-                      const SizedBox(height: 6),
-                      Text(body, style: AtType.small.copyWith(color: at.ink2)),
+                      if (body != null) ...[
+                        const SizedBox(height: 6),
+                        Text(
+                          body!,
+                          style: AtType.small.copyWith(color: at.ink2),
+                        ),
+                      ],
                     ],
                   ),
                 ),

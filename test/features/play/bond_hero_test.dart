@@ -1,4 +1,5 @@
 // ignore_for_file: prefer_const_literals_to_create_immutables
+import 'package:atcha/design/design.dart';
 import 'package:atcha/features/play/data/pack_catalog_repository.dart';
 import 'package:atcha/features/play/domain/pack_catalog.dart';
 import 'package:atcha/features/play/domain/topic_bond.dart';
@@ -29,14 +30,14 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
     }
     expect(find.text('Eğlenceli'), findsOneWidget);
-    // The stage it is in, what is left to the next one, in the board's words.
-    expect(find.text('Aşinalık'), findsOneWidget);
-    expect(
-      find.text('Birbirinizi bu konuda tanımak için 3 soru kaldı.'),
-      findsOneWidget,
-    );
-    // The game it will play is in the button's words for a screen reader.
+    // The stage it is in, by name and as a stage; no count of what is left
+    // to the next.
+    expect(find.text('Aşinalık aşaması'), findsOneWidget);
+    expect(find.textContaining('soru kaldı'), findsNothing);
+    // The game it will play is in the button's words for a screen reader,
+    // without a count of questions.
     expect(find.bySemanticsLabel(RegExp('Hangisini Seçerdin')), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('soru')), findsNothing);
 
     await tester.tap(find.byKey(const ValueKey('bond-play')));
     await tester.pump(const Duration(milliseconds: 100));
@@ -120,13 +121,24 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('bond-why')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('bond-why-sheet')), findsOneWidget);
-    expect(find.textContaining('önerdik', findRichText: true), findsOneWidget);
-    // Begun (5 together, 6 to the next stage): close to the next stage.
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('bond-why-sheet')),
+        matching: find.text('Neden bu?', findRichText: true),
+      ),
+      findsOneWidget,
+    );
+    // Begun (5 together, 6 to the next stage): close to the next stage,
+    // named, not counted.
     expect(find.text('Bir sonraki aşamaya yakınsınız'), findsOneWidget);
-    // The round was chosen to fit the time asked about (10 dk by default).
-    expect(find.text('Seçtiğiniz süreye uygun'), findsOneWidget);
-    // Not a grade, said in the first lines.
-    expect(find.textContaining('Bir not ya da puan değil'), findsOneWidget);
+    expect(find.text('Sırada Anlayış aşaması var.'), findsOneWidget);
+    expect(find.textContaining('soru kaldı'), findsNothing);
+    // No time was asked about: no minutes, only that the suggestion moves.
+    expect(find.text('Seçtiğiniz süreye uygun'), findsNothing);
+    expect(find.text('Öneri gün içinde değişir'), findsOneWidget);
+    // No lead sentence over the reasons: they speak for themselves.
+    expect(find.textContaining('yaptıklarınıza'), findsNothing);
+    expect(find.textContaining('Bir not ya da puan değil'), findsNothing);
 
     // "Daha az göster" closes the sheet and asks for another suggestion.
     await tester.tap(find.byKey(const ValueKey('bond-why-another')));
@@ -134,9 +146,8 @@ void main() {
     expect(find.byKey(const ValueKey('bond-why-sheet')), findsNothing);
   });
 
-  testWidgets('"Daha az göster" on the card is an invitation, not an icon', (
-    tester,
-  ) async {
+  testWidgets('one primary button the width of the card, one quiet link, '
+      'both easy to hit', (tester) async {
     final kit = PlayKit();
     await pumpScreen(
       tester,
@@ -153,8 +164,16 @@ void main() {
     for (var i = 0; i < 6; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }
-    expect(find.text('Daha az göster'), findsOneWidget);
+    expect(find.text('Oyna'), findsOneWidget);
     expect(find.text('Neden bu?'), findsOneWidget);
-    expect(find.text('Hemen oyna'), findsOneWidget);
+    // "Daha az göster" is in the "Neden bu?" sheet only, not on the card.
+    expect(find.text('Daha az göster'), findsNothing);
+    expect(find.byKey(const ValueKey('bond-another')), findsNothing);
+    final paper = tester.getSize(find.byType(AtPaper));
+    final play = tester.getSize(find.byKey(const ValueKey('bond-play')));
+    final why = tester.getSize(find.byKey(const ValueKey('bond-why')));
+    expect(play.height, greaterThanOrEqualTo(48));
+    expect(play.width, greaterThan(paper.width * .8));
+    expect(why.height, greaterThanOrEqualTo(48));
   });
 }

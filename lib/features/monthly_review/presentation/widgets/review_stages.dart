@@ -134,17 +134,6 @@ class IntroStage extends StatelessWidget {
           l10n.monthlyIntroTitle(tr.name),
           align: TextAlign.center,
         ),
-        const SizedBox(height: 12),
-        Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 290),
-            child: Text(
-              l10n.monthlyIntroBody,
-              textAlign: TextAlign.center,
-              style: AtType.small.copyWith(color: at.ivory2),
-            ),
-          ),
-        ),
         if (openUntil != null) ...[
           const SizedBox(height: 14),
           Text(
@@ -413,7 +402,6 @@ class _StepBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final at = context.at;
     final isWord = item.modality == ReviewModality.word;
     final marked = isWord
         ? l10n.monthlyWordTitle(TrMonth.of1(month.month).acc)
@@ -431,13 +419,6 @@ class _StepBody extends StatelessWidget {
         AtEyebrow(isWord ? l10n.monthlyEyebrowWord : item.construct.label),
         const SizedBox(height: 10),
         _headline(context, marked, size: 27, line: 33),
-        if (item.isHeart) ...[
-          const SizedBox(height: 10),
-          Text(
-            l10n.monthlyHeartHint,
-            style: AtType.small.copyWith(color: at.ivory2),
-          ),
-        ],
         switch (item.modality) {
           ReviewModality.heart => HeartWordScale(
             value: heart,
@@ -459,30 +440,10 @@ class _StepBody extends StatelessWidget {
           const SizedBox(height: 34),
           AtPaper(
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AtEyebrow(
-                  chosen == null
-                      ? l10n.monthlyScaleNone
-                      : heartWords[chosen - 1],
-                  onPaper: true,
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  l10n.monthlySealedNote,
-                  style: AtType.small.copyWith(color: at.ink),
-                ),
-              ],
+            child: AtEyebrow(
+              chosen == null ? l10n.monthlyScaleNone : heartWords[chosen - 1],
+              onPaper: true,
             ),
-          ),
-        ],
-        if (isWord) ...[
-          const SizedBox(height: 18),
-          Text(
-            l10n.monthlyWordNote,
-            textAlign: TextAlign.center,
-            style: AtType.small.copyWith(color: at.ivory2),
           ),
         ],
         const SizedBox(height: 16),
@@ -508,24 +469,8 @@ class _StepBody extends StatelessWidget {
             ),
           ],
         ),
-        if (private) ...[
-          const SizedBox(height: 10),
-          Text(
-            l10n.monthlyPrivateHint,
-            style: AtType.cap.copyWith(color: at.ivory3),
-          ),
-        ],
         if (item.key == 'apr_03') ...[
           const SizedBox(height: 14),
-          Text(
-            l10n.monthlyStartersLabel,
-            style: AtType.small.copyWith(
-              fontSize: 13,
-              height: 18 / 13,
-              color: at.ivory3,
-            ),
-          ),
-          const SizedBox(height: 10),
           Wrap(
             spacing: 6,
             children: [
@@ -571,17 +516,6 @@ class WaitingStage extends StatelessWidget {
       onRefresh: onRefresh,
       children: [
         _headline(context, l10n.monthlyWaitTitle, align: TextAlign.center),
-        const SizedBox(height: 10),
-        Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 280),
-            child: Text(
-              l10n.monthlyWaitBody(partner),
-              textAlign: TextAlign.center,
-              style: AtType.small.copyWith(color: at.ivory2),
-            ),
-          ),
-        ),
         const SizedBox(height: 26),
         const Padding(
           padding: EdgeInsets.symmetric(horizontal: 64),
@@ -606,43 +540,42 @@ class WaitingStage extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 22),
-        AtFelt(
-          flat: true,
-          radius: 18,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          child: Row(
-            children: [
-              env.disc(mine: false, size: 34),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      passed > 0
-                          ? l10n.monthlyWaitPartner(partner)
-                          : l10n.monthlyWaitPrivate,
-                      style: AtType.rowTitle.copyWith(
-                        fontSize: 14,
-                        color: at.ivory,
+        // Where the partner is, once they have begun.
+        if (passed > 0) ...[
+          const SizedBox(height: 22),
+          AtFelt(
+            flat: true,
+            radius: 18,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: Row(
+              children: [
+                env.disc(mine: false, size: 34),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.monthlyWaitPartner(partner),
+                        style: AtType.rowTitle.copyWith(
+                          fontSize: 14,
+                          color: at.ivory,
+                        ),
                       ),
-                    ),
-                    if (passed > 0) ...[
                       const SizedBox(height: 2),
                       Text(
                         l10n.monthlyWaitSteps(passed.clamp(0, total), total),
                         style: AtType.cap.copyWith(color: at.ivory2),
                       ),
                     ],
-                  ],
+                  ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              AtIcon(AtIcons.hourglass, size: 22, color: at.ivory3),
-            ],
+                const SizedBox(width: 12),
+                AtIcon(AtIcons.hourglass, size: 22, color: at.ivory3),
+              ],
+            ),
           ),
-        ),
+        ],
         const SizedBox(height: 18),
         BabLinkRow(label: l10n.monthlyWaitLater, onPressed: env.onExit),
       ],
@@ -758,11 +691,13 @@ class _TopicStageState extends State<TopicStage> {
         AtEyebrow(l10n.monthlyTopicEyebrow),
         const SizedBox(height: 10),
         _headline(context, l10n.monthlyTopicTitle, size: 27, line: 33),
-        const SizedBox(height: 10),
-        Text(
-          empty ? l10n.monthlyTopicEmpty : l10n.monthlyTopicLead,
-          style: AtType.small.copyWith(color: at.ivory2),
-        ),
+        if (empty) ...[
+          const SizedBox(height: 10),
+          Text(
+            l10n.monthlyTopicEmpty,
+            style: AtType.small.copyWith(color: at.ivory2),
+          ),
+        ],
         const SizedBox(height: 18),
         for (final (i, s) in widget.suggestions.indexed) ...[
           if (i > 0) const SizedBox(height: 12),
@@ -977,11 +912,6 @@ class PauseStage extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 6),
-                Text(
-                  l10n.monthlyPauseLead,
-                  style: AtType.small.copyWith(color: at.ink2),
-                ),
                 const SizedBox(height: 8),
                 Text(
                   topic == null
@@ -1164,11 +1094,6 @@ class _AfterTalkStageState extends State<AfterTalkStage> {
       ),
       children: [
         _headline(context, l10n.monthlyAfterTitle, size: 27, line: 33),
-        const SizedBox(height: 10),
-        Text(
-          l10n.monthlyAfterLead,
-          style: AtType.small.copyWith(color: at.ivory2),
-        ),
         const SizedBox(height: 28),
         _field(
           context,
@@ -1197,22 +1122,12 @@ class _AfterTalkStageState extends State<AfterTalkStage> {
           child: Row(
             children: [
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.monthlyAfterShare,
-                      style: AtType.rowTitle.copyWith(
-                        fontSize: 14,
-                        color: at.ivory,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      l10n.monthlyAfterShareHint,
-                      style: AtType.cap.copyWith(color: at.ivory2),
-                    ),
-                  ],
+                child: Text(
+                  l10n.monthlyAfterShare,
+                  style: AtType.rowTitle.copyWith(
+                    fontSize: 14,
+                    color: at.ivory,
+                  ),
                 ),
               ),
               const SizedBox(width: 12),

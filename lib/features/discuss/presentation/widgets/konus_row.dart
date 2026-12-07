@@ -35,8 +35,8 @@ final konusPinsProvider = FutureProvider.autoDispose<KonusPins>((ref) async {
   }
 });
 
-/// The line under a conversation's title: the last thing said, or whose turn
-/// it is.
+/// The line under a conversation's title: the last thing said, or who has
+/// answered.
 String konusPreview(
   AppLocalizations l10n,
   DiscussionSummary s,
@@ -52,8 +52,8 @@ String konusPreview(
       m.mine
           ? l10n.konusRowYou(flat(m.body))
           : l10n.konusRowPartner(partnerName, flat(m.body)),
-    null when waitingOnYou => l10n.todayPartnerWaitingOnYou(partnerName),
-    null when youDone && !partnerDone => l10n.todayRoundWaiting(partnerName),
+    null when waitingOnYou => l10n.konusRowPartnerAnswered(partnerName),
+    null when youDone && !partnerDone => l10n.konusRowYouAnswered,
     null when (partnerNote ?? '').isNotEmpty => l10n.konusRowPartnerNote(
       partnerName,
     ),
@@ -62,8 +62,8 @@ String konusPreview(
 }
 
 /// The time at a conversation's top right, as a chat list writes it: the
-/// clock for today ("21:08"), "Dün", the weekday for this week ("Paz"), the
-/// date after that.
+/// clock for today ("21:08"), "Dün", the weekday for this week in full
+/// ("Pazar"), the date after that.
 String konusTime(DateTime at, DateTime now, AppLocalizations l10n) {
   final tag = l10n.localeName;
   final local = at.toLocal();
@@ -72,48 +72,65 @@ String konusTime(DateTime at, DateTime now, AppLocalizations l10n) {
   final days = today.difference(day).inDays;
   if (days <= 0) return DateFormat.Hm(tag).format(local);
   if (days == 1) return l10n.timeYesterday;
-  if (days < 7) return DateFormat.E(tag).format(local);
+  if (days < 7) return DateFormat.EEEE(tag).format(local);
   return DateFormat.MMMd(tag).format(local);
 }
 
 /// [konusTime], kept right as the day turns.
 class KonusTime extends ConsumerWidget {
-  const KonusTime({super.key, required this.at});
+  const KonusTime({super.key, required this.at, this.firm = false});
 
   final DateTime at;
+
+  /// On the yellow ground, a step darker than the list's own time (a list
+  /// whose times are read as much as its titles: Bildirimler).
+  final bool firm;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final now =
         ref.watch(activityMinuteProvider).value ?? ref.read(clockProvider)();
+    final at = context.at;
     return Text(
-      konusTime(at, now, context.l10n),
+      konusTime(this.at, now, context.l10n),
       maxLines: 1,
-      style: AtType.cap.copyWith(color: context.at.ivory3),
+      // On the yellow ground the quiet ink would fall near 3:1; it takes
+      // the second ink there (above 4.5:1).
+      style: AtType.cap.copyWith(
+        color: at.sun
+            ? (firm ? at.ivory.withValues(alpha: .88) : at.ivory2)
+            : at.ivory3,
+      ),
     );
   }
 }
 
 /// The topic medallion a conversation wears: its pack's, or the one of its
-/// kind (a daily question, a round, a journey).
+/// kind when it has no pack.
 String konusMedalKey(DiscussionSummary s) {
   final pack = s.packId;
   if (pack != null && pack.isNotEmpty) return pack;
-  return switch (s.kind) {
-    ActivityKind.daily => 'gunluk',
-    ActivityKind.custom => 'iletisim',
-    ActivityKind.guide => 'gelecek',
-    _ => switch (s.category) {
-      DiscussionCategory.game => 'oyun',
-      DiscussionCategory.quiz => 'eglenceli',
-      DiscussionCategory.question => 'gunluk',
-    },
-  };
+  return konusKindMedalKey(s);
 }
 
+/// The medallion of a conversation's kind (a daily question, your own, a
+/// journey, a round): always shipped, so it stands in for a pack whose own
+/// medallion is missing.
+String konusKindMedalKey(DiscussionSummary s) => switch (s.kind) {
+  ActivityKind.daily => 'gunluk',
+  ActivityKind.custom => 'iletisim',
+  ActivityKind.guide => 'gelecek',
+  _ => switch (s.category) {
+    DiscussionCategory.game => 'oyun',
+    DiscussionCategory.quiz => 'eglenceli',
+    DiscussionCategory.question => 'gunluk',
+  },
+};
+
 /// One conversation in Konuş, as the board draws it: the topic's round
-/// medallion, the title and the last thing said, the time at the top right
-/// and under it either a dot (something new) or the two of you.
+/// medallion, the title and the last thing said, the time at the end of the
+/// title's line and, at the end of the line under it, a dot (something new)
+/// or your partner's face.
 class KonusRow extends ConsumerWidget {
   const KonusRow({
     super.key,
@@ -141,8 +158,6 @@ class KonusRow extends ConsumerWidget {
     final unread = s.unreadCount;
     final hasUnread = unread > 0 || s.unread;
     final alert = hasUnread || waitingOnYou;
-    final mine = ref.watch(myAvatarImageProvider);
-    final theirs = ref.watch(partnerAvatarImageProvider);
     return AtchaPressable(
       onPressed: onOpen,
       semanticLabel: [
@@ -165,54 +180,79 @@ class KonusRow extends ConsumerWidget {
           padding: const EdgeInsets.only(top: 13, bottom: 14.6),
           child: Row(
             children: [
-              ExcludeSemantics(child: KonusMedal(konusMedalKey(s))),
+              ExcludeSemantics(
+                child: KonusMedal(
+                  konusMedalKey(s),
+                  fallback: konusKindMedalKey(s),
+                ),
+              ),
               const SizedBox(width: 13),
+              // Two lines, each with its own end: the time on the title's
+              // baseline, the dot or the face level with the line under it.
+              // Every row is built the same; only what it says differs.
               Expanded(
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: AtType.rowTitle.copyWith(color: at.ivory),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.baseline,
+                      textBaseline: TextBaseline.alphabetic,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: AtType.rowTitle.copyWith(color: at.ivory),
+                          ),
+                        ),
+                        if (stamp != null) ...[
+                          const SizedBox(width: 13),
+                          KonusTime(
+                            key: const ValueKey('konus-time'),
+                            at: stamp,
+                          ),
+                        ],
+                      ],
                     ),
                     Padding(
                       padding: const EdgeInsets.only(top: 1),
-                      child: Text(
-                        preview,
-                        // One line, as the board has it; two when the
-                        // text is large.
-                        maxLines:
-                            MediaQuery.textScalerOf(context).scale(14) > 18
-                            ? 2
-                            : 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AtType.small.copyWith(
-                          color: alert ? at.ivory : at.ivory2,
-                        ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              preview,
+                              // One line, as the board has it; two when the
+                              // text is large.
+                              maxLines:
+                                  MediaQuery.textScalerOf(context).scale(14) >
+                                      18
+                                  ? 2
+                                  : 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AtType.small.copyWith(
+                                color: alert ? at.ivory : at.ivory2,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 13),
+                          // One slot for the dot and the face alike, so a
+                          // row keeps its height as one gives way to the
+                          // other.
+                          SizedBox(
+                            width: KonusPartnerFace.standard,
+                            height: KonusPartnerFace.standard,
+                            child: Align(
+                              alignment: Alignment.centerRight,
+                              child: _Under(alert: alert),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
                 ),
-              ),
-              const SizedBox(width: 13),
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  if (stamp != null)
-                    KonusTime(key: const ValueKey('konus-time'), at: stamp)
-                  else
-                    const SizedBox(height: 16),
-                  const SizedBox(height: 8),
-                  _Under(
-                    alert: alert,
-                    me: mine ?? const AssetImage(_mineFallback),
-                    partner: theirs ?? const AssetImage(_partnerFallback),
-                  ),
-                ],
               ),
             ],
           ),
@@ -220,21 +260,36 @@ class KonusRow extends ConsumerWidget {
       ),
     );
   }
-
-  static const _mineFallback = 'assets/atcha/cast/avatar_hilo.webp';
-  static const _partnerFallback = 'assets/atcha/cast/avatar_selo.webp';
 }
 
 /// The round medallion of a topic with its soft shadow (the board's
-/// `.medal`).
+/// `.medal`). A topic whose medallion was never shipped wears [fallback]'s
+/// instead of an empty shadow; the outermost hair of the art (where the
+/// cut-out left a green edge) stays outside the circle.
 class KonusMedal extends StatelessWidget {
-  const KonusMedal(this.packId, {super.key, this.size = 50});
+  const KonusMedal(
+    this.topic, {
+    super.key,
+    required this.fallback,
+    this.size = 50,
+  });
 
-  final String packId;
+  final String topic;
+  final String fallback;
   final double size;
 
   @override
   Widget build(BuildContext context) {
+    final (asset, _) = topicMedal(topic);
+    final (spare, _) = topicMedal(fallback);
+    Widget art(String path, {ImageErrorWidgetBuilder? onError}) => Image.asset(
+      path,
+      width: size,
+      height: size,
+      fit: BoxFit.cover,
+      gaplessPlayback: true,
+      errorBuilder: onError,
+    );
     return DecoratedBox(
       decoration: const BoxDecoration(
         shape: BoxShape.circle,
@@ -247,19 +302,34 @@ class KonusMedal extends StatelessWidget {
           ),
         ],
       ),
-      child: TopicMedal(packId, size: size),
+      child: ClipOval(
+        clipper: const _InsetCircle(),
+        child: art(asset, onError: (_, _, _) => art(spare)),
+      ),
     );
   }
 }
 
-/// A dot while something is new, the two of you once it is read; the dot
-/// shrinks away and gives its room to the pair.
+/// The medallion's circle, a hair inside its edge.
+class _InsetCircle extends CustomClipper<Rect> {
+  const _InsetCircle();
+
+  @override
+  Rect getClip(Size size) => Rect.fromCircle(
+    center: size.center(Offset.zero),
+    radius: size.shortestSide / 2 * .975,
+  );
+
+  @override
+  bool shouldReclip(_InsetCircle oldClipper) => false;
+}
+
+/// A dot while something is new, your partner's face once it is read; the
+/// dot shrinks away and gives its room to the face.
 class _Under extends StatelessWidget {
-  const _Under({required this.alert, required this.me, required this.partner});
+  const _Under({required this.alert});
 
   final bool alert;
-  final ImageProvider me;
-  final ImageProvider partner;
 
   @override
   Widget build(BuildContext context) {
@@ -268,13 +338,13 @@ class _Under extends StatelessWidget {
     return AnimatedSize(
       duration: motion.durationSmall,
       curve: motion.curveFunctional,
-      alignment: Alignment.topRight,
+      alignment: Alignment.centerRight,
       child: AnimatedSwitcher(
         duration: motion.durationSmall,
         switchInCurve: motion.curveFunctional,
         switchOutCurve: motion.curveFunctional,
         layoutBuilder: (current, previous) => Stack(
-          alignment: Alignment.topRight,
+          alignment: Alignment.centerRight,
           children: [...previous, ?current],
         ),
         transitionBuilder: (child, animation) => ScaleTransition(
@@ -292,11 +362,63 @@ class _Under extends StatelessWidget {
                   color: tone.deep,
                 ),
               )
-            : KonusMiniPair(
-                key: const ValueKey('konus-pair'),
-                me: me,
-                partner: partner,
-              ),
+            : const KonusPartnerFace(key: ValueKey('konus-pair')),
+      ),
+    );
+  }
+}
+
+/// Your partner's face at 24 in a cream ring: one face that reads at a
+/// row's end (two overlapping 18 pt faces did not). Their own picture when
+/// they set one, else the first letter of their name (never a guessed face).
+class KonusPartnerFace extends ConsumerWidget {
+  const KonusPartnerFace({super.key, this.size = standard});
+
+  /// The face's size at a row's end.
+  static const double standard = 24;
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final at = context.at;
+    final photo = ref.watch(partnerAvatarImageProvider);
+    final name = ref.watch(sessionProvider).value?.partner?.firstName;
+    final letter = Avatar.initialsOf(name);
+    final image =
+        photo ??
+        (letter.isEmpty
+            ? const AssetImage('assets/atcha/cast/avatar_hilo.webp')
+            : null);
+    return ExcludeSemantics(
+      child: Container(
+        width: size,
+        height: size,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: at.felt,
+          border: Border.all(color: at.paper, width: 1.5),
+          image: image == null
+              ? null
+              : DecorationImage(
+                  image: image,
+                  fit: BoxFit.cover,
+                  onError: (_, _) {},
+                ),
+        ),
+        child: image == null
+            ? Text(
+                letter,
+                textScaler: TextScaler.noScaling,
+                style: AtType.cap.copyWith(
+                  color: at.ivory,
+                  fontWeight: FontWeight.w700,
+                  fontSize: size * .42,
+                  height: 1,
+                ),
+              )
+            : null,
       ),
     );
   }

@@ -77,17 +77,26 @@ void main() {
   testWidgets('Keşfet: the topics sit in one row you scroll sideways', (
     tester,
   ) async {
-    await pumpHub(tester, device: AtchaDevice.small);
-    // The first three of the row (the topics you went deepest in lead).
-    final tiles = [
-      for (final e in find.byType(TopicTile).evaluate().take(3))
-        tester.getRect(find.byWidget(e.widget)),
-    ];
-    expect(tiles[0].top, tiles[1].top);
-    expect(tiles[1].top, tiles[2].top);
-    expect(tiles[0].width, closeTo(104, 0.01));
-    // The first starts on the gutter.
-    expect(tiles[0].left, 24);
+    final widths = <double>{};
+    for (final device in [AtchaDevice.small, AtchaDevice.standard]) {
+      await pumpHub(tester, device: device);
+      // The first three of the row (the topics you went deepest in lead).
+      final tiles = [
+        for (final e in find.byType(TopicTile).evaluate())
+          tester.getRect(find.byWidget(e.widget)),
+      ];
+      expect(tiles[0].top, tiles[1].top);
+      expect(tiles[1].top, tiles[2].top);
+      // The first starts on the gutter; the row runs on past the screen's
+      // edge, so it scrolls.
+      expect(tiles[0].left, 24);
+      final screen =
+          tester.view.physicalSize.width / tester.view.devicePixelRatio;
+      expect(tiles.last.right, greaterThan(screen));
+      widths.addAll(tiles.map((r) => r.width));
+    }
+    // One tile size on every phone: a narrow one shows fewer, never bigger.
+    expect(widths, {TopicShelf.tile});
   });
 
   List<Rect> tileRects(WidgetTester tester) => [

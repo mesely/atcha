@@ -45,7 +45,7 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Geri'));
     await settle(tester);
     expect(
-      find.text('Size nasıl seslenelim?', findRichText: true),
+      find.text('Sana nasıl seslenelim?', findRichText: true),
       findsOneWidget,
     );
     expect(find.text('Selman'), findsOneWidget);
@@ -63,7 +63,10 @@ void main() {
     await settle(tester);
 
     // Step 3: an invite is ready right away.
-    expect(find.text('Eşinizi davet edin', findRichText: true), findsOneWidget);
+    expect(
+      find.text('Partnerini davet et', findRichText: true),
+      findsOneWidget,
+    );
     expect(find.text('atcha.app/i/K7QM2XAB'), findsOneWidget);
     expect(fakes.couple.created, 1);
     expect(
@@ -159,7 +162,7 @@ void main() {
     // Straight to whose invite it is: no typing, no extra tap.
     expect(fakes.couple.previewed, ['H3LALX9Q']);
     expect(
-      find.text('Hilal size bir soru bıraktı.', findRichText: true),
+      find.text('Hilal sana bir soru bıraktı.', findRichText: true),
       findsOneWidget,
     );
     expect(fakes.couple.created, 0);

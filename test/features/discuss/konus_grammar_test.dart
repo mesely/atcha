@@ -1,6 +1,7 @@
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/discuss/domain/discussion.dart';
 import 'package:atcha/features/discuss/presentation/widgets/konus_row.dart';
+import 'package:atcha/features/inbox/presentation/widgets/inbox_line.dart';
 import 'package:atcha/features/inbox/presentation/widgets/together_row.dart';
 import 'package:atcha/features/play/domain/together.dart';
 import 'package:atcha/features/question/domain/activity_item.dart';
@@ -126,7 +127,7 @@ void main() {
       expectTopRight(
         t,
         time: find.byKey(const ValueKey('together-time')),
-        row: find.byType(AtRow),
+        row: find.byType(InboxLine),
         title: find.text('Kim daha çok?'),
       );
       // What it says about whose move it is sits under the title, not beside
@@ -159,7 +160,7 @@ void main() {
       final now = DateTime(2026, 10, 24, 21, 30);
       expect(konusTime(DateTime(2026, 10, 24, 21, 8), now, l10n), '21:08');
       expect(konusTime(DateTime(2026, 10, 23, 19, 30), now, l10n), 'Dün');
-      expect(konusTime(DateTime(2026, 10, 18, 12), now, l10n), 'Paz');
+      expect(konusTime(DateTime(2026, 10, 18, 12), now, l10n), 'Pazar');
       expect(konusTime(DateTime(2026, 10, 2, 12), now, l10n), '2 Eki');
     });
   });

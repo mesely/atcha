@@ -320,7 +320,7 @@ void main() {
           reason: 'your partner\'s words',
         );
         // You and your partner are told apart by tone alone (not hue-coded
-        // by gender): cream paper against a warm kraft.
+        // by gender): cream paper against a deep rose.
         expect(contrast(tones.mine, tones.theirs), greaterThanOrEqualTo(1.2));
       });
     }

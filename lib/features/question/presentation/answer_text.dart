@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../../../design/design.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../play/presentation/play_format.dart' show TurkishCase, turkishCase;
 import '../domain/activity_item.dart';
 import '../domain/answer_rules.dart';
 import 'widgets/hearts_rank.dart';
@@ -79,6 +80,18 @@ String _scaleText(
       : value > mid
       ? item.scaleMax?.resolve(lang)
       : null;
+  // The middle of a scale with named ends is a place of its own.
+  final named =
+      (item.scaleMin?.resolve(lang) ?? '').isNotEmpty ||
+      (item.scaleMax?.resolve(lang) ?? '').isNotEmpty;
+  if (value == mid && named) {
+    return l10n.answerScaleWithLabel(value, steps, l10n.answerScaleMiddle);
+  }
   if (label == null || label.isEmpty) return l10n.answerScale(value, steps);
   return l10n.answerScaleWithLabel(value, steps, label);
 }
+
+/// "de" or "da" after [name] ("Hilal de", "Selman da"), by the same harmony
+/// as its case endings.
+String turkishToo(String name) =>
+    turkishCase(name, TurkishCase.locative).endsWith('a') ? 'da' : 'de';

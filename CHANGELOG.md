@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.3.0+59 — Sade Bugün, net Keşfet, rozetler (2026-12-07)
+
+### Değişti
+- **Bugün:** tek kart, tek akış. Isınma artık bir oyun (Hızlı Tur, Hangi Bayrak, Merdiven, Fark Ettim, Hangimiz Daha), ardından günün sorusu; cevaplar kartın içinde açılır.
+  - Yolculuk aynı kartın altında: yalnızca konuşacağınız bir konu, uygulamaya bir şey yazmak gerekmez. İsteğe bağlı; gün onsuz da tamamlanır.
+  - Gün tamamlanınca bir kez kutlama çıkar; ısınma ya da oyun sonrası kutlama yok.
+- **Keşfet:** Atchapoly Biz'e taşındı. "Sıradaki adım" tek büyük düğme; oyunlar yalnızca adlarıyla, üç tane ve "Tüm oyunlar". Soru/dakika bilgileri kaldırıldı.
+- **Biz:** "Bu ay" yalnızca ay sonunda üstte; diğer günlerde yerinde "Bu hafta biz". Konu seviyeleri "Rozetlerimiz" rafında, her konu için bir rozet (oyuna götürmez). Atchapoly satırı burada.
+- **Konuş:** sohbet ikonları düzeldi (eksik konu madalyası, yeşil kenarlar); satır önizlemesi "{ad} cevapladı" / "Sen cevapladın".
+- **Dil:** 170'i aşkın metin kısaldı ve doğallaştı; "mühürlendi", "acele yok", "bekleniyor", soru/adım/dakika sayıları gibi açıklamalar kaldırıldı.
+- **Yüzler:** cevap satırlarında, oyunlarda, yolculuklarda ve Bildirimler'de harf yerine Hilo & Selo avatarları; tek kişilik hesapta aynı yüz iki kez görünmüyor.
+- **Cevaplama ve oyunlar:** seçenekler büyümüyor, cevap uzunluğu yıldızı kaldırıldı, çevrimdışı cevap "Bağlantı gelince gönderilir" diyor, oyun sonuçları sayı saymadan konuşuyor ("Çoğunda aynı fikirdeydiniz").
+- **Yolculuklar:** boşluklar toparlandı, adımlar kendi adıyla, açılan cevapların altında tepki ve sohbet başlatıcıları; Atcha+ etiketi bölüm başlığında.
+- **Konuş:** soru üst çubukta sabit, iki cevap aynı biçimde, saatler ve noktalar her satırda aynı hizada, Kaydedilenler başlıkta.
+- **Bildirimler:** Hilal'in hareketleri onun yüzüyle; saatler hizalı, sarı temada kontrast arttı.
+- **Biz:** "Bizim için" bölümü (Hatıralar, Kapsül, Takvim, Atchapoly, Atcha+), hafta cümlesi sayısız, ayar simgesi dişli.
+
+### Bildirimler
+- Gönderim 26 Ekim'den beri 401 alıyordu (cron sırrı ile fonksiyon sırrı ayrışmıştı); iki taraf yenilendi, Android'de bildirimler yeniden geliyor. Birikmiş eski bildirimler gönderilmeden kapatıldı.
+- Bildirim metinleri kısaldı ("Hilal bugünün sorusunu cevapladı." gibi).
+
+### Düzeltildi
+- Rozet gölgeleri, iç bükey şekil yüzünden Skia'yı sonsuz döngüye sokuyor ve ekranı donduruyordu; bulanık kopya gölgeye geçildi.
+- Geri açılan taslakta yazı seçme tutamacı görünüyordu.
+
+### Kaldırıldı
+- Eski Bugün parçaları (satırlar, ray, kapanış kâğıdı, ayrı yolculuk kartı, davet kartı), seviye atlama kutlaması, Keşfet zaman çipleri, kullanılmayan Keşfet kartları (hub_cards), cevap uzunluğu ölçeri ve her dilde ~330 kullanılmayan metin.
+
+### Veritabanı
+- `20261207000100_v130_today_talk`: tam gün yalnızca ısınma + soru ile sayılır; yolculuk günün konusundan farklı bir başlık seçer; Konuş geçmişi son mesaja göre sıralanır.
+
 ## 1.2.0+58 — Atchapoly tek ya da iki telefonda (2026-11-11)
 
 ### Değişti

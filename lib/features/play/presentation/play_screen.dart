@@ -11,7 +11,6 @@ import '../../../core/supabase/failure.dart';
 import '../../../core/time/clock.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
-import '../../board/board_entry.dart';
 import '../../dates/presentation/ideas/date_ideas_controller.dart';
 import '../../duel/duel_data.dart';
 import '../../guides/presentation/guide_providers.dart';
@@ -20,15 +19,14 @@ import '../../premium/data/entitlement_repository.dart';
 import '../../quiz/quiz_data.dart';
 import '../../quiz/quiz_entry.dart';
 import '../../session/presentation/session_controller.dart';
+import '../../weekly_game/weekly_game_data.dart';
 import '../../weekly_game/weekly_game_screen.dart';
-import '../domain/explore_time.dart';
 import '../domain/play_catalog.dart';
 import '../domain/topic_bond.dart';
 import 'hub/bond_blocks.dart';
 import 'hub/explore_blocks.dart';
 import 'hub/explore_header.dart';
 import 'hub/explore_search.dart';
-import 'hub/explore_time_chips.dart';
 import 'hub/play_visuals.dart';
 import 'hub/theme_providers.dart';
 import 'hub/today_topic_continue.dart';
@@ -38,13 +36,16 @@ import 'play_providers.dart';
 import 'solo_round_screen.dart';
 
 /// Keşfet (the board's `kesfet-top`, `kesfet-konular`, `kesfet-dates`):
-/// the question "how much time do you have tonight?" with its four chips,
-/// the next step (a topic, where you are in it, one tap to play it), the
-/// topics, something quick, and then a band of its own for when you have
-/// real time together (journeys, date ideas, the capsule, the week's game,
-/// your own question). The chosen time orders what the shelves show. Nothing
-/// here competes with Today; locked things read as locked and lead to the
-/// paywall only from themselves.
+/// the next step first (a topic, its stars, one full-width button to play
+/// it: the page's one primary action), then the topics, a few games (your own
+/// question last among them), and a band of its own for when you have real
+/// time together (one block: the suggested journey or idea and the way to the
+/// rest; then the week's game). Few choices at a time (Hick-Hyman): three
+/// games before "Tüm oyunlar", one suggestion in the band. Every row and card
+/// is one whole target of 48 pt or more (Fitts). The time capsule lives on
+/// Biz, not here. No counts, minutes or kinds of round
+/// anywhere on the page. Nothing here competes with Today; locked things read
+/// as locked and lead to the paywall only from themselves.
 class PlayScreen extends ConsumerStatefulWidget {
   const PlayScreen({super.key, this.section});
 
@@ -83,59 +84,77 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
     );
   }
 
-  /// "Kısa bir şey": the quick families as rows, what fits the evening first.
+  /// "Oyunlar": a few games as rows, each row one whole target; the rest
+  /// open in place under "Tüm oyunlar" (and stay open: no "Daha az göster").
   Widget _quick(
     BuildContext context, {
     required List<GameFamily> games,
     required double side,
     required bool locked,
-    required ExploreTime time,
+    required bool plus,
   }) {
     final l10n = context.l10n;
-    final ordered = orderForTime(
-      games,
-      time,
-      gameFamilyMinutes,
-      fill: games.length,
-    );
-    final shown = _allFamilies ? ordered : ordered.take(_glance).toList();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: side),
-          child: ExploreSectionHeader(
-            l10n.exploreQuickTitle,
-            meta: l10n.exploreQuickMeta,
-          ),
-        ),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: side),
-          child: Column(
-            children: [
-              for (var i = 0; i < shown.length; i++)
-                FamilyRow(
-                  game: shown[i],
-                  locked: locked,
-                  last: i == shown.length - 1 && ordered.length <= _glance,
-                  onPressed: () => context.push(
-                    locked
-                        ? Routes.premium(source: 'explore_family')
-                        : Routes.game(shown[i].id),
-                  ),
+    final shown = _allFamilies ? games : games.take(_glance).toList();
+    final more = !_allFamilies && games.length > _glance;
+    // Your own question is a row like the games, the last of them; a plain
+    // Atcha+ badge on it until you have Plus (it never competes with "Oyna").
+    final askLocked = locked || !plus;
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: side),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ExploreSectionHeader(l10n.exploreQuickTitle),
+          for (var i = 0; i < shown.length; i++)
+            FamilyRow(
+              game: shown[i],
+              locked: locked,
+              onPressed: () => context.push(
+                locked
+                    ? Routes.premium(source: 'explore_family')
+                    : Routes.game(shown[i].id),
+              ),
+            ),
+          Semantics(
+            button: true,
+            container: true,
+            label: [
+              l10n.exploreAskTitle,
+              if (askLocked) l10n.atchaPlus,
+            ].join('. '),
+            onTap: () => context.push(
+              askLocked ? Routes.premium(source: 'explore_ask') : Routes.ask,
+            ),
+            child: ExcludeSemantics(
+              child: AtRow(
+                key: const ValueKey('explore-ask'),
+                title: l10n.exploreAskTitle,
+                hue: AtHue.rose,
+                // Your own words: a speech bubble (the bell is for
+                // notifications).
+                icon: AtIcons.talk,
+                // Inset like the chevrons of the rows above it, so the
+                // right edges line up.
+                trailing: askLocked ? const PlusTrailing() : null,
+                divider: false,
+                onPressed: () => context.push(
+                  askLocked
+                      ? Routes.premium(source: 'explore_ask')
+                      : Routes.ask,
                 ),
-            ],
-          ),
-        ),
-        if (ordered.length > _glance)
-          Center(
-            child: AtLink(
-              _allFamilies ? l10n.exploreFewerGames : l10n.exploreQuickMore,
-              key: const ValueKey('explore-all-families'),
-              onPressed: () => setState(() => _allFamilies = !_allFamilies),
+              ),
             ),
           ),
-      ],
+          if (more)
+            Center(
+              child: AtLink(
+                l10n.exploreQuickMore,
+                key: const ValueKey('explore-all-families'),
+                onPressed: () => setState(() => _allFamilies = true),
+              ),
+            ),
+        ],
+      ),
     );
   }
 
@@ -146,7 +165,6 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
     final l10n = context.l10n;
     final at = context.at;
     final side = hubSide(context);
-    final time = ref.watch(exploreTimeProvider);
 
     Future<void> refresh() async {
       ref
@@ -236,21 +254,23 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
             ),
           ],
           // The month's review (it draws nothing outside its last five days
-          // and carries its own margins), then the question of time and the
-          // next step: a topic, where you are in it, one tap to play.
-          // Haftanın Quizi heads the page until this week's is played.
+          // and carries its own margins), then the next step: a topic, its
+          // stars, one tap to play. Haftanın Quizi heads the page until this
+          // week's is played. (Atchapoly moved to Biz.)
           padded(const QuizEntry.top()),
-          padded(const BoardEntry()),
           padded(const MonthlyReviewEntryCard()),
           const SizedBox(height: 12),
-          // 1.2: the "how much time do you have?" chips are gone (owner
-          // review): the shelves keep the balanced order and the couple finds
-          // the longer things themselves.
           padded(const TodayTopicContinue()),
           const SizedBox(height: 9),
           padded(BondHero(locked: locked)),
           _TopicsShelf(side: side),
-          _quick(context, games: games, side: side, locked: locked, time: time),
+          _quick(
+            context,
+            games: games,
+            side: side,
+            locked: locked,
+            plus: data.isPremium,
+          ),
         ],
         _Together(
           connected: connected,
@@ -261,7 +281,11 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
           yearSeason: yearSeason,
         ),
         // The page ends with the two of you lying on a blanket.
-        const LoveInterlude(LoveSpot.exploreEnd),
+        const LoveInterlude(
+          LoveSpot.exploreEnd,
+          tallHeight: 120,
+          wideHeight: 88,
+        ),
       ];
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _maybeScrollToDeep();
@@ -284,6 +308,8 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
             AtTabHeader(
               title: l10n.navExplore,
               side: side,
+              // The big title stands clear of the round buttons above it.
+              titleGap: 16,
               leading: const BellTopButton(scope: 'explore'),
               trailing: AtIconButton(
                 AtIcons.search,
@@ -292,8 +318,9 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
                 onPressed: () => unawaited(showExploreSearch(context)),
               ),
             ),
+            // The closing couple carries its own air below it.
             SliverPadding(
-              padding: EdgeInsets.only(bottom: inset.bottom + 26),
+              padding: EdgeInsets.only(bottom: inset.bottom + 4),
               sliver: SliverList(delegate: SliverChildListDelegate(body)),
             ),
           ],
@@ -304,8 +331,9 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
 }
 
 /// "Birlikte": the band for an evening or a weekend (the board's
-/// `kesfet-dates`): journeys, date ideas, the time capsule; after them the
-/// week's game and the page's last links.
+/// `kesfet-dates`): one block (the suggested journey or idea, and under it the
+/// way to every journey and date idea), then the week's game; in the last
+/// weeks of the year, your year.
 class _Together extends ConsumerWidget {
   const _Together({
     required this.connected,
@@ -331,86 +359,48 @@ class _Together extends ConsumerWidget {
       padding: EdgeInsets.symmetric(horizontal: side),
       child: child,
     );
+    // Whether the week's game draws a card (it draws nothing in a week
+    // without one), so no empty gap is left where it would be.
+    final game = ref.watch(weeklyGameProvider).value;
+    final duel = ref.watch(duelProvider).value;
+    final weekly =
+        (game != null && game.kind != WeeklyKind.duel) || duel != null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: 36),
+        const SizedBox(height: 10),
+        // The same heading as "Konular" and "Oyunlar".
         inset(
           KeyedSubtree(
             key: deepKey,
-            child: ExploreTitleRow(title: l10n.exploreTogetherTitle),
+            child: ExploreSectionHeader(l10n.exploreTogetherTitle),
           ),
         ),
-        const SizedBox(height: 4),
-        inset(
-          Text(
-            l10n.exploreTogetherLead,
-            style: AtType.small.copyWith(color: at.ivory2),
-          ),
-        ),
-        const SizedBox(height: 14),
-        // The suggested thing is on the page, one tap from its own page; the
-        // button under it leads to every journey and every date idea.
+        const SizedBox(height: 6),
         inset(const TogetherSuggestion()),
-        const SizedBox(height: 14),
-        inset(
-          AtButton(
-            key: const ValueKey('explore-places'),
-            label: l10n.explorePlacesButton,
-            kind: AtButtonKind.ghost,
-            icon: AtIcons.forward,
-            onPressed: () => context.push(Routes.togetherPlaces),
-          ),
-        ),
         if (connected) ...[
-          const SizedBox(height: 28),
+          if (weekly) const SizedBox(height: 28),
           inset(const WeeklyGameEntry()),
           // Its own 14 above when it shows (hidden before this week's play).
           inset(const QuizEntry.after()),
-          const SizedBox(height: 28),
-          inset(
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _FeltLink(
-                  key: const ValueKey('explore-capsule'),
-                  title: l10n.exploreCapsuleTitle,
-                  detail: l10n.exploreCapsuleBody,
-                  object: 'letter',
-                  hue: AtHue.kraft,
-                  onPressed: () => context.push(Routes.capsule),
-                ),
-                if (yearSeason) ...[
-                  const SizedBox(height: 12),
-                  _FeltLink(
-                    key: const ValueKey('explore-year'),
-                    title: l10n.deepYearTitle,
-                    detail: l10n.deepYearBody,
-                    object: 'star',
-                    hue: AtHue.nar,
-                    onPressed: () => context.push(Routes.year),
-                  ),
-                ],
-                const SizedBox(height: 12),
-                _FeltLink(
-                  key: const ValueKey('explore-ask'),
-                  title: l10n.exploreAskTitle,
-                  detail: l10n.exploreAskBody,
-                  object: 'bell',
-                  hue: AtHue.rose,
-                  badge: locked || !catalog.isPremium ? l10n.atchaPlus : null,
-                  onPressed: () => context.push(
-                    locked || !catalog.isPremium
-                        ? Routes.premium(source: 'explore_ask')
-                        : Routes.ask,
-                  ),
-                ),
-              ],
+          if (yearSeason) ...[
+            const SizedBox(height: 20),
+            inset(
+              _FeltLink(
+                key: const ValueKey('explore-year'),
+                title: l10n.deepYearTitle,
+                object: 'star',
+                hue: AtHue.nar,
+                onPressed: () => context.push(Routes.year),
+              ),
             ),
-          ),
+          ],
         ],
+        // The page's last band: the free plan's one line (only here, never
+        // again on a game's page), then the couple, a section's gap below
+        // the cards like every other band.
         if (connected && !catalog.isPremium && !locked) ...[
-          const SizedBox(height: 20),
+          const SizedBox(height: atchaSectionGap),
           inset(
             Text(
               l10n.playFreeNote(catalog.freeGamesPerDay),
@@ -418,30 +408,27 @@ class _Together extends ConsumerWidget {
               style: AtType.cap.copyWith(color: at.ivory3),
             ),
           ),
-        ],
+        ] else
+          const SizedBox(height: atchaSectionGap - AtchaSpace.xl),
       ],
     );
   }
 }
 
-/// A felt row that leads somewhere (the board's "Zaman kapsülü"): a paper-cut
-/// object on a tile, a name, a quiet line, a chevron.
+/// A felt row that leads somewhere (the year's page in its season): a
+/// paper-cut object on a tile, a name, a chevron.
 class _FeltLink extends StatelessWidget {
   const _FeltLink({
     super.key,
     required this.title,
-    required this.detail,
     required this.object,
     required this.hue,
     required this.onPressed,
-    this.badge,
   });
 
   final String title;
-  final String detail;
   final String object;
   final AtHue hue;
-  final String? badge;
   final VoidCallback onPressed;
 
   @override
@@ -450,7 +437,7 @@ class _FeltLink extends StatelessWidget {
     return Semantics(
       button: true,
       container: true,
-      label: [title, detail, ?badge].join('. '),
+      label: title,
       onTap: onPressed,
       child: ExcludeSemantics(
         child: AtFelt(
@@ -463,26 +450,15 @@ class _FeltLink extends StatelessWidget {
               AtTile(hue: hue, object: object, size: 50),
               const SizedBox(width: 14),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: AtType.rowTitle.copyWith(
-                        color: at.ivory,
-                        height: 1.25,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(detail, style: AtType.cap.copyWith(color: at.ivory3)),
-                  ],
+                child: Text(
+                  title,
+                  style: AtType.rowTitle.copyWith(
+                    color: at.ivory,
+                    height: 1.25,
+                  ),
                 ),
               ),
-              if (badge != null) ...[
-                const SizedBox(width: 8),
-                AtChip(badge!, on: true),
-              ] else
-                AtIcon(AtIcons.chevR, size: 20, color: at.ivory3),
+              AtIcon(AtIcons.chevR, size: 20, color: at.ivory3),
             ],
           ),
         ),
@@ -542,7 +518,7 @@ class _HubSkeleton extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SkeletonBox(
-            width: 104,
+            width: 96,
             height: 112,
             radius: BorderRadius.all(Radius.circular(22)),
           ),

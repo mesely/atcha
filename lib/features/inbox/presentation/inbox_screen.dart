@@ -13,10 +13,12 @@ import '../../discuss/presentation/widgets/konus_row.dart' show KonusTime;
 import '../../guides/presentation/guide_providers.dart';
 import '../../play/domain/together.dart';
 import '../../play/presentation/play_providers.dart';
+import '../../question/presentation/widgets/session_faces.dart';
 import '../../session/presentation/session_controller.dart';
 import '../data/inbox_repository.dart';
 import '../domain/inbox_entry.dart';
 import 'inbox_providers.dart';
+import 'widgets/inbox_line.dart';
 import 'widgets/together_row.dart';
 
 /// Bildirimler: what is waiting for you ("Sıra sende", moved here from
@@ -258,7 +260,6 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
               ),
               const SizedBox(height: 14),
               Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
                     child: Column(
@@ -287,11 +288,6 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
                               ),
                             );
                           },
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          l10n.inboxLead,
-                          style: AtType.small.copyWith(color: at.ivory2),
                         ),
                       ],
                     ),
@@ -347,6 +343,30 @@ String inboxSentence(AppLocalizations l10n, InboxEntry e, String partnerName) {
   };
 }
 
+/// The rows your partner's move made (their name opens the sentence): they
+/// wear your partner's face, the kind of move as a small badge on it.
+const _partnerKinds = {
+  'discussion_message',
+  'memory_message',
+  'talk_topic',
+  'memory_added',
+  'partner_answered',
+  'question_answered',
+  'partner_reacted',
+  'question_asked',
+  'game_started',
+  'game_turn',
+  'guide_started',
+  'guide_turn',
+  'game_nudge',
+  'guide_nudge',
+  'question_nudge',
+  'duel_invite',
+  'quiz_invite',
+  'partner_joined',
+  'premium_shared',
+};
+
 /// What a row is about, as a thread-line glyph and the hue of its section.
 (String, AtHue) _markFor(InboxEntry e) => switch (e.kind) {
   'weekly_report' => (AtIcons.star, AtHue.nar),
@@ -387,34 +407,113 @@ class _InboxRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final sentence = inboxSentence(context.l10n, entry, partnerName);
     final (icon, hue) = _markFor(entry);
-    // The shared list grammar: the source on the left, the sentence in the
-    // middle, the time at the top right, the unread dot below it.
-    return AtRow(
+    final fromPartner = _partnerKinds.contains(entry.kind);
+    // The shared list grammar: the source on the left (your partner's face
+    // when it was their move, the kind of move on it), the sentence in the
+    // middle (new ones in the row's weight, the ones you saw lighter), the
+    // time on the sentence's first line in every row, the unread dot below
+    // it.
+    return InboxLine(
       title: sentence,
-      hue: hue,
+      titleWeight: entry.unread ? null : FontWeight.w500,
       leading: ExcludeSemantics(
-        child: AtTile(hue: hue, icon: icon, size: 46),
+        child: fromPartner
+            ? _PartnerMark(icon: icon, hue: hue)
+            : InboxTile(hue: hue, icon: icon),
       ),
-      trailing: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.end,
+      time: KonusTime(
+        key: const ValueKey('inbox-time'),
+        at: entry.createdAt,
+        firm: true,
+      ),
+      dot: entry.unread,
+      dotKey: const ValueKey('inbox-unread-dot'),
+      onPressed: onPressed,
+    );
+  }
+}
+
+/// The ground of a row's kind mark: the hue's felt on the wine page; on the
+/// yellow ground a stronger tint of the hue, so it never fades into the page.
+/// Saffron, the page's own colour there, goes a step further, to its ink.
+Color inboxSunTint(AtColors at, AtHue hue) {
+  final tone = at.hue(hue);
+  if (!at.sun) return tone.felt;
+  if (hue == AtHue.saffron) return tone.ink;
+  return Color.lerp(tone.ink, tone.felt, .35)!;
+}
+
+/// A row's kind as a tile: the hue's felt with its ink on the wine page; on
+/// the yellow ground a stronger tint of the hue with the strokes in ink, so
+/// it never fades into the page.
+class InboxTile extends StatelessWidget {
+  const InboxTile({
+    super.key,
+    required this.hue,
+    required this.icon,
+    this.size = 46,
+    this.radius = 15,
+  });
+
+  final AtHue hue;
+  final String icon;
+  final double size;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final tone = at.hue(hue);
+    return Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: inboxSunTint(at, hue),
+        borderRadius: BorderRadius.circular(radius),
+      ),
+      child: AtIcon(icon, size: size * .55, color: at.sun ? at.ink : tone.ink),
+    );
+  }
+}
+
+/// Your partner's face, with the kind of their move as a small round badge
+/// on its corner.
+class _PartnerMark extends StatelessWidget {
+  const _PartnerMark({required this.icon, required this.hue});
+
+  final String icon;
+  final AtHue hue;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final tone = at.hue(hue);
+    return SizedBox(
+      width: 46,
+      height: 46,
+      child: Stack(
+        clipBehavior: Clip.none,
         children: [
-          KonusTime(key: const ValueKey('inbox-time'), at: entry.createdAt),
-          if (entry.unread) ...[
-            const SizedBox(height: 8),
-            Container(
-              key: const ValueKey('inbox-unread-dot'),
-              width: 9,
-              height: 9,
+          const SessionFace(partner: true, size: 46, ringWidth: 0),
+          Positioned(
+            right: -5,
+            bottom: -4,
+            child: Container(
+              key: const ValueKey('inbox-kind-badge'),
+              width: 22,
+              height: 22,
+              alignment: Alignment.center,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: context.at.hue(AtHue.rose).deep,
+                color: inboxSunTint(at, hue),
+                border: Border.all(color: at.wine1, width: 2),
               ),
+              child: AtIcon(icon, size: 12, color: at.sun ? at.ink : tone.ink),
             ),
-          ],
+          ),
         ],
       ),
-      onPressed: onPressed,
     );
   }
 }

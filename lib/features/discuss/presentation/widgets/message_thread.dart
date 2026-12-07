@@ -9,9 +9,9 @@ import '../../../../design/design.dart';
 import '../../domain/discussion.dart';
 import '../../domain/emoji_only.dart';
 
-/// The two bubble tones of a conversation, both calm and neither gendered:
-/// your partner's on cream paper, yours in kraft (a warm tan). Text on each
-/// holds AA contrast in both looks.
+/// The two bubble tones of a conversation: your partner's on cream paper with
+/// ink, yours a deeper rose with cream words (Konuş's own hue), so the two
+/// sides part at a glance. Text on each holds AA contrast in both looks.
 @immutable
 class KonusBubbleTones {
   const KonusBubbleTones._({
@@ -22,8 +22,8 @@ class KonusBubbleTones {
   });
 
   factory KonusBubbleTones.of(AtColors at) => KonusBubbleTones._(
-    mine: at.hue(AtHue.kraft).ink,
-    onMine: const Color(0xFF2B0B17),
+    mine: at.sun ? at.hue(AtHue.rose).deep : const Color(0xFFA23E66),
+    onMine: at.sun ? at.paper : at.ivory,
     theirs: at.paper,
     onTheirs: at.ink,
   );
@@ -35,7 +35,7 @@ class KonusBubbleTones {
 }
 
 /// The two of you talking, as the board draws it: cream bubbles for your
-/// partner on the left, kraft ones for you on the right, a quiet day-and-time
+/// partner on the left, deep rose ones for you on the right, a quiet day-and-time
 /// line when the day changes or a long while has passed, and the reactions
 /// as small round chips under a bubble. A message still on its way says so;
 /// a failed one offers a retry.
@@ -195,22 +195,6 @@ class MessageThread extends StatelessWidget {
         ),
       );
     }
-    // While the conversation is young and your partner has written, say
-    // quietly how to answer one message.
-    if (onReply != null &&
-        messages.length <= 2 &&
-        messages.any((m) => !m.mine)) {
-      children.add(
-        Padding(
-          padding: const EdgeInsets.only(top: 20),
-          child: Text(
-            l10n.discussReplyHint,
-            textAlign: TextAlign.center,
-            style: AtType.cap.copyWith(color: at.ivory3),
-          ),
-        ),
-      );
-    }
     return Semantics(
       container: true,
       label: l10n.discussThreadLabel,
@@ -250,7 +234,7 @@ class _StampLine extends StatelessWidget {
       ),
     );
     return Padding(
-      padding: EdgeInsets.only(top: first ? 0 : 20, bottom: 10),
+      padding: EdgeInsets.only(top: first ? 0 : 20, bottom: 8),
       child: accent
           ? Row(
               children: [
@@ -573,20 +557,22 @@ class _BubbleState extends State<_Bubble> {
                               : Alignment.centerLeft,
                           child: bubble(c.maxWidth * _Bubble.widthFactor),
                         ),
+                        // The reactions hang on the bubble's lower corner,
+                        // on its edge (never over its words), so they read
+                        // as its own.
                         if (widget.reactions.isNotEmpty)
                           Padding(
-                            padding: const EdgeInsets.only(
-                              top: 12,
-                              left: 4,
-                              right: 4,
-                            ),
-                            child: _Reactions(
-                              reactions: widget.reactions,
-                              myUserId: widget.myUserId,
-                              alignEnd: mine,
-                              onTap: widget.onReact == null
-                                  ? null
-                                  : () => unawaited(_actions()),
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                            child: Transform.translate(
+                              offset: const Offset(0, -6),
+                              child: _Reactions(
+                                reactions: widget.reactions,
+                                myUserId: widget.myUserId,
+                                alignEnd: mine,
+                                onTap: widget.onReact == null
+                                    ? null
+                                    : () => unawaited(_actions()),
+                              ),
                             ),
                           ),
                         if (failed)

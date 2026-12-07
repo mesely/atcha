@@ -17,8 +17,9 @@ const quizFamilies = {
 
 /// A deck on a topic's page: a few papers stacked, the top one saying what
 /// the deck is, which of its cards comes up this time, and one button that
-/// starts it. Nothing to choose unless you want to: "Kendim seçeyim" opens the
-/// whole deck.
+/// starts it. Nothing to choose unless you want to: "Başka oyun" opens the
+/// whole deck. Only the page's first deck has the filled button; the others
+/// are drawn in outline, so the page has one main action.
 ///
 /// The deck is the unit of choice (a topic holds two or three decks, not
 /// twelve rows), so starting is one tap and picking is an option.
@@ -26,11 +27,13 @@ class TopicDeck extends StatelessWidget {
   const TopicDeck({
     super.key,
     required this.title,
-    required this.countLabel,
     required this.hue,
     required this.nextUp,
-    required this.nextMeta,
     required this.startLabel,
+    this.startIcon,
+    this.primary = true,
+    this.countLabel,
+    this.nextMeta,
     required this.onStart,
     this.object,
     this.icon,
@@ -41,21 +44,27 @@ class TopicDeck extends StatelessWidget {
 
   final String title;
 
-  /// "5 seçenek".
-  final String countLabel;
+  /// "5 seçenek" (null: not said).
+  final String? countLabel;
   final AtHue hue;
   final String? object;
   final String? icon;
 
-  /// "Bu sefer: Eşleşme" and its facts ("5 soru · 3 dk").
+  /// "Bu sefer: Eşleşme" and, when given, a quiet line under it.
   final String nextUp;
   final String? nextMeta;
 
-  /// "Rastgele başla"; null onStart: the deck cannot be started yet.
+  /// "Oyna"; null onStart: the deck cannot be started yet.
   final String startLabel;
   final VoidCallback? onStart;
 
-  /// "Kendim seçeyim": the whole deck to pick from.
+  /// The button's mark (an arrow to carry on), or none.
+  final String? startIcon;
+
+  /// The filled button (the page's main action) or an outlined one.
+  final bool primary;
+
+  /// "Başka oyun": the whole deck to pick from.
   final String? chooseLabel;
   final VoidCallback? onChoose;
 
@@ -134,11 +143,13 @@ class TopicDeck extends StatelessWidget {
                               textScaler: AtchaType.displayScaler(context),
                             ),
                           ),
-                          const SizedBox(height: 2),
-                          Text(
-                            countLabel,
-                            style: AtType.cap.copyWith(color: at.ink2),
-                          ),
+                          if (countLabel != null) ...[
+                            const SizedBox(height: 2),
+                            Text(
+                              countLabel!,
+                              style: AtType.cap.copyWith(color: at.ink2),
+                            ),
+                          ],
                         ],
                       ),
                     ),
@@ -157,11 +168,18 @@ class TopicDeck extends StatelessWidget {
                   Text(nextMeta!, style: AtType.cap.copyWith(color: at.ink2)),
                 ],
                 const SizedBox(height: 16),
-                AtButton(
-                  label: startLabel,
-                  icon: AtIcons.shuffle,
-                  onPressed: onStart,
-                ),
+                if (primary)
+                  AtButton(
+                    label: startLabel,
+                    icon: startIcon,
+                    onPressed: onStart,
+                  )
+                else
+                  _OutlineButton(
+                    label: startLabel,
+                    icon: startIcon,
+                    onPressed: onStart,
+                  ),
                 if (onChoose != null && chooseLabel != null) ...[
                   const SizedBox(height: 4),
                   Center(
@@ -182,22 +200,84 @@ class TopicDeck extends StatelessWidget {
   }
 }
 
-/// A row of the "Kendim seçeyim" sheet: what it is called and its facts, with
-/// a dashed rule under it, on the paper of the sheet.
+/// A deck's start when another deck holds the page's main action: the same
+/// pill as [AtButton], in ink outline on the paper.
+class _OutlineButton extends StatelessWidget {
+  const _OutlineButton({
+    required this.label,
+    required this.onPressed,
+    this.icon,
+  });
+
+  final String label;
+  final String? icon;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    return AtchaPressable(
+      onPressed: onPressed,
+      borderRadius: BorderRadius.circular(27),
+      semanticLabel: label,
+      excludeChildSemantics: true,
+      pressScale: 1,
+      minSize: const Size(54, 48),
+      builder: (context, state) => Opacity(
+        opacity: onPressed == null ? .5 : 1,
+        child: Container(
+          height: 54,
+          width: double.infinity,
+          alignment: Alignment.center,
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          decoration: BoxDecoration(
+            color: state.pressed ? at.ink.withValues(alpha: .06) : null,
+            borderRadius: BorderRadius.circular(27),
+            border: Border.all(color: at.ink.withValues(alpha: .7), width: 1.6),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (icon != null) ...[
+                AtIcon(icon!, size: 22, color: at.ink),
+                const SizedBox(width: 10),
+              ],
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AtType.button.copyWith(
+                    color: at.ink,
+                    fontSize: 16,
+                    letterSpacing: .16,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A row of the "Başka oyun" sheet: what it is called (and a quiet line,
+/// when given), with a dashed rule under it, on the paper of the sheet.
 class DeckPickRow extends StatelessWidget {
   const DeckPickRow({
     super.key,
     required this.title,
-    required this.meta,
     required this.hue,
     required this.onPressed,
+    this.meta,
     this.object,
     this.icon,
     this.last = false,
   }) : assert(object != null || icon != null);
 
   final String title;
-  final String meta;
+  final String? meta;
   final AtHue hue;
   final String? object;
   final String? icon;
@@ -218,8 +298,10 @@ class DeckPickRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title, style: AtType.rowTitle.copyWith(color: at.ink)),
-                const SizedBox(height: 2),
-                Text(meta, style: AtType.cap.copyWith(color: at.ink2)),
+                if (meta != null) ...[
+                  const SizedBox(height: 2),
+                  Text(meta!, style: AtType.cap.copyWith(color: at.ink2)),
+                ],
               ],
             ),
           ),
@@ -229,7 +311,7 @@ class DeckPickRow extends StatelessWidget {
     );
     return AtchaPressable(
       onPressed: onPressed,
-      semanticLabel: '$title. $meta',
+      semanticLabel: [title, ?meta].join('. '),
       excludeChildSemantics: true,
       scaleOnPress: false,
       builder: (context, state) => last

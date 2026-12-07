@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../fakes/fake_play_repository.dart';
 import '../../fakes/fake_session_repository.dart';
+import '../../helpers/pump.dart';
 import 'play_test_harness.dart';
 
 void main() {
@@ -159,7 +160,7 @@ void main() {
         await settle(tester);
         await tester.tap(find.text('Gönder'));
         await settle(tester);
-        expect(find.text('Bağlantı gelince gönderilecek'), findsOneWidget);
+        expect(find.text('Bağlantı gelince gönderilir'), findsOneWidget);
         expect(find.text('Geri dön'), findsNothing);
         expect(kit.server.calls, isEmpty);
       },
@@ -192,15 +193,12 @@ void main() {
         await tester.pump();
         await tester.tap(find.text('Derin'));
         await tester.pump();
-        await tester.tap(find.text('Başla · Derin'));
+        await tester.tap(find.text('Derin ile başla'));
         await tester.pump();
         await tester.pump();
         expect(kit.play.started.single.pack, 'derin');
         expect(kit.play.started.single.clientId, isNotEmpty);
-        expect(
-          find.text('Bugünlük ücretsiz turlar bitti. Yarın yine buradayız.'),
-          findsOneWidget,
-        );
+        expect(find.text('Bugünlük ücretsiz turlar bitti.'), findsOneWidget);
         expect(find.text("Atcha+'a bakın"), findsOneWidget);
         await tester.pump(const Duration(seconds: 1));
       },
@@ -217,11 +215,24 @@ void main() {
       );
       expect(find.text('Konu'), findsOneWidget);
       expect(find.text('Derin'), findsNothing, reason: 'topics stay folded');
-      await tester.tap(find.text('Karışık başla'));
+      await tester.tap(find.text('Başla'));
       await tester.pump();
       await tester.pump();
       expect(kit.play.started.single.pack, isNull);
       await tester.pump(const Duration(seconds: 1));
+    });
+
+    testWidgets('the line under the name counts nothing', (tester) async {
+      await pumpPlay(
+        tester,
+        PlayKit(),
+        const GameScreen(gameTypeId: 'predict'),
+      );
+      expect(
+        find.text('İkiniz de kendinizi anlatırsınız; farklar sohbeti açar.'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Beş soru'), findsNothing);
     });
 
     testWidgets('locked topics stay visible but cannot be chosen', (
@@ -244,7 +255,6 @@ void main() {
         const GameScreen(gameTypeId: 'predict'),
       );
       expect(find.text('Başla'), findsNothing);
-      expect(find.text('Karışık başla'), findsNothing);
       expect(find.text('Partnerini davet et'), findsOneWidget);
     });
   });
@@ -263,7 +273,10 @@ void main() {
           find.text('Bugün birbiriniz için ne kadar vaktiniz var?'),
           findsNothing,
         );
-        expect(find.text('Etkinlik seç'), findsOneWidget);
+        expect(find.text('Oyunlar'), findsOneWidget);
+        // Atchapoly lives on Biz now, not here.
+        expect(find.byKey(const ValueKey('board-entry')), findsNothing);
+        expect(find.text('Atchapoly'), findsNothing);
         await tester.scrollUntilVisible(
           find.text('Birlikte'),
           300,
@@ -285,6 +298,53 @@ void main() {
         await tester.tap(more);
         await tester.pumpAndSettle();
         expect(find.byType(FamilyRow).evaluate().length, greaterThan(shown));
+        // Once open, the list stays open: no "Daha az göster" to aim at.
+        expect(more, findsNothing);
+        expect(find.text('Daha az göster'), findsNothing);
+      }
+    });
+
+    testWidgets('no counts, minutes or kinds of round on the page', (
+      tester,
+    ) async {
+      // The full showcase: topics, games, a journey open in the band.
+      await pumpPlay(
+        tester,
+        PlayKit.showcase(),
+        const PlayScreen(),
+        device: AtchaDevice.standard.withHeight(3600),
+      );
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+      expect(
+        find.byKey(const ValueKey('explore-suggestion'), skipOffstage: false),
+        findsOneWidget,
+      );
+      for (final words in [
+        RegExp(r'\d+ soru'),
+        RegExp(r'\d+ dk'),
+        RegExp(r'\d+ adım'),
+        RegExp('Eşleşme'),
+        RegExp('birkaç dakika'),
+        RegExp('canınız isteyince'),
+      ]) {
+        expect(
+          find.textContaining(words, skipOffstage: false),
+          findsNothing,
+          reason: '$words',
+        );
+      }
+    });
+
+    testWidgets('every game row is one whole target of 48 pt or more', (
+      tester,
+    ) async {
+      await pumpPlay(tester, PlayKit(), const PlayScreen());
+      final rows = find.byType(FamilyRow);
+      expect(rows, findsWidgets);
+      for (var i = 0; i < rows.evaluate().length; i++) {
+        expect(tester.getSize(rows.at(i)).height, greaterThanOrEqualTo(48));
       }
     });
 

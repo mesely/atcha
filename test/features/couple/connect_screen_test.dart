@@ -42,11 +42,11 @@ void main() {
     final (fakes, _) = await open(tester);
     expect(find.text('atcha.app/i/K7QM2XAB'), findsOneWidget);
     expect(find.text('Son gün: 8 Ekim'), findsOneWidget);
+    expect(find.text('Partnerin katılınca burada görünür.'), findsOneWidget);
     expect(
-      find.text('Bağlantıyı paylaşın; eşiniz katılınca burada göreceksiniz.'),
+      find.text('Partnerini davet et', findRichText: true),
       findsOneWidget,
     );
-    expect(find.text('Eşinizi davet edin', findRichText: true), findsOneWidget);
     expect(fakes.couple.created, 0);
     expect(find.bySemanticsLabel('Bağlantıyı kopyala'), findsOneWidget);
   });
@@ -208,7 +208,7 @@ void main() {
     await tester.enterText(find.byType(TextField), 'h3la lx9q');
     await settle(tester);
     expect(
-      find.text('Hilal size bir soru bıraktı.', findRichText: true),
+      find.text('Hilal sana bir soru bıraktı.', findRichText: true),
       findsOneWidget,
     );
     await tester.tap(find.text('Katıl'));

@@ -523,6 +523,7 @@ class AtRow extends StatelessWidget {
     this.onPressed,
     this.value,
     this.settings = false,
+    this.titleWeight,
   });
 
   final String title;
@@ -538,6 +539,10 @@ class AtRow extends StatelessWidget {
   /// The settings list's row (the board's Ayarlar `item`): a 40 pt tile with
   /// 13 pt corners, a 500-weight title, 13 pt gaps.
   final bool settings;
+
+  /// The title's weight when not the row's own (a list that tells read
+  /// rows from new ones by weight).
+  final FontWeight? titleWeight;
 
   /// Replaces the tile (an avatar, a medallion).
   final Widget? leading;
@@ -610,7 +615,10 @@ class AtRow extends StatelessWidget {
                           fontWeight: FontWeight.w500,
                           color: at.ivory,
                         )
-                      : AtType.rowTitle.copyWith(color: at.ivory),
+                      : AtType.rowTitle.copyWith(
+                          color: at.ivory,
+                          fontWeight: titleWeight,
+                        ),
                 ),
                 if (meta != null)
                   Padding(
@@ -699,6 +707,7 @@ class AtSectionHeader extends StatelessWidget {
     this.onMeta,
     this.top = 26,
     this.bottom = 8,
+    this.metaColor,
   });
 
   final String title;
@@ -706,6 +715,9 @@ class AtSectionHeader extends StatelessWidget {
   final VoidCallback? onMeta;
   final double top;
   final double bottom;
+
+  /// The quiet words' colour; the second ivory when null.
+  final Color? metaColor;
 
   @override
   Widget build(BuildContext context) {
@@ -730,7 +742,10 @@ class AtSectionHeader extends StatelessWidget {
           if (meta != null && onMeta == null)
             Text(
               meta!,
-              style: AtType.link.copyWith(fontSize: 13, color: at.ivory2),
+              style: AtType.link.copyWith(
+                fontSize: 13,
+                color: metaColor ?? at.ivory2,
+              ),
             )
           else if (meta != null)
             AtchaPressable(
@@ -742,7 +757,10 @@ class AtSectionHeader extends StatelessWidget {
                 widthFactor: 1,
                 child: Text(
                   meta!,
-                  style: AtType.link.copyWith(fontSize: 13, color: at.ivory2),
+                  style: AtType.link.copyWith(
+                    fontSize: 13,
+                    color: metaColor ?? at.ivory2,
+                  ),
                 ),
               ),
             ),

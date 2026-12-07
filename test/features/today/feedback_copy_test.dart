@@ -1,6 +1,5 @@
 import 'package:atcha/core/time/clock.dart';
 import 'package:atcha/core/time/relative_activity_time.dart';
-import 'package:atcha/features/today/presentation/widgets/today_progress.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,34 +7,6 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/pump.dart';
 
 void main() {
-  test('one natural summary for every remaining combination', () {
-    expect(
-      todaySummary([TodayStep.both, TodayStep.open, TodayStep.open]),
-      'Quiz ve oyun sizi bekliyor.',
-    );
-    expect(
-      todaySummary([TodayStep.mine, TodayStep.both, TodayStep.open]),
-      'Oyun sizi bekliyor.',
-    );
-    expect(
-      todaySummary([TodayStep.both, TodayStep.both, TodayStep.both]),
-      'Bugünün turunu birlikte bitirdiniz.',
-    );
-    // All three open: a warm invitation, not a list of what is left.
-    expect(
-      todaySummary([TodayStep.open, TodayStep.open, TodayStep.open]),
-      'Bugün sizi üç küçük şey bekliyor.',
-    );
-    for (var bits = 1; bits < 8; bits++) {
-      final text = todaySummary([
-        for (var i = 0; i < 3; i++)
-          bits & (1 << i) == 0 ? TodayStep.open : TodayStep.both,
-      ]);
-      expect(text, isNotNull);
-      expect(text, isNot(contains('/')));
-      expect(RegExp(r'\d|%').hasMatch(text!), false);
-    }
-  });
   test('relative partner time thresholds', () {
     final now = DateTime(2026, 10, 9, 16);
     expect(

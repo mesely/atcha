@@ -248,9 +248,29 @@ class AnswerPage extends StatelessWidget {
     this.tight = false,
     this.scrollKey,
     this.controller,
+    this.centerLast = false,
+    this.lastHigh = false,
+    this.lift = 2,
+    this.spread = true,
   });
 
+  /// With [centerLast]: whether the free height is shared out at all; when
+  /// false the page is laid out the same way (same tree) with none to share.
+  final bool spread;
+
   final List<Widget> children;
+
+  /// With [centerLast]: the free height goes one part above the last child
+  /// and [lift] parts below it, so it reads with what comes before it.
+  final bool lastHigh;
+
+  /// How many parts of the free height go under the last child when
+  /// [lastHigh] (one goes above it).
+  final int lift;
+
+  /// The last child sits in the middle of the room the others leave above
+  /// the pinned [bottom] (it only scrolls when the page is taller).
+  final bool centerLast;
   final Widget? bottom;
 
   /// Space above the first child, under the top bar.
@@ -266,31 +286,58 @@ class AnswerPage extends StatelessWidget {
     final inset = MediaQuery.paddingOf(context).bottom;
     // The bar floats over the page: the content starts under it.
     final barHeight = MediaQuery.paddingOf(context).top + 4 + 44;
+    final padding = EdgeInsets.fromLTRB(
+      AtchaSpace.gutter,
+      barHeight + top,
+      AtchaSpace.gutter,
+      (tight ? AtchaSpace.md : AtchaSpace.x2l) + (bottom == null ? inset : 0),
+    );
+    Widget column(double minHeight) => Center(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: AtchaSpace.readable,
+          minHeight: minHeight,
+        ),
+        child: centerLast && children.isNotEmpty
+            // The free height is shared out evenly above and below the last
+            // child; there is none to share once the page scrolls.
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: children.sublist(0, children.length - 1),
+                  ),
+                  children.last,
+                  for (var i = 0; i < (lastHigh ? lift : 1); i++)
+                    const SizedBox.shrink(),
+                ],
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: children,
+              ),
+      ),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(
-          child: SingleChildScrollView(
-            key: scrollKey,
-            controller: controller,
-            physics: const AlwaysScrollableScrollPhysics(),
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            padding: EdgeInsets.fromLTRB(
-              AtchaSpace.gutter,
-              barHeight + top,
-              AtchaSpace.gutter,
-              (tight ? AtchaSpace.md : AtchaSpace.x2l) +
-                  (bottom == null ? inset : 0),
-            ),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: AtchaSpace.readable,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: children,
-                ),
+          child: LayoutBuilder(
+            builder: (context, viewport) => SingleChildScrollView(
+              key: scrollKey,
+              controller: controller,
+              physics: const AlwaysScrollableScrollPhysics(),
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              padding: padding,
+              child: column(
+                centerLast && spread
+                    ? (viewport.maxHeight - padding.vertical).clamp(
+                        0.0,
+                        double.infinity,
+                      )
+                    : 0,
               ),
             ),
           ),

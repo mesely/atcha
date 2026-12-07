@@ -165,7 +165,7 @@ void main() {
       await settle(tester);
       expect(router.state.uri.path, Routes.jest);
       expect(find.text('“${wish.text}”'), findsOneWidget);
-      expect(find.text('İSTERSENİZ'), findsOneWidget);
+      expect(find.text('İSTERSENİZ'), findsNothing);
       expect(find.text('Yaptım'), findsOneWidget);
       expect(find.text('Bugün olmasın'), findsOneWidget);
       // One idea: there is no "another" to offer.

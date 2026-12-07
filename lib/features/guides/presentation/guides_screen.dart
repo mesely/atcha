@@ -127,7 +127,10 @@ class GuidesScreen extends ConsumerWidget {
       ];
     }
 
-    return AtPage(
+    // The long list dissolves into the canvas 32 pt above the screen's edge
+    // instead of running flush into it.
+    final edge = MediaQuery.paddingOf(context).bottom + 32;
+    final page = AtPage(
       maxWidth: AtchaSpace.hub,
       onRefresh: () async {
         ref.invalidate(guideCatalogProvider);
@@ -160,11 +163,6 @@ class GuidesScreen extends ConsumerWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 4),
-            Text(
-              l10n.guidesLead,
-              style: AtType.small.copyWith(color: at.ivory2),
-            ),
             ...content,
           ],
         ),
@@ -190,10 +188,11 @@ class GuidesScreen extends ConsumerWidget {
               return SliverList.builder(
                 itemCount: rows.length,
                 itemBuilder: (context, i) => switch (rows[i]) {
-                  final GuideCategory c => ExploreSectionHeader(
-                    guideCategoryLabel(l10n, c),
-                    top: 30,
-                    bottom: 4,
+                  final GuideCategory c => _SectionHeader(
+                    title: guideCategoryLabel(l10n, c),
+                    plus: sections.any(
+                      (s) => s.$1 == c && s.$2.any(_lockedRow),
+                    ),
                   ),
                   _DoneHeader() => ExploreSectionHeader(
                     l10n.guidesDoneSection,
@@ -225,6 +224,29 @@ class GuidesScreen extends ConsumerWidget {
           ),
       ],
     );
+    return Stack(
+      children: [
+        Positioned.fill(child: page),
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: edge,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [at.wine0.withValues(alpha: 0), at.wine0],
+                  stops: [0, math.min(1, 32 / edge)],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
   }
 
   static void _open(BuildContext context, GuideSummary g) => unawaited(
@@ -249,6 +271,10 @@ class GuidesScreen extends ConsumerWidget {
     return data.guides.first;
   }
 
+  /// Atcha+ and not started: the row opens the offer, not the journey.
+  static bool _lockedRow(GuideSummary g) =>
+      g.locked && g.activeSessionId == null;
+
   /// Done together, and not open again right now.
   static bool _finished(GuideSummary g) =>
       g.activeSessionId == null && g.completedCount > 0;
@@ -268,8 +294,62 @@ class _DoneHeader {
   const _DoneHeader();
 }
 
+/// A section's name, and one Atcha+ tag at its right when some of its
+/// journeys come with Atcha+ (each of those rows then carries only a quiet
+/// key where the chevron would be).
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader({required this.title, required this.plus});
+
+  final String title;
+  final bool plus;
+
+  @override
+  Widget build(BuildContext context) {
+    final header = ExploreSectionHeader(title, top: 30, bottom: 4);
+    if (!plus) return header;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Expanded(child: header),
+        const SizedBox(width: 12),
+        const Padding(padding: EdgeInsets.only(bottom: 6), child: _PlusTag()),
+      ],
+    );
+  }
+}
+
+/// "Atcha+" with its key, a small saffron pill.
+class _PlusTag extends StatelessWidget {
+  const _PlusTag();
+
+  @override
+  Widget build(BuildContext context) {
+    final at = context.at;
+    final tone = at.hue(AtHue.saffron);
+    const ink = Color(0xFF2B0B17);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(8, 4, 10, 4),
+      decoration: ShapeDecoration(
+        color: tone.ink,
+        shape: const StadiumBorder(),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const AtIcon(AtIcons.key, size: 13, color: ink),
+          const SizedBox(width: 5),
+          Text(
+            context.l10n.atchaPlus,
+            style: AtType.cap.copyWith(color: ink, fontWeight: FontWeight.w600),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// The featured journey on a taped paper: its cover, the title and the intro,
-/// set like the first page of a short essay; under it the facts
+/// set like the first page of a short essay; under it where you are
 /// ([JourneyMeta]) and the way in. A paper-cut object is stuck on its corner.
 class _FeaturedGuide extends StatelessWidget {
   const _FeaturedGuide({
@@ -299,7 +379,7 @@ class _FeaturedGuide extends StatelessWidget {
     final action = continuing ? l10n.guideContinue : l10n.guideStart;
     return AtPaper(
       onPressed: onPressed,
-      semanticLabel: [title, meta.semanticLabel(l10n), action].join(', '),
+      semanticLabel: [title, ?meta.semanticLabel(l10n), action].join(', '),
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 20),
       tapes: [AtTapeSpec(hue, left: 28, top: -11, tilt: -4, width: 76)],
       over: [
@@ -340,14 +420,13 @@ class _FeaturedGuide extends StatelessWidget {
               minHeight: MediaQuery.textScalerOf(context).scale(20) * 4,
             ),
             child: Text(
-              localized(context, guide.intro),
+              curlyQuotes(localized(context, guide.intro)),
               maxLines: 4,
               overflow: TextOverflow.ellipsis,
               style: AtType.small.copyWith(color: at.ink2),
             ),
           ),
-          const SizedBox(height: 16),
-          meta,
+          if (meta.visible) ...[const SizedBox(height: 16), meta],
           const SizedBox(height: 18),
           // The whole paper is the button; this is how it says so.
           ExcludeSemantics(
@@ -362,7 +441,7 @@ class _FeaturedGuide extends StatelessWidget {
 }
 
 /// A journey as a row on the canvas (the board's `row()`): its cover, the
-/// title, why, and the facts in their fixed slots, a dashed rule under it.
+/// title, why, and where you are, a dashed rule under it.
 class GuideRow extends StatelessWidget {
   const GuideRow({
     super.key,
@@ -384,7 +463,10 @@ class GuideRow extends StatelessWidget {
     final l10n = context.l10n;
     final at = context.at;
     final title = localized(context, guide.title);
-    final meta = JourneyMeta.of(guide, progress: progress, dense: true);
+    final meta = JourneyMeta.of(guide, progress: progress);
+    // Atcha+ is one tag on the section's header; the row keeps only a quiet
+    // key in the chevron's place, so the title keeps the row's whole width.
+    final locked = guide.locked && guide.activeSessionId == null;
     final body = Padding(
       padding: const EdgeInsets.symmetric(vertical: 14),
       child: Row(
@@ -393,11 +475,16 @@ class GuideRow extends StatelessWidget {
           SizedBox(
             width: 64,
             height: 64,
-            child: JourneyCover(
-              guideId: guide.id,
-              category: guide.category,
-              art: guide.art,
-              height: 64,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                JourneyCover(
+                  guideId: guide.id,
+                  category: guide.category,
+                  art: guide.art,
+                  height: 64,
+                ),
+              ],
             ),
           ),
           const SizedBox(width: 14),
@@ -405,30 +492,55 @@ class GuideRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: AtType.rowTitle.copyWith(color: at.ivory)),
+                // Where you are rides beside the title, so every row keeps
+                // the same rhythm whatever its state.
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: AtType.rowTitle.copyWith(color: at.ivory),
+                      ),
+                    ),
+                    if (meta.visible && !locked) ...[
+                      const SizedBox(width: 8),
+                      meta,
+                    ],
+                  ],
+                ),
                 const SizedBox(height: 2),
                 Text(
-                  localized(context, guide.subtitle),
+                  curlyQuotes(localized(context, guide.subtitle)),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: AtType.small.copyWith(color: at.ivory2),
+                  style: AtType.small.copyWith(
+                    color: at.ivory.withValues(alpha: .75),
+                  ),
                 ),
-                const SizedBox(height: 10),
-                meta,
               ],
             ),
           ),
-          const SizedBox(width: 6),
-          Padding(
-            padding: const EdgeInsets.only(top: 22),
-            child: AtIcon(AtIcons.chevR, size: 20, color: at.ivory3),
+          // A gutter of its own for the chevron or key, the same width on
+          // every row: a long subtitle stops short of it.
+          const SizedBox(width: 12),
+          SizedBox(
+            width: 20,
+            height: 64,
+            child: Center(
+              child: AtIcon(
+                locked ? AtIcons.key : AtIcons.chevR,
+                size: locked ? 16 : 20,
+                color: at.ivory3,
+              ),
+            ),
           ),
         ],
       ),
     );
     return AtchaPressable(
       onPressed: onPressed,
-      semanticLabel: [title, meta.semanticLabel(l10n)].join(', '),
+      semanticLabel: [title, ?meta.semanticLabel(l10n)].join(', '),
       excludeChildSemantics: true,
       scaleOnPress: false,
       builder: (context, state) => last

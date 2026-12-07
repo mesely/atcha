@@ -61,7 +61,7 @@ class AnswerComposer extends StatelessWidget {
         return LetterComposer(
           controller: textController,
           autofocus: autofocus,
-          minLines: compact ? 3 : 6,
+          minLines: compact ? 3 : 4,
           hint: l10n.answerTextHint,
           onChanged: (text) =>
               onChanged(text.trim().isEmpty ? null : TextAnswer(text)),
@@ -89,7 +89,7 @@ class AnswerComposer extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (final (i, option) in item.options.indexed) ...[
-              if (i > 0) const SizedBox(height: 10),
+              if (i > 0) const SizedBox(height: 12),
               _PickTile(
                 label: option.label.resolve(lang),
                 selected: option.id == selected,
@@ -166,7 +166,7 @@ class AnswerComposer extends StatelessWidget {
 // ───────────────────────────── shared tile ─────────────────────────────
 
 /// An option you can pick: felt while it is one of several, paper once it is
-/// the one you chose (lifted, a little aslant, ink text).
+/// the one you chose (ink words and a check), the same size either way.
 class _PickTile extends StatelessWidget {
   const _PickTile({
     required this.label,
@@ -212,34 +212,32 @@ class _PickTile extends StatelessWidget {
       semanticLabel: label,
       excludeChildSemantics: true,
       borderRadius: BorderRadius.circular(18),
-      builder: (context, state) => AnimatedScale(
-        duration: motion.slow,
-        curve: motion.snapCurve,
-        scale: selected ? 1.015 : (dimmed ? 0.985 : 1),
-        child: AnimatedOpacity(
-          duration: motion.base,
-          opacity: dimmed ? .62 : 1,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 60),
-            child: selected
-                ? AtPaper(
-                    radius: 18,
-                    stitched: false,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 14,
-                    ),
-                    child: row,
-                  )
-                : AtFelt(
-                    radius: 18,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 14,
-                    ),
-                    child: row,
+      // The pick shows by its fill (paper, ink words, a check), never by
+      // growing over its neighbours.
+      builder: (context, state) => AnimatedOpacity(
+        duration: motion.base,
+        // The others step back a little; they stay easy to read and pick.
+        opacity: dimmed ? .8 : 1,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 64),
+          child: selected
+              ? AtPaper(
+                  radius: 18,
+                  stitched: false,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 14,
                   ),
-          ),
+                  child: row,
+                )
+              : AtFelt(
+                  radius: 18,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 14,
+                  ),
+                  child: row,
+                ),
         ),
       ),
     );
@@ -281,7 +279,7 @@ class _Letter extends StatelessWidget {
 // ───────────────────────────── text ─────────────────────────────
 
 /// Plain writing paper: you write on the paper card in wine ink, with no
-/// lines to keep to. The meter of stars under it fills as you write.
+/// lines to keep to.
 class LetterComposer extends StatelessWidget {
   const LetterComposer({
     super.key,
@@ -324,7 +322,7 @@ class LetterComposer extends StatelessWidget {
             cursorColor: at.ink,
             cursorHeight: 26,
             cursorRadius: const Radius.circular(1),
-            // The page ends above the stars and the button already, so the
+            // The page ends above the button already, so the
             // caret needs only a little air below it (a large padding pushed
             // the whole page up under the bar).
             scrollPadding: const EdgeInsets.only(bottom: 40),

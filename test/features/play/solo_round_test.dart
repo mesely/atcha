@@ -123,7 +123,7 @@ void main() {
 
     await tester.tap(find.text('Başla'));
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.text('SIRA SEN'), findsOneWidget);
+    expect(find.text('SIRA: SEN'), findsOneWidget);
     expect(find.text('1 / 2'), findsOneWidget);
     await tester.tap(find.text('Deniz'));
     await tester.pump(const Duration(milliseconds: 400));
@@ -141,7 +141,7 @@ void main() {
     await shot(tester, 'solo_handoff_red');
     await tester.tap(find.textContaining('hazırım'));
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.text('SIRA PARTNERİN'), findsOneWidget);
+    expect(find.text('SIRA: PARTNERİN'), findsOneWidget);
     await tester.tap(find.text('Dağ'));
     await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.text('Sonraki'));

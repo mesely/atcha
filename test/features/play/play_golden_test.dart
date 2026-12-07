@@ -10,6 +10,7 @@ import 'package:atcha/features/play/presentation/session_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../fakes/cast_faces.dart';
 import '../../fakes/fake_play_repository.dart';
 import '../../fakes/fake_session_repository.dart';
 import '../../helpers/golden.dart';
@@ -53,7 +54,8 @@ void main() {
         tester,
         withRounds(),
         const PlayScreen(),
-        device: device.withHeight(2900),
+        // The page's own length: no empty canvas under its last picture.
+        device: device.withHeight(device == AtchaDevice.small ? 1600 : 1690),
         forGolden: true,
       );
       expect(tester.takeException(), isNull);
@@ -67,7 +69,7 @@ void main() {
       withRounds(),
       const PlayScreen(),
       brightness: Brightness.dark,
-      device: AtchaDevice.standard.withHeight(2900),
+      device: AtchaDevice.standard.withHeight(1690),
       forGolden: true,
     );
     await golden('play_tab_dark', AtchaDevice.standard);
@@ -79,7 +81,7 @@ void main() {
       withRounds(),
       const PlayScreen(),
       variant: AtchaThemeVariant.yellow,
-      device: AtchaDevice.standard.withHeight(2900),
+      device: AtchaDevice.standard.withHeight(1690),
       forGolden: true,
     );
     await golden('play_tab_sun', AtchaDevice.standard);
@@ -133,6 +135,7 @@ void main() {
         sessions: {'act-1': PlayFixtures.round(myAnswered: 1)},
       ),
     );
+    kit.extra = castFaces();
     await pumpPlay(
       tester,
       kit,
@@ -149,6 +152,7 @@ void main() {
         sessions: {'act-1': PlayFixtures.round(myAnswered: 1)},
       ),
     );
+    kit.extra = castFaces();
     await pumpPlay(
       tester,
       kit,
@@ -172,12 +176,15 @@ void main() {
         },
       ),
     );
+    kit.extra = castFaces();
     await pumpPlay(
       tester,
       kit,
       const SessionScreen(activityId: 'act-1'),
       forGolden: true,
     );
+    await precacheCastFaces(tester);
+    await settleImages(tester, finishArtFade: true);
     await golden('round_who', AtchaDevice.standard);
   });
 
@@ -191,6 +198,7 @@ void main() {
         },
       ),
     )..online = false;
+    kit.extra = castFaces();
     await pumpPlay(
       tester,
       kit,
@@ -203,7 +211,7 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
-    expect(find.text('Bağlantı gelince gönderilecek'), findsOneWidget);
+    expect(find.text('Bağlantı gelince gönderilir'), findsOneWidget);
     await settleImages(tester, finishArtFade: true);
     await golden('round_waiting', AtchaDevice.standard);
   });
@@ -214,6 +222,7 @@ void main() {
       play: FakePlayRepository(sessions: {'act-1': session}, answers: answers),
     );
     kit.discussion.details['act-1'] = roundResultDetail(session, answers);
+    kit.extra = castFaces();
     await pumpPlay(
       tester,
       kit,
@@ -224,6 +233,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(tester.takeException(), isNull);
+    await settleImages(tester, finishArtFade: true);
     await golden('round_results', AtchaDevice.standard);
   });
 
@@ -233,6 +243,7 @@ void main() {
       play: FakePlayRepository(sessions: {'act-1': session}, answers: answers),
     );
     kit.discussion.details['act-1'] = roundResultDetail(session, answers);
+    kit.extra = castFaces();
     await pumpPlay(
       tester,
       kit,
@@ -240,6 +251,7 @@ void main() {
       brightness: Brightness.dark,
       forGolden: true,
     );
+    await settleImages(tester, finishArtFade: true);
     await golden('round_results_dark', AtchaDevice.standard);
   });
 

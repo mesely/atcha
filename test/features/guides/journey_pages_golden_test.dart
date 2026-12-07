@@ -7,6 +7,7 @@ import 'package:atcha/features/guides/presentation/guides_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../fakes/cast_faces.dart';
 import '../../helpers/board_shot.dart';
 import '../../helpers/golden.dart';
 import '../../helpers/pump.dart';
@@ -42,7 +43,7 @@ void main() {
   }) async {
     await pumpPlay(
       tester,
-      PlayKit.showcase(),
+      PlayKit.showcase()..extra = castFaces(),
       screen,
       device: device.withHeight(height),
       textScale: textScale,
@@ -94,16 +95,18 @@ void main() {
       tester,
       'intro_open',
       const GuideScreen(guideId: 'g_gunun_sonunda'),
-      height: 2300,
+      height: 1140,
     );
   });
 
+  // A tall phone (932 pt): the steps end above the button with room to
+  // spare, the intro paper being left out where it would repeat the promise.
   testWidgets('a journey: intro, not begun', (tester) async {
     await shot(
       tester,
       'intro',
       const GuideScreen(guideId: 'g_kucuk_sozler'),
-      height: 2300,
+      height: 940,
     );
   });
 
@@ -113,7 +116,7 @@ void main() {
       'intro_sun',
       const GuideScreen(guideId: 'g_kucuk_sozler'),
       variant: AtchaThemeVariant.yellow,
-      height: 2300,
+      height: 940,
     );
   });
 

@@ -162,11 +162,6 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
         else ...[
           Semantics(header: true, child: AtEyebrow(l.personalizationStage)),
           const SizedBox(height: 4),
-          Text(
-            l.personalizationOptional,
-            style: AtType.cap.copyWith(color: at.ivory2),
-          ),
-          const SizedBox(height: 4),
           for (final (key, label, icon, hue) in stages)
             _ChoiceRow(
               title: label,

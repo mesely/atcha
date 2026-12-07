@@ -5,7 +5,7 @@
 //   * 21 days: the warm-up, the day's question and the journey step share the day's topic whenever the topic
 //     has them; the warm-up game is one of five, never yesterday's, and several of them come up; a topic waits;
 //   * the free plan keeps to free topics, closeness topics only with the switch; Uzak Mesafe only far;
-//   * a full day needs the warm-up, the question and the journey step done by both;
+//   * a full day needs the warm-up and the question done by both (1.3: the journey step is talk only);
 //   * Keşfet's journey catalogue does not list the single steps;
 //   * Haftanın Quizi: a run per week, "hazırım" from both starts it, two different taps keep the pair, the same
 //     tap moves the option on, 15 matches make a champion of 16, another run can follow, the invitation goes
@@ -120,7 +120,7 @@ for (const [name, c] of Object.entries(COUPLES)) {
   assert.ok(repeats === 0, `${name}: a topic came back within a week ${repeats} times`);
   assert.ok(coherent >= (process.env.N4_MIN_COHERENT ?? 0.8) * days, `${name}: one topic on only ${coherent}/${days} days`);
 }
-// a day with the journey left open is not full
+// a day with the journey left open is still full (1.3: the journey step is something to talk about)
 {
   const day = dayOf(21);
   await db.query('select public.ensure_daily_rounds($1, $2::date)', [C(1), day]);
@@ -135,7 +135,10 @@ for (const [name, c] of Object.entries(COUPLES)) {
     where a.couple_id = $1 and (a.day = $4::date or (a.daily_pick_day = $4::date and a.daily_slot = 'quiz')) on conflict do nothing`,
     [C(1), U(2), U(3), day]);
   const hasJourney = (await q(`select count(*)::int n from activities where couple_id = $1 and daily_pick_day = $2::date and daily_slot = 'journey'`, [C(1), day]))[0].n;
-  if (hasJourney) assert.equal((await q(`select public.couple_day_full($1, $2::date) f`, [C(1), day]))[0].f, false, 'the journey left open: not full');
+  if (hasJourney) assert.equal((await q(`select public.couple_day_full($1, $2::date) f`, [C(1), day]))[0].f, true, 'the journey left open: still a full day');
+  // the journey step talks about another thread than the day's question
+  const th = (await q(`select (select g.thread from activities a join guides g on g.id = a.guide_id where a.couple_id = $1 and a.daily_pick_day = $2::date and a.daily_slot = 'journey') j, (select thread from daily_topics where couple_id = $1 and day = $2::date) d`, [C(1), day]))[0];
+  if (th.j && th.d) assert.notEqual(th.j, th.d, 'the journey step repeats the question\'s thread');
 }
 // Keşfet lists journeys, not their single steps
 await as(U(2));

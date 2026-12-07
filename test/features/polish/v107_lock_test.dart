@@ -12,11 +12,6 @@ import 'package:atcha/features/memories/data/history_repository.dart';
 import 'package:atcha/features/play/presentation/session_screen.dart';
 import 'package:atcha/features/question/presentation/widgets/hearts_rank.dart';
 import 'package:atcha/features/today/domain/daily_round.dart';
-import 'package:atcha/features/today/presentation/widgets/daily_question_invitation.dart';
-import 'package:atcha/features/today/presentation/widgets/today_loop.dart';
-import 'package:atcha/features/today/presentation/widgets/today_progress.dart';
-import 'package:atcha/features/today/presentation/widgets/today_rows.dart';
-import 'package:atcha/features/together/presentation/couple_faces.dart';
 import 'package:atcha/features/us/weekly/monthly_checkin.dart';
 import 'package:atcha/l10n/generated/app_localizations.dart';
 import 'package:atcha/l10n/locale_registry.dart';
@@ -119,30 +114,10 @@ void main() {
     });
   });
 
-  group('Today pre-completion line', () {
-    test('a warm invitation before anything is done, in every language', () {
-      const open = [TodayStep.open, TodayStep.open, TodayStep.open];
-      for (final l in atchaLocales) {
-        final text = todaySummary(open, language: l.code);
-        expect(text, isNotNull, reason: l.code);
-        expect(text, lookupAppLocalizations(l.locale).todayInviteStart);
-      }
-      // Without a quiz or a game there are not three things to promise.
-      expect(todaySummary(open, complete: false), isNull);
-      // Once something is done the line says what is left instead.
-      expect(
-        todaySummary([TodayStep.both, TodayStep.open, TodayStep.open]),
-        isNot(
-          lookupAppLocalizations(atchaLocales.first.locale).todayInviteStart,
-        ),
-      );
-    });
-  });
-
   group('language wording', () {
-    test('Telefon Varsayılanı, and the platform word in every language', () {
+    test('Telefonun dili, and the platform word in every language', () {
       final expected = {
-        'tr': 'Telefon Varsayılanı',
+        'tr': 'Telefonun dili',
         'en': 'System default',
         'es': 'Predeterminado del sistema',
         'pt-BR': 'Padrão do sistema',
@@ -240,97 +215,6 @@ void main() {
       expect(shown.map((d) => d.learned!.activityId), ['a-saved']);
       expect(savedConversationDays(days, const {}), isEmpty);
     });
-  });
-
-  group('multilingual Today cards', () {
-    final round = DailyRound.fromJson(const {
-      'slot': 'quiz',
-      'activity_id': 'a-1',
-      'game_type_id': 'who_more',
-      'title': {
-        'tr': 'Kim Daha Çok?',
-        'de': 'Wer von uns beiden eher?',
-        'uk': 'Хто з нас частіше?',
-        'pt-BR': 'Quem de nós dois mais?',
-        'en': 'Who is more likely?',
-      },
-      'pack': {
-        'id': 'kayin_aile',
-        'title': {
-          'tr': 'Kayın aile',
-          'de': 'Schwiegerfamilie und Familienbesuche',
-          'uk': 'Родина партнера та сімейні візити',
-          'pt-BR': 'Família do parceiro e visitas de família',
-          'en': 'In-laws and family visits',
-        },
-      },
-      'total': 5,
-    });
-    const prompt = {
-      'tr': 'Birlikte geçirdiğimiz en sıradan ama en güzel gün hangisiydi?',
-      'de':
-          'Welcher ganz gewöhnliche Tag mit dir war eigentlich der schönste, '
-          'den wir zusammen hatten?',
-      'uk': 'Який звичайнісінький день разом був насправді найкращим?',
-      'pt-BR':
-          'Qual foi o dia mais comum e, ao mesmo tempo, mais bonito juntos?',
-    };
-    for (final locale in const [
-      Locale('tr'),
-      Locale('de'),
-      Locale('uk'),
-      Locale('pt', 'BR'),
-    ]) {
-      for (final scale in const [1.0, 2.0]) {
-        testWidgets('${locale.toLanguageTag()} ${scale}x: cards grow with '
-            'their words, nothing clips', (tester) async {
-          await pumpScreen(
-            tester,
-            ProviderScope(
-              overrides: await PlayKit().overrides(),
-              child: Scaffold(
-                body: SingleChildScrollView(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    children: [
-                      DailyQuestionInvitation(
-                        prompt:
-                            prompt[locale.toLanguageTag() == 'pt-BR'
-                                ? 'pt-BR'
-                                : locale.languageCode]!,
-                        status: 'Cevapla',
-                        art: AtchaArtwork.topicHome,
-                        onPressed: () {},
-                      ),
-                      const SizedBox(height: 12),
-                      TodayRow(
-                        entry: TodayEntry(
-                          slot: TodaySlot.quiz,
-                          label: 'Bugünün Quiz’i',
-                          title: localizedRoundTitle(round, locale),
-                          subtitle: 'Romantik',
-                          status: 'Hilal bekleniyor',
-                          cta: 'Oyna',
-                          you: FaceState.done,
-                          partner: FaceState.open,
-                          gameTypeId: round.gameTypeId,
-                          onOpen: () {},
-                        ),
-                        rail: RailState.mine,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            device: AtchaDevice.small,
-            textScale: scale,
-            locale: locale,
-          );
-          expect(tester.takeException(), isNull);
-        });
-      }
-    }
   });
 
   group('Bu ay nasılız?', () {

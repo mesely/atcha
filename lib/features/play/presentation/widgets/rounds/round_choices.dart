@@ -74,13 +74,18 @@ class RoundQuestionCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                SessionFace(partner: partnerFace, size: 24, onPaper: true),
-                const SizedBox(width: 10),
-                Expanded(child: AtEyebrow(eyebrow, onPaper: true)),
-              ],
-            ),
+            // With a bust over the card the eyebrow stands alone: one face
+            // of the same person is enough.
+            if (bust)
+              AtEyebrow(eyebrow, onPaper: true)
+            else
+              Row(
+                children: [
+                  SessionFace(partner: partnerFace, size: 24, onPaper: true),
+                  const SizedBox(width: 10),
+                  Expanded(child: AtEyebrow(eyebrow, onPaper: true)),
+                ],
+              ),
             const SizedBox(height: 12),
             if (story)
               Text(
@@ -335,37 +340,6 @@ class RoundOrCoin extends StatelessWidget {
             color: at.ivory,
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// A line of what keeps this round private, with the board's envelope.
-class RoundPrivacy extends StatelessWidget {
-  const RoundPrivacy({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final at = context.at;
-    return Padding(
-      padding: const EdgeInsets.only(top: 22),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(top: 1),
-            child: AtIcon(AtIcons.envelope, size: 16, color: at.ivory3),
-          ),
-          const SizedBox(width: 8),
-          Flexible(
-            child: Text(
-              context.l10n.sessionPrivacy,
-              textAlign: TextAlign.center,
-              style: AtType.cap.copyWith(color: at.ivory3),
-            ),
-          ),
-        ],
       ),
     );
   }

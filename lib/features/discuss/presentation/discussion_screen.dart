@@ -34,7 +34,7 @@ import 'widgets/result_reactions.dart';
 /// at the end of a round.
 ///
 /// The page is the board's thread: a top bar with the two of you in the
-/// middle, cream and kraft bubbles, a felt input with a round send button,
+/// middle, cream and rose bubbles, a felt input with a round send button,
 /// and, while the conversation is short, the pair sitting on a stool above
 /// the input.
 class DiscussionScreen extends ConsumerStatefulWidget {
@@ -75,6 +75,13 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
   final _boundaryKey = GlobalKey();
   final _showJump = ValueNotifier<bool>(false);
 
+  /// Whether the thread has scrolled under the bar (its 1 px rule shows).
+  final _under = ValueNotifier<bool>(false);
+
+  /// The air above the first paper: its tape stays well clear of the bar's
+  /// foot.
+  static const double _listTop = 15;
+
   /// How tall the page's content is: the pair sits above the composer only
   /// while there is room for them.
   final _contentHeight = ValueNotifier<double>(double.infinity);
@@ -105,6 +112,9 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
   void _trackJump() {
     if (!_scroll.hasClients) return;
     final p = _scroll.position;
+    // The list's own top air may pass under the bar without the rule:
+    // it shows once something real goes under.
+    _under.value = p.pixels > _listTop - 4;
     // Only well above the end of a long thread: more than a screen away.
     _showJump.value =
         p.maxScrollExtent - p.pixels > math.max(480, p.viewportDimension);
@@ -121,10 +131,16 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
       // You started scrolling: the thread is yours now.
       if (_scroll.position.userScrollDirection != ScrollDirection.idle) return;
       final boundary = _boundaryKey.currentContext;
+      final p = _scroll.position;
       if (toBoundary && boundary != null) {
         unawaited(Scrollable.ensureVisible(boundary, alignment: 0.12));
-      } else {
-        _scroll.jumpTo(_scroll.position.maxScrollExtent);
+      } else if (p.maxScrollExtent > p.viewportDimension * .4 ||
+          p.maxScrollExtent <= 32) {
+        // A long conversation opens on its newest message; a short one stays
+        // at the top: both answers whole, the talk right under them (its end
+        // a short scroll away). One that only just runs past the composer
+        // opens at its end, so the last message is never cut by it.
+        _scroll.jumpTo(p.maxScrollExtent);
       }
       if (++tries < 4) {
         WidgetsBinding.instance
@@ -141,6 +157,7 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
   @override
   void dispose() {
     _showJump.dispose();
+    _under.dispose();
     _contentHeight.dispose();
     _scroll.dispose();
     _input.dispose();
@@ -336,22 +353,38 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
       );
     }
 
+    final reactions = ResultReactions(
+      reactions: [
+        for (final r in summary.reactions)
+          AtchaEmojiReaction(
+            emoji: r.emoji,
+            count: r.count,
+            mine: r.mine,
+            partner: partnerId != null && r.userIds.contains(partnerId),
+          ),
+      ],
+      partnerName: partnerName,
+      onToggle: (emoji, on) => unawaited(_toggle(emoji, on)),
+    );
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (!memory) ...[
+          // The question itself stays in the bar above, in sight however
+          // far down the conversation the thread opens. The reactions hang
+          // on the answers' paper.
           DiscussionResult(
             detail: detail,
             myName: myName,
             partnerName: partnerName,
+            showTitle: false,
+            reactions: detail.canDiscuss ? reactions : null,
           ),
-          if (detail.canDiscuss && detail.items.any((i) => i.revealed)) ...[
-            const SizedBox(height: 20),
+          if (detail.canDiscuss && detail.items.any((i) => i.revealed))
             _TogetherLine(
               activityId: widget.activityId,
               partnerName: partnerName,
             ),
-          ],
           // A round just opened: the next step is one tap away, in a kindred
           // topic.
           if (summary.gameTypeId != null &&
@@ -362,25 +395,18 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
           ],
         ],
         // A memory's conversation shows its reactions once there are some
-        // (its name is already in the bar); a result always can be reacted
-        // to.
-        if (detail.canDiscuss && (!memory || summary.reactions.isNotEmpty)) ...[
+        // (its name is already in the bar).
+        if (detail.canDiscuss && memory && summary.reactions.isNotEmpty) ...[
           const SizedBox(height: 20),
-          ResultReactions(
-            reactions: [
-              for (final r in summary.reactions)
-                AtchaEmojiReaction(
-                  emoji: r.emoji,
-                  count: r.count,
-                  mine: r.mine,
-                  partner: partnerId != null && r.userIds.contains(partnerId),
-                ),
-            ],
-            partnerName: partnerName,
-            onToggle: (emoji, on) => unawaited(_toggle(emoji, on)),
-          ),
+          reactions,
         ],
-        SizedBox(height: memory ? (summary.reactions.isEmpty ? 0 : 16) : 28),
+        // (Under a result the reactions' target already leaves the air the
+        // conversation needs: its heading follows straight on.)
+        SizedBox(
+          height: memory
+              ? (summary.reactions.isEmpty ? 0 : 16)
+              : (detail.canDiscuss ? 0 : 28),
+        ),
         if (detail.canDiscuss) ...[
           if (!memory)
             // The result's own conversation, with the quiet "Sonra
@@ -452,7 +478,10 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
                     child: ListView(
                       controller: _scroll,
                       physics: const AlwaysScrollableScrollPhysics(),
-                      padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
+                      // The composer under the list keeps its own air above
+                      // it; the last message's reactions keep a clear breath
+                      // over it.
+                      padding: const EdgeInsets.fromLTRB(24, _listTop, 24, 14),
                       children: [
                         Center(
                           child: ConstrainedBox(
@@ -470,6 +499,24 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
                           ),
                         ),
                       ],
+                    ),
+                  ),
+                  // What scrolls up passes under a hairline at the bar's
+                  // foot (no fade: a half-faded paper read as a shadow).
+                  Positioned(
+                    left: 24,
+                    right: 24,
+                    top: 0,
+                    child: ValueListenableBuilder<bool>(
+                      valueListenable: _under,
+                      builder: (context, under, _) => AnimatedOpacity(
+                        opacity: under ? 1 : 0,
+                        duration: context.motion.durationSmall,
+                        child: Container(
+                          height: 1,
+                          color: context.at.ivory.withValues(alpha: .14),
+                        ),
+                      ),
                     ),
                   ),
                   if (detail.canDiscuss)
@@ -646,29 +693,34 @@ class _TogetherLine extends ConsumerWidget {
     final at = context.at;
     final mine = ref.watch(myAvatarImageProvider);
     final theirs = ref.watch(partnerAvatarImageProvider);
-    return Row(
-      children: [
-        KonusMiniPair(
-          size: 22,
-          me: mine ?? const AssetImage('assets/atcha/cast/avatar_hilo.webp'),
-          partner:
-              theirs ?? const AssetImage('assets/atcha/cast/avatar_selo.webp'),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Semantics(
-            liveRegion: true,
-            child: Text(
-              here
-                  ? context.l10n.presenceOnThis
-                  : context.l10n.presenceHere(partnerName),
-              style: AtType.cap.copyWith(
-                color: here ? at.hue(AtHue.rose).deep : at.ivory2,
+    // Its gap comes with it: nothing is left behind while they are away.
+    return Padding(
+      padding: const EdgeInsets.only(top: 20),
+      child: Row(
+        children: [
+          KonusMiniPair(
+            size: 22,
+            me: mine ?? const AssetImage('assets/atcha/cast/avatar_hilo.webp'),
+            partner:
+                theirs ??
+                const AssetImage('assets/atcha/cast/avatar_selo.webp'),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Semantics(
+              liveRegion: true,
+              child: Text(
+                here
+                    ? context.l10n.presenceOnThis
+                    : context.l10n.presenceHere(partnerName),
+                style: AtType.cap.copyWith(
+                  color: here ? at.hue(AtHue.rose).deep : at.ivory2,
+                ),
               ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -907,6 +959,10 @@ class _ThreadBar extends ConsumerWidget {
     ].join(' · ');
     final mine = ref.watch(myAvatarImageProvider);
     final theirs = ref.watch(partnerAvatarImageProvider);
+    final at = context.at;
+    final question = memory || s == null
+        ? null
+        : discussionTitle(context, s).title;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
       child: Column(
@@ -959,7 +1015,7 @@ class _ThreadBar extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
           // One line even at large text: it eases back (to 1.3x at most)
           // and shrinks rather than wrapping into the thread beneath it.
           MediaQuery.withClampedTextScaling(
@@ -969,6 +1025,27 @@ class _ThreadBar extends ConsumerWidget {
               child: Semantics(header: true, child: AtEyebrow(parts)),
             ),
           ),
+          // What the two of you answered, under its kind and day: the
+          // question stays in sight above the answers and the talk.
+          if (question != null && question.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            MediaQuery.withClampedTextScaling(
+              maxScaleFactor: 1.3,
+              child: Text(
+                question,
+                key: const ValueKey('thread-question'),
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: AtType.lead.copyWith(
+                  fontSize: 18,
+                  height: 23 / 18,
+                  color: at.ivory,
+                ),
+              ),
+            ),
+            const SizedBox(height: 4),
+          ],
         ],
       ),
     );

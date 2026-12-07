@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../fakes/activity_fixtures.dart';
+import '../../fakes/cast_faces.dart';
 import '../../fakes/daily_ritual_harness.dart';
 import '../../fakes/fake_outbox.dart';
 import '../../fakes/fake_session_repository.dart';
@@ -287,13 +288,14 @@ void main() {
     await env.init();
     await pumpScreen(
       tester,
-      env.scope(const TabFrame(child: TodayScreen())),
+      env.scope(const TabFrame(child: TodayScreen()), more: castFaces()),
       device: device,
       brightness: brightness,
       textScale: textScale,
       variant: variant,
       forGolden: true,
     );
+    await precacheCastFaces(tester);
     expect(tester.takeException(), isNull);
     await boardShot(tester, 'g-${goldenName ?? name}_${device.name}');
     await expectRitualGolden(goldenName ?? name, device, tester: tester);

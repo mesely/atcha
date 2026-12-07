@@ -1,8 +1,8 @@
+import 'package:atcha/design/atolye/atolye.dart';
 import 'package:atcha/features/guides/domain/guide.dart';
+import 'package:atcha/features/guides/presentation/guide_screen.dart';
 import 'package:atcha/features/guides/presentation/guides_screen.dart';
 import 'package:atcha/features/guides/presentation/journey_meta.dart';
-import 'package:atcha/features/play/presentation/hub/hub_cards.dart';
-import 'package:atcha/features/play/presentation/hub/hub_sections.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -41,70 +41,7 @@ void main() {
     steps: 12,
   );
 
-  Rect rectOf(WidgetTester t, String text) => t.getRect(find.text(text));
-
-  for (final scale in [1.0, 1.5, 2.0]) {
-    testWidgets('shelf cards keep duration and steps in the same slots '
-        '(text ${scale}x)', (tester) async {
-      await pumpScreen(
-        tester,
-        Align(
-          alignment: Alignment.topLeft,
-          child: ShelfOrGrid(
-            side: 0,
-            itemWidth: 230,
-            equalHeight: true,
-            children: [
-              GuideCard(guide: shortGuide, onPressed: () {}),
-              GuideCard(guide: longGuide, onPressed: () {}),
-            ],
-          ),
-        ),
-        textScale: scale,
-        device: AtchaDevice.small,
-      );
-      expect(tester.takeException(), isNull);
-      // A fact is a chip as wide as its widest plausible words: it begins at
-      // one offset from its card's left edge and is one width on every card
-      // (the words sit centred in it).
-      Rect chip(String text) => tester.getRect(
-        find
-            .ancestor(of: find.text(text), matching: find.byType(Container))
-            .first,
-      );
-      final shortDur = chip('5 dk');
-      final longDur = chip('15 dk');
-      final shortSteps = chip('4 adım');
-      final longSteps = chip('12 adım');
-      final card = find.byType(GuideCard);
-      final shortLeft = tester.getRect(card.at(0)).left;
-      final longLeft = tester.getRect(card.at(1)).left;
-      expect(shortDur.left - shortLeft, closeTo(longDur.left - longLeft, 0.01));
-      expect(
-        shortSteps.left - shortLeft,
-        closeTo(longSteps.left - longLeft, 0.01),
-      );
-      expect(shortDur.width, closeTo(longDur.width, 0.01));
-      expect(shortSteps.width, closeTo(longSteps.width, 0.01));
-      // Within a card the two share a baseline (until large text puts the
-      // second under the first).
-      if (scale == 1) {
-        expect(shortDur.top, shortSteps.top);
-        expect(longDur.top, longSteps.top);
-      } else {
-        expect(shortSteps.top, greaterThanOrEqualTo(shortDur.top));
-      }
-      // Cards of one shelf are as tall as the tallest.
-      expect(
-        tester.getSize(card.at(0)).height,
-        tester.getSize(card.at(1)).height,
-      );
-    });
-  }
-
-  testWidgets('a journey row keeps its slots and never wraps its facts', (
-    tester,
-  ) async {
+  testWidgets('a journey row says nothing of minutes or steps', (tester) async {
     await pumpScreen(
       tester,
       Column(
@@ -117,22 +54,15 @@ void main() {
       device: AtchaDevice.small,
     );
     expect(tester.takeException(), isNull);
-    // One line each: the labels are not broken across lines.
     for (final label in ['5 dk', '4 adım', '15 dk', '12 adım']) {
-      expect(
-        tester.getSize(find.text(label)).height,
-        lessThan(40),
-        reason: label,
-      );
+      expect(find.text(label), findsNothing, reason: label);
     }
-    expect(rectOf(tester, '5 dk').left, rectOf(tester, '15 dk').left);
-    expect(rectOf(tester, '4 adım').left, rectOf(tester, '12 adım').left);
+    expect(find.byType(JourneyStateBadge), findsNothing);
   });
 
-  group('the state, kept apart from the facts', () {
-    testWidgets('nothing when not begun, a ring and 3/7 while open', (
-      tester,
-    ) async {
+  group('the state, and only the state', () {
+    testWidgets('nothing when not begun, a ring and a word while open; '
+        'never a count in words', (tester) async {
       final open = _guide('c', title: 'Açık', active: 'sess');
       await pumpScreen(
         tester,
@@ -148,61 +78,39 @@ void main() {
         ),
         device: AtchaDevice.small,
       );
-      expect(find.text('3/7'), findsOneWidget);
-      // The facts of the open journey sit where they do on the other row.
-      expect(
-        tester.getRect(find.text('5 dk').at(0)).left,
-        tester.getRect(find.text('5 dk').at(1)).left,
-      );
-      expect(
-        tester.getRect(find.text('4 adım').at(0)).left,
-        tester.getRect(find.text('4 adım').at(1)).left,
-      );
+      expect(find.text('Devam ediyor'), findsOneWidget);
+      expect(find.textContaining('3/7'), findsNothing);
+      expect(find.byType(JourneyStateBadge), findsOneWidget);
     });
 
-    testWidgets('the featured card and the intro spell it out', (tester) async {
+    testWidgets('the featured card and the intro show the bar', (tester) async {
       await pumpScreen(
         tester,
         const Column(
           children: [
             JourneyMeta(
-              minutes: 10,
-              steps: 6,
               progress: JourneyProgress(done: 2, total: 6),
               wide: true,
               showBar: true,
             ),
-            JourneyMeta(minutes: 10, steps: 6, done: true, wide: true),
+            JourneyMeta(done: true, wide: true),
           ],
         ),
       );
-      expect(find.text('Devam ediyor 2/6'), findsOneWidget);
+      // The bar says "in progress" on its own: no word beside it.
+      expect(find.text('Devam ediyor'), findsNothing);
+      expect(find.textContaining('2/6'), findsNothing);
       expect(find.text('Tamamladınız'), findsOneWidget);
       expect(find.byType(JourneyBar), findsOneWidget);
     });
 
-    testWidgets('at large text the state takes its own line, the facts keep '
-        'their size', (tester) async {
-      await pumpScreen(
-        tester,
-        const JourneyMeta(
-          minutes: 7,
-          steps: 4,
-          progress: JourneyProgress(done: 2, total: 4),
-          wide: true,
-        ),
-        textScale: 2,
-        device: AtchaDevice.small,
-      );
-      expect(tester.takeException(), isNull);
-      // 12 pt footnote at 2x is a 24 pt line: the facts are not scaled down.
-      expect(tester.getSize(find.text('7 dk')).height, greaterThan(24));
-      final facts = tester.getRect(find.text('7 dk'));
-      final state = tester.getRect(find.text('Devam ediyor 2/4'));
-      expect(state.top, greaterThan(facts.bottom - 1));
+    testWidgets('a journey not begun draws nothing', (tester) async {
+      await pumpScreen(tester, const JourneyMeta());
+      expect(const JourneyMeta().visible, isFalse);
+      expect(find.byType(JourneyStateBadge), findsNothing);
     });
 
-    testWidgets('a locked journey shows Atcha+ and nothing about progress', (
+    testWidgets('a locked journey wears a quiet key, no progress', (
       tester,
     ) async {
       final locked = _guide('d', title: 'Kilitli', locked: true);
@@ -211,7 +119,15 @@ void main() {
         GuideRow(guide: locked, onPressed: () {}),
         device: AtchaDevice.small,
       );
-      expect(find.text('Atcha+'), findsOneWidget);
+      // A quiet key in the chevron's place (the Atcha+ tag is the
+      // section's), so the title keeps the row's width; a screen reader
+      // still hears that it is Atcha+.
+      expect(find.text('Atcha+'), findsNothing);
+      expect(
+        find.byWidgetPredicate((w) => w is AtIcon && w.name == AtIcons.key),
+        findsOneWidget,
+      );
+      expect(find.bySemanticsLabel(RegExp('Atcha\\+')), findsOneWidget);
       expect(find.textContaining('Devam'), findsNothing);
     });
   });
@@ -235,4 +151,28 @@ void main() {
       expect(const JourneyProgress(done: 9, total: 7).value, 1);
     },
   );
+
+  test('an intro that only says the promise again is left out', () {
+    expect(
+      introRepeats(
+        'Önümüzdeki hafta için birbirinize birer küçük söz.',
+        'Büyük vaatler yerine yapılabilir küçük şeyler. Bu rehberin sonunda '
+            'ikinizin de önümüzdeki hafta için birer küçük sözü olacak.',
+      ),
+      isTrue,
+    );
+    expect(
+      introRepeats(
+        'Akşamları beş dakikalık küçük bir buluşma.',
+        'Günün koşturmacasında birbirinize sadece "nasıldı?" diye sorup '
+            'geçebiliyorsunuz.',
+      ),
+      isFalse,
+    );
+    // A short subtitle never makes the intro a repeat on a word or two.
+    expect(
+      introRepeats('Önce nasıl bir mola?', 'Önce nasıl bir mola?'),
+      isFalse,
+    );
+  });
 }

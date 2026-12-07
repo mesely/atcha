@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../fakes/cast_faces.dart';
 import '../../fakes/fake_play_repository.dart';
 import '../../fakes/fake_v103_repositories.dart';
 import '../../helpers/board_shot.dart';
@@ -94,6 +95,8 @@ void main() {
         overrides: [
           ...await kit.overrides(),
           inboxRepositoryProvider.overrideWithValue(repo),
+          // Hilal's own picture on her rows, as the app shows it once set.
+          ...castFaces(),
         ],
         child: const InboxScreen(),
       ),
@@ -102,6 +105,7 @@ void main() {
       textScale: textScale,
       forGolden: true,
     );
+    await precacheCastFaces(t);
     for (var i = 0; i < 8; i++) {
       await t.pump(const Duration(milliseconds: 60));
     }

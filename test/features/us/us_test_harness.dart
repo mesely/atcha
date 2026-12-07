@@ -7,6 +7,7 @@ import 'package:atcha/features/dates/domain/important_date.dart';
 import 'package:atcha/features/insights/data/insights_repository.dart';
 import 'package:atcha/features/memories/data/memory_repository.dart';
 import 'package:atcha/features/monthly_review/data/monthly_review_repository.dart';
+import 'package:atcha/features/play/data/pack_catalog_repository.dart';
 import 'package:atcha/features/saved/data/saved_items_repository.dart';
 import 'package:atcha/features/session/data/session_repository.dart';
 import 'package:atcha/features/session/domain/session_snapshot.dart';
@@ -24,6 +25,7 @@ import '../../fakes/fake_round4_repositories.dart';
 import '../../fakes/fake_session_repository.dart';
 import '../../fakes/fake_space_repositories.dart';
 import '../../fakes/fake_us_repository.dart';
+import '../../fakes/play_showcase.dart';
 import '../../helpers/golden.dart';
 import '../../helpers/pump.dart';
 import '../monthly_review/fake_review_repository.dart';
@@ -48,6 +50,7 @@ List<Override> usOverrides({
   FakeSavedItemsRepository? saved,
   FakeWeeklyRepository? weekly,
   MonthlyReviewRepository? reviews,
+  PackCatalogRepository? packs,
 }) => [
   sharedPreferencesProvider.overrideWithValue(prefs),
   sessionRepositoryProvider.overrideWithValue(FakeSessionRepository(session)),
@@ -67,6 +70,10 @@ List<Override> usOverrides({
   weeklyRepositoryProvider.overrideWithValue(weekly ?? FakeWeeklyRepository()),
   monthlyReviewRepositoryProvider.overrideWithValue(
     reviews ?? FakeMonthlyReviewRepository(windowOpen: false),
+  ),
+  // The topics, with no bond yet (no badges) unless a test gives one.
+  packCatalogRepositoryProvider.overrideWithValue(
+    packs ?? FakePackCatalogRepository(catalog: PlayShowcase.packCatalog()),
   ),
 ];
 

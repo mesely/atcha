@@ -70,7 +70,7 @@ void main() {
     // An onboarded account goes straight to the invite it came for.
     expect(router.state.uri.path, link);
     expect(
-      find.text('Hilal size bir soru bıraktı.', findRichText: true),
+      find.text('Hilal sana bir soru bıraktı.', findRichText: true),
       findsOneWidget,
     );
     expect(fakes.prefs.getString('invite.pending_code'), isNull);
@@ -82,7 +82,7 @@ void main() {
     final fakes = FlowFakes(session: TestSessions.solo());
     final router = await pumpFlowApp(tester, fakes, initialLocation: link);
     expect(
-      find.text('Hilal size bir soru bıraktı.', findRichText: true),
+      find.text('Hilal sana bir soru bıraktı.', findRichText: true),
       findsOneWidget,
     );
     expect(fakes.couple.accepted, isEmpty, reason: 'nothing before consent');
@@ -164,10 +164,7 @@ void main() {
       await tester.tap(find.text('Başka bir kod gir'));
       await settle(tester);
       expect(probe.router().state.uri.path, Routes.connect);
-      expect(
-        find.text('Eşinizin gönderdiği 8 karakterlik kodu yazın.'),
-        findsOneWidget,
-      );
+      expect(find.text('Partnerinin gönderdiği kodu yaz.'), findsOneWidget);
     });
 
     testWidgets('expired', (tester) async {
@@ -203,7 +200,7 @@ void main() {
       await tester.tap(find.text('Tekrar dene'));
       await settle(tester);
       expect(
-        find.text('Hilal size bir soru bıraktı.', findRichText: true),
+        find.text('Hilal sana bir soru bıraktı.', findRichText: true),
         findsOneWidget,
       );
     });

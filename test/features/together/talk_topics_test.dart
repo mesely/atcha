@@ -314,11 +314,11 @@ void main() {
       // The question particle stays with the word before it (a no-break
       // space), the clock in the serif italic.
       expect(find.text("21.00'de konuşalım\u00A0mı?"), findsOneWidget);
-      expect(find.text('Bu saati siz seçtiniz'), findsOneWidget);
+      expect(find.text('Saati sen seçtin'), findsOneWidget);
       // A time alone asks the question itself.
       expect(find.text('YARIN'), findsOneWidget);
       expect(find.text("18.00'de konuşalım\u00A0mı?"), findsOneWidget);
-      expect(find.text('Hilal bu saati seçti'), findsOneWidget);
+      expect(find.text('Saati Hilal seçti'), findsOneWidget);
       // Only the result: the way back to it, not a task.
       expect(find.text('SONRA DÖNELİM DEDİĞİNİZ'), findsOneWidget);
       expect(find.text('Birlikte en çok güldüğümüz an?'), findsOneWidget);

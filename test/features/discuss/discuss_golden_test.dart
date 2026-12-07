@@ -5,6 +5,7 @@ import 'package:atcha/design/design.dart';
 import 'package:atcha/features/discuss/domain/discussion.dart';
 import 'package:atcha/features/discuss/presentation/discussion_screen.dart';
 import 'package:atcha/features/discuss/presentation/widgets/contextual_conversation.dart';
+import 'package:atcha/features/session/presentation/avatar_providers.dart';
 import 'package:atcha/features/together/data/together_repository.dart';
 import 'package:atcha/features/together/presentation/talk_topic_sheet.dart';
 import 'package:flutter/material.dart';
@@ -22,6 +23,9 @@ import '../../helpers/pump.dart';
 /// Messages sit at fixed times of the real "today", so their day line and
 /// their clock times never change between runs.
 final _now = DateTime(2026, 10, 2, 10);
+
+const _selo = AssetImage('assets/atcha/cast/avatar_selo.webp');
+const _hilo = AssetImage('assets/atcha/cast/avatar_hilo.webp');
 
 String _ago(int minutes) =>
     _now.subtract(Duration(minutes: minutes)).toUtc().toIso8601String();
@@ -124,6 +128,10 @@ void main() {
     final env = RitualEnv(
       extra: [
         togetherRepositoryProvider.overrideWithValue(FakeTogetherRepository()),
+        // The two of them with their own faces, as a couple who set them
+        // sees it: the bar and the answer papers show the same people.
+        myAvatarImageProvider.overrideWithValue(_selo),
+        partnerAvatarImageProvider.overrideWithValue(_hilo),
       ],
     );
     await env.init();

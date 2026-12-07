@@ -13,7 +13,9 @@ import '../../../design/art/art.dart';
 import '../../../design/design.dart';
 import '../../capsule/capsule_nudge.dart';
 import '../../celebration/celebration.dart';
-import '../../discuss/presentation/widgets/contextual_conversation.dart';
+import '../../discuss/domain/discussion.dart';
+import '../../discuss/presentation/discussion_providers.dart';
+import '../../discuss/presentation/widgets/conversation_scope.dart';
 import '../../play/presentation/hub/atolye_looks.dart';
 import '../../play/presentation/hub/paper_bits.dart';
 import '../../play/presentation/play_format.dart';
@@ -22,6 +24,10 @@ import '../../question/domain/answer_rules.dart';
 import '../../question/presentation/answer_controller.dart';
 import '../../question/presentation/answer_text.dart';
 import '../../question/presentation/widgets/answer_composer.dart';
+import '../../question/presentation/widgets/queued_pill.dart';
+import '../../question/presentation/widgets/reveal_reactions.dart';
+import '../../question/presentation/widgets/save_toggle.dart';
+import '../../question/presentation/widgets/why_this_question.dart';
 import '../../saved/data/saved_items_repository.dart';
 import '../../session/presentation/avatar_providers.dart';
 import '../../session/presentation/session_controller.dart';
@@ -54,11 +60,20 @@ class GuideSessionScreen extends ConsumerStatefulWidget {
 
 class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
   final _text = TextEditingController();
+
+  /// The docked message field, so the speech bubble under an opened answer
+  /// can put the cursor in it.
+  final _talkScope = FocusScopeNode(debugLabel: 'journey-composer');
   int? _index;
   AnswerValue? _value;
   Timer? _poll;
   bool _celebrated = false;
   late final AppLifecycleListener _lifecycle;
+
+  /// Revealed answers kept in your shared history (the bookmark in the bar),
+  /// by item, as confirmed here; and the last failure to keep one, in words.
+  final _saved = <String, bool>{};
+  String? _saveNotice;
 
   GuideRunController get _controller =>
       ref.read(guideRunProvider(widget.activityId).notifier);
@@ -76,7 +91,21 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
     _poll?.cancel();
     _lifecycle.dispose();
     _text.dispose();
+    _talkScope.dispose();
     super.dispose();
+  }
+
+  Future<void> _toggleReaction(String emoji, {required bool on}) async {
+    setState(() => _saveNotice = null);
+    try {
+      await ref
+          .read(discussionProvider(widget.activityId).notifier)
+          .toggleReaction(emoji, on: on);
+    } on Object catch (e) {
+      if (mounted) {
+        setState(() => _saveNotice = mapError(e).message(context.l10n));
+      }
+    }
   }
 
   void _syncPolling(bool waiting) {
@@ -97,6 +126,28 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
       _value = null;
       _text.clear();
     });
+  }
+
+  Future<void> _toggleSave(String itemId) async {
+    final next = !(_saved[itemId] ?? false);
+    setState(() {
+      _saved[itemId] = next;
+      _saveNotice = null;
+    });
+    try {
+      await ref
+          .read(savedItemsRepositoryProvider)
+          .setSaved(itemId, saved: next);
+      if (next) {
+        unawaited(ref.read(analyticsProvider).track(AnalyticsEvent.itemSaved));
+      }
+    } on Object catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _saved[itemId] = !next;
+        _saveNotice = mapError(e).message(context.l10n);
+      });
+    }
   }
 
   Future<void> _submit(ActivityItem item) async {
@@ -178,8 +229,12 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
       });
     }
 
-    final Widget body;
-    final Widget? bottom;
+    Widget body;
+    Widget? bottom;
+    var pause = false;
+    // A revealed question: its conversation is held around the whole page,
+    // the thread under the answers and the field docked over "Devam".
+    ActivityItem? revealed;
     void next() => _go(index + 1);
     final nextLabel = last ? l10n.guideFinish : l10n.guideNext;
     Widget nextButton() =>
@@ -187,28 +242,25 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
 
     switch (step) {
       case null:
+        // Finished together, the capsule's paper holds the one filled
+        // button; the way back is an outline under it. The close button
+        // leaves the journey for where it was opened: no second way out.
+        final ways = AtButton(
+          label: l10n.guideBackToGuides,
+          kind: run.completed ? AtButtonKind.ghost : AtButtonKind.canvas,
+          onPressed: () => context.go(Routes.guides),
+        );
         body = _Completion(
           run: run,
           myName: myName,
           partnerName: partnerName,
           hue: hue,
+          ways: run.completed ? ways : null,
         );
-        bottom = Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            AtButton(
-              label: l10n.guideBackToGuides,
-              kind: AtButtonKind.canvas,
-              onPressed: () => context.go(Routes.guides),
-            ),
-            const SizedBox(height: 4),
-            AtLink(
-              l10n.guideBackToPlay,
-              onPressed: () => context.go(Routes.play),
-            ),
-          ],
-        );
+        // Together, the ways out follow the capsule on the page instead of
+        // pinning over it.
+        bottom = run.completed ? null : ways;
+        pause = !run.completed;
       case ReadStep():
         body = _ReadView(step: step, hue: hue);
         bottom = nextButton();
@@ -249,11 +301,6 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
                 ),
                 textScaler: AtchaType.displayScaler(context),
               ),
-              const SizedBox(height: 10),
-              Text(
-                l10n.guideAnswerInstruction(partnerName),
-                style: AtType.small.copyWith(color: context.at.ivory2),
-              ),
               const SizedBox(height: 20),
               AnswerComposer(
                 item: item,
@@ -281,21 +328,15 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
             online: online,
           );
           bottom = nextButton();
+          pause = true;
         } else {
-          body = _Reveal(
-            key: ValueKey('reveal-${item.id}'),
-            activityId: widget.activityId,
-            itemId: item.id,
-            prompt: localized(context, step.prompt),
-            myName: myName,
-            partnerName: partnerName,
-            hue: hue,
-          );
+          revealed = item;
+          body = const SizedBox.shrink();
           bottom = nextButton();
         }
     }
 
-    return JourneyFrame(
+    Widget frame({Widget? trailing}) => JourneyFrame(
       // On the completion page "back" would walk you back through the steps
       // you just finished: it leaves the journey instead, back to where it
       // was opened (Bugün's journey step), else to Keşfet.
@@ -307,6 +348,8 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
           : () => Navigator.of(context).maybePop(),
       onRefresh: _controller.refresh,
       title: localized(context, run.session.title),
+      trailing: trailing,
+      notice: _saveNotice,
       steps: steps.length,
       filled: step == null ? steps.length : index + 1,
       hue: hue,
@@ -314,9 +357,17 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
           ? null
           : l10n.guideSessionProgressSemantics(index + 1, steps.length),
       bottom: bottom,
+      // A pause (sealed, or your part done) and the finished journey are
+      // short pages: they sit in the middle of the room rather than under
+      // the bar.
+      center: pause || (step == null && run.completed),
       children: [
-        if (run.answerTotal > 0) ...[
-          _PartnerProgress(run: run, partnerName: partnerName, hue: hue),
+        // News only: your partner has answered the question in front of
+        // you. Where they are otherwise is not narrated.
+        if (step is AnswerStep &&
+            !run.answered(step) &&
+            (run.itemFor(step)?.status.partnerAnswered ?? false)) ...[
+          _PartnerAnswered(partnerName: partnerName),
           const SizedBox(height: 18),
         ] else
           const SizedBox(height: 4),
@@ -345,56 +396,111 @@ class _GuideSessionState extends ConsumerState<GuideSessionScreen> {
         ),
       ],
     );
+
+    final item = revealed;
+    if (item == null || step is! AnswerStep) return frame();
+    final prompt = localized(context, step.prompt);
+    final typing = MediaQuery.viewInsetsOf(context).bottom > 0;
+    return ConversationScope(
+      activityId: widget.activityId,
+      builder: (context, parts) {
+        final data = ref.watch(answerControllerProvider(item.id)).value;
+        final open =
+            data != null &&
+            (data.status.myOpened || data.openedHere) &&
+            data.mine != null &&
+            data.partner != null &&
+            !data.revealing;
+        final detail = ref.watch(discussionProvider(widget.activityId)).value;
+        final hasThread = detail?.messages.isNotEmpty ?? false;
+        final field = open ? parts.composer : null;
+        final composer = field == null
+            ? null
+            : FocusScope(node: _talkScope, child: field);
+        final partnerId = session?.partner?.id;
+        body = _Reveal(
+          key: ValueKey('reveal-${item.id}'),
+          itemId: item.id,
+          activityId: widget.activityId,
+          prompt: prompt,
+          myName: myName,
+          partnerName: partnerName,
+          hue: hue,
+          thread: open && hasThread ? parts.thread : null,
+          // Once you can talk about it, the answers take a reaction and a
+          // starter, the same row and chips as an opened question.
+          reactions: composer == null
+              ? null
+              : [
+                  for (final r
+                      in detail?.summary.reactions ?? const <ReactionSummary>[])
+                    AtchaEmojiReaction(
+                      emoji: r.emoji,
+                      count: r.count,
+                      mine: r.mine,
+                      partner:
+                          partnerId != null && r.userIds.contains(partnerId),
+                    ),
+                ],
+          onToggleReaction: (emoji, on) =>
+              unawaited(_toggleReaction(emoji, on: on)),
+          onTalk: _talkScope.nextFocus,
+          // Until every step is answered the conversation is not open yet:
+          // one quiet line says when it is.
+          waitingNote: open && detail != null && !detail.canDiscuss
+              ? l10n.convoGuideLater
+              : null,
+        );
+        bottom = composer == null
+            ? nextButton()
+            : Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  composer,
+                  // While you type, the field rides above the keyboard
+                  // alone.
+                  if (!typing) ...[const SizedBox(height: 12), nextButton()],
+                ],
+              );
+        return frame(
+          trailing: open
+              ? SaveToggle(
+                  saved: _saved[item.id] ?? false,
+                  compact: true,
+                  onPressed: () => unawaited(_toggleSave(item.id)),
+                )
+              : null,
+        );
+      },
+    );
   }
 }
 
-/// Where your partner is, live (the couple pulse refreshes the run): not
-/// started, answering (x/y), or done. One quiet line under the progress.
-class _PartnerProgress extends StatelessWidget {
-  const _PartnerProgress({
-    required this.run,
-    required this.partnerName,
-    required this.hue,
-  });
+/// Your partner has answered the question in front of you: their face and
+/// "{name} cevapladı, sıra sende", one quiet line under the progress.
+class _PartnerAnswered extends ConsumerWidget {
+  const _PartnerAnswered({required this.partnerName});
 
-  final GuideRun run;
   final String partnerName;
-  final AtHue hue;
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
+  Widget build(BuildContext context, WidgetRef ref) {
     final at = context.at;
-    final done = run.partnerAnswered;
-    final total = run.answerTotal;
-    final text = done == 0
-        ? l10n.guidePartnerNotStarted(partnerName)
-        : done >= total
-        ? l10n.guidePartnerDone(partnerName)
-        : l10n.guidePartnerAnswering(partnerName, done, total);
-    final finished = done >= total;
     return Semantics(
       liveRegion: true,
       child: Row(
         children: [
-          Container(
-            width: 8,
-            height: 8,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: finished ? at.hue(_partnerHue).ink : null,
-              border: finished
-                  ? null
-                  : Border.all(color: at.ivory3, width: 1.4),
-            ),
+          JourneyFace(
+            name: partnerName,
+            image: ref.watch(partnerAvatarImageProvider),
+            size: 22,
           ),
           const SizedBox(width: 8),
           Flexible(
             child: Text(
-              text,
-              style: AtType.cap.copyWith(
-                color: finished ? at.hue(_partnerHue).deep : at.ivory3,
-              ),
+              context.l10n.todayPartnerWaitingOnYou(partnerName),
+              style: AtType.cap.copyWith(color: at.ivory2),
             ),
           ),
         ],
@@ -668,6 +774,7 @@ class _PauseStage extends StatelessWidget {
     required this.hue,
     this.object = 'letter',
     this.height = 236,
+    this.inset = 52,
   });
 
   final AtchaLove love;
@@ -675,12 +782,15 @@ class _PauseStage extends StatelessWidget {
   final String object;
   final double height;
 
+  /// The air on each side of the arch.
+  final double inset;
+
   @override
   Widget build(BuildContext context) {
     final at = context.at;
-    final h = math.min(height, MediaQuery.sizeOf(context).height * .3);
+    final h = math.min(height, MediaQuery.sizeOf(context).height * .36);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 52),
+      padding: EdgeInsets.symmetric(horizontal: inset),
       child: Stack(
         clipBehavior: Clip.none,
         children: [
@@ -729,10 +839,9 @@ class _Title extends StatelessWidget {
 
 /// A short line under a title, centred and narrow.
 class _Lead extends StatelessWidget {
-  const _Lead(this.text, {this.quiet = false});
+  const _Lead(this.text);
 
   final String text;
-  final bool quiet;
 
   @override
   Widget build(BuildContext context) => Center(
@@ -741,9 +850,7 @@ class _Lead extends StatelessWidget {
       child: Text(
         text,
         textAlign: TextAlign.center,
-        style: AtType.small.copyWith(
-          color: quiet ? context.at.ivory3 : context.at.ivory2,
-        ),
+        style: AtType.small.copyWith(color: context.at.ivory2),
       ),
     ),
   );
@@ -777,10 +884,10 @@ class _Sealed extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _Title(l10n.guideSealedTitle).atchaEntrance(),
-        const SizedBox(height: 10),
-        _Lead(l10n.guideSealedBody(partnerName)),
         const SizedBox(height: 24),
-        _PauseStage(love: AtchaLove.backrest, hue: hue),
+        // The pair fills the pause: a larger arch, so the page holds no
+        // empty band under the progress.
+        _PauseStage(love: AtchaLove.backrest, hue: hue, height: 300, inset: 28),
         const SizedBox(height: 22),
         AtFelt(
           flat: true,
@@ -790,17 +897,34 @@ class _Sealed extends ConsumerWidget {
             children: [
               JourneyFace(
                 name: partnerName,
-                hue: _partnerHue,
                 image: ref.watch(partnerAvatarImageProvider),
                 size: 38,
               ),
               const SizedBox(width: 12),
+              // Whose move it is, and under it, small, the question waiting
+              // for them.
               Expanded(
-                child: Text(
-                  prompt,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: AtType.small.copyWith(color: at.ivory),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.guideSealedTurn(
+                        turkishCase(partnerName, TurkishCase.locative),
+                      ),
+                      style: AtType.rowTitle.copyWith(color: at.ivory),
+                    ),
+                    const SizedBox(height: 2),
+                    // The question, quoted: it is theirs to answer now.
+                    Text(
+                      '“$prompt”',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AtType.cap.copyWith(
+                        color: at.ivory2,
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(width: 12),
@@ -811,10 +935,9 @@ class _Sealed extends ConsumerWidget {
         if (pending) ...[
           const SizedBox(height: 16),
           Center(
-            child: Text(
-              online ? l10n.sessionSending : l10n.sessionQueued,
-              textAlign: TextAlign.center,
-              style: AtType.cap.copyWith(color: at.ivory3),
+            child: QueuedPill(
+              label: online ? l10n.sessionSending : l10n.answerQueuedOffline,
+              offline: !online,
             ),
           ),
         ],
@@ -823,21 +946,39 @@ class _Sealed extends ConsumerWidget {
   }
 }
 
-/// Both answered: open together, then both answers side by side, keeping it,
-/// and the journey's conversation under them.
+/// Both answered: open together, then both answers side by side and the
+/// journey's conversation under them (its field is docked over "Devam", the
+/// bookmark that keeps them is in the bar).
 class _Reveal extends ConsumerStatefulWidget {
   const _Reveal({
     super.key,
-    required this.activityId,
     required this.itemId,
+    required this.activityId,
     required this.prompt,
     required this.myName,
     required this.partnerName,
     required this.hue,
+    required this.onToggleReaction,
+    required this.onTalk,
+    this.reactions,
+    this.thread,
+    this.waitingNote,
   });
 
-  /// The journey's own conversation, which opens under every revealed step.
+  /// The journey's reactions, once its conversation is open; null hides the
+  /// reaction row and the starters.
+  final List<AtchaEmojiReaction>? reactions;
+  final void Function(String emoji, bool on) onToggleReaction;
+
+  /// The speech bubble: put the cursor in the docked field.
+  final VoidCallback onTalk;
   final String activityId;
+
+  /// The journey's own conversation under the answers, once it has messages.
+  final Widget? thread;
+
+  /// Said in place of the conversation while it is not open yet.
+  final String? waitingNote;
   final String itemId;
   final String prompt;
   final String myName;
@@ -850,11 +991,20 @@ class _Reveal extends ConsumerStatefulWidget {
 
 class _RevealState extends ConsumerState<_Reveal> {
   bool _busy = false;
-  bool? _saved;
   String? _notice;
 
   AnswerController get _controller =>
       ref.read(answerControllerProvider(widget.itemId).notifier);
+
+  Future<void> _pickOther(List<AtchaEmojiReaction> reactions) async {
+    final mine = {
+      for (final r in reactions)
+        if (r.mine) r.emoji,
+    };
+    final picked = await showEmojiPicker(context, selected: mine);
+    if (picked == null) return;
+    widget.onToggleReaction(picked, !mine.contains(picked));
+  }
 
   Future<void> _open() async {
     if (_busy) return;
@@ -868,28 +1018,6 @@ class _RevealState extends ConsumerState<_Reveal> {
     if (ok) {
       unawaited(AtchaHaptics.success());
       await _controller.revealFinished();
-    }
-  }
-
-  Future<void> _toggleSave() async {
-    final next = !(_saved ?? false);
-    setState(() {
-      _saved = next;
-      _notice = null;
-    });
-    try {
-      await ref
-          .read(savedItemsRepositoryProvider)
-          .setSaved(widget.itemId, saved: next);
-      if (next) {
-        unawaited(ref.read(analyticsProvider).track(AnalyticsEvent.itemSaved));
-      }
-    } on Object catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _saved = !next;
-        _notice = mapError(e).message(context.l10n);
-      });
     }
   }
 
@@ -926,8 +1054,6 @@ class _RevealState extends ConsumerState<_Reveal> {
           const SizedBox(height: 24),
           _PauseStage(love: AtchaLove.cheers, hue: widget.hue),
           const SizedBox(height: 20),
-          _Lead(l10n.guideReadyBody, quiet: true),
-          const SizedBox(height: 18),
           Center(
             child: AtButton(
               label: l10n.guideReveal,
@@ -959,7 +1085,23 @@ class _RevealState extends ConsumerState<_Reveal> {
       answererName: me ? widget.myName : widget.partnerName,
       otherName: me ? widget.partnerName : widget.myName,
     );
-    final saved = _saved ?? false;
+    // A pick or a number is a few words: its slip is as wide as they are
+    // (never narrower than a slip), not a page of empty paper.
+    final short = item.format != AnswerFormat.text;
+    Widget slip(Widget paper, Alignment side) => short
+        ? Align(
+            alignment: side,
+            child: LayoutBuilder(
+              builder: (context, c) => ConstrainedBox(
+                constraints: BoxConstraints(
+                  minWidth: math.min(220, c.maxWidth * .9),
+                  maxWidth: c.maxWidth * .9,
+                ),
+                child: IntrinsicWidth(child: paper),
+              ),
+            ),
+          )
+        : FractionallySizedBox(alignment: side, widthFactor: .9, child: paper);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -975,24 +1117,21 @@ class _RevealState extends ConsumerState<_Reveal> {
         const SizedBox(height: 26),
         // Two slips, one over the other's foot: the first leaves a margin
         // under its words for the second to rest on.
-        FractionallySizedBox(
-          alignment: Alignment.centerLeft,
-          widthFactor: .9,
-          child: _AnswerPaper(
+        slip(
+          _AnswerPaper(
             name: widget.myName,
             image: myImage,
             hue: _meHue,
             tilt: -1.4,
             text: quote(mine.value, me: true),
-            bottomRoom: 18,
+            bottomRoom: short ? 8 : 18,
           ).atchaEntrance(),
+          Alignment.centerLeft,
         ),
         Transform.translate(
-          offset: const Offset(0, -14),
-          child: FractionallySizedBox(
-            alignment: Alignment.centerRight,
-            widthFactor: .9,
-            child: _AnswerPaper(
+          offset: Offset(0, short ? -8 : -14),
+          child: slip(
+            _AnswerPaper(
               name: widget.partnerName,
               image: partnerImage,
               hue: _partnerHue,
@@ -1000,34 +1139,36 @@ class _RevealState extends ConsumerState<_Reveal> {
               text: quote(partner.value, me: false),
               tapeAtEnd: true,
             ).atchaEntrance(index: 1),
+            Alignment.centerRight,
           ),
         ),
-        const SizedBox(height: 4),
-        Center(
-          child: AtChip(
-            saved ? l10n.guideSaved : l10n.guideSave,
-            icon: AtIcons.bookmark,
-            on: saved,
-            hue: widget.hue,
-            onPressed: _toggleSave,
+        // The result is also where you talk about it: a reaction, a starter,
+        // the journey's conversation, or (until you have answered every
+        // step) a quiet line saying when it opens.
+        if (widget.reactions case final reactions?) ...[
+          const SizedBox(height: 6),
+          RevealReactions(
+            reactions: reactions,
+            partnerName: widget.partnerName,
+            onToggle: widget.onToggleReaction,
+            onTalk: widget.onTalk,
+            onPickOther: () => unawaited(_pickOther(reactions)),
           ),
-        ),
-        if (_notice != null) ...[
-          const SizedBox(height: 8),
+          const SizedBox(height: 18),
+          RevealBridge(itemId: widget.itemId, activityId: widget.activityId),
+        ],
+        if (widget.thread case final thread?) ...[
+          const SizedBox(height: 20),
+          thread,
+        ] else if (widget.waitingNote case final note?) ...[
+          const SizedBox(height: 20),
           Text(
-            _notice!,
+            note,
+            key: const ValueKey('conversation-waiting'),
             textAlign: TextAlign.center,
-            style: AtType.cap.copyWith(color: at.ivory2),
+            style: AtType.small.copyWith(color: at.ivory2),
           ),
         ],
-        // The result is also where you talk about it: the journey's
-        // conversation, or (until you have answered every step) a quiet
-        // line saying when it opens.
-        const SizedBox(height: 24),
-        ContextualConversation(
-          activityId: widget.activityId,
-          waitingNote: l10n.convoGuideLater,
-        ),
       ],
     );
   }
@@ -1076,13 +1217,7 @@ class _AnswerPaper extends StatelessWidget {
         children: [
           Row(
             children: [
-              JourneyFace(
-                name: name,
-                hue: hue,
-                image: image,
-                size: 28,
-                onPaper: true,
-              ),
+              JourneyFace(name: name, image: image, size: 28, onPaper: true),
               const SizedBox(width: 8),
               Flexible(
                 child: Text(
@@ -1114,12 +1249,16 @@ class _Completion extends ConsumerWidget {
     required this.myName,
     required this.partnerName,
     required this.hue,
+    this.ways,
   });
 
   final GuideRun run;
   final String myName;
   final String partnerName;
   final AtHue hue;
+
+  /// The ways out, under the capsule (finished together only).
+  final Widget? ways;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -1129,19 +1268,19 @@ class _Completion extends ConsumerWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const SizedBox(height: 8),
+          const SizedBox(height: 4),
           _PauseStage(
             love: AtchaLove.cheers,
             hue: hue,
             object: 'star',
-            height: 250,
+            height: 260,
+            inset: 36,
           ).atchaEntrance(),
-          const SizedBox(height: 26),
+          const SizedBox(height: 22),
           _Title(l10n.guideDoneTitle),
-          const SizedBox(height: 12),
-          _Lead(l10n.guideDoneBody(run.revealedCount)),
-          const SizedBox(height: 34),
+          const SizedBox(height: 26),
           const CapsuleNudge(source: 'guide'),
+          if (ways != null) ...[const SizedBox(height: 28), ways!],
         ],
       );
     }
@@ -1153,8 +1292,6 @@ class _Completion extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _Title(l10n.guideWaitingTitle),
-        const SizedBox(height: 10),
-        _Lead(l10n.guideWaitingBody(partnerName)),
         const SizedBox(height: 24),
         _PauseStage(love: AtchaLove.backrest, hue: hue),
         const SizedBox(height: 22),
@@ -1166,7 +1303,6 @@ class _Completion extends ConsumerWidget {
             children: [
               JourneyFace(
                 name: partnerName,
-                hue: _partnerHue,
                 image: ref.watch(partnerAvatarImageProvider),
                 size: 38,
               ),
@@ -1203,7 +1339,6 @@ class _Completion extends ConsumerWidget {
               _DotSlot(
                 child: JourneyFace(
                   name: myName,
-                  hue: _meHue,
                   image: ref.watch(myAvatarImageProvider),
                   size: 20,
                 ),
@@ -1212,7 +1347,6 @@ class _Completion extends ConsumerWidget {
               _DotSlot(
                 child: JourneyFace(
                   name: partnerName,
-                  hue: _partnerHue,
                   image: ref.watch(partnerAvatarImageProvider),
                   size: 20,
                 ),
