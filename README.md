@@ -19,7 +19,7 @@
 > **Co-authorship and disclosure.** Atcha is the work of one person and an AI model, and this is stated first so that
 > nobody has to infer it.
 >
-> | | |
+> | Who | What |
 > | :-- | :-- |
 > | **Mehmet Selman Yılmaz** | The product: what it is for, what goes in and what comes out, the design direction, the couple the characters are drawn from, testing on real phones, every release decision. |
 > | **Claude (Anthropic)** | Most of the code, SQL, tests and documentation, and the drafts of the Turkish content, written to that direction and revised after review. |
@@ -124,6 +124,7 @@ Text scales to 200 %, and the widget tests lay the main screens out at that size
 ## Architecture
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#F7E9DC", "primaryTextColor": "#3A0F22", "primaryBorderColor": "#5B1D3A", "lineColor": "#8A5A6C", "clusterBkg": "#FFF8EC", "clusterBorder": "#E0A02B", "edgeLabelBackground": "#FFF8EC"}}}%%
 flowchart TB
   subgraph phone["Phone · Flutter"]
     UI["presentation<br/>screens, widgets"] --> N["Riverpod providers"]
@@ -308,5 +309,5 @@ docs/           architecture, security, design system, research, release notes
 | Journeys | 162 |
 | Releases so far | [`CHANGELOG.md`](CHANGELOG.md) |
 
-<sub>Inter and Fraunces are used under the SIL Open Font License. Atcha is a personal project; no licence is granted for the
+<sub>Inter and Fraunces are used under the SIL Open Font License; some small objects are Microsoft Fluent Emoji (MIT). Atcha is a personal project; no licence is granted for the
 code, the content or the illustrations.</sub>
