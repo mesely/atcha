@@ -1,0 +1,65 @@
+[
+ {
+  "year": 2017,
+  "session": null,
+  "section": "KBT",
+  "number": 13,
+  "why": "the PDF prints the stem after the A) label",
+  "stem": "Aşağıdakilerden hangisi ideal geçici kuron-köprü restorasyonlarında bulunması gereken özelliklerden biri değildir?",
+  "options": {
+   "A": "Oklüzal fonksiyonun devam ettirilmesi"
+  }
+ },
+ {
+  "year": 2017,
+  "session": null,
+  "section": "KBT",
+  "number": 45,
+  "why": "the PDF prints the stem between the first two options",
+  "stem": "Aşağıdaki hastalık gruplarının hangilerinde diş eti ve ağız mukozasında melanin pigmentasyonu gözlenir?",
+  "options": {
+   "A": "Diyabet – Herpetik gingivostomatitis",
+   "B": "Diyabet – Lökosit adezyon yetmezliği"
+  }
+ },
+ {
+  "year": 2017,
+  "session": null,
+  "section": "KBT",
+  "number": 51,
+  "why": "the PDF prints the stem between the first two options",
+  "stem": "Aşağıdakilerden hangisi medial nazal prosesten köken alır?",
+  "options": {
+   "A": "Nazolakrimal kanal",
+   "B": "Konjunktiva"
+  }
+ },
+ {
+  "year": 2013,
+  "session": "sonbahar",
+  "section": "TBT",
+  "number": 11,
+  "why": "options are small pictures of ions; read from the page image",
+  "options": {
+   "A": "Na⁺",
+   "B": "K⁺",
+   "C": "Ca²⁺",
+   "D": "Mg²⁺",
+   "E": "Cl⁻"
+  }
+ },
+ {
+  "year": 2014,
+  "session": "ilkbahar",
+  "section": "TBT",
+  "number": 11,
+  "why": "options are small pictures of ions; read from the page image",
+  "options": {
+   "A": "Na⁺",
+   "B": "K⁺",
+   "C": "Ca²⁺",
+   "D": "Mg²⁺",
+   "E": "Cl⁻"
+  }
+ }
+]

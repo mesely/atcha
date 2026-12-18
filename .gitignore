@@ -98,3 +98,7 @@ assets/board/poz/*
 tool/v120/board/content.json
 tool/v120/board/poz_images.json
 test/features/board/goldens/
+# DUS bank: official question text stays out of git (private study use)
+supabase/dus_content/
+tool/dus/work/
+tool/dus/*.pdf
