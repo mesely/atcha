@@ -1,9 +1,6 @@
 @Tags(['golden'])
 library;
 
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:atcha/design/design.dart';
 import 'package:atcha/features/board/board_data.dart';
 import 'package:atcha/features/board/board_screen.dart';
@@ -20,11 +17,9 @@ import 'board_fakes.dart';
 /// Ateş Yolu: the start, the lobby, a card on the board, the end.
 /// Goldens: `goldens/board_<name><look>.png`.
 void main() {
-  final content = BoardContent.fromJson(
-    (jsonDecode(
-      File('assets/board/board_content.json').readAsStringSync(),
-    ) as Map).cast<String, Object?>(),
-  );
+  // The goldens show the private lines, so they stay on the maker's machine.
+  if (!hasPrivateBoard) return;
+  final content = loadBoardContent();
 
   Future<void> shot(
     WidgetTester tester,

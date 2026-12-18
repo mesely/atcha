@@ -1,6 +1,6 @@
 # Competitive teardown: Paired
 
-Source: 8 App Store marketing screenshots (`couple_app_ss'/paired1-8.png`). These are **marketing composites**, not raw UI: device frames, hero cards lifted out of the frame, staged demo data ("Jessica & Mark"). Anything beyond what is visible is marked *(inferred)*.
+Source: 8 App Store marketing screenshots (`store-screenshots/paired1-8.png`). These are **marketing composites**, not raw UI: device frames, hero cards lifted out of the frame, staged demo data ("Jessica & Mark"). Anything beyond what is visible is marked *(inferred)*.
 
 ## 1. What the screenshots show
 

@@ -8,6 +8,7 @@ import '../../../app/router.dart';
 import '../../../app/top_actions.dart';
 import '../../../design/art/art.dart';
 import '../../../design/design.dart';
+import '../../board/board_data.dart';
 import '../../board/board_entry.dart';
 import '../../capsule/capsule_data.dart';
 import '../../dates/domain/important_date.dart';
@@ -86,6 +87,7 @@ class _BizSpace extends ConsumerWidget {
     final yearReview = connected
         ? ref.watch(yearInReviewProvider(false)).value
         : null;
+    final boardAllowed = ref.watch(boardAllowedProvider).value ?? false;
     final links = <Widget>[
       if (connected) ...[
         if (yearReview != null && yearReview.visible)
@@ -130,7 +132,7 @@ class _BizSpace extends ConsumerWidget {
           onPressed: () => context.push('/us/calendar'),
         ),
       ],
-      const BoardEntry(),
+      if (boardAllowed) const BoardEntry(),
     ];
 
     final top = MediaQuery.paddingOf(context).top;

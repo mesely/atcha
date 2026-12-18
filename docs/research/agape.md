@@ -1,6 +1,6 @@
 # Agapé — Competitive Teardown
 
-Source: 7 App Store marketing screenshots (`couple_app_ss'/agape1–7.png`). Marketing frames are staged; anything beyond what is rendered is marked **(inferred)**.
+Source: 7 App Store marketing screenshots (`store-screenshots/agape1–7.png`). Marketing frames are staged; anything beyond what is rendered is marked **(inferred)**.
 
 ## 1. What the screenshots show
 

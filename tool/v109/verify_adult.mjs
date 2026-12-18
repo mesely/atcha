@@ -30,7 +30,11 @@ const per = (await db.query(`select q.pack_id, q.game_type_id, count(*)::int n,
     case when q.game_type_id is null then 1 else public.daily_round_size(q.game_type_id, 'quiz') end want
   from public.questions q left join public.game_types g on g.id = q.game_type_id
   where q.pack_id in ('arzu','cesur_gece') and q.is_active and (g.id is null or g.is_active) group by 1, 2`)).rows;
-for (const p of per) assert.ok(p.n >= p.want, `${p.pack_id}/${p.game_type_id}: ${p.n}`);
+// 1.4: a family short of a full round is never drawn; each pack keeps at least three that can fill one.
+for (const id of ['arzu', 'cesur_gece']) {
+  const ok = per.filter((p) => p.pack_id === id && p.game_type_id && p.n >= p.want);
+  assert.ok(ok.length >= 3, `${id}: only ${ok.map((p) => p.game_type_id)} can fill a round`);
+}
 assert.equal(per.filter((p) => p.game_type_id).length, 10, 'the five warm-up games in each pack');
 assert.equal(per.filter((p) => !p.game_type_id).length, 2, 'daily questions in each pack');
 

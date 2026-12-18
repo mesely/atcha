@@ -1,6 +1,6 @@
 # Competitive teardown: Between
 
-Source: 8 App Store marketing screenshots (`couple_app_ss'/between1–8.jpg`). These are marketing renders on an older Android frame with 2017-era data, so they show **intended positioning** more than the live UI. Anything marked *(inferred)* is not directly visible.
+Source: 8 App Store marketing screenshots (`store-screenshots/between1–8.jpg`). These are marketing renders on an older Android frame with 2017-era data, so they show **intended positioning** more than the live UI. Anything marked *(inferred)* is not directly visible.
 
 ## 1. Positioning in one line
 A **private messenger for two**, with a couple-themed utility drawer around it: anniversary counter, photo story/albums, shared calendar, notes. 3 of 8 screenshots sell chat and stickers. Chat is the product, the rest supports it.

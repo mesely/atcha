@@ -5,7 +5,11 @@
   assets/board/board_content.json                             (the texts, for the app)
 from the one source, so the server and the app always agree on ids.
 
-usage: build_board.py [--check]
+The source and the pictures are private (.gitignore): a clone without them has nothing to build, and --check says so
+and passes. --sample writes test/features/board/sample_content.json, the same board (kinds, decks, ids, points)
+with placeholder lines, which the tests and tool/v120/verify_board.mjs use there.
+
+usage: build_board.py [--check | --sample]
 """
 import json, re, sys
 from pathlib import Path
@@ -15,6 +19,7 @@ SRC = ROOT / 'tool/v120/board/content.json'
 SQL = ROOT / 'supabase/migrations/20261111000400_v120_board_cards.sql'
 POZ = ROOT / 'assets/board/poz'
 ASSET = ROOT / 'assets/board/board_content.json'
+SAMPLE = ROOT / 'test/features/board/sample_content.json'
 
 KINDS = {'start', 'rest', 'cage', 'gocage', 'deck', 'task', 'again', 'back', 'forward', 'swap'}
 DECKS = {'ates': 48, 'soru': 40, 'cesaret': 40, 'poz': 400, 'final': 8}
@@ -89,7 +94,25 @@ def lit(v):
     return 'null' if v is None else "'" + str(v).replace("'", "''") + "'"
 
 
+def sample(c):
+    keep = ('idx', 'kind', 'deck', 'steps', 'alev', 'icon', 'hue', 'target')
+    names = {'start': 'Başlangıç', 'cage': 'Kafes', 'rest': 'Mola', 'gocage': 'Kafese git'}
+    n = iter(range(1, 10_000))
+    out = {'squares': [{**{k: s[k] for k in keep if k in s}, 'title': names.get(s['kind'], f"Kare {s['idx']}"),
+                        'text': f"Örnek kare {s['idx']}: {{active}} ve {{partner}} birlikte bir an seçer."} for s in c['squares']],
+           'decks': {}}
+    for d, cards in c['decks'].items():
+        out['decks'][d] = [{**{k: x[k] for k in ('id', 'alev', 'sip', 'image') if k in x},
+                            **({} if d == 'poz' else {'text': f"Örnek kart {next(n)}: {{active}}, {{partner}} için bir cümle kurar."}),
+                            **({'alt': f"Örnek seçenek {next(n)}: {{active}} bir şarkı açar."} if 'alt' in x else {})}
+                           for x in cards]
+    return out
+
+
 def main():
+    if not SRC.is_file():
+        print('board content is private and not in this clone: nothing to check')
+        return
     c = json.loads(SRC.read_text())
     p = problems(c)
     print(f"squares {len(c['squares'])}; " + ', '.join(f'{d} {len(c["decks"].get(d, []))}' for d in DECKS))
@@ -97,6 +120,10 @@ def main():
         print('\n'.join(p), file=sys.stderr)
         sys.exit(1)
     if '--check' in sys.argv:
+        return
+    if '--sample' in sys.argv:
+        SAMPLE.write_text(json.dumps(sample(c), ensure_ascii=False, separators=(',', ':')) + '\n')
+        print('wrote', SAMPLE.relative_to(ROOT))
         return
     rows = ',\n'.join(f"  ({s['idx']}, {lit(s['kind'])}, {lit(s.get('deck'))}, {s.get('steps') or 'null'}, {s.get('alev') or 0})"
                       for s in c['squares'])

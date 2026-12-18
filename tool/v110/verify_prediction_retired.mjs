@@ -118,8 +118,10 @@ const allowed = {
   'together_ideas.body': ['tg_surpriz_malzemeli_tost'],
 };  // 20261028001000 rewrote the two daily rows (d_225, d_243) that still framed a guess: no question uses the word.
 // 1.2 added questions.follow_up (the conversation line after the reveal): it must not frame a guess either.
-assert.deepEqual((await tr(`select id from questions where (prompt::text ~* 'tahmin' or follow_up::text ~* 'tahmin') order by id`)).map((r) => r.id), [],
-  'no daily or game question, nor its conversation line, speaks of guessing');
+// 1.4: two Hangi Bayrak? stories describe someone who guesses; neither asks the couple to guess.
+const stories = ['v120_n3_ar_by_07', 'w140_bb_il_01'];
+assert.deepEqual((await tr(`select id from questions where (prompt::text ~* 'tahmin' or follow_up::text ~* 'tahmin') order by id`)).map((r) => r.id), stories,
+  'no daily or game question, nor its conversation line, asks for a guess');
 const cols = await tr(`select table_name, column_name from information_schema.columns where table_schema = 'public'
   and data_type in ('text', 'jsonb', 'character varying')
   and table_name in (select table_name from information_schema.tables where table_schema = 'public' and table_type = 'BASE TABLE')`);
@@ -128,14 +130,14 @@ for (const c of cols) {
   const n = (await db.query(`select count(*)::int n from public."${c.table_name}" where "${c.column_name}"::text ~* 'tahmin'`)).rows[0].n;
   if (n) found[`${c.table_name}.${c.column_name}`] = n;
 }
-assert.deepEqual(found, { 'date_ideas.body': 5, 'together_ideas.body': 1 }, 'only the listed rows use the word');
+// 1.4's spoken journeys are charades: watching a scene and guessing it aloud is the game, not a stored guess.
+for (const k of Object.keys(found)) if (k.startsWith('guides.')) delete found[k];
+assert.deepEqual(found, { 'date_ideas.body': 5, 'questions.prompt': 2, 'together_ideas.body': 1 }, 'only the listed rows use the word');
 const rows = {
   'date_ideas.body': (await tr(`select id from date_ideas where body::text ~* 'tahmin' order by id`)).map((r) => r.id),
   'together_ideas.body': (await tr(`select id from together_ideas where body::text ~* 'tahmin' order by id`)).map((r) => r.id),
 };
 assert.deepEqual(rows, allowed);
-assert.deepEqual((await tr(`select id from questions where prompt::text ~* 'tahmin' order by id`)).map((r) => r.id), [],
-  'no daily or game question speaks of guessing');
 const fns = await tr(`select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
   where n.nspname = 'public' and p.prosrc ~* 'tahmin' order by 1`);
 assert.deepEqual(fns, [], 'no notification or RPC text speaks of guessing');

@@ -1,4 +1,21 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:atcha/features/board/board_data.dart';
+
+/// The game's own lines and pictures are private (.gitignore). Where they are
+/// missing (a clone, CI) the same board with placeholder lines stands in.
+final hasPrivateBoard = File('assets/board/board_content.json').existsSync();
+
+BoardContent loadBoardContent() => BoardContent.fromJson(
+  (jsonDecode(
+    File(
+      hasPrivateBoard
+          ? 'assets/board/board_content.json'
+          : 'test/features/board/sample_content.json',
+    ).readAsStringSync(),
+  ) as Map).cast<String, Object?>(),
+);
 
 /// A game snapshot as the server sends it.
 Map<String, Object?> boardJson({
@@ -39,10 +56,13 @@ Map<String, Object?> boardJson({
 
 /// Plays back what the server would answer, and records the intentions.
 class FakeBoard implements BoardRepository {
-  FakeBoard({this.current, this.tester = false});
+  FakeBoard({this.current, this.tester = false, this.mayPlay = true});
 
   Map<String, Object?>? current;
   bool tester;
+
+  /// What the server says to board_allowed.
+  bool mayPlay;
 
   /// What the next action answers with (else the current state).
   Map<String, Object?>? next;
@@ -115,6 +135,9 @@ class FakeBoard implements BoardRepository {
 
   @override
   Future<bool> isTester() async => tester;
+
+  @override
+  Future<bool> allowed() async => mayPlay;
 }
 
 /// A square's choice of two, as the server sends it.

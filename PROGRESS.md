@@ -1334,7 +1334,7 @@ reach **≥ 1.10 × the best competitor's score** (capped at the category weight
 where Atcha already leads, aim for **full points**. Store review, real-device
 checks, test data on a phone and iOS builds are **out of scope for now** (owner
 instruction): no points are claimed for them and no work waits on them.
-Executable instructions: `prompt.md` (repo root). Rubric and competitor
+Executable instructions: `docs/1.0.3_BRIEF.md` (repo root). Rubric and competitor
 evidence: `docs/1.0.3_COMPETITIVE_RESEARCH.md`.
 
 ### Scores and targets (honest baseline 10 Oct 2026)
@@ -1357,7 +1357,7 @@ evidence: `docs/1.0.3_COMPETITIVE_RESEARCH.md`.
 | **Total** | **71** | Paired 74 | **≥ 98** (minimum 81.4 = 1.1 × 74) | |
 
 A category's target counts as reached only when every acceptance criterion for
-that category in `prompt.md` is met **and** proven (test, render, or hosted
+that category in `docs/1.0.3_BRIEF.md` is met **and** proven (test, render, or hosted
 probe). Self-scoring without that proof is not allowed.
 
 ### Already done toward these targets (and to what extent)
@@ -1378,7 +1378,7 @@ probe). Self-scoring without that proof is not allowed.
 | Accessibility | 2× text renders, semantics, contrast tests | New surfaces need the same |
 | Premium | 72 h couple preview, free plan, history never locked | Paywall does not show the new value (evidence, journeys, widget) |
 
-`prompt.md` holds the exact work items, file paths, data model, acceptance
+`docs/1.0.3_BRIEF.md` holds the exact work items, file paths, data model, acceptance
 criteria, verification and delivery steps.
 
 ## Production release 1.0.3 (build 10) — 2026-10-10
@@ -2404,7 +2404,7 @@ release `ef2cb08`. All three are pushed; the documentation checkpoint follows.
 # ATCHA — progress checkpoint
 
 _Last updated: 2026-10-08 (quality pass delivered; Firebase blocker above); previously 2026-10-04 (final MVP production pass; see its section below, "MVP" and `docs/mvp-release.md`). Branch: `claude/funny-davinci-32y33k` (authoritative). The parallel release-candidate line `codex/release-candidate-finish` (21 commits on `63a1a55`) is merged into it; the records below from that line describe its own tree before the merge, and the merged tree is re-verified in "Merged verification" below._
-The full brief is in `prompt.md`. Binding contracts: `docs/architecture.md`, `docs/design-system.md`, `docs/research/synthesis.md`.
+The full brief is in `docs/1.0.3_BRIEF.md`. Binding contracts: `docs/architecture.md`, `docs/design-system.md`, `docs/research/synthesis.md`.
 
 ## Historical takeover checkpoint — superseded by quality pass above
 

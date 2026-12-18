@@ -219,12 +219,13 @@ assert.equal((await db.query(`select public.season_rank(array['mevsim:yaz'], dat
 assert.equal((await db.query(`select public.season_rank('{}', date '2027-01-10') r`)).rows[0].r, 1);
 assert.equal((await db.query(`select public.season_rank(array['ozel:bayram'], date '2027-03-10') r`)).rows[0].r, 0);
 
-step = 'Locked date ideas: covers for a free couple only';
-// ── Locked date ideas: covers for a free couple only ─────────────────────────
+step = 'No locked date ideas';
+// ── No locked date ideas ─────────────────────────
 assert.deepEqual(await one(A, 'select public.locked_date_ideas() l'), [], 'preview = Atcha+');
 await db.exec(`update couples set preview_expires_at = now() - interval '1 minute', preview_started_at = now() - interval '4 days' where id = '${couple}'`);
 const locked = await one(A, 'select public.locked_date_ideas() l');
-assert.ok(locked.length > 0 && locked.every((d) => d.body === undefined && d.title.tr));
+// 1.4 removed Atcha+: nothing is locked, with or without a preview.
+assert.deepEqual(locked, [], 'no date idea is locked');
 
 
 step = 'together duel';

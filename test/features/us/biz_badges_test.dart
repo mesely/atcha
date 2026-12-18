@@ -1,4 +1,5 @@
 import 'package:atcha/app/router.dart';
+import 'package:atcha/features/board/board_data.dart';
 import 'package:atcha/features/us/presentation/us_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,6 +21,7 @@ void main() {
   Future<void> pumpBiz(
     WidgetTester tester, {
     Map<String, int> together = const {},
+    bool board = false,
   }) async {
     visited = [];
     router = GoRouter(
@@ -38,13 +40,16 @@ void main() {
     addTearDown(router.dispose);
     await pumpUs(
       tester,
-      overrides: usOverrides(
-        session: UsFixtures.richSession(),
-        repository: FakeUsRepository(),
-        prefs: await testPrefs(),
-        packs: FakePackCatalogRepository(catalog: PlayShowcase.packCatalog())
-          ..together = together,
-      ),
+      overrides: [
+        boardAllowedProvider.overrideWith((ref) async => board),
+        ...usOverrides(
+          session: UsFixtures.richSession(),
+          repository: FakeUsRepository(),
+          prefs: await testPrefs(),
+          packs: FakePackCatalogRepository(catalog: PlayShowcase.packCatalog())
+            ..together = together,
+        ),
+      ],
       child: Router.withConfig(config: router),
     );
   }
@@ -113,7 +118,7 @@ void main() {
 
   testWidgets('no topic begun yet: no shelf at all', (tester) async {
     await pumpBiz(tester);
-    await scrollTo(tester, 'board-entry');
+    await scrollTo(tester, 'biz-calendar');
     expect(key('biz-badges'), findsNothing);
     expect(find.text('Rozetlerimiz'), findsNothing);
   });
@@ -121,11 +126,18 @@ void main() {
   testWidgets('Atchapoly is a quiet row in Biz that opens the board', (
     tester,
   ) async {
-    await pumpBiz(tester);
+    await pumpBiz(tester, board: true);
     await scrollTo(tester, 'board-entry');
     expect(find.text('Atchapoly'), findsOneWidget);
     await tester.tap(key('board-entry'));
     await tester.pumpAndSettle();
     expect(visited, [Routes.board]);
+  });
+
+  testWidgets('Atchapoly is nowhere for a couple off the list', (tester) async {
+    await pumpBiz(tester);
+    await scrollTo(tester, 'biz-calendar');
+    expect(key('board-entry'), findsNothing);
+    expect(find.text('Atchapoly'), findsNothing);
   });
 }

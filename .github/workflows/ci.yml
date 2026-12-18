@@ -63,19 +63,23 @@ jobs:
           npm init -y >/dev/null
           npm install --no-audit --no-fund @electric-sql/pglite@0.2.17
           cd "$GITHUB_WORKSPACE"
-          ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v105/verify.mjs
-          ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v108/verify.mjs
-          ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v109/verify.mjs
-          ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v109/verify_adult.mjs
-          ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v109/verify_bonds.mjs
-          ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v110/verify_today.mjs
-          ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v110/verify_talk.mjs
-          ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v110/verify_monthly.mjs
-          ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v110/verify_prediction_retired.mjs
-          ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v112/verify_content.mjs
-          ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v120/verify.mjs
-          ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v120/verify_n4.mjs
-          ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite" node tool/v120/verify_board.mjs
+          export ATCHA_PGLITE="$RUNNER_TEMP/pg/node_modules/@electric-sql/pglite"
+          node tool/v105/verify.mjs
+          node tool/v108/verify.mjs
+          node tool/v109/verify.mjs
+          node tool/v109/verify_adult.mjs
+          node tool/v109/verify_bonds.mjs
+          node tool/v110/verify_today.mjs
+          node tool/v110/verify_talk.mjs
+          node tool/v110/verify_monthly.mjs
+          node tool/v110/verify_prediction_retired.mjs
+          node tool/v112/verify_content.mjs
+          node tool/v120/verify.mjs
+          node tool/v120/verify_n4.mjs
+          node tool/v120/verify_board.mjs
+          node tool/v140/verify_pack_lines.mjs
+          node tool/v140/verify_warmup_formats.mjs
+          node tool/v140/verify_memories_capsule.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

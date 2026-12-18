@@ -11,6 +11,7 @@ import '../../core/realtime/broadcast_channels.dart';
 import '../../core/supabase/failure.dart';
 import '../../core/supabase/supabase_providers.dart';
 import '../play/presentation/play_format.dart' show TurkishCase, turkishCase;
+import '../session/presentation/session_controller.dart';
 
 /// Ateş Yolu (1.2): an original adults-only roll-and-move board game for the
 /// two partners, played live on two phones. The server owns the game (seats,
@@ -288,6 +289,9 @@ abstract interface class BoardRepository {
   Future<BoardGame> leave(String game);
   Future<BoardGame> join(String game);
   Future<bool> isTester();
+
+  /// Whether this couple is on the server's list for the game.
+  Future<bool> allowed();
 }
 
 class SupabaseBoardRepository implements BoardRepository {
@@ -355,11 +359,25 @@ class SupabaseBoardRepository implements BoardRepository {
       return false;
     }
   }
+
+  @override
+  Future<bool> allowed() async =>
+      await _client.rpc<Object?>('board_allowed') == true;
 }
 
 final boardRepositoryProvider = Provider<BoardRepository>(
   (ref) => SupabaseBoardRepository(ref.watch(supabaseClientProvider)),
 );
+
+/// Atchapoly is private: shown only when the server says this couple may play
+/// (board_allowed). Unknown, offline or refused all read as no; the server
+/// refuses everyone else's calls whatever the app shows.
+final boardAllowedProvider = FutureProvider.autoDispose<bool>((ref) async {
+  // Wait for the session: a link can open the board before it is in.
+  final session = await ref.watch(sessionProvider.future);
+  if (session?.isConnected != true) return false;
+  return ref.read(boardRepositoryProvider).allowed();
+}, retry: (_, _) => null);
 
 /// A fresh request id for each tap (the server ignores the same id twice).
 String boardRequestId() {

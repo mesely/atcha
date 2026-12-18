@@ -9,7 +9,7 @@ import '../design/design.dart';
 import '../features/auth/presentation/sign_in_screen.dart';
 import '../features/auth/presentation/verify_code_screen.dart';
 import '../features/auth/presentation/welcome_screen.dart';
-import '../features/board/board_screen.dart';
+import '../features/board/board_entry.dart';
 import '../features/capsule/capsule_screen.dart';
 import '../features/couple/presentation/connect_screen.dart';
 import '../features/couple/presentation/connected_moment.dart';
@@ -500,7 +500,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: Routes.board,
-        pageBuilder: (context, state) => _page(state, const BoardScreen()),
+        pageBuilder: (context, state) => _page(state, const BoardDoor()),
       ),
       GoRoute(
         path: '/play/solo/:game',

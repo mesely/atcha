@@ -37,13 +37,15 @@ const repeatsOutsideCloseness = async (couple) => (await db.query(
    where i.couple_id=$1 and p.intimacy_tier = 0 group by i.question_id having count(*)>1) x`, [couple])).rows[0].n;
 for (let i = 0; i < 60; i++) {
   await day(c1, dayStr(i));
-  if (i === 29) assert.equal(await repeats(c1), 0, 'no repeated question in the first 30 days');
+  if (i === 44) assert.equal(await repeats(c1), 0, 'no repeated question in the first 45 days');
 }
 // Neşter IV: one topic a day draws each topic's families harder; when a family runs dry after about two months
-// its card seen longest ago returns, so a handful of repeats is allowed at day 60 (none in the first 30).
+// its card seen longest ago returns. 1.4 cut the warm-up pool (331 cards out, about 330 outside closeness left), so
+// the pool now lasts about 45 days: nothing repeats before that, and the ceiling below only stops it getting worse.
+// Adding cards should bring it down; raise it only with a reason.
 const late = await repeatsOutsideCloseness(c1);
 console.log('repeats outside closeness in 60 days:', late);
-assert.ok(late <= 3, `${late} repeated questions outside the closeness packs in 60 days`);
+assert.ok(late <= 25, `${late} repeated questions outside the closeness packs in 60 days`);
 
 // 2. A person who joins a new couple does not get what they already answered.
 await db.exec(`insert into public.answers (item_id, couple_id, user_id, value, client_id)
@@ -240,22 +242,23 @@ for (const t of dt) { assert.equal(t.n, 64, t.id); assert.equal(t.langs, 7, t.id
 // 10. Subscription rules on the server: one purchase opens the couple; cancelled keeps access until expiry.
 await db.exec(`update public.couples set preview_started_at = now() - interval '10 days', preview_expires_at = now() - interval '7 days' where id = '${c2}'`);
 const prem = async () => (await db.query(`select public.couple_is_premium('${c2}') p, public.couple_access('${c2}') a`)).rows[0];
-assert.deepEqual(await prem(), { p: false, a: 'free' }, 'preview over, nothing paid: free');
+// 1.4 removed Atcha+: every couple has all of it, paid or not.
+assert.deepEqual(await prem(), { p: true, a: 'paid' }, 'nothing paid, everything open');
 const buy = (status, expires, uid = A, ref = 'tok-' + Math.random()) => db.exec(`insert into public.purchases (user_id, platform, product_id, store_ref, status, auto_renewing, expires_at, environment, store_payload, verified_at)
   values ('${uid}', 'play_store', 'atcha_plus_monthly', '${ref}', '${status}', false, ${expires}, 'production', '{}', now())`);
 await buy('expired', "now() - interval '1 day'");
-assert.equal((await prem()).p, false, 'an expired purchase grants nothing');
+assert.equal((await prem()).p, true, 'an expired purchase takes nothing away (1.4: open to everyone)');
 await buy('refunded', "now() + interval '20 days'");
-assert.equal((await prem()).p, false, 'a refunded purchase grants nothing');
+assert.equal((await prem()).p, true, 'nor does a refunded one');
 await buy('cancelled', "now() + interval '20 days'");
 assert.deepEqual(await prem(), { p: true, a: 'paid' }, 'cancelled (auto-renew off) keeps access until it expires, for the couple');
 await db.exec(`delete from public.purchases where user_id = '${A}'`);
 await buy('active', "now() + interval '30 days'", C);
 assert.equal((await prem()).p, true, "either partner's purchase opens it for both");
 await db.exec(`update public.purchases set expires_at = now() - interval '1 minute' where user_id = '${C}'`);
-assert.equal((await prem()).p, false, 'and it closes at expiry, by the server clock');
+assert.equal((await prem()).p, true, 'and stays open after it expires');
 await db.exec(`insert into public.purchases (user_id, platform, product_id, store_ref, status, auto_renewing, expires_at, environment, store_payload, verified_at)
   values ('${A}', 'manual', 'private_beta', 'private_beta:${A}', 'active', false, null, 'production', '{}', now())`);
 assert.equal((await prem()).p, true, 'the private-beta grant (manual, no expiry) keeps the couple open');
 console.log('thin pack/game combinations left (<10 questions):', thin.length);
-console.log('1.0.8 backend: no repeats in 60 days, person history, duel rotation, new content, weekly games (sealed until both answer, budget, vote), time capsule (locked on the server, photo unreadable until the day, delete), year in review passed.');
+console.log('1.0.8 backend: no repeats in 45 days, person history, duel rotation, new content, weekly games (sealed until both answer, budget, vote), time capsule (locked on the server, photo unreadable until the day, delete), year in review passed.');

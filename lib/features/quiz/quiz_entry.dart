@@ -86,8 +86,11 @@ class _QuizInviteListenerState extends ConsumerState<QuizInviteListener> {
     unawaited(_sub?.cancel());
     // Ateş Yolu's call arrives the same way.
     unawaited(_board?.cancel());
-    _board = ref.read(boardSignalProvider).invites(couple).listen((_) {
-      if (!mounted) return;
+    _board = ref.read(boardSignalProvider).invites(couple).listen((_) async {
+      final allowed = await ref
+          .read(boardAllowedProvider.future)
+          .catchError((Object _) => false);
+      if (!allowed || !mounted) return;
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
         SnackBar(
           key: const ValueKey('board-invite-arrived'),

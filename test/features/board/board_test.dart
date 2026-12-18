@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:atcha/design/design.dart';
@@ -42,18 +41,10 @@ Future<void> pumpBoard(
   }
 }
 
-final _content = BoardContent.fromJson(
-  (jsonDecode(
-    File('assets/board/board_content.json').readAsStringSync(),
-  ) as Map).cast<String, Object?>(),
-);
+final _content = loadBoardContent();
 
 void main() {
-  final content = BoardContent.fromJson(
-    (jsonDecode(
-      File('assets/board/board_content.json').readAsStringSync(),
-    ) as Map).cast<String, Object?>(),
-  );
+  final content = loadBoardContent();
 
   group('the content the app shows', () {
     test('40 squares with the corners, every deck, unique ids', () {
@@ -75,7 +66,9 @@ void main() {
       }
       for (final c in content.cards.values.where((c) => c.deck == 'poz')) {
         expect(c.text, isEmpty, reason: 'a position is a picture only');
-        expect(File(c.image!).existsSync(), isTrue, reason: c.image);
+        if (hasPrivateBoard) {
+          expect(File(c.image!).existsSync(), isTrue, reason: c.image);
+        }
       }
       for (final s in content.squares.where((s) => s.kind == 'deck')) {
         expect(['ates', 'soru', 'cesaret', 'poz'], contains(s.deck));

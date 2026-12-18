@@ -3,7 +3,8 @@
 //
 // What it proves
 //   * content: 40 squares with the four corners, every deck, ids the app asset also has;
-//   * one phone: any couple opens a local game, the opener plays both seats, the partner joins to play on two
+//   * private: only couples with both partners on board_players open, read or move anything; clients cannot touch the list;
+//   * one phone: a listed couple opens a local game, the opener plays both seats, the partner joins to play on two
 //     phones (then each phone only its own seat);
 //   * access: a lone user, another couple, and a non-tester asking for test
 //     mode are all refused; RLS shows a game only to its two players;
@@ -53,7 +54,8 @@ const [X] = await mk(3, true);
 const T = U(90);
 await db.exec(`insert into auth.users (id, email) values ('${T}', 'tester@board.test');
   insert into public.profiles (id, display_name, locale) values ('${T}','T','tr') on conflict (id) do nothing;
-  insert into public.board_testers (user_id) values ('${T}');`);
+  insert into public.board_testers (user_id) values ('${T}');
+  insert into public.board_players (user_id) values ('${T}'), ('${A}'), ('${B}'), ('${F}'), ('${Fb}');`);
 
 // ─── content ───
 const sq = await q(`select idx, kind, deck, steps, alev from board_squares order by idx`);
@@ -61,7 +63,9 @@ assert.equal(sq.length, 40, '40 squares');
 assert.deepEqual([0, 10, 20, 30].map((i) => sq[i].kind), ['start', 'cage', 'rest', 'gocage']);
 const decks = Object.fromEntries((await q(`select deck, count(*)::int n from board_cards where is_active group by deck`)).map((r) => [r.deck, r.n]));
 for (const d of ['ates', 'soru', 'cesaret', 'poz', 'final']) assert.ok(decks[d] > 0, `deck ${d}`);
-const asset = JSON.parse(fs.readFileSync(new URL('../../assets/board/board_content.json', import.meta.url)));
+// The game's own lines are private (.gitignore); a clone checks the placeholder board with the same ids.
+const own = new URL('../../assets/board/board_content.json', import.meta.url);
+const asset = JSON.parse(fs.readFileSync(fs.existsSync(own) ? own : new URL('../../test/features/board/sample_content.json', import.meta.url)));
 const assetIds = new Set(Object.values(asset.decks).flat().map((c) => c.id));
 for (const r of await q(`select id from board_cards where is_active`)) assert.ok(assetIds.has(r.id), `card ${r.id} in the app asset`);
 assert.deepEqual(asset.squares.map((s) => s.kind), sq.map((s) => s.kind), 'the app and the server agree on every square');
@@ -82,7 +86,35 @@ assert.deepEqual(asset.squares.map((s) => s.kind), sq.map((s) => s.kind), 'the a
 }
 
 // ─── access ───
-// one phone: any connected couple (no intimate pack needed); the opener plays both seats until the partner joins
+// private: only the couples on board_players, and only with both partners on it
+const allowed = async (u) => (await asClient(u, `select public.board_allowed() ok`))[0].ok;
+assert.deepEqual([await allowed(A), await allowed(B), await allowed(T), await allowed(X)], [true, true, true, false],
+  'the listed couple and the tester, nobody else');
+await as(X);
+await rejects(q(`select public.board_open() j`), /forbidden/, 'a couple off the list cannot open a game');
+await rejects(q(`select public.board_open(true) j`), /forbidden/, 'nor a test game');
+assert.equal((await q(`select public.board_state() j`))[0].j, null, 'and sees none');
+assert.equal((await q(`select count(*)::int n from board_games`))[0].n, 0, 'nothing was written');
+await db.exec(`insert into public.board_players (user_id) values ('${X}')`);
+assert.equal(await allowed(X), false, 'one listed partner is not enough');
+await as(X);
+await rejects(q(`select public.board_open() j`), /forbidden/, 'both partners or nobody');
+await db.exec(`delete from public.board_players where user_id = '${X}'`);
+for (const sql of [`insert into board_players (user_id) values ('${X}')`, `select * from board_players`, `delete from board_players`]) {
+  await rejects(asClient(X, sql), /permission denied/, 'no client touches the list');
+}
+{
+  // a game in progress stops the moment a partner leaves the list
+  await as(A);
+  const live = (await q(`select public.board_open() j`))[0].j;
+  await db.exec(`delete from public.board_players where user_id = '${B}'`);
+  await rejects(q(`select public.board_ready($1, true, 'a') j`, [live.id]), /forbidden/, 'off the list: no move');
+  assert.equal((await q(`select public.board_state() j`))[0].j, null, 'and no reading');
+  assert.equal((await asClient(A, `select count(*)::int n from board_games`))[0].n, 0, 'nor through the table');
+  await db.exec(`insert into public.board_players (user_id) values ('${B}')`);
+  await q(`select public.board_leave($1) j`, [live.id]);
+}
+// one phone: any listed couple (no intimate pack needed); the opener plays both seats until the partner joins
 await as(F);
 await rejects(q(`select public.board_open(true) j`), /forbidden/, 'test mode only for testers');
 {

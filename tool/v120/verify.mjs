@@ -27,7 +27,7 @@ for (const id of RETIRED) assert.equal(games[id].is_active, false, `${id} is ret
 assert.equal(games.red_green.is_active, true);
 assert.equal(games.red_green.title.tr, 'Hangi Bayrak?');
 assert.deepEqual([games.red_green.round_size, games.fark_ettim.round_size, games.merdiven.round_size,
-  games.hizli_tur.round_size, games.who_more.round_size], [3, 2, 3, 4, 3]);
+  games.hizli_tur.round_size, games.who_more.round_size], [3, 3, 2, 4, 3]); // 1.4: hearts 3, ladders 2
 assert.equal(games.red_green.category, 'quiz', 'Hangi Bayrak? can be the warm-up');
 assert.ok(Object.values(games).filter((g) => g.is_active).every((g) => g.round_size <= 5), 'no five-card round but Hızlı Tur');
 // (the Neşter III bank migration retires the option families' questions; before it is built only the old four)
@@ -52,7 +52,14 @@ const missing = await q(`select q.id, e from questions q, unnest(q.evidence_ids)
 assert.equal(missing.length, 0, `evidence ids outside the ledger: ${missing.slice(0, 5).map((r) => r.id + ':' + r.e)}`);
 const thin = await q(`select q.pack_id, q.game_type_id, count(*)::int n, g.round_size from questions q join game_types g on g.id = q.game_type_id
   where q.is_active and g.is_active group by 1, 2, g.round_size having count(*) < g.round_size`);
-assert.equal(thin.length, 0, `families that cannot fill a round: ${JSON.stringify(thin)}`);
+// 1.4: a family short of a full round stays out of the draw (topic_fresh >= daily_round_size), so what matters is that
+// every topic still has games to draw from.
+const fillable = await q(`select p.id, count(*) filter (where x.n >= x.want)::int games from content_packs p join (
+    select q.pack_id, q.game_type_id, count(*)::int n, public.daily_round_size(q.game_type_id, 'quiz') want
+    from questions q join game_types g on g.id = q.game_type_id where q.is_active and g.is_active group by 1, 2) x on x.pack_id = p.id
+  where p.is_active group by p.id`);
+console.log('families short of a full round (never drawn):', thin.length, '| fewest playable games in a topic:', Math.min(...fillable.map((r) => r.games)));
+assert.ok(fillable.every((r) => r.games >= 2), `topics with fewer than two playable games: ${JSON.stringify(fillable.filter((r) => r.games < 2))}`);
 const yan = (await q(`select is_premium, intimacy_tier, requires_intimate from content_packs where id = 'yanimda'`))[0];
 assert.deepEqual([yan.is_premium, yan.intimacy_tier, yan.requires_intimate], [false, 0, false]);
 const yanN = (await q(`select count(*)::int n from questions where pack_id = 'yanimda' and is_active`))[0].n;
@@ -99,10 +106,10 @@ for (const [name, c] of Object.entries(CONFIGS)) {
 const ladderPack = (await q(`select pack_id from questions where is_active and game_type_id = 'merdiven' and pack_id not in ('yakinlik','arzu','cesur_gece')
   group by 1 having count(distinct depth) >= 3 order by count(*) desc limit 1`))[0]?.pack_id;
 if (ladderPack) {
-  const picks = await q(`(select id, depth from questions where is_active and game_type_id = 'merdiven' and pack_id = $1 and depth = 3 order by id limit 2)
-    union all (select id, depth from questions where is_active and game_type_id = 'merdiven' and pack_id = $1 and depth = 2 order by id limit 2)
+  const picks = await q(`(select id, depth from questions where is_active and game_type_id = 'merdiven' and pack_id = $1 and depth = 3 order by id limit 1)
+    union all (select id, depth from questions where is_active and game_type_id = 'merdiven' and pack_id = $1 and depth = 2 order by id limit 1)
     union all (select id, depth from questions where is_active and game_type_id = 'merdiven' and pack_id = $1 and depth = 1 order by id limit 1)`, [ladderPack]);
-  assert.equal(picks.length, 5);
+  assert.equal(picks.length, 3);
   await db.exec(`begin;
     insert into activities (id, couple_id, kind, game_type_id, pack_id) values ('50000000-0000-0000-0000-000000000001', '${C(1)}', 'game', 'merdiven', '${ladderPack}');
     ${picks.map((p, i) => `select public.add_item('50000000-0000-0000-0000-000000000001', '${C(1)}', ${i}, '${p.id}', 'match', false);`).join('\n')}
@@ -111,7 +118,7 @@ if (ladderPack) {
     where i.activity_id = '50000000-0000-0000-0000-000000000001' order by i.position`);
   const depths = order.map((r) => r.depth);
   assert.deepEqual(depths, [...depths].sort((x, y) => x - y), `Merdiven not in depth order: ${depths}`);
-  assert.deepEqual(order.map((r) => r.position), [0, 1, 2, 3, 4]);
+  assert.deepEqual(order.map((r) => r.position), [0, 1, 2]);
   console.log('Merdiven', ladderPack, 'added', picks.map((p) => p.depth).join(','), '-> stored', depths.join(','));
 } else {
   console.log('Merdiven: no topic has three depths yet (content not built)');
@@ -183,7 +190,7 @@ assert.ok(sizes.every((r) => ['hizli_tur', 'who_more', 'red_green', 'fark_ettim'
 assert.equal(sizes.filter((r) => r.slot === 'game').length, 0, 'the day has no game slot any more');
 const freeAccess = (await q(`select public.today_access($1, current_date) j`, [C(2)]))[0].j;
 assert.deepEqual([freeAccess.state, freeAccess.locked, freeAccess.free_slots, freeAccess.order],
-  ['free', [], ['quiz', 'question', 'journey'], ['quiz', 'question', 'game']]);
+  ['paid', [], ['quiz', 'question', 'journey'], ['quiz', 'question', 'game']]); // 1.4: open to everyone
 const paidAccess = (await q(`select public.today_access($1, current_date) j`, [C(1)]))[0].j;
 assert.deepEqual(paidAccess.locked, []);
 // the week: a day where both answered the daily question is filled, the others are not

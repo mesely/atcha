@@ -85,3 +85,16 @@ tool/v107/content/src/content_rows.json
 tool/v107/content/src/guides_rows.json
 
 assets/models/
+
+
+# Atchapoly is a private, adults-only game for two accounts (supabase/migrations/20261218000100_v141_board_private.sql).
+# Its pictures, its lines and the goldens that show them stay on the maker's machine and are never pushed;
+# tests and CI use test/features/board/sample_content.json instead.
+assets/board/*
+!assets/board/.gitkeep
+!assets/board/poz/
+assets/board/poz/*
+!assets/board/poz/.gitkeep
+tool/v120/board/content.json
+tool/v120/board/poz_images.json
+test/features/board/goldens/

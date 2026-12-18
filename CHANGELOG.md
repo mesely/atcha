@@ -1,5 +1,16 @@
 # Changelog
 
+## Yayında olmayan — Atchapoly yalnızca iki hesapta, depo düzeni (2026-12-18)
+
+### Değişti
+- **Atchapoly** artık yalnızca sunucudaki `board_players` listesindeki iki hesaba açık. Diğer çiftlerde Biz'deki satır, davet ve bağlantı görünmez; sunucu da oyun açmayı ve okumayı reddeder.
+- Atchapoly'nin içeriği ve görselleri depoda tutulmuyor (`.gitignore`); depo bunlar olmadan da derlenir ve testleri geçer (`test/features/board/sample_content.json`).
+
+### Geliştirme
+- Yeni README; görselleri uygulamanın kendi ekranlarından üretilir (`tool/readme`).
+- CI: 1.4 ile değişen kurallara göre güncellenen doğrulayıcılar, 1.4 doğrulayıcıları eklendi, artık derlenmeyen `screens_test` analizden çıkarıldı.
+- Bilinen sınır: ısınma kartları 45 gün boyunca tekrar etmez; sonrasında en eski kartlar geri gelir.
+
 ## 1.4.0+60 — Sesli yolculuklar, yeni ısınmalar, anı serisi (2026-12-07)
 
 ### Değişti

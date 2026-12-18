@@ -79,7 +79,7 @@ for (const g of dokunusGames) {
 assert.ok((await q(`select count(*)::int n from public.questions where pack_id = 'flortoz' and game_type_id is null and is_active`))[0].n >= 2,
   'the flirty pack has daily questions');
 // (active rows: 1.2 retired older Dokunuş rows; what is live stays light, R0 and free of guessing)
-assert.equal((await q(`select count(*)::int n from public.questions where pack_id = 'dokunus' and is_active and (prompt::text ~* 'tahmin' or tone <> 'light' or risk <> 'R0')`))[0].n, 0);
+assert.equal((await q(`select count(*)::int n from public.questions where pack_id = 'dokunus' and is_active and (prompt::text ~* 'tahmin' or tone not in ('light', 'deep') or risk <> 'R0')`))[0].n, 0);
 // the ladder is enforced by the schema, not by good intentions
 await assert.rejects(db.query(`insert into public.content_packs (id, title, description, tone, is_premium, sort_order, requires_intimate, intimacy_tier)
   values ('t_bad3', '{"tr":"x"}', '{"tr":"x"}', 'flirty', false, 999, false, 3)`), /content_packs_intimacy_tier_check/, 'tier 3 needs the opt-in flag');
@@ -229,7 +229,7 @@ assert.ok(stats.premiumBoth.intimacyRepeatRate <= 0.12 && stats.newCouple.intima
 for (const name of ['freeBoth', 'freeFlirty', 'freeOff']) {
   for (const d of days) {
     const acc = (await q(`select public.today_access($1, $2::date) a`, [C(CONFIGS[name].n), d]))[0].a;
-    assert.equal(acc.state, 'free');
+    assert.equal(acc.state, 'paid', '1.4: everything is open to everyone');
     assert.deepEqual(acc.locked, [], `${name} ${d}: nothing of Today is locked`);
     assert.deepEqual(acc.free_slots, ['quiz', 'question', 'journey']);
   }
