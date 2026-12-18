@@ -318,7 +318,7 @@ void main() {
     t('the result: two ladders and where you met', (tester) async {
       await open(tester, ladderRound(revealed: true), answers: _ladderAnswers);
       await settle(tester);
-      expect(find.text('İki sıralama yan yana'), findsOneWidget);
+      expect(find.text('İkinizin sıralaması'), findsOneWidget);
       expect(find.byKey(const ValueKey('ladder-line-it-0')), findsOneWidget);
       // They met on the first and the last rung: the line says both.
       expect(find.text('İlk ve son basamakta anlaştınız'), findsOneWidget);

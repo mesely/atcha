@@ -292,7 +292,7 @@ void main() {
         ),
       );
       expect(find.byKey(const ValueKey('checkin-change')), findsOneWidget);
-      expect(find.textContaining('yan yana'), findsOneWidget);
+      expect(find.textContaining('birlikte göreceksiniz'), findsOneWidget);
     });
   });
 

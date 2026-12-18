@@ -916,7 +916,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gameLineWhoMore =>
-      'Sen mi, o mu? İkiniz de seçersiniz, sonra yan yana bakarsınız.';
+      'Sen mi, o mu? İkiniz de seçersiniz, sonra cevaplarınıza birlikte bakarsınız.';
 
   @override
   String get gameLineThisOrThat => 'Hızlı ikilikler. Aynı tarafta mısınız?';
@@ -947,7 +947,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gameLineMerdiven =>
-      'Seçenekleri kendi merdivenine dizersin, bir numaran en üste. Sonra iki merdiven yan yana.';
+      'Seçenekleri kendi merdivenine dizersin, bir numaran en üste. Sonra ikinizin sıralamasına bakarsınız.';
 
   @override
   String get gameInviteAction => 'Invite your partner';
@@ -1707,7 +1707,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guideStepAnswerHint => 'Ayrı ayrı cevaplıyorsunuz';
 
   @override
-  String get guideStepAnswerMore => 'Sonra yan yana açılıyor';
+  String get guideStepAnswerMore => 'Sonra birbirinizinkini okuyorsunuz';
 
   @override
   String get guideStepReadHint => 'Kısa bir yazı';
@@ -1792,7 +1792,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String guideWaitingLine(String nameToo) {
-    return '$nameToo yazınca cevaplarınız yan yana açılacak.';
+    return '$nameToo yazınca cevaplarınızı birlikte okuyacaksınız.';
   }
 
   @override
@@ -5245,7 +5245,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resultHeadlineHearts => 'Birbirinize <i>kalp</i> verdiniz';
 
   @override
-  String get resultHeadlineLadder => 'İki sıralama <i>yan yana</i>';
+  String get resultHeadlineLadder => 'İkinizin <i>sıralaması</i>';
 
   @override
   String get resultLater => 'Later';

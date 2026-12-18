@@ -42,10 +42,11 @@
 ## The app
 
 Two phones, one couple. Each partner answers the day's question alone. Neither can read the other's answer until both
-have written one; then the two open side by side and a conversation can start from there.
+have written one; then each sees their own answer first, the partner's under it, and a conversation can start
+from there.
 
 <p align="center">
-  <img alt="Two envelopes open into two answers, side by side" src="docs/media/reveal.gif" width="300">
+  <img alt="Two envelopes open: your own answer first, then your partner's" src="docs/media/reveal.gif" width="300">
 </p>
 
 That single rule shapes the whole product. It is not a courtesy of the interface: the database refuses to hand the row
@@ -58,7 +59,7 @@ The interface is Turkish, so the screens below are too.
 One card holds the day and walks through it: a short warm-up, the question, the two answers.
 
 <p align="center">
-  <img alt="One card, your own words, both side by side" src="docs/media/day.webp" width="100%">
+  <img alt="One card, your own words, then both answers" src="docs/media/day.webp" width="100%">
 </p>
 
 | State | What the card says |

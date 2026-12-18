@@ -135,7 +135,7 @@ void main() {
 
     expect(_rich('Seninki'), findsOneWidget);
     expect(
-      find.text('Hilal de yazınca cevaplarınız yan yana açılacak.'),
+      find.text('Hilal de yazınca cevaplarınızı birlikte okuyacaksınız.'),
       findsOneWidget,
     );
     expect(find.textContaining('bekleniyor'), findsNothing);

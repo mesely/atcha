@@ -2239,7 +2239,7 @@ on conflict (id) do update set
 
 -- >>> generated: Türk kültürü paketi + içerik etiketleri (tool/content/kultur/build_content.py)
 insert into public.content_packs (id, title, description, tone, is_premium, sort_order, is_active, art) values
-  ('kayin_aile', '{"tr": "Aileler & Kayınlar", "en": "Families & In-laws"}'::jsonb, '{"tr": "İki aile, bir çift: ziyaretler, bayramlar, sınırlar ve sevdiğimiz gelenekler.", "en": "Two families, one couple: visits, holidays, boundaries and the traditions we love."}'::jsonb, 'deep', false, 160, true, 'tea'),
+  ('kayin_aile', '{"tr": "Aileler", "en": "Families & In-laws"}'::jsonb, '{"tr": "İki aile, bir çift: ziyaretler, bayramlar, sınırlar ve sevdiğimiz gelenekler.", "en": "Two families, one couple: visits, holidays, boundaries and the traditions we love."}'::jsonb, 'deep', false, 160, true, 'tea'),
   ('sinirlar', '{"tr": "Sınırlar & Kıskançlık", "en": "Boundaries & Jealousy"}'::jsonb, '{"tr": "Telefon, sosyal medya, arkadaşlar ve kendi alanın: neyin bize iyi geldiğini konuşun.", "en": "Phones, social media, friends and your own space: talk about what works for you."}'::jsonb, 'deep', false, 170, true, 'book'),
   ('bizim_evde', '{"tr": "Bizim Evde", "en": "At Home, Turkish Style"}'::jsonb, '{"tr": "Çay, kahvaltı, misafir, ev işleri ve kumanda: ev hayatının küçük meseleleri.", "en": "Tea, breakfast, guests, chores and the remote: the small matters of home life."}'::jsonb, 'light', false, 180, true, 'cooking'),
   ('dugun_nisan', '{"tr": "Söz, Nişan, Düğün", "en": "Engagement & Wedding"}'::jsonb, '{"tr": "Kız istemeden halaya, hayalinizdeki ya da yaşadığınız düğün üzerine.", "en": "From the proposal visit to the halay: the wedding you dream of or remember."}'::jsonb, 'light', true, 190, true, 'dance'),

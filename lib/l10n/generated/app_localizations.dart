@@ -1486,7 +1486,7 @@ abstract class AppLocalizations {
   /// No description provided for @gameLineWhoMore.
   ///
   /// In tr, this message translates to:
-  /// **'Sen mi, o mu? İkiniz de seçersiniz, sonra yan yana bakarsınız.'**
+  /// **'Sen mi, o mu? İkiniz de seçersiniz, sonra cevaplarınıza birlikte bakarsınız.'**
   String get gameLineWhoMore;
 
   /// No description provided for @gameLineThisOrThat.
@@ -1534,7 +1534,7 @@ abstract class AppLocalizations {
   /// No description provided for @gameLineMerdiven.
   ///
   /// In tr, this message translates to:
-  /// **'Seçenekleri kendi merdivenine dizersin, bir numaran en üste. Sonra iki merdiven yan yana.'**
+  /// **'Seçenekleri kendi merdivenine dizersin, bir numaran en üste. Sonra ikinizin sıralamasına bakarsınız.'**
   String get gameLineMerdiven;
 
   /// No description provided for @gameInviteAction.
@@ -2896,7 +2896,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideStepAnswerMore.
   ///
   /// In tr, this message translates to:
-  /// **'Sonra yan yana açılıyor'**
+  /// **'Sonra birbirinizinkini okuyorsunuz'**
   String get guideStepAnswerMore;
 
   /// No description provided for @guideStepReadHint.
@@ -3046,7 +3046,7 @@ abstract class AppLocalizations {
   /// {nameToo} is the other one's name with "de/da" (Hilal de, Selman da).
   ///
   /// In tr, this message translates to:
-  /// **'{nameToo} yazınca cevaplarınız yan yana açılacak.'**
+  /// **'{nameToo} yazınca cevaplarınızı birlikte okuyacaksınız.'**
   String guideWaitingLine(String nameToo);
 
   /// No description provided for @guideRevealTitle.
@@ -5152,7 +5152,7 @@ abstract class AppLocalizations {
   /// No description provided for @checkinHeartsAreSavedThey.
   ///
   /// In tr, this message translates to:
-  /// **'Kalplerin kaydedildi. Partnerin de doldurunca yan yana açılacak.'**
+  /// **'Kalplerin kaydedildi. Partnerin de doldurunca ikinizinkini birlikte göreceksiniz.'**
   String get checkinHeartsAreSavedThey;
 
   /// No description provided for @checkinChange.
@@ -7845,7 +7845,7 @@ abstract class AppLocalizations {
   /// No description provided for @monthlyRevealEmpty.
   ///
   /// In tr, this message translates to:
-  /// **'Bu ay yan yana açılan cevap yok. İsterseniz yine de birlikte bir şey konuşabilirsiniz.'**
+  /// **'Bu ay ikinizin de cevapladığı bir soru yok. İsterseniz yine de birlikte bir şey konuşabilirsiniz.'**
   String get monthlyRevealEmpty;
 
   /// No description provided for @monthlyYou.
@@ -8661,7 +8661,7 @@ abstract class AppLocalizations {
   /// No description provided for @resultHeadlineOpen.
   ///
   /// In tr, this message translates to:
-  /// **'İkinizin cevapları <i>yan yana</i>'**
+  /// **'İkinizin <i>cevapları</i>'**
   String get resultHeadlineOpen;
 
   /// No description provided for @resultHeadlineHearts.
@@ -8673,7 +8673,7 @@ abstract class AppLocalizations {
   /// No description provided for @resultHeadlineLadder.
   ///
   /// In tr, this message translates to:
-  /// **'İki sıralama <i>yan yana</i>'**
+  /// **'İkinizin <i>sıralaması</i>'**
   String get resultHeadlineLadder;
 
   /// No description provided for @resultLater.

@@ -97,8 +97,8 @@ class _ThemeScreenState extends ConsumerState<ThemeScreen> {
     }
   }
 
-  /// The title with its "&" in the serif italic (the board's "Aileler &
-  /// Kayınlar").
+  /// The title with its "&" in the serif italic (a title such as "Para &
+  /// Hayat Düzeni").
   TextSpan _titleSpan(String title, TextStyle style) {
     final parts = title.split('&');
     return TextSpan(

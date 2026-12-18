@@ -195,7 +195,7 @@ void main() {
                     'id': 't3',
                     'created_by_me': false,
                     'activity_id': 'r2',
-                    'prompt': {'tr': 'Aileler & Kayınlar'},
+                    'prompt': {'tr': 'Aileler'},
                   }),
                 ],
               ],
@@ -218,7 +218,7 @@ void main() {
         ),
         boardRow(
           'r2',
-          'Aileler & Kayınlar',
+          'Aileler',
           pack: 'kayin_aile',
           last: 'Annenle ilk buluşmamızı hatırlıyor musun?',
           mine: true,

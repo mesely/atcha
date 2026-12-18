@@ -187,7 +187,7 @@ abstract final class SeedContent {
         },
         {
           'id': 'kayin_aile',
-          'title': {'tr': 'Aileler & Kayınlar', 'en': 'Families & In-laws'},
+          'title': {'tr': 'Aileler', 'en': 'Families & In-laws'},
           'description': {
             'tr': 'İki aile, bir çift: ziyaretler, bayramlar, sınırlar ve sevdiğimiz gelenekler.',
             'en': 'Two families, one couple: visits, holidays, boundaries and the traditions we love.',
@@ -435,7 +435,7 @@ abstract final class SeedContent {
         },
         {
           'id': 'kayin_aile',
-          'title': {'tr': 'Aileler & Kayınlar', 'en': 'Families & In-laws'},
+          'title': {'tr': 'Aileler', 'en': 'Families & In-laws'},
           'description': {
             'tr': 'İki aile, bir çift: ziyaretler, bayramlar, sınırlar ve sevdiğimiz gelenekler.',
             'en': 'Two families, one couple: visits, holidays, boundaries and the traditions we love.',
@@ -683,7 +683,7 @@ abstract final class SeedContent {
         },
         {
           'id': 'kayin_aile',
-          'title': {'tr': 'Aileler & Kayınlar', 'en': 'Families & In-laws'},
+          'title': {'tr': 'Aileler', 'en': 'Families & In-laws'},
           'description': {
             'tr': 'İki aile, bir çift: ziyaretler, bayramlar, sınırlar ve sevdiğimiz gelenekler.',
             'en': 'Two families, one couple: visits, holidays, boundaries and the traditions we love.',
@@ -868,7 +868,7 @@ abstract final class SeedContent {
         },
         {
           'id': 'kayin_aile',
-          'title': {'tr': 'Aileler & Kayınlar', 'en': 'Families & In-laws'},
+          'title': {'tr': 'Aileler', 'en': 'Families & In-laws'},
           'description': {
             'tr': 'İki aile, bir çift: ziyaretler, bayramlar, sınırlar ve sevdiğimiz gelenekler.',
             'en': 'Two families, one couple: visits, holidays, boundaries and the traditions we love.',
@@ -1094,7 +1094,7 @@ abstract final class SeedContent {
         },
         {
           'id': 'kayin_aile',
-          'title': {'tr': 'Aileler & Kayınlar', 'en': 'Families & In-laws'},
+          'title': {'tr': 'Aileler', 'en': 'Families & In-laws'},
           'description': {
             'tr': 'İki aile, bir çift: ziyaretler, bayramlar, sınırlar ve sevdiğimiz gelenekler.',
             'en': 'Two families, one couple: visits, holidays, boundaries and the traditions we love.',
@@ -1183,7 +1183,7 @@ abstract final class SeedContent {
     'evlilik': {'tr': 'Evlilik', 'en': 'Marriage'},
     'kiskanclik': {'tr': 'Kıskançlık', 'en': 'Jealousy'},
     'flortoz': {'tr': 'Flörtöz', 'en': 'Flirty'},
-    'kayin_aile': {'tr': 'Aileler & Kayınlar', 'en': 'Families & In-laws'},
+    'kayin_aile': {'tr': 'Aileler', 'en': 'Families & In-laws'},
     'sinirlar': {'tr': 'Sınırlar & Kıskançlık', 'en': 'Boundaries & Jealousy'},
     'bizim_evde': {'tr': 'Bizim Evde', 'en': 'At Home, Turkish Style'},
     'dugun_nisan': {'tr': 'Söz, Nişan, Düğün', 'en': 'Engagement & Wedding'},

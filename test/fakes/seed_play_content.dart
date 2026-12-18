@@ -186,7 +186,7 @@ abstract final class SeedPlayContent {
     },
     {
       'id': 'kayin_aile',
-      'title': {'tr': 'Aileler & Kayınlar', 'en': 'Families & In-laws'},
+      'title': {'tr': 'Aileler', 'en': 'Families & In-laws'},
       'description': {
         'tr': 'İki aile, bir çift: ziyaretler, bayramlar, sınırlar ve sevdiğimiz gelenekler.',
         'en': 'Two families, one couple: visits, holidays, boundaries and the traditions we love.',

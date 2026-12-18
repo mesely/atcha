@@ -183,7 +183,7 @@ void main() {
     // Nothing opened side by side: said without blame, topic can still be none.
     expect(
       find.text(
-        'Bu ay yan yana açılan cevap yok. İsterseniz yine de birlikte bir şey '
+        'Bu ay ikinizin de cevapladığı bir soru yok. İsterseniz yine de birlikte bir şey '
         'konuşabilirsiniz.',
       ),
       findsOneWidget,

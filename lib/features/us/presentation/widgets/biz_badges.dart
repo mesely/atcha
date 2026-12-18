@@ -221,8 +221,8 @@ class _BadgeTile extends StatelessWidget {
           children: [
             BizRosette(packId: badge.pack.id, hue: hue),
             // The name, then its stars, in the order of Keşfet's topics. A
-            // long name ("Aileler & Kayınlar") takes a second line instead of
-            // losing its end; every name keeps the shelf's height, so the
+            // long name ("Onarım & Yeniden Bağlanma") takes a second line
+            // instead of losing its end; every name keeps the shelf's height, so the
             // stars sit on one line.
             const SizedBox(height: 8),
             SizedBox(

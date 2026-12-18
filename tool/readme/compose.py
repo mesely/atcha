@@ -119,10 +119,8 @@ def hero():
     d = ImageDraw.Draw(c)
     # one column of type, one group of phones, the space between them does the rest
     x = 128
-    text(d, (x + 4, 360), 'İKİNİZ İÇİN', font('Inter-SemiBold', 24), SAFFRON, spacing=5)
-    d.text((x - 8, 376), 'Atcha', font=font('FrauncesDisplay-Light', 208), fill=IVORY)
-    d.text((x + 2, 644), 'Önce kendi cevabınız,', font=font('Fraunces-Light', 48), fill=IVORY)
-    d.text((x + 2, 704), 'sonra birlikte açılır.', font=font('Fraunces-LightItalic', 48), fill=IVORY)
+    text(d, (x + 4, 420), 'İKİNİZ İÇİN', font('Inter-SemiBold', 24), SAFFRON, spacing=5)
+    d.text((x - 8, 436), 'Atcha', font=font('FrauncesDisplay-Light', 208), fill=IVORY)
     left = phone(still('question/goldens/reveal_ready_standard.png'), 320)
     right = phone(still('today/goldens/today_day_done_yellow_standard.png'), 320)
     mid = phone(still('today/goldens/today_day_fresh_standard.png'), 400)
@@ -238,7 +236,7 @@ JOBS = {
     'day': lambda: trio('day', [
         ('today/goldens/today_day_fresh_standard.png', 'One card', 'a short warm-up, then the question'),
         ('question/goldens/compose_text_filled_standard.png', 'Your own words', 'your partner cannot see them yet'),
-        ('today/goldens/today_day_done_standard.png', 'Both, side by side', 'the day closes, the talk stays open'),
+        ('today/goldens/today_day_done_standard.png', 'Both answers', 'yours first, then your partner\'s'),
     ]),
     'explore': lambda: trio('explore', [
         ('play/goldens/atolye_kesfet_top_sun_standard.png', 'Explore', 'the next topic, and why it was picked'),
